@@ -1,0 +1,77 @@
+# CLAUDE.md: Memoria persistente de Kanten Ops
+
+Este archivo resume las reglas del proyecto para cualquier agente que trabaje en el repositorio. Si una instrucción puntual lo contradice, se pregunta antes de actuar.
+
+Estado de las fuentes: sintetizado a partir del Blueprint Maestro v1.4, el documento de Arquitectura de Marca y los dos historiales de decisiones. El documento `KANTEN_AI_ENGINEERING_PROTOCOL.md` no se ha recibido todavía, de modo que la sección 9 es provisional y debe reemplazarse cuando exista.
+
+## 1. Producto y alcance
+
+Kanten Ops es un SaaS B2B modular (Agile ERP para operaciones de campo) dirigido a Facility Services, Mantenimiento Técnico, Control de Activos y Servicios Profesionales. Queda excluida la paquetería masiva y la logística de última milla. La propuesta de valor se apoya en trazabilidad inmutable, resiliencia offline nativa, despliegue modular por niveles y seguridad criptográfica.
+
+## 2. Arquitectura de marca y capas
+
+* **Kanten Ops**: nombre corporativo y ecosistema.
+* **Kanten Flow** (Core): órdenes de servicio, fichajes, recursos, asignación de tareas y sincronización offline de manuales y PDFs.
+* **Kanten Pulse** (Monitorización): dashboard en vivo, geocercas, alertas, rutas y estado de terminales.
+* **Kanten Veritas** (Seguridad y Auditoría): ledger inmutable SHA-256, autenticación HMAC ligada a hardware y actas de servicio firmadas.
+
+Los módulos adicionales se activan por feature flag por tenant: NFC y credenciales físicas, Asistente IA sobre manuales locales, Check-in de accesos y visitantes.
+
+## 3. Stack técnico
+
+* Frontend: Next.js como PWA ligera (objetivo menor de 5 MB), sin distribución por tiendas de apps.
+* Backend: Supabase (Postgres, Auth, Storage cifrado, Edge Functions).
+* Cliente offline: WatermelonDB sobre SQLite, con cola local cifrada de eventos.
+* Hardware de entrada: smartphones personales, tablets Android económicas, PDAs rugerizadas de gama baja (Ulefone, Oukitel) en Modo Kiosco, tags NTAG 424 DNA.
+
+## 4. Multi-tenant y RLS
+
+* Todo registro de negocio lleva `tenant_id`. El aislamiento es estricto y se impone con Row Level Security en cada tabla, nunca solo en la aplicación.
+* El `tenant_id` se lee desde un claim firmado del JWT mediante una función auxiliar única. Ningún cliente envía su propio `tenant_id` como dato de confianza.
+* Roles: Operario, Supervisor, Dispatcher o Call Center, Admin del Tenant y SuperAdmin de plataforma.
+* Una tabla sin política RLS no se fusiona. Cada migración que crea tablas incluye sus políticas y una prueba de aislamiento entre dos tenants.
+
+## 5. Seguridad inmutable
+
+* **Encadenamiento SHA-256**: cada evento de campo guarda el hash del evento anterior de su cadena. La tabla de eventos es solo de inserción: se revocan UPDATE y DELETE y un trigger los rechaza. El hash se calcula en el servidor, no en el cliente.
+* **HMAC ligado a hardware**: cada terminal se registra con una clave propia y las peticiones de dispositivos no registrados o revocados se rechazan.
+* **Kill Switch remoto**: el SuperAdmin o el Admin del Tenant revoca un dispositivo y ordena el borrado local de forma inmediata.
+* **Documentos**: los manuales se guardan cifrados en Supabase Storage y su huella SHA-256 se registra en la base de datos para detectar alteraciones.
+
+## 6. Accesos temporales ("Fantasmas") y marco legal
+
+* Pases de 1 a 24 horas para suplencias urgentes, emitidos por un administrador del cliente.
+* Se registra de forma inmutable quién autorizó cada pase.
+* Los Términos de Servicio establecen que Kanten Ops es un proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal de contrataciones y suplencias recae en la empresa cliente. La aceptación de los ToS se registra por tenant.
+
+## 7. Modelos de captura y niveles de operación
+
+Modelos: 1 Móvil Personal (BYOD/PWA con QR dinámico o geocerca), 2 Kiosco Interior NFC/RFID, 3 Exteriores IP68 con geocerca offline, 4 Puente de Cuadrilla (supervisor recolecta por Bluetooth o NFC local), 5 PDA rugerizada con escáner y firma táctil.
+
+Niveles comerciales: Nivel 1 Liviano (BYOD, sin coste de hardware), Nivel 2 Industrial (kiosco fijo NFC), Nivel 3 Crítico (PDA, con opción HaaS bajo contrato de custodia).
+
+## 8. Offline y sincronización
+
+* Los manuales y datos de la ruta del día se descargan a la base local del dispositivo.
+* Los eventos se encolan cifrados y se envían al recuperar conexión, con reintentos idempotentes.
+* Toda decisión de diseño debe preguntar primero qué ocurre sin red.
+
+## 9. Flujo de trabajo de agentes (provisional)
+
+Pendiente de sustituir por el contenido de `KANTEN_AI_ENGINEERING_PROTOCOL.md`. Mientras tanto rigen estas reglas, derivadas de las instrucciones del usuario:
+
+* No se escribe código de aplicación ni se ejecutan comandos sin aprobación explícita del plan correspondiente.
+* Se trabaja por fases. Cada fase se propone, se aprueba y recién entonces se ejecuta.
+* No se crean pull requests ni commits sin que el usuario lo pida.
+* Las decisiones de arquitectura nuevas se registran en el historial de decisiones antes de implementarse.
+
+## 10. Estilo de redacción de documentación
+
+Español, párrafos cohesionados, voz activa, sin retórica inflada ni guiones parentéticos, y con los argumentos desarrollados hasta su conclusión.
+
+## 11. Decisiones abiertas
+
+* Capa a la que pertenece el motor inmutable: el Blueprint lo incluye en el Core, mientras que el documento de marca lo asigna a Veritas.
+* WatermelonDB usa SQLite solo en React Native; en una PWA corre sobre LokiJS o IndexedDB. Hay que confirmar si el cliente será PWA pura o llevará un contenedor nativo.
+* "HMAC ligado a hardware" en navegador exige WebAuthn o claves WebCrypto no exportables. Hay que fijar el mecanismo exacto.
+* Orden de la cadena SHA-256 con eventos creados offline en varios dispositivos.
