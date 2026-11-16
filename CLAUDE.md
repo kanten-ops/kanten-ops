@@ -69,7 +69,13 @@ Pendiente de sustituir por el contenido de `KANTEN_AI_ENGINEERING_PROTOCOL.md`. 
 
 Español, párrafos cohesionados, voz activa, sin retórica inflada ni guiones parentéticos, y con los argumentos desarrollados hasta su conclusión.
 
-## 11. Decisiones abiertas
+## 11. Decisiones de producto confirmadas
+
+* **Cuadrantes de turnos**: entran en el alcance como módulo de Kanten Flow, activable por feature flag. El administrador del tenant decide si lo usa. Kanten ofrece una configuración estándar (tipos de turno y reglas de descanso por defecto, versionadas) y el administrador puede modificarla o solicitar mejoras. Los avisos de convenio son orientativos y no certifican cumplimiento legal.
+* **Configuración en tres niveles**: estándar de plataforma, ajustes del tenant y ajustes por centro. Las reglas se guardan como datos versionados, no como código.
+* **Voz**: se usa solo para leer en voz alta descripciones, pasos y valores al operario. Queda descartada la clonación de voces. El reconocimiento de voz queda fuera del alcance inicial.
+
+## 12. Decisiones abiertas
 
 * Capa a la que pertenece el motor inmutable: el Blueprint lo incluye en el Core, mientras que el documento de marca lo asigna a Veritas.
 * WatermelonDB usa SQLite solo en React Native; en una PWA corre sobre LokiJS o IndexedDB. Hay que confirmar si el cliente será PWA pura o llevará un contenedor nativo.
