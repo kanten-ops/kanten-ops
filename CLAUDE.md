@@ -75,6 +75,8 @@ Español, párrafos cohesionados, voz activa, sin retórica inflada ni guiones p
 * **Configuración en tres niveles**: estándar de plataforma, ajustes del tenant y ajustes por centro. Las reglas se guardan como datos versionados, no como código.
 * **Voz**: se usa solo para leer en voz alta descripciones, pasos y valores al operario. Queda descartada la clonación de voces. El reconocimiento de voz queda fuera del alcance inicial.
 
+* **Producto genérico y configurable**: Kanten Ops no se limita a un sector. La limpieza es el primer caso de validación, no el alcance. El operador del tenant configura su política de presencia (métodos aceptados, nivel mínimo de garantía, reglas de turno y de emparejamiento) partiendo de plantillas estándar de Kanten que puede modificar. Los métodos de presencia (QR, placa NFC, tarjeta con terminal, passkey, corroboraciones externas) se implementan como módulos intercambiables detrás de una interfaz común, y el vocabulario del esquema es neutro (sede, zona, trabajador, evento), sin términos de un solo sector.
+
 ## 12. Decisiones abiertas
 
 * Capa a la que pertenece el motor inmutable: el Blueprint lo incluye en el Core, mientras que el documento de marca lo asigna a Veritas.
