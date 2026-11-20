@@ -116,6 +116,20 @@ Un terminal Android con NFC e internet, fijado en el acceso del centro, y una ta
 
 Equivalencia con el modelo de teléfono más placa: en uno va fijo el lugar y el trabajador lleva el dispositivo, en el otro va fijo el dispositivo y el trabajador lleva la tarjeta. El terminal es mejor donde hay un acceso fijo y plantilla estable. El teléfono con placa es más barato donde hay muchos centros pequeños con pocos trabajadores.
 
+### 2.7 Modelo prioritario: móvil del trabajador con placa NFC en cada centro
+
+Prioridad actual del proyecto: una empresa de limpieza con muchos centros pequeños, pocos trabajadores por centro y trabajadores que se desplazan entre centros.
+
+* **Flujo:** el trabajador llega, toca la placa de entrada con su móvil y la aplicación abre las tareas de ese centro. Al terminar toca la placa de salida. Entrada y salida se emparejan, y una entrada sin salida genera alerta.
+* **Offline:** el toque se lee sin red. La aplicación guarda el mensaje de la etiqueta (contador y firma) junto con su propia firma de dispositivo, y el servidor valida la firma de la etiqueta y el contador al sincronizar.
+* **Instalación por centro:** una o dos etiquetas colocadas dentro del local, no visibles desde fuera, con variante antimanipulación y cubierta transparente. Una etiqueta por zona si hay rondas. Coste de material por centro de unos 5 a 10 euros **[NV]**.
+* **Alta masiva:** lector USB y un guion propio de Kanten que configura las etiquetas por lotes, asocia cada identificador de etiqueta a su centro y zona en la base de datos, y deja etiquetas de repuesto y un procedimiento de sustitución.
+* **Plataforma:** el NFC web solo funciona en Chrome para Android **[V]**. En iPhone, el toque abre el navegador con la dirección de la etiqueta y no la PWA instalada, con almacenamiento separado, y la clave del dispositivo no queda ligada al hardware. Es un nivel inferior **[NV]**. Opciones: móvil Android de empresa para quien no tenga Android, o contenedor nativo más adelante.
+* **Móvil personal:** la jurisprudencia citada por un agente **[R]** desaconseja obligar al trabajador a usar su móvil personal. Debe haber alternativa: móvil de empresa, o fichar con el móvil de un supervisor o un terminal compartido en los centros mayores.
+* **Amenaza residual conocida:** un trabajador en el centro toca la placa y envía el mensaje a un compañero que lo presenta desde otro sitio. Una PWA no puede autenticarse con la etiqueta de forma completa. Se mitiga con la geocerca reciente al enviar, la calidad del tiempo, la comparación del dispositivo que envía con el que leyó, y las reglas de anomalía. No se elimina.
+* **Desplazamientos entre centros:** el tiempo entre centros puede contar como jornada según el caso. Debe ser configurable por tenant, sin seguimiento continuo de posición **[NV]**.
+* **Nivel de garantía:** G4 en Android, inferior en iPhone.
+
 ## 3. Escalera de niveles de garantía de presencia
 
 Se denominan G1 a G5 para no confundirlos con los niveles comerciales del Blueprint (Nivel 1 Liviano, Nivel 2 Industrial, Nivel 3 Crítico). Correspondencia aproximada: Nivel 1 abarca G1 a G3, Nivel 2 abarca G3 y G4, Nivel 3 abarca G4 y G5.
