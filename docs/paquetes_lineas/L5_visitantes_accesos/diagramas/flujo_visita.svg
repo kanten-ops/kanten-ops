@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t1 d1" font-family="Helvetica, Arial, sans-serif">
+  <title id="t1">Flujo de una visita en L5</title>
+  <desc id="d1">Desde el preregistro o el registro en el momento, pasando por el aviso al anfitrión y la aprobación según la zona, hasta la entrada, la salida y el cierre automático. Incluye el comportamiento sin red y los eventos que quedan en el libro.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker>
+    <style>
+      .box{fill:#ffffff;stroke:#37474f;stroke-width:1.6;rx:8}
+      .srv{fill:#e3f2fd;stroke:#1565c0;stroke-width:1.6;rx:8}
+      .dec{fill:#fff8e1;stroke:#f9a825;stroke-width:1.6}
+      .off{fill:#fbe9e7;stroke:#d84315;stroke-width:1.6;stroke-dasharray:6 4;rx:8}
+      .led{fill:#e8f5e9;stroke:#2e7d32;stroke-width:1.4;rx:6}
+      .t{font-size:14px;fill:#1c262b}
+      .s{font-size:12px;fill:#455a64}
+      .h{font-size:20px;font-weight:bold;fill:#1c262b}
+      .l{stroke:#37474f;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f7f9fa"/>
+  <text x="30" y="40" class="h">L5, flujo de una visita</text>
+  <text x="30" y="62" class="s">Verde: evento que queda en el libro inmutable. Rojo discontinuo: comportamiento sin red. Azul: decisión del servidor.</text>
+
+  <!-- entrada -->
+  <rect class="box" x="30" y="100" width="230" height="74"/>
+  <text x="45" y="126" class="t">Preregistro por el anfitrión</text>
+  <text x="45" y="146" class="s">Nombre, ventana, zona, motivo.</text>
+  <text x="45" y="162" class="s">Invitación con QR de un solo uso.</text>
+  <rect class="box" x="30" y="210" width="230" height="74"/>
+  <text x="45" y="236" class="t">Registro en el momento</text>
+  <text x="45" y="256" class="s">Nombre, motivo, anfitrión de la sede.</text>
+  <text x="45" y="272" class="s">Sin listas de visitantes anteriores.</text>
+
+  <path class="l" d="M260,137 L320,137 L320,200" marker-end="url(#a)"/>
+  <path class="l" d="M260,247 L290,247" marker-end="url(#a)"/>
+
+  <rect class="box" x="290" y="205" width="260" height="110" transform="translate(0,0)"/>
+  <text x="305" y="230" class="t">Llegada al punto de registro</text>
+  <text x="305" y="250" class="s">Tablet de recepción o móvil de recepción.</text>
+  <text x="305" y="266" class="s">Escaneo de la invitación, o formulario.</text>
+  <text x="305" y="282" class="s">Aviso informativo en dos capas y</text>
+  <text x="305" y="298" class="s">confirmación del visitante.</text>
+
+  <rect class="srv" x="610" y="100" width="270" height="110"/>
+  <text x="625" y="126" class="t">Servidor valida</text>
+  <text x="625" y="146" class="s">Firma de la invitación, ventana, no uso.</text>
+  <text x="625" y="162" class="s">Dispositivo registrado y no revocado.</text>
+  <text x="625" y="178" class="s">tenant_id del claim firmado del JWT.</text>
+  <text x="625" y="194" class="s">Hash del evento calculado aquí.</text>
+  <path class="l" d="M550,250 L580,250 L580,155 L610,155" marker-end="url(#a)"/>
+
+  <rect class="led" x="610" y="226" width="270" height="34"/>
+  <text x="622" y="248" class="s">Evento: visit_checkin (versión de aviso)</text>
+  <path class="l" d="M745,210 L745,226" marker-end="url(#a)"/>
+
+  <!-- identificacion -->
+  <polygon class="dec" points="990,150 1100,110 1190,150 1100,190"/>
+  <text x="1030" y="145" class="s">¿Identificación</text>
+  <text x="1030" y="161" class="s">comprobada?</text>
+  <path class="l" d="M880,155 L990,150" marker-end="url(#a)"/>
+  <text x="1010" y="215" class="s">Según política: nombre declarado,</text>
+  <text x="1010" y="231" class="s">o documento exhibido sin copia.</text>
+
+  <!-- aprobacion -->
+  <polygon class="dec" points="610,330 725,290 840,330 725,370"/>
+  <text x="655" y="326" class="s">¿Zona con aprobación</text>
+  <text x="665" y="342" class="s">del anfitrión?</text>
+  <path class="l" d="M745,260 L745,278 L725,278 L725,290"/>
+  <path class="l" d="M1100,190 L1100,300 L840,330" marker-end="url(#a)"/>
+
+  <rect class="box" x="610" y="410" width="270" height="76"/>
+  <text x="625" y="436" class="t">Aviso al anfitrión</text>
+  <text x="625" y="456" class="s">Confirma, rechaza o baja a recibirla.</text>
+  <text x="625" y="472" class="s">Sin respuesta: recepción autoriza con PIN.</text>
+  <path class="l" d="M725,370 L725,410" marker-end="url(#a)"/>
+  <text x="735" y="396" class="s">Sí</text>
+  <path class="l" d="M840,330 L930,330 L930,540" />
+  <text x="880" y="322" class="s">No</text>
+
+  <rect class="led" x="610" y="500" width="270" height="34"/>
+  <text x="622" y="522" class="s">Evento: visit_host_response</text>
+  <path class="l" d="M745,486 L745,500" marker-end="url(#a)"/>
+
+  <!-- entrada y credencial -->
+  <rect class="box" x="610" y="560" width="400" height="76"/>
+  <text x="625" y="586" class="t">Credencial de visita y entrada</text>
+  <text x="625" y="606" class="s">QR en pantalla, badge o tarjeta NFC de visita (Reforzado).</text>
+  <text x="625" y="622" class="s">Presente en la lista de presentes de la sede.</text>
+  <path class="l" d="M745,534 L745,560" marker-end="url(#a)"/>
+  <path class="l" d="M930,540 L930,560" marker-end="url(#a)"/>
+
+  <!-- salida -->
+  <rect class="box" x="30" y="560" width="250" height="76"/>
+  <text x="45" y="586" class="t">Salida</text>
+  <text x="45" y="606" class="s">Escaneo, tarjeta devuelta o cierre</text>
+  <text x="45" y="622" class="s">por recepción o anfitrión con motivo.</text>
+  <path class="l" d="M610,598 L280,598" marker-end="url(#a)"/>
+  <rect class="led" x="30" y="650" width="250" height="34"/>
+  <text x="42" y="672" class="s">Evento: visit_checkout</text>
+  <path class="l" d="M155,636 L155,650" marker-end="url(#a)"/>
+
+  <rect class="box" x="320" y="560" width="250" height="76"/>
+  <text x="335" y="586" class="t">Sin salida registrada</text>
+  <text x="335" y="606" class="s">Cierre automático: fin de ventana + margen.</text>
+  <text x="335" y="622" class="s">Estado «salida no confirmada».</text>
+  <rect class="led" x="320" y="650" width="250" height="34"/>
+  <text x="332" y="672" class="s">Evento: visit_auto_closed</text>
+  <path class="l" d="M445,636 L445,650" marker-end="url(#a)"/>
+
+  <!-- sin red -->
+  <rect class="off" x="30" y="320" width="500" height="200"/>
+  <text x="45" y="346" class="t">Sin red en el punto de registro</text>
+  <text x="45" y="368" class="s">Se valida la invitación con la firma, la ventana y la lista del día descargada.</text>
+  <text x="45" y="386" class="s">El registro sin invitación queda «sin confirmar por servidor».</text>
+  <text x="45" y="404" class="s">El aviso al anfitrión se difiere. En zona restringida, recepción autoriza con PIN.</text>
+  <text x="45" y="422" class="s">Los eventos se guardan en la cola cifrada y se envían con reintentos idempotentes.</text>
+  <text x="45" y="440" class="s">Una invitación usada en dos terminales se detecta al sincronizar y va a revisión.</text>
+  <text x="45" y="458" class="s">La lista de presentes se muestra con la hora de la última sincronización.</text>
+  <text x="45" y="476" class="s">Pase de lista de emergencia disponible, con hoja impresa como vía manual.</text>
+  <text x="45" y="500" class="s">Límite: L5 no controla puertas. No impide el paso detrás de otra persona.</text>
+</svg>

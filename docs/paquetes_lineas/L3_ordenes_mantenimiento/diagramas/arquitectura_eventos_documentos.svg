@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Arquitectura de eventos y documentos de L3 desde el dispositivo hasta el verificador del cliente">
+<title>Arquitectura de eventos y documentos de L3</title>
+<desc>El dispositivo guarda colas cifradas de eventos y fotos. El servidor valida, encadena y almacena. El cliente y el auditor verifican de forma independiente.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B23F0C"/></marker>
+</defs>
+<rect width="900" height="600" fill="#fff"/>
+<text x="15" y="24" font-size="15" font-weight="700" fill="#12262B">Arquitectura de eventos y documentos de L3</text>
+<g font-size="10.5" fill="#44595E">
+<!-- dispositivo -->
+<rect x="15" y="45" width="230" height="500" rx="10" fill="#F7FAFA" stroke="#12262B" stroke-width="2"/>
+<text x="28" y="68" font-size="13" font-weight="700" fill="#12262B">Dispositivo del operario</text>
+<text x="28" y="83" font-size="9.5">PWA, PDA rugerizada o tablet</text>
+<rect x="28" y="98" width="204" height="76" rx="6" fill="#fff" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="38" y="116" font-weight="700" fill="#12262B">Cola cifrada de eventos</text>
+<text x="38" y="131">event_id por evento (idempotencia)</text>
+<text x="38" y="145">firma del dispositivo y hash previo</text>
+<text x="38" y="159">de su cadena local</text>
+<rect x="28" y="186" width="204" height="62" rx="6" fill="#fff" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="38" y="204" font-weight="700" fill="#12262B">Cola cifrada de fotos</text>
+<text x="38" y="219">JPEG comprimido, hash SHA-256 y</text>
+<text x="38" y="233">capa de marcadores aparte</text>
+<rect x="28" y="260" width="204" height="90" rx="6" fill="#fff" stroke="#2455B8" stroke-width="1.6"/>
+<text x="38" y="278" font-weight="700" fill="#12262B">Datos del día y manuales</text>
+<text x="38" y="293">órdenes, plantillas, fichas de producto,</text>
+<text x="38" y="307">cualificaciones propias, manuales</text>
+<text x="38" y="321">cifrados; huella comprobada al abrir</text>
+<text x="38" y="335">y caducidad de la caché declarada</text>
+<rect x="28" y="362" width="204" height="62" rx="6" fill="#fff" stroke="#12262B" stroke-width="1.6"/>
+<text x="38" y="380" font-weight="700" fill="#12262B">Clave de dispositivo</text>
+<text x="38" y="395">no exportable (WebCrypto), solo</text>
+<text x="38" y="409">firma y cifra; revocable en remoto</text>
+<rect x="28" y="436" width="204" height="96" rx="6" fill="#FBE7DA" stroke="#B23F0C" stroke-width="1.4"/>
+<text x="38" y="454" font-weight="700" fill="#B23F0C">Sin red</text>
+<text x="38" y="469" fill="#12262B">Todo lo anterior sigue funcionando.</text>
+<text x="38" y="483" fill="#12262B">El bloqueo de pasos y de cualificación</text>
+<text x="38" y="497" fill="#12262B">se aplica con los datos descargados.</text>
+<text x="38" y="511" fill="#12262B">Nada sale hasta que vuelve la red.</text>
+<!-- servidor -->
+<rect x="285" y="45" width="340" height="500" rx="10" fill="#F7FAFA" stroke="#2455B8" stroke-width="2"/>
+<text x="298" y="68" font-size="13" font-weight="700" fill="#12262B">Servidor (Postgres, Storage y funciones)</text>
+<text x="298" y="83" font-size="9.5">la verdad está aquí; el cliente no es de confianza</text>
+<rect x="298" y="98" width="314" height="70" rx="6" fill="#fff" stroke="#2455B8" stroke-width="1.6"/>
+<text x="308" y="116" font-weight="700" fill="#12262B">1. Ingesta (función de servidor)</text>
+<text x="308" y="131">JWT, tenant_id del claim, dispositivo vigente,</text>
+<text x="308" y="145">firma, plantilla, cualificación, transición válida,</text>
+<text x="308" y="159">idempotencia. Rechaza o marca, nunca edita.</text>
+<rect x="298" y="180" width="314" height="76" rx="6" fill="#DDEEEC" stroke="#0B7A6F" stroke-width="2.2"/>
+<text x="308" y="198" font-weight="700" fill="#12262B">2. Libro de eventos (solo inserción)</text>
+<text x="308" y="213">UPDATE y DELETE revocados y bloqueados por trigger</text>
+<text x="308" y="227">hash SHA-256 calculado aquí; cadena por dispositivo</text>
+<text x="308" y="241">y por tenant; raíz de Merkle por lote y sello RFC 3161</text>
+<rect x="298" y="268" width="314" height="52" rx="6" fill="#fff" stroke="#2455B8" stroke-width="1.6"/>
+<text x="308" y="286" font-weight="700" fill="#12262B">3. Proyección de órdenes y conflictos</text>
+<text x="308" y="300">estado actual reconstruible desde el libro; propuestas</text>
+<text x="308" y="314">pendientes y cuarentena de conflicto visibles</text>
+<rect x="298" y="332" width="314" height="66" rx="6" fill="#fff" stroke="#2455B8" stroke-width="1.6"/>
+<text x="308" y="350" font-weight="700" fill="#12262B">4. Almacén cifrado (Storage)</text>
+<text x="308" y="364">fotos, manuales y actas por tenant y orden; versiones</text>
+<text x="308" y="378">inmutables; URL firmadas de vida corta; huella SHA-256</text>
+<text x="308" y="392">de cada objeto registrada en la base</text>
+<rect x="298" y="410" width="314" height="62" rx="6" fill="#fff" stroke="#2455B8" stroke-width="1.6"/>
+<text x="308" y="428" font-weight="700" fill="#12262B">5. Generador de actas</text>
+<text x="308" y="442">carga canónica de la orden, PDF, huella del PDF,</text>
+<text x="308" y="456">evento acta_generada con el resumen de la orden</text>
+<rect x="298" y="484" width="314" height="48" rx="6" fill="#fff" stroke="#8FA3A6" stroke-width="1.4"/>
+<text x="308" y="502" font-weight="700" fill="#12262B">Auditoría de administración (solo inserción)</text>
+<text x="308" y="517">reglas, plantillas, roles, cualificaciones, accesos de soporte</text>
+<!-- cliente -->
+<rect x="665" y="45" width="220" height="500" rx="10" fill="#F7FAFA" stroke="#8FA3A6" stroke-width="2"/>
+<text x="678" y="68" font-size="13" font-weight="700" fill="#12262B">Cliente y auditor</text>
+<text x="678" y="83" font-size="9.5">verifican sin fiarse de Kanten</text>
+<rect x="678" y="98" width="194" height="78" rx="6" fill="#fff" stroke="#8FA3A6" stroke-width="1.6"/>
+<text x="688" y="116" font-weight="700" fill="#12262B">Portal de solo lectura</text>
+<text x="688" y="131">actas, incidencias y estado de</text>
+<text x="688" y="145">sus órdenes; sin datos personales</text>
+<text x="688" y="159">de otras empresas</text>
+<rect x="678" y="190" width="194" height="92" rx="6" fill="#fff" stroke="#0B7A6F" stroke-width="1.8"/>
+<text x="688" y="208" font-weight="700" fill="#12262B">Verificador de hashes</text>
+<text x="688" y="223">recalcula huellas del PDF, de las</text>
+<text x="688" y="237">fotos y de la cadena; comprueba</text>
+<text x="688" y="251">el sello de tiempo y el digest</text>
+<text x="688" y="265">de la firma. Funciona sin Kanten.</text>
+<rect x="678" y="296" width="194" height="84" rx="6" fill="#fff" stroke="#8FA3A6" stroke-width="1.6"/>
+<text x="688" y="314" font-weight="700" fill="#12262B">Paquete de exportación</text>
+<text x="688" y="329">PDF, carga canónica, fotos,</text>
+<text x="688" y="343">huellas, prueba de cadena y</text>
+<text x="688" y="357">sello, con instrucciones</text>
+<rect x="678" y="394" width="194" height="138" rx="6" fill="#FBE7DA" stroke="#B23F0C" stroke-width="1.4"/>
+<text x="688" y="412" font-weight="700" fill="#B23F0C">Lo que la cadena no prueba</text>
+<text x="688" y="428" fill="#12262B">Que la foto sea real, que la persona</text>
+<text x="688" y="442" fill="#12262B">que firmó sea quien dice ser ni que</text>
+<text x="688" y="456" fill="#12262B">el trabajo estuviera bien hecho.</text>
+<text x="688" y="476" fill="#12262B">Prueba integridad y orden: nadie</text>
+<text x="688" y="490" fill="#12262B">alteró los registros después.</text>
+</g>
+<!-- flechas -->
+<g fill="none">
+<path d="M247 135 L296 135" stroke="#0B7A6F" stroke-width="2.2" marker-end="url(#t)"/>
+<path d="M247 215 L296 366" stroke="#0B7A6F" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#t)"/>
+<path d="M296 300 L247 300" stroke="#2455B8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M613 440 L676 160" stroke="#12262B" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M613 215 L676 236" stroke="#12262B" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M613 440 L676 336" stroke="#12262B" stroke-width="1.6" marker-end="url(#a)"/>
+</g>
+<g font-size="9" fill="#12262B" font-weight="700">
+<text x="250" y="126">eventos</text>
+</g>
+<text x="15" y="562" font-size="9.5" fill="#44595E">Flechas: verde continua, eventos; verde discontinua, fotos; azul, datos del día y manifiesto firmado de manuales; negra, lectura del cliente.</text>
+<text x="15" y="576" font-size="9.5" fill="#44595E">Las fotos suben por URL firmada de vida corta, después de los eventos y sin bloquearlos. Mecanismos y límites en 03_datos_y_seguridad.md [NV hasta el piloto].</text>
+<text x="15" y="590" font-size="9.5" fill="#44595E">Cadena por dispositivo y por tenant: hipótesis de trabajo del plan, pendiente de aprobación (CLAUDE.md, sección 12).</text>
+</svg>

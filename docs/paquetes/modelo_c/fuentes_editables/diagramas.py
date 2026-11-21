@@ -24,7 +24,7 @@ def montaje():
         x += w
     parts.append('<path d="M%d 150 L%d 150" stroke="%s" stroke-width="2.2" marker-end="url(#a)"/>' % (x + 70, x + 12, TEAL))
     parts.append('<text x="%d" y="140" font-size="11.5" font-weight="700" fill="%s">El móvil se acerca</text>' % (x + 20, TEAL))
-    parts.append('<text x="%d" y="170" font-size="10.5" fill="#44595E">distancia de lectura típica: pocos cm [NV]</text>' % (x + 20))
+    parts.append('<text x="%d" y="170" font-size="10.5" fill="#44595E">lectura de hasta 10 cm según NXP [V]</text>' % (x + 20))
     return ('<svg viewBox="0 0 620 300" role="img" aria-label="Sección de montaje en capas de una placa NFC">'
             '<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="%s"/></marker></defs>%s</svg>') % (TEAL, ''.join(parts))
 
@@ -36,9 +36,9 @@ def flujo():
             s += '<text x="%d" y="%d" font-size="10.5" fill="#44595E">%s</text>' % (x + 12, y + 44 + i * 15, l)
         return s
     p = ''
-    p += box(10, 40, 180, 130, 'Placa NFC', ['Genera un mensaje único', 'con contador que solo sube', 'y firma de la etiqueta', '(no se puede copiar)'], TEAL)
+    p += box(10, 40, 180, 130, 'Placa NFC', ['Genera un mensaje único', 'con contador que sube y', 'MAC de la etiqueta (CMAC)', '(no se puede falsificar)'], TEAL)
     p += box(230, 40, 190, 130, 'Móvil del trabajador', ['Lee el mensaje al tocar', 'Añade posición y hora', 'Firma con la clave de su', 'dispositivo'], INK)
-    p += box(460, 40, 150, 130, 'Servidor', ['Verifica firma de placa', 'Rechaza contador repetido', 'Encadena en el libro', 'de eventos (SHA-256)'], '#2455B8')
+    p += box(460, 40, 150, 130, 'Servidor', ['Verifica el MAC de la placa', 'Rechaza contador repetido', 'Encadena en el libro', 'de eventos (SHA-256)'], '#2455B8')
     p += '<path d="M192 105 L228 105" stroke="%s" stroke-width="2.2" marker-end="url(#b)"/>' % TEAL
     p += '<path d="M422 105 L458 105" stroke="%s" stroke-width="2.2" marker-end="url(#b)"/>' % INK
     p += '<text x="232" y="196" font-size="11" fill="%s" font-weight="700">Sin internet</text>' % ORG
@@ -76,7 +76,7 @@ def plano():
 
 if __name__ == '__main__':
     import os
-    here = os.path.dirname(os.path.abspath(__file__))
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'diagramas')
     for n, f in [('montaje', montaje), ('flujo', flujo), ('plano', plano)]:
         open(os.path.join(here, 'diagrama_%s.svg' % n), 'w', encoding='utf8').write(f())
     print('ok')

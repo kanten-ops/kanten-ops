@@ -23,7 +23,7 @@ Cada dato lleva una etiqueta de confianza:
 
 ## 1. Resumen ejecutivo
 
-1. Kanten Ops no inventa una tecnología nueva. Compone piezas conocidas (firma por toque NFC, passkeys, cadena de hashes, sello de tiempo, cola offline) en un producto vertical con un motor común y seis líneas activables.
+1. Kanten Ops no inventa una tecnología nueva. Compone piezas conocidas (MAC por toque NFC con CMAC, passkeys, cadena de hashes, sello de tiempo, cola offline) en un producto vertical con un motor común y seis líneas activables.
 2. El diferencial defendible no es una función, es el conjunto: evidencia de presencia con nivel de garantía visible, funcionamiento sin red, placa NFC por centro y configuración por línea. Los agentes no encontraron un producto que lo combine, pero eso es una ausencia en sus búsquedas y no una prueba **[R]**.
 3. El primer segmento es limpieza multicentro, con 40.400 empresas, el 95 % con menos de 20 empleados, y unos 500.000 trabajadores **[R]**. La línea de entrada es presencia y jornada.
 4. El software tiene márgenes brutos altos (en torno al 90 % en las líneas de presencia) **[S]**. El resultado depende de la nómina, de la adquisición y del soporte, no de la infraestructura. Ningún escenario modelado es rentable el primer año con la adquisición incluida **[S]**.
@@ -128,7 +128,7 @@ Todos los precios son de un agente, sin IVA y sin respaldo de clientes **[S]**.
 
 **Pases temporales y suplencias:** cada sede incluye una cuota de pases igual al 15 % de sus trabajadores activos, con mínimo 5, y después de 0,30 a 0,60 € por pase. Un suplente con pase de 24 horas o menos no cuenta como activo, salvo que repita más de tres veces al mes. Los Términos de Servicio mantienen que la responsabilidad laboral de la suplencia es del cliente.
 
-**Pruebas y hardware:** 30 días gratis en hasta 3 sedes, piloto de pago de 60 a 90 días para Reforzado o Crítico, y permanencias de 12 meses en Reforzado y de 24 a 36 meses en Crítico o alquiler. Etiquetas NTAG 424 DNA de 0,49 a 1,12 € por unidad **[V]**, terminales de 100 a 450 € **[S]**.
+**Pruebas y hardware:** 30 días gratis en hasta 3 sedes, piloto de pago de 60 a 90 días para Reforzado o Crítico, y permanencias de 12 meses en Reforzado y de 24 a 36 meses en Crítico o alquiler. Etiquetas de pared NTAG 424 DNA de 0,79 a 1,08 € por unidad en el tramo de 100 unidades **[V]** (pegatina económica 0,79 €, disco antimetal de 0,94 a 1,08 €, sin stock el día de la consulta), con descuentos por volumen que bajan la pegatina a 0,49 € con 8.000 unidades. La tarjeta PVC del modelo D cuesta 0,95 € en el tramo de 200 unidades y 0,49 € con 6.000, y no es una placa de pared. Fuente de los precios: ShopNFC y rfid.it, leídos el 2026-11-21. Terminales de 100 a 450 € **[S]**.
 
 **Riesgos de empaquetado:** canibalización entre grados, soporte con una matriz amplia (limitar a seis SKUs de línea, tres grados y dos formatos de hardware), disputas sobre quién cuenta como activo (panel visible y prorrateo), y no vender el grado Reforzado a flotas con iPhone antes de tener contenedor nativo.
 
@@ -243,7 +243,7 @@ Las licencias y la madurez salen de búsquedas web y no de leer cada archivo LIC
 | Área | Recomendación |
 |---|---|
 | Almacén local y sincronización | WatermelonDB no encaja en una PWA pura, porque en web usa LokiJS, que según una fuente interesada está sin mantenimiento desde 2022. Opciones reales: cola propia de solo inserción sobre Dexie (Apache 2.0), PowerSync (clientes abiertos, servidor con licencia FSL que pasa a Apache a los dos años) o RxDB (núcleo Apache, almacenamiento OPFS de pago). ElectricSQL sirve de inspiración para descargar manuales y rutas, pero no resuelve la cola de escritura offline |
-| NTAG 424 DNA | No hay una biblioteca madura y auditada. Hay piezas pequeñas de poca tracción (pylibsdm, un crate de Rust, schnee, ntag424 para Node). La verificación es corta (claves AES diversificadas, CMAC y contador), así que se recomienda implementarla en Kanten con pruebas contra los vectores de la nota de aplicación de NXP. En Deno no hay AES-CMAC nativo, por lo que hará falta una implementación auditada |
+| NTAG 424 DNA | No hay una biblioteca madura y auditada. Hay piezas pequeñas de poca tracción (pylibsdm, un crate de Rust, schnee, ntag424 para Node). La verificación es corta (claves AES diversificadas, CMAC y contador), así que se recomienda implementarla en Kanten con pruebas contra los vectores de las notas de aplicación AN12196 y AN10922 de NXP (la hoja técnica NT4H2421Gx no los incluye). En Deno no hay AES-CMAC nativo, por lo que hará falta una implementación auditada |
 | Configuración de etiquetas | Herramienta de escritorio propia sobre nfc-pcsc (MIT) con lector USB, tras probar que el lector concreto admite los comandos de NTAG 424 DNA |
 | Registro a prueba de manipulación | Cadena SHA-256 en Postgres con árbol de Merkle por lote y sello RFC 3161. Tessera y Rekor v2 sirven de inspiración para pruebas de inclusión. Trillian está en mantenimiento, e immudb duplicaría el almacén y rompería el aislamiento por RLS |
 | WebAuthn | SimpleWebAuthn (MIT). Las passkeys de Supabase Auth siguen en beta y están pensadas para iniciar sesión, no para cada fichaje |

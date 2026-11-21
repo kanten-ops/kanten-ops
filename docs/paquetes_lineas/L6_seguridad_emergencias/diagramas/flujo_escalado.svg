@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900" role="img" aria-labelledby="t3 d3">
+  <title id="t3">Flujo de escalado de una alerta de L6</title>
+  <desc id="d3">Desde el inicio de sesión con comprobación previa, pasando por confirmaciones y preaviso, hasta la alerta y el escalado por tres pasos de responsables con canales en paralelo, acuse y asunción, hasta alerta sin atender. Tiempos propuestos no verificados.</desc>
+  <defs>
+    <marker id="a3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="a3r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .h { font-size: 22px; font-weight: bold; }
+      .s { font-size: 14px; fill: #334155; }
+      .t { font-size: 15px; font-weight: bold; }
+      .l { font-size: 13px; }
+      .n { font-size: 12.5px; fill: #334155; }
+      .st { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.5; }
+      .dc { fill: #fffbeb; stroke: #b45309; stroke-width: 2.5; }
+      .ok { fill: #ecfdf5; stroke: #047857; stroke-width: 2.5; }
+      .bad { fill: #fef2f2; stroke: #b91c1c; stroke-width: 3; }
+    </style>
+  </defs>
+  <rect width="1400" height="900" fill="#f8fafc"/>
+  <text x="30" y="40" class="h">Flujo de escalado de una alerta</text>
+  <text x="30" y="64" class="s">Tiempos propuestos, no verificados, que fija la evaluación de riesgos de cada cliente. Los canales de un mismo paso van en paralelo.</text>
+
+  <!-- Fila superior: sesión -->
+  <rect x="30" y="90" width="250" height="100" rx="10" class="st"/>
+  <text x="44" y="116" class="t">Comprobación previa</text>
+  <text x="44" y="137" class="l">Red, batería, permisos, sonido,</text>
+  <text x="44" y="154" class="l">dispositivo, hora, cadena sana.</text>
+  <text x="44" y="176" class="n">Falla: no se inicia (sin red: no).</text>
+
+  <rect x="340" y="90" width="250" height="100" rx="10" class="st"/>
+  <text x="354" y="116" class="t">Sesión activa</text>
+  <text x="354" y="137" class="l">El servidor guarda el plazo.</text>
+  <text x="354" y="154" class="l">Check in o «Estoy bien» lo prorroga.</text>
+  <text x="354" y="176" class="n">Sin red: el plazo sigue en servidor.</text>
+
+  <rect x="650" y="90" width="250" height="100" rx="10" class="dc"/>
+  <text x="664" y="116" class="t">¿Vence el plazo sin</text>
+  <text x="664" y="134" class="t">confirmación?</text>
+  <text x="664" y="156" class="l">Preaviso en el móvil, 60 s.</text>
+  <text x="664" y="174" class="n">Solo cortesía: el servidor no espera.</text>
+
+  <rect x="1010" y="90" width="250" height="100" rx="10" class="st"/>
+  <text x="1024" y="116" class="t">SOS manual</text>
+  <text x="1024" y="137" class="l">Pulsación 2 s, cuenta atrás 10 s.</text>
+  <text x="1024" y="154" class="l">Cancelar con factor local.</text>
+  <text x="1024" y="176" class="n">Sin red: «NO ENVIADO» y cola.</text>
+
+  <line x1="280" y1="140" x2="338" y2="140" stroke="#334155" stroke-width="2.5" marker-end="url(#a3)"/>
+  <line x1="590" y1="140" x2="648" y2="140" stroke="#334155" stroke-width="2.5" marker-end="url(#a3)"/>
+  <text x="905" y="132" class="n">sí</text>
+  <line x1="900" y1="140" x2="960" y2="140" stroke="#b91c1c" stroke-width="2.5"/>
+  <polyline points="960,140 960,278 784,278" fill="none" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#a3r)"/>
+  <polyline points="1135,190 1135,278 960,278" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="970" y="232" class="n">sin confirmación o con SOS</text>
+
+  <!-- Alerta abierta -->
+  <rect x="280" y="246" width="500" height="64" rx="10" class="bad"/>
+  <text x="296" y="272" class="t">ALERTA ABIERTA por el servidor</text>
+  <text x="296" y="293" class="l">Se registra en el libro con hash. Se empieza el escalado sin esperar al móvil del trabajador.</text>
+
+  <!-- Pasos -->
+  <line x1="530" y1="310" x2="530" y2="346" stroke="#334155" stroke-width="2.5" marker-end="url(#a3)"/>
+
+  <rect x="30" y="350" width="400" height="150" rx="10" class="st"/>
+  <text x="44" y="376" class="t">Paso 1. Responsable 1</text>
+  <text x="44" y="398" class="l">Push, SMS y llamada automática a la vez.</text>
+  <text x="44" y="416" class="l">Enlace firmado de un solo uso.</text>
+  <text x="44" y="434" class="l">Acuse con tecla o botón. Asunción obligatoria.</text>
+  <text x="44" y="462" class="n">Plazo de acuse propuesto: 120 s.</text>
+  <text x="44" y="480" class="n">Acuse sin asunción: reanuda el escalado.</text>
+
+  <rect x="500" y="350" width="400" height="150" rx="10" class="st" transform="translate(40 0)"/>
+  <text x="554" y="376" class="t">Paso 2. Responsable 2</text>
+  <text x="554" y="398" class="l">SMS y llamada en paralelo, push.</text>
+  <text x="554" y="416" class="l">Repite el aviso del paso 1.</text>
+  <text x="554" y="434" class="l">Misma regla de acuse y asunción.</text>
+  <text x="554" y="462" class="n">Plazo propuesto: 120 s.</text>
+
+  <rect x="990" y="350" width="380" height="150" rx="10" class="st"/>
+  <text x="1004" y="376" class="t">Paso 3. Responsable 3</text>
+  <text x="1004" y="398" class="l">Guardia o central propia del cliente.</text>
+  <text x="1004" y="416" class="l">SMS y llamada, con segunda ronda.</text>
+  <text x="1004" y="434" class="l">Repite los avisos anteriores.</text>
+  <text x="1004" y="462" class="n">Plazo propuesto: 180 s.</text>
+
+  <line x1="430" y1="425" x2="538" y2="425" stroke="#334155" stroke-width="2.5" marker-end="url(#a3)"/>
+  <text x="440" y="416" class="n">sin asunción</text>
+  <line x1="940" y1="425" x2="988" y2="425" stroke="#334155" stroke-width="2.5" marker-end="url(#a3)"/>
+  <text x="896" y="416" class="n">sin asunción</text>
+
+  <!-- Asunción -->
+  <rect x="30" y="560" width="400" height="120" rx="10" class="ok"/>
+  <text x="44" y="586" class="t">Alguien asume la alerta</text>
+  <text x="44" y="608" class="l">La cadena se detiene. El responsable llama al</text>
+  <text x="44" y="626" class="l">trabajador y decide si llama al 112.</text>
+  <text x="44" y="654" class="n">Cierra con resultado: falsa alarma o incidencia.</text>
+  <polyline points="230,500 230,558" fill="none" stroke="#047857" stroke-width="2.5" marker-end="url(#a3)"/>
+  <polyline points="740,500 740,530 330,530 330,558" fill="none" stroke="#047857" stroke-width="2.5" marker-end="url(#a3)"/>
+  <polyline points="1100,500 1100,530 380,530 380,558" fill="none" stroke="#047857" stroke-width="2.5" marker-end="url(#a3)"/>
+  <text x="520" y="548" class="n">asunción en cualquier paso</text>
+
+  <!-- Sin atender -->
+  <rect x="500" y="580" width="870" height="120" rx="10" class="bad"/>
+  <text x="516" y="606" class="t">Alerta sin atender</text>
+  <text x="516" y="628" class="l">Si el paso 3 termina sin asunción, se avisa a todos los responsables y al administrador del tenant, y se repite cada intervalo</text>
+  <text x="516" y="646" class="l">hasta que alguien asuma. Kanten recibe solo telemetría técnica de entrega y no actúa sobre la alerta.</text>
+  <text x="516" y="676" class="n">Un fallo de proveedor no detiene el escalado: se conmuta al segundo proveedor y se registra.</text>
+  <polyline points="1180,500 1180,530 1180,578" fill="none" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#a3r)"/>
+  <text x="1190" y="548" class="n">paso 3 sin asunción</text>
+
+  <!-- Notas -->
+  <rect x="30" y="730" width="1340" height="140" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="48" y="758" class="t">Reglas que no cambian en ningún paso</text>
+  <text x="48" y="782" class="l">1. Un recibo de SMS o una notificación entregada no es un acuse. Solo una persona acusa y asume.</text>
+  <text x="48" y="802" class="l">2. Los topes de coste y los límites por dispositivo agregan o marcan, y nunca descartan una alerta real.</text>
+  <text x="48" y="822" class="l">3. La cancelación del trabajador después de abierta la alerta la anota y avisa a los responsables, pero no la cierra.</text>
+  <text x="48" y="842" class="l">4. Una cancelación bajo coacción, si el cliente la activa, parece cancelar en el móvil y mantiene la alerta.</text>
+  <text x="48" y="862" class="l">5. El producto no llama al 112 ni transmite a las Fuerzas y Cuerpos de Seguridad.</text>
+</svg>

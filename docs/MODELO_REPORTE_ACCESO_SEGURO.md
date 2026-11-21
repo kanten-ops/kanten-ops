@@ -46,7 +46,7 @@ Plataforma: PWA significa que funciona desde el navegador instalado. Nativo exig
 | Clave asimétrica no exportable por dispositivo (WebCrypto o Keystore) | Dispositivo, no persona | Alta para dispositivo | PWA con límites (clave en el perfil del navegador, sin atestación) | Cero | Base de la firma de eventos |
 | PIN o código | Conocimiento, compartible | Baja a media | PWA | Cero | Respaldo, nunca único |
 | Tarjeta DESFire EV3 personal | Posesión de una clave diversificada | Alta con gestión de claves | Nativo en Android; iOS limitado | 1 a 4 euros por tarjeta, lector 80 a 300 | Kioscos y PDA |
-| NTAG 424 DNA en tarjeta personal | Posesión, con contador y firma | Media a alta | Web NFC solo en Android | 0,5 a 1,5 euros | Como tarjeta, combinar con PIN |
+| NTAG 424 DNA en tarjeta personal | Posesión, con contador y MAC de la etiqueta (CMAC) | Media a alta | Web NFC solo en Android | 0,5 a 1,5 euros | Como tarjeta, combinar con PIN |
 | Credencial móvil (wallets, Aliro) | Posesión en elemento seguro | Alta | Solo nativo, hardware especializado | Licencias y lectores | Medio plazo, clientes grandes |
 | Teléfono verificado por SMS | Línea telefónica | Baja a media (SIM swap) | PWA, necesita red | 0,03 a 0,10 euros por SMS | Solo alta inicial y recuperación |
 | Huella, rostro, palma, iris | Persona | Variable | Terminal o móvil | Variable | **Desactivado por defecto**, ver sección 8 |
@@ -63,7 +63,7 @@ Observación de diseño: el Blueprint habla de HMAC ligado a hardware. Una clave
 | IP pública del centro | Conexión desde la red del centro | VPN, datos móviles | PWA, el servidor la ve | Cero | Señal blanda |
 | Nombre de red y BSSID | Asociación a la infraestructura | Punto de acceso clonado | **No accesible en PWA** | n/d | No construible en PWA |
 | QR rotativo en pantalla (TOTP) | Que se vio la pantalla hace segundos | Reenvío en vivo | PWA en ambos lados | Una tablet por centro | **G3** |
-| Placa NFC NTAG 424 DNA con SDM | Contacto físico con una etiqueta fija, con contador y firma | Etiqueta arrancada y recolocada, relé NFC en vivo | Web NFC solo Android; iOS nativo | 0,5 a 2 euros por etiqueta | **G4** |
+| Placa NFC NTAG 424 DNA con SDM | Contacto físico con una etiqueta fija, con contador y MAC de la etiqueta (CMAC) | Etiqueta arrancada y recolocada, relé NFC en vivo | Web NFC solo Android; iOS nativo | 0,5 a 2 euros por etiqueta | **G4** |
 | Ancla local que co firma por la LAN | Alcance a un nodo del centro | Túnel a la LAN, robo del nodo | PWA si hay HTTPS local válido | 50 a 150 euros por centro | **G5**, funciona offline |
 | Balizas Bluetooth con identificador rotativo | Cercanía de metros | Reenvío en vivo | Nativo (sin Web Bluetooth en iOS) | 10 a 30 euros | Medio plazo |
 | Channel Sounding, UWB, Wi Fi RTT | Distancia medida | Adelanto de señal (UWB) | Nativo y hardware reciente | Variable | Medio plazo o hardware especializado |
@@ -121,10 +121,10 @@ Equivalencia con el modelo de teléfono más placa: en uno va fijo el lugar y el
 Prioridad actual del proyecto: una empresa de limpieza con muchos centros pequeños, pocos trabajadores por centro y trabajadores que se desplazan entre centros.
 
 * **Flujo:** el trabajador llega, toca la placa de entrada con su móvil y la aplicación abre las tareas de ese centro. Al terminar toca la placa de salida. Entrada y salida se emparejan, y una entrada sin salida genera alerta.
-* **Offline:** el toque se lee sin red. La aplicación guarda el mensaje de la etiqueta (contador y firma) junto con su propia firma de dispositivo, y el servidor valida la firma de la etiqueta y el contador al sincronizar.
-* **Instalación por centro:** una o dos etiquetas colocadas dentro del local, no visibles desde fuera, con variante antimanipulación y cubierta transparente. Una etiqueta por zona si hay rondas. Coste de material por centro de unos 5 a 10 euros **[NV]**.
+* **Offline:** el toque se lee sin red. La aplicación guarda el mensaje de la etiqueta (contador y MAC de la etiqueta, un CMAC simétrico sin no repudio) junto con su propia firma de dispositivo, y el servidor valida el MAC de la etiqueta y el contador al sincronizar.
+* **Instalación por centro:** una o dos etiquetas colocadas dentro del local, no visibles desde fuera, con variante antimanipulación y cubierta transparente. Una etiqueta por zona si hay rondas. Coste de material de etiquetas por centro de 2,4 a 3,2 euros sin IVA según la gama, con tres etiquetas (entrada, salida y repuesto) en el tramo de 100 unidades **[V]**, con precios de ShopNFC y rfid.it leídos el 2026-11-21 (ver `docs/paquetes/modelo_c`). Soportes y cubiertas no tienen precio **[NV]**.
 * **Alta masiva:** lector USB y un guion propio de Kanten que configura las etiquetas por lotes, asocia cada identificador de etiqueta a su centro y zona en la base de datos, y deja etiquetas de repuesto y un procedimiento de sustitución.
-* **Plataforma:** el NFC web solo funciona en Chrome para Android **[V]**. En iPhone, el toque abre el navegador con la dirección de la etiqueta y no la PWA instalada, con almacenamiento separado, y la clave del dispositivo no queda ligada al hardware. Es un nivel inferior **[NV]**. Opciones: móvil Android de empresa para quien no tenga Android, o contenedor nativo más adelante.
+* **Plataforma:** el NFC web solo funciona en Chrome para Android **[V]**. En iPhone, el toque abre el navegador con la dirección de la etiqueta y no la PWA instalada, con almacenamiento separado, y la clave del dispositivo no queda ligada al hardware. Es un nivel inferior **[NV]**. NXP solo garantiza el mecanismo SUN en Android sin aplicación y en iOS 11 con una aplicación **[V]** (hoja técnica NT4H2421Gx, p.1). Opciones: móvil Android de empresa para quien no tenga Android, o contenedor nativo más adelante.
 * **Móvil personal:** la jurisprudencia citada por un agente **[R]** desaconseja obligar al trabajador a usar su móvil personal. Debe haber alternativa: móvil de empresa, o fichar con el móvil de un supervisor o un terminal compartido en los centros mayores.
 * **Amenaza residual conocida:** un trabajador en el centro toca la placa y envía el mensaje a un compañero que lo presenta desde otro sitio. Una PWA no puede autenticarse con la etiqueta de forma completa. Se mitiga con la geocerca reciente al enviar, la calidad del tiempo, la comparación del dispositivo que envía con el que leyó, y las reglas de anomalía. No se elimina.
 * **Desplazamientos entre centros:** el tiempo entre centros puede contar como jornada según el caso. Debe ser configurable por tenant, sin seguimiento continuo de posición **[NV]**.
@@ -151,7 +151,7 @@ Cada evento es una fila de solo inserción en el ledger, con estos grupos de cam
 * **Identidad del evento:** `event_id` generado por el cliente (clave de idempotencia), `tenant_id`, `device_id`, `user_id`, `zone_id`, `event_type` (entrada, salida, ronda, desafío, pase de lista, corrección), `schema_version`.
 * **Tiempo:** `t_wall` (reloj del dispositivo), `t_mono` (contador monótono), `boot_id`, `time_anchor_id`, `t_received` (servidor), `time_quality` (anclada, no anclada, sospechosa). El servidor nunca corrige el dato original.
 * **Lugar:** posición con precisión y edad del fix, resultado de la geocerca, IP de recepción como indicio. Solo en el instante del evento.
-* **Anclaje:** `anchor_type` (qr fijo, qr rotativo, nfc, ancla local, ninguno) y `anchor_proof` (token con su ventana, contador y firma de la etiqueta, o co firma del nodo).
+* **Anclaje:** `anchor_type` (qr fijo, qr rotativo, nfc, ancla local, ninguno) y `anchor_proof` (token con su ventana, contador y MAC de la etiqueta (CMAC), o co firma del nodo).
 * **Señales externas:** lista versionada de corroboraciones, cada una con fuente, hora y estado.
 * **Confianza:** `g_level` alcanzado, `trust_score`, `trust_reasons` legibles y versión de las reglas, para poder recalcular.
 * **Integridad:** firma del dispositivo, hash anterior de la cadena del dispositivo, hash global calculado en el servidor, `hash_alg`.
@@ -174,9 +174,11 @@ Cadena por dispositivo firmada en el cliente, más cadena global en el servidor 
 * **Penalizaciones altas:** salto de ubicación imposible, hueco en el contador, desfase de reloj grande sin explicación, firma que no coincide con el dispositivo registrado, atestación fallida.
 * **Penalizaciones medias:** precisión GPS idéntica entre fichajes, fuera de geocerca por poco, fuera de la franja del cuadrante, reconfirmación no respondida, mucha demora entre captura y sincronización.
 * **Penalizaciones bajas:** cambio de red, primer uso de un dispositivo.
-* **Bonificaciones:** QR rotativo válido, firma de etiqueta con contador correcto, co firma del ancla local, corroboración externa, coincidencia con la tarea de la orden.
+* **Bonificaciones:** QR rotativo válido, MAC de la etiqueta (CMAC) válido con contador correcto, co firma del ancla local, corroboración externa, coincidencia con la tarea de la orden.
 
 Anomalías que generan alerta: salto de ubicación imposible, dos entradas sin salida, un mismo dispositivo con varios trabajadores en minutos, desfase de reloj sistemático, hueco o retroceso del contador, muchos fichajes desde coordenadas idénticas, un supervisor que concentra correcciones de las mismas personas, altas o pases fuera de horario, dispositivo sin eventos en un turno planificado.
+
+Nota de la versión 0.4 sobre el contador. Un hueco hacia delante en el contador es normal, porque cualquier lectura sin autenticar suma, también la de terceros (hoja técnica NT4H2421Gx, p.34 y 35). Lo anómalo es un contador ya visto o recibido fuera de orden sin justificación temporal. La redacción anterior se mantiene sin cambios. La gradación de la penalización es una decisión abierta para el propietario: la alternativa es aplicar la penalización alta solo al contador ya visto o fuera de orden sin justificación y tratar el hueco hacia delante como dato informativo. La regla de aceptación de contadores fuera de orden es una excepción deliberada al mínimo de NXP (rechazar los contadores ya vistos o recibidos fuera de orden, p.34) y se describe en el plan de pruebas del modelo C, sección 5.1.
 
 ### Sobre las reglas propuestas por el usuario
 
@@ -245,7 +247,7 @@ Orden sugerido de mercados, con el mismo sesgo de la fuente: España, Chile, Bra
 * **Minería y plataformas marítimas:** "quién está dentro ahora", con entradas y salidas emparejadas y alerta de salida pendiente, y un modo de pase de lista de emergencia con vía manual **[R]**.
 * **Construcción:** un pase se emite solo si el trabajador cumple requisitos, y queda registrado quién lo autoriza. Encaja con los pases temporales de 1 a 24 horas.
 * **Aviación:** el registro se entrega también al trabajador y los límites acumulados son datos versionados.
-* **Rondas de vigilancia:** puntos NFC con firma en cada toque y alerta de ronda tardía, con secuencia y ventanas de tiempo.
+* **Rondas de vigilancia:** puntos NFC con MAC de la etiqueta (CMAC) en cada toque y alerta de ronda tardía, con secuencia y ventanas de tiempo.
 * **Estándares de proximidad:** solo la medición real de distancia (UWB, Channel Sounding, lector fijo cercano) resiste el reenvío en vivo. QR dinámico, geolocalización y Bluetooth por intensidad de señal son pruebas débiles frente a eso **[R]**.
 
 ## 10. Hoja de ruta por plazos
@@ -272,8 +274,8 @@ Orden sugerido de mercados, con el mismo sesgo de la fuente: España, Chile, Bra
 2. Sentencia de la Audiencia Nacional (recurso 84/2024) y si la AEPD recurre o emite nueva guía.
 3. Portaria 671/2021 completa (Anexo IX) y Resolución Exenta 38 con sus anexos técnicos.
 4. Sentencias y resoluciones citadas sobre geolocalización, y la multa de 200.000 euros.
-5. Soporte real de Web NFC con etiquetas NTAG 424 DNA con SDM en Chrome Android, y comportamiento de la lectura nativa en iPhone.
-6. Hoja de datos de NXP para el contador y la firma de NTAG 424 DNA.
+5. Soporte real de Web NFC con etiquetas NTAG 424 DNA con SDM en Chrome Android, y comportamiento de la lectura nativa en iPhone. NXP solo garantiza SUN en Android sin aplicación y en iOS 11 con aplicación (hoja técnica NT4H2421Gx, p.1). Queda abierto el comportamiento de Chrome ante la lectura, que no depende de NXP.
+6. Hoja de datos de NXP para el contador y el MAC de NTAG 424 DNA. Cerrado el 2026-11-21 con la hoja técnica NT4H2421Gx (p.34 a 41) y AN12196 (p.6 a 17); ver `docs/descubrimiento/FUENTES_NXP.md`.
 7. Cobertura real de eventos con usuario en paneles de alarma, y API de Traka y de sensores de limpieza.
 8. Texto consolidado de eIDAS y estado de la cartera europea de identidad.
 9. Telemática, herramientas con registro de uso, hoteles, hospitales, agricultura y ferrocarril, sin investigar.

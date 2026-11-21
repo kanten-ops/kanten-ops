@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Flujo de una ronda en L2</title><desc id="d">Estados de una ronda, secuencia por punto y evaluación de alertas en el servidor</desc>
+<defs><marker id="mi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker><marker id="mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2455B8"/></marker><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B25E09"/></marker><marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B3261E"/></marker></defs>
+<rect width="1000" height="640" fill="#FFFFFF"/>
+<text x="20" y="28" font-size="15" font-weight="700" fill="#12262B" text-anchor="start">L2 Flujo de una ronda: estados, lectura de punto y evaluación en el servidor</text>
+<rect x="20" y="50" width="150" height="76" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="32" y="72" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Programada</text>
+<text x="32" y="92" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">El servidor la crea</text>
+<text x="32" y="107" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">desde la plantilla</text>
+<rect x="215" y="50" width="150" height="76" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="227" y="72" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Abierta</text>
+<text x="227" y="92" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Empieza la ventana</text>
+<text x="227" y="107" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">y se puede iniciar</text>
+<rect x="410" y="50" width="150" height="76" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="422" y="72" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">En curso</text>
+<text x="422" y="92" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Puntos, tareas,</text>
+<text x="422" y="107" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">saltos, incidencias</text>
+<rect x="605" y="50" width="150" height="76" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="617" y="72" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Pausada</text>
+<text x="617" y="92" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Con motivo. El plazo</text>
+<text x="617" y="107" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">no se mueve solo</text>
+<rect x="800" y="50" width="180" height="170" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="812" y="72" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cierres posibles</text>
+<text x="812" y="92" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Completa</text>
+<text x="812" y="107" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Completa con saltos</text>
+<text x="812" y="122" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Incompleta</text>
+<text x="812" y="137" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Abandonada</text>
+<text x="812" y="152" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">No realizada</text>
+<text x="812" y="167" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">(un cierre es un evento)</text>
+<line x1="170" y1="88" x2="215" y2="88" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<line x1="365" y1="88" x2="410" y2="88" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<line x1="560" y1="76" x2="605" y2="76" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<text x="582" y="68" font-size="10.5" font-weight="400" fill="#B25E09" text-anchor="middle">pausar</text>
+<line x1="605" y1="102" x2="560" y2="102" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<text x="582" y="120" font-size="10.5" font-weight="400" fill="#B25E09" text-anchor="middle">reanudar o relevo</text>
+<polyline points="485,126 485,236 890,236 890,220" fill="none" stroke="#12262B" stroke-width="1.8" marker-end="url(#mi)"/>
+<text x="690" y="230" font-size="10.5" font-weight="400" fill="#12262B" text-anchor="middle">todos los cierres</text>
+<line x1="290" y1="126" x2="290" y2="160" stroke="#B3261E" stroke-width="1.8" marker-end="url(#mr)"/>
+<text x="290" y="176" font-size="10.5" font-weight="400" fill="#B3261E" text-anchor="middle">sin inicio en la ventana</text>
+<rect x="215" y="184" width="150" height="40" rx="8" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<text x="227" y="206" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">No realizada</text>
+<line x1="365" y1="204" x2="800" y2="204" stroke="#B3261E" stroke-width="1.8" marker-end="url(#mr)"/>
+<rect x="20" y="250" width="960" height="190" rx="10" fill="none" stroke="#44595E" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="30" y="266" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Por cada punto de la ruta</text>
+<rect x="34" y="274" width="200" height="150" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="46" y="296" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">1. Toque de la placa</text>
+<text x="46" y="316" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">El móvil lee el mensaje de la</text>
+<text x="46" y="331" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">etiqueta (UID, contador, MAC).</text>
+<text x="46" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sin red también.</text>
+<text x="46" y="361" font-size="11" font-weight="400" fill="#44595E" text-anchor="start"> </text>
+<text x="46" y="376" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Orden y tiempos solo como guía</text>
+<rect x="264" y="274" width="210" height="150" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="276" y="296" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">2. El dispositivo guarda</text>
+<text x="276" y="316" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Cola cifrada, hora del dispositivo,</text>
+<text x="276" y="331" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">contador monótono, firma propia.</text>
+<text x="276" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Pantalla: guardado,</text>
+<text x="276" y="361" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">pendiente de validar.</text>
+<rect x="504" y="274" width="230" height="150" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="516" y="296" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">3. El servidor valida</text>
+<text x="516" y="316" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Dispositivo registrado, etiqueta</text>
+<text x="516" y="331" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">del tenant y del punto, MAC,</text>
+<text x="516" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">contador, tiempo y geocerca.</text>
+<text x="516" y="361" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Calcula el nivel de garantía.</text>
+<text x="516" y="376" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Encadena en el libro.</text>
+<rect x="764" y="274" width="200" height="150" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="776" y="296" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">4. Tarea del punto</text>
+<text x="776" y="316" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Lista, foto o lectura</text>
+<text x="776" y="331" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">numérica si la ruta lo pide.</text>
+<text x="776" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Permanencia mínima.</text>
+<text x="776" y="361" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Salto con motivo si no</text>
+<text x="776" y="376" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">se puede visitar.</text>
+<line x1="234" y1="349" x2="264" y2="349" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<line x1="474" y1="349" x2="504" y2="349" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<text x="489" y="339" font-size="10.5" font-weight="400" fill="#2455B8" text-anchor="middle">al sincronizar</text>
+<line x1="734" y1="349" x2="764" y2="349" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<rect x="20" y="462" width="960" height="160" rx="10" fill="none" stroke="#2455B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="30" y="478" font-size="11" font-weight="700" fill="#2455B8" text-anchor="start">Evaluador del servidor, con su propio reloj (cada minuto, con latido)</text>
+<rect x="34" y="486" width="220" height="120" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="46" y="508" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Compara con lo planificado</text>
+<text x="46" y="528" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Ventanas, orden, mínimos y</text>
+<text x="46" y="543" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">máximos entre puntos.</text>
+<text x="46" y="558" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">No usa el reloj del móvil</text>
+<text x="46" y="573" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">para decidir un vencimiento.</text>
+<rect x="284" y="486" width="220" height="120" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="296" y="508" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Genera alertas A1 a A11</text>
+<text x="296" y="528" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Registros de solo inserción.</text>
+<text x="296" y="543" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Texto sin acusar: no se ha</text>
+<text x="296" y="558" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">recibido evidencia.</text>
+<text x="296" y="573" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Evidencia tardía las resuelve,</text>
+<text x="296" y="588" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">no las borra.</text>
+<rect x="534" y="486" width="200" height="120" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="546" y="508" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Avisos con acuse</text>
+<text x="546" y="528" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Varios canales, registro de</text>
+<text x="546" y="543" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">entrega, escalado a nivel 2</text>
+<text x="546" y="558" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">y 3 si nadie reconoce.</text>
+<rect x="764" y="486" width="200" height="120" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="776" y="508" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Resumen de turno</text>
+<text x="776" y="528" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Se envía siempre. Si no</text>
+<text x="776" y="543" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">llega, es una señal.</text>
+<line x1="254" y1="546" x2="284" y2="546" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<line x1="504" y1="546" x2="534" y2="546" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<line x1="734" y1="546" x2="764" y2="546" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<line x1="620" y1="424" x2="620" y2="462" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Mapa de roles de L3 y su relación con el libro de órdenes y actas">
+<title>Mapa de roles de L3</title>
+<desc>Siete roles alrededor del libro de eventos de L3. Cada rol muestra lo que hace y lo que no puede hacer.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker></defs>
+<rect width="900" height="560" fill="#fff"/>
+<text x="15" y="24" font-size="15" font-weight="700" fill="#12262B">Mapa de roles de L3 y límites de cada uno</text>
+<!-- centro -->
+<rect x="285" y="225" width="330" height="110" rx="10" fill="#DDEEEC" stroke="#0B7A6F" stroke-width="2.5"/>
+<text x="450" y="255" font-size="13" font-weight="700" fill="#12262B" text-anchor="middle">Libro de eventos de L3</text>
+<text x="450" y="274" font-size="10.5" fill="#44595E" text-anchor="middle">órdenes, pasos, fotos, mediciones, firmas, actas</text>
+<text x="450" y="291" font-size="10.5" fill="#44595E" text-anchor="middle">solo inserción, hash calculado en el servidor</text>
+<text x="450" y="312" font-size="10" fill="#0B7A6F" text-anchor="middle" font-weight="700">tenant_id solo del claim firmado</text>
+<g font-size="10.5" fill="#44595E">
+<!-- Dispatcher -->
+<rect x="15" y="45" width="270" height="120" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="27" y="66" font-size="12.5" font-weight="700" fill="#12262B">Dispatcher o call center</text>
+<text x="27" y="86">Hace: crea, valida, prioriza y asigna órdenes;</text>
+<text x="27" y="100">cubre ausencias; abre órdenes de seguimiento.</text>
+<text x="27" y="120" fill="#B23F0C">No puede: reabrir cerradas, firmar actas,</text>
+<text x="27" y="134" fill="#B23F0C">asignar a quien no tiene la cualificación.</text>
+<text x="27" y="154">Trabaja en línea desde ordenador.</text>
+<!-- Supervisor -->
+<rect x="315" y="45" width="270" height="120" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="327" y="66" font-size="12.5" font-weight="700" fill="#12262B">Supervisor</text>
+<text x="327" y="86">Hace: revisa ejecuciones y conflictos, aprueba</text>
+<text x="327" y="100">cierres sin firma, corrige con motivo, recoge</text>
+<text x="327" y="114">eventos de su cuadrilla sin red (modelo G).</text>
+<text x="327" y="134" fill="#B23F0C">No puede: editar ni borrar eventos, ni</text>
+<text x="327" y="148" fill="#B23F0C">saltarse la cualificación del trabajo.</text>
+<!-- Admin -->
+<rect x="615" y="45" width="270" height="120" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="627" y="66" font-size="12.5" font-weight="700" fill="#12262B">Administrador del tenant</text>
+<text x="627" y="86">Hace: plantillas, reglas, activos, roles,</text>
+<text x="627" y="100">cualificaciones, manuales, dispositivos, pases.</text>
+<text x="627" y="120" fill="#B23F0C">No puede: cambiar reglas con efecto</text>
+<text x="627" y="134" fill="#B23F0C">retroactivo ni tocar el libro. Todo cambio</text>
+<text x="627" y="148" fill="#B23F0C">queda en la auditoría con vista previa.</text>
+<!-- Prevencion -->
+<rect x="15" y="215" width="240" height="130" rx="8" fill="#fff" stroke="#8FA3A6" stroke-width="2"/>
+<text x="27" y="236" font-size="12.5" font-weight="700" fill="#12262B">Prevención y calidad del cliente</text>
+<text x="27" y="256">Hace: ve actas, incidencias y</text>
+<text x="27" y="270">cualificaciones vigentes de su sede;</text>
+<text x="27" y="284">exporta evidencia verificable.</text>
+<text x="27" y="304" fill="#B23F0C">No puede: ver datos personales de</text>
+<text x="27" y="318" fill="#B23F0C">empleados de otras empresas.</text>
+<!-- SuperAdmin -->
+<rect x="645" y="215" width="240" height="130" rx="8" fill="#fff" stroke="#8FA3A6" stroke-width="2"/>
+<text x="657" y="236" font-size="12.5" font-weight="700" fill="#12262B">SuperAdmin de plataforma</text>
+<text x="657" y="256">Hace: alta de tenants, flags, plantillas</text>
+<text x="657" y="270">estándar versionadas, revocación de</text>
+<text x="657" y="284">dispositivos, soporte registrado.</text>
+<text x="657" y="304" fill="#B23F0C">No puede: leer fotos ni actas sin un</text>
+<text x="657" y="318" fill="#B23F0C">acceso de soporte con motivo en el libro.</text>
+<!-- Operario -->
+<rect x="15" y="395" width="270" height="140" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2.5"/>
+<text x="27" y="416" font-size="12.5" font-weight="700" fill="#12262B">Operario</text>
+<text x="27" y="436">Hace: descarga sus órdenes, identifica el</text>
+<text x="27" y="450">activo, ejecuta paso a paso, fotografía,</text>
+<text x="27" y="464">mide, dosifica y pide la firma del cliente.</text>
+<text x="27" y="484" fill="#B23F0C">No puede: iniciar sin cualificación vigente,</text>
+<text x="27" y="498" fill="#B23F0C">avanzar sin la foto de seguridad, editar</text>
+<text x="27" y="512" fill="#B23F0C">lo ya enviado. Trabaja también sin red.</text>
+<!-- Cliente -->
+<rect x="315" y="395" width="270" height="140" rx="8" fill="#fff" stroke="#8FA3A6" stroke-width="2"/>
+<text x="327" y="416" font-size="12.5" font-weight="700" fill="#12262B">Encargado de centro (cliente)</text>
+<text x="327" y="436">Hace: solicita órdenes, revisa el resultado,</text>
+<text x="327" y="450">firma el acta en pantalla y recibe el PDF.</text>
+<text x="327" y="470" fill="#B23F0C">No puede: modificar el contenido del acta</text>
+<text x="327" y="484" fill="#B23F0C">ni ver otras sedes. Acceso de solo lectura</text>
+<text x="327" y="498" fill="#B23F0C">más la firma. Sin cuenta de operario.</text>
+<!-- Auditor -->
+<rect x="615" y="395" width="270" height="140" rx="8" fill="#fff" stroke="#8FA3A6" stroke-width="2"/>
+<text x="627" y="416" font-size="12.5" font-weight="700" fill="#12262B">Auditor o inspector temporal</text>
+<text x="627" y="436">Hace: consulta por periodo con acceso de solo</text>
+<text x="627" y="450">lectura que caduca; ejecuta el verificador de</text>
+<text x="627" y="464">hashes y exporta la cadena y el sello.</text>
+<text x="627" y="484" fill="#B23F0C">No puede: ver datos fuera del periodo y la</text>
+<text x="627" y="498" fill="#B23F0C">sede concedidos ni escribir nada.</text>
+</g>
+<g stroke="#0B7A6F" stroke-width="2" marker-end="url(#a)" fill="none">
+<path d="M285 130 L340 222"/><path d="M450 167 L450 222"/><path d="M615 130 L560 222"/>
+<path d="M257 280 L283 280"/><path d="M643 280 L617 280"/>
+<path d="M200 393 L340 337"/><path d="M450 393 L450 337"/><path d="M700 393 L560 337"/>
+</g>
+<text x="15" y="552" font-size="9.5" fill="#44595E">Los límites se imponen con RLS y reglas del servidor, no con la interfaz. Reparto propuesto, pendiente de revisión con los pilotos [NV].</text>
+</svg>

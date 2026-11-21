@@ -8,9 +8,9 @@ Versión de trabajo del 2026-11-21. Destinatario: instalador sin formación en N
 * **[R]** reportada por una fuente secundaria. Se cita la fuente y conviene contrastarla con el texto oficial.
 * **[NV]** no verificada. Es una propuesta de Kanten o una práctica habitual que hay que validar en las pruebas piloto.
 
-Estado de la verificación (tercera revisión, 2026-11-21): con curl se descargó y leyó el DB SUA de codigotecnico.org, y la franja de 0,80 a 1,20 m de los mecanismos accesibles sube a [V]. Se detectó y corrigió un error de la versión anterior (el espacio 0,80 x 1,20 m es de plazas reservadas para silla de ruedas, no de mecanismos). El documento leído es la versión de diciembre de 2019 con comentarios, archivada como "anteriores", y puede haber una versión posterior. Las páginas de NXP (AN12339, AN13219, AN11276, ficha NTAG 424 DNA) respondieron "Page not available" o 404 al descargarlas, de modo que lo dicho sobre metal y ferrita sigue [R] y no se leyó de la fuente. Esta guía no cita marcas, modelos ni precios. Los componentes se describen por especificaciones, y la elección concreta la decide el equipo de hardware.
+Estado de la verificación (tercera revisión, 2026-11-21): con curl se descargó y leyó el DB SUA de codigotecnico.org, y la franja de 0,80 a 1,20 m de los mecanismos accesibles sube a [V]. Se detectó y corrigió un error de la versión anterior (el espacio 0,80 x 1,20 m es de plazas reservadas para silla de ruedas, no de mecanismos). El documento leído es la versión de diciembre de 2019 con comentarios, archivada como "anteriores", y puede haber una versión posterior. Las páginas de NXP AN12339, AN13219 y AN11276 respondieron "Page not available" o 404 al descargarlas, de modo que lo dicho sobre metal y ferrita sigue [R] y no se leyó de la fuente. La hoja técnica NT4H2421Gx y AN12196 se descargaron después de esta revisión (ver `docs/descubrimiento/FUENTES_NXP.md`). Esta guía no cita marcas, modelos ni precios. Los componentes se describen por especificaciones, y la elección concreta la decide el equipo de hardware.
 
-Qué se instala: una placa NFC con chip NTAG 424 DNA dentro de cada centro. El trabajador la toca con su móvil. La placa genera un mensaje firmado (SDM) con un contador que sube en cada lectura, y el servidor valida firma y contador (ver docs/MODELO_REPORTE_ACCESO_SEGURO.md, sección 2.7). La placa no contiene datos personales. Que la placa no sea clonable ni reproducible depende de que se provisione bien, por eso el paso 5 es el más importante de la guía.
+Qué se instala: una placa NFC con chip NTAG 424 DNA dentro de cada centro. El trabajador la toca con su móvil. La placa genera un mensaje único (SDM) con un contador que sube en cada lectura y un código de autenticación (CMAC), y el servidor valida el CMAC y el contador (ver docs/MODELO_REPORTE_ACCESO_SEGURO.md, sección 2.7). La placa no contiene datos personales. Que la placa no sea clonable ni reproducible depende de que se provisione bien, por eso el paso 5 es el más importante de la guía.
 
 ---
 
@@ -51,7 +51,7 @@ Altura recomendada:
 
 Principio general: el chip y su antena se descargan si hay metal pegado detrás, y la lectura se vuelve poco fiable o imposible **[NV]**. Los fabricantes de etiquetas resuelven esto con una capa de ferrita entre antena y metal, que redirige el campo del lector y evita que se pierda energía en el metal. Esta práctica aparece descrita en material de un fabricante de inlays: https://rfid.averydennison.com/en/home/product-finder/block-on-metal.html **[R]**. La ferrita puede reducir algo el alcance de lectura, según la misma fuente **[R]**. NXP describe en sus guías de antena que el metal cercano genera corrientes parásitas que absorben potencia y desafinan la antena, que una lámina de ferrita lo mitiga y debe cubrir por completo la antena, y que la antena debe caracterizarse en su entorno final cuando hay metal **[R]**, vía búsqueda en nxp.com: https://www.nxp.com/docs/en/application-note/AN12339.pdf y https://www.nxp.com/docs/en/application-note/AN13219.pdf (son guías de antena de lector y de NTAG 5 Boost, no de NTAG 424 DNA). AN11276, la guía de antena NTAG, menciona un diseño con ferrita para entorno metálico **[R]**.
 
-Qué pedir al equipo de hardware, por especificación: placa o etiqueta NTAG 424 DNA, versión con ferrita o separador antimetal integrado para superficies metálicas, versión rígida con cubierta para exterior, y versión antimanipulación (etiqueta que se destruye al despegarla). No se fija marca.
+Qué pedir al equipo de hardware, por especificación: placa o etiqueta NTAG 424 DNA, versión con ferrita o separador antimetal integrado para superficies metálicas, versión rígida con cubierta para exterior, y versión antimanipulación, que puede ser eléctrica (chip NTAG 424 DNA TagTamper, que detecta la rotura de un lazo, solo se ofrece en oblea y exige un inlay hecho a medida) o destructible mecánica (etiqueta que se rompe al despegarla, que no figura en NXP y que en los catálogos consultados usa otro chip). Ninguna de las dos es una pegatina estándar con NTAG 424 DNA. No se fija marca.
 
 | Superficie | Soporte | Separador antimetal | Fijación | Notas |
 |---|---|---|---|---|
@@ -122,8 +122,8 @@ Los registros de provisión forman parte de la cadena inmutable de Kanten Ops (C
 3. **Conectar el lector.** La herramienta detecta el lector USB y lo identifica. Si no lo reconoce, no continúa.
 4. **Leer la etiqueta virgen.** El instalador apoya la etiqueta en el lector. La herramienta lee su UID, comprueba que es una etiqueta del tipo esperado y que no está ya provisionada.
 5. **Asignar centro, zona y tipo.** El instalador elige de la lista del lote a qué centro, zona y tipo corresponde esa etiqueta.
-6. **Configurar.** La herramienta calcula la clave diversificada, la escribe en la etiqueta, activa el mensaje firmado con contador y, según decida Kanten, protege la configuración contra reescritura **[NV]**. Cada paso se hace con la herramienta de Kanten, sin intervención manual de claves.
-7. **Verificar.** La herramienta lee la etiqueta como lo haría un móvil, valida firma y contador, y confirma que el servidor reconoce el UID y lo asocia al centro y zona elegidos.
+6. **Configurar.** La herramienta calcula la clave diversificada, la escribe en la etiqueta, activa el mensaje con contador y CMAC y, según decida Kanten, protege la configuración contra reescritura **[NV]**. Cada paso se hace con la herramienta de Kanten, sin intervención manual de claves.
+7. **Verificar.** La herramienta lee la etiqueta como lo haría un móvil, valida el CMAC y el contador, y confirma que el servidor reconoce el UID y lo asocia al centro y zona elegidos.
 8. **Registrar.** Se graba el registro de la tabla 5.1. Si algo falla, la etiqueta queda marcada como error y se aparta, sin reutilizarla.
 9. **Etiquetar el envase** con la referencia de inventario, y no con claves ni UID completos, y guardar la etiqueta en su bolsa por centro.
 10. **En el centro:** tras instalar la placa, el operario hace la foto de la instalación y la asocia al registro. Sin foto, el alta no se cierra.
@@ -229,7 +229,7 @@ Consumibles por centro (cantidades orientativas **[NV]**):
 * Bolsas y etiquetas de inventario.
 * Hoja de acta y copia del plano.
 
-El coste de material por centro se estimó en unos 5 a 10 euros en el modelo (docs/MODELO_REPORTE_ACCESO_SEGURO.md, sección 2.7) **[NV]**. Esta guía no fija precios.
+El coste de material por centro es de 2,4 a 3,2 euros de etiquetas según la gama, a partir de los precios de la Parte 1 **[V]**. Soportes y cubiertas no tienen precio. Esta guía no fija precios.
 
 ## 10. Tiempos orientativos
 
@@ -244,6 +244,8 @@ Todos los tiempos son propuestas **[NV]** que se medirán en el piloto.
 | Pruebas y registro | 10 a 15 min | 20 a 30 min | 30 a 45 min |
 | Entrega y acta | 10 min | 15 min | 15 min |
 | **Total de instalación en sitio** | **45 a 60 min** | **1,5 a 2,5 h** | **2,5 a 4 h** |
+
+Estos tiempos prevalecen sobre el criterio CA-14 del plan de pruebas. CA-14 pide colocar y verificar cada placa en 15 minutos o menos y terminar un centro pequeño en 60 minutos o menos en sitio. El valor anterior de 15 minutos por centro no era compatible con esta tabla.
 
 ## 11. Variantes por tamaño de centro
 

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Arquitectura de eventos de L2</title><desc id="d">Del toque de la placa al libro de eventos, el evaluador, las alertas y el vigilante externo</desc>
+<defs><marker id="mi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker><marker id="mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2455B8"/></marker><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B25E09"/></marker><marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B3261E"/></marker></defs>
+<rect width="1000" height="660" fill="#FFFFFF"/>
+<text x="20" y="28" font-size="15" font-weight="700" fill="#12262B" text-anchor="start">L2 Arquitectura de eventos: de la placa a la alerta entregada</text>
+<rect x="20" y="60" width="170" height="120" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="32" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Placa NFC (punto)</text>
+<text x="32" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">NTAG 424 DNA con SDM.</text>
+<text x="32" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Mensaje por lectura con</text>
+<text x="32" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">contador y MAC. Clave</text>
+<text x="32" y="147" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">solo en chip y servidor.</text>
+<rect x="230" y="60" width="190" height="120" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="242" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Móvil o PDA</text>
+<text x="242" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">PWA con cola cifrada.</text>
+<text x="242" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Firma del dispositivo,</text>
+<text x="242" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">hora y contador monótono.</text>
+<text x="242" y="147" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sin claves de etiqueta.</text>
+<rect x="460" y="60" width="200" height="120" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="472" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Ingesta en el servidor</text>
+<text x="472" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">JWT con tenant_id firmado.</text>
+<text x="472" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Dispositivo registrado.</text>
+<text x="472" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Verificador SDM propio.</text>
+<text x="472" y="147" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Calidad del tiempo.</text>
+<rect x="700" y="60" width="280" height="120" rx="8" fill="#F2FAF9" stroke="#0B7A6F" stroke-width="2"/>
+<text x="712" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Libro de eventos (solo inserción)</text>
+<text x="712" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Cadena por dispositivo y por tenant.</text>
+<text x="712" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Hash calculado en el servidor.</text>
+<text x="712" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Trigger rechaza UPDATE y DELETE.</text>
+<text x="712" y="147" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Idempotencia por event_id.</text>
+<line x1="190" y1="120" x2="230" y2="120" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<text x="210" y="110" font-size="10.5" font-weight="400" fill="#0B7A6F" text-anchor="middle">toque</text>
+<line x1="420" y1="120" x2="460" y2="120" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<text x="440" y="110" font-size="10.5" font-weight="400" fill="#2455B8" text-anchor="middle">con o sin red</text>
+<line x1="660" y1="120" x2="700" y2="120" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<rect x="20" y="205" width="960" height="60" rx="10" fill="none" stroke="#0B7A6F" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="30" y="221" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Aislamiento: RLS en todas las tablas, tenant_id solo del claim firmado, pruebas con dos tenants</text>
+<rect x="20" y="290" width="220" height="130" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="32" y="312" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Rondas programadas</text>
+<text x="32" y="332" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Materializadas por el</text>
+<text x="32" y="347" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">servidor desde la plantilla</text>
+<text x="32" y="362" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">y la versión de reglas</text>
+<text x="32" y="377" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">vigente en ese momento.</text>
+<rect x="280" y="290" width="240" height="130" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="292" y="312" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Evaluador (pg_cron, cada minuto)</text>
+<text x="292" y="332" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Compara libro y plan con la</text>
+<text x="292" y="347" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">hora del servidor. Genera</text>
+<text x="292" y="362" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">alertas de solo inserción.</text>
+<text x="292" y="377" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Escribe un latido por ciclo.</text>
+<rect x="560" y="290" width="200" height="130" rx="8" fill="#F2FAF9" stroke="#0B7A6F" stroke-width="2"/>
+<text x="572" y="312" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Alertas y avisos</text>
+<text x="572" y="332" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Estado como eventos:</text>
+<text x="572" y="347" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">abierta, reconocida,</text>
+<text x="572" y="362" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">escalada, resuelta por</text>
+<text x="572" y="377" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">evidencia tardía.</text>
+<rect x="800" y="290" width="180" height="130" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="812" y="312" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cola de avisos (pgmq)</text>
+<text x="812" y="332" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Reintentos y registro de</text>
+<text x="812" y="347" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">cada intento: enviado,</text>
+<text x="812" y="362" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">entregado, acuse.</text>
+<line x1="240" y1="355" x2="280" y2="355" stroke="#12262B" stroke-width="1.8" marker-end="url(#mi)"/>
+<text x="260" y="345" font-size="10.5" font-weight="400" fill="#12262B" text-anchor="middle">plan</text>
+<line x1="520" y1="355" x2="560" y2="355" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<line x1="760" y1="355" x2="800" y2="355" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<line x1="840" y1="180" x2="640" y2="290" stroke="#2455B8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mb)"/>
+<text x="790" y="240" font-size="10.5" font-weight="400" fill="#2455B8" text-anchor="middle">lee eventos</text>
+<rect x="20" y="470" width="200" height="110" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="32" y="492" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Canales</text>
+<text x="32" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Tiempo real en el panel,</text>
+<text x="32" y="527" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Web Push, correo y SMS</text>
+<text x="32" y="542" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">opcional para escalar.</text>
+<rect x="260" y="470" width="200" height="110" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="272" y="492" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Destinatarios</text>
+<text x="272" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Supervisor, dispatcher,</text>
+<text x="272" y="527" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">administrador o guardia</text>
+<text x="272" y="542" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">del cliente.</text>
+<rect x="500" y="470" width="200" height="110" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="512" y="492" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Acuse</text>
+<text x="512" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Reconocer o comentar.</text>
+<text x="512" y="527" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sin acuse en el plazo,</text>
+<text x="512" y="542" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">escala al nivel siguiente.</text>
+<line x1="860" y1="420" x2="120" y2="470" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<text x="330" y="448" font-size="10.5" font-weight="400" fill="#B25E09" text-anchor="middle">avisa por varios canales</text>
+<line x1="220" y1="525" x2="260" y2="525" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<line x1="460" y1="525" x2="500" y2="525" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<line x1="600" y1="470" x2="420" y2="420" stroke="#B25E09" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ma)"/>
+<text x="640" y="452" font-size="10.5" font-weight="400" fill="#B25E09" text-anchor="middle">escalado</text>
+<rect x="740" y="470" width="240" height="170" rx="8" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<text x="752" y="492" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Vigilancia de la vigilancia</text>
+<text x="752" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Latido del evaluador cada ciclo.</text>
+<text x="752" y="527" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Vigilante externo, independiente del</text>
+<text x="752" y="542" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">proveedor principal, avisa por otro</text>
+<text x="752" y="557" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">canal si falta. Resumen de turno</text>
+<text x="752" y="572" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">que se envía siempre. Estado rojo</text>
+<text x="752" y="587" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">en el panel si la edad del latido</text>
+<text x="752" y="602" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">supera el umbral.</text>
+<line x1="400" y1="420" x2="780" y2="470" stroke="#B3261E" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mr)"/>
+<text x="730" y="454" font-size="10.5" font-weight="400" fill="#B3261E" text-anchor="middle">latido</text>
+<text x="20" y="625" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Merkle por lote y sello externo periódico sobre la cadena del tenant. L2 informa y avisa; no promete entrega ni respuesta.</text>
+</svg>

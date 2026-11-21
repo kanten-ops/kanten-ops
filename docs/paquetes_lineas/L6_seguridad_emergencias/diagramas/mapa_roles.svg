@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Mapa de roles de L6</title>
+  <desc id="d2">El trabajador solitario abre sesiones y pulsa SOS. La cadena de alerta notifica a tres responsables de respuesta. El administrador del tenant configura política y cadena. Prevención, representación y auditor consultan. Kanten solo ve estado técnico y no responde a emergencias. El 112 lo llama una persona.</desc>
+  <defs>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .h { font-size: 22px; font-weight: bold; }
+      .s { font-size: 14px; fill: #334155; }
+      .t { font-size: 16px; font-weight: bold; }
+      .l { font-size: 13px; }
+      .n { font-size: 12.5px; fill: #334155; }
+      .role { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.5; }
+      .resp { fill: #ffffff; stroke: #047857; stroke-width: 2.5; }
+      .core { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 3.5; }
+      .ro { fill: #ffffff; stroke: #64748b; stroke-width: 2; }
+      .kan { fill: #f5f3ff; stroke: #6d28d9; stroke-width: 2.5; }
+      .ext { fill: #fff7ed; stroke: #c2410c; stroke-width: 2.5; }
+    </style>
+  </defs>
+  <rect width="1400" height="820" fill="#f8fafc"/>
+  <text x="30" y="40" class="h">Mapa de roles de L6</text>
+  <text x="30" y="64" class="s">Cada rol ve solo lo de su tenant, por RLS. Las flechas continuas son flujos de L6. Las discontinuas son límites o decisiones humanas fuera del producto.</text>
+
+  <!-- Frontera del tenant -->
+  <rect x="30" y="86" width="1010" height="704" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="48" y="112" class="t">Tenant del cliente (aislado por RLS, tenant_id del JWT firmado)</text>
+
+  <!-- Admin -->
+  <rect x="370" y="130" width="300" height="100" rx="10" class="role"/>
+  <text x="385" y="156" class="t">Admin del tenant</text>
+  <text x="385" y="177" class="l">Política en tres niveles, cadena,</text>
+  <text x="385" y="194" class="l">contactos verificados, simulacros.</text>
+  <text x="385" y="214" class="n">Mantiene los datos al día.</text>
+
+  <!-- Trabajador -->
+  <rect x="60" y="330" width="270" height="130" rx="10" class="role"/>
+  <text x="75" y="356" class="t">Trabajador solitario</text>
+  <text x="75" y="377" class="l">Abre sesión tras la comprobación</text>
+  <text x="75" y="394" class="l">previa. Confirma, prorroga, termina.</text>
+  <text x="75" y="411" class="l">Pulsa SOS. Móvil de empresa.</text>
+  <text x="75" y="440" class="n">Sin red: «NO ENVIADO» y alternativas.</text>
+
+  <!-- Núcleo -->
+  <rect x="410" y="320" width="240" height="150" rx="12" class="core"/>
+  <text x="425" y="348" class="t">Cadena de alerta</text>
+  <text x="425" y="370" class="l">Sesión y plazo en el servidor.</text>
+  <text x="425" y="387" class="l">Preaviso, alerta, canales en</text>
+  <text x="425" y="404" class="l">paralelo, acuse, asunción,</text>
+  <text x="425" y="421" class="l">escalado. Libro inmutable.</text>
+  <text x="425" y="452" class="n">Fallar avisando.</text>
+
+  <!-- Responsables -->
+  <rect x="760" y="250" width="250" height="90" rx="10" class="resp"/>
+  <text x="775" y="276" class="t">Responsable 1</text>
+  <text x="775" y="297" class="l">Supervisor de sede o de turno.</text>
+  <text x="775" y="314" class="l">Push, SMS y llamada. Acusa y asume.</text>
+  <rect x="760" y="360" width="250" height="90" rx="10" class="resp"/>
+  <text x="775" y="386" class="t">Responsable 2</text>
+  <text x="775" y="407" class="l">Otro supervisor o dispatcher.</text>
+  <text x="775" y="424" class="l">SMS, llamada y push.</text>
+  <rect x="760" y="470" width="250" height="90" rx="10" class="resp"/>
+  <text x="775" y="496" class="t">Responsable 3</text>
+  <text x="775" y="517" class="l">Guardia del cliente o central</text>
+  <text x="775" y="534" class="l">propia del cliente. Llamada y SMS.</text>
+
+  <!-- Consultas -->
+  <rect x="60" y="620" width="290" height="140" rx="10" class="ro"/>
+  <text x="75" y="646" class="t">Prevención de riesgos</text>
+  <text x="75" y="667" class="l">Evaluación de riesgos, plan de</text>
+  <text x="75" y="684" class="l">emergencia, informes de simulacro.</text>
+  <text x="75" y="701" class="l">Decide si L6 es admisible.</text>
+  <text x="75" y="735" class="n">No ve alertas individuales por defecto.</text>
+  <rect x="380" y="620" width="290" height="140" rx="10" class="ro"/>
+  <text x="395" y="646" class="t">Representación de los trabajadores</text>
+  <text x="395" y="667" class="l">Política vigente, versiones y texto</text>
+  <text x="395" y="684" class="l">informativo. Informe de accesos a la</text>
+  <text x="395" y="701" class="l">posición.</text>
+  <rect x="700" y="620" width="310" height="140" rx="10" class="ro"/>
+  <text x="715" y="646" class="t">Auditor temporal</text>
+  <text x="715" y="667" class="l">Solo lectura de eventos de un periodo.</text>
+  <text x="715" y="684" class="l">Verificador de hashes. Sin posición ni</text>
+  <text x="715" y="701" class="l">contactos salvo mandato expreso.</text>
+
+  <!-- Flechas internas -->
+  <line x1="330" y1="395" x2="408" y2="395" stroke="#334155" stroke-width="2.5" marker-end="url(#a2)"/>
+  <text x="338" y="384" class="n">sesión, SOS</text>
+  <line x1="520" y1="230" x2="520" y2="318" stroke="#334155" stroke-width="2.5" marker-end="url(#a2)"/>
+  <text x="530" y="276" class="n">política y cadena</text>
+  <line x1="650" y1="355" x2="758" y2="296" stroke="#334155" stroke-width="2.5" marker-end="url(#a2)"/>
+  <line x1="650" y1="395" x2="758" y2="405" stroke="#334155" stroke-width="2.5" marker-end="url(#a2)"/>
+  <line x1="650" y1="440" x2="758" y2="512" stroke="#334155" stroke-width="2.5" marker-end="url(#a2)"/>
+  <text x="662" y="346" class="n">avisa</text>
+  <text x="662" y="420" class="n">acuse y</text>
+  <text x="662" y="435" class="n">asunción</text>
+  <line x1="540" y1="470" x2="540" y2="618" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a2)"/>
+  <text x="550" y="560" class="n">informes agregados</text>
+
+  <!-- Externos a la derecha -->
+  <rect x="1070" y="130" width="300" height="230" rx="12" class="kan"/>
+  <text x="1085" y="158" class="t">Kanten (plataforma)</text>
+  <text x="1085" y="182" class="l" font-weight="bold">SuperAdmin y soporte</text>
+  <text x="1085" y="202" class="l">Activa el flag con doble aprobación.</text>
+  <text x="1085" y="220" class="l">Ve solo estado técnico: salud de</text>
+  <text x="1085" y="238" class="l">canales y proveedores, conteos de</text>
+  <text x="1085" y="256" class="l">entregas fallidas.</text>
+  <text x="1085" y="284" class="l" font-weight="bold">No lee alertas ni posición.</text>
+  <text x="1085" y="304" class="l" font-weight="bold">No responde a emergencias.</text>
+  <text x="1085" y="332" class="n">Avisa al cliente si un canal falla.</text>
+  <line x1="1068" y1="250" x2="1042" y2="250" stroke="#6d28d9" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a2)"/>
+  <text x="1048" y="242" class="n">estado</text>
+
+  <rect x="1070" y="470" width="300" height="140" rx="12" class="ext"/>
+  <text x="1085" y="498" class="t">Servicios de emergencia, 112</text>
+  <text x="1085" y="522" class="l">Los llama una persona: el trabajador</text>
+  <text x="1085" y="540" class="l">o el responsable desde su teléfono.</text>
+  <text x="1085" y="566" class="l" font-weight="bold">El producto no llama ni transmite</text>
+  <text x="1085" y="584" class="l" font-weight="bold">señales a las Fuerzas y Cuerpos.</text>
+  <line x1="1010" y1="515" x2="1068" y2="535" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a2)"/>
+  <text x="1022" y="568" class="n">decide y llama</text>
+
+  <rect x="1070" y="640" width="300" height="120" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="1085" y="668" class="t">Central receptora de terceros</text>
+  <text x="1085" y="690" class="l">Solo fase F5, con empresa autorizada</text>
+  <text x="1085" y="707" class="l">y contrato propio. Kanten no la opera.</text>
+  <text x="1085" y="740" class="n">Pendiente de opinión jurídica (G-01).</text>
+</svg>

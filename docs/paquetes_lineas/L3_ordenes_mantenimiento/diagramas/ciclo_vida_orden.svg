@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Ciclo de vida de una orden de servicio en L3, con estados, transiciones y puertas de control">
+<title>Ciclo de vida de una orden de servicio</title>
+<desc>Estados: solicitada, abierta, asignada, en ejecución, en pausa, ejecutada, cerrada, cancelada y rechazada. Ninguna transición reabre una orden cerrada, cancelada o rechazada.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B23F0C"/></marker>
+</defs>
+<rect width="900" height="540" fill="#fff"/>
+<text x="15" y="24" font-size="15" font-weight="700" fill="#12262B">Ciclo de vida de una orden de servicio (L3)</text>
+<!-- origenes -->
+<rect x="15" y="40" width="150" height="34" rx="6" fill="#EAF0F0" stroke="#8FA3A6"/>
+<text x="24" y="55" font-size="10" fill="#44595E">Solicitud del cliente, alerta</text>
+<text x="24" y="68" font-size="10" fill="#44595E">o incidencia</text>
+<rect x="165" y="40" width="130" height="34" rx="6" fill="#EAF0F0" stroke="#8FA3A6"/>
+<text x="174" y="55" font-size="10" fill="#44595E">Plan preventivo</text>
+<text x="174" y="68" font-size="10" fill="#44595E">(en su ventana)</text>
+<path d="M75 74 L75 98" stroke="#12262B" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M230 74 L230 98" stroke="#12262B" stroke-width="1.6" marker-end="url(#a)"/>
+<!-- fila principal -->
+<g font-size="12" font-weight="700" fill="#12262B">
+<rect x="15" y="100" width="120" height="48" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/><text x="75" y="129" text-anchor="middle">SOLICITADA</text>
+<rect x="165" y="100" width="120" height="48" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/><text x="225" y="129" text-anchor="middle">ABIERTA</text>
+<rect x="315" y="100" width="120" height="48" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/><text x="375" y="129" text-anchor="middle">ASIGNADA</text>
+<rect x="465" y="100" width="120" height="48" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2.5"/><text x="525" y="129" text-anchor="middle">EN EJECUCIÓN</text>
+<rect x="615" y="100" width="120" height="48" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/><text x="675" y="129" text-anchor="middle">EJECUTADA</text>
+<rect x="765" y="96" width="120" height="56" rx="8" fill="#DDEEEC" stroke="#0B7A6F" stroke-width="2.5"/><text x="825" y="121" text-anchor="middle">CERRADA</text>
+</g>
+<text x="825" y="138" font-size="9" text-anchor="middle" fill="#44595E">con acta firmada o sin firma</text>
+<g stroke="#0B7A6F" stroke-width="2.2" marker-end="url(#t)">
+<path d="M137 124 L162 124"/><path d="M287 124 L312 124"/><path d="M437 124 L462 124"/><path d="M587 124 L612 124"/><path d="M737 124 L762 124"/>
+</g>
+<g font-size="10" font-weight="700" fill="#fff">
+<circle cx="150" cy="110" r="8" fill="#12262B"/><text x="150" y="114" text-anchor="middle">1</text>
+<circle cx="300" cy="110" r="8" fill="#12262B"/><text x="300" y="114" text-anchor="middle">2</text>
+<circle cx="450" cy="110" r="8" fill="#12262B"/><text x="450" y="114" text-anchor="middle">3</text>
+<circle cx="600" cy="110" r="8" fill="#12262B"/><text x="600" y="114" text-anchor="middle">4</text>
+<circle cx="750" cy="110" r="8" fill="#12262B"/><text x="750" y="114" text-anchor="middle">5</text>
+</g>
+<!-- pausa -->
+<rect x="465" y="210" width="120" height="44" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="525" y="236" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">EN PAUSA</text>
+<path d="M505 150 L505 208" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M545 208 L545 152" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="598" y="226" font-size="9.5" fill="#44595E">motivo obligatorio: material,</text>
+<text x="598" y="239" font-size="9.5" fill="#44595E">acceso, permiso o cliente</text>
+<!-- rechazada, cancelada -->
+<rect x="15" y="210" width="120" height="44" rx="8" fill="#F3F3F3" stroke="#8FA3A6" stroke-width="2"/>
+<text x="75" y="236" font-size="12" font-weight="700" fill="#44595E" text-anchor="middle">RECHAZADA</text>
+<path d="M75 150 L75 208" stroke="#B23F0C" stroke-width="1.8" marker-end="url(#o)"/>
+<rect x="165" y="210" width="120" height="44" rx="8" fill="#F3F3F3" stroke="#8FA3A6" stroke-width="2"/>
+<text x="225" y="236" font-size="12" font-weight="700" fill="#44595E" text-anchor="middle">CANCELADA</text>
+<path d="M225 150 L225 208" stroke="#B23F0C" stroke-width="1.8" marker-end="url(#o)"/>
+<text x="165" y="269" font-size="9.5" fill="#44595E">También desde ASIGNADA, EN EJECUCIÓN y EN PAUSA,</text>
+<text x="165" y="281" font-size="9.5" fill="#44595E">siempre con motivo.</text>
+<!-- seguimiento -->
+<rect x="765" y="210" width="120" height="44" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="825" y="229" font-size="10.5" font-weight="700" fill="#B23F0C" text-anchor="middle">NUEVA ORDEN</text>
+<text x="825" y="243" font-size="10.5" font-weight="700" fill="#B23F0C" text-anchor="middle">DE SEGUIMIENTO</text>
+<path d="M825 154 L825 208" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#o)"/>
+<text x="585" y="184" font-size="9.5" fill="#B23F0C">Corrección con autor y motivo,</text>
+<text x="585" y="197" font-size="9.5" fill="#B23F0C">acta rectificada v2 (la v1 se conserva)</text>
+<!-- aviso -->
+<rect x="15" y="292" width="870" height="42" rx="8" fill="#FBE7DA" stroke="#B23F0C" stroke-width="1.5"/>
+<text x="28" y="311" font-size="12" font-weight="700" fill="#B23F0C">Ninguna transición reabre una orden CERRADA, CANCELADA o RECHAZADA.</text>
+<text x="28" y="327" font-size="10.5" fill="#44595E">El trabajo adicional se registra como orden de seguimiento vinculada. Lo que cambia es el resultado, nunca la historia.</text>
+<!-- puertas -->
+<text x="15" y="355" font-size="13" font-weight="700" fill="#12262B">Puertas de control (las valida el servidor; el cliente solo las anticipa)</text>
+<g font-size="10.5" fill="#12262B">
+<circle cx="25" cy="375" r="8" fill="#12262B"/><text x="25" y="379" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="42" y="379">Validación del dispatcher o regla automática del tenant. Una solicitud sin sede o sin activo identificable no pasa.</text>
+<circle cx="25" cy="397" r="8" fill="#12262B"/><text x="25" y="401" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="42" y="401">Asignación a un trabajador con la sede asignada y las cualificaciones vigentes que exija la plantilla.</text>
+<circle cx="25" cy="419" r="8" fill="#12262B"/><text x="25" y="423" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="42" y="423">Inicio: cualificación vigente (también en la caché sin red) y activo identificado por QR o placa NFC.</text>
+<circle cx="25" cy="441" r="8" fill="#12262B"/><text x="25" y="445" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="42" y="445">Pasos obligatorios hechos y foto de seguridad confirmada en cada paso que la exija.</text>
+<circle cx="25" cy="463" r="8" fill="#12262B"/><text x="25" y="467" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="42" y="467">Acta generada y firmada por el cliente, o cierre sin firma con motivo y revisión del supervisor.</text>
+</g>
+<!-- leyenda -->
+<g font-size="10" fill="#44595E">
+<path d="M15 495 L45 495" stroke="#0B7A6F" stroke-width="2.2" marker-end="url(#t)"/><text x="52" y="499">camino normal</text>
+<path d="M150 495 L180 495" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/><text x="187" y="499">pausa y reanudación</text>
+<path d="M320 495 L350 495" stroke="#B23F0C" stroke-width="1.8" marker-end="url(#o)"/><text x="357" y="499">salida terminal</text>
+<path d="M470 495 L500 495" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#o)"/><text x="507" y="499">vínculo a una orden nueva</text>
+</g>
+<text x="15" y="524" font-size="9.5" fill="#44595E">Estado propuesto para su validación [NV]. El estado actual es una proyección reconstruible desde el libro de eventos, no un dato editable.</text>
+</svg>

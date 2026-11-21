@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" width="1400" height="780" role="img" aria-labelledby="t4 d4">
+  <title id="t4">Estados de la aplicación de L6 con y sin red</title>
+  <desc id="d4">Máquina de estados del trabajador: sin sesión, comprobación previa, sesión conectada, preaviso, sesión sin conexión, ventana sin cobertura declarada, SOS en cola con aviso NO ENVIADO, SOS enviado y alerta abierta por el servidor.</desc>
+  <defs>
+    <marker id="a4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="a4r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .h { font-size: 22px; font-weight: bold; }
+      .s { font-size: 14px; fill: #334155; }
+      .t { font-size: 15px; font-weight: bold; }
+      .l { font-size: 13px; }
+      .n { font-size: 12.5px; fill: #334155; }
+      .st { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.5; }
+      .ok { fill: #ecfdf5; stroke: #047857; stroke-width: 2.5; }
+      .wa { fill: #fffbeb; stroke: #b45309; stroke-width: 2.5; }
+      .bad { fill: #fef2f2; stroke: #b91c1c; stroke-width: 3; }
+    </style>
+  </defs>
+  <rect width="1400" height="780" fill="#f8fafc"/>
+  <text x="30" y="40" class="h">Estados de la aplicación con y sin red</text>
+  <text x="30" y="64" class="s">Lo que ve el trabajador. El servidor conserva el plazo en todos los estados. Los textos entre comillas son los de la pantalla.</text>
+
+  <rect x="30" y="110" width="260" height="90" rx="10" class="st"/>
+  <text x="44" y="136" class="t">Sin sesión</text>
+  <text x="44" y="157" class="l">Protección inactiva o lista</text>
+  <text x="44" y="174" class="l">para empezar. Con L6 apagada</text>
+  <text x="44" y="191" class="l">no hay mandos.</text>
+
+  <rect x="330" y="110" width="260" height="90" rx="10" class="wa"/>
+  <text x="344" y="136" class="t">Comprobación previa</text>
+  <text x="344" y="157" class="l">Exige red y comprueba todo.</text>
+  <text x="344" y="174" class="l">Si falla, no se inicia y vuelve</text>
+  <text x="344" y="191" class="l">a «Sin sesión» con el motivo.</text>
+
+  <rect x="630" y="110" width="260" height="90" rx="10" class="ok"/>
+  <text x="644" y="136" class="t">Sesión activa, conectada</text>
+  <text x="644" y="157" class="l">«Protección activa». El plazo</text>
+  <text x="644" y="174" class="l">está en el servidor. Check in y</text>
+  <text x="644" y="191" class="l">SOS disponibles.</text>
+
+  <rect x="1000" y="110" width="260" height="90" rx="10" class="wa"/>
+  <text x="1014" y="136" class="t">Preaviso</text>
+  <text x="1014" y="157" class="l">«¿Está bien? Confirme en 60 s».</text>
+  <text x="1014" y="174" class="l">Sonido y vibración. Solo cortesía:</text>
+  <text x="1014" y="191" class="l">el servidor no espera.</text>
+
+  <rect x="630" y="340" width="260" height="90" rx="10" class="bad"/>
+  <text x="644" y="366" class="t">Sesión activa, sin conexión</text>
+  <text x="644" y="387" class="l">Banda roja: «Sin conexión, el</text>
+  <text x="644" y="404" class="l">servidor sigue vigilando su plazo».</text>
+  <text x="644" y="421" class="l">Confirmaciones a la cola local.</text>
+
+  <rect x="280" y="340" width="260" height="90" rx="10" class="wa"/>
+  <text x="294" y="366" class="t">Ventana declarada sin red</text>
+  <text x="294" y="387" class="l">Plazo con margen ampliado.</text>
+  <text x="294" y="404" class="l">La alerta lo indicará al</text>
+  <text x="294" y="421" class="l">responsable. No apaga la vigilancia.</text>
+
+  <rect x="1000" y="340" width="260" height="90" rx="10" class="bad"/>
+  <text x="1014" y="366" class="t">Alerta abierta (servidor)</text>
+  <text x="1014" y="387" class="l">Empieza el escalado por canales</text>
+  <text x="1014" y="404" class="l">en paralelo. El móvil no tiene que</text>
+  <text x="1014" y="421" class="l">estar conectado.</text>
+
+  <rect x="630" y="570" width="260" height="100" rx="10" class="bad"/>
+  <text x="644" y="596" class="t">SOS en cola: «NO ENVIADO»</text>
+  <text x="644" y="617" class="l">«Llame al 112 o a su responsable».</text>
+  <text x="644" y="634" class="l">Botones: llamar al 112, llamar al</text>
+  <text x="644" y="651" class="l">responsable, SMS preparado.</text>
+
+  <rect x="1000" y="570" width="260" height="100" rx="10" class="ok"/>
+  <text x="1014" y="596" class="t">SOS enviado</text>
+  <text x="1014" y="617" class="l">«Esperando respuesta». Solo se</text>
+  <text x="1014" y="634" class="l">muestra al confirmar el servidor.</text>
+  <text x="1014" y="651" class="l">También desde la sesión conectada.</text>
+
+  <!-- Flechas -->
+  <line x1="290" y1="155" x2="328" y2="155" stroke="#334155" stroke-width="2.5" marker-end="url(#a4)"/>
+  <text x="262" y="100" class="n">Empezar (requiere red)</text>
+  <line x1="590" y1="155" x2="628" y2="155" stroke="#334155" stroke-width="2.5" marker-end="url(#a4)"/>
+  <text x="548" y="100" class="n">todo correcto</text>
+  <line x1="890" y1="155" x2="998" y2="155" stroke="#334155" stroke-width="2.5" marker-end="url(#a4)"/>
+  <text x="896" y="146" class="n">plazo próximo</text>
+  <polyline points="1130,110 1130,86 760,86 760,108" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a4)"/>
+  <text x="900" y="80" class="n">confirma: se prorroga</text>
+
+  <line x1="710" y1="200" x2="710" y2="338" stroke="#334155" stroke-width="2.5" marker-end="url(#a4)"/>
+  <text x="560" y="278" class="n">se pierde la red</text>
+  <line x1="820" y1="338" x2="820" y2="202" stroke="#334155" stroke-width="2.5" marker-end="url(#a4)"/>
+  <text x="832" y="278" class="n">vuelve la red: se envía la cola</text>
+
+  <polyline points="660,200 660,262 410,262 410,338" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a4)"/>
+  <text x="430" y="254" class="n">declara ventana</text>
+  <line x1="540" y1="385" x2="628" y2="385" stroke="#334155" stroke-width="2.5" marker-end="url(#a4)"/>
+  <text x="546" y="376" class="n">sin red</text>
+
+  <line x1="1130" y1="200" x2="1130" y2="338" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#a4r)"/>
+  <text x="1142" y="272" class="n">sin confirmación</text>
+  <line x1="890" y1="385" x2="998" y2="385" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#a4r)"/>
+  <text x="896" y="376" class="n">vence el plazo</text>
+
+  <line x1="760" y1="430" x2="760" y2="568" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#a4r)"/>
+  <text x="772" y="506" class="n">pulsa SOS sin red</text>
+  <line x1="890" y1="620" x2="998" y2="620" stroke="#334155" stroke-width="2.5" marker-end="url(#a4)"/>
+  <text x="894" y="611" class="n">llega al servidor</text>
+  <line x1="1130" y1="570" x2="1130" y2="432" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#a4r)"/>
+  <text x="1142" y="506" class="n">se abre la alerta</text>
+
+  <rect x="30" y="700" width="1340" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="48" y="725" class="l">Ninguna pantalla afirma que un SOS ha llegado hasta que el servidor lo confirma. Sin red no se puede iniciar una sesión, porque el plazo debe estar guardado en el servidor.</text>
+  <text x="48" y="745" class="l">Un SOS pulsado sin red solo llega cuando hay red. Por eso el producto no lo promete y la pantalla ofrece alternativas manuales siempre visibles.</text>
+</svg>

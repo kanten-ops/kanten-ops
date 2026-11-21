@@ -42,7 +42,7 @@ Estas piezas tienen licencia copyleft (AGPL, GPL o similar) que obligaría a abr
 |---|---|---|
 | Atlas CMMS | AGPL v3 [V] (el plan decía doble licencia, queda corregido) | Modelo de órdenes y activos |
 | Frappe HRMS, ERPNext, OrangeHRM | GPLv3 | Tipo de turno, asignación, asistencia calculada, visita y calendario de mantenimiento |
-| Odoo | Licencias propias | Kiosco como dispositivo con token |
+| Odoo | LGPLv3 en la edición Community, leída en su archivo LICENSE durante el paquete de L5 [V]; la edición Enterprise es propietaria. Corrige la nota anterior de licencias propias | Kiosco como dispositivo con token |
 | KoboToolbox | AGPL | Formulario versionado con envío idempotente (ODK Collect y Central son Apache y sí se pueden usar) |
 | Kimai, Documenso, DocuSeal, OpenSign, Lago, mdiago/VeriFactu | AGPL | Funcionalidad de referencia |
 | Metabase, Grafana, Unleash, k6, Renovate | AGPL [V] | Solo como herramienta externa y con aval legal |

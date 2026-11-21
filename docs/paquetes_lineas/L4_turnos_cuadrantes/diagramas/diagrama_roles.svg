@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="t d"><title id="t">Mapa de roles de L4</title><desc id="d">Matriz de capacidades por rol: operario, supervisor, dispatcher, administrador del tenant, SuperAdmin y auditor.</desc><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2F4B66"/></marker></defs><rect width="1000" height="520" fill="#FFFFFF"/><text x="500" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">L4: mapa de roles y capacidades</text>
+<text x="500" y="52" text-anchor="middle" font-size="13" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">Todo alcance se comprueba en el servidor por tenant y por sede. Ningún rol puede modificar una versión publicada.</text>
+<text x="291.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Ver su</text>
+<text x="291.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">turno</text>
+<text x="373.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Pedir</text>
+<text x="373.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">cambio</text>
+<text x="455.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Editar</text>
+<text x="455.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">borrador</text>
+<text x="537.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Publicar</text>
+<text x="537.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif"></text>
+<text x="619.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Aprobar</text>
+<text x="619.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">solicitudes</text>
+<text x="701.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Cobertura y</text>
+<text x="701.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">sustitución</text>
+<text x="783.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Reglas del</text>
+<text x="783.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">tenant</text>
+<text x="865.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Plantilla de</text>
+<text x="865.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">plataforma</text>
+<text x="947.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Auditoría y</text>
+<text x="947.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">exportación</text>
+<rect x="20" y="120" width="960" height="48" fill="#F4F7FA"/>
+<text x="30" y="149" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Operario</text>
+<circle cx="291.0" cy="144" r="9" fill="#2F4B66"/>
+<circle cx="373.0" cy="144" r="9" fill="#2F4B66"/>
+<rect x="20" y="172" width="960" height="48" fill="#FFFFFF"/>
+<text x="30" y="201" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Supervisor (sedes asignadas)</text>
+<circle cx="291.0" cy="196" r="9" fill="#2F4B66"/>
+<circle cx="455.0" cy="196" r="9" fill="#2F4B66"/>
+<circle cx="537.0" cy="196" r="9" fill="#2F4B66"/>
+<circle cx="619.0" cy="196" r="9" fill="#2F4B66"/>
+<circle cx="701.0" cy="196" r="9" fill="#2F4B66"/>
+<circle cx="947.0" cy="196" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<rect x="20" y="224" width="960" height="48" fill="#F4F7FA"/>
+<text x="30" y="253" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Dispatcher</text>
+<circle cx="291.0" cy="248" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<circle cx="455.0" cy="248" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<circle cx="701.0" cy="248" r="9" fill="#2F4B66"/>
+<rect x="20" y="276" width="960" height="48" fill="#FFFFFF"/>
+<text x="30" y="305" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Administrador del tenant</text>
+<circle cx="291.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="455.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="537.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="619.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="701.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="783.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="947.0" cy="300" r="9" fill="#2F4B66"/>
+<rect x="20" y="328" width="960" height="48" fill="#F4F7FA"/>
+<text x="30" y="357" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">SuperAdmin de plataforma</text>
+<circle cx="865.0" cy="352" r="9" fill="#2F4B66"/>
+<circle cx="947.0" cy="352" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<rect x="20" y="380" width="960" height="48" fill="#FFFFFF"/>
+<text x="30" y="409" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Auditor temporal</text>
+<circle cx="291.0" cy="404" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<circle cx="947.0" cy="404" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<circle cx="40" cy="455" r="9" fill="#2F4B66"/>
+<text x="56" y="460" text-anchor="start" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Permitido dentro de su alcance</text>
+<circle cx="300" cy="455" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<text x="316" y="460" text-anchor="start" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Limitado: solo lectura, propuesta o metadatos</text>
+<text x="30" y="490" text-anchor="start" font-size="12" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">SuperAdmin: la plantilla de plataforma requiere un segundo SuperAdmin. Acceso a datos del tenant solo con soporte aprobado, limitado en tiempo y registrado.</text>
+<text x="30" y="508" text-anchor="start" font-size="12" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">El administrador del tenant aprueba reglas a cuatro ojos si hay al menos dos administradores. Un operario no ve avisos de reglas.</text></svg>

@@ -38,9 +38,9 @@ Fecha de la investigación: 2026-11-21. Confianza: **[V]** leído en la fuente a
 | Hecho | Fuente | Confianza |
 |---|---|---|
 | Web NFC (`NDEFReader`) solo funciona en Chrome para Android, requiere HTTPS y un gesto del usuario, y se limita a NDEF: no hay acceso de bajo nivel (ISO-DEP, NFC-A) ni emulación de tarjeta. Safari en iOS no lo soporta en ninguna versión listada | developer.chrome.com y caniuse (resultados de búsqueda) | [R] |
-| Una NTAG 424 DNA con SUN escribe en cada toque una URL NDEF con UID y contador cifrados más una firma CMAC. Web NFC puede leer ese registro NDEF, por lo que **la lectura funciona sin red** en Android. En iPhone el toque abre la URL en el navegador | AN12196 y NT4H2421Gx existen en nxp.com (descargados, HTTP 200); el comportamiento lo describen los READMEs de las bibliotecas | [V] documentos presentes, contenido [R] |
+| Una NTAG 424 DNA con SUN no escribe en cada toque: al leerla refleja (mirroring) sobre los marcadores de una plantilla NDEF el UID y el contador, en claro o cifrados según la configuración, y un CMAC truncado a 8 bytes. Solo persiste el contador. Web NFC puede leer ese registro NDEF, por lo que **la lectura funciona sin red** en Android. En iPhone el toque abre la URL en el navegador | AN12196 Rev. 2.0 p.6 y p.8 y hoja técnica NT4H2421Gx Rev. 3.0 p.12, p.34 y p.36, leídas completas el 21-11-2026 (ver `docs/descubrimiento/FUENTES_NXP.md`). Lo de Web NFC y iPhone sale de la guía de Chrome | [V] |
 | Web NFC no puede autenticarse contra la etiqueta, ni escribirla con claves propias. La personalización (cambiar claves, activar SUN) usa comandos APDU nativos | Limitación de NDEF-only en Chrome | [R] |
-| Consecuencia de diseño: la verificación de la firma exige la clave AES de la etiqueta. Guardarla en el móvil sería un riesgo. Por tanto **el servidor verifica al sincronizar** y el móvil solo guarda el mensaje crudo, tal como ya recoge el documento de modelo, sección 2.7 | Razonamiento de diseño | [NV] |
+| Consecuencia de diseño: la verificación del CMAC exige la clave AES de la etiqueta. Guardarla en el móvil sería un riesgo. Por tanto **el servidor verifica al sincronizar** y el móvil solo guarda el mensaje crudo, tal como ya recoge el documento de modelo, sección 2.7. NXP recomienda no guardar claves en el dispositivo NFC y custodiar la clave o clave maestra en un HSM del backend; validar sin servidor exige un elemento seguro o un SAM | AN12196 p.49 (§8.1) y p.50 (§8.2) | [V] |
 
 ### 2.2 Verificación SDM/SUN (servidor)
 
@@ -55,7 +55,7 @@ Fecha de la investigación: 2026-11-21. Confianza: **[V]** leído en la fuente a
 | npm `ntag424` ([nikeee/node-ntag424](https://github.com/nikeee/node-ntag424)) | Node.js | **AGPL-3.0** [V: LICENSE y registro npm] | 0.3.10, 2026-09-01 [V] | **No incorporar su código.** Un SaaS que lo enlace quedaría obligado a publicar su código fuente completo | **DESCARTAR (AGPL)** |
 | [Just-Ipavon/Sphragis](https://github.com/Just-Ipavon/Sphragis) | Python | **GPL-3.0** [V: LICENSE] | Validado contra vectores oficiales según su README [R] | Copyleft fuerte. Solo se puede leer para aprender | **DESCARTAR (GPL)** |
 
-**Conclusión del bloque.** No existe una biblioteca madura, auditada y con licencia permisiva que podamos adoptar sin más. Sí hay dos implementaciones permisivas (Apache y MIT) para contrastar resultados y los documentos oficiales de NXP con vectores de prueba. La verificación completa son unas decenas de líneas: derivar claves por etiqueta, descifrar PICCData con AES, calcular CMAC según AN12196 y comparar el contador. El trabajo real es el modelo de claves (clave maestra, diversificación por UID, rotación) y las pruebas.
+**Conclusión del bloque.** No existe una biblioteca madura, auditada y con licencia permisiva que podamos adoptar sin más. Sí hay dos implementaciones permisivas (Apache y MIT) para contrastar resultados y los vectores de prueba de las notas de aplicación AN12196 y AN10922 de NXP (la hoja técnica NT4H2421Gx no trae ninguno). La verificación completa son unas decenas de líneas: derivar claves por etiqueta, descifrar PICCData con AES, calcular CMAC según AN12196 y comparar el contador. El trabajo real es el modelo de claves (clave maestra, diversificación por UID, rotación) y las pruebas.
 Para el CMAC en Edge Functions (Deno), Web Crypto no ofrece CMAC. Opciones con licencia permisiva verificadas: `@noble/ciphers` 2.4.0 MIT [V] (si incluye CMAC es [NV], comprobar en su documentación) y `aes-cmac` 4.0.0 MIT, publicado 2025-05-21 [V]. Evitar `node-aes-cmac` (0.1.1, 2014 [V]).
 
 ### 2.3 Configuración de etiquetas con lector PC/SC
@@ -162,8 +162,9 @@ Razones, con su base:
 
 ### 3. NFC y SDM
 
-- Escribir en Kanten el verificador SDM (servidor), contrastándolo contra los vectores de NXP (AN12196, NT4H2421Gx) y contra las dos implementaciones permisivas (hamza-arshad, Apache-2.0, y sdm-backend, MIT).
+- Escribir en Kanten el verificador SDM (servidor), contrastándolo contra los vectores de NXP (AN12196 y AN10922; la hoja técnica NT4H2421Gx no trae vectores) y contra las dos implementaciones permisivas (hamza-arshad, Apache-2.0, y sdm-backend, MIT).
 - Verificar siempre en el servidor al sincronizar; no llevar claves AES al móvil.
+- Condicionantes de NXP para el modelo de claves: con PICCData cifrado la clave SDMMetaRead no se diversifica por UID, porque el servidor no conoce el UID hasta descifrar (AN12196 p.10); se asignan roles a las cinco claves, con la clave 0 solo para la herramienta de alta; se cambian las cinco claves en la provisión (hoja técnica p.14); se guarda una época o versión de clave por etiqueta; y el contador de autenticaciones fallidas bloquea una clave al acumular 1.000 fallos (se restan 10 por cada autenticación correcta) y retrasa las respuestas tras 50 seguidos (AN12196 p.43).
 - Herramienta de alta masiva: partir de ntag424-pcsc (MIT, beta) con pyscard, tras una prueba con el lector y las etiquetas reales.
 - Prohibir copiar o enlazar `ntag424` de npm (AGPL) y Sphragis (GPL).
 
@@ -189,6 +190,6 @@ Supabase Queues (pgmq) y pg_cron, con RLS activado en cualquier cola expuesta y 
 10. Fechas de último commit y estrellas de todos los repositorios: no se pudieron leer porque la API de GitHub no estaba habilitada; las fechas dadas son de publicación en npm o PyPI.
 11. Condiciones de uso y disponibilidad de FreeTSA (mi sesión no pudo conectar) y precios por sello de Sectigo, DigiCert, Utimaco y SSL.com; valor probatorio real del sello cualificado, a confirmar con abogado.
 12. Si el lector USB elegido soporta los comandos de NTAG 424 DNA, y si ntag424-pcsc funciona con etiquetas reales (su propio README dice que las pruebas con hardware están en curso).
-13. Modelo de claves de las etiquetas (clave maestra, diversificación por UID, rotación y sustitución de etiquetas).
+13. Modelo de claves de las etiquetas (clave maestra, diversificación por UID, rotación y sustitución de etiquetas), con los condicionantes de NXP de la recomendación 3.
 14. Orden de la cadena global con eventos de varios dispositivos y política de cuarentena por antigüedad: decisión de diseño pendiente, no de herramienta.
 15. Licencias de PostGIS (GPLv2) ya señaladas en el plan: no tocadas en este informe.

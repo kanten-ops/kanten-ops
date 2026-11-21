@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Flujo del acta firmada: carga canónica, firma del cliente sobre su huella, generación del PDF y verificación">
+<title>Flujo del acta firmada</title>
+<desc>El cliente firma sobre la huella de una carga canónica. El servidor genera el PDF desde la misma carga y registra ambas huellas en el libro.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker>
+</defs>
+<rect width="900" height="520" fill="#fff"/>
+<text x="15" y="24" font-size="15" font-weight="700" fill="#12262B">Del último paso al acta verificable</text>
+<g font-size="10.5" fill="#44595E">
+<text x="15" y="52" font-size="12" font-weight="700" fill="#12262B">En el dispositivo (funciona sin red)</text>
+<rect x="15" y="62" width="200" height="100" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="26" y="82" font-weight="700" fill="#12262B">1. Carga canónica</text>
+<text x="26" y="98">Resumen de la orden en un formato</text>
+<text x="26" y="112">de orden fijo: pasos, mediciones,</text>
+<text x="26" y="126">dosis, huellas de fotos, incidencias.</text>
+<text x="26" y="146" fill="#0B7A6F" font-weight="700">Se calcula su huella D.</text>
+<rect x="245" y="62" width="200" height="100" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="256" y="82" font-weight="700" fill="#12262B">2. Vista previa al cliente</text>
+<text x="256" y="98">El cliente lee lo que firma, generado</text>
+<text x="256" y="112">desde la misma carga. Puede rechazar</text>
+<text x="256" y="126">y dejar un motivo.</text>
+<rect x="475" y="62" width="200" height="100" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="486" y="82" font-weight="700" fill="#12262B">3. Firma sobre D</text>
+<text x="486" y="98">Trazos en pantalla, nombre y cargo.</text>
+<text x="486" y="112">El evento lleva D, la huella de los</text>
+<text x="486" y="126">trazos y la firma del dispositivo.</text>
+<rect x="705" y="62" width="180" height="100" rx="8" fill="#FBE7DA" stroke="#B23F0C" stroke-width="1.6"/>
+<text x="716" y="82" font-weight="700" fill="#B23F0C">3b. Resguardo provisional</text>
+<text x="716" y="98" fill="#12262B">PDF local con marca de agua</text>
+<text x="716" y="112" fill="#12262B">"provisional, sin validez hasta</text>
+<text x="716" y="126" fill="#12262B">sincronizar" y la huella D.</text>
+<path d="M217 112 L243 112" stroke="#0B7A6F" stroke-width="2.2" marker-end="url(#t)"/>
+<path d="M447 112 L473 112" stroke="#0B7A6F" stroke-width="2.2" marker-end="url(#t)"/>
+<path d="M677 112 L703 112" stroke="#B23F0C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M575 164 L575 215 L115 215 L115 232" stroke="#12262B" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="330" y="209" fill="#12262B" font-weight="700">al volver la red: evento de firma a la cola cifrada</text>
+<text x="15" y="250" font-size="12" font-weight="700" fill="#12262B">En el servidor</text>
+<rect x="15" y="262" width="200" height="110" rx="8" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<text x="26" y="282" font-weight="700" fill="#12262B">4. Comprobación</text>
+<text x="26" y="298">Reconstruye la carga desde los</text>
+<text x="26" y="312">eventos de la orden y recalcula D.</text>
+<text x="26" y="326" fill="#B23F0C" font-weight="700">Si no coincide: no genera el acta,</text>
+<text x="26" y="340" fill="#B23F0C" font-weight="700">abre un conflicto y avisa.</text>
+<rect x="245" y="262" width="200" height="110" rx="8" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<text x="256" y="282" font-weight="700" fill="#12262B">5. Generación del PDF</text>
+<text x="256" y="298">Plantilla del tenant, datos de la</text>
+<text x="256" y="312">carga, miniaturas con huella corta,</text>
+<text x="256" y="326">trazos de la firma y D impresa.</text>
+<text x="256" y="346" fill="#2455B8" font-weight="700">Se calcula la huella H del PDF.</text>
+<rect x="475" y="262" width="200" height="110" rx="8" fill="#DDEEEC" stroke="#0B7A6F" stroke-width="2.2"/>
+<text x="486" y="282" font-weight="700" fill="#12262B">6. Evento acta_generada</text>
+<text x="486" y="298">Libro de solo inserción con D, H,</text>
+<text x="486" y="312">resumen de los eventos de la orden</text>
+<text x="486" y="326">y versión de reglas y plantilla.</text>
+<text x="486" y="346" fill="#0B7A6F" font-weight="700">La orden pasa a CERRADA.</text>
+<rect x="705" y="262" width="180" height="110" rx="8" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<text x="716" y="282" font-weight="700" fill="#12262B">7. Sello por lote</text>
+<text x="716" y="298">La raíz de Merkle del lote recibe</text>
+<text x="716" y="312">un sello de tiempo RFC 3161. El</text>
+<text x="716" y="326">sello cualificado es opción de pago</text>
+<text x="716" y="340">por definir.</text>
+<path d="M217 317 L243 317" stroke="#2455B8" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M447 317 L473 317" stroke="#2455B8" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M677 317 L703 317" stroke="#2455B8" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="15" y="400" font-size="12" font-weight="700" fill="#12262B">Entrega y verificación</text>
+<rect x="15" y="410" width="420" height="68" rx="8" fill="#fff" stroke="#8FA3A6" stroke-width="1.8"/>
+<text x="26" y="430" font-weight="700" fill="#12262B">8. Entrega al cliente</text>
+<text x="26" y="446">Enlace de vida corta o portal de solo lectura. El PDF nunca se sobrescribe:</text>
+<text x="26" y="460">una rectificación genera la versión 2 y conserva la 1.</text>
+<rect x="465" y="410" width="420" height="68" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="476" y="430" font-weight="700" fill="#12262B">9. Verificación independiente</text>
+<text x="476" y="446">El verificador recalcula H, D, la cadena y el sello con el paquete de</text>
+<text x="476" y="460">exportación y sin acceso a Kanten. Comprueba integridad, no autoría.</text>
+<path d="M115 374 L115 408" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M575 374 L575 408" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/>
+</g>
+<text x="15" y="503" font-size="9.5" fill="#44595E">Firma manuscrita en pantalla: firma electrónica simple. Su valor probatorio y la opción de firma reforzada o cualificada deben revisarse con un abogado (06_legal_y_datos.md) [NV].</text>
+</svg>

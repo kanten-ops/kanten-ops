@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Tres estados de la tarjeta de acción única: paso normal, paso de seguridad bloqueado y foto confirmada">
+<title>Tarjeta de acción única</title>
+<desc>Una sola acción por pantalla. En un paso de seguridad el botón de avanzar permanece bloqueado hasta que la foto está tomada y confirmada.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker></defs>
+<rect width="900" height="560" fill="#fff"/>
+<text x="15" y="24" font-size="15" font-weight="700" fill="#12262B">Tarjeta de acción única: tres estados de un mismo paso</text>
+<!-- movil 1 -->
+<rect x="20" y="40" width="260" height="470" rx="22" fill="#F7FAFA" stroke="#12262B" stroke-width="2.5"/>
+<rect x="34" y="54" width="232" height="28" rx="6" fill="#EAF0F0"/>
+<text x="44" y="73" font-size="10.5" fill="#12262B" font-weight="700">Orden de mantenimiento, paso 3 de 8</text>
+<rect x="34" y="88" width="232" height="22" rx="11" fill="#FBE7DA"/>
+<text x="150" y="103" font-size="10" fill="#B23F0C" font-weight="700" text-anchor="middle">Sin red: guardado en el dispositivo</text>
+<rect x="34" y="124" width="232" height="190" rx="10" fill="#fff" stroke="#8FA3A6" stroke-width="1.5"/>
+<text x="46" y="148" font-size="11" fill="#44595E">Paso normal</text>
+<text x="46" y="172" font-size="15" font-weight="700" fill="#12262B">Limpie el filtro y</text>
+<text x="46" y="192" font-size="15" font-weight="700" fill="#12262B">vuelva a colocarlo</text>
+<text x="46" y="222" font-size="11" fill="#44595E">Un solo gesto por pantalla.</text>
+<text x="46" y="238" font-size="11" fill="#44595E">Texto grande, botón grande,</text>
+<text x="46" y="254" font-size="11" fill="#44595E">uso con guantes.</text>
+<rect x="46" y="276" width="100" height="26" rx="13" fill="#fff" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="96" y="293" font-size="10.5" fill="#0B7A6F" font-weight="700" text-anchor="middle">Leer en voz alta</text>
+<rect x="34" y="330" width="232" height="56" rx="12" fill="#0B7A6F"/>
+<text x="150" y="364" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">Hecho, siguiente</text>
+<text x="150" y="410" font-size="10.5" fill="#44595E" text-anchor="middle">Sin foto obligatoria en este paso</text>
+<text x="150" y="428" font-size="10.5" fill="#44595E" text-anchor="middle">El avance queda como evento firmado</text>
+<text x="150" y="446" font-size="10.5" fill="#44595E" text-anchor="middle">por el dispositivo</text>
+<text x="150" y="498" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">1. Paso normal</text>
+<!-- movil 2 -->
+<rect x="320" y="40" width="260" height="470" rx="22" fill="#F7FAFA" stroke="#12262B" stroke-width="2.5"/>
+<rect x="334" y="54" width="232" height="28" rx="6" fill="#EAF0F0"/>
+<text x="344" y="73" font-size="10.5" fill="#12262B" font-weight="700">Orden de mantenimiento, paso 4 de 8</text>
+<rect x="334" y="88" width="232" height="22" rx="11" fill="#FBE7DA"/>
+<text x="450" y="103" font-size="10" fill="#B23F0C" font-weight="700" text-anchor="middle">Sin red: guardado en el dispositivo</text>
+<rect x="334" y="124" width="232" height="190" rx="10" fill="#fff" stroke="#B23F0C" stroke-width="2.2"/>
+<text x="346" y="148" font-size="11" fill="#B23F0C" font-weight="700">PASO DE SEGURIDAD</text>
+<text x="346" y="172" font-size="15" font-weight="700" fill="#12262B">Compruebe que la zona</text>
+<text x="346" y="192" font-size="15" font-weight="700" fill="#12262B">está sin tensión</text>
+<text x="346" y="222" font-size="11" fill="#44595E">Haga una foto del cuadro con</text>
+<text x="346" y="238" font-size="11" fill="#44595E">el bloqueo colocado. No podrá</text>
+<text x="346" y="254" font-size="11" fill="#44595E">continuar hasta confirmarla.</text>
+<rect x="346" y="276" width="100" height="26" rx="13" fill="#fff" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="396" y="293" font-size="10.5" fill="#0B7A6F" font-weight="700" text-anchor="middle">Leer en voz alta</text>
+<rect x="334" y="330" width="232" height="46" rx="12" fill="#12262B"/>
+<text x="450" y="359" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Hacer la foto</text>
+<rect x="334" y="386" width="232" height="46" rx="12" fill="#D5DDDE"/>
+<text x="450" y="415" font-size="15" fill="#8FA3A6" font-weight="700" text-anchor="middle">Siguiente (bloqueado)</text>
+<text x="450" y="452" font-size="10.5" fill="#44595E" text-anchor="middle">Solo cámara en directo, sin galería</text>
+<text x="450" y="498" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">2. Paso de seguridad, bloqueado</text>
+<!-- movil 3 -->
+<rect x="620" y="40" width="260" height="470" rx="22" fill="#F7FAFA" stroke="#12262B" stroke-width="2.5"/>
+<rect x="634" y="54" width="232" height="28" rx="6" fill="#EAF0F0"/>
+<text x="644" y="73" font-size="10.5" fill="#12262B" font-weight="700">Orden de mantenimiento, paso 4 de 8</text>
+<rect x="634" y="88" width="232" height="22" rx="11" fill="#FBE7DA"/>
+<text x="750" y="103" font-size="10" fill="#B23F0C" font-weight="700" text-anchor="middle">Sin red: guardado en el dispositivo</text>
+<rect x="634" y="124" width="232" height="150" rx="10" fill="#D5DDDE" stroke="#0B7A6F" stroke-width="2.2"/>
+<text x="750" y="190" font-size="11" fill="#44595E" text-anchor="middle">foto tomada ahora, con</text>
+<text x="750" y="205" font-size="11" fill="#44595E" text-anchor="middle">orden, hora y código corto</text>
+<circle cx="700" cy="150" r="11" fill="none" stroke="#B23F0C" stroke-width="3"/>
+<path d="M790 240 L815 215" stroke="#B23F0C" stroke-width="3" marker-end="url(#a)"/>
+<text x="646" y="292" font-size="10.5" fill="#12262B" font-weight="700">Marcadores en capa aparte:</text>
+<text x="646" y="307" font-size="10.5" fill="#44595E">la foto original no se modifica</text>
+<rect x="634" y="320" width="232" height="38" rx="8" fill="#fff" stroke="#8FA3A6"/>
+<text x="646" y="336" font-size="10.5" fill="#12262B">[ ] Confirmo que la foto muestra el</text>
+<text x="646" y="350" font-size="10.5" fill="#12262B">cuadro con el bloqueo colocado</text>
+<rect x="634" y="370" width="110" height="40" rx="12" fill="#fff" stroke="#12262B" stroke-width="1.6"/>
+<text x="689" y="395" font-size="13" fill="#12262B" font-weight="700" text-anchor="middle">Repetir</text>
+<rect x="754" y="370" width="112" height="40" rx="12" fill="#0B7A6F"/>
+<text x="810" y="395" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">Siguiente</text>
+<text x="750" y="436" font-size="10.5" fill="#44595E" text-anchor="middle">La foto entra en la cola cifrada con su</text>
+<text x="750" y="452" font-size="10.5" fill="#44595E" text-anchor="middle">huella SHA-256 y la firma del dispositivo</text>
+<text x="750" y="498" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">3. Foto confirmada, paso desbloqueado</text>
+<text x="15" y="540" font-size="9.5" fill="#44595E">Boceto funcional sin identidad visual definitiva. El bloqueo ayuda al procedimiento; la validación que cuenta la hace el servidor al sincronizar [NV].</text>
+</svg>

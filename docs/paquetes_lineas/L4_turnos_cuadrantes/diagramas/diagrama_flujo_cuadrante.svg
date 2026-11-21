@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="t d"><title id="t">Flujo del cuadrante de L4</title><desc id="d">Del borrador a la publicación, la notificación, el cruce con L1 y la exportación, con la rama de edición sin red.</desc><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2F4B66"/></marker></defs><rect width="1000" height="640" fill="#FFFFFF"/><text x="500" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">L4: flujo del cuadrante</text>
+<text x="500" y="52" text-anchor="middle" font-size="13" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">Publicar, notificar y evaluar reglas ocurre en el servidor. Los avisos orientan y no bloquean.</text>
+<rect x="30.0" y="90" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="112.5" y="121.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">1. Plantilla de</text>
+<text x="112.5" y="138.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">rotación o importación</text>
+<rect x="223.75" y="90" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="306.25" y="121.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">2. Borrador</text>
+<text x="306.25" y="138.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">(supervisor, por sede)</text>
+<rect x="417.5" y="90" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="500.0" y="121.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">3. Evaluación de reglas</text>
+<text x="500.0" y="138.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">versión por fecha del turno</text>
+<rect x="611.25" y="90" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="693.75" y="121.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">4. Publicar (servidor)</text>
+<text x="693.75" y="138.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">versión N, hash, hora</text>
+<rect x="805.0" y="90" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="887.5" y="121.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">5. Notificar</text>
+<text x="887.5" y="138.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">app, push, correo</text>
+<line x1="195.0" y1="125" x2="223.75" y2="125" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="388.75" y1="125" x2="417.5" y2="125" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="582.5" y1="125" x2="611.25" y2="125" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="776.25" y1="125" x2="805.0" y2="125" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="500.0" y="185" text-anchor="middle" font-size="12" font-weight="400" fill="#445566" font-style="italic" font-family="Helvetica, Arial, sans-serif">Avisos orientativos con regla, versión y fuente</text>
+<rect x="805.0" y="240" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="887.5" y="271.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">6. Acuse: visto</text>
+<text x="887.5" y="288.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">(no es conformidad)</text>
+<rect x="611.25" y="240" width="165" height="70" rx="8" fill="#E9F4EC" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="693.75" y="271.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">7. Cruce con L1</text>
+<text x="693.75" y="288.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">derivado, sin bloqueo</text>
+<rect x="417.5" y="240" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="500.0" y="271.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">8. Discrepancias</text>
+<text x="500.0" y="288.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">revisión humana</text>
+<rect x="223.75" y="240" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="306.25" y="271.2" text-anchor="middle" font-size="12" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">9. Informe y exportación</text>
+<text x="306.25" y="287.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">cantidades, no importes</text>
+<rect x="30.0" y="240" width="165" height="70" rx="8" fill="#FFF4E0" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="112.5" y="271.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">10. Auditoría</text>
+<text x="112.5" y="288.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">cadena y sello del lote</text>
+<line x1="887.5" y1="160" x2="887.5" y2="240" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="805.0" y1="275" x2="776.25" y2="275" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="611.25" y1="275" x2="582.5" y2="275" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="417.5" y1="275" x2="388.75" y2="275" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="223.75" y1="275" x2="195.0" y2="275" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="693.75" y="340" text-anchor="middle" font-size="12" font-weight="400" fill="#2E6B45" font-style="italic" font-family="Helvetica, Arial, sans-serif">L1 registra igual con o sin cuadrante</text>
+<rect x="30" y="400" width="940" height="200" rx="10" fill="#FBF7F0" stroke="#9A6A12" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="50" y="426" text-anchor="start" font-size="15" font-weight="700" fill="#7A5210" font-family="Helvetica, Arial, sans-serif">Rama sin red</text>
+<rect x="50" y="445" width="200" height="80" rx="8" fill="#FFFFFF" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="150.0" y="472.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Edición local</text>
+<text x="150.0" y="489.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">borrador y operaciones</text>
+<text x="150.0" y="506.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">firmadas por el dispositivo</text>
+<rect x="300" y="445" width="200" height="80" rx="8" fill="#FFFFFF" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="400.0" y="472.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Vuelve la red</text>
+<text x="400.0" y="489.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">cola con claves de</text>
+<text x="400.0" y="506.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">idempotencia</text>
+<rect x="550" y="445" width="200" height="80" rx="8" fill="#FFFFFF" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="650.0" y="472.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Servidor ordena</text>
+<text x="650.0" y="489.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">hora del servidor,</text>
+<text x="650.0" y="506.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">versión base por celda</text>
+<rect x="790" y="420" width="160" height="60" rx="8" fill="#E9F4EC" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="870.0" y="446.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Sin choque</text>
+<text x="870.0" y="463.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">se aplica</text>
+<rect x="790" y="500" width="160" height="70" rx="8" fill="#FDEAEA" stroke="#A33A3A" stroke-width="1.5"/>
+<text x="870.0" y="522.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Choque en celda</text>
+<text x="870.0" y="539.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">cola de conflictos</text>
+<text x="870.0" y="556.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">resuelve una persona</text>
+<line x1="250" y1="485" x2="300" y2="485" stroke="#9A6A12" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="500" y1="485" x2="550" y2="485" stroke="#9A6A12" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="750" y1="470" x2="790" y2="450" stroke="#9A6A12" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="750" y1="500" x2="790" y2="530" stroke="#9A6A12" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="50" y="570" text-anchor="start" font-size="12" font-weight="400" fill="#7A5210" font-family="Helvetica, Arial, sans-serif">Publicar exige red y un cuadrante sin conflictos. Nada se pierde ni gana el último editor.</text></svg>

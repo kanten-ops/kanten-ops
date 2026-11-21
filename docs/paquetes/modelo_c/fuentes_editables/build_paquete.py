@@ -3,6 +3,10 @@ import markdown
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
+# Los HTML intermedios se escriben en BUILD_DIR (por defecto, junto a las fuentes).
+BUILD_DIR = os.environ.get('KANTEN_BUILD_DIR', HERE.rstrip('/')) + '/'
+VERSION = '0.4'
+FECHA = '2026-11-21'
 IMG = '/home/user/Kanten-Ops/docs/paquetes/modelo_c/imagenes/'
 OUT_DIR = '/home/user/Kanten-Ops/docs/paquetes/modelo_c/'
 
@@ -14,7 +18,7 @@ def b64img(fn, w=1400, q=76):
     return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
 
 def svg(name):
-    return open(HERE + 'diagrama_%s.svg' % name, encoding='utf8').read()
+    return open(HERE + '../diagramas/diagrama_%s.svg' % name, encoding='utf8').read()
 
 def fig_photo(fn, cap):
     return '<figure class="fig"><img src="%s" alt="%s"><figcaption>%s <span class="ia">Imagen de ejemplo creada con IA.</span></figcaption></figure>' % (b64img(fn), html.escape(cap), html.escape(cap))
@@ -35,6 +39,11 @@ def md2html(text, demote=0):
     if demote:
         text = re.sub(r'^(#{1,5}) ', lambda m: '#' * min(6, len(m.group(1)) + demote) + ' ', text, flags=re.M)
     h = markdown.markdown(text, extensions=['tables', 'sane_lists', 'attr_list'])
+    # Los identificadores de prueba no se parten en el guion al ajustar la línea.
+    h = re.sub(r'<strong>((?:C-[A-Z]-\d{2})|(?:CA-\d{2}))</strong>', r'<strong class="id">\1</strong>', h)
+    h = re.sub(r'<td>((?:C-[A-Z]-\d{2})|(?:CA-\d{2}))</td>', r'<td class="id">\1</td>', h)
+    # Lo mismo para los identificadores dentro de texto corrido (fuera de las etiquetas HTML).
+    h = re.sub(r'(<[^>]+>)|(?<![\w-])((?:C-[A-Z]-\d{2})|(?:CA-\d{2}))(?![\w-])', lambda m: m.group(1) or '<span class="id">%s</span>' % m.group(2), h)
     return badges(h)
 
 def read(fn):
@@ -95,16 +104,18 @@ blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; b
 .legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
 .note { font-size: 8.5pt; color: #44595E; }
 .sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
 '''
 
 def part(num, title, sub, body_html):
     return '<section class="part"><p class="note">Parte %s</p><h1>%s</h1><p class="note">%s</p>%s</section>' % (num, html.escape(title), html.escape(sub), body_html)
 
-def build(version='0.1'):
+def build(version=VERSION):
     # ----- cuerpo de cada parte -----
-    resumen = md2html(read('resumen.md'), demote=0)
-    hw = md2html(strip_h1(read('investigacion_hardware.md')), demote=0)
-    guia_md = strip_h1(read('guia_instalacion.md'))
+    resumen = md2html(read('00_resumen.md'), demote=0)
+    hw = md2html(strip_h1(read('01_hardware.md')), demote=0)
+    guia_md = strip_h1(read('02_guia_instalacion.md'))
     # figuras en la guía
     guia_md = inject_after(guia_md, r'^## 2\. ', '<!--FIG:plano-->')
     guia_md = inject_after(guia_md, r'^## 3\. ', '<!--FIG:montaje-->')
@@ -121,8 +132,8 @@ def build(version='0.1'):
     }
     for k, v in figs.items():
         guia = guia.replace('<!--FIG:%s-->' % k, v)
-    pruebas = md2html(strip_h1(read('plan_pruebas.md')), demote=0)
-    garantia = md2html(strip_h1(read('garantia_soporte_normativa.md')), demote=0)
+    pruebas = md2html(strip_h1(read('03_plan_pruebas.md')), demote=0)
+    garantia = md2html(strip_h1(read('04_garantia_soporte_normativa.md')), demote=0)
 
     intro_figs = fig_photo('uso_toque_placa.jpg', 'Un trabajador acerca el móvil a la placa NFC para fichar.') + fig_svg('flujo', 'Recorrido del dato: placa, móvil y servidor, y la cola cifrada cuando no hay internet.')
 
@@ -139,10 +150,10 @@ def build(version='0.1'):
     cover = ('<section class="cover"><div><p class="top">Kanten Ops · Paquete de modelo</p><h1>Modelo C: placa NFC y móvil</h1>'
              '<p class="sub">Hardware, instalación, soporte, garantía y pruebas, en un documento listo para imprimir.</p></div>'
              '<img src="%s" alt="Un móvil junto a una placa NFC en la pared">'
-             '<div class="meta">Versión %s, borrador para revisión · 21 de noviembre de 2026 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section>') % (b64img('uso_toque_placa.jpg', 1400), version)
+             '<div class="meta">Versión %s, borrador para revisión · 21 de noviembre de 2026 (%s) · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section>') % (b64img('uso_toque_placa.jpg', 1400), version, FECHA)
     body = cover + toc + ''.join(part(n, t, s, b) for n, t, s, b in partes)
     doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, paquete del modelo C</title><style>%s</style></head><body>%s</body></html>' % (CSS, body)
-    out = HERE + 'paquete_modelo_c.html'
+    out = BUILD_DIR + 'paquete_modelo_c.html'
     open(out, 'w', encoding='utf8').write(doc)
     return out
 
@@ -153,21 +164,22 @@ def cut(text, start_re, end_re):
     e = re.search(end_re, text[m.end():], flags=re.M)
     return text[m.start(): m.end() + (e.start() if e else len(text))]
 
-def build_sheet(title, md, fname):
+def build_sheet(title, md, fname, orient='vertical'):
     body = md2html(md, demote=0)
-    doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body><section><p class="note">Kanten Ops · Modelo C</p><h1>%s</h1><p class="note">Hoja para imprimir en A4. Rellena a bolígrafo y archiva con el acta de entrega.</p>%s</section></body></html>' % (html.escape(title), CSS, html.escape(title), body)
-    open(HERE + fname, 'w', encoding='utf8').write(doc)
-    return HERE + fname
+    css = CSS.replace('@page { size: A4;', '@page { size: A4 landscape;') if orient == 'horizontal' else CSS
+    doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body><section><p class="note">Kanten Ops · Modelo C</p><h1>%s</h1><p class="note">Hoja para imprimir en A4 %s. Rellena a bolígrafo y archiva con el acta de entrega.</p>%s</section></body></html>' % (html.escape(title), css, html.escape(title), orient, body)
+    open(BUILD_DIR + fname, 'w', encoding='utf8').write(doc)
+    return BUILD_DIR + fname
 
 def build_extras():
-    g = strip_h1(read('guia_instalacion.md'))
+    g = strip_h1(read('02_guia_instalacion.md'))
     chk = cut(g, r'^## Lista de comprobación imprimible', r'^## Fuentes citadas')
-    p = strip_h1(read('plan_pruebas.md'))
+    p = strip_h1(read('03_plan_pruebas.md'))
     hojas = cut(p, r'^## 12\. ', r'^## 13\. ')
     a = build_sheet('Lista de comprobación de instalación', chk, 'hoja_checklist_instalacion.html')
-    b = build_sheet('Hojas de resultados de las pruebas', hojas, 'hoja_pruebas.html')
+    b = build_sheet('Hojas de resultados de las pruebas', hojas, 'hoja_pruebas.html', 'horizontal')
     return a, b
 
 if __name__ == '__main__':
-    print(build(sys.argv[1] if len(sys.argv) > 1 else '0.1'))
+    print(build(sys.argv[1] if len(sys.argv) > 1 else VERSION))
     print(build_extras())

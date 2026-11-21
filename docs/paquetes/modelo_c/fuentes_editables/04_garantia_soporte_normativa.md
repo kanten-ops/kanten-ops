@@ -154,7 +154,7 @@ Lectura prudente: lo más habitual en la muestra es un compromiso mensual de 99,
 
 ### C.3 Soporte de reposición de placas (impacto en seguridad)
 
-Sustituir una placa no es solo un envío. Con tags NTAG 424 DNA, cada placa tiene un UID y claves que protegen el contador de lectura y el código firmado de la lectura. La reposición exige:
+Sustituir una placa no es solo un envío. Con tags NTAG 424 DNA, cada placa tiene un UID y claves que protegen el contador de lectura y el código de autenticación (CMAC) de la lectura. La reposición exige:
 
 1. Provisionar la nueva placa con claves propias, sin reutilizar las de la anterior.
 2. Registrar en el sistema la baja de la placa antigua y el alta de la nueva, con autor y fecha, como evento en el ledger.

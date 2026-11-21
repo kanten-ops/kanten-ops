@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="1400" height="860" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Cadena de alerta de L6 con modos de fallo</title>
+  <desc id="d1">Diez eslabones desde el trabajador hasta el escalado, con los modos de fallo FM de cada uno, la gravedad crítica o alta, y las defensas transversales: plazo en el servidor, canales en paralelo, acuse humano, guardián externo y estado visible.</desc>
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="ard" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .h { font-size: 22px; font-weight: bold; }
+      .s { font-size: 14px; fill: #334155; }
+      .t { font-size: 15px; font-weight: bold; }
+      .l { font-size: 12.5px; }
+      .tag { font-size: 12px; font-weight: bold; fill: #ffffff; }
+      .box { fill: #ffffff; stroke-width: 3; }
+      .crit { stroke: #b91c1c; }
+      .alta { stroke: #b45309; }
+      .def { fill: #ecfdf5; stroke: #047857; stroke-width: 2.5; }
+      .guard { fill: #f5f3ff; stroke: #6d28d9; stroke-width: 2.5; stroke-dasharray: 8 5; }
+    </style>
+  </defs>
+  <rect width="1400" height="860" fill="#f8fafc"/>
+  <text x="45" y="42" class="h">Cadena de alerta de L6 y sus modos de fallo</text>
+  <text x="45" y="66" class="s">Borde rojo grueso y etiqueta C: puede dejar sin aviso una emergencia real. Borde ámbar y etiqueta A: retrasa el aviso. FM: ver 03_datos_y_seguridad.md.</text>
+
+  <!-- Guardián externo -->
+  <rect x="1075" y="86" width="280" height="74" rx="10" class="guard"/>
+  <text x="1090" y="110" class="t">Guardián externo y canario</text>
+  <text x="1090" y="130" class="l">Otro proveedor. Vigila el latido</text>
+  <text x="1090" y="147" class="l">del motor y prueba cada canal.</text>
+  <line x1="1215" y1="160" x2="1215" y2="196" stroke="#6d28d9" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ard)"/>
+
+  <!-- Fila 1 -->
+  <rect x="45" y="200" width="230" height="140" rx="10" class="box alta"/>
+  <rect x="45" y="200" width="30" height="22" rx="4" fill="#b45309"/><text x="52" y="216" class="tag">A</text>
+  <text x="85" y="217" class="t">1 Trabajador</text>
+  <text x="58" y="242" class="l">Batería, apagado, sistema que</text>
+  <text x="58" y="259" class="l">suspende la app, silencio,</text>
+  <text x="58" y="276" class="l">SOS accidental, robo.</text>
+  <text x="58" y="300" class="l" font-weight="bold">FM-01 a FM-05</text>
+  <text x="58" y="320" class="l">Cubre: plazo en servidor</text>
+
+  <rect x="315" y="200" width="230" height="140" rx="10" class="box crit"/>
+  <rect x="315" y="200" width="30" height="22" rx="4" fill="#b91c1c"/><text x="322" y="216" class="tag">C</text>
+  <text x="355" y="217" class="t">2 Red</text>
+  <text x="328" y="242" class="l">Sin cobertura, mala cobertura,</text>
+  <text x="328" y="259" class="l">wifi sin internet.</text>
+  <text x="328" y="276" class="l" font-weight="bold">El SOS sin red no llega.</text>
+  <text x="328" y="300" class="l" font-weight="bold">FM-06 a FM-08</text>
+  <text x="328" y="320" class="l">Cubre: cola y ventana declarada</text>
+
+  <rect x="585" y="200" width="230" height="140" rx="10" class="box alta"/>
+  <rect x="585" y="200" width="30" height="22" rx="4" fill="#b45309"/><text x="592" y="216" class="tag">A</text>
+  <text x="625" y="217" class="t">3 Aplicación (PWA)</text>
+  <text x="598" y="242" class="l">Service worker obsoleto,</text>
+  <text x="598" y="259" class="l">versión antigua, cola sin enviar.</text>
+  <text x="598" y="300" class="l" font-weight="bold">FM-09</text>
+  <text x="598" y="320" class="l">Cubre: versión mínima y canario</text>
+
+  <rect x="855" y="200" width="230" height="140" rx="10" class="box crit"/>
+  <rect x="855" y="200" width="30" height="22" rx="4" fill="#b91c1c"/><text x="862" y="216" class="tag">C</text>
+  <text x="895" y="217" class="t">4 API y libro</text>
+  <text x="868" y="242" class="l">Indisponibilidad. Firma, RLS,</text>
+  <text x="868" y="259" class="l">hash en el servidor.</text>
+  <text x="868" y="300" class="l" font-weight="bold">FM-10</text>
+  <text x="868" y="320" class="l">Cubre: no se inicia si falla</text>
+
+  <rect x="1125" y="200" width="230" height="140" rx="10" class="box crit"/>
+  <rect x="1125" y="200" width="30" height="22" rx="4" fill="#b91c1c"/><text x="1132" y="216" class="tag">C</text>
+  <text x="1165" y="217" class="t">5 Motor de vencimientos</text>
+  <text x="1138" y="242" class="l">Barrido parado, retraso,</text>
+  <text x="1138" y="259" class="l">reloj desviado.</text>
+  <text x="1138" y="300" class="l" font-weight="bold">FM-11, FM-12</text>
+  <text x="1138" y="320" class="l">Cubre: guardián externo</text>
+
+  <line x1="275" y1="270" x2="313" y2="270" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="545" y1="270" x2="583" y2="270" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="815" y1="270" x2="853" y2="270" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="1085" y1="270" x2="1123" y2="270" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- Conector entre filas -->
+  <polyline points="1240,340 1240,372 160,372 160,404" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="560" y="364" class="l">Vence el plazo sin confirmación: se abre la alerta y empieza el escalado</text>
+
+  <!-- Fila 2 -->
+  <rect x="45" y="410" width="230" height="140" rx="10" class="box crit"/>
+  <rect x="45" y="410" width="30" height="22" rx="4" fill="#b91c1c"/><text x="52" y="426" class="tag">C</text>
+  <text x="85" y="427" class="t">6 Cola de envíos</text>
+  <text x="58" y="452" class="l">Mensajes atrapados o perdidos,</text>
+  <text x="58" y="469" class="l">tope de coste, regresión.</text>
+  <text x="58" y="510" class="l" font-weight="bold">FM-13, FM-22, FM-23</text>
+  <text x="58" y="530" class="l">Cubre: el tope nunca descarta</text>
+
+  <rect x="315" y="410" width="230" height="140" rx="10" class="box crit"/>
+  <rect x="315" y="410" width="30" height="22" rx="4" fill="#b91c1c"/><text x="322" y="426" class="tag">C</text>
+  <text x="355" y="427" class="t">7 Proveedores de canal</text>
+  <text x="328" y="452" class="l">Push caducado, SMS tarde, voz</text>
+  <text x="328" y="469" class="l">a buzón, caída del proveedor.</text>
+  <text x="328" y="510" class="l" font-weight="bold">FM-14 a FM-17</text>
+  <text x="328" y="530" class="l">Cubre: 2 proveedores en paralelo</text>
+
+  <rect x="585" y="410" width="230" height="140" rx="10" class="box crit"/>
+  <rect x="585" y="410" width="30" height="22" rx="4" fill="#b91c1c"/><text x="592" y="426" class="tag">C</text>
+  <text x="625" y="427" class="t">8 Dispositivo responsable</text>
+  <text x="598" y="452" class="l">Silencio, sin batería, sin</text>
+  <text x="598" y="469" class="l">cobertura, dormido.</text>
+  <text x="598" y="510" class="l" font-weight="bold">FM-18</text>
+  <text x="598" y="530" class="l">Cubre: varias personas y canales</text>
+
+  <rect x="855" y="410" width="230" height="140" rx="10" class="box crit"/>
+  <rect x="855" y="410" width="30" height="22" rx="4" fill="#b91c1c"/><text x="862" y="426" class="tag">C</text>
+  <text x="895" y="427" class="t">9 Persona</text>
+  <text x="868" y="452" class="l">Contacto caducado, acusa y no</text>
+  <text x="868" y="469" class="l">actúa, cadena mal configurada.</text>
+  <text x="868" y="510" class="l" font-weight="bold">FM-19 a FM-21</text>
+  <text x="868" y="530" class="l">Cubre: asunción obligatoria</text>
+
+  <rect x="1125" y="410" width="230" height="140" rx="10" class="box crit"/>
+  <rect x="1125" y="410" width="30" height="22" rx="4" fill="#b91c1c"/><text x="1132" y="426" class="tag">C</text>
+  <text x="1165" y="427" class="t">10 Escalado</text>
+  <text x="1138" y="452" class="l">Sin asunción: pasa al siguiente</text>
+  <text x="1138" y="469" class="l">paso y termina en «sin atender».</text>
+  <text x="1138" y="510" class="l" font-weight="bold">FM-20, FM-21</text>
+  <text x="1138" y="530" class="l">El 112 lo decide una persona</text>
+
+  <line x1="275" y1="480" x2="313" y2="480" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="545" y1="480" x2="583" y2="480" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="815" y1="480" x2="853" y2="480" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="1085" y1="480" x2="1123" y2="480" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- Defensas -->
+  <text x="45" y="602" class="t">Defensas transversales del diseño</text>
+  <rect x="45" y="620" width="248" height="100" rx="10" class="def"/>
+  <text x="58" y="644" class="t">Plazo en el servidor</text>
+  <text x="58" y="664" class="l">Fallar avisando: el silencio</text>
+  <text x="58" y="681" class="l">cuenta como alerta.</text>
+  <text x="58" y="702" class="l" font-weight="bold">FM-01, 02, 06, 07</text>
+
+  <rect x="313" y="620" width="248" height="100" rx="10" class="def"/>
+  <text x="326" y="644" class="t">Canales en paralelo</text>
+  <text x="326" y="664" class="l">Dos canales y dos personas</text>
+  <text x="326" y="681" class="l">como mínimo, a la vez.</text>
+  <text x="326" y="702" class="l" font-weight="bold">FM-14 a FM-18</text>
+
+  <rect x="581" y="620" width="248" height="100" rx="10" class="def"/>
+  <text x="594" y="644" class="t">Acuse y asunción humanos</text>
+  <text x="594" y="664" class="l">Un recibo de entrega no</text>
+  <text x="594" y="681" class="l">cierra la cadena.</text>
+  <text x="594" y="702" class="l" font-weight="bold">FM-15, 16, 20</text>
+
+  <rect x="849" y="620" width="248" height="100" rx="10" class="def"/>
+  <text x="862" y="644" class="t">Guardián y canario</text>
+  <text x="862" y="664" class="l">Detectan motor y canales</text>
+  <text x="862" y="681" class="l">caídos antes que el cliente.</text>
+  <text x="862" y="702" class="l" font-weight="bold">FM-11, 13, 17</text>
+
+  <rect x="1117" y="620" width="238" height="100" rx="10" class="def"/>
+  <text x="1130" y="644" class="t">Estado visible, sin silencio</text>
+  <text x="1130" y="664" class="l">Protección activa, degradada,</text>
+  <text x="1130" y="681" class="l">no disponible o inactiva.</text>
+  <text x="1130" y="702" class="l" font-weight="bold">FM-03, 19, 21, 22</text>
+
+  <rect x="45" y="750" width="1310" height="74" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="62" y="778" class="t">Riesgo residual que ningún diseño elimina</text>
+  <text x="62" y="800" class="l">Un SOS pulsado sin red no llega hasta que haya red. Todos los responsables pueden estar fuera de alcance a la vez. Los operadores y proveedores no están bajo control de Kanten.</text>
+  <text x="62" y="817" class="l">Por eso el producto no promete entrega ni respuesta y se presenta como complemento del procedimiento del cliente.</text>
+</svg>

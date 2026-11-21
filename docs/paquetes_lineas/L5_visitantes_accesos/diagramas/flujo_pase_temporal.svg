@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t2 d2" font-family="Helvetica, Arial, sans-serif">
+  <title id="t2">Flujo del pase temporal en L5</title>
+  <desc id="d2">Ciclo de vida de un pase temporal de 1 a 24 horas: emisión por un administrador con confirmación reforzada, entrega, reclamación ligada al dispositivo, requisitos previos, uso con fichaje de L1, y fin por caducidad o revocación. Muestra los eventos del libro y el comportamiento sin red.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker>
+    <style>
+      .box{fill:#ffffff;stroke:#37474f;stroke-width:1.6;rx:8}
+      .srv{fill:#e3f2fd;stroke:#1565c0;stroke-width:1.6;rx:8}
+      .end{fill:#ffebee;stroke:#c62828;stroke-width:1.6;rx:8}
+      .ok{fill:#e8f5e9;stroke:#2e7d32;stroke-width:1.6;rx:8}
+      .off{fill:#fbe9e7;stroke:#d84315;stroke-width:1.6;stroke-dasharray:6 4;rx:8}
+      .led{fill:#e8f5e9;stroke:#2e7d32;stroke-width:1.2;rx:5}
+      .t{font-size:14px;fill:#1c262b;font-weight:bold}
+      .s{font-size:12px;fill:#455a64}
+      .h{font-size:20px;font-weight:bold;fill:#1c262b}
+      .l{stroke:#37474f;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="#f7f9fa"/>
+  <text x="30" y="40" class="h">L5, pase temporal («Fantasma») de 1 a 24 horas</text>
+  <text x="30" y="62" class="s">Verde claro: evento del libro inmutable. Azul: decide el servidor. Rojo discontinuo: sin red. El tope de 24 horas es de plataforma.</text>
+
+  <!-- 1 emision -->
+  <rect class="box" x="30" y="100" width="260" height="150"/>
+  <text x="45" y="124" class="t">1. Emisión</text>
+  <text x="45" y="144" class="s">Administrador del tenant (o delegado).</text>
+  <text x="45" y="160" class="s">Nombre, contacto, sede, zonas, duración,</text>
+  <text x="45" y="176" class="s">motivo, relación declarada.</text>
+  <text x="45" y="192" class="s">Atestaciones de alta y de información</text>
+  <text x="45" y="208" class="s">preventiva (declaración del cliente).</text>
+  <text x="45" y="226" class="s">Confirmación reforzada con passkey.</text>
+  <rect class="srv" x="330" y="100" width="260" height="150"/>
+  <text x="345" y="124" class="t">Servidor</text>
+  <text x="345" y="144" class="s">Emisor tomado del JWT, nunca del cuerpo.</text>
+  <text x="345" y="160" class="s">Comprueba Términos aceptados, cuota,</text>
+  <text x="345" y="176" class="s">horario, límite diario y 2.ª aprobación.</text>
+  <text x="345" y="192" class="s">Fija inicio y fin con su hora.</text>
+  <text x="345" y="208" class="s">Firma la ventana del pase.</text>
+  <text x="345" y="226" class="s">Aviso por correo al segundo responsable.</text>
+  <path class="l" d="M290,175 L330,175" marker-end="url(#a)"/>
+  <rect class="led" x="330" y="262" width="260" height="30"/>
+  <text x="342" y="282" class="s">pass_issued: autorizante inmutable</text>
+  <path class="l" d="M460,250 L460,262" marker-end="url(#a)"/>
+
+  <!-- 2 entrega -->
+  <rect class="box" x="630" y="100" width="260" height="150"/>
+  <text x="645" y="124" class="t">2. Entrega</text>
+  <text x="645" y="144" class="s">QR en persona (preferido).</text>
+  <text x="645" y="160" class="s">Enlace por correo (estándar).</text>
+  <text x="645" y="176" class="s">Passkey (Reforzado).</text>
+  <text x="645" y="192" class="s">SMS: solo suplencias urgentes, con tope</text>
+  <text x="645" y="208" class="s">mensual y dos envíos como máximo.</text>
+  <text x="645" y="226" class="s">Tarjeta NFC si no hay móvil.</text>
+  <path class="l" d="M590,175 L630,175" marker-end="url(#a)"/>
+
+  <!-- 3 reclamacion -->
+  <rect class="box" x="930" y="100" width="240" height="150"/>
+  <text x="945" y="124" class="t">3. Reclamación</text>
+  <text x="945" y="144" class="s">Enlace de un solo uso y caducidad corta.</text>
+  <text x="945" y="160" class="s">Se crea una clave de dispositivo no</text>
+  <text x="945" y="176" class="s">exportable ligada al pase.</text>
+  <text x="945" y="192" class="s">Código de 6 cifras por otra vía (opcional).</text>
+  <text x="945" y="208" class="s">El enlace deja de servir.</text>
+  <path class="l" d="M890,175 L930,175" marker-end="url(#a)"/>
+  <rect class="led" x="930" y="262" width="240" height="30"/>
+  <text x="942" y="282" class="s">pass_claimed: dispositivo ligado</text>
+  <path class="l" d="M1050,250 L1050,262" marker-end="url(#a)"/>
+
+  <!-- 4 requisitos -->
+  <rect class="box" x="930" y="340" width="240" height="120"/>
+  <text x="945" y="364" class="t">4. Requisitos previos</text>
+  <text x="945" y="384" class="s">Aviso informativo de sus datos</text>
+  <text x="945" y="400" class="s">(el cliente los dio, no la persona).</text>
+  <text x="945" y="416" class="s">Información de riesgos cargada por el</text>
+  <text x="945" y="432" class="s">cliente. Confirmación de recepción.</text>
+  <path class="l" d="M1050,292 L1050,340" marker-end="url(#a)"/>
+  <rect class="led" x="930" y="472" width="240" height="30"/>
+  <text x="942" y="492" class="s">pass_prereq_ack (versión del texto)</text>
+  <path class="l" d="M1050,460 L1050,472" marker-end="url(#a)"/>
+
+  <!-- 5 uso -->
+  <rect class="ok" x="630" y="340" width="260" height="150"/>
+  <text x="645" y="364" class="t">5. Uso, vínculo con L1</text>
+  <text x="645" y="384" class="s">Pantalla única: estado, cuenta atrás,</text>
+  <text x="645" y="400" class="s">botón de entrada y salida.</text>
+  <text x="645" y="416" class="s">Eventos de L1 con pass_id y origen pase,</text>
+  <text x="645" y="432" class="s">firmados con la clave del dispositivo.</text>
+  <text x="645" y="448" class="s">Sin acceso a otros trabajadores ni</text>
+  <text x="645" y="464" class="s">a visitantes. Nivel mínimo por zona.</text>
+  <path class="l" d="M930,420 L890,420" marker-end="url(#a)"/>
+
+  <!-- 6 fin -->
+  <rect class="end" x="330" y="340" width="260" height="70"/>
+  <text x="345" y="364" class="t">6a. Caducidad</text>
+  <text x="345" y="384" class="s">Decide el servidor con su hora.</text>
+  <text x="345" y="400" class="s">No se puede ampliar: pase nuevo.</text>
+  <rect class="end" x="330" y="420" width="260" height="70"/>
+  <text x="345" y="444" class="t">6b. Revocación</text>
+  <text x="345" y="464" class="s">Admin, recepción de la sede o Prevención.</text>
+  <text x="345" y="480" class="s">Con red: rechazo inmediato (objetivo 60 s).</text>
+  <path class="l" d="M630,375 L590,375" marker-end="url(#a)"/>
+  <path class="l" d="M630,455 L590,455" marker-end="url(#a)"/>
+  <rect class="led" x="30" y="420" width="260" height="30"/>
+  <text x="42" y="440" class="s">pass_revoked, pass_replaced, expirado</text>
+  <path class="l" d="M330,435 L290,435" marker-end="url(#a)"/>
+
+  <!-- sin red -->
+  <rect class="off" x="30" y="540" width="1140" height="230"/>
+  <text x="45" y="566" class="t">Sin red: qué ocurre con el pase</text>
+  <text x="45" y="590" class="s">Emisión: no disponible. Alternativa por cuadrilla: el supervisor registra el fichaje del sustituto y L5 genera el pase al volver la red.</text>
+  <text x="45" y="610" class="s">Fichaje del sustituto: el dispositivo valida la ventana firmada y la hora estimada con el ancla del servidor y el contador monótono.</text>
+  <text x="45" y="630" class="s">Pausa por silencio: sin sincronizar durante el plazo configurado (propuesta 120 minutos), el pase se pausa en local.</text>
+  <text x="45" y="650" class="s">Revocación: no llega al dispositivo. Al sincronizar, los eventos con hora estimada posterior a la revocación o al fin van a cuarentena y se avisa al administrador.</text>
+  <text x="45" y="670" class="s">Los eventos anteriores a la revocación se aceptan aunque lleguen tarde. Nada se descarta ni se acepta en silencio.</text>
+  <text x="45" y="690" class="s">Reloj del móvil manipulado: el servidor conserva el dato original, estima la hora con el ancla y marca el evento como sospechoso.</text>
+  <text x="45" y="720" class="s">Límite declarado: Kanten no verifica altas, contratos ni formación. La responsabilidad laboral y legal de la suplencia es de la empresa cliente (Términos de Servicio).</text>
+  <text x="45" y="740" class="s">El libro prueba integridad y atribuye la autorización a una persona del cliente, no que la persona sustituta cumpla los requisitos laborales.</text>
+</svg>
