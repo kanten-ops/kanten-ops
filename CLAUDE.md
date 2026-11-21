@@ -64,6 +64,8 @@ Pendiente de sustituir por el contenido de `KANTEN_AI_ENGINEERING_PROTOCOL.md`. 
 * Se trabaja por fases. Cada fase se propone, se aprueba y recién entonces se ejecuta.
 * No se crean pull requests ni commits sin que el usuario lo pida.
 * Las decisiones de arquitectura nuevas se registran en el historial de decisiones antes de implementarse.
+* **Descubrimiento antes de construir.** Antes de cualquier fase que construya algo, se escribe una nota de descubrimiento con lo que ya existe (código abierto y comercial), la licencia leída del archivo LICENSE y una decisión: adoptar, adaptar o construir. No se incorpora código AGPL, GPL ni BSL: se estudia y se reimplementa. El catálogo vigente está en `docs/descubrimiento/CATALOGO_REUTILIZACION.md`. Esta regla la pidió el propietario porque un desarrollo anterior perdió muchas horas construyendo desde cero lo que ya existía.
+* **Verificación.** Cada dato de un documento lleva su marca: V leído en la fuente, R fuente secundaria, NV sin verificar. Los agentes especializados trabajan en paralelo y su salida se revisa antes de usarla.
 
 ## 10. Estilo de redacción de documentación
 

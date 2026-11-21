@@ -1,0 +1,92 @@
+# Catálogo de reutilización de Kanten Ops
+
+Versión 0.1, borrador para aprobación, 21 de noviembre de 2026. Resume el descubrimiento hecho antes de programar: qué existe ya, con qué licencia y qué conviene adoptar, adaptar o construir. Los informes completos están en esta misma carpeta (A a F) y cada dato lleva su marca de confianza: **V** leído en la fuente, **R** fuente secundaria, **NV** sin verificar.
+
+**Regla que nace de este trabajo.** Antes de cualquier fase que construya algo, se escribe una nota de descubrimiento con lo que ya existe, la licencia leída del archivo LICENSE y una decisión: adoptar, adaptar o construir. Ya figura en la sección 9 de `CLAUDE.md`.
+
+## 1. Lo que no se construye y qué se usa en su lugar
+
+| Capacidad | Decisión | Pieza | Licencia | Esfuerzo que evita [NV] |
+|---|---|---|---|---|
+| Sistema de diseño y componentes del panel | Adoptar | shadcn/ui con el bloque `dashboard-01` | MIT [V] | 2 a 3 semanas |
+| Tablas con orden, filtro y virtualización | Adoptar | TanStack Table y TanStack Virtual | MIT [V] | 1 a 2 semanas |
+| Gráficas | Adoptar | Recharts (las de shadcn) | MIT [V] | 3 a 5 días |
+| Mapas y geocercas | Adoptar | MapLibre GL JS, mapcn y teselas de OpenFreeMap; terra-draw y Turf.js para dibujar polígonos | BSD-3 y MIT [V] | Meses |
+| Tiempo real | Adoptar | Supabase Realtime, con un canal por tenant y datos agregados | Servicio de Supabase | 1 a 2 semanas |
+| Actas en PDF | Adoptar | pdfmake | MIT [V] | 1 semana |
+| Marca blanca por cliente | Adaptar | Variables CSS de shadcn leídas de la configuración del tenant, con comprobación de contraste | n/a | 3 a 5 días |
+| Sincronización sin conexión | Adoptar tras prueba | PowerSync, con un experimento de 3 días. Plan B: cola propia sobre Dexie | Apache-2.0 en sus repositorios [V]; sus páginas aún citan otra licencia, por confirmar | 2 a 4 semanas |
+| Service worker y PWA | Adoptar | Serwist, WebCrypto con claves no exportables, `navigator.storage.persist()` | MIT y estándar | Días |
+| Passkeys y QR rotativo | Adoptar | SimpleWebAuthn y otpauth | MIT | Semanas |
+| Colas y tareas del servidor | Adoptar | pgmq y pg_cron de Supabase | Servicio de Supabase | Semanas |
+| Aislamiento entre clientes (RLS) | Adoptar | pgTAP, `supabase test db`, Advisors de Supabase y los ayudantes de Basejump | MIT [V] | Semanas |
+| Análisis de seguridad y de dependencias | Adoptar | gitleaks, OSV-Scanner, Dependabot, Semgrep CE, zizmor, Playwright, Lighthouse CI | Permisivas | Semanas |
+| Pruebas de penetración con IA | Adaptar | Strix 1.7.0, ronda nocturna informativa con presupuesto máximo | Apache-2.0 [V] | Semanas |
+| Errores y observabilidad | Adoptar | Sentry con filtros de privacidad | Servicio de pago | Días |
+| Cumplimiento de licencias | Adoptar | `license-report` y CycloneDX para el inventario de software | Permisivas | Días |
+| Autenticación, roles y `tenant_id` | Adoptar | Supabase Auth con el Custom Access Token Hook | Servicio de Supabase | Semanas |
+| Cobro | Adoptar | Stripe, con el cálculo de trabajador activo en SQL propio y la tabla `tenant_modules` | Servicio de pago | Semanas |
+| Facturación electrónica y VeriFactu | Comprar | Programa certificado o API (B2Brouter como primera candidata); fecha obligada del 1 de enero de 2027 [R] | De pago | Meses |
+| Correo y notificaciones | Adoptar | React Email y Resend; Web Push detrás de una interfaz tras el MVP | MIT y servicio | Días |
+| Idiomas | Adoptar desde el día 1 | next-intl, con país e idioma en cliente y centro | MIT | Meses de retrabajo |
+| Lectura en voz alta | Adoptar | Web Speech API del navegador. Piper queda descartado por su licencia | Estándar | Semanas |
+| Asistente sobre manuales | Aplazar | pgvector en Supabase; probar embeddings en español antes de elegir modelo (el de Supabase solo es inglés) | PostgreSQL | Semanas |
+| Consola de superadministración | Aplazar | Refine tras el MVP, con RLS como autoridad | MIT | Semanas |
+| Sellado de tiempo | Adoptar | FreeTSA para empezar y un proveedor cualificado eIDAS como opción de pago | Servicio | Meses |
+
+## 2. Lo que se estudia y se reimplementa, sin copiar código
+
+Estas piezas tienen licencia copyleft (AGPL, GPL o similar) que obligaría a abrir el código de Kanten, así que solo se leen para aprender su modelo de datos.
+
+| Proyecto | Licencia | Qué se toma como idea |
+|---|---|---|
+| Atlas CMMS | AGPL v3 [V] (el plan decía doble licencia, queda corregido) | Modelo de órdenes y activos |
+| Frappe HRMS, ERPNext, OrangeHRM | GPLv3 | Tipo de turno, asignación, asistencia calculada, visita y calendario de mantenimiento |
+| Odoo | Licencias propias | Kiosco como dispositivo con token |
+| KoboToolbox | AGPL | Formulario versionado con envío idempotente (ODK Collect y Central son Apache y sí se pueden usar) |
+| Kimai, Documenso, DocuSeal, OpenSign, Lago, mdiago/VeriFactu | AGPL | Funcionalidad de referencia |
+| Metabase, Grafana, Unleash, k6, Renovate | AGPL [V] | Solo como herramienta externa y con aval legal |
+| `ntag424` de npm | AGPL | Implementar el verificador SDM desde la nota técnica de NXP |
+| Sphragis | GPL | Idem |
+| immudb | BSL | Se descarta frente a la cadena SHA-256 en SQL |
+| react-leaflet | Hippocratic | Se descarta en favor de MapLibre |
+| Nango, n8n | Elastic y Sustainable Use | No se incorporan |
+
+## 3. Lo que sí hay que construir, porque no existe hecho
+
+1. La **tarjeta de acción única** con bloqueo hasta que se confirma la foto de seguridad, y la capa de marcadores SVG sobre la foto.
+2. La **calculadora de dosificación** y las reglas de la rejilla del cuadrante con descansos.
+3. El **libro de eventos inmutable en Postgres**: cadena SHA-256, bloqueo por tenant, rechazo de modificaciones, árbol de Merkle por lote y sello RFC 3161, más la verificación en pantalla y tras restaurar una copia.
+4. El **verificador SDM** en el servidor, contrastado con los vectores de NXP y con las dos referencias permisivas (hamza-arshad, Apache-2.0, y sdm-backend, MIT), y la **herramienta de provisión** de placas con lector USB, partiendo de ntag424-pcsc (MIT, beta) tras probarla.
+5. El **generador de pruebas de aislamiento por tabla**, el registro inmutable de acciones de administración y la tabla de módulos por tenant.
+6. Las **rondas y puntos de control** (línea 2): no existe un proyecto abierto maduro.
+7. El **posicionamiento**: no se vende "fichaje", sino evidencia verificable, sin ordenador fijo y con trabajo sin conexión. El techo de precio del mercado de fichaje ronda los 5 a 6 euros por empleado y mes **[R]**, y el precio de la línea 1 del plan es defendible. El de la línea 3 queda por debajo de MaintainX, UpKeep y Limble **[R]**.
+
+## 4. Puertas de calidad propuestas para fusionar un cambio
+
+Los informes proponen 13 puertas, entre ellas pruebas de RLS entre dos clientes, análisis de secretos y de dependencias, inventario de licencias sin AGPL, pruebas de extremo a extremo y revisión de cada cambio. El detalle está en el informe D.
+
+## 5. Orden sugerido de arranque
+
+1. Repositorio con integración continua mínima y las puertas básicas.
+2. Pruebas de RLS y Advisors antes de la primera migración real.
+3. Experimento de 3 días con PowerSync en Android, en iPhone con la PWA instalada y en iPhone sin instalar.
+4. Pruebas de extremo a extremo sin conexión cuando exista la cola local.
+5. Strix, ZAP y dispositivos reales antes del primer piloto, y una prueba de penetración externa antes del nivel Crítico.
+6. Pantallas: primero las del MVP de presencia (operario y dispatcher), luego las de administración.
+
+## 6. Decisiones que necesita el propietario
+
+1. Aprobar el experimento de 3 días con PowerSync y su plan B.
+2. Decidir con la gestoría el proveedor de VeriFactu antes del 1 de enero de 2027.
+3. Aprobar la política de licencias: solo permisivas en el producto, y AGPL únicamente como herramienta externa y con aval legal.
+4. Aprobar Strix como ronda nocturna informativa, con límite de gasto y datos sintéticos.
+5. Decidir si Kanten usa FreeTSA al empezar o contrata ya un sello cualificado.
+
+## 7. Límites de este descubrimiento
+
+* La API de GitHub no estuvo habilitada, por lo que faltan las fechas de actividad de los repositorios. Se usaron las de npm y PyPI.
+* Los sitios comerciales estaban bloqueados: los precios y las marcas de referencia son **R** o **NV**.
+* 21st.dev no tiene licencia única, sino una por autor. Se usa como inspiración, con registro de licencias.
+* Los esfuerzos ahorrados son estimaciones **NV**.
+* Algunas licencias necesitan confirmación legal antes de adoptarse (PowerSync, Sentry autoalojado, FSL).
