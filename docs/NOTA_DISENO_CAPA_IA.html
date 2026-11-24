@@ -1,0 +1,788 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nota de diseño de la capa de IA de Kanten</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+ h4 { color: #12262B; margin: 9pt 0 3pt; } .fig.dg { page-break-inside: avoid; }</style></head><body><section><p class="note">Kanten Ops</p><h1>Nota de diseño de la capa de IA de Kanten</h1>
+<p>Versión 0.1, borrador para aprobación, 24 de noviembre de 2026. Esta nota propone un diseño y no lo implementa: Kanten no tiene todavía código ni clientes de pago. Cada dato lleva su marca: <strong><span class="b v">V</span></strong> leído hoy en la fuente (texto oficial o archivo LICENSE), <strong><span class="b r">R</span></strong> fuente secundaria o dato citado por otro documento, <strong><span class="b nv">NV</span></strong> sin verificar, y <strong><span class="b pd">por definir</span></strong> para umbrales y plazos que solo se pueden fijar con datos reales de campo. <strong>No es asesoramiento jurídico.</strong> Un abogado en España debe revisar todo el marco legal antes de comercializar nada. Los límites de verificación de esta nota, entre ellos los sitios que no se pudieron abrir, están en el anexo B.</p>
+<h2>1. Resumen y respuesta honesta</h2>
+<p>El propietario quiere retomar tres capacidades que el análisis había dejado fuera por prudencia: análisis de calidad de fotos, detección compleja de anomalías y reconocimiento de voz. La respuesta honesta tiene tres partes.</p>
+<p><strong>La tecnología y las licencias no son el obstáculo.</strong> Existen modelos de voz con código y pesos bajo licencia MIT <span class="b v">V</span>, bibliotecas de visión con licencia Apache <span class="b v">V</span>, métodos estadísticos de anomalías con licencias permisivas <span class="b v">V</span> y herramientas para probar la resistencia a instrucciones ocultas <span class="b v">V</span>.</p>
+<p><strong>La prudencia anterior tenía otras tres razones que siguen en pie.</strong> La legal: la salida de estas capacidades acaba casi siempre en una opinión sobre el trabajo de una persona, y el anexo III, punto 4, del Reglamento de IA clasifica como alto riesgo los sistemas que asignan tareas según comportamientos individuales o supervisan y evalúan el rendimiento de los trabajadores, con obligaciones exigibles desde el 2 de diciembre de 2027 <span class="b v">V</span>. La de datos: Kanten no tiene un solo dato de campo, y un modelo de voz, de foto o de anomalías no se valida con datos sintéticos. La de plataforma: el producto debe funcionar sin red, en móviles económicos y con una aplicación ligera.</p>
+<p><strong>La ruta propuesta tiene puertas.</strong> Cada capacidad sube por peldaños con una puerta medible. Los bajos se pueden construir ya: dictado de notas con confirmación de la persona, comprobación técnica de fotos y anomalías de dispositivo y de cadena. Los altos, como puntuar la calidad de fotos, los modelos aprendidos de anomalías y las órdenes de voz abiertas, dependen de datos que solo darán los pilotos y de un dictamen que puede convertirlos en sistemas de alto riesgo. El último peldaño de cada escalera queda cerrado por política. La nota separa además las anomalías técnicas, de bajo riesgo y alto valor, de las de comportamiento de personas, donde está el riesgo legal.</p>
+<p>La premisa comercial se mantiene: Kanten vende evidencia y trabajo de campo, y la IA es el motor interno que lo hace más barato de atender, más fácil de empezar y más creíble. No anunciarla como línea no dispensa de informar de ella a quien la usa o la sufre (sección 9).</p>
+<h2>2. Premisa y principios</h2>
+<h3>2.1 Premisa</h3>
+<p>Los clientes de Kanten piden un registro íntegro, un parte que se completa en menos tiempo y un alta que no exige formación. No piden inteligencia artificial. La IA entra donde baja el coste o sube la confianza: en la atención al cliente y en el alta, donde reduce horas humanas; en el arranque, donde convierte una hoja de cálculo en un borrador de configuración; y en el núcleo de evidencia, donde las comprobaciones técnicas, por ejemplo de una foto, refuerzan lo que el libro ya garantiza. Nunca sustituye a una persona en una decisión sobre otra.</p>
+<p>Esto no equivale a ocultarla. Hay que declararla en la documentación y en el producto aunque no sea un reclamo: el artículo 50 del Reglamento de IA exige informar a quien interactúa con un sistema de IA <span class="b v">V</span>; el Real Decreto 723/2026 obliga al empleador a informar por escrito a cada trabajador de la existencia de sistemas algorítmicos o automatizados de decisión y, si deciden condiciones de trabajo, de sus pautas y reglas <span class="b v">V</span>; y el artículo 64.4.d del Estatuto de los Trabajadores da a la representación legal el derecho a conocer sus parámetros y reglas <span class="b v">V</span>. Kanten entregará a cada cliente una ficha de transparencia por función con IA o con reglas automáticas.</p>
+<h3>2.2 Principios</h3>
+<ol>
+<li><strong>No se vende IA.</strong> Se venden productos y servicios de evidencia de presencia y de trabajo de campo. Ninguna línea, plan ni módulo lleva IA en su nombre.</li>
+<li><strong>Una sola capa gobernada.</strong> Todo uso de un modelo pasa por la pasarela de la sección 4, sin llamadas sueltas.</li>
+<li><strong>La IA nunca crea ni altera evidencia.</strong> La evidencia nace en el dispositivo y en el servidor con las reglas del libro. Una salida de modelo solo entra como anotación derivada, confirmada por una persona.</li>
+<li><strong>Ninguna decisión automatizada sobre trabajadores.</strong> La IA no propone ni ejecuta sanciones, descartes, puntuaciones de rendimiento ni clasificaciones de personas. La revisión humana debe ser real: la AEPD señala que quien revisa debe poder valorar críticamente el resultado y apartarse de él sin quedar condicionado de hecho <span class="b v">V</span>.</li>
+<li><strong>El trabajo sin red no se rompe.</strong> El núcleo no espera a la pasarela: sin ella, el producto funciona sin IA.</li>
+<li><strong>Datos en la UE y encargo de tratamiento.</strong> Todo modelo y subencargado se registra con país, transferencia, retención y prohibición de entrenar con datos de clientes.</li>
+<li><strong>Minimización.</strong> Los modelos reciben seudónimos y no nombres ni documentos, y no se conserva audio. Imágenes y contenido solo se guardan si una política lo manda.</li>
+<li><strong>Tope de coste.</strong> Hay tope por cliente, por trabajador y por tarea, con degradación hacia un modelo más barato o hacia el funcionamiento sin IA. Los valores son <span class="b pd">por definir</span>.</li>
+<li><strong>Prohibido por política.</strong> Inferir emociones, identificar o verificar por voz o por cara, clonar voces, ordenar a trabajadores y puntuar a visitantes. Lo que pueda ser de alto riesgo exige una decisión expresa del propietario.</li>
+<li><strong>Lo que no se mide no se activa.</strong> Cada tarea tiene conjunto de evaluación, responsable humano y una puerta medible antes de pasar a producción.</li>
+</ol>
+<h3>2.3 Lenguaje comercial permitido</h3>
+<p>La descripción ampliada fija el lenguaje de promesas (sección 4.3). Para la IA se añade una regla: nunca se promete un resultado «con IA». Se describe el resultado.</p>
+<table>
+<thead>
+<tr>
+<th>Permitido</th>
+<th>No permitido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«La foto se comprueba al momento: si sale borrosa, la aplicación pide repetirla»</td>
+<td>«Detecta el fraude con IA»</td>
+</tr>
+<tr>
+<td>«Parte dictado y confirmado por la persona»</td>
+<td>«Reconocimiento por voz del trabajador»</td>
+</tr>
+<tr>
+<td>«Avisos para revisar, con el motivo a la vista, que decide una persona»</td>
+<td>«Puntuación de rendimiento» o «ranking de equipos»</td>
+</tr>
+<tr>
+<td>«Evidencia de presencia con un nivel de garantía»</td>
+<td>«Cumple el Reglamento de IA» o «sin sesgos»</td>
+</tr>
+<tr>
+<td>«Alta guiada: sube tu hoja de cálculo y revisa el borrador»</td>
+<td>«Automático, sin revisión»</td>
+</tr>
+<tr>
+<td>«Ficha de transparencia de cada función automática»</td>
+<td>«IA que evalúa la calidad de tu plantilla»</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Los tres niveles y la condición previa de datos</h2>
+<h3>3.1 En el producto</h3>
+<p>Son las funciones que ve el cliente o el trabajador: lectura en voz alta, dictado de notas, comprobación técnica de fotos, avisos de anomalías, asistente sobre manuales, traducción de instrucciones, importador de plantillas y configurador de sedes. Es el nivel con más riesgo legal, porque trata datos de trabajadores.</p>
+<h3>3.2 En la operación de Kanten</h3>
+<p>Son las tareas internas donde un agente o un modelo ahorra horas humanas: respuesta asistida en soporte de primer nivel con base de conocimiento, borradores de informes de implantación a partir de métricas sin datos personales, análisis de registros sin datos personales, vigilancia de plazos normativos y revisión de textos comerciales contra la lista de términos prohibidos. Siguen las reglas del organigrama para agentes de IA: trabajan en desarrollo y preproducción con datos sintéticos, no tocan producción ni secretos, y toda salida con consecuencias la aprueba una persona. Es el nivel de menor riesgo y retorno más rápido.</p>
+<h3>3.3 En la logística de equipos</h3>
+<p>Son las tareas sobre placas, tarjetas, terminales, lectores y baterías: reposición, devoluciones, fallos y fin de vida. La auditoría B inventarió 32 activos y el organigrama reconoce que no existe todavía un inventario por identificador ni recepción de lotes <span class="b r">R</span>. Este nivel es el que menos necesita IA hoy y el que más necesita datos.</p>
+<h3>3.4 Condición previa: el registro de activos</h3>
+<p>Ningún modelo de previsión de fallos o de stock tiene sentido sin un registro de activos por identificador, con lote, fabricante, fecha de alta, instalación, centro, asignación, sustitución, devolución, avería y baja. Con tres a cinco clientes en E1 habrá decenas de placas y pocos terminales, cifras con las que no se estima ninguna tasa de fallo. La secuencia es registrar por identificador, alertar por reglas simples, como stock mínimo y garantía próxima a vencer, y solo con un año de histórico y cientos de unidades, <span class="b pd">por definir</span>, probar una previsión con modelos. Hasta entonces la logística no usa IA.</p>
+<h2>4. Arquitectura: una pasarela de IA única</h2>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-labelledby="t d" font-family="Inter, Helvetica Neue, Arial, sans-serif"><title id="t">La pasarela de IA de Kanten</title><desc id="d">Todo uso de un modelo pasa por una sola pasarela con siete etapas, un registro de uso de solo inserción y aprobación humana. La IA no escribe en el libro de evidencia, solo propone anotaciones derivadas que una persona confirma.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A3262A"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B7A6F"/></marker></defs><rect width="1000" height="720" fill="#fff"/><text x="20" y="28" font-size="15" fill="#0B7A6F" font-weight="700" text-anchor="start">Un solo camino para todo uso de un modelo</text><text x="20" y="58" font-size="12" fill="#44595E" font-weight="700" text-anchor="start">Quién llama</text><rect x="20" y="70" width="190" height="76" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="32" y="100" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">App del trabajador</text><text x="32" y="122" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">PWA, con o sin red</text><rect x="20" y="162" width="190" height="76" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="32" y="192" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Panel del cliente</text><text x="32" y="214" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">supervisión, altas, informes</text><rect x="20" y="254" width="190" height="76" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="32" y="284" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Operación de Kanten</text><text x="32" y="306" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">soporte, altas, agentes</text><line x1="210" y1="108" x2="258" y2="160" stroke="#2455B8" stroke-width="2" marker-end="url(#a)"/><line x1="210" y1="200" x2="258" y2="190" stroke="#2455B8" stroke-width="2" marker-end="url(#a)"/><line x1="210" y1="292" x2="258" y2="230" stroke="#2455B8" stroke-width="2" marker-end="url(#a)"/><rect x="260" y="44" width="400" height="520" rx="12" fill="#fff" stroke="#0B7A6F" stroke-width="3"/><text x="460" y="70" font-size="15" fill="#0B7A6F" font-weight="700" text-anchor="middle">Pasarela de IA</text><rect x="276" y="84" width="368" height="58" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.5"/><circle cx="302" cy="113" r="13" fill="#0B7A6F"/><text x="302" y="118" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">1</text><text x="324" y="109" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Identidad y cliente</text><text x="324" y="128" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">el cliente sale del claim firmado, nunca del cuerpo</text><rect x="276" y="152" width="368" height="58" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.5"/><circle cx="302" cy="181" r="13" fill="#0B7A6F"/><text x="302" y="186" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">2</text><text x="324" y="177" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Manifiesto de la tarea</text><text x="324" y="196" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">propósito, clase de dato, riesgo y versión</text><rect x="276" y="220" width="368" height="58" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.5"/><circle cx="302" cy="249" r="13" fill="#0B7A6F"/><text x="302" y="254" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">3</text><text x="324" y="245" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Redacción y seudónimos</text><text x="324" y="264" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">sin nombres, documentos ni posiciones</text><rect x="276" y="288" width="368" height="58" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.5"/><circle cx="302" cy="317" r="13" fill="#0B7A6F"/><text x="302" y="322" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">4</text><text x="324" y="313" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Topes</text><text x="324" y="332" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">por cliente, por trabajador y por tarea</text><rect x="276" y="356" width="368" height="58" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.5"/><circle cx="302" cy="385" r="13" fill="#0B7A6F"/><text x="302" y="390" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">5</text><text x="324" y="381" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Elección del modelo</text><text x="324" y="400" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">según la tarea y la clase de dato</text><rect x="276" y="424" width="368" height="58" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.5"/><circle cx="302" cy="453" r="13" fill="#0B7A6F"/><text x="302" y="458" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">6</text><text x="324" y="449" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Validación de la salida</text><text x="324" y="468" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">esquema, escape y defensa frente a instrucciones ocultas</text><rect x="276" y="492" width="368" height="58" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.5"/><circle cx="302" cy="521" r="13" fill="#0B7A6F"/><text x="302" y="526" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">7</text><text x="324" y="517" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Aprobación humana</text><text x="324" y="536" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">cuando la tarea lo exige, con tiempo y autoridad</text><text x="700" y="58" font-size="12" fill="#44595E" font-weight="700" text-anchor="start">Dónde corre el modelo</text><rect x="700" y="70" width="280" height="84" rx="9" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="2"/><text x="712" y="100" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">En el dispositivo</text><text x="712" y="122" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">opcional y descargable; funciona sin</text><text x="712" y="137" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">red</text><rect x="700" y="170" width="280" height="84" rx="9" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="2"/><text x="712" y="200" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Propio, en la UE</text><text x="712" y="222" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">servidor de Kanten sin terceros</text><rect x="700" y="270" width="280" height="84" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="712" y="300" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Proveedor en la UE</text><text x="712" y="322" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">con encargo de tratamiento, sin</text><text x="712" y="337" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">retención ni entrenamiento</text><line x1="660" y1="392" x2="696" y2="220" stroke="#0B7A6F" stroke-width="2" marker-end="url(#a)"/><line x1="660" y1="392" x2="696" y2="120" stroke="#0B7A6F" stroke-width="2" marker-end="url(#a)"/><line x1="660" y1="392" x2="696" y2="320" stroke="#2455B8" stroke-width="2" marker-end="url(#a)"/><rect x="20" y="590" width="440" height="112" rx="9" fill="#fff" stroke="#0B7A6F" stroke-width="2.5"/><text x="34" y="614" font-size="13.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Registro de uso, solo inserción</text><text x="34" y="636" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">tarea y versión, modelo, huella de la entrada, coste,</text><text x="34" y="652" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">resultado y decisión humana. Cadena por cliente y raíz</text><text x="34" y="668" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">incluida en el sellado. Sin contenido por defecto.</text><text x="34" y="690" font-size="11.5" fill="#12262B" font-weight="700" text-anchor="start">Aislado por cliente con RLS y prueba de dos clientes.</text><line x1="360" y1="564" x2="300" y2="590" stroke="#0B7A6F" stroke-width="2" marker-end="url(#g)"/><rect x="500" y="590" width="480" height="112" rx="9" fill="#FBEDED" stroke="#A3262A" stroke-width="2.5" stroke-dasharray="6 4"/><text x="514" y="614" font-size="13.5" fill="#A3262A" font-weight="700" text-anchor="start">Libro de evidencia: la IA no escribe aquí</text><text x="514" y="636" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">La evidencia nace en el dispositivo y el servidor. La salida</text><text x="514" y="652" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">de un modelo solo entra como anotación derivada (tipo ai),</text><text x="514" y="668" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">firmada por el sistema, confirmada por una persona y</text><text x="514" y="684" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">ligada por huella al evento, que no se modifica.</text><line x1="600" y1="564" x2="640" y2="590" stroke="#A3262A" stroke-width="2" marker-end="url(#r)"/><text x="470" y="582" font-size="11" fill="#A3262A" font-weight="700" text-anchor="start">anotación confirmada</text><rect x="700" y="376" width="280" height="156" rx="9" fill="#FFF7F1" stroke="#B23F0C" stroke-width="2"/><text x="712" y="400" font-size="13" fill="#B23F0C" font-weight="700" text-anchor="start">Sin red</text><text x="712" y="420" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">El núcleo (fichar, placa, ronda, orden)</text><text x="712" y="435" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">nunca espera a la pasarela. Sin red o</text><text x="712" y="450" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">sin pasarela, todo sigue sin IA:</text><text x="712" y="465" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">voz leída, nota escrita, foto sin</text><text x="712" y="480" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">comprobación remota. Las pruebas</text><text x="712" y="495" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">pesadas esperan y quedan marcadas</text><text x="712" y="510" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">como pendientes.</text></svg><figcaption>La pasarela de IA, con sus siete etapas, el registro de uso y el límite con el libro de evidencia.</figcaption></figure>
+<h3>4.1 Las siete etapas</h3>
+<p>Toda petición a un modelo recorre siete etapas, en este orden y sin atajos.</p>
+<ol>
+<li><strong>Identidad y cliente.</strong> La pasarela lee el cliente del claim firmado de la sesión mediante la función auxiliar única del proyecto. Ninguna petición lleva su propio <code>tenant_id</code> como dato de confianza (CLAUDE.md, sección 4).</li>
+<li><strong>Manifiesto de la tarea.</strong> Cada tarea es un dato versionado, como las reglas de política: propósito, clase de dato permitida, clase de riesgo, modelos permitidos, tope, necesidad de aprobación humana, conjunto de evaluación y estado. Una tarea sin manifiesto no se ejecuta. Sigue los tres niveles de configuración (plataforma, cliente y centro) y se activa por feature flag de cliente.</li>
+<li><strong>Redacción y seudónimos.</strong> El texto pasa por un detector de datos personales antes de salir. El libro ya usa seudónimos de trabajador y la pasarela envía esas referencias. Microsoft Presidio, con licencia MIT <span class="b v">V</span>, incluye un reconocedor del NIF español <span class="b v">V</span>; su precisión sobre nombres, NIE y teléfonos en textos de campo no está medida <span class="b nv">NV</span>.</li>
+<li><strong>Topes.</strong> Contadores por cliente, por trabajador y por tarea, en unidades de uso (llamadas, minutos de audio, imágenes, tokens) y no en dinero. Al superar el tope, la tarea degrada a un modelo más barato, a una respuesta en caché o al modo sin IA. El dato individual del tope no se muestra a supervisores, para que no sirva de vigilancia.</li>
+<li><strong>Elección del modelo.</strong> Una tabla decide según la tarea y la clase de dato. Un manual puede ir a un proveedor de la UE con contrato. Los eventos seudonimizados solo van a modelos propios o a proveedores de la UE con encargo, sin retención ni entrenamiento. La voz y las imágenes con posibles personas solo van a modelos propios o locales. Los datos biométricos y de categorías especiales no se envían nunca.</li>
+<li><strong>Validación de la salida.</strong> Se valida contra un esquema, se escapa antes de mostrarse y nunca se interpreta como instrucción. Una salida fuera de esquema hace que la tarea falle hacia el modo sin IA.</li>
+<li><strong>Aprobación humana.</strong> Lo que produce texto con efectos, anotaciones o configuración pasa por una persona con tiempo, información y autoridad para cambiarlo. La pasarela registra las discrepancias con la propuesta: una ausencia sistemática de discrepancias indica dependencia práctica del modelo, según la AEPD <span class="b v">V</span>, y se revisa.</li>
+</ol>
+<h3>4.2 Registro de uso y libro inmutable</h3>
+<p>Cada llamada deja una fila en un registro de solo inserción: tarea y versión, modelo y versión, huella de la entrada, unidades, latencia, resultado, evento al que ayuda y decisión humana. No guarda contenido por defecto, y si una tarea lo necesita, su manifiesto lo declara con plazo y base. Lleva una cadena por cliente y su raíz entra en el lote de sellado del libro. El Reglamento de IA exige a quien despliega sistemas de alto riesgo conservar sus registros al menos seis meses <span class="b v">V</span>, de modo que el diseño ya los conserva.</p>
+<p>El libro de evidencia queda fuera del alcance de la IA. Una sugerencia confirmada, por ejemplo una nota dictada o una marca de foto borrosa, se escribe como evento derivado de un tipo separado, con el sistema y la persona como autores, la versión de la tarea y la huella del evento o del objeto al que se refiere. El evento original no cambia y su hash no se recalcula. Los informes muestran el origen: «sugerido por el sistema, confirmado por esta persona». Los datos personales de la anotación viven en la tabla borrable y el libro conserva solo el seudónimo.</p>
+<h3>4.3 Aislamiento entre clientes</h3>
+<p>Manifiestos, contadores, registro de uso y muestras de evaluación llevan <code>tenant_id</code> y RLS, y cada migración incluye la prueba entre dos clientes que exige CLAUDE.md. Las cachés se clavan por cliente. Los índices de manuales, si se usa pgvector, con licencia PostgreSQL según el descubrimiento E <span class="b r">R</span>, son por cliente. No se ajusta ni se entrena ningún modelo con datos de varios clientes, y un prompt nunca incluye datos de otro. El acceso de soporte al registro de uso pide motivo, ticket y consentimiento del administrador.</p>
+<h3>4.4 Qué ocurre sin red</h3>
+<table>
+<thead>
+<tr>
+<th>Capacidad</th>
+<th>Sin red</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lectura en voz alta</td>
+<td>Funciona con las voces del dispositivo</td>
+</tr>
+<tr>
+<td>Dictado</td>
+<td>Solo con un modelo local descargado. Si no, la persona escribe. No existe cola de audios pendientes</td>
+</tr>
+<tr>
+<td>Fotos</td>
+<td>Las pruebas deterministas, como nitidez y exposición, corren en el dispositivo. Las pesadas esperan a la sincronización y quedan «pendientes de comprobar»</td>
+</tr>
+<tr>
+<td>Anomalías</td>
+<td>Se calculan en el servidor tras sincronizar. Los eventos sin red ya entran en cuarentena por la calidad del tiempo</td>
+</tr>
+<tr>
+<td>Asistente sobre manuales</td>
+<td>Muestra los pasajes descargados. La respuesta redactada espera a la red</td>
+</tr>
+<tr>
+<td>Pasarela caída</td>
+<td>Toda ruta con IA falla hacia el modo sin IA. El camino de la evidencia nunca llama a la pasarela de forma síncrona</td>
+</tr>
+</tbody>
+</table>
+<h3>4.5 Versiones, evaluación y defensa frente a instrucciones ocultas</h3>
+<p>Cada tarea fija modelos y versión. Cambiar de modelo o de prompt es un cambio con revisión: se prueba contra el conjunto de evaluación de la tarea, corre primero en modo sombra y se activa por cliente. Promptfoo, MIT <span class="b v">V</span>, versiona casos y compara versiones; jiwer, Apache 2.0 <span class="b v">V</span>, mide el error de palabras en voz. Dos rutas por tarea reducen la dependencia de proveedor, con ese conjunto como prueba de equivalencia.</p>
+<p>Los manuales de clientes, las notas, el texto de una foto y la voz ambiente son datos no fiables. La AEPD describe la inyección directa e indirecta, el envenenamiento de memorias y de índices de consulta, y la mayor exposición de los sistemas multimodales, y recomienda separar datos e instrucciones, limitar los privilegios de las herramientas y validar las entradas en cada etapa <span class="b v">V</span>. Su «Regla de 2» dice que un componente no debe reunir a la vez entrada no controlada, acceso a información sensible y capacidad de actuar <span class="b v">V</span>. Kanten la adopta: las tareas son de un solo propósito, leen y proponen, y ninguna tiene herramienta para escribir evidencia, cambiar permisos o enviar mensajes. Cada versión pasa pruebas de manipulación con garak, Apache 2.0 <span class="b v">V</span>, PyRIT, MIT <span class="b v">V</span>, y casos de intrusión de promptfoo, más un corpus propio con PDF, notas, fotos con texto y audio con órdenes ocultas.</p>
+<h3>4.6 Adoptar, adaptar, construir</h3>
+<p>LiteLLM tiene licencia MIT salvo su carpeta <code>enterprise</code> <span class="b v">V</span>; ofrece un proxy con claves y presupuestos por usuario y equipo <span class="b nv">NV</span> y es el candidato a <strong>adaptar</strong> tras una prueba de tres días, según la regla de descubrimiento. El plan B es <strong>construir</strong> una pasarela fina sobre funciones del servidor y contadores en Postgres, con pgmq y pg_cron del catálogo. Langfuse, MIT salvo sus carpetas <code>ee</code> <span class="b v">V</span>, serviría para trazas, pero estas guardan contenido y el registro propio basta para empezar. Seldon Alibi Detect queda descartado por su licencia BSL 1.1 <span class="b v">V</span>.</p>
+<h2>5. Catálogo de experiencias por riesgo y valor</h2>
+<p>La escala de riesgo es: <strong>R0</strong> sin datos de personas; <strong>R1</strong> datos seudonimizados sin efecto sobre personas; <strong>R2</strong> datos de personas con confirmación humana; <strong>R3</strong> posible evaluación de personas o contenido sensible, con posible alto riesgo; <strong>R4</strong> prohibido por política. Las etapas son las del plan de verificación: E0 verificación, E1 rebanada completa, E2 profundizar, E3 más líneas, E4 más sectores, E5 madurez.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Experiencia</th>
+<th>Nivel</th>
+<th>Valor</th>
+<th>Riesgo</th>
+<th>Etapa</th>
+<th>Puerta principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Lectura en voz alta con voces del dispositivo</td>
+<td>Producto</td>
+<td>Medio</td>
+<td>R0</td>
+<td>E1</td>
+<td>Ya decidida. Probar voces en gama baja</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Importador asistido de plantillas y hojas de cálculo</td>
+<td>Producto</td>
+<td>Alto</td>
+<td>R1</td>
+<td>E1 a E2</td>
+<td>Solo cabeceras y muestras sintéticas. Aprueba el administrador</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Configurador de sedes, zonas y política desde una descripción</td>
+<td>Producto</td>
+<td>Alto</td>
+<td>R1</td>
+<td>E2</td>
+<td>Borrador versionado con vista previa</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Dictado de notas y partes (V1)</td>
+<td>Producto</td>
+<td>Alto</td>
+<td>R2</td>
+<td>E2</td>
+<td>Sección 6.1</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Comprobación técnica de fotos (F1)</td>
+<td>Producto</td>
+<td>Alto</td>
+<td>R2</td>
+<td>E3</td>
+<td>Sección 6.2</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>Asistente sobre manuales con citas obligatorias</td>
+<td>Producto</td>
+<td>Medio</td>
+<td>R1</td>
+<td>E3</td>
+<td>Embeddings en español y prueba con PDF hostiles</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Puntuación de confianza con motivos, por reglas (A0)</td>
+<td>Producto</td>
+<td>Alto</td>
+<td>R3</td>
+<td>E1</td>
+<td>Dictamen jurídico y ficha de transparencia</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>Anomalías técnicas de dispositivo y cadena (A1)</td>
+<td>Producto</td>
+<td>Alto</td>
+<td>R1</td>
+<td>E2</td>
+<td>Sección 6.3</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>Anomalías estadísticas por zona y dispositivo (A2)</td>
+<td>Producto</td>
+<td>Medio</td>
+<td>R2</td>
+<td>E3</td>
+<td>Etiquetas de supervisores del piloto</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>Reconocimiento de elementos en foto (F2)</td>
+<td>Producto</td>
+<td>Medio</td>
+<td>R3</td>
+<td>E4</td>
+<td>Precisión y decisión sobre alto riesgo</td>
+</tr>
+<tr>
+<td>P13</td>
+<td>Calidad de foto como ayuda de muestreo (F3)</td>
+<td>Producto</td>
+<td>Medio</td>
+<td>R3</td>
+<td>E4 a E5</td>
+<td>Acuerdo entre inspectores y dictamen</td>
+</tr>
+<tr>
+<td>P14</td>
+<td>Modelos aprendidos de anomalías (A3)</td>
+<td>Producto</td>
+<td>Medio</td>
+<td>R3</td>
+<td>E4 a E5</td>
+<td>Falsos positivos y sesgo medidos</td>
+</tr>
+<tr>
+<td>P15</td>
+<td>Órdenes de voz abiertas con borrador (V3)</td>
+<td>Producto</td>
+<td>Bajo</td>
+<td>R2</td>
+<td>E4</td>
+<td>Cero acciones sin confirmar</td>
+</tr>
+<tr>
+<td>O1</td>
+<td>Soporte de primer nivel asistido con base de conocimiento</td>
+<td>Operación</td>
+<td>Alto</td>
+<td>R1</td>
+<td>E2</td>
+<td>Aprueba una persona, sin datos personales</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>Agentes de desarrollo bajo revisión humana</td>
+<td>Operación</td>
+<td>Alto</td>
+<td>R0</td>
+<td>Ya en marcha</td>
+<td>Reglas del organigrama 9.4</td>
+</tr>
+<tr>
+<td>O3</td>
+<td>Vigilancia de plazos, triaje de incidencias con metadatos y revisión de textos comerciales contra términos prohibidos</td>
+<td>Operación</td>
+<td>Medio</td>
+<td>R0 a R1</td>
+<td>E0 a E2</td>
+<td>Una persona revisa cada cifra y cada texto</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Trazabilidad de equipos por identificador, sin IA</td>
+<td>Logística</td>
+<td>Alto</td>
+<td>R0</td>
+<td>E1</td>
+<td>Registro de activos</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Alertas de reposición y garantía por reglas, sin IA</td>
+<td>Logística</td>
+<td>Medio</td>
+<td>R0</td>
+<td>E2</td>
+<td>Umbrales por definir con el primer lote</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Previsión de stock y de fallos con modelos</td>
+<td>Logística</td>
+<td>Medio</td>
+<td>R0</td>
+<td>E4 a E5</td>
+<td>Histórico por identificador de un año o más <span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>X</td>
+<td>Inferir emociones, fatiga o salud; identificar o verificar por voz o cara; clonar voces; ordenar a trabajadores; puntuar visitantes</td>
+<td>Cualquiera</td>
+<td>n/a</td>
+<td>R4</td>
+<td>Nunca</td>
+<td>Cerrado por política</td>
+</tr>
+</tbody>
+</table>
+<p>P2, P3, O1 y P5 son la primera tanda, con mejor relación entre valor y riesgo. P9 es especial: ya forma parte del diseño de L1 y es la pieza con mayor exposición legal que Kanten tiene hoy, porque puntúa eventos de trabajadores.</p>
+<h2>6. Ruta para retomar las tres capacidades</h2>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 740" role="img" aria-labelledby="t d" font-family="Inter, Helvetica Neue, Arial, sans-serif"><title id="t">Escalera de las tres capacidades</title><desc id="d">Tres escaleras, voz, fotos y anomalías, de abajo arriba. Cada peldaño tiene su etapa del plan y una puerta medible antes del siguiente. El último peldaño de cada una está cerrado.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A3262A"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B7A6F"/></marker></defs><rect width="1000" height="740" fill="#fff"/><text x="20" y="28" font-size="15" fill="#0B7A6F" font-weight="700" text-anchor="start">Tres escaleras con puertas: se sube un peldaño solo si se cumple la puerta</text><text x="160" y="62" font-size="17" fill="#12262B" font-weight="700" text-anchor="middle">Voz</text><rect x="20" y="562" width="290" height="78" rx="9" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="2.5"/><circle cx="46" cy="601.0" r="16" fill="#0B7A6F"/><text x="46" y="606.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">V0</text><text x="72" y="592" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Lectura en voz alta</text><text x="72" y="612" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">decidido, sin captura</text><rect x="268" y="570" width="34" height="18" rx="9" fill="#fff" stroke="#0B7A6F" stroke-width="1.5"/><text x="285" y="583" font-size="10.5" fill="#0B7A6F" font-weight="700" text-anchor="middle">E1</text><line x1="170" y1="562" x2="170" y2="550" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="28" y="530" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="165" y="545" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">Puerta: Corpus propio y gama baja</text><rect x="28" y="450" width="282" height="78" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2.5"/><circle cx="54" cy="489.0" r="16" fill="#2455B8"/><text x="54" y="494.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">V1</text><text x="80" y="480" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Dictado de notas</text><text x="80" y="500" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">audio borrado, la persona confirma</text><rect x="268" y="458" width="34" height="18" rx="9" fill="#fff" stroke="#2455B8" stroke-width="1.5"/><text x="285" y="471" font-size="10.5" fill="#2455B8" font-weight="700" text-anchor="middle">E2</text><line x1="170" y1="450" x2="170" y2="438" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="28" y="418" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="165" y="433" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">Puerta: Tasa de error medida en campo</text><rect x="36" y="338" width="274" height="78" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2.5"/><circle cx="62" cy="377.0" r="16" fill="#2455B8"/><text x="62" y="382.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">V2</text><text x="88" y="368" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Navegación acotada</text><text x="88" y="388" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">vocabulario cerrado, sin efectos</text><rect x="268" y="346" width="34" height="18" rx="9" fill="#fff" stroke="#2455B8" stroke-width="1.5"/><text x="285" y="359" font-size="10.5" fill="#2455B8" font-weight="700" text-anchor="middle">E3</text><line x1="170" y1="338" x2="170" y2="326" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="28" y="306" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="165" y="321" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">Puerta: Cero acciones sin confirmar</text><rect x="44" y="226" width="266" height="78" rx="9" fill="#F6F9F9" stroke="#B23F0C" stroke-width="2.5"/><circle cx="70" cy="265.0" r="16" fill="#B23F0C"/><text x="70" y="270.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">V3</text><text x="96" y="256" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Órdenes ricas</text><text x="96" y="276" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">borrador y un toque para confirmar</text><rect x="268" y="234" width="34" height="18" rx="9" fill="#fff" stroke="#B23F0C" stroke-width="1.5"/><text x="285" y="247" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="middle">E4</text><line x1="170" y1="226" x2="170" y2="214" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="28" y="194" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="165" y="209" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">cerrado, sin puerta</text><rect x="52" y="114" width="258" height="78" rx="9" fill="#FBEDED" stroke="#A3262A" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="78" cy="153.0" r="16" fill="#A3262A"/><text x="78" y="158.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">V4</text><text x="104" y="144" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Identificar, emoción, clonar</text><text x="104" y="164" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">cerrado por política</text><text x="485" y="62" font-size="17" fill="#12262B" font-weight="700" text-anchor="middle">Fotos</text><rect x="345" y="562" width="290" height="78" rx="9" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="2.5"/><circle cx="371" cy="601.0" r="16" fill="#0B7A6F"/><text x="371" y="606.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0</text><text x="397" y="592" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Foto sellada, sin IA</text><text x="397" y="612" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">cámara en directo y huella</text><rect x="593" y="570" width="34" height="18" rx="9" fill="#fff" stroke="#0B7A6F" stroke-width="1.5"/><text x="610" y="583" font-size="10.5" fill="#0B7A6F" font-weight="700" text-anchor="middle">E2</text><line x1="495" y1="562" x2="495" y2="550" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="353" y="530" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="490" y="545" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">Puerta: Umbrales con fotos de varios centros</text><rect x="353" y="450" width="282" height="78" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2.5"/><circle cx="379" cy="489.0" r="16" fill="#2455B8"/><text x="379" y="494.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1</text><text x="405" y="480" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Integridad técnica</text><text x="405" y="500" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">nitidez, luz, duplicado, pantalla</text><rect x="593" y="458" width="34" height="18" rx="9" fill="#fff" stroke="#2455B8" stroke-width="1.5"/><text x="610" y="471" font-size="10.5" fill="#2455B8" font-weight="700" text-anchor="middle">E3</text><line x1="495" y1="450" x2="495" y2="438" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="353" y="418" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="490" y="433" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">Puerta: Precisión medida y decisión de riesgo</text><rect x="361" y="338" width="274" height="78" rx="9" fill="#F6F9F9" stroke="#B23F0C" stroke-width="2.5"/><circle cx="387" cy="377.0" r="16" fill="#B23F0C"/><text x="387" y="382.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2</text><text x="413" y="368" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Elementos requeridos</text><text x="413" y="388" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">detectado, no detectado, dudoso</text><rect x="593" y="346" width="34" height="18" rx="9" fill="#fff" stroke="#B23F0C" stroke-width="1.5"/><text x="610" y="359" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="middle">E4</text><line x1="495" y1="338" x2="495" y2="326" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="353" y="306" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="490" y="321" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">Puerta: Acuerdo entre inspectores y dictamen</text><rect x="369" y="226" width="266" height="78" rx="9" fill="#F6F9F9" stroke="#B23F0C" stroke-width="2.5"/><circle cx="395" cy="265.0" r="16" fill="#B23F0C"/><text x="395" y="270.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F3</text><text x="421" y="256" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Calidad para muestreo</text><text x="421" y="276" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">calibrada con inspector humano</text><rect x="593" y="234" width="34" height="18" rx="9" fill="#fff" stroke="#B23F0C" stroke-width="1.5"/><text x="610" y="247" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="middle">E4</text><line x1="495" y1="226" x2="495" y2="214" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="353" y="194" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="490" y="209" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">cerrado, sin puerta</text><rect x="377" y="114" width="258" height="78" rx="9" fill="#FBEDED" stroke="#A3262A" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="403" cy="153.0" r="16" fill="#A3262A"/><text x="403" y="158.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F4</text><text x="429" y="144" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Personas, caras, EPI</text><text x="429" y="164" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">cerrado por política</text><text x="810" y="62" font-size="17" fill="#12262B" font-weight="700" text-anchor="middle">Anomalías</text><rect x="670" y="562" width="290" height="78" rx="9" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="2.5"/><circle cx="696" cy="601.0" r="16" fill="#0B7A6F"/><text x="696" y="606.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">A0</text><text x="722" y="592" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Reglas con motivos</text><text x="722" y="612" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">sobre el evento, no sobre la persona</text><rect x="918" y="570" width="34" height="18" rx="9" fill="#fff" stroke="#0B7A6F" stroke-width="1.5"/><text x="935" y="583" font-size="10.5" fill="#0B7A6F" font-weight="700" text-anchor="middle">E1</text><line x1="820" y1="562" x2="820" y2="550" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="678" y="530" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="815" y="545" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">Puerta: Dictamen sobre la puntuación</text><rect x="678" y="450" width="282" height="78" rx="9" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="2.5"/><circle cx="704" cy="489.0" r="16" fill="#0B7A6F"/><text x="704" y="494.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">A1</text><text x="730" y="480" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Anomalías técnicas</text><text x="730" y="500" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">dispositivo, contador y cadena</text><rect x="918" y="458" width="34" height="18" rx="9" fill="#fff" stroke="#0B7A6F" stroke-width="1.5"/><text x="935" y="471" font-size="10.5" fill="#0B7A6F" font-weight="700" text-anchor="middle">E2</text><line x1="820" y1="450" x2="820" y2="438" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="678" y="418" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="815" y="433" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">Puerta: Etiquetas de supervisores en piloto</text><rect x="686" y="338" width="274" height="78" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2.5"/><circle cx="712" cy="377.0" r="16" fill="#2455B8"/><text x="712" y="382.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">A2</text><text x="738" y="368" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Estadística de zona</text><text x="738" y="388" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">zona y dispositivo; «para revisar»</text><rect x="918" y="346" width="34" height="18" rx="9" fill="#fff" stroke="#2455B8" stroke-width="1.5"/><text x="935" y="359" font-size="10.5" fill="#2455B8" font-weight="700" text-anchor="middle">E3</text><line x1="820" y1="338" x2="820" y2="326" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="678" y="306" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="815" y="321" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">Puerta: Falsos positivos y sesgo medidos</text><rect x="694" y="226" width="266" height="78" rx="9" fill="#F6F9F9" stroke="#B23F0C" stroke-width="2.5"/><circle cx="720" cy="265.0" r="16" fill="#B23F0C"/><text x="720" y="270.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">A3</text><text x="746" y="256" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Modelos aprendidos</text><text x="746" y="276" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">solo con datos de pilotos</text><rect x="918" y="234" width="34" height="18" rx="9" fill="#fff" stroke="#B23F0C" stroke-width="1.5"/><text x="935" y="247" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="middle">E4</text><line x1="820" y1="226" x2="820" y2="214" stroke="#44595E" stroke-width="2" stroke-dasharray="3 3"/><rect x="678" y="194" width="274" height="22" rx="11" fill="#fff" stroke="#44595E" stroke-width="1.5"/><text x="815" y="209" font-size="10.5" fill="#12262B" font-weight="400" text-anchor="middle">Puerta: Decisión expresa del propietario</text><rect x="702" y="114" width="258" height="78" rx="9" fill="#FBEDED" stroke="#A3262A" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="728" cy="153.0" r="16" fill="#A3262A"/><text x="728" y="158.0" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">A4</text><text x="754" y="144" font-size="12.5" fill="#12262B" font-weight="700" text-anchor="start">Perfiles por persona</text><text x="754" y="164" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">colusión; cerrado hasta decisión</text><rect x="20" y="700" width="16" height="16" rx="4" fill="#0B7A6F"/><text x="42" y="713" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">riesgo bajo</text><rect x="130" y="700" width="16" height="16" rx="4" fill="#2455B8"/><text x="152" y="713" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">riesgo medio, con confirmación humana</text><rect x="420" y="700" width="16" height="16" rx="4" fill="#B23F0C"/><text x="442" y="713" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">posible alto riesgo, exige dictamen y decisión</text><rect x="720" y="700" width="16" height="16" rx="4" fill="#A3262A"/><text x="742" y="713" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">cerrado por política</text></svg><figcaption>Las tres escaleras de voz, fotos y anomalías, con su etapa y su puerta entre peldaños.</figcaption></figure>
+<h3>6.0 Lo que cambia respecto a la prudencia anterior</h3>
+<p>El propietario dice que había más miedo que razones. Acierta en la disponibilidad de recursos y se queda corto en tres cosas. El cuello de botella no es el modelo sino la <strong>etiqueta</strong>: nadie ha etiquetado fotos, audios ni eventos de Kanten, y los fraudes confirmados serán raros, por lo que un detector supervisado no es viable y uno no supervisado marca lo raro, no lo fraudulento. El riesgo legal <strong>está en el destino de la salida y no en el modelo</strong>: la misma comprobación de nitidez es inocua si ayuda a repetir una foto y es sensible si alimenta un resultado por trabajador. Y la <strong>capacidad de revisión humana</strong> es hoy nula, porque el organigrama reconoce que no hay un perfil técnico humano que apruebe las piezas críticas <span class="b r">R</span>, y los agentes no pueden absorber esa revisión.</p>
+<h3>6.1 Escalera A: voz</h3>
+<h4>V0. Lectura en voz alta (E1)</h4>
+<p>Ya decidido: la voz del dispositivo lee descripciones, pasos y valores, sin capturar audio. Es la base del resto, porque la lectura de vuelta controla las cifras dictadas. Piper queda descartado por su licencia, según el catálogo de reutilización <span class="b r">R</span>.</p>
+<h4>V1. Dictado de notas y partes (E2)</h4>
+<p><strong>Qué se construye.</strong> Un botón de pulsar y hablar en la nota o el parte, nunca un micrófono abierto. El audio se transcribe a un borrador editable que la persona lee, corrige y confirma con un gesto deliberado. Solo entonces nace el evento de nota, con la persona como autora y la marca «dictado» con la versión del modelo. El audio se descarta al terminar la transcripción, y no se encola ni se guarda. No se identifica al hablante, no se calcula huella de voz y no se infiere emoción, cansancio ni salud. Las cifras y unidades de seguridad, como dosis o medidas, no se aceptan sin lectura de vuelta con la voz sintética y confirmación.</p>
+<p><strong>Recursos.</strong> Adaptar, no construir. En un servidor propio en la UE, faster-whisper, MIT <span class="b v">V</span>, con modelos de la familia Whisper, cuyo código y pesos publica OpenAI bajo MIT <span class="b v">V</span>. En el dispositivo, Transformers.js, Apache 2.0 <span class="b v">V</span>, con un modelo pequeño de descarga opcional, o sherpa-onnx, Apache 2.0 <span class="b v">V</span>; los modelos que carguen llevan licencia propia <span class="b nv">NV</span>. whisper.cpp, MIT <span class="b v">V</span>, solo con contenedor nativo. Un servicio comercial en la UE es posible, como la familia Voxtral de Mistral, con modelos abiertos Apache 2.0 y español <span class="b r">R</span>, pero exige encargo de tratamiento y retención cero <span class="b nv">NV</span>. El reconocimiento integrado del navegador no sirve para datos de trabajadores: en Chrome suele enviar el audio a un servidor del fabricante, sin encargo <span class="b nv">NV</span>.</p>
+<p><strong>Datos y etiquetas.</strong> Un corpus propio de frases guiadas, con vocabulario del dominio, acentos y ruido de campo, grabado por voluntarios. En el piloto, la tasa de edición de la persona sobre el borrador, sin audio.</p>
+<p><strong>Avisos y consentimientos.</strong> El cliente informa a los trabajadores y activa la función por centro. Es opcional y siempre cabe escribir. No se apoya en el consentimiento del trabajador, base frágil en el empleo según la AEPD <span class="b v">V</span>. Los voluntarios del corpus no son empleados de un cliente y firman un consentimiento explícito y revocable.</p>
+<p><strong>Evaluación.</strong> Error de palabras y de caracteres en español con ruido, por acento y dispositivo; error en cifras y unidades; texto inventado en silencio y ruido, fallo que se describe en esta familia <span class="b nv">NV</span>; tasa de edición en el piloto. Umbrales: <span class="b pd">por definir</span>.</p>
+<p><strong>Riesgo legal y revisión.</strong> La voz es un dato personal y, si se procesa para identificar, es biométrica del artículo 9 del RGPD <span class="b v">V</span>. La AEPD advierte que el análisis de la voz puede revelar salud y problemas físicos o psicológicos <span class="b v">V</span>, y el Reglamento de IA prohíbe inferir emociones en el trabajo <span class="b v">V</span>. El abogado revisa el texto informativo, el artículo 89 de la LOPDGDD, que admite grabar sonidos solo ante riesgos relevantes para la seguridad y con proporcionalidad <span class="b v">V</span>, si el pulsar y hablar queda fuera de ese supuesto <span class="b nv">NV</span>, y el contrato con cualquier subencargado.</p>
+<p><strong>Puerta.</strong> Corpus superado en gama baja, evaluación de impacto firmada por el cliente piloto, servidor propio o contrato de subencargado listos, y arquitectura y seguridad cubiertas por personas.</p>
+<h4>V2. Navegación con vocabulario cerrado (E3)</h4>
+<p>Una docena de órdenes que no cambian estado, como «siguiente», «repetir» o «leer paso», útiles con guantes. Se hacen con detección local de palabras clave, con sherpa-onnx <span class="b v">V</span> si admite esa función <span class="b nv">NV</span>, o con botones grandes. Los datos son frases guiadas en ruido y la evaluación mide falsas activaciones por hora y rechazos, <span class="b pd">por definir</span>. Una escucha continua sería grabación de sonido y queda descartada: la orden exige pulsar. <strong>Puerta:</strong> error medido en campo y cero efectos sobre la evidencia.</p>
+<h4>V3. Órdenes ricas con borrador y confirmación (E4)</h4>
+<p>El trabajador dicta una frase abierta y un modelo de lenguaje, a través de la pasarela, la convierte en un borrador estructurado, por ejemplo «anota dos sacos en la orden de hoy». Un toque lo confirma y nada se ejecuta sin él. Los datos son frases reales de pilotos, solo de quien lo acepte, y la evaluación mide borradores correctos y borradores peligrosos, <span class="b pd">por definir</span>. El riesgo es una orden mal entendida o una voz ambiente que dé instrucciones, y se acota con el pulsar, la confirmación y la regla de 2 <span class="b v">V</span>. <strong>Puerta:</strong> cero acciones sin confirmar en las pruebas de manipulación.</p>
+<h4>V4. Cerrado por política</h4>
+<p>Identificar o verificar al trabajador por voz, inferir emoción, estrés, fatiga o salud, clonar voces y fichar por voz. La voz no prueba presencia y es biométrica en cuanto se usa para reconocer a alguien. Reabrirlo exige cambio de política, evaluación de impacto y decisión expresa del propietario.</p>
+<h3>6.2 Escalera B: fotos</h3>
+<h4>F0. La foto como objeto sellado (E2 a E3)</h4>
+<p>Ya diseñada en L3: cámara en directo sin galería, marca en el píxel, huella y firma de dispositivo, y sin posición en los metadatos. No usa IA. Una reserva: una aplicación web quizá no garantice en todos los navegadores que la foto venga de la cámara y no de la galería <span class="b nv">NV</span>, así que depende de la decisión entre PWA y contenedor nativo.</p>
+<h4>F1. Integridad técnica de la foto (E3)</h4>
+<p><strong>Qué se construye.</strong> Comprobaciones sobre la foto y no sobre su contenido: nitidez, exposición, resolución, duplicado exacto y casi duplicado entre órdenes, indicios de foto de una pantalla, y coherencia con lo que Kanten ya genera (hora del ancla, firma del dispositivo, marca en el píxel). Las pruebas deterministas corren en el dispositivo y piden repetir al instante, lo que mejora la evidencia en origen. Las comparaciones entre órdenes corren en el servidor y marcan la foto «para revisar». El resultado es sobre la foto, nunca sobre la persona, y no se agrega por trabajador.</p>
+<p><strong>Una colisión de diseño.</strong> La política de L3 elimina los metadatos de las fotos y esta comprobación los necesita. Además, una foto de cámara en directo desde la web suele llegar sin EXIF, y el EXIF se falsifica con facilidad. Se propone no fiarse del EXIF de cámara, leerlo solo si existe y antes de eliminarlo, y apoyar la coherencia en lo que Kanten firma por sí mismo.</p>
+<p><strong>Recursos.</strong> Adoptar OpenCV, Apache 2.0 <span class="b v">V</span>, para nitidez y exposición; imagehash, de tipo BSD <span class="b v">V</span>, para la huella perceptual; exifr, MIT <span class="b v">V</span>, para metadatos. Para la foto de pantalla no hay pieza lista <span class="b nv">NV</span>: se construye con heurísticas de moiré y bordes y, si no bastan, un clasificador pequeño con fotos propias. Detectar imágenes generadas por IA no es fiable hoy <span class="b nv">NV</span>; la defensa es la procedencia: cámara en directo, firma y marca.</p>
+<p><strong>Datos y avisos.</strong> Fotos de pilotos etiquetadas (bien, borrosa, oscura, pantalla, duplicada) y los motivos de retirada del supervisor. Degradaciones sintéticas para fijar umbrales de nitidez y luz, que sí se pueden fabricar; las fotos de pantalla reales las toman personas con dispositivos reales. Se mantienen la instrucción de L3 de no fotografiar personas y la retención por categoría.</p>
+<p><strong>Evaluación.</strong> Precisión y exhaustividad por tipo de marca, falsos rechazos por sesión de trabajo, que miden cuánta repetición molesta, y tiempo añadido. Umbrales: <span class="b pd">por definir</span> con fotos reales de varios centros.</p>
+<p><strong>Riesgo legal y revisión.</strong> Bajo, sin agregado por persona. Las fotos pueden captar a terceros, que son datos personales. El abogado revisa la retención, el bloqueo de datos frente al libro inmutable y que el resultado no evalúe a la persona.</p>
+<p><strong>Puerta.</strong> Umbrales calibrados con fotos reales de varios centros, falsos rechazos bajo un máximo <span class="b pd">por definir</span> y política de retención de fotos aprobada.</p>
+<h4>F2. Reconocer elementos requeridos (E4)</h4>
+<p><strong>Qué se construye.</strong> Para las plantillas que lo pidan, comprobar si aparece un elemento exigido: un cartel de suelo mojado, un extintor en su sitio, una bolsa de residuos. El resultado es «detectado», «no detectado» o «dudoso», se muestra al trabajador en el momento y ayuda al supervisor a elegir qué mirar. Nunca rechaza una orden ni puntúa a nadie.</p>
+<p><strong>Recursos.</strong> Tres vías: clasificación sin ejemplos con open_clip, MIT <span class="b v">V</span>, con pesos de licencia propia <span class="b nv">NV</span>; un modelo de visión y lenguaje, con el repositorio de Qwen2.5-VL bajo Apache 2.0 <span class="b v">V</span> y pesos por ficha <span class="b nv">NV</span>; o un clasificador pequeño por elemento. Se evita la familia YOLO de Ultralytics, que es AGPL v3 <span class="b v">V</span>. Los modelos de visión y lenguaje son los más expuestos a texto malicioso dentro de la imagen <span class="b v">V</span>.</p>
+<p><strong>Datos y evaluación.</strong> Cientos de fotos por elemento, con variedad de luz y ángulo <span class="b pd">por definir</span>, etiquetadas por supervisores, y un conjunto de prueba bloqueado. Se mide precisión y exhaustividad por elemento, tasa de «dudoso» y comparación con un supervisor.</p>
+<p><strong>Riesgo legal y revisión.</strong> Aquí empieza la zona de riesgo: comprobar si un paso del trabajo se hizo puede leerse como supervisión del rendimiento, y el borrador de la Comisión lo interpreta de forma amplia <span class="b r">R</span>. Se mitiga evaluando el estado del objeto, sin agregar por trabajador y con decisión humana. El abogado dictamina si es alto riesgo y si cabe la excepción de tarea limitada o preparatoria del artículo 6.3 <span class="b v">V</span>, que no ampara elaborar perfiles de personas <span class="b v">V</span>.</p>
+<p><strong>Puerta.</strong> F1 en producción con precisión medida, dictamen escrito, decisión del propietario sobre aceptar o no obligaciones de alto riesgo y evaluación de impacto del cliente.</p>
+<h4>F3. Calidad de la foto como ayuda de muestreo (E4 a E5)</h4>
+<p><strong>Qué se construye.</strong> Una puntuación ordinal de la calidad visible de una tarea, usada solo para decidir qué tareas revisa antes un inspector, nunca como juicio sobre el trabajo ni sobre la persona. Se calibra con inspectores y se muestra solo al inspector y en agregados por zona o tipo de tarea.</p>
+<p><strong>Por qué es lo más difícil de la nota.</strong> La limpieza bien hecha es subjetiva y cambia con cada pliego. Antes de entrenar hay que medir el acuerdo entre inspectores, por ejemplo con un coeficiente kappa: si los humanos no coinciden, el modelo no se puede validar. Hacen falta miles de fotos etiquetadas por varios inspectores <span class="b pd">por definir</span>, cifra que no darán tres a cinco clientes. Y la foto no se desvincula del todo de la persona, porque la orden la tiene asignada, de modo que la clasificación jurídica sigue abierta.</p>
+<p><strong>Recursos y datos.</strong> IQA-PyTorch, la opción natural para puntuar calidad de imagen, tiene licencia PolyForm Noncommercial <span class="b v">V</span> y se descarta. Se construye sobre un modelo de imagen permisivo con ajuste fino sobre etiquetas propias de inspectores seudonimizados, con Label Studio, Apache 2.0 <span class="b v">V</span>. <strong>Evaluación:</strong> acuerdo entre inspectores y correlación del modelo con su consenso, <span class="b pd">por definir</span>. <strong>Avisos:</strong> al cliente y a su representación, conforme al artículo 64.4.d del Estatuto <span class="b v">V</span>.</p>
+<p><strong>Riesgo legal y revisión.</strong> Alto. Es el peldaño más cercano al anexo III, punto 4, letra b, y elaborar perfiles de personas deja en alto riesgo cualquier sistema del anexo III <span class="b v">V</span>. El dictamen es previo y, si resulta alto riesgo, la decisión es aceptar las obligaciones de proveedor o no ofrecerlo.</p>
+<p><strong>Puerta.</strong> Acuerdo entre inspectores medido, correlación con su consenso sobre un mínimo <span class="b pd">por definir</span>, dictamen escrito y decisión expresa del propietario.</p>
+<h4>F4. Cerrado por política</h4>
+<p>Reconocimiento facial, identificación de personas en fotos, inferencia de emociones, fatiga o salud, y detección de equipos de protección sobre personas, que equivale a videovigilancia. Reabrirlo pasa por el artículo 89 de la LOPDGDD, el artículo 9 del RGPD y una decisión expresa.</p>
+<h3>6.3 Escalera C: anomalías</h3>
+<p>Hay dos clases de anomalía y la ruta las separa. La <strong>técnica</strong> es cuando el dispositivo, el contador, el reloj o la cadena se comportan de forma imposible o inconsistente, y es de alto valor y bajo riesgo legal. La <strong>de comportamiento</strong> es cuando una persona hace algo distinto de lo habitual, y es la que cae en perfiles, evaluación y alto riesgo.</p>
+<h4>A0. Reglas y puntuación de confianza con motivos (E1)</h4>
+<p><strong>Qué se construye.</strong> Lo que ya diseña L1: puntuación de confianza y motivos legibles, con versión de reglas, y cola de revisión. Se propone un cambio: la puntuación pertenece al <strong>evento</strong> y al nivel de garantía, no a la persona. No se muestra agregada por trabajador, y el indicador «tasa de revisiones por trabajador» de T-L1-23 pasa a ser por zona o dispositivo. <strong>Recursos:</strong> construir en SQL y en el motor de reglas versionadas; no hay modelos. <strong>Datos:</strong> resultado de la revisión del supervisor. <strong>Avisos:</strong> ficha de transparencia con reglas y motivos.</p>
+<p><strong>Riesgo legal y revisión.</strong> Es el peldaño con más preguntas abiertas hoy. Una regla escrita a mano quizá no sea un «sistema de IA», que según el Reglamento infiere de la entrada cómo generar resultados <span class="b v">V</span>, pero esa conclusión es <span class="b nv">NV</span>. Aun así puede ser elaboración de perfiles, que el RGPD define incluyendo evaluar la fiabilidad o el comportamiento <span class="b v">V</span>, y el TJUE ha declarado, según la AEPD, que una puntuación puede ser en sí una decisión automatizada si quien decide se apoya mucho en ella <span class="b v">V</span>. El Real Decreto 723/2026 habla de sistemas algorítmicos o automatizados de decisión sin limitarse a la IA <span class="b v">V</span>, con alcance exacto <span class="b nv">NV</span>. El abogado dictamina estos puntos antes de E1.</p>
+<p><strong>Puerta.</strong> Dictamen escrito, ficha de transparencia, prueba de aislamiento entre dos clientes y falsos positivos medidos en el piloto <span class="b pd">por definir</span>.</p>
+<h4>A1. Anomalías técnicas de dispositivo y cadena (E2)</h4>
+<p>Reglas deterministas de integridad: contadores repetidos o fuera de orden, reloj incoherente con el ancla, huecos en la secuencia de un dispositivo, un dispositivo con dos personas en poco tiempo, ráfagas idénticas y fotos duplicadas. Se construyen con las colas y tareas programadas de Postgres del catálogo, sobre los datos del libro. La evaluación mide la precisión sobre casos sembrados en un simulador de dispositivos y sobre la cola real. El riesgo legal es bajo porque describe dispositivos y no personas. <strong>Puerta:</strong> simulador con fallos inyectados y piloto con etiquetas de supervisores.</p>
+<h4>A2. Estadística por zona y dispositivo con aviso «para revisar» (E3)</h4>
+<p><strong>Qué se construye.</strong> Líneas base robustas por zona, dispositivo y franja horaria, con mediana y desviación absoluta, medias móviles y detección de cambios de nivel, y avisos «para revisar» con motivo y gráfica. Las unidades de análisis son zona, dispositivo y cliente, no persona. <strong>Recursos:</strong> scikit-learn, BSD-3 <span class="b v">V</span>, y ruptures, BSD-2 <span class="b v">V</span>. <strong>Datos:</strong> semanas de eventos de pilotos. <strong>Evaluación:</strong> precisión de los avisos según supervisores, falsos positivos por supervisor y semana, tiempo de resolución y un máximo de avisos por supervisor y día, todo <span class="b pd">por definir</span>. Con pocos problemas reales, hasta una tasa baja de falsos positivos da más avisos falsos que verdaderos. <strong>Riesgo legal:</strong> medio, porque los patrones de zona afectan a quien trabaja allí; el abogado revisa que no se pueda reconstruir una vista por persona. <strong>Puerta:</strong> semanas de datos con etiquetas, falsos positivos bajo el máximo y dictamen sobre el agregado.</p>
+<h4>A3. Modelos aprendidos sobre eventos (E4 a E5)</h4>
+<p><strong>Qué se construye.</strong> Modelos no supervisados o semisupervisados, como bosques de aislamiento, sobre rasgos técnicos de los eventos. <strong>Recursos:</strong> scikit-learn <span class="b v">V</span> y PyOD, BSD-2 <span class="b v">V</span>; SHAP, MIT <span class="b v">V</span>, para explicar, sabiendo que explicar un bosque de aislamiento es más difícil que explicar una regla; Evidently, Apache 2.0 <span class="b v">V</span>, para vigilar la deriva. Alibi Detect queda descartado por BSL <span class="b v">V</span>. <strong>Datos:</strong> meses de eventos, que no se mezclan entre clientes sin cláusula y base <span class="b nv">NV</span>. <strong>Evaluación:</strong> la AEPD detalla lo que debe constar en una auditoría verificable: finalidad y alcance, versión, variables probadas, tasas de error, impactos diferenciados, eficacia de la supervisión humana, incidentes y medidas <span class="b v">V</span>. Se mide también el efecto sobre turnos de noche, jornadas parciales y patrones atípicos legítimos, que el modelo marcará por raros. El artículo 4 bis del Reglamento permite tratar excepcionalmente categorías especiales de datos para detectar sesgos, con condiciones estrictas <span class="b v">V</span>. <strong>Riesgo legal:</strong> alto. <strong>Puerta:</strong> dictamen, decisión del propietario sobre alto riesgo, falsos positivos y sesgo medidos, y auditoría verificable.</p>
+<h4>A4. Cerrado hasta decisión expresa</h4>
+<p>Perfiles por persona, detección de colusión con análisis de grafos entre trabajadores, predicción de la propensión de una persona al fraude y ordenación de trabajadores. Es elaboración de perfiles en el trabajo, que el artículo 6, apartado 3, deja siempre en alto riesgo <span class="b v">V</span>. Kanten aborda la colusión por otras vías: separación de funciones, muestreo y auditoría del cliente, que ya figuran en L3.</p>
+<h2>7. Qué puede hacer el motor de desarrollo y qué no</h2>
+<p>El propietario dice que el motor de programación de Kanten, agentes de IA bajo revisión de personas, debe poder desarrollar e implantar estas capacidades. Es cierto en una parte, y esa parte debe quedar escrita.</p>
+<p><strong>Puede, bajo revisión.</strong> Integrar modelos y servicios a través de la pasarela. Montar canalizaciones de audio, imagen y eventos. Construir bancos de evaluación: error de palabras, precisión por marca de foto, reproducción de eventos. Generar degradaciones sintéticas de fotos y flujos sintéticos de eventos para probar canalizaciones y regresiones. Escribir las pruebas de manipulación con garak, PyRIT y promptfoo. Redactar fichas de transparencia, plantillas de evaluación de impacto y notas de descubrimiento, siempre como borrador <span class="b nv">NV</span>. Vigilar la deriva de modelos y licencias.</p>
+<p><strong>No puede.</strong> Validar en condiciones reales de campo, porque exige datos, dispositivos y personas reales. Fijar umbrales. Etiquetar el conjunto de oro, tarea de supervisores e inspectores. Aprobar riesgos legales ni la clasificación de un sistema. Firmar contratos ni encargos de tratamiento. Sustituir la revisión humana de seguridad de la pasarela, del aislamiento entre clientes y de la criptografía. Manejar datos reales de clientes ni grabaciones de trabajadores. Declarar «seguro» un peldaño porque pasen las pruebas.</p>
+<p><strong>Controles propios.</strong> El conjunto de evaluación está bloqueado, tiene dueño humano y ningún agente lo edita, para no optimizar contra la prueba. Un agente que construye una función no la revisa en solitario. Cada tarea tiene un responsable humano y un revisor legal. La AEPD advierte contra cargar sobre la supervisión humana un fallo que es de diseño <span class="b v">V</span>, así que también se revisa el diseño. Y mientras los perfiles de arquitectura y seguridad no estén cubiertos por personas, nada por encima de V0, A0 y A1 debe empezar.</p>
+<h2>8. Recogida de datos desde el primer piloto</h2>
+<p>El objetivo es conservar la opción de entrenar y evaluar más adelante sin perder la privacidad. La regla es guardar <strong>etiquetas y rasgos, no contenido bruto</strong>, salvo en conjuntos de evaluación pequeños, separados y con plazo.</p>
+<table>
+<thead>
+<tr>
+<th>Señal o etiqueta</th>
+<th>De dónde sale</th>
+<th>Para qué</th>
+<th>Base y aviso</th>
+<th>Retención</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resultado de la revisión del supervisor sobre un evento marcado (confirmado, falso positivo, motivo)</td>
+<td>Cola de revisión</td>
+<td>Evaluar anomalías. Es la etiqueta más valiosa y no cuesta nada</td>
+<td>Parte del tratamiento del cliente, con información a los trabajadores</td>
+<td>Como el evento</td>
+</tr>
+<tr>
+<td>Motivos y versión de reglas de cada puntuación; calidad del tiempo, nivel de garantía, dispositivo y navegador</td>
+<td>Libro</td>
+<td>Reproducir, auditar y dar contexto</td>
+<td>Idem</td>
+<td>Como el evento</td>
+</tr>
+<tr>
+<td>Rasgos técnicos de foto (nitidez, brillo, tamaño, huella perceptual), foto retirada y motivo</td>
+<td>Dispositivo, servidor y evento de retirada</td>
+<td>Calibrar F1</td>
+<td>Idem</td>
+<td>Mientras exista la foto y un plazo <span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>Fotos de un conjunto de evaluación</td>
+<td>Cliente piloto que lo acepta por contrato, sin personas</td>
+<td>Evaluar F1 y F2</td>
+<td>Aviso a trabajadores y acuerdo con el cliente</td>
+<td>Plazo corto y borrado, en almacén separado</td>
+</tr>
+<tr>
+<td>Transcripción propuesta y corrección de la persona, sin audio</td>
+<td>Dictado</td>
+<td>Medir la tasa de edición</td>
+<td>Igual que la nota</td>
+<td>Igual que la nota</td>
+</tr>
+<tr>
+<td>Audio de voluntarios con frases guiadas</td>
+<td>Corpus propio</td>
+<td>Evaluar el reconocimiento</td>
+<td>Consentimiento explícito y revocable de personas que no son empleados de un cliente</td>
+<td>Hasta terminar la evaluación y borrado <span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>Calificaciones ordinales de inspectores sobre fotos</td>
+<td>Herramienta de etiquetado</td>
+<td>Acuerdo entre inspectores</td>
+<td>Acuerdo con el cliente, inspector seudonimizado</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>Uso de la pasarela: unidades, coste, latencia, resultado y decisión humana</td>
+<td>Registro de uso</td>
+<td>Coste y calidad</td>
+<td>Dato de operación, sin contenido</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+</tbody>
+</table>
+<p>Cuatro reglas completan la tabla. <strong>Separar:</strong> los conjuntos de evaluación viven en tablas y almacenes aparte, con RLS, sin copia a desarrollo y con borrado criptográfico, y el libro solo guarda seudónimos. <strong>Cláusula:</strong> usar datos para mejorar un modelo propio de Kanten exige una cláusula en el contrato de encargo y una base jurídica, porque un encargado no puede decidir por su cuenta usar datos del cliente para fines propios; la figura de Kanten está <span class="b nv">NV</span> y necesita abogado. <strong>Consentimiento:</strong> el del trabajador es una base frágil por el desequilibrio laboral, según la AEPD <span class="b v">V</span>, y por eso los corpus de voz se hacen con voluntarios ajenos. <strong>Protocolo:</strong> cada conjunto lleva su protocolo de evaluación escrito antes de ver resultados y una prueba bloqueada, para que la medición futura sea comparable.</p>
+<h2>9. Marco legal, solo marcado y resumido</h2>
+<p>No es asesoramiento jurídico. La última columna dice qué debe revisar un abogado. El Reglamento (UE) 2024/1689 se leyó en la publicación del Diario Oficial reproducida por el BOE, y el Reglamento (UE) 2026/1744 en la copia del Diario Oficial descargada de EUR-Lex por la auditoría D, porque hoy EUR-Lex devolvió un desafío anti automatización. No se leyó el texto consolidado ni se comprobaron correcciones posteriores <span class="b nv">NV</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué dice</th>
+<th>Fuente y marca</th>
+<th>Qué revisa el abogado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fechas del Reglamento de IA</td>
+<td>Aplicable en general desde el 2 de agosto de 2026. Capítulos I y II, con alfabetización y prácticas prohibidas, desde el 2 de febrero de 2025. Alto riesgo del anexo III desde el <strong>2 de diciembre de 2027</strong> y del anexo I desde el 2 de agosto de 2028. El Reglamento 2026/1744 se adoptó el 8 de julio de 2026, se publicó el 24 de julio y entró en vigor a los tres días, el 27 de julio</td>
+<td>Art. 113 reformado por el art. 1, punto 40, del Reglamento 2026/1744 <span class="b v">V</span></td>
+<td>Correcciones posteriores y fecha aplicable a cada función</td>
+</tr>
+<tr>
+<td>Prácticas prohibidas</td>
+<td>Prohibido inferir emociones en el trabajo salvo por motivos médicos o de seguridad, con multas de hasta 35 millones de euros o el 7 % del volumen de negocios. Las prohibiciones nuevas del 2 de diciembre de 2026 se refieren a contenido sexual sintético y no afectan a Kanten</td>
+<td>Art. 5.1.f y 99.3; art. 5.1 letras b bis y b ter <span class="b v">V</span></td>
+<td>Alcance de «emociones» frente a texto; directrices de la Comisión sobre prácticas prohibidas, no leídas <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Alto riesgo en empleo</td>
+<td>Anexo III, punto 4, letra b: decidir condiciones laborales, <strong>asignar tareas a partir de comportamientos individuales</strong> o <strong>supervisar y evaluar el rendimiento y el comportamiento</strong>. Excepciones del art. 6.3, salvo si se elaboran perfiles; quien las invoque debe documentarlo y registrarse. Un «sistema de IA» infiere de su entrada cómo generar resultados, y no consta que una regla escrita a mano lo sea. El borrador de directrices de la Comisión, del 19 de mayo de 2026, lee «supervisar y evaluar» de forma amplia y dice que la intervención humana no cambia la clasificación</td>
+<td>Anexo III, arts. 3.1, 6.3 y 6.4 <span class="b v">V</span>; reglas escritas a mano <span class="b nv">NV</span>; borrador <span class="b r">R</span></td>
+<td>Clasificación de A0, F2, F3, A3 y L4; texto final de las directrices <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Papeles y deberes</td>
+<td>Quien pone su nombre o marca a un sistema es proveedor; quien lo usa bajo su autoridad es responsable del despliegue. El empleador informa a trabajadores y representantes antes de usar un sistema de alto riesgo, encomienda la supervisión a personas competentes y conserva los registros seis meses</td>
+<td>Arts. 3, 25 y 26.2, 26.6 y 26.7 <span class="b v">V</span></td>
+<td>Si Kanten es proveedor de sus funciones de IA <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Transparencia y alfabetización</td>
+<td>Informar a quien interactúa con un sistema de IA, y marcar el contenido sintético, con plazo al 2 de diciembre de 2026 para sistemas ya en el mercado. Proveedores y usuarios adoptan medidas de alfabetización sin exigir un nivel a cada persona</td>
+<td>Arts. 50, 111.4 y 4 reformados <span class="b v">V</span></td>
+<td>Aplicación a resúmenes y traducciones; registro de formación</td>
+</tr>
+<tr>
+<td>Decisiones automatizadas</td>
+<td>Derecho a no ser objeto de una decisión basada únicamente en tratamiento automatizado con efectos jurídicos o similares, con garantías mínimas de intervención humana, expresión de punto de vista e impugnación. La evaluación de impacto es obligatoria ante evaluación sistemática de aspectos personales</td>
+<td>Arts. 22, 4.4 y 35.3.a RGPD <span class="b v">V</span></td>
+<td>Aplicación a la puntuación y a F3</td>
+</tr>
+<tr>
+<td>Criterio de la AEPD</td>
+<td>La presencia formal de una persona no excluye el art. 22. La supervisión debe ser material, con tiempo, autoridad y registro de discrepancias. Cita las sentencias SCHUFA (C-634/21) y Dun &amp; Bradstreet Austria (C-203/22)</td>
+<td>Nota de 7 de octubre de 2026 <span class="b v">V</span></td>
+<td>Diseño de la revisión humana</td>
+</tr>
+<tr>
+<td>Transparencia laboral</td>
+<td>El Real Decreto 723/2026, en vigor desde el 5 de octubre de 2026, obliga a informar por escrito de los sistemas algorítmicos o automatizados de decisión y, si deciden jornada o asignación de tareas, de sus pautas, criterios y reglas. El Real Decreto-ley 39/2026, de 17 de noviembre, lo modifica en un alcance no leído</td>
+<td>Art. 3.2.k y BOE-A-2026-19200 <span class="b v">V</span>; RDL 39/2026, solo encabezado <span class="b v">V</span>, contenido <span class="b nv">NV</span></td>
+<td>Si L4 y A0 son «sistemas de decisión»; ficha por función</td>
+</tr>
+<tr>
+<td>Representación y trabajo</td>
+<td>La representación legal tiene derecho a conocer los parámetros y reglas de algoritmos o IA que afecten a condiciones de trabajo o empleo</td>
+<td>Art. 64.4.d ET <span class="b v">V</span></td>
+<td>Kit para el cliente</td>
+</tr>
+<tr>
+<td>Voz y biometría</td>
+<td>La grabación de sonidos se admite solo ante riesgos relevantes para la seguridad, con proporcionalidad. El tratamiento biométrico para identificar es categoría especial. La Audiencia Nacional anuló el 30 de junio de 2026 la guía de la AEPD de noviembre de 2023, por razones de forma y sin entrar en el fondo, y cabe casación</td>
+<td>Art. 89 LOPDGDD, art. 9 RGPD y guía <span class="b v">V</span>; anulación <span class="b r">R</span></td>
+<td>Estado de la guía y encaje del pulsar y hablar</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Riesgos y decisiones abiertas</h2>
+<h3>10.1 Riesgos</h3>
+<table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Mitigación en esta nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que una función de IA acabe evaluando personas sin quererlo</td>
+<td>Puntuaciones sobre eventos, nunca sobre personas, y sin agregado por trabajador. Clasificación por un abogado antes de cada peldaño de riesgo R3</td>
+</tr>
+<tr>
+<td>Fuga de datos personales a proveedores</td>
+<td>Redacción, seudónimos, clases de dato por modelo, encargo de tratamiento, retención cero y modelos propios para voz e imagen</td>
+</tr>
+<tr>
+<td>Inyección de instrucciones por manuales, notas, fotos o voz</td>
+<td>Regla de 2, tareas de un solo propósito, salida validada y sin herramientas de escritura, pruebas por versión</td>
+</tr>
+<tr>
+<td>Sesgo, por ejemplo de acento en voz o de patrones de turnos atípicos</td>
+<td>Medición por grupo en la evaluación, avisos solo «para revisar», sin consecuencias automáticas</td>
+</tr>
+<tr>
+<td>Coste sin control y dependencia de un proveedor</td>
+<td>Topes con degradación al modo sin IA, dos rutas por tarea y conjunto de evaluación para cambiar</td>
+</tr>
+<tr>
+<td>Falsa validación porque los agentes pasan sus pruebas, o falta de capacidad humana para revisar</td>
+<td>Conjunto de oro bloqueado y humano, puertas con datos de campo y arranque limitado a V0, A0 y A1 hasta cubrir arquitectura y seguridad</td>
+</tr>
+<tr>
+<td>Promesas comerciales que superan al diseño</td>
+<td>Lista de lenguaje permitido y ficha de transparencia</td>
+</tr>
+</tbody>
+</table>
+<h3>10.2 Decisiones abiertas para el propietario</h3>
+<ol>
+<li><strong>Política de IA que no evalúa personas.</strong> Se recomienda aprobarla: puntuaciones sobre eventos, sin agregado por trabajador y sin ordenación. La alternativa es aceptar el régimen de alto riesgo, con gestión de riesgos, gobierno de datos, registros, supervisión humana, evaluación de conformidad y registro, lo que hoy es desproporcionado para una empresa sin ingresos. Esta decisión fija si F2, F3 y A3 se construyen y cómo.</li>
+<li><strong>Mover la voz de «fuera del alcance inicial» a E2, solo el peldaño V1.</strong> La decisión se registra en el historial antes de implementar, y se elige entre modelo en el dispositivo, servidor propio en la UE o proveedor en la UE con encargo. Se recomienda servidor propio, que evita terceros.</li>
+<li><strong>Datos de piloto y cláusula de uso para mejora.</strong> Aprobar las señales de la sección 8, el consentimiento y la retención, y encargar al abogado la cláusula que permita evaluar y mejorar, con Kanten como encargado o como responsable propio.</li>
+<li><strong>Pasarela.</strong> Autorizar una prueba de tres días de LiteLLM frente a una pasarela propia.</li>
+<li><strong>PWA o contenedor nativo.</strong> Condiciona la cámara en directo, los modelos locales y el tamaño de la aplicación.</li>
+<li><strong>Revisión humana.</strong> Cubrir arquitectura y seguridad con personas competentes en evaluación de modelos, y registrar la formación en IA del artículo 4.</li>
+<li><strong>Metadatos y topes.</strong> Decidir si las fotos se leen antes de eliminar sus metadatos, y fijar unidades y valores de los topes por cliente, trabajador y tarea.</li>
+<li><strong>Encargo al abogado.</strong> Dictamen sobre A0, L4, F2 y F3, y sobre la ficha de transparencia que exigen el Real Decreto 723/2026 y el artículo 64.4.d del Estatuto.</li>
+<li><strong>Lenguaje comercial.</strong> Adoptar la lista de la sección 2.3.</li>
+</ol>
+<p>Ninguna de estas decisiones tiene hoy estado de aprobada. Las que se aprueben se registran en el historial de decisiones antes de implementarse (CLAUDE.md, sección 9).</p>
+<h2>Anexo A. Nota de descubrimiento: recursos y licencias leídas</h2>
+<p>Licencias leídas hoy del archivo LICENSE de cada repositorio en raw.githubusercontent.com, salvo indicación. Los pesos de modelos tienen licencia propia que no se pudo leer (Hugging Face no era accesible) <span class="b nv">NV</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Uso</th>
+<th>Licencia leída</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>openai/whisper</td>
+<td>Reconocimiento de voz, código y pesos</td>
+<td>MIT, y el README dice que el código y los pesos son MIT <span class="b v">V</span></td>
+<td>Adaptar</td>
+</tr>
+<tr>
+<td>SYSTRAN/faster-whisper</td>
+<td>Servidor propio de voz</td>
+<td>MIT <span class="b v">V</span></td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>ggml-org/whisper.cpp</td>
+<td>Voz en contenedor nativo</td>
+<td>MIT <span class="b v">V</span></td>
+<td>Vigilar</td>
+</tr>
+<tr>
+<td>k2-fsa/sherpa-onnx</td>
+<td>Voz en dispositivo y palabras clave</td>
+<td>Apache 2.0 <span class="b v">V</span></td>
+<td>Vigilar</td>
+</tr>
+<tr>
+<td>huggingface/transformers.js</td>
+<td>Modelos en el navegador</td>
+<td>Apache 2.0 <span class="b v">V</span></td>
+<td>Adoptar tras prueba</td>
+</tr>
+<tr>
+<td>jitsi/jiwer</td>
+<td>Tasa de error de palabras</td>
+<td>Apache 2.0 <span class="b v">V</span></td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>opencv/opencv</td>
+<td>Nitidez, exposición</td>
+<td>Apache 2.0 <span class="b v">V</span></td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>JohannesBuchner/imagehash</td>
+<td>Huella perceptual</td>
+<td>Tipo BSD <span class="b v">V</span></td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>MikeKovarik/exifr</td>
+<td>Metadatos</td>
+<td>MIT <span class="b v">V</span></td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>mlfoundations/open_clip</td>
+<td>Clasificación sin ejemplos</td>
+<td>MIT <span class="b v">V</span>; pesos aparte <span class="b nv">NV</span></td>
+<td>Vigilar</td>
+</tr>
+<tr>
+<td>QwenLM/Qwen2.5-VL</td>
+<td>Modelo de visión y lenguaje</td>
+<td>Apache 2.0 en el repositorio <span class="b v">V</span>; pesos por ficha <span class="b nv">NV</span></td>
+<td>Vigilar</td>
+</tr>
+<tr>
+<td>scikit-learn, PyOD, ruptures</td>
+<td>Anomalías</td>
+<td>BSD-3, BSD-2, BSD-2 <span class="b v">V</span></td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>microsoft/presidio</td>
+<td>Redacción de datos personales</td>
+<td>MIT <span class="b v">V</span></td>
+<td>Adaptar tras prueba</td>
+</tr>
+<tr>
+<td>BerriAI/litellm</td>
+<td>Pasarela</td>
+<td>MIT salvo carpeta <code>enterprise</code> <span class="b v">V</span></td>
+<td>Adaptar tras prueba</td>
+</tr>
+<tr>
+<td>langfuse/langfuse</td>
+<td>Trazas</td>
+<td>MIT salvo carpetas <code>ee</code> <span class="b v">V</span></td>
+<td>Vigilar</td>
+</tr>
+<tr>
+<td>promptfoo, NVIDIA/garak, Azure/PyRIT</td>
+<td>Evaluación y pruebas de manipulación</td>
+<td>MIT, Apache 2.0, MIT <span class="b v">V</span></td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>Vosk, SHAP, Evidently, LLM Guard, Label Studio, CVAT, Ollama, vLLM</td>
+<td>Citados en el texto</td>
+<td>Apache 2.0, MIT o BSD según el proyecto, leídas en cada LICENSE <span class="b v">V</span></td>
+<td>Ver texto</td>
+</tr>
+<tr>
+<td><strong>ultralytics/ultralytics</strong></td>
+<td>Detección de objetos</td>
+<td><strong>AGPL v3</strong> <span class="b v">V</span></td>
+<td><strong>Descartar</strong></td>
+</tr>
+<tr>
+<td><strong>SeldonIO/alibi-detect</strong></td>
+<td>Detección de anomalías</td>
+<td><strong>BSL 1.1</strong> <span class="b v">V</span></td>
+<td><strong>Descartar</strong></td>
+</tr>
+<tr>
+<td><strong>chaofengc/IQA-PyTorch</strong></td>
+<td>Calidad de imagen</td>
+<td><strong>PolyForm Noncommercial</strong> <span class="b v">V</span></td>
+<td><strong>Descartar</strong></td>
+</tr>
+<tr>
+<td>Voxtral de Mistral</td>
+<td>Voz comercial o abierta</td>
+<td>Apache 2.0 en modelos abiertos <span class="b r">R</span></td>
+<td>Vigilar</td>
+</tr>
+<tr>
+<td>microsoft/onnxruntime</td>
+<td>Ejecución de modelos</td>
+<td>No se encontró el archivo en la ruta probada <span class="b nv">NV</span></td>
+<td>Leer antes de adoptar</td>
+</tr>
+</tbody>
+</table>
+<h2>Anexo B. Límites de verificación</h2>
+<ul>
+<li><strong>EUR-Lex</strong> devolvió hoy un desafío anti automatización en todas las rutas y no se pudo releer. El Reglamento 2026/1744 se leyó en la copia del Diario Oficial que descargó la auditoría D, y el Reglamento 2024/1689 en su publicación reproducida por el BOE. El RGPD se leyó en su copia del BOE.</li>
+<li><strong>BOE</strong> y <strong>aepd.es</strong> se leyeron directamente: LOPDGDD, Estatuto consolidado, Real Decreto 723/2026, encabezado del Real Decreto-ley 39/2026, nota de la AEPD de 7 de octubre de 2026, orientaciones sobre IA agéntica de febrero de 2026 y guía de biometría de noviembre de 2023.</li>
+<li><strong>No accesibles</strong> desde esta sesión: huggingface.co, mistral.ai, developer.mozilla.org, webaudio.github.io, artificialintelligenceact.eu, digital-strategy.ec.europa.eu, edpb.europa.eu, data.europa.eu, arxiv.org, op.europa.eu, dirittobancario.it y github.com como página web. La API de GitHub devolvió 403.</li>
+<li><strong>Secundarias <span class="b r">R</span>:</strong> la anulación de la guía de biometría (comentarios de despachos y prensa), el borrador de directrices de la Comisión y Voxtral. <strong>No leído:</strong> la sentencia, las directrices de la Comisión sobre prácticas prohibidas y sobre la definición de sistema de IA, la documentación de LiteLLM y el Real Decreto-ley 39/2026 más allá de su encabezado.</li>
+</ul></section></body></html>

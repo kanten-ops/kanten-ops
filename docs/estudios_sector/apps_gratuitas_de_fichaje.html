@@ -1,0 +1,763 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aplicaciones gratuitas de fichaje</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+ table{font-size:7.5pt} th,td{padding:2pt 3pt}</style></head><body><h1>Aplicaciones gratuitas de fichaje y control horario: qué suelo fijan y dónde se quedan cortas para el trabajo de campo</h1><div class="legend"><span class="b v">V</span> leído hoy en la web oficial. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o inferencia.</div><p>Versión 0.1, borrador para revisión, 24 de noviembre de 2026. Este estudio profundiza en los planes gratuitos y de prueba y no repite el informe general <code>mercado/A_presencia_jornada_turnos.md</code>. No es asesoramiento legal, no cita precios y deja fuera nómina, finanzas y contabilidad. Cada dato lleva su marca: <span class="b v">V</span> leído hoy en la web oficial del proveedor, <span class="b r">R</span> fuente secundaria o resumen de buscador, <span class="b nv">NV</span> sin verificar o inferencia propia. Una afirmación de un proveedor sobre sí mismo sigue siendo marketing aunque la haya leído yo en su web: la marca V dice que la leí, no que sea cierta.</p>
+<h2>1. Resumen y conclusiones</h2>
+<p>Doce aplicaciones estudiadas, siete leídas directamente en su web oficial (Jibble, Clockify, Connecteam, Homebase, Sesame HR, Factorial y Woffu) y cinco por fuente secundaria o con lectura parcial (Kronjop, Bixpe, Rolda, TimeTrex Community y Kimai). De las siete leídas, solo cuatro tienen de verdad un plan gratuito permanente: Jibble, Clockify, Connecteam y Homebase. Sesame, Factorial y Woffu ofrecen prueba gratuita y no plan gratuito, de modo que en España el suelo gratuito lo fijan herramientas extranjeras y no las suites españolas.</p>
+<ol>
+<li><strong>El suelo gratuito es un botón en el móvil con hora, ubicación opcional y exportación, no una prueba del lugar.</strong> Lo que dan gratis las herramientas leídas es registro de entrada y salida, pausas, ubicación puntual y un informe. Ninguna de las siete páginas oficiales muestra cadena de integridad, verificador de un tercero ni grado de garantía por evento.</li>
+<li><strong>Los límites del plan gratuito son de tamaño y de historial, y casi todos se rompen justo en la operación de campo.</strong> Clockify limita a cinco usuarios activos, Connecteam a diez, Homebase a un centro y diez empleados con historial de noventa días, y Jibble anuncia usuarios ilimitados. El kiosco compartido, que es lo que necesita un centro pequeño sin ordenador, es de pago en Clockify, aparece solo en el plan superior para QR y PIN en Woffu y no tiene plan claro en Homebase.</li>
+<li><strong>Kanten no debe competir por el hueco gratuito de Jibble.</strong> Jibble anuncia gratis kiosco, NFC, PIN, geovalla, facial y trabajo sin red para usuarios ilimitados <span class="b v">V</span>. Lo que no anuncia es lo que Kanten vende: NFC autenticado, grado visible, historial inalterable con verificador y prueba ante un tercero. Un cliente de limpieza que solo necesite "un registro" se quedará con lo gratuito, y Kanten tiene que aceptarlo y ganar al cliente que necesita probar el lugar.</li>
+<li><strong>Hay requisitos del registro de jornada que los planes gratuitos no parecen cubrir sin trabajo manual del cliente.</strong> Los más claros son la conservación de cuatro años (Homebase Basic guarda noventa días <span class="b v">V</span>, Clockify Free solo deja informes de 31 días y CSV de pago <span class="b v">V</span>), la corrección con rastro (Clockify Free impide que nadie edite el tiempo de otro <span class="b v">V</span>) y el acceso exportable para la Inspección. Esto es lectura de funciones, no dictamen jurídico.</li>
+<li><strong>Lo que hay que igualar es la fricción cero.</strong> Alta en minutos, un solo botón, tablet compartida como kiosco, PIN por trabajador desde el primer día, panel de "quién ha fichado", recordatorios, exportación a gestoría y marca de entrada hecha sin red. Kanten no vencerá a Jibble en facilidad, pero puede no perder contra ella en la primera semana.</li>
+</ol>
+<h2>2. Método y límites de la evidencia</h2>
+<p>Esta sesión tenía habilitados siete dominios que leí con <code>curl</code> y cabecera de navegador, porque son páginas con mucho JavaScript: <code>jibble.io</code> y <code>help.jibble.io</code>, <code>clockify.me</code>, <code>connecteam.com</code> y <code>help.connecteam.com</code>, <code>joinhomebase.com</code>, <code>sesamehr.es</code>, <code>factorial.es</code> y <code>woffu.com</code>. Extraje el texto de las páginas de precios, de fichaje, de kiosco, de trabajo sin red y de privacidad. Marco V lo que aparece en esas páginas y marco R lo que sale de resúmenes de WebSearch, que a su vez citan directorios y blogs de competidores. Las reseñas de usuarios y las críticas a otro producto que escribe un competidor llevan sesgo comercial, y las marco como tal.</p>
+<p>Hay límites que condicionan la lectura:</p>
+<ul>
+<li><strong>Dominios sin acceso.</strong> El proxy rechazó la conexión a <code>capterra.com</code>, <code>g2.com</code>, <code>protecciondatos-lopd.com</code>, <code>rankia.com</code>, <code>kronjop.com</code>, <code>bixpe.com</code>, <code>apps.apple.com</code>, <code>timetrex.com</code>, <code>kimai.org</code>, <code>skello.es</code>, <code>facilityapps.com</code>, <code>toggl.com</code>, <code>holded.com</code>, <code>tamigo.com</code>, <code>timetac.com</code>, <code>kenjo.io</code>, <code>intratime.es</code> y <code>clockin.es</code>. Todo lo que cito de ellos es R y procede de un buscador. Solo pude leer el archivo LICENSE de Kimai en <code>raw.githubusercontent.com</code>, que es AGPL v3 <span class="b v">V</span>.</li>
+<li><strong>Páginas ilegibles.</strong> La página <code>woffu.com/control-horario/</code> devolvió contenido comprimido que no pude decodificar, de modo que de Woffu solo cuento lo de su página de precios y su portada. La página de seguridad de Sesame devolvió un cuerpo vacío. El centro de ayuda de Jibble que alcancé (<code>help.jibble.io</code>) se presenta como "Jibble 1 Legacy Team" y sus artículos de planes son de 2022 y 2023, de modo que los uso como indicio y no como estado actual.</li>
+<li><strong>Tablas con celdas vacías.</strong> El texto extraído de las tablas de Connecteam y Homebase no distingue qué columna está vacía. Donde eso afecta a una conclusión, lo digo y no asigno la función a un plan.</li>
+<li><strong>Reseñas.</strong> No pude leer reseñas en sus webs ni hilos de foros. Las quejas de la sección 3 vienen de resúmenes de buscador sobre Capterra, G2 y Trustpilot, y de artículos de competidores (Jibble sobre Clockify y Bixpe, Clockify sobre Jibble y Connecteam, Timeero y TimeTrex sobre otros). Todas son R.</li>
+<li><strong>Aplicaciones no instaladas.</strong> No instalé ninguna app ni probé ningún plan, así que no he comprobado cómo se comporta ninguna sin red ni cuánto tarda el alta. Lo que sé de funcionamiento viene de lo que cada proveedor escribe.</li>
+</ul>
+<h2>3. Las doce aplicaciones, una a una</h2>
+<h3>3.1 Jibble (V, <code>jibble.io</code>, <code>help.jibble.io</code>)</h3>
+<p><strong>Plan gratuito y límite.</strong> La página de precios abre con "Free forever, unlimited users" <span class="b v">V</span>, y su FAQ confirma que es gratis para usuarios ilimitados con fichaje móvil y web, hojas de horas básicas e integraciones con Slack, Teams y QuickBooks <span class="b v">V</span>. La parrilla de funciones de esa página lista junto al temporizador el modo sin red, el kiosco, el reconocimiento facial, el selfi, la geovalla, el GPS, "NFC y PIN", las ausencias, los informes y la exportación a XLS o CSV, pero no dice cuáles son de pago [V, la página no muestra el reparto]. La página del kiosco se titula "100% FREE Online Kiosk" y asegura identificación por cara, etiqueta NFC o PIN con sello de hora y ubicación y funcionamiento sin red <span class="b v">V</span>. Los límites de administradores, kioscos y centros no aparecen en ninguna de las páginas que leí. El artículo de ayuda, antiguo, separa tres planes: Basic con reconocimiento facial, GPS, geovalla, claves en el kiosco y modo sin red; Premium con varios administradores, aprobación de hojas de horas, historial ilimitado y exportación; y Ultimate con facturación a clientes y capturas de pantalla [V, 2023, legacy]. Las reseñas hablan de un máximo de dos ubicaciones, un horario de trabajo y un kiosco en el plan gratuito, y de exportaciones y varios administradores reservados al plan de pago [R, Timeero y Clockify, competidores]. Una de ellas da un radio mínimo de geovalla de 300 metros [R, Timeero]. Las fuentes discrepan sobre si la geovalla es gratuita, y mi lectura es que <strong>el límite real del plan gratuito no está publicado en una página que yo haya podido leer</strong>.</p>
+<p><strong>Cómo se ficha y qué pasa sin red.</strong> Botón en el móvil, navegador, aplicación de escritorio, extensión de Chrome, Slack o Teams, y kiosco en tablet o en ordenador con lector NFC externo o cámara <span class="b v">V</span>. Su ayuda sobre trabajo sin red es la más detallada de las siete: sin conexión solo se puede fichar, los recordatorios y las salidas automáticas se desactivan, el GPS depende de la señal del móvil y, si hay restricciones de actividad o GPS, "los miembros del equipo pueden saltárselas y añadir entradas sin esa información cuando están sin red" <span class="b v">V</span>. Las entradas sin red se marcan como tales y, si chocan con una entrada que un administrador añade desde el servidor, la que cuenta es la del servidor y la otra queda con un icono de "conflicto sin red" <span class="b v">V</span>. Es la admisión explícita de la debilidad que Kanten resuelve con la calidad de tiempo marcada.</p>
+<p><strong>Evidencia, datos y cumplimiento.</strong> La portada promete "hojas de pago a prueba de manipulación y un rastro de auditoría completo" y "registros con ubicación, listos para auditoría" [V, marketing]. No leí qué registra cuando alguien edita un fichaje, ni cadena de hashes, ni sellos de un tercero. Los datos de Jibble 2 se guardan en AWS Irlanda y los de la versión antigua en Virginia del Norte [V, política de privacidad]. La política dice también que puede transferir datos personales fuera del EEE con cláusulas contractuales tipo <span class="b v">V</span>. Sobre biometría, afirma que trata plantillas cifradas y no guarda imágenes faciales en bruto para comparar, y su página de biometría ofrece alternativas sin biometría (NFC, RFID, código de barras, PIN) <span class="b v">V</span>. Su menú de recursos enumera una página de "leyes de control horario de la UE" y no leí en las páginas de producto ninguna afirmación sobre el registro de jornada español, ni sobre conservación de cuatro años ni sobre acceso de la Inspección. No vi anuncios en las páginas.</p>
+<p><strong>Muro y críticas.</strong> El muro aparece al querer más administradores, aprobación, historial y exportación, según las reseñas <span class="b r">R</span>. Las críticas repetidas son fallos y bloqueos de la aplicación, sin posibilidad de fichar, sin soporte en el plan gratuito, modo sin red inconsistente según GetApp y errores tras modificar entradas según Trustpilot [R, resúmenes de buscador].</p>
+<h3>3.2 Clockify (V, <code>clockify.me</code>)</h3>
+<p><strong>Plan gratuito y límite.</strong> Es el plan más recortado que leí. La página de precios anuncia el plan gratuito "para hasta 5 usuarios" con tiempo ilimitado, hojas de horas, calendario, aplicación móvil y de escritorio "incluso sin conexión", actividad del equipo e informes <span class="b v">V</span>. El artículo de ayuda "Actualizaciones del plan gratuito" precisa los límites: cinco usuarios activos incluido el propietario, y los demás se desactivan al terminar la prueba automática; 30 llamadas a la API por hora y tres webhooks; informes limitados a 31 días por consulta; exportación a CSV y Excel solo en planes de pago, con PDF disponible; proyectos públicos para todos; y cada usuario edita solo sus propias entradas, con el permiso de editar el tiempo de otros fijado en "nadie" <span class="b v">V</span>. El propio artículo recomienda al propietario exportar los datos del año como CSV "para cumplimiento legal o archivo" <span class="b v">V</span>.</p>
+<p><strong>Cómo se ficha y qué pasa sin red.</strong> Temporizador en la web y en la aplicación, hoja de horas y, solo en planes de pago, kiosco. La parrilla de planes sitúa el kiosco desde Basic, el kiosco personalizable y el QR personal del trabajador para entrar en el kiosco desde Standard, y la captura de foto en el kiosco y el GPS desde Pro <span class="b v">V</span>. No vi NFC, reconocimiento facial ni PIN. El funcionamiento sin red se anuncia para las aplicaciones móviles y de escritorio [V, afirmación de una línea], sin el detalle de Jibble.</p>
+<p><strong>Evidencia, datos y cumplimiento.</strong> El bloqueo de entradas pasadas ("lock time"), la aprobación de hojas de horas y el informe de asistencia y horas extra empiezan en Standard, y el registro de auditoría con el que ver "qué entradas se añadieron a mano y cuándo" solo está en Enterprise <span class="b v">V</span>. La región de datos configurable (UE en Alemania, Reino Unido, Estados Unidos o Australia) es de Pro <span class="b v">V</span>. El plan gratuito, por tanto, no tiene registro de auditoría ni región de la UE elegible. No leí ninguna afirmación sobre el registro de jornada español.</p>
+<p><strong>Muro y críticas.</strong> El muro es aquí tamaño y funciones: el sexto usuario, el kiosco, el CSV, el informe de más de un mes. Al pasar a un plan de pago, todos los usuarios ocupan un puesto de pago y el cupo gratuito deja de aplicarse <span class="b v">V</span>. Los usuarios que ya estaban en el plan gratuito lo han criticado con reseñas de una estrella tras el cambio de abril de 2026 [R, Jibble, competidor].</p>
+<h3>3.3 Connecteam (V, <code>connecteam.com</code>)</h3>
+<p><strong>Plan gratuito y límite.</strong> El "Small Business Plan" es gratis de por vida para hasta diez usuarios y promete "todos los centros y todas las funciones" con un asterisco que remite a la tabla <span class="b v">V</span>. Los planes de pago se cobran por centro de trabajo y por usuario, con un tramo de treinta usuarios en el plan básico <span class="b v">V</span>. Un análisis de un competidor afirma que el tope de diez cuenta también a los empleados que se fueron [R, Workyard], lo que importaría mucho en un sector con rotación; no lo he podido contrastar.</p>
+<p><strong>Cómo se ficha y qué pasa sin red.</strong> Entrada y salida en tiempo real con GPS, estación de kiosco para varios usuarios (marcada como incluida en todos los planes de la tabla), marcas de ubicación GPS, mapa de entradas, y fichaje con NFC con validación del ID y recordatorio de salida olvidada, más salida automática al salir de una geovalla para los fichajes por NFC <span class="b v">V</span>. La tabla no permite saber con certeza cuáles de esas filas incluye el plan gratuito. Mi extracción muestra el kiosco, la indicación de edición de hoja de horas y el fichaje en tiempo real en todos los planes, y las marcas GPS y el NFC en cinco de seis columnas [V, ambiguo]. La página de precios no menciona trabajo sin red, y varias reseñas coinciden en que <strong>no hay modo sin red</strong> <span class="b r">R</span>.</p>
+<p><strong>Evidencia, datos y cumplimiento.</strong> Hay "indicación de edición de hoja de horas" en todos los planes de la tabla <span class="b v">V</span>, que es lo más cercano a un rastro que ofrece un plan gratuito de los leídos, aunque no muestra quién ni por qué. La fila "ver hojas de horas de más de los últimos 30 días" falta en una de las columnas, y no puedo decir cuál [V, ambiguo]. No vi alojamiento, región ni nada sobre registro de jornada español. Un resumen de reseñas señala consumo de batería por el GPS y pérdida del GPS en vivo al pasar de diez usuarios [R, TimeTrex y Timeero, competidores].</p>
+<p><strong>Muro y críticas.</strong> El muro es el usuario once, o antes si cuentan los dados de baja, y el paso del plan básico al avanzado para varios relojes y geovallas <span class="b v">V</span>. Las críticas son la falta de modo sin red, la batería, las notificaciones excesivas y el escalado de coste por centros <span class="b r">R</span>.</p>
+<h3>3.4 Homebase (V, <code>joinhomebase.com</code>)</h3>
+<p><strong>Plan gratuito y límite.</strong> El plan Basic es gratuito para un centro y hasta diez empleados <span class="b v">V</span>. Incluye programación básica, seguimiento básico de tiempo, fichaje en tablet, ordenador o terminal de punto de venta, intercambio de turnos y "gestionar y almacenar hojas de horas hasta 90 días" <span class="b v">V</span>. Los planes de pago se cobran por centro con empleados ilimitados. La parrilla coloca la gestión de hojas de horas de "más de cuatro años" y el fichaje por ubicación en el bloque de tiempo avanzado, junto a las horas extra y los recordatorios, sin distinguir columnas [V, ambiguo], y el texto de la página de fichaje dice que la foto al fichar en una tablet compartida es del plan Essentials o superior <span class="b v">V</span>.</p>
+<p><strong>Cómo se ficha y qué pasa sin red.</strong> Cada empleado recibe un PIN al crear la cuenta y ficha desde cualquier móvil, tablet o terminal sin hardware adicional <span class="b v">V</span>. La página anuncia "modos de kiosco y sin red", GPS y geovalla sin precisar plan ni cómo se comporta sin red [V, afirmación]. Su respuesta al fichaje por compañero es el PIN único por empleado <span class="b v">V</span>, que como todo PIN solo protege mientras nadie lo comparta.</p>
+<p><strong>Evidencia, datos y cumplimiento.</strong> No leí registro de cambios, hash, región de datos ni cualquier mención al registro de jornada español: es un producto de mercado estadounidense. Las reseñas se quejan de imprecisión del GPS, de costes y comisiones y de que el reloj móvil y otras funciones requieren planes de pago <span class="b r">R</span>.</p>
+<p><strong>Muro.</strong> El segundo centro, el empleado número once, la foto al fichar y, según la tabla, el historial de más de noventa días y el fichaje por ubicación.</p>
+<h3>3.5 Sesame HR (V, <code>sesamehr.es</code>)</h3>
+<p><strong>Plan gratuito y límite.</strong> No tiene plan gratuito en lo que leí: la página de precios ofrece "Prueba gratis" y planes por empleado y mes con un importe mínimo mensual, que Sesame presenta como "paga solo por lo que usas" <span class="b v">V</span>. El control horario va incluido desde el plan más bajo, en nivel "Business", y las ausencias y los turnos también, con los turnos marcados como "TREND"; la API y el conector con asistentes de IA no entran en los dos planes más bajos <span class="b v">V</span>. El tope práctico es, por tanto, el mínimo de plantilla que cobra por adelantado, no un límite de uso.</p>
+<p><strong>Cómo se ficha y qué pasa sin red.</strong> Es la oferta de métodos más amplia que leí. Aplicación, panel web, reloj inteligente, WhatsApp, terminal fijo y el "Sesame Kiosco", que convierte cualquier tablet Android o iPad en terminal con cinco métodos: huella con lectores Suprema, reconocimiento facial con antisuplantación, tarjetas NFC compatibles con las existentes, QR dinámico personal desde el móvil y PIN <span class="b v">V</span>. La página no dice qué métodos incluye cada plan [V, la página no lo muestra]. Anuncia "Fichaje 100% offline": la aplicación guarda la hora y sincroniza al recuperar la red, y el PIN "funciona en modo offline" [V, afirmación]. No explica cómo protege la hora sin red.</p>
+<p><strong>Evidencia, datos y cumplimiento.</strong> Es el proveedor que más se acerca a hablar el lenguaje del registro de jornada: dice cumplir "con registros digitales inalterables, trazabilidad total de horas extra y acceso inmediato para Inspección", recuerda que desde 2019 hay que registrar cada día y conservar los registros cuatro años y avisa de que el real decreto digital "a noviembre de 2026 sigue sin aprobarse" [V, marketing]. Su flujo de corrección es que el trabajador solicita el cambio con un justificante y el mánager lo aprueba desde el móvil <span class="b v">V</span>. No leí cómo logra la inalterabilidad, ni dónde se alojan los datos, ni la región. Las reseñas de Capterra España dan 4,3 sobre 5 con 71 opiniones y citan fallos de geolocalización, el fichaje editado por un administrador que siempre figura como "en oficina", fallos constantes de la aplicación y deficiencias en el facial <span class="b r">R</span>.</p>
+<p><strong>Muro.</strong> No hay muro gratuito porque no hay plan gratuito: hay prueba. El muro es el contrato.</p>
+<h3>3.6 Factorial (V, <code>factorial.es</code>)</h3>
+<p><strong>Plan gratuito y límite.</strong> Sin plan gratuito: "Solicitar presupuesto personalizado" y "Pedir una demo", con una sección de preguntas sobre el periodo de prueba cuyas respuestas no se cargaron en el texto que obtuve <span class="b v">V</span>. Todos los planes incluyen su "Factorial Core" (documentos, firma, directorio, informes, comunicados), y el control horario, las ausencias y los turnos son módulos que se contratan <span class="b v">V</span>.</p>
+<p><strong>Cómo se ficha y qué pasa sin red.</strong> Geolocalización y alertas de fichaje fuera de límites en la aplicación, lectura de código QR para registrar el tiempo in situ, fichaje web, notificaciones recordatorias y fichaje automatizado opcional <span class="b v">V</span>. No leí kiosco, NFC, facial ni trabajo sin red [V, la página no los muestra].</p>
+<p><strong>Evidencia, datos y cumplimiento.</strong> Ofrece "aprobación de registro horario", compensación de horas extra e informes "listos para auditorías" y "para posibles inspecciones" [V, marketing], y se presenta como "el programa de control horario top en España". No leí cadena de integridad, conservación de cuatro años ni región de datos. Las reseñas lo elogian en usabilidad y critican el soporte, las subidas de precio de módulos y que su fichaje con geolocalización es para algunos insuficiente <span class="b r">R</span>.</p>
+<h3>3.7 Woffu (V, <code>woffu.com</code>)</h3>
+<p><strong>Plan gratuito y límite.</strong> Tampoco tiene plan gratuito: el "Plan Lite" es para "autónomos o microempresas hasta 10 empleados con una política horaria simple", se cobra por usuario activo con facturación mensual o anual y tiene botón "Pruébalo gratis" <span class="b v">V</span>. El plan Pro y el Enterprise son a medida. El cobro por usuario activo es el modelo más compatible con una plantilla que rota, y Woffu lo anuncia como argumento ("paga solo por los usuarios activos") <span class="b v">V</span>.</p>
+<p><strong>Cómo se ficha y qué pasa sin red.</strong> La tabla de comparación es la más útil de las siete para ver el muro de métodos. En Lite: fichaje por aplicación móvil, ordenador o tablet, restricciones por dirección IP y geolocalización, exportación a Excel y PDF y plantillas básicas de informes. En Pro: centros, horarios, calendarios y convenios ilimitados y reglas de presencia mínima. En <strong>Enterprise: fichaje por código QR y por PIN</strong>, OCR, integración con dispositivos biométricos, API y ERP, y los fichajes por WhatsApp, Slack o Teams "bajo demanda" <span class="b v">V</span>. Los turnos son un módulo "bajo demanda" incluso en Enterprise <span class="b v">V</span>. No leí nada sobre trabajo sin red.</p>
+<p><strong>Evidencia, datos y cumplimiento.</strong> Anuncia cumplimiento del "RD 8/2019", informes "en un clic" para cualquier auditoría y sincronización con A3, SAP, Sage, Meta4 y Neikom [V, marketing]. No leí región de datos ni cadena de integridad. Las opiniones de Capterra España son 4,2 sobre 5 con 16 reseñas, con la aplicación móvil por detrás de la de escritorio como queja principal <span class="b r">R</span>.</p>
+<h3>3.8 Kronjop (R)</h3>
+<p>No pude leer su web (<code>kronjop.com</code> rechazada por el proxy). Las fuentes secundarias describen un sistema con hash encadenado y sello de tiempo RFC 3161 emitido por una autoridad acreditada, informes "listos para Inspección" y fichaje por aplicación y QR [R, comparativas de directorios y blogs]. Sobre el plan gratuito se contradicen: una tabla de julio de 2026 lo marca "No (prueba gratuita)", otra página dice que hay plan gratuito ilimitado en usuarios con fichaje manual y automático, y un comparador lo describe como "plan gratuito bajo petición" <span class="b r">R</span>. Lo trato como <strong>prueba gratuita, no plan gratuito, hasta leer su web</strong>. Es el competidor más cercano al diferencial de libro verificable y es el único de los doce que dice tener algo parecido a una cadena, sin que ninguna fuente independiente lo audite <span class="b r">R</span>.</p>
+<h3>3.9 Bixpe (R)</h3>
+<p><code>bixpe.com</code> no se pudo leer. Un resumen de buscador y un artículo de Jibble sobre Bixpe (competidor) coinciden en que su plan gratuito no tiene límite de usuarios y permite fichar desde móvil, ordenador o tablet, registrar inicio, fin y pausas con motivo, geolocalización en cada fichaje y recordatorios por correo si alguien olvida fichar; el plan Premium añade gestión de proyectos, notificaciones en tiempo real e "historial de fichajes de hasta cuatro años", con una prueba de siete días y posibilidad de volver al plan gratuito <span class="b r">R</span>. Esa frase sugiere que la conservación de cuatro años es una función del plan de pago, y es una inferencia mía <span class="b nv">NV</span>. Las críticas citadas son errores al registrar la jornada y la complejidad de crear horarios <span class="b r">R</span>.</p>
+<h3>3.10 Rolda (R)</h3>
+<p>Aparece en la ficha de la App Store como aplicación gratuita de registro horario para pymes, que permite registrar entradas, salidas y descansos, diseñada para iPad, con un desarrollador en A Coruña [R, resumen de buscador; <code>apps.apple.com</code> bloqueado]. No hay reseñas ni límites visibles, y no puedo confirmar su conformidad con la normativa. Se incluye como muestra de la oferta de microaplicaciones de tienda: son gratuitas, sin muro, y no tienen un solo dato verificable de integridad.</p>
+<h3>3.11 TimeTrex Community (R)</h3>
+<p>Edición comunitaria, de código abierto y autoalojada, con usuarios ilimitados y nómina incluida, sin soporte [R, resumen de buscador y reseña]. La documentación de TimeTrex dice que la aplicación móvil de pago guarda los fichajes en una base local cifrada cuando falta la red y los envía después, y no está claro que la edición comunitaria lo incluya <span class="b r">R</span>. La licencia de TimeTrex sigue sin leerse (las notas de L1 la dejan NV), de modo que no puede entrar en código de Kanten sin esa lectura <span class="b nv">NV</span>.</p>
+<h3>3.12 Kimai (V la licencia, R lo demás)</h3>
+<p>Registro de tiempo por proyecto, autoalojado, sin límite de usuarios, con un modo de fichaje que solo permite registros de entrada y salida y evita ediciones retroactivas según un agregador <span class="b r">R</span>. La licencia es AGPL v3 [V, <code>raw.githubusercontent.com/kimai/kimai/main/LICENSE</code>], y las notas de L1 ya la descartan como código. Mide horas facturables y no presencia, y no documenta kiosco, geolocalización ni trabajo sin red en lo que pude ver <span class="b nv">NV</span>.</p>
+<h3>3.13 Otras que aparecen y no estudié (R)</h3>
+<p>Toggl Track y Shiftbase aparecen en comparativas como opciones con plan gratuito: la primera para tres usuarios según una comparativa de Jibble, y la segunda con plan gratuito para hasta quince empleados pero sin fichaje, que exige el plan de pago [R, competidor]. Holded solo ofrece prueba de catorce días según el mismo tipo de fuente <span class="b r">R</span>. No las cuento entre las doce.</p>
+<h2>4. Matrices comparativas</h2>
+<h3>4.1 Plan gratuito y su límite</h3>
+<table>
+<thead>
+<tr>
+<th>Aplicación</th>
+<th>¿Plan gratuito permanente?</th>
+<th>Usuarios</th>
+<th>Centros</th>
+<th>Historial</th>
+<th>Exportación</th>
+<th>Correcciones</th>
+<th>Ausencias</th>
+<th>Turnos</th>
+<th>Fotos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jibble</td>
+<td>Sí, usuarios ilimitados <span class="b v">V</span></td>
+<td>Ilimitados <span class="b v">V</span></td>
+<td>Límite no publicado en lo leído; dos según reseñas <span class="b r">R</span></td>
+<td>Ilimitado solo en Premium en la ayuda antigua [V, legacy]</td>
+<td>XLS y CSV anunciados, plan no dicho <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Sí, anunciadas <span class="b v">V</span></td>
+<td>Horarios de trabajo, uno en gratuito <span class="b r">R</span></td>
+<td>Selfi anunciado, plan no dicho <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Clockify</td>
+<td>Sí, hasta 5 usuarios <span class="b v">V</span></td>
+<td>5 activos <span class="b v">V</span></td>
+<td>No aplica</td>
+<td>Informes de 31 días <span class="b v">V</span></td>
+<td>PDF; CSV y Excel de pago <span class="b v">V</span></td>
+<td>Cada uno edita lo suyo, nadie edita lo ajeno <span class="b v">V</span></td>
+<td>De pago (Standard) <span class="b v">V</span></td>
+<td>De pago (Pro) <span class="b v">V</span></td>
+<td>Foto en kiosco de pago (Pro) <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Connecteam</td>
+<td>Sí, hasta 10 usuarios <span class="b v">V</span></td>
+<td>10 <span class="b v">V</span></td>
+<td>"Todos" anunciado <span class="b v">V</span>; un reloj [V, ambiguo]</td>
+<td>Más de 30 días, ambiguo <span class="b v">V</span></td>
+<td>Hoja exportable [V, ambiguo]</td>
+<td>Indicación de edición <span class="b v">V</span></td>
+<td>Sí (anunciado) <span class="b v">V</span></td>
+<td>Sí, según plan <span class="b v">V</span></td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Homebase</td>
+<td>Sí, Basic <span class="b v">V</span></td>
+<td>10 <span class="b v">V</span></td>
+<td>1 <span class="b v">V</span></td>
+<td>90 días <span class="b v">V</span></td>
+<td>Hoja exportable <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Solo petición de ausencia no pagada <span class="b v">V</span></td>
+<td>Programación básica <span class="b v">V</span></td>
+<td>De pago (Essentials) <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Sesame HR</td>
+<td>No, prueba <span class="b v">V</span></td>
+<td>Por empleado, mínimo mensual <span class="b v">V</span></td>
+<td>Sin límite leído</td>
+<td>Cuatro años citados como obligación <span class="b v">V</span></td>
+<td>Informes, formato no leído</td>
+<td>Solicitud con justificante y aprobación <span class="b v">V</span></td>
+<td>Sí <span class="b v">V</span></td>
+<td>Módulo <span class="b v">V</span></td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Factorial</td>
+<td>No, presupuesto <span class="b v">V</span></td>
+<td>Por persona <span class="b v">V</span></td>
+<td>Sin límite leído</td>
+<td>No leído</td>
+<td>Informes [V, genérico]</td>
+<td>Aprobación de registro <span class="b v">V</span></td>
+<td>Sí <span class="b v">V</span></td>
+<td>Módulo <span class="b v">V</span></td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Woffu</td>
+<td>No, prueba del plan Lite <span class="b v">V</span></td>
+<td>Lite para hasta 10 <span class="b v">V</span></td>
+<td>Ilimitados solo desde Pro <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Excel y PDF desde Lite <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Sí <span class="b v">V</span></td>
+<td>Módulo bajo demanda <span class="b v">V</span></td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Kronjop</td>
+<td>No, prueba (contradictorio) <span class="b r">R</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Bixpe</td>
+<td>Sí, usuarios ilimitados <span class="b r">R</span></td>
+<td>Ilimitados <span class="b r">R</span></td>
+<td>No leído</td>
+<td>Cuatro años en Premium <span class="b r">R</span></td>
+<td>No leído</td>
+<td>Pausas con motivo <span class="b r">R</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>Captura de foto citada <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Rolda</td>
+<td>Sí, gratuita en tienda <span class="b r">R</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>TimeTrex Community</td>
+<td>Sí, autoalojada <span class="b r">R</span></td>
+<td>Ilimitados <span class="b r">R</span></td>
+<td>Sin límite <span class="b r">R</span></td>
+<td>El que guarde el cliente <span class="b nv">NV</span></td>
+<td>Sí, por ser abierta <span class="b nv">NV</span></td>
+<td>Sí, a cargo del cliente <span class="b nv">NV</span></td>
+<td>Sí <span class="b r">R</span></td>
+<td>Sí <span class="b r">R</span></td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Kimai</td>
+<td>Sí, autoalojada <span class="b r">R</span></td>
+<td>Ilimitados <span class="b r">R</span></td>
+<td>Sin límite <span class="b r">R</span></td>
+<td>El que guarde el cliente <span class="b nv">NV</span></td>
+<td>CSV y Excel <span class="b r">R</span></td>
+<td>Modo de fichaje sin ediciones <span class="b r">R</span></td>
+<td>Sí, módulo <span class="b r">R</span></td>
+<td>No <span class="b r">R</span></td>
+<td>No leído</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Métodos de fichaje y en qué plan están</h3>
+<table>
+<thead>
+<tr>
+<th>Aplicación</th>
+<th>Botón en móvil</th>
+<th>QR</th>
+<th>NFC</th>
+<th>GPS o geovalla</th>
+<th>Facial</th>
+<th>Kiosco o tablet compartida</th>
+<th>PIN</th>
+<th>Sin red</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jibble</td>
+<td>Sí, gratuito <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Anunciado gratuito <span class="b v">V</span></td>
+<td>Anunciado gratuito <span class="b v">V</span></td>
+<td>Anunciado gratuito <span class="b v">V</span></td>
+<td>Anunciado gratuito <span class="b v">V</span></td>
+<td>Anunciado gratuito <span class="b v">V</span></td>
+<td>Sí, con límites; salta restricciones <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Clockify</td>
+<td>Sí, gratuito <span class="b v">V</span></td>
+<td>QR personal en kiosco, Standard <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Pro <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Desde Basic; personalizable en Standard <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Anunciado en las apps <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Connecteam</td>
+<td>Sí <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Sí, plan no dicho <span class="b v">V</span></td>
+<td>Sí, con ambigüedad de plan <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Sí, en la tabla <span class="b v">V</span></td>
+<td>No leído</td>
+<td>No, según reseñas <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Homebase</td>
+<td>Sí <span class="b v">V</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>Bloque avanzado, ambiguo <span class="b v">V</span></td>
+<td>Foto en Essentials o superior, no facial <span class="b v">V</span></td>
+<td>Sí, tablet, ordenador y TPV <span class="b v">V</span></td>
+<td>Sí, gratuito <span class="b v">V</span></td>
+<td>Anunciado, plan no dicho <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Sesame HR</td>
+<td>Sí <span class="b v">V</span></td>
+<td>QR dinámico personal <span class="b v">V</span></td>
+<td>Tarjetas NFC <span class="b v">V</span></td>
+<td>Sí, citado <span class="b v">V</span></td>
+<td>Sí, con antisuplantación <span class="b v">V</span></td>
+<td>Kiosco en tablet Android o iPad <span class="b v">V</span></td>
+<td>Sí <span class="b v">V</span></td>
+<td>Sí, anunciado <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Factorial</td>
+<td>Sí <span class="b v">V</span></td>
+<td>Lectura de QR en la app <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Sí, con alertas <span class="b v">V</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Woffu</td>
+<td>Sí, desde Lite <span class="b v">V</span></td>
+<td>Solo Enterprise <span class="b v">V</span></td>
+<td>No leído</td>
+<td>IP y geolocalización desde Lite <span class="b v">V</span></td>
+<td>Biométricos solo Enterprise <span class="b v">V</span></td>
+<td>Tablet en Lite <span class="b v">V</span></td>
+<td>Solo Enterprise <span class="b v">V</span></td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Kronjop</td>
+<td>Sí <span class="b r">R</span></td>
+<td>Sí, dinámico según una fuente <span class="b r">R</span></td>
+<td>No leído</td>
+<td>Citado <span class="b r">R</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Bixpe</td>
+<td>Sí, también PC y tableta <span class="b r">R</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>Sí, en cada fichaje <span class="b r">R</span></td>
+<td>No leído</td>
+<td>Tableta <span class="b r">R</span></td>
+<td>No leído</td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Rolda</td>
+<td>Sí, iPad <span class="b r">R</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>iPad <span class="b r">R</span></td>
+<td>No leído</td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>TimeTrex Community</td>
+<td>Sí <span class="b r">R</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>Geocerca <span class="b r">R</span></td>
+<td>Biometría en equipos <span class="b r">R</span></td>
+<td>Quiosco, plan no dicho <span class="b r">R</span></td>
+<td>No leído</td>
+<td>Local cifrado en la app de pago <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Kimai</td>
+<td>Sí, web <span class="b r">R</span></td>
+<td>No</td>
+<td>No</td>
+<td>No leído</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No leído</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 Evidencia, datos y cumplimiento</h3>
+<table>
+<thead>
+<tr>
+<th>Aplicación</th>
+<th>Rastro de ediciones</th>
+<th>Sello o integridad</th>
+<th>Alojamiento y región UE</th>
+<th>Dice cumplir el registro español</th>
+<th>Facial y datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jibble</td>
+<td>Marketing de "auditoría completa", sin detalle <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Irlanda (Jibble 2), Virginia (antigua) <span class="b v">V</span></td>
+<td>No leído en producto <span class="b v">V</span></td>
+<td>Plantillas cifradas, alternativas sin biometría <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Clockify</td>
+<td>Auditoría solo Enterprise; bloqueo de entradas desde Standard <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Región UE (Alemania) solo Pro <span class="b v">V</span></td>
+<td>No leído <span class="b v">V</span></td>
+<td>Foto de kiosco en Pro <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Connecteam</td>
+<td>Indicación de edición <span class="b v">V</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Homebase</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No (mercado de EE. UU.) <span class="b nv">NV</span></td>
+<td>Foto desde Essentials <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Sesame HR</td>
+<td>Solicitud con justificante y aprobación <span class="b v">V</span></td>
+<td>"Inalterables", sin mecanismo <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Sí, con cuatro años e Inspección [V, marketing]</td>
+<td>Huella y facial ofrecidos, sin texto de protección de datos en lo leído <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Factorial</td>
+<td>Aprobación de registro <span class="b v">V</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>Sí, "cumple con la ley" [V, marketing]</td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Woffu</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>Sí, RD 8/2019 [V, marketing]</td>
+<td>Biométricos solo Enterprise <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Kronjop</td>
+<td>No leído</td>
+<td>Hash y RFC 3161 declarados <span class="b r">R</span></td>
+<td>No leído</td>
+<td>Sí, "Inspección" <span class="b r">R</span></td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>Bixpe</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>Cuatro años en Premium <span class="b r">R</span></td>
+<td>Captura de foto citada <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Rolda</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>Afirmado en la ficha <span class="b r">R</span></td>
+<td>No leído</td>
+</tr>
+<tr>
+<td>TimeTrex Community</td>
+<td>A cargo del cliente <span class="b nv">NV</span></td>
+<td>No <span class="b nv">NV</span></td>
+<td>El del cliente <span class="b nv">NV</span></td>
+<td>No <span class="b nv">NV</span></td>
+<td>Biometría en equipos de pago <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Kimai</td>
+<td>Modo sin ediciones retroactivas <span class="b r">R</span></td>
+<td>No</td>
+<td>El del cliente <span class="b nv">NV</span></td>
+<td>No <span class="b nv">NV</span></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Qué garantía G1 a G5 alcanzaría realmente cada método y qué ataque lo vence</h2>
+<p>Los grados son los de Kanten: G1 QR fijo, G2 con reglas de anomalía, G3 QR que cambia o puente, G4 placa NFC autenticada o terminal con tarjeta o PDA, G5 ancla local. Pongo el grado equivalente que alcanzaría cada método de los competidores si se midiera con la escala de Kanten. Es una <strong>inferencia mía <span class="b nv">NV</span></strong>: ningún competidor publica un grado, y el equivalente depende de detalles de implementación que las páginas no dan.</p>
+<table>
+<thead>
+<tr>
+<th>Método de los competidores</th>
+<th>Quién</th>
+<th>Grado equivalente en Kanten <span class="b nv">NV</span></th>
+<th>Ataques que lo vencen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Botón en el móvil sin otra señal</td>
+<td>Todas</td>
+<td>G1 como mucho, y solo con hora de servidor</td>
+<td>El compañero que ficha con el móvil o las credenciales de otro; fichar desde casa; editar después</td>
+</tr>
+<tr>
+<td>Botón con GPS o geovalla</td>
+<td>Jibble, Woffu, Factorial, Connecteam, Homebase</td>
+<td>G1 con señal débil, G2 con reglas de anomalía</td>
+<td>Ubicación simulada en Android [R, guías de proveedores citadas en el informe A]; el modo sin red de Jibble, que permite fichar saltándose la restricción de GPS <span class="b v">V</span>; radios de geovalla grandes <span class="b r">R</span>; el compañero con el teléfono</td>
+</tr>
+<tr>
+<td>QR de centro escaneado con el móvil</td>
+<td>Factorial</td>
+<td>G1 si es fijo, G3 si rota en una pantalla con reloj fiable. Las páginas no dicen cuál [V, no consta]</td>
+<td>Foto del QR fijo reenviada a quien no está; QR rotativo compartido en tiempo real si la ventana es larga; el compinche</td>
+</tr>
+<tr>
+<td>QR personal del trabajador leído por una tablet</td>
+<td>Sesame, Clockify (Standard), Woffu (Enterprise)</td>
+<td>G1 a G2: la identidad la da el QR y el lugar la tablet</td>
+<td>Captura de pantalla del QR de otro; el compañero con el móvil ajeno; llevarse la tablet</td>
+</tr>
+<tr>
+<td>PIN en kiosco compartido</td>
+<td>Jibble, Sesame, Homebase, Woffu (Enterprise)</td>
+<td>G1</td>
+<td>El compañero que conoce el PIN o lo ve digitarlo; Homebase presenta el PIN único como su defensa <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>NFC con tarjeta o etiqueta y lector o móvil</td>
+<td>Jibble, Sesame, Connecteam</td>
+<td>G2: "valida el ID de NFC" [V, Connecteam] indica lectura del identificador, no de un mensaje autenticado <span class="b nv">NV</span></td>
+<td>Tarjeta clonada o emulada con un teléfono; pasar la tarjeta al compañero; etiquetas copiables</td>
+</tr>
+<tr>
+<td>Reconocimiento facial con antisuplantación</td>
+<td>Jibble, Sesame</td>
+<td>Fuera de la escala de Kanten, que excluye la biometría. Técnicamente daría identidad fuerte con presencia en el terminal</td>
+<td>Foto, pantalla, vídeo o deepfake frente a la cámara, que los proveedores dicen frenar con "profundidad" y "antisuplantación" [V, marketing]; plantilla filtrada; falsos rechazos en gama baja [R, reseña de Sesame]</td>
+</tr>
+<tr>
+<td>Selfi o foto al fichar</td>
+<td>Jibble, Homebase (Essentials), Clockify (Pro, kiosco)</td>
+<td>Evidencia complementaria, no grado</td>
+<td>Foto de una foto; foto que nadie revisa; datos personales sin base</td>
+</tr>
+<tr>
+<td>Trabajo sin red</td>
+<td>Jibble, Sesame, Clockify, Homebase</td>
+<td>G1 con sello de calidad de tiempo, que no vi</td>
+<td>Cambiar la hora del dispositivo; ubicación simulada y sincronizar después; Jibble marca la entrada como "sin red" pero la deja pasar <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Corrección por administrador</td>
+<td>Todas</td>
+<td>Sin grado: es un problema de trazabilidad</td>
+<td>Edición sin rastro en planes gratuitos: Clockify solo registra auditoría en Enterprise <span class="b v">V</span>; Connecteam solo indica que hubo edición <span class="b v">V</span>; Sesame exige justificante y aprobación <span class="b v">V</span>; ninguna muestra cadena de integridad [V, no consta en lo leído]</td>
+</tr>
+</tbody>
+</table>
+<p>Dos lecturas. La primera: ningún método gratuito leído pasa de G2 sin recurrir a la biometría, y la biometría queda en el terreno de la guía de la AEPD de noviembre de 2023 que ya recoge el informe A <span class="b r">R</span>, que Kanten evita por diseño. La segunda: el ataque más barato, el compañero que ficha por otro, lo frena casi toda la oferta con una sola idea débil, el PIN o el QR personal, y lo frena de verdad la placa NFC autenticada junto a un grado visible, que ningún competidor leído ofrece.</p>
+<h2>6. Lo que hacen bien y debemos igualar</h2>
+<ol>
+<li><strong>Alta en minutos.</strong> Jibble promete configuración en menos de dos minutos [V, marketing] y Homebase da a cada empleado un PIN al crear su cuenta <span class="b v">V</span>. Kanten no puede exigir una visita de instalación para empezar a registrar en el nivel básico.</li>
+<li><strong>Un solo botón y poca pantalla.</strong> Sesame: "fichar te llevará dos segundos" [V, marketing]; Factorial: entrada y salida "deslizando el dedo" <span class="b v">V</span>. En un centro pequeño, el acto debe caber en un toque.</li>
+<li><strong>Kiosco en cualquier tablet.</strong> Sesame, Jibble, Homebase y Clockify convierten una tablet o un ordenador en kiosco, y Jibble acepta un lector NFC externo y una cámara externa <span class="b v">V</span>. Kanten necesita la misma pieza barata para centros sin ordenador.</li>
+<li><strong>Panel de quién ha fichado.</strong> Jibble ofrece un panel en tiempo real con "quién está fichado y en qué trabaja" y Homebase avisa de la entrada tardía <span class="b v">V</span>. Es lo que los supervisores abren cada mañana.</li>
+<li><strong>Recordatorios y notificaciones.</strong> Factorial, Woffu, Jibble y Homebase envían recordatorios de fichar <span class="b v">V</span>. Atacan el fallo más repetido, el olvido.</li>
+<li><strong>Resolución visible de conflictos sin red.</strong> Jibble explica qué cuenta cuando hay una entrada sin red y otra del servidor y deja decidir <span class="b v">V</span>. Kanten debe documentar lo mismo, con el grado visible.</li>
+<li><strong>Indicación de que un fichaje fue editado.</strong> Connecteam la incluye en todos los planes <span class="b v">V</span>. Es un mínimo que Kanten supera con una corrección por adición con autor y motivo.</li>
+<li><strong>Cobro por usuario activo.</strong> Woffu lo hace argumento <span class="b v">V</span>, y encaja con una plantilla de limpieza que rota. Kanten ya prevé trabajador activo y sede; conviene enseñarlo con ejemplos.</li>
+<li><strong>Integraciones de exportación.</strong> Woffu cita A3, SAP, Sage, Meta4 y Neikom <span class="b v">V</span>; Jibble, QuickBooks, Xero y Deel <span class="b v">V</span>. Para el cliente español, la gestoría es la integración que decide.</li>
+<li><strong>Un plan gratuito que no engaña.</strong> Connecteam y Homebase dicen el tope de usuarios y centros en la misma página de precios <span class="b v">V</span>. Clockify, en cambio, lo ha recortado y ha recibido críticas por avisar poco <span class="b r">R</span>.</li>
+</ol>
+<h2>7. Lo que no cubren para la operación de campo con centros pequeños</h2>
+<p>Esta sección usa el suelo gratuito como referencia y dice, con la evidencia leída, qué falta para el caso de Kanten: muchos centros de una a pocas personas, sin ordenador fijo y con rotación.</p>
+<p><strong>Kiosco por centro.</strong> El kiosco es la pieza natural para un centro sin ordenador y es donde los planes gratuitos se cierran. Clockify lo pone desde su plan más bajo de pago y el QR del kiosco en Standard <span class="b v">V</span>. Woffu coloca QR y PIN en Enterprise <span class="b v">V</span>. Sesame necesita una tablet por centro y cobra con un importe mínimo mensual <span class="b v">V</span>. Jibble es la excepción: el kiosco se anuncia gratuito, y su límite de kioscos no consta en lo leído. Para un cliente con veinte centros, el cálculo de una tablet por centro con su gestión no aparece en ningún plan gratuito.</p>
+<p><strong>QR o placa por punto.</strong> Los métodos de las páginas leídas identifican a la persona (QR personal, tarjeta, PIN, cara) y no al punto de trabajo. Ninguna página muestra una placa o un QR fijo por zona con mensaje autenticado que pruebe estar en ese punto. El QR de Factorial y el de Sesame son personales o de centro, y no consta si rotan <span class="b v">V</span>. La idea de Kanten de una placa por zona, con un grado mínimo por zona, no tiene equivalente en lo leído.</p>
+<p><strong>Prueba física del lugar.</strong> La prueba de lugar de la oferta gratuita es el GPS o la geovalla, que las reseñas critican por imprecisión (Sesame, Homebase) <span class="b r">R</span>, que los proveedores de seguridad de Estados Unidos citan como vencible con ubicación simulada <span class="b r">R</span>, y que la propia ayuda de Jibble reconoce que se salta sin red <span class="b v">V</span>. Connecteam añade consumo de batería con el seguimiento continuo <span class="b r">R</span>, que Kanten descarta por diseño.</p>
+<p><strong>Funcionamiento sin red.</strong> Lo anuncian Jibble, Sesame, Clockify y Homebase <span class="b v">V</span> y falta en Connecteam <span class="b r">R</span>. Solo Jibble describe sus límites, y los describe como fallos de seguridad que el cliente debe aceptar. Ninguno describe calidad de tiempo, ancla firmada ni cola cifrada.</p>
+<p><strong>Prueba ante un tercero.</strong> Los informes "listos para la Inspección" son una promesa de formato: Sesame habla de registros "inalterables" y Factorial de informes "para inspecciones" <span class="b v">V</span>, pero ninguna de las páginas leídas muestra un verificador que alguien ajeno al proveedor pueda ejecutar, ni cadena de integridad, ni sello de un tercero. El único que dice algo parecido es Kronjop, y es R <span class="b r">R</span>. Para un cliente de limpieza que debe probar horas por centro a quien le paga el servicio, ninguna función gratuita responde a esa pregunta.</p>
+<p><strong>Rotación.</strong> El modelo por usuario activo (Woffu) y el de usuarios ilimitados (Jibble) soportan la rotación. Los topes duros (Clockify con cinco, Connecteam con diez, Homebase con diez por centro) la penalizan, y el análisis de un competidor sugiere que Connecteam cuenta también a los dados de baja [R, sin contrastar]. Una plantilla de limpieza con rotación alta se queda sin cupo gratuito antes que una oficina.</p>
+<p><strong>Móvil personal.</strong> Salvo el kiosco, la oferta gratuita supone que cada trabajador usa su móvil. La obligación de aportar el móvil propio es una cuestión que el informe A ya recoge como límite de la empresa <span class="b r">R</span>. Kanten ofrece la salida con tarjeta, terminal y puente de cuadrilla, que ningún plan gratuito leído ofrece.</p>
+<h2>8. Riesgos para Kanten y argumentos que justifican pagar</h2>
+<p><strong>Riesgos.</strong></p>
+<ol>
+<li><strong>Que la pyme de limpieza se quede con lo gratuito.</strong> Jibble anuncia gratis, para usuarios ilimitados, casi todo lo que Kanten pone en el nivel de entrada, y Bixpe y Rolda lo ofrecen en España sin muro de usuarios [V, R]. El riesgo es mayor en centros de una persona y sin cliente final exigente.</li>
+<li><strong>El mínimo que fija el suelo gratuito es más alto de lo supuesto.</strong> Kiosco, NFC, PIN, geovalla, selfi, facial y trabajo sin red ya se anuncian gratuitos en Jibble <span class="b v">V</span>, y las suites españolas anuncian conformidad con el registro de jornada con informes "listos para Inspección" <span class="b v">V</span>. Kanten no puede presentar nada de eso como diferencial.</li>
+<li><strong>El discurso de la inalterabilidad se está ocupando.</strong> Sesame habla de registros inalterables y Kronjop declara hash y sello de tiempo [V, R]. El diferencial que queda es demostrarlo ante un tercero.</li>
+<li><strong>El plan de entrada de Kanten sin coste está por decidir.</strong> El panorama competitivo lo marca como mínimo ausente <span class="b r">R</span>.</li>
+<li><strong>La lectura puede estar desfasada.</strong> Hay planes gratuitos en cambio constante: Clockify recortó el suyo en abril de 2026 [V, R]. Cualquier tabla de este estudio caduca en meses.</li>
+<li><strong>No leí el producto, solo sus páginas.</strong> Las funciones anunciadas pueden no existir tal cual o fallar, como indican las reseñas de geolocalización <span class="b r">R</span>.</li>
+</ol>
+<p><strong>Argumentos que sí justifican pagar a Kanten.</strong> Ninguno es verdad hasta que un piloto lo confirme, y por eso van como hipótesis <span class="b nv">NV</span>.</p>
+<ol>
+<li><strong>Probar el lugar y no solo la persona.</strong> La placa autenticada por zona con grado visible responde a la pregunta del cliente final que paga por horas en un centro, cosa que el suelo gratuito no hace.</li>
+<li><strong>Prueba ante un tercero.</strong> Un paquete exportable con verificador, que cualquier tercero ejecuta sin fiarse del proveedor, frente a la promesa de formato "listo para Inspección".</li>
+<li><strong>Centro sin ordenador y con rotación.</strong> Kiosco por centro, tarjeta y puente de cuadrilla, con alta de un trabajador en minutos, frente a topes de usuarios y a una tablet que gestiona el cliente.</li>
+<li><strong>Corrección con rastro por defecto.</strong> Clockify Free no deja corregir y su auditoría es de Enterprise <span class="b v">V</span>; Connecteam solo indica que hubo edición <span class="b v">V</span>.</li>
+<li><strong>Conservación y acceso preparados.</strong> Cuatro años con exportación sin trabajo manual, frente a noventa días en Homebase Basic <span class="b v">V</span> o informes de 31 días en Clockify Free <span class="b v">V</span>.</li>
+<li><strong>Sin biometría ni seguimiento continuo.</strong> Un argumento comercial y jurídico frente a quienes ofrecen facial por defecto, con la reserva de que necesita validación de un abogado.</li>
+<li><strong>Instalación y soporte.</strong> Una oferta que los planes gratuitos no incluyen y que las reseñas echan en falta, aunque Jibble anuncia sesiones de configuración con un experto <span class="b v">V</span>.</li>
+</ol>
+<h2>9. Cuándo un plan gratuito deja a la empresa en riesgo legal: qué requisitos no parece cubrir cada uno</h2>
+<p>Esta sección no es asesoramiento legal ni una valoración de cumplimiento. Marca, para cada plan gratuito, qué requisitos del registro de jornada no he visto cubiertos en lo que leí. Los requisitos que uso son los del artículo 34.9 del Estatuto de los Trabajadores tal como los resumen los propios proveedores y el informe A: registro diario con hora de inicio y fin, conservación durante cuatro años y disponibilidad para la persona trabajadora, sus representantes y la Inspección. El texto de la ley no lo leí hoy, de modo que el requisito es <span class="b nv">NV</span> en su literalidad, aunque Sesame lo cita en su web <span class="b v">V</span>. Falta además el real decreto digital, que Sesame da todavía por no aprobado en noviembre de 2026 <span class="b v">V</span> y cuya redacción final no he leído.</p>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Jibble gratuito</th>
+<th>Clockify Free</th>
+<th>Connecteam Small Business</th>
+<th>Homebase Basic</th>
+<th>Bixpe gratuito</th>
+<th>Autoalojadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hora de inicio y fin cada día</td>
+<td>Cubierto en lo anunciado <span class="b v">V</span></td>
+<td>Cubierto en lo anunciado <span class="b v">V</span></td>
+<td>Cubierto <span class="b v">V</span></td>
+<td>Cubierto <span class="b v">V</span></td>
+<td>Cubierto <span class="b r">R</span></td>
+<td>Cubierto <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Conservación de cuatro años</td>
+<td>Historial ilimitado solo en Premium en la ayuda antigua [V, legacy]; no confirmado <span class="b nv">NV</span></td>
+<td>Informes de 31 días; CSV de pago; exportación anual por el propietario <span class="b v">V</span>. Cuatro años dependen de que el cliente exporte cada año</td>
+<td>Más de 30 días, ambiguo <span class="b v">V</span></td>
+<td>Hojas de horas de 90 días en Basic <span class="b v">V</span></td>
+<td>Cuatro años solo en Premium, según una fuente <span class="b r">R</span></td>
+<td>Depende de las copias del cliente <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Acceso del trabajador a su propio registro</td>
+<td>No leído</td>
+<td>Sin función específica leída; cada usuario edita lo suyo <span class="b v">V</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>Depende de la configuración <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Acceso de representantes e Inspección</td>
+<td>Sin función específica leída</td>
+<td>Sin función específica leída</td>
+<td>Sin función específica leída</td>
+<td>Sin función específica leída</td>
+<td>Sin función específica leída</td>
+<td>A cargo del cliente <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Corrección con motivo y aprobación</td>
+<td>No leído</td>
+<td>Nadie edita el tiempo de otro <span class="b v">V</span></td>
+<td>Solo indicación de edición <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Pausas con motivo <span class="b r">R</span></td>
+<td>A cargo del cliente <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Rastro de quién modificó qué</td>
+<td>No leído</td>
+<td>Auditoría solo Enterprise <span class="b v">V</span></td>
+<td>Indicación de edición, sin autor <span class="b v">V</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Integridad frente a manipulación</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Alojamiento en la UE</td>
+<td>Irlanda en Jibble 2 <span class="b v">V</span></td>
+<td>Región UE solo en Pro <span class="b v">V</span></td>
+<td>No leído</td>
+<td>No leído</td>
+<td>No leído</td>
+<td>El del cliente <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Protección de datos con biometría</td>
+<td>Plantillas cifradas, con alternativas <span class="b v">V</span></td>
+<td>Foto en kiosco de pago <span class="b v">V</span></td>
+<td>No leído</td>
+<td>Foto en Essentials <span class="b v">V</span></td>
+<td>Captura de foto citada <span class="b r">R</span></td>
+<td>No aplica</td>
+</tr>
+</tbody>
+</table>
+<p>Lo que se desprende, siempre como lectura de funciones: el plan gratuito de Clockify es el que menos encaja, porque no deja a nadie corregir una entrada ajena, limita el historial consultable y deja la auditoría para el plan más caro; el de Homebase tiene un historial de 90 días en la parte que leí; y el de Jibble tiene el alojamiento europeo más claro pero no muestra un registro de modificaciones. En todos los casos el propio cliente tendría que organizar la conservación de cuatro años, el acceso de la Inspección y de los representantes, y la explicación a la persona trabajadora, que son obligaciones de la empresa y no de la herramienta. Sesame, Factorial y Woffu declaran cumplir el registro, sin plan gratuito, y su declaración es de marketing <span class="b v">V</span>. El texto de la ley y la redacción final del real decreto deben comprobarse con un abogado laboralista antes de afirmar nada fuera de este documento.</p>
+<h2>10. Pendientes de verificación</h2>
+<ol>
+<li>Leer el límite real de administradores, kioscos y centros del plan gratuito de Jibble en su aplicación o en un plan de precios actual, porque ninguna página leída lo muestra.</li>
+<li>Comprobar en la tabla de Connecteam qué columna incluye cada fila (kiosco, NFC, marcas GPS, hojas de más de 30 días) y si el tope de diez usuarios cuenta a los dados de baja.</li>
+<li>Comprobar en la tabla de Homebase en qué plan están el fichaje por ubicación y las hojas de horas de más de cuatro años, y cómo funciona su modo sin red.</li>
+<li>Abrir <code>kronjop.com</code> y <code>bixpe.com</code> cuando los habilite el proxy, para confirmar su plan gratuito y el sello de tiempo de Kronjop.</li>
+<li>Instalar y probar el alta, el kiosco y el modo sin red de Jibble, Clockify y Homebase en un dispositivo de gama baja con la red cortada.</li>
+<li>Probar si algún kiosco guarda y muestra un registro de modificaciones por administrador, y qué dato sale al exportar.</li>
+<li>Leer reseñas de usuarios en sus webs y en foros, que en esta sesión solo llegaron por resúmenes de buscador.</li>
+<li>Contrastar con un abogado laboralista los requisitos de la sección 9 y la redacción final del real decreto, y la posición de la AEPD sobre fotos al fichar.</li>
+</ol></body></html>
