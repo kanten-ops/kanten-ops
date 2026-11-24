@@ -1,6 +1,6 @@
 # L3, puesta en marcha y soporte
 
-Versión 0.1, 21 de noviembre de 2026. Cómo se da de alta a un cliente, se cargan sus activos y plantillas, se etiqueta, se forma, se da soporte, se mantiene el parque de equipos y etiquetas y se sale. Los plazos, las duraciones y los reparos son propuestas **NV** que se validan en el piloto. Muchos documentos que aquí se citan, como los contratos y la política de uso aceptable, no existen todavía y figuran como requisitos previos al primer cliente de pago (plan, sección 7).
+Versión 0.2, 24 de noviembre de 2026. Cómo se da de alta a un cliente, se cargan sus activos y plantillas, se etiqueta, se forma, se da soporte, se mantiene el parque de equipos y etiquetas y se sale. Los plazos, las duraciones y los reparos son propuestas **NV** que se validan en el piloto. Muchos documentos que aquí se citan, como los contratos y la política de uso aceptable, no existen todavía y figuran como requisitos previos al primer cliente de pago (plan, sección 7).
 
 ## 1. Fases de la implantación
 
@@ -42,9 +42,9 @@ El etiquetado reutiliza el paquete del modelo C, que es la referencia para la vi
 
 * **Dónde:** en el propio equipo o su soporte, a una altura de trabajo. La franja de 0,80 a 1,20 m del paquete es un criterio por analogía y solo aplica si el activo es de uso público.
 * **Superficie:** muy a menudo metal, con separador de ferrita obligatorio y prueba de lectura antes de fijar. Con calor, vibración o humedad, soporte y adhesivo según la ficha del fabricante **[NV]**.
-* **Antimanipulación:** cubierta o soporte atornillado. No hay a la venta una etiqueta NTAG 424 DNA antimanipulación; solo existe el chip TagTamper en oblea **[V, informe G; R para el mercado]**.
+* **Antimanipulación:** cubierta o soporte atornillado. No se encontró una etiqueta NTAG 424 DNA antimanipulación en ShopNFC ni en rfid.it, y NXP solo vende el chip TagTamper en oblea **[V, informe G]**. Identiv lista inlays NTAG 424 DNA TT y Tageos ofrece sellos antimanipulación con un chip sin contrastar con SUN, sin distribución europea ni stock confirmados **[R]**: hay que pedirles presupuesto.
 * **Herramienta de provisión:** el tipo de etiqueta pasa de entrada, salida y ronda a incluir "activo" (propuesta), vinculado al identificador del activo y con la lista de activos del lote.
-* **Respaldo:** un QR resistente junto a la placa, porque el iPhone no lee NFC en web y una placa dañada no debe parar el trabajo.
+* **Respaldo:** un QR resistente junto a la placa, porque el iPhone no lee NFC desde el cliente web (un contenedor nativo lo resolvería) y una placa dañada no debe parar el trabajo.
 
 Del chip importa lo verificado: UID de 7 bytes, contador de 24 bits y uno solo por chip, MAC truncado a 8 bytes, clave de fábrica de ceros, y contador que al llegar a su máximo deja de permitir lecturas sin autenticar **[V, informe G]**. La verificación la hace el servidor, la herramienta de Kanten es la única que escribe claves y no se usan aplicaciones de terceros. Una etiqueta no se reasigna a otro activo: sustituir un equipo exige revocarla y provisionar otra, para no mezclar historiales. Cada instalación se cierra con una foto del punto con la placa colocada, enlazada al registro, y una prueba de lectura con el dispositivo de un operario real. Sin foto, el alta no se cierra.
 

@@ -1,6 +1,6 @@
 # L3, Órdenes y mantenimiento: resumen del paquete
 
-Versión 0.1, borrador del 21 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada está implementado y esto no es asesoramiento jurídico. Cada dato lleva su marca: **V** leído en la fuente en esta sesión, **R** fuente secundaria o dato de otro documento del repositorio, **NV** sin verificar o propuesta propia, **por definir** decisión pendiente. Todo umbral, plazo, precio y regla de este paquete es **NV** salvo que se diga otra cosa.
+Versión 0.2, borrador del 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada está implementado y esto no es asesoramiento jurídico. Cada dato lleva su marca: **V** leído en la fuente en esta sesión, **R** fuente secundaria o dato de otro documento del repositorio, **NV** sin verificar o propuesta propia, **por definir** decisión pendiente. Todo umbral, plazo, precio y regla de este paquete es **NV** salvo que se diga otra cosa.
 
 ## 1. Qué es
 
@@ -62,7 +62,7 @@ Orientación del plan, sin respaldo de clientes: de 4 a 8 € por sede y mes, de
 
 ## 7. Límites de la información
 
-Las licencias de `01_descubrimiento.md` se leyeron del archivo LICENSE el 21 de noviembre de 2026, y los sitios comerciales no se pudieron consultar. Los datos del chip NTAG 424 DNA vienen del informe G de la auditoría, contrastado con NXP. Web NFC, cámara en directo y almacenamiento persistente en iPhone no se han probado. Los textos legales se leyeron en el BOE cuando fue posible (V) y no sustituyen a un abogado.
+Las licencias de `01_descubrimiento.md` se leyeron del archivo LICENSE el 21 de noviembre de 2026, y los sitios comerciales no se pudieron consultar. Los datos del chip NTAG 424 DNA vienen del informe G de la auditoría, contrastado con NXP. Web NFC (cuya exclusividad en Chrome para Android figura como R hasta releer MDN y caniuse), cámara en directo y almacenamiento persistente en iPhone no se han probado. Los textos legales se leyeron en el BOE cuando fue posible (V) y no sustituyen a un abogado.
 
 ## 8. Decisiones abiertas
 

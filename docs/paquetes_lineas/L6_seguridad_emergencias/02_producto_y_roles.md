@@ -1,6 +1,6 @@
 # L6: producto y roles
 
-Versión 0.1, 21 de noviembre de 2026. Describe qué hace L6, quién interviene y qué ve cada uno, incluido el caso sin red. Los tiempos son **propuestas NV** que debe fijar la evaluación de riesgos de cada cliente y confirmar el plan de pruebas. El vocabulario del esquema es neutro: sede, zona, trabajador, evento.
+Versión 0.2, 24 de noviembre de 2026. Describe qué hace L6, quién interviene y qué ve cada uno, incluido el caso sin red. Los tiempos son **propuestas NV** que debe fijar la evaluación de riesgos de cada cliente y confirmar el plan de pruebas. El vocabulario del esquema es neutro: sede, zona, trabajador, evento.
 
 ## 1. Principios de diseño
 

@@ -1,0 +1,60 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avatar de Kanten Ops</title><link rel="stylesheet" href="../tokens.css"><style>html,body{margin:0;background:#fff}
+.ap{--ink:var(--k-ink,#12262B);--teal:var(--k-teal,#0B7A6F);--acc:var(--k-accent,#B23F0C);--blue:var(--k-blue,#2455B8);--amb:var(--k-amber,#9A5B00);
+ --gray:var(--k-gray,#44595E);--bd:var(--k-border,#CBD8D9);--b1:var(--k-bg1,#EAF0F0);--b2:var(--k-bg2,#F6F9F9);
+ font-family:var(--k-font-body,Inter,system-ui,Arial,sans-serif);color:var(--ink);box-sizing:border-box;position:relative;overflow:hidden;line-height:1.4}
+.ap *{box-sizing:border-box}
+.ap h1,.ap h2,.ap .tt{font-family:var(--k-font-title,"Space Grotesk",Inter,system-ui,Arial,sans-serif);margin:0;font-weight:700;letter-spacing:-.01em}
+.ap p{margin:0}
+/* portada */
+.ap-portada{width:1920px;height:1080px;background:var(--b2);display:flex}
+.ap-portada .izq{width:1000px;padding:96px 96px 80px;display:flex;flex-direction:column;justify-content:space-between}
+.ap-portada h1{font-size:92px;line-height:1.04;max-width:780px;margin-top:32px}
+.ap-portada .sub{font-size:34px;line-height:1.4;color:var(--gray);max-width:760px;margin-top:32px}
+.ap-portada .barra{width:96px;height:10px;background:var(--teal);border-radius:5px;margin-bottom:40px}
+.ap-portada .pie{display:flex;justify-content:space-between;align-items:flex-end;font-size:26px;color:var(--gray)}
+.ap-portada .chip{border:2px solid var(--amb);color:var(--amb);border-radius:999px;padding:6px 20px;font-size:22px;font-weight:600}
+.ap-portada .der{width:920px;background:var(--b1) center/cover no-repeat;position:relative}
+.ap-portada .aviso{position:absolute;right:24px;bottom:24px;background:rgba(18,38,43,.82);color:#fff;font-size:20px;padding:8px 16px;border-radius:8px}
+/* membrete */
+.ap-membrete{width:794px;height:1123px;background:#fff;padding:56px 64px 48px;display:flex;flex-direction:column;border:1px solid var(--bd)}
+.ap-membrete .cab{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:2px solid var(--teal)}
+.ap-membrete .dat{font-size:11.5px;line-height:1.6;color:var(--gray);text-align:right}
+.ap-membrete .cuerpo{flex:1;padding-top:56px;font-size:13.5px;line-height:1.65;max-width:600px}
+.ap-membrete .cuerpo p{margin-bottom:14px}
+.ap-membrete .pie{border-top:1px solid var(--bd);padding-top:12px;font-size:10px;line-height:1.5;color:var(--gray);display:flex;justify-content:space-between}
+/* tarjeta */
+.ap-tarjetas{display:flex;gap:28px;padding:20px;background:transparent}
+.ap-tarjeta{width:322px;height:208px;border-radius:6px;position:relative;padding:22px 24px;box-shadow:0 1px 3px rgba(18,38,43,.18),0 0 0 1px rgba(18,38,43,.08)}
+.ap-tarjeta.f{background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.ap-tarjeta .nom{font-family:var(--k-font-title,"Space Grotesk",Inter,Arial,sans-serif);font-weight:700;font-size:19px;line-height:1.2}
+.ap-tarjeta .car{font-size:12px;color:var(--gray);margin-top:3px}
+.ap-tarjeta .con{font-size:11.5px;line-height:1.55;color:var(--ink)}
+.ap-tarjeta.d{background:var(--teal);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.ap-tarjeta.d .lema{font-family:var(--k-font-title,"Space Grotesk",Inter,Arial,sans-serif);font-size:19px;line-height:1.25;font-weight:600;max-width:210px}
+/* firma */
+.ap-firma{width:560px;background:#fff;padding:20px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#12262B;border:1px solid var(--bd)}
+.ap-firma table{border-collapse:collapse}
+.ap-firma td{vertical-align:top;padding:0}
+/* placa */
+.ap-placa{width:780px;display:flex;gap:40px;padding:24px;background:var(--b2);align-items:center}
+.ap-cubierta{width:300px;height:300px;border-radius:44px;background:var(--b1);border:2px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;flex:none}
+.ap-cubierta .t1{font-family:var(--k-font-title,"Space Grotesk",Inter,Arial,sans-serif);font-weight:700;font-size:26px}
+.ap-cubierta .t2{font-size:14px;color:var(--gray)}
+.ap-etiqueta{width:360px;height:240px;background:#fff;border:1px solid var(--bd);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;flex:none}
+.ap-etiqueta .fila{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ap-etiqueta .lb{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--gray)}
+.ap-etiqueta .vl{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.ap-etiqueta .qr{width:74px;height:74px;border:1.5px dashed var(--gray);display:flex;align-items:center;justify-content:center;font-size:9px;text-align:center;color:var(--gray);line-height:1.2;flex:none}
+/* terminal */
+.ap-terminal{width:460px;padding:24px;background:var(--b1);display:flex;justify-content:center}
+.ap-dev{width:340px;border-radius:36px;background:var(--ink);padding:18px 16px 22px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.ap-dev .rot{display:flex;align-items:center;justify-content:center;padding:4px 0 2px}
+.ap-dev .pan{background:var(--b2);border-radius:18px;padding:22px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:360px;text-align:center}
+.ap-dev .hora{font-family:var(--k-font-title,"Space Grotesk",Inter,Arial,sans-serif);font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.ap-dev .ms{font-size:18px;font-weight:600}
+.ap-dev .est{font-size:13px;font-weight:600;color:var(--amb);border:1.5px solid var(--amb);border-radius:999px;padding:4px 12px}
+.ap-dev .zona{width:100%;border:2px dashed var(--teal);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;color:var(--gray)}
+.ap-dev .pie{text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#CBD8D9}
+/* avatar */
+.ap-avatares{display:flex;gap:28px;padding:24px;background:var(--b2);align-items:center}
+</style></head><body><div class="ap ap-avatares"><svg viewBox="0 0 512 512" width="180" height="180" aria-label="Avatar"><rect width="512" height="512" fill="#EAF0F0"/><g transform="translate(96 96) scale(5)"><rect width="64" height="64" rx="14" fill="#0B7A6F"/><g fill="#FFFFFF" stroke="#FFFFFF"><circle cx="17.5" cy="36.5" r="6.6"/><path d="M28.5 45.5 L47.5 19.5" fill="none" stroke-width="9" stroke-linecap="round"/></g></g></svg><div style="border-radius:50%;overflow:hidden;width:180px;height:180px"><svg viewBox="0 0 512 512" width="180" height="180" aria-label="Avatar"><rect width="512" height="512" fill="#EAF0F0"/><g transform="translate(96 96) scale(5)"><rect width="64" height="64" rx="14" fill="#0B7A6F"/><g fill="#FFFFFF" stroke="#FFFFFF"><circle cx="17.5" cy="36.5" r="6.6"/><path d="M28.5 45.5 L47.5 19.5" fill="none" stroke-width="9" stroke-linecap="round"/></g></g></svg></div><div style="border-radius:50%;overflow:hidden;width:180px;height:180px"><svg viewBox="0 0 512 512" width="180" height="180" aria-label="Avatar"><rect width="512" height="512" fill="#12262B"/><g transform="translate(96 96) scale(5)"><rect width="64" height="64" rx="14" fill="#F6F9F9"/><g fill="#0B7A6F" stroke="#0B7A6F"><circle cx="17.5" cy="36.5" r="6.6"/><path d="M28.5 45.5 L47.5 19.5" fill="none" stroke-width="9" stroke-linecap="round"/></g></g></svg></div></div></body></html>

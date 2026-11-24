@@ -1,6 +1,6 @@
 # L2 Rondas y puntos de control: marco legal y de datos
 
-Versión 0.1, 21 de noviembre de 2026. Este documento solo marca y resume con su fuente. **No es asesoramiento jurídico.** Cada punto debe revisarlo un abogado en España antes de comercializar la línea. Las marcas son **[V]** leído hoy en texto oficial, **[R]** fuente secundaria o documento interno del repositorio que declara haberlo leído, **[NV]** sin verificar o inferencia. Las inferencias de este documento sobre cómo se aplica una norma a Kanten son siempre **[NV]**, aunque el texto de la norma sea **[V]**.
+Versión 0.2, 24 de noviembre de 2026. Este documento solo marca y resume con su fuente. **No es asesoramiento jurídico.** Cada punto debe revisarlo un abogado en España antes de comercializar la línea. Las marcas son **[V]** leído hoy en texto oficial, **[R]** fuente secundaria o documento interno del repositorio que declara haberlo leído, **[NV]** sin verificar o inferencia. Las inferencias de este documento sobre cómo se aplica una norma a Kanten son siempre **[NV]**, aunque el texto de la norma sea **[V]**.
 
 ## 1. Ley 5/2014, de Seguridad Privada
 

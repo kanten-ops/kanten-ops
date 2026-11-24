@@ -1,6 +1,6 @@
 # L6: plan de pruebas
 
-Versión 0.1, 21 de noviembre de 2026. Autor: ingeniería de pruebas, calidad y seguridad. Estado: propuesta pendiente de aprobación. Nada de lo que aquí se prueba está implementado, de modo que los resultados esperados describen el diseño de `02_producto_y_roles.md` y `03_datos_y_seguridad.md`. Todos los umbrales llevan **NV**: son propuestas que se afinan con la medición de línea base, pero la puerta de activación exige que estén fijados por escrito antes del piloto.
+Versión 0.2, 24 de noviembre de 2026. Autor: ingeniería de pruebas, calidad y seguridad. Estado: propuesta pendiente de aprobación. Nada de lo que aquí se prueba está implementado, de modo que los resultados esperados describen el diseño de `02_producto_y_roles.md` y `03_datos_y_seguridad.md`. Todos los umbrales llevan **NV**: son propuestas que se afinan con la medición de línea base, pero la puerta de activación exige que estén fijados por escrito antes del piloto.
 
 Impresión: A4 vertical para las secciones 1 a 7 y A4 horizontal para las hojas de la sección 8.
 

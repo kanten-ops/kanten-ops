@@ -1,0 +1,212 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Hojas de pruebas L4 Turnos y cuadrantes</title><style>
+@page { size: A4 landscape; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+</style></head><body><section><p class="note">Kanten Ops · L4 Turnos y cuadrantes</p><h1>Hojas de resultados de las pruebas</h1><p class="note">Hoja para imprimir en A4 horizontal. Rellena a bolígrafo y archiva con el acta de entrega.</p><p>Imprimir en A4 horizontal. Cada hoja lleva sesión, fecha, versión, entorno y responsable.</p>
+<h3>12.1 Cabecera de sesión</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sesión nº</td>
+<td></td>
+</tr>
+<tr>
+<td>Fecha y hora</td>
+<td></td>
+</tr>
+<tr>
+<td>Versión probada</td>
+<td></td>
+</tr>
+<tr>
+<td>Entorno (E1, E2, E3)</td>
+<td></td>
+</tr>
+<tr>
+<td>Dispositivos y navegadores</td>
+<td></td>
+</tr>
+<tr>
+<td>Tenants sintéticos usados</td>
+<td></td>
+</tr>
+<tr>
+<td>Responsable y firma</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>12.2 Hoja de reglas (bloque F, casos 20 a 39)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Bloq.</th>
+<th>NA</th>
+<th>Resultado obtenido y versión de regla citada</th>
+<th>Evidencia</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-F-20 a L4-F-39</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Cópiese una fila por caso, del 20 al 39.</p>
+<h3>12.3 Hoja de sin red y sincronización (bloque O)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Bloq.</th>
+<th>NA</th>
+<th>Operaciones enviadas, aplicadas, en conflicto</th>
+<th>Evidencia</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-O-01 a L4-O-13</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Cópiese una fila por prueba, del 01 al 13.</p>
+<h3>12.4 Hoja de seguridad (bloque S)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Nivel observado (Detecta, Marca, No detecta)</th>
+<th>Evidencia</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-S-01 a L4-S-25</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Cópiese una fila por prueba, del 01 al 25. Un resultado "No detecta" que el diseño no declarara detiene el piloto.</p>
+<h3>12.5 Hoja de usabilidad, dispositivos y rendimiento (U, D, R)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Participante o dispositivo</th>
+<th>Éxito</th>
+<th>Tiempo</th>
+<th>Incidencias</th>
+<th>SUS</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-U-01 a L4-U-08, L4-D-01 a L4-D-06, L4-R-01 a L4-R-07</td>
+<td></td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>12.6 Hoja de aceptación del piloto</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Umbral</th>
+<th>Resultado</th>
+<th>Cumple</th>
+<th>Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L4-01 a CA-L4-16</td>
+<td>Ver sección 10</td>
+<td></td>
+<td>☐</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Acta de riesgos aceptados: lista de hallazgos, motivo de aceptación y fecha de revisión, firmada por el responsable del piloto y por el responsable de seguridad.</p><div style="page-break-before:always"></div><h1>Hojas por prueba</h1><p class="note">Una fila por prueba del plan, con su identificador. 104 pruebas.</p><h2>Bloque D: Dispositivos y navegadores</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L4-D-01</td><td>Chrome en Android reciente: Mi turno, voz, solicitud</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-D-02</td><td>iPhone con la PWA instalada y sin instalar: consulta sin red y voz</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-D-03</td><td>Tablet de gama baja: rejilla de 30 por 31</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-D-04</td><td>Ordenador con Edge, Chrome y Firefox: editor completo</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-D-05</td><td>Navegador sin voces en español</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-D-06</td><td>Notificación push concedida, denegada y bloqueada por el sistema</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque F: Funcionales</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L4-F-01</td><td>Crear un cuadrante semanal de la sede A1 y asignar M, T, N, P y L</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-02</td><td>Aplicar una plantilla de rotación de seis tardes y un libre a W1 durante cuatro semanas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-03</td><td>Publicar el cuadrante</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-04</td><td>Cambiar una celda tras publicar y volver a publicar</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-05</td><td>Corregir un turno ya pasado</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-06</td><td>Solicitud de cambio del operario aprobada por el supervisor</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-07</td><td>Solicitud rechazada</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-08</td><td>Permuta entre W1 y W2, y repetirla con una celda modificada entre medias</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-09</td><td>Marcar ausencia imprevista</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-10</td><td>Suplencia con pase de 24 horas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-11</td><td>Importar un archivo con 3 filas inválidas de 100</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-12</td><td>Desactivar y reactivar L4</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-20</td><td>Lun 1 feb T (14:00 a 22:00). Mar 2 feb turno 10:00 a 18:00</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-21</td><td>Lun 1 feb T. Mar 2 feb X1 (09:59 a 17:59)</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-22</td><td>Lun 1 feb T. Mar 2 feb M (06:00 a 14:00)</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-23</td><td>Mismo caso que L4-F-22, y otro con X2 (04:30) el martes</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-24</td><td>Mié 3 feb X3 (08:00 a 18:30, pausa 30 min no computa)</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-25</td><td>Jue 4 feb turno 07:00 a 14:00 sin pausa. Vie 5 feb 07:00 a 13:00 sin pausa. Sáb 6 feb 07:00 a 13:01 sin pausa</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-26</td><td>W1 trabaja C (08:00 a 16:00) de lun 1 a sáb 6 feb y lun 8 feb, libre dom 7. Variante: sáb 6 feb T (14:00 a 22:00) y lun …</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-27</td><td>Variante con bloques de 32 h y de 64 h en 14 días. Otra con 40 h y 64 h</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-28</td><td>X4 (19:00 a 01:00) y X5 (19:00 a 00:59)</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-29</td><td>W1 con 4 turnos N12 (20:00 a 08:00) en 15 días</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-30</td><td>W1 con N del lun 1 al lun 15 feb (15 noches seguidas)</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-31</td><td>P1 el lun 1 feb y M el mar 2 feb. Otro caso P2 el lun 1 feb y M el mar 2 feb</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-32</td><td>W6 (jornada parcial) con P3, y W1 con P3</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-33</td><td>W1 el mié 3 feb en sede A1 de 10:00 a 14:00 y en sede A2 de 12:00 a 16:00</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-34</td><td>W1 el jue 4 feb con M (06:00 a 14:00, pausa 15 no computa) y T (14:00 a 22:00, pausa 15 no computa)</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-35</td><td>W4 menor: vie 5 feb 08:00 a 17:00 con pausa 30 no computa. Otro 06:00 a 10:30 sin pausa. Otro 06:00 a 10:31 sin pausa. L…</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-36</td><td>Sáb 27 mar 2027 N (22:00 a 06:00) y dom 28 mar T (14:00 a 22:00). Sáb 30 oct N y dom 31 oct T</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-37</td><td>Publicar el lun 1 feb a las 10:00 un cambio al jue 4 feb 14:00, otro al sáb 6 feb 14:00 y otro urgente con motivo</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-38</td><td>Versión v1 con descanso 12 h hasta el 28 feb y v2 con 11 h desde el 1 mar. Casos: sáb 27 feb T a dom 28 feb 09:00, y dom…</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-39</td><td>Publicar un cuadrante con 3 avisos, con confirmación reforzada desactivada y activada</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-40</td><td>Entrada 05:55 y salida 14:03</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-41</td><td>Entrada 06:17</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-42</td><td>Sin eventos</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-43</td><td>Evento de entrada sin turno ni ausencia</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-44</td><td>Evento en la sede A2 en la ventana</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-45</td><td>Ausencia A1 y evento ese día</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-46</td><td>L4 desactivado o con fallo y W1 ficha</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-47</td><td>Corregir un evento de L1</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-48</td><td>Revisar una discrepancia</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-49</td><td>Revisar todas las pantallas, exportaciones y esquemas de L4</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-50</td><td>Vista previa de impacto al proponer descanso 11 h</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-51</td><td>Tres niveles: plataforma 12 h, tenant 11 h con fuente, sede 10 h delegada con fuente</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-F-52</td><td>Voz: activar y leer el turno del día siguiente de W1 en una noche</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque O: Sin red y sincronización</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L4-O-01</td><td>Sin red, abrir Mi turno con el cuadrante descargado</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-02</td><td>Sin red, el supervisor edita 10 celdas y vuelve la red</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-03</td><td>Dos supervisores sin red editan la misma celda con valores distintos</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-04</td><td>Dos supervisores sin red editan celdas distintas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-05</td><td>Reintento de la misma operación tras un corte</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-06</td><td>Edición basada en una versión ya sustituida</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-07</td><td>Intentar publicar sin red</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-08</td><td>Cambio urgente sin red</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-09</td><td>Operario pide cambio sin red</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-10</td><td>Reloj del dispositivo adelantado 3 horas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-11</td><td>Reiniciar el navegador con 20 operaciones pendientes</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-12</td><td>Corte durante la sincronización de 50 operaciones</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-O-13</td><td>Notificaciones acumuladas durante la ventana de silencio y sin red</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque R: Rendimiento</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L4-R-01</td><td>Evaluar reglas de un cuadrante de 200 trabajadores por 31 días</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-R-02</td><td>Rejilla de 200 por 31 con desplazamiento</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-R-03</td><td>Publicar un cuadrante de 500 trabajadores</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-R-04</td><td>Sincronizar 1.000 operaciones tras un corte</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-R-05</td><td>Peso del módulo en la PWA</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-R-06</td><td>Notificar a 1.000 trabajadores</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-R-07</td><td>500 tenants con L4 activo, consulta de cuadrante y política de RLS</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque S: Seguridad y ataques</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L4-S-01</td><td>Usuario de A lista y lee por identificador cuadrantes, reglas y solicitudes de B</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-02</td><td>Usuario de A actualiza o borra filas de B</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-03</td><td>Insertar con tenant_id de B, o modificar el claim</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-04</td><td>Supervisor de la sede 1 lee o escribe en la sede 2</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-05</td><td>Operario lee celdas de otro operario</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-06</td><td>UPDATE y DELETE en tablas de solo inserción por cualquier rol, incluido el de servicio</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-07</td><td>Hash enviado por el cliente en una publicación</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-08</td><td>Alterar a mano una fila en una copia de pruebas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-09</td><td>Modificar el contenido de una versión de reglas aprobada</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-10</td><td>Cambio de vigencia retroactiva sin declaración expresa</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-11</td><td>Forzar caché obsoleta de reglas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-12</td><td>Aprobar una versión por su propio autor, con dos administradores en el tenant</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-13</td><td>Publicar versión de plataforma sin segundo SuperAdmin</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-14</td><td>Supervisor intenta cambiarse el rol o asignarse sedes</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-15</td><td>Soporte de plataforma lee celdas sin acceso aprobado</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-16</td><td>Regla con expresión de coste desmedido o profundidad excesiva</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-17</td><td>Importar archivo con fórmulas, tamaño excesivo y filas de otra sede</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-18</td><td>Exportar y abrir en hoja de cálculo celdas que empiezan por símbolos de fórmula</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-19</td><td>Operación de dispositivo con firma inválida o no registrado</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-20</td><td>Revocar dispositivo con 5 operaciones en cola</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-21</td><td>Disputar un aviso: pedir la evidencia</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-22</td><td>Texto de notificaciones en pantalla de bloqueo</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-23</td><td>500 notificaciones en un minuto de un tenant</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-24</td><td>Crear una tabla de L4 sin política</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-S-25</td><td>Consultar el detalle individual del cruce y la consulta de ranking de personas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque U: Usabilidad y accesibilidad</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L4-U-01</td><td>Un supervisor completa y publica un cuadrante de 20 trabajadores y 4 semanas con plantilla</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-U-02</td><td>Un supervisor explica un aviso de descanso: regla, versión, fuente</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-U-03</td><td>Un operario encuentra su próximo turno</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-U-04</td><td>Un operario pide un cambio</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-U-05</td><td>Un supervisor resuelve un conflicto</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-U-06</td><td>Navegación con lector de pantalla del cuadrante y de Mi turno</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-U-07</td><td>Texto al 200 por ciento</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L4-U-08</td><td>Voz: comprensión del texto leído por 5 trabajadores</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table></section></body></html>

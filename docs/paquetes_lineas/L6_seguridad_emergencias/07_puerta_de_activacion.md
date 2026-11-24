@@ -1,6 +1,6 @@
 # L6: puerta de activación
 
-Versión 0.1, 21 de noviembre de 2026. Define la lista de condiciones que deben cumplirse antes de ofrecer L6 a un cliente real, quién responde de cada una y qué evidencia la demuestra. Todas las condiciones están hoy **no cumplidas**: no hay código, ni pruebas, ni dictámenes, ni póliza. Los plazos y umbrales son propuestas **NV**.
+Versión 0.2, 24 de noviembre de 2026. Define la lista de condiciones que deben cumplirse antes de ofrecer L6 a un cliente real, quién responde de cada una y qué evidencia la demuestra. Todas las condiciones están hoy **no cumplidas**: no hay código, ni pruebas, ni dictámenes, ni póliza. Los plazos y umbrales son propuestas **NV**.
 
 ## 1. Cómo funciona la puerta
 

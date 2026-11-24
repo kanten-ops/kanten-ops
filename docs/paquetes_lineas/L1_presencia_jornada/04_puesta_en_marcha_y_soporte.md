@@ -1,6 +1,6 @@
 # L1 Presencia y jornada: puesta en marcha y soporte
 
-Versión 0.1, 21 de noviembre de 2026. Es un proceso propuesto (**NV**) escrito sin clientes ni equipo todavía. Los tiempos son objetivos que Kanten podría cumplir con el equipo real, no garantías. Donde se remite al paquete del modelo C, se cita su sección. Los paquetes de los modelos A, B, D, E, F, G y H están pendientes.
+Versión 0.2, 24 de noviembre de 2026. Es un proceso propuesto (**NV**) escrito sin clientes ni equipo todavía. Los tiempos son objetivos que Kanten podría cumplir con el equipo real, no garantías. Donde se remite al paquete del modelo C, se cita su sección. Los paquetes de los modelos A, B, D, E, F, G y H están pendientes.
 
 ## 1. Alta del cliente de principio a fin
 

@@ -1,6 +1,6 @@
 # L6 Seguridad y emergencias: resumen
 
-Versión 0.1, borrador para revisión, 21 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Este paquete documenta la línea L6 completa y la deja **desactivada por defecto**. No es asesoramiento legal ni de seguridad laboral. Cada dato lleva su marca: **V** leído en la fuente oficial durante esta preparación, **R** fuente secundaria, **NV** sin verificar o propuesta propia. No existe código todavía, de modo que todo comportamiento descrito es diseño y no resultado medido.
+Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Este paquete documenta la línea L6 completa y la deja **desactivada por defecto**. No es asesoramiento legal ni de seguridad laboral. Cada dato lleva su marca: **V** leído en la fuente oficial durante esta preparación, **R** fuente secundaria, **NV** sin verificar o propuesta propia. No existe código todavía, de modo que todo comportamiento descrito es diseño y no resultado medido.
 
 ## 1. Qué es
 

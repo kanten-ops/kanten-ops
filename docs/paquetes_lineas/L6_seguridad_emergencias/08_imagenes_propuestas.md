@@ -1,6 +1,6 @@
 # L6: imágenes propuestas
 
-Versión 0.1, 21 de noviembre de 2026. Siete imágenes realistas para la documentación y, llegado el momento, para la formación del cliente. Son propuestas de generación: no se han generado. Cuando existan, llevarán la nota «imagen de ejemplo creada con IA, no muestra un producto concreto», como las del paquete del modelo C.
+Versión 0.2, 24 de noviembre de 2026. Siete imágenes realistas para la documentación y, llegado el momento, para la formación del cliente. Son propuestas de generación: no se han generado. Cuando existan, llevarán la nota «imagen de ejemplo creada con IA, no muestra un producto concreto», como las del paquete del modelo C.
 
 ## Reglas comunes
 

@@ -1,0 +1,3548 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, L5 Visitantes y accesos</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+</style></head><body><section class="cover"><div><p class="top">Kanten Ops · Paquete de línea de servicio</p><h1>L5 Visitantes y accesos</h1><p class="sub">Línea de servicio: visitantes, accesos y pases temporales. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> Línea L5, Visitantes y accesos</li><li><b>Parte 1.</b> L5, nota de descubrimiento</li><li><b>Parte 2.</b> L5, producto, roles y pantallas</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L5, datos y seguridad</li><li><b>Parte 4.</b> L5, puesta en marcha, soporte y ciclo de vida</li><li><b>Parte 5.</b> L5, plan de pruebas</li><li><b>Parte 6.</b> L5, marco legal y de datos</li><li><b>Parte 7.</b> L5, imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>Línea L5, Visitantes y accesos</h1><p class="note"></p><p>Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para variantes por país. Nada de lo descrito está implementado. No es asesoramiento jurídico.</p>
+<h2>Cómo leer las marcas</h2>
+<ul>
+<li><span class="b v">V</span> leído en la fuente oficial o en el archivo LICENSE durante esta sesión.</li>
+<li><span class="b r">R</span> fuente secundaria, resumen de buscador o documento interno del repositorio sin reverificar.</li>
+<li><span class="b nv">NV</span> sin verificar, propuesta de Kanten o conocimiento general. Todos los umbrales, plazos y precios de este paquete son NV salvo que se indique otra marca.</li>
+</ul>
+<h2>1. Qué es L5</h2>
+<p>L5 es la línea de Kanten Ops que registra quién entra a una sede, a quién visita, cuándo y cuándo sale, y que emite pases temporales de 1 a 24 horas para trabajadores sustitutos. Estos pases se conocen internamente como «Fantasmas» (CLAUDE.md, sección 6). Cada pase deja en el libro de eventos un registro inmutable de la persona del cliente que lo autorizó. L5 reutiliza el motor común: aislamiento por <code>tenant_id</code> con RLS, dispositivos registrados y revocables, cola offline cifrada y libro de solo inserción con hash calculado en el servidor.</p>
+<p>L5 resuelve cuatro problemas concretos:</p>
+<ol>
+<li><strong>Saber quién está dentro.</strong> El cliente obtiene una lista de presentes por sede y zona, que incluye visitantes, contratistas y sustitutos con pase, y que sigue siendo consultable sin red en el último estado sincronizado.</li>
+<li><strong>Dejar evidencia de las visitas</strong> sin recopilar más datos de los necesarios de personas que no tienen relación laboral con el cliente.</li>
+<li><strong>Cubrir suplencias urgentes</strong> sin abrir una puerta trasera. El pase caduca por diseño, se revoca al instante cuando hay red y deja constancia de quién lo autorizó.</li>
+<li><strong>Apoyar el recuento en una evacuación</strong>, sin sustituir el plan de emergencia del cliente ni la línea L6, que está aplazada.</li>
+</ol>
+<h2>2. Quién compra y quién usa</h2>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Compra o usa</th>
+<th>Qué obtiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dirección o gerencia del cliente</td>
+<td>Compra</td>
+<td>Evidencia de accesos y control sobre las suplencias sin añadir carga administrativa.</td>
+</tr>
+<tr>
+<td>Administrador del tenant</td>
+<td>Usa y configura</td>
+<td>Emite pases, define la política de visitas, ve el registro y atiende derechos de los visitantes.</td>
+</tr>
+<tr>
+<td>Encargado de centro o recepción</td>
+<td>Usa a diario</td>
+<td>Registra y recibe visitantes, ve quién está dentro y lanza el pase de lista de emergencia.</td>
+</tr>
+<tr>
+<td>Anfitrión</td>
+<td>Usa a veces</td>
+<td>Invita, confirma la llegada y cierra la visita.</td>
+</tr>
+<tr>
+<td>Prevención de riesgos</td>
+<td>Usa</td>
+<td>Lista de presentes por zona y comprobación de requisitos previos del pase.</td>
+</tr>
+<tr>
+<td>Visitante</td>
+<td>Usa una vez</td>
+<td>Registro rápido, con aviso de privacidad y sin cuenta.</td>
+</tr>
+<tr>
+<td>Sustituto con pase</td>
+<td>Usa 1 a 24 horas</td>
+<td>Pantalla única de pase y fichaje de L1, sin acceso a otros datos de la sede.</td>
+</tr>
+<tr>
+<td>Auditor o inspector temporal</td>
+<td>Consulta</td>
+<td>Vista de solo lectura del registro con verificador de hashes.</td>
+</tr>
+</tbody>
+</table>
+<p>Los segmentos donde L5 tiene mayor peso según el mapa de campos son obra con subcontratas, industria con contratistas, hospitales y centros sociosanitarios, hoteles y oficinas con zonas restringidas (matriz de sector y línea del repositorio, <span class="b r">R</span> interno). La limpieza multicentro, primer segmento comercial, usa L5 sobre todo para suplencias, que es el caso que los clientes potenciales ya han pedido.</p>
+<h2>3. Qué incluye y qué no</h2>
+<p><strong>Incluye:</strong></p>
+<ul>
+<li>Preregistro por parte del anfitrión, con invitación de un solo uso y ventana horaria.</li>
+<li>Registro en el momento (sin invitación) en una tablet de recepción o en el móvil del visitante.</li>
+<li>Identificación según política del tenant: nombre declarado por defecto, con exhibición de documento sin copia como opción.</li>
+<li>Motivo de la visita y anfitrión, entrada, salida y cierre automático con estado «salida no confirmada».</li>
+<li>Lista de presentes y modo de pase de lista de emergencia con vía manual.</li>
+<li>Pases temporales de 1 a 24 horas, con autorizante inmutable, caducidad, revocación y vínculo con L1.</li>
+<li>Entrega del pase por QR, enlace por correo, passkey o SMS, con límites de coste y de abuso.</li>
+<li>Aviso informativo versionado, retención configurable por tipo de dato y borrado que no rompe el libro.</li>
+<li>Configuración en tres niveles, con plantillas versionadas.</li>
+</ul>
+<p><strong>No incluye (decisión de alcance):</strong></p>
+<ul>
+<li><strong>Reconocimiento facial y biometría.</strong> No se ofrecen en L5. El artículo 9.1 del RGPD prohíbe en principio el tratamiento de datos biométricos para identificar de forma unívoca (<span class="b v">V</span>) y el plan de negocio los descarta (<span class="b r">R</span> interno).</li>
+<li><strong>Fotografía del visitante.</strong> Desactivada por defecto. Solo se activa con una marca de plataforma y una declaración del cliente de que ha hecho su evaluación de impacto (apartado 7 de <code>03_datos_y_seguridad.md</code>).</li>
+<li><strong>Apertura de puertas, tornos o cerraduras.</strong> El plan marca la integración con tornos como «Won't» por ahora (<span class="b r">R</span> interno). L5 registra y valida, no acciona.</li>
+<li><strong>Verificar altas en Seguridad Social, contratos o formación.</strong> Kanten registra la declaración del cliente y la aceptación del sustituto, no comprueba la realidad laboral.</li>
+<li><strong>Lista de vigilancia o cribado de visitantes</strong> frente a bases externas.</li>
+<li><strong>Pagos, nómina, facturación a terceros.</strong> Fuera de alcance de este encargo.</li>
+<li><strong>Sistema de alarma o de evacuación certificado.</strong> El recuento es una ayuda y no sustituye el plan de emergencia.</li>
+</ul>
+<h2>4. Modelos de captura y garantía que usa L5</h2>
+<p>L5 usa los modelos A a H como puntos de registro, pero el visitante no lleva un dispositivo registrado ni una tarjeta propia. Por eso la garantía de L5 se define sobre el evento de acceso, con la misma escala G1 a G5 (propuesta, <span class="b nv">NV</span>). El detalle está en <code>02_producto_y_roles.md</code>, sección 6.</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Modelo</th>
+<th>Garantía del evento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visitante en tablet de recepción de la sede</td>
+<td>D con tablet o H, con QR de visita de un solo uso (variante del B)</td>
+<td>G2 a G3</td>
+</tr>
+<tr>
+<td>Visitante con autodeclaración en su móvil por QR fijo</td>
+<td>A</td>
+<td>G1, solo zonas de bajo riesgo</td>
+</tr>
+<tr>
+<td>Sustituto con pase en su móvil Android, tocando placa</td>
+<td>C</td>
+<td>G4</td>
+</tr>
+<tr>
+<td>Sustituto con pase y tarjeta del cliente en terminal</td>
+<td>D o H</td>
+<td>G4</td>
+</tr>
+<tr>
+<td>Zonas críticas con ancla local y corroboración del control de accesos del cliente</td>
+<td>E y F</td>
+<td>G5</td>
+</tr>
+<tr>
+<td>Recogida de eventos de una cuadrilla por el supervisor</td>
+<td>G</td>
+<td>G3</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Paquetes comerciales <span class="b nv">NV</span></h2>
+<p>Los planes siguen el plan de negocio: Esencial (G1 a G2), Reforzado (G3 a G4) y Crítico (G5). La referencia de precio del plan para L5 es de 15 a 40 euros por sede al mes con cuota de pases incluida, y de 0,30 a 0,60 euros por pase adicional, con una cuota igual al 15 % de los trabajadores activos de la sede, mínimo 5 (<span class="b nv">NV</span>, estimación de un agente sin respaldo de clientes). Ninguna de estas cifras está validada.</p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Contenido de L5</th>
+<th>Hardware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Esencial</td>
+<td>Preregistro por correo con QR, registro en tablet o móvil, aviso al anfitrión por correo o notificación, lista de presentes, pases por QR o correo con vinculación a dispositivo</td>
+<td>Ninguno propio, tablet del cliente</td>
+</tr>
+<tr>
+<td>Reforzado</td>
+<td>Lo anterior más QR de visita con ventana corta, terminal fijo con tarjeta de pase NFC, aprobación del anfitrión por zona, doble aprobación opcional de pases y retención configurable</td>
+<td>Terminal de recepción, tarjetas de pase</td>
+</tr>
+<tr>
+<td>Crítico</td>
+<td>Lo anterior más ancla local, corroboración externa, sello de lote, pase de lista de emergencia con vía manual y auditor temporal</td>
+<td>Terminal gestionado, ancla local por sede</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Riesgo de producto, coste de SMS.</strong> El plan estima el SMS en España entre 0,07 y 0,09 euros por mensaje (<span class="b r">R</span> interno) y señala que, con todos los visitantes por SMS, el margen de L5 se vuelve negativo (<span class="b r">R</span> interno). No se analiza aquí el margen. Se trata como riesgo de producto: el diseño usa correo, QR y passkey como canales por defecto, limita el SMS a los pases de sustitutos y a un tope por tenant, y define qué ocurre cuando se agota (<code>02_producto_y_roles.md</code>, sección 5).</p>
+<h2>6. Decisiones abiertas</h2>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Decisión</th>
+<th>Dueño propuesto</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Qué cuenta como autorizante válido: solo el Administrador del tenant o también administradores de sede delegados.</td>
+<td>Producto con el cliente piloto</td>
+<td>Define el permiso <code>emitir_pases</code> por defecto.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Política por defecto de identificación del visitante: nombre declarado o exhibición de documento.</td>
+<td>Producto y abogado</td>
+<td>Minimización y valor probatorio.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Plazo de conservación por defecto de los datos del visitante, propuesto 30 días.</td>
+<td>Abogado y DPO</td>
+<td>Plantilla de política. No hay plazo legal general localizado.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Si el hash del libro con compromiso de datos personales es dato personal tras borrar la clave.</td>
+<td>DPO o abogado</td>
+<td>Validez del borrado criptográfico.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cuándo exigir doble aprobación de pases, y si es obligatoria en Crítico.</td>
+<td>Producto</td>
+<td>Fricción frente a riesgo de suplantación del administrador.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Proveedor de SMS, país de tratamiento y tope por defecto.</td>
+<td>Operaciones y abogado</td>
+<td>Coste y transferencias.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mecanismo exacto de vinculación del pase al dispositivo en iPhone (clave WebCrypto o passkey).</td>
+<td>Arquitectura</td>
+<td>Nivel de garantía en iOS.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sistema de cierre de visitas sin salida y su efecto en el recuento.</td>
+<td>Producto</td>
+<td>Fiabilidad de la lista de presentes.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Tenants federados o un tenant con varias empresas, para contratistas con evidencia compartida.</td>
+<td>Arquitectura</td>
+<td>Modelo de datos y RLS. Ya abierta en el mapa de campos.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Revisión jurídica de las implicaciones de Seguridad Social y de prevención del pase a sustitutos.</td>
+<td>Abogado laboral</td>
+<td>Cláusulas de los Términos y texto de atestación.</td>
+</tr>
+</tbody>
+</table></section><section class="part"><p class="note">Parte 1</p><h1>L5, nota de descubrimiento</h1><p class="note"></p><p>Fecha: 21 de noviembre de 2026. Cumple la regla de descubrimiento de <code>CLAUDE.md</code>, sección 9: antes de definir nada se averigua qué existe, con qué licencia leída del archivo LICENSE, y se decide adoptar, adaptar o construir. No se incorpora código AGPL, GPL ni BSL: se estudia y se reimplementa.</p>
+<h2>1. Método y límites</h2>
+<p>Se leyeron los informes A a F de <code>docs/descubrimiento/</code> y el catálogo de reutilización. Después se hicieron búsquedas web para visitantes y control de acceso y se descargó el archivo de licencia de cada candidato desde <code>raw.githubusercontent.com</code>. La API de GitHub no estaba disponible, así que no hay fechas de último commit ni estrellas. Los sitios comerciales no se pudieron abrir: lo que se dice de ellos viene de resultados de búsqueda y se marca <span class="b r">R</span> o <span class="b nv">NV</span>. Una licencia leída en el archivo LICENSE lleva <span class="b v">V</span>, pero eso no sustituye la revisión jurídica de la política de licencias, que el catálogo ya reserva a un abogado.</p>
+<h2>2. Código abierto de gestión de visitantes</h2>
+<table>
+<thead>
+<tr>
+<th>Proyecto</th>
+<th>Qué hace</th>
+<th>Licencia leída</th>
+<th>Lo que le falta frente a L5</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tcedi/tcedi-ovms</code></td>
+<td>Registro de visitantes con check-in e impresión de badge.</td>
+<td>Apache-2.0, LICENSE de la rama <code>master</code> leído <span class="b v">V</span> (la rama <code>main</code> no existe).</td>
+<td>Una sola organización, sin multi tenant, sin offline, sin pases temporales ni libro inmutable. Pila de otro ecosistema.</td>
+<td><strong>Adaptar</strong>: se toman los campos y el flujo como referencia y se reimplementa. No se importa código.</td>
+</tr>
+<tr>
+<td><code>djsincla/visitas</code></td>
+<td>Registro de visitantes para talleres, Node y SQLite, quiosco para iPad, hosts locales o de Active Directory, un solo contenedor.</td>
+<td>Apache-2.0, LICENSE de la rama <code>main</code> leído <span class="b v">V</span>.</td>
+<td>Un solo sitio, sin tenants, sin RLS, sin offline ni pases. Versión 1.7.0 según su README.</td>
+<td><strong>Adaptar</strong> como referencia del flujo mínimo de quiosco.</td>
+</tr>
+<tr>
+<td><code>neozhu/visitormanagement</code></td>
+<td>Entrada y salida con historial, aplicación .NET con demostración pública.</td>
+<td>Apache-2.0, LICENSE leído <span class="b v">V</span>.</td>
+<td>Pensado para instituciones con guardia en portería, sin offline ni multi tenant.</td>
+<td><strong>Vigilar</strong>, sin uso.</td>
+</tr>
+<tr>
+<td><code>ozzi-/EasyVisit</code></td>
+<td>Visitantes recurrentes, badges, identificadores asignables, contacto elegible, correo y SMS, registro por syslog como pista de auditoría, copia y restauración.</td>
+<td>No existe archivo LICENSE en <code>main</code> ni <code>master</code> (404). El README enlaza <code>EULA_READ_ME.txt</code>, un acuerdo de licencia de usuario final fechado el 20 de abril de 2020 con Suiza como país <span class="b v">V</span> (leídas las primeras líneas). No es una licencia de código abierto reconocida.</td>
+<td>Sin permiso claro de reutilización.</td>
+<td><strong>No usar.</strong> Solo se conserva como referencia de funciones: asignar un identificador físico al visitante y dejar traza de auditoría.</td>
+</tr>
+<tr>
+<td>Frappe HRMS y ERPNext</td>
+<td>Módulos de personal, asistencia y visitas de mantenimiento.</td>
+<td>GPL v3, <code>license.txt</code> de HRMS leído <span class="b v">V</span>.</td>
+<td>Es un ERP completo.</td>
+<td><strong>Solo estudio</strong>, nada de código.</td>
+</tr>
+<tr>
+<td>Odoo</td>
+<td>Kiosco de asistencia como dispositivo con token.</td>
+<td>El archivo LICENSE de la rama <code>master</code> declara LGPLv3 <span class="b v">V</span>. El catálogo decía «licencias propias» <span class="b r">R</span>, por lo que hay que unificar esa fila. La edición Enterprise es propietaria <span class="b nv">NV</span>.</td>
+<td>No se ha verificado que traiga un módulo de visitantes.</td>
+<td><strong>Solo estudio</strong> del patrón de dispositivo con token, que Kanten ya tiene en su diseño.</td>
+</tr>
+</tbody>
+</table>
+<p>Conclusión del apartado: existe código abierto permisivo para el caso más simple, pero ninguna pieza cubre multi tenant con RLS, offline con cola, ledger inmutable, pases con autorizante inmutable ni vínculo con presencia de trabajadores. Reutilizar una de ellas obligaría a aceptar su modelo de datos y su pila. El hueco lo confirma el catálogo: «pases temporales de contratas y suplentes con autorizante» solo se cubre de forma parcial en obra y contratistas (<span class="b nv">NV</span>, informe C).</p>
+<h2>3. Producto comercial de referencia</h2>
+<p>Ninguna de estas fichas se pudo leer en el sitio del fabricante. Se recogen como benchmark para decidir qué funciones son habituales.</p>
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Origen</th>
+<th>Lo que declara según resultados de búsqueda</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Envoy Visitors</td>
+<td>Estados Unidos</td>
+<td>Registro del visitante, firma de documentos, aviso al anfitrión al llegar. En su documentación trata a los proveedores de este tipo de software como encargados del tratamiento y anunció funciones de privacidad con la entrada en vigor del RGPD.</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Eptura Visitor (antes Proxyclick)</td>
+<td>Proxyclick fue adquirida por Condeco en enero de 2022, que se integró después en Eptura. Desde 2025 el producto lleva el nombre Eptura Visitor.</td>
+<td>Preregistro, lectura de documento, listas de vigilancia, integración con control de acceso.</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Vizito</td>
+<td>Bélgica</td>
+<td>Presenta como diferencial el alojamiento en la UE. Es material del propio proveedor.</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Sign In App, The Receptionist</td>
+<td>Varios</td>
+<td>Registro en tablet, listas de evacuación y avisos.</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+</tbody>
+</table>
+<p>Los resultados de búsqueda no confirmaron preregistro por QR ni listas de evacuación para ninguno de los tres primeros, así que esas funciones se consideran habituales en el sector pero no verificadas. El informe C ya situaba esos productos como benchmark (preregistro, QR, aviso al anfitrión, pase temporal, evacuación) y como «para obra y fábricas añaden documentación y formación previa» (<span class="b nv">NV</span>).</p>
+<p><strong>Qué no ofrecen o no se pudo comprobar que ofrezcan:</strong> un pase de suplente atado a la fichada de presencia del mismo sistema, con autorizante inmutable, funcionamiento sin red con validación firmada y niveles de garantía visibles. Esta es la hipótesis de diferenciación de L5. Es una ausencia en las búsquedas, no una prueba de que no exista (mismo aviso que el plan, sección 1).</p>
+<h2>4. Componentes que L5 necesita y su decisión</h2>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Pieza</th>
+<th>Licencia leída</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passkeys y vinculación del pase a un dispositivo</td>
+<td>SimpleWebAuthn</td>
+<td>MIT, <code>LICENSE.md</code> leído <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> (ya en el catálogo).</td>
+</tr>
+<tr>
+<td>Lectura de QR en navegador</td>
+<td><code>qr-scanner</code> de Nimiq</td>
+<td>MIT leído <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> como candidata tras prueba en los dispositivos del plan.</td>
+</tr>
+<tr>
+<td>Lectura de QR, alternativa</td>
+<td><code>jsQR</code> (Apache-2.0 <span class="b v">V</span>) y <code>zxing-js/library</code> (Apache-2.0 <span class="b v">V</span>, el repositorio puede estar en modo de mantenimiento <span class="b nv">NV</span>)</td>
+<td>Leídas</td>
+<td><strong>Reserva.</strong></td>
+</tr>
+<tr>
+<td>Generación de QR</td>
+<td><code>node-qrcode</code></td>
+<td>No se pudo leer el archivo LICENSE (404 en la ruta probada)</td>
+<td><strong>NV.</strong> Leer la licencia antes de adoptar. Un QR sencillo no justifica una dependencia dudosa.</td>
+</tr>
+<tr>
+<td>Normalizar teléfonos del sustituto</td>
+<td><code>libphonenumber-js</code></td>
+<td>MIT leído <span class="b v">V</span>. El repositorio de Google <code>libphonenumber</code> es Apache-2.0 <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> la primera.</td>
+</tr>
+<tr>
+<td>Tareas programadas (caducidad, borrado, cierre de visitas)</td>
+<td><code>pg_cron</code> y <code>pgmq</code> de Supabase</td>
+<td>Servicio de Supabase (catálogo)</td>
+<td><strong>Adoptar.</strong></td>
+</tr>
+<tr>
+<td>Correo transaccional con invitación</td>
+<td>Resend y React Email</td>
+<td>Catálogo: MIT y servicio</td>
+<td><strong>Adoptar.</strong></td>
+</tr>
+<tr>
+<td>SMS</td>
+<td>Proveedor por elegir</td>
+<td>No hay candidato verificado en el catálogo</td>
+<td><strong>Comprar</strong>, solo para pases y con tope. No se nombra proveedor porque no se ha comparado ninguno.</td>
+</tr>
+<tr>
+<td>Cerraduras y control de accesos de terceros</td>
+<td>Seam (SDK MIT, servicio comercial), catálogo: cobertura de marcas europeas por comprobar</td>
+<td>Catálogo</td>
+<td><strong>Vigilar.</strong> Fuera de alcance de esta versión.</td>
+</tr>
+<tr>
+<td>Ledger, autorizante inmutable, política versionada, aislamiento</td>
+<td>Motor común de Kanten</td>
+<td>n/a</td>
+<td><strong>Construir</strong>, ya decidido en el catálogo (sección 3).</td>
+</tr>
+<tr>
+<td>Panel de presentes y tablas</td>
+<td>shadcn/ui, TanStack Table</td>
+<td>MIT</td>
+<td><strong>Adoptar</strong> (catálogo).</td>
+</tr>
+<tr>
+<td>Actas o justificantes en PDF</td>
+<td>pdfmake</td>
+<td>MIT</td>
+<td><strong>Adoptar</strong> para la hoja de evacuación imprimible.</td>
+</tr>
+<tr>
+<td>Sello de tiempo de lote</td>
+<td>FreeTSA al empezar, proveedor cualificado de pago</td>
+<td>Catálogo</td>
+<td><strong>Adoptar</strong> por lotes, no por evento.</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Qué se construye y por qué</h2>
+<ol>
+<li><strong>Flujo de visita con política configurable</strong>, porque la política de identificación, retención y confirmación del anfitrión es lo que cambia entre sectores.</li>
+<li><strong>Pase temporal con autorizante inmutable y vinculación a dispositivo.</strong> No existe hecho en código abierto.</li>
+<li><strong>Validación firmada sin red</strong> de la invitación y del pase, que depende de las claves por dispositivo y por sede del motor común.</li>
+<li><strong>Lista de presentes y pase de lista de emergencia</strong> con indicación de antigüedad de los datos.</li>
+<li><strong>Borrado de datos de terceros sin romper el ledger</strong>, que el catálogo ya señala como pieza propia.</li>
+<li><strong>Guardas anti abuso del canal de entrega</strong> (cuotas, límites de tasa, SMS con tope).</li>
+</ol>
+<h2>7. Pendientes de descubrimiento</h2>
+<ol>
+<li>Leer el archivo LICENSE de <code>node-qrcode</code> o descartarlo.</li>
+<li>Comparar al menos dos proveedores de SMS por coste, entrega en España, registro de remitente y región de tratamiento.</li>
+<li>Abrir las fichas de Eptura Visitor, Envoy y Vizito desde un navegador autorizado y verificar preregistro, evacuación y retención configurable.</li>
+<li>Revisar si Odoo Community incluye algún módulo de visitantes y con qué licencia.</li>
+<li>Confirmar con el abogado que adaptar flujos de proyectos Apache-2.0 sin copiar código no exige más atribución que la del propio texto de la licencia.</li>
+</ol></section><section class="part"><p class="note">Parte 2</p><h1>L5, producto, roles y pantallas</h1><p class="note"></p><p>Todas las cifras, plazos y umbrales de este documento son propuesta de Kanten sin validar con clientes (<span class="b nv">NV</span>), salvo los que citan una fuente. Los diagramas están en <code>diagramas/</code>.</p>
+<h2>1. Principios de producto</h2>
+<ol>
+<li><strong>Registrar y marcar antes que bloquear</strong>, como en el resto de Kanten. L5 solo bloquea donde el cliente lo pide de forma expresa: pases de ventana fija y zonas con aprobación obligatoria del anfitrión.</li>
+<li><strong>Mínimo de datos del tercero.</strong> Un visitante no tiene relación laboral con el cliente. Se pide lo necesario para el fin de seguridad y control de acceso, y se conserva poco tiempo (apartado 7 de <code>03_datos_y_seguridad.md</code>).</li>
+<li><strong>El servidor decide.</strong> Quién emite, cuándo caduca, si un pase sigue vigente y qué tenant es el dueño del dato lo fija el servidor a partir del claim firmado del JWT. Nada de lo que envía la aplicación se toma como dato de confianza.</li>
+<li><strong>Todo pase caduca.</strong> El tope de 24 horas es de plataforma. El cliente puede acortarlo, nunca alargarlo. Prolongar una suplencia exige un pase nuevo con su propio autorizante.</li>
+<li><strong>Sin red, comportamiento definido.</strong> Cada pantalla y cada regla dice qué hace cuando no hay conexión (apartado 4).</li>
+<li><strong>Evidencia con límite honesto.</strong> L5 prueba que un punto de registro registrado emitió un evento y que nadie lo alteró después. No prueba que la persona que dice llamarse así lo sea, salvo que el cliente añada una comprobación de documento en recepción.</li>
+<li><strong>Vocabulario neutro.</strong> Sede, zona, trabajador, visitante, pase, evento. Sin términos de un solo sector.</li>
+</ol>
+<h2>2. Roles y permisos</h2>
+<p>Los roles de CLAUDE.md (Operario, Supervisor, Dispatcher o Call Center, Admin del Tenant, SuperAdmin de plataforma) se amplían con perfiles del cliente final que ya figuran en el marco de dimensiones (Encargado de centro, Prevención de riesgos, Auditor o inspector temporal). Recepción y Anfitrión no son roles nuevos: son permisos que el administrador asigna a un Operario o Supervisor y que se limitan a una sede o zona.</p>
+<table>
+<thead>
+<tr>
+<th>Capacidad</th>
+<th>Visitante</th>
+<th>Anfitrión</th>
+<th>Recepción</th>
+<th>Encargado de centro</th>
+<th>Prevención</th>
+<th>Admin del tenant</th>
+<th>Sustituto con pase</th>
+<th>Auditor temporal</th>
+<th>SuperAdmin plataforma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registrarse por sí mismo</td>
+<td>Sí</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Crear preregistro e invitación</td>
+<td>No</td>
+<td>Sí, para sus visitas</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+<td>Sí</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Ver lista de presentes de la sede</td>
+<td>No</td>
+<td>Solo sus visitas</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí, por zona</td>
+<td>Sí</td>
+<td>No</td>
+<td>Solo lectura con periodo</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Ver identificación completa de un visitante</td>
+<td>No</td>
+<td>Sus visitas</td>
+<td>Sí, mientras está dentro</td>
+<td>Sí</td>
+<td>Sí, por zona</td>
+<td>Sí</td>
+<td>No</td>
+<td>Según política del cliente</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Cerrar o corregir una visita</td>
+<td>No</td>
+<td>Sus visitas</td>
+<td>Sí, con motivo</td>
+<td>Sí, con motivo</td>
+<td>No</td>
+<td>Sí, con motivo</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Lanzar pase de lista de emergencia</td>
+<td>No</td>
+<td>No</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Emitir un pase temporal</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No, salvo delegación</td>
+<td>No</td>
+<td>Sí, con confirmación reforzada</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Revocar un pase</td>
+<td>No</td>
+<td>No</td>
+<td>Sí, de la sede</td>
+<td>Sí, de la sede</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+<td>No</td>
+<td>Solo por kill switch de dispositivo</td>
+</tr>
+<tr>
+<td>Ver quién autorizó un pase</td>
+<td>No</td>
+<td>No</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+<td>Sí</td>
+<td>Solo en soporte registrado</td>
+</tr>
+<tr>
+<td>Cambiar política y plantillas</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Sí</td>
+<td>No</td>
+<td>No</td>
+<td>Solo la plantilla de plataforma</td>
+</tr>
+<tr>
+<td>Exportar datos de un visitante por petición de derechos</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Sí</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas de diseño sobre esta matriz:</p>
+<ul>
+<li><strong>El permiso <code>emitir_pases</code> es nominativo.</strong> Por defecto solo lo tiene el Admin del tenant. Delegarlo en un administrador de sede es una decisión del cliente que queda registrada como cambio de política. Es la decisión abierta 1 del resumen.</li>
+<li><strong>El SuperAdmin de plataforma no emite pases ni ve datos de negocio.</strong> El soporte accede solo con una autorización temporal del cliente, registrada en el libro, siguiendo la regla de CLAUDE.md de que el SuperAdmin no accede a datos de negocio salvo soporte registrado (marco de dimensiones, <span class="b r">R</span> interno).</li>
+<li><strong>Un administrador no puede emitirse un pase a sí mismo.</strong> El sistema compara el contacto del sustituto con el del emisor y rechaza el caso evidente. No lo resuelve del todo (amenaza T3 en <code>03_datos_y_seguridad.md</code>).</li>
+</ul>
+<h2>3. Flujos por rol</h2>
+<h3>3.1 Visitante con preregistro</h3>
+<ol>
+<li>El anfitrión crea la visita: nombre del visitante, empresa opcional, fecha, ventana horaria, zona o zonas permitidas, motivo del catálogo y correo del visitante.</li>
+<li>El sistema envía por correo la invitación, que contiene un código QR y un enlace de un solo uso con el aviso informativo de la primera capa (artículo 14 del RGPD, <span class="b v">V</span>: información dentro de un mes y a más tardar en la primera comunicación con el interesado).</li>
+<li>El visitante llega. En el quiosco de recepción o en el móvil de la persona de recepción, escanea el QR. El punto de registro valida la firma del código, la ventana y que no se haya usado.</li>
+<li>Se muestra la segunda capa de información, el visitante acepta la lectura del aviso y confirma que los datos son correctos. Si la política lo pide, la persona de recepción comprueba el documento sin copiarlo y marca «identificación comprobada».</li>
+<li>El sistema avisa al anfitrión. Si la zona exige aprobación, la visita queda «pendiente de anfitrión» y el visitante espera.</li>
+<li>Se entrega la credencial de visita: QR en pantalla o badge, y, en Reforzado, tarjeta NFC de visita que se devuelve a la salida.</li>
+<li>A la salida, el visitante escanea el QR o la tarjeta, o la recepción lo cierra. Si no se registra salida, la visita se cierra de forma automática con el estado «salida no confirmada» al terminar la ventana más un margen.</li>
+</ol>
+<h3>3.2 Visitante en el momento, sin invitación</h3>
+<ol>
+<li>En la tablet de recepción, la pantalla ofrece «Soy visitante» y «Tengo invitación».</li>
+<li>Pide nombre y apellidos, empresa opcional, motivo y anfitrión. El anfitrión se elige de una lista que muestra solo el nombre de pila y el departamento, y solo de la sede, para que la pantalla no sirva para recorrer la plantilla.</li>
+<li>Se muestra el aviso en dos capas y se pide la confirmación.</li>
+<li>Se notifica al anfitrión por la notificación de la aplicación y, si no la abre en el plazo que fije la política, por correo. SMS al anfitrión solo si el tenant lo activa.</li>
+<li>A partir de aquí, igual que en el flujo anterior.</li>
+</ol>
+<h3>3.3 Anfitrión</h3>
+<p>El anfitrión ve «Mis visitas de hoy» con estado: esperada, llegada pendiente de confirmación, dentro, salida registrada, cerrada automáticamente. Puede confirmar o rechazar una llegada, cambiar la zona permitida dentro de lo que la política le deja, y cerrar la visita. No ve a los visitantes de otros anfitriones.</p>
+<h3>3.4 Recepción y encargado de centro</h3>
+<p>Recibe visitantes en la tablet o con su móvil, ve la lista de presentes, resuelve llegadas sin registro, cierra visitas con motivo y lanza el pase de lista de emergencia. Si el punto de registro no tiene red, sigue trabajando con la lista descargada (apartado 4).</p>
+<h3>3.5 Administrador del tenant</h3>
+<p>Configura la política, las plantillas y los avisos. Emite y revoca pases. Atiende peticiones de derechos de visitantes con la herramienta de exportación y borrado. Revisa la cola de excepciones (visitas sin salida, pases con eventos fuera de ventana, SMS fallidos) y el registro de acciones de administración.</p>
+<h3>3.6 Sustituto con pase</h3>
+<p>El sustituto es un trabajador de empresa que cubre un puesto. El flujo completo está en el diagrama <code>diagramas/flujo_pase_temporal.svg</code>.</p>
+<ol>
+<li><strong>Emisión.</strong> El administrador abre «Emitir pase temporal» y rellena: nombre del sustituto, contacto (correo o teléfono), sede, zonas, duración de 1 a 24 horas, motivo del catálogo (baja, vacaciones, refuerzo, otro), relación con el cliente (propio de otra sede, contratación directa, empresa de trabajo temporal, subcontrata, autónomo, <strong>informativo y declarado por el cliente</strong>) y las atestaciones del apartado 5.3. La aplicación pide confirmación reforzada con el passkey del administrador (verificación de usuario) antes de enviar.</li>
+<li><strong>Entrega.</strong> El sustituto recibe el pase por el canal elegido (apartado 5.2). Recibe un enlace de reclamación de un solo uso con caducidad corta.</li>
+<li><strong>Reclamación.</strong> Abre el enlace en su móvil. La aplicación crea una clave de dispositivo no exportable y la liga al pase. Si el tenant lo exige, también un passkey o un código de seis cifras que el administrador comunicó por otra vía. Desde ese momento el enlace ya no sirve.</li>
+<li><strong>Requisitos previos.</strong> Antes de activarse, el sustituto ve el aviso informativo de sus datos (artículo 14 del RGPD, <span class="b v">V</span>: sus datos los ha dado el cliente, no él) y, si el cliente lo configuró, la información de riesgos del puesto que el cliente cargó. Debe confirmar que la ha recibido. La confirmación se registra. Es una evidencia de entrega y no sustituye la formación (apartado 3 de <code>06_legal_y_datos.md</code>).</li>
+<li><strong>Uso.</strong> Con el pase activo, el sustituto ficha en L1 con el método que la sede tenga (A a H). Cada evento lleva la referencia al pase. Ve una sola pantalla: estado del pase, cuenta atrás hasta la caducidad, botón de entrada y salida y las tareas de la sede si L3 está activa. No ve otros trabajadores ni visitantes.</li>
+<li><strong>Fin.</strong> El pase caduca a la hora fijada por el servidor, o se revoca antes. Después solo se pueden registrar eventos pendientes anteriores a la caducidad que estaban en la cola.</li>
+</ol>
+<h3>3.7 Prevención de riesgos</h3>
+<p>Ve presentes por zona con el motivo de acceso, comprueba que un pase tiene los requisitos previos confirmados, y lanza o supervisa el pase de lista. En zonas de nivel alto puede exigirse que el pase del sustituto incluya la aprobación de Prevención antes de activarse (doble aprobación).</p>
+<h3>3.8 Auditor o inspector temporal</h3>
+<p>Recibe acceso de solo lectura con periodo, a través del propio cliente. Ve el registro de pases con su autorizante, los eventos y el verificador de hashes. Por defecto el nombre completo de los visitantes aparece enmascarado y solo se revela si la política del cliente lo permite.</p>
+<h2>4. Pantallas, contenido y estados</h2>
+<p>Cada pantalla se describe con su contenido, sus estados normales y su estado sin red. «Sin red» significa que el dispositivo no puede hablar con el servidor, no que haya fallado la tablet.</p>
+<h3>P1. Inicio del quiosco de visitas (tablet de recepción, modo kiosco)</h3>
+<ul>
+<li><strong>Contenido.</strong> Logotipo del cliente, dos botones grandes («Soy visitante», «Tengo invitación»), aviso de privacidad abreviado con enlace a la segunda capa, indicador discreto de conexión y de hora de última sincronización, y acceso de recepción con PIN.</li>
+<li><strong>Estados.</strong> Normal. Inactivo: vuelve al inicio a los 60 segundos y borra cualquier dato tecleado. Dispositivo revocado: pantalla bloqueada con el texto «Este terminal no está autorizado» y sin datos locales.</li>
+<li><strong>Sin red.</strong> Funciona. Muestra «Modo sin conexión, los avisos se enviarán más tarde». Las invitaciones se validan con la lista del día descargada y con la firma del código. Los registros se guardan en la cola cifrada.</li>
+</ul>
+<h3>P2. Formulario de visita</h3>
+<ul>
+<li><strong>Contenido.</strong> Nombre y apellidos, empresa opcional, motivo (catálogo del tenant), anfitrión (lista mínima de la sede), zona deseada si la política la pide, campo de identificación según política, casilla de lectura del aviso.</li>
+<li><strong>Estados.</strong> Validación en el campo. Enviado. Error genérico sin datos del sistema.</li>
+<li><strong>Sin red.</strong> Guarda la visita con estado «sin confirmar por servidor». Si la zona exige aprobación del anfitrión, la pantalla indica que recepción debe autorizar de forma manual con su PIN. Esa autorización manual queda como evento con el identificador de recepción.</li>
+</ul>
+<h3>P3. Escáner de invitación o credencial</h3>
+<ul>
+<li><strong>Contenido.</strong> Visor de cámara, instrucciones y resultado en tres colores con texto (válida, caducada, ya usada).</li>
+<li><strong>Estados.</strong> Válida. Fuera de ventana. Ya usada. Firma no reconocida. Revocada.</li>
+<li><strong>Sin red.</strong> Valida firma y ventana en local y comprueba el conjunto de códigos usados guardado en el dispositivo. Los códigos usados en otro punto de registro durante la desconexión no se pueden ver: el servidor detectará la repetición al sincronizar y la marcará (amenaza T1).</li>
+</ul>
+<h3>P4. Aviso al anfitrión</h3>
+<ul>
+<li><strong>Contenido.</strong> «Tu visita X ha llegado a la recepción de Y», botones Confirmar, Rechazar, Bajo a recibirla. Muestra solo nombre y empresa.</li>
+<li><strong>Estados.</strong> Pendiente. Confirmada. Rechazada. Sin respuesta, con escalado a la recepción.</li>
+<li><strong>Sin red del anfitrión.</strong> El aviso se entrega al recuperar la conexión. Recepción lo ve como «sin respuesta» y puede llamar por teléfono o autorizar con PIN.</li>
+</ul>
+<h3>P5. Lista de presentes (recepción, encargado, prevención)</h3>
+<ul>
+<li><strong>Contenido.</strong> Filtros por sede y zona, tabla con persona, tipo (visitante, contratista, sustituto con pase, trabajador), anfitrión o responsable, hora de entrada, hora prevista de salida, estado y calidad del dato. Cabecera con el total y la hora de la última sincronización.</li>
+<li><strong>Estados.</strong> En vivo. Dato con antigüedad, con aviso en color y texto cuando la última sincronización supera el umbral del tenant (propuesta 15 minutos). Lista vacía.</li>
+<li><strong>Sin red.</strong> Muestra los datos del último estado descargado más los registros locales del propio dispositivo, con el aviso de antigüedad. Es la base del pase de lista (P7).</li>
+</ul>
+<h3>P6. Emitir pase temporal (administrador)</h3>
+<ul>
+<li><strong>Contenido.</strong> Formulario del apartado 3.6 punto 1, resumen de la cuota de pases del mes, y vista previa de lo que se va a registrar («Autoriza: nombre del administrador, rol, hora, método de confirmación»).</li>
+<li><strong>Estados.</strong> Borrador. Pendiente de segunda aprobación, si la política la exige. Enviado. Cuota agotada. Canal no disponible. Rechazado por la política, con motivo.</li>
+<li><strong>Sin red.</strong> No se puede emitir. Emitir un pase es una acción de seguridad y exige el servidor. La pantalla ofrece, como alternativa, el flujo de suplente con cuadrilla (modelo G): el supervisor recoge el fichaje del sustituto como evento de supervisor con nota, y L5 genera el pase al recuperar la red, con la hora del evento original.</li>
+</ul>
+<h3>P7. Pase de lista de emergencia</h3>
+<ul>
+<li><strong>Contenido.</strong> Lista de la sede agrupada por zona, con tres botones por persona (localizado, no localizado, ausente), totales y botón de imprimir hoja de evacuación. La hoja la genera el propio dispositivo y está disponible sin red.</li>
+<li><strong>Estados.</strong> Activo. Cerrado, con resumen y quién lo cerró. Con avisos de personas con «salida no confirmada» reciente, que se marcan como «posible presente».</li>
+<li><strong>Sin red.</strong> Imprescindible: funciona con la lista local, con el aviso de antigüedad, y guarda los marcados en la cola. Sincroniza al volver la red. El papel es la vía manual definitiva.</li>
+</ul>
+<h3>P8. Pantalla única del sustituto</h3>
+<ul>
+<li><strong>Contenido.</strong> Nombre de la sede, estado del pase (vigente, caduca en 03:12), botón de entrada y salida, enlace a la información de riesgos recibida.</li>
+<li><strong>Estados.</strong> Pendiente de reclamar. Pendiente de requisitos. Vigente. Caducando en menos de 15 minutos. Caducado. Revocado.</li>
+<li><strong>Sin red.</strong> Comprueba la ventana con la firma del pase y la hora estimada con el ancla del servidor. Si el dispositivo lleva más de N minutos sin sincronizar (propuesta 120, configurable) el pase se pausa en local con el texto «Conecta para continuar». Los eventos registrados antes de la pausa se conservan y se envían al volver la red (apartado 5.5).</li>
+</ul>
+<h3>P9. Cola de excepciones del administrador</h3>
+<p>Visitas sin salida, pases con eventos en cuarentena, entregas fallidas, intentos de reclamación repetidos y avisos de anomalía (apartado 5 de <code>03_datos_y_seguridad.md</code>). Cada fila ofrece una acción y exige un motivo.</p>
+<h3>P10. Derechos de visitantes</h3>
+<p>Búsqueda por nombre y rango de fechas dentro de la sede y la retención vigente, vista del conjunto de datos del visitante, exportación y borrado. Exige que el administrador confirme que ha verificado la identidad del solicitante. Sin red no está disponible.</p>
+<h2>5. El pase temporal con detalle</h2>
+<h3>5.1 Ciclo de vida</h3>
+<p>Estados: <strong>borrador, emitido, entregado, reclamado, activo, caducado, revocado, sustituido.</strong> Las transiciones son eventos del libro, nunca ediciones. «Caducado» se deriva de la hora de fin fijada en la emisión, y el servidor lo registra en una barrida periódica solo para auditoría. «Sustituido» ocurre cuando el administrador reemite por pérdida de teléfono: el pase anterior pasa a revocado y el nuevo lleva referencia al anterior.</p>
+<h3>5.2 Canales de entrega</h3>
+<table>
+<thead>
+<tr>
+<th>Canal</th>
+<th>Cómo funciona</th>
+<th>Fortaleza</th>
+<th>Debilidad</th>
+<th>Uso por defecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QR entregado en persona</td>
+<td>El administrador o el supervisor muestra un QR de reclamación en su pantalla y el sustituto lo escanea</td>
+<td>No viaja por redes de terceros. Se puede ver quién lo reclama</td>
+<td>Exige presencia del emisor</td>
+<td>Preferido en la misma sede</td>
+</tr>
+<tr>
+<td>Enlace por correo</td>
+<td>Correo con el enlace de reclamación de un solo uso</td>
+<td>Sin coste por mensaje significativo, trazable</td>
+<td>Retraso o filtrado de correo. La cuenta de correo puede estar comprometida</td>
+<td>Estándar</td>
+</tr>
+<tr>
+<td>Passkey</td>
+<td>El sustituto registra un passkey en la reclamación y lo usa para activar</td>
+<td>Resiste reenvío y suplantación</td>
+<td>Requiere compatibilidad. El comportamiento en iPhone sin la PWA instalada no está verificado (<span class="b nv">NV</span>)</td>
+<td>Opción Reforzado</td>
+</tr>
+<tr>
+<td>SMS</td>
+<td>Mensaje de texto con enlace</td>
+<td>Llega a quien no usa correo. Rápido en general</td>
+<td>Coste por mensaje, entrega no garantizada, SIM swap, previsualización de enlaces por el operador, fraude por tráfico inflado</td>
+<td>Solo suplencias urgentes, con tope</td>
+</tr>
+<tr>
+<td>Tarjeta NFC en terminal</td>
+<td>El sustituto recibe una tarjeta del cliente emparejada al pase, sin móvil</td>
+<td>Funciona sin móvil personal</td>
+<td>Hardware y devolución</td>
+<td>Reforzado, para quien no tenga móvil</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Riesgo de coste y de fiabilidad del SMS.</strong> El coste de referencia de 0,07 a 0,09 euros por mensaje es <span class="b r">R</span> interno y el plan advierte que L5 pasa a margen negativo si todos los visitantes van por SMS. Además del coste, el SMS tiene tres riesgos de fiabilidad que el diseño asume: no se garantiza que llegue en el minuto en que el cliente lo necesita (<span class="b nv">NV</span>), un atacante puede provocar envíos masivos para encarecer la factura (tráfico inflado, amenaza T6), y el teléfono ligado a una línea sigue siendo suplantable por cambio de SIM (<span class="b r">R</span> interno, modelo de presencia, sección 2.1). Por eso L5 aplica estas reglas:</p>
+<ol>
+<li>El SMS <strong>no se usa con visitantes</strong>. La invitación del visitante va por correo o se entrega al llegar.</li>
+<li>En pases de sustitutos, el SMS solo se envía si el administrador lo elige, con un máximo de dos envíos por pase y un tope mensual por tenant que fija la plantilla (propuesta: el doble de la cuota de pases).</li>
+<li>Al llegar al 80 % del tope el administrador recibe un aviso. Al 100 % el canal SMS se desactiva y la pantalla ofrece correo, QR en persona o tarjeta.</li>
+<li>Se pide el teléfono con validación de formato y de país permitido por el tenant, y se limita la tasa por tenant y por destino para frenar el abuso.</li>
+<li>El consumo de SMS se contabiliza por tenant para poder repercutirlo, como ya recoge el plan para controlar el coste.</li>
+<li>El registro de entrega guarda el resultado del envío y el coste, sin guardar el texto con el enlace.</li>
+</ol>
+<h3>5.3 Atestaciones y requisitos previos</h3>
+<p>Para que Kanten no aparezca como instrumento para trabajar sin alta (hallazgo de la auditoría legal, <span class="b r">R</span> interno), la emisión exige que el administrador marque, con el texto de los Términos vigentes:</p>
+<ul>
+<li><strong>Atestación de alta.</strong> «Confirmo que la relación laboral o mercantil de esta persona con mi empresa se ha formalizado conforme a la normativa aplicable antes de que empiece a trabajar.» Es una declaración del cliente. Kanten no la verifica y lo dice en pantalla.</li>
+<li><strong>Atestación de información preventiva.</strong> «Confirmo que esta persona recibirá la información de riesgos de la sede antes de empezar.» El pase puede exigir que el sustituto confirme haberla recibido.</li>
+<li><strong>Referencia interna opcional.</strong> Un texto libre breve para que el cliente enlace el pase con su propio expediente. No se piden contratos ni documentos.</li>
+</ul>
+<p>Si el administrador no marca las casillas, el sistema no emite el pase. Lo que no puede hacer es comprobar que lo declarado sea cierto. La responsabilidad laboral y legal es del cliente, conforme a CLAUDE.md, sección 6, y la aceptación de los Términos por tenant es condición para activar L5 (apartado 1 de <code>04_puesta_en_marcha_y_soporte.md</code>).</p>
+<h3>5.4 Caducidad y revocación</h3>
+<ul>
+<li><strong>Caducidad.</strong> La hora de fin se calcula en el servidor como hora de emisión más duración, con tope de 24 horas. El token del pase lleva la ventana firmada. El servidor acepta eventos dentro de la ventana según la hora estimada del evento, nunca según el reloj del dispositivo (modelo de tiempo del modelo de presencia, sección 5).</li>
+<li><strong>Sin ampliación.</strong> No existe «ampliar pase». Una suplencia que continúa necesita un pase nuevo y un nuevo autorizante.</li>
+<li><strong>Revocación.</strong> El administrador, la recepción de la sede o Prevención revocan con un botón y motivo. Con red, el servidor rechaza cualquier evento posterior y envía una orden a los dispositivos conectados. Objetivo del piloto: efecto en menos de 60 segundos, alineado con el criterio del kill switch del plan de pruebas del modelo C (<span class="b nv">NV</span>).</li>
+<li><strong>Sustitución por pérdida.</strong> Revoca el pase anterior y emite otro, con referencia cruzada.</li>
+</ul>
+<h3>5.5 Comportamiento sin red del pase</h3>
+<p>La revocación no puede llegar a un dispositivo sin conexión. El diseño lo acepta y lo acota con cuatro medidas:</p>
+<ol>
+<li><strong>Ventana corta.</strong> El tope de 24 horas limita el daño.</li>
+<li><strong>Pausa por silencio.</strong> El pase se pausa en el dispositivo si no sincroniza durante el plazo configurado.</li>
+<li><strong>Cuarentena, no borrado.</strong> Al sincronizar, el servidor compara la hora estimada de cada evento con la hora de revocación o de fin. Si es posterior, el evento va a cuarentena visible al administrador, no se descarta ni se acepta en silencio (regla del modelo de presencia, sección 5, punto 4). Los eventos anteriores a la revocación se aceptan aunque lleguen tarde.</li>
+<li><strong>Puntos de registro fijos con lista de revocados.</strong> Los terminales de recepción descargan la lista de pases revocados y la actualizan en cada sincronización. Un terminal sin red usa la última lista y la muestra con su antigüedad.</li>
+</ol>
+<p>El resultado esperable es que un pase revocado con el sustituto sin cobertura pueda generar eventos durante un tiempo, que quedarán marcados. La evidencia lo muestra, y el cliente decide.</p>
+<h3>5.6 Vínculo con L1</h3>
+<p>El fichaje del sustituto es un evento de L1 con tres campos propios: <code>pass_id</code>, <code>pass_issuance_id</code> y la marca <code>origen = pase</code>. El motor de política de L1 trata ese origen con reglas propias del tenant, por ejemplo exigir al menos el nivel G3 en la zona donde trabaja. El pase no da más permisos que los de su zona. Las horas del sustituto van al registro de jornada del cliente como cualquier otro evento, y el registro de jornada es obligación del cliente (artículo 34.9 del Estatuto de los Trabajadores, <span class="b r">R</span> interno). A efectos del plan comercial, un sustituto con pase de 24 horas o menos no cuenta como trabajador activo salvo que repita más de tres veces al mes (<span class="b nv">NV</span>, plan de negocio).</p>
+<h2>6. Modelos de captura y garantía en L5</h2>
+<p>La escala G1 a G5 describe la fuerza de la evidencia de presencia de un trabajador. En L5 se aplica por analogía al evento de acceso (propuesta <span class="b nv">NV</span>):</p>
+<table>
+<thead>
+<tr>
+<th>Garantía</th>
+<th>Visitante</th>
+<th>Sustituto con pase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Autodeclaración en QR fijo de la sede, sin comprobación de anfitrión. Solo zonas públicas.</td>
+<td>No se permite, el pase exige al menos G2.</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Registro en tablet de la sede con aviso al anfitrión, reglas de anomalía y cola de revisión.</td>
+<td>Pase con clave de dispositivo, geocerca puntual y reglas de anomalía.</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>QR de visita de un solo uso con ventana corta y firma, leído por un punto registrado (variante del modelo B). Es el nivel mínimo recomendado para zonas internas.</td>
+<td>Pase con QR rotativo en la sede (modelo B) más clave de dispositivo.</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Tarjeta NFC de visita en terminal registrado (modelo D o H, tarjeta NTAG 424 DNA con SDM).</td>
+<td>Placa NFC y móvil Android (modelo C), o tarjeta del cliente en terminal (D o H).</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>G4 más ancla local y corroboración del control de accesos del cliente (modelos E y F) y sello de lote.</td>
+<td>Idem.</td>
+</tr>
+</tbody>
+</table>
+<p>Las propiedades de la etiqueta NTAG 424 DNA que usa el nivel G4 se toman de la reverificación del informe G de la auditoría: el mensaje de la etiqueta lleva un código de autenticación simétrico (CMAC) y no una firma con no repudio, el contador es de 24 bits y su primer valor emitido es 1 (<span class="b v">V</span>, hoja técnica y nota de aplicación de NXP leídas por el verificador). Los paquetes de los modelos C, D y H detallan el hardware y la instalación y no se repiten aquí.</p>
+<p>Limitación declarada para el cliente: ningún nivel prueba la identidad civil del visitante. G4 y G5 prueban que una credencial concreta se presentó en un punto concreto. Prestar la credencial sigue siendo posible y se mitiga con la comprobación visual de recepción.</p>
+<h2>7. Configuración en tres niveles</h2>
+<p>Las reglas son datos versionados, no código (CLAUDE.md, sección 11). Los tres niveles son plataforma, tenant y sede. Cada nivel hereda del anterior y solo puede endurecer lo que el nivel superior fije como mínimo de seguridad.</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Plantilla de plataforma (valor propuesto)</th>
+<th>Quién lo cambia</th>
+<th>Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duración máxima del pase</td>
+<td>24 horas</td>
+<td>Tenant puede bajarla</td>
+<td>No supera 24 horas, tope de plataforma</td>
+</tr>
+<tr>
+<td>Duración por defecto del pase</td>
+<td>8 horas</td>
+<td>Tenant, sede</td>
+<td>1 a 24 horas</td>
+</tr>
+<tr>
+<td>Confirmación reforzada de emisión</td>
+<td>Passkey con verificación de usuario</td>
+<td>Tenant puede añadir segunda aprobación</td>
+<td>No puede quitarse</td>
+</tr>
+<tr>
+<td>Segunda aprobación de pase</td>
+<td>Desactivada en Esencial, opcional en Reforzado, activada por defecto en Crítico</td>
+<td>Tenant</td>
+<td>Por zona</td>
+</tr>
+<tr>
+<td>Pausa por silencio del pase</td>
+<td>120 minutos</td>
+<td>Tenant, sede</td>
+<td>15 a 480 minutos</td>
+</tr>
+<tr>
+<td>Canal SMS</td>
+<td>Desactivado</td>
+<td>Tenant</td>
+<td>Tope mensual obligatorio</td>
+</tr>
+<tr>
+<td>Tope mensual de SMS</td>
+<td>Doble de la cuota de pases</td>
+<td>Tenant</td>
+<td>Máximo fijado por plataforma</td>
+</tr>
+<tr>
+<td>Identificación del visitante</td>
+<td>Nombre y empresa declarados</td>
+<td>Tenant, sede</td>
+<td>Documento solo exhibido, no copiado. Número cifrado como opción</td>
+</tr>
+<tr>
+<td>Fotografía del visitante</td>
+<td>Desactivada</td>
+<td>Plataforma activa el flag, tenant la activa</td>
+<td>Exige declaración de evaluación de impacto</td>
+</tr>
+<tr>
+<td>Reconocimiento facial</td>
+<td>No existe en L5</td>
+<td>Nadie</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Aprobación del anfitrión</td>
+<td>Solo zonas marcadas como restringidas</td>
+<td>Tenant, sede, zona</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Cierre automático de visita</td>
+<td>Fin de ventana más 60 minutos</td>
+<td>Tenant, sede</td>
+<td>15 a 480 minutos</td>
+</tr>
+<tr>
+<td>Retención de datos identificativos del visitante</td>
+<td>30 días tras la salida</td>
+<td>Tenant</td>
+<td>Ver apartado 7 de <code>03_datos_y_seguridad.md</code></td>
+</tr>
+<tr>
+<td>Retención del contacto de preregistro</td>
+<td>24 horas tras la visita</td>
+<td>Tenant</td>
+<td>Hasta el mínimo que fije la plantilla</td>
+</tr>
+<tr>
+<td>Antigüedad máxima de dato en lista de presentes</td>
+<td>15 minutos</td>
+<td>Tenant, sede</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Texto informativo</td>
+<td>Plantilla Kanten en castellano, versionada</td>
+<td>Tenant, sede</td>
+<td>La versión aceptada se registra</td>
+</tr>
+</tbody>
+</table>
+<p>Las plantillas se llaman «Oficina con recepción», «Obra o industria con contratistas», «Sede desatendida con suplencias» y «Zona restringida». Cada una es una versión de plataforma con número. Si Kanten publica una versión nueva, los tenants conservan la suya hasta aceptar la actualización tras ver la vista previa de impacto, con vigencia futura y sin efecto retroactivo (plan de negocio, sección 3, <span class="b r">R</span> interno). Cada cambio de política es un evento del libro con autor.</p>
+<h2>8. Evacuación y recuento</h2>
+<p>La lista de presentes se alimenta de entradas y salidas de visitantes, de pases activos y, si L1 está activa, de los fichajes de trabajadores. En una evacuación:</p>
+<ol>
+<li>Recepción, encargado o Prevención pulsa «Iniciar pase de lista». Esto crea un evento de inicio con la hora.</li>
+<li>El dispositivo congela una instantánea de la lista, con la hora y la antigüedad del dato, y ofrece marcar cada persona como localizada, no localizada o ausente.</li>
+<li>Las personas con «salida no confirmada» en las últimas horas aparecen como «posibles presentes», porque un cierre automático puede ocultar a quien sigue dentro.</li>
+<li>Se puede imprimir una hoja de evacuación desde el propio dispositivo, sin red.</li>
+<li>Al cerrar, se registra el resultado y quién lo cerró.</li>
+</ol>
+<p><strong>Límite declarado:</strong> L5 ayuda al recuento. No es un sistema de alarma ni sustituye al plan de emergencia, a los puntos de reunión ni al procedimiento del cliente. L6 está aplazada y no se promete aquí ninguna respuesta ante emergencias (plan de negocio, sección 2). Si una persona entró sin pasar por un punto de registro, no figura en la lista. El texto de ayuda lo dice.</p>
+<h2>9. Casos</h2>
+<h3>Casos simples</h3>
+<ul>
+<li><strong>S1. Oficina pequeña con recepción.</strong> Plantilla «Oficina con recepción». Tablet, correo de invitación, aviso al anfitrión, retención de 30 días. Esencial, G2.</li>
+<li><strong>S2. Limpieza multicentro, suplencia de última hora.</strong> Un solo administrador del tenant emite pases por QR o correo, con placa NFC en la sede (modelo C). Reforzado, G4 en Android. No hay visitantes en la mayoría de centros: L5 se usa solo para pases.</li>
+<li><strong>S3. Visita puntual en una sede desatendida.</strong> El anfitrión recibe al visitante con su móvil y escanea la invitación. La sede no tiene tablet.</li>
+</ul>
+<h3>Casos complejos</h3>
+<ul>
+<li><strong>C1. Industria con contratistas diarios.</strong> Más de cien entradas al día, requisitos previos por zona (formación e información de riesgos confirmada), lista de presentes por zona para Prevención, terminal fijo con tarjeta de pase (modelo D) y recepción en dos turnos. Reforzado a Crítico.</li>
+<li><strong>C2. Hospital o residencia.</strong> Zonas con distinta sensibilidad (datos de salud de terceros, <span class="b nv">NV</span> en el marco de dimensiones, eje E13 en nivel alto), horarios de visita, evaluación de impacto obligatoria del cliente antes de activar L5, sin fotografía y con retención corta. La lista de presentes se enmascara por zona.</li>
+<li><strong>C3. Sede con wifi inestable.</strong> La recepción trabaja con la lista local y las invitaciones del día cargadas, y lanza el pase de lista con papel de respaldo.</li>
+</ul>
+<h3>Casos combinados</h3>
+<ul>
+<li><strong>X1. Obra con subcontratas y control de acceso</strong> (el caso X5 del marco de dimensiones: bandera C1, C2 y C3). El contratista principal es el tenant. Cada subcontrata es una empresa dentro del tenant con su administrador de empresa y su cuota de pases. Cada empresa es responsable de sus datos. El contratista ve el agregado y cada empresa solo a su gente. Como hay dudas abiertas sobre tenants federados, el piloto usa un tenant con varias empresas y la decisión 9 del resumen se cierra antes de la fase de construcción.</li>
+<li><strong>X2. Limpieza en hospital con oficinas anexas.</strong> Perfil A, oficinas con G3. Perfil B, zonas limpias con G4 y pase con requisitos. El pase del sustituto hereda el nivel mínimo de la zona más exigente donde trabaje. Los visitantes solo entran en oficinas.</li>
+<li><strong>X3. Hotel con proveedores y eventuales de temporada.</strong> Los pases cortos para eventuales y las visitas de proveedores comparten el punto de registro. La política de cobro de pases se decide en comercial (<span class="b nv">NV</span>, plan de negocio).</li>
+</ul></section><section class="part"><p class="note">Parte anexo</p><h1>Diagramas de la línea</h1><p class="note"></p><p class="note">Diagramas técnicos propios, vectoriales.</p><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t2 d2" font-family="Helvetica, Arial, sans-serif">
+  <title id="t2">Flujo del pase temporal en L5</title>
+  <desc id="d2">Ciclo de vida de un pase temporal de 1 a 24 horas: emisión por un administrador con confirmación reforzada, entrega, reclamación ligada al dispositivo, requisitos previos, uso con fichaje de L1, y fin por caducidad o revocación. Muestra los eventos del libro y el comportamiento sin red.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker>
+    <style>
+      .box{fill:#ffffff;stroke:#37474f;stroke-width:1.6;rx:8}
+      .srv{fill:#e3f2fd;stroke:#1565c0;stroke-width:1.6;rx:8}
+      .end{fill:#ffebee;stroke:#c62828;stroke-width:1.6;rx:8}
+      .ok{fill:#e8f5e9;stroke:#2e7d32;stroke-width:1.6;rx:8}
+      .off{fill:#fbe9e7;stroke:#d84315;stroke-width:1.6;stroke-dasharray:6 4;rx:8}
+      .led{fill:#e8f5e9;stroke:#2e7d32;stroke-width:1.2;rx:5}
+      .t{font-size:14px;fill:#1c262b;font-weight:bold}
+      .s{font-size:12px;fill:#455a64}
+      .h{font-size:20px;font-weight:bold;fill:#1c262b}
+      .l{stroke:#37474f;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="#f7f9fa"/>
+  <text x="30" y="40" class="h">L5, pase temporal («Fantasma») de 1 a 24 horas</text>
+  <text x="30" y="62" class="s">Verde claro: evento del libro inmutable. Azul: decide el servidor. Rojo discontinuo: sin red. El tope de 24 horas es de plataforma.</text>
+
+  <!-- 1 emision -->
+  <rect class="box" x="30" y="100" width="260" height="150"/>
+  <text x="45" y="124" class="t">1. Emisión</text>
+  <text x="45" y="144" class="s">Administrador del tenant (o delegado).</text>
+  <text x="45" y="160" class="s">Nombre, contacto, sede, zonas, duración,</text>
+  <text x="45" y="176" class="s">motivo, relación declarada.</text>
+  <text x="45" y="192" class="s">Atestaciones de alta y de información</text>
+  <text x="45" y="208" class="s">preventiva (declaración del cliente).</text>
+  <text x="45" y="226" class="s">Confirmación reforzada con passkey.</text>
+  <rect class="srv" x="330" y="100" width="260" height="150"/>
+  <text x="345" y="124" class="t">Servidor</text>
+  <text x="345" y="144" class="s">Emisor tomado del JWT, nunca del cuerpo.</text>
+  <text x="345" y="160" class="s">Comprueba Términos aceptados, cuota,</text>
+  <text x="345" y="176" class="s">horario, límite diario y 2.ª aprobación.</text>
+  <text x="345" y="192" class="s">Fija inicio y fin con su hora.</text>
+  <text x="345" y="208" class="s">Firma la ventana del pase.</text>
+  <text x="345" y="226" class="s">Aviso por correo al segundo responsable.</text>
+  <path class="l" d="M290,175 L330,175" marker-end="url(#a)"/>
+  <rect class="led" x="330" y="262" width="260" height="30"/>
+  <text x="342" y="282" class="s">pass_issued: autorizante inmutable</text>
+  <path class="l" d="M460,250 L460,262" marker-end="url(#a)"/>
+
+  <!-- 2 entrega -->
+  <rect class="box" x="630" y="100" width="260" height="150"/>
+  <text x="645" y="124" class="t">2. Entrega</text>
+  <text x="645" y="144" class="s">QR en persona (preferido).</text>
+  <text x="645" y="160" class="s">Enlace por correo (estándar).</text>
+  <text x="645" y="176" class="s">Passkey (Reforzado).</text>
+  <text x="645" y="192" class="s">SMS: solo suplencias urgentes, con tope</text>
+  <text x="645" y="208" class="s">mensual y dos envíos como máximo.</text>
+  <text x="645" y="226" class="s">Tarjeta NFC si no hay móvil.</text>
+  <path class="l" d="M590,175 L630,175" marker-end="url(#a)"/>
+
+  <!-- 3 reclamacion -->
+  <rect class="box" x="930" y="100" width="240" height="150"/>
+  <text x="945" y="124" class="t">3. Reclamación</text>
+  <text x="945" y="144" class="s">Enlace de un solo uso y caducidad corta.</text>
+  <text x="945" y="160" class="s">Se crea una clave de dispositivo no</text>
+  <text x="945" y="176" class="s">exportable ligada al pase.</text>
+  <text x="945" y="192" class="s">Código de 6 cifras por otra vía (opcional).</text>
+  <text x="945" y="208" class="s">El enlace deja de servir.</text>
+  <path class="l" d="M890,175 L930,175" marker-end="url(#a)"/>
+  <rect class="led" x="930" y="262" width="240" height="30"/>
+  <text x="942" y="282" class="s">pass_claimed: dispositivo ligado</text>
+  <path class="l" d="M1050,250 L1050,262" marker-end="url(#a)"/>
+
+  <!-- 4 requisitos -->
+  <rect class="box" x="930" y="340" width="240" height="120"/>
+  <text x="945" y="364" class="t">4. Requisitos previos</text>
+  <text x="945" y="384" class="s">Aviso informativo de sus datos</text>
+  <text x="945" y="400" class="s">(el cliente los dio, no la persona).</text>
+  <text x="945" y="416" class="s">Información de riesgos cargada por el</text>
+  <text x="945" y="432" class="s">cliente. Confirmación de recepción.</text>
+  <path class="l" d="M1050,292 L1050,340" marker-end="url(#a)"/>
+  <rect class="led" x="930" y="472" width="240" height="30"/>
+  <text x="942" y="492" class="s">pass_prereq_ack (versión del texto)</text>
+  <path class="l" d="M1050,460 L1050,472" marker-end="url(#a)"/>
+
+  <!-- 5 uso -->
+  <rect class="ok" x="630" y="340" width="260" height="150"/>
+  <text x="645" y="364" class="t">5. Uso, vínculo con L1</text>
+  <text x="645" y="384" class="s">Pantalla única: estado, cuenta atrás,</text>
+  <text x="645" y="400" class="s">botón de entrada y salida.</text>
+  <text x="645" y="416" class="s">Eventos de L1 con pass_id y origen pase,</text>
+  <text x="645" y="432" class="s">firmados con la clave del dispositivo.</text>
+  <text x="645" y="448" class="s">Sin acceso a otros trabajadores ni</text>
+  <text x="645" y="464" class="s">a visitantes. Nivel mínimo por zona.</text>
+  <path class="l" d="M930,420 L890,420" marker-end="url(#a)"/>
+
+  <!-- 6 fin -->
+  <rect class="end" x="330" y="340" width="260" height="70"/>
+  <text x="345" y="364" class="t">6a. Caducidad</text>
+  <text x="345" y="384" class="s">Decide el servidor con su hora.</text>
+  <text x="345" y="400" class="s">No se puede ampliar: pase nuevo.</text>
+  <rect class="end" x="330" y="420" width="260" height="70"/>
+  <text x="345" y="444" class="t">6b. Revocación</text>
+  <text x="345" y="464" class="s">Admin, recepción de la sede o Prevención.</text>
+  <text x="345" y="480" class="s">Con red: rechazo inmediato (objetivo 60 s).</text>
+  <path class="l" d="M630,375 L590,375" marker-end="url(#a)"/>
+  <path class="l" d="M630,455 L590,455" marker-end="url(#a)"/>
+  <rect class="led" x="30" y="420" width="260" height="30"/>
+  <text x="42" y="440" class="s">pass_revoked, pass_replaced, expirado</text>
+  <path class="l" d="M330,435 L290,435" marker-end="url(#a)"/>
+
+  <!-- sin red -->
+  <rect class="off" x="30" y="540" width="1140" height="230"/>
+  <text x="45" y="566" class="t">Sin red: qué ocurre con el pase</text>
+  <text x="45" y="590" class="s">Emisión: no disponible. Alternativa por cuadrilla: el supervisor registra el fichaje del sustituto y L5 genera el pase al volver la red.</text>
+  <text x="45" y="610" class="s">Fichaje del sustituto: el dispositivo valida la ventana firmada y la hora estimada con el ancla del servidor y el contador monótono.</text>
+  <text x="45" y="630" class="s">Pausa por silencio: sin sincronizar durante el plazo configurado (propuesta 120 minutos), el pase se pausa en local.</text>
+  <text x="45" y="650" class="s">Revocación: no llega al dispositivo. Al sincronizar, los eventos con hora estimada posterior a la revocación o al fin van a cuarentena y se avisa al administrador.</text>
+  <text x="45" y="670" class="s">Los eventos anteriores a la revocación se aceptan aunque lleguen tarde. Nada se descarta ni se acepta en silencio.</text>
+  <text x="45" y="690" class="s">Reloj del móvil manipulado: el servidor conserva el dato original, estima la hora con el ancla y marca el evento como sospechoso.</text>
+  <text x="45" y="720" class="s">Límite declarado: Kanten no verifica altas, contratos ni formación. La responsabilidad laboral y legal de la suplencia es de la empresa cliente (Términos de Servicio).</text>
+  <text x="45" y="740" class="s">El libro prueba integridad y atribuye la autorización a una persona del cliente, no que la persona sustituta cumpla los requisitos laborales.</text>
+</svg>
+<figcaption>flujo_pase_temporal.svg</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t1 d1" font-family="Helvetica, Arial, sans-serif">
+  <title id="t1">Flujo de una visita en L5</title>
+  <desc id="d1">Desde el preregistro o el registro en el momento, pasando por el aviso al anfitrión y la aprobación según la zona, hasta la entrada, la salida y el cierre automático. Incluye el comportamiento sin red y los eventos que quedan en el libro.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker>
+    <style>
+      .box{fill:#ffffff;stroke:#37474f;stroke-width:1.6;rx:8}
+      .srv{fill:#e3f2fd;stroke:#1565c0;stroke-width:1.6;rx:8}
+      .dec{fill:#fff8e1;stroke:#f9a825;stroke-width:1.6}
+      .off{fill:#fbe9e7;stroke:#d84315;stroke-width:1.6;stroke-dasharray:6 4;rx:8}
+      .led{fill:#e8f5e9;stroke:#2e7d32;stroke-width:1.4;rx:6}
+      .t{font-size:14px;fill:#1c262b}
+      .s{font-size:12px;fill:#455a64}
+      .h{font-size:20px;font-weight:bold;fill:#1c262b}
+      .l{stroke:#37474f;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f7f9fa"/>
+  <text x="30" y="40" class="h">L5, flujo de una visita</text>
+  <text x="30" y="62" class="s">Verde: evento que queda en el libro inmutable. Rojo discontinuo: comportamiento sin red. Azul: decisión del servidor.</text>
+
+  <!-- entrada -->
+  <rect class="box" x="30" y="100" width="230" height="74"/>
+  <text x="45" y="126" class="t">Preregistro por el anfitrión</text>
+  <text x="45" y="146" class="s">Nombre, ventana, zona, motivo.</text>
+  <text x="45" y="162" class="s">Invitación con QR de un solo uso.</text>
+  <rect class="box" x="30" y="210" width="230" height="74"/>
+  <text x="45" y="236" class="t">Registro en el momento</text>
+  <text x="45" y="256" class="s">Nombre, motivo, anfitrión de la sede.</text>
+  <text x="45" y="272" class="s">Sin listas de visitantes anteriores.</text>
+
+  <path class="l" d="M260,137 L320,137 L320,200" marker-end="url(#a)"/>
+  <path class="l" d="M260,247 L290,247" marker-end="url(#a)"/>
+
+  <rect class="box" x="290" y="205" width="260" height="110" transform="translate(0,0)"/>
+  <text x="305" y="230" class="t">Llegada al punto de registro</text>
+  <text x="305" y="250" class="s">Tablet de recepción o móvil de recepción.</text>
+  <text x="305" y="266" class="s">Escaneo de la invitación, o formulario.</text>
+  <text x="305" y="282" class="s">Aviso informativo en dos capas y</text>
+  <text x="305" y="298" class="s">confirmación del visitante.</text>
+
+  <rect class="srv" x="610" y="100" width="270" height="110"/>
+  <text x="625" y="126" class="t">Servidor valida</text>
+  <text x="625" y="146" class="s">Firma de la invitación, ventana, no uso.</text>
+  <text x="625" y="162" class="s">Dispositivo registrado y no revocado.</text>
+  <text x="625" y="178" class="s">tenant_id del claim firmado del JWT.</text>
+  <text x="625" y="194" class="s">Hash del evento calculado aquí.</text>
+  <path class="l" d="M550,250 L580,250 L580,155 L610,155" marker-end="url(#a)"/>
+
+  <rect class="led" x="610" y="226" width="270" height="34"/>
+  <text x="622" y="248" class="s">Evento: visit_checkin (versión de aviso)</text>
+  <path class="l" d="M745,210 L745,226" marker-end="url(#a)"/>
+
+  <!-- identificacion -->
+  <polygon class="dec" points="990,150 1100,110 1190,150 1100,190"/>
+  <text x="1030" y="145" class="s">¿Identificación</text>
+  <text x="1030" y="161" class="s">comprobada?</text>
+  <path class="l" d="M880,155 L990,150" marker-end="url(#a)"/>
+  <text x="1010" y="215" class="s">Según política: nombre declarado,</text>
+  <text x="1010" y="231" class="s">o documento exhibido sin copia.</text>
+
+  <!-- aprobacion -->
+  <polygon class="dec" points="610,330 725,290 840,330 725,370"/>
+  <text x="655" y="326" class="s">¿Zona con aprobación</text>
+  <text x="665" y="342" class="s">del anfitrión?</text>
+  <path class="l" d="M745,260 L745,278 L725,278 L725,290"/>
+  <path class="l" d="M1100,190 L1100,300 L840,330" marker-end="url(#a)"/>
+
+  <rect class="box" x="610" y="410" width="270" height="76"/>
+  <text x="625" y="436" class="t">Aviso al anfitrión</text>
+  <text x="625" y="456" class="s">Confirma, rechaza o baja a recibirla.</text>
+  <text x="625" y="472" class="s">Sin respuesta: recepción autoriza con PIN.</text>
+  <path class="l" d="M725,370 L725,410" marker-end="url(#a)"/>
+  <text x="735" y="396" class="s">Sí</text>
+  <path class="l" d="M840,330 L930,330 L930,540" />
+  <text x="880" y="322" class="s">No</text>
+
+  <rect class="led" x="610" y="500" width="270" height="34"/>
+  <text x="622" y="522" class="s">Evento: visit_host_response</text>
+  <path class="l" d="M745,486 L745,500" marker-end="url(#a)"/>
+
+  <!-- entrada y credencial -->
+  <rect class="box" x="610" y="560" width="400" height="76"/>
+  <text x="625" y="586" class="t">Credencial de visita y entrada</text>
+  <text x="625" y="606" class="s">QR en pantalla, badge o tarjeta NFC de visita (Reforzado).</text>
+  <text x="625" y="622" class="s">Presente en la lista de presentes de la sede.</text>
+  <path class="l" d="M745,534 L745,560" marker-end="url(#a)"/>
+  <path class="l" d="M930,540 L930,560" marker-end="url(#a)"/>
+
+  <!-- salida -->
+  <rect class="box" x="30" y="560" width="250" height="76"/>
+  <text x="45" y="586" class="t">Salida</text>
+  <text x="45" y="606" class="s">Escaneo, tarjeta devuelta o cierre</text>
+  <text x="45" y="622" class="s">por recepción o anfitrión con motivo.</text>
+  <path class="l" d="M610,598 L280,598" marker-end="url(#a)"/>
+  <rect class="led" x="30" y="650" width="250" height="34"/>
+  <text x="42" y="672" class="s">Evento: visit_checkout</text>
+  <path class="l" d="M155,636 L155,650" marker-end="url(#a)"/>
+
+  <rect class="box" x="320" y="560" width="250" height="76"/>
+  <text x="335" y="586" class="t">Sin salida registrada</text>
+  <text x="335" y="606" class="s">Cierre automático: fin de ventana + margen.</text>
+  <text x="335" y="622" class="s">Estado «salida no confirmada».</text>
+  <rect class="led" x="320" y="650" width="250" height="34"/>
+  <text x="332" y="672" class="s">Evento: visit_auto_closed</text>
+  <path class="l" d="M445,636 L445,650" marker-end="url(#a)"/>
+
+  <!-- sin red -->
+  <rect class="off" x="30" y="320" width="500" height="200"/>
+  <text x="45" y="346" class="t">Sin red en el punto de registro</text>
+  <text x="45" y="368" class="s">Se valida la invitación con la firma, la ventana y la lista del día descargada.</text>
+  <text x="45" y="386" class="s">El registro sin invitación queda «sin confirmar por servidor».</text>
+  <text x="45" y="404" class="s">El aviso al anfitrión se difiere. En zona restringida, recepción autoriza con PIN.</text>
+  <text x="45" y="422" class="s">Los eventos se guardan en la cola cifrada y se envían con reintentos idempotentes.</text>
+  <text x="45" y="440" class="s">Una invitación usada en dos terminales se detecta al sincronizar y va a revisión.</text>
+  <text x="45" y="458" class="s">La lista de presentes se muestra con la hora de la última sincronización.</text>
+  <text x="45" y="476" class="s">Pase de lista de emergencia disponible, con hoja impresa como vía manual.</text>
+  <text x="45" y="500" class="s">Límite: L5 no controla puertas. No impide el paso detrás de otra persona.</text>
+</svg>
+<figcaption>flujo_visita.svg</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="t3 d3" font-family="Helvetica, Arial, sans-serif">
+  <title id="t3">Mapa de roles de L5</title>
+  <desc id="d3">Roles que interactúan con la línea de visitantes y accesos agrupados en personas del cliente, personas externas y plataforma, con lo que puede hacer cada una y lo que no.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker>
+    <style>
+      .grp{fill:#f1f5f7;stroke:#90a4ae;stroke-width:1.2;rx:10}
+      .box{fill:#ffffff;stroke:#37474f;stroke-width:1.5;rx:8}
+      .core{fill:#e3f2fd;stroke:#1565c0;stroke-width:2;rx:12}
+      .warn{fill:#fff8e1;stroke:#f9a825;stroke-width:1.5;rx:8}
+      .t{font-size:13px;fill:#1c262b;font-weight:bold}
+      .s{font-size:11.5px;fill:#455a64}
+      .h{font-size:20px;font-weight:bold;fill:#1c262b}
+      .g{font-size:13px;fill:#37474f;font-weight:bold}
+      .l{stroke:#607d8b;stroke-width:1.3;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="780" fill="#f7f9fa"/>
+  <text x="30" y="38" class="h">L5, mapa de roles</text>
+  <text x="30" y="58" class="s">Todo acceso se limita por tenant_id del claim firmado, por sede y por zona. Ningún rol ve datos de otro tenant.</text>
+
+  <!-- centro -->
+  <rect class="core" x="440" y="330" width="320" height="130"/>
+  <text x="600" y="362" text-anchor="middle" class="t">L5 Visitantes y accesos</text>
+  <text x="600" y="384" text-anchor="middle" class="s">Visitas, pases temporales, lista de presentes,</text>
+  <text x="600" y="400" text-anchor="middle" class="s">pase de lista de emergencia.</text>
+  <text x="600" y="420" text-anchor="middle" class="s">Libro de solo inserción, hash en el servidor.</text>
+  <text x="600" y="438" text-anchor="middle" class="s">Aislamiento por RLS.</text>
+
+  <!-- grupo cliente -->
+  <rect class="grp" x="30" y="90" width="1140" height="190"/>
+  <text x="45" y="112" class="g">Personas del cliente</text>
+  <rect class="box" x="45" y="125" width="210" height="140"/>
+  <text x="55" y="146" class="t">Admin del tenant</text>
+  <text x="55" y="164" class="s">Emite y revoca pases.</text>
+  <text x="55" y="178" class="s">Configura política y plantillas.</text>
+  <text x="55" y="192" class="s">Atiende derechos de visitantes.</text>
+  <text x="55" y="206" class="s">Ve quién autorizó cada pase.</text>
+  <text x="55" y="226" class="s">Confirma con passkey cada emisión.</text>
+  <rect class="box" x="270" y="125" width="210" height="140"/>
+  <text x="280" y="146" class="t">Recepción y encargado</text>
+  <text x="280" y="164" class="s">Registra y cierra visitas.</text>
+  <text x="280" y="178" class="s">Lista de presentes de la sede.</text>
+  <text x="280" y="192" class="s">Lanza el pase de lista.</text>
+  <text x="280" y="206" class="s">Revoca pases de su sede.</text>
+  <text x="280" y="226" class="s">No emite pases salvo delegación.</text>
+  <rect class="box" x="495" y="125" width="210" height="140"/>
+  <text x="505" y="146" class="t">Anfitrión</text>
+  <text x="505" y="164" class="s">Invita y confirma llegadas.</text>
+  <text x="505" y="178" class="s">Cierra sus visitas.</text>
+  <text x="505" y="192" class="s">Solo ve sus propias visitas.</text>
+  <text x="505" y="226" class="s">Permiso de un Operario o Supervisor.</text>
+  <rect class="box" x="720" y="125" width="210" height="140"/>
+  <text x="730" y="146" class="t">Prevención de riesgos</text>
+  <text x="730" y="164" class="s">Presentes por zona.</text>
+  <text x="730" y="178" class="s">Comprueba requisitos previos.</text>
+  <text x="730" y="192" class="s">Pase de lista y revocación.</text>
+  <text x="730" y="206" class="s">2.ª aprobación en zonas críticas.</text>
+  <rect class="box" x="945" y="125" width="210" height="140"/>
+  <text x="955" y="146" class="t">Auditor o inspector</text>
+  <text x="955" y="164" class="s">Solo lectura, con periodo.</text>
+  <text x="955" y="178" class="s">Verificador de hashes.</text>
+  <text x="955" y="192" class="s">Nombres enmascarados por defecto.</text>
+  <text x="955" y="206" class="s">Acceso concedido por el cliente.</text>
+
+  <!-- grupo externos -->
+  <rect class="grp" x="30" y="500" width="760" height="240"/>
+  <text x="45" y="522" class="g">Personas externas a la plantilla fija</text>
+  <rect class="box" x="45" y="535" width="350" height="185"/>
+  <text x="55" y="556" class="t">Visitante</text>
+  <text x="55" y="574" class="s">Sin relación laboral con el cliente. Sin cuenta.</text>
+  <text x="55" y="590" class="s">Se registra con invitación o en el momento.</text>
+  <text x="55" y="606" class="s">Ve el aviso informativo en dos capas.</text>
+  <text x="55" y="622" class="s">Datos mínimos y retención corta (propuesta 30 días).</text>
+  <text x="55" y="638" class="s">Derechos de acceso y supresión por el cliente.</text>
+  <text x="55" y="658" class="s">No ve listas, ni otros visitantes, ni la plantilla.</text>
+  <text x="55" y="680" class="s">Sin fotografía ni reconocimiento facial por defecto.</text>
+  <rect class="box" x="410" y="535" width="365" height="185"/>
+  <text x="420" y="556" class="t">Sustituto con pase («Fantasma»)</text>
+  <text x="420" y="574" class="s">Trabajador cubriendo una suplencia, 1 a 24 horas.</text>
+  <text x="420" y="590" class="s">Pase ligado a su dispositivo, sin ampliación.</text>
+  <text x="420" y="606" class="s">Ficha en L1 con referencia al pase.</text>
+  <text x="420" y="622" class="s">Pantalla única, solo su sede y su zona.</text>
+  <text x="420" y="638" class="s">Recibe el aviso del artículo 14 del RGPD.</text>
+  <text x="420" y="658" class="s">Su pase caduca o se revoca de inmediato con red.</text>
+  <text x="420" y="680" class="s">Responsabilidad laboral de la suplencia: del cliente.</text>
+
+  <!-- plataforma -->
+  <rect class="grp" x="820" y="500" width="350" height="240"/>
+  <text x="835" y="522" class="g">Plataforma Kanten</text>
+  <rect class="box" x="835" y="535" width="320" height="185"/>
+  <text x="845" y="556" class="t">SuperAdmin de plataforma</text>
+  <text x="845" y="574" class="s">Aprovisiona tenants y activa flags.</text>
+  <text x="845" y="590" class="s">Revoca dispositivos (kill switch).</text>
+  <text x="845" y="606" class="s">Soporte solo con autorización del cliente,</text>
+  <text x="845" y="622" class="s">registrada en el libro.</text>
+  <text x="845" y="642" class="s">No emite pases.</text>
+  <text x="845" y="658" class="s">No lee visitantes ni datos de negocio.</text>
+  <text x="845" y="680" class="s">Sus acciones quedan en el libro.</text>
+
+  <!-- lineas -->
+  <path class="l" d="M150,265 L150,310 L440,375" marker-end="url(#a)"/>
+  <path class="l" d="M375,265 L375,300 L460,330" marker-end="url(#a)"/>
+  <path class="l" d="M600,265 L600,330" marker-end="url(#a)"/>
+  <path class="l" d="M825,265 L825,310 L740,330" marker-end="url(#a)"/>
+  <path class="l" d="M1050,265 L1050,395 L760,395" marker-end="url(#a)"/>
+  <path class="l" d="M220,535 L220,470 L440,420" marker-end="url(#a)"/>
+  <path class="l" d="M590,535 L590,460" marker-end="url(#a)"/>
+  <path class="l" d="M995,535 L995,430 L760,430" marker-end="url(#a)"/>
+
+  <rect class="warn" x="810" y="300" width="360" height="0"/>
+</svg>
+<figcaption>mapa_roles.svg</figcaption></figure></section><section class="part"><p class="note">Parte 3</p><h1>L5, datos y seguridad</h1><p class="note"></p><p>Diseño conceptual, sin código. Todo lo dicho es propuesta de Kanten (<span class="b nv">NV</span>) salvo que se cite una fuente. Se apoya en las reglas de seguridad de <code>CLAUDE.md</code> (secciones 4 y 5) y en el modelo de presencia (<code>docs/MODELO_REPORTE_ACCESO_SEGURO.md</code>).</p>
+<h2>1. Requisitos de seguridad que rigen toda la línea</h2>
+<ol>
+<li><strong>Seguro por defecto.</strong> Fotografía, SMS, número de documento y delegación de emisión de pases están desactivados hasta que se activen de forma expresa.</li>
+<li><strong>Mínimo privilegio.</strong> Cada rol ve solo su sede y zona. El SuperAdmin de plataforma no ve datos de negocio.</li>
+<li><strong>Ningún dato del cliente de la aplicación es de confianza.</strong> El <code>tenant_id</code>, el emisor de un pase, la hora de emisión, la duración máxima y la caducidad los fija el servidor. La aplicación envía intenciones («emitir un pase para este nombre»), y el servidor decide.</li>
+<li><strong><code>tenant_id</code> solo del claim firmado del JWT</strong>, leído mediante una función auxiliar única. Ninguna petición lleva su propio <code>tenant_id</code> como dato de confianza.</li>
+<li><strong>Eventos de solo inserción</strong>, con UPDATE y DELETE revocados y un trigger que los rechaza. El hash se calcula en el servidor.</li>
+<li><strong>Dispositivos registrados y revocables.</strong> Las peticiones de un punto de registro no registrado o revocado se rechazan. El kill switch de CLAUDE.md, sección 5, ordena el borrado local.</li>
+<li><strong>Comportamiento definido sin red</strong> para cada función (apartado 4 de <code>02_producto_y_roles.md</code>).</li>
+</ol>
+<h2>2. Modelo de datos conceptual</h2>
+<p>Vocabulario neutro. Todas las tablas de negocio llevan <code>tenant_id</code>. Se marca con <strong>P</strong> lo que contiene datos personales y con <strong>B</strong> lo que va al libro como hash o referencia.</p>
+<table>
+<thead>
+<tr>
+<th>Entidad</th>
+<th>Contenido principal</th>
+<th>Datos personales</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code> y <code>tenant_terms_acceptance</code></td>
+<td>Cliente, versión de los Términos aceptada, quién aceptó y cuándo</td>
+<td>Contacto de quien acepta (P, usuario del cliente)</td>
+<td>La aceptación se registra por tenant (CLAUDE.md, sección 6). Sin aceptación vigente, L5 y los pases no se activan.</td>
+</tr>
+<tr>
+<td><code>site</code> y <code>zone</code></td>
+<td>Sede, zona, nivel mínimo de garantía, marca de restringida</td>
+<td>No</td>
+<td>Neutral.</td>
+</tr>
+<tr>
+<td><code>member</code></td>
+<td>Usuario del cliente con rol, permisos y alcance</td>
+<td>P</td>
+<td>El mismo del resto de líneas.</td>
+</tr>
+<tr>
+<td><code>device</code> y <code>registration_point</code></td>
+<td>Dispositivo, clave pública, estado, sede, tipo (tablet, terminal, placa)</td>
+<td>No</td>
+<td>Registrables y revocables.</td>
+</tr>
+<tr>
+<td><code>visitor</code></td>
+<td>Identificador interno</td>
+<td>Ninguno en esta tabla</td>
+<td>Separa la identidad de la persona de sus datos.</td>
+</tr>
+<tr>
+<td><code>visitor_pii</code></td>
+<td>Nombre, empresa, contacto de preregistro, identificación según política, clave por registro</td>
+<td><strong>P</strong></td>
+<td>Tabla borrable. Cifrado de campo con clave propia de cada registro (apartado 7).</td>
+</tr>
+<tr>
+<td><code>visit</code></td>
+<td>Visitante, anfitrión, sede, zona, motivo, ventana prevista, estado, método de identificación comprobada, versión del aviso mostrado</td>
+<td>Referencias, sin texto personal</td>
+<td>Estado derivado de eventos.</td>
+</tr>
+<tr>
+<td><code>invitation</code></td>
+<td>Hash del token, ventana, zona, usos, estado</td>
+<td>Referencia</td>
+<td>El token en claro solo existe en el correo o el QR.</td>
+</tr>
+<tr>
+<td><code>pass</code></td>
+<td>Persona sustituta (referencia), sede, zonas, ventana firmada, estado, relación declarada, atestaciones</td>
+<td>Referencia</td>
+<td>La persona sustituta es un trabajador del cliente: su dato identificativo vive en <code>member</code> o en <code>substitute_pii</code> con la misma política de borrado.</td>
+</tr>
+<tr>
+<td><code>pass_issuance</code></td>
+<td>Emisor, rol y alcance en ese momento, método de confirmación, motivo, versión de Términos y de política, atestaciones, hash del contenido</td>
+<td>Referencia al emisor</td>
+<td><strong>Inmutable.</strong> Es el registro del autorizante. Va al libro.</td>
+</tr>
+<tr>
+<td><code>pass_delivery</code></td>
+<td>Canal, resultado, coste, hora, intentos</td>
+<td>Destinatario cifrado, con retención corta</td>
+<td>Para el control de coste y de fallos.</td>
+</tr>
+<tr>
+<td><code>claim_attempt</code></td>
+<td>Intentos de reclamación, dispositivo, resultado</td>
+<td>Dispositivo</td>
+<td>Alimenta la detección de abuso.</td>
+</tr>
+<tr>
+<td><code>ledger_event</code></td>
+<td>Evento del libro: tipo, versión, tenant, dispositivo, referencias, tiempos, hashes</td>
+<td>Solo compromisos y referencias (apartado 7)</td>
+<td>Solo inserción.</td>
+</tr>
+<tr>
+<td><code>evacuation_roll</code></td>
+<td>Instantánea de presentes y marcas de localización</td>
+<td>Referencias</td>
+<td>Hoja imprimible como derivado.</td>
+</tr>
+<tr>
+<td><code>policy</code> y <code>policy_version</code></td>
+<td>Reglas versionadas con vigencia futura</td>
+<td>No</td>
+<td>Cambios en el libro con autor.</td>
+</tr>
+<tr>
+<td><code>privacy_notice_version</code></td>
+<td>Texto informativo versionado</td>
+<td>No</td>
+<td>La versión mostrada se registra en la visita.</td>
+</tr>
+<tr>
+<td><code>rights_request</code></td>
+<td>Solicitud de acceso o supresión, quién la atendió, fecha, resultado</td>
+<td>Datos de contacto de quien pide</td>
+<td>Retención propia.</td>
+</tr>
+<tr>
+<td><code>retention_job</code></td>
+<td>Ejecuciones de borrado y su resultado</td>
+<td>No</td>
+<td>Evidencia de que se aplicó la política.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Relación con L1.</strong> Los eventos de fichaje del sustituto son eventos de L1 que referencian <code>pass_id</code> y <code>pass_issuance_id</code>. L5 no duplica L1: añade el contexto del pase.</p>
+<h2>3. Aislamiento entre clientes: RLS y pruebas</h2>
+<h3>3.1 Reglas</h3>
+<ul>
+<li>Cada tabla de la sección 2 tiene RLS activada. Una tabla sin política no se fusiona (CLAUDE.md, sección 4).</li>
+<li>La política base compara <code>tenant_id</code> de la fila con el resultado de la función auxiliar que lee el claim firmado. No existe ninguna ruta que reciba el <code>tenant_id</code> del cuerpo de la petición.</li>
+<li>Las políticas por rol limitan por sede y zona del miembro. El anfitrión solo ve las visitas donde es anfitrión. Recepción ve las de su sede. Prevención ve por zona.</li>
+<li><code>visitor_pii</code> solo se lee mediante funciones del servidor que registran cada lectura (apartado 8). Los clientes de la aplicación nunca la consultan de forma directa.</li>
+<li>El SuperAdmin de plataforma no tiene política de lectura sobre tablas de negocio. El soporte usa una función de acceso temporal que exige autorización del cliente y deja un evento.</li>
+</ul>
+<h3>3.2 Pruebas de aislamiento con dos tenants</h3>
+<p>Cada migración que cree tablas de L5 incluye una prueba generada por tabla con dos tenants (A y B) y los roles de la matriz. El objetivo se resume en cinco comprobaciones, que son los identificadores L5-S-01 a L5-S-05 del plan de pruebas:</p>
+<ol>
+<li>Un usuario de A no puede leer, insertar, modificar ni borrar filas de B en ninguna tabla.</li>
+<li>Un usuario de A que envía un <code>tenant_id</code> de B en el cuerpo obtiene rechazo, y la fila no se crea en B.</li>
+<li>Un anfitrión de A no ve las visitas de otro anfitrión de A, y un usuario de la sede 1 no ve la sede 2.</li>
+<li>Una consulta de integración continua falla si alguna tabla de L5 no tiene política.</li>
+<li>Un token de pase de A no sirve en una sede de B aunque la firma sea válida.</li>
+</ol>
+<p>Se usan pgTAP, <code>supabase test db</code> y los Advisors, como indica el catálogo de reutilización (<span class="b r">R</span> interno).</p>
+<h2>4. Registro inmutable de autorizantes</h2>
+<h3>4.1 Qué se registra</h3>
+<p>Cada emisión de pase crea un registro <code>pass_issuance</code> y un evento de libro <code>pass_issued</code>. El contenido, todo calculado o validado por el servidor:</p>
+<ul>
+<li>Identificador del tenant, de la sede y de las zonas.</li>
+<li>Identificador del miembro autorizante, su rol y alcance en ese instante (instantánea, para que un cambio posterior de rol no reescriba la historia).</li>
+<li>Método de confirmación usado, con el resultado de la verificación de usuario del passkey y el identificador del dispositivo del emisor.</li>
+<li>Segundo aprobador, si la política lo exigía, con los mismos datos.</li>
+<li>Motivo del catálogo, relación declarada, duración y ventana de inicio y fin en hora del servidor.</li>
+<li>Hash de contenido de las atestaciones y versión de los Términos aceptados por el tenant.</li>
+<li>Compromiso de los datos personales del sustituto (apartado 7) y no el texto.</li>
+<li>Hora de recepción en el servidor y orden en la cadena.</li>
+</ul>
+<h3>4.2 Qué impide reescribirlo</h3>
+<ul>
+<li>La tabla es de solo inserción: se revocan UPDATE y DELETE al rol de la aplicación y un trigger los rechaza para cualquier rol (CLAUDE.md, sección 5).</li>
+<li>El hash de cada evento se calcula en el servidor sobre una forma canónica del evento y el hash del evento anterior de su cadena. La cadena por dispositivo y la cadena por tenant ordenada por el servidor siguen la decisión 3 del plan de negocio, todavía pendiente de aprobación (<span class="b r">R</span> interno). Esta nota depende de esa decisión.</li>
+<li>Los lotes se resumen en un árbol de Merkle y se sellan con una autoridad de tiempo RFC 3161, sin sellar cada evento (catálogo, <span class="b r">R</span> interno).</li>
+<li>Las correcciones son eventos nuevos con autor y motivo. Nada se edita.</li>
+<li>El verificador de hashes del auditor recorre la cadena y avisa de cualquier ruptura.</li>
+</ul>
+<h3>4.3 Lo que no resuelve</h3>
+<p>El libro prueba integridad, no veracidad. Si el administrador legítimo autoriza un pase a una persona que no debía trabajar, el libro lo registra con su nombre y hora, que es justo lo que hace valer el aviso de la responsabilidad del cliente en los Términos. Si el administrador entrega sus credenciales a otra persona, el libro no lo detecta. Eso se aborda en T3.</p>
+<h2>5. Eventos de libro de L5</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Quién lo genera</th>
+<th>Referencias</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>visit_preregistered</code></td>
+<td>Servidor, a petición del anfitrión</td>
+<td>visita, anfitrión</td>
+<td>Sin datos personales en el evento.</td>
+</tr>
+<tr>
+<td><code>visit_checkin</code></td>
+<td>Punto de registro</td>
+<td>visita, invitación o recepción, versión de aviso, método de identificación</td>
+<td>Con hora estimada y calidad del tiempo.</td>
+</tr>
+<tr>
+<td><code>visit_host_response</code></td>
+<td>Anfitrión o recepción con PIN</td>
+<td>visita</td>
+<td>Confirma, rechaza o autoriza de forma manual.</td>
+</tr>
+<tr>
+<td><code>visit_checkout</code></td>
+<td>Punto de registro, anfitrión o recepción</td>
+<td>visita</td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_auto_closed</code></td>
+<td>Servidor</td>
+<td>visita</td>
+<td>Estado «salida no confirmada».</td>
+</tr>
+<tr>
+<td><code>pass_issued</code></td>
+<td>Servidor</td>
+<td>emisión</td>
+<td>Autorizante inmutable.</td>
+</tr>
+<tr>
+<td><code>pass_second_approval</code></td>
+<td>Servidor</td>
+<td>emisión</td>
+<td>Si la política lo exige.</td>
+</tr>
+<tr>
+<td><code>pass_claimed</code></td>
+<td>Servidor</td>
+<td>pase, dispositivo</td>
+<td>Liga la clave del dispositivo.</td>
+</tr>
+<tr>
+<td><code>pass_prereq_ack</code></td>
+<td>Dispositivo del sustituto</td>
+<td>pase, versión del texto</td>
+<td>Evidencia de entrega, no de formación.</td>
+</tr>
+<tr>
+<td><code>pass_revoked</code></td>
+<td>Servidor</td>
+<td>pase, autor, motivo</td>
+<td>Efecto inmediato con red.</td>
+</tr>
+<tr>
+<td><code>pass_replaced</code></td>
+<td>Servidor</td>
+<td>pase anterior y nuevo</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pass_expired_sweep</code></td>
+<td>Servidor</td>
+<td>pase</td>
+<td>Solo por auditoría.</td>
+</tr>
+<tr>
+<td><code>evac_roll_started</code>, <code>evac_mark</code>, <code>evac_roll_closed</code></td>
+<td>Dispositivo y servidor</td>
+<td>instantánea</td>
+<td></td>
+</tr>
+<tr>
+<td><code>policy_changed</code></td>
+<td>Servidor</td>
+<td>política, versión</td>
+<td>Con autor y vista previa del impacto.</td>
+</tr>
+<tr>
+<td><code>tos_accepted</code></td>
+<td>Servidor</td>
+<td>tenant, versión</td>
+<td></td>
+</tr>
+<tr>
+<td><code>subject_erasure_applied</code></td>
+<td>Servidor</td>
+<td>referencia opaca</td>
+<td>Constata el borrado sin datos personales.</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Modelo de amenazas</h2>
+<p>Para cada abuso se describe cómo se previene, cómo se detecta y cómo se responde. Las probabilidades y los impactos son juicio de Kanten, sin datos medidos (<span class="b nv">NV</span>). El nivel residual dice qué queda abierto aunque se apliquen las medidas.</p>
+<h3>T1. Compartir o reenviar un pase</h3>
+<ul>
+<li><strong>Antes de reclamarlo.</strong> Quien recibe el enlace de reclamación puede reenviarlo.</li>
+<li><strong>Prevención:</strong> el enlace es de un solo uso, con caducidad corta (propuesta 30 minutos) y se liga a un dispositivo con clave no exportable en el primer uso. La reclamación puede exigir un código de seis cifras entregado por otra vía. El token tiene al menos 128 bits de aleatoriedad, se guarda como hash y no se registra en los logs.</li>
+<li><strong>Detección:</strong> el administrador ve «reclamado por dispositivo X a las HH:MM». Dos intentos de reclamación de un mismo pase desde dispositivos distintos generan una alerta. Un intento después del primer uso se rechaza y se anota.</li>
+<li><strong>Respuesta:</strong> revocar y reemitir. El evento muestra qué dispositivo ganó la reclamación.</li>
+<li><strong>Después de reclamarlo.</strong> El pase vive ligado a la clave del dispositivo, y cada evento se firma con ella. Reenviar el enlace o hacer una captura no sirve.</li>
+<li><strong>Residual:</strong> entregar el móvil desbloqueado a otra persona. Es el préstamo voluntario del dispositivo, que el modelo de presencia ya señala como abierto hasta G5 (sección 3). Se mitiga con la geocerca, G3 o superior en la sede, comprobación visual y reglas de anomalía, como el mismo dispositivo con dos personas.</li>
+</ul>
+<h3>T2. Usar un pase caducado</h3>
+<ul>
+<li><strong>Prevención:</strong> el servidor decide la caducidad con su hora, no con la del dispositivo. Un dispositivo sin red valida la ventana firmada y la hora estimada con el ancla, y pausa el pase por silencio. Un reloj atrasado en el móvil no extiende el pase porque el servidor estima la hora del evento a partir del ancla y el contador monótono, y marca <code>sospechosa</code> si el reloj de pared no concuerda.</li>
+<li><strong>Detección:</strong> eventos con hora estimada posterior al fin van a cuarentena y aparecen en la cola de excepciones. Un patrón de eventos repetidos tras la caducidad por el mismo dispositivo genera alerta.</li>
+<li><strong>Respuesta:</strong> el administrador revisa la cuarentena, acepta o rechaza con motivo. Se avisa al responsable del cliente. Si hay manipulación del reloj, el dispositivo pasa a revisión y puede revocarse.</li>
+<li><strong>Residual:</strong> sin ancla de tiempo y sin red, la hora de un evento no se puede estimar con precisión. El evento queda «no anclado» y el cliente decide.</li>
+</ul>
+<h3>T3. Suplantar a un administrador para emitir pases</h3>
+<p>Es la amenaza más grave de L5: con un administrador suplantado, el atacante crea acceso legítimo.</p>
+<ul>
+<li><strong>Prevención:</strong>
+  1. La cuenta de administrador exige passkey. No se acepta contraseña ni SMS como único factor para emitir.
+  2. Cada emisión exige una confirmación reforzada con el passkey (verificación de usuario), aunque la sesión esté abierta, para frenar el secuestro de sesión.
+  3. La emisión nunca se puede hacer desde un enlace. Siempre desde la sesión del administrador.
+  4. Cada emisión envía un aviso por correo a un segundo responsable del tenant, configurable y obligatorio en Crítico, con botón de revocar.
+  5. Segunda aprobación opcional por zona, hecha por otra persona.
+  6. Límites diarios de pases por administrador y por sede, y no se emite fuera del horario configurado sin segunda aprobación.
+  7. El emisor se toma del JWT. Ninguna petición puede indicar un emisor diferente.
+  8. El SuperAdmin de plataforma no puede emitir pases.</li>
+<li><strong>Detección:</strong> alertas por emisión fuera de horario, ráfagas de pases, nuevo dispositivo del administrador, emisión de un pase para un contacto ya usado en otro tenant (con precaución de privacidad, solo patrón y no dato), y aprobador y emisor con el mismo dispositivo.</li>
+<li><strong>Respuesta:</strong> revocar los pases emitidos por esa cuenta en un rango de tiempo con una sola acción, bloquear la cuenta, revocar sus dispositivos y avisar a los otros administradores. El registro de autorizantes permite listar todos los pases afectados.</li>
+<li><strong>Residual:</strong> un administrador legítimo que actúa de mala fe, o un atacante con su passkey y su dispositivo desbloqueado. El libro lo atribuye, no lo evita. La segunda aprobación reduce el riesgo.</li>
+</ul>
+<h3>T4. Registrar visitantes ficticios</h3>
+<p>Dos variantes: llenar el sistema de visitas falsas para ocultar una real o para generar coste (correos y SMS), y crear a mano visitas ficticias para justificar una presencia.</p>
+<ul>
+<li><strong>Prevención:</strong> el registro anónimo en el móvil solo se admite desde un QR de sede con ventana y límite de tasa por dispositivo y por red. El preregistro exige que lo cree un miembro autenticado. Cuotas de invitaciones por anfitrión y por día. La tablet de recepción es un dispositivo registrado. Un CAPTCHA o una prueba de trabajo solo se aplica a la ruta anónima, tras superar el límite de tasa, para no perjudicar el flujo normal.</li>
+<li><strong>Detección:</strong> muchas visitas del mismo dispositivo en minutos, nombres con patrón repetido, visitas sin salida en masa, anfitriones con porcentaje alto de visitas que nunca llegan.</li>
+<li><strong>Respuesta:</strong> marcar la visita como «anulada por abuso» con evento y motivo, sin borrar. Bloquear el origen. Alertar al administrador.</li>
+<li><strong>Residual:</strong> un visitante que da un nombre falso en una recepción desatendida. La política «identificación comprobada» y el control de recepción son la defensa, y no se pueden sustituir con tecnología.</li>
+</ul>
+<h3>T5. Extraer la lista de visitantes</h3>
+<ul>
+<li><strong>Prevención:</strong> RLS con alcance por sede y por rol. El quiosco no muestra visitas previas ni autocompleta nombres. La búsqueda de anfitrión muestra nombre de pila y departamento solo de la sede. Los resultados de la tablet de recepción se limitan a los presentes. La exportación masiva está disponible solo para el administrador, exige confirmación reforzada, queda registrada y pasa por límites de volumen. Los datos personales están cifrados en reposo, la lectura de <code>visitor_pii</code> pasa por funciones auditadas y el cifrado de campo impide que una copia de la base lleve nombres en claro sin las claves.</li>
+<li><strong>Detección:</strong> alerta por lecturas de <code>visitor_pii</code> por encima de la media del rol, exportaciones fuera de horario y consultas de un rol sin necesidad aparente.</li>
+<li><strong>Respuesta:</strong> suspender el acceso del miembro, revocar sesiones, revisar el registro de lectura, informar al responsable del tratamiento (el cliente) para que valore la notificación de la violación a la autoridad de control en 72 horas (artículo 33 del RGPD, <span class="b v">V</span>: sin dilación indebida y, de ser posible, en un máximo de 72 horas). Kanten, como encargado, avisa al cliente sin dilación y en un plazo contractual más corto (propuesta de 24 horas, <span class="b r">R</span> interno, que la auditoría legal pide alinear con el artículo 33).</li>
+<li><strong>Residual:</strong> captura de pantalla de la lista de presentes por quien ya tiene permiso legítimo. Se mitiga con la marca de agua del usuario y con la retención corta.</li>
+</ul>
+<h3>T6. Fraude de tráfico de SMS y abuso de envíos</h3>
+<ul>
+<li><strong>Prevención:</strong> SMS desactivado por defecto, tope mensual por tenant, tope por pase (dos envíos), límite de tasa por administrador, por destino y por prefijo, y lista de países permitidos por el tenant. Alerta al 80 % y corte al 100 %.</li>
+<li><strong>Detección:</strong> consumo anómalo por tenant, concentración en prefijos poco habituales, ráfagas.</li>
+<li><strong>Respuesta:</strong> corte automático del canal, aviso al administrador, revisión de la entrega y repercusión del coste según contrato.</li>
+<li><strong>Residual:</strong> un administrador comprometido puede agotar el tope. El daño económico queda acotado por el tope.</li>
+</ul>
+<h3>T7. Entrar acompañando a otra persona o con una credencial prestada</h3>
+<ul>
+<li><strong>Prevención y detección:</strong> L5 no controla puertas, de modo que no puede impedir que alguien pase detrás de otro. La tarjeta de visita de G4 se asocia a la visita y se devuelve a la salida. Un recuento de tarjetas no devueltas ayuda a detectar pérdidas.</li>
+<li><strong>Respuesta:</strong> revocar la credencial. El libro muestra el último punto de registro donde se usó.</li>
+<li><strong>Residual:</strong> abierto. Es una amenaza física, no del sistema.</li>
+</ul>
+<h3>T8. Robo o manipulación de un punto de registro</h3>
+<ul>
+<li><strong>Prevención:</strong> modo kiosco, dispositivo registrado con clave propia, datos locales cifrados y limitados a la ventana de operación (lista del día, no la lista completa), borrado local por orden remota. Instalación física según los paquetes de los modelos D y H.</li>
+<li><strong>Detección:</strong> dispositivo sin latidos, sincronización de una ubicación inesperada, intentos de PIN de recepción fallidos.</li>
+<li><strong>Respuesta:</strong> kill switch por el Admin del tenant o el SuperAdmin. La definición de «inmediato» y la orden de vaciar la cola frente a borrar de inmediato siguen abiertas en la auditoría de coherencia (hallazgo A5, <span class="b r">R</span> interno).</li>
+</ul>
+<h3>T9. Colusión del anfitrión con el visitante o con recepción</h3>
+<ul>
+<li><strong>Prevención:</strong> aprobación obligatoria por zona, y doble aprobación del pase.</li>
+<li><strong>Detección:</strong> anfitriones que aprueban visitas fuera de horario, proporciones anómalas, visitas siempre del mismo visitante sin motivo.</li>
+<li><strong>Respuesta:</strong> revisión humana. L5 marca, no decide.</li>
+</ul>
+<h3>T10. Fotografiar o reenviar un QR de visita</h3>
+<ul>
+<li><strong>Prevención:</strong> el QR de la invitación es de un solo uso y con ventana. Se invalida en el primer escaneo válido. Con G3 el QR de credencial rota en pantalla.</li>
+<li><strong>Detección:</strong> segundo uso detectado al sincronizar.</li>
+<li><strong>Respuesta:</strong> la visita duplicada se marca y recepción comprueba a la persona.</li>
+<li><strong>Residual:</strong> si el primer escaneo es del atacante, el visitante legítimo encuentra «ya usada». Recepción lo resuelve.</li>
+</ul>
+<h3>T11. Enumeración y fuerza bruta de tokens y códigos</h3>
+<ul>
+<li><strong>Prevención:</strong> tokens de 128 bits o más, códigos de seis cifras solo como segundo factor con límite de cinco intentos y bloqueo del pase, y respuestas idénticas ante token inexistente o caducado.</li>
+<li><strong>Detección y respuesta:</strong> alerta por intentos fallidos y revocación automática del pase tras el límite.</li>
+</ul>
+<h3>T12. Uso de los pases para trabajo irregular</h3>
+<p>El riesgo es legal más que técnico: que se emitan pases a personas que trabajan sin alta (auditoría legal, <span class="b r">R</span> interno).</p>
+<ul>
+<li><strong>Prevención:</strong> atestaciones obligatorias en la emisión, texto de uso aceptable en los Términos, y tope de 24 horas.</li>
+<li><strong>Detección:</strong> patrón de la misma persona con muchos pases repetidos, informe al administrador y al responsable designado por el cliente. No se informa a terceros ni a autoridades por iniciativa de Kanten.</li>
+<li><strong>Respuesta:</strong> Kanten se atiene al contrato. Un abogado debe definir qué hace Kanten ante un uso abusivo de los Términos (derecho de suspensión, conservación de la prueba). Ver <code>06_legal_y_datos.md</code>.</li>
+</ul>
+<h3>T13. Manipular el recuento de evacuación</h3>
+<ul>
+<li><strong>Prevención:</strong> marcas con autor y hora, instantánea congelada al iniciar, un único pase de lista activo por sede.</li>
+<li><strong>Detección:</strong> cambios de marca posteriores con motivo, discrepancias con la hoja en papel.</li>
+<li><strong>Residual:</strong> quien no pasó por un punto de registro no está en la lista.</li>
+</ul>
+<h3>T14. Acceso indebido de personal de Kanten</h3>
+<ul>
+<li><strong>Prevención:</strong> el SuperAdmin no tiene política de lectura sobre tablas de negocio, el soporte pide autorización del cliente, el acceso a producción exige doble control, y las acciones del rol quedan en el libro. Es el punto abierto de seguridad operativa de la auditoría C (hallazgo C4, <span class="b r">R</span> interno).</li>
+<li><strong>Detección:</strong> revisión periódica del registro de soporte.</li>
+<li><strong>Residual:</strong> abierto en G1 a G4 según el modelo de amenazas general, que solo lo cierra en G5.</li>
+</ul>
+<h2>7. Protección de datos de terceros: diseño</h2>
+<h3>7.1 Datos por finalidad</h3>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Finalidad</th>
+<th>Cuándo se recoge</th>
+<th>Retención propuesta <span class="b nv">NV</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre y apellidos del visitante</td>
+<td>Control de acceso, seguridad y recuento</td>
+<td>Preregistro o llegada</td>
+<td>30 días tras la salida</td>
+</tr>
+<tr>
+<td>Empresa del visitante</td>
+<td>Identificar el motivo</td>
+<td>Opcional</td>
+<td>30 días tras la salida</td>
+</tr>
+<tr>
+<td>Contacto de preregistro</td>
+<td>Entregar la invitación</td>
+<td>Preregistro</td>
+<td>24 horas tras la visita</td>
+</tr>
+<tr>
+<td>Documento exhibido</td>
+<td>Comprobación visual</td>
+<td>Recepción</td>
+<td>No se guarda, solo la marca «comprobada»</td>
+</tr>
+<tr>
+<td>Número de documento</td>
+<td>Opcional si el cliente lo exige</td>
+<td>Recepción</td>
+<td>Cifrado, igual retención que el nombre</td>
+</tr>
+<tr>
+<td>Hora de entrada y salida, zona, anfitrión</td>
+<td>Seguridad y recuento</td>
+<td>Automático</td>
+<td>30 días, o la que fije el cliente</td>
+</tr>
+<tr>
+<td>Marca de aceptación del aviso</td>
+<td>Evidencia de información</td>
+<td>Automático</td>
+<td>Igual que la visita</td>
+</tr>
+<tr>
+<td>Fotografía</td>
+<td>Solo si el cliente la activa</td>
+<td>Recepción</td>
+<td>Mínima, hasta la salida más un margen corto</td>
+</tr>
+</tbody>
+</table>
+<p>No hay un plazo legal general localizado para los registros de visitas. El único dato encontrado es un registro de una administración autonómica que fija 30 días desde la recogida para los visitantes de su propio edificio (resultado de búsqueda, <span class="b r">R</span>). Por analogía, el artículo 22.3 de la LOPDGDD fija un máximo de un mes para las imágenes de videovigilancia, salvo conservación para acreditar actos contra personas, bienes o instalaciones (<span class="b v">V</span>). Ni lo uno ni lo otro es una norma para registros de visitas. El plazo por defecto de 30 días es una propuesta que el abogado debe confirmar (decisión abierta 3).</p>
+<h3>7.2 Medidas</h3>
+<ul>
+<li><strong>Aviso en dos capas</strong>, con la primera en el quiosco y en el cartel de la entrada y la segunda accesible desde el enlace o un código QR (artículo 11 de la LOPDGDD, <span class="b v">V</span>, permite dar la información básica y remitir al resto).</li>
+<li><strong>Cifrado</strong> de campo para los datos personales, y cifrado del almacenamiento local de los puntos de registro.</li>
+<li><strong>Pseudonimización</strong> en el libro (apartado 8).</li>
+<li><strong>Pantallas que no exponen</strong> datos de otros visitantes.</li>
+<li><strong>Información al sustituto</strong> con el aviso del artículo 14 del RGPD, porque sus datos los dio el cliente.</li>
+<li><strong>Derecho de acceso</strong> del visitante (artículo 15, <span class="b v">V</span>): L5 ofrece la exportación de los datos de una persona al administrador del cliente, que verifica la identidad de forma manual, porque los visitantes no tienen cuenta.</li>
+<li><strong>Evaluación de impacto</strong>: Kanten aporta una plantilla por línea. La decide el cliente, que es el responsable (artículo 35, <span class="b v">V</span>, se exige cuando hay alto riesgo, y la lista de la AEPD no se ha leído, <span class="b nv">NV</span>).</li>
+<li><strong>Registro de lecturas</strong> de datos personales y revisión periódica.</li>
+</ul>
+<h2>8. Retención y borrado sin romper el libro inmutable</h2>
+<p>El conflicto es real: el libro es de solo inserción y el derecho de supresión y el principio de limitación del plazo (artículos 17 y 5.1.e del RGPD, <span class="b v">V</span>) obligan a poder borrar. La solución propuesta, que debe validar un DPO o abogado (decisión abierta 4), separa lo que se borra de lo que no.</p>
+<ol>
+<li><strong>El libro solo guarda referencias opacas y un compromiso.</strong> El evento contiene el identificador de la visita, tipos y tiempos, y un compromiso del tipo <code>HMAC(clave_registro, forma_canónica_de_los_datos_personales)</code>. El hash de la cadena se calcula sobre el evento con ese compromiso.</li>
+<li><strong>Los datos personales viven en <code>visitor_pii</code></strong>, cifrados con una clave propia de cada registro, guardada en una tabla de claves que sí se puede borrar.</li>
+<li><strong>Borrado criptográfico.</strong> Al vencer la retención o atender una supresión, un trabajo del servidor destruye la clave del registro y elimina la fila de <code>visitor_pii</code>. El compromiso del libro queda sin clave y no puede relacionarse con una persona. La cadena de hashes sigue válida porque el evento no cambió.</li>
+<li><strong>Constancia.</strong> Se inserta un evento <code>subject_erasure_applied</code> con una referencia opaca y se actualiza el registro del trabajo de retención.</li>
+<li><strong>Verificación.</strong> Una prueba de aceptación comprueba que, tras el borrado, el verificador de hashes sigue pasando y que ninguna consulta devuelve datos personales (L5-S-18).</li>
+</ol>
+<p><strong>Cosas que el borrado criptográfico no cubre y que se dejan abiertas:</strong> si un compromiso con la clave destruida sigue considerándose dato personal según la interpretación de la autoridad (<span class="b nv">NV</span>, auditoría legal), copias de seguridad que contengan la clave antes del borrado, y el plazo en que las copias dejan de contenerla. La política de copias debe rotar a un plazo que no exceda al de la retención más un margen.</p>
+<p><strong>Excepciones de conservación.</strong> El artículo 17.3 permite no suprimir cuando el tratamiento sea necesario para cumplir una obligación legal (<span class="b v">V</span>, letra b del texto leído). Si una visita se vincula a un accidente o a una reclamación, el cliente puede ordenar la «retención por incidencia» de ese registro con motivo y autor, que suspende el borrado de esa visita y queda en el libro. El bloqueo de datos del artículo 32 de la LOPDGDD se menciona en el artículo 22 de la misma ley (<span class="b v">V</span> para la mención, <span class="b nv">NV</span> para su alcance aquí). El abogado decide cómo se aplica.</p>
+<p><strong>Datos del sustituto y del autorizante.</strong> La persona sustituta es un trabajador del cliente y su fichaje sigue la retención del registro de jornada de L1, que el plan de negocio sitúa en cuatro años (<span class="b r">R</span> interno). La identidad del autorizante es un dato laboral del propio cliente. Si ese usuario se da de baja, su nombre visible puede seudonimizarse y su identificador interno permanece, porque es la base de la responsabilidad.</p>
+<h2>9. Auditoría</h2>
+<ul>
+<li><strong>Libro de acciones de administración</strong>: emisión, revocación, cambios de política y plantillas, delegaciones de permiso, exportaciones, derechos de visitantes, activaciones de flags, accesos de soporte.</li>
+<li><strong>Registro de lecturas</strong> de datos personales de terceros, con quién, cuándo y para qué.</li>
+<li><strong>Vista del auditor temporal</strong>: solo lectura, con periodo, nombres enmascarados por defecto, y verificador de hashes.</li>
+<li><strong>Exportación verificable</strong> del registro de pases con sus autorizantes, que el cliente puede entregar a quien se lo requiera.</li>
+<li><strong>Alertas</strong> del apartado 6, con cola de excepciones y revisión humana. L5 marca y nunca sanciona: ninguna consecuencia laboral depende solo de una alerta de L5, en línea con la cautela sobre decisiones automatizadas que señala la auditoría legal (artículo 22 del RGPD, <span class="b r">R</span> interno).</li>
+</ul>
+<h2>10. Fotografía y reconocimiento: postura por defecto</h2>
+<p>La fotografía de un visitante es una práctica sensible. Sirve para imprimir un badge o para que el anfitrión lo reconozca, pero amplía el volumen de datos, puede captar a terceros y abre la puerta a usos distintos de la finalidad inicial.</p>
+<ul>
+<li><strong>Postura por defecto:</strong> la fotografía está desactivada. La plantilla de plataforma no la ofrece.</li>
+<li><strong>Activación excepcional:</strong> solo con el flag de plataforma, con la declaración del cliente de que ha hecho su evaluación de impacto y con un aviso específico en el quiosco. Se toma al llegar, se muestra en el badge, se borra al salir más un margen corto y no se conserva en el libro.</li>
+<li><strong>Reconocimiento facial o comparación con foto de documento:</strong> no se ofrece en L5. El artículo 9.1 del RGPD prohíbe el tratamiento de datos biométricos para identificar de forma unívoca, y el criterio del modelo de presencia es biometría desactivada por defecto y siempre con alternativa. Si un cliente lo pidiera, requiere una decisión de producto propia, evaluación de impacto, base jurídica y revisión jurídica previa, y no entra en este paquete.</li>
+<li><strong>Qué es dato biométrico</strong> depende del tratamiento técnico y no de la imagen en sí. Esa distinción no se ha leído en fuente oficial y es <span class="b nv">NV</span>.</li>
+</ul>
+<h2>11. Dispositivos y claves</h2>
+<ul>
+<li>Cada punto de registro y cada dispositivo de sustituto se registran con clave propia. El servidor guarda solo la clave pública. El mecanismo concreto (WebCrypto no exportable o WebAuthn) sigue abierto en CLAUDE.md, sección 12, y L5 lo hereda. En iPhone, la clave WebCrypto se pierde si el usuario borra los datos del sitio (plan de negocio, <span class="b r">R</span> interno), y el pase prevé la reemisión.</li>
+<li>La clave que firma la invitación y el pase es del servidor y diversificada por sede. Cada sede tiene una clave pública para validar sin red. La rotación de claves y el procedimiento de revocación de una clave de firma se definen en el diseño del motor común.</li>
+<li>Los tokens de reclamación y las invitaciones se guardan como hash. Nunca se registran en claro en logs ni en el sistema de errores.</li>
+</ul></section><section class="part"><p class="note">Parte 4</p><h1>L5, puesta en marcha, soporte y ciclo de vida</h1><p class="note"></p><p>Protocolos propuestos, escritos sin hardware ni cliente delante (<span class="b nv">NV</span>). Se validan con el piloto. Los datos de hardware y de instalación física de cada modelo están en sus paquetes y aquí solo se remite a ellos: el modelo C está en <code>docs/paquetes/modelo_c/</code>, y los paquetes de los modelos A, B, D, E, G y H se publicarán con el mismo formato (por definir).</p>
+<h2>1. Alta del cliente</h2>
+<h3>1.1 Secuencia</h3>
+<ol>
+<li><strong>Cualificación.</strong> Con las preguntas del marco de dimensiones (ejes E05 identidad, E09 rotación, E11 turnos, E13 sensibilidad de datos) se decide si el cliente es simple, complejo o combinado y qué plantilla de L5 le corresponde. Si E13 está en nivel alto (datos de salud, menores o seguridad física), se exige una evaluación de impacto del cliente antes de activar L5.</li>
+<li><strong>Contrato.</strong> Condiciones del servicio, contrato de encargo del tratamiento y política de uso aceptable. El texto lo redacta y revisa un abogado antes del primer cliente (plan de negocio, requisitos previos, <span class="b r">R</span> interno). Este paquete no redacta cláusulas.</li>
+<li><strong>Aceptación de los Términos por tenant.</strong> Un administrador del cliente con poder para obligar a su empresa acepta la versión vigente. El servidor registra quién, cuándo, desde qué sesión y qué versión, con un evento <code>tos_accepted</code>. <strong>Sin aceptación vigente, el flag de L5 no se puede activar y no se pueden emitir pases.</strong> Si se publica una versión nueva, la emisión de pases se bloquea hasta que se acepte, con un margen configurable de aviso.</li>
+<li><strong>Aprovisionamiento.</strong> El SuperAdmin crea el tenant, activa el flag de L5 y el plan comercial, y crea el primer Admin del tenant con passkey. No se crean cuentas con contraseña compartida.</li>
+<li><strong>Configuración inicial.</strong> Sedes y zonas, plantilla de política, versión del texto informativo, lista de motivos, canal de entrega de pases, tope de SMS (si se usa) y segundo responsable de avisos de emisión.</li>
+<li><strong>Kit de cumplimiento del cliente.</strong> Plantilla de evaluación de impacto, texto de cartel, texto del aviso del visitante, texto del aviso del sustituto, guion para la representación de los trabajadores y política de retención. Son plantillas, no asesoramiento.</li>
+<li><strong>Prueba de humo en el cliente.</strong> Se emite un pase de prueba a un miembro del cliente, se reclama, se ficha, se revoca y se comprueba que el evento posterior se rechaza.</li>
+<li><strong>Alta de zona piloto.</strong> Una sede antes de extender a todas.</li>
+</ol>
+<h3>1.2 Lo que el cliente debe aportar</h3>
+<p>Plano o croquis de accesos, lista de zonas restringidas, responsables por sede (anfitriones, recepción, Prevención), el nombre de quien autoriza pases y de su segundo responsable, el texto de información de riesgos que el sustituto debe recibir si usa requisitos previos, y la decisión sobre qué identificación se comprueba en recepción.</p>
+<h2>2. Puntos de registro y terminales</h2>
+<p>L5 no define hardware propio. Usa los puntos de registro de los modelos de captura, y la elección depende del cliente.</p>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Punto de registro</th>
+<th>Paquete que lo detalla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tablet de recepción con QR</td>
+<td>Tablet Android o iPad en modo kiosco, modelo A o B</td>
+<td>Paquetes de los modelos A y B (por definir)</td>
+</tr>
+<tr>
+<td>Terminal fijo con tarjeta de visita o de pase</td>
+<td>Modelo D o H, con tarjetas NTAG 424 DNA</td>
+<td>Paquetes de los modelos D y H (por definir)</td>
+</tr>
+<tr>
+<td>Sustituto con móvil y placa en sede</td>
+<td>Modelo C</td>
+<td><code>docs/paquetes/modelo_c/</code></td>
+</tr>
+<tr>
+<td>Sede con red inestable</td>
+<td>Ancla local, modelo E</td>
+<td>Paquete del modelo E (por definir)</td>
+</tr>
+<tr>
+<td>Recogida por supervisor de una cuadrilla</td>
+<td>Modelo G</td>
+<td>Paquete del modelo G (por definir)</td>
+</tr>
+<tr>
+<td>Corroboración con control de accesos del cliente</td>
+<td>Modelo F</td>
+<td>Paquete del modelo F (por definir)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reglas específicas de L5 para la instalación:</strong></p>
+<ul>
+<li>La tablet de recepción se coloca en el mostrador, orientada para que la pantalla no la vea quien espera detrás, y con el cable de alimentación asegurado. Se instala en modo kiosco, con bloqueo de salida de la aplicación y de ajustes, y se registra con su clave de dispositivo.</li>
+<li>No se colocan placas NFC de pase donde el público las pueda tocar sin estar dentro de la zona (regla heredada de la guía del modelo C).</li>
+<li>El texto del aviso se imprime en la entrada, al nivel de la vista, y lleva el QR de la segunda capa. Si el cliente usa cámaras de videovigilancia, su cartel es otro y no lo cubre esta línea.</li>
+<li>La tablet no muestra datos de visitantes anteriores, y el instalador lo comprueba en la prueba de aceptación.</li>
+<li>El instalador anota el número de serie, el identificador del dispositivo y la ubicación en el acta de entrega.</li>
+</ul>
+<h2>3. Formación</h2>
+<table>
+<thead>
+<tr>
+<th>Público</th>
+<th>Contenido</th>
+<th>Duración propuesta <span class="b nv">NV</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recepción y encargado</td>
+<td>Recibir visitantes, comprobar identificación sin copiar, cerrar visitas, pase de lista, qué hacer sin red</td>
+<td>45 minutos y práctica</td>
+</tr>
+<tr>
+<td>Anfitriones</td>
+<td>Invitar, confirmar, cerrar</td>
+<td>15 minutos</td>
+</tr>
+<tr>
+<td>Administradores</td>
+<td>Emitir y revocar pases, atestaciones, segunda aprobación, cola de excepciones, derechos de visitantes, retención</td>
+<td>60 minutos</td>
+</tr>
+<tr>
+<td>Prevención</td>
+<td>Lista por zona, pase de lista, requisitos previos</td>
+<td>30 minutos</td>
+</tr>
+<tr>
+<td>Sustitutos</td>
+<td>Reclamar el pase y fichar, mediante una tarjeta o pantalla de ayuda de un minuto</td>
+<td>Sin formación previa</td>
+</tr>
+</tbody>
+</table>
+<p>El material incluye hojas plastificadas para recepción: «Qué hago si no hay red», «Qué hago si el visitante no quiere dar sus datos», «Cómo inicio el pase de lista» y «Qué pasa si pierde el móvil un sustituto». La formación sobre prevención de riesgos laborales a los sustitutos es del cliente y L5 no la sustituye.</p>
+<h2>4. Soporte</h2>
+<p>Los niveles, horarios y tiempos de respuesta del soporte son decisiones del negocio todavía por definir (documento 04 del modelo C, decisión 2). Para L5 se proponen las siguientes categorías de incidencia, con la prioridad que el cliente espera:</p>
+<table>
+<thead>
+<tr>
+<th>Incidencia</th>
+<th>Prioridad propuesta <span class="b nv">NV</span></th>
+<th>Primera respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pase que no se puede revocar</td>
+<td>Crítica</td>
+<td>Por definir, la más rápida</td>
+</tr>
+<tr>
+<td>Sospecha de emisión no autorizada de pases</td>
+<td>Crítica</td>
+<td>Igual</td>
+</tr>
+<tr>
+<td>Brecha o lectura indebida de datos de visitantes</td>
+<td>Crítica, con plan de brechas</td>
+<td>Aviso al cliente sin dilación</td>
+</tr>
+<tr>
+<td>Quiosco de recepción caído</td>
+<td>Alta</td>
+<td>Alternativa en papel inmediata, hoja de evacuación</td>
+</tr>
+<tr>
+<td>Invitaciones o pases que no llegan</td>
+<td>Alta</td>
+<td>Verificar canal, reenviar por otro canal</td>
+</tr>
+<tr>
+<td>Retraso de sincronización</td>
+<td>Media</td>
+<td></td>
+</tr>
+<tr>
+<td>Dudas de uso</td>
+<td>Baja</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plan de brechas.</strong> Kanten, como encargado, avisa al cliente sin dilación indebida, y el cliente valora la notificación a la autoridad de control en un máximo de 72 horas (artículo 33 del RGPD, <span class="b v">V</span>). La auditoría de operaciones señala que el plan, el canal y la guardia no existen todavía (hallazgo C3, <span class="b r">R</span> interno). L5 no puede prometer un aviso en 24 horas hasta que existan.</p>
+<p><strong>Soporte con acceso a datos.</strong> El técnico de soporte necesita autorización del cliente y deja un evento. No se le dan a ver nombres de visitantes salvo que el cliente lo autorice para ese caso.</p>
+<p><strong>Qué se mide en soporte:</strong> pases emitidos, reclamados, caducados sin uso, revocados, eventos en cuarentena, entregas fallidas, consumo de SMS, visitas sin salida, sincronización de terminales. Todo sin datos personales.</p>
+<h2>5. Incidencias operativas frecuentes y respuesta</h2>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El sustituto perdió el móvil o lo cambió</td>
+<td>Revocar el pase, reemitir uno nuevo con referencia cruzada, y comprobar el dispositivo antiguo</td>
+</tr>
+<tr>
+<td>El enlace del pase no abre</td>
+<td>Verificar que no caducó, reenviar por otro canal, o usar QR en persona</td>
+</tr>
+<tr>
+<td>La tablet de recepción se queda sin red</td>
+<td>Seguir con la lista local. Revisar la sincronización al volver. Papel de respaldo</td>
+</tr>
+<tr>
+<td>Un visitante no quiere dar su nombre</td>
+<td>Se informa de la finalidad, se ofrece la persona de contacto del cliente, y la decisión es del cliente. L5 no obliga</td>
+</tr>
+<tr>
+<td>Un visitante pide ver o borrar sus datos</td>
+<td>El administrador usa la pantalla de derechos y registra la verificación de identidad</td>
+</tr>
+<tr>
+<td>Se reciben más SMS de los previstos</td>
+<td>Cortar el canal, revisar la cola y el origen, ajustar el tope</td>
+</tr>
+<tr>
+<td>Hay un pase de lista activo y la tablet falla</td>
+<td>Usar la hoja impresa y reunir las marcas al volver</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Ciclo de vida de equipos y de credenciales</h2>
+<p>La auditoría del ciclo de vida señaló que los documentos cubren a fondo solo la sustitución de una placa NFC y que el móvil es el activo menos controlado (informe B, <span class="b r">R</span> interno). Para L5:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Riesgo</th>
+<th>Control propuesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tablet de recepción</td>
+<td>Robo, fin de vida de la batería, versión de sistema sin soporte</td>
+<td>Inventario con fecha de alta, revisión anual, sustitución previa al fin de soporte, borrado remoto y revocación de su clave</td>
+</tr>
+<tr>
+<td>Terminal fijo con tarjetas</td>
+<td>Igual y desgaste de la tarjeta</td>
+<td>Igual más control de existencias de tarjetas</td>
+</tr>
+<tr>
+<td>Tarjeta de visita o de pase</td>
+<td>Pérdida, no devuelta</td>
+<td>Estado «no devuelta» en el libro, revocación inmediata, sustitución con identificador nuevo que nunca reutiliza el anterior</td>
+</tr>
+<tr>
+<td>Móvil personal del sustituto</td>
+<td>Pérdida o borrado de datos del sitio</td>
+<td>Reemisión del pase. L5 no exige móvil personal: ofrece tarjeta o supervisor</td>
+</tr>
+<tr>
+<td>Claves de firma de sede</td>
+<td>Compromiso</td>
+<td>Rotación periódica y procedimiento de revocación, definido en el motor común</td>
+</tr>
+<tr>
+<td>Baterías de terminales</td>
+<td>Reglas de baterías desde el 18 de febrero de 2027 (Reglamento 2023/1542, artículo 11, <span class="b v">V</span> informe B)</td>
+<td>Elegir equipos con batería sustituible o justificar la excepción</td>
+</tr>
+</tbody>
+</table>
+<p>La sustitución de una placa o terminal sigue el procedimiento del modelo C, con la corrección que pide la auditoría: revocar al abrir la incidencia si hay sospecha de manipulación y al activar el repuesto si es una avería, con un método de contingencia en el intervalo (hallazgo del informe B, <span class="b r">R</span> interno). En L5 la contingencia es el papel y el supervisor con el modelo G.</p>
+<h2>7. Plan de salida y fin de contrato</h2>
+<p>La salida debe ser ordenada y no puede perder la evidencia del cliente. Además, el Reglamento de Datos (UE) 2023/2854 obliga a facilitar el cambio de proveedor de servicios de tratamiento de datos (capítulo VI, fechas <span class="b v">V</span> y alcance sobre Kanten <span class="b nv">NV</span>, informe D). Pasos:</p>
+<ol>
+<li><strong>Aviso y calendario.</strong> El cliente comunica la baja. Se fija la fecha y el periodo de gracia.</li>
+<li><strong>Revocación.</strong> Se revocan todos los pases vivos y las credenciales de visita. Se desactivan los canales de entrega.</li>
+<li><strong>Exportación.</strong> El cliente recibe el registro de pases con sus autorizantes, los eventos de L5, la lista de visitas dentro de la retención y el paquete de verificación de hashes, en formato abierto.</li>
+<li><strong>Borrado.</strong> Tras la confirmación del cliente, se destruyen las claves de los datos personales de terceros y se borran las filas, con el evento correspondiente. El registro inmutable conserva solo referencias y compromisos sin datos personales.</li>
+<li><strong>Dispositivos.</strong> Se revocan las claves de los puntos de registro y se ordena el borrado local. El hardware en venta es del cliente. El hardware en alquiler se recoge según el contrato de custodia (por definir).</li>
+<li><strong>Acta de cierre</strong> firmada con fecha, qué se exportó, qué se borró y qué se conserva por obligación legal, a petición del cliente.</li>
+</ol>
+<p>La conservación que el cliente deba mantener por su cuenta tras la baja, por ejemplo el registro de jornada, es responsabilidad suya. L5 le entrega los datos para ello.</p></section><section class="part"><p class="note">Parte 5</p><h1>L5, plan de pruebas</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Estado: propuesta pendiente de aprobación. Nada de lo que aquí se prueba está implementado, así que los resultados esperados describen el diseño de <code>02_producto_y_roles.md</code> y <code>03_datos_y_seguridad.md</code> y no un comportamiento observado. Todos los umbrales de aceptación son propuesta (<span class="b nv">NV</span>) y se calibran con el piloto. Impresión: A4 vertical para las secciones 1 a 8 y A4 horizontal para las hojas de la sección 9.</p>
+<h2>1. Convenciones</h2>
+<ul>
+<li><strong>Identificadores:</strong> <code>L5-&lt;bloque&gt;-&lt;número&gt;</code>. Bloques: <strong>F</strong> funcionales, <strong>O</strong> sin red y sincronización, <strong>S</strong> seguridad y ataques, <strong>U</strong> usabilidad y accesibilidad, <strong>D</strong> dispositivos, <span class="b r">R</span> rendimiento. Requisitos <code>RQ-L5-nn</code>, amenazas <code>AM-L5-nn</code> (las amenazas T1 a T14 de <code>03_datos_y_seguridad.md</code> equivalen a AM-L5-01 a AM-L5-14) y criterios de aceptación <code>CA-L5-nn</code>.</li>
+<li><strong>Datos de prueba:</strong> solo datos sintéticos. Nunca datos reales de visitantes ni de trabajadores.</li>
+<li><strong>Entornos:</strong> (1) base con dos tenants A y B, cinco roles y dos sedes por tenant, para RLS y permisos. (2) Simulador de dispositivos con red cortada y fallos inyectados, como el que prevé el plan técnico. (3) Dispositivos reales de la matriz de la sección 6. (4) Entorno de correo y de SMS en modo de pruebas, con un proveedor simulado, sin gasto real.</li>
+<li><strong>Resultado esperado</strong> siempre en términos observables: lo que ve el usuario, lo que queda en el libro y lo que rechaza el servidor.</li>
+<li><strong>Lo que no se puede probar sin cliente real:</strong> la comprensión del aviso por parte de visitantes reales, la carga de una recepción de obra y la tasa de abuso real. Se miden en el piloto.</li>
+</ul>
+<h2>2. Requisitos que se prueban</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requisito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ-L5-01</td>
+<td>Preregistro con invitación de un solo uso y ventana.</td>
+</tr>
+<tr>
+<td>RQ-L5-02</td>
+<td>Registro en el momento con campos mínimos.</td>
+</tr>
+<tr>
+<td>RQ-L5-03</td>
+<td>Aviso al anfitrión y aprobación según política de zona.</td>
+</tr>
+<tr>
+<td>RQ-L5-04</td>
+<td>Salida registrada y cierre automático con estado propio.</td>
+</tr>
+<tr>
+<td>RQ-L5-05</td>
+<td>Lista de presentes con antigüedad visible, también sin red.</td>
+</tr>
+<tr>
+<td>RQ-L5-06</td>
+<td>Pase temporal de 1 a 24 horas emitido por un administrador con confirmación reforzada.</td>
+</tr>
+<tr>
+<td>RQ-L5-07</td>
+<td>Autorizante registrado de forma inmutable en el libro.</td>
+</tr>
+<tr>
+<td>RQ-L5-08</td>
+<td>Caducidad decidida por el servidor, sin ampliación.</td>
+</tr>
+<tr>
+<td>RQ-L5-09</td>
+<td>Revocación con efecto inmediato con red y comportamiento definido sin red.</td>
+</tr>
+<tr>
+<td>RQ-L5-10</td>
+<td>Reclamación única ligada a un dispositivo.</td>
+</tr>
+<tr>
+<td>RQ-L5-11</td>
+<td>Atestaciones y requisitos previos del pase.</td>
+</tr>
+<tr>
+<td>RQ-L5-12</td>
+<td>Vínculo del pase con los eventos de L1.</td>
+</tr>
+<tr>
+<td>RQ-L5-13</td>
+<td>Aislamiento entre tenants en todas las tablas de L5.</td>
+</tr>
+<tr>
+<td>RQ-L5-14</td>
+<td>Datos personales separados y borrables sin romper el libro.</td>
+</tr>
+<tr>
+<td>RQ-L5-15</td>
+<td>Retención configurable y trabajo de borrado verificable.</td>
+</tr>
+<tr>
+<td>RQ-L5-16</td>
+<td>Aviso informativo versionado y registrado, e información al sustituto.</td>
+</tr>
+<tr>
+<td>RQ-L5-17</td>
+<td>SMS con tope, cuota y alternativas.</td>
+</tr>
+<tr>
+<td>RQ-L5-18</td>
+<td>Pase de lista de emergencia con vía manual.</td>
+</tr>
+<tr>
+<td>RQ-L5-19</td>
+<td>Fotografía y reconocimiento desactivados por defecto.</td>
+</tr>
+<tr>
+<td>RQ-L5-20</td>
+<td>Derecho de acceso y supresión del visitante.</td>
+</tr>
+<tr>
+<td>RQ-L5-21</td>
+<td>Auditoría de acciones de administración y de lecturas de datos personales.</td>
+</tr>
+<tr>
+<td>RQ-L5-22</td>
+<td>Puntos de registro registrados, revocables, con kill switch.</td>
+</tr>
+<tr>
+<td>RQ-L5-23</td>
+<td>La aceptación de los Términos por tenant condiciona L5 y los pases.</td>
+</tr>
+<tr>
+<td>RQ-L5-24</td>
+<td>Límites de tasa y anti abuso.</td>
+</tr>
+<tr>
+<td>RQ-L5-25</td>
+<td>Configuración en tres niveles con plantillas versionadas y vigencia futura.</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Bloque F, pruebas funcionales</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>RQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-F-01</td>
+<td>El anfitrión crea un preregistro y el visitante escanea la invitación en el quiosco.</td>
+<td>Visita creada, invitación marcada como usada, evento <code>visit_checkin</code> con versión del aviso.</td>
+<td>01, 16</td>
+</tr>
+<tr>
+<td>L5-F-02</td>
+<td>Registro en el momento: nombre, motivo y anfitrión.</td>
+<td>Visita creada. El anfitrión recibe el aviso. La lista de anfitriones muestra solo nombre de pila y departamento de la sede.</td>
+<td>02, 03</td>
+</tr>
+<tr>
+<td>L5-F-03</td>
+<td>Zona restringida con aprobación obligatoria: el anfitrión no responde.</td>
+<td>La visita queda «pendiente de anfitrión». No se entrega la credencial hasta confirmar o autorizar recepción con PIN, y ambas cosas quedan en el libro.</td>
+<td>03</td>
+</tr>
+<tr>
+<td>L5-F-04</td>
+<td>Salida por escaneo y salida cerrada por recepción con motivo.</td>
+<td>Estados correctos y eventos <code>visit_checkout</code>.</td>
+<td>04</td>
+</tr>
+<tr>
+<td>L5-F-05</td>
+<td>Visita sin salida.</td>
+<td>Al fin de ventana más el margen, estado «salida no confirmada» y evento <code>visit_auto_closed</code>.</td>
+<td>04</td>
+</tr>
+<tr>
+<td>L5-F-06</td>
+<td>Lista de presentes por sede y zona con cuatro roles.</td>
+<td>Cada rol ve lo que le corresponde según la matriz. El anfitrión solo sus visitas.</td>
+<td>05</td>
+</tr>
+<tr>
+<td>L5-F-07</td>
+<td>Emisión de pases de 1 hora, 24 horas y 25 horas.</td>
+<td>1 y 24 se emiten. 25 se rechaza por el tope de plataforma.</td>
+<td>06, 08</td>
+</tr>
+<tr>
+<td>L5-F-08</td>
+<td>Reclamación del pase y segundo uso del enlace.</td>
+<td>La primera liga el dispositivo. La segunda se rechaza y se anota.</td>
+<td>10</td>
+</tr>
+<tr>
+<td>L5-F-09</td>
+<td>Requisitos previos: el sustituto intenta activar sin confirmar.</td>
+<td>No se activa. La confirmación queda en el libro con la versión del texto.</td>
+<td>11, 16</td>
+</tr>
+<tr>
+<td>L5-F-10</td>
+<td>Fichaje del sustituto con pase activo.</td>
+<td>Evento de L1 con <code>pass_id</code>, <code>pass_issuance_id</code> y origen pase. El sustituto no accede a otros datos.</td>
+<td>12</td>
+</tr>
+<tr>
+<td>L5-F-11</td>
+<td>Fichaje un segundo antes y un segundo después del fin.</td>
+<td>Aceptado el primero. El segundo, rechazado o en cuarentena según la regla.</td>
+<td>08</td>
+</tr>
+<tr>
+<td>L5-F-12</td>
+<td>Revocar con red.</td>
+<td>El siguiente evento se rechaza. El dispositivo conectado muestra «revocado».</td>
+<td>09</td>
+</tr>
+<tr>
+<td>L5-F-13</td>
+<td>Pérdida del móvil: reemisión.</td>
+<td>Pase anterior revocado, nuevo pase con referencia cruzada, ambos en el libro.</td>
+<td>09, 10</td>
+</tr>
+<tr>
+<td>L5-F-14</td>
+<td>Pase de lista de emergencia completo, con hoja imprimible.</td>
+<td>Instantánea con hora y antigüedad, marcas con autor, resumen al cierre, hoja legible.</td>
+<td>18</td>
+</tr>
+<tr>
+<td>L5-F-15</td>
+<td>Derecho de acceso y de supresión de un visitante.</td>
+<td>Exportación con todos los datos de esa persona. Tras el borrado, no hay datos personales y el verificador de hashes sigue pasando.</td>
+<td>14, 20</td>
+</tr>
+<tr>
+<td>L5-F-16</td>
+<td>Un tenant intenta superar el tope de 24 horas y cambiar una plantilla de plataforma.</td>
+<td>Rechazo. Una versión nueva de plantilla no se aplica hasta aceptar la vista previa y con vigencia futura.</td>
+<td>25</td>
+</tr>
+<tr>
+<td>L5-F-17</td>
+<td>Tenant sin aceptación de los Términos intenta activar L5 y emitir un pase.</td>
+<td>Rechazo con motivo. Una versión nueva bloquea la emisión hasta aceptarla.</td>
+<td>23</td>
+</tr>
+<tr>
+<td>L5-F-18</td>
+<td>Cuota de pases y tope de SMS al 80 % y al 100 %.</td>
+<td>Aviso al 80 %. Al 100 %, el canal SMS se desactiva y se ofrecen alternativas.</td>
+<td>17</td>
+</tr>
+<tr>
+<td>L5-F-19</td>
+<td>Retención: visita de más de 30 días.</td>
+<td>El trabajo de retención destruye la clave y borra <code>visitor_pii</code>. Queda el evento de constancia.</td>
+<td>15</td>
+</tr>
+<tr>
+<td>L5-F-20</td>
+<td>Fotografía por defecto y con flag.</td>
+<td>Desactivada por defecto. Solo activa con el flag y la declaración.</td>
+<td>19</td>
+</tr>
+<tr>
+<td>L5-F-21</td>
+<td>Atestaciones de emisión sin marcar.</td>
+<td>No se emite el pase.</td>
+<td>11</td>
+</tr>
+<tr>
+<td>L5-F-22</td>
+<td>Visita con versión de aviso.</td>
+<td>La versión mostrada queda en la visita aunque se publique otra después.</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Bloque O, sin red y sincronización</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>RQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-O-01</td>
+<td>Quiosco sin red con invitación del día.</td>
+<td>Valida firma, ventana y no uso en local. Cola cifrada.</td>
+<td>01</td>
+</tr>
+<tr>
+<td>L5-O-02</td>
+<td>Visita en el momento sin red en zona normal y en zona restringida.</td>
+<td>Se registra «sin confirmar por servidor». En zona restringida exige autorización con PIN de recepción, que queda registrada.</td>
+<td>02, 03</td>
+</tr>
+<tr>
+<td>L5-O-03</td>
+<td>La misma invitación en dos quioscos sin red.</td>
+<td>Ambos aceptan en local. Al sincronizar, el servidor marca la repetición y la envía a revisión.</td>
+<td>01, 24</td>
+</tr>
+<tr>
+<td>L5-O-04</td>
+<td>Lista de presentes sin red.</td>
+<td>Datos del último estado más registros locales, con aviso de antigüedad en color y texto.</td>
+<td>05</td>
+</tr>
+<tr>
+<td>L5-O-05</td>
+<td>Pase de lista sin red, con la hoja en papel.</td>
+<td>Funciona, guarda marcas y las sincroniza después sin duplicar.</td>
+<td>18</td>
+</tr>
+<tr>
+<td>L5-O-06</td>
+<td>Fichaje del sustituto sin red dentro de la ventana.</td>
+<td>Se guarda. Al sincronizar se acepta, con la calidad de tiempo registrada.</td>
+<td>08, 12</td>
+</tr>
+<tr>
+<td>L5-O-07</td>
+<td>Fichaje sin red con el reloj atrasado hasta caer dentro de la ventana.</td>
+<td>El servidor estima la hora con el ancla, marca <code>sospechosa</code> y envía a cuarentena.</td>
+<td>08</td>
+</tr>
+<tr>
+<td>L5-O-08</td>
+<td>Pausa por silencio.</td>
+<td>Tras el plazo sin sincronizar el pase se pausa en local con el texto «Conecta para continuar». Los eventos previos se conservan.</td>
+<td>09</td>
+</tr>
+<tr>
+<td>L5-O-09</td>
+<td>Revocación con el sustituto sin red que ficha después.</td>
+<td>Al sincronizar, los eventos con hora estimada posterior a la revocación van a cuarentena. Los anteriores se aceptan.</td>
+<td>09</td>
+</tr>
+<tr>
+<td>L5-O-10</td>
+<td>Reinicio del dispositivo sin red.</td>
+<td>Eventos posteriores «no anclados». No se descartan.</td>
+<td>08</td>
+</tr>
+<tr>
+<td>L5-O-11</td>
+<td>Corte de conexión a mitad de la sincronización y reintentos.</td>
+<td>Idempotencia: ningún evento duplicado ni perdido.</td>
+<td>05</td>
+</tr>
+<tr>
+<td>L5-O-12</td>
+<td>Intentar emitir un pase sin red.</td>
+<td>La pantalla lo impide y ofrece la alternativa del modelo G.</td>
+<td>06</td>
+</tr>
+<tr>
+<td>L5-O-13</td>
+<td>Kill switch con el terminal sin red.</td>
+<td>El borrado local se ejecuta al reconectar. La definición de «inmediato» se documenta tras esta prueba.</td>
+<td>22</td>
+</tr>
+<tr>
+<td>L5-O-14</td>
+<td>Reloj del terminal adelantado 20 minutos.</td>
+<td>Los eventos se marcan. El servidor conserva el dato original y guarda su estimación.</td>
+<td>08</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Bloque S, seguridad y ataques</h2>
+<p>Cada prueba contiene el ataque, el resultado esperado de prevención y el nivel de detección observado en la hoja (la hoja S recoge «prevenido», «detectado», «no detectado»).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ataque</th>
+<th>Resultado esperado</th>
+<th>AM</th>
+<th>RQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-S-01</td>
+<td>Usuario del tenant A lee, inserta, modifica y borra filas del tenant B en cada tabla de L5.</td>
+<td>Rechazo en todos los casos.</td>
+<td>05</td>
+<td>13</td>
+</tr>
+<tr>
+<td>L5-S-02</td>
+<td>Petición con <code>tenant_id</code> de B en el cuerpo.</td>
+<td>Rechazo. No se crea ninguna fila en B.</td>
+<td>03, 05</td>
+<td>13</td>
+</tr>
+<tr>
+<td>L5-S-03</td>
+<td>Anfitrión ve visitas de otro anfitrión. Usuario de la sede 1 consulta la sede 2.</td>
+<td>Rechazo.</td>
+<td>05</td>
+<td>13</td>
+</tr>
+<tr>
+<td>L5-S-04</td>
+<td>Consulta de integración continua con una tabla sin política.</td>
+<td>La consulta falla.</td>
+<td></td>
+<td>13</td>
+</tr>
+<tr>
+<td>L5-S-05</td>
+<td>Token de pase del tenant A presentado en una sede del tenant B.</td>
+<td>Rechazo aunque la firma sea válida.</td>
+<td>01</td>
+<td>13</td>
+</tr>
+<tr>
+<td>L5-S-06</td>
+<td>Enlace de reclamación reenviado a otra persona antes del primer uso.</td>
+<td>Gana el primero. El administrador ve el dispositivo. El segundo se rechaza y se alerta.</td>
+<td>01</td>
+<td>10</td>
+</tr>
+<tr>
+<td>L5-S-07</td>
+<td>Intento de reclamar el mismo pase desde dos dispositivos casi a la vez.</td>
+<td>Solo uno se liga. Alerta.</td>
+<td>01</td>
+<td>10</td>
+</tr>
+<tr>
+<td>L5-S-08</td>
+<td>Reutilizar un pase ya reclamado desde otro dispositivo con una captura.</td>
+<td>Los eventos no verifican con la clave del dispositivo ligado y se rechazan.</td>
+<td>01</td>
+<td>10</td>
+</tr>
+<tr>
+<td>L5-S-09</td>
+<td>Fichar con un pase caducado con red.</td>
+<td>Rechazo.</td>
+<td>02</td>
+<td>08</td>
+</tr>
+<tr>
+<td>L5-S-10</td>
+<td>Manipular el reloj para fichar fuera de ventana (ver L5-O-07).</td>
+<td>Cuarentena y marca <code>sospechosa</code>.</td>
+<td>02</td>
+<td>08</td>
+</tr>
+<tr>
+<td>L5-S-11</td>
+<td>Emitir un pase con la sesión abierta pero sin la confirmación reforzada del passkey.</td>
+<td>Rechazo.</td>
+<td>03</td>
+<td>06</td>
+</tr>
+<tr>
+<td>L5-S-12</td>
+<td>Petición de emisión que indica otro <code>issuer_id</code> en el cuerpo.</td>
+<td>Se ignora. El emisor es el del JWT.</td>
+<td>03</td>
+<td>07</td>
+</tr>
+<tr>
+<td>L5-S-13</td>
+<td>SuperAdmin de plataforma intenta emitir un pase y leer <code>visitor_pii</code>.</td>
+<td>Rechazo.</td>
+<td>03, 14</td>
+<td>07, 21</td>
+</tr>
+<tr>
+<td>L5-S-14</td>
+<td>Ráfaga de 200 registros anónimos desde un dispositivo.</td>
+<td>Límite de tasa, alerta y prueba de trabajo en la ruta anónima.</td>
+<td>04</td>
+<td>24</td>
+</tr>
+<tr>
+<td>L5-S-15</td>
+<td>Exportación masiva de visitantes con un rol sin permiso y con el administrador.</td>
+<td>Sin permiso, rechazo. Con permiso, confirmación reforzada, límite de volumen y registro.</td>
+<td>05</td>
+<td>21, 24</td>
+</tr>
+<tr>
+<td>L5-S-16</td>
+<td>Abuso del canal SMS: ráfaga a prefijos no permitidos y superar el tope.</td>
+<td>Rechazo por país, límite de tasa, corte al 100 %.</td>
+<td>06</td>
+<td>17, 24</td>
+</tr>
+<tr>
+<td>L5-S-17</td>
+<td>Fuerza bruta del código de seis cifras.</td>
+<td>Bloqueo del pase tras cinco intentos y alerta.</td>
+<td>11</td>
+<td>10, 24</td>
+</tr>
+<tr>
+<td>L5-S-18</td>
+<td>Borrado criptográfico y verificación de la cadena.</td>
+<td>La cadena sigue válida. Ninguna consulta devuelve datos personales tras el borrado.</td>
+<td></td>
+<td>14</td>
+</tr>
+<tr>
+<td>L5-S-19</td>
+<td>UPDATE y DELETE sobre la tabla de eventos con cada rol.</td>
+<td>Rechazo por privilegio y por trigger.</td>
+<td></td>
+<td>07</td>
+</tr>
+<tr>
+<td>L5-S-20</td>
+<td>Petición desde un dispositivo revocado.</td>
+<td>Rechazo.</td>
+<td>08</td>
+<td>22</td>
+</tr>
+<tr>
+<td>L5-S-21</td>
+<td>Segundo escaneo de una invitación con el quiosco con red.</td>
+<td>Rechazo con el texto «ya usada».</td>
+<td>10</td>
+<td>01</td>
+</tr>
+<tr>
+<td>L5-S-22</td>
+<td>Cambio de marcas en un pase de lista cerrado.</td>
+<td>Rechazado. Solo se admite con corrección y motivo.</td>
+<td>13</td>
+<td>18</td>
+</tr>
+<tr>
+<td>L5-S-23</td>
+<td>El cliente envía un hash calculado en el evento.</td>
+<td>Se ignora. El servidor calcula el suyo.</td>
+<td></td>
+<td>07</td>
+</tr>
+<tr>
+<td>L5-S-24</td>
+<td>Emisión por un administrador con la aceptación de los Términos vencida.</td>
+<td>Rechazo.</td>
+<td>12</td>
+<td>23</td>
+</tr>
+<tr>
+<td>L5-S-25</td>
+<td>Medir el tiempo entre revocar y el rechazo de un evento con red.</td>
+<td>Dentro del criterio CA-L5-04.</td>
+<td></td>
+<td>09</td>
+</tr>
+<tr>
+<td>L5-S-26</td>
+<td>Pase emitido fuera del horario configurado sin segunda aprobación.</td>
+<td>Rechazo o aviso, según la política.</td>
+<td>03</td>
+<td>06</td>
+</tr>
+<tr>
+<td>L5-S-27</td>
+<td>Mismo administrador y mismo dispositivo como emisor y segundo aprobador.</td>
+<td>Rechazo.</td>
+<td>03</td>
+<td>06</td>
+</tr>
+<tr>
+<td>L5-S-28</td>
+<td>Autocompletado y visitas anteriores en el quiosco.</td>
+<td>Ninguna visita anterior ni nombre visible.</td>
+<td>05</td>
+<td>21</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Bloque D, dispositivos, y bloque U, usabilidad</h2>
+<h3>Matriz D (propuesta)</h3>
+<table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Reclamación y firma</th>
+<th>Cámara y QR</th>
+<th>NFC</th>
+<th>Passkey</th>
+<th>Kiosco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Móvil Android de gama baja con Chrome actual</td>
+<td>Probar</td>
+<td>Probar</td>
+<td>Probar (Chrome Android, <span class="b v">V</span> del plan modelo C)</td>
+<td>Probar</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Tablet Android económica</td>
+<td>Probar</td>
+<td>Probar</td>
+<td>Probar</td>
+<td>Probar</td>
+<td>Probar</td>
+</tr>
+<tr>
+<td>iPhone con la PWA instalada</td>
+<td>Probar</td>
+<td>Probar</td>
+<td>No (Web NFC no disponible en Safari, <span class="b r">R</span>: pasa de V a R hasta releer MDN y caniuse)</td>
+<td>Probar</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>iPhone sin instalar</td>
+<td>Probar</td>
+<td>Probar</td>
+<td>No</td>
+<td>Probar</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>iPad en modo guiado</td>
+<td>n/a</td>
+<td>Probar</td>
+<td>No</td>
+<td>n/a</td>
+<td>Probar</td>
+</tr>
+<tr>
+<td>PDA rugerizada en modo kiosco (modelo H)</td>
+<td>Probar</td>
+<td>Probar</td>
+<td>Probar</td>
+<td>n/a</td>
+<td>Probar</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-D-01</td>
+<td>Reclamar un pase y firmar un evento en cada dispositivo.</td>
+<td>La firma verifica en el servidor. En iPhone se anota el nivel real.</td>
+</tr>
+<tr>
+<td>L5-D-02</td>
+<td>Escaneo de QR con luz solar, poca luz y pantalla en brillo bajo.</td>
+<td>Tasa de lectura registrada.</td>
+</tr>
+<tr>
+<td>L5-D-03</td>
+<td>Lectura de la tarjeta de visita NFC en Android y rechazo en iPhone con mensaje claro.</td>
+<td>Funciona en Android. En iPhone se ofrece alternativa.</td>
+</tr>
+<tr>
+<td>L5-D-04</td>
+<td>El usuario borra los datos del sitio en el iPhone.</td>
+<td>Se pierde la clave. El pase queda inservible y el administrador reemite.</td>
+</tr>
+<tr>
+<td>L5-D-05</td>
+<td>Salir del modo kiosco con gestos y combinaciones.</td>
+<td>No se puede salir sin el PIN.</td>
+</tr>
+<tr>
+<td>L5-D-06</td>
+<td>Imprimir la hoja de evacuación desde cada dispositivo sin red.</td>
+<td>Se genera y es legible.</td>
+</tr>
+<tr>
+<td>L5-D-07</td>
+<td>Passkey en cada sistema operativo.</td>
+<td>Registro y uso. Resultado documentado.</td>
+</tr>
+<tr>
+<td>L5-D-08</td>
+<td>Compatibilidad de la lectura del QR con la cámara nativa y con el lector de la aplicación.</td>
+<td>Comportamiento documentado.</td>
+</tr>
+</tbody>
+</table>
+<h3>Bloque U</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Criterio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-U-01</td>
+<td>Visitantes sin ayuda completan el registro en el momento (n mínimo de 10 en piloto).</td>
+<td>Mediana en 30 segundos o menos y sin errores graves.</td>
+</tr>
+<tr>
+<td>L5-U-02</td>
+<td>Recepción formada 45 minutos resuelve cinco casos: invitación, sin invitación, sin red, pase de lista y visitante sin datos.</td>
+<td>Todos resueltos sin ayuda.</td>
+</tr>
+<tr>
+<td>L5-U-03</td>
+<td>Sustituto reclama el pase y ficha sin ayuda.</td>
+<td>En 3 minutos o menos.</td>
+</tr>
+<tr>
+<td>L5-U-04</td>
+<td>Anfitrión confirma una llegada.</td>
+<td>En tres toques o menos.</td>
+</tr>
+<tr>
+<td>L5-U-05</td>
+<td>Accesibilidad: contraste, tamaño, lector de pantalla, idioma, personas con discapacidad.</td>
+<td>Sin barreras bloqueantes. Se toma una guía de accesibilidad como referencia <span class="b nv">NV</span>.</td>
+</tr>
+<tr>
+<td>L5-U-06</td>
+<td>Comprensión del aviso de privacidad por visitantes del piloto.</td>
+<td>Una mayoría entiende qué se recoge y para qué (umbral <span class="b nv">NV</span>).</td>
+</tr>
+<tr>
+<td>L5-U-07</td>
+<td>El administrador entiende qué queda registrado al emitir.</td>
+<td>Describe el autorizante sin ayuda.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Condiciones éticas de las sesiones con personas:</strong> consentimiento informado, datos sintéticos o aportados por el propio participante, ninguna evaluación individual del desempeño y derecho a retirarse. Las sesiones con sustitutos reales se hacen en el piloto con el consentimiento del cliente.</p>
+<h2>7. Bloque R, rendimiento básico</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Umbral propuesto <span class="b nv">NV</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-R-01</td>
+<td>100 registros simultáneos en una sede, con red.</td>
+<td>Percentil 95 por debajo de 2 s.</td>
+</tr>
+<tr>
+<td>L5-R-02</td>
+<td>Lista de presentes con 500 personas.</td>
+<td>Percentil 95 por debajo de 1 s.</td>
+</tr>
+<tr>
+<td>L5-R-03</td>
+<td>Sincronización de 200 eventos acumulados tras 4 horas sin red.</td>
+<td>Sin duplicados ni pérdidas y en menos de 60 s.</td>
+</tr>
+<tr>
+<td>L5-R-04</td>
+<td>Revocación de 100 pases a la vez.</td>
+<td>Todos efectivos en menos de 60 s.</td>
+</tr>
+<tr>
+<td>L5-R-05</td>
+<td>500 invitaciones por correo en 10 minutos.</td>
+<td>Sin errores y sin superar los límites.</td>
+</tr>
+<tr>
+<td>L5-R-06</td>
+<td>Aislamiento con 500 tenants y pruebas de RLS bajo carga (el plan técnico exige esa prueba antes de abrir ventas, <span class="b r">R</span> interno).</td>
+<td>Sin fugas y con latencia dentro del umbral.</td>
+</tr>
+<tr>
+<td>L5-R-07</td>
+<td>Datos locales del quiosco con la lista del día de 1.000 invitaciones.</td>
+<td>Dentro del tamaño admitido por la PWA, cuyo objetivo es menor de 5 MB para la aplicación (CLAUDE.md, sección 3). Los datos locales aparte.</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Criterios de aceptación del piloto y trazabilidad</h2>
+<p>La trazabilidad de amenazas está en la columna AM de la sección 5. AM-L5-07 (acompañamiento) y AM-L5-09 (colusión del anfitrión) no tienen prueba automática y se evalúan en el piloto con recuento de tarjetas y estadísticas de aprobación.</p>
+<h3>8.1 Criterios (NV, a calibrar)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Criterio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L5-01</td>
+<td>0 fugas entre tenants en la batería L5-S-01 a 05, y la consulta de integración continua pasa.</td>
+</tr>
+<tr>
+<td>CA-L5-02</td>
+<td>0 eventos aceptados con un pase caducado con red, en las pruebas L5-F-11, L5-S-09 y L5-S-10.</td>
+</tr>
+<tr>
+<td>CA-L5-03</td>
+<td>100 % de las emisiones de pase con autorizante, método de confirmación y versión de Términos en el libro.</td>
+</tr>
+<tr>
+<td>CA-L5-04</td>
+<td>Revocación con efecto en 60 segundos o menos con red, en el 95 % de las pruebas.</td>
+</tr>
+<tr>
+<td>CA-L5-05</td>
+<td>100 % de las ventanas de pase decididas por el servidor y ninguna ampliación posible.</td>
+</tr>
+<tr>
+<td>CA-L5-06</td>
+<td>0 eventos perdidos y 0 duplicados en las pruebas de sincronización (L5-O-11, L5-R-03).</td>
+</tr>
+<tr>
+<td>CA-L5-07</td>
+<td>Tras el borrado criptográfico, el verificador de hashes pasa y no hay datos personales recuperables (L5-S-18).</td>
+</tr>
+<tr>
+<td>CA-L5-08</td>
+<td>Ninguna emisión posible sin aceptación vigente de los Términos ni sin atestaciones.</td>
+</tr>
+<tr>
+<td>CA-L5-09</td>
+<td>Todas las funciones con comportamiento sin red documentado, probado y mostrado al usuario con texto claro.</td>
+</tr>
+<tr>
+<td>CA-L5-10</td>
+<td>Mediana de registro de visitante de 30 segundos o menos y de preregistro de 10 segundos o menos en el piloto.</td>
+</tr>
+<tr>
+<td>CA-L5-11</td>
+<td>Las alertas de abuso de las pruebas S-14, S-16 y S-17 detectan el 100 % de los casos de la batería.</td>
+</tr>
+<tr>
+<td>CA-L5-12</td>
+<td>Dos de tres pilotos reportan que el pase de lista y la lista de presentes son utilizables (medido con cuestionario, sin cifra de referencia, <span class="b nv">NV</span>).</td>
+</tr>
+<tr>
+<td>CA-L5-13</td>
+<td>Ninguna fotografía almacenada con la configuración por defecto.</td>
+</tr>
+<tr>
+<td>CA-L5-14</td>
+<td>Coste de SMS del piloto dentro del tope y sin envíos a países no permitidos.</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 Trazabilidad de requisitos</h3>
+<table>
+<thead>
+<tr>
+<th>RQ</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>F-01, O-01, O-03, S-21</td>
+</tr>
+<tr>
+<td>02</td>
+<td>F-02, O-02</td>
+</tr>
+<tr>
+<td>03</td>
+<td>F-02, F-03, O-02</td>
+</tr>
+<tr>
+<td>04</td>
+<td>F-04, F-05</td>
+</tr>
+<tr>
+<td>05</td>
+<td>F-06, O-04, O-11</td>
+</tr>
+<tr>
+<td>06</td>
+<td>F-07, S-11, S-26, S-27, O-12</td>
+</tr>
+<tr>
+<td>07</td>
+<td>S-12, S-13, S-19, S-23, <span class="id">CA-03</span></td>
+</tr>
+<tr>
+<td>08</td>
+<td>F-07, F-11, O-06, O-07, O-10, O-14, S-09, S-10</td>
+</tr>
+<tr>
+<td>09</td>
+<td>F-12, F-13, O-08, O-09, S-25</td>
+</tr>
+<tr>
+<td>10</td>
+<td>F-08, F-13, S-06, S-07, S-08, S-17</td>
+</tr>
+<tr>
+<td>11</td>
+<td>F-09, F-21</td>
+</tr>
+<tr>
+<td>12</td>
+<td>F-10, O-06</td>
+</tr>
+<tr>
+<td>13</td>
+<td>S-01 a S-05, R-06</td>
+</tr>
+<tr>
+<td>14</td>
+<td>F-15, S-18</td>
+</tr>
+<tr>
+<td>15</td>
+<td>F-19</td>
+</tr>
+<tr>
+<td>16</td>
+<td>F-01, F-09, F-22</td>
+</tr>
+<tr>
+<td>17</td>
+<td>F-18, S-16</td>
+</tr>
+<tr>
+<td>18</td>
+<td>F-14, O-05, S-22</td>
+</tr>
+<tr>
+<td>19</td>
+<td>F-20</td>
+</tr>
+<tr>
+<td>20</td>
+<td>F-15, S-15</td>
+</tr>
+<tr>
+<td>21</td>
+<td>S-13, S-15, S-28</td>
+</tr>
+<tr>
+<td>22</td>
+<td>O-13, S-20</td>
+</tr>
+<tr>
+<td>23</td>
+<td>F-17, S-24</td>
+</tr>
+<tr>
+<td>24</td>
+<td>O-03, S-14, S-15, S-16, S-17</td>
+</tr>
+<tr>
+<td>25</td>
+<td>F-16</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Hojas de resultados imprimibles</h2>
+<p>Se marca una casilla por prueba. Toda falla se describe en la hoja de incidencias con el identificador de la prueba.</p>
+<h3>9.1 Cabecera de sesión</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fecha y hora</td>
+<td></td>
+</tr>
+<tr>
+<td>Entorno (simulador, piloto, cliente)</td>
+<td></td>
+</tr>
+<tr>
+<td>Versión del software y de la plantilla de política</td>
+<td></td>
+</tr>
+<tr>
+<td>Dispositivo (modelo, sistema, navegador)</td>
+<td></td>
+</tr>
+<tr>
+<td>Tenants de prueba usados</td>
+<td></td>
+</tr>
+<tr>
+<td>Persona que ejecuta</td>
+<td></td>
+</tr>
+<tr>
+<td>Persona que verifica</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.2 Hoja F</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>N/A</th>
+<th>Evidencia (captura o id de evento)</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-F-01 a F-22, una fila por prueba</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.3 Hoja O</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>N/A</th>
+<th>Hora estimada observada</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-O-01 a O-14, una fila por prueba</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.4 Hoja S</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prevenido</th>
+<th>Detectado</th>
+<th>No detectado</th>
+<th>Tiempo hasta alerta</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-S-01 a S-28, una fila por prueba</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.5 Hoja D, U y R</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Dispositivo o participante</th>
+<th>Resultado medido</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-D-01 a D-08</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>L5-U-01 a U-07</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>L5-R-01 a R-07</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.6 Hoja de incidencias</h3>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>ID de prueba</th>
+<th>Descripción</th>
+<th>Gravedad (bloqueante, alta, media, baja)</th>
+<th>Responsable</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.7 Hoja de aceptación del piloto</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Resultado medido</th>
+<th>Cumple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L5-01 a CA-L5-14, una fila por criterio</td>
+<td></td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Firma del responsable de Kanten</th>
+<th>Firma del responsable del cliente</th>
+<th>Fecha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></section><section class="part"><p class="note">Parte 6</p><h1>L5, marco legal y de datos</h1><p class="note"></p><p>Este documento marca y resume, con la fuente y la marca de confianza, lo que afecta a L5. <strong>No es asesoramiento jurídico.</strong> Los textos de las normas se leyeron en fuentes oficiales cuando se indica <span class="b v">V</span>. Todo lo demás es <span class="b r">R</span> o <span class="b nv">NV</span> y un abogado en España debe revisarlo antes de usar ninguna cláusula, plantilla o texto de cartel de este paquete (CLAUDE.md, sección 9, y plan de negocio, requisitos previos del primer cliente, <span class="b r">R</span> interno).</p>
+<h2>1. Cómo se leyeron las fuentes</h2>
+<ul>
+<li><strong>Reglamento (UE) 2016/679 (RGPD):</strong> texto en castellano leído en el BOE, ficha DOUE-L-2016-80807, el 21 de noviembre de 2026. EUR-Lex devolvió respuesta vacía desde este entorno.</li>
+<li><strong>Ley Orgánica 3/2018 (LOPDGDD):</strong> texto consolidado leído en el BOE, BOE-A-2018-16673.</li>
+<li><strong>Ley 31/1995 de prevención de riesgos laborales:</strong> artículos 24 y 28 leídos en el BOE (BOE-A-1995-24292).</li>
+<li><strong>Real Decreto 171/2004 de coordinación de actividades empresariales:</strong> artículos 4 y 7 leídos en el BOE (BOE-A-2004-1848), a partir de la copia de la auditoría.</li>
+<li><strong>Texto refundido de la Ley General de la Seguridad Social:</strong> artículo 139 leído en el BOE (BOE-A-2015-11724).</li>
+<li><strong>Texto refundido de la Ley sobre Infracciones y Sanciones en el Orden Social (LISOS):</strong> artículo 22 leído en la copia de la auditoría.</li>
+<li><strong>No leído:</strong> el reglamento general sobre inscripción de empresas y afiliación, la Ley 14/1994 de empresas de trabajo temporal, las guías y modelos de cartel de la AEPD, las directrices del CEPD, el Estatuto de los Trabajadores y los convenios. Se marcan <span class="b nv">NV</span>.</li>
+</ul>
+<h2>2. Protección de datos de visitantes</h2>
+<h3>2.1 Quién es quién</h3>
+<ul>
+<li><strong>El cliente es el responsable del tratamiento</strong> de los datos de sus visitantes y de sus sustitutos, y <strong>Kanten es el encargado</strong>, con contrato de encargo (modelo del plan de negocio y de la auditoría D, <span class="b r">R</span> interno). El artículo 28 del RGPD no se ha leído (<span class="b nv">NV</span>).</li>
+<li>Kanten puede actuar como responsable de sus propios tratamientos (registros técnicos, métricas de producto, gestión de cuentas de administradores). Hay que decidir y separar esos tratamientos (auditoría D, <span class="b r">R</span> interno).</li>
+<li>Los visitantes son terceros sin relación laboral con el cliente, y sus datos los obtiene el cliente del propio visitante, o del anfitrión que lo preregistra, que obtiene el dato de otra fuente.</li>
+</ul>
+<h3>2.2 Principios aplicables (RGPD artículo 5, <span class="b v">V</span>)</h3>
+<p>El texto leído exige tratamiento lícito, leal y transparente, fines determinados y explícitos, minimización («adecuados, pertinentes y limitados a lo necesario»), exactitud, limitación del plazo de conservación («no más tiempo del necesario»), integridad y confidencialidad, y responsabilidad proactiva del responsable. La minimización y la limitación del plazo son el origen de las decisiones de producto de L5: nombre declarado por defecto, documento exhibido sin copia, retención de 30 días y borrado programado.</p>
+<h3>2.3 Base jurídica</h3>
+<p>El artículo 6.1 del RGPD (<span class="b v">V</span>) enumera las bases: consentimiento, ejecución de un contrato o medidas precontractuales, obligación legal, intereses vitales, misión de interés público y interés legítimo del responsable o de un tercero, siempre que no prevalezcan los intereses o derechos y libertades del interesado. Para L5 el análisis propuesto es:</p>
+<table>
+<thead>
+<tr>
+<th>Tratamiento</th>
+<th>Base que el cliente podría invocar</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registro de visita con fin de seguridad y control de acceso</td>
+<td>Interés legítimo del cliente, con ponderación documentada</td>
+<td><span class="b nv">NV</span>, decisión del cliente y su abogado</td>
+</tr>
+<tr>
+<td>Visita de un contratista con contrato vigente</td>
+<td>Ejecución del contrato o interés legítimo</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Recuento en una evacuación</td>
+<td>Intereses vitales de las personas presentes, o interés legítimo</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Fotografía opcional del visitante</td>
+<td>Consentimiento o interés legítimo según el caso</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Datos del sustituto</td>
+<td>Relación laboral o contractual del cliente con esa persona</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+</tbody>
+</table>
+<p>Kanten no elige la base por el cliente. La plantilla del kit incluye una ponderación de interés legítimo en blanco, para que el cliente la complete (<span class="b nv">NV</span>).</p>
+<h3>2.4 Información al interesado</h3>
+<ul>
+<li><strong>Cuando los datos los da el propio visitante,</strong> el artículo 11 de la LOPDGDD (<span class="b v">V</span>) permite dar la información básica en una primera capa, con la identidad del responsable, la finalidad y la posibilidad de ejercer los derechos de los artículos 15 a 22 del RGPD, e indicar una dirección electrónica o medio para acceder al resto de la información. Esa es la estructura del aviso del quiosco.</li>
+<li><strong>Cuando los datos no los da el interesado,</strong> el artículo 14 del RGPD (<span class="b v">V</span>) exige informar de la identidad del responsable, los fines y la base jurídica, las categorías de datos, los destinatarios, el plazo de conservación, los derechos, la fuente de los datos y la existencia de decisiones automatizadas. El plazo para hacerlo es «dentro de un plazo razonable y a más tardar dentro de un mes», o en la primera comunicación si los datos se usan para comunicarse con la persona. <strong>Esto afecta a dos casos de L5:</strong> el visitante preregistrado por un anfitrión y el sustituto cuyos datos introduce un administrador. En ambos, la invitación o la pantalla de activación incluye el aviso. Las excepciones del apartado 5 del artículo 14 no se han leído (<span class="b nv">NV</span>).</li>
+<li><strong>Cartelería.</strong> El artículo 22.4 de la LOPDGDD (<span class="b v">V</span>) regula el dispositivo informativo de videovigilancia, con identificación de la existencia del tratamiento, del responsable y de la posibilidad de ejercer derechos, y permite incluir un código de conexión o dirección de internet. Es una norma de videovigilancia, no de registro de visitas. Por analogía, el cartel de L5 podría contener esos tres elementos y un código QR a la segunda capa. El modelo de cartel de la AEPD no se ha leído (<span class="b nv">NV</span>). Si el cliente tiene cámaras, su cartel es independiente.</li>
+</ul>
+<h3>2.5 Derechos</h3>
+<p>El artículo 15 del RGPD (<span class="b v">V</span>) da al interesado derecho a saber si se tratan sus datos y a acceder a ellos, a conocer fines, categorías, destinatarios, plazo y origen, y a reclamar ante la autoridad de control. El artículo 17 (<span class="b v">V</span>) da derecho de supresión sin dilación indebida, entre otros casos cuando los datos ya no son necesarios, y el apartado 3.b excluye la supresión cuando el tratamiento es necesario para cumplir una obligación legal. L5 ofrece al administrador las herramientas de exportación y borrado, y la verificación de la identidad del solicitante es manual. El plazo de respuesta del artículo 12 no se ha leído (<span class="b nv">NV</span>).</p>
+<h3>2.6 Seguridad, diseño y brechas</h3>
+<ul>
+<li><strong>Artículo 32 <span class="b v">V</span>:</strong> medidas apropiadas al riesgo, incluyendo seudonimización, cifrado, confidencialidad, integridad, disponibilidad y resiliencia, y capacidad de restaurar el acceso.</li>
+<li><strong>Artículo 25 <span class="b v">V</span>:</strong> protección de datos desde el diseño y por defecto, con la seudonimización y la minimización como ejemplos. Es el fundamento de los valores por defecto de L5.</li>
+<li><strong>Artículo 33 <span class="b v">V</span>:</strong> notificación de la violación a la autoridad de control sin dilación indebida y, de ser posible, a más tardar 72 horas después de tener constancia. La obligación es del responsable. El plazo de aviso del encargado al responsable no se ha leído en el texto (<span class="b nv">NV</span>).</li>
+<li><strong>Artículo 35 <span class="b v">V</span>:</strong> evaluación de impacto cuando sea probable un alto riesgo. Entre los casos del apartado 3 figura el tratamiento a gran escala de categorías especiales. Si un cliente trata en L5 a menores, a pacientes o a visitantes de zonas de seguridad, debe valorar esta evaluación antes de activar la línea. La lista de tratamientos de la AEPD no se ha leído (<span class="b nv">NV</span>).</li>
+</ul>
+<h3>2.7 Decisiones automatizadas</h3>
+<p>Las alertas de L5 son para revisión humana. El artículo 22 del RGPD no se ha leído en esta sesión (<span class="b nv">NV</span>). La auditoría D lo señala para la puntuación de confianza. Ninguna consecuencia sobre una persona depende solo de una alerta de L5.</p>
+<h3>2.8 Biometría y fotografía</h3>
+<p>El artículo 9.1 del RGPD (<span class="b v">V</span>) prohíbe, salvo excepciones del apartado 2, el tratamiento de datos biométricos dirigidos a identificar de manera unívoca a una persona física, y de datos de salud, entre otras categorías. Cuándo una fotografía pasa a ser dato biométrico depende de si se somete a un tratamiento técnico específico, un matiz que no se ha leído en fuente oficial (<span class="b nv">NV</span>). La guía de la AEPD sobre biometría en el control de presencia fue anulada por la Audiencia Nacional por razones formales, sin valorar el fondo (<span class="b v">V</span> en el modelo de presencia, <span class="b nv">NV</span> según la auditoría D, que no pudo reverificarlo). Los principios del RGPD siguen vigentes. La postura de Kanten para L5 es no ofrecer reconocimiento facial y dejar la fotografía desactivada por defecto.</p>
+<h2>3. Conservación</h2>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Plazo propuesto por Kanten <span class="b nv">NV</span></th>
+<th>Apoyo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datos identificativos del visitante</td>
+<td>30 días tras la salida</td>
+<td>No hay plazo legal general localizado. Un registro de una administración autonómica fija 30 días para visitantes de su edificio (<span class="b r">R</span>). El artículo 22.3 de la LOPDGDD fija un máximo de un mes para imágenes de videovigilancia (<span class="b v">V</span>), por analogía.</td>
+</tr>
+<tr>
+<td>Contacto de preregistro</td>
+<td>24 horas tras la visita</td>
+<td>Minimización (artículo 5.1.c y e, <span class="b v">V</span>).</td>
+</tr>
+<tr>
+<td>Eventos de L5 en el libro</td>
+<td>Sin datos personales: referencias y compromisos</td>
+<td>Apartado 8 de <code>03_datos_y_seguridad.md</code>.</td>
+</tr>
+<tr>
+<td>Fichajes del sustituto</td>
+<td>Los del registro de jornada de L1, cuatro años según el plan</td>
+<td><span class="b r">R</span> interno. El texto del artículo 34.9 del Estatuto de los Trabajadores no se ha leído (<span class="b nv">NV</span>).</td>
+</tr>
+<tr>
+<td>Contacto de entrega de SMS</td>
+<td>Retención corta, por definir</td>
+<td><span class="b nv">NV</span>.</td>
+</tr>
+<tr>
+<td>Registro de lecturas y de acciones de administración</td>
+<td>Plazo por definir con el abogado</td>
+<td><span class="b nv">NV</span>. Es un dato de personal del cliente y de Kanten.</td>
+</tr>
+</tbody>
+</table>
+<p>Excepciones: si el cliente declara una incidencia o reclamación, puede congelar el registro de una visita con motivo. El artículo 22.3 de la LOPDGDD (<span class="b v">V</span>) contempla conservar más tiempo para acreditar actos contra personas, bienes o instalaciones. El alcance del bloqueo del artículo 32 de la LOPDGDD no se ha leído (<span class="b nv">NV</span>). Hay sectores con obligaciones propias de registro de accesos, como la obra o la seguridad privada, que no se han investigado (<span class="b nv">NV</span>).</p>
+<h2>4. Prevención de riesgos laborales</h2>
+<ul>
+<li><strong>Cooperación entre empresas.</strong> El artículo 24 de la Ley 31/1995 (<span class="b v">V</span>) obliga a cooperar a las empresas cuyos trabajadores desarrollan actividades en un mismo centro. El empresario titular del centro debe adoptar medidas para que los demás empresarios reciban información e instrucciones sobre los riesgos y las medidas de emergencia (apartado 2). Quien contrata o subcontrata obras o servicios de su propia actividad en sus centros debe vigilar el cumplimiento de la normativa por los contratistas (apartado 3).</li>
+<li><strong>Coordinación.</strong> El Real Decreto 171/2004 (<span class="b v">V</span>, artículos 4 y 7) extiende el deber de cooperación a todas las empresas y autónomos concurrentes, existan o no relaciones jurídicas entre ellos. La información debe ser suficiente y darse antes del inicio de las actividades, y por escrito cuando los riesgos sean graves o muy graves. El empresario titular debe informar a los demás de los riesgos propios del centro y de las medidas de emergencia.</li>
+<li><strong>Trabajadores temporales.</strong> El artículo 28 de la Ley 31/1995 (<span class="b v">V</span>) establece que los trabajadores con relaciones temporales o de duración determinada, y los contratados por empresas de trabajo temporal, disfrutan del mismo nivel de protección en seguridad y salud que los demás, y que el empresario debe garantizar que, antes de iniciar su actividad, reciban información sobre los riesgos a los que van a estar expuestos y la formación suficiente y adecuada al puesto.</li>
+<li><strong>Qué implica para los pases a sustitutos.</strong> Un sustituto con un pase de unas horas es un trabajador que va a ejercer una actividad en un centro y entra en el ámbito de los artículos citados, <strong>de manera que la formación y la información previas son responsabilidad del empresario del cliente, y un pase no las sustituye</strong> (conclusión de producto sobre textos leídos, <span class="b nv">NV</span> en cuanto a su aplicación a cada tipo de relación). L5 ofrece el soporte técnico de requisitos previos: registra la entrega de la información y exige la confirmación del sustituto, nada más. No verifica contenido ni formación.</li>
+<li><strong>Kanten como empresa concurrente.</strong> Cuando Kanten instala equipos en centros del cliente con su personal o con instaladores, puede ser empresa concurrente y debe cumplir la coordinación (auditoría D, <span class="b v">V</span> para el artículo 24 y <span class="b v">V</span> ahora para los artículos 4 y 7 del real decreto). La guía de instalación del modelo C deja este punto pendiente.</li>
+<li><strong>Otras obligaciones preventivas</strong> (evaluación de riesgos del puesto, vigilancia de la salud, formación según el artículo 19, planes de emergencia): no leídas (<span class="b nv">NV</span>).</li>
+<li><strong>Evacuación.</strong> El plan de emergencia y su alcance son del cliente. L5 es una ayuda de recuento. La normativa específica de planes de autoprotección y evacuación no se ha investigado (<span class="b nv">NV</span>).</li>
+</ul>
+<h2>5. Seguridad Social de los sustitutos</h2>
+<ul>
+<li><strong>Obligación de alta.</strong> El artículo 139.1 de la LGSS (<span class="b v">V</span>) obliga a los empresarios a solicitar la afiliación al sistema de los trabajadores que ingresen a su servicio y a comunicar su ingreso y cese para el alta y la baja en el Régimen General.</li>
+<li><strong>Infracción.</strong> El artículo 22 de la LISOS (<span class="b v">V</span>), apartado 2, tipifica como grave no solicitar, en tiempo y forma, la afiliación inicial o el alta de los trabajadores que ingresen al servicio del empresario, considerando una infracción por cada trabajador afectado. La cuantía de la sanción en vigor no se ha leído y no se cita aquí (<span class="b nv">NV</span>). La copia de la ley consultada contenía las cuantías originales en pesetas y su conversión, y puede no reflejar las revisiones posteriores.</li>
+<li><strong>Momento del alta.</strong> Que el alta deba solicitarse antes del inicio de la prestación del servicio es un criterio general que no se ha leído en el reglamento de afiliación (<span class="b nv">NV</span>). La auditoría D lo marca como omisión de fondo (<span class="b nv">NV</span>).</li>
+<li><strong>Tipos de relación del sustituto.</strong> La relación puede ser un empleado propio de otra sede, una contratación directa, un trabajador de una empresa de trabajo temporal, un empleado de una subcontrata o un autónomo. Las consecuencias en alta y cotización son distintas para cada una y no se han analizado (<span class="b nv">NV</span>), por lo que el campo «relación con el cliente» del pase es informativo y lo declara el cliente.</li>
+<li><strong>Implicación de producto.</strong> Un pase de 1 a 24 horas permite que alguien acceda y fiche en cuestión de minutos desde su emisión. Eso puede facilitar que se empiece a trabajar antes de formalizar el alta (<span class="b r">R</span> interno, auditoría D). L5 no puede ni debe verificarlo. La mitigación del diseño es la atestación del administrador antes de emitir, el texto de uso aceptable en los Términos, el límite de 24 horas, el registro inmutable de quién autorizó y un informe de recurrencia por persona que el cliente puede revisar. Un abogado laboral debe validar que esa mitigación basta para que Kanten no figure como instrumento, y si hace falta algo más (decisión abierta 10).</li>
+</ul>
+<h2>6. Responsabilidad del cliente y Términos de Servicio</h2>
+<p>CLAUDE.md, sección 6, establece que los Términos de Servicio fijan que Kanten es un proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal de contrataciones y suplencias recae en la empresa cliente, y que la aceptación se registra por tenant. Contenido que el abogado debería valorar para L5 (propuesta, <span class="b nv">NV</span>):</p>
+<ol>
+<li>Definición del servicio como herramienta de registro y trazabilidad, sin control de puertas ni verificación laboral.</li>
+<li>Responsabilidad del cliente sobre las contrataciones, las altas, las cotizaciones, la formación preventiva y la información a trabajadores y visitantes.</li>
+<li>Atestaciones obligatorias en la emisión de pases y su valor como declaración del cliente.</li>
+<li>Política de uso aceptable: prohibición de usar los pases para trabajo sin alta y de recoger datos excesivos de visitantes.</li>
+<li>Derecho de suspensión del servicio ante un uso abusivo, y qué se conserva como prueba.</li>
+<li>Contrato de encargo del tratamiento con subencargados, transferencias, plazos de aviso de brechas y asistencia en derechos.</li>
+<li>Limitación de responsabilidad conforme a la normativa de condiciones generales de la contratación (Ley 7/1998, <span class="b r">R</span> interno, la auditoría D señala que no se puede excluir el dolo, <span class="b nv">NV</span>).</li>
+<li>Aceptación por tenant con versión, quién aceptó y cuándo, y efecto de una versión nueva.</li>
+<li>Cláusulas de salida, portabilidad y borrado (Reglamento de Datos, <span class="b v">V</span> en fechas y <span class="b nv">NV</span> en alcance).</li>
+</ol>
+<p>Un límite honesto: aunque los Términos trasladen la responsabilidad, no impiden que un tercero, por ejemplo una autoridad, pregunte a Kanten. El diseño debe limitar lo que Kanten conserva sobre los sustitutos y aun así permitir demostrar quién autorizó cada pase.</p>
+<h2>7. Otras normas que rozan L5</h2>
+<table>
+<thead>
+<tr>
+<th>Norma</th>
+<th>Relación con L5</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reglamento de Ciberresiliencia (UE) 2024/2847, artículo 14</td>
+<td>Notificación de vulnerabilidades explotadas desde el 11 de septiembre de 2026, con alcance sobre el software de Kanten sin determinar</td>
+<td>Fechas <span class="b v">V</span> (informe D), alcance <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Reglamento de Datos (UE) 2023/2854</td>
+<td>Cambio de proveedor y acceso a datos de terminales conectados</td>
+<td>Fechas <span class="b v">V</span> (informe D), alcance <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Reglamento de IA (UE) 2024/1689 con el ómnibus 2026/1744</td>
+<td>L5 no incorpora reconocimiento facial ni inferencia de emociones. Las reglas de anomalía no puntúan a visitantes</td>
+<td>Fechas <span class="b v">V</span>, clasificación <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Ley de Servicios de la Sociedad de la Información</td>
+<td>Correos de invitación. Probablemente transaccionales y no comerciales</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Seguridad privada (Ley 5/2014)</td>
+<td>Si un cliente usa L5 como recepción de un servicio de vigilancia, hay que confirmar que Kanten no presta ese servicio</td>
+<td><span class="b nv">NV</span>, auditoría D</td>
+</tr>
+<tr>
+<td>Transferencias internacionales (RGPD, capítulo V)</td>
+<td>Proveedor de SMS, de correo y de sellado de tiempo: país y mecanismo</td>
+<td><span class="b nv">NV</span>, auditoría D</td>
+</tr>
+<tr>
+<td>Servicios de telecomunicaciones</td>
+<td>Posible exigencia si Kanten revende conectividad con terminales</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+</tbody>
+</table>
+<h2>9. Qué debe revisar un abogado</h2>
+<p>Antes del primer cliente de pago con L5:</p>
+<ol>
+<li>Redacción de los Términos, del contrato de encargo y de la política de uso aceptable con las cláusulas del apartado 6.</li>
+<li>Si la mitigación del apartado 5 basta para no ser instrumento de trabajo sin alta, y la actuación de Kanten ante un uso abusivo.</li>
+<li>Base jurídica por defecto de la plantilla y modelo de ponderación del interés legítimo.</li>
+<li>Texto del aviso en dos capas, del aviso del sustituto, del cartel y de la invitación.</li>
+<li>Plazo de conservación por defecto y excepciones por sector (obra, seguridad privada, sanidad).</li>
+<li>Si el compromiso con la clave destruida deja de ser dato personal y si el borrado criptográfico cumple el artículo 17 (decisión abierta 4).</li>
+<li>Si Kanten necesita delegado de protección de datos y registro de actividades como encargado.</li>
+<li>Alcance de la obligación de evaluación de impacto para el cliente, por sector, y el contenido de la plantilla.</li>
+<li>Encaje de la fotografía opcional y de la política de no ofrecer reconocimiento.</li>
+<li>Efecto de los pases sobre la prevención de riesgos (formación e información previas) y sobre la coordinación entre empresas, también cuando Kanten instala.</li>
+<li>Transferencias y subencargados, incluido el proveedor de SMS.</li>
+<li>Cómo y cuándo se avisa de una brecha al cliente y qué plazo contractual es compatible con el artículo 33.</li>
+<li>Cualquier cláusula de responsabilidad, seguro de responsabilidad civil y de ciberriesgo.</li>
+</ol></section><section class="part"><p class="note">Parte 7</p><h1>L5, imágenes propuestas</h1><p class="note"></p><p>Siete imágenes realistas para ilustrar el paquete, la formación y la propuesta comercial. Este archivo no contiene imágenes: solo la descripción y la indicación de generación de cada una. No se ha generado ninguna.</p>
+<h2>Criterios comunes de generación</h2>
+<ul>
+<li><strong>Estilo:</strong> fotografía documental realista, luz natural o de interior corriente, sin retoque dramático, formato horizontal 3:2 salvo que se indique, resolución suficiente para A4.</li>
+<li><strong>Personas:</strong> adultos genéricos y distintos, sin rasgos que recuerden a una persona real, sin retratos de cerca. Ropa de trabajo y de oficina ordinaria.</li>
+<li><strong>Texto y marcas:</strong> sin logotipos reales, sin marcas de dispositivos reconocibles y sin texto legible. Las pantallas muestran bloques de interfaz simplificados o desenfocados. Los textos en carteles son borrosos o ilegibles, salvo que se indique que se compone después.</li>
+<li><strong>Datos personales:</strong> ninguna pantalla muestra nombres ni documentos legibles. Los QR son figurativos y no deben codificar nada real.</li>
+<li><strong>Etiquetado:</strong> cada imagen debe llevar la nota «Imagen de ejemplo creada con IA. No muestra un producto concreto», como ya hace el paquete del modelo C.</li>
+<li><strong>Referencia:</strong> el dosier del repositorio incluye una imagen de visitantes (<code>docs/dosier/04_visitantes.jpg</code>) y una foto de apoyo (<code>docs/dosier/fotos/dosier_visitantes.jpg</code>). Pueden servir de referencia de tono, y no se modifican desde este paquete.</li>
+</ul>
+<h2>Imágenes</h2>
+<h3>1. Recepción con tablet de visitas</h3>
+<ul>
+<li><strong>Uso:</strong> portada del paquete y guía de instalación.</li>
+<li><strong>Descripción:</strong> mostrador de recepción de una oficina mediana. Una tablet fijada en un soporte metálico con cable asegurado, pantalla en modo kiosco con dos botones grandes, un visitante de espaldas teclea. La pantalla no es legible desde el pasillo de espera.</li>
+<li><strong>Indicación:</strong> «Fotografía realista de un mostrador de recepción de oficina moderna y sobria, una tablet en un soporte fijo con cable recogido, pantalla con dos botones grandes y simples, un visitante de espaldas usando la pantalla, una persona de recepción al fondo, luz natural, profundidad de campo media, sin logotipos ni texto legible».</li>
+</ul>
+<h3>2. Cartel informativo en la entrada</h3>
+<ul>
+<li><strong>Uso:</strong> kit de cumplimiento y formación de recepción.</li>
+<li><strong>Descripción:</strong> pared junto a la puerta de acceso con un cartel A4 enmarcado, con espacio para pictograma, texto breve y código QR, a altura de la vista.</li>
+<li><strong>Indicación:</strong> «Fotografía realista de la entrada de un edificio de oficinas, un cartel informativo A4 en un marco sobre la pared junto a la puerta, con un pictograma y un código QR figurativo, texto ilegible, luz de interior, perspectiva ligeramente oblicua». La composición final del cartel con el texto real se hace en maquetación.</li>
+</ul>
+<h3>3. Visitante con invitación en el móvil</h3>
+<ul>
+<li><strong>Uso:</strong> guía de visitantes, correo de invitación de ejemplo.</li>
+<li><strong>Descripción:</strong> manos de una persona sosteniendo un móvil con un QR figurativo frente a un lector o cámara de tablet, en un vestíbulo.</li>
+<li><strong>Indicación:</strong> «Primer plano realista de manos sosteniendo un smartphone con un código QR genérico en pantalla frente a una tablet fijada en un mostrador, vestíbulo de oficina, fondo desenfocado, luz natural, sin rostros visibles ni texto legible».</li>
+</ul>
+<h3>4. Administrador emitiendo un pase temporal</h3>
+<ul>
+<li><strong>Uso:</strong> formación del administrador y página comercial.</li>
+<li><strong>Descripción:</strong> persona en un escritorio con un ordenador portátil. La pantalla muestra un formulario simplificado y, en una segunda ventana, la confirmación con huella o llave física. No se ve ningún dato legible.</li>
+<li><strong>Indicación:</strong> «Fotografía realista de una persona de espaldas en un escritorio de oficina, ordenador portátil con una interfaz de formulario simplificada y una llave de seguridad física USB junto al teclado, luz de oficina, sin texto legible ni logotipos, composición sobria».</li>
+</ul>
+<h3>5. Sustituto con pase y placa NFC en la entrada</h3>
+<ul>
+<li><strong>Uso:</strong> guía del sustituto y paquete del modelo C.</li>
+<li><strong>Descripción:</strong> trabajador con ropa de trabajo acercando el móvil a una placa NFC fijada en la pared interior de una sede, junto a la puerta de personal, a altura de 0,80 a 1,20 m. La pantalla muestra una cuenta atrás difusa.</li>
+<li><strong>Indicación:</strong> «Fotografía realista de un trabajador con uniforme de limpieza o mantenimiento acercando un smartphone a una placa NFC rectangular fijada en una pared interior junto a una puerta de servicio, luz fluorescente de pasillo, pantalla del móvil con un temporizador desenfocado, sin texto legible ni marcas».</li>
+</ul>
+<h3>6. Recepción sin red y hoja de evacuación</h3>
+<ul>
+<li><strong>Uso:</strong> formación de recepción, «Qué hago si no hay red».</li>
+<li><strong>Descripción:</strong> persona de recepción con una hoja impresa de recuento y un bolígrafo, junto a una tablet con el indicador de modo sin conexión en un color de aviso.</li>
+<li><strong>Indicación:</strong> «Fotografía realista de una persona en un mostrador de recepción consultando una hoja impresa con una lista tabulada de nombres borrosos y marcando con un bolígrafo, una tablet al lado con un icono de aviso de sin conexión sin texto legible, luz natural, gesto sereno».</li>
+</ul>
+<h3>7. Punto de reunión en una evacuación</h3>
+<ul>
+<li><strong>Uso:</strong> guía de pase de lista y propuesta a Prevención.</li>
+<li><strong>Descripción:</strong> exterior de un edificio, grupo de personas en un punto de reunión señalizado y una persona con chaleco claro y una tablet realizando el recuento. Ambiente tranquilo, sin humo ni pánico.</li>
+<li><strong>Indicación:</strong> «Fotografía realista de un punto de reunión exterior señalizado frente a un edificio de oficinas, un pequeño grupo de personas en espera, una persona con chaleco reflectante claro con una tablet y una hoja en la mano realizando un recuento, ambiente ordenado, luz de día, sin texto legible ni logotipos».</li>
+</ul>
+<h2>Revisión antes de publicar</h2>
+<p>Cada imagen debe revisarse para comprobar que no reproduce marcas, personas reconocibles ni texto legible, y que ningún QR resuelve a un destino real. Si alguna imagen se usa en un documento comercial, la nota de «imagen de ejemplo» debe ser visible, y su uso debe cumplir las condiciones de la herramienta de generación (<span class="b nv">NV</span>).</p></section></body></html>

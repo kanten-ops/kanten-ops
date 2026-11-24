@@ -1,6 +1,6 @@
 # Línea L5, Visitantes y accesos: resumen
 
-Versión 0.1, borrador para revisión, 21 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para variantes por país. Nada de lo descrito está implementado. No es asesoramiento jurídico.
+Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para variantes por país. Nada de lo descrito está implementado. No es asesoramiento jurídico.
 
 ## Cómo leer las marcas
 

@@ -1,6 +1,6 @@
 # L4, Turnos y cuadrantes: marco legal y de datos
 
-Versión 0.1, borrador del 21 de noviembre de 2026. Este documento **no es asesoramiento legal**. Resume lo leído, con su fuente y su marca, para que un abogado laboralista y uno de protección de datos lo revisen. Kanten Ops entrega herramientas y evidencia. La responsabilidad laboral y legal de la planificación recae en la empresa cliente, como establecen los Términos de Servicio previstos (CLAUDE.md, sección 6).
+Versión 0.2, borrador del 24 de noviembre de 2026. Este documento **no es asesoramiento legal**. Resume lo leído, con su fuente y su marca, para que un abogado laboralista y uno de protección de datos lo revisen. Kanten Ops entrega herramientas y evidencia. La responsabilidad laboral y legal de la planificación recae en la empresa cliente, como establecen los Términos de Servicio previstos (CLAUDE.md, sección 6).
 
 Marcas: **V** leído hoy en texto oficial consolidado del BOE (datos abiertos del BOE, consultado el 21 de noviembre de 2026, versión consolidada vigente en esa fecha), **R** fuente secundaria, **NV** sin verificar. Una lectura V acredita el texto leído, no su interpretación. Si la norma cambió después del 21 de noviembre de 2026, este documento queda desfasado.
 
@@ -66,14 +66,14 @@ Consecuencia de producto: un cuadrante que incumple un límite expone al cliente
 | LOPDGDD art. 90 | Geolocalización laboral con información previa, expresa, clara e inequívoca y derechos de acceso, rectificación, limitación y supresión | Idem | V |
 | LOPDGDD art. 28.2 | Riesgos mayores en tratamientos que afecten a categorías especiales o puedan causar discriminación. Valoración de la evaluación de impacto | Idem | V |
 | RGPD, categorías especiales (art. 9), decisiones automatizadas (art. 22), supresión (art. 17), evaluación de impacto (art. 35), transferencias (arts. 44 a 49), papel de responsable y encargado | Aplicación al cuadrante y al cruce con L1 | Reglamento (UE) 2016/679, no abierto en esta fase | NV |
-| Guía de la AEPD sobre control de la jornada y biometría | La sentencia de la Audiencia Nacional de 30 de junio de 2026 la anuló por razones formales, según la documentación del repositorio. L4 no usa biometría | Documento del modelo de presencia | R |
+| Guía de la AEPD sobre control de la jornada y biometría | La guía de noviembre de 2023 exige justificar el uso de biometría y no admite el consentimiento como base, según la lectura directa del informe E. La nota de la sentencia de la Audiencia Nacional de 30 de junio de 2026 que la anuló por razones formales procede de la documentación del repositorio. L4 no usa biometría | Documento del modelo de presencia e informe E | R |
 | Reglamento (UE) 2024/1689 de IA y ómnibus 2026/1744 | El empleo y la gestión de trabajadores figura entre los usos de alto riesgo del anexo III, aplicable desde el 2 de diciembre de 2027. L4 no incluye propuesta automática ni puntuación de personas | Plan de negocio, sección 0 | R, con clasificación del producto NV |
 
 Efecto de la desconexión digital sobre el producto: L4 incluye una ventana de silencio para los avisos push. Que un aviso no se envíe en la ventana no sustituye la política interna de la empresa ni el deber de preaviso.
 
 ## 6. Registro digital y convenios
 
-**Real decreto del registro digital.** No se ha confirmado su publicación a 21 de noviembre de 2026. El último dato de la auditoría D es que no figuraba en el Consejo de Ministros del 15 de septiembre de 2026 (R). Estado actual: NV. La configuración por datos de L4 permite adaptar campos y formato, pero el registro lo ofrece L1.
+**Real decreto del registro digital.** No se ha confirmado su publicación a 21 de noviembre de 2026. El último dato de la auditoría D es que no figuraba en el Consejo de Ministros del 15 de septiembre de 2026 (R). El estudio del panorama competitivo (24 de noviembre de 2026) añade que el Consejo de Estado emitió un dictamen crítico el 23 de marzo de 2026, que el Ministerio de Trabajo declaró a principios de octubre que esperaba llevarlo al Consejo de Ministros ese mes y que las fuentes más recientes, hasta el 21 de octubre, no confirman su aprobación (R). Falta leer el BOE y La Moncloa. Estado actual: NV. La configuración por datos de L4 permite adaptar campos y formato, pero el registro lo ofrece L1.
 
 **Convenios colectivos.** Ninguno se ha leído, así que cualquier regla de convenio es NV. Kanten no ofrecerá plantillas por convenio sin revisar cada texto, su vigencia y su ámbito, y sin un responsable de mantenerlas.
 

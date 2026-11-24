@@ -1,6 +1,6 @@
 # L2 Rondas y puntos de control: imágenes propuestas
 
-Versión 0.1, 21 de noviembre de 2026. Siete imágenes realistas para el dosier comercial, la guía del instalador y la formación. No se han generado: este documento describe cada una y da la indicación para hacerlo. La carpeta `docs/dosier` ya contiene una ilustración genérica de rondas (`03_rondas.jpg`, `dosier_rondas.jpg`) sin texto, y estas imágenes la complementan con escenas concretas de la línea.
+Versión 0.2, 24 de noviembre de 2026. Siete imágenes realistas para el dosier comercial, la guía del instalador y la formación. No se han generado: este documento describe cada una y da la indicación para hacerlo. La carpeta `docs/dosier` ya contiene una ilustración genérica de rondas (`03_rondas.jpg`, `dosier_rondas.jpg`) sin texto, y estas imágenes la complementan con escenas concretas de la línea.
 
 ## Criterios comunes de generación
 

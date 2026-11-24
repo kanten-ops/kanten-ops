@@ -1,6 +1,6 @@
 # L6: legal y datos
 
-Versión 0.1, 21 de noviembre de 2026. **Este documento no es asesoramiento legal.** Solo marca y resume lo encontrado con su fuente y su grado de confianza, y enumera lo que debe revisar un abogado en España, un técnico de prevención y un asegurador antes de activar L6. Marcas: **V** leído en texto oficial durante esta preparación, **R** fuente secundaria, **NV** sin verificar. Las citas literales se limitan a lo imprescindible. Todo texto consolidado se leyó del BOE por su API de datos abiertos, y la Directiva 2024/2853 de la copia en español de la auditoría previa. Los textos consolidados mezclan versiones y pueden haber cambiado después.
+Versión 0.2, 24 de noviembre de 2026. **Este documento no es asesoramiento legal.** Solo marca y resume lo encontrado con su fuente y su grado de confianza, y enumera lo que debe revisar un abogado en España, un técnico de prevención y un asegurador antes de activar L6. Marcas: **V** leído en texto oficial durante esta preparación, **R** fuente secundaria, **NV** sin verificar. Las citas literales se limitan a lo imprescindible. Todo texto consolidado se leyó del BOE por su API de datos abiertos, y la Directiva 2024/2853 de la copia en español de la auditoría previa. Los textos consolidados mezclan versiones y pueden haber cambiado después.
 
 ## 1. Mapa de normas
 

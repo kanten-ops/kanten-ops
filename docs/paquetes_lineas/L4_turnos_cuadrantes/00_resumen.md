@@ -1,6 +1,6 @@
 # Línea L4, Turnos y cuadrantes: resumen del paquete
 
-Versión 0.1, borrador para revisión, 21 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada de lo descrito está implementado. Este paquete documenta la línea con el detalle necesario para construirla, instalarla, venderla y darle soporte.
+Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada de lo descrito está implementado. Este paquete documenta la línea con el detalle necesario para construirla, instalarla, venderla y darle soporte.
 
 ## 0. Cómo leer este paquete
 

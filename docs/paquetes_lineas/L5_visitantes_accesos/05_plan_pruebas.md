@@ -1,6 +1,6 @@
 # L5, plan de pruebas
 
-Versión 0.1, borrador del 21 de noviembre de 2026. Estado: propuesta pendiente de aprobación. Nada de lo que aquí se prueba está implementado, así que los resultados esperados describen el diseño de `02_producto_y_roles.md` y `03_datos_y_seguridad.md` y no un comportamiento observado. Todos los umbrales de aceptación son propuesta (**NV**) y se calibran con el piloto. Impresión: A4 vertical para las secciones 1 a 8 y A4 horizontal para las hojas de la sección 9.
+Versión 0.2, borrador del 24 de noviembre de 2026. Estado: propuesta pendiente de aprobación. Nada de lo que aquí se prueba está implementado, así que los resultados esperados describen el diseño de `02_producto_y_roles.md` y `03_datos_y_seguridad.md` y no un comportamiento observado. Todos los umbrales de aceptación son propuesta (**NV**) y se calibran con el piloto. Impresión: A4 vertical para las secciones 1 a 8 y A4 horizontal para las hojas de la sección 9.
 
 ## 1. Convenciones
 
@@ -129,7 +129,7 @@ Cada prueba contiene el ataque, el resultado esperado de prevención y el nivel 
 |---|---|---|---|---|---|
 | Móvil Android de gama baja con Chrome actual | Probar | Probar | Probar (Chrome Android, **V** del plan modelo C) | Probar | n/a |
 | Tablet Android económica | Probar | Probar | Probar | Probar | Probar |
-| iPhone con la PWA instalada | Probar | Probar | No (Web NFC no disponible en Safari, **V** del modelo de presencia) | Probar | n/a |
+| iPhone con la PWA instalada | Probar | Probar | No (Web NFC no disponible en Safari, **R**: pasa de V a R hasta releer MDN y caniuse) | Probar | n/a |
 | iPhone sin instalar | Probar | Probar | No | Probar | n/a |
 | iPad en modo guiado | n/a | Probar | No | n/a | Probar |
 | PDA rugerizada en modo kiosco (modelo H) | Probar | Probar | Probar | n/a | Probar |

@@ -1,6 +1,6 @@
 # L2 Rondas y puntos de control: producto, flujos por rol y reglas
 
-Versión 0.1, 21 de noviembre de 2026. Marcas **[V]**, **[R]** y **[NV]** según CLAUDE.md. Todos los valores numéricos de configuración son valores de partida **[NV]**.
+Versión 0.2, 24 de noviembre de 2026. Marcas **[V]**, **[R]** y **[NV]** según CLAUDE.md. Todos los valores numéricos de configuración son valores de partida **[NV]**.
 
 ## 1. Conceptos
 
@@ -74,7 +74,7 @@ Aun con estas contramedidas el producto no promete entrega. La redacción de ofe
 
 **Qué necesita.** Saber qué ronda le toca y cuándo, recorrerla con el menor número de toques, no sentirse vigilado y no perder trabajo cuando falle la red.
 
-**Dispositivos.** Móvil Android con Chrome, personal o de empresa, o PDA rugerizada. Con iPhone solo hay lectura por QR fijo de respaldo (G1), porque el navegador de iPhone no lee NFC **[V, paquete modelo C, Web NFC solo Chrome en Android]**. La alternativa para quien no quiere usar su móvil personal es el móvil o la PDA de empresa o el móvil del supervisor.
+**Dispositivos.** Móvil Android con Chrome, personal o de empresa, o PDA rugerizada. Con iPhone solo hay lectura por QR fijo de respaldo (G1), porque el navegador de iPhone no lee NFC, una limitación del cliente web que un contenedor nativo resolvería **[R, paquete modelo C: que Web NFC solo funcione en Chrome para Android baja de V a R hasta releer MDN y caniuse]**. La alternativa para quien no quiere usar su móvil personal es el móvil o la PDA de empresa o el móvil del supervisor.
 
 **Flujo normal.**
 1. Entrada a la sede con el toque de entrada de L1, si el tenant exige jornada abierta.

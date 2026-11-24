@@ -19,12 +19,12 @@ Cada dato lleva una etiqueta de confianza:
 | Calendario de VeriFactu | **[V parcial]** El Real Decreto ley 15/2025 lo fija en el 1 de enero de 2027 para contribuyentes del Impuesto sobre Sociedades y el 1 de julio de 2027 para el resto. Las fuentes son de diciembre de 2025, sin comprobar cambios posteriores. |
 | Licencia de Atlas CMMS | **[V parcial]** Doble licencia, con claves comerciales para marca blanca y SSO. La documentación del repositorio dice GPLv3 y las notas de la versión 1.6.0 dicen AGPLv3, que parece lo más reciente. Hay que leer el archivo LICENSE. |
 | Precios de Supabase Pro | **[V parcial]** 25 dólares al mes por organización, con 8 GB de base de datos, 250 GB de salida de datos, 100 GB de almacenamiento y 100.000 usuarios activos, más cómputo aparte. Las fuentes discrepan sobre si los límites son por proyecto o por organización. |
-| Guía de la AEPD sobre biometría | **[V]** Anulada por la Audiencia Nacional por razones formales (sentencia de 30 de junio de 2026). Ver el documento del modelo de presencia. |
+| Guía de la AEPD sobre biometría | **[R]** Anulada por la Audiencia Nacional por razones formales, según fuentes secundarias (sentencia de 30 de junio de 2026), sin lectura del texto de la sentencia; la marca baja de V a R. La guía de noviembre de 2023 se cita con la redacción de su lectura directa: exige justificar el uso de biometría y no admite el consentimiento como base. Ver el documento del modelo de presencia. |
 
 ## 1. Resumen ejecutivo
 
 1. Kanten Ops no inventa una tecnología nueva. Compone piezas conocidas (MAC por toque NFC con CMAC, passkeys, cadena de hashes, sello de tiempo, cola offline) en un producto vertical con un motor común y seis líneas activables.
-2. El diferencial defendible no es una función, es el conjunto: evidencia de presencia con nivel de garantía visible, funcionamiento sin red, placa NFC por centro y configuración por línea. Los agentes no encontraron un producto que lo combine, pero eso es una ausencia en sus búsquedas y no una prueba **[R]**.
+2. El diferencial defendible no es una función, es el conjunto: evidencia de presencia con nivel de garantía visible, funcionamiento sin red, placa NFC por centro y configuración por línea. Los agentes no encontraron un producto que lo combine, pero eso es una ausencia en sus búsquedas y no una prueba **[R]**. El estudio del panorama competitivo (24 de noviembre de 2026) precisa que las piezas sueltas ya se anuncian (FacilityApps, TimeTac y Kronjop), que trabajar sin red y leer NFC no diferencian por sí solos, y que lo que puede diferenciar es la calidad del tiempo, el ancla firmada y un verificador exterior del libro **[R]**.
 3. El primer segmento es limpieza multicentro, con 40.400 empresas, el 95 % con menos de 20 empleados, y unos 500.000 trabajadores **[R]**. La línea de entrada es presencia y jornada.
 4. El software tiene márgenes brutos altos (en torno al 90 % en las líneas de presencia) **[S]**. El resultado depende de la nómina, de la adquisición y del soporte, no de la infraestructura. Ningún escenario modelado es rentable el primer año con la adquisición incluida **[S]**.
 5. Los riesgos mayores son legales y de promesa: valor probatorio, datos personales con un ledger inmutable, y la línea de trabajador solitario, que debe posponerse.
@@ -88,7 +88,7 @@ Las cifras tienen perímetros distintos y no se suman. Una estimación de ingres
 
 ### Presión regulatoria
 
-El registro de jornada es obligatorio desde 2019, con multas de 751 a 7.500 euros por infracción grave **[R]**. El real decreto del registro digital no se ha confirmado publicado **[V parcial]**.
+El registro de jornada es obligatorio desde 2019, con multas de 751 a 7.500 euros por infracción grave **[R]**. El real decreto del registro digital no se ha confirmado publicado: el Consejo de Estado emitió un dictamen crítico el 23 de marzo de 2026, Trabajo declaró a principios de octubre que esperaba llevarlo al Consejo de Ministros ese mes y las fuentes llegan al 21 de octubre de 2026 sin aprobación **[R]**; la aprobación y la fecha siguen **[NV]**.
 
 ### Segmentos por orden de atractivo **[S]**
 
@@ -226,6 +226,8 @@ Paquetes de contratos, núcleo del ledger (con vectores de prueba), criptografí
 | 3 | L3 con actas y manuales offline, y L4 con turnos | semanas 5 a 8 |
 | 4 | L5, L6, sellado, contenedor nativo para iPhone y atestación | semanas 9 a 12 |
 
+**Propuesta pendiente de aprobación del propietario.** El estudio del panorama competitivo (24 de noviembre de 2026) señala que el diferencial del libro depende del sellado y que el plan de verificación ya sitúa el iPhone con contenedor nativo en E2. Se propone adelantar un sellado básico de tiempo a E1 o E2 y llevar el contenedor nativo para iPhone a E2, en lugar de la fase 4 de esta tabla. No es una decisión tomada y esta hoja de ruta no cambia hasta que el propietario la apruebe.
+
 Es decir, unos 10 a 12 días para el MVP de L1 y unas 8 semanas para las líneas 1 a 4 con 4 a 6 agentes en paralelo. No es paralelizable la definición de contratos y la serialización del ledger, el esquema base y la numeración de migraciones, el primer protocolo de sincronización y la semántica del motor de política.
 
 ### Pruebas
@@ -299,7 +301,7 @@ Repositorios candidatos a una revisión de código más profunda, que habría qu
 ## 12. Pendientes de verificación
 
 1. Archivo LICENSE real de Atlas CMMS, Teedy, ODK Central, KoboToolbox y Frappe Framework.
-2. Estado actual del real decreto del registro digital y texto en el BOE del artículo 34.9 del Estatuto de los Trabajadores.
+2. Estado actual del real decreto del registro digital (leer BOE y La Moncloa) y texto en el BOE del artículo 34.9 del Estatuto de los Trabajadores.
 3. Cifras de precio de Supabase (cómputo, funciones, almacenamiento) y de la tarifa de SMS por operador.
 4. Precio de los sellos cualificados con volumen real.
 5. Normas de seguridad privada y prevención de riesgos aplicables a L6.

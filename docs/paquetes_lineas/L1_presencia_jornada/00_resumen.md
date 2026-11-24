@@ -1,6 +1,6 @@
 # Línea L1, Presencia y jornada: resumen del paquete
 
-Versión 0.1, borrador para revisión, 21 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada de lo descrito está implementado. Este paquete documenta la línea con el detalle necesario para construirla, instalarla, venderla y darle soporte.
+Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada de lo descrito está implementado. Este paquete documenta la línea con el detalle necesario para construirla, instalarla, venderla y darle soporte.
 
 ## 0. Cómo leer este paquete
 
@@ -82,7 +82,7 @@ La plataforma base (39 a 79 euros por tenant al mes, NV) incluye la primera lín
 ## 7. Estado de los datos de partida
 
 * El comportamiento del chip NTAG 424 DNA está reverificado contra la hoja técnica NT4H2421Gx y la nota AN12196 (informe G de auditoría, **V**). Tres correcciones afectan a L1: la etiqueta emite un MAC simétrico (CMAC) y no una firma digital, los saltos del contador son normales, y rechazar contadores repetidos o fuera de orden es un mínimo que exige NXP, de modo que cualquier excepción debe registrarse como tal.
-* Web NFC funciona solo en Chrome para Android (desde la versión 89, **V**, auditoría B). En iPhone el nivel es inferior hasta que exista un contenedor nativo.
+* Web NFC funciona en Chrome para Android desde la versión 89 según la guía de Chrome, y que solo funcione allí queda como **R**, porque caniuse y MDN dan versiones distintas de Chrome y falta releerlos (auditoría B y D). En iPhone el nivel es inferior mientras el cliente sea web: es una limitación del cliente web y un contenedor nativo la resuelve, como declara COREDINATE con su aplicación nativa en iOS **[V]**.
 * Los costes de material (2,4 a 3,2 euros de etiquetas por sede, **V** a 21 de noviembre de 2026 según el paquete del modelo C) son los verificados. El resto de costes de hardware es NV.
 
 ## 8. Decisiones abiertas de esta línea
@@ -94,7 +94,7 @@ La plataforma base (39 a 79 euros por tenant al mes, NV) incluye la primera lín
 | 3 | Regla para contadores de etiqueta legítimos fuera de orden | NXP fija como mínimo rechazar valores vistos o fuera de orden. El plan de pruebas del modelo C proponía aceptarlos con marca | Rechazar los repetidos. Retener y revisar los no vistos y menores que el máximo, y registrar la excepción con sus controles compensatorios |
 | 4 | Separar datos personales y hash para poder suprimir sin romper el ledger | El ET obliga a conservar cuatro años y el RGPD reconoce supresión con excepciones | Diseño de la sección 4 de `03_datos_y_seguridad.md`, a validar por abogado |
 | 5 | Quién atiende al trabajador cuando su móvil no lee la placa | Con miles de trabajadores, atenderlos desde Kanten no es viable | Soporte solo a administradores designados por el cliente |
-| 6 | Móvil personal frente a móvil de empresa, y alternativa | La jurisprudencia citada desaconseja imponer el móvil personal (R) | Alternativa obligatoria: móvil de empresa compartido, terminal con tarjeta o fichaje asistido por supervisor |
+| 6 | Móvil personal frente a móvil de empresa, y alternativa | La jurisprudencia citada desaconseja imponer el móvil personal (R) | Alternativa obligatoria: móvil de empresa compartido, terminal con tarjeta o fichaje asistido por supervisor (este último, con reserva normativa pendiente de un laboralista, ver `02_producto_y_roles.md`, sección 5) |
 | 7 | Dónde vive el trabajador temporal: L1 o L5 | Las suplencias tocan registro de jornada y pases | L1 incluye solo el alta con caducidad y autorizante. L5 añade pases de visitante y cuota |
 | 8 | Dominio de las etiquetas y custodia de claves maestras | La URL grabada en cada placa fija el dominio durante toda su vida | Dominio dedicado y registro de varios años antes de grabar la primera etiqueta. Política de claves antes del primer lote |
 | 9 | Tenants federados o un tenant con varias empresas | Afecta a RLS y a quién es responsable de cada dato | Un tenant por empresa responsable, con vista agregada de cliente final solo de evidencia, sin datos personales ajenos |

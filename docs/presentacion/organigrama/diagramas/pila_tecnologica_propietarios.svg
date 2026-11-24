@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Herramientas por capa con su rol propietario y criticidad. Las piezas sin elegir aparecen con borde discontinuo." font-family="Arial, Helvetica, sans-serif">
+<title>Pila tecnológica con propietarios</title>
+<rect width="1600" height="900" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker></defs>
+<text x="20" y="32" font-size="22" fill="#12262B" font-weight="700" text-anchor="start">Pila tecnológica con propietarios</text>
+<text x="20" y="54" font-size="14" fill="#44595E" text-anchor="start">Cada herramienta tiene un rol propietario. Borde discontinuo: pieza necesaria que aún no se ha elegido o creado. Chip: criticidad.</text>
+<rect x="15" y="76" width="250" height="44" rx="8" fill="#0B7A6F"/>
+<text x="140" y="103" font-size="14.5" fill="#fff" font-weight="700" text-anchor="middle">Código, revisión y agentes</text>
+<rect x="15" y="134" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="25" y="156" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Repositorio y revisiones</text>
+<text x="25" y="172.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">(GitHub)</text>
+<text x="25" y="242" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="25" y="258" font-size="13.5" fill="#12262B" text-anchor="start">Responsable técnico</text>
+<rect x="25" y="274" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="67" y="291" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<rect x="15" y="322" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="25" y="344" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Integración continua con 13</text>
+<text x="25" y="360.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">puertas</text>
+<text x="25" y="430" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="25" y="446" font-size="13.5" fill="#12262B" text-anchor="start">Responsable técnico</text>
+<rect x="25" y="462" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="67" y="479" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<rect x="15" y="510" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="25" y="532" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Herramientas de los agentes</text>
+<text x="25" y="548.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">(Context7, revisión de</text>
+<text x="25" y="565" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">código)</text>
+<text x="25" y="618" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="25" y="634" font-size="13.5" fill="#12262B" text-anchor="start">Responsable técnico</text>
+<rect x="25" y="650" width="84" height="24" rx="5" fill="#44595E"/>
+<text x="67" y="667" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Media</text>
+<rect x="15" y="698" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="25" y="720" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Tareas e incidencias internas</text>
+<text x="25" y="736.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">(Linear)</text>
+<text x="25" y="806" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="25" y="822" font-size="13.5" fill="#12262B" text-anchor="start">Producto</text>
+<rect x="25" y="838" width="84" height="24" rx="5" fill="#44595E"/>
+<text x="67" y="855" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Media</text>
+<rect x="279" y="76" width="250" height="44" rx="8" fill="#0B7A6F"/>
+<text x="404" y="103" font-size="14.5" fill="#fff" font-weight="700" text-anchor="middle">Plataforma y datos</text>
+<rect x="279" y="134" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="289" y="156" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Supabase: Postgres, Auth,</text>
+<text x="289" y="172.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Storage, Realtime, pgmq</text>
+<text x="289" y="242" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="289" y="258" font-size="13.5" fill="#12262B" text-anchor="start">Responsable técnico</text>
+<rect x="289" y="274" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="331" y="291" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<rect x="279" y="322" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="289" y="344" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Despliegue de la PWA (Vercel)</text>
+<text x="289" y="430" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="289" y="446" font-size="13.5" fill="#12262B" text-anchor="start">Responsable técnico</text>
+<rect x="289" y="462" width="84" height="24" rx="5" fill="#9A5B00"/>
+<text x="331" y="479" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Alta</text>
+<rect x="279" y="510" width="250" height="176" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="289" y="532" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Copia propia cifrada en otro</text>
+<text x="289" y="548.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">proveedor de la UE</text>
+<text x="289" y="618" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="289" y="634" font-size="13.5" fill="#12262B" text-anchor="start">Responsable técnico</text>
+<rect x="289" y="650" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="331" y="667" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<text x="519" y="667" font-size="12" fill="#B23F0C" font-weight="700" text-anchor="end">por elegir o crear</text>
+<rect x="279" y="698" width="250" height="176" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="289" y="720" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Registro de activos con</text>
+<text x="289" y="736.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">estados y transiciones</text>
+<text x="289" y="806" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="289" y="822" font-size="13.5" fill="#12262B" text-anchor="start">Operaciones de campo</text>
+<rect x="289" y="838" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="331" y="855" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<text x="519" y="855" font-size="12" fill="#B23F0C" font-weight="700" text-anchor="end">por elegir o crear</text>
+<rect x="543" y="76" width="250" height="44" rx="8" fill="#0B7A6F"/>
+<text x="668" y="103" font-size="14.5" fill="#fff" font-weight="700" text-anchor="middle">Seguridad y claves</text>
+<rect x="543" y="134" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="553" y="156" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Análisis en CI: gitleaks,</text>
+<text x="553" y="172.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">OSV-Scanner, Semgrep CE,</text>
+<text x="553" y="189" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">zizmor</text>
+<text x="553" y="242" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="553" y="258" font-size="13.5" fill="#12262B" text-anchor="start">Seguridad</text>
+<rect x="553" y="274" width="84" height="24" rx="5" fill="#9A5B00"/>
+<text x="595" y="291" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Alta</text>
+<rect x="543" y="322" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="553" y="344" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Pruebas de aislamiento: pgTAP</text>
+<text x="553" y="360.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">y Advisors</text>
+<text x="553" y="430" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="553" y="446" font-size="13.5" fill="#12262B" text-anchor="start">Calidad</text>
+<rect x="553" y="462" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="595" y="479" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<rect x="543" y="510" width="250" height="176" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="553" y="532" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Almacén de claves maestras</text>
+<text x="553" y="618" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="553" y="634" font-size="13.5" fill="#12262B" text-anchor="start">Seguridad</text>
+<rect x="553" y="650" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="595" y="667" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<text x="783" y="667" font-size="12" fill="#B23F0C" font-weight="700" text-anchor="end">por elegir o crear</text>
+<rect x="543" y="698" width="250" height="176" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="553" y="720" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Gestor de contraseñas y</text>
+<text x="553" y="736.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">llaves físicas</text>
+<text x="553" y="806" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="553" y="822" font-size="13.5" fill="#12262B" text-anchor="start">Seguridad</text>
+<rect x="553" y="838" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="595" y="855" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<text x="783" y="855" font-size="12" fill="#B23F0C" font-weight="700" text-anchor="end">por elegir o crear</text>
+<rect x="807" y="76" width="250" height="44" rx="8" fill="#0B7A6F"/>
+<text x="932" y="103" font-size="14.5" fill="#fff" font-weight="700" text-anchor="middle">Observabilidad y calidad</text>
+<rect x="807" y="134" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="817" y="156" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Errores con filtros de</text>
+<text x="817" y="172.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">privacidad (Sentry)</text>
+<text x="817" y="242" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="817" y="258" font-size="13.5" fill="#12262B" text-anchor="start">Responsable técnico</text>
+<rect x="817" y="274" width="84" height="24" rx="5" fill="#9A5B00"/>
+<text x="859" y="291" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Alta</text>
+<rect x="807" y="322" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="817" y="344" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Pruebas E2E y rendimiento</text>
+<text x="817" y="360.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">(Playwright, Lighthouse CI)</text>
+<text x="817" y="430" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="817" y="446" font-size="13.5" fill="#12262B" text-anchor="start">Calidad</text>
+<rect x="817" y="462" width="84" height="24" rx="5" fill="#9A5B00"/>
+<text x="859" y="479" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Alta</text>
+<rect x="807" y="510" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="817" y="532" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Ronda nocturna informativa</text>
+<text x="817" y="548.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">(Strix)</text>
+<text x="817" y="618" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="817" y="634" font-size="13.5" fill="#12262B" text-anchor="start">Seguridad</text>
+<rect x="817" y="650" width="84" height="24" rx="5" fill="#44595E"/>
+<text x="859" y="667" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Media</text>
+<rect x="807" y="698" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="817" y="720" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Sellado de tiempo (FreeTSA,</text>
+<text x="817" y="736.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">luego cualificado)</text>
+<text x="817" y="806" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="817" y="822" font-size="13.5" fill="#12262B" text-anchor="start">Seguridad</text>
+<rect x="817" y="838" width="84" height="24" rx="5" fill="#9A5B00"/>
+<text x="859" y="855" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Alta</text>
+<rect x="1071" y="76" width="250" height="44" rx="8" fill="#0B7A6F"/>
+<text x="1196" y="103" font-size="14.5" fill="#fff" font-weight="700" text-anchor="middle">Soporte y comunicación</text>
+<rect x="1071" y="134" width="250" height="176" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1081" y="156" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Atención, base de</text>
+<text x="1081" y="172.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">conocimiento y estado del</text>
+<text x="1081" y="189" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">servicio</text>
+<text x="1081" y="242" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="1081" y="258" font-size="13.5" fill="#12262B" text-anchor="start">Soporte</text>
+<rect x="1081" y="274" width="84" height="24" rx="5" fill="#9A5B00"/>
+<text x="1123" y="291" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Alta</text>
+<text x="1311" y="291" font-size="12" fill="#B23F0C" font-weight="700" text-anchor="end">por elegir o crear</text>
+<rect x="1071" y="322" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="1081" y="344" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Correo transaccional (Resend,</text>
+<text x="1081" y="360.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">React Email)</text>
+<text x="1081" y="430" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="1081" y="446" font-size="13.5" fill="#12262B" text-anchor="start">Soporte</text>
+<rect x="1081" y="462" width="84" height="24" rx="5" fill="#9A5B00"/>
+<text x="1123" y="479" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Alta</text>
+<rect x="1071" y="510" width="250" height="176" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1081" y="532" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">SMS y mensajería (Bird), con</text>
+<text x="1081" y="548.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">segundo proveedor</text>
+<text x="1081" y="618" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="1081" y="634" font-size="13.5" fill="#12262B" text-anchor="start">Responsable técnico</text>
+<rect x="1081" y="650" width="84" height="24" rx="5" fill="#44595E"/>
+<text x="1123" y="667" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Media</text>
+<text x="1311" y="667" font-size="12" fill="#B23F0C" font-weight="700" text-anchor="end">por elegir o crear</text>
+<rect x="1071" y="698" width="250" height="176" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="1081" y="720" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Documentos y firma (Google</text>
+<text x="1081" y="736.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Workspace, DocuSign)</text>
+<text x="1081" y="806" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="1081" y="822" font-size="13.5" fill="#12262B" text-anchor="start">Dirección</text>
+<rect x="1081" y="838" width="84" height="24" rx="5" fill="#44595E"/>
+<text x="1123" y="855" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Media</text>
+<rect x="1335" y="76" width="250" height="44" rx="8" fill="#0B7A6F"/>
+<text x="1460" y="103" font-size="14.5" fill="#fff" font-weight="700" text-anchor="middle">Campo y administración</text>
+<rect x="1335" y="134" width="250" height="176" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1345" y="156" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Herramienta propia de</text>
+<text x="1345" y="172.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">provisión y lector USB PC/SC</text>
+<text x="1345" y="242" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="1345" y="258" font-size="13.5" fill="#12262B" text-anchor="start">Operaciones de campo</text>
+<rect x="1345" y="274" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="1387" y="291" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<text x="1575" y="291" font-size="12" fill="#B23F0C" font-weight="700" text-anchor="end">por elegir o crear</text>
+<rect x="1335" y="322" width="250" height="176" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1345" y="344" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Placas NTAG 424 DNA y segunda</text>
+<text x="1345" y="360.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">fuente</text>
+<text x="1345" y="430" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="1345" y="446" font-size="13.5" fill="#12262B" text-anchor="start">Operaciones de campo</text>
+<rect x="1345" y="462" width="84" height="24" rx="5" fill="#9A5B00"/>
+<text x="1387" y="479" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Alta</text>
+<text x="1575" y="479" font-size="12" fill="#B23F0C" font-weight="700" text-anchor="end">por elegir o crear</text>
+<rect x="1335" y="510" width="250" height="176" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1345" y="532" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Dominio de las etiquetas</text>
+<text x="1345" y="618" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="1345" y="634" font-size="13.5" fill="#12262B" text-anchor="start">Dirección</text>
+<rect x="1345" y="650" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="1387" y="667" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<text x="1575" y="667" font-size="12" fill="#B23F0C" font-weight="700" text-anchor="end">por elegir o crear</text>
+<rect x="1335" y="698" width="250" height="176" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1345" y="720" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">Cobro (Stripe) y facturación</text>
+<text x="1345" y="736.5" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">VeriFactu (por decidir)</text>
+<text x="1345" y="806" font-size="11.5" fill="#44595E" font-weight="700" text-anchor="start">Propietario</text>
+<text x="1345" y="822" font-size="13.5" fill="#12262B" text-anchor="start">Dirección con gestoría</text>
+<rect x="1345" y="838" width="84" height="24" rx="5" fill="#B23F0C"/>
+<text x="1387" y="855" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">Crítica</text>
+<text x="1575" y="855" font-size="12" fill="#B23F0C" font-weight="700" text-anchor="end">por elegir o crear</text>
+</svg>

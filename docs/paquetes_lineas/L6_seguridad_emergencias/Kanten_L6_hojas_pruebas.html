@@ -1,0 +1,411 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Hojas de pruebas L6 Seguridad y emergencias</title><style>
+@page { size: A4 landscape; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+</style></head><body><section><p class="note">Kanten Ops · L6 Seguridad y emergencias</p><h1>Hojas de resultados de las pruebas</h1><p class="note">Hoja para imprimir en A4 horizontal. Rellena a bolígrafo y archiva con el acta de entrega.</p><p>Marcar ☐ cuando se cumple. Una hoja por sesión de pruebas.</p>
+<h3>8.1 Cabecera de sesión</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fecha y hora de inicio y fin</td>
+<td></td>
+</tr>
+<tr>
+<td>Versión de la aplicación y del servidor</td>
+<td></td>
+</tr>
+<tr>
+<td>Tenant de prueba y sede</td>
+<td></td>
+</tr>
+<tr>
+<td>Dispositivos de trabajador (modelo, sistema, navegador)</td>
+<td></td>
+</tr>
+<tr>
+<td>Dispositivos de responsable (modelo, sistema)</td>
+<td></td>
+</tr>
+<tr>
+<td>Operadores y proveedores usados</td>
+<td></td>
+</tr>
+<tr>
+<td>Desviación de relojes medida al inicio y al final</td>
+<td></td>
+</tr>
+<tr>
+<td>Perfil de cobertura</td>
+<td>☐ C0 ☐ C1 ☐ C2 ☐ C3 ☐ C4 ☐ C5 ☐ C6</td>
+</tr>
+<tr>
+<td>Responsable de las pruebas y firma</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 Hoja de incidencias</h3>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Id de prueba</th>
+<th>Qué ocurrió</th>
+<th>Gravedad (C, A, M)</th>
+<th>Evidencia (archivo)</th>
+<th>Responsable de seguimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>8.3 Hoja O: entrega medida (una fila por alerta)</h3>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Perfil</th>
+<th>Canal</th>
+<th><code>t0</code></th>
+<th><code>t_env</code></th>
+<th><code>t_rec</code></th>
+<th><code>t_acu</code></th>
+<th><code>t_asu</code></th>
+<th>Entregada</th>
+<th>Acuse humano</th>
+<th>Fallo y motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Resumen por perfil y canal: alertas enviadas ____ , entregadas ____ , fallos ____ , p50 ____ s, p95 ____ s, máximo ____ s. Fallos de alerta completa (sin asunción pese a responsable cooperante): ____ de ____ .</p>
+<h3>8.4 Hoja F: funcional</h3>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Apto</th>
+<th>No apto</th>
+<th>Evidencia</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L6-F-01</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-02</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-03</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-04</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-05</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-06</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-07</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-08</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-09</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-10</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-11</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-12</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-F-13</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>8.5 Hoja S: seguridad</h3>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Apto</th>
+<th>No apto</th>
+<th>Detectado por (prevención, detección, nada)</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L6-S-01 a S-09 (una fila cada una)</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L6-S-10 a S-19 (una fila cada una)</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>8.6 Hoja D: dispositivos (matriz)</h3>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Sistema y navegador</th>
+<th>Push 2.º plano</th>
+<th>Pantalla bloqueada</th>
+<th>Ahorro batería</th>
+<th>Preaviso audible</th>
+<th>SOS sostenido</th>
+<th>Veredicto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>Admitido ☐ Excluido ☐</td>
+</tr>
+</tbody>
+</table>
+<h3>8.7 Hoja U: usabilidad</h3>
+<table>
+<thead>
+<tr>
+<th>Participante (código)</th>
+<th>Rol</th>
+<th>Prueba</th>
+<th>Tiempo</th>
+<th>Errores</th>
+<th>Entiende «NO ENVIADO»</th>
+<th>Nombra 2 límites</th>
+<th>Comentarios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>8.8 Hoja R: rendimiento</h3>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Carga</th>
+<th>Resultado medido</th>
+<th>Umbral</th>
+<th>Apto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L6-R-01</td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐</td>
+</tr>
+<tr>
+<td>L6-R-02</td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<h3>8.9 Hoja de aceptación</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Evidencia</th>
+<th>Cumplido</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L6-01 a CA-L6-10 (una fila cada uno)</td>
+<td></td>
+<td>☐</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Decisión: ☐ Apto para la fase siguiente ☐ No apto. Fecha ____ . Firmas: responsable de producto, responsable de pruebas, responsable de seguridad.</p><div style="page-break-before:always"></div><h1>Hojas por prueba</h1><p class="note">Una fila por prueba del plan, con su identificador. 71 pruebas.</p><h2>Bloque D: Dispositivos y navegadores</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L6-D-01</td><td>Matriz de móviles Android (al menos tres fabricantes y versiones, uno de gama baja) con notificaciones en segundo plano …</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-D-02</td><td>iPhone con la PWA instalada</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-D-03</td><td>iPhone sin instalar la PWA</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-D-04</td><td>Optimizaciones de batería de fabricante</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-D-05</td><td>Dispositivo tipo del cliente, con su configuración y su MDM si existe</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-D-06</td><td>Teléfonos de responsables Android e iPhone, con push, SMS y voz</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-D-07</td><td>Tablets y PDAs en modo kiosco</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-D-08</td><td>Permisos revocados durante la sesión</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque F: Funcionales</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L6-F-01</td><td>Comprobación previa bloquea</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-02</td><td>Vencimiento sin confirmación</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-03</td><td>Confirmación prorroga</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-04</td><td>Tolerancia de check in</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-05</td><td>SOS y cancelación</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-06</td><td>Acuse y asunción</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-07</td><td>Escalado completo</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-08</td><td>Cierre</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-09</td><td>Validación de política</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-10</td><td>Aceptación de sitio</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-11</td><td>Código de coacción</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-12</td><td>Revocación en sesión</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-F-13</td><td>Flag apagado</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque O: Sin red y sincronización</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L6-O-01</td><td>Inicio sin red</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-02</td><td>Pérdida de red en sesión</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-03</td><td>Confirmación en cola</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-04</td><td>Ventana sin cobertura declarada</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-05</td><td>SOS sin red</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-06</td><td>SOS en cola llega</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-07</td><td>Entrega de push medida</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-08</td><td>Entrega de SMS medida</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-09</td><td>Entrega de voz medida</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-10</td><td>Wifi sin internet</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-11</td><td>Reintentos idempotentes</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-12</td><td>Sin red real en la zona del cliente</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-13</td><td>Ahorro de batería y optimizaciones del fabricante</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-14</td><td>Caída de un proveedor de SMS</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-15</td><td>Caída del motor</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-O-16</td><td>Reloj del dispositivo desviado</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque R: Rendimiento</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L6-R-01</td><td>Latencia del motor con un número creciente de sesiones concurrentes (hasta el doble de lo previsto para el mayor cliente…</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-R-02</td><td>Ráfaga de alertas simultáneas de un tenant y de varios</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-R-03</td><td>Carga del canario y de los envíos</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-R-04</td><td>Reinicio del motor con sesiones y alertas activas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-R-05</td><td>Consumo de batería de una sesión de 8 horas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-R-06</td><td>Despliegue de una nueva versión con sesiones activas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-R-07</td><td>Restauración de una copia de seguridad</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque S: Seguridad y ataques</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L6-S-01</td><td>Lectura cruzada entre dos tenants de cada tabla de L6</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-02</td><td>Inserción con tenant_id de otro tenant</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-03</td><td>Manipulación del claim del JWT</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-04</td><td>UPDATE y DELETE sobre protection_event, con y sin privilegios</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-05</td><td>Apertura de la alerta de otro tenant con un enlace firmado</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-06</td><td>Lectura de la posición sin ser responsable de la alerta</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-07</td><td>Dispositivo de un tenant con el claim de otro</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-08</td><td>Rol de soporte intenta leer eventos, posición y contactos</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-09</td><td>Verificación de la cadena de hashes tras restaurar una copia</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-10</td><td>Ráfaga de SOS desde un dispositivo</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-11</td><td>Admin intenta vaciar la cadena, dejar un solo responsable o apagar L6 con sesiones activas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-12</td><td>Enlace de acuse reenviado, caducado y usado dos veces</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-13</td><td>SOS repetido con device_seq antiguo o hora manipulada</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-14</td><td>Firma de dispositivo revocado intenta confirmar</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-15</td><td>Tope de SMS alcanzado durante una alerta real</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-16</td><td>Cancelar con PIN incorrecto y con PIN de coacción</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-17</td><td>Prueba de que el remitente y el enlace del SMS se pueden reconocer como propios</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-18</td><td>Revisión de exportaciones: ningún informe individual de falsas alarmas ni ranking</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-S-19</td><td>Pruebas de penetración (herramienta automática en ronda informativa y revisión manual) sobre L6</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque U: Usabilidad y accesibilidad</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L6-U-01</td><td>Lectura de los cuatro estados de protección por personas con deficiencia de color</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-U-02</td><td>Preaviso en ambiente ruidoso, con guantes y con el móvil en un bolsillo o en una funda</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-U-03</td><td>Pulsación sostenida del SOS con guantes y con manos sucias</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-U-04</td><td>Comprensión de «NO ENVIADO»</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-U-05</td><td>Responsable de madrugada recibe una alerta simulada</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-U-06</td><td>Pulsaciones accidentales en uso real durante una jornada de prueba</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-U-07</td><td>Accesibilidad de pantallas del trabajador y del responsable (texto ampliado, lector de pantalla, contraste)</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L6-U-08</td><td>Los trabajadores explican con sus palabras qué hace y qué no hace L6</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table></section></body></html>

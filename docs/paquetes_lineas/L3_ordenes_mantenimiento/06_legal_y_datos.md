@@ -1,6 +1,6 @@
 # L3, legal y datos
 
-Versión 0.1, 21 de noviembre de 2026. Este documento solo marca y resume, con su fuente, los puntos legales que afectan a L3. No es asesoramiento jurídico ni concluye qué debe hacer ningún cliente ni Kanten. Cada fila indica qué dice la fuente, si se leyó (V), si procede de otro documento o de una fuente secundaria (R) o si no se pudo contrastar (NV), y qué dato de producto toca. Los textos del BOE se leyeron el 21 de noviembre de 2026 en la versión del diario oficial; las consolidadas pueden incluir modificaciones posteriores que no se compararon.
+Versión 0.2, 24 de noviembre de 2026. Este documento solo marca y resume, con su fuente, los puntos legales que afectan a L3. No es asesoramiento jurídico ni concluye qué debe hacer ningún cliente ni Kanten. Cada fila indica qué dice la fuente, si se leyó (V), si procede de otro documento o de una fuente secundaria (R) o si no se pudo contrastar (NV), y qué dato de producto toca. Los textos del BOE se leyeron el 21 de noviembre de 2026 en la versión del diario oficial; las consolidadas pueden incluir modificaciones posteriores que no se compararon.
 
 ## 1. Protección de datos
 
@@ -12,7 +12,7 @@ Versión 0.1, 21 de noviembre de 2026. Este documento solo marca y resume, con s
 | Geolocalización laboral | Admitida para el control laboral con información previa, expresa, clara e inequívoca a trabajadores y representantes y con los derechos de acceso, rectificación, limitación y supresión | LOPDGDD, artículo 90 | V | Posición solo en el evento; la información previa es del cliente |
 | Imágenes de personas | El artículo 89 regula la videovigilancia y la grabación de sonidos en el trabajo; su alcance sobre fotos de trabajo no se analizó | LOPDGDD, artículo 89 (solo título) | V el título, NV el alcance | Política de no fotografiar personas y retirada de fotos |
 | Firma manuscrita dinámica | Podría ser dato biométrico si capta presión o velocidad | Criterio general europeo, no verificado para este caso | NV | Solo se guarda la forma de los trazos |
-| Biometría | La guía de la AEPD fue anulada por la Audiencia Nacional el 30 de junio de 2026 por razones formales, sin valorar el fondo | Documento del modelo de presencia | R, marcada V allí | L3 no usa biometría |
+| Biometría | La guía de la AEPD (noviembre de 2023) exige justificar el uso de biometría y no admite el consentimiento como base, según la lectura directa del informe E del panorama competitivo. Según el documento del modelo de presencia, la Audiencia Nacional la anuló el 30 de junio de 2026 por razones formales, sin valorar el fondo | Documento del modelo de presencia e informe E | R la nota de la sentencia, marcada V allí | L3 no usa biometría |
 
 ## 2. Prevención de riesgos laborales
 

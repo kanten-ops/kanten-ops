@@ -1,0 +1,249 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Hojas de pruebas L5 Visitantes y accesos</title><style>
+@page { size: A4 landscape; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+</style></head><body><section><p class="note">Kanten Ops · L5 Visitantes y accesos</p><h1>Hojas de resultados de las pruebas</h1><p class="note">Hoja para imprimir en A4 horizontal. Rellena a bolígrafo y archiva con el acta de entrega.</p><p>Se marca una casilla por prueba. Toda falla se describe en la hoja de incidencias con el identificador de la prueba.</p>
+<h3>9.1 Cabecera de sesión</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fecha y hora</td>
+<td></td>
+</tr>
+<tr>
+<td>Entorno (simulador, piloto, cliente)</td>
+<td></td>
+</tr>
+<tr>
+<td>Versión del software y de la plantilla de política</td>
+<td></td>
+</tr>
+<tr>
+<td>Dispositivo (modelo, sistema, navegador)</td>
+<td></td>
+</tr>
+<tr>
+<td>Tenants de prueba usados</td>
+<td></td>
+</tr>
+<tr>
+<td>Persona que ejecuta</td>
+<td></td>
+</tr>
+<tr>
+<td>Persona que verifica</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.2 Hoja F</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>N/A</th>
+<th>Evidencia (captura o id de evento)</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-F-01 a F-22, una fila por prueba</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.3 Hoja O</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>N/A</th>
+<th>Hora estimada observada</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-O-01 a O-14, una fila por prueba</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.4 Hoja S</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prevenido</th>
+<th>Detectado</th>
+<th>No detectado</th>
+<th>Tiempo hasta alerta</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-S-01 a S-28, una fila por prueba</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.5 Hoja D, U y R</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Dispositivo o participante</th>
+<th>Resultado medido</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5-D-01 a D-08</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>L5-U-01 a U-07</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>L5-R-01 a R-07</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.6 Hoja de incidencias</h3>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>ID de prueba</th>
+<th>Descripción</th>
+<th>Gravedad (bloqueante, alta, media, baja)</th>
+<th>Responsable</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>9.7 Hoja de aceptación del piloto</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Resultado medido</th>
+<th>Cumple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L5-01 a CA-L5-14, una fila por criterio</td>
+<td></td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Firma del responsable de Kanten</th>
+<th>Firma del responsable del cliente</th>
+<th>Fecha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table><div style="page-break-before:always"></div><h1>Hojas por prueba</h1><p class="note">Una fila por prueba del plan, con su identificador. 86 pruebas.</p><h2>Bloque D: Dispositivos y navegadores</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L5-D-01</td><td>Reclamar un pase y firmar un evento en cada dispositivo.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-D-02</td><td>Escaneo de QR con luz solar, poca luz y pantalla en brillo bajo.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-D-03</td><td>Lectura de la tarjeta de visita NFC en Android y rechazo en iPhone con mensaje claro.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-D-04</td><td>El usuario borra los datos del sitio en el iPhone.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-D-05</td><td>Salir del modo kiosco con gestos y combinaciones.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-D-06</td><td>Imprimir la hoja de evacuación desde cada dispositivo sin red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-D-07</td><td>Passkey en cada sistema operativo.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-D-08</td><td>Compatibilidad de la lectura del QR con la cámara nativa y con el lector de la aplicación.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque F: Funcionales</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L5-F-01</td><td>El anfitrión crea un preregistro y el visitante escanea la invitación en el quiosco.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-02</td><td>Registro en el momento: nombre, motivo y anfitrión.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-03</td><td>Zona restringida con aprobación obligatoria: el anfitrión no responde.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-04</td><td>Salida por escaneo y salida cerrada por recepción con motivo.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-05</td><td>Visita sin salida.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-06</td><td>Lista de presentes por sede y zona con cuatro roles.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-07</td><td>Emisión de pases de 1 hora, 24 horas y 25 horas.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-08</td><td>Reclamación del pase y segundo uso del enlace.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-09</td><td>Requisitos previos: el sustituto intenta activar sin confirmar.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-10</td><td>Fichaje del sustituto con pase activo.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-11</td><td>Fichaje un segundo antes y un segundo después del fin.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-12</td><td>Revocar con red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-13</td><td>Pérdida del móvil: reemisión.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-14</td><td>Pase de lista de emergencia completo, con hoja imprimible.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-15</td><td>Derecho de acceso y de supresión de un visitante.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-16</td><td>Un tenant intenta superar el tope de 24 horas y cambiar una plantilla de plataforma.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-17</td><td>Tenant sin aceptación de los Términos intenta activar L5 y emitir un pase.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-18</td><td>Cuota de pases y tope de SMS al 80 % y al 100 %.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-19</td><td>Retención: visita de más de 30 días.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-20</td><td>Fotografía por defecto y con flag.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-21</td><td>Atestaciones de emisión sin marcar.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-F-22</td><td>Visita con versión de aviso.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque O: Sin red y sincronización</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L5-O-01</td><td>Quiosco sin red con invitación del día.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-02</td><td>Visita en el momento sin red en zona normal y en zona restringida.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-03</td><td>La misma invitación en dos quioscos sin red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-04</td><td>Lista de presentes sin red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-05</td><td>Pase de lista sin red, con la hoja en papel.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-06</td><td>Fichaje del sustituto sin red dentro de la ventana.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-07</td><td>Fichaje sin red con el reloj atrasado hasta caer dentro de la ventana.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-08</td><td>Pausa por silencio.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-09</td><td>Revocación con el sustituto sin red que ficha después.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-10</td><td>Reinicio del dispositivo sin red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-11</td><td>Corte de conexión a mitad de la sincronización y reintentos.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-12</td><td>Intentar emitir un pase sin red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-13</td><td>Kill switch con el terminal sin red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-O-14</td><td>Reloj del terminal adelantado 20 minutos.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque R: Rendimiento</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L5-R-01</td><td>100 registros simultáneos en una sede, con red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-R-02</td><td>Lista de presentes con 500 personas.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-R-03</td><td>Sincronización de 200 eventos acumulados tras 4 horas sin red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-R-04</td><td>Revocación de 100 pases a la vez.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-R-05</td><td>500 invitaciones por correo en 10 minutos.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-R-06</td><td>Aislamiento con 500 tenants y pruebas de RLS bajo carga (el plan técnico exige esa prueba antes de abrir ventas, [R] int…</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-R-07</td><td>Datos locales del quiosco con la lista del día de 1.000 invitaciones.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque S: Seguridad y ataques</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L5-S-01</td><td>Usuario del tenant A lee, inserta, modifica y borra filas del tenant B en cada tabla de L5.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-02</td><td>Petición con tenant_id de B en el cuerpo.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-03</td><td>Anfitrión ve visitas de otro anfitrión. Usuario de la sede 1 consulta la sede 2.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-04</td><td>Consulta de integración continua con una tabla sin política.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-05</td><td>Token de pase del tenant A presentado en una sede del tenant B.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-06</td><td>Enlace de reclamación reenviado a otra persona antes del primer uso.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-07</td><td>Intento de reclamar el mismo pase desde dos dispositivos casi a la vez.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-08</td><td>Reutilizar un pase ya reclamado desde otro dispositivo con una captura.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-09</td><td>Fichar con un pase caducado con red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-10</td><td>Manipular el reloj para fichar fuera de ventana (ver L5-O-07).</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-11</td><td>Emitir un pase con la sesión abierta pero sin la confirmación reforzada del passkey.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-12</td><td>Petición de emisión que indica otro issuer_id en el cuerpo.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-13</td><td>SuperAdmin de plataforma intenta emitir un pase y leer visitor_pii.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-14</td><td>Ráfaga de 200 registros anónimos desde un dispositivo.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-15</td><td>Exportación masiva de visitantes con un rol sin permiso y con el administrador.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-16</td><td>Abuso del canal SMS: ráfaga a prefijos no permitidos y superar el tope.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-17</td><td>Fuerza bruta del código de seis cifras.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-18</td><td>Borrado criptográfico y verificación de la cadena.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-19</td><td>UPDATE y DELETE sobre la tabla de eventos con cada rol.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-20</td><td>Petición desde un dispositivo revocado.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-21</td><td>Segundo escaneo de una invitación con el quiosco con red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-22</td><td>Cambio de marcas en un pase de lista cerrado.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-23</td><td>El cliente envía un hash calculado en el evento.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-24</td><td>Emisión por un administrador con la aceptación de los Términos vencida.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-25</td><td>Medir el tiempo entre revocar y el rechazo de un evento con red.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-26</td><td>Pase emitido fuera del horario configurado sin segunda aprobación.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-27</td><td>Mismo administrador y mismo dispositivo como emisor y segundo aprobador.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-S-28</td><td>Autocompletado y visitas anteriores en el quiosco.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table><h2>Bloque U: Usabilidad y accesibilidad</h2><table><tr><th>ID</th><th>Prueba</th><th>Pasa</th><th>Falla</th><th>Bloq.</th><th>NA</th><th>Resultado obtenido y evidencia</th><th>Fecha</th><th>Responsable</th><th>Firma</th></tr><tr><td class="id">L5-U-01</td><td>Visitantes sin ayuda completan el registro en el momento (n mínimo de 10 en piloto).</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-U-02</td><td>Recepción formada 45 minutos resuelve cinco casos: invitación, sin invitación, sin red, pase de lista y visitante sin da…</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-U-03</td><td>Sustituto reclama el pase y ficha sin ayuda.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-U-04</td><td>Anfitrión confirma una llegada.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-U-05</td><td>Accesibilidad: contraste, tamaño, lector de pantalla, idioma, personas con discapacidad.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-U-06</td><td>Comprensión del aviso de privacidad por visitantes del piloto.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr><tr><td class="id">L5-U-07</td><td>El administrador entiende qué queda registrado al emitir.</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td><td></td><td></td><td></td></tr></table></section></body></html>

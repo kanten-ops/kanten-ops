@@ -37,7 +37,8 @@ Búsqueda preliminar por web, sin acceso a las bases oficiales, que el asesor de
 * **KANTAN SOFTWARE**, software de gestión de calidad con venta en España. Se diferencia por una vocal, mismo sector y mercado. Riesgo alto a priori.
 * **KANTAR**, grupo internacional de investigación de mercados y analítica. Se diferencia por una letra y probablemente cubre las clases 35 y 42. Riesgo medio a alto a priori.
 * **KantanMT y KantanAI**, software de traducción. **Kantata**, software de servicios profesionales. **Kanta**, cumplimiento normativo. Riesgo medio.
-* Kanten es además una palabra japonesa de uso común, lo que puede afectar al carácter distintivo en ese ámbito lingüístico.
+* Kanten es además una palabra japonesa de uso común (agar), lo que puede afectar al carácter distintivo en ese ámbito lingüístico, y una palabra común en alemán y neerlandés **[NV]**.
+* Nombres añadidos por el estudio del panorama competitivo del 24 de noviembre de 2026, todos de fuente secundaria y sin comprobar en registro: una marca de ropa de París (Kanten, kanten.fr, desde 2013), Chengdu Kanten Technology y KANGTEN (empresa china de electrodomésticos, menaje, metal y maquinaria, con solicitudes en Estados Unidos), marcas japonesas de agar (Ina Kanten, Kanten Papa, Tameshitekanten) y K-Ops, una aplicación de construcción. Se pide que el informe los contraste y que cubra, además de España y la UE, Francia, Alemania, Países Bajos, Japón y China si el plan los mantiene.
 
 ## Dominios
 

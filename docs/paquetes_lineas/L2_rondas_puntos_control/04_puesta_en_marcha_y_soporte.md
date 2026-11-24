@@ -1,6 +1,6 @@
 # L2 Rondas y puntos de control: puesta en marcha, soporte y ciclo de vida
 
-Versión 0.1, 21 de noviembre de 2026. Marcas **[V]**, **[R]**, **[NV]**. Los tiempos y los plazos son propuestas **[NV]** que se miden en el piloto. La instalación física de cada placa, la provisión por lotes, la sustitución y el mantenimiento son los del paquete del modelo C, en `docs/paquetes/modelo_c/fuentes_editables/02_guia_instalacion.md` y `04_garantia_soporte_normativa.md`. Este documento no los repite y añade lo propio de una línea con rutas: el diseño de la ruta, los criterios de colocación por punto, la formación de destinatarios de alertas y el soporte de incidencias de aviso.
+Versión 0.2, 24 de noviembre de 2026. Marcas **[V]**, **[R]**, **[NV]**. Los tiempos y los plazos son propuestas **[NV]** que se miden en el piloto. La instalación física de cada placa, la provisión por lotes, la sustitución y el mantenimiento son los del paquete del modelo C, en `docs/paquetes/modelo_c/fuentes_editables/02_guia_instalacion.md` y `04_garantia_soporte_normativa.md`. Este documento no los repite y añade lo propio de una línea con rutas: el diseño de la ruta, los criterios de colocación por punto, la formación de destinatarios de alertas y el soporte de incidencias de aviso.
 
 ## 1. Alta del cliente
 
@@ -45,7 +45,7 @@ Se aplican las reglas del paquete del modelo C: altura de 0,80 a 1,20 m como cri
 4. **Punto cerca del trabajo.** La placa se coloca donde se hace la tarea. Si una placa de punto de inspección de un extintor está lejos de él, la ronda pierde valor como evidencia.
 5. **Precinto y foto.** Cada placa de punto se cierra con foto de instalación y número de precinto en el alta, y esos datos forman parte del registro de provisión como en el modelo C.
 6. **Repuesto.** Por sede, una etiqueta de repuesto por tipo, ya provisionada, como en el modelo C.
-7. **Metal y exterior.** Separador antimetal en metal y placa sellada en exterior, como en el modelo C. No existe a la venta una NTAG 424 DNA antimanipulación mecánica, y la protección física se resuelve con cubierta, ocultación y reglas de anomalía **[R, paquete modelo C, con la salvedad del informe G: la variante TagTamper existe como chip distinto y solo en oblea]**.
+7. **Metal y exterior.** Separador antimetal en metal y placa sellada en exterior, como en el modelo C. No se encontró una NTAG 424 DNA antimanipulación mecánica en ShopNFC ni en rfid.it, y la protección física se resuelve con cubierta, ocultación y reglas de anomalía **[R, paquete modelo C, con la salvedad del informe G: la variante TagTamper existe como chip distinto y NXP solo la vende en oblea]**. Identiv lista inlays NTAG 424 DNA TT y Tageos ofrece sellos antimanipulación con un chip sin contrastar con SUN **[R]**: hay que pedirles presupuesto.
 
 **Comprobaciones al instalar.** Se añade al conjunto del modelo C: toque correcto abre el punto y la ruta esperados, el punto aparece en la ruta, el siguiente punto se indica correctamente y la ronda de prueba se cierra con estado completa. La ronda de prueba se hace con un trabajador distinto al instalador.
 

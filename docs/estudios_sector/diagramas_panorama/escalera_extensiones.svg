@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 718" width="1000" height="718" role="img" aria-labelledby="t d"><title id="t">Extensiones alineadas con las etapas E0 a E5</title><desc id="d">Seis columnas, una por etapa del plan de verificación y escalamiento, con las extensiones lógicas que se activan en cada una y la puerta de entrada de la etapa.</desc><rect width="1000" height="718" fill="#FFFFFF"/>
+<rect x="8" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="84.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E0</text>
+<text x="84.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Verificación</text>
+<text x="84.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="84.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">Ahora</text>
+<rect x="8" y="214" width="152" height="66" rx="8" fill="#B23F0C"/>
+<text x="84.0" y="234.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Conversaciones</text>
+<text x="84.0" y="252.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">con clientes, V1</text>
+<text x="84.0" y="270.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">a V7</text>
+<rect x="8" y="289" width="152" height="66" rx="8" fill="#B23F0C"/>
+<text x="84.0" y="318.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Dictamen legal,</text>
+<text x="84.0" y="336.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">marca y entidad</text>
+<rect x="170" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="246.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E1</text>
+<text x="246.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Rebanada</text>
+<text x="246.0" y="94" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">completa</text>
+<text x="246.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="246.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">V1 a V5 favorables</text>
+<text x="246.0" y="166" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">y persona técnica</text>
+<rect x="170" y="214" width="152" height="66" rx="8" fill="#0B7A6F"/>
+<text x="246.0" y="243.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1 Informe en PDF</text>
+<text x="246.0" y="261.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">al cliente final</text>
+<rect x="170" y="289" width="152" height="66" rx="8" fill="#2455B8"/>
+<text x="246.0" y="318.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3 Exportación a</text>
+<text x="246.0" y="336.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">nómina por CSV</text>
+<rect x="170" y="364" width="152" height="66" rx="8" fill="#0B7A6F"/>
+<text x="246.0" y="393.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Sellado básico</text>
+<text x="246.0" y="411.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">RFC 3161</text>
+<rect x="332" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="408.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E2</text>
+<text x="408.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Profundizar</text>
+<text x="408.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="408.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">Pilotos usan el</text>
+<text x="408.0" y="166" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">producto cada</text>
+<text x="408.0" y="183" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">semana</text>
+<rect x="332" y="214" width="152" height="66" rx="8" fill="#0B7A6F"/>
+<text x="408.0" y="243.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1 Portal de solo</text>
+<text x="408.0" y="261.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">lectura</text>
+<rect x="332" y="289" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="408.0" y="309.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2 Listas de</text>
+<text x="408.0" y="327.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">comprobación</text>
+<text x="408.0" y="345.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ligeras</text>
+<rect x="332" y="364" width="152" height="66" rx="8" fill="#2455B8"/>
+<text x="408.0" y="402.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3 Importadores</text>
+<rect x="332" y="439" width="152" height="66" rx="8" fill="#44595E"/>
+<text x="408.0" y="468.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">9 Kit con segunda</text>
+<text x="408.0" y="486.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">fuente</text>
+<rect x="332" y="514" width="152" height="66" rx="8" fill="#6B4BA8"/>
+<text x="408.0" y="543.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">11 Verificador</text>
+<text x="408.0" y="561.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">público</text>
+<rect x="494" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="570.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E3</text>
+<text x="570.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Más líneas</text>
+<text x="570.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="570.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">Clientes renuevan y</text>
+<text x="570.0" y="166" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">piden otra línea</text>
+<rect x="494" y="214" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="570.0" y="243.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4 Plantillas por</text>
+<text x="570.0" y="261.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">convenio</text>
+<rect x="494" y="289" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="570.0" y="318.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5 Inspección con</text>
+<text x="570.0" y="336.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">puntuación</text>
+<rect x="494" y="364" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="570.0" y="393.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6 Solicitudes por</text>
+<text x="570.0" y="411.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">QR</text>
+<rect x="494" y="439" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="570.0" y="468.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7 Pase de</text>
+<text x="570.0" y="486.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">suplente</text>
+<rect x="494" y="514" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="570.0" y="552.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">8 Alerta de hueco</text>
+<rect x="494" y="589" width="152" height="66" rx="8" fill="#2455B8"/>
+<text x="570.0" y="618.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">10 Evidencia para</text>
+<text x="570.0" y="636.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GMAO</text>
+<rect x="656" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="732.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E4</text>
+<text x="732.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Más sectores</text>
+<text x="732.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="732.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">Receta repetible y</text>
+<text x="732.0" y="166" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">soporte estable</text>
+<rect x="656" y="214" width="152" height="66" rx="8" fill="#2455B8"/>
+<text x="732.0" y="243.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">12 Accesos y</text>
+<text x="732.0" y="261.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">coordinación</text>
+<rect x="656" y="289" width="152" height="66" rx="8" fill="#6B4BA8"/>
+<text x="732.0" y="318.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">14 Plataforma</text>
+<text x="732.0" y="336.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">abierta</text>
+<rect x="656" y="364" width="152" height="66" rx="8" fill="#B23F0C"/>
+<text x="732.0" y="402.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Sectores vecinos</text>
+<rect x="818" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="894.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E5</text>
+<text x="894.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Madurez</text>
+<text x="894.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="894.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">Operación estable y</text>
+<text x="894.0" y="166" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">pentest externo</text>
+<rect x="818" y="214" width="152" height="66" rx="8" fill="#6B4BA8"/>
+<text x="894.0" y="234.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">11 Formato</text>
+<text x="894.0" y="252.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">abierto del</text>
+<text x="894.0" y="270.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">paquete</text>
+<rect x="818" y="289" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="894.0" y="318.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">13 Señal externa</text>
+<text x="894.0" y="336.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">de L6</text>
+<rect x="818" y="364" width="152" height="66" rx="8" fill="#B23F0C"/>
+<text x="894.0" y="402.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Segundo país</text>
+<rect x="8" y="683" width="16" height="16" rx="3" fill="#0B7A6F"/>
+<text x="30" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Cliente final y evidencia</text>
+<rect x="251" y="683" width="16" height="16" rx="3" fill="#2455B8"/>
+<text x="273" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Integraciones</text>
+<rect x="399" y="683" width="16" height="16" rx="3" fill="#8A5200"/>
+<text x="421" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Producto</text>
+<rect x="508" y="683" width="16" height="16" rx="3" fill="#44595E"/>
+<text x="530" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Hardware</text>
+<rect x="617" y="683" width="16" height="16" rx="3" fill="#6B4BA8"/>
+<text x="639" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Apertura</text>
+<rect x="726" y="683" width="16" height="16" rx="3" fill="#B23F0C"/>
+<text x="748" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Madurez y mercado</text>
+</svg>

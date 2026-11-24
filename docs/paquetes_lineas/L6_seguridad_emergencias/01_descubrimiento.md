@@ -1,6 +1,6 @@
 # L6: nota de descubrimiento
 
-Versión 0.1, 21 de noviembre de 2026. Cumple la regla de descubrimiento de `CLAUDE.md` (sección 9): antes de definir nada se averigua qué existe, con qué licencia y qué conviene hacer. Marcas: **V** leído en la fuente, **R** fuente secundaria, **NV** sin verificar.
+Versión 0.2, 24 de noviembre de 2026. Cumple la regla de descubrimiento de `CLAUDE.md` (sección 9): antes de definir nada se averigua qué existe, con qué licencia y qué conviene hacer. Marcas: **V** leído en la fuente, **R** fuente secundaria, **NV** sin verificar.
 
 ## 1. Límites de esta búsqueda
 

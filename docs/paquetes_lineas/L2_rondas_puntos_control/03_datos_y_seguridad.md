@@ -1,6 +1,6 @@
 # L2 Rondas y puntos de control: datos, seguridad y amenazas
 
-Versión 0.1, 21 de noviembre de 2026. Marcas **[V]**, **[R]**, **[NV]**. Las decisiones de arquitectura que aquí se repiten (firma asimétrica por dispositivo, cadena por dispositivo y por tenant, PWA primero) son propuestas del plan y del modelo de presencia pendientes de aprobación. Este documento las usa como base y lo señala donde importa.
+Versión 0.2, 24 de noviembre de 2026. Marcas **[V]**, **[R]**, **[NV]**. Las decisiones de arquitectura que aquí se repiten (firma asimétrica por dispositivo, cadena por dispositivo y por tenant, PWA primero) son propuestas del plan y del modelo de presencia pendientes de aprobación. Este documento las usa como base y lo señala donde importa.
 
 ## 1. Principios de seguridad que aplican a L2
 

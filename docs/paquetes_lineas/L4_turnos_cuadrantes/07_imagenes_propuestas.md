@@ -1,6 +1,6 @@
 # L4, Turnos y cuadrantes: imágenes propuestas
 
-Versión 0.1, 21 de noviembre de 2026. Ocho imágenes realistas para la guía, la formación y la venta. Son encargos para generar con IA y no muestran un producto concreto ni personas reales. Las imágenes ya existentes del dosier (`docs/dosier/08_turnos.jpg` y `dosier_turnos.jpg`) sirven de referencia de estilo, sin copiarlas.
+Versión 0.2, 24 de noviembre de 2026. Ocho imágenes realistas para la guía, la formación y la venta. Son encargos para generar con IA y no muestran un producto concreto ni personas reales. Las imágenes ya existentes del dosier (`docs/dosier/08_turnos.jpg` y `dosier_turnos.jpg`) sirven de referencia de estilo, sin copiarlas.
 
 **Indicaciones comunes.** Fotografía documental, luz natural o de interior realista, objetivo de 35 mm, profundidad de campo media, colores sobrios, formato horizontal 3:2. Negativos en cada encargo: sin logotipos ni marcas, sin texto deformado o legible de personas, sin manos con dedos de más, sin estética de dibujo animado. Las pantallas muestran datos ficticios y nombres inventados.
 

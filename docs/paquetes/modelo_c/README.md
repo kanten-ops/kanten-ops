@@ -1,6 +1,6 @@
 # Paquete del modelo C: placa NFC y móvil
 
-Versión 0.4, borrador para revisión, 21 de noviembre de 2026 (2026-11-21). Mercado inicial: España, en euros, con diseño preparado para variantes por país.
+Versión 0.5, borrador para revisión, 24 de noviembre de 2026 (2026-11-24). Mercado inicial: España, en euros, con diseño preparado para variantes por país.
 
 Este es el paquete piloto. Reúne en un solo lugar todo lo necesario para entender, comprar, instalar, probar y dar soporte al modelo C antes de ejecutarlo. Si el formato convence, se repite para los demás modelos, de uno en uno.
 
@@ -45,5 +45,7 @@ Cuatro agentes especializados trabajaron en paralelo: investigación de hardware
 
 ## Registro de cambios
 
+* **Versión 0.5 (2026-11-24).** La etiqueta NTAG 424 DNA antimanipulación deja de darse por inexistente en el mercado: no se encontró en ShopNFC ni en rfid.it, Identiv lista inlays NTAG 424 DNA TT y Tageos ofrece sellos antimanipulación, ambos **[R]**, y queda pedir presupuesto (resumen, hardware, guía de instalación y plan de pruebas, C-B-17).
+* **Versión 0.5 (2026-11-24), segunda corrección.** Web NFC baja de [V] a **[R]** como afirmación de que solo Chrome para Android lo soporta, hasta releer MDN y caniuse, y se aclara que la limitación del iPhone es del cliente web y que un contenedor nativo la resuelve. El estado del real decreto de registro digital se actualiza (dictamen crítico del 23 de marzo de 2026, fuentes hasta el 21 de octubre sin aprobación, **[NV]**) y la guía de la AEPD sobre biometría se cita con la redacción de la lectura directa.
 * **Versión 0.4 (2026-11-21).** Se aplican las correcciones de la reverificación del chip contra NXP, con documento y página. "Firma de la etiqueta" pasa a "MAC de la etiqueta (CMAC)". Se corrige la cifra de etiquetas (0,79 a 1,08 euros en el tramo de 100 unidades) y el coste de material por centro (2,4 a 3,2 euros de etiquetas, sin precio para soportes y cubiertas). Se reconcilia el criterio CA-14 con la guía de instalación. La lista de materiales usa saltos de línea reales y columnas numéricas limpias. Las hojas de pruebas no parten los identificadores y la del bloque U incluye la tabla de tareas C-U-01 a C-U-08. Se unifica la versión en todo el paquete.
-* **Versiones 0.1 a 0.3 (2026-11-21).** Versiones intermedias que mostraban numeraciones distintas (el README decía 0.2, la portada 0.1 y el plan de pruebas 0.1 y 0.3). La 0.3 del plan de pruebas incorporó la lectura completa de la guía de Chrome sobre Web NFC. Todas quedan sustituidas por la 0.4.
+* **Versiones 0.1 a 0.3 (2026-11-21).** Versiones intermedias que mostraban numeraciones distintas (el README decía 0.2, la portada 0.1 y el plan de pruebas 0.1 y 0.3). La 0.3 del plan de pruebas incorporó la lectura completa de la guía de Chrome sobre Web NFC. Todas quedan sustituidas por la 0.4, y esta por la 0.5.

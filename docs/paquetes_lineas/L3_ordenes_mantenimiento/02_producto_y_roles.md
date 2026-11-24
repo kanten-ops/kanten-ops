@@ -1,6 +1,6 @@
 # L3, producto y roles
 
-Versión 0.1, 21 de noviembre de 2026. Describe qué hace L3, para quién y con qué reglas. Las marcas V, R y NV siguen la leyenda de `00_resumen.md`. Todo lo propuesto aquí es **NV** hasta que un piloto lo valide.
+Versión 0.2, 24 de noviembre de 2026. Describe qué hace L3, para quién y con qué reglas. Las marcas V, R y NV siguen la leyenda de `00_resumen.md`. Todo lo propuesto aquí es **NV** hasta que un piloto lo valide.
 
 ## 1. Principios de producto
 

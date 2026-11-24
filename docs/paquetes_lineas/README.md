@@ -1,6 +1,6 @@
 # Paquetes por línea de servicio de Kanten Ops
 
-Versión 0.1, borrador para revisión, 21 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para variantes por país. Quedan fuera de alcance la nómina, las finanzas y la contabilidad, tanto de la empresa interna como de servicio a terceros. Kanten entrega evidencia que el cliente exporta a su propio sistema de nómina.
+Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para variantes por país. Quedan fuera de alcance la nómina, las finanzas y la contabilidad, tanto de la empresa interna como de servicio a terceros. Kanten entrega evidencia que el cliente exporta a su propio sistema de nómina.
 
 Cada línea es un servicio que se vende. Los modelos de captura (A a H) son la forma de obtener la evidencia y tienen sus propios paquetes en `docs/paquetes/`, de los que hoy solo existe el del modelo C.
 
@@ -52,6 +52,10 @@ Aparecen en varias líneas y conviene resolverlas una sola vez.
 5. **Ley 5/2014 de Seguridad Privada.** Afecta a las rondas de vigilancia de L2 y a la monitorización de SOS de L6.
 6. **Dominio grabado en cada placa y custodia de claves maestras.** Hay que cerrarlas antes del primer lote.
 7. **Motor de sincronización sin red**, PowerSync o cola propia, pendiente del experimento de tres días.
+
+## Registro de cambios
+
+* **Versión 0.2 (2026-11-24).** Se aplican a los seis paquetes las correcciones del estudio del panorama competitivo que les afectan: la etiqueta NTAG 424 DNA antimanipulación deja de darse por inexistente en el mercado (Identiv y Tageos, **R**, presupuesto pendiente), Web NFC baja de V a R como afirmación de que solo Chrome para Android lo soporta, el estado del real decreto de registro digital se actualiza (dictamen crítico del 23 de marzo de 2026, fuentes hasta el 21 de octubre sin aprobación, **NV**), el fichaje asistido del modelo G lleva una reserva normativa pendiente de un laboralista, CheckingPlan pasa a QR con NFC sin confirmar y la guía de la AEPD sobre biometría se cita con la redacción de la lectura directa. El número de pruebas no cambia.
 
 ## Límites
 

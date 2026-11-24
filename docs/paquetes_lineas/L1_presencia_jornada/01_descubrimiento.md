@@ -1,6 +1,6 @@
 # L1 Presencia y jornada: nota de descubrimiento
 
-Versión 0.1, 21 de noviembre de 2026. Cumple la regla de la sección 9 de `CLAUDE.md`: antes de construir, qué existe ya, con qué licencia leída del archivo LICENSE y una decisión de adoptar, adaptar o construir. No se incorpora código AGPL, GPL ni BSL: se estudia y se reimplementa.
+Versión 0.2, 24 de noviembre de 2026. Cumple la regla de la sección 9 de `CLAUDE.md`: antes de construir, qué existe ya, con qué licencia leída del archivo LICENSE y una decisión de adoptar, adaptar o construir. No se incorpora código AGPL, GPL ni BSL: se estudia y se reimplementa.
 
 ## 1. Método y límites
 
@@ -32,7 +32,7 @@ Conclusión. No existe un proyecto abierto maduro que combine fichaje con nivel 
 | Kenjo | Control horario y RRHH | Sin cifra leída | NV | Mencionado en el plan, sin análisis |
 | Jibble | Fichaje con kiosco | Plan gratuito según agregadores | R | Techo de precio del fichaje genérico |
 
-El plan señala que casi todos usan GPS, IP o reconocimiento facial y que la queja más repetida es que la geolocalización falla (R). Kanten no compite en "fichaje", compite en evidencia con grado visible, sin ordenador fijo y con trabajo sin red, y debe convivir con la herramienta de RRHH que el cliente ya tenga mediante exportación.
+El plan señala que casi todos usan GPS, IP o reconocimiento facial y que la queja más repetida es que la geolocalización falla (R). El estudio del panorama competitivo (24 de noviembre de 2026) matiza que ya se anuncian piezas sueltas de lo que Kanten propone: FacilityApps junta NFC, QR, GPS, terminal, trabajo sin red y listas de control (R), TimeTac junta NFC, trabajo sin red, ISO 27001 y DATEV (V) y Kronjop declara hash encadenado y sello RFC 3161 (R). La ausencia de un producto con la combinación completa sigue siendo una ausencia de búsqueda y no una prueba (NV). Kanten no compite en "fichaje", compite en evidencia con grado visible, sin ordenador fijo y con trabajo sin red, y debe convivir con la herramienta de RRHH que el cliente ya tenga mediante exportación.
 
 No he investigado los relojes de fichaje físicos con terminal propietario ni las integraciones concretas con programas de gestoría. Son huecos de descubrimiento, no decisiones.
 

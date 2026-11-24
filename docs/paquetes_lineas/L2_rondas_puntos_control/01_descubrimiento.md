@@ -1,6 +1,6 @@
 # L2 Rondas y puntos de control: nota de descubrimiento
 
-Versión 0.1, 21 de noviembre de 2026. Cumple la regla de CLAUDE.md sección 9: antes de construir, qué existe ya, con qué licencia y qué se decide. Las marcas son **[V]** leído en la fuente hoy, **[R]** fuente secundaria o listado de buscador, **[NV]** sin verificar.
+Versión 0.2, 24 de noviembre de 2026. Cumple la regla de CLAUDE.md sección 9: antes de construir, qué existe ya, con qué licencia y qué se decide. Las marcas son **[V]** leído en la fuente hoy, **[R]** fuente secundaria o listado de buscador, **[NV]** sin verificar.
 
 ## 1. Límites de esta búsqueda
 
@@ -45,10 +45,11 @@ Los productos de rondas comparten un catálogo de funciones muy estable, lo que 
 |---|---|
 | Omnigo Guard Tour | Alerta a supervisores cuando una ronda empieza tarde, termina tarde o se detiene antes de completarse, con notificaciones a uno o varios correos o teléfonos |
 | TimeTec Patrol | Sustituye el dispositivo dedicado por un móvil Android con NFC y avisa si un guardia llega tarde o demasiado pronto a un punto |
-| Trackforce | Avisos en tiempo real del progreso de la ronda, incluidos los puntos omitidos. Puntos por NFC, QR o geolocalización. Alerta de trabajador solitario aparte |
+| Trackforce (el nombre comercial actual de esta marca, y su relación con TrackTik y Valiant, está sin resolver entre los informes y se deja **NV**) | Avisos en tiempo real del progreso de la ronda, incluidos los puntos omitidos. Puntos por NFC, QR o geolocalización. Alerta de trabajador solitario aparte |
 | Patrol Points y su producto hermano QR-Patrol | NFC, QR y balizas, desde móvil o tableta |
 | PatrolTech | Precio de entrada citado de 29 dólares al mes por 10 puntos de control **[R]**, no verificado en la web del proveedor |
-| Silvertrac, FlexPatrol, XPressEntry, CheckingPlan de Vodafone, Pancomp Secure | Ronda con NFC, y en algunos casos GPS, incidencias y informes. Sin precios por centro públicos **[NV]** |
+| Silvertrac, FlexPatrol, XPressEntry, Pancomp Secure | Ronda con NFC, y en algunos casos GPS, incidencias y informes. Sin precios por centro públicos **[NV]** |
+| CheckingPlan de Vodafone | QR de validez fija y sin necesidad de internet, y NFC sin confirmar: tres informes (B, D y E) no confirman la ronda con NFC. Probablemente servicios generales y facility, a falta de leer la ficha de Vodafone **[R]**. Sin precios por centro públicos **[NV]** |
 
 Se toma como patrón la ruta con orden y ventanas, las alertas de inicio tardío, fin tardío y ronda incompleta, varios medios de lectura, incidencias con foto e informes para el cliente final. Kanten aporta lo que esas fichas no muestran: MAC dinámico por lectura validado en servidor, nivel de garantía visible, trabajo sin red con calidad de tiempo, libro de solo inserción y auditoría de cambios de regla, con tiempos mínimos y máximos entre puntos como regla de primera clase. Que ningún competidor lo ofrezca es una ausencia de búsqueda y no una prueba **[NV]**.
 

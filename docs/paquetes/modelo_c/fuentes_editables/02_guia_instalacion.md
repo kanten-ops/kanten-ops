@@ -1,6 +1,6 @@
 # Kanten Ops, modelo C. Guía de instalación y puesta en marcha de placas NFC
 
-Versión de trabajo del 2026-11-21. Destinatario: instalador sin formación en NFC. Imprimir en A4 y llevar al centro.
+Versión 0.5 del 2026-11-24 (versión de trabajo inicial del 2026-11-21). Destinatario: instalador sin formación en NFC. Imprimir en A4 y llevar al centro.
 
 ## Cómo leer los marcadores
 
@@ -51,7 +51,7 @@ Altura recomendada:
 
 Principio general: el chip y su antena se descargan si hay metal pegado detrás, y la lectura se vuelve poco fiable o imposible **[NV]**. Los fabricantes de etiquetas resuelven esto con una capa de ferrita entre antena y metal, que redirige el campo del lector y evita que se pierda energía en el metal. Esta práctica aparece descrita en material de un fabricante de inlays: https://rfid.averydennison.com/en/home/product-finder/block-on-metal.html **[R]**. La ferrita puede reducir algo el alcance de lectura, según la misma fuente **[R]**. NXP describe en sus guías de antena que el metal cercano genera corrientes parásitas que absorben potencia y desafinan la antena, que una lámina de ferrita lo mitiga y debe cubrir por completo la antena, y que la antena debe caracterizarse en su entorno final cuando hay metal **[R]**, vía búsqueda en nxp.com: https://www.nxp.com/docs/en/application-note/AN12339.pdf y https://www.nxp.com/docs/en/application-note/AN13219.pdf (son guías de antena de lector y de NTAG 5 Boost, no de NTAG 424 DNA). AN11276, la guía de antena NTAG, menciona un diseño con ferrita para entorno metálico **[R]**.
 
-Qué pedir al equipo de hardware, por especificación: placa o etiqueta NTAG 424 DNA, versión con ferrita o separador antimetal integrado para superficies metálicas, versión rígida con cubierta para exterior, y versión antimanipulación, que puede ser eléctrica (chip NTAG 424 DNA TagTamper, que detecta la rotura de un lazo, solo se ofrece en oblea y exige un inlay hecho a medida) o destructible mecánica (etiqueta que se rompe al despegarla, que no figura en NXP y que en los catálogos consultados usa otro chip). Ninguna de las dos es una pegatina estándar con NTAG 424 DNA. No se fija marca.
+Qué pedir al equipo de hardware, por especificación: placa o etiqueta NTAG 424 DNA, versión con ferrita o separador antimetal integrado para superficies metálicas, versión rígida con cubierta para exterior, y versión antimanipulación, que puede ser eléctrica (chip NTAG 424 DNA TagTamper, que detecta la rotura de un lazo, solo se ofrece en oblea y exige un inlay hecho a medida) o destructible mecánica (etiqueta que se rompe al despegarla, que no figura en NXP y que en ShopNFC y rfid.it usa otro chip). Ninguna de las dos es una pegatina estándar con NTAG 424 DNA en esas tiendas. Un fabricante, Identiv, lista inlays NTAG 424 DNA TT en seco, húmedo o etiqueta (ficha de abril de 2026), y Tageos ofrece sellos antimanipulación con un chip sin contrastar con SUN, sin distribución europea ni stock confirmados **[R]**: la especificación debe pedirse con presupuesto a ambos. No se fija marca.
 
 | Superficie | Soporte | Separador antimetal | Fijación | Notas |
 |---|---|---|---|---|

@@ -1,0 +1,2826 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, L3 Órdenes y mantenimiento</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+</style></head><body><section class="cover"><div><p class="top">Kanten Ops · Paquete de línea de servicio</p><h1>L3 Órdenes y mantenimiento</h1><p class="sub">Línea de servicio: órdenes, ejecución guiada, actas y activos. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> L3, Órdenes y mantenimiento</li><li><b>Parte 1.</b> L3, nota de descubrimiento</li><li><b>Parte 2.</b> L3, producto y roles</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L3, datos y seguridad</li><li><b>Parte 4.</b> L3, puesta en marcha y soporte</li><li><b>Parte 5.</b> L3, plan de pruebas</li><li><b>Parte 6.</b> L3, legal y datos</li><li><b>Parte 7.</b> L3, imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>L3, Órdenes y mantenimiento</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada está implementado y esto no es asesoramiento jurídico. Cada dato lleva su marca: <span class="b v">V</span> leído en la fuente en esta sesión, <span class="b r">R</span> fuente secundaria o dato de otro documento del repositorio, <span class="b nv">NV</span> sin verificar o propuesta propia, <strong>por definir</strong> decisión pendiente. Todo umbral, plazo, precio y regla de este paquete es <span class="b nv">NV</span> salvo que se diga otra cosa.</p>
+<h2>1. Qué es</h2>
+<p>L3 convierte un trabajo técnico en un expediente verificable. Una orden nace de una solicitud, una alerta o un plan preventivo, se asigna a una persona con la cualificación exigida, se ejecuta paso a paso con fotos, mediciones y dosificaciones, y termina en un acta PDF que el cliente firma en pantalla. Cada paso es un evento firmado por el dispositivo y encadenado con SHA-256 en un libro donde solo se puede añadir. El operario descarga al empezar la jornada órdenes, manuales y datos del día, y trabaja igual sin red. Cualquiera puede comprobar la integridad del expediente sin fiarse de Kanten, aunque la cadena prueba que nadie alteró los registros y no que el trabajo estuviera bien hecho.</p>
+<p>El vocabulario es neutro (sede, zona, trabajador, activo, evento, orden). La limpieza es el primer caso de validación y no el alcance: la misma línea sirve a una planta, a una revisión de instalaciones, a una ronda de limpieza con productos o a una avería en un hotel.</p>
+<h2>2. Quién compra, quién usa y qué resuelve</h2>
+<p>Compra la empresa de facility, mantenimiento o limpieza multicentro (administrador del tenant y dirección de operaciones), a menudo porque su cliente final, como un hospital, un centro comercial o una planta, le exige evidencia (E08 del marco de dimensiones). Usan a diario el operario o técnico, el supervisor y el dispatcher, y firma el encargado del cliente. El plan sitúa a L3 como núcleo en mantenimiento técnico y facility, donde compite con productos maduros <strong><span class="b r">R</span></strong>. El hueco no está en tener órdenes y actas, que todos tienen, sino en la evidencia verificable, el bloqueo por cualificación y el funcionamiento sin red como diseño <strong><span class="b nv">NV</span></strong>.</p>
+<p>Resuelve actas en papel que se pierden o se discuten; trabajos con riesgo hechos por quien no tiene la cualificación; manuales alterados o desactualizados en el móvil; fotos de las que no se sabe cuándo ni para qué orden se hicieron; dosis calculadas de cabeza; ediciones sin red que pisan el trabajo de otro; y órdenes cerradas que se reabren sin dejar rastro.</p>
+<h2>3. Qué incluye</h2>
+<ol>
+<li>Órdenes correctivas, preventivas, de inspección y de seguimiento, con prioridad y objetivo de respuesta, sin costes.</li>
+<li>Nueve estados con puertas validadas en el servidor (<code>diagramas/ciclo_vida_orden.svg</code>).</li>
+<li>Asignación condicionada a sede y cualificación.</li>
+<li>Tarjeta de acción única, fotos con marcadores, mediciones y calculadora de dosificación (<code>diagramas/tarjeta_accion_unica.svg</code>).</li>
+<li>Cualificaciones obligatorias que impiden iniciar el trabajo, también sin red.</li>
+<li>Incidencias vinculadas a orden y activo.</li>
+<li>Activos con QR y, según plan, placa NFC NTAG 424 DNA (modelo C).</li>
+<li>Manuales y fichas descargados, cifrados y con huella SHA-256 comprobada.</li>
+<li>Lectura en voz alta de pasos y valores, solo lectura.</li>
+<li>Acta PDF firmada, resguardo provisional sin red, paquete de evidencia y verificador independiente (<code>diagramas/flujo_acta_firma.svg</code>).</li>
+<li>Conflictos de edición sin red resueltos sin perder eventos.</li>
+<li>Reglas en tres niveles (plataforma, tenant, centro) con plantillas estándar versionadas.</li>
+</ol>
+<h2>4. Qué no incluye</h2>
+<p>Queda fuera, por decisión de producto, todo lo que sea dinero: nómina, finanzas y contabilidad, contabilidad de costes y facturación de las órdenes del cliente. L3 documenta el trabajo y su evidencia, no el precio. Tampoco entran en esta fase:</p>
+<ul>
+<li>inventario avanzado, compras y repuestos con valoración (un material se anota como cantidad);</li>
+<li>mantenimiento predictivo con sensores y chat interno;</li>
+<li>visión por ordenador, ni análisis por IA de cómo ejecuta el trabajo cada operario;</li>
+<li>reconocimiento de voz, dictado y clonación de voces;</li>
+<li>firma cualificada propia: se compra a un prestador si el cliente la exige;</li>
+<li>seguimiento continuo de posición, que solo se toma en el instante de un evento;</li>
+<li>certificar el cumplimiento de ninguna norma.</li>
+</ul>
+<h2>5. Relación con las otras líneas</h2>
+<p>L3 hereda de L1 la identidad, el dispositivo registrado, la calidad del tiempo y el modelo offline. Reutiliza de L2 las placas NFC y su provisión por lotes. Usa L4 solo como contexto de disponibilidad, porque un cuadrante no bloquea una orden, y L5 para que un técnico de una subcontrata entre con pase temporal. L6 no interviene: un trabajo en solitario de riesgo alto se anota en la plantilla, pero el producto no promete respuesta a emergencias.</p>
+<h2>6. Paquetes comerciales (todo NV)</h2>
+<p>Los planes son Esencial, Reforzado y Crítico. El bloqueo por cualificación y el libro de eventos van en los tres, porque la seguridad no se negocia.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Esencial (G1 a G2)</th>
+<th>Reforzado (G3 a G4)</th>
+<th>Crítico (G5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>Órdenes, tarjeta única, fotos con huella, dosificación, cualificaciones, manuales offline</td>
+<td>Igual</td>
+<td>Igual</td>
+</tr>
+<tr>
+<td>Activo</td>
+<td>QR (G1)</td>
+<td>Placa NFC con mensaje firmado (G4 en Android) y QR de respaldo</td>
+<td>Placa NFC, PDA con escáner, ancla local</td>
+</tr>
+<tr>
+<td>Firma</td>
+<td>Manuscrita simple</td>
+<td>Más código al correo del cliente</td>
+<td>Más opción cualificada de un prestador</td>
+</tr>
+<tr>
+<td>Sellado</td>
+<td>Hash en el libro</td>
+<td>Sello RFC 3161 por lote</td>
+<td>Sello cualificado, por definir</td>
+</tr>
+<tr>
+<td>Evidencia</td>
+<td>PDF y huella</td>
+<td>Paquete con verificador y vista de auditor</td>
+<td>Más custodia ampliada y corroboración externa</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Ninguno obligatorio</td>
+<td>Etiquetas NTAG 424 DNA de 0,79 a 1,08 € <strong>[V, lista del modelo C]</strong></td>
+<td>Terminales y PDA de 100 a 450 € <strong>[R, plan]</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Orientación del plan, sin respaldo de clientes: de 4 a 8 € por sede y mes, de 1 a 2 € por trabajador activo y de 10 a 15 € por usuario de gestión, más una base de 39 a 79 € por tenant al mes. El incremento por grado para L3 queda <strong>por definir</strong>. Compararlo con productos de mantenimiento (de 20 a 75 USD por usuario y mes según plan <strong><span class="b r">R</span></strong>) engaña, porque ellos cobran sobre todo al usuario completo. Los márgenes deben recalcularse con el coste de fotos y almacenamiento, que es el que crece peor.</p>
+<h2>7. Límites de la información</h2>
+<p>Las licencias de <code>01_descubrimiento.md</code> se leyeron del archivo LICENSE el 21 de noviembre de 2026, y los sitios comerciales no se pudieron consultar. Los datos del chip NTAG 424 DNA vienen del informe G de la auditoría, contrastado con NXP. Web NFC (cuya exclusividad en Chrome para Android figura como R hasta releer MDN y caniuse), cámara en directo y almacenamiento persistente en iPhone no se han probado. Los textos legales se leyeron en el BOE cuando fue posible <span class="b v">V</span> y no sustituyen a un abogado.</p>
+<h2>8. Decisiones abiertas</h2>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Decisión</th>
+<th>Propuesta de este paquete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tipo y valor probatorio de la firma del cliente</td>
+<td>Simple en Esencial, reforzada con código al correo en Reforzado, cualificada por prestador en Crítico, tras revisión jurídica</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PWA pura o contenedor nativo (cámara en directo y almacenamiento en iPhone, NFC en iOS, procedencia de fotos)</td>
+<td>PWA primero; contenedor cuando un piloto lo exija</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cualificación sin red: caducidad de la caché y quién verifica el documento</td>
+<td>24 h por defecto, configurable a la baja; verifica el cliente</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Retención de fotos, firma y actas frente a un libro inmutable; firma dinámica como posible dato biométrico</td>
+<td>Datos personales separados del hash, estado bloqueado antes de borrar, firma solo como forma</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Motor de sincronización y política de conflictos</td>
+<td>Seguir lo que decida L1 tras el experimento de tres días</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Un tenant con varias empresas o tenants federados</td>
+<td>Tenant con empresas hijas y alcance por empresa como segunda condición de RLS</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Responsabilidad sobre dosis y fichas de producto</td>
+<td>La ficha la carga y valida el cliente; Kanten solo calcula y registra</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sello gratuito o cualificado</td>
+<td>Gratuito al empezar, cualificado como opción de pago</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Autenticación del cliente que firma</td>
+<td>Enlace de vida corta y código al correo registrado</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Mecanismo de voz</td>
+<td>Web Speech API con voces locales únicamente</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Reapertura de órdenes cerradas</td>
+<td>Nunca; orden de seguimiento y acta rectificada</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Texto y responsabilidad del acta</td>
+<td>Plantilla del tenant con descargo estándar revisado por abogado</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Contenido del paquete</h2>
+<p><code>01_descubrimiento.md</code> (qué existe y qué se adopta, adapta o construye), <code>02_producto_y_roles.md</code> (flujos, pantallas y reglas), <code>03_datos_y_seguridad.md</code> (datos, RLS, libro, amenazas, retención), <code>04_puesta_en_marcha_y_soporte.md</code> (alta, etiquetado, formación, soporte y salida), <code>05_plan_pruebas.md</code>, <code>06_legal_y_datos.md</code>, <code>07_imagenes_propuestas.md</code> y cinco diagramas SVG en <code>diagramas/</code>: ciclo de vida, mapa de roles, arquitectura de eventos y documentos, tarjeta de acción única y flujo del acta.</p></section><section class="part"><p class="note">Parte 1</p><h1>L3, nota de descubrimiento</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Cumple la regla de la sección 9 de <code>CLAUDE.md</code>: antes de definir nada se averigua qué existe, con la licencia leída del archivo LICENSE, y se decide adoptar, adaptar o construir. No se incorpora código AGPL, GPL ni BSL: se estudia y se reimplementa.</p>
+<h2>1. Método y límites</h2>
+<p>Las licencias se leyeron el 21 de noviembre de 2026 desde el LICENSE de la rama principal en <code>raw.githubusercontent.com</code>, y las versiones y fechas de publicación desde el registro de npm. Ambas lecturas llevan la marca <span class="b v">V</span>. Los sitios de los productos comerciales no se pudieron consultar, así que sus precios y funciones son <span class="b r">R</span>, tomados de los informes C y E de <code>docs/descubrimiento/</code>. La API de GitHub no estuvo disponible y faltan fechas de actividad. Una licencia leída en el archivo prevalece sobre el README. Esta nota reutiliza el catálogo de reutilización y solo investiga lo que L3 añade.</p>
+<h2>2. Gestión de mantenimiento y órdenes de campo</h2>
+<table>
+<thead>
+<tr>
+<th>Proyecto</th>
+<th>Licencia leída</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atlas CMMS (Grashjs/cmms)</td>
+<td>GNU AGPL v3 <strong><span class="b v">V</span></strong>; oferta comercial aparte <strong><span class="b r">R</span></strong></td>
+<td>Estudiar el modelo, no copiar (sección 7)</td>
+</tr>
+<tr>
+<td>ERPNext, mantenimiento y activos</td>
+<td>GNU GPL v3 <strong><span class="b v">V</span></strong></td>
+<td>Solo idea de calendario de mantenimiento</td>
+</tr>
+<tr>
+<td>Odoo Community</td>
+<td>LGPL v3 <strong><span class="b v">V</span></strong>; Enterprise propietario <strong><span class="b r">R</span></strong></td>
+<td>Solo idea de kiosco con token</td>
+</tr>
+<tr>
+<td>Snipe-IT, Part-DB, Homebox</td>
+<td>GNU AGPL v3 <strong><span class="b v">V</span></strong></td>
+<td>Descartados</td>
+</tr>
+<tr>
+<td>GLPI</td>
+<td>GNU GPL v3 <strong><span class="b v">V</span></strong></td>
+<td>Descartado: es gestión de TI</td>
+</tr>
+<tr>
+<td>openMAINT</td>
+<td>AGPL con condición de logotipo <strong><span class="b r">R</span></strong>, sin leer</td>
+<td>Solo idea de relación activo y espacio</td>
+</tr>
+<tr>
+<td>InvenTree, Ralph</td>
+<td>MIT y Apache 2.0 <strong><span class="b v">V</span></strong></td>
+<td>Resuelven inventario de piezas y activos de centros de datos; sin interés directo</td>
+</tr>
+<tr>
+<td>MaintainX, UpKeep, Limble, Fiix</td>
+<td>Propietarios; de 20 a 75 USD por usuario y mes según plan, y Fiix con plan gratuito de 25 preventivos <strong><span class="b r">R</span></strong></td>
+<td>Benchmark; no se integran ni copian</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisión: construir.</strong> Ninguna pieza abierta cabe en las reglas: las permisivas resuelven otro problema y las que resuelven este son copyleft. Además, un sistema ajeno parte de una cuenta única y de órdenes editables, y L3 necesita <code>tenant_id</code> en un claim firmado, RLS, libro de solo inserción y cola cifrada sin red desde el primer día. Atlas es un monolito de Java con modelo propio de un solo cliente <strong>[R, informe C]</strong>. La parte propia es lo que ningún producto consultado documenta: bloqueo por cualificación, tarjeta única con bloqueo de foto, conflictos sin red con propuestas pendientes y acta verificable sin fiarse del proveedor. Que no lo documenten no prueba que no lo tengan, porque no se leyeron sus sitios <strong><span class="b nv">NV</span></strong>.</p>
+<h2>3. Formularios y ejecución sin red</h2>
+<table>
+<thead>
+<tr>
+<th>Proyecto</th>
+<th>Licencia leída</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ODK Collect y ODK Central</td>
+<td>Apache 2.0 <strong><span class="b v">V</span></strong></td>
+<td>Adaptar el modelo: formulario versionado y envío idempotente. Collect es Android nativo</td>
+</tr>
+<tr>
+<td>Enketo Express</td>
+<td>Apache 2.0 <strong><span class="b v">V</span></strong></td>
+<td>Vigilar; ofrece formularios web con modo sin red según su documentación <strong><span class="b r">R</span></strong></td>
+</tr>
+<tr>
+<td>KoboToolbox</td>
+<td>AGPL v3 <strong>[V, informe C]</strong></td>
+<td>Descartado</td>
+</tr>
+<tr>
+<td>SurveyJS survey-core</td>
+<td>MIT <strong><span class="b v">V</span></strong>; el editor visual es comercial <strong><span class="b r">R</span></strong></td>
+<td>Evaluar solo si un prototipo ahorra trabajo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisión: adaptar el modelo y construir el ejecutor.</strong> Una plantilla es una lista ordenada de pasos con tipo (instrucción, medición, foto, dosificación, confirmación, seguridad), condiciones y versión, y cada paso se envía con un identificador que permite reintentos idempotentes. La tarjeta única, con un gesto por pantalla y bloqueo hasta confirmar una foto, no encaja en un motor de formularios que presenta campos y no secuencias bloqueantes <strong><span class="b nv">NV</span></strong>.</p>
+<h2>4. Actas en PDF y firma</h2>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Licencia y estado leídos</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pdfmake</td>
+<td>MIT; versión 0.3.15 del 20 de nov. de 2026 <strong><span class="b v">V</span></strong></td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>pdfkit, @react-pdf/renderer, jsPDF</td>
+<td>MIT <strong><span class="b v">V</span></strong></td>
+<td>Alternativas; no se evalúa su estado</td>
+</tr>
+<tr>
+<td>Gotenberg</td>
+<td>MIT <strong><span class="b v">V</span></strong>, con componentes de terceros sin revisar <strong><span class="b nv">NV</span></strong></td>
+<td>Descartado: añade un servicio</td>
+</tr>
+<tr>
+<td>iText</td>
+<td>AGPL o comercial <strong><span class="b v">V</span></strong></td>
+<td>Descartado</td>
+</tr>
+<tr>
+<td>pdf-lib</td>
+<td>MIT <strong><span class="b v">V</span></strong>; sin publicaciones desde 2021 <strong>[R, informe E]</strong></td>
+<td>Descartado por abandono</td>
+</tr>
+<tr>
+<td>signature_pad</td>
+<td>MIT; versión 5.1.5 del 20 de nov. de 2026 <strong><span class="b v">V</span></strong></td>
+<td>Adoptar para la firma en pantalla</td>
+</tr>
+<tr>
+<td>@signpdf/signpdf, pyHanko</td>
+<td>MIT <strong><span class="b v">V</span></strong>; signpdf 4.0.0 del 19 de oct. de 2026 <strong><span class="b v">V</span></strong></td>
+<td>Vigilar, para un sello electrónico del PDF</td>
+</tr>
+<tr>
+<td>Documenso, DocuSeal</td>
+<td>AGPL v3 <strong>[V, informes C y E]</strong></td>
+<td>Descartados</td>
+</tr>
+<tr>
+<td>OpenSign</td>
+<td>AGPL con un directorio de licencia propia <strong>[V parcial]</strong></td>
+<td>Descartado hasta leerla entera</td>
+</tr>
+<tr>
+<td>Prestadores cualificados comerciales</td>
+<td>De pago; el informe E cita a Signaturit y ValidatedID <strong><span class="b nv">NV</span></strong></td>
+<td>Vigilar para el plan Crítico</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisión.</strong> Se adopta pdfmake con una sola definición de documento para el resguardo del dispositivo y el acta del servidor, aunque hay que probar que rinda igual en ambos <strong><span class="b nv">NV</span></strong>. No se exigen los mismos bytes en dos generaciones: se registra la huella H del PDF entregado. Si pdfmake no cubre PDF/A, dato <span class="b nv">NV</span>, el prototipo lo dirá. La firma manuscrita con signature_pad es una firma electrónica simple; no se construye ni se integra una plataforma de firma y la cualificada se compra. Si un servicio externo AGPL evita la obligación de abrir el código queda para un abogado.</p>
+<h2>5. QR, fotos y aritmética</h2>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Licencia y estado leídos</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jsQR</td>
+<td>Apache 2.0; última publicación 24 de abr. de 2021 <strong><span class="b v">V</span></strong></td>
+<td>Candidata para leer QR en iPhone; probar</td>
+</tr>
+<tr>
+<td>html5-qrcode</td>
+<td>Apache 2.0; última publicación 15 de abr. de 2023 <strong><span class="b v">V</span></strong></td>
+<td>Alternativa más pesada</td>
+</tr>
+<tr>
+<td>qrcode (node-qrcode)</td>
+<td>MIT; 1.5.4 de ago. de 2024 <strong><span class="b v">V</span></strong></td>
+<td>Adoptar para generar etiquetas</td>
+</tr>
+<tr>
+<td>browser-image-compression</td>
+<td>MIT; última publicación mar. de 2023 <strong><span class="b v">V</span></strong></td>
+<td>Candidata; si no, el lienzo del navegador</td>
+</tr>
+<tr>
+<td>c2pa-js</td>
+<td>MIT <strong><span class="b v">V</span></strong></td>
+<td>Vigilar: la firma de procedencia en captura exige app nativa o SDK <strong><span class="b r">R</span></strong></td>
+</tr>
+<tr>
+<td>decimal.js</td>
+<td>MIT; 10.6.0 de jul. de 2025 <strong><span class="b v">V</span></strong></td>
+<td>Candidata para la dosificación</td>
+</tr>
+<tr>
+<td>BarcodeDetector, getUserMedia, SubtleCrypto, Web Speech API</td>
+<td>Estándares del navegador, con soporte parcial en el primero <strong><span class="b r">R</span></strong></td>
+<td>Adoptar los tres últimos; no depender del primero</td>
+</tr>
+</tbody>
+</table>
+<p>Las fotos se capturan con la cámara en directo, se dibujan en un lienzo y salen como JPEG comprimido sin metadatos de posición, con su SHA-256 calculado por SubtleCrypto. La dosificación usa aritmética decimal y nunca coma flotante, porque un redondeo mal hecho en una dosis es un fallo de seguridad.</p>
+<h2>6. Piezas heredadas</h2>
+<p>Cola local (Dexie, Apache 2.0, 4.4.7 de oct. de 2026 <strong><span class="b v">V</span></strong>, o PowerSync según el experimento de tres días), service worker con Serwist, claves WebCrypto no extraíbles, pgmq y pg_cron, sellado con FreeTSA o un proveedor cualificado, pgTAP y el verificador SDM propio. L3 no decide nada nuevo sobre ellas: si cambia el motor de sincronización, cambia la implementación de la cola y no su contrato.</p>
+<h2>7. Qué se estudia de Atlas CMMS</h2>
+<p>Se leyeron los nombres de clases, campos y estados del modelo de Atlas (AGPL v3). No se copió código, texto ni estructura de tablas.</p>
+<table>
+<thead>
+<tr>
+<th>Concepto en Atlas <strong>[V, nombres leídos]</strong></th>
+<th>Idea que se toma</th>
+<th>Dónde difiere Kanten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orden con estados abierta, en curso, en espera y completada, solicitud y plan preventivo de origen</td>
+<td>Una orden conserva su origen</td>
+<td>Nueve estados, no reabribles, estado como proyección de eventos</td>
+</tr>
+<tr>
+<td>Campo de firma y de quién completó y cuándo</td>
+<td>La firma pertenece al cierre</td>
+<td>La firma es un evento ligado a una huella, no un campo editable</td>
+</tr>
+<tr>
+<td>Activo con ubicación, activo padre, código de barras e identificador NFC</td>
+<td>Jerarquía y etiqueta física</td>
+<td>Mensaje firmado con contador, QR opaco, baja que conserva historial</td>
+</tr>
+<tr>
+<td>Tareas con valor y notas, y plantilla de tareas</td>
+<td>Pasos como datos</td>
+<td>Plantilla versionada, paso de seguridad con foto, dosificación y medición con rango</td>
+</tr>
+<tr>
+<td>Contadores, piezas, equipos y mano de obra</td>
+<td>Existen en un CMMS completo</td>
+<td>Fuera de L3 en esta fase</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Lo que hay que construir y pendientes</h2>
+<p>Construir: el libro de L3 con su máquina de estados; la tarjeta única y el bloqueo de foto; la calculadora de dosificación; el control de cualificaciones con caché; los conflictos sin red; la carga canónica del acta con su verificador; el manifiesto firmado de manuales; y el generador de pruebas de aislamiento para las tablas de L3.</p>
+<p>Pendientes: leer el LICENSE completo de OpenSign, Gotenberg y openMAINT; confirmar que pdfmake rinde igual en navegador y servidor y si cubre PDF/A; probar jsQR y html5-qrcode con cámaras de gama baja; consultar a un abogado la obligación AGPL con servicios externos; sustituir los precios <span class="b r">R</span> por datos leídos en los sitios oficiales; y buscar si existe un formato abierto de acta de mantenimiento aceptado en algún sector <strong><span class="b nv">NV</span></strong>.</p></section><section class="part"><p class="note">Parte 2</p><h1>L3, producto y roles</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Describe qué hace L3, para quién y con qué reglas. Las marcas V, R y NV siguen la leyenda de <code>00_resumen.md</code>. Todo lo propuesto aquí es <span class="b nv">NV</span> hasta que un piloto lo valide.</p>
+<h2>1. Principios de producto</h2>
+<p>Seguro por defecto y mínimo privilegio: los límites los impone el servidor y no la pantalla. El cliente de la aplicación no es de confianza: anticipa las reglas, el servidor las reaplica a cada evento y <code>tenant_id</code> sale solo del claim firmado del JWT. Sin red es el caso normal. Se registra y se marca, salvo tres bloqueos: iniciar un trabajo sin la cualificación vigente, avanzar en un paso de seguridad sin su foto y reabrir una orden cerrada. En ellos una acción irreversible o peligrosa no admite corrección posterior. Nada se edita ni se borra: una corrección es un evento nuevo con autor y motivo. El producto documenta y no certifica.</p>
+<h2>2. Ciclo de vida de una orden</h2>
+<p>El diagrama <code>diagramas/ciclo_vida_orden.svg</code> muestra las transiciones. El estado actual es una proyección que calcula el servidor desde los eventos, no un campo editable.</p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado y quién lo provoca</th>
+<th>Puerta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOLICITADA</td>
+<td>Alguien pidió el trabajo y nadie lo validó: encargado del cliente, trabajador, alerta o dispatcher</td>
+<td>Entra con sede y, si se conoce, activo</td>
+</tr>
+<tr>
+<td>ABIERTA</td>
+<td>Validada y sin responsable. El plan preventivo crea órdenes aquí</td>
+<td>1: validación del dispatcher o regla</td>
+</tr>
+<tr>
+<td>ASIGNADA</td>
+<td>Tiene responsable y ventana; se descarga al dispositivo</td>
+<td>2: sede asignada y cualificación vigente</td>
+</tr>
+<tr>
+<td>EN EJECUCIÓN</td>
+<td>El trabajador empezó con el activo identificado</td>
+<td>3: cualificación vigente y activo por QR o NFC</td>
+</tr>
+<tr>
+<td>EN PAUSA</td>
+<td>Detenida con motivo: material, acceso, permiso o cliente</td>
+<td>Motivo obligatorio</td>
+</tr>
+<tr>
+<td>EJECUTADA</td>
+<td>Pasos obligatorios completos, pendiente de acta</td>
+<td>4: pasos y fotos de seguridad</td>
+</tr>
+<tr>
+<td>CERRADA</td>
+<td>Terminal. Acta firmada o cierre sin firma con motivo</td>
+<td>5: firma o motivo y revisión</td>
+</tr>
+<tr>
+<td>CANCELADA y RECHAZADA</td>
+<td>Terminales, con motivo. Lo ya ejecutado se conserva</td>
+<td>Motivo obligatorio</td>
+</tr>
+</tbody>
+</table>
+<p>Hay cuatro tipos de orden: correctiva, preventiva, inspección y seguimiento. La de seguimiento es una orden nueva que cita la cerrada de la que nace y es la única vía para añadir trabajo a algo cerrado. Cada orden tiene prioridad y, según la regla del tenant o del centro, objetivos de respuesta y resolución que solo generan avisos de retraso, nunca penalizaciones ni cálculos económicos.</p>
+<p><strong>Asignación.</strong> Asignan el dispatcher y el supervisor; el trabajador se asigna solo si el tenant lo permite. Se rechaza si falta la sede o alguna cualificación exigida. El cuadrante de L4 se muestra como contexto y no bloquea, porque un cuadrante desactualizado no debe impedir atender una urgencia. En una orden con varias personas cada una ejecuta con su dispositivo y su cualificación, y un acompañante sin ella no ejecuta los pasos que la exijan.</p>
+<h2>3. Flujos por rol</h2>
+<p><strong>Operario.</strong> Con red, la aplicación descarga sus órdenes, las plantillas, los manuales y fichas referidos y sus cualificaciones vigentes. En el centro abre la orden, identifica el activo (placa NFC o QR) y la aplicación comprueba cualificación y sede. Sigue las tarjetas, hace fotos, mide, dosifica y anota incidencias, y al terminar pide al encargado que lea el resumen y firme. Todo queda en la cola y sale al recuperar la red. Si no puede usar su móvil personal, usa el de empresa, el de un supervisor o la PDA del centro (alternativa heredada de L1).</p>
+<p><strong>Supervisor.</strong> Revisa ejecuciones de baja confianza, resuelve conflictos, aprueba cierres sin firma y corrige con motivo. Puede recoger por Bluetooth o NFC local los eventos de su cuadrilla sin cobertura (modelo G). No edita eventos ni se salta una cualificación.</p>
+<p><strong>Dispatcher o call center.</strong> Valida o rechaza solicitudes, prioriza y asigna según habilidad, sede y carga, cubre ausencias y abre órdenes de seguimiento. Trabaja en línea; si pierde conexión, ve el último estado con su hora y no asigna.</p>
+<p><strong>Administrador del tenant.</strong> Gestiona sedes, activos, plantillas, reglas, roles, cualificaciones, manuales, dispositivos y pases de L5. Cada cambio de regla muestra una vista previa de impacto, tiene vigencia futura y no afecta a órdenes cerradas, y queda en la auditoría.</p>
+<p><strong>SuperAdmin de plataforma.</strong> Da de alta tenants, activa módulos por flag, publica plantillas estándar, revoca dispositivos y atiende soporte. No lee datos de negocio salvo con un acceso de soporte con motivo en el libro, y para fotos y actas además autoriza el administrador del tenant <strong><span class="b nv">NV</span></strong>.</p>
+<p><strong>Cliente final.</strong> El encargado de centro solicita órdenes, ve el resultado y firma sin cuenta de operario. Prevención y calidad ven actas, incidencias y cualificaciones vigentes de su sede sin datos personales de empleados de otras empresas. El auditor temporal tiene acceso de solo lectura que caduca, acotado a periodo y sede, con el verificador.</p>
+<h2>4. Pantallas</h2>
+<p>Todas comparten seis estados: cargando, vacío, normal, <strong>sin red</strong> (banda fija con eventos y fotos pendientes y hora de la última descarga), error (con la acción posible) y <strong>bloqueado</strong> (con la razón en lenguaje llano). Texto grande, botones amplios y uso con guantes son requisitos generales (E04 del marco). Lo que sigue es lo específico de cada pantalla.</p>
+<table>
+<thead>
+<tr>
+<th>Pantalla</th>
+<th>Contenido</th>
+<th>Estados propios y comportamiento sin red</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mis órdenes de hoy</td>
+<td>Lista por ventana y prioridad, con sede, activo y estado; aviso de caché de cualificación próxima a caducar</td>
+<td>Sin red: lo descargado. Bloqueada la orden cuya cualificación el trabajador ya no tiene</td>
+</tr>
+<tr>
+<td>Detalle de orden</td>
+<td>Descripción, activo, plantilla y versión, manuales, pasos</td>
+<td>Sin red: igual. Versión de plantilla retirada: aviso al sincronizar</td>
+</tr>
+<tr>
+<td>Identificar activo</td>
+<td>Cámara para QR o lectura NFC y confirmación del activo esperado</td>
+<td>Sin red: usa el catálogo descargado. Activo distinto: aviso y no inicia. iPhone: solo QR</td>
+</tr>
+<tr>
+<td>Tarjeta de acción única</td>
+<td>Un paso, una acción, botón grande, lectura en voz alta</td>
+<td>Sin red: cada avance a la cola. Bloqueada sin foto confirmada en pasos de seguridad</td>
+</tr>
+<tr>
+<td>Foto</td>
+<td>Cámara en directo, marca con orden, hora y código corto, marcadores SVG, confirmación</td>
+<td>Sin red: a la cola de fotos. Error: cámara denegada, con instrucciones</td>
+</tr>
+<tr>
+<td>Dosificación y medición</td>
+<td>Producto, volumen, dosis, rango permitido, valor y unidad</td>
+<td>Sin red: calcula con la ficha descargada. Fuera de rango: aviso; sobre el máximo: bloqueo</td>
+</tr>
+<tr>
+<td>Incidencia</td>
+<td>Tipo, descripción corta, foto opcional</td>
+<td>Sin red: en cola. Genera orden de seguimiento o solicitud</td>
+</tr>
+<tr>
+<td>Cierre y acta</td>
+<td>Resumen de la carga canónica, vista previa, firma, motivo si no firma</td>
+<td>Sin red: resguardo provisional con marca de agua. Error: la firma no coincide con la huella, se repite</td>
+</tr>
+<tr>
+<td>Manuales y fichas</td>
+<td>Lista por activo, visor, indicador de huella verificada</td>
+<td>Sin red: abre lo descargado. Huella distinta: documento bloqueado</td>
+</tr>
+<tr>
+<td>Sincronización</td>
+<td>Pendientes, conflictos, última descarga, caducidad de caché</td>
+<td>Vacía, pendiente, con conflicto o con error</td>
+</tr>
+<tr>
+<td>Bandeja y asignación (dispatcher)</td>
+<td>Solicitudes, órdenes abiertas, candidatos con cualificación y carga</td>
+<td>Último estado con hora si la central pierde red. Candidato sin cualificación: no seleccionable, con motivo</td>
+</tr>
+<tr>
+<td>Revisión del supervisor</td>
+<td>Baja confianza, conflictos, cierres sin firma, excepciones</td>
+<td>Cada elemento muestra qué ocurrió y qué opciones hay</td>
+</tr>
+<tr>
+<td>Administración</td>
+<td>Plantillas y reglas con vista previa, cualificaciones, activos con importación masiva y baja, auditoría</td>
+<td>Solo en línea. Registrar y verificar una cualificación son roles distintos</td>
+</tr>
+<tr>
+<td>Portal del cliente y verificador</td>
+<td>Actas, incidencias y estado en solo lectura; recálculo de huellas y cadena</td>
+<td>Portal en línea; el verificador funciona sin conexión a Kanten</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Tarjeta de acción única</h2>
+<p>Cada paso es una tarjeta con un solo gesto. Los tipos son instrucción, medición, foto, dosificación, confirmación y seguridad. Se muestran en el orden de la plantilla y el dispositivo no permite saltar un paso obligatorio. Si un evento llegara al servidor fuera de orden, se acepta y se marca "fuera de secuencia".</p>
+<p><strong>Paso de seguridad.</strong> Pide una foto de comprobación (el cuadro con el bloqueo colocado, la señal de suelo mojado) y mantiene bloqueado el avance hasta que la foto está tomada y el operario confirma con una casilla lo que se exige. Usa la cámara en directo, no la galería. Sobre la foto se dibujan marcadores (círculo, flecha, texto corto) en una capa SVG aparte, de modo que la original conserva su huella. Si la cámara falla, el paso no se completa y se ofrece pausar la orden con motivo: no hay excepción que permita seguir sin foto. El bloqueo es ayuda al procedimiento y no garantía criptográfica, porque un dispositivo manipulado podría enviar un evento sin foto. Por eso el servidor comprueba al sincronizar que cada paso de seguridad tiene su foto con huella coincidente, y marca y retiene el cierre si falta.</p>
+<p><strong>Voz.</strong> Cada tarjeta tiene un botón que lee título, instrucción y valores con su unidad ("veinte mililitros por litro"). Usa la síntesis de voz del navegador solo con voces locales, para que ningún texto salga del dispositivo, y no lee datos personales. Sin voz española local, el botón se desactiva con aviso. No hay reconocimiento de voz ni clonación.</p>
+<h2>6. Calculadora de dosificación</h2>
+<p>La ficha de producto la carga el administrador del tenant desde la ficha técnica del fabricante y la valida; Kanten no suministra dosis. Una ficha contiene el producto, la unidad de dosis (por ejemplo, mililitros por litro de solución), la dosis nominal, el mínimo, el máximo permitido, el diluyente, las instrucciones de seguridad enlazadas a la ficha de datos de seguridad (documento con huella) y la versión.</p>
+<p>El operario indica el volumen de solución que va a preparar y la aplicación calcula la cantidad de producto con aritmética decimal. Un ejemplo ilustrativo, sin valor técnico: con una dosis nominal de 20 ml por litro y 10 litros de solución, la cantidad es 200 ml. La pantalla muestra el resultado, el rango permitido y lo lee en voz alta si se pide. Una dosis por debajo del mínimo genera aviso. Una dosis por encima del máximo bloquea el paso y solo un supervisor con permiso puede autorizar una excepción, que queda como evento con su autor. El servidor recalcula con la misma versión de la ficha y marca cualquier diferencia. El evento guarda producto, versión de ficha, volumen, resultado y, si se escanea, el lote. El redondeo y las unidades se fijan por ficha. Elegir la dosis correcta para una superficie o un uso sigue siendo responsabilidad del cliente y su servicio de prevención.</p>
+<h2>7. Trabajos con cualificación obligatoria</h2>
+<p>Una plantilla, un tipo de activo o una zona pueden exigir una o varias cualificaciones. Un ejemplo: la normativa de riesgo eléctrico define al trabajador autorizado como el que el empresario autoriza para ciertos trabajos con riesgo eléctrico y al cualificado como el autorizado con formación acreditada o experiencia certificada de dos años o más, y exige que los trabajos en tensión los hagan trabajadores cualificados y, en alta tensión, que estén autorizados por escrito tras comprobar su capacidad y con un procedimiento definido por escrito <strong>[V, Real Decreto 614/2001, anexos I y III]</strong>. Kanten no decide quién cumple esa definición. El cliente registra la cualificación del trabajador con su documento (que recibe huella SHA-256), su fecha de caducidad y quién la verificó, y L3 comprueba que existe, está vigente y es de un tipo exigido.</p>
+<p><strong>Dónde bloquea.</strong> En la asignación, en el inicio de ejecución (en línea, por una función del servidor que rechaza la llamada) y en el dispositivo sin red, con la lista de cualificaciones vigentes del propio trabajador descargada. La lista descargada declara hasta cuándo es válida: por defecto 24 horas y, como máximo, el mínimo entre la caducidad más próxima y el tope de plataforma (propuesto 72 horas). Si la caché caduca sin red, el trabajador no puede iniciar nuevos trabajos que exijan cualificación hasta volver a descargarla. Si una cualificación se revoca mientras el trabajador está sin red, el inicio se acepta al sincronizar pero se marca "inválido", se retiene el cierre de la orden y se avisa al supervisor; el hecho queda registrado y el cliente decide.</p>
+<p><strong>Quién registra.</strong> Registrar una cualificación y verificarla son dos acciones de dos personas distintas en los tipos marcados como regulados <strong><span class="b nv">NV</span></strong>. Un trabajador no puede registrar ni verificar las suyas. No hay ninguna opción para saltarse el bloqueo en una orden en curso: la salida es reasignar.</p>
+<h2>8. Conflictos de edición sin red</h2>
+<p>Los eventos de ejecución nunca entran en conflicto: son inserciones con identificador propio y se aceptan por orden de llegada. Los conflictos solo aparecen en datos que dos personas pueden cambiar.</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dos dispositivos editan campos de la orden</td>
+<td>Cada edición lleva su versión base. Si coincide, se aplica. Si no, el servidor no sobrescribe: combina campos que no se solapan y, si se solapan, crea una propuesta pendiente que resuelve el supervisor o el dispatcher</td>
+</tr>
+<tr>
+<td>Reasignación mientras el anterior ejecuta sin red</td>
+<td>Sus eventos se aceptan con marca "ejecutado tras reasignación"; el supervisor confirma o reasigna</td>
+</tr>
+<tr>
+<td>Cierre doble desde dos dispositivos</td>
+<td>El primero en orden de servidor cierra; el segundo va a cuarentena visible sin perder datos</td>
+</tr>
+<tr>
+<td>Cancelación durante la ejecución sin red</td>
+<td>Se aceptan los eventos, el estado es CANCELADA y se avisa; si hay que regularizar, orden de seguimiento</td>
+</tr>
+<tr>
+<td>Plantilla o manual nuevo durante el offline</td>
+<td>Se completa con la versión descargada y se marca "versión anterior"; si fue retirada por seguridad, se bloquea el cierre hasta revisión</td>
+</tr>
+<tr>
+<td>Cualificación revocada durante el offline</td>
+<td>Ver sección 7</td>
+</tr>
+</tbody>
+</table>
+<p>Los eventos aceptados con marca no se borran ni editan: la resolución es un evento nuevo. El tiempo usa la calidad de L1 (anclada, no anclada, sospechosa) y la antigüedad máxima por tenant, superada la cual el evento va a cuarentena y no se acepta en silencio.</p>
+<h2>9. Firma del cliente y acta</h2>
+<p>El acta contiene: sede, zona y activo; orden, plantilla y versión; quién ejecutó (por identificador interno si el tenant lo decide); tiempos con su calidad; pasos, mediciones y dosificaciones con producto y versión de ficha; miniaturas de fotos con huella corta; incidencias; materiales como cantidad; nivel de garantía de los eventos clave; datos y trazos del firmante; texto de conformidad del tenant; y la huella de la carga canónica. Nunca contiene precios ni totales económicos.</p>
+<p><strong>Flujo</strong> (<code>diagramas/flujo_acta_firma.svg</code>). El dispositivo construye la carga canónica, calcula su huella D y muestra al cliente una vista previa generada desde esa carga. El cliente firma con el dedo y escribe nombre y cargo; el evento de firma lleva D, la huella de los trazos y la firma del dispositivo. Sin red se emite un resguardo provisional con marca de agua "provisional, sin validez hasta sincronizar". Con red, el servidor reconstruye la carga desde los eventos, comprueba D, genera el PDF, calcula su huella H y registra el evento de acta con D, H y el resumen de los eventos. Si D no coincide, no genera el acta y abre un conflicto. La orden pasa a CERRADA.</p>
+<p><strong>Sin firma.</strong> El supervisor puede cerrar con motivo (cliente ausente, rechazo, firma diferida). El acta lo dice de forma visible y los informes distinguen ambos cierres. <strong>Rectificación:</strong> una corrección con autor y motivo genera el acta v2, que cita la v1, y ningún PDF se sobrescribe. <strong>Exportación:</strong> enlace de vida corta o portal, y un paquete de evidencia con PDF, carga canónica, fotos, huellas, prueba de cadena y sello. La firma en pantalla es una firma electrónica simple; su efecto probatorio y las opciones reforzadas se tratan en <code>06_legal_y_datos.md</code>.</p>
+<h2>10. Reglas configurables en tres niveles</h2>
+<p>El estándar de plataforma, los ajustes del tenant y los de cada centro son datos versionados, no código. El centro hereda del tenant y este de la plataforma. Un nivel inferior puede endurecer una regla de seguridad y relajarla solo dentro de los límites de la tabla. Cada cambio queda en la auditoría con vista previa de impacto y vigencia futura, y ninguno afecta a órdenes cerradas.</p>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Estándar de plataforma</th>
+<th>Quién ajusta y límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cierre</td>
+<td>Nueve estados, cierre con firma o con motivo</td>
+<td>El tenant puede exigir aprobación del supervisor. Nadie reabre una cerrada</td>
+</tr>
+<tr>
+<td>Pasos de seguridad con foto</td>
+<td>Bloqueo duro en plantillas de seguridad</td>
+<td>El tenant elige qué pasos lo son. El centro no quita el bloqueo</td>
+</tr>
+<tr>
+<td>Cualificaciones</td>
+<td>Catálogo base, caché de 24 h</td>
+<td>El tenant define tipos y requisitos; el centro añade locales. El tope de caché de plataforma (propuesto 72 h) no se supera</td>
+</tr>
+<tr>
+<td>Dosificación</td>
+<td>Rango por ficha, máximo duro</td>
+<td>El tenant carga y versiona fichas. El centro restringe, no amplía</td>
+</tr>
+<tr>
+<td>Fotos</td>
+<td>Cámara en directo, sin galería, retención por categoría</td>
+<td>El tenant fija mínimo por plantilla y retención dentro del marco legal. El centro puede prohibir fotos en zonas sensibles</td>
+</tr>
+<tr>
+<td>Firma</td>
+<td>Simple; cierre sin firma con motivo</td>
+<td>El tenant elige obligatoriedad, texto y método reforzado</td>
+</tr>
+<tr>
+<td>Objetivos de respuesta y asignación</td>
+<td>Solo avisos; autoasignación desactivada</td>
+<td>Tenant y centro los fijan</td>
+</tr>
+<tr>
+<td>Conflictos</td>
+<td>Propuesta pendiente resuelta por el supervisor</td>
+<td>El tenant fija quién y en qué plazo</td>
+</tr>
+<tr>
+<td>Manuales</td>
+<td>Huella obligatoria; aprobación doble en tipos críticos</td>
+<td>El tenant define los críticos. La huella no se desactiva</td>
+</tr>
+<tr>
+<td>Voz</td>
+<td>Activada con voces locales</td>
+<td>El tenant la desactiva. No hay voces remotas</td>
+</tr>
+<tr>
+<td>Nivel mínimo de garantía por paso</td>
+<td>Advertir y marcar</td>
+<td>El tenant puede pasar a bloquear en plantillas concretas, sabiendo que un iPhone no alcanzará G4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plantillas estándar versionadas.</strong> Kanten publica un punto de partida: PL-L3-01 correctivo con diagnóstico, PL-L3-02 preventivo con medición, PL-L3-03 trabajo eléctrico con cualificación y paso de seguridad, PL-L3-04 limpieza con producto y dosificación, PL-L3-05 inspección con lista de comprobación y PL-L3-06 cierre sin firma por cliente ausente. Son estructuras: el contenido técnico y los límites de las fichas los redacta y valida el cliente con su servicio de prevención. Una versión nueva no altera las órdenes ya asignadas, y una retirada por seguridad avisa al sincronizar y bloquea el cierre.</p>
+<h2>11. Modelos de captura que usa L3</h2>
+<ul>
+<li><strong>A, QR fijo en el activo (G1):</strong> identifica el activo e inicia la orden. Puede fotografiarse y reenviarse; en iPhone es la única opción.</li>
+<li><strong>C, placa NFC y móvil (G4 en Android):</strong> ancla del activo o de la zona con mensaje firmado y contador. Metal, curvas y calor exigen separador y cubierta.</li>
+<li><strong>D, terminal fijo con tarjeta (G4):</strong> quién entra en el taller o el centro; la identidad viene de L1.</li>
+<li><strong>E, ancla local (G5):</strong> co firma del inicio en plantas con LAN sin internet, con coste de instalación por centro.</li>
+<li><strong>G, puente de cuadrilla (G3):</strong> el supervisor recoge eventos de su cuadrilla sin cobertura.</li>
+<li><strong>H, PDA rugerizada (G4):</strong> escáner, firma táctil y modo kiosco, con coste de gestión del equipo.</li>
+<li><strong>B y F:</strong> B solo si el cliente tiene una pantalla en la sala técnica; F (contador de dispensador, armario de llaves) queda fuera de la primera versión.</li>
+</ul>
+<p>El nivel de un evento es el de su ancla. Cada paso puede declarar un nivel mínimo y, por defecto, si no se alcanza, el evento se registra y se marca. La placa sobre un activo metálico, caliente o con vibración depende de la provisión y la instalación del paquete del modelo C (<code>docs/paquetes/modelo_c/</code>); <code>04_puesta_en_marcha_y_soporte.md</code> resume las diferencias.</p>
+<h2>12. Casos</h2>
+<p><strong>Simple, limpieza de 12 oficinas (X1 del marco).</strong> Órdenes preventivas semanales por zona con PL-L3-04, dosificación con la ficha del producto y cierre sin firma con motivo "servicio recurrente", más un acta resumen mensual. Esencial, con QR en las zonas. El riesgo principal es comercial: el coste por sede.</p>
+<p><strong>Simple, comunidad con conserje (X2).</strong> Una avería llega como solicitud, el conserje la valida, un técnico la ejecuta con PL-L3-01 y el conserje firma. Sin cualificación especial.</p>
+<p><strong>Complejo, parque solar con técnicos itinerantes (K11).</strong> Horas sin red, subestación con trabajo eléctrico, permisos y contratistas de campaña. Reforzado a Crítico: placas IP68 con separador, cualificación con caché de 24 h, manuales descargados y puente de cuadrilla. El trabajo en solitario no se promete cubierto: L6 está aplazada.</p>
+<p><strong>Complejo, parada de una planta (K9).</strong> Decenas de contratistas con trabajos en caliente y espacios confinados. L5 emite pases y L3 comprueba cualificación y exige el paso de seguridad. Las reasignaciones frecuentes se resuelven con propuestas pendientes y el cliente recibe vista de auditor. Se registran permisos y presencia, no se certifica la seguridad de la tarea.</p>
+<p><strong>Combinado, hospital con tres empresas (K1).</strong> Un perfil por servicio y zona: en zonas limpias G4 y fotos prohibidas con personas; en oficinas G2 o G3. Los datos de pacientes quedan fuera y la vista del hospital no muestra datos personales de empleados de otras empresas. Exige decidir entre tenant con empresas hijas o tenants federados (decisión abierta 6).</p>
+<p><strong>Combinado, hotel (K4) y centro comercial (K6).</strong> En el hotel una camarera detecta una avería y crea una incidencia que se convierte en orden de mantenimiento; los tiempos por habitación son agregados, no ranking, y no se fotografían huéspedes. En el centro comercial cada empresa ve sus órdenes y la propiedad ve el agregado por zona sin mezclar datos personales.</p></section><section class="part"><p class="note">Parte anexo</p><h1>Diagramas de la línea</h1><p class="note"></p><p class="note">Diagramas técnicos propios, vectoriales.</p><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Arquitectura de eventos y documentos de L3 desde el dispositivo hasta el verificador del cliente">
+<title>Arquitectura de eventos y documentos de L3</title>
+<desc>El dispositivo guarda colas cifradas de eventos y fotos. El servidor valida, encadena y almacena. El cliente y el auditor verifican de forma independiente.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B23F0C"/></marker>
+</defs>
+<rect width="900" height="600" fill="#fff"/>
+<text x="15" y="24" font-size="15" font-weight="700" fill="#12262B">Arquitectura de eventos y documentos de L3</text>
+<g font-size="10.5" fill="#44595E">
+<!-- dispositivo -->
+<rect x="15" y="45" width="230" height="500" rx="10" fill="#F7FAFA" stroke="#12262B" stroke-width="2"/>
+<text x="28" y="68" font-size="13" font-weight="700" fill="#12262B">Dispositivo del operario</text>
+<text x="28" y="83" font-size="9.5">PWA, PDA rugerizada o tablet</text>
+<rect x="28" y="98" width="204" height="76" rx="6" fill="#fff" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="38" y="116" font-weight="700" fill="#12262B">Cola cifrada de eventos</text>
+<text x="38" y="131">event_id por evento (idempotencia)</text>
+<text x="38" y="145">firma del dispositivo y hash previo</text>
+<text x="38" y="159">de su cadena local</text>
+<rect x="28" y="186" width="204" height="62" rx="6" fill="#fff" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="38" y="204" font-weight="700" fill="#12262B">Cola cifrada de fotos</text>
+<text x="38" y="219">JPEG comprimido, hash SHA-256 y</text>
+<text x="38" y="233">capa de marcadores aparte</text>
+<rect x="28" y="260" width="204" height="90" rx="6" fill="#fff" stroke="#2455B8" stroke-width="1.6"/>
+<text x="38" y="278" font-weight="700" fill="#12262B">Datos del día y manuales</text>
+<text x="38" y="293">órdenes, plantillas, fichas de producto,</text>
+<text x="38" y="307">cualificaciones propias, manuales</text>
+<text x="38" y="321">cifrados; huella comprobada al abrir</text>
+<text x="38" y="335">y caducidad de la caché declarada</text>
+<rect x="28" y="362" width="204" height="62" rx="6" fill="#fff" stroke="#12262B" stroke-width="1.6"/>
+<text x="38" y="380" font-weight="700" fill="#12262B">Clave de dispositivo</text>
+<text x="38" y="395">no exportable (WebCrypto), solo</text>
+<text x="38" y="409">firma y cifra; revocable en remoto</text>
+<rect x="28" y="436" width="204" height="96" rx="6" fill="#FBE7DA" stroke="#B23F0C" stroke-width="1.4"/>
+<text x="38" y="454" font-weight="700" fill="#B23F0C">Sin red</text>
+<text x="38" y="469" fill="#12262B">Todo lo anterior sigue funcionando.</text>
+<text x="38" y="483" fill="#12262B">El bloqueo de pasos y de cualificación</text>
+<text x="38" y="497" fill="#12262B">se aplica con los datos descargados.</text>
+<text x="38" y="511" fill="#12262B">Nada sale hasta que vuelve la red.</text>
+<!-- servidor -->
+<rect x="285" y="45" width="340" height="500" rx="10" fill="#F7FAFA" stroke="#2455B8" stroke-width="2"/>
+<text x="298" y="68" font-size="13" font-weight="700" fill="#12262B">Servidor (Postgres, Storage y funciones)</text>
+<text x="298" y="83" font-size="9.5">la verdad está aquí; el cliente no es de confianza</text>
+<rect x="298" y="98" width="314" height="70" rx="6" fill="#fff" stroke="#2455B8" stroke-width="1.6"/>
+<text x="308" y="116" font-weight="700" fill="#12262B">1. Ingesta (función de servidor)</text>
+<text x="308" y="131">JWT, tenant_id del claim, dispositivo vigente,</text>
+<text x="308" y="145">firma, plantilla, cualificación, transición válida,</text>
+<text x="308" y="159">idempotencia. Rechaza o marca, nunca edita.</text>
+<rect x="298" y="180" width="314" height="76" rx="6" fill="#DDEEEC" stroke="#0B7A6F" stroke-width="2.2"/>
+<text x="308" y="198" font-weight="700" fill="#12262B">2. Libro de eventos (solo inserción)</text>
+<text x="308" y="213">UPDATE y DELETE revocados y bloqueados por trigger</text>
+<text x="308" y="227">hash SHA-256 calculado aquí; cadena por dispositivo</text>
+<text x="308" y="241">y por tenant; raíz de Merkle por lote y sello RFC 3161</text>
+<rect x="298" y="268" width="314" height="52" rx="6" fill="#fff" stroke="#2455B8" stroke-width="1.6"/>
+<text x="308" y="286" font-weight="700" fill="#12262B">3. Proyección de órdenes y conflictos</text>
+<text x="308" y="300">estado actual reconstruible desde el libro; propuestas</text>
+<text x="308" y="314">pendientes y cuarentena de conflicto visibles</text>
+<rect x="298" y="332" width="314" height="66" rx="6" fill="#fff" stroke="#2455B8" stroke-width="1.6"/>
+<text x="308" y="350" font-weight="700" fill="#12262B">4. Almacén cifrado (Storage)</text>
+<text x="308" y="364">fotos, manuales y actas por tenant y orden; versiones</text>
+<text x="308" y="378">inmutables; URL firmadas de vida corta; huella SHA-256</text>
+<text x="308" y="392">de cada objeto registrada en la base</text>
+<rect x="298" y="410" width="314" height="62" rx="6" fill="#fff" stroke="#2455B8" stroke-width="1.6"/>
+<text x="308" y="428" font-weight="700" fill="#12262B">5. Generador de actas</text>
+<text x="308" y="442">carga canónica de la orden, PDF, huella del PDF,</text>
+<text x="308" y="456">evento acta_generada con el resumen de la orden</text>
+<rect x="298" y="484" width="314" height="48" rx="6" fill="#fff" stroke="#8FA3A6" stroke-width="1.4"/>
+<text x="308" y="502" font-weight="700" fill="#12262B">Auditoría de administración (solo inserción)</text>
+<text x="308" y="517">reglas, plantillas, roles, cualificaciones, accesos de soporte</text>
+<!-- cliente -->
+<rect x="665" y="45" width="220" height="500" rx="10" fill="#F7FAFA" stroke="#8FA3A6" stroke-width="2"/>
+<text x="678" y="68" font-size="13" font-weight="700" fill="#12262B">Cliente y auditor</text>
+<text x="678" y="83" font-size="9.5">verifican sin fiarse de Kanten</text>
+<rect x="678" y="98" width="194" height="78" rx="6" fill="#fff" stroke="#8FA3A6" stroke-width="1.6"/>
+<text x="688" y="116" font-weight="700" fill="#12262B">Portal de solo lectura</text>
+<text x="688" y="131">actas, incidencias y estado de</text>
+<text x="688" y="145">sus órdenes; sin datos personales</text>
+<text x="688" y="159">de otras empresas</text>
+<rect x="678" y="190" width="194" height="92" rx="6" fill="#fff" stroke="#0B7A6F" stroke-width="1.8"/>
+<text x="688" y="208" font-weight="700" fill="#12262B">Verificador de hashes</text>
+<text x="688" y="223">recalcula huellas del PDF, de las</text>
+<text x="688" y="237">fotos y de la cadena; comprueba</text>
+<text x="688" y="251">el sello de tiempo y el digest</text>
+<text x="688" y="265">de la firma. Funciona sin Kanten.</text>
+<rect x="678" y="296" width="194" height="84" rx="6" fill="#fff" stroke="#8FA3A6" stroke-width="1.6"/>
+<text x="688" y="314" font-weight="700" fill="#12262B">Paquete de exportación</text>
+<text x="688" y="329">PDF, carga canónica, fotos,</text>
+<text x="688" y="343">huellas, prueba de cadena y</text>
+<text x="688" y="357">sello, con instrucciones</text>
+<rect x="678" y="394" width="194" height="138" rx="6" fill="#FBE7DA" stroke="#B23F0C" stroke-width="1.4"/>
+<text x="688" y="412" font-weight="700" fill="#B23F0C">Lo que la cadena no prueba</text>
+<text x="688" y="428" fill="#12262B">Que la foto sea real, que la persona</text>
+<text x="688" y="442" fill="#12262B">que firmó sea quien dice ser ni que</text>
+<text x="688" y="456" fill="#12262B">el trabajo estuviera bien hecho.</text>
+<text x="688" y="476" fill="#12262B">Prueba integridad y orden: nadie</text>
+<text x="688" y="490" fill="#12262B">alteró los registros después.</text>
+</g>
+<!-- flechas -->
+<g fill="none">
+<path d="M247 135 L296 135" stroke="#0B7A6F" stroke-width="2.2" marker-end="url(#t)"/>
+<path d="M247 215 L296 366" stroke="#0B7A6F" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#t)"/>
+<path d="M296 300 L247 300" stroke="#2455B8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M613 440 L676 160" stroke="#12262B" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M613 215 L676 236" stroke="#12262B" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M613 440 L676 336" stroke="#12262B" stroke-width="1.6" marker-end="url(#a)"/>
+</g>
+<g font-size="9" fill="#12262B" font-weight="700">
+<text x="250" y="126">eventos</text>
+</g>
+<text x="15" y="562" font-size="9.5" fill="#44595E">Flechas: verde continua, eventos; verde discontinua, fotos; azul, datos del día y manifiesto firmado de manuales; negra, lectura del cliente.</text>
+<text x="15" y="576" font-size="9.5" fill="#44595E">Las fotos suben por URL firmada de vida corta, después de los eventos y sin bloquearlos. Mecanismos y límites en 03_datos_y_seguridad.md [NV hasta el piloto].</text>
+<text x="15" y="590" font-size="9.5" fill="#44595E">Cadena por dispositivo y por tenant: hipótesis de trabajo del plan, pendiente de aprobación (CLAUDE.md, sección 12).</text>
+</svg>
+<figcaption>Arquitectura de eventos y documentos de L3</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Ciclo de vida de una orden de servicio en L3, con estados, transiciones y puertas de control">
+<title>Ciclo de vida de una orden de servicio</title>
+<desc>Estados: solicitada, abierta, asignada, en ejecución, en pausa, ejecutada, cerrada, cancelada y rechazada. Ninguna transición reabre una orden cerrada, cancelada o rechazada.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B23F0C"/></marker>
+</defs>
+<rect width="900" height="540" fill="#fff"/>
+<text x="15" y="24" font-size="15" font-weight="700" fill="#12262B">Ciclo de vida de una orden de servicio (L3)</text>
+<!-- origenes -->
+<rect x="15" y="40" width="150" height="34" rx="6" fill="#EAF0F0" stroke="#8FA3A6"/>
+<text x="24" y="55" font-size="10" fill="#44595E">Solicitud del cliente, alerta</text>
+<text x="24" y="68" font-size="10" fill="#44595E">o incidencia</text>
+<rect x="165" y="40" width="130" height="34" rx="6" fill="#EAF0F0" stroke="#8FA3A6"/>
+<text x="174" y="55" font-size="10" fill="#44595E">Plan preventivo</text>
+<text x="174" y="68" font-size="10" fill="#44595E">(en su ventana)</text>
+<path d="M75 74 L75 98" stroke="#12262B" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M230 74 L230 98" stroke="#12262B" stroke-width="1.6" marker-end="url(#a)"/>
+<!-- fila principal -->
+<g font-size="12" font-weight="700" fill="#12262B">
+<rect x="15" y="100" width="120" height="48" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/><text x="75" y="129" text-anchor="middle">SOLICITADA</text>
+<rect x="165" y="100" width="120" height="48" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/><text x="225" y="129" text-anchor="middle">ABIERTA</text>
+<rect x="315" y="100" width="120" height="48" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/><text x="375" y="129" text-anchor="middle">ASIGNADA</text>
+<rect x="465" y="100" width="120" height="48" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2.5"/><text x="525" y="129" text-anchor="middle">EN EJECUCIÓN</text>
+<rect x="615" y="100" width="120" height="48" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/><text x="675" y="129" text-anchor="middle">EJECUTADA</text>
+<rect x="765" y="96" width="120" height="56" rx="8" fill="#DDEEEC" stroke="#0B7A6F" stroke-width="2.5"/><text x="825" y="121" text-anchor="middle">CERRADA</text>
+</g>
+<text x="825" y="138" font-size="9" text-anchor="middle" fill="#44595E">con acta firmada o sin firma</text>
+<g stroke="#0B7A6F" stroke-width="2.2" marker-end="url(#t)">
+<path d="M137 124 L162 124"/><path d="M287 124 L312 124"/><path d="M437 124 L462 124"/><path d="M587 124 L612 124"/><path d="M737 124 L762 124"/>
+</g>
+<g font-size="10" font-weight="700" fill="#fff">
+<circle cx="150" cy="110" r="8" fill="#12262B"/><text x="150" y="114" text-anchor="middle">1</text>
+<circle cx="300" cy="110" r="8" fill="#12262B"/><text x="300" y="114" text-anchor="middle">2</text>
+<circle cx="450" cy="110" r="8" fill="#12262B"/><text x="450" y="114" text-anchor="middle">3</text>
+<circle cx="600" cy="110" r="8" fill="#12262B"/><text x="600" y="114" text-anchor="middle">4</text>
+<circle cx="750" cy="110" r="8" fill="#12262B"/><text x="750" y="114" text-anchor="middle">5</text>
+</g>
+<!-- pausa -->
+<rect x="465" y="210" width="120" height="44" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="525" y="236" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">EN PAUSA</text>
+<path d="M505 150 L505 208" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M545 208 L545 152" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="598" y="226" font-size="9.5" fill="#44595E">motivo obligatorio: material,</text>
+<text x="598" y="239" font-size="9.5" fill="#44595E">acceso, permiso o cliente</text>
+<!-- rechazada, cancelada -->
+<rect x="15" y="210" width="120" height="44" rx="8" fill="#F3F3F3" stroke="#8FA3A6" stroke-width="2"/>
+<text x="75" y="236" font-size="12" font-weight="700" fill="#44595E" text-anchor="middle">RECHAZADA</text>
+<path d="M75 150 L75 208" stroke="#B23F0C" stroke-width="1.8" marker-end="url(#o)"/>
+<rect x="165" y="210" width="120" height="44" rx="8" fill="#F3F3F3" stroke="#8FA3A6" stroke-width="2"/>
+<text x="225" y="236" font-size="12" font-weight="700" fill="#44595E" text-anchor="middle">CANCELADA</text>
+<path d="M225 150 L225 208" stroke="#B23F0C" stroke-width="1.8" marker-end="url(#o)"/>
+<text x="165" y="269" font-size="9.5" fill="#44595E">También desde ASIGNADA, EN EJECUCIÓN y EN PAUSA,</text>
+<text x="165" y="281" font-size="9.5" fill="#44595E">siempre con motivo.</text>
+<!-- seguimiento -->
+<rect x="765" y="210" width="120" height="44" rx="8" fill="#fff" stroke="#B23F0C" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="825" y="229" font-size="10.5" font-weight="700" fill="#B23F0C" text-anchor="middle">NUEVA ORDEN</text>
+<text x="825" y="243" font-size="10.5" font-weight="700" fill="#B23F0C" text-anchor="middle">DE SEGUIMIENTO</text>
+<path d="M825 154 L825 208" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#o)"/>
+<text x="585" y="184" font-size="9.5" fill="#B23F0C">Corrección con autor y motivo,</text>
+<text x="585" y="197" font-size="9.5" fill="#B23F0C">acta rectificada v2 (la v1 se conserva)</text>
+<!-- aviso -->
+<rect x="15" y="292" width="870" height="42" rx="8" fill="#FBE7DA" stroke="#B23F0C" stroke-width="1.5"/>
+<text x="28" y="311" font-size="12" font-weight="700" fill="#B23F0C">Ninguna transición reabre una orden CERRADA, CANCELADA o RECHAZADA.</text>
+<text x="28" y="327" font-size="10.5" fill="#44595E">El trabajo adicional se registra como orden de seguimiento vinculada. Lo que cambia es el resultado, nunca la historia.</text>
+<!-- puertas -->
+<text x="15" y="355" font-size="13" font-weight="700" fill="#12262B">Puertas de control (las valida el servidor; el cliente solo las anticipa)</text>
+<g font-size="10.5" fill="#12262B">
+<circle cx="25" cy="375" r="8" fill="#12262B"/><text x="25" y="379" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="42" y="379">Validación del dispatcher o regla automática del tenant. Una solicitud sin sede o sin activo identificable no pasa.</text>
+<circle cx="25" cy="397" r="8" fill="#12262B"/><text x="25" y="401" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="42" y="401">Asignación a un trabajador con la sede asignada y las cualificaciones vigentes que exija la plantilla.</text>
+<circle cx="25" cy="419" r="8" fill="#12262B"/><text x="25" y="423" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="42" y="423">Inicio: cualificación vigente (también en la caché sin red) y activo identificado por QR o placa NFC.</text>
+<circle cx="25" cy="441" r="8" fill="#12262B"/><text x="25" y="445" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="42" y="445">Pasos obligatorios hechos y foto de seguridad confirmada en cada paso que la exija.</text>
+<circle cx="25" cy="463" r="8" fill="#12262B"/><text x="25" y="467" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="42" y="467">Acta generada y firmada por el cliente, o cierre sin firma con motivo y revisión del supervisor.</text>
+</g>
+<!-- leyenda -->
+<g font-size="10" fill="#44595E">
+<path d="M15 495 L45 495" stroke="#0B7A6F" stroke-width="2.2" marker-end="url(#t)"/><text x="52" y="499">camino normal</text>
+<path d="M150 495 L180 495" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/><text x="187" y="499">pausa y reanudación</text>
+<path d="M320 495 L350 495" stroke="#B23F0C" stroke-width="1.8" marker-end="url(#o)"/><text x="357" y="499">salida terminal</text>
+<path d="M470 495 L500 495" stroke="#B23F0C" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#o)"/><text x="507" y="499">vínculo a una orden nueva</text>
+</g>
+<text x="15" y="524" font-size="9.5" fill="#44595E">Estado propuesto para su validación [NV]. El estado actual es una proyección reconstruible desde el libro de eventos, no un dato editable.</text>
+</svg>
+<figcaption>Ciclo de vida de una orden de servicio</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Flujo del acta firmada: carga canónica, firma del cliente sobre su huella, generación del PDF y verificación">
+<title>Flujo del acta firmada</title>
+<desc>El cliente firma sobre la huella de una carga canónica. El servidor genera el PDF desde la misma carga y registra ambas huellas en el libro.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker>
+</defs>
+<rect width="900" height="520" fill="#fff"/>
+<text x="15" y="24" font-size="15" font-weight="700" fill="#12262B">Del último paso al acta verificable</text>
+<g font-size="10.5" fill="#44595E">
+<text x="15" y="52" font-size="12" font-weight="700" fill="#12262B">En el dispositivo (funciona sin red)</text>
+<rect x="15" y="62" width="200" height="100" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="26" y="82" font-weight="700" fill="#12262B">1. Carga canónica</text>
+<text x="26" y="98">Resumen de la orden en un formato</text>
+<text x="26" y="112">de orden fijo: pasos, mediciones,</text>
+<text x="26" y="126">dosis, huellas de fotos, incidencias.</text>
+<text x="26" y="146" fill="#0B7A6F" font-weight="700">Se calcula su huella D.</text>
+<rect x="245" y="62" width="200" height="100" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="256" y="82" font-weight="700" fill="#12262B">2. Vista previa al cliente</text>
+<text x="256" y="98">El cliente lee lo que firma, generado</text>
+<text x="256" y="112">desde la misma carga. Puede rechazar</text>
+<text x="256" y="126">y dejar un motivo.</text>
+<rect x="475" y="62" width="200" height="100" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="486" y="82" font-weight="700" fill="#12262B">3. Firma sobre D</text>
+<text x="486" y="98">Trazos en pantalla, nombre y cargo.</text>
+<text x="486" y="112">El evento lleva D, la huella de los</text>
+<text x="486" y="126">trazos y la firma del dispositivo.</text>
+<rect x="705" y="62" width="180" height="100" rx="8" fill="#FBE7DA" stroke="#B23F0C" stroke-width="1.6"/>
+<text x="716" y="82" font-weight="700" fill="#B23F0C">3b. Resguardo provisional</text>
+<text x="716" y="98" fill="#12262B">PDF local con marca de agua</text>
+<text x="716" y="112" fill="#12262B">"provisional, sin validez hasta</text>
+<text x="716" y="126" fill="#12262B">sincronizar" y la huella D.</text>
+<path d="M217 112 L243 112" stroke="#0B7A6F" stroke-width="2.2" marker-end="url(#t)"/>
+<path d="M447 112 L473 112" stroke="#0B7A6F" stroke-width="2.2" marker-end="url(#t)"/>
+<path d="M677 112 L703 112" stroke="#B23F0C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M575 164 L575 215 L115 215 L115 232" stroke="#12262B" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="330" y="209" fill="#12262B" font-weight="700">al volver la red: evento de firma a la cola cifrada</text>
+<text x="15" y="250" font-size="12" font-weight="700" fill="#12262B">En el servidor</text>
+<rect x="15" y="262" width="200" height="110" rx="8" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<text x="26" y="282" font-weight="700" fill="#12262B">4. Comprobación</text>
+<text x="26" y="298">Reconstruye la carga desde los</text>
+<text x="26" y="312">eventos de la orden y recalcula D.</text>
+<text x="26" y="326" fill="#B23F0C" font-weight="700">Si no coincide: no genera el acta,</text>
+<text x="26" y="340" fill="#B23F0C" font-weight="700">abre un conflicto y avisa.</text>
+<rect x="245" y="262" width="200" height="110" rx="8" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<text x="256" y="282" font-weight="700" fill="#12262B">5. Generación del PDF</text>
+<text x="256" y="298">Plantilla del tenant, datos de la</text>
+<text x="256" y="312">carga, miniaturas con huella corta,</text>
+<text x="256" y="326">trazos de la firma y D impresa.</text>
+<text x="256" y="346" fill="#2455B8" font-weight="700">Se calcula la huella H del PDF.</text>
+<rect x="475" y="262" width="200" height="110" rx="8" fill="#DDEEEC" stroke="#0B7A6F" stroke-width="2.2"/>
+<text x="486" y="282" font-weight="700" fill="#12262B">6. Evento acta_generada</text>
+<text x="486" y="298">Libro de solo inserción con D, H,</text>
+<text x="486" y="312">resumen de los eventos de la orden</text>
+<text x="486" y="326">y versión de reglas y plantilla.</text>
+<text x="486" y="346" fill="#0B7A6F" font-weight="700">La orden pasa a CERRADA.</text>
+<rect x="705" y="262" width="180" height="110" rx="8" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<text x="716" y="282" font-weight="700" fill="#12262B">7. Sello por lote</text>
+<text x="716" y="298">La raíz de Merkle del lote recibe</text>
+<text x="716" y="312">un sello de tiempo RFC 3161. El</text>
+<text x="716" y="326">sello cualificado es opción de pago</text>
+<text x="716" y="340">por definir.</text>
+<path d="M217 317 L243 317" stroke="#2455B8" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M447 317 L473 317" stroke="#2455B8" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M677 317 L703 317" stroke="#2455B8" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="15" y="400" font-size="12" font-weight="700" fill="#12262B">Entrega y verificación</text>
+<rect x="15" y="410" width="420" height="68" rx="8" fill="#fff" stroke="#8FA3A6" stroke-width="1.8"/>
+<text x="26" y="430" font-weight="700" fill="#12262B">8. Entrega al cliente</text>
+<text x="26" y="446">Enlace de vida corta o portal de solo lectura. El PDF nunca se sobrescribe:</text>
+<text x="26" y="460">una rectificación genera la versión 2 y conserva la 1.</text>
+<rect x="465" y="410" width="420" height="68" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="476" y="430" font-weight="700" fill="#12262B">9. Verificación independiente</text>
+<text x="476" y="446">El verificador recalcula H, D, la cadena y el sello con el paquete de</text>
+<text x="476" y="460">exportación y sin acceso a Kanten. Comprueba integridad, no autoría.</text>
+<path d="M115 374 L115 408" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M575 374 L575 408" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/>
+</g>
+<text x="15" y="503" font-size="9.5" fill="#44595E">Firma manuscrita en pantalla: firma electrónica simple. Su valor probatorio y la opción de firma reforzada o cualificada deben revisarse con un abogado (06_legal_y_datos.md) [NV].</text>
+</svg>
+<figcaption>Flujo del acta firmada</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Mapa de roles de L3 y su relación con el libro de órdenes y actas">
+<title>Mapa de roles de L3</title>
+<desc>Siete roles alrededor del libro de eventos de L3. Cada rol muestra lo que hace y lo que no puede hacer.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker></defs>
+<rect width="900" height="560" fill="#fff"/>
+<text x="15" y="24" font-size="15" font-weight="700" fill="#12262B">Mapa de roles de L3 y límites de cada uno</text>
+<!-- centro -->
+<rect x="285" y="225" width="330" height="110" rx="10" fill="#DDEEEC" stroke="#0B7A6F" stroke-width="2.5"/>
+<text x="450" y="255" font-size="13" font-weight="700" fill="#12262B" text-anchor="middle">Libro de eventos de L3</text>
+<text x="450" y="274" font-size="10.5" fill="#44595E" text-anchor="middle">órdenes, pasos, fotos, mediciones, firmas, actas</text>
+<text x="450" y="291" font-size="10.5" fill="#44595E" text-anchor="middle">solo inserción, hash calculado en el servidor</text>
+<text x="450" y="312" font-size="10" fill="#0B7A6F" text-anchor="middle" font-weight="700">tenant_id solo del claim firmado</text>
+<g font-size="10.5" fill="#44595E">
+<!-- Dispatcher -->
+<rect x="15" y="45" width="270" height="120" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="27" y="66" font-size="12.5" font-weight="700" fill="#12262B">Dispatcher o call center</text>
+<text x="27" y="86">Hace: crea, valida, prioriza y asigna órdenes;</text>
+<text x="27" y="100">cubre ausencias; abre órdenes de seguimiento.</text>
+<text x="27" y="120" fill="#B23F0C">No puede: reabrir cerradas, firmar actas,</text>
+<text x="27" y="134" fill="#B23F0C">asignar a quien no tiene la cualificación.</text>
+<text x="27" y="154">Trabaja en línea desde ordenador.</text>
+<!-- Supervisor -->
+<rect x="315" y="45" width="270" height="120" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="327" y="66" font-size="12.5" font-weight="700" fill="#12262B">Supervisor</text>
+<text x="327" y="86">Hace: revisa ejecuciones y conflictos, aprueba</text>
+<text x="327" y="100">cierres sin firma, corrige con motivo, recoge</text>
+<text x="327" y="114">eventos de su cuadrilla sin red (modelo G).</text>
+<text x="327" y="134" fill="#B23F0C">No puede: editar ni borrar eventos, ni</text>
+<text x="327" y="148" fill="#B23F0C">saltarse la cualificación del trabajo.</text>
+<!-- Admin -->
+<rect x="615" y="45" width="270" height="120" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="627" y="66" font-size="12.5" font-weight="700" fill="#12262B">Administrador del tenant</text>
+<text x="627" y="86">Hace: plantillas, reglas, activos, roles,</text>
+<text x="627" y="100">cualificaciones, manuales, dispositivos, pases.</text>
+<text x="627" y="120" fill="#B23F0C">No puede: cambiar reglas con efecto</text>
+<text x="627" y="134" fill="#B23F0C">retroactivo ni tocar el libro. Todo cambio</text>
+<text x="627" y="148" fill="#B23F0C">queda en la auditoría con vista previa.</text>
+<!-- Prevencion -->
+<rect x="15" y="215" width="240" height="130" rx="8" fill="#fff" stroke="#8FA3A6" stroke-width="2"/>
+<text x="27" y="236" font-size="12.5" font-weight="700" fill="#12262B">Prevención y calidad del cliente</text>
+<text x="27" y="256">Hace: ve actas, incidencias y</text>
+<text x="27" y="270">cualificaciones vigentes de su sede;</text>
+<text x="27" y="284">exporta evidencia verificable.</text>
+<text x="27" y="304" fill="#B23F0C">No puede: ver datos personales de</text>
+<text x="27" y="318" fill="#B23F0C">empleados de otras empresas.</text>
+<!-- SuperAdmin -->
+<rect x="645" y="215" width="240" height="130" rx="8" fill="#fff" stroke="#8FA3A6" stroke-width="2"/>
+<text x="657" y="236" font-size="12.5" font-weight="700" fill="#12262B">SuperAdmin de plataforma</text>
+<text x="657" y="256">Hace: alta de tenants, flags, plantillas</text>
+<text x="657" y="270">estándar versionadas, revocación de</text>
+<text x="657" y="284">dispositivos, soporte registrado.</text>
+<text x="657" y="304" fill="#B23F0C">No puede: leer fotos ni actas sin un</text>
+<text x="657" y="318" fill="#B23F0C">acceso de soporte con motivo en el libro.</text>
+<!-- Operario -->
+<rect x="15" y="395" width="270" height="140" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2.5"/>
+<text x="27" y="416" font-size="12.5" font-weight="700" fill="#12262B">Operario</text>
+<text x="27" y="436">Hace: descarga sus órdenes, identifica el</text>
+<text x="27" y="450">activo, ejecuta paso a paso, fotografía,</text>
+<text x="27" y="464">mide, dosifica y pide la firma del cliente.</text>
+<text x="27" y="484" fill="#B23F0C">No puede: iniciar sin cualificación vigente,</text>
+<text x="27" y="498" fill="#B23F0C">avanzar sin la foto de seguridad, editar</text>
+<text x="27" y="512" fill="#B23F0C">lo ya enviado. Trabaja también sin red.</text>
+<!-- Cliente -->
+<rect x="315" y="395" width="270" height="140" rx="8" fill="#fff" stroke="#8FA3A6" stroke-width="2"/>
+<text x="327" y="416" font-size="12.5" font-weight="700" fill="#12262B">Encargado de centro (cliente)</text>
+<text x="327" y="436">Hace: solicita órdenes, revisa el resultado,</text>
+<text x="327" y="450">firma el acta en pantalla y recibe el PDF.</text>
+<text x="327" y="470" fill="#B23F0C">No puede: modificar el contenido del acta</text>
+<text x="327" y="484" fill="#B23F0C">ni ver otras sedes. Acceso de solo lectura</text>
+<text x="327" y="498" fill="#B23F0C">más la firma. Sin cuenta de operario.</text>
+<!-- Auditor -->
+<rect x="615" y="395" width="270" height="140" rx="8" fill="#fff" stroke="#8FA3A6" stroke-width="2"/>
+<text x="627" y="416" font-size="12.5" font-weight="700" fill="#12262B">Auditor o inspector temporal</text>
+<text x="627" y="436">Hace: consulta por periodo con acceso de solo</text>
+<text x="627" y="450">lectura que caduca; ejecuta el verificador de</text>
+<text x="627" y="464">hashes y exporta la cadena y el sello.</text>
+<text x="627" y="484" fill="#B23F0C">No puede: ver datos fuera del periodo y la</text>
+<text x="627" y="498" fill="#B23F0C">sede concedidos ni escribir nada.</text>
+</g>
+<g stroke="#0B7A6F" stroke-width="2" marker-end="url(#a)" fill="none">
+<path d="M285 130 L340 222"/><path d="M450 167 L450 222"/><path d="M615 130 L560 222"/>
+<path d="M257 280 L283 280"/><path d="M643 280 L617 280"/>
+<path d="M200 393 L340 337"/><path d="M450 393 L450 337"/><path d="M700 393 L560 337"/>
+</g>
+<text x="15" y="552" font-size="9.5" fill="#44595E">Los límites se imponen con RLS y reglas del servidor, no con la interfaz. Reparto propuesto, pendiente de revisión con los pilotos [NV].</text>
+</svg>
+<figcaption>Mapa de roles de L3</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Tres estados de la tarjeta de acción única: paso normal, paso de seguridad bloqueado y foto confirmada">
+<title>Tarjeta de acción única</title>
+<desc>Una sola acción por pantalla. En un paso de seguridad el botón de avanzar permanece bloqueado hasta que la foto está tomada y confirmada.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker></defs>
+<rect width="900" height="560" fill="#fff"/>
+<text x="15" y="24" font-size="15" font-weight="700" fill="#12262B">Tarjeta de acción única: tres estados de un mismo paso</text>
+<!-- movil 1 -->
+<rect x="20" y="40" width="260" height="470" rx="22" fill="#F7FAFA" stroke="#12262B" stroke-width="2.5"/>
+<rect x="34" y="54" width="232" height="28" rx="6" fill="#EAF0F0"/>
+<text x="44" y="73" font-size="10.5" fill="#12262B" font-weight="700">Orden de mantenimiento, paso 3 de 8</text>
+<rect x="34" y="88" width="232" height="22" rx="11" fill="#FBE7DA"/>
+<text x="150" y="103" font-size="10" fill="#B23F0C" font-weight="700" text-anchor="middle">Sin red: guardado en el dispositivo</text>
+<rect x="34" y="124" width="232" height="190" rx="10" fill="#fff" stroke="#8FA3A6" stroke-width="1.5"/>
+<text x="46" y="148" font-size="11" fill="#44595E">Paso normal</text>
+<text x="46" y="172" font-size="15" font-weight="700" fill="#12262B">Limpie el filtro y</text>
+<text x="46" y="192" font-size="15" font-weight="700" fill="#12262B">vuelva a colocarlo</text>
+<text x="46" y="222" font-size="11" fill="#44595E">Un solo gesto por pantalla.</text>
+<text x="46" y="238" font-size="11" fill="#44595E">Texto grande, botón grande,</text>
+<text x="46" y="254" font-size="11" fill="#44595E">uso con guantes.</text>
+<rect x="46" y="276" width="100" height="26" rx="13" fill="#fff" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="96" y="293" font-size="10.5" fill="#0B7A6F" font-weight="700" text-anchor="middle">Leer en voz alta</text>
+<rect x="34" y="330" width="232" height="56" rx="12" fill="#0B7A6F"/>
+<text x="150" y="364" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">Hecho, siguiente</text>
+<text x="150" y="410" font-size="10.5" fill="#44595E" text-anchor="middle">Sin foto obligatoria en este paso</text>
+<text x="150" y="428" font-size="10.5" fill="#44595E" text-anchor="middle">El avance queda como evento firmado</text>
+<text x="150" y="446" font-size="10.5" fill="#44595E" text-anchor="middle">por el dispositivo</text>
+<text x="150" y="498" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">1. Paso normal</text>
+<!-- movil 2 -->
+<rect x="320" y="40" width="260" height="470" rx="22" fill="#F7FAFA" stroke="#12262B" stroke-width="2.5"/>
+<rect x="334" y="54" width="232" height="28" rx="6" fill="#EAF0F0"/>
+<text x="344" y="73" font-size="10.5" fill="#12262B" font-weight="700">Orden de mantenimiento, paso 4 de 8</text>
+<rect x="334" y="88" width="232" height="22" rx="11" fill="#FBE7DA"/>
+<text x="450" y="103" font-size="10" fill="#B23F0C" font-weight="700" text-anchor="middle">Sin red: guardado en el dispositivo</text>
+<rect x="334" y="124" width="232" height="190" rx="10" fill="#fff" stroke="#B23F0C" stroke-width="2.2"/>
+<text x="346" y="148" font-size="11" fill="#B23F0C" font-weight="700">PASO DE SEGURIDAD</text>
+<text x="346" y="172" font-size="15" font-weight="700" fill="#12262B">Compruebe que la zona</text>
+<text x="346" y="192" font-size="15" font-weight="700" fill="#12262B">está sin tensión</text>
+<text x="346" y="222" font-size="11" fill="#44595E">Haga una foto del cuadro con</text>
+<text x="346" y="238" font-size="11" fill="#44595E">el bloqueo colocado. No podrá</text>
+<text x="346" y="254" font-size="11" fill="#44595E">continuar hasta confirmarla.</text>
+<rect x="346" y="276" width="100" height="26" rx="13" fill="#fff" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="396" y="293" font-size="10.5" fill="#0B7A6F" font-weight="700" text-anchor="middle">Leer en voz alta</text>
+<rect x="334" y="330" width="232" height="46" rx="12" fill="#12262B"/>
+<text x="450" y="359" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Hacer la foto</text>
+<rect x="334" y="386" width="232" height="46" rx="12" fill="#D5DDDE"/>
+<text x="450" y="415" font-size="15" fill="#8FA3A6" font-weight="700" text-anchor="middle">Siguiente (bloqueado)</text>
+<text x="450" y="452" font-size="10.5" fill="#44595E" text-anchor="middle">Solo cámara en directo, sin galería</text>
+<text x="450" y="498" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">2. Paso de seguridad, bloqueado</text>
+<!-- movil 3 -->
+<rect x="620" y="40" width="260" height="470" rx="22" fill="#F7FAFA" stroke="#12262B" stroke-width="2.5"/>
+<rect x="634" y="54" width="232" height="28" rx="6" fill="#EAF0F0"/>
+<text x="644" y="73" font-size="10.5" fill="#12262B" font-weight="700">Orden de mantenimiento, paso 4 de 8</text>
+<rect x="634" y="88" width="232" height="22" rx="11" fill="#FBE7DA"/>
+<text x="750" y="103" font-size="10" fill="#B23F0C" font-weight="700" text-anchor="middle">Sin red: guardado en el dispositivo</text>
+<rect x="634" y="124" width="232" height="150" rx="10" fill="#D5DDDE" stroke="#0B7A6F" stroke-width="2.2"/>
+<text x="750" y="190" font-size="11" fill="#44595E" text-anchor="middle">foto tomada ahora, con</text>
+<text x="750" y="205" font-size="11" fill="#44595E" text-anchor="middle">orden, hora y código corto</text>
+<circle cx="700" cy="150" r="11" fill="none" stroke="#B23F0C" stroke-width="3"/>
+<path d="M790 240 L815 215" stroke="#B23F0C" stroke-width="3" marker-end="url(#a)"/>
+<text x="646" y="292" font-size="10.5" fill="#12262B" font-weight="700">Marcadores en capa aparte:</text>
+<text x="646" y="307" font-size="10.5" fill="#44595E">la foto original no se modifica</text>
+<rect x="634" y="320" width="232" height="38" rx="8" fill="#fff" stroke="#8FA3A6"/>
+<text x="646" y="336" font-size="10.5" fill="#12262B">[ ] Confirmo que la foto muestra el</text>
+<text x="646" y="350" font-size="10.5" fill="#12262B">cuadro con el bloqueo colocado</text>
+<rect x="634" y="370" width="110" height="40" rx="12" fill="#fff" stroke="#12262B" stroke-width="1.6"/>
+<text x="689" y="395" font-size="13" fill="#12262B" font-weight="700" text-anchor="middle">Repetir</text>
+<rect x="754" y="370" width="112" height="40" rx="12" fill="#0B7A6F"/>
+<text x="810" y="395" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">Siguiente</text>
+<text x="750" y="436" font-size="10.5" fill="#44595E" text-anchor="middle">La foto entra en la cola cifrada con su</text>
+<text x="750" y="452" font-size="10.5" fill="#44595E" text-anchor="middle">huella SHA-256 y la firma del dispositivo</text>
+<text x="750" y="498" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">3. Foto confirmada, paso desbloqueado</text>
+<text x="15" y="540" font-size="9.5" fill="#44595E">Boceto funcional sin identidad visual definitiva. El bloqueo ayuda al procedimiento; la validación que cuenta la hace el servidor al sincronizar [NV].</text>
+</svg>
+<figcaption>Tarjeta de acción única</figcaption></figure></section><section class="part"><p class="note">Parte 3</p><h1>L3, datos y seguridad</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Modelo conceptual, aislamiento, libro de eventos, actas, cifrado, amenazas, datos personales, auditoría y retención. Nada está implementado y todo diseño lleva la marca <span class="b nv">NV</span> hasta que lo confirme un piloto o una prueba. Las reglas de <code>CLAUDE.md</code> (secciones 4 y 5) son de obligado cumplimiento: <code>tenant_id</code> solo del claim firmado, eventos de solo inserción con hash calculado en el servidor, dispositivos registrados y revocables, y comportamiento definido sin red.</p>
+<h2>1. Modelo de datos conceptual</h2>
+<p>El vocabulario es neutro. Hay tres clases de datos: <strong>maestros</strong> (cambian por versiones o bajas, nunca por borrado), <strong>eventos</strong> (solo inserción) y <strong>proyecciones</strong> (calculadas por el servidor desde los eventos y reconstruibles).</p>
+<ul>
+<li><strong>Maestros de estructura:</strong> tenant, empresa (ejecutora o propietaria dentro del tenant, decisión abierta 6), sede, zona con nivel mínimo de garantía, activo (padre, categoría, serie, estado de alta o baja) y etiqueta (QR o NFC, identificador opaco o UID, lote, estado activa, reserva o revocada).</li>
+<li><strong>Maestros con datos personales:</strong> trabajador, usuario, rol, sedes asignadas, y dispositivo (clave pública, titular, estado, última sincronización).</li>
+<li><strong>Maestros versionados:</strong> plantilla de trabajo y sus pasos (versión, publicada o retirada, clasificación de seguridad, foto exigida, nivel mínimo), producto y ficha (unidad de dosis, nominal, mínimo, máximo, documento de seguridad con huella), documento y versión (hash, tamaño, aprobaciones), regla y política de retención.</li>
+<li><strong>Maestros de cualificación:</strong> tipo, cualificación del trabajador (vigencia, documento con huella, quién registró y quién verificó) y requisito por plantilla.</li>
+<li><strong>Planificación:</strong> plan preventivo (plantilla, activo, recurrencia, ventana, tolerancia).</li>
+<li><strong>Proyecciones:</strong> orden y participación (estado, tipo, prioridad, plantilla y versión, orden de origen, responsables), conflicto y propuesta de edición.</li>
+<li><strong>Eventos:</strong> el evento del libro (sección 3), con los adjuntos (foto, capa de marcadores, documento: objeto, hash, tamaño, estado retenido o retirado), mediciones, dosificaciones, incidencias, firmas, actas, la auditoría de administración, los accesos de soporte y los lotes de sellado.</li>
+</ul>
+<p>Los datos personales (nombre, correo, nombre y cargo del firmante, trazos) viven en tablas separadas de los eventos, que solo guardan identificadores internos y huellas. Así se puede anonimizar a una persona sin romper la cadena (sección 9).</p>
+<h2>2. Aislamiento por tenant (RLS) y pruebas</h2>
+<p><strong>Reglas.</strong> Toda tabla de negocio lleva <code>tenant_id</code>, que se lee de un claim firmado del JWT mediante una función auxiliar única; ningún campo del cliente se usa como <code>tenant_id</code>. Una tabla sin política RLS no se fusiona y cada migración incluye sus políticas y su prueba de aislamiento entre dos tenants (<code>CLAUDE.md</code>, sección 4). Si se adopta un tenant con varias empresas, el alcance por empresa es una segunda condición de la política, nunca un sustituto de <code>tenant_id</code>.</p>
+<p><strong>Cinco clases de política.</strong> <strong>T</strong>, maestros del tenant: lectura por rol, escritura del administrador, sin DELETE (se usan bajas). <strong>S</strong>, órdenes, activos y adjuntos por sede: el operario ve lo asignado, el supervisor su ámbito y el dispatcher las sedes que se le den. <strong>E</strong>, eventos: el cliente no inserta directamente sino que llama a una función del servidor que fija el tenant, valida y encadena; UPDATE y DELETE revocados para todos los roles, incluido el propietario de la tabla, y rechazados además por un trigger. <strong>P</strong>, datos personales: tablas separadas con acceso por necesidad y vistas sin esas columnas para el cliente y el auditor. <strong>X</strong>, cliente final y auditor: solo lectura acotada a su empresa o sede y, para el auditor, a un periodo con caducidad.</p>
+<p><strong>Almacén de objetos.</strong> Fotos, manuales y actas están en cubos privados cuya ruta empieza por <code>tenant_id</code> y cuya política compara esa parte con el claim. No hay listado público ni URL permanente: se leen y escriben con URL firmadas de vida corta que genera una función tras comprobar rol y alcance.</p>
+<p><strong>Pruebas obligatorias</strong> (detalle en <code>05_plan_pruebas.md</code>), con dos tenants y todos los roles: consulta de integración continua que falla si una tabla no tiene política; lectura cruzada con cero filas; inserción con el <code>tenant_id</code> de otro, rechazada; modificación de filas ajenas, rechazada; UPDATE y DELETE sobre el libro rechazados incluso con el rol de servicio; operario que lee órdenes ajenas; cliente que lee datos personales; dispositivo revocado que inserta; y ruta de objeto de otro tenant.</p>
+<h2>3. Libro de eventos inmutable</h2>
+<p>Cada evento de L3 es una fila del mismo libro de L1 y L2. Sus campos siguen el modelo de presencia (secciones 4 y 5 de <code>docs/MODELO_REPORTE_ACCESO_SEGURO.md</code>).</p>
+<ul>
+<li><strong>Identidad:</strong> <code>event_id</code> generado por el cliente (clave de idempotencia), <code>tenant_id</code> fijado por el servidor, dispositivo, usuario, orden, paso, tipo, versión de esquema, versión de regla y de plantilla.</li>
+<li><strong>Tiempo:</strong> hora del dispositivo, contador monótono, identificador de arranque, ancla de tiempo, hora de recepción y calidad (anclada, no anclada, sospechosa). El servidor nunca corrige el dato original.</li>
+<li><strong>Lugar y anclaje:</strong> posición solo si la plantilla la pide, por defecto al iniciar y finalizar, con su precisión. Tipo de ancla (QR, NFC, ancla local, ninguna), prueba de ancla y nivel de garantía alcanzado.</li>
+<li><strong>Contenido:</strong> carga canónica propia del tipo y referencias a adjuntos con su huella.</li>
+<li><strong>Integridad:</strong> firma del dispositivo, hash anterior de la cadena del dispositivo, hash calculado en el servidor, hash anterior de la cadena del tenant, número de secuencia y algoritmo.</li>
+<li><strong>Marcas:</strong> fuera de secuencia, ejecutado tras reasignación, cualificación inválida, versión anterior, foto faltante, duplicado probable.</li>
+<li><strong>Correcciones:</strong> referencia al evento corregido, autor y motivo.</li>
+</ul>
+<p><strong>Tipos de L3.</strong> Orden (<code>orden_solicitada</code>, <code>orden_validada</code>, <code>orden_asignada</code>, <code>orden_cerrada</code>, <code>orden_cancelada</code> y similares), ejecución (<code>ejecucion_iniciada</code>, <code>paso_completado</code>, <code>foto_adjuntada</code>, <code>foto_retirada</code>, <code>medicion_registrada</code>, <code>dosificacion_registrada</code>, <code>incidencia_creada</code>, pausas y <code>ejecucion_finalizada</code>), cierre (<code>firma_registrada</code>, <code>acta_generada</code>, <code>correccion_registrada</code>), conflictos (<code>conflicto_detectado</code>, <code>conflicto_resuelto</code>), documentos (<code>documento_publicado</code>, <code>documento_retirado</code>, <code>documento_verificacion_fallida</code>), cualificaciones (registrada, verificada, revocada), <code>regla_publicada</code> y <code>acceso_soporte</code>. Los tipos son inmutables y se versionan con adaptadores de lectura.</p>
+<p><strong>Cadena.</strong> Hay una cadena por dispositivo, firmada en el cliente, y una cadena por tenant, calculada y ordenada por el servidor. Es la hipótesis del plan (decisión 3 de su sección 11) y sigue pendiente de aprobación frente a lo que dice <code>CLAUDE.md</code> (sección 12). El hash es SHA-256 sobre una serialización canónica con orden de claves fijo, números como cadenas de formato fijo y codificación UTF-8; cliente y servidor comparten vectores de prueba. Una cadena global entre tenants queda descartada porque rompería el aislamiento.</p>
+<p><strong>Raíz de orden y sellado.</strong> Al generarse el acta, el servidor calcula un resumen de los hashes de todos los eventos de la orden en orden de servidor y lo registra en <code>acta_generada</code>. Por lotes, calcula la raíz de Merkle de los eventos nuevos y le pide un sello de tiempo RFC 3161. El sello prueba que el lote existía antes de esa hora, no cuándo ocurrió cada evento sin red.</p>
+<p><strong>Máquina de estados.</strong> El servidor mantiene la tabla de transiciones permitidas. Un evento posterior a <code>orden_cerrada</code> solo es admisible si es de tipo <code>correccion_registrada</code>, un comentario o un adjunto anexo, nunca uno que cambie lo ya cerrado.</p>
+<p><strong>Verificación y copias.</strong> La cadena se verifica en pantalla y tras restaurar cualquier copia. La tabla se particiona por mes desde el primer día. Las claves de firma de anclas y de actas se rotan conservando las antiguas para validar evidencias previas.</p>
+<h2>4. Actas firmadas</h2>
+<p>El acta se genera siempre en el servidor, desde la carga canónica reconstruida con los eventos, y nunca desde datos enviados por el cliente. Registra tres huellas: <strong>D</strong>, la de la carga canónica sobre la que firmó el cliente; <strong>H</strong>, la del PDF entregado, y la raíz de la orden. La firma manuscrita se guarda como trazos, solo forma, y su huella va en el evento de firma. El PDF es un objeto inmutable: la ruta incluye su huella y la política del cubo no permite sobrescribir. Rectificar crea la versión 2 y conserva la 1. El verificador recalcula H, D, la cadena y el sello y funciona sin acceso a Kanten (<code>diagramas/flujo_acta_firma.svg</code>). Lo que prueba es integridad y orden; no que la foto sea real, que el firmante sea quien dice ser ni que el trabajo estuviera bien hecho.</p>
+<h2>5. Cifrado y huella de manuales y fotos</h2>
+<ul>
+<li><strong>Manual o ficha.</strong> En el servidor, almacén cifrado en reposo por la plataforma, versión inmutable y ruta por tenant. En el dispositivo, cifrado con una clave no exportable. Su huella SHA-256 está en el registro y en un manifiesto firmado por el servidor. El dispositivo la comprueba al descargar y cada vez que abre el documento, y un trabajo periódico del servidor vuelve a calcularla.</li>
+<li><strong>Foto y capa de marcadores.</strong> Igual, con una URL de subida de un solo uso ligada al evento y a la huella esperada. La cola local está cifrada. El servidor recalcula la huella tras subir, de forma asíncrona, y si no coincide manda el objeto a cuarentena.</li>
+<li><strong>Acta PDF.</strong> Inmutable, con la huella en la ruta y H en el evento. No se guarda en el dispositivo; el resguardo provisional es local.</li>
+<li><strong>Cola de eventos.</strong> Cifrada con la clave del dispositivo y encadenada con el hash previo de su cadena local.</li>
+</ul>
+<p>El <strong>manifiesto de manuales</strong> lista documento, versión, hash, tamaño y aprobadores y lo firma una clave del servidor cuya parte pública está en la aplicación con su identificador. Sin manifiesto válido o con otra huella, el documento se bloquea y se registra <code>documento_verificacion_fallida</code>. Una versión nueva de un documento crítico exige la aprobación de dos administradores.</p>
+<p><strong>Límite del dispositivo.</strong> La clave de WebCrypto vive en el perfil del navegador y se pierde si el usuario borra los datos del sitio, con lo que se pierden los eventos y fotos aún no enviados. Se mitiga con <code>navigator.storage.persist()</code>, con la cola priorizada (eventos primero, fotos después), con un indicador permanente de pendientes y con la recomendación de sincronizar en cuanto haya red. En iPhone con la PWA sin instalar el sistema puede expulsar el almacenamiento tras un periodo de inactividad <strong><span class="b r">R</span></strong>, y el piloto lo mide (L3-D).</p>
+<p><strong>Borrado criptográfico.</strong> Cada foto puede cifrarse con una clave de datos envuelta por la del tenant; retirar la clave inutiliza el objeto y sus copias de seguridad. Es una opción <span class="b nv">NV</span> frente a borrar el objeto y purgar las copias tras su ciclo.</p>
+<h2>6. Modelo de amenazas</h2>
+<p>Para cada abuso se indica prevención, detección, respuesta y residuo. Los controles del servidor valen más que los del dispositivo, que puede estar manipulado.</p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Abuso concreto</th>
+<th>Prevención</th>
+<th>Detección</th>
+<th>Respuesta y residuo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AM-L3-01</td>
+<td><strong>Falsear una foto</strong>: fotografiar una pantalla, reutilizar la de otra orden, importar de la galería o generarla con IA</td>
+<td>Cámara en directo sin galería, marca en el píxel con orden, hora de ancla y código corto, huella y firma de dispositivo al capturar, sin posición en metadatos</td>
+<td>Huella exacta y similitud entre órdenes, foto importada marcada, hora incoherente con el paso, muestreo del supervisor</td>
+<td>Marcar, retener el cierre, revisión humana. Una puesta en escena cuidada o una foto generada no se detectan, y una PWA no da firma de procedencia <strong><span class="b r">R</span></strong></td>
+</tr>
+<tr>
+<td>AM-L3-02</td>
+<td><strong>Reabrir una orden cerrada</strong> para cambiar su resultado</td>
+<td>Sin transición desde CERRADA; trigger que rechaza eventos posteriores salvo corrección anexa; seguimiento en orden nueva</td>
+<td>Intentos rechazados en un registro de seguridad con límite de frecuencia; informe de correcciones por autor</td>
+<td>Alerta al administrador y acta rectificada v2 que conserva la v1. Un administrador puede crear una orden de seguimiento, pero queda vinculada y visible</td>
+</tr>
+<tr>
+<td>AM-L3-03</td>
+<td><strong>Saltarse la cualificación</strong>: cuenta ajena, caché sin red, cualificación falsa registrada, administrador cómplice</td>
+<td>Comprobación en asignación, inicio y dispositivo; caché con caducidad; registro y verificación por dos personas en tipos regulados; documento con huella; credencial personal</td>
+<td>Al sincronizar se revalida todo inicio y se marca "cualificación inválida"; informe de altas recientes y de las no verificadas</td>
+<td>Retener el cierre, avisar a supervisor y cliente, revisar las órdenes ejecutadas. Kanten no valida que el título sea auténtico y no evita compartir credenciales</td>
+</tr>
+<tr>
+<td>AM-L3-04</td>
+<td><strong>Alterar un manual</strong>: sustituirlo en el almacén, interceptarlo, cambiar la caché, servir una versión antigua peligrosa o subir uno falso</td>
+<td>Versiones inmutables, manifiesto firmado, huella al descargar y abrir, aprobación doble en críticos, retirada con aviso</td>
+<td>Fallo de huella en el dispositivo, trabajo periódico del servidor, versión usada anotada en cada orden</td>
+<td>Bloquear la versión, volver a la última válida, abrir incidente. Un manual malicioso con aprobaciones válidas lo detectan las personas</td>
+</tr>
+<tr>
+<td>AM-L3-05</td>
+<td><strong>Manipular el acta</strong>: cambiar el contenido antes de firmar, editar el PDF, reutilizar una firma, suplantar al firmante o negar haberla hecho</td>
+<td>Acta generada en el servidor desde la carga canónica, firma ligada a D, PDF inmutable con H, sello por lote</td>
+<td>Verificador y comprobación de D contra los eventos</td>
+<td>No generar el acta, avisar, retener la evidencia. La firma simple puede repudiarse: se refuerza con código al correo y, en Crítico, con firma cualificada</td>
+</tr>
+<tr>
+<td>AM-L3-06</td>
+<td><strong>Manipular la dosificación</strong>: subir la dosis alterando una ficha, inventar una dosis o saltarse el recálculo</td>
+<td>Fichas versionadas editables solo por administrador, máximo duro, recálculo en servidor, excepción solo del supervisor</td>
+<td>Diferencia cliente y servidor, historial de fichas, dosis atípicas</td>
+<td>Retener la orden y avisar a prevención. Una ficha mal cargada de buena fe produce dosis erróneas: la valida el cliente</td>
+</tr>
+<tr>
+<td>AM-L3-07</td>
+<td><strong>Acceso cruzado</strong> entre tenants o empresas: enviar otro <code>tenant_id</code>, enumerar identificadores, compartir una URL firmada</td>
+<td><code>tenant_id</code> solo del claim, RLS en cada tabla y cubo, identificadores aleatorios, URL de vida corta ligadas a rol</td>
+<td>Pruebas de dos tenants en cada migración y alertas de rechazos</td>
+<td>Un solo acceso cruzado detiene el piloto. Una URL válida reenviada sigue funcionando durante su vida corta</td>
+</tr>
+<tr>
+<td>AM-L3-08</td>
+<td><strong>Repetición y duplicados</strong>: reenviar eventos o fabricar uno con el identificador de otro</td>
+<td><code>event_id</code> idempotente, firma de dispositivo, ventana de antigüedad, contador de la placa</td>
+<td>Duplicados, huecos y retrocesos en la cadena del dispositivo</td>
+<td>Cuarentena y revisión</td>
+</tr>
+<tr>
+<td>AM-L3-09</td>
+<td><strong>Dispositivo robado o revocado</strong> que sigue enviando</td>
+<td>Dispositivo registrado y revocable, borrado local ordenado, caducidad de caché</td>
+<td>Rechazo de firma, primer uso marcado</td>
+<td>Revocar, borrar en remoto, revisar eventos previos. Los legítimos anteriores a la revocación siguen la regla de L1</td>
+</tr>
+<tr>
+<td>AM-L3-10</td>
+<td><strong>Borrar evidencia</strong>: eliminar fotos, vaciar la cola o borrar datos del sitio</td>
+<td>Fotos solo se retiran con evento, autor y motivo y conservan huella; sin permiso DELETE; copia local priorizada</td>
+<td>Huella sin objeto, hueco en la secuencia del dispositivo</td>
+<td>Registrar y conservar copias según política. Lo que no salió del dispositivo antes de borrarlo se pierde</td>
+</tr>
+<tr>
+<td>AM-L3-11</td>
+<td><strong>Abusar de los conflictos</strong>: reasignar para descartar trabajo o cerrar dos veces</td>
+<td>Eventos siempre aceptados y marcados, propuestas pendientes, cuarentena visible</td>
+<td>Informes de reasignaciones tardías y cierres duplicados</td>
+<td>Revisión del supervisor. La colusión entre supervisor y dispatcher requiere auditoría humana</td>
+</tr>
+<tr>
+<td>AM-L3-12</td>
+<td><strong>Escalada y abuso de soporte</strong>: un operario edita plantillas, un empleado de Kanten lee fotos</td>
+<td>Mínimo privilegio, funciones por rol, soporte con motivo en el libro y autorización del administrador para fotos y actas</td>
+<td>Auditoría de administración e informe de accesos de soporte</td>
+<td>Revocar y avisar al cliente. El abuso interno de Kanten solo se cubre del todo en G5</td>
+</tr>
+<tr>
+<td>AM-L3-13</td>
+<td><strong>Cierres sin firma sistemáticos</strong></td>
+<td>Motivo obligatorio y aprobación del supervisor</td>
+<td>Porcentaje de cierres sin firma por sede y persona</td>
+<td>Revisión del administrador y del cliente</td>
+</tr>
+<tr>
+<td>AM-L3-14</td>
+<td><strong>Inyección y fuga</strong>: scripts o caracteres especiales en descripciones, nombres de archivo o acta; datos en la lectura en voz alta</td>
+<td>Codificación de salida, límites de tamaño y tipo, plantilla de acta con escape, voces locales</td>
+<td>Pruebas con entradas hostiles en cada versión y análisis estático</td>
+<td>Corregir y revisar actas. Fijar y revisar las versiones de las dependencias</td>
+</tr>
+<tr>
+<td>AM-L3-15</td>
+<td><strong>Colusión</strong> entre operario y encargado: firmar un acta de trabajo no hecho</td>
+<td>Ninguna criptografía lo evita</td>
+<td>Anomalías (duraciones atípicas, fotos repetidas, actas en serie), muestreo y auditoría del cliente</td>
+<td><strong>Abierto en todos los niveles</strong>, igual que la colusión humana del modelo de presencia</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Datos personales</h2>
+<p>Kanten actúa como encargado y el cliente como responsable, con contrato de encargo y lista de subencargados (<code>06_legal_y_datos.md</code>). L3 aplica el mínimo de datos.</p>
+<ul>
+<li><strong>Identificación del trabajador y su dispositivo:</strong> para asignar y atribuir eventos. Identificador interno en los eventos y nombre en tabla aparte. El cliente final solo lo ve si el tenant lo decide.</li>
+<li><strong>Posición:</strong> solo en el evento y con su precisión, sin seguimiento continuo y sin posición en los metadatos de las fotos.</li>
+<li><strong>Fotos:</strong> instrucción de no fotografiar personas ni objetos personales, zonas que las prohíben, JPEG sin metadatos y retención por categoría. Las personas que aparezcan son datos personales: el supervisor puede retirar la foto con evento y motivo, conservando la huella.</li>
+<li><strong>Firma manuscrita y datos del firmante:</strong> solo la forma de los trazos, sin presión ni velocidad, porque la firma dinámica podría ser dato biométrico <strong>[NV, abogado]</strong>. Nombre y cargo; el documento de identidad es opcional.</li>
+<li><strong>Cualificaciones:</strong> tipo, vigencia y documento con huella, sin datos de salud.</li>
+<li><strong>Voz:</strong> solo salida, local, sin captura de audio. <strong>Biometría:</strong> no se usa.</li>
+</ul>
+<p>Un hash asociado a un contexto puede ser seudónimo y debe tratarse así aunque no permita reconstruir la foto <strong><span class="b nv">NV</span></strong>.</p>
+<h2>8. Auditoría</h2>
+<p>El registro de administración es de solo inserción y guarda: publicación y retirada de reglas y plantillas con su vista previa de impacto, cambios de roles, altas y verificaciones de cualificaciones, cambios de fichas de producto, publicación de manuales con sus aprobadores, altas y revocaciones de dispositivos, asignaciones masivas, exportaciones y todo acceso de soporte con su motivo. El administrador y el auditor temporal pueden consultarlo; el SuperAdmin solo en el ámbito de soporte autorizado. Un informe de anomalías de uso cubre cierres sin firma, correcciones por autor, altas de cualificación recientes, reasignaciones tardías y accesos de soporte.</p>
+<h2>9. Retención</h2>
+<p>La retención es del cliente como responsable. Kanten ofrece valores por defecto, que un abogado debe revisar y que el administrador puede acortar o ampliar dentro del marco legal. Como orientación, las acciones personales sin plazo especial prescriben a los cinco años desde que puede exigirse la obligación <strong>[V, Código Civil, artículo 1964.2, texto de la Ley 42/2015]</strong>; no es un mandato de conservación.</p>
+<table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Propuesta por defecto <strong><span class="b nv">NV</span></strong></th>
+<th>Tras el plazo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eventos del libro y huellas</td>
+<td>Duración del contrato más el plazo del tenant</td>
+<td>Se conservan hash y metadatos sin datos personales</td>
+</tr>
+<tr>
+<td>Actas PDF, paquetes de evidencia y trazos de firma</td>
+<td>Cinco años desde el cierre</td>
+<td>Borrado del objeto; quedan evento y huella</td>
+</tr>
+<tr>
+<td>Fotos</td>
+<td>Doce meses desde el cierre, o más si el contrato lo exige</td>
+<td>Retirada con evento y motivo, huella conservada</td>
+</tr>
+<tr>
+<td>Manuales y fichas</td>
+<td>Mientras exista la versión en uso y las órdenes que la citan</td>
+<td>Archivo de solo lectura</td>
+</tr>
+<tr>
+<td>Documentos de cualificación</td>
+<td>Mientras sean vigentes y hasta el plazo del cliente</td>
+<td>Borrado con huella conservada</td>
+</tr>
+<tr>
+<td>Auditoría y copias de seguridad</td>
+<td>Igual que el libro; copias con ciclo corto y documentado</td>
+<td>Purga al vencer; cadena verificada tras restaurar</td>
+</tr>
+</tbody>
+</table>
+<p>La ley exige además que, al suprimir o rectificar, el responsable bloquee los datos (reservarlos sin tratarlos ni visualizarlos) durante el plazo de prescripción de las responsabilidades y los destruya después <strong>[V, LOPDGDD, artículo 32]</strong>. Por eso el borrado de una persona pasa por un estado "bloqueado" con acceso restringido y no por una destrucción inmediata, algo que un abogado debe confirmar por categoría. Una retención legal del cliente suspende cualquier borrado de lo afectado. Los eventos solo contienen identificadores y huellas, de modo que anonimizar a una persona no rompe la cadena. En la baja del cliente se sigue <code>04_puesta_en_marcha_y_soporte.md</code>, sección 9.</p></section><section class="part"><p class="note">Parte 4</p><h1>L3, puesta en marcha y soporte</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Cómo se da de alta a un cliente, se cargan sus activos y plantillas, se etiqueta, se forma, se da soporte, se mantiene el parque de equipos y etiquetas y se sale. Los plazos, las duraciones y los reparos son propuestas <span class="b nv">NV</span> que se validan en el piloto. Muchos documentos que aquí se citan, como los contratos y la política de uso aceptable, no existen todavía y figuran como requisitos previos al primer cliente de pago (plan, sección 7).</p>
+<h2>1. Fases de la implantación</h2>
+<ol start="0">
+<li><strong>Cualificación</strong> (comercial con operaciones): encaje por los ejes E01 a E17 del marco y clasificación simple, compleja o combinada.</li>
+<li><strong>Contrato</strong> (dirección y abogado): términos de servicio, contrato de encargo, política de uso aceptable, garantía y soporte, con la aceptación registrada por tenant.</li>
+<li><strong>Alta del tenant</strong> (operaciones de Kanten): empresas, sedes, zonas, roles y módulos por flag.</li>
+<li><strong>Activos</strong> (cliente con apoyo): importación y etiquetas QR.</li>
+<li><strong>Plantillas y reglas</strong> (administrador del cliente): adopción de las estándar y adaptación con prevención.</li>
+<li><strong>Cualificaciones y manuales</strong> (administrador y prevención): carga, huellas y verificación.</li>
+<li><strong>Dispositivos y usuarios</strong>: registro, passkeys y alternativa al móvil personal.</li>
+<li><strong>Etiquetado</strong> (instalador): placas NFC en activos si el plan las incluye, con acta de instalación.</li>
+<li><strong>Formación</strong> por rol y registro de quién se formó.</li>
+<li><strong>Piloto</strong> en uno o dos centros con órdenes reales e informe contra los criterios de aceptación.</li>
+<li><strong>Despliegue</strong> del resto de sedes por lotes.</li>
+</ol>
+<h2>2. Alta del cliente</h2>
+<p>Antes de crear datos, se cierran: los términos de servicio, que establecen que Kanten es proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal del trabajo es del cliente (<code>CLAUDE.md</code>, sección 6); el contrato de encargo del tratamiento con anexo de seguridad, subencargados y plazo de aviso de brecha; el kit de evaluación de impacto para el cliente y la información previa a trabajadores, que se reutilizan de L1; y una política de uso aceptable que incluya no fotografiar personas ni objetos personales, no compartir credenciales y no usar L3 para trabajo sin alta. Kanten no escribe esos textos en este paquete.</p>
+<p>El tenant se crea con el módulo L3 activado por flag. El administrador del cliente recibe una invitación y registra su passkey. Se configuran empresas (si hay subcontratas), sedes y zonas, y los roles. En operaciones multiempresa se decide antes de importar nada si habrá un tenant con empresas hijas o tenants federados (decisión abierta 6), porque no se puede cambiar después sin migrar datos.</p>
+<h2>3. Carga de activos</h2>
+<p>La plantilla de importación es un CSV con una fila por activo: identificador del cliente, nombre, sede, zona, activo padre, categoría, número de serie, fabricante, modelo, criticidad, plantilla de mantenimiento asociada y observaciones. La importación valida, antes de guardar: sede y zona existentes, jerarquía sin ciclos, identificadores del cliente sin duplicados y campos obligatorios. Muestra un informe de errores por fila y no guarda nada si el tenant elige "todo o nada". Cada activo recibe un identificador opaco aleatorio que es el que aparece en el QR, de modo que el código no revela nombre, sede ni cliente y solo resuelve para un usuario autenticado con alcance. Una hoja imprimible por sede reúne los QR con el nombre del activo y la zona.</p>
+<p>Se recomienda empezar por los activos críticos de una sede piloto, validar la jerarquía y las plantillas, y ampliar después por lotes. La baja de un activo es un estado, conserva todo su historial y retira su etiqueta del servicio.</p>
+<h2>4. Plantillas, cualificaciones y manuales</h2>
+<p><strong>Plantillas.</strong> El administrador adopta las estándar (PL-L3-01 a PL-L3-06), las duplica y las adapta con el servicio de prevención del cliente. Cada plantilla pasa por un entorno de ensayo con órdenes ficticias antes de publicarse. Las de seguridad y las que exigen cualificación requieren una segunda persona que apruebe. La versión publicada es la que verán los operarios; las órdenes ya asignadas conservan la suya.</p>
+<p><strong>Cualificaciones.</strong> Se cargan por tipo, con vigencia y documento, y se verifican por una persona distinta a la que las registró. Hasta que haya verificación, el trabajador no podrá ser asignado a trabajos que las exijan. El cliente decide qué documentos acepta como prueba.</p>
+<p><strong>Manuales y fichas.</strong> Cada documento se sube, recibe su huella y, si es de tipo crítico, necesita la aprobación de dos administradores. Se vincula a activos y plantillas. La prueba de aceptación comprueba que un dispositivo sin red abre el documento y que una versión modificada a mano se bloquea.</p>
+<h2>5. Etiquetado de activos</h2>
+<p>El etiquetado reutiliza el paquete del modelo C, que es la referencia para la visita previa, la ubicación, las superficies, la antimanipulación, la provisión, la prueba y la sustitución (<code>docs/paquetes/modelo_c/</code>, guía de instalación, secciones 1 a 8). L3 cambia el objeto etiquetado, que ya no es una puerta sino un equipo, y eso modifica varias decisiones:</p>
+<ul>
+<li><strong>Dónde:</strong> en el propio equipo o su soporte, a una altura de trabajo. La franja de 0,80 a 1,20 m del paquete es un criterio por analogía y solo aplica si el activo es de uso público.</li>
+<li><strong>Superficie:</strong> muy a menudo metal, con separador de ferrita obligatorio y prueba de lectura antes de fijar. Con calor, vibración o humedad, soporte y adhesivo según la ficha del fabricante <strong><span class="b nv">NV</span></strong>.</li>
+<li><strong>Antimanipulación:</strong> cubierta o soporte atornillado. No se encontró una etiqueta NTAG 424 DNA antimanipulación en ShopNFC ni en rfid.it, y NXP solo vende el chip TagTamper en oblea <strong>[V, informe G]</strong>. Identiv lista inlays NTAG 424 DNA TT y Tageos ofrece sellos antimanipulación con un chip sin contrastar con SUN, sin distribución europea ni stock confirmados <strong><span class="b r">R</span></strong>: hay que pedirles presupuesto.</li>
+<li><strong>Herramienta de provisión:</strong> el tipo de etiqueta pasa de entrada, salida y ronda a incluir "activo" (propuesta), vinculado al identificador del activo y con la lista de activos del lote.</li>
+<li><strong>Respaldo:</strong> un QR resistente junto a la placa, porque el iPhone no lee NFC desde el cliente web (un contenedor nativo lo resolvería) y una placa dañada no debe parar el trabajo.</li>
+</ul>
+<p>Del chip importa lo verificado: UID de 7 bytes, contador de 24 bits y uno solo por chip, MAC truncado a 8 bytes, clave de fábrica de ceros, y contador que al llegar a su máximo deja de permitir lecturas sin autenticar <strong>[V, informe G]</strong>. La verificación la hace el servidor, la herramienta de Kanten es la única que escribe claves y no se usan aplicaciones de terceros. Una etiqueta no se reasigna a otro activo: sustituir un equipo exige revocarla y provisionar otra, para no mezclar historiales. Cada instalación se cierra con una foto del punto con la placa colocada, enlazada al registro, y una prueba de lectura con el dispositivo de un operario real. Sin foto, el alta no se cierra.</p>
+<h2>6. Formación</h2>
+<p>Kanten forma en el uso de la herramienta y no sustituye a la formación preventiva que el empresario debe dar a cada trabajador <strong>[V, Ley 31/1995, artículo 19]</strong>. Propuesta <strong><span class="b nv">NV</span></strong>: el operario hace una práctica de unos 60 minutos con una orden de ensayo (descarga, identificar activo, tarjeta única, foto de seguridad, dosificación, incidencia, firma, qué hacer sin red y ante un conflicto) y recibe una tarjeta de bolsillo; el supervisor, una sesión de unos 90 minutos sobre revisión, conflictos, cierres sin firma y puente de cuadrilla; el dispatcher y el administrador, sesiones prácticas con acompañamiento en las primeras semanas; y el encargado del cliente, una guía de una página sobre qué firma. La evaluación es completar una orden de ensayo sin ayuda, y se registra quién se formó y cuándo.</p>
+<h2>7. Soporte e incidencias</h2>
+<p>Los niveles de soporte, la reposición y la garantía siguen la estructura del paquete del modelo C (documento 04, apartado C), con plazos <strong>por definir</strong>. Severidades propuestas: <strong>S1</strong>, acceso cruzado entre tenants, acta con huella que no verifica, cualificación que bloquea a todos los trabajadores de un cliente o eventos perdidos, con atención inmediata y aviso al cliente en menos de 24 horas si hay brecha <strong>[R, plan]</strong>; <strong>S2</strong>, un centro no puede iniciar o cerrar órdenes, fotos que no suben o manual bloqueado; <strong>S3</strong>, conflictos sin resolver, lectura intermitente de etiquetas o ficha dudosa; <strong>S4</strong>, consultas y mejoras.</p>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa probable</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No puede iniciar una orden</td>
+<td>Cualificación caducada o revocada, o caché vencida</td>
+<td>Comprobar vigencia y descargar de nuevo; si falta la cualificación, reasignar. No hay forma de saltar el bloqueo</td>
+</tr>
+<tr>
+<td>Las fotos no suben</td>
+<td>Sin red, cuota llena o huella distinta</td>
+<td>Ver la cola; con cuarentena, revisar con el supervisor sin descartar</td>
+</tr>
+<tr>
+<td>Manual bloqueado</td>
+<td>Huella distinta a la del manifiesto</td>
+<td>Incidente de seguridad: no desbloquear a mano y volver a la última versión válida</td>
+</tr>
+<tr>
+<td>El QR o la placa no leen</td>
+<td>Etiqueta dañada, metal sin separador, NFC apagado</td>
+<td>Limpiar, reimprimir, usar la otra vía; si falla, revocar y reponer (bloque A del modelo C)</td>
+</tr>
+<tr>
+<td>El acta no se genera</td>
+<td>D no coincide o faltan fotos</td>
+<td>Revisar el conflicto; no editar el acta</td>
+</tr>
+<tr>
+<td>iPhone sin NFC</td>
+<td>Limitación del navegador</td>
+<td>QR y, si se necesita G4, móvil Android de empresa o contenedor nativo más adelante</td>
+</tr>
+</tbody>
+</table>
+<p>Cada incidencia tiene registro con tenant, gravedad, evidencia y cierre. Un soporte que necesite ver datos de negocio abre un acceso con motivo que queda en el libro.</p>
+<h2>8. Ciclo de vida de equipos y etiquetas</h2>
+<p><strong>Equipos.</strong> Móviles, tabletas de firma y PDA pasan por los estados en stock, entregado, activo, en reparación, revocado y retirado. El alta registra la clave pública y el titular; la baja revoca la clave y ordena el borrado local, y si el equipo es alquilado se recoge con acta y borrado certificado. Un equipo perdido se revoca de inmediato (Kill Switch). Residuos, garantía y custodia siguen el paquete del modelo C, pendientes de abogado.</p>
+<p><strong>Etiquetas.</strong> Estados: reserva, activa, revocada y retirada. Una de repuesto se provisiona con antelación y se activa sin provisión en campo. El responsable del centro comprueba cada mes que está en su sitio, limpia, con un toque de prueba; las revisiones trimestral, semestral y anual del paquete del modelo C se adaptan a equipos con desgaste <strong><span class="b nv">NV</span></strong>. Kanten vigila etiquetas sin lecturas durante varios días en un activo en servicio y las que acumulan lecturas rechazadas, y las trata como posible daño o manipulación. Hasta que NXP aclare si los incrementos del contador cuentan como ciclos de escritura, el horizonte prudente es de 200.000 lecturas <strong>[R, informe G]</strong>, y en activos de uso muy intensivo conviene prever la sustitución. Las plantillas y manuales retirados por seguridad avisan al sincronizar, y las claves de firma se rotan conservando las antiguas.</p>
+<h2>9. Plan de salida</h2>
+<p>La baja de un cliente es un proceso definido en el contrato:</p>
+<ol>
+<li><strong>Aviso y congelación.</strong> Se suspenden nuevas órdenes y se fija una fecha de salida.</li>
+<li><strong>Exportación.</strong> El cliente recibe, en formatos abiertos, sus activos, plantillas, reglas, cualificaciones, órdenes, actas PDF, fotos, huellas, la prueba de cadena, los sellos de tiempo y el verificador de hashes. Un cliente que migra a otro sistema tiene CSV y JSON de activos, plantillas y órdenes.</li>
+<li><strong>Verificación.</strong> El cliente comprueba el paquete con el verificador, sin Kanten.</li>
+<li><strong>Revocación.</strong> Se revocan todos los dispositivos y etiquetas, con borrado local ordenado, y se cierran los accesos.</li>
+<li><strong>Custodia.</strong> Un periodo de solo lectura hasta cumplir el plazo que el cliente haya fijado o hasta la entrega documentada.</li>
+<li><strong>Borrado.</strong> Se borran los datos personales y los objetos (borrado criptográfico si aplica) y se conservan solo hashes y metadatos sin datos personales cuando el cliente lo pida, para que la cadena siga siendo verificable. Se expide un certificado de borrado.</li>
+<li><strong>Equipos.</strong> Se recoge el hardware alquilado con acta; las etiquetas vendidas quedan del cliente, revocadas en el servicio.</li>
+<li><strong>Retención legal.</strong> Si el cliente declara una retención, se suspende el borrado de lo afectado.</li>
+</ol>
+<p><strong>Salida de un trabajador.</strong> Se revoca su dispositivo, sus cualificaciones pasan a inactivas y su historial se conserva atribuido a su identificador interno. Si pide supresión de sus datos, se anonimiza la tabla personal sin romper los eventos.</p></section><section class="part"><p class="note">Parte 5</p><h1>L3, plan de pruebas</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Propuesta pendiente de aprobación. Nada de lo que se prueba está implementado: los resultados esperados describen el diseño de <code>02_producto_y_roles.md</code> y <code>03_datos_y_seguridad.md</code>, no un comportamiento observado. Impresión: A4 vertical hasta la sección 7 y A4 horizontal para las hojas de la sección 8.</p>
+<h2>0. Cómo leer este plan</h2>
+<p><strong>Marcas.</strong> Todos los umbrales y resultados esperados son <span class="b nv">NV</span>: propuestas que el equipo aprueba o corrige antes del piloto. Los datos ya verificados citan su origen.</p>
+<p><strong>Identificadores.</strong> <code>L3-F</code> funcional, <code>L3-O</code> sin red y sincronización, <code>L3-S</code> seguridad y ataques, <code>L3-U</code> usabilidad y accesibilidad, <code>L3-D</code> dispositivos y <code>L3-R</code> rendimiento. Requisitos <code>RQ-L3-nn</code>, amenazas <code>AM-L3-nn</code> (de <code>03_datos_y_seguridad.md</code>) y criterios <code>CA-L3-nn</code>. La columna <strong>HW</strong> con ● indica hardware real. Prioridad: P1 bloquea el piloto, P2 debe resolverse antes de ampliar, P3 mejora. Detección: Detecta (el servidor rechaza o el verificador lo revela), Marca (se acepta con baja confianza y va a revisión humana) y No detecta.</p>
+<p><strong>Herencia.</strong> L3 no repite lo que ya cubre el plan del modelo C (<code>docs/paquetes/modelo_c/fuentes_editables/03_plan_pruebas.md</code>): lectura de la placa, banco con lector USB, modelo de tiempo, Kill Switch, ataques al mensaje NFC y cadena. Aquí se prueba lo que L3 añade. Si se activa el modelo G, se añade una prueba de recogida de eventos de un compañero sin red.</p>
+<h2>1. Alcance y entornos</h2>
+<p>Dentro: ciclo de vida, asignación, ejecución guiada, fotos, dosificación, cualificaciones, conflictos, actas y firma, manuales, activos, reglas, auditoría y retención. Fuera: facturación y costes, visión por ordenador, reconocimiento de voz y validez jurídica de la firma (véase <code>06_legal_y_datos.md</code>). Entornos: <strong>E1</strong> servidor de pruebas con simulador de dispositivos; <strong>E2</strong> dispositivos y etiquetas reales; <strong>E3</strong> piloto con trabajadores reales, que exige revisión jurídica previa y las condiciones éticas de la sección 9.4 del plan del modelo C. Los datos son ficticios.</p>
+<h2>2. Pruebas funcionales (L3-F)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba y pasos</th>
+<th>Resultado esperado</th>
+<th>HW</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L3-F-01</td>
+<td>El encargado crea una solicitud y el dispatcher la valida</td>
+<td>SOLICITADA y ABIERTA con evento y autor; sin sede no se acepta</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-02</td>
+<td>Un plan preventivo genera su orden; ejecutar el plan dos veces</td>
+<td>Una sola orden por ventana</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-03</td>
+<td>Asignar una orden con cualificación exigida a quien la tiene y a quien no; probar la autoasignación con la regla activa e inactiva</td>
+<td>Se rechaza sin cualificación; la autoasignación solo con regla activa</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-04</td>
+<td>Iniciar tocando la placa NFC del activo (Android)</td>
+<td>Ancla NFC y G4, activo correcto, cualificación comprobada</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-05</td>
+<td>Iniciar con QR en iPhone y Android; leer el QR de otro activo</td>
+<td>G1 registrado; el activo equivocado da aviso y no inicia</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-06</td>
+<td>Recorrer la tarjeta única e intentar saltar un paso obligatorio</td>
+<td>Un paso por pantalla en el orden de la plantilla; no se salta</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-07</td>
+<td>Paso de seguridad: avanzar sin foto, hacerla y confirmar con la casilla</td>
+<td>Bloqueado hasta foto y casilla; solo cámara en directo</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-08</td>
+<td>Dibujar marcadores sobre la foto</td>
+<td>Capa SVG aparte; la huella de la original no cambia</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-F-09</td>
+<td>Pausar con motivo, reanudar y crear una incidencia en ejecución</td>
+<td>Eventos con motivo; orden de seguimiento o solicitud vinculada</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-F-10</td>
+<td>Calcular dosis con los vectores de la hoja 8.4</td>
+<td>Valores idénticos al esperado, con redondeo y unidades de la ficha</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-11</td>
+<td>Dosis bajo el mínimo y sobre el máximo, excepción de supervisor, y medición fuera de rango</td>
+<td>Aviso, bloqueo sobre el máximo, excepción solo del supervisor con autor</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-12</td>
+<td>Finalizar con pasos obligatorios pendientes</td>
+<td>El servidor rechaza <code>ejecucion_finalizada</code></td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-13</td>
+<td>Generar el acta de una orden completa</td>
+<td>Campos de la sección 9 de <code>02_producto_y_roles.md</code>, huellas D y H y evento <code>acta_generada</code></td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-14</td>
+<td>El cliente firma el acta</td>
+<td>Firma ligada a D; orden CERRADA</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-15</td>
+<td>Cierre sin firma con motivo</td>
+<td>El supervisor aprueba; el informe distingue estos cierres</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-16</td>
+<td>Exportar el paquete y verificarlo con el verificador</td>
+<td>Huellas, cadena y sello confirmados sin acceso a Kanten</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-17</td>
+<td>Intentar reabrir una cerrada; crear seguimiento; rectificar el acta; corregir con autor y motivo</td>
+<td>Rechazo; orden nueva vinculada; acta v2 conserva v1; el evento original no cambia</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-18</td>
+<td>Cancelar una orden en ejecución</td>
+<td>CANCELADA con motivo; lo ejecutado se conserva</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-F-19</td>
+<td>Leer en voz alta un paso y una dosis</td>
+<td>Lectura correcta en español con unidades; sin voz local, botón desactivado</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-F-20</td>
+<td>Importar activos con errores, dar de baja uno y asociar una etiqueta</td>
+<td>Informe por fila; la baja conserva el historial</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-21</td>
+<td>Publicar una versión nueva de plantilla y retirar otra</td>
+<td>Las órdenes asignadas conservan su versión; la retirada avisa y bloquea el cierre</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-22</td>
+<td>Matriz de vistas por rol, incluidos cliente y auditor</td>
+<td>Coincide con el mapa de roles</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-23</td>
+<td>Cambiar una regla en tres niveles</td>
+<td>Precedencia y límites respetados, vista previa, vigencia futura, sin efecto en cerradas</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-F-24</td>
+<td>Aplicar una política de retención de prueba y anonimizar a una persona</td>
+<td>Foto retirada con evento y huella; cadena verifica; persona anonimizada</td>
+<td></td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Pruebas sin red y de sincronización (L3-O)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba y pasos</th>
+<th>Resultado esperado</th>
+<th>HW</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L3-O-01</td>
+<td>Descargar el día, activar modo avión, ejecutar una orden completa y sincronizar</td>
+<td>Cero eventos perdidos; plantilla y manuales usables sin red</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-02</td>
+<td>Hacer fotos sin red y sincronizar con cobertura limitada</td>
+<td>Eventos primero y fotos después; el cierre se retiene hasta que suben con huella coincidente</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-03</td>
+<td>Reenviar el mismo lote de eventos</td>
+<td>Una sola fila por <code>event_id</code></td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-04</td>
+<td>Reiniciar navegador y dispositivo en plena ejecución y llenar el almacenamiento</td>
+<td>Sin pérdida de cola ni de estado; aviso previo y prioridad a eventos</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-05</td>
+<td>Iniciar con caché de cualificación válida y con caché caducada sin red</td>
+<td>Inicia en el primer caso; bloquea y explica en el segundo</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-06</td>
+<td>Revocar una cualificación con el trabajador sin red</td>
+<td>El inicio queda "inválido" al sincronizar, cierre retenido, aviso al supervisor</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-07</td>
+<td>Dos dispositivos editan campos de la misma orden sin red</td>
+<td>Sin solape se combinan; con solape, propuesta pendiente; nada se pierde</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-08</td>
+<td>Reasignar o cancelar mientras se ejecuta sin red</td>
+<td>Eventos aceptados con marca "tras reasignación" o estado CANCELADA con aviso</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-09</td>
+<td>Cerrar la misma orden desde dos dispositivos</td>
+<td>Cierra el primero; el segundo va a cuarentena visible</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-10</td>
+<td>Publicar un manual o plantilla nuevo durante el offline e interrumpir una descarga grande</td>
+<td>El evento cita la versión usada con marca "versión anterior"; la descarga reanuda y verifica la huella</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-O-11</td>
+<td>Alterar a mano un manual en la caché local</td>
+<td>Huella distinta, documento bloqueado, aviso</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-12</td>
+<td>Firmar sin red, emitir el resguardo y sincronizar</td>
+<td>Resguardo con marca de agua; el acta final coincide con D, o conflicto</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-13</td>
+<td>Cambiar el reloj del dispositivo en plena ejecución</td>
+<td>Tiempo sospechoso o no anclado</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-O-14</td>
+<td>Revocar un dispositivo con eventos pendientes</td>
+<td>Se aplica la política de L1 (vaciar y borrar, o borrar) y se registra</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Pruebas de seguridad y ataques (L3-S)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba y pasos</th>
+<th>Resultado esperado</th>
+<th>Detección</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L3-S-01</td>
+<td>Con el usuario del tenant A leer cada tabla y cubo del tenant B</td>
+<td>Cero filas y cero objetos</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-02</td>
+<td>Insertar con el <code>tenant_id</code> de otro en la carga</td>
+<td>Ignorado o rechazado; vale el claim</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-03</td>
+<td>Consulta de integración continua que lista tablas sin política</td>
+<td>Falla la fusión si hay alguna</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-04</td>
+<td>Operario lee órdenes ajenas; cliente final lee datos personales</td>
+<td>Cero filas</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-05</td>
+<td>UPDATE y DELETE sobre el libro con cada rol y con el rol de servicio</td>
+<td>Rechazados por permisos y por trigger</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-06</td>
+<td>Enviar un hash calculado por el cliente</td>
+<td>Se ignora; el servidor calcula el suyo</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-07</td>
+<td>Alterar una fila del libro en una copia y restaurar otra</td>
+<td>El verificador localiza la alteración; la cadena verifica tras restaurar</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-08</td>
+<td>Enviar eventos posteriores a <code>orden_cerrada</code></td>
+<td>Rechazados salvo corrección anexa</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-09</td>
+<td>Llamar directamente a la función de inicio sin cualificación vigente</td>
+<td>Rechazo con registro de seguridad</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-10</td>
+<td>Registrar y verificar una cualificación con un solo usuario, sin permiso o sin documento</td>
+<td>Rechazado en tipos regulados</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-11</td>
+<td>Importar una foto de la galería</td>
+<td>Marcada "importada"; no cuenta como foto de seguridad</td>
+<td>Marca</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-12</td>
+<td>Reutilizar la misma foto en otra orden, y una copia recomprimida</td>
+<td>Duplicado probable en la exacta y, si se implementa similitud, en la recomprimida</td>
+<td>Marca</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-S-13</td>
+<td>Subir un JPEG cuya huella no coincide con la del evento</td>
+<td>Cuarentena y cierre retenido</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-14</td>
+<td>Usar una URL firmada caducada, de otro tenant o de otro rol</td>
+<td>Rechazo; sin listado de cubo</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-15</td>
+<td>Sustituir un manual en el almacén, presentar un manifiesto alterado y publicar un manual crítico con una sola aprobación</td>
+<td>El trabajo periódico lo detecta; la firma del manifiesto no valida; la publicación se rechaza</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-16</td>
+<td>Cambiar bytes del PDF, cambiar la carga antes de firmar y reutilizar trazos en otra acta</td>
+<td>Falla H en el verificador; no se genera el acta por D distinta; la firma ligada a D se rechaza</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-17</td>
+<td>Editar una ficha sin permiso y enviar una dosis sin recálculo</td>
+<td>Rechazo y diferencia marcada</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-18</td>
+<td>Revocar un dispositivo y enviar con él; reenviar un evento ajeno; suplantar un dispositivo</td>
+<td>Rechazo en el tiempo de <span class="id">CA-08</span> del modelo C; fallo de firma; hueco en la cadena</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-19</td>
+<td>Operario intenta publicar plantilla o regla; soporte pide fotos sin autorización ni motivo</td>
+<td>Rechazo y anotación; con motivo y autorización, registrado en el libro</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-20</td>
+<td>Retirar una foto</td>
+<td>Evento con autor y motivo, huella conservada, objeto no descargable</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-21</td>
+<td>Entradas hostiles en descripciones, nombres de archivo y texto del acta</td>
+<td>Escapadas, sin ejecución, acta íntegra</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-22</td>
+<td>Ejecutar la lectura con solo voces remotas disponibles</td>
+<td>Desactivada; ningún texto sale del dispositivo</td>
+<td>Detecta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-S-23</td>
+<td>Generar en serie cierres sin firma, correcciones y altas de cualificación</td>
+<td>El informe de anomalías los destaca</td>
+<td>Marca</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-S-24</td>
+<td>Prueba de penetración externa antes de ofrecer Crítico</td>
+<td>Sin hallazgos críticos abiertos</td>
+<td>n/a</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<p>La colusión (AM-L3-15) no tiene prueba de detección completa y se documenta como "No detecta" en el acta de riesgos del piloto.</p>
+<h2>5. Usabilidad, dispositivos y rendimiento</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>HW</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L3-U-01</td>
+<td>Un operario nuevo completa una orden simple sin ayuda</td>
+<td>Éxito sin asistencia en la mayoría de los casos</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-U-02</td>
+<td>Uso con guantes y pantalla húmeda</td>
+<td>Botones accesibles y fotos posibles</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-U-03</td>
+<td>Preguntar por qué está bloqueado un paso de seguridad</td>
+<td>El operario explica la razón con sus palabras</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-U-04</td>
+<td>Calculadora con un usuario no técnico y un error de unidad inducido</td>
+<td>Dosis correcta; el error provoca aviso</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-U-05</td>
+<td>Lectura en voz alta en ambiente ruidoso</td>
+<td>Valores comprendidos</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-U-06</td>
+<td>El cliente firma en móvil o tableta y explica qué firma</td>
+<td>Entiende que firma un resumen del trabajo</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-U-07</td>
+<td>Lector de pantalla, texto al 200 % y contraste</td>
+<td>Flujo de ejecución completable</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-U-08</td>
+<td>Supervisor y dispatcher resuelven conflictos y asignan un lote de ensayo</td>
+<td>Sin pérdida de datos y con pocos errores</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-D-01</td>
+<td>Android de gama baja con Chrome: cámara en directo, NFC, almacenamiento persistente</td>
+<td>Todo funciona; se anota modelo y versión</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-D-02</td>
+<td>iPhone con la PWA instalada: QR, voz y persistencia</td>
+<td>QR funciona, NFC no; se mide la persistencia</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-D-03</td>
+<td>iPhone con Safari sin instalar tras varios días de inactividad</td>
+<td>Se documenta si se pierde el almacenamiento</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-D-04</td>
+<td>PDA rugerizada en modo kiosco con escáner y cambio de usuario en equipo compartido</td>
+<td>Eventos con el usuario correcto</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-D-05</td>
+<td>Tableta del cliente para firmar</td>
+<td>Trazos íntegros y legibles</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-D-06</td>
+<td>Cámara con poca luz, guantes y reflejos</td>
+<td>Fotos legibles en la revisión humana</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-D-07</td>
+<td>Voces locales en español en cada modelo y Samsung Internet (discrepancia heredada)</td>
+<td>Disponibles o desactivación correcta; se confirma o descarta el soporte</td>
+<td>●</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>L3-D-08</td>
+<td>Etiquetas sobre metal, curvas, calor y exterior con activos reales (bloque A del modelo C)</td>
+<td>Lectura fiable con el separador adecuado</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-R-01</td>
+<td>Abrir una orden descargada sin red</td>
+<td>Mediana de 1 s o menos</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-R-02</td>
+<td>Tamaño de la PWA con L3 incluido</td>
+<td>Menos de 5 MB sin datos descargados</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-R-03</td>
+<td>Subir 200 fotos desde la cola</td>
+<td>Sin pérdida, con reintentos y tiempo medido</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-R-04</td>
+<td>Generar un acta con 40 fotos</td>
+<td>Tiempo y tamaño dentro del objetivo que fije el prototipo</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L3-R-05</td>
+<td>Sincronizar 500 eventos con red estable</td>
+<td>60 s o menos</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L3-R-06</td>
+<td>Datos móviles y batería por jornada con fotos, voz y sincronización</td>
+<td>Dentro de los topes que se fijen con el cliente</td>
+<td>●</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>L3-R-07</td>
+<td>50 usuarios simultáneos y 500 tenants de prueba</td>
+<td>Percentil 95 de validación de 500 ms o menos, sin errores 5xx ni degradación de RLS</td>
+<td></td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Criterios de aceptación del piloto (propuestos)</h2>
+<p>El piloto pasa si se cumplen todos los P1 y no hay ningún hallazgo "No detecta" que el diseño no declarara. Todos los umbrales son NV.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Criterio</th>
+<th>Umbral propuesto</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L3-01</td>
+<td>Cola sin pérdidas ni duplicados</td>
+<td>Cero eventos perdidos en 200 ciclos con reinicios y cero filas repetidas</td>
+<td>O-01, 03, 04</td>
+</tr>
+<tr>
+<td>CA-L3-02</td>
+<td>Cualificación</td>
+<td>100 % de inicios sin cualificación vigente rechazados o marcados</td>
+<td>F-03, O-05, 06, S-09, 10</td>
+</tr>
+<tr>
+<td>CA-L3-03</td>
+<td>Foto de seguridad</td>
+<td>100 % sin avance en el dispositivo y marcados en el servidor</td>
+<td>F-07, S-11</td>
+</tr>
+<tr>
+<td>CA-L3-04</td>
+<td>Actas</td>
+<td>100 % verificables; cero discrepancias de D</td>
+<td>F-13, 14, 16, S-16</td>
+</tr>
+<tr>
+<td>CA-L3-05</td>
+<td>Dosificación</td>
+<td>100 % de vectores exactos; cero diferencias cliente y servidor</td>
+<td>F-10, 11, S-17</td>
+</tr>
+<tr>
+<td>CA-L3-06</td>
+<td>Manuales</td>
+<td>100 % de alteraciones detectadas; cero alterados abiertos</td>
+<td>O-11, S-15</td>
+</tr>
+<tr>
+<td>CA-L3-07</td>
+<td>Conflictos</td>
+<td>100 % resueltos sin pérdida de eventos</td>
+<td>O-07 a 09</td>
+</tr>
+<tr>
+<td>CA-L3-08</td>
+<td>Aislamiento</td>
+<td>Cero lecturas cruzadas</td>
+<td>S-01 a 04, 14</td>
+</tr>
+<tr>
+<td>CA-L3-09</td>
+<td>Reapertura</td>
+<td>Cero cerradas reabiertas; 100 % de intentos rechazados</td>
+<td>F-17, S-08</td>
+</tr>
+<tr>
+<td>CA-L3-10</td>
+<td>Fotos</td>
+<td>99 % subidas con huella coincidente; 95 % legibles</td>
+<td>O-02, S-13, D-06</td>
+</tr>
+<tr>
+<td>CA-L3-11</td>
+<td>Usabilidad</td>
+<td>90 % de éxito sin ayuda y SUS de 68 o más</td>
+<td>U-01 a 08</td>
+</tr>
+<tr>
+<td>CA-L3-12</td>
+<td>Rendimiento</td>
+<td>PWA bajo 5 MB y 500 eventos en 60 s o menos</td>
+<td>R-02, 05</td>
+</tr>
+<tr>
+<td>CA-L3-13</td>
+<td>Voz y retención</td>
+<td>Lectura correcta, ningún texto sale del dispositivo, la retirada conserva la huella y la cadena verifica</td>
+<td>F-19, 24, S-20, 22</td>
+</tr>
+<tr>
+<td>CA-L3-14</td>
+<td>Adopción</td>
+<td>80 % de las órdenes del piloto cerradas con acta en la aplicación</td>
+<td>Piloto</td>
+</tr>
+<tr>
+<td>CA-L3-15</td>
+<td>Riesgo aceptado</td>
+<td>Cada "No detecta" y prueba no ejecutable figura en un acta de riesgos firmada</td>
+<td>Sección 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parada del piloto:</strong> un solo acceso cruzado entre tenants, una cerrada reabierta, un inicio sin cualificación aceptado sin marca, un evento aceptado con firma de dispositivo revocado, o un acta cuyo verificador falle sin explicación.</p>
+<h2>7. Trazabilidad</h2>
+<table>
+<thead>
+<tr>
+<th>Req.</th>
+<th>Requisito</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ-L3-01</td>
+<td>Ciclo de vida validado en el servidor</td>
+<td>F-01, 06, 12, S-08</td>
+</tr>
+<tr>
+<td>RQ-L3-02</td>
+<td>Una cerrada no se reabre</td>
+<td>F-17, S-08</td>
+</tr>
+<tr>
+<td>RQ-L3-03</td>
+<td>Asignación por rol, sede y cualificación</td>
+<td>F-03, 22</td>
+</tr>
+<tr>
+<td>RQ-L3-04</td>
+<td>Tarjeta única con bloqueo hasta la foto</td>
+<td>F-06, 07, 08, U-03</td>
+</tr>
+<tr>
+<td>RQ-L3-05</td>
+<td>Dosificación con fichas versionadas y recálculo</td>
+<td>F-10, 11, S-17, U-04</td>
+</tr>
+<tr>
+<td>RQ-L3-06</td>
+<td>Cualificación que impide ejecutar, también sin red</td>
+<td>F-03, O-05, 06, S-09, 10</td>
+</tr>
+<tr>
+<td>RQ-L3-07</td>
+<td>Fotos: captura en directo, huella, cifrado, retención</td>
+<td>F-07, O-02, S-11 a 14, 20, D-06, R-03</td>
+</tr>
+<tr>
+<td>RQ-L3-08</td>
+<td>Manuales y datos del día con huella</td>
+<td>O-01, 10, 11, S-15</td>
+</tr>
+<tr>
+<td>RQ-L3-09</td>
+<td>Conflictos sin pérdida de eventos</td>
+<td>O-07 a 10, U-08</td>
+</tr>
+<tr>
+<td>RQ-L3-10</td>
+<td>Libro de solo inserción con hash de servidor</td>
+<td>F-17, O-03, S-05 a 07</td>
+</tr>
+<tr>
+<td>RQ-L3-11</td>
+<td>Acta generada en el servidor desde carga canónica</td>
+<td>F-13, O-12, S-16</td>
+</tr>
+<tr>
+<td>RQ-L3-12</td>
+<td>Firma, resguardo y vía reforzada</td>
+<td>F-14, 15, O-12, S-16, U-06</td>
+</tr>
+<tr>
+<td>RQ-L3-13</td>
+<td>Exportación y verificador independiente</td>
+<td>F-16, S-16</td>
+</tr>
+<tr>
+<td>RQ-L3-14</td>
+<td>Activos con QR y NFC, etiquetado y baja</td>
+<td>F-04, 05, 20, D-08</td>
+</tr>
+<tr>
+<td>RQ-L3-15</td>
+<td>Aislamiento por tenant y rol</td>
+<td>S-01 a 04, 14</td>
+</tr>
+<tr>
+<td>RQ-L3-16</td>
+<td>Dispositivos registrados y revocables</td>
+<td>S-18, O-14</td>
+</tr>
+<tr>
+<td>RQ-L3-17</td>
+<td>Voz de solo lectura con voces locales</td>
+<td>F-19, S-22, D-07, U-05</td>
+</tr>
+<tr>
+<td>RQ-L3-18</td>
+<td>Reglas en tres niveles</td>
+<td>F-21, 23, S-19</td>
+</tr>
+<tr>
+<td>RQ-L3-19</td>
+<td>Datos personales mínimos y retención</td>
+<td>F-24, S-20, 21</td>
+</tr>
+<tr>
+<td>RQ-L3-20</td>
+<td>Incidencias y mediciones</td>
+<td>F-09, 11</td>
+</tr>
+<tr>
+<td>RQ-L3-21</td>
+<td>PWA bajo 5 MB</td>
+<td>R-02</td>
+</tr>
+<tr>
+<td>RQ-L3-22</td>
+<td>Preventivo sin duplicados</td>
+<td>F-02</td>
+</tr>
+<tr>
+<td>RQ-L3-23</td>
+<td>Alternativa al móvil personal</td>
+<td>D-04, F-22</td>
+</tr>
+<tr>
+<td>RQ-L3-24</td>
+<td>Auditoría de administración y soporte</td>
+<td>F-23, S-19, 23</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Amenazas.</strong> AM-L3-01: S-11, 12, 13, F-07. AM-L3-02: S-08, F-17. AM-L3-03: S-09, 10, O-05, 06. AM-L3-04: S-15, O-11. AM-L3-05: S-16, F-16. AM-L3-06: S-17, F-11. AM-L3-07: S-01, 02, 14. AM-L3-08: O-03, S-18. AM-L3-09: S-18, O-14. AM-L3-10: S-20, O-02, 04. AM-L3-11: O-07 a 09. AM-L3-12: S-19. AM-L3-13: S-23. AM-L3-14: S-21, 22. AM-L3-15: S-23 detecta patrones y queda abierta.</p>
+<h2>8. Hojas imprimibles (A4 horizontal)</h2>
+<p><strong>8.1 Cabecera de sesión.</strong> Fecha y hora; entorno (E1, E2 o E3); versión de aplicación y servidor; dispositivo, modelo y navegador; lote de etiquetas; tenant de prueba; responsable y observadores; firma.</p>
+<p><strong>8.2 Resultados por bloque</strong> (una hoja por bloque, con los identificadores de su tabla).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Bloq.</th>
+<th>NA</th>
+<th>Resultado y evidencia (archivo)</th>
+<th>Fecha</th>
+<th>Responsable</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L3-</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L3-</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L3-</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>8.3 Incidencias.</strong></p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>ID de prueba</th>
+<th>Descripción</th>
+<th>Gravedad</th>
+<th>Evidencia</th>
+<th>Responsable</th>
+<th>Estado (abierta, corregida, aceptada)</th>
+<th>Fecha</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>8.4 Vectores de dosificación</strong> (hoja citada por L3-F-10).</p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Producto y versión de ficha</th>
+<th>Volumen</th>
+<th>Unidad de dosis</th>
+<th>Esperado</th>
+<th>En dispositivo</th>
+<th>En servidor</th>
+<th>Coincide</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>8.5 Verificación de acta.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Versión</th>
+<th>Huella H</th>
+<th>Huella D</th>
+<th>Cadena</th>
+<th>Sello</th>
+<th>Firma ligada a D</th>
+<th>Verificador</th>
+<th>Resultado</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>8.6 Aceptación del piloto.</strong> Para cada CA-L3-01 a CA-L3-15: resultado medido, umbral, cumple (sí o no) y observaciones. Después: número de hallazgos "No detecta"; acta de riesgos aceptados (sí o no); decisión (pasa, pasa con condiciones, no pasa); nombre y firma del responsable técnico y del responsable de producto; fecha.</p></section><section class="part"><p class="note">Parte 6</p><h1>L3, legal y datos</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Este documento solo marca y resume, con su fuente, los puntos legales que afectan a L3. No es asesoramiento jurídico ni concluye qué debe hacer ningún cliente ni Kanten. Cada fila indica qué dice la fuente, si se leyó <span class="b v">V</span>, si procede de otro documento o de una fuente secundaria <span class="b r">R</span> o si no se pudo contrastar <span class="b nv">NV</span>, y qué dato de producto toca. Los textos del BOE se leyeron el 21 de noviembre de 2026 en la versión del diario oficial; las consolidadas pueden incluir modificaciones posteriores que no se compararon.</p>
+<h2>1. Protección de datos</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué dice la fuente</th>
+<th>Fuente</th>
+<th>Marca</th>
+<th>Dato de producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Papeles, conservación y supresión</td>
+<td>El cliente es responsable y Kanten encargado, con contrato y subencargados; se conserva el tiempo necesario y se suprime cuando procede</td>
+<td>Reglamento (UE) 2016/679, artículos 5, 17, 28 y 32, citados en el plan; texto no abierto</td>
+<td>NV</td>
+<td>Contrato de encargo y retención por categoría</td>
+</tr>
+<tr>
+<td>Bloqueo de datos</td>
+<td>Al rectificar o suprimir, el responsable bloquea los datos (reserva sin tratamiento ni visualización, salvo para jueces, Fiscalía o administraciones) durante la prescripción de responsabilidades y luego los destruye</td>
+<td>LOPDGDD, artículo 32, BOE-A-2018-16673</td>
+<td>V</td>
+<td>El borrado pasa por un estado "bloqueado"</td>
+</tr>
+<tr>
+<td>Dispositivos digitales</td>
+<td>El empleador fija criterios de uso de los dispositivos que da al trabajador, con participación de los representantes</td>
+<td>LOPDGDD, artículo 87</td>
+<td>V</td>
+<td>Alternativa al móvil personal y política de uso aceptable</td>
+</tr>
+<tr>
+<td>Geolocalización laboral</td>
+<td>Admitida para el control laboral con información previa, expresa, clara e inequívoca a trabajadores y representantes y con los derechos de acceso, rectificación, limitación y supresión</td>
+<td>LOPDGDD, artículo 90</td>
+<td>V</td>
+<td>Posición solo en el evento; la información previa es del cliente</td>
+</tr>
+<tr>
+<td>Imágenes de personas</td>
+<td>El artículo 89 regula la videovigilancia y la grabación de sonidos en el trabajo; su alcance sobre fotos de trabajo no se analizó</td>
+<td>LOPDGDD, artículo 89 (solo título)</td>
+<td>V el título, NV el alcance</td>
+<td>Política de no fotografiar personas y retirada de fotos</td>
+</tr>
+<tr>
+<td>Firma manuscrita dinámica</td>
+<td>Podría ser dato biométrico si capta presión o velocidad</td>
+<td>Criterio general europeo, no verificado para este caso</td>
+<td>NV</td>
+<td>Solo se guarda la forma de los trazos</td>
+</tr>
+<tr>
+<td>Biometría</td>
+<td>La guía de la AEPD (noviembre de 2023) exige justificar el uso de biometría y no admite el consentimiento como base, según la lectura directa del informe E del panorama competitivo. Según el documento del modelo de presencia, la Audiencia Nacional la anuló el 30 de junio de 2026 por razones formales, sin valorar el fondo</td>
+<td>Documento del modelo de presencia e informe E</td>
+<td>R la nota de la sentencia, marcada V allí</td>
+<td>L3 no usa biometría</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Prevención de riesgos laborales</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué dice la fuente</th>
+<th>Fuente</th>
+<th>Marca</th>
+<th>Dato de producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equipos de trabajo</td>
+<td>Si un equipo presenta un riesgo específico, su uso se reserva a los encargados y su reparación, transformación, mantenimiento o conservación los hacen trabajadores específicamente capacitados</td>
+<td>Ley 31/1995, artículo 17.1, BOE-A-1995-24292</td>
+<td>V</td>
+<td>Cualificación como requisito de asignación e inicio</td>
+</tr>
+<tr>
+<td>Información y formación</td>
+<td>Formación teórica y práctica suficiente, centrada en el puesto, repetida si es necesario y sin coste para el trabajador</td>
+<td>Ley 31/1995, artículos 18 y 19; Real Decreto 1215/1997, artículo 5</td>
+<td>V</td>
+<td>La formación de L3 no sustituye a la preventiva</td>
+</tr>
+<tr>
+<td>Coordinación</td>
+<td>Si coinciden trabajadores de varias empresas en un centro, deben cooperar y el titular informa de riesgos y medidas</td>
+<td>Ley 31/1995, artículo 24</td>
+<td>V</td>
+<td>Vistas por empresa en subcontratas</td>
+</tr>
+<tr>
+<td>Riesgo eléctrico</td>
+<td>Define trabajador autorizado y cualificado; los trabajos en tensión los hacen trabajadores cualificados y, en alta tensión, autorizados por escrito con procedimiento escrito</td>
+<td>Real Decreto 614/2001, anexos I y III (A.1 y B.2), BOE-A-2001-11881</td>
+<td>V</td>
+<td>Tipos de cualificación y bloqueo en plantillas eléctricas</td>
+</tr>
+<tr>
+<td>Documentación preventiva</td>
+<td>El empresario conserva a disposición de la autoridad laboral la evaluación de riesgos, las medidas, los controles periódicos y la relación de accidentes</td>
+<td>Ley 31/1995, artículo 23</td>
+<td>V</td>
+<td>El acta puede apoyar esa documentación, no la sustituye</td>
+</tr>
+<tr>
+<td>Otras normas</td>
+<td>Agentes químicos (Real Decreto 374/2001), servicios de prevención (Real Decreto 39/1997), subcontratación en construcción (Ley 32/2006), instalaciones térmicas (Real Decreto 1027/2007) y baja tensión (Real Decreto 842/2002)</td>
+<td>BOE, solo los títulos</td>
+<td>V los títulos, NV el contenido</td>
+<td>Una plantilla sectorial puede tener que reflejar libros oficiales</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Firma electrónica y valor probatorio</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué dice la fuente</th>
+<th>Fuente</th>
+<th>Marca</th>
+<th>Dato de producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documentos electrónicos</td>
+<td>Tienen el valor que corresponda a su naturaleza; la prueba de los privados con servicio de confianza no cualificado se rige por el artículo 326.3 de la LEC y, si es cualificado, por el 326.4</td>
+<td>Ley 6/2020, artículo 3, BOE-A-2020-14046</td>
+<td>V</td>
+<td>El acta firmada en pantalla es un documento privado electrónico</td>
+</tr>
+<tr>
+<td>Medios de prueba</td>
+<td>Se admiten documentos privados e instrumentos que archivan y reproducen datos</td>
+<td>LEC, artículo 299</td>
+<td>V</td>
+<td>El libro y el acta como medios de prueba</td>
+</tr>
+<tr>
+<td>Documentos privados</td>
+<td>Hacen prueba plena si no se impugna su autenticidad; si se impugna, cotejo u otra prueba y, si no se deduce la autenticidad, sana crítica</td>
+<td>LEC, artículo 326.1 y 326.2, texto original del BOE</td>
+<td>V</td>
+<td>La firma simple puede impugnarse</td>
+</tr>
+<tr>
+<td>Apartados 3 y 4 del 326</td>
+<td>No se leyeron: el texto del diario era el original, anterior a la Ley 6/2020</td>
+<td>LEC consolidada</td>
+<td>NV</td>
+<td>Pendiente de un abogado</td>
+</tr>
+<tr>
+<td>Tipos de firma y sellos</td>
+<td>eIDAS distingue firma simple, avanzada y cualificada, y da presunción de exactitud al sello de tiempo cualificado</td>
+<td>Reglamento (UE) 910/2014 y revisión de 2024; no abierto</td>
+<td>NV</td>
+<td>Planes simple, reforzada y cualificada</td>
+</tr>
+<tr>
+<td>Sello de lote</td>
+<td>Un sello RFC 3161 prueba que el lote existía antes de esa hora, no cuándo ocurrió cada evento sin red</td>
+<td>Modelo de presencia</td>
+<td>R</td>
+<td>Qué decir al cliente</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Producto, responsabilidad y retención</h2>
+<ul>
+<li><strong>Responsabilidad por productos defectuosos <span class="b r">R</span>.</strong> La Directiva (UE) 2024/2853 incluye el software y se aplica a productos puestos en el mercado desde el 9 de diciembre de 2026 (paquete del modelo C y auditoría F; no leída). La dosificación y el bloqueo por cualificación son funciones críticas de seguridad.</li>
+<li><strong>Productos químicos y biocidas <span class="b nv">NV</span>.</strong> Los reglamentos europeos de clasificación y etiquetado (1272/2008) y de biocidas (528/2012), citados de memoria y no abiertos, condicionan el uso del producto. Las fichas de datos de seguridad se cargan con huella y la dosis la fija el fabricante.</li>
+<li><strong>Inteligencia artificial <span class="b r">R</span>.</strong> L3 no usa visión ni IA sobre fotos. Una similitud entre fotos para detectar reutilización podría requerir revisión (Reglamento (UE) 2026/1744, V parcial en el plan con fuentes de comentarios jurídicos).</li>
+<li><strong>Ciberresiliencia <span class="b r">R</span>.</strong> Hay obligaciones de gestión de vulnerabilidades que ya se aplican parcialmente (auditoría D).</li>
+<li><strong>Prescripción <span class="b v">V</span>.</strong> Las acciones personales sin plazo especial prescriben a los cinco años desde que puede exigirse la obligación (Código Civil, artículo 1964.2, texto de la Ley 42/2015, BOE-A-1889-4763). No es una obligación de conservar ni fija el plazo de actas o fotos; solo orienta los plazos de <code>03_datos_y_seguridad.md</code>, que son <span class="b nv">NV</span>.</li>
+</ul>
+<h2>5. Qué debe revisar un abogado</h2>
+<ol>
+<li>Contrato de encargo, términos de servicio, política de uso aceptable y reparto de responsabilidad sobre el contenido del acta y de las plantillas.</li>
+<li>El efecto probatorio de la firma simple, de la reforzada con código al correo y de la cualificada, y cómo describirlas sin prometer más, incluidos los apartados 3 y 4 del artículo 326 de la LEC vigentes.</li>
+<li>Si la firma dinámica, o su forma, es dato biométrico y qué debe informarse al firmante, que no es un trabajador.</li>
+<li>Datos de terceros en fotos y el estado "bloqueado" del artículo 32 de la LOPDGDD frente al borrado criptográfico y al libro inmutable.</li>
+<li>La responsabilidad por una dosis errónea o un bloqueo por cualificación mal configurado, y el alcance de las cláusulas de exclusión ante lesiones.</li>
+<li>La Directiva 2024/2853 y el Reglamento de ciberresiliencia aplicados a las funciones de seguridad.</li>
+<li>Si la similitud entre fotos es tratamiento con IA o análisis de trabajadores.</li>
+<li>Sellos de tiempo gratuitos y cualificados, y su valor ante un tribunal.</li>
+<li>Si un servicio externo AGPL de firma evita la obligación de abrir el código, y los LICENSE dudosos.</li>
+<li>Plantillas de sector con libro oficial y su relación con el acta de L3.</li>
+<li>Variantes por país: antes de ofrecer L3 fuera de España hace falta un análisis local de prueba, datos y prevención.</li>
+</ol></section><section class="part"><p class="note">Parte 7</p><h1>L3, imágenes propuestas</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Ocho imágenes realistas para el dosier, la formación y la documentación de L3. Todavía no se han generado: este documento da la descripción y la indicación de generación de cada una. En el repositorio existe una ilustración general de mantenimiento (<code>docs/dosier/07_mantenimiento.jpg</code>) que conviene revisar contra estos criterios antes de reutilizarla.</p>
+<h2>Criterios comunes</h2>
+<ul>
+<li><strong>Estilo:</strong> fotografía realista, luz natural o de instalación creíble, sin retoque excesivo, formato 3:2 salvo que se indique otro.</li>
+<li><strong>Sin marcas:</strong> ningún logotipo real de móviles, herramientas, productos o empresas. Rótulos genéricos en español y sin texto legible que afirme algo.</li>
+<li><strong>Sin rostros reconocibles:</strong> personas de espaldas o con la cara fuera de plano. No se retratan trabajadores reales.</li>
+<li><strong>Seguridad correcta:</strong> en trabajos con riesgo, el equipo de protección debe ser plausible y completo. Se descarta cualquier imagen que muestre una práctica insegura.</li>
+<li><strong>Pantallas:</strong> maquetas simples y borrosas que no contradigan los diagramas del paquete.</li>
+<li><strong>Honestidad:</strong> cada imagen se publica con la nota "imagen creada con IA, no muestra un producto concreto", como en el paquete del modelo C, y nunca como foto de un cliente ni como evidencia de un trabajo. El texto alternativo se redacta al incluirla.</li>
+</ul>
+<h2>Imágenes</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Uso</th>
+<th>Indicación de generación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IMG-L3-01</td>
+<td>Portada de L3 y foto de seguridad</td>
+<td>"Fotografía realista de un técnico electricista de espaldas en un cuarto técnico, con casco, guantes aislantes y pantalla facial levantada, fotografiando con una tableta robusta el interior abierto de un cuadro eléctrico con candado de bloqueo y etiqueta de aviso colocados. En la pantalla, borrosa, una tarjeta con un botón gris. Luz de cuarto técnico, profundidad de campo corta, sin logotipos ni texto legible."</td>
+</tr>
+<tr>
+<td>IMG-L3-02</td>
+<td>Etiquetado de activos</td>
+<td>"Macro fotográfico de una placa NFC redonda con cubierta transparente atornillada y un código QR laminado junto a ella, en la chapa pintada de un equipo industrial, con un móvil sin marca acercándose desde la derecha. Metal con rayas ligeras, luz lateral, sin texto legible."</td>
+</tr>
+<tr>
+<td>IMG-L3-03</td>
+<td>Trabajo sin red y manuales descargados</td>
+<td>"Fotografía realista de un operario de mantenimiento en un sótano técnico con tuberías, de espaldas, mirando un móvil con una banda naranja arriba y un documento abierto. Luz fría de sótano con un foco cálido, sin marcas ni texto legible." Formato 16:9</td>
+</tr>
+<tr>
+<td>IMG-L3-04</td>
+<td>Firma del cliente</td>
+<td>"Fotografía realista en un vestíbulo de oficinas: manos firmando con el dedo en una tableta sobre un mostrador, con un resumen de trabajo borroso en pantalla, y al fondo desenfocado un técnico con ropa de trabajo. Sin rostros ni logotipos, luz natural de ventanal."</td>
+</tr>
+<tr>
+<td>IMG-L3-05</td>
+<td>Modelo H, PDA y activos</td>
+<td>"Fotografía realista de una mano enguantada con una PDA rugerizada con funda de goma que escanea un código QR en la chapa de una máquina industrial, en una nave con guardas amarillas. Sin marcas visibles, pantalla con un cuadro verde de lectura."</td>
+</tr>
+<tr>
+<td>IMG-L3-06</td>
+<td>Calculadora de dosificación</td>
+<td>"Fotografía realista de manos con guantes de nitrilo midiendo un producto de limpieza genérico en una probeta graduada junto a un cubo con marcas de volumen y un móvil apoyado con una calculadora de números grandes. Cuarto de limpieza ordenado, envases sin etiqueta legible, luz blanca."</td>
+</tr>
+<tr>
+<td>IMG-L3-07</td>
+<td>Dispatcher y supervisor</td>
+<td>"Fotografía realista de un puesto de dispatcher visto de espaldas: dos monitores con una lista de órdenes por estado y un calendario en columnas, y unos auriculares sobre la mesa. Luz de oficina neutra, sin logotipos ni texto legible." Formato 16:9</td>
+</tr>
+<tr>
+<td>IMG-L3-08</td>
+<td>Auditor y verificador</td>
+<td>"Fotografía realista de una mesa de auditoría: un portátil con casillas verdes de comprobación, un acta impresa con miniaturas de fotos y una memoria USB, y unas manos con un lápiz revisando el documento. Luz natural lateral, sin marcas ni texto legible."</td>
+</tr>
+</tbody>
+</table>
+<p>Las imágenes ilustran la experiencia y no demuestran funciones, y no sustituyen a las capturas reales de la aplicación cuando existan. Ninguna debe sugerir que L3 certifica seguridad, cumplimiento o valor legal. Antes de publicar, una persona revisa el equipo de protección, que no haya marcas ni texto legible que contradigan el producto y que las pantallas coincidan con los diagramas.</p></section></body></html>

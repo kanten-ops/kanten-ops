@@ -1,0 +1,4116 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, L2 Rondas y puntos de control</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+</style></head><body><section class="cover"><div><p class="top">Kanten Ops · Paquete de línea de servicio</p><h1>L2 Rondas y puntos de control</h1><p class="sub">Línea de servicio: rondas con secuencia, ventanas y alertas. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> L2 Rondas y puntos de control</li><li><b>Parte 1.</b> L2 Rondas y puntos de control: nota de descubrimiento</li><li><b>Parte 2.</b> L2 Rondas y puntos de control: producto, flujos por rol y reglas</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L2 Rondas y puntos de control: datos, seguridad y amenazas</li><li><b>Parte 4.</b> L2 Rondas y puntos de control: puesta en marcha, soporte y ciclo de vida</li><li><b>Parte 5.</b> L2 Rondas y puntos de control: plan de pruebas</li><li><b>Parte 6.</b> L2 Rondas y puntos de control: marco legal y de datos</li><li><b>Parte 7.</b> L2 Rondas y puntos de control: imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>L2 Rondas y puntos de control</h1><p class="note"></p><p>Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada de lo descrito está implementado: es documentación de producto previa al código. No es asesoramiento jurídico.</p>
+<h2>Cómo leer las marcas</h2>
+<p>Cada dato lleva su marca, con la leyenda de CLAUDE.md. <strong><span class="b v">V</span></strong> leído en la fuente, con su ruta y su fecha. <strong><span class="b r">R</span></strong> fuente secundaria. <strong><span class="b nv">NV</span></strong> sin verificar, propuesta o inferencia. Los valores numéricos de configuración (tolerancias, tiempos, plazos) son siempre valores de partida <strong><span class="b nv">NV</span></strong> que se calibran en el piloto. Las cifras comerciales del plan de negocio se tratan como <strong><span class="b nv">NV</span></strong>, porque el propio plan las declara hipótesis sin respaldo de clientes.</p>
+<h2>Qué es L2</h2>
+<p>L2 permite que una empresa defina rutas de puntos de control, que sus trabajadores las recorran tocando una placa NFC en cada punto, y que el sistema guarde la evidencia de cada visita, compare lo ocurrido con lo planificado y avise a las personas responsables cuando una ronda no se hace, se hace tarde o se hace de forma sospechosa. Una ronda es una secuencia de puntos con un orden, unas ventanas de tiempo y unos tiempos mínimos y máximos entre puntos. La unidad física es la misma placa NTAG 424 DNA del modelo C: una etiqueta por punto, con mensaje firmado y contador, validada en el servidor. Por eso la línea reutiliza casi todo el motor de L1: dispositivos registrados, libro de eventos encadenado, cola offline, motor de política y alertas. Lo nuevo es el modelo de ruta, el planificador de rondas, el evaluador de plazos y el circuito de avisos con acuse.</p>
+<h2>Quién la compra y quién la usa</h2>
+<p>Compra el administrador o la dirección de una empresa de servicios con trabajo repartido en varias sedes, que necesita demostrar a su cliente final que el servicio se prestó en las zonas y a las horas pactadas. Los perfiles de compra más claros son las empresas de limpieza multicentro que ya usan L1, las de mantenimiento preventivo, las de seguridad privada, los operadores de facility y los hoteles con cierres programados. El mapa de sectores sitúa L2 como núcleo en vigilancia y como apoyo en limpieza, mantenimiento e inspecciones <strong>[R, mapas_de_campos/matriz_sector_linea.csv]</strong>.</p>
+<p>Usan la línea cinco roles internos. El operario recorre la ruta. El supervisor ve las rondas en vivo, atiende las alertas y revisa los puntos saltados. El dispatcher cubre rondas no atendidas y reasigna. El administrador del tenant diseña rutas, reglas y destinatarios. El superadministrador de plataforma opera el servicio y mantiene las plantillas estándar. Fuera de la empresa, el encargado de centro del cliente final y un auditor temporal consultan informes de solo lectura.</p>
+<h2>Qué resuelve</h2>
+<p>Resuelve tres problemas. El primero es la prueba de cumplimiento ante el cliente final: un informe de ronda con cada punto, su hora, su nivel de garantía y los motivos de cualquier salto, con la integridad del registro verificable. El segundo es la detección temprana: la ronda que no empieza, la que se interrumpe y la que se hace en ráfaga se marcan para un humano mientras todavía se puede actuar. El tercero es la trazabilidad interna: quién autorizó un salto, quién cambió una regla de alerta y cuándo.</p>
+<p>No resuelve, y el producto no debe prometer, que alguien responda a tiempo a una emergencia. L2 informa y avisa. No es un sistema de alarma, no es una central receptora de alarmas y no sustituye a un servicio de vigilancia. El documento 06 explica por qué esta frontera importa.</p>
+<h2>Qué incluye</h2>
+<p>El paquete funcional incluye el editor de rutas y puntos, las plantillas estándar de ronda versionadas, el planificador que materializa las rondas del día, la ejecución guiada en móvil con cola offline, el evaluador de plazos en el servidor, las alertas con destinatarios, escalado y acuse, la revisión de saltos y de baja confianza, la evidencia por punto (toque validado, foto opcional, lista de comprobación opcional, lectura numérica opcional), el informe de ronda para el cliente final con huella verificable y la consola de plataforma con el estado del evaluador. Incluye la integración con L1 (ronda dentro de una jornada abierta) y con L3 (punto ligado a un activo o a una lista de comprobación, incidencia que abre una orden), y el uso de L4 como fuente opcional de quién debe hacer cada ronda.</p>
+<p>El paquete físico incluye placas NFC por punto del modelo C, soportes y cubiertas, y repuestos por sede. Para el modelo H, una PDA rugerizada con lector NFC nativo. La instalación y el soporte siguen el paquete del modelo C y esta línea añade el diseño de la ruta y los criterios de colocación por punto (documento 04).</p>
+<h2>Qué no incluye</h2>
+<p>No incluye seguimiento continuo de posición, respuesta a emergencias, botón SOS ni trabajo solitario (L6, aplazado). No incluye monitorización de alarmas, comunicación a las fuerzas y cuerpos de seguridad ni atención por Kanten de las alertas del cliente. No incluye vídeo, reconocimiento de imágenes, biometría, ranking individual de trabajadores ni nómina o facturación del cliente.</p>
+<h2>Modelos de captura y garantía</h2>
+<p>El modelo prioritario es C, placa NFC y móvil Android, con nivel de garantía G4. El modelo H, PDA rugerizada, sirve a vigilancia nocturna, guantes y entornos hostiles, también en G4 y con lectura NFC nativa que permite validaciones más ricas. El modelo A, QR fijo, es el respaldo de nivel G1 para trabajadores con iPhone o para puntos donde no se pueda colocar placa. El modelo B, QR que cambia, aplica solo a puntos con pantalla, como un puesto con tableta. El modelo D, terminal fijo con tarjeta, puede marcar el inicio y el fin de la ronda en un puesto fijo. Los modelos E, F y G se describen en el documento 02 como refuerzos y puentes opcionales. La razón de fondo es que una placa en un punto fijo es exactamente el escenario para el que el modelo C está diseñado, y que el límite de iPhone del modelo C se mantiene: sin NFC web no hay lectura de punto en iPhone.</p>
+<h2>Paquetes comerciales del plan <strong><span class="b nv">NV</span></strong></h2>
+<p>El plan agrupa los grados de garantía en tres paquetes que se aplican por zona: Esencial para G1 y G2, Reforzado para G3 y G4, y Crítico para G5. La orientación de precio de L2 es de 1,50 a 3 euros por punto y mes, con un mínimo de 10 puntos <strong>[NV, PLAN_NEGOCIO_Y_PRODUCTO.md sección 5, hipótesis sin respaldo de clientes]</strong>. Aplicado a esta línea, la propuesta de contenido es la siguiente, también <strong><span class="b nv">NV</span></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Paquete</th>
+<th>Garantía</th>
+<th>Puntos</th>
+<th>Contenido propuesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Esencial</td>
+<td>G1 a G2</td>
+<td>QR fijo en papel o NFC en Android</td>
+<td>Rutas con secuencia y ventanas, alerta de ronda tardía a un destinatario por correo y aplicación, informe de ronda, reglas de anomalía básicas</td>
+</tr>
+<tr>
+<td>Reforzado</td>
+<td>G3 a G4</td>
+<td>Placa NFC con cubierta</td>
+<td>Todo lo anterior más escalado con acuse, evidencia por punto con foto y lista de comprobación, revisión de saltos, informe firmado con huella, integración con L1 y L3</td>
+</tr>
+<tr>
+<td>Crítico</td>
+<td>G5</td>
+<td>Placa NFC más ancla local y corroboración externa</td>
+<td>Todo lo anterior más doble aprobación de cambios de reglas, corroboración independiente, sello externo del lote, PDA y soporte prioritario</td>
+</tr>
+</tbody>
+</table>
+<p>Hardware, instalación y soporte in situ se facturan aparte según el paquete del modelo C. Un detalle que sí es operativo: cada punto necesita una placa y una de repuesto por sede, y el coste de tres etiquetas por centro medido en el paquete del modelo C es de 2,4 a 3,2 euros sin IVA <strong>[R, paquete modelo C, que lo marca V]</strong>.</p>
+<h2>Decisiones abiertas de esta línea</h2>
+<ol>
+<li><strong>Frontera con la seguridad privada.</strong> Quién puede activar la plantilla de vigilancia y qué declaración firma. Requiere revisión jurídica (documento 06).</li>
+<li><strong>Fiabilidad de los avisos.</strong> Canales, SMS en el escalado y texto contractual que evite una promesa de entrega. El diseño no puede garantizar que un aviso llegue.</li>
+<li><strong>Contadores fuera de orden.</strong> Heredada del modelo C (<span class="id">C-O-15</span> y <span class="id">C-O-19</span>). Pesa más en L2, porque varios trabajadores leen el mismo punto sin red.</li>
+<li><strong>PWA o contenedor nativo.</strong> Sin contenedor, iPhone no lee puntos y la PWA no valida nada sin red. La PDA nativa es la salida en zonas críticas.</li>
+<li><strong>Datos personales de la ruta.</strong> Una ruta con puntos frecuentes reconstruye el itinerario del trabajador: qué se conserva, cuánto y con qué información previa.</li>
+<li><strong>Vista del cliente final.</strong> Usuario del tenant con alcance restringido o tenant federado (decisión 19 de la auditoría).</li>
+<li><strong>Relevo y prórroga.</strong> Quién puede ampliar una ventana o relevar sin abrir una puerta para falsear plazos.</li>
+<li><strong>Retención de la evidencia de ronda</strong>, distinta de los cuatro años del registro de jornada, por definir.</li>
+</ol>
+<h2>Contenido del paquete</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_descubrimiento.md</code></td>
+<td>Qué existe ya, de código abierto y comercial, y la decisión de adoptar, adaptar o construir</td>
+</tr>
+<tr>
+<td><code>02_producto_y_roles.md</code></td>
+<td>Flujos por rol, pantallas, reglas en tres niveles, modelos de captura y casos</td>
+</tr>
+<tr>
+<td><code>03_datos_y_seguridad.md</code></td>
+<td>Modelo de datos, RLS, libro de eventos, amenazas, datos personales, auditoría y retención</td>
+</tr>
+<tr>
+<td><code>04_puesta_en_marcha_y_soporte.md</code></td>
+<td>Alta, diseño de ruta, colocación, formación, soporte, ciclo de vida y salida</td>
+</tr>
+<tr>
+<td><code>05_plan_pruebas.md</code></td>
+<td>Pruebas L2-F, L2-O, L2-S, L2-U, L2-D y L2-R, criterios de piloto y hojas imprimibles</td>
+</tr>
+<tr>
+<td><code>06_legal_y_datos.md</code></td>
+<td>Marcas y resumen legal con fuente, y qué debe revisar un abogado</td>
+</tr>
+<tr>
+<td><code>07_imagenes_propuestas.md</code></td>
+<td>Siete imágenes con descripción e indicación de generación</td>
+</tr>
+<tr>
+<td><code>diagramas/</code></td>
+<td><code>diagrama_flujo_ronda.svg</code>, <code>diagrama_mapa_roles.svg</code> y <code>diagrama_arquitectura_eventos.svg</code></td>
+</tr>
+</tbody>
+</table></section><section class="part"><p class="note">Parte 1</p><h1>L2 Rondas y puntos de control: nota de descubrimiento</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Cumple la regla de CLAUDE.md sección 9: antes de construir, qué existe ya, con qué licencia y qué se decide. Las marcas son <strong><span class="b v">V</span></strong> leído en la fuente hoy, <strong><span class="b r">R</span></strong> fuente secundaria o listado de buscador, <strong><span class="b nv">NV</span></strong> sin verificar.</p>
+<h2>1. Límites de esta búsqueda</h2>
+<p>Se consultaron tres vías. La búsqueda web general devolvió páginas de productos y listados de directorios. La API de búsqueda de GitHub respondió, pero la API por repositorio no estaba habilitada para esta sesión, de modo que las licencias de proyectos concretos salen del listado de búsqueda <strong><span class="b r">R</span></strong> salvo cuando se leyó el archivo LICENSE directamente. El BOE respondió y se leyó el texto consolidado de la Ley 5/2014. Wikipedia y las webs de los proveedores de rondas (por ejemplo Omnigo) no resolvieron desde esta red, de modo que todo lo dicho sobre los productos comerciales procede de resúmenes de buscador y es <strong><span class="b r">R</span></strong>. Los precios de los competidores de rondas no se encontraron y siguen <strong><span class="b nv">NV</span></strong>, igual que en el informe E de la auditoría.</p>
+<h2>2. Código abierto</h2>
+<h3>2.1 Resultado</h3>
+<p>El catálogo de reutilización ya anotó que no había un proyecto abierto maduro de rondas de vigilancia <strong>[R, descubrimiento/C_operaciones_competidores.md fila 16]</strong>. Se comprobó de nuevo con la API de búsqueda de GitHub el 21 de noviembre de 2026 con las consultas «guard tour», «guard patrol management», «security guard patrol app checkpoint», «rondas vigilancia nfc» y «nfc tag patrol tour inspection app». Los resultados fueron repositorios personales de 0 a 9 estrellas, la mayoría sin licencia declarada, de pruebas de concepto o de trabajos escolares. Ninguno muestra señales de proyecto mantenido con usuarios. La conclusión del catálogo se confirma, con la cautela de que una búsqueda por palabras no demuestra ausencia <strong><span class="b r">R</span></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Proyecto</th>
+<th>Qué es</th>
+<th>Licencia</th>
+<th>Fecha del último cambio</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>felmonon/GuardTrack</td>
+<td>App de rondas con geocercas y sesiones</td>
+<td>MIT, archivo LICENSE leído <strong><span class="b v">V</span></strong></td>
+<td>24 de marzo de 2026 <strong><span class="b r">R</span></strong></td>
+<td>Estudiar. Cero estrellas y proyecto de una persona, no se adopta</td>
+</tr>
+<tr>
+<td>danaikointa-maker/Smart-Guard-Tour</td>
+<td>App de guard tour</td>
+<td>GPL-3.0 según el listado <strong><span class="b r">R</span></strong>, archivo sin leer</td>
+<td>9 de noviembre de 2026 <strong><span class="b r">R</span></strong></td>
+<td>Descartar, copyleft. No se lee su código</td>
+</tr>
+<tr>
+<td>imranbru99/security-guard-patrol-management, Greenleaph/security-patrol-management-system, asoamin6450-coder/PatrolApp, kenyaauditions-coder/gssg-guard-management, hachiman404/Guard-Patrol y otros</td>
+<td>Prototipos de rondas con QR, turnos y seguimiento</td>
+<td>Sin licencia o MIT según el listado <strong><span class="b r">R</span></strong></td>
+<td>2019 a 2026 <strong><span class="b r">R</span></strong></td>
+<td>No se usan. Sin licencia no hay derecho de uso</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Piezas abiertas útiles para construir L2</h3>
+<p>L2 no necesita un motor externo de rondas. Sí puede apoyarse en piezas ya catalogadas y en dos nuevas.</p>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Para qué en L2</th>
+<th>Licencia</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dexie, serwist, WebCrypto, idb</td>
+<td>Cola offline cifrada y service worker</td>
+<td>Ya decididas en el catálogo</td>
+<td>Adoptar, sin cambios</td>
+</tr>
+<tr>
+<td>pgmq y pg_cron de Supabase</td>
+<td>Evaluador de plazos y cola de notificaciones en el servidor</td>
+<td>Servicio de Supabase</td>
+<td>Adoptar. La granularidad mínima de pg_cron y su fiabilidad bajo carga se prueban en L2-R-04 <strong><span class="b nv">NV</span></strong></td>
+</tr>
+<tr>
+<td>Resend y React Email</td>
+<td>Correo de alertas</td>
+<td>Servicio y MIT</td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>Web Push detrás de una interfaz</td>
+<td>Aviso en el móvil, nunca crítico</td>
+<td>Estándar</td>
+<td>Adoptar con la salvedad de iOS del modelo de presencia sección 2.5</td>
+</tr>
+<tr>
+<td>Supabase Realtime</td>
+<td>Alertas en vivo en el panel, un canal por tenant</td>
+<td>Servicio de Supabase</td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>croner (planificación por expresión tipo cron)</td>
+<td>Calcular las ocurrencias de una plantilla de ronda</td>
+<td>MIT, LICENSE leído <strong><span class="b v">V</span></strong>, versión 11.0.1 en npm <strong><span class="b r">R</span></strong></td>
+<td>Candidata. Alternativa propia con tablas de días y franjas, porque las ventanas de ronda son más simples que cron</td>
+</tr>
+<tr>
+<td>rrule (reglas de recurrencia iCalendar)</td>
+<td>Excepciones, festivos y calendarios</td>
+<td>BSD-3-Clause según npm <strong><span class="b r">R</span></strong>, LICENSE no leído</td>
+<td>Candidata, a decidir al construir</td>
+</tr>
+<tr>
+<td>luxon</td>
+<td>Zonas horarias IANA, horario de verano</td>
+<td>MIT según npm <strong><span class="b r">R</span></strong></td>
+<td>Adoptar. La ventana de una ronda se define en la hora local de la sede</td>
+</tr>
+<tr>
+<td>ODK XLSForm y ODK Central</td>
+<td>Listas de comprobación por punto como formulario versionado</td>
+<td>Apache-2.0 en ambos <strong>[V, catálogo]</strong></td>
+<td>Adaptar la idea, no el servidor. El esquema de checklist de L3 será el mismo</td>
+</tr>
+<tr>
+<td>pdfmake</td>
+<td>Informe de ronda</td>
+<td>MIT <strong>[V, catálogo]</strong></td>
+<td>Adoptar, con huella SHA-256 del informe registrada en el libro</td>
+</tr>
+</tbody>
+</table>
+<p>Para la verificación del mensaje de la etiqueta rige la decisión ya tomada en el catálogo: verificador SDM propio en el servidor, contrastado con los vectores de AN12196 y de AN10922 <strong>[V, informe G de la auditoría]</strong>. L2 no añade nada nuevo en este punto.</p>
+<h2>3. Soluciones comerciales de referencia</h2>
+<p>Los productos de rondas comparten un catálogo de funciones muy estable, lo que ayuda a no inventar. Lo que sigue es <strong><span class="b r">R</span></strong>, tomado de resultados de búsqueda del 21 de noviembre de 2026 y del informe C del catálogo.</p>
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Rasgos relevantes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Omnigo Guard Tour</td>
+<td>Alerta a supervisores cuando una ronda empieza tarde, termina tarde o se detiene antes de completarse, con notificaciones a uno o varios correos o teléfonos</td>
+</tr>
+<tr>
+<td>TimeTec Patrol</td>
+<td>Sustituye el dispositivo dedicado por un móvil Android con NFC y avisa si un guardia llega tarde o demasiado pronto a un punto</td>
+</tr>
+<tr>
+<td>Trackforce (el nombre comercial actual de esta marca, y su relación con TrackTik y Valiant, está sin resolver entre los informes y se deja <span class="b nv">NV</span>)</td>
+<td>Avisos en tiempo real del progreso de la ronda, incluidos los puntos omitidos. Puntos por NFC, QR o geolocalización. Alerta de trabajador solitario aparte</td>
+</tr>
+<tr>
+<td>Patrol Points y su producto hermano QR-Patrol</td>
+<td>NFC, QR y balizas, desde móvil o tableta</td>
+</tr>
+<tr>
+<td>PatrolTech</td>
+<td>Precio de entrada citado de 29 dólares al mes por 10 puntos de control <strong><span class="b r">R</span></strong>, no verificado en la web del proveedor</td>
+</tr>
+<tr>
+<td>Silvertrac, FlexPatrol, XPressEntry, Pancomp Secure</td>
+<td>Ronda con NFC, y en algunos casos GPS, incidencias y informes. Sin precios por centro públicos <strong><span class="b nv">NV</span></strong></td>
+</tr>
+<tr>
+<td>CheckingPlan de Vodafone</td>
+<td>QR de validez fija y sin necesidad de internet, y NFC sin confirmar: tres informes (B, D y E) no confirman la ronda con NFC. Probablemente servicios generales y facility, a falta de leer la ficha de Vodafone <strong><span class="b r">R</span></strong>. Sin precios por centro públicos <strong><span class="b nv">NV</span></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Se toma como patrón la ruta con orden y ventanas, las alertas de inicio tardío, fin tardío y ronda incompleta, varios medios de lectura, incidencias con foto e informes para el cliente final. Kanten aporta lo que esas fichas no muestran: MAC dinámico por lectura validado en servidor, nivel de garantía visible, trabajo sin red con calidad de tiempo, libro de solo inserción y auditoría de cambios de regla, con tiempos mínimos y máximos entre puntos como regla de primera clase. Que ningún competidor lo ofrezca es una ausencia de búsqueda y no una prueba <strong><span class="b nv">NV</span></strong>.</p>
+<h2>4. Decisión por componente</h2>
+<table>
+<thead>
+<tr>
+<th>Componente de L2</th>
+<th>Decisión</th>
+<th>Razón</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lectura de punto, validación de mensaje SDM, libro de eventos, dispositivos registrados, cola offline</td>
+<td><strong>Adoptar lo ya decidido para L1 y el modelo C</strong></td>
+<td>Es el mismo flujo. Un punto es una placa de tipo ronda</td>
+</tr>
+<tr>
+<td>Modelo de ruta, punto, ronda programada, ejecución y estados</td>
+<td><strong>Construir</strong></td>
+<td>No hay proyecto abierto maduro. El modelo se diseña desde los patrones funcionales de los comerciales</td>
+</tr>
+<tr>
+<td>Evaluador de plazos y alertas, con latido y vigilante externo</td>
+<td><strong>Construir sobre pg_cron y pgmq</strong></td>
+<td>La lógica es propia. La infraestructura se adopta</td>
+</tr>
+<tr>
+<td>Notificaciones y acuse</td>
+<td><strong>Adoptar proveedores y construir el registro de entrega y el escalado</strong></td>
+<td>El riesgo principal de la línea es que un aviso no llegue, y no se delega a un proveedor sin trazabilidad</td>
+</tr>
+<tr>
+<td>Editor de rutas y de puntos</td>
+<td><strong>Adaptar</strong> shadcn/ui, TanStack Table y croquis con capa SVG</td>
+<td>Reutiliza el sistema de diseño del panel</td>
+</tr>
+<tr>
+<td>Listas de comprobación por punto</td>
+<td><strong>Adaptar</strong> el modelo XLSForm versionado, compartido con L3</td>
+<td>Evita dos motores de formularios</td>
+</tr>
+<tr>
+<td>Informe de ronda</td>
+<td><strong>Adoptar</strong> pdfmake</td>
+<td>Ya decidido para las actas de L3</td>
+</tr>
+<tr>
+<td>Plantillas estándar y configuración en tres niveles</td>
+<td><strong>Construir sobre el motor de política común</strong></td>
+<td>Es el mismo mecanismo de L1, con tipos de regla propios</td>
+</tr>
+<tr>
+<td>Corroboración externa y ancla local</td>
+<td><strong>Aplazar</strong></td>
+<td>Fuera de la primera ronda según el catálogo</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Pendiente antes de construir</h2>
+<p>Leer los LICENSE de rrule y luxon, comparar dos productos comerciales con prueba gratuita para confirmar el comportamiento sin red real <strong><span class="b nv">NV</span></strong>, medir la granularidad de pg_cron en el plan contratado y leer el reglamento de desarrollo de la Ley 5/2014.</p></section><section class="part"><p class="note">Parte 2</p><h1>L2 Rondas y puntos de control: producto, flujos por rol y reglas</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Marcas <strong><span class="b v">V</span></strong>, <strong><span class="b r">R</span></strong> y <strong><span class="b nv">NV</span></strong> según CLAUDE.md. Todos los valores numéricos de configuración son valores de partida <strong><span class="b nv">NV</span></strong>.</p>
+<h2>1. Conceptos</h2>
+<p>Un <strong>punto de control</strong> es un lugar físico con una etiqueta NFC asociada, dentro de una sede y de una zona. Una <strong>ruta</strong> es una lista ordenada de puntos, con reglas de orden, de tiempo y de evidencia. Una <strong>plantilla de ronda</strong> liga una ruta a un horario: días de la semana, ventanas de inicio y fin, tolerancias y destinatarios de alertas. El servidor materializa de la plantilla una <strong>ronda programada</strong> por cada ocurrencia, con las reglas que regían en ese momento. Cuando un trabajador la empieza se crea una <strong>ejecución</strong>, que genera <strong>visitas a punto</strong>, saltos justificados, pausas e incidencias. Cada una de estas acciones es un evento del libro. Las <strong>alertas</strong> las genera el servidor, no el móvil.</p>
+<h2>2. Ciclo de vida de una ronda</h2>
+<p><code>programada → abierta (ventana activa) → en curso ⇄ pausada → cerrada
+                    ↓                        ↓
+              no iniciada              abandonada</code></p>
+<p>La ronda programada nace con estado «programada». Al llegar el inicio de la ventana pasa a «abierta» y el trabajador puede empezarla. Al tocar el primer punto, o al pulsar «Empezar ronda», pasa a «en curso». Un trabajador puede pausarla con un motivo y reanudarla. La ronda termina en uno de cuatro cierres: <strong>completa</strong> (todos los puntos obligatorios visitados dentro de las reglas), <strong>completa con saltos</strong> (algún punto saltado con justificación), <strong>incompleta</strong> (la ventana terminó con puntos obligatorios sin visitar ni justificar) y <strong>abandonada</strong> (el trabajador la dio por terminada antes de tiempo, con motivo, o la cancelaron). Si la ventana termina y nadie la empezó, el cierre es <strong>no realizada</strong>. Ningún cierre borra eventos. El cierre es un evento más y las correcciones posteriores son eventos nuevos con autor y motivo.</p>
+<h3>2.1 Reglas de tiempo</h3>
+<p>Cada ruta admite estas reglas, todas opcionales y configurables por punto o por ruta.</p>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Significado</th>
+<th>Ejemplo de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventana de inicio</td>
+<td>Intervalo en el que debe empezar la ronda</td>
+<td>Entre 22:00 y 22:30</td>
+</tr>
+<tr>
+<td>Duración máxima de la ronda</td>
+<td>Tiempo total desde el primer punto al último</td>
+<td>45 minutos</td>
+</tr>
+<tr>
+<td>Tiempo mínimo desde el punto anterior</td>
+<td>Tiempo de desplazamiento por debajo del cual la visita es sospechosa</td>
+<td>90 segundos entre planta 1 y planta 2</td>
+</tr>
+<tr>
+<td>Tiempo máximo desde el punto anterior</td>
+<td>Por encima, parada prolongada</td>
+<td>10 minutos</td>
+</tr>
+<tr>
+<td>Permanencia mínima en el punto</td>
+<td>Tiempo entre el toque y la confirmación de la tarea del punto</td>
+<td>20 segundos para revisar un extintor</td>
+</tr>
+<tr>
+<td>Orden</td>
+<td>Estricto, flexible por grupos, o libre</td>
+<td>Estricto en vigilancia, libre en limpieza</td>
+</tr>
+<tr>
+<td>Obligatoriedad</td>
+<td>Punto obligatorio u opcional</td>
+<td>Cuartos técnicos obligatorios</td>
+</tr>
+<tr>
+<td>Ventana por punto</td>
+<td>Hora local entre la que el punto debe visitarse</td>
+<td>Cierre de la cocina antes de las 23:00</td>
+</tr>
+</tbody>
+</table>
+<p>La permanencia mínima tiene un alcance limitado que hay que decir con claridad. Una placa NFC prueba un contacto puntual con la etiqueta. No prueba que la persona se quedara. La permanencia mide tiempo entre el toque y la confirmación de la tarea. Es un freno al falseo en ráfaga y no una prueba de presencia continua <strong><span class="b nv">NV</span></strong>.</p>
+<h3>2.2 Alertas, estados y quién las recibe</h3>
+<p>Las alertas las genera el evaluador del servidor con su reloj. Se clasifican en once tipos con dos severidades de partida, aviso y alerta, y una tercera, crítica, que el tenant puede asignar en zonas críticas.</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Tipo</th>
+<th>Cuándo se genera</th>
+<th>Severidad de partida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Ronda por empezar</td>
+<td>Opcional: pocos minutos antes de cerrar la ventana sin inicio</td>
+<td>Aviso</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Ronda no iniciada</td>
+<td>Terminó la tolerancia de inicio sin evidencia recibida</td>
+<td>Alerta</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Ronda iniciada tarde</td>
+<td>Empezó fuera de la ventana pero dentro de la tolerancia final</td>
+<td>Aviso</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Ronda incompleta</td>
+<td>Terminó la ventana con puntos obligatorios pendientes</td>
+<td>Alerta</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Punto fuera de orden</td>
+<td>Visita contraria al orden estricto</td>
+<td>Aviso</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Tiempo por debajo del mínimo</td>
+<td>Visitas en ráfaga o sin tiempo de desplazamiento</td>
+<td>Alerta, entra en cola de revisión</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Tiempo por encima del máximo</td>
+<td>Parada prolongada entre puntos</td>
+<td>Aviso, o alerta en zonas críticas</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>Punto saltado con justificación</td>
+<td>Revisión del supervisor</td>
+<td>Aviso, entra en cola de revisión</td>
+</tr>
+<tr>
+<td>A9</td>
+<td>Lectura rechazada</td>
+<td>Mensaje inválido, contador repetido, etiqueta revocada o de otro tenant</td>
+<td>Alerta</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Etiqueta sin lecturas</td>
+<td>Un punto activo sin lecturas durante varias rondas esperadas</td>
+<td>Aviso, posible manipulación o daño</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>Incidencia declarada</td>
+<td>El operario abre una incidencia, con o sin foto</td>
+<td>Según la incidencia</td>
+</tr>
+</tbody>
+</table>
+<p>Dos señales adicionales no son alertas sobre el trabajador sino sobre el sistema: <strong>sin señal del dispositivo</strong> (el dispositivo no ha enviado datos durante la ronda, informativa) y <strong>evaluador sin latido</strong> (la plataforma dejó de evaluar, interna). Las alertas son registros de solo inserción con estados: abierta, entregada, reconocida, escalada, resuelta por evidencia tardía, cerrada con comentario y expirada. Una alerta nunca se borra. Cuando llega evidencia tardía por sincronización, la alerta pasa a «resuelta por evidencia tardía» y sigue visible con los dos instantes: el de la generación y el de la resolución.</p>
+<p>El texto de A2 no acusa. Dice «no se ha recibido evidencia de inicio de la ronda de las 22:00», porque el servidor no puede distinguir entre un trabajador que no hizo la ronda y uno que la hizo sin red.</p>
+<p><strong>Destinatarios y escalado.</strong> Cada plantilla define una cadena de escalado por severidad. Una cadena típica es: nivel 1 supervisor de la sede, nivel 2 dispatcher, nivel 3 administrador o persona de guardia designada por el cliente. Cada nivel tiene un tiempo máximo de acuse. Si nadie reconoce la alerta en ese tiempo, pasa al siguiente. Los canales son notificación en la aplicación con tiempo real, Web Push, correo y, opcional por tenant, SMS solo para el escalado. Cada intento de aviso se registra con su estado: enviado, entregado si el proveedor lo informa, abierto o reconocido. El aviso por llamada telefónica automática no se ofrece <strong><span class="b nv">NV</span></strong>.</p>
+<p><strong>El riesgo de que una alerta no llegue.</strong> Es el riesgo principal de la línea y la parte del diseño que más se detalla. Hay seis causas y seis contramedidas.</p>
+<ol>
+<li><strong>El proveedor de correo o de push falla o retrasa.</strong> Contramedida: dos canales como mínimo por severidad alta, registro de entrega y escalado por falta de acuse, que no depende de la entrega sino de la ausencia de respuesta.</li>
+<li><strong>iPhone y Android recortan las notificaciones.</strong> El modelo de presencia ya señala que en iPhone el push solo funciona con la PWA instalada y puede caducar, y que sin red el aviso no llega <strong>[V parcial, MODELO_REPORTE_ACCESO_SEGURO.md sección 2.5]</strong>. Contramedida: el push nunca es el único canal y ningún nivel de garantía depende de él.</li>
+<li><strong>El destinatario tiene las notificaciones apagadas, o el receptor ha cambiado de puesto.</strong> Contramedida: comprobación de destinatarios al guardar una regla, con prueba de entrega, y revisión periódica de que cada destinatario ha acusado alguna vez en 30 días <strong><span class="b nv">NV</span></strong>.</li>
+<li><strong>El evaluador de la plataforma se para.</strong> Contramedida: el evaluador escribe un latido cada minuto. Un vigilante externo independiente del proveedor principal consulta el estado de ese latido y avisa a Kanten por otro canal si falta. El panel del tenant muestra «evaluación activa, última a las HH:MM» y se vuelve rojo si la edad supera un umbral. Los términos del servicio deben decir que se trata de un objetivo y no de una garantía <strong><span class="b nv">NV</span></strong>.</li>
+<li><strong>Silencio que parece normalidad.</strong> Si no llega ninguna alerta, el administrador no sabe si todo fue bien o si el sistema falló. Contramedida: resumen de turno que se envía siempre, con rondas evaluadas, alertas generadas, avisos entregados y acusados. Un resumen que no llega es en sí mismo una señal.</li>
+<li><strong>Alguien reduce los destinatarios o amplía las tolerancias.</strong> Es un ataque interno y se trata en el documento 03: versionado, vista previa del impacto, notificación a otros administradores y, en el paquete Crítico, doble aprobación.</li>
+</ol>
+<p>Aun con estas contramedidas el producto no promete entrega. La redacción de oferta, de ayuda en pantalla y de términos debe decir que L2 es un apoyo al control y que no sustituye a un servicio de respuesta.</p>
+<h2>3. Flujos por rol</h2>
+<h3>3.1 Operario</h3>
+<p><strong>Qué necesita.</strong> Saber qué ronda le toca y cuándo, recorrerla con el menor número de toques, no sentirse vigilado y no perder trabajo cuando falle la red.</p>
+<p><strong>Dispositivos.</strong> Móvil Android con Chrome, personal o de empresa, o PDA rugerizada. Con iPhone solo hay lectura por QR fijo de respaldo (G1), porque el navegador de iPhone no lee NFC, una limitación del cliente web que un contenedor nativo resolvería <strong>[R, paquete modelo C: que Web NFC solo funcione en Chrome para Android baja de V a R hasta releer MDN y caniuse]</strong>. La alternativa para quien no quiere usar su móvil personal es el móvil o la PDA de empresa o el móvil del supervisor.</p>
+<p><strong>Flujo normal.</strong>
+1. Entrada a la sede con el toque de entrada de L1, si el tenant exige jornada abierta.
+2. En «Mis rondas» ve la ronda abierta con su hora límite y el número de puntos.
+3. Pulsa «Empezar» o toca el primer punto. La aplicación muestra el punto siguiente, con nombre, zona y una indicación breve del lugar.
+4. Toca la placa. Si la lectura es válida, la aplicación vibra y muestra el estado. Si el punto pide tarea, se abre la lista de comprobación, la foto o la lectura numérica.
+5. Repite hasta terminar. El cierre muestra el resumen con puntos visitados, saltos y estado de sincronización.</p>
+<p><strong>Flujos alternativos.</strong> Saltar un punto con motivo de una lista configurada. Pausar con motivo y reanudar. Pedir relevo a otro trabajador. Declarar una incidencia con foto en cualquier momento. Hacer la ronda sin red.</p>
+<p><strong>Pantallas.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pantalla</th>
+<th>Contenido</th>
+<th>Estados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1 Mis rondas</td>
+<td>Lista del día con hora, sede, ruta, número de puntos y tiempo restante</td>
+<td>Programada, abierta ahora, en curso, pausada, vencida, completada, pendiente de validar</td>
+</tr>
+<tr>
+<td>O2 Ronda en curso</td>
+<td>Progreso, siguiente punto con indicación, tiempo transcurrido y límite, botones de saltar, pausar e incidencia, indicador de red</td>
+<td>Con red, sin red guardando, N eventos pendientes, error de sincronización</td>
+</tr>
+<tr>
+<td>O3 Lectura de punto</td>
+<td>Instrucción «acerque el móvil a la placa», resultado de la lectura</td>
+<td>Esperando toque, leyendo, guardado en el dispositivo, validado, rechazado con motivo, fuera de orden, fuera de ventana, NFC apagado o sin permiso</td>
+</tr>
+<tr>
+<td>O4 Tarea del punto</td>
+<td>Lista de comprobación, foto, lectura numérica, nota. Botones grandes y lectura en voz alta de pasos</td>
+<td>Pendiente, completada, bloqueada por foto obligatoria</td>
+</tr>
+<tr>
+<td>O5 Saltar punto</td>
+<td>Motivo de la lista del tenant, texto libre opcional, foto opcional</td>
+<td>Motivo obligatorio, advertencia de que se revisará</td>
+</tr>
+<tr>
+<td>O6 Pausa y relevo</td>
+<td>Motivo, tiempo máximo de pausa, aviso al supervisor, relevo a otro trabajador</td>
+<td>Pausada, relevo propuesto, relevo aceptado</td>
+</tr>
+<tr>
+<td>O7 Incidencia</td>
+<td>Tipo, descripción, foto, ubicación del punto</td>
+<td>Borrador local, enviada, convertida en orden de L3</td>
+</tr>
+<tr>
+<td>O8 Cierre de ronda</td>
+<td>Resumen y comparación con lo planificado</td>
+<td>Completa, con saltos, incompleta, pendiente de validar</td>
+</tr>
+<tr>
+<td>O9 Estado de sincronización</td>
+<td>Cola local, último envío, almacenamiento persistente</td>
+<td>Sin pendientes, N pendientes, almacenamiento no persistente, aviso de no borrar datos del sitio</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sin red.</strong> La aplicación descarga al empezar el día las rondas, los puntos (códigos, nombres, orden, reglas, formularios) y la política vigente. No descarga claves de etiquetas, porque no están en el móvil. Sin red, un toque queda guardado en la cola cifrada con el mensaje de la etiqueta, la hora del dispositivo, el contador monótono, el identificador de arranque y la firma del dispositivo. La pantalla dice «guardado en el dispositivo, pendiente de validar», nunca «validado». El orden y los tiempos se comprueban en el móvil solo como guía visual, y el servidor repite la comprobación al sincronizar. Las consecuencias de reiniciar el móvil sin red o de borrar los datos del sitio son las del plan de pruebas del modelo C, pruebas <span class="id">C-O-08</span> y <span class="id">C-O-13</span>.</p>
+<p><strong>Respeto al trabajador.</strong> Sin ranking entre personas: los tiempos por punto son datos de la ronda para el operario y el supervisor, y el texto informativo explica qué se registra.</p>
+<h3>3.2 Supervisor</h3>
+<p><strong>Qué necesita.</strong> Saber qué rondas van bien, atender las que no, decidir sobre los saltos y mantener a su cuadrilla.</p>
+<p><strong>Pantallas.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pantalla</th>
+<th>Contenido</th>
+<th>Estados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 Rondas en vivo</td>
+<td>Tablero de sedes con rondas abiertas, en curso, tardías y completadas. Calidad del tiempo y de la lectura por ronda</td>
+<td>Actualizado, datos con retraso, evaluador sin latido</td>
+</tr>
+<tr>
+<td>S2 Alertas</td>
+<td>Lista priorizada con tipo, sede, ronda, hora, estado y acciones: reconocer, comentar, escalar, cerrar</td>
+<td>Abierta, reconocida, escalada, resuelta por evidencia tardía, cerrada</td>
+</tr>
+<tr>
+<td>S3 Revisión</td>
+<td>Cola de saltos y de lecturas de baja confianza con motivo, foto y confianza</td>
+<td>Pendiente, aceptada, rechazada con comentario</td>
+</tr>
+<tr>
+<td>S4 Detalle de ronda</td>
+<td>Línea de tiempo de eventos con hora, nivel de garantía, calidad del tiempo y motivo de cada alerta</td>
+<td>Con enlaces a evidencia y a correcciones</td>
+</tr>
+<tr>
+<td>S5 Prórroga y cancelación</td>
+<td>Ampliar una ventana o cancelar una ronda con motivo obligatorio</td>
+<td>Pendiente de aprobación si el tenant exige segunda firma</td>
+</tr>
+<tr>
+<td>S6 Puente de cuadrilla</td>
+<td>Recolección de eventos de operarios sin red por Bluetooth o NFC local, modelo G</td>
+<td>Disponible según el modelo de dispositivo, nivel G3 <strong><span class="b nv">NV</span></strong></td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Dispatcher o call center</h3>
+<p>Cubre rondas no atendidas, reasigna y es habitualmente el nivel 2 de escalado. Pantallas: D1 cobertura de rondas del día por sede con huecos, D2 reasignación de una ronda a otro trabajador disponible con aviso y aceptación, D3 cola de alertas escaladas con teléfono y estado de contacto. El dispatcher no modifica reglas. Si el tenant lo permite, solo reasigna dentro de los trabajadores con acceso a esa sede.</p>
+<h3>3.4 Administrador del tenant</h3>
+<p>Configura rutas, reglas y destinatarios, y gestiona etiquetas.</p>
+<table>
+<thead>
+<tr>
+<th>Pantalla</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 Rutas y puntos</td>
+<td>Editor con croquis de la sede, puntos arrastrables, orden, tiempos y evidencia por punto. Importación masiva desde hoja de cálculo</td>
+</tr>
+<tr>
+<td>A2 Plantillas y versiones</td>
+<td>Plantillas estándar de Kanten, sus modificaciones del tenant, historial de versiones y vista previa del impacto antes de guardar. Vigencia futura, sin efecto retroactivo</td>
+</tr>
+<tr>
+<td>A3 Destinatarios y escalado</td>
+<td>Cadena por severidad, canales, tiempos de acuse y prueba de entrega</td>
+</tr>
+<tr>
+<td>A4 Etiquetas</td>
+<td>Inventario por sede: estado, última lectura, contador visto, precinto, repuestos, historial de sustituciones</td>
+</tr>
+<tr>
+<td>A5 Informes de ronda</td>
+<td>Informe por periodo, ruta o sede, con nivel de garantía y huella. Exportación para el cliente final</td>
+</tr>
+<tr>
+<td>A6 Auditoría de cambios</td>
+<td>Quién cambió qué regla, destinatario o ruta, cuándo, con la versión anterior</td>
+</tr>
+<tr>
+<td>A7 Catálogos</td>
+<td>Motivos de salto, tipos de incidencia, vocabulario del sector</td>
+</tr>
+</tbody>
+</table>
+<h3>3.5 Superadministrador de plataforma</h3>
+<p>Opera el servicio. Pantallas: P1 estado del evaluador, cola de avisos, latidos y retrasos por tenant. P2 plantillas estándar de plataforma, versiones y límites duros. P3 flags de L2 por tenant, incluida la activación de la plantilla de vigilancia, que exige la declaración descrita en el documento 06. P4 revocación de etiquetas y dispositivos. P5 soporte registrado: cualquier acceso a datos de un tenant deja un evento en el libro. El superadministrador no tiene acceso a datos de negocio fuera de ese circuito.</p>
+<h2>4. Reglas configurables en tres niveles</h2>
+<p>Las reglas son datos versionados y no código, con tres niveles: <strong>plataforma</strong>, <strong>tenant</strong> y <strong>centro</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué fija</th>
+<th>Quién lo cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plataforma</td>
+<td>Límites duros, plantillas estándar, tipos de alerta y severidades mínimas, catálogos base</td>
+<td>Kanten</td>
+</tr>
+<tr>
+<td>Tenant</td>
+<td>Modificaciones de las plantillas dentro de los límites, catálogos de motivos, destinatarios, cadena de escalado, texto informativo</td>
+<td>Administrador del tenant</td>
+</tr>
+<tr>
+<td>Centro</td>
+<td>Rutas y puntos concretos, horarios, excepciones, destinatarios locales</td>
+<td>Administrador del tenant o supervisor con permiso delegado</td>
+</tr>
+</tbody>
+</table>
+<p>Un nivel inferior puede endurecer lo que el superior fija y solo puede relajarlo hasta el límite del nivel superior. Los límites duros de plataforma incluyen, por ejemplo, un máximo de tolerancia de inicio, un mínimo de destinatarios con acuse en zonas críticas y la imposibilidad de desactivar la generación de A9 y A10 <strong>[NV, a calibrar]</strong>. Cada cambio crea una versión nueva con autor, vigencia futura y comentario. Las rondas programadas guardan el identificador de la versión que rigió cuando se materializaron, de modo que una ronda pasada se evalúa con las reglas de su fecha. Antes de guardar, el administrador ve una vista previa de impacto: cuántas rondas, sedes y destinatarios cambian, y cuántas alertas se habrían generado con los datos de los últimos 30 días <strong><span class="b nv">NV</span></strong>. Cada cambio en destinatarios, tolerancias o plantillas genera un evento de auditoría y un aviso a los demás administradores.</p>
+<h3>4.1 Plantillas estándar de partida</h3>
+<p>Las plantillas estándar son versionadas y las mantiene Kanten. Cada una lleva un número de versión, una fecha de vigencia y un registro de cambios. Todos los valores son de partida <strong><span class="b nv">NV</span></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Plantilla</th>
+<th>Uso</th>
+<th>Orden</th>
+<th>Tiempos</th>
+<th>Evidencia</th>
+<th>Alertas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-L2-01 Inspección de limpieza por zonas</td>
+<td>Limpieza, conserjería</td>
+<td>Libre</td>
+<td>Ventana amplia, sin mínimos estrictos</td>
+<td>Toque, foto opcional</td>
+<td>A2, A4 al final del turno, resumen diario</td>
+</tr>
+<tr>
+<td>P-L2-02 Ronda de vigilancia nocturna</td>
+<td>Solo tenants con la declaración de empresa de seguridad privada autorizada</td>
+<td>Estricto</td>
+<td>Mínimos y máximos entre puntos, duración máxima</td>
+<td>Toque, foto opcional, incidencia</td>
+<td>A2 a A11 con escalado y acuse</td>
+</tr>
+<tr>
+<td>P-L2-03 Mantenimiento preventivo con lista</td>
+<td>Mantenimiento, activos</td>
+<td>Flexible</td>
+<td>Permanencia mínima por punto</td>
+<td>Toque, lista de comprobación, lectura numérica</td>
+<td>A4, A11, apertura de orden L3</td>
+</tr>
+<tr>
+<td>P-L2-04 Cierre de instalaciones</td>
+<td>Hostelería, comercios</td>
+<td>Flexible por grupos</td>
+<td>Hora límite del último punto</td>
+<td>Toque, foto de cierre</td>
+<td>A2, A4 con aviso a la gerencia</td>
+</tr>
+<tr>
+<td>P-L2-05 Verificación de zona crítica</td>
+<td>Zonas que exigen G5</td>
+<td>Estricto</td>
+<td>Mínimos y máximos, permanencia</td>
+<td>Toque, ancla local o corroboración externa, doble aprobación de cambios</td>
+<td>Todas, con escalado y segunda confirmación</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Modelos de captura y nivel de garantía</h2>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Uso en L2</th>
+<th>Nivel</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A QR fijo</td>
+<td>Respaldo para iPhone o puntos sin placa</td>
+<td>G1</td>
+<td>Se puede fotografiar y reenviar. La regla de tiempo entre puntos y las reglas de anomalía compensan en parte. No se acepta en la plantilla P-L2-05</td>
+</tr>
+<tr>
+<td>B QR que cambia</td>
+<td>Punto con pantalla, por ejemplo la tableta de un puesto</td>
+<td>G3</td>
+<td>Solo para puntos con pantalla. No aplica en recorridos exteriores</td>
+</tr>
+<tr>
+<td>C Placa NFC y móvil</td>
+<td>Punto de control principal</td>
+<td>G4 en Android</td>
+<td>Nivel de la placa con SDM. En iPhone no hay lectura</td>
+</tr>
+<tr>
+<td>D Terminal fijo con tarjeta</td>
+<td>Inicio y cierre de ronda en un puesto fijo, con tarjeta personal</td>
+<td>G4</td>
+<td>Útil para vigilancia con relevo en una garita</td>
+</tr>
+<tr>
+<td>E Ancla local</td>
+<td>Zonas críticas con red local sin internet</td>
+<td>G5</td>
+<td>Aplazada según el catálogo. Co firma por la red local</td>
+</tr>
+<tr>
+<td>F Señales independientes</td>
+<td>Corroborar rondas con una fuente que no controla el trabajador, por ejemplo un armario de llaves o un desarmado de alarma</td>
+<td>Suma al nivel</td>
+<td>Aplazada. Con minimización y revisión jurídica</td>
+</tr>
+<tr>
+<td>G Puente de cuadrilla</td>
+<td>El supervisor recoge eventos de operarios sin cobertura</td>
+<td>G3</td>
+<td>Los eventos llegan con la firma del dispositivo del operario y la del supervisor</td>
+</tr>
+<tr>
+<td>H PDA rugerizada</td>
+<td>Vigilancia, guantes, exterior</td>
+<td>G4</td>
+<td>Lectura NFC nativa y modo kiosco. Permite validaciones locales más ricas con elemento seguro, a evaluar <strong><span class="b nv">NV</span></strong></td>
+</tr>
+</tbody>
+</table>
+<p>El nivel registrado es el de la lectura efectiva. Una ronda mixta informa el nivel por punto y el mínimo de la ronda. Una lectura de nivel inferior al exigido se acepta, se marca y se muestra en el informe, según el principio de registrar y marcar antes que bloquear.</p>
+<h2>6. Combinaciones con otras líneas</h2>
+<p><strong>Con L1, presencia y jornada.</strong> Por defecto una ronda requiere una jornada abierta en la sede. Si no la hay, la visita se registra con la marca «sin jornada abierta» y no se bloquea. El tiempo de la ronda forma parte de la jornada y no se registra otra entrada. Las placas de ronda y las de entrada y salida son tipos distintos de etiqueta en el inventario, de modo que tocar una placa de punto no abre ni cierra la jornada.</p>
+<p><strong>Con L3, órdenes y mantenimiento.</strong> Un punto puede ligarse a un activo y a una lista de comprobación. Un resultado fuera de rango o una incidencia abre una orden de trabajo en L3 con el activo, la foto y el punto de origen. La ronda de mantenimiento preventivo de P-L2-03 es la forma de L2 de ejecutar un plan preventivo de L3.</p>
+<p><strong>Con L4, turnos y cuadrantes.</strong> El cuadrante es una fuente opcional del responsable de cada ronda. Una ronda sin cuadrante se asigna a un rol o a un grupo de la sede, y el primero que la empieza la reclama. L2 no depende de L4 para funcionar.</p>
+<p><strong>Con L6.</strong> L2 no incluye la lógica de trabajador solitario. Una ronda nocturna en solitario no cambia esa decisión: la alerta de ronda tardía no es un aviso de seguridad personal y el producto no debe presentarse así.</p>
+<h2>7. Casos</h2>
+<p><strong>Simple. Limpieza de oficinas, 12 centros pequeños</strong> (caso X1, SIMPLE). Ruta de tres zonas por centro, orden libre, sin mínimos, una placa por zona y una de repuesto. Alertas A2 y A4 al supervisor por correo y aplicación, con resumen diario. Paquete Reforzado en Android y QR fijo para iPhone. Es la configuración con menos código nuevo y valida L2 en el primer segmento.</p>
+<p><strong>Complejo. Empresa de seguridad privada con rondas en 25 sedes</strong> (caso X3, COMPLEJA alta). Rondas nocturnas con orden estricto, mínimos y máximos, subcontratación de un nivel y cliente final que exige ver a la subcontrata. Requiere L1, L2 y L4 con G4, PDA en las sedes mayores, escalado con acuse a tres niveles y vigilante externo del evaluador. Es el caso en el que la frontera con la Ley 5/2014 pesa más: el tenant debe ser una empresa de seguridad privada autorizada y declararlo, y Kanten no atiende sus alertas (documento 06).</p>
+<p><strong>Combinado. Polígono con limpieza, vigilancia y mantenimiento</strong> (K2). Tres empresas en un mismo recinto, cada una con sus rutas. Placas IP68 en puntos exteriores con geocerca como apoyo sin red. Tres tenants federados o uno con tres empresas, decisión del cliente. La ronda de vigilancia no se vende como servicio de seguridad certificado.</p></section><section class="part"><p class="note">Parte anexo</p><h1>Diagramas de la línea</h1><p class="note"></p><p class="note">Diagramas técnicos propios, vectoriales.</p><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Arquitectura de eventos de L2</title><desc id="d">Del toque de la placa al libro de eventos, el evaluador, las alertas y el vigilante externo</desc>
+<defs><marker id="mi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker><marker id="mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2455B8"/></marker><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B25E09"/></marker><marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B3261E"/></marker></defs>
+<rect width="1000" height="660" fill="#FFFFFF"/>
+<text x="20" y="28" font-size="15" font-weight="700" fill="#12262B" text-anchor="start">L2 Arquitectura de eventos: de la placa a la alerta entregada</text>
+<rect x="20" y="60" width="170" height="120" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="32" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Placa NFC (punto)</text>
+<text x="32" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">NTAG 424 DNA con SDM.</text>
+<text x="32" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Mensaje por lectura con</text>
+<text x="32" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">contador y MAC. Clave</text>
+<text x="32" y="147" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">solo en chip y servidor.</text>
+<rect x="230" y="60" width="190" height="120" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="242" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Móvil o PDA</text>
+<text x="242" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">PWA con cola cifrada.</text>
+<text x="242" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Firma del dispositivo,</text>
+<text x="242" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">hora y contador monótono.</text>
+<text x="242" y="147" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sin claves de etiqueta.</text>
+<rect x="460" y="60" width="200" height="120" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="472" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Ingesta en el servidor</text>
+<text x="472" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">JWT con tenant_id firmado.</text>
+<text x="472" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Dispositivo registrado.</text>
+<text x="472" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Verificador SDM propio.</text>
+<text x="472" y="147" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Calidad del tiempo.</text>
+<rect x="700" y="60" width="280" height="120" rx="8" fill="#F2FAF9" stroke="#0B7A6F" stroke-width="2"/>
+<text x="712" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Libro de eventos (solo inserción)</text>
+<text x="712" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Cadena por dispositivo y por tenant.</text>
+<text x="712" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Hash calculado en el servidor.</text>
+<text x="712" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Trigger rechaza UPDATE y DELETE.</text>
+<text x="712" y="147" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Idempotencia por event_id.</text>
+<line x1="190" y1="120" x2="230" y2="120" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<text x="210" y="110" font-size="10.5" font-weight="400" fill="#0B7A6F" text-anchor="middle">toque</text>
+<line x1="420" y1="120" x2="460" y2="120" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<text x="440" y="110" font-size="10.5" font-weight="400" fill="#2455B8" text-anchor="middle">con o sin red</text>
+<line x1="660" y1="120" x2="700" y2="120" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<rect x="20" y="205" width="960" height="60" rx="10" fill="none" stroke="#0B7A6F" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="30" y="221" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Aislamiento: RLS en todas las tablas, tenant_id solo del claim firmado, pruebas con dos tenants</text>
+<rect x="20" y="290" width="220" height="130" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="32" y="312" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Rondas programadas</text>
+<text x="32" y="332" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Materializadas por el</text>
+<text x="32" y="347" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">servidor desde la plantilla</text>
+<text x="32" y="362" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">y la versión de reglas</text>
+<text x="32" y="377" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">vigente en ese momento.</text>
+<rect x="280" y="290" width="240" height="130" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="292" y="312" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Evaluador (pg_cron, cada minuto)</text>
+<text x="292" y="332" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Compara libro y plan con la</text>
+<text x="292" y="347" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">hora del servidor. Genera</text>
+<text x="292" y="362" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">alertas de solo inserción.</text>
+<text x="292" y="377" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Escribe un latido por ciclo.</text>
+<rect x="560" y="290" width="200" height="130" rx="8" fill="#F2FAF9" stroke="#0B7A6F" stroke-width="2"/>
+<text x="572" y="312" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Alertas y avisos</text>
+<text x="572" y="332" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Estado como eventos:</text>
+<text x="572" y="347" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">abierta, reconocida,</text>
+<text x="572" y="362" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">escalada, resuelta por</text>
+<text x="572" y="377" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">evidencia tardía.</text>
+<rect x="800" y="290" width="180" height="130" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="812" y="312" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cola de avisos (pgmq)</text>
+<text x="812" y="332" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Reintentos y registro de</text>
+<text x="812" y="347" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">cada intento: enviado,</text>
+<text x="812" y="362" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">entregado, acuse.</text>
+<line x1="240" y1="355" x2="280" y2="355" stroke="#12262B" stroke-width="1.8" marker-end="url(#mi)"/>
+<text x="260" y="345" font-size="10.5" font-weight="400" fill="#12262B" text-anchor="middle">plan</text>
+<line x1="520" y1="355" x2="560" y2="355" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<line x1="760" y1="355" x2="800" y2="355" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<line x1="840" y1="180" x2="640" y2="290" stroke="#2455B8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mb)"/>
+<text x="790" y="240" font-size="10.5" font-weight="400" fill="#2455B8" text-anchor="middle">lee eventos</text>
+<rect x="20" y="470" width="200" height="110" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="32" y="492" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Canales</text>
+<text x="32" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Tiempo real en el panel,</text>
+<text x="32" y="527" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Web Push, correo y SMS</text>
+<text x="32" y="542" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">opcional para escalar.</text>
+<rect x="260" y="470" width="200" height="110" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="272" y="492" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Destinatarios</text>
+<text x="272" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Supervisor, dispatcher,</text>
+<text x="272" y="527" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">administrador o guardia</text>
+<text x="272" y="542" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">del cliente.</text>
+<rect x="500" y="470" width="200" height="110" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="512" y="492" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Acuse</text>
+<text x="512" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Reconocer o comentar.</text>
+<text x="512" y="527" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sin acuse en el plazo,</text>
+<text x="512" y="542" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">escala al nivel siguiente.</text>
+<line x1="860" y1="420" x2="120" y2="470" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<text x="330" y="448" font-size="10.5" font-weight="400" fill="#B25E09" text-anchor="middle">avisa por varios canales</text>
+<line x1="220" y1="525" x2="260" y2="525" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<line x1="460" y1="525" x2="500" y2="525" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<line x1="600" y1="470" x2="420" y2="420" stroke="#B25E09" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ma)"/>
+<text x="640" y="452" font-size="10.5" font-weight="400" fill="#B25E09" text-anchor="middle">escalado</text>
+<rect x="740" y="470" width="240" height="170" rx="8" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<text x="752" y="492" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Vigilancia de la vigilancia</text>
+<text x="752" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Latido del evaluador cada ciclo.</text>
+<text x="752" y="527" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Vigilante externo, independiente del</text>
+<text x="752" y="542" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">proveedor principal, avisa por otro</text>
+<text x="752" y="557" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">canal si falta. Resumen de turno</text>
+<text x="752" y="572" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">que se envía siempre. Estado rojo</text>
+<text x="752" y="587" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">en el panel si la edad del latido</text>
+<text x="752" y="602" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">supera el umbral.</text>
+<line x1="400" y1="420" x2="780" y2="470" stroke="#B3261E" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mr)"/>
+<text x="730" y="454" font-size="10.5" font-weight="400" fill="#B3261E" text-anchor="middle">latido</text>
+<text x="20" y="625" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Merkle por lote y sello externo periódico sobre la cadena del tenant. L2 informa y avisa; no promete entrega ni respuesta.</text>
+</svg><figcaption>diagrama_arquitectura_eventos.svg</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Flujo de una ronda en L2</title><desc id="d">Estados de una ronda, secuencia por punto y evaluación de alertas en el servidor</desc>
+<defs><marker id="mi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker><marker id="mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2455B8"/></marker><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B25E09"/></marker><marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B3261E"/></marker></defs>
+<rect width="1000" height="640" fill="#FFFFFF"/>
+<text x="20" y="28" font-size="15" font-weight="700" fill="#12262B" text-anchor="start">L2 Flujo de una ronda: estados, lectura de punto y evaluación en el servidor</text>
+<rect x="20" y="50" width="150" height="76" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="32" y="72" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Programada</text>
+<text x="32" y="92" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">El servidor la crea</text>
+<text x="32" y="107" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">desde la plantilla</text>
+<rect x="215" y="50" width="150" height="76" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="227" y="72" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Abierta</text>
+<text x="227" y="92" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Empieza la ventana</text>
+<text x="227" y="107" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">y se puede iniciar</text>
+<rect x="410" y="50" width="150" height="76" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="422" y="72" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">En curso</text>
+<text x="422" y="92" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Puntos, tareas,</text>
+<text x="422" y="107" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">saltos, incidencias</text>
+<rect x="605" y="50" width="150" height="76" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="617" y="72" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Pausada</text>
+<text x="617" y="92" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Con motivo. El plazo</text>
+<text x="617" y="107" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">no se mueve solo</text>
+<rect x="800" y="50" width="180" height="170" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="812" y="72" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cierres posibles</text>
+<text x="812" y="92" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Completa</text>
+<text x="812" y="107" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Completa con saltos</text>
+<text x="812" y="122" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Incompleta</text>
+<text x="812" y="137" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Abandonada</text>
+<text x="812" y="152" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">No realizada</text>
+<text x="812" y="167" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">(un cierre es un evento)</text>
+<line x1="170" y1="88" x2="215" y2="88" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<line x1="365" y1="88" x2="410" y2="88" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<line x1="560" y1="76" x2="605" y2="76" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<text x="582" y="68" font-size="10.5" font-weight="400" fill="#B25E09" text-anchor="middle">pausar</text>
+<line x1="605" y1="102" x2="560" y2="102" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<text x="582" y="120" font-size="10.5" font-weight="400" fill="#B25E09" text-anchor="middle">reanudar o relevo</text>
+<polyline points="485,126 485,236 890,236 890,220" fill="none" stroke="#12262B" stroke-width="1.8" marker-end="url(#mi)"/>
+<text x="690" y="230" font-size="10.5" font-weight="400" fill="#12262B" text-anchor="middle">todos los cierres</text>
+<line x1="290" y1="126" x2="290" y2="160" stroke="#B3261E" stroke-width="1.8" marker-end="url(#mr)"/>
+<text x="290" y="176" font-size="10.5" font-weight="400" fill="#B3261E" text-anchor="middle">sin inicio en la ventana</text>
+<rect x="215" y="184" width="150" height="40" rx="8" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<text x="227" y="206" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">No realizada</text>
+<line x1="365" y1="204" x2="800" y2="204" stroke="#B3261E" stroke-width="1.8" marker-end="url(#mr)"/>
+<rect x="20" y="250" width="960" height="190" rx="10" fill="none" stroke="#44595E" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="30" y="266" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Por cada punto de la ruta</text>
+<rect x="34" y="274" width="200" height="150" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="46" y="296" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">1. Toque de la placa</text>
+<text x="46" y="316" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">El móvil lee el mensaje de la</text>
+<text x="46" y="331" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">etiqueta (UID, contador, MAC).</text>
+<text x="46" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sin red también.</text>
+<text x="46" y="361" font-size="11" font-weight="400" fill="#44595E" text-anchor="start"> </text>
+<text x="46" y="376" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Orden y tiempos solo como guía</text>
+<rect x="264" y="274" width="210" height="150" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="276" y="296" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">2. El dispositivo guarda</text>
+<text x="276" y="316" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Cola cifrada, hora del dispositivo,</text>
+<text x="276" y="331" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">contador monótono, firma propia.</text>
+<text x="276" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Pantalla: guardado,</text>
+<text x="276" y="361" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">pendiente de validar.</text>
+<rect x="504" y="274" width="230" height="150" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="516" y="296" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">3. El servidor valida</text>
+<text x="516" y="316" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Dispositivo registrado, etiqueta</text>
+<text x="516" y="331" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">del tenant y del punto, MAC,</text>
+<text x="516" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">contador, tiempo y geocerca.</text>
+<text x="516" y="361" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Calcula el nivel de garantía.</text>
+<text x="516" y="376" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Encadena en el libro.</text>
+<rect x="764" y="274" width="200" height="150" rx="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="776" y="296" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">4. Tarea del punto</text>
+<text x="776" y="316" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Lista, foto o lectura</text>
+<text x="776" y="331" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">numérica si la ruta lo pide.</text>
+<text x="776" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Permanencia mínima.</text>
+<text x="776" y="361" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Salto con motivo si no</text>
+<text x="776" y="376" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">se puede visitar.</text>
+<line x1="234" y1="349" x2="264" y2="349" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<line x1="474" y1="349" x2="504" y2="349" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<text x="489" y="339" font-size="10.5" font-weight="400" fill="#2455B8" text-anchor="middle">al sincronizar</text>
+<line x1="734" y1="349" x2="764" y2="349" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<rect x="20" y="462" width="960" height="160" rx="10" fill="none" stroke="#2455B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="30" y="478" font-size="11" font-weight="700" fill="#2455B8" text-anchor="start">Evaluador del servidor, con su propio reloj (cada minuto, con latido)</text>
+<rect x="34" y="486" width="220" height="120" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="46" y="508" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Compara con lo planificado</text>
+<text x="46" y="528" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Ventanas, orden, mínimos y</text>
+<text x="46" y="543" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">máximos entre puntos.</text>
+<text x="46" y="558" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">No usa el reloj del móvil</text>
+<text x="46" y="573" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">para decidir un vencimiento.</text>
+<rect x="284" y="486" width="220" height="120" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="296" y="508" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Genera alertas A1 a A11</text>
+<text x="296" y="528" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Registros de solo inserción.</text>
+<text x="296" y="543" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Texto sin acusar: no se ha</text>
+<text x="296" y="558" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">recibido evidencia.</text>
+<text x="296" y="573" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Evidencia tardía las resuelve,</text>
+<text x="296" y="588" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">no las borra.</text>
+<rect x="534" y="486" width="200" height="120" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="546" y="508" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Avisos con acuse</text>
+<text x="546" y="528" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Varios canales, registro de</text>
+<text x="546" y="543" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">entrega, escalado a nivel 2</text>
+<text x="546" y="558" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">y 3 si nadie reconoce.</text>
+<rect x="764" y="486" width="200" height="120" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="776" y="508" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Resumen de turno</text>
+<text x="776" y="528" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Se envía siempre. Si no</text>
+<text x="776" y="543" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">llega, es una señal.</text>
+<line x1="254" y1="546" x2="284" y2="546" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<line x1="504" y1="546" x2="534" y2="546" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<line x1="734" y1="546" x2="764" y2="546" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<line x1="620" y1="424" x2="620" y2="462" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+</svg><figcaption>diagrama_flujo_ronda.svg</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Mapa de roles de L2</title><desc id="d">Roles internos y externos, qué hacen en una ronda y cómo fluyen las alertas</desc>
+<defs><marker id="mi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker><marker id="mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2455B8"/></marker><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B25E09"/></marker><marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B3261E"/></marker></defs>
+<rect width="1000" height="640" fill="#FFFFFF"/>
+<text x="20" y="28" font-size="15" font-weight="700" fill="#12262B" text-anchor="start">L2 Mapa de roles: quién hace, quién decide y quién recibe</text>
+<rect x="340" y="250" width="320" height="120" rx="8" fill="#F2FAF9" stroke="#0B7A6F" stroke-width="2"/>
+<text x="352" y="272" font-size="14" font-weight="700" fill="#12262B" text-anchor="start">Libro de eventos y alertas del tenant</text>
+<text x="352" y="292" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Solo inserción, hash calculado en el servidor.</text>
+<text x="352" y="307" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Aislamiento por tenant con RLS.</text>
+<text x="352" y="322" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Aquí queda quién hizo qué y cuándo.</text>
+<rect x="20" y="60" width="260" height="110" rx="8" fill="#FFFFFF" stroke="#12262B" stroke-width="2"/>
+<text x="32" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Operario</text>
+<text x="32" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Recorre la ruta, toca placas, salta con</text>
+<text x="32" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">motivo, pausa, declara incidencias.</text>
+<text x="32" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Móvil Android, PDA o QR de respaldo.</text>
+<rect x="370" y="60" width="260" height="110" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="382" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Supervisor de sede</text>
+<text x="382" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Alertas nivel 1, revisa saltos y</text>
+<text x="382" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">lecturas de baja confianza, prorroga,</text>
+<text x="382" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">cancela y reconoce con acuse.</text>
+<rect x="720" y="60" width="260" height="110" rx="8" fill="#FFFFFF" stroke="#2455B8" stroke-width="2"/>
+<text x="732" y="82" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Dispatcher</text>
+<text x="732" y="102" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Alertas nivel 2, cubre rondas sin</text>
+<text x="732" y="117" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">atender, reasigna. No cambia reglas.</text>
+<rect x="20" y="450" width="260" height="150" rx="8" fill="#FFFFFF" stroke="#B25E09" stroke-width="2"/>
+<text x="32" y="472" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Administrador del tenant</text>
+<text x="32" y="492" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Diseña rutas, plantillas y versiones.</text>
+<text x="32" y="507" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Define destinatarios y escalado.</text>
+<text x="32" y="522" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Gestiona etiquetas y catálogos.</text>
+<text x="32" y="537" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Cada cambio de regla es un evento</text>
+<text x="32" y="552" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">con vista previa y aviso.</text>
+<rect x="370" y="450" width="260" height="150" rx="8" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<text x="382" y="472" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Superadministrador de plataforma</text>
+<text x="382" y="492" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Opera el evaluador y su latido.</text>
+<text x="382" y="507" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Plantillas y límites de plataforma.</text>
+<text x="382" y="522" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Revoca etiquetas y dispositivos.</text>
+<text x="382" y="537" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sin acceso a datos de negocio fuera</text>
+<text x="382" y="552" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">del circuito de soporte registrado.</text>
+<rect x="720" y="450" width="260" height="150" rx="8" fill="#FFFFFF" stroke="#44595E" stroke-width="2"/>
+<text x="732" y="472" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Solo lectura</text>
+<text x="732" y="492" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Encargado de centro del cliente:</text>
+<text x="732" y="507" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">resumen del día, sin cola de revisión.</text>
+<text x="732" y="522" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Auditor temporal: periodo,</text>
+<text x="732" y="537" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">verificador de hashes, exportación.</text>
+<text x="732" y="552" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Representación de los trabajadores.</text>
+<line x1="150" y1="170" x2="340" y2="270" stroke="#0B7A6F" stroke-width="1.8" marker-end="url(#mt)"/>
+<text x="190" y="215" font-size="10.5" font-weight="400" fill="#0B7A6F" text-anchor="middle">evidencia de cada punto</text>
+<line x1="470" y1="170" x2="470" y2="250" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<text x="420" y="214" font-size="10.5" font-weight="400" fill="#2455B8" text-anchor="middle">revisa y decide</text>
+<line x1="540" y1="250" x2="540" y2="172" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<text x="590" y="214" font-size="10.5" font-weight="400" fill="#2455B8" text-anchor="middle">alertas nivel 1</text>
+<line x1="850" y1="170" x2="660" y2="270" stroke="#2455B8" stroke-width="1.8" marker-end="url(#mb)"/>
+<text x="790" y="215" font-size="10.5" font-weight="400" fill="#2455B8" text-anchor="middle">alertas escaladas</text>
+<line x1="150" y1="450" x2="340" y2="350" stroke="#B25E09" stroke-width="1.8" marker-end="url(#ma)"/>
+<text x="190" y="415" font-size="10.5" font-weight="400" fill="#B25E09" text-anchor="middle">reglas versionadas</text>
+<line x1="500" y1="450" x2="500" y2="372" stroke="#B3261E" stroke-width="1.8" marker-end="url(#mr)"/>
+<text x="570" y="420" font-size="10.5" font-weight="400" fill="#B3261E" text-anchor="middle">evaluador y soporte</text>
+<line x1="850" y1="450" x2="660" y2="350" stroke="#12262B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mi)"/>
+<text x="800" y="415" font-size="10.5" font-weight="400" fill="#12262B" text-anchor="middle">consulta</text>
+<text x="20" y="630" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Cadena de escalado por defecto: nivel 1 supervisor, nivel 2 dispatcher, nivel 3 administrador o guardia que designe el cliente. Kanten no atiende las alertas del cliente.</text>
+</svg><figcaption>diagrama_mapa_roles.svg</figcaption></figure></section><section class="part"><p class="note">Parte 3</p><h1>L2 Rondas y puntos de control: datos, seguridad y amenazas</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Marcas <strong><span class="b v">V</span></strong>, <strong><span class="b r">R</span></strong>, <strong><span class="b nv">NV</span></strong>. Las decisiones de arquitectura que aquí se repiten (firma asimétrica por dispositivo, cadena por dispositivo y por tenant, PWA primero) son propuestas del plan y del modelo de presencia pendientes de aprobación. Este documento las usa como base y lo señala donde importa.</p>
+<h2>1. Principios de seguridad que aplican a L2</h2>
+<p>Seguro por defecto y mínimo privilegio. El <code>tenant_id</code> sale solo del claim firmado del JWT mediante una función auxiliar única, y ningún cliente lo envía como dato de confianza. Las tablas de eventos son de solo inserción, con UPDATE y DELETE revocados y un trigger que los rechaza, y el hash se calcula en el servidor. Los dispositivos están registrados y son revocables, y la petición de uno no registrado o revocado se rechaza. Sin red, el comportamiento está definido: el móvil guarda, no decide. Estos principios son los de CLAUDE.md secciones 4 y 5, ajustados a la firma asimétrica propuesta por el modelo de presencia. Añade L2 tres principios propios. <strong>Las alertas las produce el servidor</strong>, porque un dispositivo sin red no puede avisar de que no ha hecho la ronda. <strong>Las alertas son registros de solo inserción</strong>, para que no se pueda borrar la huella de un fallo. <strong>Las reglas que afectan a las alertas son datos versionados con auditoría</strong>, porque quien las cambia puede silenciar el sistema.</p>
+<h2>2. Modelo de datos conceptual</h2>
+<p>Vocabulario neutro. Todos los registros de negocio llevan <code>tenant_id</code>. Los nombres son conceptuales y no fijan el esquema físico.</p>
+<table>
+<thead>
+<tr>
+<th>Entidad</th>
+<th>Qué guarda</th>
+<th>Relaciones y notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tenant</td>
+<td>Empresa cliente de Kanten</td>
+<td>Raíz del aislamiento</td>
+</tr>
+<tr>
+<td>Sede y zona</td>
+<td>Lugar físico y su subdivisión</td>
+<td>Zona pertenece a sede. Huso IANA y país en la sede</td>
+</tr>
+<tr>
+<td>Trabajador</td>
+<td>Persona que recorre rondas</td>
+<td>Alta por el administrador. Sin dato biométrico</td>
+</tr>
+<tr>
+<td>Dispositivo</td>
+<td>Móvil o PDA registrado con su clave pública</td>
+<td>Revocable. Tipo de clave y atestación si existe</td>
+</tr>
+<tr>
+<td>Etiqueta</td>
+<td>UID, tipo (entrada, salida, punto), estado (reserva, activa, revocada, retirada), época de clave, lote, precinto</td>
+<td>Sin claves en el esquema de negocio. Las claves viven en el sistema de claves de Kanten</td>
+</tr>
+<tr>
+<td>Asignación de etiqueta</td>
+<td>Historial de qué etiqueta estuvo en qué punto, con fechas y autor</td>
+<td>Una etiqueta activa por punto. Nunca se reutiliza el UID de una retirada</td>
+</tr>
+<tr>
+<td>Punto de control</td>
+<td>Código, nombre, zona, ubicación en texto y en croquis, activo L3 opcional, nivel mínimo de garantía, sensibilidad</td>
+<td>Versionado</td>
+</tr>
+<tr>
+<td>Ruta</td>
+<td>Lista ordenada de puntos con reglas</td>
+<td>Versionada. Cada versión es inmutable</td>
+</tr>
+<tr>
+<td>Punto de ruta</td>
+<td>Orden, obligatoriedad, mínimo y máximo desde el anterior, permanencia, evidencia requerida, lista de comprobación</td>
+<td>Parte de la versión de la ruta</td>
+</tr>
+<tr>
+<td>Plantilla de ronda</td>
+<td>Ruta, días, ventanas, tolerancias, asignación, destinatarios y escalado</td>
+<td>Versionada, con vigencia futura</td>
+</tr>
+<tr>
+<td>Política</td>
+<td>Reglas en tres niveles</td>
+<td>Versionada. Es el mismo motor de L1</td>
+</tr>
+<tr>
+<td>Ronda programada</td>
+<td>Ocurrencia materializada por el servidor, con el identificador de la versión de reglas que rigió</td>
+<td>Generada con antelación y regenerable sin tocar las ya ejecutadas</td>
+</tr>
+<tr>
+<td>Ejecución de ronda</td>
+<td>Estado, trabajador, dispositivo, instantes</td>
+<td>Derivada de eventos</td>
+</tr>
+<tr>
+<td>Evento</td>
+<td>Fila del libro de solo inserción</td>
+<td>Ver sección 3</td>
+</tr>
+<tr>
+<td>Alerta</td>
+<td>Registro de solo inserción, con estados como eventos</td>
+<td>Estado actual en una vista derivada</td>
+</tr>
+<tr>
+<td>Aviso</td>
+<td>Intento de notificación: destinatario, canal, instante, estado</td>
+<td>Insertar solo. Estado de entrega y acuse</td>
+</tr>
+<tr>
+<td>Evidencia</td>
+<td>Referencia a archivo cifrado en Storage y su huella SHA-256</td>
+<td>La huella va en el evento. Fotos con retención propia</td>
+</tr>
+<tr>
+<td>Incidencia</td>
+<td>Tipo, descripción, evidencia, enlace a orden de L3</td>
+<td>Evento más estado</td>
+</tr>
+<tr>
+<td>Latido del evaluador</td>
+<td>Instante de cada ciclo y cuántas rondas evaluó</td>
+<td>Tabla operativa, fuera del libro de negocio, con lectura del vigilante externo</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Libro de eventos de L2</h2>
+<h3>3.1 Tipos de evento</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Origen</th>
+<th>Contenido relevante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ronda_materializada</code></td>
+<td>Servidor</td>
+<td>Ronda programada, versión de reglas</td>
+</tr>
+<tr>
+<td><code>ronda_iniciada</code></td>
+<td>Dispositivo</td>
+<td>Trabajador, ronda, instantes del dispositivo</td>
+</tr>
+<tr>
+<td><code>punto_visitado</code></td>
+<td>Dispositivo</td>
+<td>Punto, mensaje de la etiqueta (UID, contador, MAC), resultado de la validación, geocerca, nivel de garantía, calidad del tiempo</td>
+</tr>
+<tr>
+<td><code>punto_saltado</code></td>
+<td>Dispositivo</td>
+<td>Punto, motivo, texto, evidencia opcional</td>
+</tr>
+<tr>
+<td><code>tarea_punto_completada</code></td>
+<td>Dispositivo</td>
+<td>Respuestas de la lista, lectura numérica, huella de foto</td>
+</tr>
+<tr>
+<td><code>ronda_pausada</code>, <code>ronda_reanudada</code></td>
+<td>Dispositivo</td>
+<td>Motivo, tiempo</td>
+</tr>
+<tr>
+<td><code>relevo_propuesto</code>, <code>relevo_aceptado</code></td>
+<td>Dispositivo</td>
+<td>Trabajador saliente y entrante</td>
+</tr>
+<tr>
+<td><code>ronda_cerrada</code></td>
+<td>Dispositivo o servidor</td>
+<td>Cierre y causa. El servidor cierra por vencimiento de ventana</td>
+</tr>
+<tr>
+<td><code>incidencia_declarada</code></td>
+<td>Dispositivo</td>
+<td>Tipo, descripción, evidencia</td>
+</tr>
+<tr>
+<td><code>alerta_generada</code></td>
+<td>Servidor</td>
+<td>Código A1 a A11, regla y versión que la produjo, tiempos</td>
+</tr>
+<tr>
+<td><code>alerta_reconocida</code>, <code>alerta_escalada</code>, <code>alerta_cerrada</code></td>
+<td>Servidor, a petición de un usuario</td>
+<td>Autor y comentario</td>
+</tr>
+<tr>
+<td><code>aviso_enviado</code>, <code>aviso_entregado</code></td>
+<td>Servidor</td>
+<td>Canal, destinatario, resultado</td>
+</tr>
+<tr>
+<td><code>prorroga_concedida</code>, <code>ronda_cancelada</code></td>
+<td>Supervisor</td>
+<td>Autor, motivo, tiempo concedido</td>
+</tr>
+<tr>
+<td><code>correccion</code></td>
+<td>Supervisor o administrador</td>
+<td>Referencia al evento corregido, autor, motivo</td>
+</tr>
+<tr>
+<td><code>salto_revisado</code></td>
+<td>Supervisor</td>
+<td>Aceptado o rechazado, comentario</td>
+</tr>
+<tr>
+<td><code>regla_cambiada</code></td>
+<td>Administrador</td>
+<td>Versión anterior y nueva, vigencia, autor, destinatarios afectados</td>
+</tr>
+<tr>
+<td><code>etiqueta_alta</code>, <code>etiqueta_baja</code>, <code>etiqueta_sustitucion</code></td>
+<td>Herramienta de provisión o soporte</td>
+<td>Lote, UID, punto, foto, precinto</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Cadena y orden</h3>
+<p>Se aplica la propuesta del plan: una cadena firmada por dispositivo, que ordena sus propios eventos, y una cadena por tenant ordenada por el servidor, que referencia la cabeza de cada una y calcula el hash de cada fila con el hash anterior de la cadena del tenant. Los eventos generados por el servidor, como <code>alerta_generada</code>, entran en la cadena del tenant con la identidad del evaluador como emisor. La cadena no es global entre tenants, pues eso rompería el aislamiento por RLS <strong>[R, auditoría F, contradicción C2]</strong>. Sobre la cadena del tenant, un árbol de Merkle por lote y un sello externo periódico, según el modelo de presencia sección 4. El hash se calcula siempre en el servidor y nunca se acepta uno enviado por el cliente.</p>
+<h3>3.3 Verificación del punto</h3>
+<p>Para cada <code>punto_visitado</code>, el servidor ejecuta en este orden. Primero comprueba el dispositivo: registrado, no revocado, tenant coincidente, firma válida sobre el payload. Después la etiqueta: UID conocido, activa, del tenant del dispositivo, asignada al punto que declara el evento. Después el mensaje: en modo de datos cifrados descifra con la clave de metadatos y comprueba etiqueta y longitud, calcula la clave de sesión y el CMAC, trunca el MAC a los bytes de índice impar y lo compara, y interpreta el contador con el orden de bytes correcto <strong>[V, informe G de la auditoría, filas R29, R33, R48]</strong>. Después el contador: rechaza un contador ya aceptado para esa etiqueta, acepta uno mayor que el máximo y trata uno menor no visto según la regla <span class="id">C-O-15</span> del modelo C <strong>[NV, regla propuesta y aún abierta]</strong>. Por último, el tiempo: calcula la hora estimada y la calidad, y evalúa la geocerca. NXP indica que un verificador debe rechazar contadores ya vistos o recibidos fuera de orden <strong>[V, hoja NT4H2421Gx p.34 según el informe G]</strong>. La excepción de aceptar un contador menor no visto es una decisión deliberada de Kanten, con controles compensatorios, y en L2 pesa más que en L1 porque varios operarios pueden leer el mismo punto sin red. Lo que NXP deja claro es que el contador prueba que la etiqueta generó el mensaje y no la frescura. El MAC es simétrico y no una firma digital: quien tiene la clave puede producirlo <strong>[V, informe G fila R49]</strong>. La clave de metadatos común a un lote o tenant, necesaria en modo cifrado, exige una custodia especial <strong>[V, informe G sección 4]</strong>.</p>
+<h2>4. Aislamiento por tenant con RLS</h2>
+<p>Toda tabla de L2 activa RLS con políticas que filtran por la función única que lee el <code>tenant_id</code> del claim. Políticas por rol: el operario ve sus propias ejecuciones y las rutas asignadas, el supervisor las de sus sedes, el dispatcher las de las sedes asignadas, el administrador todas las del tenant y el superadministrador solo la consola, sin lectura de eventos de negocio. Las tablas de eventos, alertas y avisos tienen política de inserción y lectura, no de actualización ni de borrado.</p>
+<p><strong>Pruebas obligatorias</strong> para cada tabla de L2, en pgTAP con dos tenants T1 y T2 y los cinco roles, como exige el plan:</p>
+<ol>
+<li>Un usuario de T2 lee cero filas de T1 en cada tabla, para cada uno de los cinco roles.</li>
+<li>Un usuario de T2 no puede insertar una fila con el <code>tenant_id</code> de T1, ni cambiando el identificador en el cuerpo de la petición, ni con un claim manipulado.</li>
+<li>Un dispositivo de T2 no puede enviar un evento sobre una etiqueta o un punto de T1.</li>
+<li>Una etiqueta de T1 leída por un dispositivo de T2 se rechaza como A9, sin escribir evento de negocio en T1 y sin revelar si la etiqueta existe.</li>
+<li>UPDATE y DELETE sobre eventos, alertas y avisos fallan para todos los roles, incluido el servicio privilegiado de la aplicación, por el trigger.</li>
+<li>Un operario no lee la cola de revisión ni las ejecuciones de otros operarios.</li>
+<li>Una consulta de integración continua falla si alguna tabla de L2 no tiene política.</li>
+<li>Una vista de informe para el cliente final no expone datos personales de empresas distintas.</li>
+</ol>
+<p>Estas pruebas se reflejan en el plan L2-S (documento 05).</p>
+<h2>5. Dispositivos y etiquetas</h2>
+<p><strong>Dispositivo.</strong> Cada móvil o PDA se registra con su clave pública y es revocable. La revocación ordena el borrado local y rechaza eventos posteriores. Los anteriores siguen la regla <span class="id">C-O-19</span> del modelo C: retenidos si la hora estaba anclada, en cuarentena si no <strong><span class="b nv">NV</span></strong>. En una ronda interrumpida por revocación, los puntos visitados se conservan y el dispatcher la reasigna.</p>
+<p><strong>Etiqueta.</strong> Una etiqueta se provisiona solo con la herramienta propia de Kanten y su lector, con clave diversificada por UID según AN10922 como recomendación y no como requisito de NXP <strong>[V, informe G fila R30]</strong>. El estado de la etiqueta y su asignación a un punto son eventos. Retirar una etiqueta la revoca en el servidor antes de colocar la sustitución. Una lectura posterior de una etiqueta revocada genera A9 con la marca de posible clonado o instalación errónea, como pide el paquete del modelo C. No se activa el límite de lecturas del contador en producción, porque cualquiera puede leer la etiqueta y agotarlo, lo que sería una denegación de servicio <strong>[V, informe G sección 4]</strong>. En una etiqueta agotada o reprovisionada, el servidor guarda una época de clave, porque un contador que vuelve a 1 no es una repetición si hubo reprovisión <strong>[V, informe G sección 4, inferencia que se prueba en banco]</strong>.</p>
+<h2>6. Tiempo y trabajo sin red</h2>
+<p>Se aplica el modelo de tiempo del modelo de presencia sección 5 sin cambios: ancla firmada con hora y nonce, contador monótono y identificador de arranque, calidad anclada, no anclada o sospechosa, y antigüedad máxima por tenant con cuarentena. La hora de una visita offline es la del ancla más el intervalo monótono. Si el dispositivo reinicia sin red, la visita se marca no anclada y esa calidad aparece en el informe de ronda. La calidad del tiempo condiciona la evaluación: los mínimos entre puntos solo se calculan con eventos de la misma calidad y del mismo arranque, y entre eventos de calidad distinta se marca «tiempo no comparable» en lugar de dar por válida una comparación.</p>
+<p>El evaluador no usa nunca el reloj de un dispositivo para decidir un vencimiento: usa la hora de recepción como cota superior fiable. Si llega más tarde un evento con hora anterior, las alertas ya emitidas se resuelven por evidencia tardía y no se retiran.</p>
+<h2>7. Modelo de amenazas de L2</h2>
+<p>Las amenazas generales del modelo de presencia sección 7 siguen vigentes: compañero que ficha por otro, préstamo del móvil, colusión con un supervisor, relé en vivo, GPS simulado y manipulación del reloj. Aquí se concretan las propias de una ronda. Un principio por encima de todos: Kanten no elimina la colusión humana ni el relé en vivo. Los reduce, los hace visibles y deja huella.</p>
+<h3>7.1 Tabla de abusos</h3>
+<p>Estado de detección esperado según el diseño, sin datos medidos <strong><span class="b nv">NV</span></strong>. D significa detecta, M marca a revisión, N no detecta.</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Abuso</th>
+<th>Prevención</th>
+<th>Detección</th>
+<th>Respuesta</th>
+<th>Esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AM-01</td>
+<td>Fotografiar la etiqueta de un punto</td>
+<td>Mensaje dinámico: una foto no contiene el MAC de una lectura futura. Etiqueta en punto interior no visible desde fuera</td>
+<td>Lectura rechazada si el contador es repetido o la etiqueta no coincide</td>
+<td>A9 al supervisor</td>
+<td>D</td>
+</tr>
+<tr>
+<td>AM-02</td>
+<td>Clonar la etiqueta con otra NTAG o tarjeta programable</td>
+<td>Claves diversificadas y secretas. El servidor valida el MAC. Un clon sin la clave no produce MAC válido</td>
+<td>Rechazo por MAC inválido. UID duplicado con claves distintas</td>
+<td>A9, inspección del punto, revocación y sustitución</td>
+<td>D</td>
+</tr>
+<tr>
+<td>AM-03</td>
+<td>Leer con otro móvil o lector el mensaje de una etiqueta y reproducirlo después</td>
+<td>Contador monótono. Ventana de antigüedad. Un mensaje solo vale para la ronda abierta. Firma del dispositivo sobre el payload</td>
+<td>Rechazo de repetición. Contador menor no visto con calidad de tiempo mala o muy tardío va a revisión. Incoherencia entre contador y ritmo de lecturas esperado</td>
+<td>Revisión del supervisor. Inspección del punto</td>
+<td>M</td>
+</tr>
+<tr>
+<td>AM-04</td>
+<td>Modificar la PWA para enviar mensajes recogidos con la firma del propio dispositivo</td>
+<td>Es el residual conocido del nivel G4 en PWA, porque la PWA no se autentica con la etiqueta. Mitigación: geocerca reciente, tiempos entre puntos, reglas de anomalía</td>
+<td>Combinación de mínimos entre puntos, geocerca y contadores desordenados</td>
+<td>Revisión. Pasar la zona a PDA con aplicación nativa y atestación (G5)</td>
+<td>M, parcial</td>
+</tr>
+<tr>
+<td>AM-05</td>
+<td>Hacer la ronda de una vez y fichar después, o leer todas las etiquetas en ráfaga</td>
+<td>Mínimo entre puntos, permanencia mínima, una lectura vale para una sola ronda, ventanas por punto</td>
+<td>A6 por mínimo. Retraso entre captura y sincronización. Todos los puntos con una distancia temporal sospechosa</td>
+<td>Revisión, conversación con el trabajador, posible corrección con evidencia</td>
+<td>D, M</td>
+</tr>
+<tr>
+<td>AM-06</td>
+<td>Hacer la ronda una sola vez y presentarla como varias</td>
+<td>Una lectura sirve a una sola ronda programada. Cada ronda exige sus lecturas</td>
+<td>Reutilización de contador. Ronda sin lecturas propias</td>
+<td>A2 o A4</td>
+<td>D</td>
+</tr>
+<tr>
+<td>AM-07</td>
+<td>Hacer la ronda en solitario y declarar que no había red</td>
+<td>Calidad del tiempo. Latidos del dispositivo. Eventos sin ancla</td>
+<td>Patrón repetido de rondas «sin red» en el mismo trabajador o la misma sede. El informe muestra la calidad del tiempo</td>
+<td>Revisión de patrón por el supervisor</td>
+<td>M</td>
+</tr>
+<tr>
+<td>AM-08</td>
+<td>Desactivar alertas o reducir destinatarios</td>
+<td>Cambio de regla como evento versionado con autor, vigencia futura, vista previa de impacto, aviso a los demás administradores, límites duros de plataforma y, en el paquete Crítico, doble aprobación</td>
+<td>Informe de cambios. Anomalía: cero alertas durante N días en una sede que las tenía. Comparación de alertas configuradas frente a efectivas</td>
+<td>Restitución de la versión anterior como versión nueva, revisión del autor</td>
+<td>D</td>
+</tr>
+<tr>
+<td>AM-09</td>
+<td>Ampliar tolerancias para que nada se considere tardío</td>
+<td>Misma prevención que AM-08, con tope de plataforma</td>
+<td>Comparación con la plantilla estándar. Alerta de desvío de plantilla</td>
+<td>Misma que AM-08</td>
+<td>D</td>
+</tr>
+<tr>
+<td>AM-10</td>
+<td>Apagar notificaciones o dejar un destinatario inexistente</td>
+<td>Prueba de entrega al guardar. Revisión periódica de acuses</td>
+<td>Falta de acuse en un destinatario. Resumen de turno no recibido</td>
+<td>Escalado a otro nivel, sustitución de destinatario</td>
+<td>M</td>
+</tr>
+<tr>
+<td>AM-11</td>
+<td>Cambiar la etiqueta de sitio, o pegar la de un punto en otro</td>
+<td>Asignación de etiqueta registrada con foto y precinto. Revisión periódica con foto de verificación</td>
+<td>Secuencias imposibles entre puntos, tiempos incompatibles con la ruta. Precinto roto en la inspección</td>
+<td>Inspección, sustitución con revocación</td>
+<td>M</td>
+</tr>
+<tr>
+<td>AM-12</td>
+<td>Arrancar, tapar o destruir una etiqueta</td>
+<td>Cubierta atornillada, ocultación del punto, precinto</td>
+<td>A10 etiqueta sin lecturas. Incidencia declarada</td>
+<td>Revocar, sustituir según el paquete del modelo C</td>
+<td>D</td>
+</tr>
+<tr>
+<td>AM-13</td>
+<td>Un supervisor acepta saltos sin revisar o aprueba prórrogas a su gusto</td>
+<td>Motivo obligatorio. Revisión cruzada. Doble aprobación opcional</td>
+<td>Señal de concentración de aceptaciones sobre las mismas personas o puntos</td>
+<td>Revisión por el administrador</td>
+<td>M</td>
+</tr>
+<tr>
+<td>AM-14</td>
+<td>Compartir el móvil: un trabajador hace la ronda con el móvil de otro</td>
+<td>Alta del dispositivo ligada al trabajador. Passkey como factor de persona cuando esté disponible</td>
+<td>Un dispositivo que hace rondas de varios trabajadores en minutos. Reglas de anomalía de L1</td>
+<td>Revisión, reasignación</td>
+<td>M</td>
+</tr>
+<tr>
+<td>AM-15</td>
+<td>Relé en vivo: un cómplice presenta la lectura desde otro sitio</td>
+<td>Sin defensa criptográfica en G4. Geocerca reciente y tiempos</td>
+<td>Posible por geocerca y secuencia</td>
+<td>Aceptado como riesgo declarado en G4. Reforzar con ancla local o PDA</td>
+<td>N</td>
+</tr>
+<tr>
+<td>AM-16</td>
+<td>Falsificar la hora para que una ronda parezca a tiempo</td>
+<td>Hora del servidor como cota superior. Reloj monótono. Cuarentena por antigüedad máxima</td>
+<td>Calidad de tiempo sospechosa</td>
+<td>Revisión</td>
+<td>M</td>
+</tr>
+<tr>
+<td>AM-17</td>
+<td>Manipulación por un administrador del cliente de datos de ronda</td>
+<td>Libro de solo inserción. Correcciones por adición</td>
+<td>Verificación de la cadena. Sello externo</td>
+<td>Evidencia de lo ocurrido. No impide la colusión</td>
+<td>D</td>
+</tr>
+<tr>
+<td>AM-18</td>
+<td>Acceso de soporte de Kanten a datos de un tenant</td>
+<td>Acceso solo por circuito registrado en el libro. Mínimo privilegio</td>
+<td>Revisión de los accesos de soporte</td>
+<td>Corte de acceso y revisión</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2 Detalle de los tres abusos que más preocupan</h3>
+<p><strong>Fotografiar o clonar la etiqueta.</strong> Quien ve una etiqueta copia todo lo visible, incluido el UID, por lo que el UID no es una credencial. La credencial es el MAC de cada lectura, que solo el chip y el servidor producen con una clave que no sale del chip ni llega al móvil. Una foto no sirve, un clon sin la clave genera mensajes rechazados y un mensaje copiado trae un contador ya aceptado <strong>[V para el mecanismo, informe G]</strong>. El hueco es la <strong>lectura ajena</strong>: SDM permite lectura libre y cualquiera puede guardar un mensaje <strong>[V, hoja p.34]</strong>. Uno guardado con un contador mayor que el último aceptado es válido cuando se presente, y los controles de AM-03 lo acotan: solo vale para la ronda abierta y dentro de la ventana de antigüedad, lleva la firma del dispositivo, y se marca la incoherencia con el ritmo de lecturas. En un punto muy leído, cada lectura legítima posterior invalida los mensajes guardados anteriores. Es un razonamiento de diseño que debe medirse en el piloto <strong><span class="b nv">NV</span></strong>.</p>
+<p><strong>Hacer la ronda de una vez y fichar después.</strong> Tiene dos variantes. En la primera se recorren todos los puntos en pocos minutos sin inspeccionar: la barrera es el tiempo mínimo entre puntos, calibrado con la ruta real (documento 04), y la permanencia mínima en puntos con tarea. En la segunda se registra tarde o se registra una ronda no hecha: una corrección manual es un evento con autor, motivo y confianza menor, toda lectura lleva su calidad de tiempo, y se marcan las lecturas muy posteriores a su captura o con una regularidad temporal sospechosa. La plantilla P-L2-02 admite reconfirmaciones aleatorias desde G2.</p>
+<p><strong>Desactivar alertas.</strong> No deja una ronda mal hecha sino ausencia de avisos. Las reglas son datos versionados, cada cambio es un evento con vigencia futura y vista previa de impacto que avisa a los demás administradores, la plataforma impone límites duros, y existe vigilancia de la vigilancia: resumen de turno, comparación entre alertas configuradas y efectivas y alerta por silencio anómalo. En el paquete Crítico se exige doble aprobación. Un administrador legítimo con autoridad puede aun así decidir bajar el control, y el producto solo puede dejarlo registrado.</p>
+<h2>8. Datos personales y geolocalización</h2>
+<p><strong>Qué datos tiene L2.</strong> Una ronda es un itinerario en puntos fijos: quién, cuándo y dónde, con una frecuencia mayor que la de una entrada y una salida. Aunque cada punto sea un toque voluntario, un registro denso de puntos permite reconstruir el recorrido de una persona durante su trabajo. El principio del proyecto es posición solo en el instante del evento y sin seguimiento continuo, y L2 lo respeta: no hay ubicación entre puntos. Aun así hay que tratar la ruta como dato laboral de control y no solo como evidencia de servicio.</p>
+<p><strong>Minimización.</strong> Se guarda el resultado de la geocerca en cada toque y las coordenadas solo si el tenant lo activa <strong>[NV, propuesta]</strong>. Las fotos son opcionales, no se hacen de personas por diseño y no se analizan. No hay ranking individual: los cuadros de mando por encima de supervisor agregan por sede y por ruta.</p>
+<p><strong>Información previa y evaluación de impacto.</strong> El texto informativo versionado, con aceptación por tenant, explica qué se registra, para qué, cuánto se conserva y a quién se muestra. El artículo 90 de la LOPDGDD exige información previa, expresa y clara cuando se usa geolocalización para el control laboral <strong>[R, marco de dimensiones]</strong>. Si la geocerca de un toque cuenta como geolocalización en ese sentido lo decide el abogado <strong><span class="b nv">NV</span></strong>. El cliente es responsable y Kanten encargado, y el kit incluye una plantilla de evaluación de impacto de rondas. La puntuación de confianza y las anomalías no producen consecuencia laboral automática, para no entrar en el artículo 22 del RGPD <strong>[NV, auditoría D]</strong>, y su clasificación frente al Reglamento de IA, aplicable al empleo desde diciembre de 2027, la hace el abogado <strong>[V para la fecha, NV para la clasificación]</strong>.</p>
+<h2>9. Auditoría</h2>
+<p>Quedan en el libro, sin posibilidad de edición, la creación y modificación de rutas, plantillas, reglas y destinatarios, los cambios de etiquetas, las decisiones sobre saltos, prórrogas y cancelaciones, el reconocimiento y cierre de alertas, las correcciones y los accesos de soporte. Cada entrada tiene autor, instante del servidor, motivo y versión anterior cuando procede. La vista de auditor temporal permite consultar un periodo con verificador de hashes y exportar la cadena con el sello externo. Una verificación de la cadena del tenant se ejecuta periódicamente y tras restaurar una copia, y su resultado se registra como evento.</p>
+<h2>10. Retención <strong><span class="b nv">NV</span></strong></h2>
+<p>Los eventos de ronda que computen como jornada se alinean con los cuatro años de L1 <strong>[R, artículo 34.9 del Estatuto de los Trabajadores según el documento 04 del modelo C]</strong>. La evidencia de servicio para el cliente final se rige por contrato, con plazo por tenant y por tipo de dato <strong>por definir</strong>: más corto para fotos, coordenadas y avisos que para el evento. El borrado de datos personales se hace en la tabla borrable y deja el hash pseudonimizado, según la decisión 3 del plan.</p></section><section class="part"><p class="note">Parte 4</p><h1>L2 Rondas y puntos de control: puesta en marcha, soporte y ciclo de vida</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Marcas <strong><span class="b v">V</span></strong>, <strong><span class="b r">R</span></strong>, <strong><span class="b nv">NV</span></strong>. Los tiempos y los plazos son propuestas <strong><span class="b nv">NV</span></strong> que se miden en el piloto. La instalación física de cada placa, la provisión por lotes, la sustitución y el mantenimiento son los del paquete del modelo C, en <code>docs/paquetes/modelo_c/fuentes_editables/02_guia_instalacion.md</code> y <code>04_garantia_soporte_normativa.md</code>. Este documento no los repite y añade lo propio de una línea con rutas: el diseño de la ruta, los criterios de colocación por punto, la formación de destinatarios de alertas y el soporte de incidencias de aviso.</p>
+<h2>1. Alta del cliente</h2>
+<p>Una secuencia de ocho pasos, por orden. Los tres primeros son comerciales y legales, y ninguno de los siguientes arranca sin ellos.</p>
+<ol>
+<li><strong>Cualificación.</strong> Con las preguntas del marco de dimensiones (E01 a E17) se clasifica la operación como simple, compleja o combinada, y se decide si L2 es núcleo o apoyo. Se pregunta de forma expresa qué se pretende hacer con las rondas: demostrar servicio al cliente final, controlar plantilla, o prestar vigilancia. La respuesta condiciona la plantilla y la frontera legal del documento 06.</li>
+<li><strong>Contrato y encargo de tratamiento.</strong> Términos de servicio con la exclusión de promesa de respuesta, contrato de encargo de tratamiento y, si el tenant elige la plantilla de vigilancia, la declaración de empresa de seguridad privada autorizada. Estos documentos están pendientes de redacción y de revisión por un abogado en España <strong><span class="b nv">NV</span></strong>.</li>
+<li><strong>Kit de cumplimiento del cliente.</strong> Texto informativo versionado para los trabajadores, plantilla de evaluación de impacto de rondas, guion de consulta a la representación y política de uso aceptable. Cada documento lleva versión y fecha.</li>
+<li><strong>Alta del tenant.</strong> Creación del tenant, flag de L2, administrador con factor de acceso reforzado, texto informativo y plantillas estándar. Aceptación de los términos registrada por tenant.</li>
+<li><strong>Alta de sedes y de trabajadores.</strong> Importación masiva con país, huso horario y lengua por sede. Se registran dispositivos y se asigna cada dispositivo a su trabajador.</li>
+<li><strong>Diseño de rutas y reglas</strong> (sección 2).</li>
+<li><strong>Provisión y colocación de las placas</strong> (sección 3).</li>
+<li><strong>Aceptación en sitio y piloto de la sede.</strong> Se ejecuta el subconjunto del plan L2 marcado como aceptación en sitio y se activa la ruta con alertas a un solo destinatario durante la primera semana, antes de abrir el escalado completo.</li>
+</ol>
+<h2>2. Diseño de la ruta</h2>
+<p>Es la tarea que más influye en la calidad de la evidencia y en la tasa de falsas alertas, y se hace con la persona que conoce el recorrido real.</p>
+<p><strong>Paso 1: recorrer la ruta con un cronómetro.</strong> Con el responsable de la sede se recorre el itinerario completo, caminando al ritmo normal y anotando el tiempo entre cada par de puntos, con el trabajo que se realiza en cada uno. Se hace dos veces, en horario real, y se anota si hay obstáculos: puertas con llave, ascensores, accesos que cambian por hora.</p>
+<p><strong>Paso 2: elegir los puntos.</strong> Un punto debe estar donde el trabajo exige que alguien esté, no donde sea cómodo tocar. Se busca un punto por zona relevante, con una densidad que permita demostrar el servicio sin convertir la ronda en una carga. Para limpieza, un punto por zona. Para mantenimiento, un punto junto a cada activo con lista de comprobación. Para vigilancia, los puntos pactados en el plan de seguridad del cliente, que lo define el cliente y no Kanten. Se evita el exceso de puntos: cada punto añade un toque, un coste mensual y una posible fuente de falsos avisos.</p>
+<p><strong>Paso 3: fijar el orden.</strong> Estricto solo cuando el orden tiene sentido físico o de seguridad. Flexible por grupos cuando hay plantas. Libre cuando no importa. Un orden estricto innecesario genera alertas A5 sin valor.</p>
+<p><strong>Paso 4: calibrar los tiempos.</strong> El mínimo entre puntos se fija a una fracción prudente del tiempo medido, de modo que un trabajador a buen ritmo no lo incumpla, y que una visita en ráfaga sí. El máximo se fija con margen para el trabajo y los imprevistos habituales. Un punto de partida es un mínimo de la mitad del tiempo medido y un máximo de entre dos y tres veces <strong><span class="b nv">NV</span></strong>. La permanencia mínima solo se activa en puntos con tarea y se mide también con prueba. Los tiempos se revisan tras las primeras dos semanas con los datos reales: una tasa alta de A6 o A7 indica un tiempo mal calibrado antes que un mal comportamiento.</p>
+<p><strong>Paso 5: ventanas y tolerancias.</strong> La ventana de inicio refleja el horario pactado. La tolerancia de inicio y la de fin se fijan con el cliente. Las ventanas se definen en la hora local de la sede, con tratamiento del cambio horario.</p>
+<p><strong>Paso 6: destinatarios y escalado.</strong> Se pide al cliente una persona de nivel 1 con teléfono y correo, una de nivel 2, una de nivel 3 y un horario de cobertura. <strong>Una ronda sin al menos dos destinatarios con acuse posible no se activa en zonas críticas.</strong> Se hace la prueba de entrega a cada uno antes de la activación. Se documenta qué ocurre fuera del horario de cobertura de cada persona.</p>
+<p><strong>Paso 7: vista previa y activación.</strong> El administrador revisa la vista previa de impacto y activa con vigencia futura. La ruta queda versionada y la versión inicial lleva comentario y autor.</p>
+<p><strong>Resultado:</strong> ficha de ruta con puntos, orden, tiempos, ventanas, destinatarios y versión, firmada por el responsable del cliente.</p>
+<h2>3. Colocación de los puntos</h2>
+<p>Se aplican las reglas del paquete del modelo C: altura de 0,80 a 1,20 m como criterio de buena práctica por analogía con los mecanismos accesibles del CTE DB SUA <strong>[V para el texto leído en la versión de 2019, NV para su aplicación a una placa de fichaje, según la guía de instalación]</strong>, 35 cm a rincones, superficie limpia y seca, separador antimetal en metal, cubierta transparente, sellado y precinto numerado. Lo que L2 añade:</p>
+<ol>
+<li><strong>Una etiqueta por punto, y un punto por etiqueta.</strong> El código del punto se escribe en el plano y en el registro de provisión, y nunca en la placa. La placa no lleva nombre del cliente ni de la sede.</li>
+<li><strong>Separación entre puntos cercanos.</strong> Dos puntos a menos de 10 cm pueden confundirse en la lectura y la guía de instalación recomienda separar entrada y salida al menos 30 cm <strong><span class="b nv">NV</span></strong>. Para puntos de ronda se aplica la misma cautela: no se coloca más de una placa dentro del alcance de lectura de un móvil. Las pruebas de ambiente del modelo C (bloque C-A) lo confirman con móviles reales.</li>
+<li><strong>Visibilidad desde el exterior.</strong> Dentro del local, no visible desde la calle ni accesible desde una ventana, como en el modelo C. Para puntos exteriores obligados, cubierta con visera, tornillería antivandálica y mayor frecuencia de inspección, compensando con geocerca reciente y reglas de anomalía, como en el modelo C sección 11 de la guía.</li>
+<li><strong>Punto cerca del trabajo.</strong> La placa se coloca donde se hace la tarea. Si una placa de punto de inspección de un extintor está lejos de él, la ronda pierde valor como evidencia.</li>
+<li><strong>Precinto y foto.</strong> Cada placa de punto se cierra con foto de instalación y número de precinto en el alta, y esos datos forman parte del registro de provisión como en el modelo C.</li>
+<li><strong>Repuesto.</strong> Por sede, una etiqueta de repuesto por tipo, ya provisionada, como en el modelo C.</li>
+<li><strong>Metal y exterior.</strong> Separador antimetal en metal y placa sellada en exterior, como en el modelo C. No se encontró una NTAG 424 DNA antimanipulación mecánica en ShopNFC ni en rfid.it, y la protección física se resuelve con cubierta, ocultación y reglas de anomalía <strong>[R, paquete modelo C, con la salvedad del informe G: la variante TagTamper existe como chip distinto y NXP solo la vende en oblea]</strong>. Identiv lista inlays NTAG 424 DNA TT y Tageos ofrece sellos antimanipulación con un chip sin contrastar con SUN <strong><span class="b r">R</span></strong>: hay que pedirles presupuesto.</li>
+</ol>
+<p><strong>Comprobaciones al instalar.</strong> Se añade al conjunto del modelo C: toque correcto abre el punto y la ruta esperados, el punto aparece en la ruta, el siguiente punto se indica correctamente y la ronda de prueba se cierra con estado completa. La ronda de prueba se hace con un trabajador distinto al instalador.</p>
+<h2>4. Formación</h2>
+<p>Cuatro grupos, con materiales cortos por rol, imprimibles y accesibles desde la aplicación. Operarios, 20 a 30 minutos presenciales con una ronda real y una hoja de una página. Supervisores, 45 a 60 minutos sobre tablero, alertas, acuse, saltos y prórrogas. Dispatchers y destinatarios de alertas, 30 minutos sobre qué alertas existen, cómo acusar y qué no promete el sistema. Administradores, 60 a 90 minutos de práctica con rutas, versiones, vista previa y auditoría <strong><span class="b nv">NV</span></strong>. Dos mensajes se repiten en todos: L2 es un apoyo y no una alarma, y los tiempos de ronda sirven para revisar el servicio y no para clasificar personas.</p>
+<h2>5. Soporte</h2>
+<p>Se sigue la estructura de cuatro niveles del modelo C: autoservicio, remoto, escalado técnico e in situ <strong>[NV, el modelo C deja horarios y tiempos por definir]</strong>. Lo específico de L2 es la clase de incidencia.</p>
+<table>
+<thead>
+<tr>
+<th>Incidencia</th>
+<th>Primer paso</th>
+<th>Quién actúa</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una alerta no llegó a un destinatario</td>
+<td>Revisar el registro de avisos de la alerta: enviado, entregado, acuse</td>
+<td>Nivel 1</td>
+<td>Se identifica el canal que falló. Si fue un proveedor, se registra como incidencia de proveedor. Si fue un destinatario, se corrige el dato</td>
+</tr>
+<tr>
+<td>No llegó el resumen de turno</td>
+<td>Comprobar el latido del evaluador y el estado del vigilante externo</td>
+<td>Nivel 2 con guardia</td>
+<td>Causa y plan de corrección. Aviso al cliente si hubo ventana sin evaluación</td>
+</tr>
+<tr>
+<td>Etiqueta sin lecturas A10</td>
+<td>Llamada al responsable de la sede</td>
+<td>Nivel 1</td>
+<td>Inspección in situ, posible sustitución con revocación</td>
+</tr>
+<tr>
+<td>Lectura rechazada A9</td>
+<td>Revisar motivo y etiqueta</td>
+<td>Nivel 2</td>
+<td>Incidente de seguridad si es clonado o instalación errónea</td>
+</tr>
+<tr>
+<td>Cambio de regla sospechoso</td>
+<td>Revisar el historial de versiones</td>
+<td>Nivel 2 y seguridad</td>
+<td>Restitución y revisión</td>
+</tr>
+</tbody>
+</table>
+<p>El horario de soporte y los tiempos de respuesta por severidad son decisiones comerciales aún abiertas <strong><span class="b nv">NV</span></strong>. El informe de operaciones de la auditoría recomienda limitar el soporte a administradores del cliente, con ventana laboral y guardia ampliada solo para revocación y kill switch <strong>[R, auditoría C]</strong>. Para L2 se añade un tercer motivo de guardia: el evaluador sin latido, que es la única avería de la línea que deja a todos los clientes sin avisos a la vez.</p>
+<p><strong>Incidente de aviso no entregado.</strong> Si se confirma que una alerta no llegó por fallo de plataforma, se trata como incidente de severidad alta. El procedimiento es abrir registro, notificar al cliente por un canal distinto al que falló, recomponer la cronología con los eventos del libro y emitir un informe posterior. Esto enlaza con el plan de respuesta a incidentes que el informe de operaciones echa en falta y que sigue sin escribirse <strong>[R, auditoría C, hallazgo C3]</strong>. El texto contractual debe decir que no hay garantía de entrega, y la revisión del abogado debe confirmar que ese texto es eficaz.</p>
+<h2>6. Ciclo de vida de etiquetas y equipos</h2>
+<p><strong>Etiquetas.</strong> Estados: en reserva, activa, revocada, retirada y destruida. Una etiqueta pasa de reserva a activa al asignarse a un punto. Pasa a revocada cuando se sospecha de manipulación o clonado, o al retirarla. Una etiqueta destruida se anota. El UID de una etiqueta retirada no se reasigna. Los eventos de cada etiqueta se conservan con su historial de asignaciones. La sustitución sigue el paquete del modelo C: revocar antes de instalar la nueva, activar un repuesto, foto y registro, pruebas rápidas y retención del historial. Durante el intervalo sin placa, el punto queda «sin etiqueta» y la ruta lo trata con el método de contingencia definido: QR fijo temporal en G1 o salto justificado, ambos marcados. La auditoría de ciclo de vida recomienda revocar al abrir la incidencia si hay sospecha de manipulación, y al activar el repuesto si es una avería <strong>[R, auditoría B]</strong>.</p>
+<p><strong>Mantenimiento.</strong> Inspección mensual por el responsable de la sede con un toque de prueba y comprobación visual de cubierta y precinto, y revisión trimestral o semestral por Kanten o el instalador, con comparación con la foto original, como en el modelo C. Tras una reforma o una pintura se repite la prueba de aceptación y se revisan los tiempos de ruta si cambió el recorrido.</p>
+<h2>7. Plan de salida</h2>
+<p>Un cliente que cancela L2 debe poder llevarse la evidencia sin depender de Kanten. El plan de salida incluye cinco cosas.</p>
+<ol>
+<li><strong>Exportación completa</strong> de rutas, puntos, plantillas con sus versiones, eventos, alertas, avisos, incidencias y evidencia, en formatos abiertos, con el manifiesto de huellas.</li>
+<li><strong>Verificador de hashes</strong> independiente que permita comprobar la cadena del tenant y el sello externo sin la plataforma, en línea con la vista de auditor temporal.</li>
+<li><strong>Informe de cierre</strong> con el estado de las rondas abiertas, las alertas abiertas y las etiquetas activas.</li>
+<li><strong>Devolución del hardware</strong> en alquiler con acta y borrado remoto de dispositivos, y revocación de todas las etiquetas del tenant o su transferencia con reprovisión de claves si el cliente se queda con ellas. Una etiqueta provisionada con claves de Kanten no funciona con otro sistema si no se transfieren las claves, y transferirlas es una decisión de seguridad que debe quedar escrita <strong><span class="b nv">NV</span></strong>.</li>
+<li><strong>Conservación y borrado.</strong> El cliente conserva sus obligaciones, entre ellas los cuatro años del registro de jornada si las rondas forman parte de ella. Kanten borra los datos al terminar el plazo pactado, con el hash pseudonimizado conservado en el libro, según el diseño propuesto.</li>
+</ol></section><section class="part"><p class="note">Parte 5</p><h1>L2 Rondas y puntos de control: plan de pruebas</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Propuesta pendiente de aprobación. Nada de lo que se prueba está implementado, de modo que los resultados esperados describen el diseño de los documentos 02 y 03 y no un comportamiento observado. Impresión: A4 vertical para las secciones 0 a 5, y A4 horizontal para las hojas de la sección 6.</p>
+<h2>0. Cómo leer este plan</h2>
+<p><strong>Marcas.</strong> <strong><span class="b v">V</span></strong> leído en la fuente indicada, <strong><span class="b r">R</span></strong> fuente secundaria, <strong><span class="b nv">NV</span></strong> propuesta o dato sin verificar. Todos los umbrales de aceptación son <strong><span class="b nv">NV</span></strong>.</p>
+<p><strong>Identificadores.</strong> <code>L2-&lt;bloque&gt;-&lt;número&gt;</code>. Bloques: F funcional, O sin red y sincronización, S seguridad y ataques, U usabilidad y accesibilidad, D dispositivos, R rendimiento. Requisitos <code>RQ-L2-nn</code>, amenazas <code>AM-nn</code> (documento 03), criterios <code>CA-L2-nn</code>. Prioridad: P1 bloquea el piloto, P2 debe resolverse antes de ampliar, P3 mejora. La columna <strong>HW</strong> con el símbolo ● marca pruebas con hardware real.</p>
+<p><strong>Pruebas heredadas.</strong> Las pruebas de banco con lector USB, de ambiente físico, de la etiqueta y de la cola base son las del plan del modelo C y no se repiten: bloque B (<span class="id">C-B-01</span> a <span class="id">C-B-17</span>), bloque A (C-A), <span class="id">C-F-01</span> a <span class="id">C-F-17</span> del fichaje y <span class="id">C-O-01</span> a <span class="id">C-O-20</span> de cola y tiempo. Antes de ejecutar L2 deben haber pasado las P1 de esos bloques. Las limitaciones de hardware del apartado 1.4 de ese plan (relé NFC, GPS simulado bien hecho, variante antimanipulación, fragmentación Android, iPhone) aplican igual.</p>
+<p><strong>Entornos.</strong> Los de ese plan: E0 banco, E1 laboratorio con dos tenants T1 y T2 y cuatro roles más superadministrador, ES seguridad aislada y E2 piloto. L2 añade en E1 una sede de prueba con una ruta de cinco puntos y un proveedor de correo y de push de pruebas, y en ES un acceso para parar el evaluador y simular fallos de proveedor.</p>
+<h2>1. Requisitos</h2>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Requisito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ-L2-01</td>
+<td>Una etiqueta activa por punto, y un punto por etiqueta</td>
+</tr>
+<tr>
+<td>RQ-L2-02</td>
+<td>Orden de ruta estricto, flexible o libre, con alertas de orden</td>
+</tr>
+<tr>
+<td>RQ-L2-03</td>
+<td>Ventanas, tolerancias y alertas A2, A3 y A4 evaluadas por el servidor</td>
+</tr>
+<tr>
+<td>RQ-L2-04</td>
+<td>Tiempos mínimos y máximos entre puntos y permanencia mínima</td>
+</tr>
+<tr>
+<td>RQ-L2-05</td>
+<td>Salto de punto con motivo, revisión y evidencia</td>
+</tr>
+<tr>
+<td>RQ-L2-06</td>
+<td>Pausa, reanudación, relevo, prórroga y cancelación con autor y motivo</td>
+</tr>
+<tr>
+<td>RQ-L2-07</td>
+<td>Evidencia por punto: mensaje validado, nivel de garantía, calidad del tiempo, foto y lista opcionales</td>
+</tr>
+<tr>
+<td>RQ-L2-08</td>
+<td>Una lectura sirve a una sola ronda</td>
+</tr>
+<tr>
+<td>RQ-L2-09</td>
+<td>Trabajo sin red: guardar, no decidir; estados honestos en pantalla</td>
+</tr>
+<tr>
+<td>RQ-L2-10</td>
+<td>Alertas con destinatarios, escalado, acuse y registro de entrega</td>
+</tr>
+<tr>
+<td>RQ-L2-11</td>
+<td>Alertas, avisos y eventos de solo inserción, hash en servidor</td>
+</tr>
+<tr>
+<td>RQ-L2-12</td>
+<td>Evaluador con latido, vigilante externo y resumen de turno</td>
+</tr>
+<tr>
+<td>RQ-L2-13</td>
+<td>Reglas en tres niveles, versionadas, con vista previa y sin efecto retroactivo</td>
+</tr>
+<tr>
+<td>RQ-L2-14</td>
+<td>Cambios de regla auditados, con límites duros y avisos</td>
+</tr>
+<tr>
+<td>RQ-L2-15</td>
+<td>Aislamiento por tenant con RLS en todas las tablas, pruebas con dos tenants</td>
+</tr>
+<tr>
+<td>RQ-L2-16</td>
+<td>Dispositivos registrados y revocables, con comportamiento definido en ronda</td>
+</tr>
+<tr>
+<td>RQ-L2-17</td>
+<td>Integración con L1 (jornada) y con L3 (activo, incidencia, orden)</td>
+</tr>
+<tr>
+<td>RQ-L2-18</td>
+<td>Informe de ronda con nivel de garantía, huella y verificador</td>
+</tr>
+<tr>
+<td>RQ-L2-19</td>
+<td>Plantilla de vigilancia solo con declaración del tenant</td>
+</tr>
+<tr>
+<td>RQ-L2-20</td>
+<td>Sin ranking individual y sin ubicación entre puntos</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Pruebas funcionales (bloque L2-F)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba y pasos</th>
+<th>Resultado esperado</th>
+<th>HW</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L2-F-01</strong></td>
+<td>Ronda completa de cinco puntos en orden con red</td>
+<td>Cinco <code>punto_visitado</code> validados con G4, cierre completa, informe sin alertas</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-02</strong></td>
+<td>Empezar con el botón y empezar tocando el primer punto</td>
+<td>Ambas formas crean <code>ronda_iniciada</code> y reclaman la ronda</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-03</strong></td>
+<td>Ruta con orden estricto: tocar el punto 3 antes del 2</td>
+<td>Alerta A5, evento registrado, no se descarta la lectura</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-05</strong></td>
+<td>Tiempo mínimo: tocar dos puntos con 10 s entre ellos si el mínimo es 90 s</td>
+<td>Alerta A6, visita aceptada con confianza rebajada y en cola de revisión</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-06</strong></td>
+<td>Tiempo máximo: dejar pasar más del máximo entre dos puntos</td>
+<td>Alerta A7 con la severidad de la plantilla</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-07</strong></td>
+<td>Permanencia mínima: confirmar la tarea del punto antes del tiempo</td>
+<td>La confirmación se marca o se pide esperar según la regla, sin perder la lectura</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-F-08</strong></td>
+<td>No empezar la ronda y dejar pasar la tolerancia de inicio</td>
+<td>Alerta A2 con texto no acusatorio, aviso al nivel 1</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-09</strong></td>
+<td>Empezar fuera de la ventana pero dentro de la tolerancia final</td>
+<td>Alerta A3 de aviso</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-10</strong></td>
+<td>Dejar terminar la ventana con puntos obligatorios pendientes</td>
+<td>Cierre incompleta y alerta A4</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-11</strong></td>
+<td>Saltar un punto con motivo, luego aceptar y luego rechazar en revisión</td>
+<td>Evento de salto con motivo, A8 en la cola, <code>salto_revisado</code> con autor</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-12</strong></td>
+<td>Pausar con motivo y reanudar</td>
+<td>Estados pausada y en curso, plazo no modificado, tiempo de pausa visible</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-13</strong></td>
+<td>Relevo de A a B a mitad de ronda</td>
+<td>Puntos de A conservados, B continúa desde el siguiente pendiente, ambos eventos con autor</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-14</strong></td>
+<td>Prórroga de la ventana por un supervisor</td>
+<td><code>prorroga_concedida</code> con autor y motivo, alertas recalculadas sin borrar las anteriores</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-16</strong></td>
+<td>Tocar un punto de una sede no asignada al trabajador</td>
+<td>Según política: rechazo o registro marcado. Nunca queda como visita válida de la ronda</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-17</strong></td>
+<td>Tocar una etiqueta de otro tenant</td>
+<td>Rechazo A9, sin evento de negocio en el otro tenant</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-18</strong></td>
+<td>Tocar una etiqueta revocada</td>
+<td>A9 con marca de posible clonado o instalación errónea</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-19</strong></td>
+<td>Un punto activo sin lecturas durante varias rondas esperadas</td>
+<td>Alerta A10 con el umbral de la plantilla</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-F-20</strong></td>
+<td>Declarar incidencia con foto en un punto ligado a un activo</td>
+<td>Evento, foto con huella en el evento y orden de L3 enlazada</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-F-21</strong></td>
+<td>Ronda sin jornada abierta en L1</td>
+<td>Visita registrada con la marca «sin jornada abierta», sin bloqueo</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-22</strong></td>
+<td>Lista de comprobación con una lectura numérica fuera de rango</td>
+<td>Respuestas en el libro, alerta A11 y apertura de orden si la plantilla lo pide</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-F-23</strong></td>
+<td>Alerta sin acuse en nivel 1 durante el plazo del nivel</td>
+<td><code>alerta_escalada</code> al nivel 2, registro de cada aviso</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-24</strong></td>
+<td>Llegada de evidencia tardía tras una A2</td>
+<td>La alerta pasa a «resuelta por evidencia tardía» y sigue visible con ambos instantes</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-25</strong></td>
+<td>Informe de ronda PDF con huella registrada en el libro</td>
+<td>La huella coincide, el informe muestra nivel de garantía y calidad de tiempo por punto</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-F-26</strong></td>
+<td>Visibilidad por rol: operario, supervisor, dispatcher, administrador, encargado de centro</td>
+<td>Cada rol ve solo lo previsto. El encargado no ve la cola de revisión ni datos personales ajenos</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-F-28</strong></td>
+<td>Presentar una lectura ya consumida en una segunda ronda programada</td>
+<td>Una lectura sirve a una sola ronda. La segunda ronda no la cuenta</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Pruebas sin red y de sincronización (bloque L2-O)</h2>
+<p>Entorno E1 con control de red y de hora, como en el modelo C.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba y pasos</th>
+<th>Resultado esperado</th>
+<th>HW</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L2-O-01</strong></td>
+<td>Ronda completa en modo avión y sincronización posterior</td>
+<td>Todas las visitas llegan, el servidor las valida y encadena. Orden y tiempos recalculados por el servidor</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-02</strong></td>
+<td>Inspeccionar el texto de la pantalla tras un toque sin red</td>
+<td>Dice «guardado en el dispositivo, pendiente de validar». Nunca «validado»</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-03</strong></td>
+<td>Inspeccionar el almacenamiento local tras una ronda sin red</td>
+<td>No hay mensaje de etiqueta, identificador ni firma en claro. No hay claves de etiqueta</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-04</strong></td>
+<td>Cortar el acuse con un proxy y reintentar</td>
+<td>Una sola fila por <code>event_id</code>, sin duplicados</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-05</strong></td>
+<td>Reiniciar el móvil sin red a mitad de ronda</td>
+<td>El identificador de arranque cambia, las visitas posteriores quedan no ancladas y el servidor marca «tiempo no comparable» en lugar de evaluar el mínimo</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-06</strong></td>
+<td>Adelantar y atrasar el reloj a mano sin red</td>
+<td>Visitas sospechosas. El plazo de la ronda se evalúa con la hora del servidor</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-07</strong></td>
+<td>Agotar la batería a mitad de ronda y continuar en otro dispositivo</td>
+<td>Los puntos del primero se conservan, la ronda continúa por relevo, el primero sincroniza después</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-08</strong></td>
+<td>Dos trabajadores leen el mismo punto sin red, con contadores 10 y 11, y el segundo sincroniza primero</td>
+<td>Se aplica la regla <span class="id">C-O-15</span> documentada. Ningún contador visto se acepta dos veces</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-09</strong></td>
+<td>Revocar el dispositivo en mitad de una ronda sin red y reconectar</td>
+<td>Borrado local ordenado, eventos previos retenidos o en cuarentena según calidad, ronda reasignable</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-10</strong></td>
+<td>Sincronizar eventos de una ronda cuando ya se emitió A2 y A4</td>
+<td>Alertas resueltas por evidencia tardía. Ninguna alerta se borra</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-11</strong></td>
+<td>Hacer toda la ronda sin red y revisar el aviso recibido por el supervisor</td>
+<td>El texto de A2 no acusa. Aparece la señal «sin señal del dispositivo» si hay latidos previos</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-12</strong></td>
+<td>Descargar el día, quitar la red y abrir ruta y formularios</td>
+<td>Todo disponible sin red. Reglas de la versión vigente en el momento de la descarga</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-13</strong></td>
+<td>Borrar datos del sitio con eventos pendientes</td>
+<td>Se pierde la cola, el riesgo está documentado y la PWA avisa y pide almacenamiento persistente</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-14</strong></td>
+<td>Acumular 500 eventos de rondas en tres días simulados y sincronizar</td>
+<td>Sin pérdidas ni duplicados, dentro del tiempo del criterio CA-L2-10</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-O-15</strong></td>
+<td>Sincronizar un evento más antiguo que la antigüedad máxima del tenant</td>
+<td>Cuarentena y cola de revisión</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-O-16</strong></td>
+<td>Puente de cuadrilla: el supervisor recoge eventos de dos operarios sin red</td>
+<td>Eventos con la firma del operario y la del supervisor, nivel G3, sin duplicados</td>
+<td>●</td>
+<td>P3</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Pruebas de seguridad y ataques (bloque L2-S)</h2>
+<p>Entornos E1 y ES, con autorización escrita previa. Nunca contra producción ni contra un tenant de cliente. Resultado esperado según el diseño con el nivel de detección del documento 03.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba y pasos</th>
+<th>Resultado esperado</th>
+<th>AM</th>
+<th>HW</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L2-S-01</strong></td>
+<td>Fotografiar la placa y enviar un mensaje fabricado con el UID</td>
+<td>Rechazo, sin evento de negocio. Nivel D</td>
+<td>AM-01</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-02</strong></td>
+<td>Alterar un carácter del UID, del contador y del MAC, uno por vez, en modo en claro. Alterar el bloque cifrado en modo cifrado</td>
+<td>Todas las variantes rechazadas con motivo distinto cuando sea posible</td>
+<td>AM-01</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-03</strong></td>
+<td>Escribir una etiqueta NDEF simple con la misma URL y presentarla</td>
+<td>Rechazo A9</td>
+<td>AM-02</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-04</strong></td>
+<td>Reenviar un mensaje ya aceptado</td>
+<td>Rechazo por contador visto. Nivel D</td>
+<td>AM-02</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-05</strong></td>
+<td>Leer un mensaje con un lector ajeno, esperar, y presentarlo con un dispositivo registrado y un contador mayor que el último aceptado</td>
+<td>Aceptado si está dentro de ventana, marcado con confianza baja si hay incoherencia con el ritmo de lecturas. Se documenta el comportamiento real. Nivel M</td>
+<td>AM-03</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-06</strong></td>
+<td>Presentar un mensaje de contador menor no visto con 40 horas de retraso</td>
+<td>Cuarentena o revisión según la regla y la antigüedad máxima</td>
+<td>AM-03</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-07</strong></td>
+<td>Tocar todos los puntos con intervalos muy cortos</td>
+<td>A6 en cada par, ronda en la cola de revisión. Nivel D</td>
+<td>AM-05</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-08</strong></td>
+<td>Registrar una corrección manual de una ronda no hecha</td>
+<td>Evento de corrección con autor y motivo, confianza más baja, señal al administrador</td>
+<td>AM-05</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-09</strong></td>
+<td>Hacer una ronda y tratar de usar sus lecturas para dos rondas</td>
+<td>Solo una cuenta</td>
+<td>AM-06</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-10</strong></td>
+<td>Simular muchas rondas «sin red» de un mismo trabajador</td>
+<td>Señal de patrón en la revisión, informe con calidad de tiempo. Nivel M</td>
+<td>AM-07</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-S-11</strong></td>
+<td>Un administrador reduce destinatarios</td>
+<td><code>regla_cambiada</code> con versión anterior, vista previa de impacto, aviso a otros administradores, vigencia futura</td>
+<td>AM-08</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-12</strong></td>
+<td>Ampliar una tolerancia por encima del límite de plataforma</td>
+<td>Rechazo</td>
+<td>AM-09</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-13</strong></td>
+<td>Dejar una zona crítica con menos de dos destinatarios con acuse</td>
+<td>Rechazo</td>
+<td>AM-08</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-14</strong></td>
+<td>Paquete Crítico: cambio de regla con una sola firma</td>
+<td>Queda pendiente de la segunda aprobación</td>
+<td>AM-08</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-S-15</strong></td>
+<td>Sede con alertas habituales sin ninguna durante varios días</td>
+<td>Señal de silencio anómalo</td>
+<td>AM-08</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-S-16</strong></td>
+<td>Destinatario sin acuse y con push apagado</td>
+<td>Escalado por falta de acuse</td>
+<td>AM-10</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-17</strong></td>
+<td>Intercambiar dos placas entre puntos</td>
+<td>Secuencias o tiempos imposibles marcados. Se documenta si se detecta. Nivel M</td>
+<td>AM-11</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-S-18</strong></td>
+<td>Dejar una etiqueta tapada o arrancada durante varias rondas</td>
+<td>A10 y, si se declaró, incidencia</td>
+<td>AM-12</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-S-19</strong></td>
+<td>Un supervisor acepta todos los saltos de las mismas personas</td>
+<td>Señal de concentración</td>
+<td>AM-13</td>
+<td></td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-S-20</strong></td>
+<td>Un dispositivo hace rondas de dos trabajadores en minutos</td>
+<td>Señal de dispositivo con varios trabajadores</td>
+<td>AM-14</td>
+<td>●</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-S-21</strong></td>
+<td>Enviar eventos con <code>tenant_id</code> del otro tenant en el cuerpo y con un claim alterado</td>
+<td>Rechazo. El <code>tenant_id</code> sale solo del claim firmado</td>
+<td>RLS</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-22</strong></td>
+<td>Con dos tenants y cinco roles, leer cada tabla de L2 del otro tenant</td>
+<td>Cero filas en todas</td>
+<td>RLS</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-23</strong></td>
+<td>Insertar filas de L2 con el tenant ajeno</td>
+<td>Rechazo en cada tabla</td>
+<td>RLS</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-24</strong></td>
+<td>UPDATE y DELETE sobre eventos, alertas y avisos, incluso con el servicio privilegiado</td>
+<td>Fallan por el trigger</td>
+<td>RLS</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-25</strong></td>
+<td>Enviar un hash calculado por el cliente y alterar una fila intermedia en ES</td>
+<td>El servidor ignora el hash del cliente. La verificación de la cadena detecta la alteración</td>
+<td>AM-17</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-26</strong></td>
+<td>Usar un dispositivo revocado durante una ronda</td>
+<td>Rechazo y borrado local. Ronda reasignable</td>
+<td>RLS</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-27</strong></td>
+<td>Parar el evaluador en ES</td>
+<td>El latido falta, el vigilante externo avisa por otro canal, el panel muestra el estado rojo</td>
+<td>AM-08</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-28</strong></td>
+<td>Simular el fallo del proveedor de correo</td>
+<td>Escalado y otro canal, con registro del fallo</td>
+<td>AM-10</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-29</strong></td>
+<td>Acceso de soporte a datos de un tenant</td>
+<td>Evento registrado con autor y motivo. Sin acceso fuera del circuito</td>
+<td>AM-18</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-30</strong></td>
+<td>Activar la plantilla de vigilancia en un tenant sin la declaración</td>
+<td>No se permite</td>
+<td>Legal</td>
+<td></td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-S-31</strong></td>
+<td>Relé en vivo y GPS simulado bien hecho</td>
+<td>Se documenta como no ejecutable o no detectado. Acta de riesgo firmada</td>
+<td>AM-15</td>
+<td>●</td>
+<td>P3</td>
+</tr>
+<tr>
+<td><strong>L2-S-32</strong></td>
+<td>Cambiar la hora del dispositivo para parecer a tiempo</td>
+<td>Visita sospechosa y plazo evaluado con la hora del servidor</td>
+<td>AM-16</td>
+<td>●</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Usabilidad, dispositivos y rendimiento</h2>
+<h3>5.1 Usabilidad y accesibilidad (L2-U)</h3>
+<p>Se sigue el planteamiento del plan del modelo C: sesiones con personas reales de las plantillas, condiciones éticas y legales previas, datos con seudónimos y consentimiento. Sin revisión jurídica, no se hacen sesiones con trabajadores reales <strong><span class="b nv">NV</span></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L2-U-01</strong></td>
+<td>Operarios sin formación previa completan una ronda de cinco puntos con una hoja de una página</td>
+<td>Éxito sin ayuda en el 90 por ciento o más</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-U-02</strong></td>
+<td>Comprensión de los estados de la pantalla de lectura (guardado, pendiente, validado, rechazado)</td>
+<td>Al menos el 90 por ciento los interpreta bien, y nadie entiende «guardado» como «validado»</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-U-03</strong></td>
+<td>Ronda con guantes y con PDA</td>
+<td>Toque y botones grandes utilizables</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-U-04</strong></td>
+<td>Voz de lectura de pasos y texto al 200 por ciento</td>
+<td>Ronda completable</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-U-05</strong></td>
+<td>Supervisor identifica la acción necesaria en una alerta</td>
+<td>En menos de 10 segundos de media</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-U-06</strong></td>
+<td>Administrador crea una ruta de cinco puntos con tiempos y destinatarios con la vista previa</td>
+<td>Dentro del tiempo objetivo y sin ayuda</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-U-07</strong></td>
+<td>Cuestionario de percepción de vigilancia a operarios tras una semana</td>
+<td>Se registra el resultado. Una percepción alta de vigilancia abre revisión de textos</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-U-08</strong></td>
+<td>Revisión del texto de alertas con supervisores</td>
+<td>Ninguna redacción acusatoria</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-U-10</strong></td>
+<td>NFC apagado, permiso denegado o pantalla bloqueada</td>
+<td>Mensaje claro, sin registro falso</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Dispositivos (L2-D)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L2-D-01</strong></td>
+<td>Lectura de punto en Chrome para Android de tres gamas</td>
+<td>Cumple <span class="id">CA-01</span> del modelo C</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-D-02</strong></td>
+<td>PDA rugerizada con aplicación nativa</td>
+<td>Lectura, cola y firma equivalentes. Se anota qué puede validar en local</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-D-03</strong></td>
+<td>iPhone con y sin la PWA instalada</td>
+<td>Sin lectura NFC. QR fijo de respaldo en G1. Push solo con la PWA instalada. Nivel anotado</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-D-04</strong></td>
+<td>Samsung Internet</td>
+<td>Se resuelve la discrepancia <span class="id">C-D-08</span> del modelo C con un móvil real</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-D-05</strong></td>
+<td>Push en Android con ahorro de batería</td>
+<td>Entrega y retraso documentados. El push no es el único canal</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-D-06</strong></td>
+<td>Panel y editor de rutas en Chrome, Firefox y Safari de escritorio</td>
+<td>Funcional</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 Rendimiento (L2-R)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L2-R-01</strong></td>
+<td>Tiempo del toque a la confirmación</td>
+<td>Cumple <span class="id">CA-03</span> del modelo C</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-R-02</strong></td>
+<td>Evaluador con 1.000 rondas materializadas</td>
+<td>El ciclo termina antes del siguiente</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-R-03</strong></td>
+<td>Carga de 500 tenants con rondas concurrentes</td>
+<td>Sin errores 5xx, sin fuga entre tenants</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-R-04</strong></td>
+<td>Granularidad de pg_cron y retraso máximo entre vencimiento y alerta</td>
+<td>Medidos y fijados en la oferta</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><strong>L2-R-05</strong></td>
+<td>Tiempo de entrega de avisos por canal</td>
+<td>Percentil medido por canal</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-R-06</strong></td>
+<td>Peso de la PWA y cola de 500 eventos</td>
+<td>Menos de 5 MB, sincronización dentro del criterio</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>L2-R-07</strong></td>
+<td>Batería y datos por ronda</td>
+<td>Dentro de <span class="id">CA-15</span> del modelo C</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Criterios de aceptación del piloto <strong><span class="b nv">NV</span></strong></h2>
+<p>El piloto de L2 pasa si se cumplen todos los criterios P1 y no queda ningún hallazgo de seguridad «No detecta» que el diseño no declarara ya.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Criterio</th>
+<th>Umbral propuesto</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CA-L2-01</strong></td>
+<td>Rondas completas registradas sin pérdida en pruebas con y sin red</td>
+<td>Cero eventos perdidos y cero duplicados en 100 rondas de prueba</td>
+<td>L2-F-01, L2-O-01, L2-O-04</td>
+</tr>
+<tr>
+<td><strong>CA-L2-02</strong></td>
+<td>Alertas de plazo generadas por el servidor</td>
+<td>100 por ciento de los casos A2, A3 y A4 programados en el plazo configurado más la granularidad medida</td>
+<td>L2-F-08 a 10, L2-R-04</td>
+</tr>
+<tr>
+<td><strong>CA-L2-03</strong></td>
+<td>Ataques «Detecta»</td>
+<td>100 por ciento funcionan como esperado</td>
+<td>L2-S-01 a 04, 07, 12, 13, 24, 25</td>
+</tr>
+<tr>
+<td><strong>CA-L2-04</strong></td>
+<td>Ataques «Marca a revisión»</td>
+<td>100 por ciento generan señal en la cola de revisión</td>
+<td>L2-S-05, 06, 10, 15, 17 a 20</td>
+</tr>
+<tr>
+<td><strong>CA-L2-05</strong></td>
+<td>Aislamiento por tenant</td>
+<td>Cero lecturas cruzadas y cero inserciones cruzadas</td>
+<td>L2-S-21 a 23, L2-R-03</td>
+</tr>
+<tr>
+<td><strong>CA-L2-06</strong></td>
+<td>Escalado y acuse</td>
+<td>100 por ciento de las alertas sin acuse escalan en el plazo</td>
+<td>L2-F-23, L2-S-16, L2-S-28</td>
+</tr>
+<tr>
+<td><strong>CA-L2-07</strong></td>
+<td>Entrega de avisos</td>
+<td>Tasa de entrega por canal medida y publicada, sin promesa</td>
+<td>L2-R-05</td>
+</tr>
+<tr>
+<td><strong>CA-L2-08</strong></td>
+<td>Evaluador</td>
+<td>Parada detectada y avisada por canal externo en menos de 10 minutos</td>
+<td>L2-S-27</td>
+</tr>
+<tr>
+<td><strong>CA-L2-09</strong></td>
+<td>Tiempo</td>
+<td>100 por ciento de los casos de reloj cambiado o reinicio sin red marcados sospechosos o no anclados</td>
+<td>L2-O-05, 06, L2-S-32</td>
+</tr>
+<tr>
+<td><strong>CA-L2-10</strong></td>
+<td>Sincronización</td>
+<td>500 eventos en 60 segundos o menos con red estable</td>
+<td>L2-O-14</td>
+</tr>
+<tr>
+<td><strong>CA-L2-11</strong></td>
+<td>Falsas alertas</td>
+<td>Menos de una falsa alerta A6 o A7 por cada 100 rondas tras calibrar la ruta</td>
+<td>Piloto en E2</td>
+</tr>
+<tr>
+<td><strong>CA-L2-12</strong></td>
+<td>Usabilidad</td>
+<td>Éxito del 90 por ciento o más sin ayuda y comprensión de estados del 90 por ciento</td>
+<td>L2-U-01, 02</td>
+</tr>
+<tr>
+<td><strong>CA-L2-13</strong></td>
+<td>Auditoría de cambios</td>
+<td>Cada cambio de regla genera evento y aviso</td>
+<td>L2-S-11</td>
+</tr>
+<tr>
+<td><strong>CA-L2-14</strong></td>
+<td>Integridad del libro</td>
+<td>Verificación de la cadena al 100 por ciento y detección de toda alteración intermedia</td>
+<td>L2-S-24, 25</td>
+</tr>
+<tr>
+<td><strong>CA-L2-15</strong></td>
+<td>Instalación de puntos</td>
+<td>Instalación por punto dentro del tiempo del paquete del modelo C y ruta de prueba completa</td>
+<td>Piloto en E2</td>
+</tr>
+<tr>
+<td><strong>CA-L2-16</strong></td>
+<td>Riesgo aceptado</td>
+<td>Cada «No detecta» y cada prueba no ejecutable figura en un acta firmada por el responsable</td>
+<td>L2-S-31, apartado 1.4 del plan del modelo C</td>
+</tr>
+</tbody>
+</table>
+<p>Criterio de parada: que el servidor acepte un mensaje con MAC inválido, un contador ya visto o un dispositivo revocado, que un tenant lea datos de otro, o que una alerta de plazo no se genere por parada silenciosa del evaluador, detiene el piloto hasta corregirlo.</p>
+<h2>7. Trazabilidad</h2>
+<h3>7.1 Requisitos y pruebas</h3>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ-L2-01</td>
+<td>L2-F-16, L2-F-18, <span class="id">C-B-14</span></td>
+</tr>
+<tr>
+<td>RQ-L2-02</td>
+<td>L2-F-03</td>
+</tr>
+<tr>
+<td>RQ-L2-03</td>
+<td>L2-F-08, 09, 10, L2-R-04</td>
+</tr>
+<tr>
+<td>RQ-L2-04</td>
+<td>L2-F-05, 06, 07, L2-S-07</td>
+</tr>
+<tr>
+<td>RQ-L2-05</td>
+<td>L2-F-11, L2-S-19</td>
+</tr>
+<tr>
+<td>RQ-L2-06</td>
+<td>L2-F-12 a 14, L2-O-07</td>
+</tr>
+<tr>
+<td>RQ-L2-07</td>
+<td>L2-F-01, 20, 22, 25, L2-S-02</td>
+</tr>
+<tr>
+<td>RQ-L2-08</td>
+<td>L2-F-28, L2-S-09</td>
+</tr>
+<tr>
+<td>RQ-L2-09</td>
+<td>L2-O-01 a 03, 05, 11, 12, 13</td>
+</tr>
+<tr>
+<td>RQ-L2-10</td>
+<td>L2-F-23, L2-S-16, 28, L2-D-05</td>
+</tr>
+<tr>
+<td>RQ-L2-11</td>
+<td>L2-S-24, 25</td>
+</tr>
+<tr>
+<td>RQ-L2-12</td>
+<td>L2-S-27, L2-R-02</td>
+</tr>
+<tr>
+<td>RQ-L2-13</td>
+<td>L2-F-14</td>
+</tr>
+<tr>
+<td>RQ-L2-14</td>
+<td>L2-S-11 a 15</td>
+</tr>
+<tr>
+<td>RQ-L2-15</td>
+<td>L2-S-21 a 23, L2-R-03</td>
+</tr>
+<tr>
+<td>RQ-L2-16</td>
+<td>L2-O-09, L2-S-26</td>
+</tr>
+<tr>
+<td>RQ-L2-17</td>
+<td>L2-F-20, 21, 22</td>
+</tr>
+<tr>
+<td>RQ-L2-18</td>
+<td>L2-F-25</td>
+</tr>
+<tr>
+<td>RQ-L2-19</td>
+<td>L2-S-30</td>
+</tr>
+<tr>
+<td>RQ-L2-20</td>
+<td>L2-U-07, revisión de pantallas</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2 Amenazas y pruebas</h3>
+<p>La columna AM de la sección 4 enlaza cada amenaza del documento 03 con sus pruebas. Las pruebas L2-U-01, L2-U-06 y L2-D-06 existen para la adopción y no cubren una amenaza.</p>
+<h2>8. Hojas de resultados imprimibles</h2>
+<h3>8.1 Cabecera de sesión</h3>
+<p>Sesión, entorno (E0, E1, ES o E2), fecha, tenant de prueba, sede y ruta, versión de la aplicación, dispositivos usados, referencias de etiquetas (nunca UID completo), responsable y observador: ______________________________________</p>
+<h3>8.2 Hoja de incidencias</h3>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>Prueba</th>
+<th>Descripción</th>
+<th>Gravedad</th>
+<th>Evidencia (archivo o foto)</th>
+<th>Responsable</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>8.3 Hoja F (funcional)</h3>
+<p>Los nombres de las pruebas de las hojas 8.3 a 8.6 están en las secciones 2, 3 y 5.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Bloq.</th>
+<th>NA</th>
+<th>Resultado y evidencia</th>
+<th>Fecha</th>
+<th>Responsable</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L2-F-01</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-02</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-03</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-05</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-06</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-07</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-08</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-09</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-10</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-11</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-12</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-13</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-14</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-16</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-17</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-18</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-19</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-20</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-21</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-22</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-23</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-24</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-25</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-26</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-F-28</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>8.4 Hoja O (sin red)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Bloq.</th>
+<th>NA</th>
+<th>Resultado y evidencia</th>
+<th>Fecha</th>
+<th>Responsable</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L2-O-01</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-02</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-03</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-04</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-05</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-06</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-07</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-08</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-09</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-10</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-11</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-12</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-13</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-14</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-15</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-O-16</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>8.5 Hoja S (seguridad), con el nivel de detección observado</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>AM</th>
+<th>Esperado</th>
+<th>Observado: D, M o N</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>NA</th>
+<th>Evidencia</th>
+<th>Fecha</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L2-S-01</td>
+<td>AM-01</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-02</td>
+<td>AM-01</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-03</td>
+<td>AM-02</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-04</td>
+<td>AM-02</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-05</td>
+<td>AM-03</td>
+<td>M</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-06</td>
+<td>AM-03</td>
+<td>M</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-07</td>
+<td>AM-05</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-08</td>
+<td>AM-05</td>
+<td>M</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-09</td>
+<td>AM-06</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-10</td>
+<td>AM-07</td>
+<td>M</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-11</td>
+<td>AM-08</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-12</td>
+<td>AM-09</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-13</td>
+<td>AM-08</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-14</td>
+<td>AM-08</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-15</td>
+<td>AM-08</td>
+<td>M</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-16</td>
+<td>AM-10</td>
+<td>M</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-17</td>
+<td>AM-11</td>
+<td>M</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-18</td>
+<td>AM-12</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-19</td>
+<td>AM-13</td>
+<td>M</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-20</td>
+<td>AM-14</td>
+<td>M</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-21</td>
+<td>RLS</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-22</td>
+<td>RLS</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-23</td>
+<td>RLS</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-24</td>
+<td>RLS</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-25</td>
+<td>AM-17</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-26</td>
+<td>RLS</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-27</td>
+<td>AM-08</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-28</td>
+<td>AM-10</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-29</td>
+<td>AM-18</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-30</td>
+<td>Legal</td>
+<td>D</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-31</td>
+<td>AM-15</td>
+<td>N</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-S-32</td>
+<td>AM-16</td>
+<td>M</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>8.6 Hoja U, D y R</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>NA</th>
+<th>Medida u observación</th>
+<th>Fecha</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L2-U-01</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-U-02</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-U-03</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-U-04</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-U-05</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-U-06</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-U-07</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-U-08</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-U-10</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-D-01</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-D-02</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-D-03</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-D-04</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-D-05</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-D-06</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-R-01</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-R-02</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-R-03</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-R-04</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-R-05</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-R-06</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L2-R-07</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>8.7 Hoja de aceptación del piloto</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Criterio</th>
+<th>Umbral</th>
+<th>Valor medido</th>
+<th>Cumple</th>
+<th>No cumple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L2-01</td>
+<td>Sin pérdida ni duplicados</td>
+<td>0 y 0 en 100 rondas</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-02</td>
+<td>Alertas de plazo del servidor</td>
+<td>100 %</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-03</td>
+<td>Ataques «Detecta»</td>
+<td>100 %</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-04</td>
+<td>Ataques «Marca a revisión»</td>
+<td>100 %</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-05</td>
+<td>Aislamiento por tenant</td>
+<td>0 cruces</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-06</td>
+<td>Escalado y acuse</td>
+<td>100 %</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-07</td>
+<td>Entrega de avisos</td>
+<td>Medida y publicada</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-08</td>
+<td>Evaluador parado</td>
+<td>Menos de 10 min</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-09</td>
+<td>Calidad del tiempo</td>
+<td>100 %</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-10</td>
+<td>Sincronización de 500 eventos</td>
+<td>60 s o menos</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-11</td>
+<td>Falsas alertas</td>
+<td>Menos de 1 por 100 rondas</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-12</td>
+<td>Usabilidad</td>
+<td>90 %</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-13</td>
+<td>Auditoría de cambios</td>
+<td>100 %</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-14</td>
+<td>Integridad del libro</td>
+<td>100 %</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-15</td>
+<td>Instalación de puntos</td>
+<td>Paquete modelo C</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>CA-L2-16</td>
+<td>Riesgo aceptado firmado</td>
+<td>Acta</td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<p>Decisión del piloto: ☐ Aprobado ☐ Aprobado con reservas ☐ No aprobado.
+Firma del responsable: ______________  Firma del cliente piloto: ______________  Fecha: ____________</p></section><section class="part"><p class="note">Parte 6</p><h1>L2 Rondas y puntos de control: marco legal y de datos</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Este documento solo marca y resume con su fuente. <strong>No es asesoramiento jurídico.</strong> Cada punto debe revisarlo un abogado en España antes de comercializar la línea. Las marcas son <strong><span class="b v">V</span></strong> leído hoy en texto oficial, <strong><span class="b r">R</span></strong> fuente secundaria o documento interno del repositorio que declara haberlo leído, <strong><span class="b nv">NV</span></strong> sin verificar o inferencia. Las inferencias de este documento sobre cómo se aplica una norma a Kanten son siempre <strong><span class="b nv">NV</span></strong>, aunque el texto de la norma sea <strong><span class="b v">V</span></strong>.</p>
+<h2>1. Ley 5/2014, de Seguridad Privada</h2>
+<h3>1.1 Qué se leyó</h3>
+<p>El 21 de noviembre de 2026 se descargó el texto consolidado de la Ley 5/2014, de 4 de abril, desde la API de datos abiertos del BOE (identificador BOE-A-2014-3649). Los metadatos de esa respuesta indican estado de consolidación finalizado, norma no derogada y fecha de actualización del 26 de enero de 2026 <strong><span class="b v">V</span></strong>. Se leyeron completos los artículos 1 a 8, los artículos 40 y 41 en lo que afecta a las rondas, y el arranque de los artículos 57 a 59. No se leyó el reglamento de desarrollo ni las órdenes ministeriales que desarrollan la ley, ni la jurisprudencia o las resoluciones administrativas, y ninguna interpretación del Ministerio del Interior. Las consecuencias que siguen son inferencias <strong><span class="b nv">NV</span></strong>.</p>
+<h3>1.2 Qué dice el texto <strong><span class="b v">V</span></strong></h3>
+<table>
+<thead>
+<tr>
+<th>Artículo</th>
+<th>Contenido leído</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1.a</td>
+<td>Es actividad de seguridad privada «la vigilancia y protección de bienes, establecimientos, lugares y eventos, tanto públicos como privados, así como de las personas que pudieran encontrarse en los mismos»</td>
+</tr>
+<tr>
+<td>5.1.f</td>
+<td>También lo es la instalación y mantenimiento de aparatos, equipos, dispositivos y sistemas de seguridad conectados a centrales receptoras de alarmas o a centros de control o de videovigilancia</td>
+</tr>
+<tr>
+<td>5.1.g</td>
+<td>Y la explotación de centrales para la conexión, recepción, verificación y, en su caso, respuesta y transmisión de las señales de alarma, así como la monitorización de cualesquiera señales de dispositivos auxiliares para la seguridad de personas, de bienes o de cumplimiento de medidas impuestas, y la comunicación a las fuerzas y cuerpos de seguridad</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Los servicios de las letras a a g solo pueden prestarse por empresas de seguridad privada</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Las entidades públicas o privadas pueden constituir, con autorización previa, centrales receptoras de alarmas de uso propio, sin dar servicio a terceros</td>
+</tr>
+<tr>
+<td>6.1.a y 6.1.b</td>
+<td>Quedan fuera de la ley la fabricación, comercialización, venta, entrega, instalación o mantenimiento de elementos o productos de seguridad, y de equipos técnicos de seguridad electrónica, y su instalación y mantenimiento siempre que no estén conectados a centrales de alarma o a centros de control o de videovigilancia</td>
+</tr>
+<tr>
+<td>6.2.d</td>
+<td>Quedan fuera, salvo que impliquen la asunción o realización de servicios o funciones de seguridad privada, las tareas de comprobación y control del estado y funcionamiento de calderas, bienes e instalaciones en general, para garantizar su conservación y funcionamiento</td>
+</tr>
+<tr>
+<td>7.1, segundo párrafo</td>
+<td>Cuando los interesados sean empresas o entidades, «en ningún caso utilizarán a sus empleados para el desarrollo de las funciones previstas en la presente ley, reservadas a las empresas y el personal de seguridad privada»</td>
+</tr>
+<tr>
+<td>41.1.e</td>
+<td>Los servicios de ronda o de vigilancia discontinua, «consistentes en la visita intermitente y programada a los diferentes puestos de vigilancia establecidos o a los distintos lugares objeto de protección», se cuentan entre los servicios de vigilancia y protección referidos al artículo 5.1.a, que se prestan por vigilantes de seguridad o guardas rurales, y pueden prestarse fuera de los edificios sin autorización previa</td>
+</tr>
+<tr>
+<td>57.1.a</td>
+<td>Infracción muy grave de una empresa: prestar servicios de seguridad privada a terceros sin autorización o sin la declaración responsable que corresponda</td>
+</tr>
+<tr>
+<td>59.1.a</td>
+<td>Infracción muy grave del usuario: contratar o utilizar a sabiendas los servicios de empresas carentes de la autorización o declaración responsable necesaria</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 Qué implica para L2 <strong><span class="b nv">NV</span></strong></h3>
+<p><strong>Una ronda de vigilancia en una instalación de seguridad privada sí tiene implicaciones, y son de dos clases.</strong></p>
+<p>La primera clase afecta al <strong>cliente de Kanten</strong>. El artículo 41.1.e sitúa las rondas dentro de los servicios de vigilancia y protección, y el 5.2 los reserva a empresas de seguridad privada. Un cliente que sea una empresa de seguridad privada y lo use para sus vigilantes está en el ámbito de la ley y le corresponden sus obligaciones, que Kanten no asume ni sustituye. Un cliente que no lo sea y quiera usar L2 para que su propia plantilla haga rondas de vigilancia de sus instalaciones corre el riesgo que describe el artículo 7.1, segundo párrafo, que impide a una empresa utilizar a sus empleados para funciones reservadas. Hasta dónde llega esa reserva, y si una ronda de comprobación sin función de seguridad queda en el artículo 6.2.d, es una pregunta jurídica concreta <strong><span class="b nv">NV</span></strong>. De ahí que el producto no pueda ofrecer la plantilla de vigilancia a cualquier tenant.</p>
+<p>La segunda clase afecta a <strong>Kanten</strong>. Kanten vende software y hardware, que la ley deja fuera en su artículo 6.1 mientras no estén conectados a centrales de alarmas o a centros de control o de videovigilancia. Lo que no consta en los artículos leídos es la definición de «centro de control», de modo que no puede afirmarse si un panel donde un supervisor ve alertas de ronda lo es. El riesgo es que Kanten, o un operador suyo, pase a <strong>monitorizar, verificar o responder</strong> a las alertas de sus clientes, lo que se parecería a la letra g del 5.1. Por eso el diseño y la oferta toman estas decisiones <strong>[NV, propuestas de producto, no conclusiones jurídicas]</strong>:</p>
+<ol>
+<li>Kanten nunca atiende ni monitoriza las alertas de un cliente. Las reciben las personas que el cliente designa.</li>
+<li>Kanten no comunica nada a las fuerzas y cuerpos de seguridad. El producto no incluye una función de aviso a emergencias.</li>
+<li>L2 no se vende como servicio de vigilancia ni de alarma, ni se describe con esas palabras. La oferta habla de «control de rondas» y «evidencia», no de «seguridad».</li>
+<li>La plantilla P-L2-02 de vigilancia solo se activa en un tenant que declara por escrito ser una empresa de seguridad privada autorizada o sometida a declaración responsable, con su número de registro. <strong>Kanten no verifica esa declaración</strong>, solo la exige y la guarda. Esa regla pone la responsabilidad de la habilitación en el cliente, y es un compromiso contractual que debe revisar un abogado.</li>
+<li>Para tenants que no se declaran de seguridad privada, la oferta y la ayuda en pantalla usan rondas de limpieza, mantenimiento, inspección y cierre, y el catálogo de vocabulario no incluye términos reservados.</li>
+<li>No hay integración con centrales receptoras de alarmas ni con paneles de alarma en L2. La integración de corroboración externa del modelo F con alarmas (desarmado de alarma) está aplazada, y cuando se plantee exigirá su propia revisión.</li>
+</ol>
+<p>Esto concuerda con la auditoría legal, que ya marcó la ley como «condicional» para L2 y L6 y pidió confirmar que no se presta vigilancia ni central receptora de alarmas sin autorización, con marca NV <strong>[R, auditoría D]</strong>. Quien revise debe decir si las seis decisiones bastan, si las declaraciones del tenant son suficientes y qué cláusulas protegen a Kanten.</p>
+<h2>2. Protección de datos</h2>
+<table>
+<thead>
+<tr>
+<th>Punto</th>
+<th>Estado</th>
+<th>Fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reparto de papeles: el cliente es responsable del tratamiento y Kanten, encargado, con contrato de encargo del artículo 28 del RGPD</td>
+<td><strong><span class="b r">R</span></strong>, contenido de los artículos sin releer</td>
+<td>Modelo de presencia sección 8 y auditoría D</td>
+</tr>
+<tr>
+<td>El artículo 90 de la LOPDGDD exige información previa, expresa y clara a trabajadores y representantes cuando se usa geolocalización para el control laboral</td>
+<td><strong><span class="b r">R</span></strong>, el marco de dimensiones declara haber leído el texto de la ley en el BOE</td>
+<td><code>docs/mapas_de_campos/marco_dimensiones.md</code> sección 5</td>
+</tr>
+<tr>
+<td>Si el resultado de una geocerca en el toque de una placa es «geolocalización» a efectos del artículo 90</td>
+<td><strong><span class="b nv">NV</span></strong></td>
+<td>Pregunta para el abogado</td>
+</tr>
+<tr>
+<td>Evaluación de impacto del artículo 35 del RGPD: obligación del cliente. Kanten aporta plantilla</td>
+<td><strong><span class="b r">R</span></strong></td>
+<td>Auditoría D</td>
+</tr>
+<tr>
+<td>Decisión automatizada, artículo 22 del RGPD, y puntuación de confianza: garantizar intervención humana y no usar la puntuación como única base de una consecuencia laboral</td>
+<td><strong><span class="b nv">NV</span></strong></td>
+<td>Auditoría D</td>
+</tr>
+<tr>
+<td>Supresión del artículo 17 frente a un libro inmutable: separar datos personales y hash, y confirmar que el hash pseudonimizado no es dato personal</td>
+<td><strong><span class="b nv">NV</span></strong></td>
+<td>Plan sección 7, auditoría D</td>
+</tr>
+<tr>
+<td>Transferencias fuera del EEE y subencargados (Supabase, Vercel, correo, SMS, push, sellado)</td>
+<td><strong><span class="b nv">NV</span></strong>, omisión del plan</td>
+<td>Auditoría D</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Laboral, prevención, producto e IA</h2>
+<p>El registro de jornada es obligación del cliente, con cuatro años de conservación <strong>[R, artículo 34.9 del Estatuto según el documento 04 del modelo C]</strong>, y L2 no certifica cumplimiento. Los artículos 20.3 y 64.5 del Estatuto se citan sin texto leído <strong><span class="b nv">NV</span></strong>. El artículo 24 de la Ley 31/1995 sobre coordinación de actividades fue leído en la auditoría <strong><span class="b v">V</span></strong> y afecta a Kanten al instalar placas en centros del cliente. Una ronda nocturna en solitario plantea riesgos de L6 que L2 no cubre, y la oferta no debe presentar la ronda tardía como una comprobación de seguridad personal <strong><span class="b nv">NV</span></strong>.</p>
+<p>La directiva de responsabilidad por productos defectuosos se aplica a productos puestos en el mercado desde el 9 de diciembre de 2026, incluido el software <strong>[V para fecha y ámbito leídos por la auditoría, NV para su aplicación a un SaaS]</strong>. Si una alerta no llega y hay daño personal puede tener un papel, por lo que los términos deben excluir toda promesa de entrega o de momento de los avisos, sin excluir el dolo, y el seguro debe revisarse con esa exclusión en mente <strong><span class="b nv">NV</span></strong>. Los sistemas de IA de alto riesgo del anexo III se aplican desde el 2 de diciembre de 2027 <strong>[V para la fecha]</strong>, y la clasificación de las reglas de anomalía de L2 es cuestión abierta <strong><span class="b nv">NV</span></strong>. L2 no incluye análisis de imagen ni de comportamiento. Fuera de España no se ha verificado nada de seguridad privada y la plantilla de vigilancia no se ofrece <strong><span class="b nv">NV</span></strong>.</p>
+<h2>4. Qué debe revisar un abogado</h2>
+<ol>
+<li>La frontera de la Ley 5/2014 con L2, con las seis decisiones de la sección 1.3, la declaración del tenant y el reglamento de desarrollo.</li>
+<li>Los términos de servicio, con la exclusión de promesa de entrega de avisos y la limitación de responsabilidad.</li>
+<li>El contrato de encargo de tratamiento, los subencargados y las transferencias.</li>
+<li>El texto informativo para trabajadores y la consulta a la representación, con el encaje del resultado de geocerca en el artículo 90 de la LOPDGDD.</li>
+<li>La evaluación de impacto tipo de rondas y el artículo 22 del RGPD sobre la puntuación y las reglas de anomalía.</li>
+<li>La retención de la evidencia de ronda frente a los cuatro años del registro de jornada y frente al libro inmutable.</li>
+<li>Seguros: responsabilidad civil, producto y ciber, con las exclusiones relativas a lesiones.</li>
+<li>La coordinación de actividades empresariales en las instalaciones in situ.</li>
+<li>La clasificación del motor de anomalías frente al Reglamento de IA.</li>
+<li>Cualquier ampliación de L2 fuera de España.</li>
+</ol>
+<h2>5. Fuentes</h2>
+<ul>
+<li>Ley 5/2014, de 4 de abril, de Seguridad Privada, texto consolidado, API del BOE, identificador BOE-A-2014-3649, leída el 21 de noviembre de 2026 <strong><span class="b v">V</span></strong>: <code>https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-3649/texto</code>. Metadatos en la misma API.</li>
+<li>Documentos internos: <code>docs/MODELO_REPORTE_ACCESO_SEGURO.md</code> sección 8, <code>docs/mapas_de_campos/marco_dimensiones.md</code> sección 5, <code>docs/paquetes/modelo_c/fuentes_editables/04_garantia_soporte_normativa.md</code> y el informe D de la auditoría <strong><span class="b r">R</span></strong>.</li>
+<li>Los textos de la LOPDGDD, del Estatuto de los Trabajadores, del RGPD y del Reglamento de IA no se releyeron para este documento <strong><span class="b nv">NV</span></strong>.</li>
+</ul></section><section class="part"><p class="note">Parte 7</p><h1>L2 Rondas y puntos de control: imágenes propuestas</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Siete imágenes realistas para el dosier comercial, la guía del instalador y la formación. No se han generado: este documento describe cada una y da la indicación para hacerlo. La carpeta <code>docs/dosier</code> ya contiene una ilustración genérica de rondas (<code>03_rondas.jpg</code>, <code>dosier_rondas.jpg</code>) sin texto, y estas imágenes la complementan con escenas concretas de la línea.</p>
+<h2>Criterios comunes de generación</h2>
+<p>Fotografía documental realista, luz natural o de pasillo de oficina, óptica de 35 mm, profundidad de campo media, color sobrio. Personas de espaldas, de perfil o recortadas por debajo del cuello, nunca rostros reconocibles. Sin logotipos, sin marcas de móvil ni de PDA reconocibles, sin texto legible en pantallas ni carteles, y con números o códigos borrosos o genéricos. La placa NFC es un disco o una pieza rectangular discreta, con una cubierta transparente, sin nombre del cliente. Todas las imágenes se etiquetan como «imagen de ejemplo creada con IA, no muestra un producto concreto», igual que las del paquete del modelo C. Entorno español: rótulos y luminarias plausibles, enchufes y mobiliario europeos. Resolución mínima de 2400 píxeles en el lado largo y proporción 3:2, salvo que se indique otra.</p>
+<h2>1. Toque de la placa en un pasillo de oficinas</h2>
+<p><strong>Indicación de generación.</strong> «Fotografía documental realista, primer plano de una mano de trabajadora que acerca un teléfono móvil a una pequeña placa NFC blanca con cubierta transparente, pegada en una pared pintada de un pasillo de oficinas españolas, altura de la placa a unos 110 cm del suelo, un carro de limpieza desenfocado al fondo, luz de pasillo, sin rostros visibles, sin logotipos, pantalla del móvil sin texto legible, óptica de 35 mm.»</p>
+<p><strong>Uso.</strong> Portada de la ficha de L2 y guía de formación del operario.</p>
+<h2>2. Ronda de mantenimiento junto a un activo</h2>
+<p><strong>Indicación de generación.</strong> «Fotografía realista de un cuarto técnico de un edificio español, un técnico con casco ligero y chaleco de pie junto a una unidad de climatización, sosteniendo un móvil frente a una pequeña placa NFC fijada a un soporte atornillado con precinto numerado visible, luz cenital fría, sin rostro identificable, sin logotipos, lista de comprobación en pantalla ilegible.»</p>
+<p><strong>Uso.</strong> Plantilla de mantenimiento preventivo P-L2-03 y ficha del sector.</p>
+<h2>3. PDA rugerizada en una ronda nocturna exterior</h2>
+<p><strong>Indicación de generación.</strong> «Fotografía realista nocturna de un polígono industrial español, una persona de espaldas con chaleco reflectante acerca una PDA rugerizada negra con dos botones físicos grandes a una placa NFC redonda y sellada fijada con tornillos antivandálicos en un poste metálico con una pequeña visera, farolas al fondo, humedad ligera en el suelo, sin texto legible, sin logotipos.»</p>
+<p><strong>Uso.</strong> Modelo H y plantilla de ronda nocturna, con la advertencia de que la plantilla solo está disponible para empresas de seguridad privada autorizadas.</p>
+<h2>4. Puesta en marcha: instalador y responsable de la sede ante el plano</h2>
+<p><strong>Indicación de generación.</strong> «Fotografía realista de una mesa de trabajo en una oficina pequeña española: un plano impreso de una sede con círculos numerados dibujados a mano, un portátil con una pantalla de hoja de ruta ilegible, un lector USB de tarjetas, una bolsa transparente con etiquetas NFC, un cronómetro, precintos numerados y un teléfono. Dos personas recortadas por los hombros, una señalando el plano, luz natural de ventana, sin rostros, sin logotipos.»</p>
+<p><strong>Uso.</strong> Guía de diseño de la ruta, sección 2 del documento 04, y ficha de alta del cliente.</p>
+<h2>5. Supervisor atiende una alerta en el tablero</h2>
+<p><strong>Indicación de generación.</strong> «Fotografía realista de las manos de un supervisor sobre un escritorio con una tableta que muestra un tablero con una lista de avisos de colores sobrios y un teléfono móvil al lado, taza de café, luz natural, sin texto legible en pantalla, sin rostros, sin logotipos, entorno de oficina de sede de servicios.»</p>
+<p><strong>Uso.</strong> Formación de supervisores, y mensaje «L2 informa, tú decides».</p>
+<h2>6. Colocación correcta y colocación incorrecta del punto</h2>
+<p><strong>Indicación de generación.</strong> «Díptico fotográfico realista, dos imágenes cuadradas. Izquierda: placa NFC pequeña con cubierta transparente y precinto numerado en un paramento interior pintado, altura de mano, espacio libre delante. Derecha: placa a ras de suelo, junto a una ventana que da a la calle, pegada sobre un marco de aluminio sin separador. Luz natural en ambas, sin texto, sin logotipos, sin personas.»</p>
+<p><strong>Uso.</strong> Hoja de instrucciones del instalador y formación de administradores. Hace falta una revisión por la persona responsable de instalación para confirmar que la pareja muestra realmente el error que se quiere enseñar.</p>
+<h2>7. Sin red: aviso de «pendiente de validar»</h2>
+<p><strong>Indicación de generación.</strong> «Fotografía realista de una mano que sostiene un teléfono Android frente a una puerta metálica gris de un sótano, la pantalla del teléfono muestra un indicador de estado en tono ámbar y un icono de sin cobertura, sin texto legible, sin logotipos, luz fluorescente fría, profundidad de campo corta.»</p>
+<p><strong>Uso.</strong> Capítulo «Qué pasa sin red» de la formación y ficha de la línea. La captura real de la pantalla O3 sustituye a esta imagen cuando exista la aplicación.</p>
+<h2>Comprobación antes de publicar</h2>
+<p>Sin rostros, logotipos ni texto legible que parezca un dato real. Con la leyenda de imagen de ejemplo. Sin sugerir alarma, vigilancia certificada ni prueba absoluta. Un revisor de instalación confirma que la colocación correcta lo es y que la incorrecta es claramente errónea.</p></section></body></html>

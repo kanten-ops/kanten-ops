@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 825" role="img" aria-label="Nueve fases desde la venta hasta el seguimiento, con responsable, entregable y tiempo objetivo propuesto de cada una." font-family="Arial, Helvetica, sans-serif">
+<title>Mapa del proceso de implantación de un cliente</title>
+<rect width="1600" height="825" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker></defs>
+<text x="20" y="32" font-size="22" fill="#12262B" font-weight="700" text-anchor="start">Mapa del proceso de implantación de un cliente</text>
+<text x="20" y="54" font-size="14" fill="#44595E" text-anchor="start">De la venta a la puesta en marcha y al seguimiento. Tiempos objetivo propuestos, todos NV, medidos desde el primer cliente.</text>
+<rect x="20" y="76" width="1560" height="34" rx="6" fill="#EAF0F0"/>
+<text x="34" y="99" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Antes: venta (comercial y alianzas, producto y cliente) y puerta de entrada: requisitos previos del primer cliente de pago cumplidos y firmados por una persona.</text>
+<rect x="20" y="126" width="292" height="250" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<path d="M20,126 h278 l14,22 l-14,22 h-278 z" stroke="#0B7A6F" stroke-width="0" fill="#0B7A6F"/>
+<text x="34" y="155" font-size="16" fill="#fff" font-weight="700" text-anchor="start">0 Cualificación</text>
+<text x="34" y="200" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Responsable</text>
+<text x="34" y="217" font-size="13.5" fill="#12262B" text-anchor="start">Producto y cliente</text>
+<text x="34" y="242" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Entregable</text>
+<text x="34" y="259" font-size="13.5" fill="#12262B" text-anchor="start">Clasificación simple, compleja o</text>
+<text x="34" y="276" font-size="13.5" fill="#12262B" text-anchor="start">combinada y oferta</text>
+<text x="34" y="301" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Tiempo objetivo (NV)</text>
+<text x="34" y="318" font-size="13.5" fill="#12262B" text-anchor="start">Una reunión, oferta en 3 días</text>
+<line x1="312" y1="148" x2="334" y2="148" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="334" y="126" width="292" height="250" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<path d="M334,126 h278 l14,22 l-14,22 h-278 z" stroke="#0B7A6F" stroke-width="0" fill="#0B7A6F"/>
+<text x="348" y="155" font-size="16" fill="#fff" font-weight="700" text-anchor="start">1 Contrato</text>
+<text x="348" y="200" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Responsable</text>
+<text x="348" y="217" font-size="13.5" fill="#12262B" text-anchor="start">Producto y cliente, con abogado y</text>
+<text x="348" y="234" font-size="13.5" fill="#12262B" text-anchor="start">asesor de datos</text>
+<text x="348" y="259" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Entregable</text>
+<text x="348" y="276" font-size="13.5" fill="#12262B" text-anchor="start">Términos, encargo de tratamiento,</text>
+<text x="348" y="293" font-size="13.5" fill="#12262B" text-anchor="start">uso aceptable, kit de cumplimiento</text>
+<text x="348" y="318" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Tiempo objetivo (NV)</text>
+<text x="348" y="335" font-size="13.5" fill="#12262B" text-anchor="start">Según el cliente, kit en 5 días</text>
+<line x1="626" y1="148" x2="648" y2="148" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="648" y="126" width="292" height="250" rx="10" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<path d="M648,126 h278 l14,22 l-14,22 h-278 z" stroke="#2455B8" stroke-width="0" fill="#2455B8"/>
+<text x="662" y="155" font-size="16" fill="#fff" font-weight="700" text-anchor="start">2 Alta del tenant</text>
+<text x="662" y="200" font-size="12" fill="#2455B8" font-weight="700" text-anchor="start">Responsable</text>
+<text x="662" y="217" font-size="13.5" fill="#12262B" text-anchor="start">Responsable técnico y agentes, doble</text>
+<text x="662" y="234" font-size="13.5" fill="#12262B" text-anchor="start">control</text>
+<text x="662" y="259" font-size="12" fill="#2455B8" font-weight="700" text-anchor="start">Entregable</text>
+<text x="662" y="276" font-size="13.5" fill="#12262B" text-anchor="start">Tenant vacío con L1 y flags,</text>
+<text x="662" y="293" font-size="13.5" fill="#12262B" text-anchor="start">administradores con autenticación</text>
+<text x="662" y="310" font-size="13.5" fill="#12262B" text-anchor="start">fuerte</text>
+<text x="662" y="335" font-size="12" fill="#2455B8" font-weight="700" text-anchor="start">Tiempo objetivo (NV)</text>
+<text x="662" y="352" font-size="13.5" fill="#12262B" text-anchor="start">1 día</text>
+<line x1="940" y1="148" x2="962" y2="148" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="962" y="126" width="292" height="250" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<path d="M962,126 h278 l14,22 l-14,22 h-278 z" stroke="#0B7A6F" stroke-width="0" fill="#0B7A6F"/>
+<text x="976" y="155" font-size="16" fill="#fff" font-weight="700" text-anchor="start">3 Hardware e instalación</text>
+<text x="976" y="200" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Responsable</text>
+<text x="976" y="217" font-size="13.5" fill="#12262B" text-anchor="start">Operaciones de campo</text>
+<text x="976" y="242" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Entregable</text>
+<text x="976" y="259" font-size="13.5" fill="#12262B" text-anchor="start">Lotes provisionados, plano, placas</text>
+<text x="976" y="276" font-size="13.5" fill="#12262B" text-anchor="start">instaladas y acta por sede</text>
+<text x="976" y="301" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Tiempo objetivo (NV)</text>
+<text x="976" y="318" font-size="13.5" fill="#12262B" text-anchor="start">6 a 10 días laborables de</text>
+<text x="976" y="335" font-size="13.5" fill="#12262B" text-anchor="start">suministro, 45 a 60 min por sede</text>
+<text x="976" y="352" font-size="13.5" fill="#12262B" text-anchor="start">pequeña</text>
+<line x1="1254" y1="148" x2="1276" y2="148" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1276" y="126" width="292" height="250" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<path d="M1276,126 h278 l14,22 l-14,22 h-278 z" stroke="#0B7A6F" stroke-width="0" fill="#0B7A6F"/>
+<text x="1290" y="155" font-size="16" fill="#fff" font-weight="700" text-anchor="start">4 Dispositivos</text>
+<text x="1290" y="200" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Responsable</text>
+<text x="1290" y="217" font-size="13.5" fill="#12262B" text-anchor="start">Trabajador con supervisor, soporte</text>
+<text x="1290" y="234" font-size="13.5" fill="#12262B" text-anchor="start">N1</text>
+<text x="1290" y="259" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Entregable</text>
+<text x="1290" y="276" font-size="13.5" fill="#12262B" text-anchor="start">Dispositivo activo y alternativa</text>
+<text x="1290" y="293" font-size="13.5" fill="#12262B" text-anchor="start">para quien no use móvil propio</text>
+<text x="1290" y="318" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Tiempo objetivo (NV)</text>
+<text x="1290" y="335" font-size="13.5" fill="#12262B" text-anchor="start">10 min por trabajador</text>
+<path d="M1422,376 v30 H323 v30" stroke="#44595E" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<rect x="177" y="436" width="292" height="250" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<path d="M177,436 h278 l14,22 l-14,22 h-278 z" stroke="#0B7A6F" stroke-width="0" fill="#0B7A6F"/>
+<text x="191" y="465" font-size="16" fill="#fff" font-weight="700" text-anchor="start">5 Formación</text>
+<text x="191" y="510" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Responsable</text>
+<text x="191" y="527" font-size="13.5" fill="#12262B" text-anchor="start">Instalación y soporte</text>
+<text x="191" y="552" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Entregable</text>
+<text x="191" y="569" font-size="13.5" fill="#12262B" text-anchor="start">Sesiones por rol con registro de</text>
+<text x="191" y="586" font-size="13.5" fill="#12262B" text-anchor="start">asistencia</text>
+<text x="191" y="611" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Tiempo objetivo (NV)</text>
+<text x="191" y="628" font-size="13.5" fill="#12262B" text-anchor="start">1 semana</text>
+<line x1="469" y1="458" x2="491" y2="458" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="491" y="436" width="292" height="250" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<path d="M491,436 h278 l14,22 l-14,22 h-278 z" stroke="#0B7A6F" stroke-width="0" fill="#0B7A6F"/>
+<text x="505" y="465" font-size="16" fill="#fff" font-weight="700" text-anchor="start">6 Puesta en marcha</text>
+<text x="505" y="510" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Responsable</text>
+<text x="505" y="527" font-size="13.5" fill="#12262B" text-anchor="start">Soporte con supervisor del cliente</text>
+<text x="505" y="552" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Entregable</text>
+<text x="505" y="569" font-size="13.5" fill="#12262B" text-anchor="start">Primera semana supervisada e informe</text>
+<text x="505" y="594" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Tiempo objetivo (NV)</text>
+<text x="505" y="611" font-size="13.5" fill="#12262B" text-anchor="start">1 semana</text>
+<line x1="783" y1="458" x2="805" y2="458" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="805" y="436" width="292" height="250" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<path d="M805,436 h278 l14,22 l-14,22 h-278 z" stroke="#0B7A6F" stroke-width="0" fill="#0B7A6F"/>
+<text x="819" y="465" font-size="16" fill="#fff" font-weight="700" text-anchor="start">7 Revisión a 30 días</text>
+<text x="819" y="510" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Responsable</text>
+<text x="819" y="527" font-size="13.5" fill="#12262B" text-anchor="start">Producto y cliente</text>
+<text x="819" y="552" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Entregable</text>
+<text x="819" y="569" font-size="13.5" fill="#12262B" text-anchor="start">Informe de adopción, calidad de</text>
+<text x="819" y="586" font-size="13.5" fill="#12262B" text-anchor="start">eventos y plan de ajustes</text>
+<text x="819" y="611" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Tiempo objetivo (NV)</text>
+<text x="819" y="628" font-size="13.5" fill="#12262B" text-anchor="start">A los 30 días</text>
+<line x1="1097" y1="458" x2="1119" y2="458" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1119" y="436" width="292" height="250" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<path d="M1119,436 h278 l14,22 l-14,22 h-278 z" stroke="#0B7A6F" stroke-width="0" fill="#0B7A6F"/>
+<text x="1133" y="465" font-size="16" fill="#fff" font-weight="700" text-anchor="start">8 Renovación</text>
+<text x="1133" y="510" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Responsable</text>
+<text x="1133" y="527" font-size="13.5" fill="#12262B" text-anchor="start">Producto y cliente</text>
+<text x="1133" y="552" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Entregable</text>
+<text x="1133" y="569" font-size="13.5" fill="#12262B" text-anchor="start">Revisión a los 90 días y al fin de</text>
+<text x="1133" y="586" font-size="13.5" fill="#12262B" text-anchor="start">la permanencia</text>
+<text x="1133" y="611" font-size="12" fill="#0B7A6F" font-weight="700" text-anchor="start">Tiempo objetivo (NV)</text>
+<text x="1133" y="628" font-size="13.5" fill="#12262B" text-anchor="start">90 días y fin de permanencia</text>
+<rect x="20" y="710" width="1560" height="78" rx="10" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1.4"/>
+<text x="36" y="736" font-size="15" fill="#B23F0C" font-weight="700" text-anchor="start">Indicador que manda: tiempo hasta activar</text>
+<text x="36" y="760" font-size="14" fill="#12262B" text-anchor="start">Días desde la firma hasta el primer fichaje válido de la última sede. Se mide en cada cliente y se revisa en la reunión semanal de operaciones.</text>
+<text x="36" y="778" font-size="14" fill="#44595E" text-anchor="start">Si falta cualquier entregable de las fases 1 a 3, la fase 4 no empieza: el flag de L1 no se enciende sin texto informativo publicado y sin aceptación de los Términos registrada.</text>
+</svg>

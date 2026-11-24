@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 930" role="img" aria-label="Registro de decisiones en el centro y alrededor las revisiones periódicas, las revisiones por evento y las puertas de despliegue, con su responsable. Cadencias propuestas NV." font-family="Arial, Helvetica, sans-serif">
+<title>Gobierno y control de Kanten</title>
+<rect width="1600" height="930" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker></defs>
+<text x="20" y="32" font-size="22" fill="#12262B" font-weight="700" text-anchor="start">Gobierno y control</text>
+<text x="20" y="54" font-size="14" fill="#44595E" text-anchor="start">Todo se decide y se registra. Cadencias propuestas, todas NV, a validar en el piloto.</text>
+<rect x="610" y="260" width="380" height="140" rx="14" fill="#0B7A6F"/>
+<text x="800" y="298" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">Registro de decisiones</text>
+<text x="800" y="324" font-size="13.5" fill="#fff" text-anchor="middle">Número, fecha, decisión, alternativas,</text>
+<text x="800" y="341" font-size="13.5" fill="#fff" text-anchor="middle">persona que aprueba, estado, evidencia,</text>
+<text x="800" y="358" font-size="13.5" fill="#fff" text-anchor="middle">revisión. Se escribe antes de implementar.</text>
+<rect x="20" y="80" width="380" height="150" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<rect x="20" y="80" width="380" height="30" rx="10" fill="#0B7A6F"/>
+<rect x="20" y="96" width="380" height="14" rx="0" fill="#0B7A6F"/>
+<text x="32" y="101" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Reunión semanal de operaciones</text>
+<text x="388" y="101" font-size="12.5" fill="#fff" font-weight="700" text-anchor="end">semanal</text>
+<text x="32" y="130" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Operaciones, soporte, implantación</text>
+<text x="32" y="150" font-size="12.5" fill="#44595E" text-anchor="start">Tiempo hasta activar, tickets por centro, placas sin</text>
+<text x="32" y="165.5" font-size="12.5" fill="#44595E" text-anchor="start">lectura, incidencias abiertas, instalaciones</text>
+<text x="32" y="181" font-size="12.5" fill="#44595E" text-anchor="start">pendientes.</text>
+<rect x="420" y="80" width="380" height="150" rx="10" fill="#fff" stroke="#B23F0C" stroke-width="2"/>
+<rect x="420" y="80" width="380" height="30" rx="10" fill="#B23F0C"/>
+<rect x="420" y="96" width="380" height="14" rx="0" fill="#B23F0C"/>
+<text x="432" y="101" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Comité de producto y riesgo</text>
+<text x="788" y="101" font-size="12.5" fill="#fff" font-weight="700" text-anchor="end">mensual</text>
+<text x="432" y="130" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Propietario, responsable técnico, seguridad;</text>
+<text x="432" y="146" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">abogado cuando toca</text>
+<text x="432" y="166" font-size="12.5" fill="#44595E" text-anchor="start">Decisiones abiertas, riesgos, cambios de alcance,</text>
+<text x="432" y="181.5" font-size="12.5" fill="#44595E" text-anchor="start">puertas de módulo. Aprueba personas, no agentes.</text>
+<rect x="820" y="80" width="380" height="150" rx="10" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<rect x="820" y="80" width="380" height="30" rx="10" fill="#2455B8"/>
+<rect x="820" y="96" width="380" height="14" rx="0" fill="#2455B8"/>
+<text x="832" y="101" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Revisión de accesos y claves</text>
+<text x="1188" y="101" font-size="12.5" fill="#fff" font-weight="700" text-anchor="end">trimestral</text>
+<text x="832" y="130" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Responsable de seguridad con segunda persona</text>
+<text x="832" y="150" font-size="12.5" fill="#44595E" text-anchor="start">Cuentas de personas y agentes, llaves físicas,</text>
+<text x="832" y="165.5" font-size="12.5" fill="#44595E" text-anchor="start">SuperAdmin, claves maestras, acceso de emergencia.</text>
+<rect x="1220" y="80" width="360" height="150" rx="10" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<rect x="1220" y="80" width="360" height="30" rx="10" fill="#2455B8"/>
+<rect x="1220" y="96" width="360" height="14" rx="0" fill="#2455B8"/>
+<text x="1232" y="101" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Prueba de restauración</text>
+<text x="1568" y="101" font-size="12.5" fill="#fff" font-weight="700" text-anchor="end">trimestral</text>
+<text x="1232" y="130" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Responsable técnico, verifica seguridad</text>
+<text x="1232" y="150" font-size="12.5" fill="#44595E" text-anchor="start">Restaurar copia, verificar la cadena de hashes,</text>
+<text x="1232" y="165.5" font-size="12.5" fill="#44595E" text-anchor="start">comprobar objetivos de recuperación escritos.</text>
+<rect x="20" y="270" width="380" height="130" rx="10" fill="#fff" stroke="#9A5B00" stroke-width="2"/>
+<rect x="20" y="270" width="380" height="30" rx="10" fill="#9A5B00"/>
+<rect x="20" y="286" width="380" height="14" rx="0" fill="#9A5B00"/>
+<text x="32" y="291" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Auditoría interna</text>
+<text x="388" y="291" font-size="12.5" fill="#fff" font-weight="700" text-anchor="end">semestral</text>
+<text x="32" y="320" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Persona distinta de quien produce</text>
+<text x="32" y="340" font-size="12.5" fill="#44595E" text-anchor="start">Contrasta procedimientos con registros: RLS, ledger,</text>
+<text x="32" y="355.5" font-size="12.5" fill="#44595E" text-anchor="start">accesos, soporte con motivo, simulacros.</text>
+<rect x="1220" y="270" width="360" height="130" rx="10" fill="#fff" stroke="#9A5B00" stroke-width="2"/>
+<rect x="1220" y="270" width="360" height="30" rx="10" fill="#9A5B00"/>
+<rect x="1220" y="286" width="360" height="14" rx="0" fill="#9A5B00"/>
+<text x="1232" y="291" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Revisión legal y de cumplimiento</text>
+<text x="1568" y="291" font-size="12.5" fill="#fff" font-weight="700" text-anchor="end">por puerta</text>
+<text x="1232" y="320" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Abogado, DPD, técnico de prevención</text>
+<text x="1232" y="340" font-size="12.5" fill="#44595E" text-anchor="start">Texto normativo, contratos, brechas, CAE, límites de</text>
+<text x="1232" y="355.5" font-size="12.5" fill="#44595E" text-anchor="start">promesa comercial.</text>
+<rect x="20" y="430" width="380" height="150" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<rect x="20" y="430" width="380" height="30" rx="10" fill="#0B7A6F"/>
+<rect x="20" y="446" width="380" height="14" rx="0" fill="#0B7A6F"/>
+<text x="32" y="451" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Gestión de cambios</text>
+<text x="388" y="451" font-size="12.5" fill="#fff" font-weight="700" text-anchor="end">por cambio</text>
+<text x="32" y="480" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Responsable técnico</text>
+<text x="32" y="500" font-size="12.5" fill="#44595E" text-anchor="start">Plan aprobado, registro de decisión, rama protegida,</text>
+<text x="32" y="515.5" font-size="12.5" fill="#44595E" text-anchor="start">revisión humana en RLS, ledger, criptografía y</text>
+<text x="32" y="531" font-size="12.5" fill="#44595E" text-anchor="start">autenticación.</text>
+<rect x="420" y="430" width="380" height="150" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<rect x="420" y="430" width="380" height="30" rx="10" fill="#0B7A6F"/>
+<rect x="420" y="446" width="380" height="14" rx="0" fill="#0B7A6F"/>
+<text x="432" y="451" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Puertas de despliegue</text>
+<text x="788" y="451" font-size="12.5" fill="#fff" font-weight="700" text-anchor="end">por versión</text>
+<text x="432" y="480" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Calidad, con seguridad</text>
+<text x="432" y="500" font-size="12.5" fill="#44595E" text-anchor="start">13 puertas por cambio y las previas a producción: DAST,</text>
+<text x="432" y="515.5" font-size="12.5" fill="#44595E" text-anchor="start">restauración, SBOM, dispositivos reales, prueba externa</text>
+<text x="432" y="531" font-size="12.5" fill="#44595E" text-anchor="start">si es crítico.</text>
+<rect x="820" y="430" width="380" height="150" rx="10" fill="#fff" stroke="#B23F0C" stroke-width="2"/>
+<rect x="820" y="430" width="380" height="30" rx="10" fill="#B23F0C"/>
+<rect x="820" y="446" width="380" height="14" rx="0" fill="#B23F0C"/>
+<text x="832" y="451" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Puerta de activación de módulo</text>
+<text x="1188" y="451" font-size="12.5" fill="#fff" font-weight="700" text-anchor="end">por módulo</text>
+<text x="832" y="480" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Propietario con seguridad, abogado y producto</text>
+<text x="832" y="500" font-size="12.5" fill="#44595E" text-anchor="start">L5 y L6 no se encienden sin evidencia archivada y</text>
+<text x="832" y="515.5" font-size="12.5" fill="#44595E" text-anchor="start">firmada por quien no la produjo. Doble aprobación del</text>
+<text x="832" y="531" font-size="12.5" fill="#44595E" text-anchor="start">flag.</text>
+<rect x="1220" y="430" width="360" height="150" rx="10" fill="#fff" stroke="#B23F0C" stroke-width="2"/>
+<rect x="1220" y="430" width="360" height="30" rx="10" fill="#B23F0C"/>
+<rect x="1220" y="446" width="360" height="14" rx="0" fill="#B23F0C"/>
+<text x="1232" y="451" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Revisión posterior de incidentes</text>
+<text x="1568" y="451" font-size="12.5" fill="#fff" font-weight="700" text-anchor="end">por evento</text>
+<text x="1232" y="480" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Seguridad o soporte, sin culpables</text>
+<text x="1232" y="500" font-size="12.5" fill="#44595E" text-anchor="start">Cronología desde el libro, causa, acción, fecha.</text>
+<text x="1232" y="515.5" font-size="12.5" fill="#44595E" text-anchor="start">Patrón repetido pausa el módulo en el tenant.</text>
+<line x1="210" y1="230" x2="210" y2="248" stroke="#44595E" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="610" y1="230" x2="610" y2="248" stroke="#44595E" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="1010" y1="230" x2="1010" y2="248" stroke="#44595E" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="1400" y1="230" x2="1400" y2="248" stroke="#44595E" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="210" y1="248" x2="1400" y2="248" stroke="#44595E" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="800" y1="248" x2="800" y2="260" stroke="#44595E" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="400" y1="335" x2="610" y2="335" stroke="#44595E" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="1220" y1="335" x2="990" y2="335" stroke="#44595E" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="210" y1="430" x2="210" y2="415" stroke="#44595E" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="610" y1="430" x2="610" y2="415" stroke="#44595E" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="1010" y1="430" x2="1010" y2="415" stroke="#44595E" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="1400" y1="430" x2="1400" y2="415" stroke="#44595E" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="210" y1="415" x2="1400" y2="415" stroke="#44595E" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="800" y1="400" x2="800" y2="415" stroke="#44595E" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="20" y="610" width="1560" height="300" rx="10" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1.4"/>
+<text x="34" y="636" font-size="16" fill="#12262B" font-weight="700" text-anchor="start">Indicadores de calidad de servicio (no financieros), por tenant y nunca por trabajador</text>
+<rect x="34" y="660" width="500" height="104" rx="8" fill="#fff" stroke="#CBD8D9" stroke-width="1.2"/>
+<text x="46" y="685" font-size="14.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Implantación</text>
+<text x="46" y="707" font-size="13.5" fill="#12262B" text-anchor="start">Tiempo hasta activar. Instalaciones correctas a la primera.</text>
+<text x="46" y="724" font-size="13.5" fill="#12262B" text-anchor="start">Adopción semanal.</text>
+<rect x="554" y="660" width="500" height="104" rx="8" fill="#fff" stroke="#CBD8D9" stroke-width="1.2"/>
+<text x="566" y="685" font-size="14.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Soporte</text>
+<text x="566" y="707" font-size="13.5" fill="#12262B" text-anchor="start">Primera respuesta por severidad frente al objetivo. Tickets</text>
+<text x="566" y="724" font-size="13.5" fill="#12262B" text-anchor="start">por centro y mes. Reabiertos.</text>
+<rect x="1074" y="660" width="500" height="104" rx="8" fill="#fff" stroke="#CBD8D9" stroke-width="1.2"/>
+<text x="1086" y="685" font-size="14.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Plataforma</text>
+<text x="1086" y="707" font-size="13.5" fill="#12262B" text-anchor="start">Disponibilidad de sincronización. Latencia de sellado.</text>
+<text x="1086" y="724" font-size="13.5" fill="#12262B" text-anchor="start">Verificación de la cadena.</text>
+<rect x="34" y="778" width="500" height="104" rx="8" fill="#fff" stroke="#CBD8D9" stroke-width="1.2"/>
+<text x="46" y="803" font-size="14.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Campo</text>
+<text x="46" y="825" font-size="13.5" fill="#12262B" text-anchor="start">Placas sin lectura. Entradas sin salida. Tasa de RMA.</text>
+<text x="46" y="842" font-size="13.5" fill="#12262B" text-anchor="start">Revocaciones en menos de 60 s.</text>
+<rect x="554" y="778" width="500" height="104" rx="8" fill="#fff" stroke="#CBD8D9" stroke-width="1.2"/>
+<text x="566" y="803" font-size="14.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Seguridad</text>
+<text x="566" y="825" font-size="13.5" fill="#12262B" text-anchor="start">Tiempo de aviso al cliente. Accesos revisados a tiempo.</text>
+<text x="566" y="842" font-size="13.5" fill="#12262B" text-anchor="start">Hallazgos abiertos por puerta.</text>
+<rect x="1074" y="778" width="500" height="104" rx="8" fill="#fff" stroke="#CBD8D9" stroke-width="1.2"/>
+<text x="1086" y="803" font-size="14.5" fill="#0B7A6F" font-weight="700" text-anchor="start">L6 si se activa</text>
+<text x="1086" y="825" font-size="13.5" fill="#12262B" text-anchor="start">Tasa de entrega por canal. Alertas sin atender. Canario.</text>
+<text x="1086" y="842" font-size="13.5" fill="#12262B" text-anchor="start">Contactos caducados.</text>
+</svg>

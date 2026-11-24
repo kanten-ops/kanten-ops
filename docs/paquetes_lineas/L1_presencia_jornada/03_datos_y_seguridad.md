@@ -1,6 +1,6 @@
 # L1 Presencia y jornada: datos y seguridad
 
-Versión 0.1, 21 de noviembre de 2026. Diseño conceptual (**NV**) sobre las decisiones de `CLAUDE.md` y de los documentos de modelo y plan. Es seguro por defecto, con mínimo privilegio y sin confianza en ningún dato que envíe el cliente de la aplicación. Cada decisión responde primero a qué ocurre sin red.
+Versión 0.2, 24 de noviembre de 2026. Diseño conceptual (**NV**) sobre las decisiones de `CLAUDE.md` y de los documentos de modelo y plan. Es seguro por defecto, con mínimo privilegio y sin confianza en ningún dato que envíe el cliente de la aplicación. Cada decisión responde primero a qué ocurre sin red.
 
 ## 1. Modelo de datos conceptual
 

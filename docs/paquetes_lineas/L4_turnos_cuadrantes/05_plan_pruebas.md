@@ -1,6 +1,6 @@
 # L4, Turnos y cuadrantes: plan de pruebas
 
-Versión 0.1, borrador del 21 de noviembre de 2026. Describe el comportamiento esperado según el diseño de `02` y `03`. Nada está implementado, de modo que los resultados esperados no son observaciones. Todos los umbrales son NV, propuestas que el equipo debe aprobar antes del piloto.
+Versión 0.2, borrador del 24 de noviembre de 2026. Describe el comportamiento esperado según el diseño de `02` y `03`. Nada está implementado, de modo que los resultados esperados no son observaciones. Todos los umbrales son NV, propuestas que el equipo debe aprobar antes del piloto.
 
 ## 0. Convenciones
 

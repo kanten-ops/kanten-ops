@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 656" width="1000" height="656" role="img" aria-labelledby="t d"><title id="t">Veredicto sobre cada diferencial</title><desc id="d">Doce diferenciales posibles de Kanten con su veredicto: aguanta con matices, hipótesis por validar, aguanta en parte o ya no es diferencial.</desc><rect width="1000" height="656" fill="#FFFFFF"/>
+<rect x="0" y="14" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="44" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Sin biometría por defecto</text>
+<rect x="372" y="22" width="196" height="32" rx="16" fill="#0B7A6F"/>
+<text x="470" y="44" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Aguanta, con matices</text>
+<text x="582" y="44" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Respaldo V de la AEPD. Se vende como seguridad jurídica</text>
+<text x="12" y="92" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Mensaje NFC autenticado</text>
+<rect x="372" y="70" width="196" height="32" rx="16" fill="#0B7A6F"/>
+<text x="470" y="92" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Aguanta, con matices</text>
+<text x="582" y="92" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Falta banco real. En iPhone exige contenedor nativo</text>
+<rect x="0" y="110" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="140" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Verificador independiente exportable</text>
+<rect x="372" y="118" width="196" height="32" rx="16" fill="#0B7A6F"/>
+<text x="470" y="140" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Aguanta, con matices</text>
+<text x="582" y="140" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Con sello cualificado y publicado. Kronjop declara hash</text>
+<text x="12" y="188" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Nivel de garantía por evento</text>
+<rect x="372" y="166" width="196" height="32" rx="16" fill="#2455B8"/>
+<text x="470" y="188" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Hipótesis por validar</text>
+<text x="582" y="188" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Es lo más propio. Falta saber si alguien lo compra</text>
+<rect x="0" y="206" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="236" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Pase de suplente con autorizante</text>
+<rect x="372" y="214" width="196" height="32" rx="16" fill="#2455B8"/>
+<text x="470" y="236" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Hipótesis por validar</text>
+<text x="582" y="236" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Hueco aparente. Depende del decreto pendiente</text>
+<text x="12" y="284" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Reglas versionadas con fuente</text>
+<rect x="372" y="262" width="196" height="32" rx="16" fill="#2455B8"/>
+<text x="470" y="284" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Hipótesis por validar</text>
+<text x="582" y="284" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Nadie leyó el producto de Skello ni de Kenjo</text>
+<rect x="0" y="302" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="332" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Una sola plataforma configurable</text>
+<rect x="372" y="310" width="196" height="32" rx="16" fill="#2455B8"/>
+<text x="470" y="332" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Hipótesis por validar</text>
+<text x="582" y="332" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Une cuatro líneas, pero diluye el foco</text>
+<text x="12" y="380" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Hardware incluido con instalación</text>
+<rect x="372" y="358" width="196" height="32" rx="16" fill="#8A5200"/>
+<text x="470" y="380" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Aguanta en parte</text>
+<text x="582" y="380" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Existe en grandes cuentas. No se vio en micro centros</text>
+<rect x="0" y="398" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="428" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Cobro por sede y trabajador activo</text>
+<rect x="372" y="406" width="196" height="32" rx="16" fill="#8A5200"/>
+<text x="470" y="428" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Aguanta en parte</text>
+<text x="582" y="428" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Modelo de negocio. Homebase y Envoy ya cobran por centro</text>
+<text x="12" y="476" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Libro inmutable como tal</text>
+<rect x="372" y="454" width="196" height="32" rx="16" fill="#B23F0C"/>
+<text x="470" y="476" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Ya no es diferencial</text>
+<text x="582" y="476" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Kronjop declara hash encadenado y RFC 3161</text>
+<rect x="0" y="494" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="524" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Funcionamiento sin red</text>
+<rect x="372" y="502" width="196" height="32" rx="16" fill="#B23F0C"/>
+<text x="470" y="524" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Ya no es diferencial</text>
+<text x="582" y="524" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Lo ofrecen Jibble, FacilityApps, TimeTac, deister</text>
+<text x="12" y="572" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">NFC como tal</text>
+<rect x="372" y="550" width="196" height="32" rx="16" fill="#B23F0C"/>
+<text x="470" y="572" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Ya no es diferencial</text>
+<text x="582" y="572" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Es mínimo en limpieza, rondas y fichaje</text>
+<rect x="12" y="611" width="16" height="16" rx="3" fill="#0B7A6F"/>
+<text x="34" y="624" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#12262B" text-anchor="start">Aguanta, con matices</text>
+<rect x="262" y="611" width="16" height="16" rx="3" fill="#2455B8"/>
+<text x="284" y="624" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#12262B" text-anchor="start">Hipótesis por validar</text>
+<rect x="512" y="611" width="16" height="16" rx="3" fill="#8A5200"/>
+<text x="534" y="624" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#12262B" text-anchor="start">Aguanta en parte</text>
+<rect x="742" y="611" width="16" height="16" rx="3" fill="#B23F0C"/>
+<text x="764" y="624" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#12262B" text-anchor="start">Ya no es diferencial</text>
+</svg>

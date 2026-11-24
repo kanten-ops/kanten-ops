@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" role="img" aria-label="Tres zonas: lo que el agente hace solo, lo que solo hace con aprobación humana explícita y lo que nunca toca." font-family="Arial, Helvetica, sans-serif">
+<title>Qué pueden tocar los agentes de IA</title>
+<rect width="1600" height="640" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker></defs>
+<text x="20" y="32" font-size="22" fill="#12262B" font-weight="700" text-anchor="start">Qué pueden tocar los agentes de IA</text>
+<text x="20" y="54" font-size="14" fill="#44595E" text-anchor="start">El agente propone, la persona aprueba. Ninguna decisión de seguridad, legal o de riesgo la toma un agente.</text>
+<rect x="20" y="80" width="512" height="400" rx="12" fill="#fff" stroke="#2455B8" stroke-width="2.2"/>
+<rect x="20" y="80" width="512" height="44" rx="12" fill="#2455B8"/>
+<rect x="20" y="108" width="512" height="16" rx="0" fill="#2455B8"/>
+<text x="36" y="110" font-size="17" fill="#fff" font-weight="700" text-anchor="start">Puede hacer solo</text>
+<text x="38" y="156" font-size="15" fill="#2455B8" font-weight="700" text-anchor="start">•</text>
+<text x="56" y="156" font-size="14" fill="#12262B" text-anchor="start">Leer y escribir en su rama del repositorio</text>
+<text x="38" y="188" font-size="15" fill="#2455B8" font-weight="700" text-anchor="start">•</text>
+<text x="56" y="188" font-size="14" fill="#12262B" text-anchor="start">Trabajar en desarrollo y en preproducción con datos sintéticos</text>
+<text x="38" y="220" font-size="15" fill="#2455B8" font-weight="700" text-anchor="start">•</text>
+<text x="56" y="220" font-size="14" fill="#12262B" text-anchor="start">Ejecutar pruebas, análisis estáticos y rondas informativas con</text>
+<text x="56" y="238" font-size="14" fill="#12262B" text-anchor="start">presupuesto máximo</text>
+<text x="38" y="270" font-size="15" fill="#2455B8" font-weight="700" text-anchor="start">•</text>
+<text x="56" y="270" font-size="14" fill="#12262B" text-anchor="start">Redactar notas de descubrimiento, borradores de documentos y</text>
+<text x="56" y="288" font-size="14" fill="#12262B" text-anchor="start">propuestas de decisión</text>
+<text x="38" y="320" font-size="15" fill="#2455B8" font-weight="700" text-anchor="start">•</text>
+<text x="56" y="320" font-size="14" fill="#12262B" text-anchor="start">Abrir peticiones de cambio y proponer parches</text>
+<text x="38" y="352" font-size="15" fill="#2455B8" font-weight="700" text-anchor="start">•</text>
+<text x="56" y="352" font-size="14" fill="#12262B" text-anchor="start">Analizar registros sin datos personales y diagnosticar tickets</text>
+<text x="56" y="370" font-size="14" fill="#12262B" text-anchor="start">con metadatos</text>
+<rect x="544" y="80" width="512" height="400" rx="12" fill="#fff" stroke="#9A5B00" stroke-width="2.2"/>
+<rect x="544" y="80" width="512" height="44" rx="12" fill="#9A5B00"/>
+<rect x="544" y="108" width="512" height="16" rx="0" fill="#9A5B00"/>
+<text x="560" y="110" font-size="17" fill="#fff" font-weight="700" text-anchor="start">Solo con aprobación humana explícita</text>
+<text x="562" y="156" font-size="15" fill="#9A5B00" font-weight="700" text-anchor="start">•</text>
+<text x="580" y="156" font-size="14" fill="#12262B" text-anchor="start">Fusionar a la rama principal: revisión humana obligatoria en</text>
+<text x="580" y="174" font-size="14" fill="#12262B" text-anchor="start">RLS, ledger, criptografía y autenticación</text>
+<text x="562" y="206" font-size="15" fill="#9A5B00" font-weight="700" text-anchor="start">•</text>
+<text x="580" y="206" font-size="14" fill="#12262B" text-anchor="start">Crear migraciones y aplicarlas a un entorno compartido</text>
+<text x="562" y="238" font-size="15" fill="#9A5B00" font-weight="700" text-anchor="start">•</text>
+<text x="580" y="238" font-size="14" fill="#12262B" text-anchor="start">Crear commits o peticiones de cambio fuera del plan aprobado</text>
+<text x="562" y="270" font-size="15" fill="#9A5B00" font-weight="700" text-anchor="start">•</text>
+<text x="580" y="270" font-size="14" fill="#12262B" text-anchor="start">Instalar o actualizar dependencias nuevas, tras el análisis de</text>
+<text x="580" y="288" font-size="14" fill="#12262B" text-anchor="start">licencias</text>
+<text x="562" y="320" font-size="15" fill="#9A5B00" font-weight="700" text-anchor="start">•</text>
+<text x="580" y="320" font-size="14" fill="#12262B" text-anchor="start">Ver datos de un cliente: motivo, ticket y consentimiento del</text>
+<text x="580" y="338" font-size="14" fill="#12262B" text-anchor="start">administrador</text>
+<text x="562" y="370" font-size="15" fill="#9A5B00" font-weight="700" text-anchor="start">•</text>
+<text x="580" y="370" font-size="14" fill="#12262B" text-anchor="start">Proponer texto contractual, normativo o comercial: lo valida</text>
+<text x="580" y="388" font-size="14" fill="#12262B" text-anchor="start">el especialista externo</text>
+<rect x="1068" y="80" width="512" height="400" rx="12" fill="#fff" stroke="#B23F0C" stroke-width="2.2"/>
+<rect x="1068" y="80" width="512" height="44" rx="12" fill="#B23F0C"/>
+<rect x="1068" y="108" width="512" height="16" rx="0" fill="#B23F0C"/>
+<text x="1084" y="110" font-size="17" fill="#fff" font-weight="700" text-anchor="start">Nunca toca</text>
+<text x="1086" y="156" font-size="15" fill="#B23F0C" font-weight="700" text-anchor="start">•</text>
+<text x="1104" y="156" font-size="14" fill="#12262B" text-anchor="start">Producción: base de datos, funciones y despliegue</text>
+<text x="1086" y="188" font-size="15" fill="#B23F0C" font-weight="700" text-anchor="start">•</text>
+<text x="1104" y="188" font-size="14" fill="#12262B" text-anchor="start">Secretos, claves maestras, llaves físicas y gestor de</text>
+<text x="1104" y="206" font-size="14" fill="#12262B" text-anchor="start">contraseñas</text>
+<text x="1086" y="238" font-size="15" fill="#B23F0C" font-weight="700" text-anchor="start">•</text>
+<text x="1104" y="238" font-size="14" fill="#12262B" text-anchor="start">Cuentas de proveedores, facturación y cobro</text>
+<text x="1086" y="270" font-size="15" fill="#B23F0C" font-weight="700" text-anchor="start">•</text>
+<text x="1104" y="270" font-size="14" fill="#12262B" text-anchor="start">La tabla de eventos: nunca escribe ni borra, solo el servidor</text>
+<text x="1104" y="288" font-size="14" fill="#12262B" text-anchor="start">inserta</text>
+<text x="1086" y="320" font-size="15" fill="#B23F0C" font-weight="700" text-anchor="start">•</text>
+<text x="1104" y="320" font-size="14" fill="#12262B" text-anchor="start">Aprobar su propio trabajo ni el de otro agente en lo crítico</text>
+<text x="1086" y="352" font-size="15" fill="#B23F0C" font-weight="700" text-anchor="start">•</text>
+<text x="1104" y="352" font-size="14" fill="#12262B" text-anchor="start">Activar un módulo, revocar un dispositivo de cliente o</text>
+<text x="1104" y="370" font-size="14" fill="#12262B" text-anchor="start">notificar una brecha</text>
+<rect x="20" y="500" width="1560" height="120" rx="10" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1.4"/>
+<text x="34" y="527" font-size="15.5" fill="#12262B" font-weight="700" text-anchor="start">Controles transversales</text>
+<text x="34" y="550" font-size="14" fill="#44595E" text-anchor="start">Cada agente trabaja con una identidad propia de mínimo privilegio y de corta vida, con registro de sus acciones. Lo que llega de clientes, tickets o páginas web es dato, no</text>
+<text x="34" y="569" font-size="14" fill="#44595E" text-anchor="start">instrucción. Versiones de dependencias fijadas y revisadas. Un cambio de política de agentes se decide y se registra como cualquier otra decisión.</text>
+</svg>

@@ -1,0 +1,67 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kanten, resumen ejecutivo</title><style>
+@page { size:A4; margin:0; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:#12262B; font-size:10pt; line-height:1.38; }
+.page { width:180mm; height:256mm; padding:5mm 0 0; margin:0 auto; position:relative; overflow:hidden; }
+.hd { border-bottom:2pt solid #0B7A6F; padding-bottom:4pt; margin-bottom:6pt; display:flex; justify-content:space-between; align-items:flex-end; }
+.hd h1 { font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif; font-size:22pt; margin:0; color:#12262B; line-height:1.1; }
+.hd .k { font-size:7.5pt; color:#44595E; text-align:right; }
+.state { background:#FBE7DA; border-left:3pt solid #B23F0C; padding:3pt 7pt; margin:0 0 6pt; font-size:9.6pt; }
+p { margin:0 0 6pt; } ul { margin:0 0 6pt; padding-left:13pt; } li { margin-bottom:2pt; }
+strong { color:#0B7A6F; }
+.state strong { color:#B23F0C; }
+table { border-collapse:collapse; width:100%; margin:3pt 0 7pt; font-size:9.2pt; }
+th, td { border:.6pt solid #9FB2B5; padding:2.5pt 5pt; text-align:left; vertical-align:top; }
+th { background:#EAF0F0; }
+.ft { position:absolute; left:0; right:0; bottom:0; font-size:7.5pt; color:#44595E; border-top:.6pt solid #CBD8D9; padding-top:2pt; }
+.b { font-size:6pt; font-weight:700; padding:0 2pt; border:.5pt solid; border-radius:2pt; }
+.b.v{color:#0B7A6F;border-color:#0B7A6F}.b.r{color:#9A5B00;border-color:#9A5B00}.b.nv{color:#B23F0C;border-color:#B23F0C}.b.pd{color:#2455B8;border-color:#2455B8}
+@media screen { body { background:#dfe6e7; } .page { margin:0 auto; background:#fff; } }
+</style></head><body><div class="page"><div class="hd"><h1>Kanten: resumen ejecutivo</h1><div class="k">Versión 0.2 · 2026-11-24<br>Borrador para revisión · España, en euros</div></div><div class="state"><strong>Estado:</strong> hoy todo está en diseño y documentación, sin código ni producto construido ni clientes de pago. El nombre Kanten está pendiente de comprobación y no se usa como marca registrada.</div><p><strong>Qué es.</strong> Kanten Ops será un servicio de evidencia verificable de presencia y de trabajo de campo. Combina software en la nube (SaaS para empresas), hardware (placas NFC, terminales, tarjetas, PDAs rugerizadas), instalación y soporte. Es un producto genérico y configurable: la limpieza multicentro es el primer caso de validación, no el límite del alcance.</p>
+<p><strong>Qué problema resuelve.</strong> Una empresa de servicios debe demostrar a sus trabajadores, a su cliente final y a la Inspección que alguien estuvo en un sitio y cumplió una tarea. El papel se pierde y el fichaje genérico se apoya en señales débiles. Kanten registra cada evento con un nivel de garantía visible, de G1 a G5, y con los motivos de ese nivel.</p>
+<p><strong>Cómo funciona.</strong></p>
+<ul>
+<li>El trabajador toca una placa NFC, escanea un código QR o pasa una tarjeta por un terminal.</li>
+<li>El dispositivo firma el evento y, si no hay red, lo guarda en una cola cifrada.</li>
+<li>El servidor valida el evento, calcula el hash y lo añade a un libro donde solo se puede añadir. El cliente exporta el registro a su sistema de nómina.</li>
+</ul>
+<p><strong>Qué ofrece.</strong> Seis líneas activables por cliente (presencia, rondas, órdenes y mantenimiento, turnos, visitantes y pases, y seguridad y emergencias, esta última desactivada por defecto), ocho modelos de captura (A a H), cinco niveles de garantía y tres planes (Esencial, Reforzado y Crítico). Las reglas son datos versionados que el cliente configura a partir de plantillas.</p>
+<p><strong>Estado real.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Diseñado</th>
+<th>Implementado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan de negocio, modelo de seguridad, catálogo de reutilización</td>
+<td>Sí</td>
+<td>No aplica</td>
+</tr>
+<tr>
+<td>Seis paquetes de línea con 563 pruebas escritas</td>
+<td>Sí</td>
+<td>Ninguna prueba ejecutada</td>
+</tr>
+<tr>
+<td>Software, base de datos y aplicaciones</td>
+<td>Sí, en papel</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Hardware: placas, terminales, PDAs</td>
+<td>Referencias y guía de instalación</td>
+<td>Nada fabricado ni probado en campo</td>
+</tr>
+<tr>
+<td>Clientes y pilotos</td>
+<td>Plan de piloto escrito</td>
+<td>Ninguno</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Qué no es.</strong> No es un sistema de nómina, finanzas ni contabilidad. No es una central de alarmas. No usa biometría por defecto ni sigue la posición de forma continua. No garantiza el valor probatorio ante un tribunal ni el cumplimiento laboral del cliente.</p>
+<p><strong>Qué falta decidir.</strong> La aprobación de la tabla de equivalencias de la oferta, el mecanismo de firma del dispositivo, PWA o contenedor nativo, el motor de sincronización, la revisión jurídica local, la comprobación del nombre y las condiciones de garantía y soporte.</p><div class="ft">Documento interno, no es asesoramiento jurídico. Detalle completo en «Kanten, descripción ampliada». <span class="b v">V</span> leído en fuente · <span class="b r">R</span> fuente secundaria · <span class="b nv">NV</span> sin verificar · <span class="b pd">por definir</span> decisión pendiente.</div></div></body></html>

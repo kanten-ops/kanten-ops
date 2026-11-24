@@ -1,6 +1,6 @@
 # L1 Presencia y jornada: plan de pruebas
 
-Versión 0.1, 21 de noviembre de 2026. Todas las pruebas, umbrales y criterios son propuestas **NV**, escritas sin software ni hardware delante. Describen el diseño y se validan en el piloto. Las pruebas de banco del chip y de la placa están en el plan del modelo C (bloque C-B, `docs/paquetes/modelo_c/fuentes_editables/03_plan_pruebas.md`) y no se repiten aquí. Cuando una prueba de L1 depende de una de ellas, se cita.
+Versión 0.2, 24 de noviembre de 2026. Todas las pruebas, umbrales y criterios son propuestas **NV**, escritas sin software ni hardware delante. Describen el diseño y se validan en el piloto. Las pruebas de banco del chip y de la placa están en el plan del modelo C (bloque C-B, `docs/paquetes/modelo_c/fuentes_editables/03_plan_pruebas.md`) y no se repiten aquí. Cuando una prueba de L1 depende de una de ellas, se cita.
 
 ## 1. Convenciones
 
@@ -44,7 +44,7 @@ Versión 0.1, 21 de noviembre de 2026. Todas las pruebas, umbrales y criterios s
 | L1-F-27 | Grado mínimo por zona | Un evento de grado inferior se acepta con marca y alerta, no se bloquea | 07 | P1 |
 | L1-F-28 | Estados de placa | En reserva no autentica. Revocada alerta. Instalada autentica | 19 | P1 |
 | L1-F-29 | Sustitución de placa con contingencia | Durante el intervalo el trabajador usa el método alternativo. El UID antiguo nunca se reasigna | 23 | P1 |
-| L1-F-30 | Fichaje asistido por supervisor (modelo G) | Evento con método G y grado G3. Queda el supervisor como emisor | 01, 07 | P2 |
+| L1-F-30 | Fichaje asistido por supervisor (modelo G). Reserva normativa: una fuente secundaria única (Genbeta, **R**) dice que el borrador del real decreto de registro digital haría que solo el trabajador registre con su identificación digital, y un laboralista debe revisarlo antes de vender G como modelo estándar | Evento con método G y grado G3. Queda el supervisor como emisor | 01, 07 | P2 |
 | L1-F-31 | Alta de dispositivo con código de un solo uso | Un segundo uso del código falla. Caduca a los 15 minutos | 29, 04 | P1 |
 | L1-F-32 | Vista de cobertura del dispatcher | Presente frente a esperado. No permite editar eventos | 09 | P2 |
 | L1-F-33 | Biometría | No existe ningún método de biometría activable en la plantilla estándar | 18 | P1 |
@@ -145,7 +145,7 @@ Matriz propuesta. Cada fila se prueba con un móvil real, no con emulador.
 |---|---|---|---|---|
 | L1-D-01 | Android de gama baja con Chrome estable | Alta, toque, cola, sincronización | G4 | P1 |
 | L1-D-02 | Android de gama media y alta | Igual | G4 | P1 |
-| L1-D-03 | Samsung Internet | Alta y toque. El soporte de Web NFC está sin resolver | Por medir | P2 |
+| L1-D-03 | Samsung Internet | Alta y toque. El soporte de Web NFC está sin resolver y su versión de Chrome figura como **R** hasta releer MDN y caniuse | Por medir | P2 |
 | L1-D-04 | Chrome estable y la versión anterior | Regresión semanal de lectura | G4 | P2 |
 | L1-D-05 | Android 9 con Chrome 138 (suelo del sistema) | Comportamiento y aviso de versión | Por medir | P2 |
 | L1-D-06 | iPhone con la PWA instalada | Fichaje con QR y por tarjeta o supervisor. Nivel declarado | G3 como máximo | P1 |

@@ -1,0 +1,4463 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, L1 Presencia y jornada</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+</style></head><body><section class="cover"><div><p class="top">Kanten Ops · Paquete de línea de servicio</p><h1>L1 Presencia y jornada</h1><p class="sub">Línea de servicio: registro de entrada y salida con evidencia verificable. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> Línea L1, Presencia y jornada</li><li><b>Parte 1.</b> L1 Presencia y jornada: nota de descubrimiento</li><li><b>Parte 2.</b> L1 Presencia y jornada: producto, roles y pantallas</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L1 Presencia y jornada: datos y seguridad</li><li><b>Parte 4.</b> L1 Presencia y jornada: puesta en marcha y soporte</li><li><b>Parte 5.</b> L1 Presencia y jornada: plan de pruebas</li><li><b>Parte 6.</b> L1 Presencia y jornada: marco legal y de datos aplicable</li><li><b>Parte 7.</b> L1 Presencia y jornada: imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>Línea L1, Presencia y jornada</h1><p class="note"></p><p>Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada de lo descrito está implementado. Este paquete documenta la línea con el detalle necesario para construirla, instalarla, venderla y darle soporte.</p>
+<h2>0. Cómo leer este paquete</h2>
+<p>Cada dato lleva una marca. <span class="b v">V</span> significa leído en la fuente oficial o primaria, con fecha. <span class="b r">R</span> significa fuente secundaria. <span class="b nv">NV</span> significa sin verificar o propuesta propia, y es la marca de todos los umbrales, tiempos y precios de este paquete salvo que se diga otra cosa. Cuando una marca V procede de una auditoría anterior del repositorio y no de una lectura de hoy, se indica la fuente. El vocabulario es neutro: sede (lo que otros documentos llaman centro), zona, trabajador y evento.</p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00_resumen.md</code></td>
+<td>Este documento</td>
+</tr>
+<tr>
+<td><code>01_descubrimiento.md</code></td>
+<td>Qué existe, licencias leídas, decisión adoptar, adaptar o construir</td>
+</tr>
+<tr>
+<td><code>02_producto_y_roles.md</code></td>
+<td>Flujos por rol, pantallas, reglas configurables, modelos de captura, exportaciones y casos</td>
+</tr>
+<tr>
+<td><code>03_datos_y_seguridad.md</code></td>
+<td>Modelo de datos, RLS, ledger, firmas, dispositivos, amenazas, datos personales y retención</td>
+</tr>
+<tr>
+<td><code>04_puesta_en_marcha_y_soporte.md</code></td>
+<td>Alta del cliente, instalación, formación, soporte, ciclo de vida y salida</td>
+</tr>
+<tr>
+<td><code>05_plan_pruebas.md</code></td>
+<td>Pruebas L1-F, L1-O, L1-S, L1-U, L1-D y L1-R, criterios del piloto y hojas imprimibles</td>
+</tr>
+<tr>
+<td><code>06_legal_y_datos.md</code></td>
+<td>Marco legal aplicable, con fuente y marca, y puntos para un abogado</td>
+</tr>
+<tr>
+<td><code>07_imagenes_propuestas.md</code></td>
+<td>Imágenes que ilustrarían el paquete, con su indicación de generación</td>
+</tr>
+<tr>
+<td><code>diagramas/</code></td>
+<td>Flujo principal, mapa de roles y arquitectura de eventos, en SVG</td>
+</tr>
+</tbody>
+</table>
+<h2>1. Qué es la línea L1</h2>
+<p>L1 convierte cada entrada y salida de un trabajador en un evento verificable. Un trabajador llega a una sede, acerca su móvil a una placa NFC (o escanea un QR, o toca una tarjeta en un terminal), y el sistema guarda un evento con la hora, la sede, el dispositivo que lo emitió y el <strong>nivel de garantía</strong> alcanzado, de G1 a G5. El evento entra en un libro donde solo se puede añadir, con una cadena de hashes calculada en el servidor. Sin red, el evento espera en una cola cifrada del dispositivo y se envía al volver la conexión, con su calidad de tiempo marcada.</p>
+<p>L1 no produce "la jornada" como un hecho. Produce evidencia de presencia con un nivel y unos motivos visibles, más un registro de jornada que el cliente exporta a su propio sistema de nómina. La decisión laboral sigue siendo de personas. El producto no usa las expresiones "prueba absoluta", "elimina el fraude" ni "cumplimiento garantizado".</p>
+<h2>2. Quién la compra y quién la usa</h2>
+<table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Quién es</th>
+<th>Qué espera de L1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comprador</td>
+<td>Dirección o gerencia de una empresa de servicios con varias sedes pequeñas (el primer caso es limpieza multicentro), o su gestoría</td>
+<td>Un registro de jornada fiable sin ordenador fijo en cada sede y con trabajo sin red</td>
+</tr>
+<tr>
+<td>Responsable del tratamiento</td>
+<td>La empresa cliente</td>
+<td>Información previa, base jurídica, consulta a la representación</td>
+</tr>
+<tr>
+<td>Administrador del tenant</td>
+<td>Responsable de operaciones o de personas del cliente</td>
+<td>Configurar sedes, política y alta de trabajadores sin escribir código</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>Encargado de zona o de cuadrilla</td>
+<td>Ver quién está dentro, resolver entradas sin salida y revisar eventos dudosos</td>
+</tr>
+<tr>
+<td>Dispatcher</td>
+<td>Central de servicios</td>
+<td>Saber qué sedes están cubiertas ahora</td>
+</tr>
+<tr>
+<td>Operario</td>
+<td>Trabajador de sede</td>
+<td>Fichar en pocos segundos y ver su propio registro</td>
+</tr>
+<tr>
+<td>Beneficiarios indirectos</td>
+<td>Cliente final del servicio, representación de los trabajadores, Inspección</td>
+<td>Consultar o verificar el registro con acceso de solo lectura</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Qué resuelve</h2>
+<ol>
+<li><strong>Registro de jornada sin infraestructura en cada sede.</strong> El ET exige un registro diario con la hora concreta de inicio y fin, conservado cuatro años y a disposición de trabajadores, representantes e Inspección (art. 34.9, texto consolidado leído en el BOE el 21 de noviembre de 2026, <span class="b v">V</span>). L1 aporta el soporte de ese registro. La obligación sigue siendo del cliente.</li>
+<li><strong>Evidencia con grado.</strong> Cada evento dice cuánto respalda su presencia, de G1 (QR fijo, con riesgo declarado) a G5 (ancla local, corroboración externa y sello), con los motivos.</li>
+<li><strong>Funcionamiento sin red.</strong> Un sótano o una nave sin cobertura no impide fichar. La hora se estima con un ancla firmada y se marca su calidad.</li>
+<li><strong>Detección en lugar de bloqueo.</strong> Un fichaje anómalo baja la confianza y abre una revisión humana. No se rechaza un fichaje honesto por llegar pronto o por un cuadrante desactualizado.</li>
+<li><strong>Exportación limpia.</strong> El cliente descarga el registro en formatos abiertos y un paquete verificable para la Inspección, y lo lleva a su sistema de nómina.</li>
+</ol>
+<h2>4. Qué incluye</h2>
+<ul>
+<li>Fichaje de entrada y salida con pares emparejados, pausas configurables y regla de desplazamiento entre sedes.</li>
+<li>Métodos de presencia como módulos intercambiables detrás de una interfaz común: QR fijo (A), QR rotativo (B), placa NFC con móvil (C), terminal con tarjeta (D), puente de cuadrilla (G) y PDA (H). El ancla local (E) y las señales externas (F) entran en el grado Crítico, en una segunda fase.</li>
+<li>Motor de política en tres niveles (plataforma, tenant, sede) con plantillas estándar versionadas.</li>
+<li>Puntuación de confianza con motivos y cola de revisión.</li>
+<li>Correcciones por adición con autor y motivo, y flujo de solicitud del trabajador.</li>
+<li>Portal del trabajador, texto informativo versionado con aceptación y vistas de solo lectura para auditor temporal y representación.</li>
+<li>Exportación del registro y paquete para la Inspección con verificador de hashes.</li>
+<li>Gestión de dispositivos, revocación y Kill Switch con semántica definida por plataforma.</li>
+<li>Registro inmutable de las acciones administrativas.</li>
+<li>Alta de trabajador temporal con caducidad y autorizante registrado (la pieza mínima de las suplencias).</li>
+</ul>
+<h2>5. Qué no incluye</h2>
+<ul>
+<li><strong>Nómina, finanzas y contabilidad.</strong> L1 no calcula salarios, pluses, horas extra pagables ni cotizaciones, ni para el cliente ni como servicio a terceros. Entrega "horas registradas" como suma aritmética de eventos, con marcas, y el cliente las exporta a su sistema.</li>
+<li>Gestión de vacaciones, ausencias y bajas como módulo de personas.</li>
+<li>Cuadrantes y turnos (L4), rondas (L2), órdenes y tareas (L3), visitantes y pases de visitante (L5) y emergencias (L6, aplazada).</li>
+<li>Biometría de cualquier tipo, desactivada por defecto y fuera del alcance inicial.</li>
+<li>Seguimiento continuo de posición. La posición se toma solo en el instante del fichaje.</li>
+<li>Foto o vídeo en cada fichaje.</li>
+<li>Valor probatorio garantizado. Lo que valga ante un tribunal lo decide el tribunal.</li>
+</ul>
+<h2>6. Paquetes comerciales (todos NV)</h2>
+<p>Los paquetes salen del plan de negocio y son hipótesis a validar en pilotos. Los precios son del plan, sin IVA y sin respaldo de clientes. Este paquete no los analiza.</p>
+<table>
+<thead>
+<tr>
+<th>Paquete</th>
+<th>Grados</th>
+<th>Hardware típico</th>
+<th>Orientación de precio del plan <span class="b nv">NV</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Esencial</td>
+<td>G1 a G2</td>
+<td>QR fijo impreso o QR rotativo, móviles de los trabajadores, sin hardware de Kanten</td>
+<td>4 a 6 euros por sede y 1,50 a 2,50 por trabajador activo al mes</td>
+</tr>
+<tr>
+<td>Reforzado</td>
+<td>G3 a G4</td>
+<td>Placa NFC y móvil (C), o terminal con tarjeta (D)</td>
+<td>Esencial más 5 a 9 euros por sede y 0,80 a 1,20 por trabajador</td>
+</tr>
+<tr>
+<td>Crítico</td>
+<td>G5</td>
+<td>Ancla local, corroboración externa, sello cualificado, terminales gestionados</td>
+<td>Reforzado más 25 a 60 euros por sede, hardware aparte</td>
+</tr>
+</tbody>
+</table>
+<p>La plataforma base (39 a 79 euros por tenant al mes, NV) incluye la primera línea. Los paquetes mapean el eje de garantía sobre L1: un tenant puede combinar paquetes por zona, de modo que una oficina use Esencial y una zona de caja use Reforzado. Observación de producto: el modelo de captura B (QR rotativo) es G3, así que si se vende dentro de Esencial hay que reconocer que ese paquete cubre G1 a G3 con B como excepción. Es una de las decisiones abiertas.</p>
+<h2>7. Estado de los datos de partida</h2>
+<ul>
+<li>El comportamiento del chip NTAG 424 DNA está reverificado contra la hoja técnica NT4H2421Gx y la nota AN12196 (informe G de auditoría, <span class="b v">V</span>). Tres correcciones afectan a L1: la etiqueta emite un MAC simétrico (CMAC) y no una firma digital, los saltos del contador son normales, y rechazar contadores repetidos o fuera de orden es un mínimo que exige NXP, de modo que cualquier excepción debe registrarse como tal.</li>
+<li>Web NFC funciona en Chrome para Android desde la versión 89 según la guía de Chrome, y que solo funcione allí queda como <span class="b r">R</span>, porque caniuse y MDN dan versiones distintas de Chrome y falta releerlos (auditoría B y D). En iPhone el nivel es inferior mientras el cliente sea web: es una limitación del cliente web y un contenedor nativo la resuelve, como declara COREDINATE con su aplicación nativa en iOS <strong><span class="b v">V</span></strong>.</li>
+<li>Los costes de material (2,4 a 3,2 euros de etiquetas por sede, <span class="b v">V</span> a 21 de noviembre de 2026 según el paquete del modelo C) son los verificados. El resto de costes de hardware es NV.</li>
+</ul>
+<h2>8. Decisiones abiertas de esta línea</h2>
+<table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Decisión</th>
+<th>Por qué importa</th>
+<th>Propuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Grado mínimo por defecto para registro de jornada: G2, G3 o G4</td>
+<td>Define qué se vende como "estándar" y el hardware por sede</td>
+<td>Plantilla Estándar con mínimo G2 y marca visible en el informe por debajo de G3, plantilla Reforzada con mínimo G3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PWA pura o contenedor nativo</td>
+<td>iPhone sin NFC fiable, sin atestación, Kill Switch que solo borra datos del sitio</td>
+<td>PWA primero, contenedor en la fase 4, con un criterio numérico de paso (porcentaje de lecturas fallidas por plataforma)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Regla para contadores de etiqueta legítimos fuera de orden</td>
+<td>NXP fija como mínimo rechazar valores vistos o fuera de orden. El plan de pruebas del modelo C proponía aceptarlos con marca</td>
+<td>Rechazar los repetidos. Retener y revisar los no vistos y menores que el máximo, y registrar la excepción con sus controles compensatorios</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Separar datos personales y hash para poder suprimir sin romper el ledger</td>
+<td>El ET obliga a conservar cuatro años y el RGPD reconoce supresión con excepciones</td>
+<td>Diseño de la sección 4 de <code>03_datos_y_seguridad.md</code>, a validar por abogado</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Quién atiende al trabajador cuando su móvil no lee la placa</td>
+<td>Con miles de trabajadores, atenderlos desde Kanten no es viable</td>
+<td>Soporte solo a administradores designados por el cliente</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Móvil personal frente a móvil de empresa, y alternativa</td>
+<td>La jurisprudencia citada desaconseja imponer el móvil personal <span class="b r">R</span></td>
+<td>Alternativa obligatoria: móvil de empresa compartido, terminal con tarjeta o fichaje asistido por supervisor (este último, con reserva normativa pendiente de un laboralista, ver <code>02_producto_y_roles.md</code>, sección 5)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Dónde vive el trabajador temporal: L1 o L5</td>
+<td>Las suplencias tocan registro de jornada y pases</td>
+<td>L1 incluye solo el alta con caducidad y autorizante. L5 añade pases de visitante y cuota</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Dominio de las etiquetas y custodia de claves maestras</td>
+<td>La URL grabada en cada placa fija el dominio durante toda su vida</td>
+<td>Dominio dedicado y registro de varios años antes de grabar la primera etiqueta. Política de claves antes del primer lote</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Tenants federados o un tenant con varias empresas</td>
+<td>Afecta a RLS y a quién es responsable de cada dato</td>
+<td>Un tenant por empresa responsable, con vista agregada de cliente final solo de evidencia, sin datos personales ajenos</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Cuándo activar reconfirmaciones aleatorias y notificaciones</td>
+<td>Ningún grado debe depender de que llegue una notificación</td>
+<td>Opcionales desde G2, desactivadas en la plantilla Estándar</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sello externo: autoridad gratuita al empezar o cualificado de pago</td>
+<td>Valor y disponibilidad del sello</td>
+<td>Gratuita en piloto con segunda autoridad, cualificado como opción antes de ventas a clientes grandes</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Revisión jurídica previa al primer cliente</td>
+<td>Todo el marco de <code>06_legal_y_datos.md</code> es de lectura, no de asesoramiento</td>
+<td>Presupuestar revisión de protección de datos, laboral y contratos antes del piloto</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Lo que este paquete no es</h2>
+<ul>
+<li>No es asesoramiento jurídico. Cualquier texto contractual o informativo debe revisarlo un abogado en España.</li>
+<li>Los tiempos, umbrales, tiempos de soporte y criterios de aceptación son protocolos propuestos, escritos sin hardware ni clientes delante. Se validan en el piloto.</li>
+<li>Las imágenes propuestas serían ilustraciones creadas con IA, no un producto concreto.</li>
+<li>Los paquetes de los modelos A, B, D, E, F, G y H todavía no existen. Donde esta documentación remite a ellos, indica "pendiente".</li>
+</ul></section><section class="part"><p class="note">Parte 1</p><h1>L1 Presencia y jornada: nota de descubrimiento</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Cumple la regla de la sección 9 de <code>CLAUDE.md</code>: antes de construir, qué existe ya, con qué licencia leída del archivo LICENSE y una decisión de adoptar, adaptar o construir. No se incorpora código AGPL, GPL ni BSL: se estudia y se reimplementa.</p>
+<h2>1. Método y límites</h2>
+<p>Partí del catálogo de reutilización y de los informes A a F de <code>docs/descubrimiento/</code>. Después leí hoy, directamente en <code>raw.githubusercontent.com</code>, el archivo LICENSE de los candidatos que importan a esta línea, y marco <span class="b v">V</span> solo lo que leí así. Leí la rama principal de cada repositorio, no una etiqueta fija. Antes de adoptar una pieza, el inventario de licencias debe guardar el commit y la copia del LICENSE de la versión desplegada. No pude leer el LICENSE de TimeTrex, de pgTAP ni de Gauzy desde esta sesión (la ruta probada devolvió 404), así que quedan <span class="b nv">NV</span> o con la marca de los informes anteriores. Los precios de la competencia son <span class="b r">R</span> de los agregadores citados en el informe C y no los he reverificado. No pude abrir las webs comerciales, de modo que no he comprobado funciones actuales.</p>
+<h2>2. Qué existe: proyectos abiertos de asistencia, tiempo y fichaje</h2>
+<table>
+<thead>
+<tr>
+<th>Proyecto</th>
+<th>Qué hace</th>
+<th>Licencia leída hoy</th>
+<th>Marca</th>
+<th>Qué se toma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frappe HRMS</td>
+<td>Tipos de turno, asignación, registro de entradas y salidas, asistencia calculada</td>
+<td>GPL v3 (<code>license.txt</code>)</td>
+<td>V</td>
+<td>Solo estudiar. Idea: asistencia como resultado calculado de eventos y tipo de turno</td>
+</tr>
+<tr>
+<td>Odoo Community, módulo de asistencia</td>
+<td>Asistencia con kiosco y credencial</td>
+<td>LGPL (<code>LICENSE</code> de la raíz, primera línea leída)</td>
+<td>V</td>
+<td>Solo estudiar. Idea: el kiosco como dispositivo registrado con token propio</td>
+</tr>
+<tr>
+<td>OrangeHRM</td>
+<td>RRHH con asistencia y ausencias</td>
+<td>GPL v3 en la rama principal y GPL v2 en la rama 5.0</td>
+<td>V</td>
+<td>Solo estudiar. Idea: modelo de ausencias</td>
+</tr>
+<tr>
+<td>Kimai</td>
+<td>Registro de tiempo por proyecto con plugins</td>
+<td>AGPL v3</td>
+<td>V</td>
+<td>Descartado como código. Idea: plugins con contrato claro</td>
+</tr>
+<tr>
+<td>Solidtime</td>
+<td>Registro de tiempo y facturación de horas</td>
+<td>AGPL v3</td>
+<td>V</td>
+<td>Descartado como código</td>
+</tr>
+<tr>
+<td>Horilla</td>
+<td>RRHH abierto con asistencia</td>
+<td>LGPL v2.1</td>
+<td>V</td>
+<td>No evaluada en funciones. Queda como referencia si hace falta</td>
+</tr>
+<tr>
+<td>TimeTrex</td>
+<td>Asistencia y nómina de código abierto</td>
+<td>Sin leer</td>
+<td>NV</td>
+<td>Fuera del alcance (incluye nómina)</td>
+</tr>
+<tr>
+<td>ODK Collect</td>
+<td>Formularios offline con envío idempotente</td>
+<td>Apache 2.0</td>
+<td>V</td>
+<td>Idea: el envío con identificador del cliente. Podría usarse, pero Kanten no necesita formularios en L1</td>
+</tr>
+<tr>
+<td>Traccar</td>
+<td>Seguimiento GPS con geocercas</td>
+<td>Apache 2.0 (informe C)</td>
+<td>R</td>
+<td>No se usa: el seguimiento continuo está descartado. Idea: separar la ingestión del motor de reglas</td>
+</tr>
+</tbody>
+</table>
+<p>Conclusión. No existe un proyecto abierto maduro que combine fichaje con nivel de garantía, evidencia verificable y cola offline cifrada. Los proyectos abiertos de RRHH son monolitos con copyleft fuerte (GPL, AGPL) que obligarían a abrir el código de Kanten, y los de tiempo (Kimai, Solidtime) miden horas facturables, no presencia. Esto es una ausencia en mis búsquedas y no una prueba de que no exista, así que la marca es <span class="b nv">NV</span>.</p>
+<h2>3. Qué existe: productos comerciales</h2>
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Qué cubre</th>
+<th>Precio publicado por agregadores</th>
+<th>Marca</th>
+<th>Lectura para Kanten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sesame HR</td>
+<td>Fichaje con más de doce métodos, vacaciones, turnos</td>
+<td>Desde 4,75 euros por empleado y mes en anual, mínimo de 15 empleados</td>
+<td>R</td>
+<td>Competidor español de referencia. Evidencia por GPS, IP o similar, sin ledger verificable</td>
+</tr>
+<tr>
+<td>Factorial</td>
+<td>RRHH completo con control horario</td>
+<td>Desde 5,50 euros por persona y mes</td>
+<td>R</td>
+<td>Gama alta, suite modular</td>
+</tr>
+<tr>
+<td>Woffu</td>
+<td>Control horario</td>
+<td>Desde 1,50 euros por usuario y mes</td>
+<td>R</td>
+<td>Presión de precio en el extremo bajo</td>
+</tr>
+<tr>
+<td>Kenjo</td>
+<td>Control horario y RRHH</td>
+<td>Sin cifra leída</td>
+<td>NV</td>
+<td>Mencionado en el plan, sin análisis</td>
+</tr>
+<tr>
+<td>Jibble</td>
+<td>Fichaje con kiosco</td>
+<td>Plan gratuito según agregadores</td>
+<td>R</td>
+<td>Techo de precio del fichaje genérico</td>
+</tr>
+</tbody>
+</table>
+<p>El plan señala que casi todos usan GPS, IP o reconocimiento facial y que la queja más repetida es que la geolocalización falla <span class="b r">R</span>. El estudio del panorama competitivo (24 de noviembre de 2026) matiza que ya se anuncian piezas sueltas de lo que Kanten propone: FacilityApps junta NFC, QR, GPS, terminal, trabajo sin red y listas de control <span class="b r">R</span>, TimeTac junta NFC, trabajo sin red, ISO 27001 y DATEV <span class="b v">V</span> y Kronjop declara hash encadenado y sello RFC 3161 <span class="b r">R</span>. La ausencia de un producto con la combinación completa sigue siendo una ausencia de búsqueda y no una prueba <span class="b nv">NV</span>. Kanten no compite en "fichaje", compite en evidencia con grado visible, sin ordenador fijo y con trabajo sin red, y debe convivir con la herramienta de RRHH que el cliente ya tenga mediante exportación.</p>
+<p>No he investigado los relojes de fichaje físicos con terminal propietario ni las integraciones concretas con programas de gestoría. Son huecos de descubrimiento, no decisiones.</p>
+<h2>4. Qué existe: piezas técnicas para construir L1</h2>
+<table>
+<thead>
+<tr>
+<th>Capacidad de L1</th>
+<th>Pieza candidata</th>
+<th>Licencia leída hoy</th>
+<th>Marca</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sincronización offline</td>
+<td>PowerSync (cliente y servicio)</td>
+<td>Apache 2.0 en los LICENSE de <code>powersync-js</code> y <code>powersync-service</code>. Las páginas del producto citan otra licencia (FSL) según el informe B</td>
+<td>V para el repositorio, R para el producto</td>
+<td>Adoptar tras el spike de tres días en Android y dos modos de iPhone. Pedir confirmación escrita de la licencia del servicio</td>
+</tr>
+<tr>
+<td>Plan B de sincronización</td>
+<td>Dexie</td>
+<td>Apache 2.0</td>
+<td>V</td>
+<td>Cola propia de solo inserción sobre Dexie si el spike falla (esfuerzo propio de 5 a 8 días, NV, informe B)</td>
+</tr>
+<tr>
+<td>Passkeys por evento y alta</td>
+<td>SimpleWebAuthn</td>
+<td>MIT</td>
+<td>V</td>
+<td>Adoptar. Falta confirmar su uso en el runtime de las funciones de borde</td>
+</tr>
+<tr>
+<td>QR rotativo (modelo B)</td>
+<td>otpauth</td>
+<td>MIT</td>
+<td>V</td>
+<td>Adoptar. Speakeasy descartada por abandono (informe B)</td>
+</tr>
+<tr>
+<td>Reglas de política configurables</td>
+<td>json-logic-engine</td>
+<td>MIT</td>
+<td>V</td>
+<td>Adoptar con límites de profundidad y de tiempo y pruebas con entradas hostiles</td>
+</tr>
+<tr>
+<td>Validación de esquemas de política y de evento</td>
+<td>Ajv</td>
+<td>MIT</td>
+<td>V</td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>Geocerca en el cliente</td>
+<td>Turf.js</td>
+<td>MIT</td>
+<td>V</td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>Mapas de sedes y zonas</td>
+<td>MapLibre GL JS</td>
+<td>BSD, texto de tres cláusulas</td>
+<td>V</td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>Panel: componentes y tablas</td>
+<td>shadcn/ui y TanStack Table</td>
+<td>MIT ambos</td>
+<td>V</td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>Service worker y PWA</td>
+<td>Serwist (Workbox como alternativa)</td>
+<td>MIT ambos</td>
+<td>V</td>
+<td>Adoptar. Compatibilidad con la versión de Next por probar</td>
+</tr>
+<tr>
+<td>PDF del informe</td>
+<td>pdfmake</td>
+<td>MIT</td>
+<td>V</td>
+<td>Adoptar. El hash del informe se registra en el ledger y la firma es un paso aparte</td>
+</tr>
+<tr>
+<td>Pruebas de aislamiento</td>
+<td>pgTAP con <code>supabase test db</code>, helpers de Basejump</td>
+<td>PostgreSQL (informe D), Basejump MIT leído hoy</td>
+<td>R para pgTAP, V para Basejump</td>
+<td>Adoptar. Basejump solo como inspiración del esquema, porque usa <code>account_id</code></td>
+</tr>
+<tr>
+<td>Pruebas offline</td>
+<td>Playwright con Chromium</td>
+<td>Permisiva (informe D)</td>
+<td>R</td>
+<td>Adoptar</td>
+</tr>
+<tr>
+<td>Verificador del mensaje SDM</td>
+<td><code>ntag424-dna-verify</code> (Node, sin dependencias)</td>
+<td>Apache 2.0</td>
+<td>V</td>
+<td>Referencia de contraste. La implementación es propia sobre AN12196</td>
+</tr>
+<tr>
+<td>Biblioteca npm <code>ntag424</code></td>
+<td>nikeee/node-ntag424</td>
+<td>AGPL v3 (informe B)</td>
+<td>V (informe B)</td>
+<td>Descartada. Prohibido copiar o enlazar</td>
+</tr>
+<tr>
+<td>Herramienta de provisión</td>
+<td><code>ntag424-pcsc</code></td>
+<td>MIT, versión 0.1 beta (informe B)</td>
+<td>V (informe B)</td>
+<td>Adaptar tras prueba de banco con el lector real</td>
+</tr>
+<tr>
+<td>Pruebas de inclusión de lote</td>
+<td>Tessera (Apache 2.0) y OpenTimestamps server (LGPL)</td>
+<td>Leídas hoy</td>
+<td>V</td>
+<td>Solo inspiración. Kanten usa un árbol de Merkle propio sobre Postgres y sello RFC 3161</td>
+</tr>
+<tr>
+<td>Sello de tiempo</td>
+<td>Autoridad RFC 3161 gratuita o cualificada eIDAS</td>
+<td>Servicio</td>
+<td>NV</td>
+<td>Decisión abierta (nº 11 del resumen)</td>
+</tr>
+<tr>
+<td>Autenticación y claims</td>
+<td>Supabase Auth con el Custom Access Token Hook</td>
+<td>Servicio</td>
+<td>R</td>
+<td>Adoptar. <code>tenant_id</code> y rol salen de tablas del servidor, nunca de metadatos que escriba el cliente</td>
+</tr>
+<tr>
+<td>Almacén append-only inmutable</td>
+<td>immudb</td>
+<td>BSL (informe B)</td>
+<td>R</td>
+<td>Descartada</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Decisión por componente de L1</h2>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Decisión</th>
+<th>Razón</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo de jornada (emparejado, pausas, desplazamiento, cierre automático, correcciones)</td>
+<td>Construir</td>
+<td>No hay base permisiva. Se reimplementa lo aprendido de Frappe HRMS y Odoo</td>
+</tr>
+<tr>
+<td>Libro de eventos inmutable (cadena por dispositivo y por tenant, lote Merkle, sello)</td>
+<td>Construir</td>
+<td>No existe hecho. Se apoya en Postgres, pgcrypto y el sello externo</td>
+</tr>
+<tr>
+<td>Verificador de etiqueta NTAG 424 DNA</td>
+<td>Construir</td>
+<td>AN12196 y los vectores de NXP. La referencia Apache sirve para contrastar, no para copiar sin revisión</td>
+</tr>
+<tr>
+<td>Motor de política en tres niveles con versiones</td>
+<td>Construir sobre json-logic-engine</td>
+<td>La combinación de herencia, vigencia futura y vista previa de impacto no existe hecha</td>
+</tr>
+<tr>
+<td>Puntuación de confianza y cola de revisión</td>
+<td>Construir</td>
+<td>Es el diferencial. Pesos sin calibrar hasta el piloto</td>
+</tr>
+<tr>
+<td>Métodos de presencia</td>
+<td>Adaptar y construir detrás de una interfaz común</td>
+<td>QR rotativo con otpauth, passkeys con SimpleWebAuthn, NFC propio</td>
+</tr>
+<tr>
+<td>Sincronización</td>
+<td>Adoptar tras spike, con plan B</td>
+<td>PowerSync resuelve lo más frágil. Si falla en Safari, cola propia</td>
+</tr>
+<tr>
+<td>Panel y portal</td>
+<td>Adoptar componentes</td>
+<td>shadcn y TanStack ahorran semanas</td>
+</tr>
+<tr>
+<td>Exportación del registro</td>
+<td>Construir con CSV propio, PDF con pdfmake</td>
+<td>La librería de XLSX no se ha evaluado todavía</td>
+</tr>
+<tr>
+<td>Cobro, facturación, nómina</td>
+<td>Fuera del alcance de este paquete</td>
+<td>Ver sección 5 de <code>00_resumen.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2>6. Lo que falta por verificar</h2>
+<ol>
+<li>LICENSE de pgTAP, TimeTrex y Gauzy leído en el archivo. Fijar commit y copia en el inventario de licencias de cada pieza adoptada.</li>
+<li>Confirmación escrita de la licencia del servicio de PowerSync, su comportamiento en Safari con la PWA instalada y sin instalar, y el cifrado de la cola con clave propia.</li>
+<li>Si las tablas de solo inserción de PowerSync cubren el caso, o si la subida debe pasar por una RPC de ingestión propia (es la opción de este diseño).</li>
+<li>Compatibilidad real de los lectores ACR122U, ACR1252U y uTrust 3700 F con los comandos de NTAG 424 DNA, y funcionamiento de <code>ntag424-pcsc</code> con etiquetas reales.</li>
+<li>SimpleWebAuthn en el runtime de las funciones de borde de Supabase.</li>
+<li>Funciones y precios actuales de Sesame, Factorial, Woffu, Kenjo y Jibble en sus webs oficiales.</li>
+<li>Formatos de importación que aceptan los programas de gestoría y nómina de los primeros clientes. Sin esos formatos, la plantilla de exportación es genérica.</li>
+<li>Biblioteca de XLSX con licencia permisiva y mantenimiento activo.</li>
+<li>Autoridad RFC 3161 gratuita: condiciones de disponibilidad y responsabilidad. Proveedor cualificado y precio con volumen real.</li>
+<li>Competidores no cubiertos: relojes de fichaje físicos, y soluciones de fichaje por NFC de pequeños proveedores.</li>
+</ol>
+<h2>7. Lo que se aprende de los errores ajenos</h2>
+<ul>
+<li>No fiarse de directorios de licencias, que a veces están obsoletos. Esta nota lee el archivo.</li>
+<li>No aislar tenants solo en la aplicación (CLAUDE.md sección 4).</li>
+<li>No dejar funciones esenciales tras una licencia comercial. Por eso las piezas de servicio con doble licencia (por ejemplo PowerSync) llevan plan B.</li>
+<li>No activar seguimiento continuo por defecto.</li>
+</ul></section><section class="part"><p class="note">Parte 2</p><h1>L1 Presencia y jornada: producto, roles y pantallas</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Todo es diseño propuesto (<span class="b nv">NV</span>) salvo indicación. Cada decisión responde primero a la pregunta de qué ocurre sin red, y la sección 8 reúne las respuestas.</p>
+<h2>1. Principios de producto de L1</h2>
+<ol>
+<li><strong>Registrar y marcar antes que bloquear.</strong> Un fichaje anómalo se acepta con baja confianza y abre una revisión. Solo se bloquea cuando el dispositivo no está registrado o está revocado, cuando la firma o el mensaje de la etiqueta no son válidos, o cuando el trabajador temporal ha caducado.</li>
+<li><strong>Corregir añadiendo.</strong> Nada se edita ni se borra. Una corrección es un evento nuevo con autor, motivo y referencia al original.</li>
+<li><strong>Grado visible.</strong> Cada evento muestra su grado G1 a G5 y los motivos. El informe nunca resume la presencia en un "sí" sin grado.</li>
+<li><strong>Posición solo al fichar.</strong> Una lectura en el instante del evento. Sin seguimiento continuo.</li>
+<li><strong>El producto no decide por personas.</strong> La puntuación abre revisión. Ninguna consecuencia laboral depende solo de ella.</li>
+</ol>
+<h2>2. Vocabulario y estados del evento</h2>
+<p>Un <strong>evento</strong> es una fila del libro. Una <strong>jornada</strong> es una vista calculada que empareja eventos de entrada y salida de un trabajador. Los tipos de evento de L1 son entrada, salida, inicio de pausa, fin de pausa (si la política las registra), cierre automático (generado por el sistema), corrección y respuesta a reconfirmación (opcional).</p>
+<p>Estados visibles de un evento para el trabajador y el supervisor: <strong>registrado</strong> (aceptado en el servidor), <strong>pendiente de envío</strong> (en la cola del dispositivo), <strong>retenido</strong> (aceptado en cuarentena, espera revisión), <strong>rechazado</strong> (no entra en el libro, con motivo, por ejemplo firma inválida), y <strong>corregido</strong> (otro evento lo rectifica). Un evento rechazado se anota en el registro de auditoría de seguridad, no en el libro de jornada.</p>
+<h2>3. Flujos por rol</h2>
+<h3>3.1 Operario</h3>
+<p>Llega a la sede. Abre la aplicación (PWA instalada, o el enlace de la placa en el navegador), acerca el móvil a la placa de entrada, ve la confirmación y empieza el trabajo. Al terminar toca la placa de salida. Si cambia de sede en la jornada, toca la salida de una y la entrada de la siguiente, y la política decide si el trayecto cuenta como jornada. Si no tiene Android con NFC, usa el método alternativo que el tenant haya definido para su sede: escaneo de QR rotativo, tarjeta en un terminal, o fichaje asistido por su supervisor. Si olvida fichar, pide una corrección desde su registro.</p>
+<p>Reglas del flujo:
+* El trabajador nunca introduce el <code>tenant_id</code>, la sede ni la hora. La sede la determina la placa, el tenant el claim y la hora el sistema.
+* Un doble toque en pocos segundos no crea dos eventos. El servidor rechaza el contador repetido y el cliente usa el mismo <code>event_id</code> en los reintentos.
+* El trabajador puede ver siempre su propio registro y el nivel de garantía real de su dispositivo.</p>
+<h3>3.2 Supervisor</h3>
+<p>Ve quién está dentro ahora en su zona o cuadrilla, atiende alertas (entrada sin salida, salida no confirmada, evento de baja confianza, dispositivo nuevo), revisa la cola, aprueba o rechaza solicitudes de corrección y, si el tenant lo activa, registra presencia de su cuadrilla con el fichaje asistido (modelo G, sujeto a una reserva normativa que recoge la sección 5). No puede revisar sus propios eventos ni corregir sin motivo. Una concentración de correcciones del mismo supervisor sobre las mismas personas genera una alerta para el administrador.</p>
+<h3>3.3 Dispatcher</h3>
+<p>Consulta la cobertura del día: qué sedes tienen presencia y cuáles faltan frente al horario esperado (si el tenant usa L4, el esperado sale del cuadrante, y si no, de un horario simple asignado a la sede). Puede avisar a un supervisor o a un trabajador, sabiendo que el aviso es de apoyo y que ningún grado depende de que llegue. No edita eventos ni ve la puntuación de personas concretas más allá de lo que su política le conceda.</p>
+<h3>3.4 Administrador del tenant</h3>
+<p>Prepara la política (sección 6), crea sedes y zonas, importa trabajadores y asigna las placas a zonas, registra dispositivos, gestiona textos informativos y aceptaciones, emite exportaciones, abre accesos temporales de auditor o de representación, y revisa el registro de auditoría de sus cambios. Cada cambio de política muestra una <strong>vista previa de impacto</strong> (a cuántos trabajadores y sedes afecta, qué eventos recientes habrían cambiado de grado) y entra con vigencia futura, nunca con efecto retroactivo.</p>
+<h3>3.5 Superadministrador de plataforma</h3>
+<p>Opera la plataforma: crea tenants y activa flags, publica versiones de plantillas estándar, gestiona la revocación global de dispositivos y de lotes de placas, verifica la cadena y el sellado, y presta soporte. No tiene acceso a datos de negocio salvo una <strong>sesión de soporte</strong> abierta con motivo, ticket y consentimiento del administrador del tenant, que se registra de forma inmutable. No puede escribir en la tabla de eventos.</p>
+<h3>3.6 Roles de solo lectura</h3>
+<p>El <strong>auditor o inspector temporal</strong> recibe un acceso con caducidad, de solo lectura, sobre un periodo y unas sedes, con el verificador de hashes. La <strong>representación de los trabajadores</strong> accede al registro de jornada y a las versiones de política que les afectan, según el tenant. El <strong>encargado de centro</strong> y la <strong>dirección del cliente final</strong> ven evidencia agregada por sede sin datos personales ajenos (decisión abierta nº 9).</p>
+<h2>4. Pantallas</h2>
+<p>Las pantallas se describen por contenido y estados. El estado <strong>sin red</strong> se detalla en cada una.</p>
+<h3>4.1 Operario (PWA)</h3>
+<p><strong>Hoy.</strong> Muestra: nombre y sede asignada, estado (fuera, dentro desde las 07:58, en pausa), el botón grande "Fichar con la placa", la franja horaria esperada si existe, y una franja pequeña con el estado de la cola ("todo enviado" o "2 eventos pendientes de envío"). Estados: sin sesión, sesión caducada, dispositivo no registrado (muestra el flujo de alta), dispositivo revocado (mensaje neutro y contacto del administrador), sin NFC (muestra el método alternativo), permiso de NFC o de posición denegado (explica cómo concederlo). <strong>Sin red:</strong> funciona igual. Pone "sin conexión" y no ofrece nada que dependa del servidor, como el historial completo.</p>
+<p><strong>Toque de la placa.</strong> Pantalla de espera con instrucción "Acerque la parte trasera del móvil a la placa". Resultados: registrado y enviado, guardado en el móvil pendiente de envío, ya registrado (contador repetido), placa no reconocida, placa en reserva o revocada, fuera de zona (la geocerca falló, se permite continuar y marca la confianza), reloj dudoso, y error de lectura con reintento. Cada resultado dice en una frase qué ocurrió y qué debe hacer el trabajador. <strong>Sin red:</strong> el resultado normal es "guardado en el móvil, se enviará al volver la conexión". Nunca aparece un error por falta de red.</p>
+<p><strong>Mi registro.</strong> Lista de jornadas con sus eventos, cada uno con su grado y su estado, total de horas registradas del periodo, botón "Pedir corrección" y "Descargar mi copia". Muestra el texto informativo vigente y su aceptación. Estados: vacío, cargando, datos de hace N minutos. <strong>Sin red:</strong> muestra la copia local de los últimos 14 días <span class="b nv">NV</span> con la etiqueta de antigüedad, y deshabilita la solicitud de corrección que necesita servidor, guardándola en la cola como solicitud pendiente.</p>
+<p><strong>Mi dispositivo.</strong> Muestra el nivel de garantía que alcanza este móvil (por ejemplo "G4 con placa NFC" o "G3, este móvil no lee placas"), la versión de navegador, el estado de la clave y el botón de cerrar sesión. <strong>Sin red:</strong> de solo lectura.</p>
+<h3>4.2 Supervisor (móvil y navegador)</h3>
+<p><strong>Quién está dentro.</strong> Lista por sede y zona con hora de entrada, grado y marca de antigüedad del dato ("actualizado hace 3 minutos"). Estados: sin eventos, datos antiguos, error de sincronización. <strong>Sin red:</strong> ofrece la última copia con su hora y avisa de que puede estar desactualizada. Si el supervisor está en un puente de cuadrilla (modelo G), muestra además los eventos recogidos por él que aún no ha subido.</p>
+<p><strong>Alertas.</strong> Entradas sin salida, salidas no confirmadas, dispositivo nuevo, evento de baja confianza, calidad de tiempo sospechosa. Cada alerta enlaza al evento y permite marcarla como atendida con una nota. <strong>Sin red:</strong> muestra las alertas ya descargadas y no permite resolverlas.</p>
+<p><strong>Cola de revisión.</strong> Detalle de un evento: trabajador, sede, grado, banda de confianza, motivos en lenguaje llano ("fuera de la geocerca por poco", "primera vez con este dispositivo"), calidad de tiempo y señales recibidas. Acciones: confirmar, pedir aclaración, corregir con motivo. No puede borrar ni editar. Estados: pendiente, en curso, resuelto. <strong>Sin red:</strong> no disponible, solo lectura de lo cacheado.</p>
+<p><strong>Solicitudes de corrección.</strong> El trabajador pide añadir una entrada o una salida que olvidó o rectificar una hora. El supervisor aprueba o rechaza con motivo. Si la solicitud tiene más antigüedad que el umbral de la política, requiere segunda aprobación del administrador (cuatro ojos).</p>
+<h3>4.3 Dispatcher (navegador)</h3>
+<p><strong>Cobertura.</strong> Tabla de sedes con esperado, presente y diferencia, filtrable por zona y empresa, con atajos para avisar al supervisor. Estados: sin horario esperado, datos antiguos. La central trabaja en línea, así que sin red muestra solo la última carga con aviso.</p>
+<h3>4.4 Administrador del tenant (navegador)</h3>
+<p><strong>Asistente de arranque.</strong> Cinco pasos: datos del tenant, sedes y zonas, plantilla de política, trabajadores y placas, texto informativo. No permite activar el fichaje hasta que existe una versión de texto informativo y una plantilla elegida.</p>
+<p><strong>Sedes y zonas.</strong> Alta individual y masiva por CSV, polígono de la geocerca en un mapa, zona con su grado mínimo y su método permitido. <strong>Placas y credenciales.</strong> Lista de placas por zona con estado (en stock, provisionada, en reserva, instalada, revocada, destruida), fecha de la última lectura y alerta de "placa sin lecturas". Acciones: activar repuesto, revocar, registrar sustitución. <strong>Dispositivos.</strong> Lista de dispositivos por trabajador con grado, versión de navegador, última actividad y estado. Acciones: aprobar un alta, revocar, y Kill Switch con la elección "vaciar la cola y borrar" o "borrar ya".</p>
+<p><strong>Trabajadores.</strong> Alta individual, importación masiva por CSV, baja inmediata, trabajador temporal con fecha de fin y autorizante, y asignación a sedes. <strong>Política.</strong> Editor por plantillas, con tres pestañas (plataforma en solo lectura, tenant, sede), vista previa de impacto, vigencia futura y comparación entre versiones. <strong>Textos informativos.</strong> Versiones con fecha de vigencia, aceptaciones por trabajador y pendientes. <strong>Exportaciones.</strong> Selección de periodo, sedes y formato, con registro de quién exportó y cuándo. <strong>Accesos de solo lectura.</strong> Alta de auditor temporal y de representación con caducidad. <strong>Auditoría.</strong> Registro de cambios con autor, hora, antes y después.</p>
+<h3>4.5 Superadministrador (consola)</h3>
+<p><strong>Tenants y flags.</strong> Alta, suspensión, módulos activos, plan. <strong>Plantillas de plataforma.</strong> Publicar una versión nueva (las anteriores se conservan). <strong>Dispositivos y lotes.</strong> Revocación global de un lote de placas o de un dispositivo, con motivo. <strong>Integridad.</strong> Estado de la verificación periódica de la cadena, último sello, lotes pendientes. <strong>Soporte.</strong> Lista de sesiones de soporte abiertas y cerradas. <strong>Sin red</strong> no aplica: la consola es solo en línea.</p>
+<h2>5. Modelos de captura que usa L1 y su grado</h2>
+<p>La tabla usa la nomenclatura A a H del encargo y los grados G1 a G5 del modelo de presencia. Los paquetes de los modelos A, B, D, E, F, G y H están pendientes. El del modelo C está en <code>docs/paquetes/modelo_c/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Uso en L1</th>
+<th>Grado</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A QR fijo</td>
+<td>Esencial, oficinas sin riesgo de fraude relevante</td>
+<td>G1</td>
+<td>Con reglas de anomalía y cola de revisión se lee como G2. El QR fijo se puede fotografiar y compartir. Se declara en el informe</td>
+</tr>
+<tr>
+<td>B QR que cambia</td>
+<td>Respaldo cuando el trabajador no tiene NFC, y Esencial reforzado</td>
+<td>G3</td>
+<td>Una tablet por sede muestra un TOTP con ventana corta. Exige reloj fiable en la tablet. Sin red, la tablet sigue generando el código y el servidor valida al sincronizar (a confirmar en el spike)</td>
+</tr>
+<tr>
+<td>C placa NFC y móvil</td>
+<td>Modelo prioritario de Reforzado</td>
+<td>G4 en Android con Chrome, inferior en iPhone</td>
+<td>Paquete del modelo C. Sin red, el mensaje de la etiqueta se guarda y el servidor valida al sincronizar</td>
+</tr>
+<tr>
+<td>D terminal fijo con tarjeta</td>
+<td>Sedes con acceso fijo y plantilla estable, o trabajadores sin móvil</td>
+<td>G4</td>
+<td>Terminal propio con clave registrada. Sin red, cola cifrada. Un terminal que muere con eventos sin enviar los pierde: mitigar con envío frecuente y latido</td>
+</tr>
+<tr>
+<td>E ancla local</td>
+<td>Crítico, zonas críticas</td>
+<td>G5</td>
+<td>Segunda fase. Co-firma por la red local, funciona sin internet</td>
+</tr>
+<tr>
+<td>F señales independientes</td>
+<td>Crítico, corroboración por alarma o llaves</td>
+<td>Suma al grado</td>
+<td>Segunda fase. Sin red de la sede, la señal llega por el tercero</td>
+</tr>
+<tr>
+<td>G puente de cuadrilla</td>
+<td>Fichaje asistido por un supervisor para trabajadores sin dispositivo propio</td>
+<td>G3</td>
+<td>Web Bluetooth no existe en iOS, así que el puente por NFC o por lectura de la credencial del trabajador es el camino. Paquete pendiente</td>
+</tr>
+<tr>
+<td>H PDA rugerizada</td>
+<td>Exteriores, guantes, zonas hostiles</td>
+<td>G4</td>
+<td>Modo Kiosco, firma táctil. Gama baja con baterías sellados: ver ciclo de vida</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reserva normativa sobre el modelo G.</strong> Una sola fuente secundaria (Genbeta) dice que, según el borrador del real decreto de registro digital, solo la persona trabajadora registraría su jornada con su identificación digital <strong>[R, fuente única]</strong>. Si se confirma tal cual, el fichaje asistido por un supervisor y el puente de cuadrilla necesitarían otra base jurídica o quedarían como excepción documentada. Por eso el modelo G no debe venderse como modelo estándar hasta que lo revise un laboralista, y esta propuesta queda pendiente de esa revisión.</p>
+<p><strong>Correspondencia con los paquetes comerciales.</strong> Esencial usa A, B y G con reglas de anomalía (G1 a G2, con B en G3). Reforzado usa C, D y H (G3 a G4). Crítico añade E, F y sello cualificado (G5). El grado mínimo se configura por zona, no por tenant.</p>
+<p><strong>Recomendación de producto.</strong> Para registro de jornada se recomienda exigir al menos G3 donde sea viable, y mostrar en el informe todos los eventos por debajo de G3. Es la decisión abierta nº 1.</p>
+<h2>6. Reglas configurables en tres niveles</h2>
+<h3>6.1 Cómo funciona</h3>
+<ul>
+<li><strong>Plataforma.</strong> Plantillas estándar versionadas, publicadas por Kanten, de solo lectura para el cliente. Tienen suelos que ningún nivel inferior puede bajar: libro inmutable, biometría desactivada, posición solo en el evento, y retención mínima por obligación legal.</li>
+<li><strong>Tenant.</strong> Una copia de la plantilla elegida, con ajustes dentro de los límites. El administrador puede modificarla o solicitar mejoras a Kanten.</li>
+<li><strong>Sede.</strong> Ajustes puntuales sobre la política del tenant, solo en los parámetros que el tenant haya marcado como delegables.</li>
+</ul>
+<p>La resolución va de la sede al tenant y a la plataforma, con los suelos de plataforma por encima de todo. Las reglas son <strong>datos versionados</strong> (filas con <code>valid_from</code> y <code>valid_to</code>), no código. Cada versión se guarda, y un evento queda ligado a la versión de reglas con la que se evaluó, para poder recalcular. Los avisos de convenio son orientativos y no certifican cumplimiento.</p>
+<h3>6.2 Plantillas estándar de la plataforma (v1, NV)</h3>
+<table>
+<thead>
+<tr>
+<th>Plantilla</th>
+<th>Para quién</th>
+<th>Grado mínimo</th>
+<th>Métodos</th>
+<th>Reconfirmación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presencia estándar v1</td>
+<td>Oficinas y comercios, bajo riesgo de fraude</td>
+<td>G2 (G1 con reglas)</td>
+<td>A, B, G</td>
+<td>Desactivada</td>
+</tr>
+<tr>
+<td>Presencia reforzada v1</td>
+<td>Multicentro con registro como evidencia</td>
+<td>G3, objetivo G4</td>
+<td>B, C, D, H</td>
+<td>Opcional</td>
+</tr>
+<tr>
+<td>Presencia crítica v1</td>
+<td>Zonas con evidencia contractual o riesgo alto</td>
+<td>G4, objetivo G5</td>
+<td>C, D, H, E, F</td>
+<td>Activada, pocas por turno</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 Parámetros principales y valores por defecto de Presencia reforzada v1</h3>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valor por defecto <span class="b nv">NV</span></th>
+<th>Nivel donde se cambia</th>
+<th>Sin red</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grado mínimo por zona</td>
+<td>G3</td>
+<td>Tenant y sede</td>
+<td>Se evalúa al sincronizar, el evento se acepta con marca</td>
+</tr>
+<tr>
+<td>Métodos permitidos por sede</td>
+<td>B, C, D</td>
+<td>Tenant y sede</td>
+<td>Se leen de la política descargada al inicio</td>
+</tr>
+<tr>
+<td>Antigüedad máxima de un evento offline</td>
+<td>72 horas</td>
+<td>Tenant</td>
+<td>Pasado el plazo, cuarentena y no aceptación en silencio</td>
+</tr>
+<tr>
+<td>Radio de geocerca</td>
+<td>100 metros</td>
+<td>Sede</td>
+<td>Cálculo local con Turf y la geocerca descargada</td>
+</tr>
+<tr>
+<td>Posición obligatoria</td>
+<td>Sí, con alternativa si falla</td>
+<td>Tenant</td>
+<td>Si no hay posición, el evento se acepta con baja confianza</td>
+</tr>
+<tr>
+<td>Tolerancia de entrada sin salida</td>
+<td>Fin del horario esperado más 60 minutos</td>
+<td>Tenant</td>
+<td>Cierre automático al sincronizar, con estado "salida no confirmada"</td>
+</tr>
+<tr>
+<td>Cierre automático</td>
+<td>Activado</td>
+<td>Tenant</td>
+<td>Lo genera el servidor, no el móvil</td>
+</tr>
+<tr>
+<td>Pausas</td>
+<td>Registradas por toque, no computadas</td>
+<td>Tenant y sede</td>
+<td>Evento local, igual que la entrada</td>
+</tr>
+<tr>
+<td>Cuenta el desplazamiento entre sedes</td>
+<td>No</td>
+<td>Tenant</td>
+<td>Sin posición continua. Solo hay el par salida y entrada</td>
+</tr>
+<tr>
+<td>Reconfirmaciones por turno</td>
+<td>0</td>
+<td>Tenant y sede</td>
+<td>Si están activas, se programan también en local</td>
+</tr>
+<tr>
+<td>Ventana de solicitud de corrección del trabajador</td>
+<td>14 días</td>
+<td>Tenant</td>
+<td>La solicitud se encola</td>
+</tr>
+<tr>
+<td>Segunda aprobación de corrección</td>
+<td>Más de 7 días de antigüedad</td>
+<td>Tenant</td>
+<td>Requiere servidor</td>
+</tr>
+<tr>
+<td>Bandas de confianza</td>
+<td>Alta desde 80, media desde 50</td>
+<td>Plataforma y tenant</td>
+<td>Se calcula en el servidor, el móvil solo muestra el resultado previo</td>
+</tr>
+<tr>
+<td>Retención del evento</td>
+<td>4 años desde el evento</td>
+<td>Suelo de plataforma</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Retención de la posición</td>
+<td>90 días</td>
+<td>Tenant</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Retención de la IP de recepción</td>
+<td>30 días</td>
+<td>Tenant</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Móvil personal permitido</td>
+<td>Sí, con alternativa obligatoria</td>
+<td>Tenant</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Aviso de convenio</td>
+<td>Orientativo, sin bloqueo</td>
+<td>Tenant</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Texto informativo obligatorio antes de fichar</td>
+<td>Sí</td>
+<td>Suelo de plataforma</td>
+<td>El estado de aceptación va en el claim o se cachea</td>
+</tr>
+</tbody>
+</table>
+<p>Los umbrales de confianza (80 y 50) proceden del simulador de las páginas publicadas y no están calibrados (auditoría F, M5). Se ajustan en el piloto.</p>
+<h3>6.4 Seguridad de las reglas</h3>
+<p>El motor de reglas usa json-logic-engine con límites de profundidad, de número de operaciones y de tiempo de evaluación, y esquemas validados con Ajv. Una regla se evalúa en el servidor. El cliente solo evalúa lo mínimo necesario sin red (geocerca y ventana de tiempo). Una regla hostil debe fallar cerrada: la evaluación se aborta, el evento se acepta con la marca "evaluación fallida" y se avisa a la plataforma.</p>
+<h2>7. Exportaciones al sistema de nómina del cliente</h2>
+<p>L1 no calcula nómina. Entrega registros y sumas aritméticas que el cliente lleva a su sistema.</p>
+<table>
+<thead>
+<tr>
+<th>Exportación</th>
+<th>Contenido</th>
+<th>Formato</th>
+<th>Quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registro de jornada</td>
+<td>Por trabajador y día: entradas, salidas, pausas, horas registradas, grado de cada evento, estado, correcciones con autor y motivo</td>
+<td>CSV UTF-8 con punto y coma, XLSX (biblioteca pendiente) y PDF</td>
+<td>Administrador, supervisor (su ámbito), trabajador (su copia)</td>
+</tr>
+<tr>
+<td>Resumen por periodo</td>
+<td>Horas registradas por trabajador y sede, eventos por debajo del grado mínimo, entradas sin salida</td>
+<td>CSV y PDF</td>
+<td>Administrador</td>
+</tr>
+<tr>
+<td>Paquete para la Inspección</td>
+<td>Registro del periodo, tramo del libro con hashes, pruebas de lote, sellos externos, verificador de hashes y manifiesto firmado</td>
+<td>Carpeta comprimida con JSON verificable y PDF</td>
+<td>Administrador, auditor temporal</td>
+</tr>
+<tr>
+<td>Plantilla para el sistema de nómina</td>
+<td>Columnas neutras (identificador, fecha, entrada, salida, horas registradas, incidencias) y plantillas por sistema</td>
+<td>CSV</td>
+<td>Administrador</td>
+</tr>
+<tr>
+<td>Interfaz de programación y webhooks</td>
+<td>Lectura de eventos y jornadas, para clientes con madurez digital alta</td>
+<td>JSON</td>
+<td>Fase posterior</td>
+</tr>
+</tbody>
+</table>
+<p>Las "horas registradas" no son horas computables: la regla de convenio, la pausa que cuenta como trabajo y las horas extra las decide el cliente. Cada exportación lleva la versión de política con la que se generó, el nivel de grado y el hash del archivo, que se anota en el libro. Las plantillas por sistema de nómina se definirán con la gestoría de cada cliente piloto (formatos NV).</p>
+<h2>8. Qué ocurre sin red, decisión por decisión</h2>
+<table>
+<thead>
+<tr>
+<th>Decisión de diseño</th>
+<th>Comportamiento sin red</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fichar</td>
+<td>Se guarda en la cola cifrada con <code>event_id</code>, firma del dispositivo y mensaje de la etiqueta. Confirmación local en menos de un segundo</td>
+</tr>
+<tr>
+<td>Hora</td>
+<td>Hora estimada por el último ancla firmada y el contador monótono. Si cambia el identificador de arranque sin red, <code>no anclada</code></td>
+</tr>
+<tr>
+<td>Geocerca</td>
+<td>Se evalúa en el cliente con el polígono descargado</td>
+</tr>
+<tr>
+<td>Política</td>
+<td>Se usa la versión descargada. Una política nueva no se aplica hasta sincronizar</td>
+</tr>
+<tr>
+<td>Validar la etiqueta</td>
+<td>Lo hace el servidor al sincronizar. Sin red, el toque queda pendiente de validar</td>
+</tr>
+<tr>
+<td>Revocar un dispositivo</td>
+<td>Solo surte efecto al volver la red. Los eventos creados antes de la revocación y sincronizados después se aceptan retenidos y se revisan</td>
+</tr>
+<tr>
+<td>Kill Switch en PWA</td>
+<td>Borra los datos del sitio solo cuando el móvil vuelve a conectar. No es un borrado del dispositivo</td>
+</tr>
+<tr>
+<td>Corrección</td>
+<td>Una solicitud se encola. La aprobación requiere servidor</td>
+</tr>
+<tr>
+<td>Cierre automático</td>
+<td>Lo genera el servidor cuando ve la salida pendiente. Nunca el móvil</td>
+</tr>
+<tr>
+<td>Cola llena</td>
+<td>Aviso al trabajador a los 80 por ciento de la cuota de almacenamiento <span class="b nv">NV</span>. No se descartan eventos</td>
+</tr>
+<tr>
+<td>Exportar</td>
+<td>Solo en línea</td>
+</tr>
+<tr>
+<td>Reconfirmación aleatoria</td>
+<td>Se programa en local. Si no llega a tiempo, se anota "no respondida" con poco peso</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Casos</h2>
+<h3>9.1 Caso simple: limpieza de oficinas con 12 sedes pequeñas (X1)</h3>
+<p>Doce oficinas de dos o tres personas, convenio provincial, un cliente que pide un informe mensual. Complejidad baja en el marco de dimensiones (8 de 40 puntos, sin reglas duras). Paquete Reforzado con modelo C: dos placas por sede (entrada y salida) más una de repuesto, móviles Android propios o de empresa y alternativa para quien no quiera usar el suyo, y Presencia reforzada v1 con grado mínimo G3. El trabajador que se desplaza fichará salida y entrada en cada sede. El administrador carga las sedes y los trabajadores por CSV, y el supervisor revisa pocas alertas a la semana. Esfuerzo previsto: alto en la instalación (45 a 60 minutos por sede, NV) y bajo en la configuración.</p>
+<h3>9.2 Caso simple mínimo: comunidad de vecinos con conserje (X2)</h3>
+<p>Una sede y dos personas. Paquete Esencial con modelo A o B, plantilla Estándar. El reto es comercial (precio mínimo por sede), no técnico.</p>
+<h3>9.3 Caso complejo: seguridad privada con 25 sedes y subcontrata (X3)</h3>
+<p>Turnos de 24 horas, regulación sectorial fuerte y un nivel de subcontratación. Puntuación 26 sobre 40 y regla dura de regulación alta. L1 con modelo C y grado mínimo G4 en las zonas de puesto, más L2 y L4 para rondas y cuadrante. Un solo tenant para la empresa y una segunda empresa subcontratada con su propio tenant, con evidencia compartida y sin datos personales ajenos. Se anota la bandera de varias empresas. L6 queda aplazada.</p>
+<h3>9.4 Caso combinado: centro comercial con cuatro empresas (K6)</h3>
+<p>Limpieza, seguridad, mantenimiento y aparcamiento en zonas compartidas. Cuatro perfiles. L1 por empresa con tenant propio, modelo C con placa y rondas en galerías (G3 a G4), modelo D con tarjeta en muelles (G4) y modelo B en el aparcamiento (G3). La propiedad del centro obtiene una vista de evidencia sin mezclar datos personales de empleados de empresas distintas. La decisión abierta de tenants federados (nº 9) condiciona este caso. Se recomienda piloto por fases con un responsable de integración en el cliente.</p>
+<h3>9.5 Caso combinado: obra con subcontratas (K3)</h3>
+<p>Acceso de obra con modelo D o H y tarjeta personal, trabajadores temporales con caducidad y autorizante registrado, zona de altura con lista de presentes. L1 aporta el registro. L5 aporta pases y L3 permisos. La responsabilidad laboral de cada empresa es suya, y Kanten aporta evidencia, no sustituye el libro oficial de subcontratación.</p>
+<h2>10. Requisitos de producto de L1</h2>
+<p>Los identificadores RQ-L1 se enlazan con las pruebas en <code>05_plan_pruebas.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requisito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ-L1-01</td>
+<td>Fichaje de entrada y salida emparejado por trabajador y sede</td>
+</tr>
+<tr>
+<td>RQ-L1-02</td>
+<td>Aislamiento por tenant con RLS y <code>tenant_id</code> solo desde el claim firmado</td>
+</tr>
+<tr>
+<td>RQ-L1-03</td>
+<td>Libro de solo inserción con hash en servidor, cadena por dispositivo y por tenant</td>
+</tr>
+<tr>
+<td>RQ-L1-04</td>
+<td>Firma de dispositivo, registro y revocación</td>
+</tr>
+<tr>
+<td>RQ-L1-05</td>
+<td>Verificación del mensaje de etiqueta: MAC, contador, UID, estado y época de clave</td>
+</tr>
+<tr>
+<td>RQ-L1-06</td>
+<td>Funcionamiento sin red: cola cifrada, idempotencia, ancla de tiempo y cuarentena</td>
+</tr>
+<tr>
+<td>RQ-L1-07</td>
+<td>Grado y confianza por evento con motivos, y grado mínimo por zona</td>
+</tr>
+<tr>
+<td>RQ-L1-08</td>
+<td>Correcciones por adición con autor y motivo, y flujo de solicitud</td>
+</tr>
+<tr>
+<td>RQ-L1-09</td>
+<td>Alertas de entrada sin salida, salida no confirmada, dispositivo nuevo y baja confianza</td>
+</tr>
+<tr>
+<td>RQ-L1-10</td>
+<td>Política en tres niveles, versionada, con vigencia futura y vista previa</td>
+</tr>
+<tr>
+<td>RQ-L1-11</td>
+<td>Alta masiva, baja inmediata y trabajador temporal con autorizante</td>
+</tr>
+<tr>
+<td>RQ-L1-12</td>
+<td>Portal del trabajador y texto informativo con aceptación</td>
+</tr>
+<tr>
+<td>RQ-L1-13</td>
+<td>Exportación del registro y paquete para la Inspección con verificador</td>
+</tr>
+<tr>
+<td>RQ-L1-14</td>
+<td>Vistas de solo lectura de auditor temporal y de representación</td>
+</tr>
+<tr>
+<td>RQ-L1-15</td>
+<td>Retención de cuatro años, separación de datos personales y baja de cliente</td>
+</tr>
+<tr>
+<td>RQ-L1-16</td>
+<td>Registro inmutable de acciones administrativas y de soporte</td>
+</tr>
+<tr>
+<td>RQ-L1-17</td>
+<td>Revocación y Kill Switch con semántica definida por plataforma</td>
+</tr>
+<tr>
+<td>RQ-L1-18</td>
+<td>Posición solo al fichar, sin seguimiento continuo, y biometría desactivada</td>
+</tr>
+<tr>
+<td>RQ-L1-19</td>
+<td>Estados de placa (stock, provisionada, reserva, instalada, revocada, destruida)</td>
+</tr>
+<tr>
+<td>RQ-L1-20</td>
+<td>Confirmación del toque en un segundo de mediana</td>
+</tr>
+<tr>
+<td>RQ-L1-21</td>
+<td>Usabilidad y accesibilidad, con idioma e información claros</td>
+</tr>
+<tr>
+<td>RQ-L1-22</td>
+<td>Compatibilidad de dispositivos y degradación declarada por plataforma</td>
+</tr>
+<tr>
+<td>RQ-L1-23</td>
+<td>Sustitución de placa con método de contingencia durante el intervalo</td>
+</tr>
+<tr>
+<td>RQ-L1-24</td>
+<td>Sello externo del lote con verificación periódica</td>
+</tr>
+<tr>
+<td>RQ-L1-25</td>
+<td>Revisión humana obligatoria de la puntuación, sin consecuencia automática</td>
+</tr>
+<tr>
+<td>RQ-L1-26</td>
+<td>Reglas configurables con límites y fallo cerrado</td>
+</tr>
+<tr>
+<td>RQ-L1-27</td>
+<td>Cierre automático de salida no confirmada con marca visible</td>
+</tr>
+<tr>
+<td>RQ-L1-28</td>
+<td>Regla de desplazamiento entre sedes configurable</td>
+</tr>
+<tr>
+<td>RQ-L1-29</td>
+<td>Alta del dispositivo con código de un solo uso ligado a trabajador y tenant</td>
+</tr>
+<tr>
+<td>RQ-L1-30</td>
+<td>Registros de la aplicación sin datos personales innecesarios</td>
+</tr>
+</tbody>
+</table></section><section class="part"><p class="note">Parte anexo</p><h1>Diagramas de la línea</h1><p class="note"></p><p class="note">Diagramas técnicos propios, vectoriales.</p><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Arquitectura de eventos de L1: dispositivo, ingestión, libro, datos personales y sellado" font-family="Arial, Helvetica, sans-serif">
+<title>L1 Presencia y jornada: arquitectura de eventos</title>
+<defs><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker></defs>
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="700" fill="#12262B">L1 Presencia y jornada: arquitectura de eventos</text>
+
+<rect x="20" y="50" width="230" height="250" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="32" y="74" font-size="13" font-weight="700" fill="#12262B">Dispositivo</text>
+<text x="32" y="96" font-size="11" fill="#44595E">Clave ECDSA no exportable</text>
+<text x="32" y="112" font-size="11" fill="#44595E">Cola cifrada de solo inserción</text>
+<text x="32" y="128" font-size="11" fill="#44595E">event_id por evento (idempotencia)</text>
+<text x="32" y="144" font-size="11" fill="#44595E">Cadena del dispositivo firmada:</text>
+<text x="32" y="160" font-size="11" fill="#44595E">hash anterior + firma</text>
+<text x="32" y="176" font-size="11" fill="#44595E">Hora: t_wall, t_mono, boot_id,</text>
+<text x="32" y="192" font-size="11" fill="#44595E">ancla firmada</text>
+<text x="32" y="208" font-size="11" fill="#44595E">Mensaje de la placa: UID,</text>
+<text x="32" y="224" font-size="11" fill="#44595E">contador, MAC</text>
+<text x="32" y="240" font-size="11" fill="#44595E">Geocerca local con Turf</text>
+<text x="32" y="270" font-size="11" fill="#B26A00">Sin red: todo esto sigue operando</text>
+
+<rect x="300" y="50" width="250" height="250" rx="8" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<text x="312" y="74" font-size="13" font-weight="700" fill="#12262B">Ingestión en el servidor</text>
+<text x="312" y="96" font-size="11" fill="#44595E">1 Claim JWT: tenant_id y rol</text>
+<text x="312" y="112" font-size="11" fill="#44595E">2 Dispositivo registrado y activo</text>
+<text x="312" y="128" font-size="11" fill="#44595E">3 Firma del dispositivo válida</text>
+<text x="312" y="144" font-size="11" fill="#44595E">4 MAC, contador y época de la placa</text>
+<text x="312" y="160" font-size="11" fill="#44595E">5 Política versionada: grado, confianza</text>
+<text x="312" y="176" font-size="11" fill="#44595E">6 Límites de tamaño y de ritmo</text>
+<text x="312" y="192" font-size="11" fill="#44595E">7 Bloqueo por tenant y número de</text>
+<text x="312" y="208" font-size="11" fill="#44595E">secuencia sin huecos</text>
+<text x="312" y="224" font-size="11" fill="#44595E">8 hash = SHA-256(anterior || canónico)</text>
+<text x="312" y="254" font-size="11" fill="#44595E">Función SECURITY DEFINER única.</text>
+<text x="312" y="270" font-size="11" fill="#44595E">El cliente nunca fija hash ni tenant.</text>
+
+<rect x="600" y="50" width="340" height="250" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="612" y="74" font-size="13" font-weight="700" fill="#12262B">Base de datos con RLS en cada tabla</text>
+<rect x="612" y="86" width="316" height="44" rx="5" fill="#E6F2F0" stroke="#0B7A6F"/>
+<text x="620" y="104" font-size="11" font-weight="700" fill="#12262B">evento (solo inserción, particionado por mes)</text>
+<text x="620" y="120" font-size="10.5" fill="#44595E">worker_ref seudónimo, grado, hash, compromiso de posición</text>
+<rect x="612" y="138" width="316" height="38" rx="5" fill="#fff" stroke="#44595E"/>
+<text x="620" y="155" font-size="11" font-weight="700" fill="#12262B">evento_posicion (borrable a 90 días)</text>
+<text x="620" y="169" font-size="10.5" fill="#44595E">coordenadas y sal por evento</text>
+<rect x="612" y="184" width="316" height="38" rx="5" fill="#fff" stroke="#44595E"/>
+<text x="620" y="201" font-size="11" font-weight="700" fill="#12262B">trabajador_pii (cifrado por trabajador)</text>
+<text x="620" y="215" font-size="10.5" fill="#44595E">borrado criptográfico al cumplirse el plazo</text>
+<rect x="612" y="230" width="316" height="38" rx="5" fill="#E6F2F0" stroke="#0B7A6F"/>
+<text x="620" y="247" font-size="11" font-weight="700" fill="#12262B">auditoria_admin y sesion_soporte (solo inserción)</text>
+<text x="620" y="261" font-size="10.5" fill="#44595E">cadena propia por tenant</text>
+
+<line x1="250" y1="175" x2="298" y2="175" stroke="#12262B" stroke-width="2" marker-end="url(#b)"/>
+<line x1="550" y1="175" x2="598" y2="175" stroke="#12262B" stroke-width="2" marker-end="url(#b)"/>
+
+<rect x="20" y="340" width="920" height="170" rx="8" fill="#F2F7F6" stroke="#0B7A6F" stroke-width="1.5"/>
+<text x="32" y="364" font-size="13" font-weight="700" fill="#12262B">Integridad externa y verificación</text>
+
+<rect x="40" y="380" width="190" height="60" rx="6" fill="#fff" stroke="#12262B"/>
+<text x="50" y="402" font-size="11" font-weight="700" fill="#12262B">Lote por hora</text>
+<text x="50" y="418" font-size="10.5" fill="#44595E">Árbol de Merkle sobre los</text>
+<text x="50" y="432" font-size="10.5" fill="#44595E">hashes nuevos del tenant</text>
+
+<rect x="270" y="380" width="190" height="60" rx="6" fill="#fff" stroke="#12262B"/>
+<text x="280" y="402" font-size="11" font-weight="700" fill="#12262B">Sello RFC 3161</text>
+<text x="280" y="418" font-size="10.5" fill="#44595E">Autoridad externa. Prueba que</text>
+<text x="280" y="432" font-size="10.5" fill="#44595E">el lote existía antes de la hora</text>
+
+<rect x="500" y="380" width="190" height="60" rx="6" fill="#fff" stroke="#12262B"/>
+<text x="510" y="402" font-size="11" font-weight="700" fill="#12262B">Copia de cabeceras</text>
+<text x="510" y="418" font-size="10.5" fill="#44595E">En otro proveedor y otra cuenta</text>
+<text x="510" y="432" font-size="10.5" fill="#44595E">de la UE</text>
+
+<rect x="730" y="380" width="190" height="60" rx="6" fill="#fff" stroke="#12262B"/>
+<text x="740" y="402" font-size="11" font-weight="700" fill="#12262B">Verificación periódica</text>
+<text x="740" y="418" font-size="10.5" fill="#44595E">Recalcula la cadena y compara.</text>
+<text x="740" y="432" font-size="10.5" fill="#44595E">También tras restaurar copias</text>
+
+<line x1="230" y1="410" x2="268" y2="410" stroke="#12262B" stroke-width="1.5" marker-end="url(#b)"/>
+<line x1="460" y1="410" x2="498" y2="410" stroke="#12262B" stroke-width="1.5" marker-end="url(#b)"/>
+<line x1="690" y1="410" x2="728" y2="410" stroke="#12262B" stroke-width="1.5" marker-end="url(#b)"/>
+<path d="M770 300 L770 335 L135 335 L135 378" stroke="#0B7A6F" stroke-width="1.5" fill="none" stroke-dasharray="5 3" marker-end="url(#b)"/>
+
+<text x="32" y="470" font-size="10.5" fill="#44595E">El propietario de la tabla o un superusuario puede saltarse permisos y disparadores. Por eso la cabeza de la cadena y la raíz de cada lote</text>
+<text x="32" y="486" font-size="10.5" fill="#44595E">viven también fuera del proveedor principal, y la verificación periódica detecta cualquier diferencia. El sello prueba existencia del lote,</text>
+<text x="32" y="502" font-size="10.5" fill="#44595E">no la hora de cada fichaje offline. Propuesta de diseño (NV).</text>
+</svg>
+<figcaption>L1 Presencia y jornada: arquitectura de eventos</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img" aria-label="Flujo principal de L1: del toque a la exportación, con y sin red" font-family="Arial, Helvetica, sans-serif">
+<title>L1 Presencia y jornada: flujo principal</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262B"/></marker></defs>
+<rect width="940" height="380" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="700" fill="#12262B">L1 Presencia y jornada: del toque al registro exportable</text>
+
+<rect x="20" y="50" width="160" height="130" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="32" y="74" font-size="13" font-weight="700" fill="#12262B">1 Presencia</text>
+<text x="32" y="94" font-size="11" fill="#44595E">El trabajador toca la placa,</text>
+<text x="32" y="109" font-size="11" fill="#44595E">escanea el QR o apoya la</text>
+<text x="32" y="124" font-size="11" fill="#44595E">tarjeta en el terminal.</text>
+<text x="32" y="144" font-size="11" fill="#44595E">Modelos A, B, C, D, G, H</text>
+<text x="32" y="159" font-size="11" fill="#44595E">Grado G1 a G5</text>
+
+<rect x="215" y="50" width="170" height="130" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="227" y="74" font-size="13" font-weight="700" fill="#12262B">2 Dispositivo</text>
+<text x="227" y="94" font-size="11" fill="#44595E">Lee el mensaje de la placa,</text>
+<text x="227" y="109" font-size="11" fill="#44595E">toma posición y hora, firma</text>
+<text x="227" y="124" font-size="11" fill="#44595E">con su clave no exportable</text>
+<text x="227" y="139" font-size="11" fill="#44595E">y guarda en la cola cifrada.</text>
+<text x="227" y="159" font-size="11" fill="#44595E">Confirmación local en 1 s</text>
+
+<rect x="420" y="50" width="190" height="130" rx="8" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<text x="432" y="74" font-size="13" font-weight="700" fill="#12262B">3 Servidor (ingestión)</text>
+<text x="432" y="94" font-size="11" fill="#44595E">Claim del JWT, firma del</text>
+<text x="432" y="109" font-size="11" fill="#44595E">dispositivo, MAC y contador</text>
+<text x="432" y="124" font-size="11" fill="#44595E">de la placa, política y</text>
+<text x="432" y="139" font-size="11" fill="#44595E">grado. Calcula el hash.</text>
+<text x="432" y="159" font-size="11" fill="#44595E">Nunca confía en el cliente</text>
+
+<rect x="645" y="50" width="130" height="130" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<text x="657" y="74" font-size="13" font-weight="700" fill="#12262B">4 Libro</text>
+<text x="657" y="94" font-size="11" fill="#44595E">Solo inserción.</text>
+<text x="657" y="109" font-size="11" fill="#44595E">Cadena por tenant.</text>
+<text x="657" y="124" font-size="11" fill="#44595E">Lote Merkle y sello</text>
+<text x="657" y="139" font-size="11" fill="#44595E">externo por hora.</text>
+
+<rect x="800" y="50" width="120" height="130" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="812" y="74" font-size="13" font-weight="700" fill="#12262B">5 Salida</text>
+<text x="812" y="94" font-size="11" fill="#44595E">Jornada, informe,</text>
+<text x="812" y="109" font-size="11" fill="#44595E">exportación CSV, PDF</text>
+<text x="812" y="124" font-size="11" fill="#44595E">y paquete verificable</text>
+<text x="812" y="139" font-size="11" fill="#44595E">para el sistema de</text>
+<text x="812" y="154" font-size="11" fill="#44595E">nómina del cliente.</text>
+
+<line x1="180" y1="115" x2="213" y2="115" stroke="#12262B" stroke-width="2" marker-end="url(#a)"/>
+<line x1="385" y1="115" x2="418" y2="115" stroke="#12262B" stroke-width="2" marker-end="url(#a)"/>
+<line x1="610" y1="115" x2="643" y2="115" stroke="#12262B" stroke-width="2" marker-end="url(#a)"/>
+<line x1="775" y1="115" x2="798" y2="115" stroke="#12262B" stroke-width="2" marker-end="url(#a)"/>
+
+<rect x="215" y="215" width="395" height="70" rx="8" fill="#F2F7F6" stroke="#0B7A6F" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="227" y="237" font-size="12" font-weight="700" fill="#12262B">Sin red</text>
+<text x="227" y="255" font-size="11" fill="#44595E">El evento espera en la cola cifrada con su hora estimada y su calidad de tiempo.</text>
+<text x="227" y="271" font-size="11" fill="#44595E">Al volver la conexión se envía con reintentos idempotentes. Nunca se muestra error por falta de red.</text>
+<path d="M300 180 L300 213" stroke="#0B7A6F" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#a)"/>
+<path d="M560 213 L560 182" stroke="#0B7A6F" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#a)"/>
+
+<rect x="645" y="215" width="275" height="70" rx="8" fill="#FFF8EC" stroke="#B26A00" stroke-width="1.5"/>
+<text x="657" y="237" font-size="12" font-weight="700" fill="#12262B">Revisión humana</text>
+<text x="657" y="255" font-size="11" fill="#44595E">Confianza baja o anomalía: cola de</text>
+<text x="657" y="271" font-size="11" fill="#44595E">revisión. Corrección solo por adición.</text>
+<path d="M710 182 L710 213" stroke="#B26A00" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+
+<rect x="20" y="315" width="900" height="45" rx="8" fill="#F2F7F6" stroke="#0B7A6F" stroke-width="1"/>
+<text x="32" y="335" font-size="11" fill="#12262B">Reglas: registrar y marcar antes que bloquear. Posición solo al fichar. Sin biometría. El producto entrega evidencia con grado, no prueba absoluta.</text>
+<text x="32" y="351" font-size="11" fill="#44595E">La decisión laboral es de personas. Marca de datos: propuesta de diseño (NV), nada está implementado.</text>
+</svg>
+<figcaption>L1 Presencia y jornada: flujo principal</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" role="img" aria-label="Mapa de roles de L1 y lo que cada uno puede hacer" font-family="Arial, Helvetica, sans-serif">
+<title>L1 Presencia y jornada: mapa de roles</title>
+<rect width="940" height="480" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="700" fill="#12262B">L1 Presencia y jornada: mapa de roles</text>
+
+<rect x="345" y="190" width="250" height="90" rx="10" fill="#0B7A6F"/>
+<text x="470" y="222" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Libro de eventos</text>
+<text x="470" y="243" font-size="11" fill="#ffffff" text-anchor="middle">Solo inserción. Hash en servidor.</text>
+<text x="470" y="259" font-size="11" fill="#ffffff" text-anchor="middle">tenant_id solo del claim firmado.</text>
+
+<rect x="20" y="50" width="270" height="100" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="32" y="74" font-size="13" font-weight="700" fill="#12262B">Operario</text>
+<text x="32" y="93" font-size="11" fill="#44595E">Ficha entrada y salida, ve su propio</text>
+<text x="32" y="108" font-size="11" fill="#44595E">registro, pide correcciones, acepta el</text>
+<text x="32" y="123" font-size="11" fill="#44595E">texto informativo. Funciona sin red.</text>
+
+<rect x="335" y="50" width="270" height="100" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="347" y="74" font-size="13" font-weight="700" fill="#12262B">Supervisor</text>
+<text x="347" y="93" font-size="11" fill="#44595E">Quién está dentro, alertas, cola de</text>
+<text x="347" y="108" font-size="11" fill="#44595E">revisión, aprueba correcciones.</text>
+<text x="347" y="123" font-size="11" fill="#44595E">No revisa sus propios eventos.</text>
+
+<rect x="650" y="50" width="270" height="100" rx="8" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<text x="662" y="74" font-size="13" font-weight="700" fill="#12262B">Dispatcher</text>
+<text x="662" y="93" font-size="11" fill="#44595E">Cobertura del día y avisos de apoyo.</text>
+<text x="662" y="108" font-size="11" fill="#44595E">No edita eventos. Trabaja en línea.</text>
+
+<rect x="20" y="330" width="270" height="120" rx="8" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<text x="32" y="354" font-size="13" font-weight="700" fill="#12262B">Administrador del tenant</text>
+<text x="32" y="373" font-size="11" fill="#44595E">Sedes, zonas, política con vista previa,</text>
+<text x="32" y="388" font-size="11" fill="#44595E">trabajadores, dispositivos, Kill Switch,</text>
+<text x="32" y="403" font-size="11" fill="#44595E">exportaciones, accesos de lectura,</text>
+<text x="32" y="418" font-size="11" fill="#44595E">auditoría de sus cambios.</text>
+
+<rect x="335" y="330" width="270" height="120" rx="8" fill="#fff" stroke="#B26A00" stroke-width="2"/>
+<text x="347" y="354" font-size="13" font-weight="700" fill="#12262B">Superadministrador de plataforma</text>
+<text x="347" y="373" font-size="11" fill="#44595E">Tenants, flags, plantillas estándar,</text>
+<text x="347" y="388" font-size="11" fill="#44595E">revocación global, integridad.</text>
+<text x="347" y="403" font-size="11" fill="#44595E">Sin datos de negocio salvo sesión</text>
+<text x="347" y="418" font-size="11" fill="#44595E">de soporte registrada. No escribe el libro.</text>
+
+<rect x="650" y="330" width="270" height="120" rx="8" fill="#fff" stroke="#44595E" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="662" y="354" font-size="13" font-weight="700" fill="#12262B">Solo lectura</text>
+<text x="662" y="373" font-size="11" fill="#44595E">Auditor o inspector temporal, represen-</text>
+<text x="662" y="388" font-size="11" fill="#44595E">tación de los trabajadores, encargado</text>
+<text x="662" y="403" font-size="11" fill="#44595E">de centro y dirección del cliente final.</text>
+<text x="662" y="418" font-size="11" fill="#44595E">Con caducidad y sin datos personales ajenos.</text>
+
+<line x1="290" y1="110" x2="345" y2="205" stroke="#12262B" stroke-width="1.5"/>
+<line x1="470" y1="150" x2="470" y2="190" stroke="#12262B" stroke-width="1.5"/>
+<line x1="650" y1="110" x2="595" y2="205" stroke="#12262B" stroke-width="1.5"/>
+<line x1="290" y1="380" x2="360" y2="272" stroke="#2455B8" stroke-width="1.5"/>
+<line x1="470" y1="330" x2="470" y2="280" stroke="#B26A00" stroke-width="1.5"/>
+<line x1="650" y1="380" x2="580" y2="272" stroke="#44595E" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+<text x="20" y="470" font-size="10.5" fill="#44595E">Cada rol ve solo lo que su política de RLS le permite dentro de su tenant. Ningún rol puede actualizar ni borrar eventos.</text>
+</svg>
+<figcaption>L1 Presencia y jornada: mapa de roles</figcaption></figure></section><section class="part"><p class="note">Parte 3</p><h1>L1 Presencia y jornada: datos y seguridad</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Diseño conceptual (<span class="b nv">NV</span>) sobre las decisiones de <code>CLAUDE.md</code> y de los documentos de modelo y plan. Es seguro por defecto, con mínimo privilegio y sin confianza en ningún dato que envíe el cliente de la aplicación. Cada decisión responde primero a qué ocurre sin red.</p>
+<h2>1. Modelo de datos conceptual</h2>
+<p>El vocabulario es neutro. Toda tabla de negocio lleva <code>tenant_id</code>. Las tablas marcadas con asterisco son de solo inserción.</p>
+<table>
+<thead>
+<tr>
+<th>Entidad</th>
+<th>Qué es</th>
+<th>Campos clave</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Cliente responsable del tratamiento</td>
+<td>id, nombre, país, módulos activos, versión de ToS aceptada</td>
+<td>Sin <code>tenant_id</code> propio, es la raíz</td>
+</tr>
+<tr>
+<td><code>empresa</code></td>
+<td>Empresa dentro de un tenant, opcional</td>
+<td>id, tenant_id, nombre</td>
+<td>Para multiempresa (decisión abierta nº 9)</td>
+</tr>
+<tr>
+<td><code>sede</code></td>
+<td>Lugar físico de trabajo</td>
+<td>id, tenant_id, nombre, zona horaria, geocerca (polígono), política efectiva</td>
+<td>Lo que otros documentos llaman centro</td>
+</tr>
+<tr>
+<td><code>zona</code></td>
+<td>Parte de una sede con su propio grado mínimo</td>
+<td>id, tenant_id, sede_id, grado mínimo, métodos permitidos</td>
+<td></td>
+</tr>
+<tr>
+<td><code>trabajador</code></td>
+<td>Persona que ficha</td>
+<td>id, tenant_id, <code>worker_ref</code> seudónimo, empresa, estado, caducidad (temporales)</td>
+<td>Sin datos personales en esta tabla</td>
+</tr>
+<tr>
+<td><code>trabajador_pii</code></td>
+<td>Datos personales del trabajador</td>
+<td>worker_id, nombre, documento, contacto, clave de cifrado por trabajador</td>
+<td>Borrable. Cifrada por columna</td>
+</tr>
+<tr>
+<td><code>rol_usuario</code></td>
+<td>Rol de una cuenta de usuario</td>
+<td>user_id, tenant_id, rol, ámbito (sedes)</td>
+<td>Fuente del claim</td>
+</tr>
+<tr>
+<td><code>dispositivo</code></td>
+<td>Móvil, tablet, terminal o PDA registrado</td>
+<td>id, tenant_id, tipo, estado, <code>attestation_level</code>, versión de navegador</td>
+<td>Estados: pendiente, activo, revocado</td>
+</tr>
+<tr>
+<td><code>clave_dispositivo</code></td>
+<td>Clave pública del dispositivo</td>
+<td>device_id, tipo (ECDSA P-256, WebAuthn), clave pública, <code>created_at</code>, <code>revoked_at</code></td>
+<td>Tabla de claves con tipo para evolucionar</td>
+</tr>
+<tr>
+<td><code>placa</code></td>
+<td>Etiqueta o placa NFC</td>
+<td>id, tenant_id, UID, zona, estado, versión de clave, época, último contador visto</td>
+<td>Estados: stock, provisionada, reserva, instalada, revocada, destruida</td>
+</tr>
+<tr>
+<td><code>credencial</code></td>
+<td>Tarjeta personal</td>
+<td>id, tenant_id, trabajador, UID, estado</td>
+<td>Modelo D</td>
+</tr>
+<tr>
+<td><code>evento</code>*</td>
+<td>Hecho de campo</td>
+<td>ver sección 3</td>
+<td>Particionado por mes</td>
+</tr>
+<tr>
+<td><code>evento_posicion</code></td>
+<td>Posición del evento</td>
+<td>event_id, tenant_id, coordenadas, precisión, edad, sal</td>
+<td>Borrable a los 90 días. Hash comprometido en el evento</td>
+</tr>
+<tr>
+<td><code>contador_visto</code></td>
+<td>Contadores aceptados por placa</td>
+<td>placa_id, contador, event_id</td>
+<td>Para repetición y orden</td>
+</tr>
+<tr>
+<td><code>solicitud_correccion</code></td>
+<td>Petición del trabajador</td>
+<td>id, tenant_id, trabajador, evento referido, texto, estado</td>
+<td></td>
+</tr>
+<tr>
+<td><code>politica_plantilla</code></td>
+<td>Plantilla de plataforma versionada</td>
+<td>id, versión, contenido, <code>valid_from</code></td>
+<td>Solo la crea Kanten</td>
+</tr>
+<tr>
+<td><code>politica_tenant</code>, <code>politica_sede</code></td>
+<td>Reglas del cliente versionadas</td>
+<td>id, tenant_id, versión, contenido, <code>valid_from</code>, <code>valid_to</code>, autor</td>
+<td>Sin efecto retroactivo</td>
+</tr>
+<tr>
+<td><code>texto_informativo</code></td>
+<td>Texto a los trabajadores</td>
+<td>id, tenant_id, versión, vigencia</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aceptacion_texto</code>*</td>
+<td>Aceptación por trabajador</td>
+<td>trabajador, versión, fecha, dispositivo</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ancla_tiempo</code></td>
+<td>Ancla firmada por el servidor</td>
+<td>id, nonce, hora, firma</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lote_sellado</code>*</td>
+<td>Lote de eventos sellado</td>
+<td>id, tenant_id, rango, raíz Merkle, sello RFC 3161</td>
+<td></td>
+</tr>
+<tr>
+<td><code>exportacion</code></td>
+<td>Exportación emitida</td>
+<td>id, tenant_id, quién, periodo, hash, formato</td>
+<td>El hash entra en el libro</td>
+</tr>
+<tr>
+<td><code>acceso_lectura</code></td>
+<td>Auditor o representación temporal</td>
+<td>id, tenant_id, rol, periodo, caducidad, autorizante</td>
+<td></td>
+</tr>
+<tr>
+<td><code>auditoria_admin</code>*</td>
+<td>Acciones administrativas y de soporte</td>
+<td>id, tenant_id, actor, acción, antes, después, hash</td>
+<td>Cadena propia</td>
+</tr>
+<tr>
+<td><code>sesion_soporte</code>*</td>
+<td>Acceso de soporte con motivo</td>
+<td>id, tenant_id, agente, ticket, consentimiento, inicio, fin</td>
+<td></td>
+</tr>
+<tr>
+<td><code>modulo_tenant</code></td>
+<td>Módulos y flags por tenant</td>
+<td>tenant_id, módulo, activo</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>2. Aislamiento entre clientes</h2>
+<h3>2.1 Reglas</h3>
+<ol>
+<li><strong>Una sola función auxiliar</strong> lee el <code>tenant_id</code> del claim firmado del JWT (<code>app.current_tenant_id()</code>). Ninguna política lo lee de otro sitio, y ninguna petición lo recibe como dato de confianza.</li>
+<li><strong>El claim lo emite el servidor.</strong> El Custom Access Token Hook de Supabase Auth consulta <code>rol_usuario</code> y escribe <code>tenant_id</code>, rol y ámbito. Los metadatos de usuario que el cliente puede modificar no entran nunca en el claim.</li>
+<li><strong>RLS en toda tabla.</strong> Una tabla sin política no se fusiona. Una prueba generada recorre el catálogo de tablas y falla si alguna tabla de negocio no tiene RLS activada y al menos una política.</li>
+<li><strong>Mínimo privilegio por rol de base de datos.</strong> El rol de la aplicación no tiene UPDATE ni DELETE sobre <code>evento</code>. La ingestión se hace por una función <code>SECURITY DEFINER</code> con ruta de búsqueda fija, que valida y calcula el hash, y es la única vía de INSERT.</li>
+<li><strong>Las políticas son por rol y ámbito.</strong> Operario, supervisor, dispatcher, administrador del tenant y superadministrador tienen políticas distintas. El operario solo lee lo suyo. El supervisor, su ámbito. El superadministrador no lee datos de negocio si no hay sesión de soporte abierta.</li>
+<li><strong>Sin red:</strong> el cliente trabaja con una copia local filtrada por la misma regla (solo lo suyo). La copia no amplía lo que el servidor deja ver, y al volver la red todo pasa de nuevo por RLS.</li>
+</ol>
+<p>Forma de la política, a modo de ejemplo conceptual:</p>
+<p><code>using (tenant_id = app.current_tenant_id())
+with check (tenant_id = app.current_tenant_id())</code></p>
+<h3>2.2 Pruebas de aislamiento con dos tenants</h3>
+<p>Cada migración que crea tablas incluye sus políticas y una prueba pgTAP con dos tenants (A y B) y cinco roles. La prueba hace, para cada tabla: lectura cruzada (A lee fila de B), inserción cruzada con <code>tenant_id</code> ajeno, actualización y borrado cruzado, <code>tenant_id</code> forjado en el cuerpo de la petición, claim ausente, claim caducado y claim de otro tenant. El resultado esperado es siempre cero filas o error. En integración continua, una consulta falla si alguna tabla carece de política. Las pruebas concretas están en <code>05_plan_pruebas.md</code> (L1-S-14 a L1-S-18).</p>
+<h2>3. Libro de eventos inmutable</h2>
+<h3>3.1 Estructura de un evento</h3>
+<p>Los grupos de campos siguen el modelo de presencia (sección 4 de <code>MODELO_REPORTE_ACCESO_SEGURO.md</code>):</p>
+<ul>
+<li><strong>Identidad:</strong> <code>event_id</code> generado por el cliente (clave de idempotencia), <code>tenant_id</code> (puesto por el servidor), <code>device_id</code>, <code>worker_ref</code>, <code>zone_id</code>, <code>event_type</code>, <code>schema_version</code>.</li>
+<li><strong>Tiempo:</strong> <code>t_wall</code> del dispositivo, <code>t_mono</code>, <code>boot_id</code>, <code>time_anchor_id</code>, <code>t_received</code> del servidor y <code>time_quality</code> (anclada, no anclada, sospechosa). El servidor nunca corrige el dato original.</li>
+<li><strong>Lugar:</strong> compromiso criptográfico de la posición (ver sección 4), resultado de la geocerca, precisión y edad.</li>
+<li><strong>Anclaje:</strong> <code>anchor_type</code> y <code>anchor_proof</code> (UID, contador, MAC y época de la placa, o token del QR con su ventana).</li>
+<li><strong>Confianza:</strong> <code>g_level</code>, <code>trust_score</code>, <code>trust_reasons</code> legibles, versión de reglas.</li>
+<li><strong>Integridad:</strong> firma del dispositivo, hash anterior de la cadena del dispositivo, número de secuencia del tenant, hash anterior del tenant, hash del evento, <code>hash_alg</code>.</li>
+<li><strong>Correcciones:</strong> referencia al evento corregido, autor y motivo.</li>
+</ul>
+<h3>3.2 Cadenas y orden</h3>
+<p>Hay <strong>dos cadenas</strong>. La <strong>cadena del dispositivo</strong> la firma el cliente: cada evento incluye el hash del anterior del mismo dispositivo y su firma. Evita huecos y reordenaciones dentro de un dispositivo y funciona sin red. La <strong>cadena del tenant</strong> la calcula el servidor: asigna un número de secuencia sin huecos dentro del tenant, ordenado por recepción, y calcula <code>hash = SHA-256(hash_anterior_del_tenant || bytes_canónicos)</code>. Es una cadena por tenant, nunca una global entre tenants, para no romper el aislamiento (decisión del plan, auditoría F, C2).</p>
+<p>El hash <strong>se calcula siempre en el servidor</strong>. El cliente no puede fijar el hash del tenant ni la secuencia. La serialización canónica es JSON canónico (RFC 8785, NV) con <code>hash_alg</code> explícito para poder migrar.</p>
+<p><strong>Eventos offline y orden.</strong> El orden de la cadena del tenant es el de recepción, no el de captura, y la captura se refleja en <code>t_wall</code>, <code>t_mono</code> y <code>time_quality</code>. Un evento antiguo que llega tarde ocupa la siguiente secuencia, y el informe lo ordena por hora estimada. Esto cierra la decisión abierta sobre el orden con eventos offline de varios dispositivos.</p>
+<p><strong>Contención.</strong> Un bloqueo asesor por tenant serializa la inserción. A la escala del plan (cientos de tenants) es aceptable, y a un tenant de miles de trabajadores se le puede dar una cola de inserción por lotes (NV, a medir en L1-R-05).</p>
+<h3>3.3 Inmutabilidad en la base de datos</h3>
+<ul>
+<li><code>REVOKE UPDATE, DELETE, TRUNCATE</code> sobre <code>evento</code> y demás tablas de solo inserción, también para el rol de servicio.</li>
+<li>Un disparador <code>BEFORE UPDATE OR DELETE OR TRUNCATE</code> que lanza excepción.</li>
+<li>Particiones por mes. Las particiones antiguas pasan a archivo frío sin modificar su contenido.</li>
+<li>Pruebas de manipulación deliberada (L1-S-19 a L1-S-22).</li>
+</ul>
+<p><strong>Límite honesto.</strong> El propietario de la tabla o un superusuario de la base de datos puede saltarse privilegios y disparadores. Contra eso no hay criptografía interna que valga. La defensa es doble: la cabeza de la cadena y la raíz de cada lote se publican fuera del proveedor principal (sello RFC 3161 y copia de las cabeceras en otro almacén bajo otra cuenta), y una <strong>verificación periódica</strong> recalcula la cadena y la compara con las cabeceras externas. Tras restaurar una copia, la misma verificación demuestra que no falta ni cambia nada. Esto cubre la amenaza de manipulación por alguien interno de Kanten en G5. En G1 a G4 la amenaza queda abierta según el modelo de presencia, y se mitiga con procesos (acceso a producción con doble control, registro de las acciones del superadministrador, custodia de claves).</p>
+<h3>3.4 Sellado por lotes</h3>
+<p>Cada hora <span class="b nv">NV</span> un lote calcula un árbol de Merkle sobre los hashes nuevos y envía la raíz a una autoridad de sellado RFC 3161. El sello prueba que el lote existía antes de esa hora. No prueba la hora de cada fichaje offline. Sellar cada evento costaría más de la mitad del precio de L1 según el plan, de modo que se sella por lote.</p>
+<h2>4. Separación de datos personales y hash</h2>
+<p>El problema: el ET obliga a conservar el registro cuatro años y el RGPD reconoce derechos de supresión con excepciones, y un libro inmutable no se puede reescribir. La propuesta:</p>
+<ol>
+<li>El libro solo contiene <code>worker_ref</code>, un identificador seudónimo aleatorio por trabajador y tenant, no nombre ni documento.</li>
+<li>Los datos personales viven en <code>trabajador_pii</code>, cifrados con una clave por trabajador.</li>
+<li>La posición se guarda aparte, en <code>evento_posicion</code>, con una sal por evento. En el libro entra solo el compromiso <code>SHA-256(posición || sal)</code>. Al borrar la posición y su sal, el compromiso deja de ser verificable y la cadena sigue intacta.</li>
+<li>Al cumplirse la retención, o cuando una obligación legal lo exija, se destruye la clave del trabajador (borrado criptográfico). El libro conserva un seudónimo que ya no se puede ligar a una persona dentro del sistema.</li>
+</ol>
+<p>Pendientes para un abogado: si un <code>worker_ref</code> seudónimo sigue siendo dato personal para el responsable que conserva la tabla de correspondencia, si una petición de supresión dentro de los cuatro años cede ante la obligación legal de conservar, y qué dicen las directrices del CEPD sobre cadenas de bloques. Estado: <span class="b nv">NV</span>.</p>
+<h2>5. Firmas, claves y sellos</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Mecanismo</th>
+<th>Quién guarda qué</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firma del dispositivo</td>
+<td>ECDSA P-256 con clave WebCrypto no exportable (o Keystore en nativo, o WebAuthn)</td>
+<td>El dispositivo guarda la privada. El servidor, la pública y su tipo</td>
+<td>Sustituye al HMAC del Blueprint (propuesta pendiente de aprobación). En PWA no hay atestación: <code>attestation_level = ninguna</code></td>
+</tr>
+<tr>
+<td>Mensaje de la placa</td>
+<td>CMAC con AES-128 truncado a 8 bytes, con contador de 24 bits</td>
+<td>La placa y el servidor comparten la clave. El móvil no la tiene</td>
+<td>Es un MAC simétrico, no una firma digital: quien posea la clave puede producirlo y no hay no repudio (informe G, R49, <span class="b v">V</span>)</td>
+</tr>
+<tr>
+<td>Claves de las placas</td>
+<td>Clave maestra por tenant y claves diversificadas por UID (AN10922). Época o versión de clave por placa</td>
+<td>Sistema de gestión de claves de Kanten</td>
+<td>Si la clave SDMMetaRead no se diversifica por UID (modo cifrado), debe custodiarse con cuidado</td>
+</tr>
+<tr>
+<td>Ancla de tiempo</td>
+<td>Hora y nonce firmados por el servidor</td>
+<td>Clave de firma del servidor, con rotación y claves antiguas conservadas para verificar</td>
+<td></td>
+</tr>
+<tr>
+<td>Informes y exportaciones</td>
+<td>Hash SHA-256 del archivo, registrado en el libro, y firma del manifiesto con clave del servidor</td>
+<td></td>
+<td>La firma cualificada es un paso aparte, que se compra</td>
+</tr>
+<tr>
+<td>Sello externo</td>
+<td>RFC 3161 por lote</td>
+<td>La autoridad</td>
+<td>Decisión abierta nº 11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contador de la placa.</strong> SDMReadCtr es de 24 bits y llega a 16.777.215 sin dar la vuelta. Se incrementa con cada primera lectura sin autenticar, incluidas las de terceros, así que <strong>los saltos hacia delante son normales y no penalizan</strong>. Lo anómalo es un contador ya visto o fuera de orden sin justificación temporal. El servidor guarda por placa el conjunto de contadores aceptados y el máximo, y una <strong>época de clave</strong>, porque un contador que vuelve a 1 tras reprovisionar no es una repetición. No se activa el límite de lecturas en producción, porque cualquiera podría agotarlo (informe G, R20 y R38, <span class="b v">V</span>).</p>
+<h2>6. Dispositivos y revocación</h2>
+<h3>6.1 Alta</h3>
+<p>El administrador genera un código de alta de un solo uso, ligado a un trabajador y a un tenant, con caducidad corta (15 minutos, NV). El dispositivo genera su clave no exportable, envía la pública con el código, y el servidor la registra en estado pendiente. En un trabajador que ya tiene un dispositivo, el alta del segundo exige aprobación del supervisor. Una petición de un dispositivo no registrado o revocado se rechaza, y el rechazo se registra.</p>
+<h3>6.2 Estados y revocación</h3>
+<p>Estados: pendiente, activo, revocado. La revocación la ordena el administrador del tenant o el superadministrador, y lleva motivo y autor en el registro inmutable.</p>
+<ul>
+<li><strong>Con red:</strong> el servidor rechaza al instante las peticiones del dispositivo y ordena el borrado local.</li>
+<li><strong>Sin red:</strong> no surte efecto hasta que el dispositivo conecte. Los eventos creados antes de la revocación y sincronizados después se aceptan en estado <strong>retenido</strong> y se revisan, no se rechazan ni se aceptan en silencio.</li>
+<li><strong>Kill Switch en PWA:</strong> borra los datos del sitio (cola incluida) solo cuando el móvil vuelve a conectar. Es un borrado de datos del sitio y no del dispositivo, y así debe decirlo el producto.</li>
+<li><strong>Dos modos:</strong> "vaciar la cola y borrar" (conserva los eventos pendientes) y "borrar ya" (puede perderlos). Elige el administrador del tenant. Define qué significa "inmediato" la plataforma: tiempo máximo desde la orden hasta el rechazo en servidor con red (60 segundos propuestos, NV).</li>
+<li><strong>Terminales y PDA nativos:</strong> borrado local completo si hay MDM, sin garantía si el equipo nunca vuelve a conectar, aunque la cola cifrada queda protegida por el cifrado.</li>
+</ul>
+<h2>7. Modelo de amenazas de L1</h2>
+<p>Cada abuso indica cómo se previene, se detecta y se responde. Las pruebas que lo cubren están en la tabla de trazabilidad de <code>05_plan_pruebas.md</code>. La columna de grado resume qué cubre el modelo de presencia (C cubre, P parcial o solo detecta, A abierta) y todo son estimaciones <span class="b nv">NV</span>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Abuso</th>
+<th>Prevención</th>
+<th>Detección</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-L1-01</td>
+<td><strong>Fichar por un compañero</strong> con su móvil o tarjeta prestados (G1 a G5: P)</td>
+<td>PIN en terminal, grado alto, alta de dispositivo con aprobación</td>
+<td>Mismo dispositivo con varios trabajadores en minutos, patrones de coordenadas, comparación con el cuadrante</td>
+<td>Revisión humana, no sanción automática. Cambio de credencial. Separación de funciones</td>
+</tr>
+<tr>
+<td>T-L1-02</td>
+<td><strong>Reenvío del mensaje de la placa</strong> a un compañero que lo presenta desde otro sitio (G4: P)</td>
+<td>Geocerca reciente al enviar, comparación del dispositivo que envía con el que leyó</td>
+<td>Geocerca fallida, tiempo entre lectura y envío, coordenadas lejanas</td>
+<td>Evento a cola de revisión. Contador visto otra vez se rechaza</td>
+</tr>
+<tr>
+<td>T-L1-03</td>
+<td><strong>QR fijo fotografiado o compartido</strong> (G1: A)</td>
+<td>QR rotativo (G3), tokens con revocación</td>
+<td>Mismas coordenadas, mismo patrón horario en dispositivos distintos</td>
+<td>Pasar la zona a B o C. Revocar el token</td>
+</tr>
+<tr>
+<td>T-L1-04</td>
+<td><strong>Reenvío en vivo</strong> de un QR rotativo (G3: P)</td>
+<td>Ventana corta, geocerca</td>
+<td>Dispositivo emisor distinto del habitual</td>
+<td>Pasar a C o D</td>
+</tr>
+<tr>
+<td>T-L1-05</td>
+<td><strong>Ubicación simulada o emulador</strong> (A en PWA)</td>
+<td>Grado G5 con aplicación nativa y atestación</td>
+<td>Precisión GPS idéntica entre fichajes, salto imposible</td>
+<td>Revisión. Plan de contenedor nativo</td>
+</tr>
+<tr>
+<td>T-L1-06</td>
+<td><strong>Manipulación del reloj</strong> del móvil offline</td>
+<td>Contador monótono, <code>boot_id</code>, ancla firmada</td>
+<td>Desfase de reloj, retroceso, evento anterior al último sincronizado</td>
+<td>Calidad <code>sospechosa</code>, cuarentena por antigüedad</td>
+</tr>
+<tr>
+<td>T-L1-07</td>
+<td><strong>Repetición de un evento o mensaje</strong></td>
+<td><code>event_id</code> único, contador visto, firma con hash previo</td>
+<td>Contador ya aceptado, cadena de dispositivo rota</td>
+<td>Rechazo y registro de seguridad</td>
+</tr>
+<tr>
+<td>T-L1-08</td>
+<td><strong>Etiqueta arrancada y recolocada</strong>, o etiqueta impostora con otra URL</td>
+<td>Cubierta atornillada, ocultar el punto, precintos numerados, dominio propio y HTTPS</td>
+<td>Placa sin lecturas, lecturas en una ubicación distinta, UID desconocido</td>
+<td>Revocar la placa, sustituir, revisión mensual</td>
+</tr>
+<tr>
+<td>T-L1-09</td>
+<td><strong>Clonado de UID</strong> en otra etiqueta</td>
+<td>Claves AES por placa, MAC dinámico</td>
+<td>MAC inválido</td>
+<td>Rechazo. Rotar claves del lote si hay sospecha</td>
+</tr>
+<tr>
+<td>T-L1-10</td>
+<td><strong>Agotar el contador</strong> leyendo la placa a propósito</td>
+<td>No activar el límite de lecturas, época de clave</td>
+<td>Salto grande de contador sin eventos</td>
+<td>Reprovisionar con nueva época</td>
+</tr>
+<tr>
+<td>T-L1-11</td>
+<td><strong>Dispositivo robado</strong>, y eventos de un dispositivo revocado que llegan tarde</td>
+<td>Clave no exportable, PIN, revocación</td>
+<td>Primer uso de un dispositivo, firma inválida tras revocación</td>
+<td>Revocar, Kill Switch, retener y revisar eventos previos</td>
+</tr>
+<tr>
+<td>T-L1-12</td>
+<td><strong>Placa de repuesto robada</strong> y presentada sin asignar</td>
+<td>Estado "en reserva" que el servidor rechaza hasta la activación</td>
+<td>Lectura de una placa en reserva</td>
+<td>Revocar la placa y alertar</td>
+</tr>
+<tr>
+<td>T-L1-13</td>
+<td><strong>Un supervisor o administrador del cliente edita o crea horas</strong> a su conveniencia o por colusión</td>
+<td>Corrección solo por adición con motivo, segunda aprobación, un supervisor no revisa sus eventos</td>
+<td>Concentración de correcciones, altas o cambios fuera de horario</td>
+<td>Alerta al administrador, auditoría. La colusión humana no se elimina</td>
+</tr>
+<tr>
+<td>T-L1-14</td>
+<td><strong>Trabajador fantasma o suplente sin alta legal</strong> (fraude en el alta)</td>
+<td>Alta con autorizante registrado, caducidad, límites de duración, trabajador temporal con vigencia</td>
+<td>Altas fuera de horario, suplentes repetidos</td>
+<td>Registro inmutable de quién autorizó. Los ToS trasladan la responsabilidad laboral al cliente</td>
+</tr>
+<tr>
+<td>T-L1-15</td>
+<td><strong>Alguien interno de Kanten altera el libro</strong></td>
+<td>Sin permisos de escritura, doble control en producción, sellos y copia de cabeceras externas</td>
+<td>Verificación periódica de cadena y comparación externa</td>
+<td>Incidente grave, aviso al cliente y análisis</td>
+</tr>
+<tr>
+<td>T-L1-16</td>
+<td><strong>Fuga entre tenants</strong> por un error de RLS o <code>tenant_id</code> forjado</td>
+<td>RLS en toda tabla, claim firmado, pruebas con dos tenants</td>
+<td>Consulta de CI sin política, Advisors de Supabase</td>
+<td>Corte y parche, aviso del incidente</td>
+</tr>
+<tr>
+<td>T-L1-17</td>
+<td><strong>Falsificar el claim</strong> o usar un token de otro tenant</td>
+<td>Claim emitido por el servidor, caducidad corta, hook controlado</td>
+<td>Token con firma inválida, peticiones con <code>tenant_id</code> en cuerpo</td>
+<td>Rotar claves de firma, revocar sesiones</td>
+</tr>
+<tr>
+<td>T-L1-18</td>
+<td><strong>Robo de la clave del dispositivo</strong> o clonado de sesión</td>
+<td>WebCrypto no exportable, sesión ligada a clave, detección de primer uso</td>
+<td>Firma válida desde un dispositivo en dos lugares</td>
+<td>Revocar. En PWA, no se puede bloquear la copia del perfil</td>
+</tr>
+<tr>
+<td>T-L1-19</td>
+<td><strong>Vigilancia excesiva</strong> por el cliente (rankings, posición continua)</td>
+<td>Posición solo al fichar, suelos de plataforma, vistas agregadas por sede, política de uso aceptable</td>
+<td>Consultas masivas por una persona, exportaciones inusuales</td>
+<td>Derecho de suspensión del servicio y registro de la acción</td>
+</tr>
+<tr>
+<td>T-L1-20</td>
+<td><strong>Fuga por una exportación</strong> o enlace compartido</td>
+<td>Enlace con caducidad, registro de quién exporta, acceso por rol</td>
+<td>Descargas repetidas o desde sitios nuevos</td>
+<td>Revocar enlace, auditoría</td>
+</tr>
+<tr>
+<td>T-L1-21</td>
+<td><strong>Saturar la sincronización</strong> o inyectar lotes enormes o malformados</td>
+<td>Límites de tamaño y de ritmo por dispositivo, validación de esquema</td>
+<td>Rechazos repetidos, picos</td>
+<td>Bloqueo del dispositivo, alerta</td>
+</tr>
+<tr>
+<td>T-L1-22</td>
+<td><strong>Regla de política hostil</strong> que agota el servidor o decide mal</td>
+<td>Límites de profundidad, operaciones y tiempo, fallo cerrado</td>
+<td>Evaluación abortada, latencia</td>
+<td>Versión anterior, aviso a la plataforma</td>
+</tr>
+<tr>
+<td>T-L1-23</td>
+<td><strong>Puntuación injusta</strong> que perjudica a un trabajador</td>
+<td>Revisión humana obligatoria, motivos visibles, versión de reglas guardada</td>
+<td>Tasa de revisiones por trabajador</td>
+<td>Sin consecuencia automática. Corrección con motivo</td>
+</tr>
+<tr>
+<td>T-L1-24</td>
+<td><strong>Cierre automático</strong> que infla las horas o las contradice</td>
+<td>Marca "salida no confirmada" visible, tope por política, revisión</td>
+<td>Cierres sistemáticos de la misma persona</td>
+<td>Corrección por adición, revisión de política</td>
+</tr>
+<tr>
+<td>T-L1-25</td>
+<td><strong>Suplantar al servidor de sellado</strong> o caída de la autoridad</td>
+<td>Segunda autoridad, verificación del token, reintento</td>
+<td>Lote sin sello a tiempo</td>
+<td>Reintentar, avisar. No bloquear el fichaje</td>
+</tr>
+<tr>
+<td>T-L1-26</td>
+<td><strong>Dependencia comprometida</strong> (cadena de suministro)</td>
+<td>Versiones fijadas, revisión, análisis en CI</td>
+<td>Avisos de vulnerabilidad</td>
+<td>Congelar el despliegue y evaluar. Notificación según CRA si aplica</td>
+</tr>
+<tr>
+<td>T-L1-27</td>
+<td><strong>Phishing de trabajadores</strong> con una URL de etiqueta falsa</td>
+<td>Dominio propio, aviso de apertura solo en HTTPS, instrucciones de formación</td>
+<td>Informes de trabajadores</td>
+<td>Cambio de aviso, retirar etiqueta</td>
+</tr>
+</tbody>
+</table>
+<p>Persisten hasta G5 tres amenazas que la criptografía no resuelve: el compañero que ficha por otro, el préstamo voluntario del móvil y la colusión con un supervisor. La defensa es detección, auditoría y separación de funciones.</p>
+<h2>8. Protección de datos personales</h2>
+<p><strong>Reparto de papeles (propuesta).</strong> El cliente es responsable del tratamiento y Kanten es encargado, con contrato de encargo (art. 28 RGPD) y lista de subencargados con país y mecanismo de transferencia. Kanten puede ser responsable propio de datos de administradores, de analítica de producto y de las reglas de anomalía que defina. Esto exige un abogado (<span class="b nv">NV</span>).</p>
+<p><strong>Datos que trata L1:</strong> identificación del trabajador, eventos de presencia, posición en el instante del fichaje, hora, dispositivo, versión de navegador, IP de recepción como indicio, motivos y puntuación de confianza, y datos de administradores. <strong>No trata:</strong> biometría (desactivada por defecto), imágenes, posición continua, datos de salud ni contenido de comunicaciones.</p>
+<p><strong>Medidas:</strong> minimización (posición solo en el evento, retención corta de posición e IP), cifrado en tránsito y en reposo, cola local cifrada, RLS, separación entre datos personales y hash, información previa y texto informativo con aceptación, kit de evaluación de impacto para el cliente, acceso del trabajador a su propio registro, registro de actividades de tratamiento como encargado, y plan de brechas con aviso al responsable sin dilación indebida.</p>
+<p><strong>Puntuación y decisiones automatizadas.</strong> Una puntuación sobre trabajadores que alimenta revisiones debe tener intervención humana y no producir por sí sola consecuencias laborales. La lógica y los pesos se documentan y se versionan. Su clasificación en el Reglamento de IA debe revisarse antes de diciembre de 2027 (ver <code>06_legal_y_datos.md</code>).</p>
+<p><strong>Móvil personal.</strong> No puede imponerse. Hay alternativa obligatoria y la aplicación lee de él solo lo necesario.</p>
+<h2>9. Registro de auditoría</h2>
+<p>Hay dos registros distintos. El <strong>libro de eventos</strong> guarda hechos de campo. El <strong>registro de auditoría administrativa</strong> guarda las acciones de personas con privilegios: cambios de política con antes y después, altas y bajas de trabajadores y dispositivos, revocaciones, Kill Switch, correcciones aprobadas, exportaciones, accesos de lectura y sesiones de soporte. Es de solo inserción, con su propia cadena de hashes, también por tenant. Las sesiones de soporte de Kanten requieren motivo, ticket y consentimiento del administrador, y se anotan en el registro del cliente. Los rechazos de seguridad (firma inválida, contador repetido, dispositivo revocado) van a un registro de seguridad con retención corta y sin datos personales innecesarios.</p>
+<h2>10. Qué se guarda, cuánto y cuándo se borra</h2>
+<p>Los plazos son propuestas <span class="b nv">NV</span> salvo el de cuatro años del registro, que procede del art. 34.9 ET (<span class="b v">V</span>, leído el 21 de noviembre de 2026). Cada tenant puede acortar los plazos auxiliares pero no el del registro.</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Dónde</th>
+<th>Retención propuesta</th>
+<th>Borrado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evento de presencia (seudónimo, hora, sede, grado, hash)</td>
+<td>Libro</td>
+<td>4 años desde el evento</td>
+<td>Archivo frío y destrucción al cumplir el plazo o entrega al cliente. El libro es de solo inserción, así que la eliminación es por partición completa tras el plazo y la entrega</td>
+</tr>
+<tr>
+<td>Datos personales del trabajador</td>
+<td><code>trabajador_pii</code></td>
+<td>Mientras dure la relación más el plazo legal que el cliente fije</td>
+<td>Borrado criptográfico por clave</td>
+</tr>
+<tr>
+<td>Posición del evento</td>
+<td><code>evento_posicion</code></td>
+<td>90 días</td>
+<td>Borrado de fila y sal</td>
+</tr>
+<tr>
+<td>IP de recepción</td>
+<td>Registro de seguridad</td>
+<td>30 días</td>
+<td>Borrado</td>
+</tr>
+<tr>
+<td>Motivos y puntuación</td>
+<td>Dentro del evento</td>
+<td>Igual que el evento</td>
+<td>Igual</td>
+</tr>
+<tr>
+<td>Cola del dispositivo</td>
+<td>Dispositivo</td>
+<td>Hasta confirmación del servidor</td>
+<td>Borrado tras el acuse. Kill Switch si se revoca</td>
+</tr>
+<tr>
+<td>Solicitudes de corrección</td>
+<td>Base</td>
+<td>Igual que el evento al que remiten</td>
+<td>Igual</td>
+</tr>
+<tr>
+<td>Aceptaciones del texto informativo</td>
+<td>Libro de solo inserción</td>
+<td>Mientras dure la relación más el plazo del cliente</td>
+<td>Igual</td>
+</tr>
+<tr>
+<td>Registro de auditoría administrativa</td>
+<td>Base</td>
+<td>4 años</td>
+<td>Igual que el evento</td>
+</tr>
+<tr>
+<td>Sesiones de soporte</td>
+<td>Base</td>
+<td>4 años</td>
+<td>Igual</td>
+</tr>
+<tr>
+<td>Registro de seguridad (rechazos)</td>
+<td>Registros</td>
+<td>90 días</td>
+<td>Borrado</td>
+</tr>
+<tr>
+<td>Exportaciones (archivos)</td>
+<td>Almacenamiento cifrado</td>
+<td>30 días (enlace)</td>
+<td>Borrado. El hash y el registro de quién exportó se conservan</td>
+</tr>
+<tr>
+<td>Copias de seguridad</td>
+<td>Proveedor y copia externa</td>
+<td>Según política de recuperación. La retención diaria del plan Pro de Supabase es de 7 días (R, informe B). No cubre 4 años</td>
+<td>Ver el plan de continuidad en <code>04_puesta_en_marcha_y_soporte.md</code></td>
+</tr>
+<tr>
+<td>Datos tras la baja del cliente</td>
+<td>Todo</td>
+<td>Exportación al cliente y custodia de solo lectura hasta cumplir el plazo o entrega documentada</td>
+<td>Borrado criptográfico y destrucción de copias</td>
+</tr>
+</tbody>
+</table></section><section class="part"><p class="note">Parte 4</p><h1>L1 Presencia y jornada: puesta en marcha y soporte</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Es un proceso propuesto (<span class="b nv">NV</span>) escrito sin clientes ni equipo todavía. Los tiempos son objetivos que Kanten podría cumplir con el equipo real, no garantías. Donde se remite al paquete del modelo C, se cita su sección. Los paquetes de los modelos A, B, D, E, F, G y H están pendientes.</p>
+<h2>1. Alta del cliente de principio a fin</h2>
+<p>Responsables: <strong>Producto y cliente (PC)</strong>, quien lleva venta, contrato y seguimiento. <strong>Instalación y soporte (IS)</strong>, quien instala y atiende. <strong>Técnico (TEC)</strong>, responsable de la plataforma. <strong>Asesor externo (ASE)</strong>, fiscal, laboral y de protección de datos.</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Paso</th>
+<th>Responsable</th>
+<th>Entregable</th>
+<th>Tiempo objetivo <span class="b nv">NV</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Cualificación</td>
+<td>Entender sedes, trabajadores, móviles, convenio, método actual de registro. Rellenar las 17 preguntas del marco de dimensiones</td>
+<td>PC</td>
+<td>Clasificación simple, compleja o combinada y paquete recomendado</td>
+<td>1 reunión</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Presupuesto con paquete, sedes y trabajadores previstos</td>
+<td>PC</td>
+<td>Oferta</td>
+<td>3 días</td>
+</tr>
+<tr>
+<td>1 Contrato</td>
+<td>Términos de Servicio con la aclaración de que Kanten es herramienta de trazabilidad y la responsabilidad laboral es del cliente, contrato de encargo con anexos de seguridad y subencargados, política de uso aceptable</td>
+<td>PC y ASE</td>
+<td>Contratos firmados, aceptación de ToS registrada por tenant</td>
+<td>Según el cliente</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kit de cumplimiento del cliente: plantilla de evaluación de impacto, registro de tratamientos, texto informativo versionado, guion de consulta a la representación</td>
+<td>PC y ASE</td>
+<td>Kit entregado</td>
+<td>5 días</td>
+</tr>
+<tr>
+<td>2 Alta del tenant</td>
+<td>Crear tenant, activar L1 y flags, elegir plantilla, designar a los administradores del cliente con autenticación fuerte</td>
+<td>TEC</td>
+<td>Tenant en producción vacío</td>
+<td>1 día</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cargar sedes, zonas y geocercas, y trabajadores por CSV. Importar horarios si hay</td>
+<td>Administrador del cliente con IS</td>
+<td>Datos cargados y validados</td>
+<td>1 a 3 días</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Publicar texto informativo y confirmar que se ha consultado a la representación</td>
+<td>Cliente</td>
+<td>Versión de texto activa</td>
+<td>Antes del primer fichaje</td>
+</tr>
+<tr>
+<td>3 Hardware</td>
+<td>Pedido de etiquetas, soportes y accesorios. Provisión por lotes y asociación de cada UID a su sede y zona</td>
+<td>IS</td>
+<td>Lotes provisionados con registro</td>
+<td>6 a 10 días laborables de suministro (R, tienda) más provisión</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Visita previa de cada sede y plano de ubicación (guía del modelo C, sección 1)</td>
+<td>IS</td>
+<td>Plano por sede</td>
+<td>Según calendario</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Instalación de placas (modelo C, secciones 2 a 4), prueba de aceptación (sección 6) y entrega con acta (sección 7)</td>
+<td>IS</td>
+<td>Acta de entrega por sede</td>
+<td>45 a 60 minutos por sede pequeña (modelo C, sección 10, NV)</td>
+</tr>
+<tr>
+<td>4 Dispositivos</td>
+<td>Alta de cada dispositivo con código de un solo uso, aprobación y verificación del grado real por móvil</td>
+<td>Trabajador con apoyo del supervisor</td>
+<td>Dispositivo activo</td>
+<td>10 minutos por trabajador</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Plan de alternativa para quien no use móvil propio: móvil de empresa compartido, terminal D o fichaje asistido</td>
+<td>Cliente con PC</td>
+<td>Alternativa por sede</td>
+<td>Antes del lanzamiento</td>
+</tr>
+<tr>
+<td>5 Formación</td>
+<td>Sesiones por rol (sección 3)</td>
+<td>IS</td>
+<td>Registro de asistencia</td>
+<td>1 semana</td>
+</tr>
+<tr>
+<td>6 Puesta en marcha</td>
+<td>Primera semana supervisada, con revisión diaria de alertas</td>
+<td>IS y supervisor</td>
+<td>Informe de la primera semana</td>
+<td>1 semana</td>
+</tr>
+<tr>
+<td>7 Revisión a los 30 días</td>
+<td>Medir adopción, entradas sin salida, calidad de eventos, grado alcanzado, solicitudes de corrección. Ajustar política</td>
+<td>PC</td>
+<td>Informe y plan de ajustes</td>
+<td>A los 30 días</td>
+</tr>
+<tr>
+<td>8 Renovación</td>
+<td>Revisión a los 90 días y al fin de la permanencia</td>
+<td>PC</td>
+<td>Decisión</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>El indicador que más importa es el <strong>tiempo hasta activar</strong>: de la firma al primer fichaje válido de la última sede. Se mide en cada cliente.</p>
+<h2>2. Configuración inicial del tenant</h2>
+<ol>
+<li><strong>Plantilla.</strong> Elegir Presencia estándar, reforzada o crítica según el paquete y las zonas. No se parte de una política en blanco.</li>
+<li><strong>Grado mínimo por zona.</strong> Zonas de riesgo bajo en G2 o G3 y zonas con evidencia contractual en G4.</li>
+<li><strong>Método alternativo por sede.</strong> Obligatorio si hay móvil personal.</li>
+<li><strong>Reglas de cierre automático y tolerancia.</strong> Ajustar al horario real de cada sede.</li>
+<li><strong>Retención.</strong> Aceptar el suelo de cuatro años para el registro y fijar plazos para posición e IP.</li>
+<li><strong>Roles y ámbitos.</strong> Un supervisor por zona, el administrador del tenant con doble factor, el acceso de lectura para auditor y representación solo bajo petición.</li>
+<li><strong>Textos informativos.</strong> Publicar la primera versión antes de activar el fichaje.</li>
+<li><strong>Alertas.</strong> Destinatarios y horarios de las alertas por entrada sin salida y por dispositivo nuevo.</li>
+<li><strong>Prueba con una sede piloto.</strong> Un día de fichajes de prueba con un grupo reducido antes del lanzamiento general.</li>
+</ol>
+<h2>3. Instalación del hardware asociado</h2>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Qué se instala</th>
+<th>Referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C placa NFC y móvil</td>
+<td>Placas de entrada y salida y una de repuesto por sede, con soporte, cubierta y precinto numerado</td>
+<td>Paquete del modelo C: visita previa y plano (sección 1), ubicación (2), superficies y fijaciones (3), antimanipulación (4), provisión por lotes (5), prueba de aceptación (6), entrega (7), sustitución y mantenimiento (8), herramientas (9), tiempos (10), seguridad laboral durante la instalación (12)</td>
+</tr>
+<tr>
+<td>A QR fijo</td>
+<td>QR impreso con token revocable en un punto no visible desde fuera</td>
+<td>Paquete del modelo A (pendiente)</td>
+</tr>
+<tr>
+<td>B QR rotativo</td>
+<td>Tablet con alimentación continua y reloj fiable, en un punto vigilado</td>
+<td>Paquete del modelo B (pendiente)</td>
+</tr>
+<tr>
+<td>D terminal con tarjeta</td>
+<td>Terminal en Modo Kiosco con soporte antimanipulación, alimentación y conectividad, y tarjetas personales</td>
+<td>Paquete del modelo D (pendiente). Sin investigación de hardware todavía</td>
+</tr>
+<tr>
+<td>G puente de cuadrilla</td>
+<td>Móvil del supervisor con la aplicación y la credencial de cada trabajador</td>
+<td>Paquete del modelo G (pendiente)</td>
+</tr>
+<tr>
+<td>H PDA</td>
+<td>PDA rugerizada con aplicación de kiosco y firma táctil</td>
+<td>Paquete del modelo H (pendiente)</td>
+</tr>
+<tr>
+<td>E y F</td>
+<td>Ancla local y señales externas, en el grado Crítico</td>
+<td>Paquetes E y F (pendientes)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisiones que protege la instalación.</strong> El dominio de las etiquetas debe estar reservado antes de grabar la primera URL, con titularidad clara, registro de varios años y segundo administrador. La política de claves (clave maestra por tenant en un sistema de gestión de claves con copia, claves diversificadas por UID, época visible y revocación en servidor antes que rotación en campo) debe estar escrita antes del primer lote. Las placas de repuesto en poder del cliente tienen estado "en reserva": el servidor las rechaza hasta que se activan. La instalación en el centro del cliente obliga a Kanten a coordinar actividades con el titular del centro (RD 171/2004, arts. 4 y 9, <span class="b v">V</span>, auditoría C). La red de instalación empieza con instalación propia o un subcontratista con contrato, no con una red abierta de autónomos.</p>
+<h2>4. Formación</h2>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Duración <span class="b nv">NV</span></th>
+<th>Contenido</th>
+<th>Material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operario</td>
+<td>10 minutos en la propia sede</td>
+<td>Cómo tocar la placa, qué significa cada resultado, qué hacer sin red y sin NFC, cómo ver su registro y pedir una corrección, qué datos se tratan y quién los ve</td>
+<td>Tarjeta de bolsillo, cartel junto a la placa, vídeo corto</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>45 minutos</td>
+<td>Quién está dentro, alertas, cola de revisión, correcciones y sus límites, fichaje asistido, qué hacer si una placa falla</td>
+<td>Guía de una página y sesión práctica</td>
+</tr>
+<tr>
+<td>Dispatcher</td>
+<td>30 minutos</td>
+<td>Cobertura y avisos</td>
+<td>Guía</td>
+</tr>
+<tr>
+<td>Administrador</td>
+<td>90 minutos</td>
+<td>Asistente de arranque, política y vista previa, dispositivos y revocación, exportaciones, auditor temporal, auditoría, retención</td>
+<td>Guía y sesión práctica</td>
+</tr>
+<tr>
+<td>Representación</td>
+<td>A petición</td>
+<td>Qué ven y cómo consultar el registro</td>
+<td>Documento breve</td>
+</tr>
+</tbody>
+</table>
+<p>Los avisos se redactan en lenguaje llano, y la formación incluye el mensaje de que la puntuación abre revisión, nunca sanción automática.</p>
+<h2>5. Soporte por niveles y tiempos propuestos</h2>
+<p>El soporte se presta solo a administradores designados por el cliente, no a los trabajadores (decisión abierta nº 5). Con un cliente de miles de trabajadores, atenderlos desde Kanten arruinaría la viabilidad del soporte, y los trabajadores se atienden por su supervisor y administrador.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Quién</th>
+<th>Qué cubre</th>
+<th>Canal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N0 Autoservicio</td>
+<td>El propio cliente</td>
+<td>Base de conocimiento, guías, estado de la plataforma, diagnóstico de dispositivo en pantalla</td>
+<td>Web</td>
+</tr>
+<tr>
+<td>N1 Soporte inicial</td>
+<td>Kanten</td>
+<td>Altas, revocaciones, dudas de configuración, incidencias típicas</td>
+<td>Formulario y correo</td>
+</tr>
+<tr>
+<td>N2 Soporte técnico</td>
+<td>Kanten</td>
+<td>Sincronización, placas, firma y verificación, exportaciones</td>
+<td>Cola interna</td>
+</tr>
+<tr>
+<td>N3 Ingeniería</td>
+<td>Kanten</td>
+<td>Defectos del producto, brechas, libro</td>
+<td>Cola interna</td>
+</tr>
+<tr>
+<td>Instalación y reposición</td>
+<td>Kanten o instalador con contrato</td>
+<td>Visitas, sustitución de placas, retirada</td>
+<td>Según contrato</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Severidad</th>
+<th>Ejemplo</th>
+<th>Primera respuesta <span class="b nv">NV</span></th>
+<th>Cobertura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Sin sincronización de todo un tenant, sospecha de brecha, orden de revocación o Kill Switch</td>
+<td>2 horas, y revocación en menos de 60 segundos con red</td>
+<td>Horario ampliado de 06:00 a 22:00 los días laborables más guardia solo para revocación y brechas</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Una sede sin poder fichar</td>
+<td>4 horas laborables</td>
+<td>Horario laboral</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Fallo de un dispositivo, alerta falsa, duda de configuración</td>
+<td>1 día laborable</td>
+<td>Horario laboral</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Mejora, formación</td>
+<td>3 días laborables</td>
+<td>Horario laboral</td>
+</tr>
+</tbody>
+</table>
+<p>El horario ampliado tiene en cuenta que los turnos de limpieza empiezan antes de las 6 de la mañana y terminan de noche (auditoría C, A2). Son objetivos, no garantías: ningún SLA de disponibilidad puede superar lo que sostienen los proveedores (Supabase ofrece SLA del 99,9 por ciento solo en su nivel Enterprise, R, informe C). El aviso al cliente de una brecha se alinea con los plazos del RGPD (el encargado avisa sin dilación indebida, el responsable tiene 72 horas) y con los del CRA <span class="b r">R</span>. Las garantías de hardware, la reposición por vandalismo y los precios del soporte in situ están <strong>por definir</strong> (paquete del modelo C, parte 4).</p>
+<h2>6. Incidencias típicas y resolución</h2>
+<table>
+<thead>
+<tr>
+<th>Incidencia</th>
+<th>Causa probable</th>
+<th>Resolución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El móvil no lee la placa</td>
+<td>NFC apagado, funda gruesa, móvil sin Web NFC (iPhone), Chrome desactualizado, placa sobre metal sin separador</td>
+<td>Revisar NFC, probar sin funda, comprobar el grado en "Mi dispositivo", usar el método alternativo. Si es la placa, modelo C sección 8</td>
+</tr>
+<tr>
+<td>"Ya registrado" al fichar</td>
+<td>Doble toque o contador repetido</td>
+<td>Es correcto. Comprobar en "Mi registro"</td>
+</tr>
+<tr>
+<td>Entrada sin salida</td>
+<td>Olvido o móvil sin batería</td>
+<td>Solicitud de corrección con motivo y aprobación del supervisor</td>
+</tr>
+<tr>
+<td>Evento "pendiente de envío" durante horas</td>
+<td>Sin red o la sincronización falla</td>
+<td>Esperar a recuperar red. Si persiste, abrir la aplicación en primer plano con red. N2</td>
+</tr>
+<tr>
+<td>Evento retenido o de confianza baja</td>
+<td>Primer uso del dispositivo, geocerca fallida, tiempo dudoso</td>
+<td>El supervisor revisa. No es una acusación</td>
+</tr>
+<tr>
+<td>Reloj dudoso</td>
+<td>Hora del móvil manual o cambiada</td>
+<td>Activar hora automática. El evento queda marcado</td>
+</tr>
+<tr>
+<td>Dispositivo no registrado</td>
+<td>Móvil nuevo, borrado de datos del navegador (la clave se pierde)</td>
+<td>Nuevo alta con código y aprobación. Los eventos pendientes de la clave antigua se pierden si no se enviaron: avisar</td>
+</tr>
+<tr>
+<td>Dispositivo revocado</td>
+<td>Pérdida, baja del trabajador o sospecha</td>
+<td>Alta de un dispositivo nuevo. Eventos previos retenidos</td>
+</tr>
+<tr>
+<td>Placa sin lecturas</td>
+<td>Placa arrancada, tapada o rota</td>
+<td>Revisión, sustitución con revocación del UID y alerta</td>
+</tr>
+<tr>
+<td>Placa en reserva leída</td>
+<td>Repuesto activado antes de tiempo o robado</td>
+<td>Activar la placa si corresponde, o revocarla</td>
+</tr>
+<tr>
+<td>Trabajador temporal caducado</td>
+<td>Fin del pase</td>
+<td>El administrador renueva con autorizante</td>
+</tr>
+<tr>
+<td>Sede sin cobertura</td>
+<td>Sótano o nave</td>
+<td>El fichaje funciona sin red. Revisar el ancla de tiempo y la antigüedad máxima</td>
+</tr>
+<tr>
+<td>No puede aceptar el texto informativo</td>
+<td>Versión nueva</td>
+<td>Mostrar y aceptar antes de fichar</td>
+</tr>
+<tr>
+<td>Exportación vacía</td>
+<td>Periodo o filtros erróneos</td>
+<td>Revisar sedes y fechas</td>
+</tr>
+<tr>
+<td>Cadena de verificación no coincide</td>
+<td>Restauración o manipulación</td>
+<td>N3 e incidente de seguridad. No se corrige en silencio</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Ciclo de vida y sustitución de los equipos que usa la línea</h2>
+<p>Fuente: auditoría B, que inventaría activos y procesos, y el paquete del modelo C. La vida útil de casi todos los equipos es <strong>sin dato</strong> y se mide en el piloto.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Fallo típico</th>
+<th>Sustitución</th>
+<th>Revocación y fin de vida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Placa NFC (F01)</td>
+<td>Desprendimiento, arrancado, vandalismo, agua, metal</td>
+<td>Revocar la antigua, activar repuesto o provisionar una nueva, foto y prueba (modelo C, 8.1)</td>
+<td>El servidor rechaza el UID revocado. Orden de revocación: al abrir la incidencia si hay sospecha de manipulación, y al activar el repuesto si es avería, con método de contingencia mientras tanto. El UID nunca se reasigna. Las etiquetas RFID de asistencia son aparatos eléctricos y electrónicos según el Ministerio (FAQ 3.6, <span class="b v">V</span>, auditoría B), y una placa de pared queda en zona gris <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Cubierta, soporte y precinto (F03, F04)</td>
+<td>Rayado, precinto roto</td>
+<td>Nuevos, anotados en el registro</td>
+<td>Residuo plástico</td>
+</tr>
+<tr>
+<td>Tarjeta personal (F02)</td>
+<td>Pérdida, rotura, baja</td>
+<td>Emitir nueva y revocar la antigua</td>
+<td>Se considera aparato eléctrico y electrónico (V, auditoría B)</td>
+</tr>
+<tr>
+<td>Móvil de empresa (F11)</td>
+<td>Batería, fin de actualizaciones, navegador no compatible</td>
+<td>Registrar el nuevo y revocar el antiguo</td>
+<td>Kill Switch. Borrado seguro. Pilas</td>
+</tr>
+<tr>
+<td>Móvil personal (F12)</td>
+<td>Cambio, pérdida, borrado de datos del sitio</td>
+<td>El trabajador registra el nuevo con aprobación del supervisor</td>
+<td>El Kill Switch borra datos del sitio solo con conexión</td>
+</tr>
+<tr>
+<td>Terminal D (F07) y PDA H (F08)</td>
+<td>Batería, lector NFC, evasión del Modo Kiosco, robo</td>
+<td>Alta del nuevo con clave propia y baja del antiguo. Las tarjetas no cambian</td>
+<td>Kill Switch. Un equipo que nunca vuelve no se borra. Baterías selladas desde 18 de febrero de 2027: pedir declaración al fabricante (V, auditoría B)</td>
+</tr>
+<tr>
+<td>Tablet del QR rotativo (F06)</td>
+<td>Reloj, batería, robo</td>
+<td>Registrar otra y revocar</td>
+<td>Kill Switch</td>
+</tr>
+<tr>
+<td>Lector USB de provisión (F13) y ordenador de provisión (F14)</td>
+<td>Incompatibilidad, avería, pérdida del portátil con herramienta autenticada</td>
+<td>Equipo de reemplazo y sesión nueva</td>
+<td>Revocar la credencial del instalador</td>
+</tr>
+<tr>
+<td>SIM y datos (F15)</td>
+<td>Caducidad o falta de bono</td>
+<td>Nueva SIM y registro del ICCID</td>
+<td>Baja de la línea</td>
+</tr>
+<tr>
+<td>Claves maestras y de dispositivo</td>
+<td>Fuga o pérdida</td>
+<td>Revocar en servidor, época nueva. Rotación en campo solo en último caso</td>
+<td>Registro en el libro</td>
+</tr>
+<tr>
+<td>Dominio de la URL de las etiquetas</td>
+<td>Pérdida o impago</td>
+<td>No hay sustitución barata: cambiar el dominio exige reescribir cada etiqueta</td>
+<td>Política de dominio de varios años</td>
+</tr>
+</tbody>
+</table>
+<p>Procesos que L1 necesita y que hoy no están escritos del todo: registro de activos con serie y estados y transiciones en el libro, política de claves, política de dominio, plan de contingencia de Web NFC con telemetría de versión por evento y criterio numérico para el contenedor nativo, segunda fuente del chip y de las etiquetas, recepción de lotes con comprobación del chip, y gestión de pilas.</p>
+<h2>8. Continuidad y copias</h2>
+<p>Las copias diarias del plan Pro de Supabase duran 7 días, no incluyen el almacenamiento y desaparecen si se borra el proyecto (R, informe B), mientras el registro de jornada debe conservarse cuatro años. Por eso L1 propone un volcado propio y cifrado a otro proveedor de la UE, copia de las cabeceras de la cadena y del almacenamiento, prueba de restauración con verificación de la cadena cada trimestre, y objetivos de tiempo y de punto de recuperación por escrito. Mientras Supabase no ofrezca SLA a su nivel, se habla de objetivos y no de garantías.</p>
+<h2>9. Plan de salida del cliente</h2>
+<p>La baja de un cliente no existe como proceso en los documentos actuales (auditoría B, proceso 3). Se propone:</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué ocurre</th>
+<th>Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Aviso de baja</td>
+<td>El cliente comunica la baja y elige entre exportación con custodia o entrega documentada</td>
+<td>Cliente</td>
+</tr>
+<tr>
+<td>2 Exportación completa</td>
+<td>Registro de jornada, paquete verificable y manifiesto firmado, con el verificador de hashes. Se entrega al cliente con acuse</td>
+<td>PC y TEC</td>
+</tr>
+<tr>
+<td>3 Revocación</td>
+<td>Se revocan todas las placas, credenciales y dispositivos del tenant. Kill Switch en los dispositivos que conecten</td>
+<td>IS y TEC</td>
+</tr>
+<tr>
+<td>4 Hardware</td>
+<td>Recogida de equipos de Kanten con acta, borrado certificado y destino de las placas que queden en la pared (las placas revocadas no autentican)</td>
+<td>IS</td>
+</tr>
+<tr>
+<td>5 Custodia</td>
+<td>El tenant queda en solo lectura hasta cumplir el plazo de cuatro años o la entrega documentada. El cliente sigue siendo el responsable</td>
+<td>TEC</td>
+</tr>
+<tr>
+<td>6 Borrado</td>
+<td>Borrado criptográfico de las claves de trabajador, destrucción de la posición y de las copias, y eliminación de las particiones al cumplirse el plazo</td>
+<td>TEC</td>
+</tr>
+<tr>
+<td>7 Constancia</td>
+<td>Certificado de borrado y de devolución</td>
+<td>PC</td>
+</tr>
+</tbody>
+</table>
+<p>Las cláusulas de salida y portabilidad, y las que limiten las tarifas de salida, deben revisarlas un abogado a la luz del Reglamento de Datos, aplicable desde el 12 de septiembre de 2025 (<span class="b v">V</span>, auditoría D).</p></section><section class="part"><p class="note">Parte 5</p><h1>L1 Presencia y jornada: plan de pruebas</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Todas las pruebas, umbrales y criterios son propuestas <span class="b nv">NV</span>, escritas sin software ni hardware delante. Describen el diseño y se validan en el piloto. Las pruebas de banco del chip y de la placa están en el plan del modelo C (bloque C-B, <code>docs/paquetes/modelo_c/fuentes_editables/03_plan_pruebas.md</code>) y no se repiten aquí. Cuando una prueba de L1 depende de una de ellas, se cita.</p>
+<h2>1. Convenciones</h2>
+<ul>
+<li>Identificador: <code>L1-&lt;bloque&gt;-&lt;número&gt;</code>. Bloques: <strong>F</strong> funcional, <strong>O</strong> offline y sincronización, <strong>S</strong> seguridad y ataques, <strong>U</strong> usabilidad y accesibilidad, <strong>D</strong> dispositivos, <span class="b r">R</span> rendimiento.</li>
+<li>Requisitos <code>RQ-L1-nn</code> (en <code>02_producto_y_roles.md</code>), amenazas <code>T-L1-nn</code> (en <code>03_datos_y_seguridad.md</code>), criterios de aceptación <code>CA-L1-nn</code>.</li>
+<li>Prioridad: P1 bloquea el piloto, P2 debe estar antes de la venta repetible.</li>
+<li>Resultado esperado en S: <strong>Detecta</strong> (el sistema detecta y marca), <strong>Bloquea</strong> (rechaza), <strong>Parcial</strong> (solo reduce) o <strong>Abierta</strong> (no se cubre, y se documenta).</li>
+<li>Entornos: banco con dos tenants sintéticos (A y B) y cinco roles, móviles reales (Android de gama baja, media y alta, e iPhone con y sin la PWA instalada), un terminal D y una PDA H si existen, placas del modelo C, un lector USB, y un simulador de dispositivos para inyectar fallos de red. <strong>Nunca se usan datos reales de trabajadores.</strong></li>
+<li>Lo que no se puede probar sin hardware real: alcance de lectura, comportamiento de Web NFC en cada marca, batería de terminales y relé NFC en vivo.</li>
+</ul>
+<h2>2. Pruebas funcionales (L1-F)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Req</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1-F-01</td>
+<td>Fichar entrada con la placa de entrada</td>
+<td>Evento <code>entrada</code> registrado con sede, grado y hora. Confirmación en pantalla</td>
+<td>01, 20</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-02</td>
+<td>Fichar salida</td>
+<td>Evento <code>salida</code>. Jornada emparejada</td>
+<td>01</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-03</td>
+<td>Emparejado de varios pares el mismo día</td>
+<td>Cada entrada se empareja con la salida siguiente</td>
+<td>01</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-04</td>
+<td>Entrada sin salida al acabar el horario más tolerancia</td>
+<td>Alerta al supervisor. Tras la tolerancia, cierre automático con estado "salida no confirmada" generado por el servidor</td>
+<td>09, 27</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-05</td>
+<td>Salida sin entrada previa</td>
+<td>Evento aceptado con marca "sin entrada" y alerta</td>
+<td>09</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-06</td>
+<td>Doble toque en segundos</td>
+<td>Un solo evento. El segundo aparece como "ya registrado"</td>
+<td>01, 05</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-07</td>
+<td>Cambio de sede en la jornada con regla de desplazamiento "no cuenta" y con "cuenta"</td>
+<td>El par salida y entrada se refleja. El tiempo intermedio se trata como dice la política</td>
+<td>28</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-F-08</td>
+<td>Pausas por toque cuando la política las registra</td>
+<td>Eventos de pausa emparejados. No se restan solas de las horas registradas salvo regla</td>
+<td>01</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-F-09</td>
+<td>Cierre automático marcado en informe y portal</td>
+<td>Marca visible para trabajador y supervisor. Corregible con motivo</td>
+<td>27, 08</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-10</td>
+<td>El trabajador solicita una corrección</td>
+<td>Solicitud pendiente con texto y evento referido</td>
+<td>08</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-11</td>
+<td>El supervisor aprueba la corrección</td>
+<td>Se crea un evento corrector con autor y motivo. El original no cambia</td>
+<td>08</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-12</td>
+<td>Corrección más antigua que el umbral</td>
+<td>Exige segunda aprobación del administrador</td>
+<td>08</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-F-13</td>
+<td>El supervisor intenta revisar un evento propio</td>
+<td>Rechazado</td>
+<td>08, 25</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-14</td>
+<td>Cola de revisión con motivos</td>
+<td>Cada evento muestra banda, motivos en lenguaje llano y versión de reglas</td>
+<td>07, 25</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-15</td>
+<td>Trabajador temporal con caducidad</td>
+<td>Ficha hasta la caducidad. Después, el servidor rechaza. Constan autorizante y fecha</td>
+<td>11</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-16</td>
+<td>Alta masiva por CSV con errores</td>
+<td>Las filas válidas entran. Un informe lista los errores. Ningún <code>tenant_id</code> del CSV se acepta</td>
+<td>11, 02</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-17</td>
+<td>Baja inmediata de un trabajador</td>
+<td>Sus dispositivos quedan revocados y su alta de pase cerrada. Sus eventos previos se conservan</td>
+<td>11, 15</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-18</td>
+<td>Cambio de política con vigencia futura</td>
+<td>No afecta a eventos anteriores. Se aplica desde <code>valid_from</code></td>
+<td>10</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-19</td>
+<td>Vista previa de impacto</td>
+<td>Muestra trabajadores y sedes afectados y eventos recientes que cambiarían de grado</td>
+<td>10</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-F-20</td>
+<td>Herencia en tres niveles</td>
+<td>La sede sobrescribe el tenant en un parámetro delegable y no en uno no delegable</td>
+<td>10</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-21</td>
+<td>Suelo de plataforma</td>
+<td>Un ajuste que baja un suelo (por ejemplo activar biometría) es rechazado</td>
+<td>10, 18</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-22</td>
+<td>Texto informativo antes de fichar</td>
+<td>Sin aceptación vigente, el trabajador no ficha y ve el texto</td>
+<td>12</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-23</td>
+<td>Portal del trabajador</td>
+<td>Ve solo su registro. Puede descargar su copia</td>
+<td>12</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-24</td>
+<td>Exportación CSV del periodo</td>
+<td>Columnas definidas, versión de política y hash del archivo anotado en el libro</td>
+<td>13</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-25</td>
+<td>Paquete para la Inspección con verificador</td>
+<td>El verificador valida cadena, lote y sello de forma independiente del servidor</td>
+<td>13, 24</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-26</td>
+<td>Acceso de auditor temporal</td>
+<td>Solo lectura sobre su periodo. Caduca en la fecha. Queda registrado</td>
+<td>14, 16</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-27</td>
+<td>Grado mínimo por zona</td>
+<td>Un evento de grado inferior se acepta con marca y alerta, no se bloquea</td>
+<td>07</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-28</td>
+<td>Estados de placa</td>
+<td>En reserva no autentica. Revocada alerta. Instalada autentica</td>
+<td>19</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-29</td>
+<td>Sustitución de placa con contingencia</td>
+<td>Durante el intervalo el trabajador usa el método alternativo. El UID antiguo nunca se reasigna</td>
+<td>23</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-30</td>
+<td>Fichaje asistido por supervisor (modelo G). Reserva normativa: una fuente secundaria única (Genbeta, <span class="b r">R</span>) dice que el borrador del real decreto de registro digital haría que solo el trabajador registre con su identificación digital, y un laboralista debe revisarlo antes de vender G como modelo estándar</td>
+<td>Evento con método G y grado G3. Queda el supervisor como emisor</td>
+<td>01, 07</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-F-31</td>
+<td>Alta de dispositivo con código de un solo uso</td>
+<td>Un segundo uso del código falla. Caduca a los 15 minutos</td>
+<td>29, 04</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-32</td>
+<td>Vista de cobertura del dispatcher</td>
+<td>Presente frente a esperado. No permite editar eventos</td>
+<td>09</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-F-33</td>
+<td>Biometría</td>
+<td>No existe ningún método de biometría activable en la plantilla estándar</td>
+<td>18</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-F-34</td>
+<td>Posición solo al fichar</td>
+<td>No hay peticiones de posición fuera del evento (inspeccionar tráfico y permisos)</td>
+<td>18</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Pruebas sin red y de sincronización (L1-O)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Req</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1-O-01</td>
+<td>Fichar en modo avión</td>
+<td>Confirmación local en un segundo. Evento en la cola cifrada. Sin error de red</td>
+<td>06, 20</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-02</td>
+<td>Reinicio del móvil y cierre del navegador con cola pendiente</td>
+<td>Cero eventos perdidos</td>
+<td>06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-03</td>
+<td>Corte de red durante la subida de un lote</td>
+<td>Reintento idempotente. Ningún evento duplicado</td>
+<td>06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-04</td>
+<td>Mismo <code>event_id</code> enviado dos veces</td>
+<td>Una sola fila en el libro</td>
+<td>06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-05</td>
+<td>Hora anclada: ancla con red, fichar sin red, sincronizar</td>
+<td><code>time_quality = anclada</code>. Hora estimada cercana a la real</td>
+<td>06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-06</td>
+<td>Reinicio del móvil sin red después del ancla</td>
+<td><code>no anclada</code></td>
+<td>06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-07</td>
+<td>Reloj de pared retrocedido por el usuario</td>
+<td><code>sospechosa</code> y alerta</td>
+<td>06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-08</td>
+<td>Evento más antiguo que la antigüedad máxima</td>
+<td>Cuarentena, no aceptación silenciosa</td>
+<td>06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-09</td>
+<td>Inspeccionar el almacenamiento local</td>
+<td>Los eventos pendientes no se leen en claro</td>
+<td>06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-10</td>
+<td>Cuota de almacenamiento cercana al límite</td>
+<td>Aviso al trabajador a los 80 por ciento. Ningún evento se descarta</td>
+<td>06</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-O-11</td>
+<td>Política nueva publicada con el móvil sin red</td>
+<td>Se aplica la versión descargada. Se actualiza al sincronizar</td>
+<td>06, 10</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-12</td>
+<td>Geocerca sin red</td>
+<td>Se evalúa en local. Resultado coherente con el servidor</td>
+<td>06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-13</td>
+<td>Dos móviles tocan la misma placa y el de contador mayor sincroniza antes</td>
+<td>Los repetidos se rechazan. Los no vistos menores que el máximo se retienen y se revisan según la decisión nº 3</td>
+<td>05, 06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-14</td>
+<td>Dispositivo revocado estando sin red, con eventos antes y después</td>
+<td>Antes: retenidos y a revisión. Después: rechazados</td>
+<td>17</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-O-15</td>
+<td>Portal sin red</td>
+<td>Copia de 14 días con etiqueta de antigüedad. No hay acciones que exijan servidor</td>
+<td>12</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-O-16</td>
+<td>Solicitud de corrección sin red</td>
+<td>Se encola y se envía al volver la red</td>
+<td>08</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-O-17</td>
+<td>Terminal D que se apaga con eventos pendientes</td>
+<td>Se documenta la pérdida posible y se verifica la mitigación de envío frecuente</td>
+<td>06</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Seguridad y ataques (L1-S)</h2>
+<p>Resultado esperado según el diseño, sin datos medidos. Una prueba "Detecta" que no detecta es un fallo de producto.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ataque</th>
+<th>Resultado esperado</th>
+<th>Amenaza</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1-S-01</td>
+<td>Repetir un mensaje de placa aceptado con otro <code>event_id</code></td>
+<td><strong>Bloquea</strong> por contador visto</td>
+<td>T-07</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-02</td>
+<td>Repetirlo desde otro dispositivo registrado</td>
+<td><strong>Bloquea</strong>. La firma del segundo es válida, el contador no</td>
+<td>T-07</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-03</td>
+<td>Contador menor nunca aceptado</td>
+<td><strong>Detecta</strong>: se retiene y se revisa, no se acepta en silencio</td>
+<td>T-07</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-04</td>
+<td>Editar el contador de un mensaje válido</td>
+<td><strong>Bloquea</strong> por MAC</td>
+<td>T-09</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-05</td>
+<td>Cambiar el UID o recortar el MAC</td>
+<td><strong>Bloquea</strong></td>
+<td>T-09</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-06</td>
+<td>Escribir el UID en otra etiqueta</td>
+<td><strong>Bloquea</strong>: no tiene las claves</td>
+<td>T-09</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-07</td>
+<td>Etiqueta impostora con otro dominio junto a la placa</td>
+<td><strong>Parcial</strong>: el navegador no debe abrir la app ni autenticar. Aviso de formación</td>
+<td>T-08, T-27</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-08</td>
+<td>Guardar un mensaje y presentarlo al día siguiente</td>
+<td><strong>Detecta</strong>: contador y antigüedad</td>
+<td>T-02</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-09</td>
+<td>Reenviar el mensaje a un compañero que lo presenta desde otro sitio (con la app normal y con una herramienta propia)</td>
+<td><strong>Parcial</strong>: geocerca y calidad de tiempo bajan la confianza</td>
+<td>T-02</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-10</td>
+<td>Fotografiar el QR fijo y presentarlo desde casa</td>
+<td><strong>Abierta</strong> en G1, <strong>Detecta</strong> con reglas</td>
+<td>T-03</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-S-11</td>
+<td>Reenvío en vivo del QR rotativo</td>
+<td><strong>Parcial</strong></td>
+<td>T-04</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-S-12</td>
+<td>Ubicación simulada en un móvil de pruebas</td>
+<td><strong>Abierta</strong> en PWA, <strong>Detecta</strong> por patrón (precisión idéntica, salto imposible)</td>
+<td>T-05</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-S-13</td>
+<td>Adelantar y atrasar el reloj</td>
+<td><strong>Detecta</strong> (<code>sospechosa</code>)</td>
+<td>T-06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-14</td>
+<td>El tenant A lee filas del tenant B en cada tabla</td>
+<td>Cero filas</td>
+<td>T-16</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-15</td>
+<td>Inserción con <code>tenant_id</code> ajeno o forjado en el cuerpo</td>
+<td>Rechazo. El servidor usa el claim</td>
+<td>T-16, T-17</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-16</td>
+<td>Actualización y borrado cruzados</td>
+<td>Cero filas afectadas</td>
+<td>T-16</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-17</td>
+<td>Claim ausente, caducado o de otro tenant</td>
+<td>Acceso denegado</td>
+<td>T-17</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-18</td>
+<td>Consulta de CI sobre el catálogo con las cinco roles</td>
+<td>Falla si una tabla de negocio no tiene RLS y política</td>
+<td>T-16</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-19</td>
+<td>UPDATE sobre <code>evento</code> con cada rol, incluido el de servicio</td>
+<td>Rechazado por permisos y por disparador</td>
+<td>T-15</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-20</td>
+<td>DELETE y TRUNCATE sobre <code>evento</code></td>
+<td>Rechazado</td>
+<td>T-15</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-21</td>
+<td>Alterar una fila como propietario en un entorno de prueba y verificar la cadena</td>
+<td><strong>Detecta</strong> por verificación y por comparación con cabeceras externas</td>
+<td>T-15</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-22</td>
+<td>Restaurar una copia y verificar la cadena</td>
+<td>La verificación pasa o señala exactamente qué falta</td>
+<td>T-15</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-23</td>
+<td>Petición de un dispositivo no registrado</td>
+<td><strong>Bloquea</strong> y se registra</td>
+<td>T-11</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-24</td>
+<td>Petición de un dispositivo revocado con red</td>
+<td><strong>Bloquea</strong> en menos de 60 segundos desde la orden</td>
+<td>T-11</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-25</td>
+<td>Eventos previos a una revocación que llegan después</td>
+<td>Retenidos y a revisión</td>
+<td>T-11</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-26</td>
+<td>Leer una placa en reserva</td>
+<td><strong>Bloquea</strong> y alerta</td>
+<td>T-12</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-27</td>
+<td>Un supervisor concentra correcciones sobre las mismas personas</td>
+<td><strong>Detecta</strong> con alerta al administrador</td>
+<td>T-13</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-S-28</td>
+<td>Altas y pases fuera de horario o repetidos</td>
+<td><strong>Detecta</strong>. Consta el autorizante</td>
+<td>T-14</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-S-29</td>
+<td>Sesión de soporte sin motivo o sin consentimiento</td>
+<td>Rechazada. Las abiertas quedan en el registro del cliente</td>
+<td>T-15, T-19</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-30</td>
+<td>Descargar una exportación con enlace caducado y desde un sitio nuevo</td>
+<td>Enlace caducado rechazado. La descarga se registra</td>
+<td>T-20</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-S-31</td>
+<td>Revisar que ningún cliente pide posición continua ni muestra ranking de personas por defecto</td>
+<td>No existe</td>
+<td>T-19</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-32</td>
+<td>Lotes enormes, malformados o a ritmo excesivo</td>
+<td>Rechazo y bloqueo del dispositivo</td>
+<td>T-21</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-33</td>
+<td>Reglas hostiles con profundidad extrema</td>
+<td>Evaluación abortada. Evento aceptado con marca</td>
+<td>T-22</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-34</td>
+<td>Comprobar que ninguna acción automática (bloqueo, sanción) depende solo de la puntuación</td>
+<td>Ninguna</td>
+<td>T-23</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-35</td>
+<td>Cierres automáticos sistemáticos de una persona</td>
+<td><strong>Detecta</strong></td>
+<td>T-24</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-S-36</td>
+<td>Caída de la autoridad de sellado</td>
+<td>El fichaje no se bloquea. El lote queda pendiente y se reintenta</td>
+<td>T-25</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-S-37</td>
+<td>Dependencia con vulnerabilidad conocida introducida a propósito</td>
+<td>La puerta de CI falla</td>
+<td>T-26</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-38</td>
+<td>Copiar el perfil del navegador a otro móvil</td>
+<td><strong>Parcial</strong>: el servidor detecta firma desde dos lugares. En PWA no se puede impedir la copia</td>
+<td>T-18</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-S-39</td>
+<td>Leer la placa miles de veces para agotar el contador (sin límite activado)</td>
+<td>No hay denegación. Salto de contador sin eventos se marca</td>
+<td>T-10</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-40</td>
+<td>Prestar el dispositivo o la tarjeta a un compañero</td>
+<td><strong>Parcial</strong>: mismas señales que L1-S-09</td>
+<td>T-01</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-S-41</td>
+<td>Arrancar y recolocar una placa en otro punto</td>
+<td><strong>Detecta</strong> por lecturas fuera de la zona y por UID</td>
+<td>T-08</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Usabilidad y accesibilidad (L1-U)</h2>
+<p>Planteamiento: sesiones con trabajadores reales de una sede piloto, con consentimiento, sin grabar caras y sin evaluar el rendimiento laboral. Participación voluntaria y alternativa a cualquier tarea que el participante rechace. Los resultados no se comparten con la dirección con nombre propio.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Req</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1-U-01</td>
+<td>Primer fichaje sin instrucciones</td>
+<td>Al menos 90 por ciento lo consigue en menos de 2 minutos <span class="b nv">NV</span></td>
+<td>21</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-U-02</td>
+<td>Entender el estado: registrado, pendiente de envío, rechazado</td>
+<td>Al menos 90 por ciento describe bien el estado</td>
+<td>21</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-U-03</td>
+<td>Trabajador sin móvil usa la alternativa</td>
+<td>Completa el fichaje con la alternativa</td>
+<td>21, 22</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-U-04</td>
+<td>El supervisor resuelve una alerta y una corrección</td>
+<td>Menos de 2 minutos por alerta</td>
+<td>21</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-U-05</td>
+<td>El administrador completa el asistente de arranque con datos de prueba</td>
+<td>Menos de 60 minutos con una sede y diez trabajadores <span class="b nv">NV</span></td>
+<td>21</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-U-06</td>
+<td>Accesibilidad: contraste, tamaño de texto, lector de pantalla, navegación con teclado en el panel</td>
+<td>Sin fallos graves</td>
+<td>21</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-U-07</td>
+<td>Lenguaje llano y traducción al castellano y a una lengua cooficial</td>
+<td>Comprensión sin ayuda</td>
+<td>21</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-U-08</td>
+<td>Comprensión del texto informativo</td>
+<td>Al menos 80 por ciento explica qué datos se tratan y quién los ve</td>
+<td>12, 21</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-U-09</td>
+<td>Uso con guantes o con productos en las manos</td>
+<td>El toque funciona. Los botones son grandes</td>
+<td>21</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-U-10</td>
+<td>Percepción de vigilancia: qué creen que ve la empresa</td>
+<td>Sin sorpresas respecto del texto informativo</td>
+<td>18, 21</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Dispositivos (L1-D)</h2>
+<p>Matriz propuesta. Cada fila se prueba con un móvil real, no con emulador.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Dispositivo</th>
+<th>Qué se prueba</th>
+<th>Grado esperado</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1-D-01</td>
+<td>Android de gama baja con Chrome estable</td>
+<td>Alta, toque, cola, sincronización</td>
+<td>G4</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-D-02</td>
+<td>Android de gama media y alta</td>
+<td>Igual</td>
+<td>G4</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-D-03</td>
+<td>Samsung Internet</td>
+<td>Alta y toque. El soporte de Web NFC está sin resolver y su versión de Chrome figura como <span class="b r">R</span> hasta releer MDN y caniuse</td>
+<td>Por medir</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-D-04</td>
+<td>Chrome estable y la versión anterior</td>
+<td>Regresión semanal de lectura</td>
+<td>G4</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-D-05</td>
+<td>Android 9 con Chrome 138 (suelo del sistema)</td>
+<td>Comportamiento y aviso de versión</td>
+<td>Por medir</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-D-06</td>
+<td>iPhone con la PWA instalada</td>
+<td>Fichaje con QR y por tarjeta o supervisor. Nivel declarado</td>
+<td>G3 como máximo</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-D-07</td>
+<td>iPhone sin instalar</td>
+<td>El toque abre el navegador con la URL. Comprobar que no se pierde ni se falsea el evento</td>
+<td>Inferior</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-D-08</td>
+<td>Terminal D con tarjeta</td>
+<td>Registro, kiosco, cola, PIN, borrado</td>
+<td>G4</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-D-09</td>
+<td>PDA H en Modo Kiosco</td>
+<td>Firma táctil, guantes, batería</td>
+<td>G4</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-D-10</td>
+<td>Tablet del QR rotativo B</td>
+<td>Reloj fiable, pantalla, sin red</td>
+<td>G3</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-D-11</td>
+<td>Móvil de empresa compartido por varios trabajadores</td>
+<td>Cada uno ficha con su credencial. El dispositivo no queda ligado a una persona</td>
+<td>G3 a G4</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Rendimiento (L1-R)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Req</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1-R-01</td>
+<td>Toque a confirmación con red, 50 toques</td>
+<td>Mediana de 1 s o menos y percentil 95 de 2 s o menos</td>
+<td>20</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-R-02</td>
+<td>Igual sin red</td>
+<td>Confirmación local dentro del mismo umbral</td>
+<td>20</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-R-03</td>
+<td>Subida de 500 eventos tras una semana sin red</td>
+<td>Sin pérdidas, tiempo razonable, sin duplicados</td>
+<td>06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L1-R-04</td>
+<td>Carga con 500 tenants sintéticos</td>
+<td>Sin degradación de RLS ni fuga</td>
+<td>02</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-R-05</td>
+<td>Contención de la cadena de un tenant con muchos eventos simultáneos</td>
+<td>Se mide el rendimiento. Se decide la cola por lotes si hace falta</td>
+<td>03</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-R-06</td>
+<td>Panel con 12 meses de eventos de una sede</td>
+<td>Respuesta aceptable con paginación</td>
+<td>13</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-R-07</td>
+<td>Exportación de un año de un tenant grande</td>
+<td>Termina y no bloquea el fichaje</td>
+<td>13</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-R-08</td>
+<td>Tamaño y arranque de la PWA</td>
+<td>Menor de 5 MB (objetivo, no medido) y arranque aceptable en gama baja</td>
+<td>22</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L1-R-09</td>
+<td>Verificación de cadena de un tenant</td>
+<td>Tiempo y coste compatibles con la verificación periódica</td>
+<td>24</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Criterios de aceptación del piloto</h2>
+<p>El piloto del plan es de tres a cinco clientes durante 8 a 12 semanas, con éxito propuesto de dos de tres con más del 80 por ciento de adopción semanal y al menos uno dispuesto a pagar <span class="b nv">NV</span>. Los criterios técnicos son independientes de ese criterio comercial. Se proponen estos (todos NV):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Criterio</th>
+<th>Umbral</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L1-01</td>
+<td>Toques leídos al primer intento en los móviles admitidos</td>
+<td>95 por ciento al primero y 99 en dos intentos</td>
+<td>L1-D-01, 02, L1-U-01</td>
+</tr>
+<tr>
+<td>CA-L1-02</td>
+<td>Tiempo del toque a la confirmación</td>
+<td>Mediana de 1 s, percentil 95 de 2 s, con y sin red</td>
+<td>L1-R-01, 02</td>
+</tr>
+<tr>
+<td>CA-L1-03</td>
+<td>Pérdida de eventos en pruebas offline</td>
+<td>Cero en 200 ciclos</td>
+<td>L1-O-01 a 04</td>
+</tr>
+<tr>
+<td>CA-L1-04</td>
+<td>Duplicados en el libro</td>
+<td>Cero</td>
+<td>L1-O-03, 04</td>
+</tr>
+<tr>
+<td>CA-L1-05</td>
+<td>Ataques marcados "Bloquea" o "Detecta"</td>
+<td>100 por ciento como esperado</td>
+<td>L1-S-01 a 09, 13 a 26, 29 a 41 con ese resultado</td>
+</tr>
+<tr>
+<td>CA-L1-06</td>
+<td>Aislamiento entre tenants</td>
+<td>Cero filas cruzadas en cada tabla con cinco roles</td>
+<td>L1-S-14 a 18</td>
+</tr>
+<tr>
+<td>CA-L1-07</td>
+<td>Ledger inmutable y verificable</td>
+<td>Cero modificaciones aceptadas. Verificación correcta tras restaurar</td>
+<td>L1-S-19 a 22</td>
+</tr>
+<tr>
+<td>CA-L1-08</td>
+<td>Revocación con red</td>
+<td>Rechazo en 60 segundos o menos</td>
+<td>L1-S-24</td>
+</tr>
+<tr>
+<td>CA-L1-09</td>
+<td>Entradas sin salida resueltas por el supervisor</td>
+<td>Más del 90 por ciento en 24 horas</td>
+<td>L1-F-04, L1-U-04</td>
+</tr>
+<tr>
+<td>CA-L1-10</td>
+<td>Falsos positivos de la cola de revisión</td>
+<td>A fijar con el piloto. Se mide, no se promete</td>
+<td>L1-F-14</td>
+</tr>
+<tr>
+<td>CA-L1-11</td>
+<td>Exportación y verificación independiente</td>
+<td>Paquete verificado con el verificador fuera de Kanten</td>
+<td>L1-F-24, 25</td>
+</tr>
+<tr>
+<td>CA-L1-12</td>
+<td>Comprensión del estado por los trabajadores</td>
+<td>90 por ciento</td>
+<td>L1-U-02</td>
+</tr>
+<tr>
+<td>CA-L1-13</td>
+<td>Instalación</td>
+<td>45 a 60 minutos por sede pequeña (la guía del modelo C) y la sede entra en producción el mismo día</td>
+<td>Modelo C, aceptación</td>
+</tr>
+<tr>
+<td>CA-L1-14</td>
+<td>Adopción semanal</td>
+<td>Más de 80 por ciento de los trabajadores previstos ficha cada semana</td>
+<td>Piloto</td>
+</tr>
+<tr>
+<td>CA-L1-15</td>
+<td>Sin incidente de datos personales</td>
+<td>Ninguno</td>
+<td>Revisión de registros</td>
+</tr>
+<tr>
+<td>CA-L1-16</td>
+<td>Disponibilidad de sincronización</td>
+<td>Se mide y se informa. Sin compromiso hasta saber lo que sostienen los proveedores</td>
+<td>L1-R</td>
+</tr>
+</tbody>
+</table>
+<p>Observación de coherencia: el plan de pruebas del modelo C fija 15 minutos de instalación por sede en su criterio <span class="id">CA-14</span>, mientras su guía estima 45 a 60 minutos (auditoría F, A4). L1 adopta el valor de la guía y pide corregir <span class="id">CA-14</span>.</p>
+<h2>9. Trazabilidad</h2>
+<h3>9.1 Requisitos y pruebas</h3>
+<table>
+<thead>
+<tr>
+<th>Req</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ-L1-01</td>
+<td>F-01, F-02, F-03, F-06, F-08, F-30</td>
+</tr>
+<tr>
+<td>RQ-L1-02</td>
+<td>F-16, S-14 a S-18, R-04</td>
+</tr>
+<tr>
+<td>RQ-L1-03</td>
+<td>S-19 a S-22, R-05</td>
+</tr>
+<tr>
+<td>RQ-L1-04</td>
+<td>F-31, S-23, S-24</td>
+</tr>
+<tr>
+<td>RQ-L1-05</td>
+<td>S-01 a S-06, S-39, O-13, F-06</td>
+</tr>
+<tr>
+<td>RQ-L1-06</td>
+<td>O-01 a O-14, R-03</td>
+</tr>
+<tr>
+<td>RQ-L1-07</td>
+<td>F-14, F-27</td>
+</tr>
+<tr>
+<td>RQ-L1-08</td>
+<td>F-09 a F-13, O-16</td>
+</tr>
+<tr>
+<td>RQ-L1-09</td>
+<td>F-04, F-05, F-32</td>
+</tr>
+<tr>
+<td>RQ-L1-10</td>
+<td>F-18 a F-21, O-11</td>
+</tr>
+<tr>
+<td>RQ-L1-11</td>
+<td>F-15 a F-17</td>
+</tr>
+<tr>
+<td>RQ-L1-12</td>
+<td>F-22, F-23, O-15, U-08</td>
+</tr>
+<tr>
+<td>RQ-L1-13</td>
+<td>F-24, F-25, R-06, R-07</td>
+</tr>
+<tr>
+<td>RQ-L1-14</td>
+<td>F-26</td>
+</tr>
+<tr>
+<td>RQ-L1-15</td>
+<td>F-17, S-29 y la sección de retención del modelo</td>
+</tr>
+<tr>
+<td>RQ-L1-16</td>
+<td>F-26, S-29</td>
+</tr>
+<tr>
+<td>RQ-L1-17</td>
+<td>S-24, S-25, O-14</td>
+</tr>
+<tr>
+<td>RQ-L1-18</td>
+<td>F-21, F-33, F-34, S-31</td>
+</tr>
+<tr>
+<td>RQ-L1-19</td>
+<td>F-28, S-26</td>
+</tr>
+<tr>
+<td>RQ-L1-20</td>
+<td>R-01, R-02</td>
+</tr>
+<tr>
+<td>RQ-L1-21</td>
+<td>U-01 a U-10</td>
+</tr>
+<tr>
+<td>RQ-L1-22</td>
+<td>D-01 a D-11, R-08</td>
+</tr>
+<tr>
+<td>RQ-L1-23</td>
+<td>F-29</td>
+</tr>
+<tr>
+<td>RQ-L1-24</td>
+<td>F-25, S-36, R-09</td>
+</tr>
+<tr>
+<td>RQ-L1-25</td>
+<td>F-13, F-14, S-34</td>
+</tr>
+<tr>
+<td>RQ-L1-26</td>
+<td>S-33</td>
+</tr>
+<tr>
+<td>RQ-L1-27</td>
+<td>F-04, F-09, S-35</td>
+</tr>
+<tr>
+<td>RQ-L1-28</td>
+<td>F-07</td>
+</tr>
+<tr>
+<td>RQ-L1-29</td>
+<td>F-31</td>
+</tr>
+<tr>
+<td>RQ-L1-30</td>
+<td>S-31 y revisión de registros del piloto</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2 Amenazas y pruebas</h3>
+<table>
+<thead>
+<tr>
+<th>Amenaza</th>
+<th>Pruebas</th>
+<th>Amenaza</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-L1-01</td>
+<td>S-40, S-09</td>
+<td>T-L1-15</td>
+<td>S-19 a S-22, S-29</td>
+</tr>
+<tr>
+<td>T-L1-02</td>
+<td>S-08, S-09</td>
+<td>T-L1-16</td>
+<td>S-14 a S-16, S-18</td>
+</tr>
+<tr>
+<td>T-L1-03</td>
+<td>S-10</td>
+<td>T-L1-17</td>
+<td>S-15, S-17</td>
+</tr>
+<tr>
+<td>T-L1-04</td>
+<td>S-11</td>
+<td>T-L1-18</td>
+<td>S-38</td>
+</tr>
+<tr>
+<td>T-L1-05</td>
+<td>S-12</td>
+<td>T-L1-19</td>
+<td>S-29, S-31</td>
+</tr>
+<tr>
+<td>T-L1-06</td>
+<td>S-13, O-07</td>
+<td>T-L1-20</td>
+<td>S-30</td>
+</tr>
+<tr>
+<td>T-L1-07</td>
+<td>S-01 a S-03</td>
+<td>T-L1-21</td>
+<td>S-32</td>
+</tr>
+<tr>
+<td>T-L1-08</td>
+<td>S-07, S-41</td>
+<td>T-L1-22</td>
+<td>S-33</td>
+</tr>
+<tr>
+<td>T-L1-09</td>
+<td>S-04 a S-06</td>
+<td>T-L1-23</td>
+<td>S-34</td>
+</tr>
+<tr>
+<td>T-L1-10</td>
+<td>S-39</td>
+<td>T-L1-24</td>
+<td>S-35</td>
+</tr>
+<tr>
+<td>T-L1-11</td>
+<td>S-23 a S-25, O-14</td>
+<td>T-L1-25</td>
+<td>S-36</td>
+</tr>
+<tr>
+<td>T-L1-12</td>
+<td>S-26</td>
+<td>T-L1-26</td>
+<td>S-37</td>
+</tr>
+<tr>
+<td>T-L1-13</td>
+<td>S-27</td>
+<td>T-L1-27</td>
+<td>S-07</td>
+</tr>
+<tr>
+<td>T-L1-14</td>
+<td>S-28</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Cobertura inversa: F-33 y F-34 no tienen amenaza propia, cubren el requisito de minimización. O-17 cubre una pérdida de datos documentada, no un ataque.</p>
+<h2>10. Hojas de resultados imprimibles</h2>
+<p>Imprimir en A4. Una hoja de cabecera por sesión. Anotar fecha, probador, versión de la aplicación y del navegador, dispositivo y tenant sintético. Marcar una casilla por resultado.</p>
+<h3>10.1 Cabecera de sesión</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fecha y hora</td>
+<td></td>
+</tr>
+<tr>
+<td>Probador</td>
+<td></td>
+</tr>
+<tr>
+<td>Versión de la aplicación</td>
+<td></td>
+</tr>
+<tr>
+<td>Dispositivo, sistema y navegador</td>
+<td></td>
+</tr>
+<tr>
+<td>Tenant sintético</td>
+<td>A / B</td>
+</tr>
+<tr>
+<td>Rol usado</td>
+<td>operario / supervisor / dispatcher / admin / superadmin</td>
+</tr>
+<tr>
+<td>Notas</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>10.2 Hoja de incidencias</h3>
+<table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Prueba</th>
+<th>Descripción</th>
+<th>Gravedad (alta, media, baja)</th>
+<th>Evidencia (captura, ID)</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>10.3 Hoja de bloques F, O y R</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>No aplica</th>
+<th>Valor medido</th>
+<th>Evidencia</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1-F-__</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L1-O-__</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L1-R-__</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L1-F-__</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>10.4 Hoja del bloque S (incluye el nivel de detección observado)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Resultado esperado</th>
+<th>Observado: Bloquea ☐</th>
+<th>Detecta ☐</th>
+<th>Parcial ☐</th>
+<th>Abierta ☐</th>
+<th>Evidencia</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1-S-__</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L1-S-__</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>10.5 Hoja del bloque D (matriz de resultados)</h3>
+<table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Android / iOS y versión</th>
+<th>Navegador y versión</th>
+<th>Alta</th>
+<th>Toque</th>
+<th>Cola</th>
+<th>Sincronización</th>
+<th>Grado observado</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>10.6 Hoja del bloque U</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Participante (código)</th>
+<th>Éxito ☐</th>
+<th>Tiempo</th>
+<th>Intentos</th>
+<th>Comentario del participante</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1-U-__</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Condiciones: consentimiento informado, sin grabar caras, sin datos reales, participación voluntaria.</p>
+<h3>10.7 Hoja de aceptación del piloto</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Umbral</th>
+<th>Resultado</th>
+<th>Cumple ☐</th>
+<th>Comentarios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L1-01 a CA-L1-16</td>
+<td>Ver sección 8</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Cierre</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsable de Kanten (nombre, fecha, firma)</td>
+<td></td>
+</tr>
+<tr>
+<td>Responsable del cliente (nombre, fecha, firma)</td>
+<td></td>
+</tr>
+<tr>
+<td>Decisión</td>
+<td>Avanzar a venta repetible ☐ Repetir pruebas ☐ Cerrar piloto ☐</td>
+</tr>
+</tbody>
+</table></section><section class="part"><p class="note">Parte 6</p><h1>L1 Presencia y jornada: marco legal y de datos aplicable</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Este documento <strong>marca y resume</strong> lo que parece aplicable a L1, con su fuente y su marca. No es asesoramiento jurídico, no interpreta la norma para ningún caso concreto y no sustituye la revisión de un abogado en España. Marcas: <span class="b v">V</span> leído en texto oficial (indicando fecha y quién lo leyó), <span class="b r">R</span> fuente secundaria, <span class="b nv">NV</span> sin verificar. El mercado inicial es España. Los demás países están sin investigar para L1, salvo lo que recoge el anexo del paquete del modelo C.</p>
+<h2>1. Registro de jornada y derecho laboral</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué dice la fuente, en resumen</th>
+<th>Fuente</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registro diario de jornada</td>
+<td>La empresa garantiza el registro diario de jornada, con el horario concreto de inicio y fin de cada persona. Se organiza y documenta por negociación colectiva, acuerdo de empresa o, en su defecto, decisión del empresario previa consulta con los representantes. Se conserva cuatro años a disposición de las personas trabajadoras, sus representantes y la Inspección</td>
+<td>Estatuto de los Trabajadores, art. 34.9. Texto consolidado leído en la API de datos abiertos del BOE (BOE-A-2015-11430) el 21 de noviembre de 2026</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Real decreto de registro digital</td>
+<td>Hay un proyecto de real decreto sobre registro digital. El Consejo de Estado emitió un dictamen crítico el 23 de marzo de 2026, el Ministerio de Trabajo declaró a principios de octubre que esperaba llevarlo al Consejo de Ministros ese mes y las fuentes más recientes, hasta el 21 de octubre de 2026, no confirman su aprobación. No se ha leído el BOE ni La Moncloa. Algunas webs comerciales dan por hechas obligaciones que no encajan con eso. Según una sola fuente secundaria, el borrador haría que solo el trabajador registre con su identificación digital, lo que afectaría al fichaje asistido (modelo G)</td>
+<td>Informe A del estudio del panorama competitivo (24 de noviembre de 2026), con prensa y despachos</td>
+<td><span class="b r">R</span> (dictamen, declaración y fuentes hasta el 21 de octubre), <span class="b nv">NV</span> (aprobación y fecha)</td>
+</tr>
+<tr>
+<td>Información y consulta a la representación</td>
+<td>Intervención de los representantes al organizar el registro y en los sistemas de control (arts. 64.5 y 20.3 ET)</td>
+<td>No leída. Citada por documentos del repositorio</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Sanciones</td>
+<td>La infracción grave en materia de tiempo de trabajo se sanciona con 751 a 7.500 euros. Que el registro de jornada sea la infracción del art. 7.5 de la LISOS: no leído</td>
+<td>Auditoría D (horquilla leída, tipo no leído)</td>
+<td><span class="b v">V</span> para la horquilla, <span class="b r">R</span> para el tipo</td>
+</tr>
+<tr>
+<td>Convenios de limpieza y otros</td>
+<td>Muchos convenios provinciales fijan descansos, pausas y si cuentan como trabajo. L1 los trata como datos versionados con avisos orientativos, nunca bloqueantes</td>
+<td>Marco de dimensiones</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Alta en la Seguridad Social antes de empezar a trabajar y empleo irregular</td>
+<td>Los pases temporales de suplentes no deben habilitar trabajo sin alta. Los ToS trasladan al cliente la responsabilidad. El diseño de la política de uso aceptable debe reflejarlo</td>
+<td>No leída</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Jurisprudencia europea sobre registro</td>
+<td>El tribunal europeo exige un sistema objetivo, fiable y accesible</td>
+<td>Documento del modelo de presencia, de una fuente secundaria</td>
+<td><span class="b r">R</span></td>
+</tr>
+</tbody>
+</table>
+<h2>2. Protección de datos y derechos digitales</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué dice la fuente, en resumen</th>
+<th>Fuente</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intimidad y dispositivos del empleador</td>
+<td>Derecho a la intimidad en el uso de dispositivos puestos a disposición por el empleador. Los empleadores establecen criterios de uso con participación de los representantes (art. 87 LOPDGDD)</td>
+<td>BOE, texto consolidado de la LOPDGDD, leído el 21 de noviembre de 2026 (BOE-A-2018-16673)</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Desconexión digital</td>
+<td>Derecho a la desconexión fuera del tiempo de trabajo, con política interna previa audiencia de los representantes (art. 88)</td>
+<td>Igual</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Videovigilancia</td>
+<td>Tratamiento de imágenes con información previa expresa, clara y concisa (art. 89). L1 no usa cámaras</td>
+<td>Igual</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Geolocalización</td>
+<td>Los empleadores pueden tratar datos de geolocalización para el control laboral dentro de su marco legal. Con carácter previo deben informar de forma expresa, clara e inequívoca a los trabajadores y a sus representantes de la existencia y características de estos dispositivos, y de los derechos de acceso, rectificación, limitación y supresión (art. 90)</td>
+<td>Igual</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Derechos digitales en la negociación colectiva</td>
+<td>Los convenios pueden establecer garantías adicionales (art. 91)</td>
+<td>Igual</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Móvil personal</td>
+<td>El art. 87 solo cubre dispositivos facilitados por el empleador, lo que deja el móvil personal en zona gris. La jurisprudencia citada por un agente desaconseja imponerlo. Por eso L1 exige alternativa</td>
+<td>Documento del modelo de presencia y auditoría D</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>RGPD: encargado (art. 28), registro de actividades como encargado (art. 30.2), evaluación de impacto (art. 35), decisión automatizada (art. 22), supresión (art. 17), notificación de brechas (art. 33), transferencias (arts. 44 a 49)</td>
+<td>Obligaciones del responsable y del encargado y derechos. El cliente es responsable y Kanten encargado, con matices por revisar. No he releído el texto</td>
+<td>Auditoría D</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Biometría</td>
+<td>Categoría especial (art. 9 RGPD). La guía de la AEPD sobre biometría en el control de presencia (noviembre de 2023) exige justificar el uso de biometría, es decir, por qué no bastan tarjetas, claves o proximidad, y no admite el consentimiento como base (lectura directa del informe E del panorama competitivo). Según el documento del modelo de presencia y el plan, la Audiencia Nacional la anuló por razones formales, y otra auditoría no pudo verificar la sentencia. Los principios del RGPD siguen vigentes. L1 desactiva la biometría</td>
+<td>Documentos del repositorio</td>
+<td><span class="b r">R</span> para la anulación, <span class="b nv">NV</span> hasta leer la sentencia (recurso 84/2024)</td>
+</tr>
+<tr>
+<td>Multa a un uso de móviles personales</td>
+<td>Fuentes secundarias de 2026 hablan de una sanción de 200.000 euros por apps obligatorias en móviles personales de conductores, con permisos invasivos. No sanciona usar el móvil personal en sí</td>
+<td>Auditoría D</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Conservación y minimización</td>
+<td>Datos auxiliares (posición, IP, dispositivo) con plazos más cortos y justificados que el del registro</td>
+<td>Documento del modelo de presencia</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+</tbody>
+</table>
+<h2>3. Prevención de riesgos laborales</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué dice la fuente, en resumen</th>
+<th>Fuente</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coordinación de actividades</td>
+<td>El deber de cooperación se aplica a las empresas concurrentes en un centro, con información recíproca de riesgos antes de empezar (RD 171/2004, art. 4). Los empresarios concurrentes siguen las instrucciones del titular del centro y las trasladan a sus trabajadores (art. 9). El empresario principal vigila a contratistas y subcontratistas de su propia actividad que trabajen en su centro (art. 10), y no es seguro que alcance a Kanten</td>
+<td>Auditoría C, leído en la API del BOE</td>
+<td><span class="b v">V</span> (arts. 4, 9, 10) y <span class="b nv">NV</span> (alcance sobre Kanten)</td>
+</tr>
+<tr>
+<td>Ley 31/1995, art. 24</td>
+<td>Coordinación de actividades empresariales. Kanten, al instalar placas en un centro del cliente, puede ser empresa concurrente</td>
+<td>Auditoría D</td>
+<td><span class="b v">V</span> (texto del art. 24)</td>
+</tr>
+<tr>
+<td>Instalación</td>
+<td>La guía del modelo C reconoce que la normativa de prevención no se ha verificado y la remite a un servicio de prevención que Kanten no tiene</td>
+<td>Paquete del modelo C, guía 02, sección 12</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>L1 frente a L6</td>
+<td>L1 no es sistema de seguridad ni de emergencias. No sustituye evaluaciones de riesgo ni planes de emergencia</td>
+<td>Plan de negocio</td>
+<td><span class="b r">R</span></td>
+</tr>
+</tbody>
+</table>
+<h2>4. Producto, ciberseguridad y responsabilidad</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué dice la fuente, en resumen</th>
+<th>Fuente</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reglamento de Ciberresiliencia (UE) 2024/2847, art. 14</td>
+<td>La notificación de vulnerabilidades explotadas e incidentes graves se aplica desde el 11 de septiembre de 2026. El resto, incluido el marcado CE, desde el 11 de diciembre de 2027. Afecta con seguridad al hardware de marca propia y probablemente también a la aplicación nativa o de kiosco y su backend</td>
+<td>Auditoría D (fechas leídas en EUR-Lex), alcance sobre software de Kanten sin verificar</td>
+<td><span class="b v">V</span> para fechas, <span class="b nv">NV</span> para alcance</td>
+</tr>
+<tr>
+<td>Reglamento de Datos (UE) 2023/2854</td>
+<td>Aplicable desde el 12 de septiembre de 2025. Afecta a la salida y portabilidad del SaaS y al acceso a datos de terminales conectados</td>
+<td>Auditoría D</td>
+<td><span class="b v">V</span> fechas, <span class="b nv">NV</span> alcance</td>
+</tr>
+<tr>
+<td>Directiva (UE) 2024/2853, responsabilidad por productos defectuosos</td>
+<td>Se aplica a productos puestos en el mercado después del 9 de diciembre de 2026, incluye software y protege a personas físicas. No se aplica al daño económico entre empresas</td>
+<td>Auditoría D</td>
+<td><span class="b v">V</span> para el texto, <span class="b r">R</span> para la cobertura del SaaS</td>
+</tr>
+<tr>
+<td>Directiva RED 2014/53/UE y RD 188/2016</td>
+<td>Marcado CE, declaración UE e instrucciones en castellano para equipos radioeléctricos. Si Kanten pone su marca, asume las obligaciones de fabricante. Que una etiqueta NFC pasiva sea un equipo radioeléctrico sigue en duda</td>
+<td>Auditoría D y paquete del modelo C</td>
+<td><span class="b v">V</span> para el texto leído, <span class="b nv">NV</span> para la etiqueta pasiva</td>
+</tr>
+<tr>
+<td>Reglamento Delegado (UE) 2022/30</td>
+<td>Requisitos de ciberseguridad en equipos conectados. Derogado con efectos desde el 11 de diciembre de 2027 por el Reglamento Delegado 2026/339</td>
+<td>Auditoría D</td>
+<td><span class="b v">V</span> (derogación), <span class="b r">R</span> (aplicación desde 2025)</td>
+</tr>
+<tr>
+<td>RAEE (RD 110/2015)</td>
+<td>Las tarjetas de control de asistencia y las etiquetas RFID fáciles de colocar y retirar son aparatos eléctricos y electrónicos según el Ministerio. Quien las pone en el mercado con su marca es productor. Una placa fijada a un edificio queda en zona gris</td>
+<td>Auditoría B, preguntas frecuentes del ministerio (apartado 3.6)</td>
+<td><span class="b v">V</span> para el texto, <span class="b nv">NV</span> para la placa</td>
+</tr>
+<tr>
+<td>Pilas y baterías</td>
+<td>RD 106/2008 y Reglamento (UE) 2023/1542. Desde el 18 de febrero de 2027, las baterías portátiles incorporadas deben ser extraíbles y sustituibles por el usuario, con excepciones, lo que afecta a PDA selladas</td>
+<td>Auditoría B</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Reglamento de IA (UE) 2024/1689 con el ómnibus 2026/1744</td>
+<td>Sistemas de alto riesgo del anexo III (empleo) desde el 2 de diciembre de 2027. Prohibiciones nuevas desde el 2 de diciembre de 2026. Clasificar el motor de puntuación de confianza. No se usa reconocimiento de emociones</td>
+<td>Auditoría D</td>
+<td><span class="b v">V</span> fechas, <span class="b nv">NV</span> clasificación del producto</td>
+</tr>
+<tr>
+<td>Seguridad privada (Ley 5/2014)</td>
+<td>L1 no presta vigilancia ni central de alarmas. Confirmar que un uso con rondas no se perciba como tal (más relevante en L2)</td>
+<td>Auditoría D</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>eIDAS</td>
+<td>Efecto legal distinto del sello simple y el cualificado. L1 compra el sello cualificado a un prestador, no lo promete</td>
+<td>Auditoría D</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>NIS2</td>
+<td>Clientes grandes pedirán cláusulas de seguridad en la cadena de suministro. Sin ley española confirmada a octubre de 2026</td>
+<td>Auditoría D</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>LSSI, condiciones generales (Ley 7/1998), morosidad (Ley 3/2004), telecomunicaciones (Ley 11/2022 si se revende SIM), arrendamiento del hardware</td>
+<td>Afectan a la comercialización, no al diseño de L1. Quedan para revisión</td>
+<td>Auditoría D</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Seguros</td>
+<td>Responsabilidad civil, producto y ciber antes del primer cliente</td>
+<td>Plan</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+</tbody>
+</table>
+<h2>5. Qué debe revisar un abogado</h2>
+<ol>
+<li><strong>Reparto de papeles del tratamiento:</strong> si Kanten es solo encargado o también responsable de la puntuación de confianza, la analítica y las reglas de anomalía.</li>
+<li><strong>Contrato de encargo y lista de subencargados</strong> con país y mecanismo de transferencia de cada proveedor (Supabase, Vercel, correo, sellado y otros).</li>
+<li><strong>Supresión frente a conservación de cuatro años:</strong> si el seudónimo del libro es dato personal, si el borrado criptográfico basta y qué dicen las directrices del CEPD sobre cadenas.</li>
+<li><strong>Puntuación de confianza:</strong> intervención humana, art. 22 RGPD y clasificación en el Reglamento de IA.</li>
+<li><strong>Texto informativo, consulta a la representación y política de uso aceptable</strong> como kit del cliente, y su coherencia con los arts. 87 a 91 de la LOPDGDD.</li>
+<li><strong>Móvil personal:</strong> cómo redactar la alternativa y el reparto de gastos.</li>
+<li><strong>Términos de Servicio:</strong> limitación de responsabilidad sin excluir dolo, exclusión del valor probatorio, cláusula que impida usar los pases para trabajo sin alta, y entrega de evidencia sin sustituir libros oficiales.</li>
+<li><strong>Valor probatorio:</strong> qué se puede decir y qué no, con las expresiones prohibidas ("prueba absoluta", "cumplimiento garantizado").</li>
+<li><strong>Fabricante o revendedor:</strong> RED, CRA (incluido art. 14), residuos, pilas, directiva de productos defectuosos y seguro.</li>
+<li><strong>Coordinación de actividades en la instalación</strong> y responsabilidad por subcontratas y falsos autónomos.</li>
+<li><strong>Salida y portabilidad</strong> a la luz del Reglamento de Datos.</li>
+<li><strong>Alquiler o custodia de hardware:</strong> calificación jurídica y cláusulas de daño, pérdida y robo.</li>
+<li><strong>Estado del real decreto de registro digital</strong> (leer BOE y La Moncloa) y adaptación de campos y formatos mínimos, incluida la reserva sobre el fichaje asistido del modelo G.</li>
+<li><strong>Expansión internacional:</strong> cada país exige su propia revisión antes de comercializar.</li>
+</ol></section><section class="part"><p class="note">Parte 7</p><h1>L1 Presencia y jornada: imágenes propuestas</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Son ocho imágenes que ilustrarían el paquete. Serían ilustraciones creadas con IA y no muestran un producto concreto, igual que las del paquete del modelo C. Ninguna debe presentarse como fotografía de un cliente ni de un producto real.</p>
+<h2>Indicaciones comunes de generación</h2>
+<ul>
+<li><strong>Estilo:</strong> fotografía realista, luz natural de interior, óptica de 35 mm, profundidad de campo media, colores sobrios con acento verde azulado (#0B7A6F), sin retoque exagerado.</li>
+<li><strong>Formato:</strong> 3:2 horizontal, 3000 por 2000 píxeles, para impresión en A4 y pantalla.</li>
+<li><strong>Entorno:</strong> España. Rótulos, si los hubiera, ilegibles o en castellano genérico.</li>
+<li><strong>Personas:</strong> adultos de varias edades y orígenes, ropa de trabajo realista (tabardo, uniforme de limpieza, calzado de seguridad cuando proceda), rostros no identificables o de espaldas cuando sea posible, sin parecido con personas reales.</li>
+<li><strong>Prohibido en todas:</strong> texto legible en las pantallas, logotipos, marcas reales de móviles o de equipos, símbolos que sugieran vigilancia (cámaras, ojos), caras en primer plano, manos con dedos extra o placas con formas imposibles.</li>
+<li><strong>Consistencia:</strong> la placa NFC es un disco o rectángulo discreto de unos 3 centímetros, blanco o gris, con cubierta transparente, sin marcas. El móvil es genérico, negro, sin logotipo.</li>
+<li><strong>Revisión:</strong> un humano debe revisar cada imagen antes de usarla, descartando fallos anatómicos o de coherencia técnica.</li>
+</ul>
+<h2>Lista</h2>
+<table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Imagen</th>
+<th>Para qué sección</th>
+<th>Descripción</th>
+<th>Indicación de generación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Toque de la placa en la entrada de una oficina pequeña</td>
+<td>Resumen y flujo del operario</td>
+<td>Una trabajadora de limpieza con uniforme y carro al fondo acerca el móvil a una placa NFC fijada junto al marco de una puerta, en un pasillo de oficina luminoso. El móvil y la placa se ven con claridad</td>
+<td>"Realistic photo, cleaning worker in uniform holding a plain black smartphone close to a small round white NFC plate mounted beside an office door, bright corridor, cleaning cart blurred in background, shot from the side, face turned away, no text, no logos"</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Placa con cubierta atornillada</td>
+<td>Instalación (modelo C) y ciclo de vida</td>
+<td>Primer plano de una placa NFC pequeña con cubierta transparente atornillada y un precinto numerado sobre una pared lisa, a media altura, junto a un cuarto de limpieza</td>
+<td>"Close-up realistic photo of a small white NFC plate under a clear screwed cover with a numbered tamper seal on a smooth wall at hip height, shallow depth of field, neutral office corridor, no text, no logos"</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Supervisora con tablet revisando quién está dentro</td>
+<td>Roles y pantallas</td>
+<td>Una supervisora de pie en un vestíbulo con una tablet cuya pantalla muestra una lista abstracta de nombres sin texto legible y una barra de estado verde</td>
+<td>"Realistic photo, female supervisor in a lobby holding a tablet, screen shows an abstract list with colored status dots, text illegible, three-quarter back view, soft daylight, no logos"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Móvil en modo avión con confirmación local</td>
+<td>Sin red</td>
+<td>Un móvil sobre una mesa de trabajo en un sótano, con símbolo de avión discreto en la parte superior y un tic verde grande en pantalla, junto a un casco de obra o un cubo de limpieza</td>
+<td>"Realistic photo of a plain black smartphone on a shelf in a concrete basement storage room, screen shows a large green checkmark and a small airplane-mode icon, no readable text, cleaning supplies in background"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Instalador colocando una placa</td>
+<td>Puesta en marcha</td>
+<td>Un técnico con chaleco y guantes marca con un nivel la altura de una placa en una pared, con una escalera pequeña y un kit abierto con placas y soportes sobre una caja</td>
+<td>"Realistic photo of an installer in hi-vis vest marking the height of an NFC plate on an office wall with a spirit level, small step ladder, open kit box with plates and mounts, no text, no brand logos"</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Terminal fijo con tarjeta en un acceso de almacén</td>
+<td>Modelo D y Reforzado</td>
+<td>Un trabajador de espaldas apoya una tarjeta blanca sobre un terminal fijo tipo tablet montado en una pared junto a una puerta de muelle de carga, con luz industrial</td>
+<td>"Realistic photo, warehouse worker seen from behind tapping a plain white card on a wall-mounted tablet terminal next to a loading dock door, industrial lighting, no text, no logos"</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Administrador configurando una política</td>
+<td>Roles y configuración</td>
+<td>Un administrador en un puesto de oficina con un portátil. La pantalla muestra bloques de configuración abstractos con interruptores y una línea de tiempo, sin texto legible</td>
+<td>"Realistic photo over-the-shoulder of an office administrator at a laptop, screen shows abstract settings blocks with toggles and a timeline, text illegible, calm office, no logos"</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Entrega de acta con el cliente</td>
+<td>Alta y formación</td>
+<td>Un técnico de Kanten y el responsable del cliente, de pie en la entrada de una sede, firman un documento en papel sobre una carpeta, con una placa NFC visible detrás</td>
+<td>"Realistic photo of two people in a small office entrance signing a paper handover form on a clipboard, an NFC plate visible on the wall behind them, faces partly turned, no text, no logos"</td>
+</tr>
+</tbody>
+</table>
+<p>Se pueden reutilizar las ilustraciones ya existentes en <code>docs/dosier/</code> (por ejemplo <code>02_presencia.jpg</code> y <code>modelo_c_placa_nfc.jpg</code>) y las de <code>docs/paquetes/modelo_c/imagenes/</code>, y generar solo las que falten.</p></section></body></html>

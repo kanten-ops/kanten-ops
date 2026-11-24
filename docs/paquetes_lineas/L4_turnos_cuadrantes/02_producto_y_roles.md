@@ -1,6 +1,6 @@
 # L4, Turnos y cuadrantes: producto, roles y pantallas
 
-Versión 0.1, borrador del 21 de noviembre de 2026. Todo lo descrito es diseño propuesto y no está implementado. Los parámetros por defecto llevan marca NV. Las referencias al Estatuto de los Trabajadores (ET) y al Real Decreto 1561/1995 (RD 1561) se leyeron en el BOE el 21 de noviembre de 2026 y su detalle está en `06_legal_y_datos.md`.
+Versión 0.2, borrador del 24 de noviembre de 2026. Todo lo descrito es diseño propuesto y no está implementado. Los parámetros por defecto llevan marca NV. Las referencias al Estatuto de los Trabajadores (ET) y al Real Decreto 1561/1995 (RD 1561) se leyeron en el BOE el 21 de noviembre de 2026 y su detalle está en `06_legal_y_datos.md`.
 
 ## 1. Principios de producto
 

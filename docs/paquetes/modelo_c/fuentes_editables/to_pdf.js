@@ -11,7 +11,7 @@ const path = require('path');
   await p.pdf({
     path: out, format: 'A4', landscape: landscape, preferCSSPageSize: landscape, printBackground: true, displayHeaderFooter: true,
     margin: { top: '16mm', bottom: '16mm', left: '15mm', right: '15mm' },
-    headerTemplate: '<div style="font-size:7px;color:#667;width:100%;padding:0 15mm;">Kanten Ops · Modelo C, placa NFC y móvil · versión 0.4, 2026-11-21, borrador para revisión</div>',
+    headerTemplate: '<div style="font-size:7px;color:#667;width:100%;padding:0 15mm;">Kanten Ops · Modelo C, placa NFC y móvil · versión 0.5, 2026-11-24, borrador para revisión</div>',
     footerTemplate: '<div style="font-size:7px;color:#667;width:100%;padding:0 15mm;display:flex;justify-content:space-between;"><span>Documento interno, no es asesoramiento legal</span><span>Página <span class="pageNumber"></span> de <span class="totalPages"></span></span></div>'
   });
   await b.close();

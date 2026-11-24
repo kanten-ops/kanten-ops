@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" role="img" aria-label="Niveles de soporte desde el autoservicio hasta ingeniería, con caminos aparte para incidencias de seguridad y de L6, y severidades S1 a S4 con tiempos propuestos NV." font-family="Arial, Helvetica, sans-serif">
+<title>Modelo de soporte y escalado N1, N2 y N3</title>
+<rect width="1600" height="960" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker></defs>
+<text x="20" y="32" font-size="22" fill="#12262B" font-weight="700" text-anchor="start">Modelo de soporte y escalado N1, N2 y N3</text>
+<text x="20" y="54" font-size="14" fill="#44595E" text-anchor="start">El soporte se presta a administradores designados por el cliente. Al trabajador lo atienden su supervisor y su administrador. Tiempos propuestos, todos NV.</text>
+<rect x="20" y="80" width="250" height="180" rx="10" fill="#fff" stroke="#44595E" stroke-width="1.8"/>
+<text x="34" y="106" font-size="16" fill="#12262B" font-weight="700" text-anchor="start">Cliente</text>
+<text x="34" y="128" font-size="13.5" fill="#44595E" text-anchor="start">Trabajador, supervisor y</text>
+<text x="34" y="145" font-size="13.5" fill="#44595E" text-anchor="start">administrador designado. El</text>
+<text x="34" y="162" font-size="13.5" fill="#44595E" text-anchor="start">administrador es quien abre la</text>
+<text x="34" y="179" font-size="13.5" fill="#44595E" text-anchor="start">incidencia con Kanten.</text>
+<rect x="320" y="80" width="280" height="260" rx="10" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/>
+<rect x="320" y="80" width="280" height="36" rx="10" fill="#0B7A6F"/>
+<rect x="320" y="100" width="280" height="16" rx="0" fill="#0B7A6F"/>
+<text x="334" y="105" font-size="16" fill="#fff" font-weight="700" text-anchor="start">N0 Autoservicio</text>
+<text x="334" y="142" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">El propio cliente</text>
+<text x="334" y="166" font-size="13.5" fill="#44595E" text-anchor="start">Base de conocimiento, guías,</text>
+<text x="334" y="183" font-size="13.5" fill="#44595E" text-anchor="start">estado de la plataforma,</text>
+<text x="334" y="200" font-size="13.5" fill="#44595E" text-anchor="start">diagnóstico en pantalla.</text>
+<text x="334" y="229" font-size="13.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Canal: Web</text>
+<line x1="270" y1="170" x2="320" y2="170" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="640" y="80" width="280" height="260" rx="10" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
+<rect x="640" y="80" width="280" height="36" rx="10" fill="#0B7A6F"/>
+<rect x="640" y="100" width="280" height="16" rx="0" fill="#0B7A6F"/>
+<text x="654" y="105" font-size="16" fill="#fff" font-weight="700" text-anchor="start">N1 Soporte inicial</text>
+<text x="654" y="142" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Persona de instalación y</text>
+<text x="654" y="160" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">soporte</text>
+<text x="654" y="184" font-size="13.5" fill="#44595E" text-anchor="start">Altas, revocaciones, dudas de</text>
+<text x="654" y="201" font-size="13.5" fill="#44595E" text-anchor="start">configuración, incidencias</text>
+<text x="654" y="218" font-size="13.5" fill="#44595E" text-anchor="start">típicas.</text>
+<text x="654" y="247" font-size="13.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Canal: Formulario y correo</text>
+<line x1="600" y1="170" x2="640" y2="170" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="960" y="80" width="280" height="260" rx="10" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<rect x="960" y="80" width="280" height="36" rx="10" fill="#2455B8"/>
+<rect x="960" y="100" width="280" height="16" rx="0" fill="#2455B8"/>
+<text x="974" y="105" font-size="16" fill="#fff" font-weight="700" text-anchor="start">N2 Soporte técnico</text>
+<text x="974" y="142" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Responsable técnico con agentes</text>
+<text x="974" y="160" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">de diagnóstico</text>
+<text x="974" y="184" font-size="13.5" fill="#44595E" text-anchor="start">Sincronización, placas, firma y</text>
+<text x="974" y="201" font-size="13.5" fill="#44595E" text-anchor="start">verificación, exportaciones.</text>
+<text x="974" y="230" font-size="13.5" fill="#2455B8" font-weight="700" text-anchor="start">Canal: Cola interna</text>
+<line x1="920" y1="170" x2="960" y2="170" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1280" y="80" width="280" height="260" rx="10" fill="#fff" stroke="#2455B8" stroke-width="2"/>
+<rect x="1280" y="80" width="280" height="36" rx="10" fill="#2455B8"/>
+<rect x="1280" y="100" width="280" height="16" rx="0" fill="#2455B8"/>
+<text x="1294" y="105" font-size="16" fill="#fff" font-weight="700" text-anchor="start">N3 Ingeniería</text>
+<text x="1294" y="142" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Responsable técnico, agentes</text>
+<text x="1294" y="160" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">proponen el arreglo</text>
+<text x="1294" y="184" font-size="13.5" fill="#44595E" text-anchor="start">Defectos del producto, libro de</text>
+<text x="1294" y="201" font-size="13.5" fill="#44595E" text-anchor="start">eventos, causa raíz y parche.</text>
+<text x="1294" y="230" font-size="13.5" fill="#2455B8" font-weight="700" text-anchor="start">Canal: Cola interna</text>
+<line x1="1240" y1="170" x2="1280" y2="170" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<text x="320" y="362" font-size="13" fill="#44595E" text-anchor="start">Se escala hacia la derecha cuando el nivel no resuelve o la severidad lo exige.</text>
+<rect x="20" y="380" width="760" height="70" rx="10" fill="#fff" stroke="#9A5B00" stroke-width="1.8"/>
+<text x="34" y="405" font-size="15" fill="#9A5B00" font-weight="700" text-anchor="start">Instalación y reposición (in situ)</text>
+<text x="34" y="427" font-size="13.5" fill="#12262B" text-anchor="start">Operaciones de campo o instalador con contrato. Visitas, sustitución de placas, retirada. Revoca antes de instalar.</text>
+<text x="34" y="443" font-size="13.5" fill="#44595E" text-anchor="start">Una placa perdida o robada es incidente de seguridad del centro, no garantía.</text>
+<rect x="20" y="475" width="760" height="205" rx="10" fill="#FBE7DA" stroke="#B23F0C" stroke-width="2"/>
+<text x="34" y="502" font-size="15" fill="#B23F0C" font-weight="700" text-anchor="start">Camino de seguridad: cualquier nivel puede abrirlo, soporte no lo clasifica</text>
+<text x="34" y="530" font-size="13.5" fill="#12262B" text-anchor="start">1 Se abre incidente de seguridad y se congela el borrado</text>
+<text x="34" y="554" font-size="13.5" fill="#12262B" text-anchor="start">2 Responsable de seguridad clasifica (brecha, vulnerabilidad, abuso interno)</text>
+<text x="34" y="578" font-size="13.5" fill="#12262B" text-anchor="start">3 Dirección aprueba avisos; abogado y DPD asesoran</text>
+<text x="34" y="602" font-size="13.5" fill="#12262B" text-anchor="start">4 Aviso al cliente sin dilación por un canal distinto del que falló</text>
+<text x="34" y="626" font-size="13.5" fill="#12262B" text-anchor="start">5 Revisión posterior sin culpables y registro de la decisión</text>
+<text x="34" y="658" font-size="12.5" fill="#44595E" text-anchor="start">El encargado avisa al responsable del tratamiento sin dilación indebida y este notifica en 72</text>
+<text x="34" y="673" font-size="12.5" fill="#44595E" text-anchor="start">horas como máximo si procede (RGPD art. 33, V).</text>
+<rect x="820" y="380" width="760" height="300" rx="10" fill="#fff" stroke="#12262B" stroke-width="2"/>
+<rect x="820" y="380" width="760" height="34" rx="10" fill="#12262B"/>
+<rect x="820" y="400" width="760" height="14" rx="0" fill="#12262B"/>
+<text x="834" y="403" font-size="16" fill="#fff" font-weight="700" text-anchor="start">Camino de L6 (desactivada por defecto)</text>
+<text x="834" y="440" font-size="13.5" fill="#44595E" text-anchor="start">Kanten no es central receptora ni atiende emergencias. El soporte es técnico y la</text>
+<text x="834" y="457" font-size="13.5" fill="#44595E" text-anchor="start">guardia es condición de la puerta G-12.</text>
+<rect x="834" y="490" width="232" height="150" rx="8" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1.4"/>
+<text x="844" y="514" font-size="14.5" fill="#12262B" font-weight="700" text-anchor="start">Soporte técnico</text>
+<text x="844" y="536" font-size="13" fill="#44595E" text-anchor="start">Dudas de configuración,</text>
+<text x="844" y="552" font-size="13" fill="#44595E" text-anchor="start">contactos, dispositivos,</text>
+<text x="844" y="568" font-size="13" fill="#44595E" text-anchor="start">estados de protección.</text>
+<text x="844" y="584" font-size="13" fill="#44595E" text-anchor="start">Horario laboral.</text>
+<line x1="1066" y1="565" x2="1080" y2="565" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1080" y="490" width="232" height="150" rx="8" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1.4"/>
+<text x="1090" y="514" font-size="14.5" fill="#12262B" font-weight="700" text-anchor="start">Incidencia de entrega</text>
+<text x="1090" y="536" font-size="13" fill="#44595E" text-anchor="start">Un canal falla o el</text>
+<text x="1090" y="552" font-size="13" fill="#44595E" text-anchor="start">canario falla. Prioridad</text>
+<text x="1090" y="568" font-size="13" fill="#44595E" text-anchor="start">alta mientras L6 esté</text>
+<text x="1090" y="584" font-size="13" fill="#44595E" text-anchor="start">activa en algún cliente.</text>
+<text x="1090" y="600" font-size="13" fill="#44595E" text-anchor="start">Guardia.</text>
+<line x1="1312" y1="565" x2="1326" y2="565" stroke="#44595E" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1326" y="490" width="232" height="150" rx="8" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1.4"/>
+<text x="1336" y="514" font-size="14.5" fill="#12262B" font-weight="700" text-anchor="start">Incidente grave</text>
+<text x="1336" y="536" font-size="13" fill="#44595E" text-anchor="start">Fallo generalizado de</text>
+<text x="1336" y="552" font-size="13" fill="#44595E" text-anchor="start">entrega. Aviso a clientes</text>
+<text x="1336" y="568" font-size="13" fill="#44595E" text-anchor="start">por canal distinto,</text>
+<text x="1336" y="584" font-size="13" fill="#44595E" text-anchor="start">congelar borrado, informar</text>
+<text x="1336" y="600" font-size="13" fill="#44595E" text-anchor="start">al asegurador.</text>
+<text x="834" y="665" font-size="14" fill="#B23F0C" font-weight="700" text-anchor="start">Si Kanten no puede sostener la guardia, L6 no se activa.</text>
+<rect x="20" y="705" width="1560" height="235" rx="10" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1.4"/>
+<text x="34" y="731" font-size="16" fill="#12262B" font-weight="700" text-anchor="start">Severidades y primera respuesta (propuesta NV, no garantía)</text>
+<text x="34" y="758" font-size="13.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Nivel</text>
+<text x="120" y="758" font-size="13.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Ejemplo</text>
+<text x="640" y="758" font-size="13.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Primera respuesta</text>
+<text x="900" y="758" font-size="13.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Cobertura</text>
+<line x1="34" y1="768" x2="1560" y2="768" stroke="#CBD8D9" stroke-width="1"/>
+<text x="34" y="784" font-size="14.5" fill="#B23F0C" font-weight="700" text-anchor="start">S1</text>
+<text x="120" y="784" font-size="13" fill="#12262B" text-anchor="start">Tenant sin sincronizar, sospecha de brecha, orden de</text>
+<text x="120" y="799" font-size="13" fill="#12262B" text-anchor="start">revocación o Kill Switch</text>
+<text x="640" y="784" font-size="13" fill="#12262B" text-anchor="start">2 horas; revocación en menos</text>
+<text x="640" y="799" font-size="13" fill="#12262B" text-anchor="start">de 60 s con red</text>
+<text x="900" y="784" font-size="13" fill="#12262B" text-anchor="start">06:00 a 22:00 laborables más guardia para revocación</text>
+<text x="900" y="799" font-size="13" fill="#12262B" text-anchor="start">y brechas</text>
+<line x1="34" y1="806" x2="1560" y2="806" stroke="#CBD8D9" stroke-width="1"/>
+<text x="34" y="822" font-size="14.5" fill="#B23F0C" font-weight="700" text-anchor="start">S2</text>
+<text x="120" y="822" font-size="13" fill="#12262B" text-anchor="start">Una sede sin poder fichar</text>
+<text x="640" y="822" font-size="13" fill="#12262B" text-anchor="start">4 horas laborables</text>
+<text x="900" y="822" font-size="13" fill="#12262B" text-anchor="start">Horario laboral</text>
+<line x1="34" y1="844" x2="1560" y2="844" stroke="#CBD8D9" stroke-width="1"/>
+<text x="34" y="860" font-size="14.5" fill="#B23F0C" font-weight="700" text-anchor="start">S3</text>
+<text x="120" y="860" font-size="13" fill="#12262B" text-anchor="start">Fallo de un dispositivo, alerta falsa, duda de configuración</text>
+<text x="640" y="860" font-size="13" fill="#12262B" text-anchor="start">1 día laborable</text>
+<text x="900" y="860" font-size="13" fill="#12262B" text-anchor="start">Horario laboral</text>
+<line x1="34" y1="882" x2="1560" y2="882" stroke="#CBD8D9" stroke-width="1"/>
+<text x="34" y="898" font-size="14.5" fill="#B23F0C" font-weight="700" text-anchor="start">S4</text>
+<text x="120" y="898" font-size="13" fill="#12262B" text-anchor="start">Mejora o formación</text>
+<text x="640" y="898" font-size="13" fill="#12262B" text-anchor="start">3 días laborables</text>
+<text x="900" y="898" font-size="13" fill="#12262B" text-anchor="start">Horario laboral</text>
+</svg>

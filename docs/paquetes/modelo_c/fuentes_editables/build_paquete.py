@@ -5,8 +5,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 # Los HTML intermedios se escriben en BUILD_DIR (por defecto, junto a las fuentes).
 BUILD_DIR = os.environ.get('KANTEN_BUILD_DIR', HERE.rstrip('/')) + '/'
-VERSION = '0.4'
-FECHA = '2026-11-21'
+VERSION = '0.5'
+FECHA = '2026-11-24'
 IMG = '/home/user/Kanten-Ops/docs/paquetes/modelo_c/imagenes/'
 OUT_DIR = '/home/user/Kanten-Ops/docs/paquetes/modelo_c/'
 
@@ -150,7 +150,7 @@ def build(version=VERSION):
     cover = ('<section class="cover"><div><p class="top">Kanten Ops · Paquete de modelo</p><h1>Modelo C: placa NFC y móvil</h1>'
              '<p class="sub">Hardware, instalación, soporte, garantía y pruebas, en un documento listo para imprimir.</p></div>'
              '<img src="%s" alt="Un móvil junto a una placa NFC en la pared">'
-             '<div class="meta">Versión %s, borrador para revisión · 21 de noviembre de 2026 (%s) · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section>') % (b64img('uso_toque_placa.jpg', 1400), version, FECHA)
+             '<div class="meta">Versión %s, borrador para revisión · 24 de noviembre de 2026 (%s) · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section>') % (b64img('uso_toque_placa.jpg', 1400), version, FECHA)
     body = cover + toc + ''.join(part(n, t, s, b) for n, t, s, b in partes)
     doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, paquete del modelo C</title><style>%s</style></head><body>%s</body></html>' % (CSS, body)
     out = BUILD_DIR + 'paquete_modelo_c.html'

@@ -62,14 +62,14 @@ Una operación de campo se describe con 17 ejes. Cada eje tiene tres niveles (ba
 |---|---|---|---|
 | Bajo | Placa NFC estándar y móvil. | Sin cambio. | Etiquetas discretas, sin protección extra. |
 | Medio | H o placa con cubierta robusta; descartar QR en pantalla pequeña. | L2 y L3. | Pantallas con botones grandes, voz de lectura de pasos, modo guantes. |
-| Alto | Etiquetas IP68 antimanipulación y H con certificación del entorno; D de interior no sirve. | L2, L3 y L6 aplazada. | Geocerca offline como apoyo, mantenimiento de etiquetas, reposición y marcado de equipos certificados. |
+| Alto | Etiquetas IP68 antimanipulación (la NTAG 424 DNA con antimanipulación no se encontró en ShopNFC ni en rfid.it, y Identiv y Tageos la declaran [R], con presupuesto pendiente) y H con certificación del entorno; D de interior no sirve. | L2, L3 y L6 aplazada. | Geocerca offline como apoyo, mantenimiento de etiquetas, reposición y marcado de equipos certificados. |
 
 **E05. Identidad y dispositivo del trabajador**
 
 | Nivel | Modelos de presencia | Líneas | Configuración |
 |---|---|---|---|
 | Bajo | C (G4) o B (G3). | Sin cambio. | Alta con passkey; alternativa documentada si alguien no quiere usar su móvil. |
-| Medio | C en Android; iPhone a contenedor nativo o a G inferior (Web NFC no funciona en Safari); D o G para quien no tiene móvil. | L1. | Marcar el nivel de garantía real por dispositivo; política de móvil personal con alternativa. |
+| Medio | C en Android; iPhone a contenedor nativo o a G inferior (Web NFC no funciona en Safari, limitación del cliente web que un contenedor nativo resuelve; que solo funcione en Chrome para Android es [R]); D o G para quien no tiene móvil. | L1. | Marcar el nivel de garantía real por dispositivo; política de móvil personal con alternativa. |
 | Alto | D (tarjeta personal en terminal) o H; F (señales del cliente) para completar. | L1 y L5 (pases temporales). | Tarjeta personal con PIN, gestión de altas y bajas por turno, pase de 1 a 24 horas con autorizante registrado. |
 
 **E06. Nivel de riesgo laboral**  
@@ -472,8 +472,8 @@ Cuadro de alto nivel, no exhaustivo. Cada celda lleva su etiqueta de confianza. 
 
 | Aspecto | Hallazgo | Confianza | Fuente |
 |---|---|---|---|
-| Registro de jornada | Registro diario de jornada obligatorio con hora concreta de inicio y fin, conservado cuatro años y disponible para trabajadores, representantes e Inspección (art. 34.9 ET). Un real decreto de registro digital no está confirmado como publicado. | [V] | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430 |
-| Protección de datos de trabajadores | RGPD más LOPDGDD; el empleador es responsable del tratamiento y Kanten encargado. Biometría: la guía de la AEPD fue anulada por la Audiencia Nacional el 30 de junio de 2026 por razones formales, los principios siguen vigentes. | [R] | https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 (texto de la LOPDGDD leído; la sentencia sale del documento del modelo de presencia) |
+| Registro de jornada | Registro diario de jornada obligatorio con hora concreta de inicio y fin, conservado cuatro años y disponible para trabajadores, representantes e Inspección (art. 34.9 ET). Un real decreto de registro digital no está confirmado como publicado: dictamen crítico del Consejo de Estado el 23 de marzo de 2026 y fuentes hasta el 21 de octubre de 2026 sin aprobación, con la aprobación y la fecha sin verificar (falta leer BOE y La Moncloa). | [V] el art. 34.9, [R] el estado del decreto | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430 |
+| Protección de datos de trabajadores | RGPD más LOPDGDD; el empleador es responsable del tratamiento y Kanten encargado. Biometría: la guía de la AEPD de 2023 exige justificar el uso de biometría y no admite el consentimiento como base (lectura directa del informe E del panorama competitivo); según fuentes secundarias fue anulada por la Audiencia Nacional el 30 de junio de 2026 por razones formales, y los principios siguen vigentes. | [R] la nota de la sentencia | https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 (texto de la LOPDGDD leído; la sentencia sale del documento del modelo de presencia) |
 | Móvil personal | El art. 87 LOPDGDD obliga a fijar criterios de uso de dispositivos digitales puestos a disposición por el empleador. La jurisprudencia citada en el documento del modelo desaconseja imponer el móvil personal. | [V] | https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 |
 | Geolocalización laboral | Art. 90 LOPDGDD: el empleador puede tratar datos de geolocalización para el control laboral con información previa, expresa, clara e inequívoca a trabajadores y representantes, y con los derechos de acceso, rectificación, limitación y supresión. | [V] | https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 |
 | Firma electrónica | Firma electrónica regulada por eIDAS y la normativa española; el valor probatorio depende del tipo (simple, avanzada, cualificada). | [NV] | Reglamento (UE) 910/2014 (eIDAS) y su revisión de 2024; texto no abierto en esta sesión |

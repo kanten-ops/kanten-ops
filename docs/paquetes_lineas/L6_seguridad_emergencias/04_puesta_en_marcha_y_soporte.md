@@ -1,6 +1,6 @@
 # L6: puesta en marcha y soporte
 
-Versión 0.1, 21 de noviembre de 2026. Todo lo que sigue es un protocolo propuesto **[NV]**, escrito sin cliente ni hardware delante. Se valida en el piloto controlado de la puerta de activación.
+Versión 0.2, 24 de noviembre de 2026. Todo lo que sigue es un protocolo propuesto **[NV]**, escrito sin cliente ni hardware delante. Se valida en el piloto controlado de la puerta de activación.
 
 ## 1. Requisitos previos del cliente
 

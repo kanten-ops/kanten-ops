@@ -1,6 +1,6 @@
 # L3, datos y seguridad
 
-Versión 0.1, 21 de noviembre de 2026. Modelo conceptual, aislamiento, libro de eventos, actas, cifrado, amenazas, datos personales, auditoría y retención. Nada está implementado y todo diseño lleva la marca **NV** hasta que lo confirme un piloto o una prueba. Las reglas de `CLAUDE.md` (secciones 4 y 5) son de obligado cumplimiento: `tenant_id` solo del claim firmado, eventos de solo inserción con hash calculado en el servidor, dispositivos registrados y revocables, y comportamiento definido sin red.
+Versión 0.2, 24 de noviembre de 2026. Modelo conceptual, aislamiento, libro de eventos, actas, cifrado, amenazas, datos personales, auditoría y retención. Nada está implementado y todo diseño lleva la marca **NV** hasta que lo confirme un piloto o una prueba. Las reglas de `CLAUDE.md` (secciones 4 y 5) son de obligado cumplimiento: `tenant_id` solo del claim firmado, eventos de solo inserción con hash calculado en el servidor, dispositivos registrados y revocables, y comportamiento definido sin red.
 
 ## 1. Modelo de datos conceptual
 

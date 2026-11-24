@@ -1,0 +1,35 @@
+/* Tokens de identidad provisional. Generado por assets/build/build.py desde marca.config.json. */
+:root {
+  --marca-nombre: "Kanten";
+  --marca-sufijo: "Ops";
+  /* Paleta base */
+  --k-ink: #12262B;  --k-teal: #0B7A6F;  --k-accent: #B23F0C;  --k-blue: #2455B8;
+  --k-amber: #9A5B00;  --k-gray: #44595E;  --k-border: #CBD8D9;
+  --k-bg1: #EAF0F0;  --k-bg2: #F6F9F9;  --k-white: #FFFFFF;
+  /* Roles (cambian en modo oscuro) */
+  --k-bg: var(--k-bg2);  --k-surface: var(--k-white);  --k-surface-2: var(--k-bg1);
+  --k-text: var(--k-ink);  --k-text-2: var(--k-gray);  --k-line: var(--k-border);
+  --k-primary: var(--k-teal);  --k-on-primary: var(--k-white);
+  --k-alert: var(--k-accent);  --k-info: var(--k-blue);  --k-warn: var(--k-amber);  --k-focus: var(--k-blue);
+  /* Tipografía */
+  --k-font-title: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --k-font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --k-t-1: 0.8rem; --k-t0: 1rem; --k-t1: 1.25rem; --k-t2: 1.5625rem; --k-t3: 1.9531rem; --k-t4: 2.4414rem; --k-t5: 3.0518rem; --k-t6: 3.8147rem;
+  /* Espaciado y forma */
+  --k-s1: 4px; --k-s2: 8px; --k-s3: 12px; --k-s4: 16px; --k-s5: 24px; --k-s6: 32px; --k-s7: 48px; --k-s8: 64px; --k-s9: 96px;
+  --k-r-sm: 6px; --k-r-md: 12px; --k-r-lg: 20px; --k-r-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --k-bg: #0C1A1E; --k-surface: #12262B; --k-surface-2: #1A3237;
+    --k-text: #EAF0F0; --k-text-2: #A4B1B3; --k-line: #34545A;
+    --k-primary: #54A29A; --k-on-primary: #12262B;
+    --k-alert: #CE8463; --k-info: #7796D3; --k-warn: #B98E4F; --k-focus: #7796D3;
+  }
+}
+:root[data-theme="dark"] {
+  --k-bg: #0C1A1E; --k-surface: #12262B; --k-surface-2: #1A3237;
+  --k-text: #EAF0F0; --k-text-2: #A4B1B3; --k-line: #34545A;
+  --k-primary: #54A29A; --k-on-primary: #12262B;
+  --k-alert: #CE8463; --k-info: #7796D3; --k-warn: #B98E4F; --k-focus: #7796D3;
+}

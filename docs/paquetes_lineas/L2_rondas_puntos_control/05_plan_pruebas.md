@@ -1,6 +1,6 @@
 # L2 Rondas y puntos de control: plan de pruebas
 
-Versión 0.1, 21 de noviembre de 2026. Propuesta pendiente de aprobación. Nada de lo que se prueba está implementado, de modo que los resultados esperados describen el diseño de los documentos 02 y 03 y no un comportamiento observado. Impresión: A4 vertical para las secciones 0 a 5, y A4 horizontal para las hojas de la sección 6.
+Versión 0.2, 24 de noviembre de 2026. Propuesta pendiente de aprobación. Nada de lo que se prueba está implementado, de modo que los resultados esperados describen el diseño de los documentos 02 y 03 y no un comportamiento observado. Impresión: A4 vertical para las secciones 0 a 5, y A4 horizontal para las hojas de la sección 6.
 
 ## 0. Cómo leer este plan
 

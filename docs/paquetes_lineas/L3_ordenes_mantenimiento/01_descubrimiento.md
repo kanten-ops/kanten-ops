@@ -1,6 +1,6 @@
 # L3, nota de descubrimiento
 
-Versión 0.1, 21 de noviembre de 2026. Cumple la regla de la sección 9 de `CLAUDE.md`: antes de definir nada se averigua qué existe, con la licencia leída del archivo LICENSE, y se decide adoptar, adaptar o construir. No se incorpora código AGPL, GPL ni BSL: se estudia y se reimplementa.
+Versión 0.2, 24 de noviembre de 2026. Cumple la regla de la sección 9 de `CLAUDE.md`: antes de definir nada se averigua qué existe, con la licencia leída del archivo LICENSE, y se decide adoptar, adaptar o construir. No se incorpora código AGPL, GPL ni BSL: se estudia y se reimplementa.
 
 ## 1. Método y límites
 

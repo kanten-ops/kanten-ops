@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 890" role="img" aria-label="Organigrama funcional con 20 roles agrupados en seis áreas. Cada rol muestra quién lo cubre en la Fase 0, la Fase 1 y la Fase 2: persona, agente de IA con revisión o especialista externo." font-family="Arial, Helvetica, sans-serif">
+<title>Organigrama funcional de Kanten por fases</title>
+<rect width="1600" height="890" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker></defs>
+<text x="20" y="32" font-size="22" fill="#12262B" font-weight="700" text-anchor="start">Organigrama funcional de Kanten por fases</text>
+<text x="20" y="54" font-size="14" fill="#44595E" text-anchor="start">F0 diseño (hoy) · F1 piloto con clientes controlados · F2 operación estable. P persona, A agente de IA con revisión, E especialista externo.</text>
+<rect x="600" y="72" width="400" height="84" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="610" y="93" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Dirección general</text>
+<text x="610" y="109" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">(propietario)</text>
+<rect x="610" y="118" width="124" height="28" rx="5" fill="#0B7A6F"/>
+<text x="672" y="136.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · P</text>
+<rect x="738" y="118" width="124" height="28" rx="5" fill="#0B7A6F"/>
+<text x="800" y="136.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P</text>
+<rect x="866" y="118" width="124" height="28" rx="5" fill="#0B7A6F"/>
+<text x="928" y="136.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P</text>
+<line x1="800" y1="156" x2="800" y2="186" stroke="#44595E" stroke-width="1.8"/>
+<line x1="140" y1="186" x2="1460" y2="186" stroke="#44595E" stroke-width="1.8"/>
+<line x1="140" y1="186" x2="140" y2="215" stroke="#44595E" stroke-width="1.8"/>
+<rect x="15" y="215" width="250" height="38" rx="8" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="140" y="239" font-size="14.5" fill="#12262B" font-weight="700" text-anchor="middle">Dirección, producto y cliente</text>
+<rect x="15" y="265" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="25" y="286" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Producto</text>
+<rect x="25" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="62" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · P+A</text>
+<rect x="103" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="140" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P+A</text>
+<rect x="181" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="218" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P+A</text>
+<rect x="15" y="367" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="25" y="388" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Implantación y éxito de</text>
+<text x="25" y="404" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">cliente</text>
+<rect x="25" y="421" width="74" height="28" rx="5" fill="#F1F4F4" stroke="#8A9A9D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="62" y="439.5" font-size="12" fill="#44595E" text-anchor="middle">F0 · sin rol</text>
+<rect x="103" y="421" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="140" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P</text>
+<rect x="181" y="421" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="218" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P</text>
+<rect x="15" y="469" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="25" y="490" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Comercial y alianzas</text>
+<rect x="25" y="523" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="62" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · P</text>
+<rect x="103" y="523" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="140" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P</text>
+<rect x="181" y="523" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="218" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P+E</text>
+<line x1="404" y1="186" x2="404" y2="215" stroke="#44595E" stroke-width="1.8"/>
+<rect x="279" y="215" width="250" height="38" rx="8" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="404" y="239" font-size="14.5" fill="#12262B" font-weight="700" text-anchor="middle">Arquitectura y desarrollo</text>
+<rect x="279" y="265" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="289" y="286" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Arquitectura y responsable</text>
+<text x="289" y="302" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">técnico</text>
+<rect x="289" y="319" width="74" height="28" rx="5" fill="#B23F0C"/>
+<text x="326" y="337.5" font-size="10.8" fill="#fff" font-weight="700" text-anchor="middle">F0 · A+E !</text>
+<rect x="367" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="404" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P+A</text>
+<rect x="445" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="482" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P+A</text>
+<rect x="279" y="367" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="289" y="388" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Datos y servidor</text>
+<rect x="289" y="421" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="326" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · A</text>
+<rect x="367" y="421" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="404" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · A</text>
+<rect x="445" y="421" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="482" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · A</text>
+<rect x="279" y="469" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="289" y="490" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Web y app instalable (PWA)</text>
+<rect x="289" y="523" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="326" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · A</text>
+<rect x="367" y="523" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="404" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · A</text>
+<rect x="445" y="523" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="482" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · A</text>
+<rect x="279" y="571" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="289" y="592" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Móvil, NFC y herramienta de</text>
+<text x="289" y="608" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">provisión</text>
+<rect x="289" y="625" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="326" y="643.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · A</text>
+<rect x="367" y="625" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="404" y="643.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · A</text>
+<rect x="445" y="625" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="482" y="643.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · A</text>
+<line x1="668" y1="186" x2="668" y2="215" stroke="#44595E" stroke-width="1.8"/>
+<rect x="543" y="215" width="250" height="38" rx="8" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="668" y="239" font-size="14.5" fill="#12262B" font-weight="700" text-anchor="middle">Seguridad, datos y calidad</text>
+<rect x="543" y="265" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="553" y="286" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Seguridad de la información</text>
+<rect x="553" y="319" width="74" height="28" rx="5" fill="#B23F0C"/>
+<text x="590" y="337.5" font-size="10.8" fill="#fff" font-weight="700" text-anchor="middle">F0 · P+A+E !</text>
+<rect x="631" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="668" y="337.5" font-size="10.8" fill="#fff" font-weight="700" text-anchor="middle">F1 · P+A+E</text>
+<rect x="709" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="746" y="337.5" font-size="10.8" fill="#fff" font-weight="700" text-anchor="middle">F2 · P+A+E</text>
+<rect x="543" y="367" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="553" y="388" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Protección de datos (DPD)</text>
+<rect x="553" y="421" width="74" height="28" rx="5" fill="#9A5B00"/>
+<text x="590" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · E+A</text>
+<rect x="631" y="421" width="74" height="28" rx="5" fill="#9A5B00"/>
+<text x="668" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · E+A</text>
+<rect x="709" y="421" width="74" height="28" rx="5" fill="#9A5B00"/>
+<text x="746" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · E+A</text>
+<rect x="543" y="469" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="553" y="490" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Calidad y pruebas</text>
+<rect x="553" y="523" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="590" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · A</text>
+<rect x="631" y="523" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="668" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P+A</text>
+<rect x="709" y="523" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="746" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P+A</text>
+<line x1="932" y1="186" x2="932" y2="215" stroke="#44595E" stroke-width="1.8"/>
+<rect x="807" y="215" width="250" height="38" rx="8" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="932" y="239" font-size="14.5" fill="#12262B" font-weight="700" text-anchor="middle">Operaciones de campo</text>
+<rect x="807" y="265" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="817" y="286" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Instalación en campo</text>
+<rect x="817" y="319" width="74" height="28" rx="5" fill="#F1F4F4" stroke="#8A9A9D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="854" y="337.5" font-size="12" fill="#44595E" text-anchor="middle">F0 · sin rol</text>
+<rect x="895" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="932" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P+E</text>
+<rect x="973" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1010" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P+E</text>
+<rect x="807" y="367" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="817" y="388" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Logística y almacén de equipos</text>
+<rect x="817" y="421" width="74" height="28" rx="5" fill="#F1F4F4" stroke="#8A9A9D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="854" y="439.5" font-size="12" fill="#44595E" text-anchor="middle">F0 · sin rol</text>
+<rect x="895" y="421" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="932" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P</text>
+<rect x="973" y="421" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1010" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P</text>
+<rect x="807" y="469" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="817" y="490" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Ciclo de vida y devoluciones</text>
+<rect x="817" y="523" width="74" height="28" rx="5" fill="#2455B8"/>
+<text x="854" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · A</text>
+<rect x="895" y="523" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="932" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P+A</text>
+<rect x="973" y="523" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1010" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P+E</text>
+<line x1="1196" y1="186" x2="1196" y2="215" stroke="#44595E" stroke-width="1.8"/>
+<rect x="1071" y="215" width="250" height="38" rx="8" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="1196" y="239" font-size="14.5" fill="#12262B" font-weight="700" text-anchor="middle">Soporte</text>
+<rect x="1071" y="265" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="1081" y="286" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Soporte N1</text>
+<rect x="1081" y="319" width="74" height="28" rx="5" fill="#F1F4F4" stroke="#8A9A9D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1118" y="337.5" font-size="12" fill="#44595E" text-anchor="middle">F0 · sin rol</text>
+<rect x="1159" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1196" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P</text>
+<rect x="1237" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1274" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P</text>
+<rect x="1071" y="367" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="1081" y="388" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Soporte N2</text>
+<rect x="1081" y="421" width="74" height="28" rx="5" fill="#F1F4F4" stroke="#8A9A9D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1118" y="439.5" font-size="12" fill="#44595E" text-anchor="middle">F0 · sin rol</text>
+<rect x="1159" y="421" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1196" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P+A</text>
+<rect x="1237" y="421" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1274" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P+A</text>
+<rect x="1071" y="469" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="1081" y="490" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Soporte N3 (ingeniería)</text>
+<rect x="1081" y="523" width="74" height="28" rx="5" fill="#F1F4F4" stroke="#8A9A9D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1118" y="541.5" font-size="12" fill="#44595E" text-anchor="middle">F0 · sin rol</text>
+<rect x="1159" y="523" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1196" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P+A</text>
+<rect x="1237" y="523" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1274" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P+A</text>
+<rect x="1071" y="571" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="1081" y="592" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Guardia (revocación, brechas,</text>
+<text x="1081" y="608" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">L6)</text>
+<rect x="1081" y="625" width="74" height="28" rx="5" fill="#F1F4F4" stroke="#8A9A9D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1118" y="643.5" font-size="12" fill="#44595E" text-anchor="middle">F0 · sin rol</text>
+<rect x="1159" y="625" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1196" y="643.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P</text>
+<rect x="1237" y="625" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1274" y="643.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P</text>
+<line x1="1460" y1="186" x2="1460" y2="215" stroke="#44595E" stroke-width="1.8"/>
+<rect x="1335" y="215" width="250" height="38" rx="8" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1.6"/>
+<text x="1460" y="239" font-size="14.5" fill="#12262B" font-weight="700" text-anchor="middle">Personas, legal y frontera</text>
+<rect x="1335" y="265" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="1345" y="286" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Gestión de personas y</text>
+<text x="1345" y="302" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">prevención</text>
+<rect x="1345" y="319" width="74" height="28" rx="5" fill="#F1F4F4" stroke="#8A9A9D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1382" y="337.5" font-size="12" fill="#44595E" text-anchor="middle">F0 · sin rol</text>
+<rect x="1423" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1460" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · P+E</text>
+<rect x="1501" y="319" width="74" height="28" rx="5" fill="#0B7A6F"/>
+<text x="1538" y="337.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · P+E</text>
+<rect x="1335" y="367" width="250" height="92" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
+<text x="1345" y="388" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Legal y cumplimiento externos</text>
+<rect x="1345" y="421" width="74" height="28" rx="5" fill="#9A5B00"/>
+<text x="1382" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · E</text>
+<rect x="1423" y="421" width="74" height="28" rx="5" fill="#9A5B00"/>
+<text x="1460" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · E</text>
+<rect x="1501" y="421" width="74" height="28" rx="5" fill="#9A5B00"/>
+<text x="1538" y="439.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · E</text>
+<rect x="1335" y="469" width="250" height="92" rx="8" fill="#fff" stroke="#8A9A9D" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1345" y="490" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Administración y gestoría</text>
+<text x="1345" y="506" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">(frontera externa)</text>
+<rect x="1345" y="523" width="74" height="28" rx="5" fill="#9A5B00"/>
+<text x="1382" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F0 · E</text>
+<rect x="1423" y="523" width="74" height="28" rx="5" fill="#9A5B00"/>
+<text x="1460" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F1 · E</text>
+<rect x="1501" y="523" width="74" height="28" rx="5" fill="#9A5B00"/>
+<text x="1538" y="541.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">F2 · E</text>
+<rect x="15" y="735" width="1570" height="150" rx="8" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1.2"/>
+<text x="30" y="761" font-size="15" fill="#12262B" font-weight="700" text-anchor="start">Cómo leer el organigrama</text>
+<rect x="30" y="772" width="22" height="13" rx="3" fill="#0B7A6F"/>
+<text x="60" y="783" font-size="13.5" fill="#12262B" text-anchor="start">Persona responde: hay un humano que aprueba y rinde cuentas (P).</text>
+<rect x="30" y="791" width="22" height="13" rx="3" fill="#2455B8"/>
+<text x="60" y="802" font-size="13.5" fill="#12262B" text-anchor="start">Agente de IA con revisión: propone y ejecuta, nunca aprueba (A).</text>
+<rect x="30" y="810" width="22" height="13" rx="3" fill="#9A5B00"/>
+<text x="60" y="821" font-size="13.5" fill="#12262B" text-anchor="start">Especialista externo: abogado, DPD, propiedad industrial, pruebas de intrusión, instaladores, prevención (E).</text>
+<rect x="30" y="829" width="22" height="13" rx="3" fill="#B23F0C"/>
+<text x="60" y="840" font-size="13.5" fill="#12262B" text-anchor="start">Carencia declarada (!): la aprobación depende de un externo o de una persona sin perfil técnico.</text>
+<rect x="30" y="848" width="22" height="13" rx="3" fill="#8A9A9D"/>
+<text x="60" y="859" font-size="13.5" fill="#12262B" text-anchor="start">Sin rol: la función todavía no existe y no hace falta hasta esa fase.</text>
+<text x="900" y="761" font-size="13.5" fill="#44595E" text-anchor="start">Los colores indican quién responde, las letras indican quién participa. Un rol con</text>
+<text x="900" y="779" font-size="13.5" fill="#44595E" text-anchor="start">varias letras combina personas, agentes y externos; la decisión final es siempre</text>
+<text x="900" y="797" font-size="13.5" fill="#44595E" text-anchor="start">de la persona o, si no la hay, del externo contratado.</text>
+<text x="900" y="835" font-size="13.5" fill="#12262B" font-weight="700" text-anchor="start">El número de personas por rol crece con los centros activos, no con los clientes.</text>
+</svg>

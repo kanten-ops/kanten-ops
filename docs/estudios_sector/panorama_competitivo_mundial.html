@@ -1,0 +1,1793 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panorama competitivo mundial de Kanten Ops</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+
+html { -webkit-text-size-adjust: 100%; }
+code { overflow-wrap: anywhere; white-space: normal; }
+body { background: #FFFFFF; color: #12262B; }
+h1 { font-size: 24pt; }
+.bn { font-size: 7pt; color: #44595E; font-weight: 400; }
+.tw { margin: 6pt 0 10pt; }
+.tw table { margin: 0; }
+td, th { overflow-wrap: break-word; }
+th:nth-child(n), td:nth-child(n) { hyphens: none; }
+.resumen { font-size: 8.7pt; line-height: 1.3; page-break-after: always; }
+.resumen h2.rs { margin-top: 8pt; }
+.resumen ul { margin-bottom: 4pt; }
+.resumen li { margin-bottom: 1.5pt; }
+.resumen p { margin-bottom: 4pt; }
+.toc2 { page-break-after: auto; margin: 0 0 6pt; }
+.toc2 .tochead { font-size: 14pt; margin: 0 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+.toc2 ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 18pt; font-size: 9pt; }
+.toc2 li { margin: 0 0 2pt; break-inside: avoid; }
+.toc2 a { word-break: normal; }
+.fig.dg svg { display: block; }
+h2 { page-break-after: avoid; }
+@media screen {
+  body { max-width: 980px; margin: 0 auto; padding: 18px 16px 56px; font-size: 16px; line-height: 1.55; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 22px; margin-top: 34px; }
+  h3 { font-size: 18px; }
+  table { font-size: 14px; }
+  th, td { padding: 6px 8px; }
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tw table { min-width: 640px; }
+  .bn { font-size: 12px; }
+  .b { font-size: 11px; padding: 0 4px; }
+  .resumen { font-size: 16px; }
+  .toc2 ol { columns: 1; font-size: 15px; }
+  .toc2 .tochead { font-size: 22px; }
+  .fig.dg svg { border: 1px solid #CBD8D9; }
+}
+@media screen and (min-width: 760px) { .toc2 ol { columns: 2; } }
+@media print { .tw { overflow: visible; } }
+</style></head><body><h1>Panorama competitivo mundial de Kanten Ops</h1>
+<p>Estudio integrado de nueve informes de investigación de mercado. Versión 0.1, borrador para revisión, 24 de noviembre de 2026. Este estudio no es asesoramiento legal, no cita precios y deja fuera nómina, finanzas y contabilidad. Cada dato lleva su marca: <span class="b v">V</span> leído en la fuente oficial o en la web del propio proveedor, <span class="b r">R</span> resumen de buscador o fuente secundaria, <span class="b nv">NV</span> sin verificar, inferencia o propuesta propia. Una afirmación de un proveedor sobre sí mismo sigue siendo marketing aunque la cite una fuente.</p>
+<div class="resumen"><h2 id="s1" class="rs">1. Resumen ejecutivo</h2>
+<p>La pregunta del propietario es si Kanten puede ser realmente sólida y completa, con miras a ser más, y hacia dónde puede escalar. La respuesta honesta tiene dos mitades. Kanten puede ser completa en alcance sobre el papel, pero todavía no puede ser sólida, y esa distancia decide la estrategia. Los nueve informes suman unas 210 fichas de empresas y muestran que cada una de las seis líneas ya tiene incumbentes con años de reseñas, que el mínimo de mercado es amplio y barato, y que tres rasgos que Kanten daba por exclusivos (NFC, trabajo sin red, libro encadenado) los anuncian otros. Lo que resiste la lectura crítica es una combinación: evidencia con nivel de garantía por evento, sin biometría, con verificador independiente y con hardware instalado en centros pequeños, vendida primero a la limpieza multicentro en España. Escalar tiene sentido hacia el cliente final y las integraciones, y solo después hacia plataforma y otros países.</p>
+<p><strong>Qué podemos afirmar hoy</strong></p>
+<ul>
+<li>El mercado existe y está ocupado: fichaje barato o gratuito, rondas, visitantes, órdenes de trabajo y limpieza tienen proveedores consolidados en las nueve regiones <span class="b r">R</span><span class="bn"> con pocas lecturas V</span>.</li>
+<li>Ninguna ficha leída muestra juntos el nivel de garantía por evento, el mensaje NFC autenticado y el verificador exterior. Es una ausencia en las búsquedas, no una prueba <span class="b nv">NV</span>.</li>
+<li>Sin biometría por defecto es la ventaja mejor respaldada: la guía de la AEPD de noviembre de 2023 <span class="b v">V</span> y criterios análogos en Turquía, Ecuador, Chile, Quebec, Países Bajos, Francia e Italia <span class="b r">R</span>.</li>
+<li>En España el método de registro lo fijan el convenio o la decisión de la empresa tras consultar a la representación legal (art. 34.9 del Estatuto) <span class="b v">V</span>. Ninguna norma leída certifica un producto.</li>
+<li>Kanten es hoy un diseño: sin código, sin clientes y con las 563 pruebas escritas sin ejecutar.</li>
+</ul>
+<p><strong>Qué es hipótesis</strong></p>
+<ul>
+<li>Que el nivel de garantía por evento sea una razón de compra. Nadie se lo ha preguntado todavía a un comprador.</li>
+<li>El hueco de la limpieza multicentro en español con prueba conjunta de presencia y trabajo. FacilityApps, Serdata y Swept ocupan el terreno vecino.</li>
+<li>El pase de suplente con autorizante inmutable. Es el diferencial más defendible según el informe B, pero depende del decreto pendiente.</li>
+<li>El cobro por sede y trabajador activo como ventaja comercial.</li>
+<li>Que el cliente final o el pliego exijan prueba de presencia. La Ley 9/2017 no lo impone <span class="b v">V</span> y nadie ha leído pliegos.</li>
+<li>El orden de segundos mercados: Portugal, México, Francia y Alemania <span class="b nv">NV</span>.</li>
+</ul>
+<p><strong>Qué es falso o hay que corregir</strong></p>
+<ul>
+<li>«No existe a la venta una NTAG 424 DNA con antimanipulación»: Identiv la lista en inlay (ficha de abril de 2026) y Tageos ofrece sellos antimanipulación <span class="b r">R</span>.</li>
+<li>«Nadie muestra un libro encadenado»: Kronjop declara hash encadenado, sello RFC 3161 y paquete para la Inspección <span class="b r">R</span>.</li>
+<li>Sin red, NFC y terminal con instalación no son diferenciales: los ofrecen Jibble, FacilityApps, TimeTac, deister, Kelio y otros.</li>
+<li>El decreto del registro digital sigue sin confirmarse, con dictamen crítico del 23 de marzo de 2026 <span class="b r">R</span>, y un borrador podría exigir que solo el trabajador registre <span class="b r">R</span><span class="bn"> fuente única</span>, lo que afecta al fichaje asistido y al puente de cuadrilla.</li>
+<li>Web NFC figura como <span class="b v">V</span> en la descripción ampliada y como <span class="b nv">NV</span> en el informe de hardware. CheckingPlan figura con rondas NFC sin confirmar.</li>
+</ul>
+</div><nav class="toc2"><h2 class="tochead">Contenido</h2><ol><li><a href="#s2">2. Cómo se ha hecho y sus límites</a></li><li><a href="#s3">3. El mapa de relaciones</a></li><li><a href="#s4">4. Matriz por línea, de L1 a L6</a></li><li><a href="#s5">5. Mínimos de mercado y estado en nuestro diseño</a></li><li><a href="#s6">6. Diferenciales: cuáles aguantan y cuáles no</a></li><li><a href="#s7">7. Mapa regulatorio por región</a></li><li><a href="#s8">8. Dónde entrar después de España</a></li><li><a href="#s9">9. Integraciones y canales imprescindibles</a></li><li><a href="#s10">10. La respuesta honesta a «sólidos y completos»</a></li><li><a href="#s11">11. Hacia dónde escalar: ser más</a></li><li><a href="#s12">12. Contradicciones entre informes y correcciones en nuestros documentos</a></li><li><a href="#s13">13. Preguntas abiertas que solo resuelven las conversaciones con clientes</a></li><li><a href="#s14">14. Sitios que convendría habilitar para una segunda vuelta de lectura oficial</a></li><li><a href="#s15">15. Decisiones que se piden al propietario</a></li><li><a href="#anexo">Anexo. Fuentes y copias</a></li></ol></nav><h2 id="s2">2. Cómo se ha hecho y sus límites</h2>
+<p>El estudio parte de nueve informes escritos el mismo día por analistas distintos, más cuatro documentos del repositorio para cruzar: el plan de verificación y escalamiento, el estudio de ascensores y puertas automáticas, la descripción ampliada de Kanten (secciones 4, 10 y 14) y el informe de hardware del modelo C. La tabla resume qué cubre cada informe y qué límite arrastra.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Informe</th>
+<th>Alcance</th>
+<th>Fichas</th>
+<th>Lecturas V</th>
+<th>Límite principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Presencia, jornada y turnos (L1, L4)</td>
+<td>20 empresas</td>
+<td>Ninguna</td>
+<td>Ninguna web abierta. Comparativas escritas por competidores. Sin foros</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Rondas, visitantes y trabajador solitario (L2, L5, L6)</td>
+<td>20 empresas</td>
+<td>Ninguna</td>
+<td>Cuatro webs de proveedor bloqueadas. Treinta y tres búsquedas</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Órdenes, mantenimiento y limpieza (L3)</td>
+<td>22 empresas</td>
+<td>Ninguna nueva</td>
+<td>Cuatro webs bloqueadas. Sin foros de trabajadoras</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Evidencia NFC, hardware, sellado y gestión de dispositivos</td>
+<td>25 entidades</td>
+<td>Licencias de GitHub</td>
+<td>Webs de NXP, Infineon y ST bloqueadas. Búsqueda sesgada hacia Estados Unidos</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Ecosistema, canales, integraciones y marco en el BOE</td>
+<td>82 fichas, más de cien organizaciones</td>
+<td>Diez normas del BOE, guía de la AEPD, convenio de limpieza de 2013</td>
+<td>Webs de fabricantes y asociaciones sin resolver</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>Europa sin España</td>
+<td>30 empresas</td>
+<td>C-55/18 en EUR-Lex, reglamento 9 británico, seis webs de proveedor</td>
+<td>Normativa nacional y empresas en R. ATOSS denegada</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Latinoamérica y Caribe</td>
+<td>30 empresas</td>
+<td>Ninguna</td>
+<td>gov.br y totvs bloqueados. Todo en R</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Norteamérica</td>
+<td>35 empresas</td>
+<td>Hoja informativa 21 del Departamento de Trabajo</td>
+<td>Leyes estatales y empresas en R</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Asia-Pacífico, Oriente Medio y África</td>
+<td>30 empresas</td>
+<td>Ninguna</td>
+<td>Fechas normativas de 2026 sin contrastar. Sin empresas en Israel, Marruecos y Egipto</td>
+</tr>
+</tbody>
+</table></div>
+<p>La cuenta de 212 fichas de empresas (sin las 82 de E) no está deduplicada: FacilityApps aparece en A, B y C, y Kelio, Jibble o Deputy aparecen en varios informes, de modo que las empresas distintas son menos. La calidad de las fuentes es desigual y conviene decirlo sin adornos. La marca V es escasa y se concentra en normativa española y europea. Para empresas solo R1 leyó webs de proveedor (TimeTac, COREDINATE, deister, Joblogic, Peoplesafe, Tamigo, Quinyx y una parte de Kelio), de modo que los otros ocho informes no leyeron la web oficial de ninguna empresa. Muchas comparativas las escribe un competidor del producto comparado, las cifras de clientes son declaraciones propias y no se encontraron foros de usuarios ni de trabajadoras, de modo que las quejas proceden de reseñas de directorios.</p>
+<p>Casi todos los hosts oficiales fallaron con WebFetch por resolución de nombres, aunque algunas rutas sí funcionaron con otra herramienta (curl para boe.es y aepd.es, el rastreo de Firecrawl para EUR-Lex y dol.gov), de modo que el bloqueo depende también de la herramienta. Nadie leyó el texto del real decreto del registro digital, el Criterio Técnico 101/2019, ningún pliego de limpieza, los formatos de importación de a3, Sage, Cegid y Nominasol, el Anexo IX brasileño, la Resolución 38 chilena ni los artículos de eIDAS 2, y nadie consultó un registro de marcas. Cada fila de empresa es un resumen, y la ausencia de una función en un resumen no prueba su ausencia en el producto. Esa advertencia se repite en los nueve informes y rige para todo lo que sigue.</p>
+<p>Como editor, leí los nueve informes completos y los cuatro documentos del repositorio, y no hice investigación nueva ni abrí las copias de trabajo de la carpeta raw del informe E. No reverifiqué nada: lo que aquí se marca V es lo que el informe de origen marcó V. El estado de cada mínimo de mercado en nuestro diseño (sección 5) lo leo de la descripción ampliada y del plan, no paquete por paquete. El orden de segundos mercados (sección 8) es mi síntesis con criterios homogeneizados, porque cada informe regional usó los suyos, y lleva marca NV.</p>
+<h2 id="s3">3. El mapa de relaciones</h2>
+<p>Un competidor no es solo un competidor. El mapa agrupa quince categorías de empresas y entidades según la relación que tienen con Kanten, y el color de cada caja indica la relación principal. Varios nombres cumplen dos papeles a la vez, y eso importa para decidir con quién convivir.</p>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1010" width="1000" height="1010" role="img" aria-labelledby="t_mapa_relaciones d_mapa_relaciones"><title id="t_mapa_relaciones">Mapa de relaciones de Kanten Ops</title><desc id="d_mapa_relaciones">Kanten en el centro y quince categorías de empresas y entidades, coloreadas por su relación principal: competidor directo, indirecto, complementario, proveedor, canal o regulador.</desc><rect width="1000" height="1010" fill="#FFFFFF"/>
+<line x1="375.0" y1="332.5" x2="250.0" y2="69.0" stroke="#B23F0C" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="375.0" y1="360.1" x2="250.0" y2="202.0" stroke="#8A5200" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="375.0" y1="387.7" x2="250.0" y2="335.0" stroke="#B23F0C" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="375.0" y1="415.3" x2="250.0" y2="468.0" stroke="#B23F0C" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="375.0" y1="442.9" x2="250.0" y2="601.0" stroke="#8A5200" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="375.0" y1="470.5" x2="250.0" y2="734.0" stroke="#B23F0C" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="625.0" y1="332.5" x2="750.0" y2="69.0" stroke="#0B7A6F" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="625.0" y1="360.1" x2="750.0" y2="202.0" stroke="#0B7A6F" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="625.0" y1="387.7" x2="750.0" y2="335.0" stroke="#0B7A6F" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="625.0" y1="415.3" x2="750.0" y2="468.0" stroke="#2455B8" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="625.0" y1="442.9" x2="750.0" y2="601.0" stroke="#2455B8" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="625.0" y1="470.5" x2="750.0" y2="734.0" stroke="#2455B8" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="415.0" y1="486.5" x2="234.0" y2="821.0" stroke="#6B4BA8" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="500.0" y1="486.5" x2="500.0" y2="821.0" stroke="#6B4BA8" stroke-width="3.5" stroke-opacity="0.8"/>
+<line x1="585.0" y1="486.5" x2="766.0" y2="821.0" stroke="#44595E" stroke-width="3.5" stroke-opacity="0.8"/>
+<rect x="6" y="10" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#B23F0C" stroke-width="2.5"/>
+<path d="M7 11 h242 v27 h-242 z" fill="#B23F0C"/>
+<text x="128.0" y="29" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">COMPETIDOR DIRECTO</text>
+<text x="18" y="61" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Fichaje y jornada</text>
+<text x="18" y="82.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Sesame, Factorial, Woffu,</text>
+<text x="18" y="100.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Kronjop, Kelio, TimeTac,</text>
+<text x="18" y="119.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Jibble, Clockify, ATOSS</text>
+<rect x="6" y="143" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#8A5200" stroke-width="2.5"/>
+<path d="M7 144 h242 v27 h-242 z" fill="#8A5200"/>
+<text x="128.0" y="162" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">INDIRECTO O SUSTITUTO</text>
+<text x="18" y="194" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Turnos</text>
+<text x="18" y="215.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Skello (directo en España),</text>
+<text x="18" y="233.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Quinyx, Deputy, Planday,</text>
+<text x="18" y="252.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Shiftbase, Tamigo</text>
+<rect x="6" y="276" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#B23F0C" stroke-width="2.5"/>
+<path d="M7 277 h242 v27 h-242 z" fill="#B23F0C"/>
+<text x="128.0" y="295" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">COMPETIDOR DIRECTO</text>
+<text x="18" y="327" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Rondas y vigilancia</text>
+<text x="18" y="348.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">PatrolTech, COREDINATE,</text>
+<text x="18" y="366.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">deister, TimeTec Patrol,</text>
+<text x="18" y="385.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Trackforce, Omnigo</text>
+<rect x="6" y="409" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#B23F0C" stroke-width="2.5"/>
+<path d="M7 410 h242 v27 h-242 z" fill="#B23F0C"/>
+<text x="128.0" y="428" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">COMPETIDOR DIRECTO</text>
+<text x="18" y="460" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Visitantes y accesos</text>
+<text x="18" y="481.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Envoy, Eptura, Sine,</text>
+<text x="18" y="499.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Sign In App, Vizito,</text>
+<text x="18" y="518.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">CheckBox</text>
+<rect x="6" y="542" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#8A5200" stroke-width="2.5"/>
+<path d="M7 543 h242 v27 h-242 z" fill="#8A5200"/>
+<text x="128.0" y="561" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">INDIRECTO O SUSTITUTO</text>
+<text x="18" y="593" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Órdenes y mantenimiento</text>
+<text x="18" y="614.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">MaintainX, UpKeep, Limble,</text>
+<text x="18" y="632.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Fracttal, Infraspeak,</text>
+<text x="18" y="651.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Praxedo, Odoo, Planon</text>
+<rect x="6" y="675" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#B23F0C" stroke-width="2.5"/>
+<path d="M7 676 h242 v27 h-242 z" fill="#B23F0C"/>
+<text x="128.0" y="694" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">COMPETIDOR DIRECTO</text>
+<text x="18" y="726" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Limpieza y facility</text>
+<text x="18" y="747.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">FacilityApps, Serdata,</text>
+<text x="18" y="765.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Swept, OrangeQC, Auditclean,</text>
+<text x="18" y="784.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">CleanManager, VeriClean</text>
+<rect x="750" y="10" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2.5"/>
+<path d="M751 11 h242 v27 h-242 z" fill="#0B7A6F"/>
+<text x="872.0" y="29" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">COMPLEMENTARIO O SOCIO</text>
+<text x="762" y="61" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Trabajador solitario</text>
+<text x="762" y="82.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Blackline, SoloProtect,</text>
+<text x="762" y="100.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Peoplesafe, Tracmi,</text>
+<text x="762" y="119.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">OK Alone, SafetyLine</text>
+<rect x="750" y="143" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2.5"/>
+<path d="M751 144 h242 v27 h-242 z" fill="#0B7A6F"/>
+<text x="872.0" y="162" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">COMPLEMENTARIO O SOCIO</text>
+<text x="762" y="194" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Nómina y RR. HH.</text>
+<text x="762" y="215.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">a3innuva, Sage, Cegid,</text>
+<text x="762" y="233.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Nominasol, DATEV, y API</text>
+<text x="762" y="252.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">de Factorial y Sesame</text>
+<rect x="750" y="276" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2.5"/>
+<path d="M751 277 h242 v27 h-242 z" fill="#0B7A6F"/>
+<text x="872.0" y="295" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">COMPLEMENTARIO O SOCIO</text>
+<text x="762" y="327" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Prevención y coordinación</text>
+<text x="762" y="348.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Nalanda, CTAIMA, servicios</text>
+<text x="762" y="366.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">de prevención y Fundación</text>
+<text x="762" y="385.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Laboral de la Construcción</text>
+<rect x="750" y="409" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#2455B8" stroke-width="2.5"/>
+<path d="M751 410 h242 v27 h-242 z" fill="#2455B8"/>
+<text x="872.0" y="428" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PROVEEDOR</text>
+<text x="762" y="460" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Chips y etiquetas</text>
+<text x="762" y="481.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">NXP (chip único), Sinfotech,</text>
+<text x="762" y="499.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Identiv, Tageos, Beontag,</text>
+<text x="762" y="518.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Avery Dennison; ST, Infineon</text>
+<rect x="750" y="542" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#2455B8" stroke-width="2.5"/>
+<path d="M751 543 h242 v27 h-242 z" fill="#2455B8"/>
+<text x="872.0" y="561" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PROVEEDOR</text>
+<text x="762" y="593" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Terminales y dispositivos</text>
+<text x="762" y="614.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Samsung Knox, Crosscall,</text>
+<text x="762" y="632.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Zebra, Android Management</text>
+<text x="762" y="651.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">API, Headwind, ACS, Elatec</text>
+<rect x="750" y="675" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#2455B8" stroke-width="2.5"/>
+<path d="M751 676 h242 v27 h-242 z" fill="#2455B8"/>
+<text x="872.0" y="694" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PROVEEDOR</text>
+<text x="762" y="726" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Sellado y evidencia</text>
+<text x="762" y="747.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">FNMT, Firmaprofesional,</text>
+<text x="762" y="765.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Izenpe, Namirial, DSS,</text>
+<text x="762" y="784.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Lleida.net. Rival: Kronjop</text>
+<rect x="112" y="821" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#6B4BA8" stroke-width="2.5"/>
+<path d="M113 822 h242 v27 h-242 z" fill="#6B4BA8"/>
+<text x="234.0" y="840" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">CANAL O INFLUENCIADOR</text>
+<text x="124" y="872" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Asociaciones y medios</text>
+<text x="124" y="893.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">ASPEL, AFELIN, CCOO, UGT,</text>
+<text x="124" y="911.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">AES, AMI, IFMA, SICUR,</text>
+<text x="124" y="930.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Graduados Sociales</text>
+<rect x="378" y="821" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#6B4BA8" stroke-width="2.5"/>
+<path d="M379 822 h242 v27 h-242 z" fill="#6B4BA8"/>
+<text x="500.0" y="840" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">CANAL O INFLUENCIADOR</text>
+<text x="390" y="872" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Canales comerciales</text>
+<text x="390" y="893.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Programas de Factorial</text>
+<text x="390" y="911.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">y Holded, a3Marketplace,</text>
+<text x="390" y="930.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Sage, Syscom, Kit Digital</text>
+<rect x="644" y="821" width="244" height="118" rx="9" fill="#FFFFFF" stroke="#44595E" stroke-width="2.5"/>
+<path d="M645 822 h242 v27 h-242 z" fill="#44595E"/>
+<text x="766.0" y="840" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">REGULADOR</text>
+<text x="656" y="872" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#12262B" text-anchor="start">Reguladores</text>
+<text x="656" y="893.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Inspección de Trabajo, AEPD,</text>
+<text x="656" y="911.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">TGSS, Ministerio de Trabajo,</text>
+<text x="656" y="930.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">CCN, ENAC, Interior</text>
+<rect x="375" y="316" width="250" height="170" rx="14" fill="#12262B"/>
+<text x="500.0" y="386.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">KANTEN OPS</text>
+<text x="500.0" y="418.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#DCE8E8" text-anchor="middle">evidencia de presencia</text>
+<text x="500.0" y="440.5" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#DCE8E8" text-anchor="middle">y de trabajo de campo</text>
+<rect x="6" y="983" width="16" height="16" rx="3" fill="#B23F0C"/>
+<text x="28" y="996" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Directo</text>
+<rect x="160" y="983" width="16" height="16" rx="3" fill="#8A5200"/>
+<text x="182" y="996" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Indirecto o sustituto</text>
+<rect x="392" y="983" width="16" height="16" rx="3" fill="#0B7A6F"/>
+<text x="414" y="996" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Complementario o socio</text>
+<rect x="640" y="983" width="16" height="16" rx="3" fill="#2455B8"/>
+<text x="662" y="996" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Proveedor</text>
+<rect x="758" y="983" width="16" height="16" rx="3" fill="#6B4BA8"/>
+<text x="780" y="996" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Canal</text>
+<rect x="876" y="983" width="16" height="16" rx="3" fill="#44595E"/>
+<text x="898" y="996" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Regulador</text>
+</svg><figcaption>Mapa de relaciones de Kanten con las categorías de empresas y entidades</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Relación principal</th>
+<th>Nombres más relevantes</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fichaje y jornada</td>
+<td>Competidor directo en L1 y sustituto gratuito</td>
+<td>Sesame HR, Factorial, Woffu, Kenjo, Kronjop, CheckingPlan, Kelio, Jibble, Clockify, TimeTac, ATOSS. En el resto del mundo, Pontotel, GeoVictoria, Buk, Deputy, KING OF TIME</td>
+<td>Sesame, Factorial y Woffu son también origen de datos de plantilla y destino de exportación. Kronjop es el vecino más cercano al libro verificable <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Turnos</td>
+<td>Competidor indirecto. Skello, directo en España</td>
+<td>Skello, Quinyx, Deputy, Planday, Shiftbase, Tamigo, Humanforce</td>
+<td>Inspiración en permutas, turnos abiertos y alertas legales. Quinyx marca el techo de la optimización, que Kanten aplaza</td>
+</tr>
+<tr>
+<td>Rondas y vigilancia</td>
+<td>Competidor directo en L2</td>
+<td>PatrolTech, COREDINATE, TimeTec Patrol, deister, Patrol Points, Silvertrac. Suites: Trackforce, Omnigo, SoftGuard</td>
+<td>Las suites venden a quien factura vigilancia. Posible destino de la evidencia</td>
+</tr>
+<tr>
+<td>Visitantes y accesos</td>
+<td>Competidor directo en L5 para oficina</td>
+<td>Envoy, Eptura Visitor, Sine, Sign In App, Vizito, CheckBox</td>
+<td>Vizito es referencia europea de privacidad y evacuación. El control de acceso físico es complementario</td>
+</tr>
+<tr>
+<td>Trabajador solitario</td>
+<td>Complementario y posible socio, no competidor</td>
+<td>Blackline, SoloProtect, Peoplesafe, Tracmi. Apps: OK Alone, SafetyLine, GetHomeSafe</td>
+<td>Resuelven detección y respuesta humana, que Kanten decidió no construir. Kanten podría recibir su señal como evento</td>
+</tr>
+<tr>
+<td>Órdenes y mantenimiento</td>
+<td>Indirecto y complementario</td>
+<td>MaintainX, UpKeep, Limble, Fracttal, Infraspeak, Joblogic, Praxedo, Odoo, Planon</td>
+<td>Destino de integración para quien ya tiene GMAO. Atlas CMMS (AGPL) solo se estudia</td>
+</tr>
+<tr>
+<td>Limpieza y facility</td>
+<td>Competidor directo en el primer caso</td>
+<td>FacilityApps, Serdata, Swept, OrangeQC, Optiqo INSTA, Auditclean, CleanManager, VeriClean, Ikelma</td>
+<td>Serdata también puede ser destino de integración. ISS, FAIN y Ferrovial son clientes tipo con plataforma propia</td>
+</tr>
+<tr>
+<td>Chips y etiquetas</td>
+<td>Proveedor</td>
+<td>NXP, Sinfotech (ShopNFC y rfid.it), Identiv, Beontag, Tageos, Avery Dennison. Alternativas: ST, Infineon</td>
+<td>NXP es fuente única del chip. Las dos tiendas más citadas son una sola matriz</td>
+</tr>
+<tr>
+<td>Terminales y dispositivos</td>
+<td>Proveedor</td>
+<td>Samsung (XCover7 y Knox), Crosscall, Zebra, Datalogic. MDM: Android Management API, Headwind. Lectores: ACS, Identiv, Elatec</td>
+<td>Kelio fabrica terminales propios y compite en cuentas con terminal</td>
+</tr>
+<tr>
+<td>Sellado y evidencia</td>
+<td>Proveedor y pieza a adoptar</td>
+<td>FNMT-RCM, Firmaprofesional, Izenpe, Namirial, Uanataca, ANF, DSS de la Comisión, Lleida.net</td>
+<td>Kronjop declara sello RFC 3161. eIDAS 2 crea el libro electrónico cualificado <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Nómina y recursos humanos</td>
+<td>Socio de integración y destino de exportación</td>
+<td>a3innuva, Sage, Cegid, Nominasol, DATEV. API de Factorial, Sesame y Woffu</td>
+<td>La gestoría decide por el cliente pequeño. Kanten no entra en nómina</td>
+</tr>
+<tr>
+<td>Prevención y coordinación</td>
+<td>Socio de integración en fase posterior</td>
+<td>Nalanda y Dokify, CTAIMA, servicios de prevención ajenos, Fundación Laboral de la Construcción</td>
+<td>Se cruza con L5 y con obra. Hoy sin API conocida</td>
+</tr>
+<tr>
+<td>Asociaciones y medios</td>
+<td>Canal e influenciador</td>
+<td>ASPEL, AFELIN, CCOO y UGT, AES, APROSER, AMI, IFMA, Graduados Sociales, Hygienalia, SICUR</td>
+<td>El art. 34.9 remite a la negociación colectiva. Un respaldo explícito exige revisar competencia</td>
+</tr>
+<tr>
+<td>Canales comerciales</td>
+<td>Canal</td>
+<td>Programas de Factorial y Holded, a3Marketplace, marketplace de Sage, distribuidores como Syscom, Kit Digital</td>
+<td>Kit Digital no tiene convocatoria confirmada y no incluye control horario <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Reguladores</td>
+<td>Regulador</td>
+<td>Inspección de Trabajo, AEPD, TGSS, Ministerio de Trabajo, CCN y ENAC, Ministerio del Interior</td>
+<td>Cada uno marca un límite, no una certificación del producto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tres lecturas salen del mapa. La primera es que los competidores directos se concentran en tres categorías, el fichaje, las rondas ligeras y el software de limpieza, y que ahí es donde Kanten no puede ganar por el flujo básico, porque lo ofrecen otros con planes gratuitos o de entrada. La segunda es que la frontera entre socio y competidor es porosa. Sesame, Factorial y Woffu son el sustituto más probable en el cliente pequeño y a la vez la fuente de la plantilla que Kanten necesita importar. Avery Dennison vende el inlay que Kanten listó y también cripto de etiqueta a marcas. Serdata compite en limpieza y puede ser un destino de exportación. El informe D lo resume bien: socios y competidores no son conjuntos distintos.</p>
+<p>La tercera lectura enlaza con el estudio de ascensores. FAIN ofrece a sus clientes un portal con partes de trabajo y de mantenimiento <span class="b v">V</span> e ISS desarrolla herramientas propias <span class="b r">R</span>. Los grandes operadores tienen plataforma y difícilmente adoptarán una ajena, de modo que los primeros clientes razonables son las empresas pequeñas y medianas con muchos centros. Y quedan cuatro dependencias de proveedor único: el chip de NXP, la matriz de Sinfotech tras ShopNFC y rfid.it, la gestión atada a Samsung si se elige Knox, y el motor de sincronización, donde la retirada de Atlas Device Sync por MongoDB <span class="b r">R</span> sirve de aviso.</p>
+<h2 id="s4">4. Matriz por línea, de L1 a L6</h2>
+<p>Para cada línea, la matriz dice quién ofrece qué, cuál es el mínimo de mercado, qué diferencial real podría existir y cómo se compara la madurez. La madurez de Kanten es la misma en las seis: diseñada y documentada, con 563 pruebas escritas entre todas y ninguna ejecutada, sin una línea de código. La de los competidores es la de productos que operan con clientes y reseñas, aunque esas reseñas sean en su mayoría R.</p>
+<h3>L1 Presencia y jornada</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién ofrece qué</td>
+<td>Suites españolas con fichaje, ausencias y cuadrante (Sesame con más de doce métodos, Factorial, Woffu, Kenjo) <span class="b r">R</span>. Kronjop, con hash encadenado, RFC 3161 y paquete para la Inspección declarados <span class="b r">R</span>. Terminales de gran cuenta (Kelio, CheckingPlan) <span class="b r">R</span>. Gratuitos con NFC y trabajo sin red (Jibble, TimeTrex) <span class="b r">R</span>. TimeTac, con NFC, trabajo sin red, ISO 27001 declarada y socio de DATEV <span class="b v">V</span>. En limpieza, FacilityApps con NFC, QR, GPS, terminal y sincronización posterior <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Mínimo de mercado</td>
+<td>Fichaje con hora de servidor desde móvil y web, varios métodos por centro, posición como señal opcional, trabajo sin red, correcciones con motivo y aprobación, aviso de entrada sin salida, portal del trabajador, informe legible por Inspección y gestoría, exportación a nómina y una entrada sin coste que no deje al microcliente comparando con planes gratuitos</td>
+</tr>
+<tr>
+<td>Diferencial real posible</td>
+<td>Nivel de garantía por evento con motivos y versión de reglas. Mensaje NFC autenticado con contador. Verificador independiente sobre un paquete exportado. Ausencia de biometría y de seguimiento continuo. Calidad del tiempo marcada en cada evento sin red</td>
+</tr>
+<tr>
+<td>Madurez comparada</td>
+<td>La fiabilidad del acto de fichar es el criterio de elección más visible y la queja más repetida contra Sesame, Intratime y otros (app inestable, geolocalización que falla) <span class="b r">R</span>. Kanten no puede demostrar la suya sin pilotos en dispositivos económicos</td>
+</tr>
+</tbody>
+</table></div>
+<h3>L2 Rondas y puntos de control</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién ofrece qué</td>
+<td>Apps ligeras: PatrolTech (español, con plan gratuito y modo sin red), COREDINATE (NFC en móvil Android o iOS, informe automático al cliente <span class="b v">V</span>) y TimeTec Patrol <span class="b r">R</span>. deister, con colector propio y trabajo sin red <span class="b v">V</span>. Suites de vigilancia: Trackforce, Omnigo y SoftGuard <span class="b r">R</span>. En limpieza, FacilityApps y OrangeQC <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Mínimo de mercado</td>
+<td>Ruta con orden y ventanas, lectura por NFC y QR, aviso de ronda tardía o incompleta, incidencia con foto, lista de comprobación por punto, informe para el cliente final, lectura sin red y alerta a supervisores</td>
+</tr>
+<tr>
+<td>Diferencial real posible</td>
+<td>Evidencia de ronda con garantía visible y verificable por un tercero. Declaración honesta de qué funciona sin red, porque COREDINATE admite en su ayuda que solo las lecturas NFC lo hacen <span class="b r">R</span>. Una sola plataforma que une rondas con presencia y órdenes</td>
+</tr>
+<tr>
+<td>Madurez comparada</td>
+<td>Hay oferta barata y madura, y el riesgo jurídico es propio de Kanten: la Ley 5/2014 puede alcanzar a las rondas de vigilancia y no hay dictamen. La plantilla de vigilancia solo se ofrece a empresas de seguridad autorizadas</td>
+</tr>
+</tbody>
+</table></div>
+<h3>L3 Órdenes y mantenimiento</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién ofrece qué</td>
+<td>GMAO: MaintainX, UpKeep, Limble, Fracttal, Infraspeak, Joblogic. Servicios de campo: Praxedo, Resco, ServiceTitan, Jobber, Odoo. Limpieza: Swept, OrangeQC, Optiqo INSTA y Auditclean, una aplicación gratuita española para iPad basada en UNE-EN 13549. Listas: SafetyCulture [todo R]</td>
+</tr>
+<tr>
+<td>Mínimo de mercado</td>
+<td>Órdenes con estado, prioridad y asignación, activos con QR, preventivo recurrente, listas con foto, firma y pasos obligatorios, solicitudes de incidencia del cliente final, aplicación sin red, PDF por visita, importación y exportación por CSV o API, varios centros con roles y español</td>
+</tr>
+<tr>
+<td>Diferencial real posible</td>
+<td>Evidencia verificable por un tercero. Sin red, firma y procedimientos en el plan base, donde MaintainX, Limble y UpKeep los reservan a niveles superiores <span class="b r">R</span>. Plantilla de inspección con puntuación y muestreo configurable por el cliente. Cobro por sede y trabajador activo</td>
+</tr>
+<tr>
+<td>Madurez comparada</td>
+<td>L3 de Kanten es evidencia de la visita, no un GMAO: no cubre costes, piezas, inventario ni preventivo avanzado, por decisión. Los GMAO tienen años de producto, y un cliente de facility puede tener uno para el mantenimiento técnico y necesitar solo evidencia en limpieza</td>
+</tr>
+</tbody>
+</table></div>
+<h3>L4 Turnos y cuadrantes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién ofrece qué</td>
+<td>Skello, con alertas de descanso, jornada y convenio antes de publicar, es el competidor directo en España. Sesame, Factorial y Woffu cruzan cuadrante y fichaje. Kelio planifica multicentro. Deputy, Homebase, Planday, Shiftbase y Tamigo cubren equipos por horas. Quinyx optimiza con previsión de demanda <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Mínimo de mercado</td>
+<td>Cuadrante visual por trabajador y día, tipos de turno, rotaciones, plantillas copiables, turnos nocturnos y partidos, permutas con aprobación, confirmación por el trabajador, avisos de descanso de doce horas y de jornada máxima, festivos locales, ausencias conectadas y cruce con el fichaje</td>
+</tr>
+<tr>
+<td>Diferencial real posible</td>
+<td>Cuadrante publicado como versión inmutable cruzada con fichajes de garantía conocida. Reglas como datos versionados con versión y fuente citadas en cada aviso, algo que ni Skello ni Kenjo muestran en lo leído <span class="b r">R</span><span class="bn"> NV</span></td>
+</tr>
+<tr>
+<td>Madurez comparada</td>
+<td>Los avisos son orientativos y no certifican cumplimiento. Optimizar turnos queda aplazado por decisión de producto, y el Reglamento de IA sitúa el empleo entre los usos de alto riesgo. Sin contenidos de convenio en la primera versión, Skello lleva ventaja en alertas</td>
+</tr>
+</tbody>
+</table></div>
+<h3>L5 Visitantes y accesos</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién ofrece qué</td>
+<td>Envoy (con plan gratuito limitado), Eptura Visitor, Sine de Honeywell, Sign In App. Vizito, belga, con alojamiento en la UE, evacuación por SMS e ISO 27001 declarada. En Latinoamérica, Senior y HID Visitor Manager <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Mínimo de mercado</td>
+<td>Preregistro por el anfitrión, registro en tablet o móvil, aviso al anfitrión, salida, firma de condiciones, pase impreso o digital, integración con calendario o mensajería, retención configurable y alojamiento declarado</td>
+</tr>
+<tr>
+<td>Diferencial real posible</td>
+<td>Pase de suplente de 1 a 24 horas con autorizante inmutable y vínculo con la presencia del trabajador: ninguna ficha leída lo declara, y los productos de visitantes no pueden unir L1 y L5 <span class="b r">R</span><span class="bn"> ausencia de búsqueda</span>. Evacuación con lista de presentes que incluya trabajadores y visitantes</td>
+</tr>
+<tr>
+<td>Madurez comparada</td>
+<td>Los comerciales cubren el mínimo hace años, con quejas de subidas de precio y soporte irregular (Eptura) <span class="b r">R</span>. Kanten lo cubre solo en parte sobre el papel, y el pase de suplente tiene un riesgo regulatorio abierto (sección 7)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>L6 Seguridad y emergencias</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién ofrece qué</td>
+<td>Dispositivo y central acreditada: Blackline, SoloProtect y Peoplesafe, que declaran BS 8484:2022, BS 9518 y EN 50518 <span class="b r">R</span><span class="bn"> Peoplesafe V como declaración</span>. Apps de aviso de inactividad: OK Alone, SafetyLine, GetHomeSafe, SafetyCulture. Tracmi en España con reloj propio <span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Mínimo de mercado</td>
+<td>Temporizador de check-in, aviso al faltar, difusión a varias personas por varios canales, escalado, SOS desde el móvil y posición al alertar. La detección de caída y la central son de quien tiene hardware y acreditación</td>
+</tr>
+<tr>
+<td>Diferencial real posible</td>
+<td>Estado de protección visible y comprobación previa de extremo a extremo, porque las falsas alarmas de las reseñas se explican por la fiabilidad de la cadena <span class="b r">R</span><span class="bn"> NV</span>. Recibir la señal de un dispositivo de tercero como evento</td>
+</tr>
+<tr>
+<td>Madurez comparada</td>
+<td>Kanten no tiene ventaja y el riesgo de daño es el mayor. La línea está desactivada y sus 26 condiciones de activación están sin cumplir. La Ley 5/2014 reserva la actividad de central a empresas de seguridad privada <span class="b v">V</span> y el deber del empresario no se transfiere. La decisión de dejarla apagada se confirma</td>
+</tr>
+</tbody>
+</table></div>
+<p>La lectura transversal es dura pero útil. Seis líneas a la vez significa competir con cuatro familias de incumbentes sin una sola referencia, y el informe B lo dice así: Kanten puede ser sólida y completa en alcance, no en madurez comercial. L1 y L2 comparten el toque de placa, el libro y el cliente de limpieza, y por eso justifican una primera rebanada. L3 y L4 se defienden como complemento de evidencia, L5 por el pase de suplente, y L6 no se vende.</p>
+<h2 id="s5">5. Mínimos de mercado y estado en nuestro diseño</h2>
+<p>Esta es la lista consolidada y deduplicada de lo que Kanten tiene que ofrecer para ser creíble, sacada de los nueve informes. El estado lo leo de la descripción ampliada y del plan de verificación, sin revisar cada paquete de línea, y significa lo que está diseñado en papel, no lo que funciona. «Cubierto» quiere decir descrito y con límites; «a medias» quiere decir que falta una pieza o que el diseño la deja abierta; «ausente» quiere decir que no consta en lo leído.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Mínimo</th>
+<th>Dónde aparece</th>
+<th>Estado</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fichaje de entrada y salida con hora de servidor, desde móvil y web</td>
+<td>A, R1, R3</td>
+<td>Cubierto</td>
+<td>PWA con hora y calidad de tiempo marcadas</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Varios métodos de captura por centro: QR, tablet o kiosco, NFC</td>
+<td>A, B, R1, R4</td>
+<td>Cubierto</td>
+<td>Ocho modelos. El modelo D de terminal aún no tiene paquete de hardware</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Posición como señal opcional y puntual</td>
+<td>A, R3</td>
+<td>Cubierto</td>
+<td>Solo en el instante del evento</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Trabajo sin red con envío posterior</td>
+<td>A, B, C, R1 a R4</td>
+<td>Cubierto</td>
+<td>Es mínimo, no diferencial. Sin prueba en gama baja</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Correcciones con motivo y aprobación</td>
+<td>A</td>
+<td>A medias</td>
+<td>Corrección por adición con autor y motivo. El flujo de aprobación no consta</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Aviso de entrada sin salida y de olvido</td>
+<td>A, R3</td>
+<td>Cubierto</td>
+<td>Con cola de revisión</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Portal del trabajador con su propio registro</td>
+<td>A, R1</td>
+<td>Cubierto</td>
+<td>Ya lo ofrecen Tamigo y TimeTac <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Informe exportable, legible por Inspección y gestoría</td>
+<td>A, E</td>
+<td>A medias</td>
+<td>Paquete verificable sí. Formato por programa de nómina sin definir</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Exportación o API hacia la nómina del cliente</td>
+<td>A, E, R1, R3</td>
+<td>A medias</td>
+<td>CSV neutro diseñado. Plantillas por programa <span class="b nv">NV</span>, API reservada</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Importación de plantilla desde Excel o desde Sesame, Factorial y Woffu</td>
+<td>A, C, E</td>
+<td>Ausente</td>
+<td>Alta manual por el administrador. Sin importadores</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Entrada sin coste frente a los planes gratuitos</td>
+<td>A, C, R3</td>
+<td>Ausente</td>
+<td>Decisión comercial por definir. Jibble, Clockify, Homebase y Limble fijan el suelo</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Vacaciones y ausencias</td>
+<td>A, E</td>
+<td>A medias</td>
+<td>Etiquetas sin saldo, por decisión. Obliga a convivir con la suite del cliente</td>
+</tr>
+<tr>
+<td>13</td>
+<td>NFC desde iPhone</td>
+<td>A, R1, R3, R4</td>
+<td>Ausente</td>
+<td>Solo Android con Chrome. COREDINATE declara NFC en iOS con app nativa <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Alternativa sin móvil personal: terminal, tarjeta, PDA</td>
+<td>A, R2</td>
+<td>A medias</td>
+<td>Diseñada. Kelio, CheckingPlan y FacilityApps ya venden terminal</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Ruta con orden y ventanas, aviso de ronda tardía, incidencia con foto</td>
+<td>B</td>
+<td>Cubierto</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Lista de comprobación por punto e informe de ronda para el cliente final</td>
+<td>B, C</td>
+<td>Cubierto</td>
+<td>Con huella verificable</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Alerta a supervisores con escalado</td>
+<td>B</td>
+<td>Cubierto</td>
+<td>Destinatarios, escalado y acuse</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Preregistro, registro en tablet, firma de condiciones, pase impreso o digital</td>
+<td>B</td>
+<td>A medias</td>
+<td>Preregistro y tablet sí. Firma y pase impreso no constan</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Aviso al anfitrión e integración con calendario o mensajería</td>
+<td>B</td>
+<td>Ausente</td>
+<td>No consta en la descripción de L5</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Retención configurable, alojamiento en la UE y lista de presentes en evacuación</td>
+<td>B, R1</td>
+<td>Cubierto</td>
+<td>El alojamiento y los subencargados figuran como requisito previo al primer cliente</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Órdenes con estado, prioridad y asignación</td>
+<td>C</td>
+<td>Cubierto</td>
+<td>Nueve estados con puertas</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Activos con QR o NFC</td>
+<td>C</td>
+<td>Cubierto</td>
+<td>Manuales con huella</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Preventivo recurrente</td>
+<td>C</td>
+<td>A medias</td>
+<td>Órdenes preventivas incluidas. La recurrencia no consta</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Lista con foto, firma y pasos obligatorios, y PDF por visita</td>
+<td>C</td>
+<td>Cubierto</td>
+<td>Tarjeta de acción única y acta firmada</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Solicitudes de incidencia del ocupante por QR</td>
+<td>C</td>
+<td>Ausente</td>
+<td>Propuesta como extensión, no diseñada</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Inspección de calidad con puntuación y muestreo configurable</td>
+<td>C</td>
+<td>Ausente</td>
+<td>Propuesta como extensión</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Cuadrante con tipos de turno, nocturnos, partidos y avisos de descanso</td>
+<td>A, R1</td>
+<td>Cubierto</td>
+<td>Avisos orientativos</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Permutas y suplencias con aprobación, y confirmación por el trabajador</td>
+<td>A</td>
+<td>A medias</td>
+<td>Historial de propuesta y aprobación. Permutas no constan</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Informe y acceso de solo lectura para el cliente final</td>
+<td>A, C, E</td>
+<td>A medias</td>
+<td>Usuario de alcance limitado, con el modelo de clientes federados abierto</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Soporte ágil</td>
+<td>A</td>
+<td>A medias</td>
+<td>Niveles propuestos, tiempos por definir</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Prueba gratuita o kit de evaluación</td>
+<td>B, R1</td>
+<td>A medias</td>
+<td>Kit de evaluación previsto antes del primer cliente</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Reseñas, referencias y certificaciones (ISO 27001, ENS, SOC 2 en Norteamérica)</td>
+<td>E, R3</td>
+<td>Ausente</td>
+<td>Se planifican, no se anuncian</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Plan de salida y exportación completa</td>
+<td>E</td>
+<td>Cubierto</td>
+<td>Está en el diseño</td>
+</tr>
+</tbody>
+</table></div>
+<p>El recuento es de quince mínimos cubiertos, once a medias y siete ausentes, siempre sobre el papel. Los ausentes no son exóticos. Importar la plantilla, exportar a la nómina de cada programa, atender el iPhone y ofrecer una entrada sin coste son los que más pesan en la adopción, porque el informe E sitúa a la gestoría laboral como quien más influye en el cliente pequeño y porque el informe A recuerda que pocos clientes pagarán dos sistemas. Lo cubierto, además, no está probado: cubierto significa escrito con cuidado, y ninguna de esas filas ha pasado por un dispositivo real.</p>
+<h2 id="s6">6. Diferenciales: cuáles aguantan y cuáles no</h2>
+<p>Los informes repiten los mismos candidatos a diferencial, y la lectura cruzada permite separarlos. Tres no aguantan tal como se formulan, uno aguanta con matices y varios son hipótesis que solo un piloto puede confirmar. El gráfico resume el veredicto y la tabla justifica cada uno y dice qué haría falta para demostrarlo.</p>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 656" width="1000" height="656" role="img" aria-labelledby="t_diferenciales d_diferenciales"><title id="t_diferenciales">Veredicto sobre cada diferencial</title><desc id="d_diferenciales">Doce diferenciales posibles de Kanten con su veredicto: aguanta con matices, hipótesis por validar, aguanta en parte o ya no es diferencial.</desc><rect width="1000" height="656" fill="#FFFFFF"/>
+<rect x="0" y="14" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="44" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Sin biometría por defecto</text>
+<rect x="372" y="22" width="196" height="32" rx="16" fill="#0B7A6F"/>
+<text x="470" y="44" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Aguanta, con matices</text>
+<text x="582" y="44" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Respaldo V de la AEPD. Se vende como seguridad jurídica</text>
+<text x="12" y="92" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Mensaje NFC autenticado</text>
+<rect x="372" y="70" width="196" height="32" rx="16" fill="#0B7A6F"/>
+<text x="470" y="92" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Aguanta, con matices</text>
+<text x="582" y="92" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Falta banco real. En iPhone exige contenedor nativo</text>
+<rect x="0" y="110" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="140" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Verificador independiente exportable</text>
+<rect x="372" y="118" width="196" height="32" rx="16" fill="#0B7A6F"/>
+<text x="470" y="140" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Aguanta, con matices</text>
+<text x="582" y="140" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Con sello cualificado y publicado. Kronjop declara hash</text>
+<text x="12" y="188" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Nivel de garantía por evento</text>
+<rect x="372" y="166" width="196" height="32" rx="16" fill="#2455B8"/>
+<text x="470" y="188" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Hipótesis por validar</text>
+<text x="582" y="188" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Es lo más propio. Falta saber si alguien lo compra</text>
+<rect x="0" y="206" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="236" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Pase de suplente con autorizante</text>
+<rect x="372" y="214" width="196" height="32" rx="16" fill="#2455B8"/>
+<text x="470" y="236" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Hipótesis por validar</text>
+<text x="582" y="236" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Hueco aparente. Depende del decreto pendiente</text>
+<text x="12" y="284" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Reglas versionadas con fuente</text>
+<rect x="372" y="262" width="196" height="32" rx="16" fill="#2455B8"/>
+<text x="470" y="284" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Hipótesis por validar</text>
+<text x="582" y="284" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Nadie leyó el producto de Skello ni de Kenjo</text>
+<rect x="0" y="302" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="332" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Una sola plataforma configurable</text>
+<rect x="372" y="310" width="196" height="32" rx="16" fill="#2455B8"/>
+<text x="470" y="332" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Hipótesis por validar</text>
+<text x="582" y="332" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Une cuatro líneas, pero diluye el foco</text>
+<text x="12" y="380" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Hardware incluido con instalación</text>
+<rect x="372" y="358" width="196" height="32" rx="16" fill="#8A5200"/>
+<text x="470" y="380" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Aguanta en parte</text>
+<text x="582" y="380" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Existe en grandes cuentas. No se vio en micro centros</text>
+<rect x="0" y="398" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="428" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Cobro por sede y trabajador activo</text>
+<rect x="372" y="406" width="196" height="32" rx="16" fill="#8A5200"/>
+<text x="470" y="428" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Aguanta en parte</text>
+<text x="582" y="428" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Modelo de negocio. Homebase y Envoy ya cobran por centro</text>
+<text x="12" y="476" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Libro inmutable como tal</text>
+<rect x="372" y="454" width="196" height="32" rx="16" fill="#B23F0C"/>
+<text x="470" y="476" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Ya no es diferencial</text>
+<text x="582" y="476" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Kronjop declara hash encadenado y RFC 3161</text>
+<rect x="0" y="494" width="1000" height="48" fill="#F3F7F7"/>
+<text x="12" y="524" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">Funcionamiento sin red</text>
+<rect x="372" y="502" width="196" height="32" rx="16" fill="#B23F0C"/>
+<text x="470" y="524" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Ya no es diferencial</text>
+<text x="582" y="524" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Lo ofrecen Jibble, FacilityApps, TimeTac, deister</text>
+<text x="12" y="572" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#12262B" text-anchor="start">NFC como tal</text>
+<rect x="372" y="550" width="196" height="32" rx="16" fill="#B23F0C"/>
+<text x="470" y="572" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Ya no es diferencial</text>
+<text x="582" y="572" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Es mínimo en limpieza, rondas y fichaje</text>
+<rect x="12" y="611" width="16" height="16" rx="3" fill="#0B7A6F"/>
+<text x="34" y="624" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#12262B" text-anchor="start">Aguanta, con matices</text>
+<rect x="262" y="611" width="16" height="16" rx="3" fill="#2455B8"/>
+<text x="284" y="624" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#12262B" text-anchor="start">Hipótesis por validar</text>
+<rect x="512" y="611" width="16" height="16" rx="3" fill="#8A5200"/>
+<text x="534" y="624" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#12262B" text-anchor="start">Aguanta en parte</text>
+<rect x="742" y="611" width="16" height="16" rx="3" fill="#B23F0C"/>
+<text x="764" y="624" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#12262B" text-anchor="start">Ya no es diferencial</text>
+</svg><figcaption>Veredicto sobre cada diferencial posible tras la lectura crítica</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Diferencial</th>
+<th>Se repite en</th>
+<th>Veredicto tras la lectura crítica</th>
+<th>Para demostrarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin biometría por defecto</td>
+<td>A, E, R1, R2, R3, R4</td>
+<td><strong>Aguanta, con matices.</strong> Es el mejor respaldado: guía de la AEPD <span class="b v">V</span> y criterios análogos en Turquía, Ecuador, Chile, Quebec, Illinois y varias autoridades europeas <span class="b r">R</span>. Pero la guía regula biometría y no aprueba el NFC, hay clientes que piden selfi o cara (India, Brasil) y los competidores la ofrecen como opción. Se vende como seguridad jurídica y no como carencia</td>
+<td>Dictamen escrito de un abogado o delegado de protección de datos, ficha jurídica por método, plantilla de evaluación de impacto y un módulo opcional de selfi si un mercado lo exige</td>
+</tr>
+<tr>
+<td>Garantía por evento con motivos (G1 a G5 y puntuación)</td>
+<td>A, B, C, R1 a R4</td>
+<td><strong>Hipótesis fuerte.</strong> Ninguna ficha muestra algo equivalente <span class="b nv">NV</span>, y es la pieza más propia. Pero nada prueba que un comprador de limpieza la pida: el informe C advierte que la diferenciación en evidencia solo vale si el cliente la exige</td>
+<td>Entrevistas y pilotos que midan si cambia la decisión de compra, un informe real con niveles enseñado a un gestor y a un abogado, y clientes misteriosos que confirmen que los competidores no lo tienen</td>
+</tr>
+<tr>
+<td>Mensaje NFC autenticado con contador</td>
+<td>A, B, C, D, R1, R2, R4</td>
+<td><strong>Aguanta con matices.</strong> El NFC como tal es mínimo en limpieza y rondas (FacilityApps, Jibble, TimeTac, COREDINATE, deister, Sesame). Lo diferencial es la autenticación criptográfica del toque, que ninguna fuente muestra en estos productos <span class="b nv">NV</span> pero que Avery Dennison, Infineon, ST y Certilogo venden a marcas <span class="b r">R</span>. El CMAC es un código simétrico, no una firma, y en iPhone solo funciona con contenedor nativo</td>
+<td>Banco con lector real y los vectores de NXP, comparación de una etiqueta corriente con una con SDM, pruebas en gama baja y en iPhone, y verificar si CheckingPlan, deister y COREDINATE leen solo el UID</td>
+</tr>
+<tr>
+<td>Libro verificable por terceros</td>
+<td>A, B, C, D, R1, R2, R3</td>
+<td><strong>Como libro inmutable, ya no.</strong> Kronjop declara hash encadenado y RFC 3161 <span class="b r">R</span>, la Portaria brasileña pide hash SHA-256 en el REP-P y Pontotel se declara conforme <span class="b r">R</span>, y varios dicen «a prueba de auditoría». <strong>Aguanta</strong> el verificador independiente que cualquier tercero ejecuta sobre un paquete exportado con sello cualificado, si se publica y se prueba</td>
+<td>Leer la documentación técnica de Kronjop, publicar el verificador, mostrar manipulaciones deliberadas detectadas, que un tercero verifique un paquete real y un dictamen sobre valor probatorio (hipótesis V7). Evitar el término «libro cualificado» (eIDAS 2)</td>
+</tr>
+<tr>
+<td>Pase de suplente con autorizante inmutable</td>
+<td>A, B, C</td>
+<td><strong>Hipótesis prometedora.</strong> Ninguna ficha de visitantes lo declara y une L1 con L5, lo que esos productos no pueden hacer <span class="b r">R</span><span class="bn"> ausencia de búsqueda</span>. Depende de que las suplencias urgentes sean un dolor real y de que el decreto no choque con ellas</td>
+<td>Cinco a diez entrevistas sobre suplencias, un piloto con pases reales y revisión de un laboralista</td>
+</tr>
+<tr>
+<td>Hardware incluido con instalación y soporte</td>
+<td>A, D, R2, R4</td>
+<td><strong>Aguanta en parte.</strong> Existe en grandes cuentas (Kelio, CheckingPlan, FacilityApps con terminal), no se vio en centros de una a pocas personas <span class="b nv">NV</span>. En India el lector de ronda se vende barato. El hardware con marca propia convierte a Kanten en productora de aparatos eléctricos y electrónicos (informe D)</td>
+<td>Instalar unos diez centros y cronometrar (V6), probar el lote con la firma de originalidad, contrato de instaladores y consulta sobre la obligación de productor</td>
+</tr>
+<tr>
+<td>Cobro por sede y trabajador activo</td>
+<td>C, A</td>
+<td><strong>Aguanta en parte.</strong> Es modelo de negocio y no ventaja técnica: Homebase, Envoy y Skello ya cobran por centro. Lo propio es el trabajador activo frente al usuario completo, respaldado solo en lo cualitativo por reseñas de precio por puesto <span class="b r">R</span></td>
+<td>Ejemplos de cobro con cinco a diez clientes y comparación con la herramienta gratuita que usan</td>
+</tr>
+<tr>
+<td>Funcionamiento sin red</td>
+<td>A, B, C, D, R1 a R4</td>
+<td><strong>Ya no.</strong> Lo ofrecen Jibble, FacilityApps, TimeTrex, TimeTac, deister, Pontotel, PatrolTech y Omnigo, con calidad desigual (Connecteam no, Infraspeak y Fracttal con quejas). Lo defendible es la calidad del tiempo marcada, el ancla firmada, la cola cifrada con reintentos idempotentes y una tabla honesta de qué funciona sin red</td>
+<td>Pruebas con corte de red y fallos inyectados en gama baja y la misma prueba a los dos competidores más cercanos</td>
+</tr>
+<tr>
+<td>NFC como tal</td>
+<td>A, B, C, R1, R4</td>
+<td><strong>Ya no.</strong> Es mínimo en limpieza, rondas y fichaje en varias regiones <span class="b r">R</span><span class="bn"> V en TimeTac y deister</span></td>
+<td>Explicarlo en una línea y sostenerlo con el mensaje autenticado</td>
+</tr>
+<tr>
+<td>Reglas como datos versionados, con fuente y versión en cada aviso</td>
+<td>A, C</td>
+<td><strong>Hipótesis.</strong> Skello y Kenjo hablan de reglas por convenio sin versionado visible <span class="b r">R</span>, pero nadie leyó su producto</td>
+<td>Una plantilla real de un convenio provincial revisada por abogado</td>
+</tr>
+<tr>
+<td>Una sola plataforma configurable</td>
+<td>B, C</td>
+<td><strong>Hipótesis con riesgo.</strong> Une presencia, rondas, visitantes y órdenes, pero diluye el foco frente a especialistas</td>
+<td>Que un piloto use dos líneas a la vez</td>
+</tr>
+</tbody>
+</table></div>
+<p>La síntesis es que lo que sobrevive es una combinación y no una pieza. Ninguno de los rasgos que resisten es exclusivo por separado: Kolay İK cubre la asistencia sin biometría en Turquía <span class="b r">R</span>, Kronjop declara el hash y Kelio vende hardware instalado. Lo que ninguna ficha mostró es la suma de garantía por evento, mensaje autenticado, verificador exterior, sin biometría y hardware en centros pequeños. Esa suma es defendible mientras nadie la copie, y los competidores grandes pueden añadir NFC firmado o libro de eventos en cuanto se demuestre valioso, como señala el informe B.</p>
+<h2 id="s7">7. Mapa regulatorio por región</h2>
+<p>Esta sección marca y resume, y no es asesoramiento legal. Cada fila dice qué norma empuja la prueba de presencia o la frena y con qué confianza. Casi todo lo extranjero es R, y las novedades normativas de 2026 que citan los informes deben leerse en el texto oficial antes de usarse.</p>
+<h3>España</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Norma o criterio</th>
+<th>Qué empuja o frena</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estatuto de los Trabajadores, art. 34.9, y Real Decreto-ley 8/2019</td>
+<td>Obligan a registrar la jornada diaria con hora de inicio y fin, a conservarla cuatro años y a ponerla a disposición de la plantilla, su representación y la Inspección. El método lo fijan convenio, acuerdo o decisión de la empresa tras consultar. Kanten no decide el método por el cliente</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Ley Orgánica 3/2018, arts. 87, 90 y 91</td>
+<td>La geolocalización laboral exige información previa, expresa y clara. Frena el seguimiento continuo y favorece la posición puntual</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Guía de la AEPD sobre control de presencia con biometría, noviembre de 2023</td>
+<td>Pide justificar por qué no bastan tarjetas, claves o proximidad antes de usar biometría y no admite el consentimiento como base. Empuja hacia NFC y QR. No aprueba el NFC. El informe A la lee como prohibición de hecho, lectura más dura que el texto</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Criterio Técnico 101/2019 de la Inspección</td>
+<td>El registro debe reflejar la jornada diaria realizada y hacerse tras el trabajo. No se leyó su texto</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Real decreto del registro digital</td>
+<td>Proyecto de sistema digital, verificable, inalterable y consultable por la Inspección. Dictamen crítico del Consejo de Estado el 23 de marzo de 2026. Trabajo esperaba llevarlo al Consejo de Ministros en octubre. Las fuentes llegan al 21 de octubre y no confirman la aprobación. Una fuente única dice que solo el trabajador registraría con su identificación digital. Las sanciones y el plazo de entrada en vigor se contradicen</td>
+<td><span class="b r">R</span><span class="bn"> aprobación NV</span></td>
+</tr>
+<tr>
+<td>Ley 5/2014, art. 5</td>
+<td>La instalación y el mantenimiento de sistemas conectados a centrales de alarma es actividad regulada. Frena L6 y puede alcanzar a las rondas de vigilancia. Sin dictamen sobre rondas internas de una empresa de limpieza</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Ley 9/2017, arts. 130, 202 y 347</td>
+<td>El pliego informa de la subrogación y puede fijar condiciones de ejecución con penalidades. No impone control de presencia</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Real Decreto 311/2022, Esquema Nacional de Seguridad, art. 2</td>
+<td>Alcanza a quien provee soluciones a entidades públicas, con cautela sobre la cadena de suministro. Una adjudicataria podría trasladar la exigencia a Kanten</td>
+<td><span class="b v">V</span><span class="bn"> la norma, NV el efecto</span></td>
+</tr>
+<tr>
+<td>Ley 31/1995, art. 24, Real Decreto 171/2004 y Ley 32/2006</td>
+<td>Coordinación de actividades y subcontratación en obra. Se cruzan con L5 y con el pase de suplente</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Reglamento (UE) 2024/1183 (eIDAS 2)</td>
+<td>Crea servicios cualificados de libro electrónico y de archivo. Oportunidad de anclaje, pero Kanten no debe llamar «libro cualificado» al suyo</td>
+<td><span class="b r">R</span><span class="bn"> EUR-Lex pendiente</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Europa sin España</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Norma o criterio</th>
+<th>Qué empuja o frena</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sentencia C-55/18, 14 de mayo de 2019</td>
+<td>Exige un sistema «objetivo, fiable y accesible» de medida de la jornada diaria, sin imponer tecnología y con margen por tamaño y sector. No certifica ningún producto</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Alemania</td>
+<td>Sentencia del Tribunal Federal de 13 de septiembre de 2022 (1 ABR 22/21). Borrador conocido el 18 de junio de 2026 con registro electrónico el mismo día y excepción no electrónica hasta diez personas, estado sin verificar. Frena: consejo de empresa y alojamiento</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Francia</td>
+<td>Registro automático «fiable e infalsificable», texto no leído. Jurisprudencia de 2024 que admite otras pruebas. La CNIL desaconseja biometría para controlar horarios</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Italia, Portugal y resto</td>
+<td>Italia sin disciplina diaria unívoca. Portugal con el artículo 202 del Código del Trabajo, que obliga a registrar sin imponer método. Países Bajos, Irlanda y Dinamarca con obligaciones de registro, y Bélgica sin obligación general y con un posible registro en 2027</td>
+<td><span class="b r">R</span><span class="bn"> Portugal NV</span></td>
+</tr>
+<tr>
+<td>Reino Unido</td>
+<td>El reglamento 9 de las Working Time Regulations exige registros adecuados y permite no registrar las horas diarias si se demuestra el cumplimiento de otro modo</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Sanciones por biometría</td>
+<td>Autoridades neerlandesa, francesa, italiana y británica han sancionado huellas o reconocimiento facial en asistencia</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Reglamento de IA</td>
+<td>El empleo es de alto riesgo, lo que pesa sobre L4. La directiva de plataformas no aplica a los clientes de Kanten</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Marcado CE, equipos radioeléctricos, residuos, ciberresiliencia</td>
+<td>Sin leer para este mercado</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Latinoamérica</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Norma o criterio</th>
+<th>Qué empuja o frena</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brasil, Portaria MTP 671/2021</td>
+<td>Admite un registrador de solo software (REP-P) sin autorización de modelo, pero con certificado de registro del INPI. El Anexo IX pide identificar organización y trabajador, comprobante firmado, reloj visible, hash SHA-256 y firma. Si el toque de una placa cuenta como marcación es una pregunta abierta. Un lector activo podría necesitar homologación de Anatel</td>
+<td><span class="b r">R</span><span class="bn"> Anatel con confianza baja</span></td>
+</tr>
+<tr>
+<td>México</td>
+<td>Reforma de las 40 horas con registro electrónico. Disposiciones generales previstas para el 1 de enero de 2027, sin requisitos técnicos publicados. Nueva ley de datos de marzo de 2025</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Chile</td>
+<td>Resolución Exenta 38 de la Dirección del Trabajo: certificación por un tercero independiente y examen de la Dirección. Biometría con consentimiento expreso y alternativa. La Ley 21.719 de datos tiene fecha incierta por un aplazamiento en trámite</td>
+<td><span class="b r">R</span><span class="bn"> estado NV</span></td>
+</tr>
+<tr>
+<td>Otros países</td>
+<td>Perú exige registro permanente, físico o digital, con medidas contra la adulteración. Ecuador ve excesiva la biometría de asistencia. Colombia sin registro digital obligatorio hallado. Argentina con la Ley 27.802 en litigio y una cautelar contra la geolocalización en teléfono personal de empleados públicos</td>
+<td><span class="b r">R</span><span class="bn"> NV</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Norteamérica</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Norma o criterio</th>
+<th>Qué empuja o frena</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FLSA, hoja informativa 21</td>
+<td>Acepta cualquier método de control horario si es completo y exacto, y fija plazos de conservación de dos y tres años. No exige soporte digital</td>
+<td><span class="b v">V</span><span class="bn"> hoja de 2008 y no el reglamento</span></td>
+</tr>
+<tr>
+<td>California y Nueva York</td>
+<td>California presume infracción si los registros muestran pausas incumplidas (Donohue, 2021). Nueva York exige seis años de registros veraces y avisos de vigilancia. El registro íntegro tiene valor defensivo para el cliente</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Illinois, Texas y Quebec</td>
+<td>Biometría con acción privada en Illinois, acción fiscal en Texas y declaración previa de sesenta días en Quebec</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Ontario y Quebec</td>
+<td>Ontario exige política escrita de monitorización desde 25 personas. Quebec exige versión en francés</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Radio</td>
+<td>Un lector de 13,56 MHz cae bajo la Parte 15 de la FCC y bajo ISED. La placa pasiva probablemente no, sin verificar</td>
+<td><span class="b r">R</span><span class="bn"> NV</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Asia-Pacífico, Oriente Medio y África</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Norma o criterio</th>
+<th>Qué empuja o frena</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Japón y Corea del Sur</td>
+<td>Japón pide conocer la jornada de forma objetiva con tarjeta, tarjeta IC o registro informático. Corea extiende el límite de 52 horas a centros de menos de 30 personas</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Australia y Singapur</td>
+<td>Australia con leyes estatales de vigilancia laboral y aviso previo. Singapur con conservación de registros de horas</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>India</td>
+<td>Normas de la ley DPDP de noviembre de 2025 con uso legítimo en el empleo. Las obligaciones de aviso y consentimiento entrarían en 2027 según una fuente</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Turquía</td>
+<td>Decisión de la Junta de datos 2026/921, de 29 de abril de 2026: no se puede tratar biometría para controlar la jornada ni con consentimiento. Es la norma más favorable hallada</td>
+<td><span class="b r">R</span><span class="bn"> a leer en fuente</span></td>
+</tr>
+<tr>
+<td>Israel, Kenia, Sudáfrica</td>
+<td>Un tribunal israelí (2017) y otro keniano (2025) frenan la biometría obligatoria. POPIA trata la biometría como dato especial</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td>Golfo, Egipto y China</td>
+<td>Arabia Saudí con Qiwa y Mudad como frontera de nómina. Egipto con delegado de protección de datos residente. China con consentimiento separado y almacenamiento local</td>
+<td><span class="b r">R</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>El patrón regional es claro. La biometría de asistencia está restringida en casi todas partes, y eso favorece a Kanten. Pocas normas empujan una tecnología concreta: el único régimen que exige certificación previa del sistema es el chileno, y el brasileño exige registro de software y cumplir un anexo técnico. Los frenos propios de Kanten son tres: que el decreto español cierre el fichaje asistido, que un régimen de certificación obligue a pagar un trámite antes de vender, y que la homologación de radio de un lector activo, no investigada en ningún país, obligue a revender hardware certificado en vez de fabricarlo.</p>
+<h2 id="s8">8. Dónde entrar después de España</h2>
+<p>Este es el ranking que sale de cruzar los cuatro informes regionales. Es un juicio NV, no una medición. Cada analista usó criterios propios, así que los he homogeneizado en seis: variante mínima de idioma y nómina, empuje normativo, certificación previa, competidores vecinos, barrera de hardware y aduana, y riesgo de nombre. Hay una ceguera común que conviene decir: el modelo de Kanten incluye hardware, instalación y soporte, y ningún informe estudia cómo se instala y se atiende un centro a miles de kilómetros. Esa logística favorece a la Unión Europea, donde el marcado CE y la ausencia de aduana simplifican el hardware, y penaliza a los mercados lejanos, donde las variantes de solo software serían la alternativa.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Puesto</th>
+<th>País o grupo</th>
+<th>Por qué</th>
+<th>Variante, socios y barreras</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Portugal</td>
+<td>Idioma cercano, artículo 202 que obliga a registrar sin imponer método, mismo hardware con marcado CE y competencia local no confirmada en la búsqueda. Factorial y Cegid Visualtime están presentes</td>
+<td>Portugués, exportación a la nómina local, texto informativo propio. Socios posibles: contabilistas certificados y APSEI, de memoria. Mercado pequeño y artículo sin leer en fuente</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td>México, condicionado</td>
+<td>Mismo idioma, registro electrónico previsto para 2027, sin certificación previa conocida y Android de gama media. Perú sería seguidor, con obligación clara y mercado menor</td>
+<td>Esperar las disposiciones secundarias, porque pueden fijar requisitos técnicos que Kanten no cumpla. Importación y homologación de radio sin investigar. Runa, Buk y GeoVictoria compiten con la suite de nómina. Distribuidores como Syscom</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Francia</td>
+<td>Gran mercado, criterio de registro «fiable e infalsificable», CNIL contra la biometría y jurisprudencia que ya relaja la prueba</td>
+<td>Francés, consulta al comité social. Kelio fabrica terminales y planifica multicentro, y Octime y Skello compiten. Nombre: existe una marca de ropa Kanten en París <span class="b r">R</span></td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Alemania</td>
+<td>Único país con sentencia federal y borrador de registro electrónico, aún sin verificar</td>
+<td>Versión alemana completa, DATEV, alojamiento y consejo de empresa. COREDINATE y TimeTac son vecinos que ya tienen NFC y trabajo sin red en su propio mercado. «Kanten» es una palabra común. El orden con Francia es un empate que el estado del borrador alemán podría invertir</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Australia y Nueva Zelanda</td>
+<td>Inglés, cultura de software de pago y leyes de vigilancia basadas en aviso previo, que encajan con el diseño</td>
+<td>Mercado saturado en asistencia y maduro en trabajador solitario. Cuota alta de iPhone sin medir, que hunde la lectura NFC web. Logística lejana. Marca sin buscar</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Turquía y Golfo, en observación</td>
+<td>Turquía tiene la norma más favorable a una placa sin biometría. El Golfo tiene plantillas de campo grandes</td>
+<td>Turco o árabe, lira inestable, frontera con Qiwa y Mudad, homologación de radio sin confirmar. La evidencia de empresas es escasa y las fechas de 2026 no se leyeron</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Quedan en espera por barrera, no por falta de interés, Brasil y Chile. Brasil es el mayor mercado y la puerta técnica es solo de software, pero exige registro del INPI, cumplir el Anexo IX, homologar lectores activos ante Anatel y un abogado local. Chile exige certificar el sistema con un tercero y compite con tres incumbentes ya aprobados. Ninguno tiene sentido antes de la etapa E5 del plan y de contar con presupuesto de certificación.</p>
+<p>Se descartan por ahora Japón, China, India y Corea del Sur. Japón combina idioma, incumbentes, tarjetas FeliCa que el chip NTAG 424 DNA de tipo A no lee sin lectores que soporten ambos tipos, y un nombre que significa agar <span class="b r">R</span>. China añade un registro de marca casi idéntico a nombre de otra empresa y consentimiento separado con almacenamiento local. India aporta volumen con competencia local de precio muy bajo. Corea ya tiene proveedores locales con NFC. Estados Unidos como mercado general queda fuera por el mosaico de leyes estatales, el peso del iPhone, certificaciones como SOC 2 y los gratuitos. El informe R3 recomienda, si se entra, un nicho vertical con socio local, Canadá anglófono después y Quebec al final. Argentina queda fuera por riesgo macroeconómico y litigio. Israel, Egipto, Marruecos, Nigeria y Catar quedan sin juicio por falta de datos, que no es un descarte definitivo.</p>
+<p>El plan de escalamiento sitúa el segundo país en E5, y este ranking no lo adelanta. Sirve para no tomar decisiones de diseño que lo bloqueen: idioma como dato, exportación de nómina por país, alojamiento en la UE y reglas por jurisdicción como datos. La señal de activación sigue siendo la del plan, un cliente con operación fuera y revisión legal local. Y hay una condición previa que ningún informe cerró: ninguno consultó un registro de marcas. Kanten es una palabra común en alemán, neerlandés y japonés, existen una marca de ropa en Francia, Chengdu Kanten Technology con solicitudes a su nombre, Kantata y Kantan con nombres cercanos <span class="b r">R</span>, y la descripción ampliada ya advertía de un dominio idéntico con titular desconocido. La búsqueda de anterioridades debe preceder a cualquier decisión de país.</p>
+<h2 id="s9">9. Integraciones y canales imprescindibles</h2>
+<p>El informe E ordena cinco integraciones y canales, y los demás informes lo matizan. Mi ordenación mueve una pieza: sitúo el informe para el cliente final en tercer lugar y no en quinto, porque los informes A y C lo tratan como mínimo del segmento limpieza y el E mismo dice que decide si hay negocio. Añado además el sellado cualificado, que el informe D justifica y que el E no contempla.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Puesto</th>
+<th>Integración o canal</th>
+<th>Por qué da valor</th>
+<th>Por qué es imprescindible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Exportación a nómina validada con gestorías piloto: CSV neutro y plantillas por programa para a3, Sage, Cegid y Nominasol</td>
+<td>La gestoría decide por el cliente pequeño y veta lo que le obliga a rehacer trabajo. Los formatos por programa son NV y se definen con cada piloto</td>
+<td>Sin ella el cliente rehace el trabajo</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Convivencia con la suite de recursos humanos del cliente: importar plantilla y turnos por las API de Factorial, Sesame y Woffu, y exportar evidencia</td>
+<td>Pocos clientes pagarán dos sistemas, y L1 no trae vacaciones ni ausencias</td>
+<td>Sí donde el cliente ya digitalizó recursos humanos</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Informe por centro para el cliente final, con verificador y acceso de solo lectura, y análisis de pliegos</td>
+<td>Responde a quién paga. FacilityApps, Lighthouse y Swept lo ofrecen con fotos y listas</td>
+<td>Decide si hay negocio</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sellado de tiempo cualificado con dos prestadores españoles y validación con la biblioteca DSS</td>
+<td>Sostiene el verificador externo, que es lo que queda del diferencial del libro frente a Kronjop</td>
+<td>Sí, para que el diferencial sea comprobable</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Patronales (ASPEL, AFELIN), sindicatos firmantes del convenio y Colegios de Graduados Sociales como interlocución y canal</td>
+<td>El art. 34.9 remite a la negociación colectiva y el despacho prescribe. Se usa como validación y formación, no como respaldo comercial</td>
+<td>Sí para el primer segmento como interlocución</td>
+</tr>
+</tbody>
+</table></div>
+<p>La secuencia lógica sigue las etapas del plan. En E0 se conversa con una o dos gestorías y se lee el estado del decreto. En E1 se valida el CSV neutro con la gestoría del piloto y se ancla el libro a un prestador de sellado, algo que la hoja de ruta técnica deja para la fase 4. En E2 llegan el informe y el portal para el cliente final, los importadores y la lectura de las API de las suites, y se abre la interlocución con patronales. En E3 aparecen los conectores con GMAO de terceros mediante API y webhooks, y Serdata como posible destino. En E4 se certifica el conector en marketplaces como a3Marketplace y se abre el conector con control de accesos y con coordinación de actividades (Nalanda, CTAIMA). En E5 se admite la señal externa de dispositivos de trabajador solitario, ya tras la puerta de L6. Todo marketplace de terceros, y toda API pública con compromiso de compatibilidad, queda detrás de la puerta E2. Depender de otros tiene riesgos: un programa de nómina puede cambiar su formato sin aviso, un despacho puede cerrar a todos sus clientes y un marketplace puede retirar la aplicación. La mitigación común es conservar la exportación por fichero como camino independiente.</p>
+<h2 id="s10">10. La respuesta honesta a «sólidos y completos»</h2>
+<p><strong>Completos en alcance, sí.</strong> Seis líneas, ocho modelos de captura, 563 pruebas escritas, un mapa legal con límites declarados y un catálogo de lo que ya existe. Eso es mucho para un diseño. Pero el alcance completo no es una ventaja competitiva, es una deuda: Kanten tendría que competir a la vez con rondas ligeras, visitantes, GMAO, turnos y trabajador solitario, cada familia con incumbentes y reseñas, sin una sola referencia.</p>
+<p><strong>Sólidos en madurez, no.</strong> No hay código, ni un cliente, ni una prueba ejecutada. No hay persona técnica que apruebe lo crítico, entidad jurídica ni contratos, marca despejada, dictamen legal, prueba de intrusión ni seguro. Las cifras de plazos y de adopción son hipótesis. La fiabilidad del acto de fichar, que es el criterio de elección más visible, no se ha medido en un solo móvil económico. Quien diga hoy que Kanten es sólida está describiendo el diseño.</p>
+<p><strong>Qué hace falta para que sea verdad.</strong> Un equipo con perfil técnico que apruebe lo crítico, con alguien para instalación y soporte, más un laboralista y un abogado de producto. Las pruebas ejecutadas, empezando por el banco del verificador con un lector real, el trabajo sin red en gama baja con fallos inyectados y el aislamiento entre clientes. Pilotos con tres a cinco clientes de diez a cuarenta centros durante ocho a doce semanas, midiendo adopción semanal y disposición a pagar <span class="b nv">NV</span><span class="bn"> propuesta del plan</span>. Entidad jurídica, contratos, seguros de responsabilidad civil y de ciberriesgo, y búsqueda de marca. Dictamen escrito sobre el peso probatorio (V7), el fichaje asistido bajo el decreto, las rondas y la Ley 5/2014, y la biometría desactivada. Prueba de intrusión externa antes de la primera factura y alojamiento en la UE. ISO 27001 y ENS se planifican y no se anuncian antes de tenerlos.</p>
+<p><strong>Qué no hay que prometer.</strong> Cumplimiento legal del cliente, aceptación del registro como prueba, que el fraude desaparezca, que una alerta llegue o que alguien responda. No hay que vender L6. No hay que decir «libro cualificado», «nadie ofrece esto», «primeros del mercado» ni «avalados por la patronal», ni presentar el sin red o el NFC como exclusivos. No hay que afirmar que existe una etiqueta antimanipulación con NTAG 424 DNA sin presupuesto, ni dar a un iPhone el mismo nivel que a un Android, ni publicar cifras de ahorro, logotipos o casos sin permiso escrito.</p>
+<p>La estrategia que respeta todo lo anterior es la que ya propone el plan: estrechar el alcance y no la calidad. L1 y L2 en limpieza multicentro, con exportación a las gestorías y convivencia con las suites, L3 como evidencia de visita, L4 como cuadrante ligero, L5 por el pase de suplente y L6 apagada. Es lo mismo que concluyó el estudio de ascensores: complementar y no competir.</p>
+<h2 id="s11">11. Hacia dónde escalar: ser más</h2>
+<p>Las extensiones se ordenan por cercanía al núcleo y cada una espera su señal. Todas son propuestas <span class="b nv">NV</span> y ninguna entra en nómina, finanzas ni mantenimiento técnico. Varios informes coinciden en gran parte de la lista, aunque ninguno la validó con clientes.</p>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 718" width="1000" height="718" role="img" aria-labelledby="t_escalera_extensiones d_escalera_extensiones"><title id="t_escalera_extensiones">Extensiones alineadas con las etapas E0 a E5</title><desc id="d_escalera_extensiones">Seis columnas, una por etapa del plan de verificación y escalamiento, con las extensiones lógicas que se activan en cada una y la puerta de entrada de la etapa.</desc><rect width="1000" height="718" fill="#FFFFFF"/>
+<rect x="8" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="84.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E0</text>
+<text x="84.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Verificación</text>
+<text x="84.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="84.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">Ahora</text>
+<rect x="8" y="214" width="152" height="66" rx="8" fill="#B23F0C"/>
+<text x="84.0" y="234.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Conversaciones</text>
+<text x="84.0" y="252.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">con clientes, V1</text>
+<text x="84.0" y="270.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">a V7</text>
+<rect x="8" y="289" width="152" height="66" rx="8" fill="#B23F0C"/>
+<text x="84.0" y="318.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Dictamen legal,</text>
+<text x="84.0" y="336.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">marca y entidad</text>
+<rect x="170" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="246.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E1</text>
+<text x="246.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Rebanada</text>
+<text x="246.0" y="94" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">completa</text>
+<text x="246.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="246.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">V1 a V5 favorables</text>
+<text x="246.0" y="166" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">y persona técnica</text>
+<rect x="170" y="214" width="152" height="66" rx="8" fill="#0B7A6F"/>
+<text x="246.0" y="243.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1 Informe en PDF</text>
+<text x="246.0" y="261.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">al cliente final</text>
+<rect x="170" y="289" width="152" height="66" rx="8" fill="#2455B8"/>
+<text x="246.0" y="318.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3 Exportación a</text>
+<text x="246.0" y="336.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">nómina por CSV</text>
+<rect x="170" y="364" width="152" height="66" rx="8" fill="#0B7A6F"/>
+<text x="246.0" y="393.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Sellado básico</text>
+<text x="246.0" y="411.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">RFC 3161</text>
+<rect x="332" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="408.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E2</text>
+<text x="408.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Profundizar</text>
+<text x="408.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="408.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">Pilotos usan el</text>
+<text x="408.0" y="166" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">producto cada</text>
+<text x="408.0" y="183" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">semana</text>
+<rect x="332" y="214" width="152" height="66" rx="8" fill="#0B7A6F"/>
+<text x="408.0" y="243.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1 Portal de solo</text>
+<text x="408.0" y="261.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">lectura</text>
+<rect x="332" y="289" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="408.0" y="309.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2 Listas de</text>
+<text x="408.0" y="327.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">comprobación</text>
+<text x="408.0" y="345.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ligeras</text>
+<rect x="332" y="364" width="152" height="66" rx="8" fill="#2455B8"/>
+<text x="408.0" y="402.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3 Importadores</text>
+<rect x="332" y="439" width="152" height="66" rx="8" fill="#44595E"/>
+<text x="408.0" y="468.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">9 Kit con segunda</text>
+<text x="408.0" y="486.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">fuente</text>
+<rect x="332" y="514" width="152" height="66" rx="8" fill="#6B4BA8"/>
+<text x="408.0" y="543.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">11 Verificador</text>
+<text x="408.0" y="561.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">público</text>
+<rect x="494" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="570.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E3</text>
+<text x="570.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Más líneas</text>
+<text x="570.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="570.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">Clientes renuevan y</text>
+<text x="570.0" y="166" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">piden otra línea</text>
+<rect x="494" y="214" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="570.0" y="243.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4 Plantillas por</text>
+<text x="570.0" y="261.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">convenio</text>
+<rect x="494" y="289" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="570.0" y="318.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5 Inspección con</text>
+<text x="570.0" y="336.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">puntuación</text>
+<rect x="494" y="364" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="570.0" y="393.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6 Solicitudes por</text>
+<text x="570.0" y="411.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">QR</text>
+<rect x="494" y="439" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="570.0" y="468.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7 Pase de</text>
+<text x="570.0" y="486.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">suplente</text>
+<rect x="494" y="514" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="570.0" y="552.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">8 Alerta de hueco</text>
+<rect x="494" y="589" width="152" height="66" rx="8" fill="#2455B8"/>
+<text x="570.0" y="618.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">10 Evidencia para</text>
+<text x="570.0" y="636.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GMAO</text>
+<rect x="656" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="732.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E4</text>
+<text x="732.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Más sectores</text>
+<text x="732.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="732.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">Receta repetible y</text>
+<text x="732.0" y="166" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">soporte estable</text>
+<rect x="656" y="214" width="152" height="66" rx="8" fill="#2455B8"/>
+<text x="732.0" y="243.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">12 Accesos y</text>
+<text x="732.0" y="261.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">coordinación</text>
+<rect x="656" y="289" width="152" height="66" rx="8" fill="#6B4BA8"/>
+<text x="732.0" y="318.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">14 Plataforma</text>
+<text x="732.0" y="336.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">abierta</text>
+<rect x="656" y="364" width="152" height="66" rx="8" fill="#B23F0C"/>
+<text x="732.0" y="402.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Sectores vecinos</text>
+<rect x="818" y="12" width="152" height="188" rx="9" fill="#12262B"/>
+<text x="894.0" y="46" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E5</text>
+<text x="894.0" y="74" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Madurez</text>
+<text x="894.0" y="130" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#9FD8D0" text-anchor="middle">Puerta de entrada</text>
+<text x="894.0" y="149" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">Operación estable y</text>
+<text x="894.0" y="166" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">pentest externo</text>
+<rect x="818" y="214" width="152" height="66" rx="8" fill="#6B4BA8"/>
+<text x="894.0" y="234.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">11 Formato</text>
+<text x="894.0" y="252.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">abierto del</text>
+<text x="894.0" y="270.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">paquete</text>
+<rect x="818" y="289" width="152" height="66" rx="8" fill="#8A5200"/>
+<text x="894.0" y="318.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">13 Señal externa</text>
+<text x="894.0" y="336.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">de L6</text>
+<rect x="818" y="364" width="152" height="66" rx="8" fill="#B23F0C"/>
+<text x="894.0" y="402.0" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Segundo país</text>
+<rect x="8" y="683" width="16" height="16" rx="3" fill="#0B7A6F"/>
+<text x="30" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Cliente final y evidencia</text>
+<rect x="251" y="683" width="16" height="16" rx="3" fill="#2455B8"/>
+<text x="273" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Integraciones</text>
+<rect x="399" y="683" width="16" height="16" rx="3" fill="#8A5200"/>
+<text x="421" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Producto</text>
+<rect x="508" y="683" width="16" height="16" rx="3" fill="#44595E"/>
+<text x="530" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Hardware</text>
+<rect x="617" y="683" width="16" height="16" rx="3" fill="#6B4BA8"/>
+<text x="639" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Apertura</text>
+<rect x="726" y="683" width="16" height="16" rx="3" fill="#B23F0C"/>
+<text x="748" y="696" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="normal" fill="#12262B" text-anchor="start">Madurez y mercado</text>
+</svg><figcaption>Extensiones lógicas alineadas con las etapas E0 a E5 del plan</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Extensión</th>
+<th>Etapa</th>
+<th>Señal de activación</th>
+<th>Informes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Informe de presencia y de visita para el cliente final, con acceso de solo lectura</td>
+<td>E1 en PDF, E2 en portal</td>
+<td>Dos pilotos lo enseñan en una licitación o lo piden por escrito</td>
+<td>A, B, C, E</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Listas de comprobación ligeras con foto, ligadas al mismo toque de placa</td>
+<td>E2</td>
+<td>Los pilotos de limpieza piden checklist con el mismo toque</td>
+<td>A, B, C</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Importación y exportación como producto: importadores de Excel y de suites, plantillas por programa de nómina</td>
+<td>E1 a E2</td>
+<td>Una gestoría rechaza el CSV neutro o el cliente ya tiene una suite</td>
+<td>A, C, E</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Plantillas por convenio como datos versionados, con fuente y vigencia</td>
+<td>E3</td>
+<td>Tres clientes del mismo convenio piden las mismas reglas</td>
+<td>A, E</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Inspección de calidad con puntuación y muestreo configurable</td>
+<td>E3</td>
+<td>Pliegos reales que exigen auditoría</td>
+<td>C</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Solicitudes del ocupante por QR que generan una orden</td>
+<td>E3</td>
+<td>Un cliente de facility lo pide</td>
+<td>C</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Pase de suplente y de subcontratista con autorizante registrado</td>
+<td>E3</td>
+<td>Suplencias urgentes frecuentes en dos o más pilotos</td>
+<td>A, B, C</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cobertura mínima por centro y alerta de hueco</td>
+<td>E3</td>
+<td>El dispatcher pide ver huecos antes de que ocurran</td>
+<td>A</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Kit de hardware con instalación y soporte, segunda fuente de inlays y variante antimanipulación</td>
+<td>E2 a E5</td>
+<td>Receta de instalación repetible y presupuesto viable</td>
+<td>A, D</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Capa de evidencia para GMAO de terceros por API y webhooks</td>
+<td>E3 a E4</td>
+<td>Clientes que ya usan Infraspeak, Fracttal o MaintainX piden el parte con huella</td>
+<td>C, D</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Paquete de evidencia abierto y verificador público</td>
+<td>E2 el verificador, E5 el formato</td>
+<td>Una gestoría, un perito o la Inspección aceptan un paquete real</td>
+<td>A, D, E</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Conector con control de accesos y con coordinación de actividades</td>
+<td>E4</td>
+<td>Clientes de obra o industria piden el cruce</td>
+<td>B, E</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Receptor de señal externa para L6 y evacuación con presentes</td>
+<td>E5</td>
+<td>Puerta de L6 cumplida y firmada por quien no la produjo</td>
+<td>B</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Plataforma: interfaz documentada y versionada, abierta a terceros</td>
+<td>E4 a E5</td>
+<td>Pilotos que usan el producto cada semana, una interfaz que sobrevivió a un cambio sin romper a un cliente y alguien que atienda a desarrolladores</td>
+<td>E</td>
+</tr>
+</tbody>
+</table></div>
+<p>Después de la plataforma, la secuencia que describe el informe E es marketplace y, por último, formato estándar, y el orden se mantiene: el marketplace necesita oferta y demanda a la vez, plantillas por convenio revisadas por abogado y una red de instalación con contrato, y el estándar necesita que el paquete haya sido aceptado como prueba en casos reales y respaldado por escrito por un laboralista. Hoy no existe nada de eso, y proclamar un estándar antes de tenerlo sería una promesa sin base. Los otros ejes del plan, sectores y países, se activan en E4 y E5 con las condiciones que ya fija.</p>
+<h2 id="s12">12. Contradicciones entre informes y correcciones en nuestros documentos</h2>
+<p>Las once correcciones de la tabla siguiente se aplicaron el 24 de noviembre de 2026, y el detalle de lo cambiado, de lo parcial y de lo que espera una decisión del propietario consta en <code>docs/CORRECCIONES_APLICADAS_2026-11-24.md</code>. La tabla conserva lo que decían los documentos antes de la corrección.</p>
+<h3>Correcciones que debemos hacer</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Qué dice hoy</th>
+<th>Qué dicen los informes</th>
+<th>Corrección propuesta</th>
+<th>Documento afectado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>«No existe a la venta una NTAG 424 DNA con antimanipulación»</td>
+<td>Identiv lista inlays NTAG 424 DNA TT en seco, húmedo o etiqueta (ficha de abril de 2026) y Tageos ofrece sellos antimanipulación, con chip sin contrastar con SUN. No se confirmó distribución europea ni stock <span class="b r">R</span></td>
+<td>Mantener lo <span class="b v">V</span> (NXP solo vende el chip TagTamper en oblea) y cambiar la afirmación sobre el mercado: «no se encontró en ShopNFC ni rfid.it; un fabricante la declara; pedir presupuesto a Identiv y Tageos». Revisar la definición de G4, que presupone la pieza</td>
+<td>00_resumen.md, 01_hardware.md (hallazgos, gama alta y dudas), 02_guia_instalacion.md (especificación de hardware) y 03_plan_pruebas.md (<span class="id">C-B-17</span>) del modelo C. Puesta en marcha de L2 (punto 7) y de L3 (antimanipulación). G4 en la descripción ampliada y en MODELO_REPORTE_ACCESO_SEGURO.md</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Estado del decreto: fuentes de julio o septiembre de 2026, pendiente</td>
+<td>Dictamen crítico del Consejo de Estado el 23 de marzo de 2026, declaración de Trabajo a principios de octubre y fuentes hasta el 21 de octubre sin aprobación. Una página cita un «Real Decreto ley 8/2026» que parece un error <span class="b r">R</span></td>
+<td>Actualizar la fecha y el contenido del estado, mantener NV, leer BOE y La Moncloa y no usar la cita errónea</td>
+<td>MODELO_REPORTE_ACCESO_SEGURO.md, L1 y L4 en 06_legal_y_datos.md, 04_garantia_soporte_normativa.md, PLAN_NEGOCIO_Y_PRODUCTO.md y marco_dimensiones.md</td>
+</tr>
+<tr>
+<td>3</td>
+<td>El modelo G y el fichaje asistido se presentan sin reserva normativa</td>
+<td>Una fuente única (Genbeta) dice que solo el trabajador registraría con su identificación digital <span class="b r">R</span></td>
+<td>Añadir la reserva y someterla al laboralista antes de vender G como modelo estándar</td>
+<td>L1 02_producto_y_roles.md y 05_plan_pruebas.md (L1-F-30), descripción ampliada (secciones 4.1 y 7.2)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>«No se encontró un producto que combine garantía, trabajo sin red, placa por centro y configuración» y «casi todos usan GPS, IP o facial»</td>
+<td>La combinación completa no apareció, pero FacilityApps junta NFC, QR, GPS, terminal, sin red y listas <span class="b r">R</span>, TimeTac junta NFC, sin red, ISO 27001 y DATEV <span class="b v">V</span> y Kronjop declara hash y RFC 3161 <span class="b r">R</span></td>
+<td>Mantener la frase como ausencia de búsqueda y añadir que las piezas sueltas ya se anuncian</td>
+<td>Descripción ampliada, sección 4.2, y L1 01_descubrimiento.md</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Los rasgos 3 (sin red de serie) y 5 (libro verificable) se presentan como diferenciales</td>
+<td>Sin red y NFC no diferencian. El libro ya lo declara Kronjop</td>
+<td>Reformular: diferencia la calidad del tiempo, el ancla firmada y el verificador exterior</td>
+<td>Descripción ampliada, sección 4.1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CheckingPlan aparece con «ronda con NFC» <span class="b nv">NV</span></td>
+<td>B, D y E no lo confirman. D describe QR de validez fija y sin necesidad de internet, y no ve NFC</td>
+<td>Corregir a «QR, NFC sin confirmar»</td>
+<td>L2 01_descubrimiento.md</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Web NFC figura como <span class="b v">V</span></td>
+<td>El informe de hardware dice que no se verificó en esa sesión, y D señala que caniuse y MDN dan versiones distintas de Chrome</td>
+<td>Bajar a <span class="b r">R</span> hasta releer MDN y caniuse</td>
+<td>Descripción ampliada (sección 7), MODELO_REPORTE_ACCESO_SEGURO.md y 01_hardware.md (secciones 5 y 7)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>«Un iPhone no lee placas desde el navegador» sin matiz</td>
+<td>La limitación es de la PWA: COREDINATE declara NFC en iOS con app nativa <span class="b v">V</span> y CleanManager lo ofrece nativo <span class="b r">R</span></td>
+<td>Decir que es una limitación del cliente web y que un contenedor nativo la resuelve</td>
+<td>Descripción ampliada (secciones 7 y 15)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>La hoja de ruta técnica sitúa contenedor nativo y sellado externo en la fase 4</td>
+<td>El plan pone el iPhone con contenedor nativo en E2, y el diferencial del libro depende del sellado</td>
+<td>Armonizar las dos hojas de ruta y adelantar un sellado básico a E1 o E2</td>
+<td>Descripción ampliada (14.2) y PLAN_VERIFICACION_Y_ESCALAMIENTO.md</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Nombre pendiente de comprobar, con nombres cercanos en software</td>
+<td>Se suman la marca de ropa de París, Chengdu Kanten Technology, Kantata, Kantan, el agar japonés y la palabra común en alemán y neerlandés <span class="b r">R</span></td>
+<td>Ampliar la nota del nombre y la búsqueda de anterioridades</td>
+<td>Nota sobre el nombre de la descripción ampliada e informe de búsqueda de marca</td>
+</tr>
+<tr>
+<td>11</td>
+<td>El estudio de ascensores ya pedía revisar el mapa de campos y la sección 2.2 de la descripción</td>
+<td>El mapa cita como vigente el Real Decreto 88/2013, derogado desde el 1 de julio de 2024 <span class="b v">V</span></td>
+<td>Sigue pendiente. Es la misma clase de error que debemos evitar en las afirmaciones normativas</td>
+<td>mapa_de_campos.json y descripción ampliada, sección 2.2</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Contradicciones entre los propios informes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asunto</th>
+<th>Qué dicen</th>
+<th>Resolución provisional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trabajo sin red de COREDINATE</td>
+<td>R1 lee en su web que lo tiene <span class="b v">V</span>. B lee en su ayuda que solo funcionan sin red los puntos NFC, hasta cinco días <span class="b r">R</span></td>
+<td>Prevalece la ayuda por ser más específica. Releer ambas</td>
+</tr>
+<tr>
+<td>NFC de COREDINATE</td>
+<td>R1 dice móvil Android o iOS <span class="b v">V</span>. D dice smartphones Android</td>
+<td>Prevalece R1 por ser lectura directa</td>
+</tr>
+<tr>
+<td>CheckingPlan</td>
+<td>A no confirma el sector, D y E lo sitúan en servicios generales y facility. A, D y E no confirman rondas NFC. D dice QR sin internet y A deja el sin red como NV</td>
+<td>Probablemente facility, sin NFC. Leer la ficha de Vodafone</td>
+</tr>
+<tr>
+<td>Trackforce, TrackTik y Valiant</td>
+<td>A y B dicen que TrackTik es la marca y Valiant se retiró. R3 dice «TrackTik, hoy Trackforce Valiant»</td>
+<td>Sin resolver, NV. No usar el nombre en documentos</td>
+</tr>
+<tr>
+<td>Guía de la AEPD</td>
+<td>A la lee como prohibición de hecho. E leyó el PDF: exige justificar y no admite el consentimiento</td>
+<td>Prevalece E <span class="b v">V</span>. Usar su redacción</td>
+</tr>
+<tr>
+<td>Identiv</td>
+<td>E dice que es revendedor y no segunda fuente de chip. D lo cuenta como segunda fuente de inlays</td>
+<td>Ambas ciertas: el chip es siempre de NXP, la segunda fuente es de inlays</td>
+</tr>
+<tr>
+<td>Orden de segundos mercados</td>
+<td>R1 propone Portugal, Alemania y Francia. R2 México, Brasil y Chile. R4 Australia y Nueva Zelanda, Turquía y Golfo. R3 un nicho vertical</td>
+<td>No son contradictorias, usan criterios distintos. La sección 8 las homogeneiza</td>
+</tr>
+<tr>
+<td>Informe para el cliente final</td>
+<td>E lo sitúa quinto y A y C lo tratan como mínimo y primera extensión</td>
+<td>Se sube al tercer puesto (sección 9)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s13">13. Preguntas abiertas que solo resuelven las conversaciones con clientes</h2>
+<p>Ningún informe puede contestar estas preguntas, y varias coinciden con las hipótesis V1 a V7 del plan. Se hacen con casos concretos del último año y no con intenciones.</p>
+<ol>
+<li>¿Qué ha perdido el cliente en el último año por falta de prueba de presencia o de trabajo, y con qué consecuencia?</li>
+<li>¿Quién firmó y quién paga el sistema actual de fichaje o de partes, y decide la gestoría?</li>
+<li>¿Pide el cliente final o el pliego control de presencia o informe por centro, y qué entrega hoy como evidencia?</li>
+<li>¿Qué parte de la plantilla usa iPhone, quién acepta fichar con su móvil personal y qué alternativa quiere?</li>
+<li>¿Qué programa de nómina usa la gestoría, qué formato carga y qué exportación necesita?</li>
+<li>¿Qué suite de recursos humanos ya tienen y pagarían dos sistemas?</li>
+<li>¿Cuántos centros son de una sola persona, sin ordenador y sin cobertura?</li>
+<li>¿Con qué frecuencia hay suplencias urgentes y quién las autoriza hoy?</li>
+<li>¿Piden lista de comprobación, foto o firma del encargado, y quién mide la calidad y con qué método?</li>
+<li>¿Cambia su decisión de compra que cada registro diga con qué factores se obtuvo, o basta hora y sitio?</li>
+<li>¿Aceptan placas pegadas, quién instala y cuánto tarda?</li>
+<li>¿Cuánto dura la decisión de compra y quién interviene, la dirección de operaciones, la cuenta o compras?</li>
+<li>¿Qué piden los grandes operadores en seguridad de la información, ISO 27001 o ENS?</li>
+<li>¿Cómo reciben el sistema la plantilla y su representación, y cómo se hace la consulta que exige el art. 34.9?</li>
+<li>¿Coinciden sus quejas con las que repiten las reseñas: geolocalización, app inestable, soporte lento, precio por puesto?</li>
+<li>¿Qué pagarían por sede y trabajador activo frente a la herramienta gratuita que usan, y quién hace hoy las rondas internas?</li>
+</ol>
+<h2 id="s14">14. Sitios que convendría habilitar para una segunda vuelta de lectura oficial</h2>
+<p>La lista está priorizada y agrupada por informe. Los informes indican que el bloqueo depende también de la herramienta, de modo que la habilitación debería valer para WebFetch, curl y el rastreo web a la vez.</p>
+<p><strong>Informe A, presencia, jornada y turnos</strong></p>
+<ol>
+<li>boe.es y lamoncloa.gob.es: estado del real decreto de registro digital, el dato V más urgente.</li>
+<li>El dominio oficial de Kronjop, aún no confirmado: documentación de su hash, su sello RFC 3161 y su paquete.</li>
+<li>facilityapps.com: alcance en España, español, trabajo sin red y cuadrantes.</li>
+<li>vodafone.es: ficha de CheckingPlan, sector, QR y posibles rondas.</li>
+<li>sesamehr.es y skello.es: funciones, trabajo sin red y alertas por convenio.</li>
+</ol>
+<p><strong>Informe B, rondas, visitantes y solitario</strong></p>
+<ol start="6">
+<li>coredinate.de: centro de ayuda para resolver la contradicción del trabajo sin red.</li>
+<li>patroltech.online: competidor español de rondas con plan gratuito.</li>
+<li>interior.gob.es: texto sobre la Ley 5/2014 y rondas internas.</li>
+</ol>
+<p><strong>Informe C, órdenes, mantenimiento y limpieza</strong></p>
+<ol start="9">
+<li>comunidad.madrid y perfiles de contratante: pliegos de limpieza con UNE-EN 13549 y evidencia exigida.</li>
+<li>help.fracttal.com e infraspeak.com: sin red, duplicados y API.</li>
+<li>softwaredoit.es y el sitio de Project Informática: fuente oficial de Serdata.</li>
+</ol>
+<p><strong>Informe D, evidencia, NFC y hardware</strong></p>
+<ol start="12">
+<li>nxp.com: NTAG 223 y 224 DNA, DESFire EV3 y longevidad del producto.</li>
+<li>identiv.com: ficha de la variante antimanipulación, distribución europea y plazos.</li>
+<li>tsl.digital.gob.es: estado real de cada prestador de sellado en la lista de confianza.</li>
+<li>developer.mozilla.org, caniuse.com y developer.android.com: soporte de Web NFC y atestación.</li>
+</ol>
+<p><strong>Informe E, ecosistema, canales e integraciones</strong></p>
+<ol start="16">
+<li>contrataciondelsectorpublico.gob.es: paquetes de licitaciones para medir la demanda de presencia.</li>
+<li>wolterskluwer.com, sage.com y cegid.com: formatos de importación y programas de socios.</li>
+<li>apidocs.sesametime.com y help.factorialhr.com: API, webhooks y programas de integración.</li>
+<li>inspecciontrabajo.gob.es y expinterweb.mites.gob.es: Criterio Técnico 101/2019 y consulta de convenios.</li>
+</ol>
+<p><strong>Informes regionales</strong></p>
+<ol start="20">
+<li>dre.pt y diariodarepublica.pt (R1): artículo 202 portugués.</li>
+<li>eur-lex.europa.eu (R1 y D): eIDAS 2 y la directiva de equipos radioeléctricos.</li>
+<li>gov.br y tdn.totvs.com.br (R2): Portaria 671 y Anexo IX del REP-P.</li>
+<li>dt.gob.cl (R2): Resolución Exenta 38.</li>
+<li>ecfr.gov (R3): 29 CFR 516.</li>
+<li>kvkk.gov.tr (R4): decisión 2026/921 sobre biometría de asistencia.</li>
+<li>euipo.europa.eu: búsqueda de anterioridades de marca, que ningún informe hizo y que añado a la lista.</li>
+</ol>
+<h2 id="s15">15. Decisiones que se piden al propietario</h2>
+<ol>
+<li><strong>Confirmar la estrategia de estrechar.</strong> L1 y L2 en limpieza multicentro como primera rebanada, con L3 a L5 como complementos y L6 apagada. Es la consecuencia más clara de todo el estudio.</li>
+<li><strong>Aprobar las once correcciones de la sección 12</strong> y retirar de presentaciones y documentos toda afirmación de exclusividad en sin red, NFC, libro inmutable y «nadie combina».</li>
+<li><strong>Adelantar la decisión del contenedor nativo.</strong> Competidores como COREDINATE ya lo tienen, el plan lo sitúa en E2 y la hoja técnica en la fase 4. Hace falta un criterio numérico tras la prueba V5.</li>
+<li><strong>Adelantar un sellado externo básico</strong> y elegir dos prestadores cualificados, y decidir si el verificador se publica y con qué licencia.</li>
+<li><strong>Elegir la gestoría piloto y los programas de nómina objetivo</strong>, y qué suites de recursos humanos se leen por API.</li>
+<li><strong>Decidir la entrada sin coste frente a los planes gratuitos</strong>, como decisión comercial sin citar cifras aquí.</li>
+<li><strong>Fijar la política de hardware:</strong> revender y no fabricar, pedir presupuesto de la variante antimanipulación a Identiv y Tageos, y comprar los dos lectores a probar.</li>
+<li><strong>Encargar la búsqueda de anterioridades de marca</strong> en España, la Unión Europea y los países candidatos antes de invertir en el nombre, y decidir si hay que tener un nombre alterno donde la palabra sea común.</li>
+<li><strong>Contratar el dictamen legal:</strong> un laboralista (peso probatorio, fichaje asistido bajo el decreto, rondas y Ley 5/2014, biometría) y un abogado de producto para el hardware.</li>
+<li><strong>Tomar el ranking de segundos mercados como guía de variantes y no de ejecución</strong>, y fijar como señal la del plan: cliente con operación fuera y revisión local.</li>
+<li><strong>Habilitar los veintiséis sitios</strong> de la sección 14 para una segunda vuelta.</li>
+<li><strong>Hacer las conversaciones con clientes</strong> de la sección 13 y pedir demostraciones como cliente a FacilityApps, Kronjop, Sesame, Skello y Serdata con un caso de veinte centros sin ordenador, como propone la hipótesis H5 de la auditoría E.</li>
+</ol>
+<h2 id="anexo">Anexo. Fuentes y copias</h2>
+<p>Los nueve informes de origen se conservan en <code>docs/estudios_sector/fuentes_panorama/</code>: A_presencia_jornada_turnos, B_rondas_visitantes_seguridad, C_ordenes_mantenimiento_limpieza, D_evidencia_nfc_hardware, E_ecosistema_canales_integraciones y R1 a R4 (Europa, Latinoamérica, Norteamérica y Asia-Pacífico con Oriente Medio y África). Los documentos cruzados son <code>docs/PLAN_VERIFICACION_Y_ESCALAMIENTO.md</code>, <code>docs/estudios_sector/ascensores_y_puertas_automaticas.md</code>, <code>docs/presentacion/descripcion/Kanten_descripcion_ampliada.md</code> y <code>docs/paquetes/modelo_c/fuentes_editables/01_hardware.md</code>. Los diagramas están en <code>docs/estudios_sector/diagramas_panorama/</code>.</p></body></html>

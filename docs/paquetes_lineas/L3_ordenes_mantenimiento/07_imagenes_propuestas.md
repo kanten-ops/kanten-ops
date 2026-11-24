@@ -1,6 +1,6 @@
 # L3, imágenes propuestas
 
-Versión 0.1, 21 de noviembre de 2026. Ocho imágenes realistas para el dosier, la formación y la documentación de L3. Todavía no se han generado: este documento da la descripción y la indicación de generación de cada una. En el repositorio existe una ilustración general de mantenimiento (`docs/dosier/07_mantenimiento.jpg`) que conviene revisar contra estos criterios antes de reutilizarla.
+Versión 0.2, 24 de noviembre de 2026. Ocho imágenes realistas para el dosier, la formación y la documentación de L3. Todavía no se han generado: este documento da la descripción y la indicación de generación de cada una. En el repositorio existe una ilustración general de mantenimiento (`docs/dosier/07_mantenimiento.jpg`) que conviene revisar contra estos criterios antes de reutilizarla.
 
 ## Criterios comunes
 

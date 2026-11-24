@@ -1,6 +1,6 @@
 # L3, plan de pruebas
 
-Versión 0.1, borrador del 21 de noviembre de 2026. Propuesta pendiente de aprobación. Nada de lo que se prueba está implementado: los resultados esperados describen el diseño de `02_producto_y_roles.md` y `03_datos_y_seguridad.md`, no un comportamiento observado. Impresión: A4 vertical hasta la sección 7 y A4 horizontal para las hojas de la sección 8.
+Versión 0.2, borrador del 24 de noviembre de 2026. Propuesta pendiente de aprobación. Nada de lo que se prueba está implementado: los resultados esperados describen el diseño de `02_producto_y_roles.md` y `03_datos_y_seguridad.md`, no un comportamiento observado. Impresión: A4 vertical hasta la sección 7 y A4 horizontal para las hojas de la sección 8.
 
 ## 0. Cómo leer este plan
 

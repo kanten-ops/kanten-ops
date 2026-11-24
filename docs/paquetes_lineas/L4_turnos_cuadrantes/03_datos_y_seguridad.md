@@ -1,6 +1,6 @@
 # L4, Turnos y cuadrantes: datos y seguridad
 
-Versión 0.1, borrador del 21 de noviembre de 2026. Describe el diseño que debe cumplir la línea. No hay código. Las marcas siguen la leyenda del resumen. Los nombres de tablas y campos son conceptuales y neutros: la implementación puede cambiarlos sin cambiar el diseño.
+Versión 0.2, borrador del 24 de noviembre de 2026. Describe el diseño que debe cumplir la línea. No hay código. Las marcas siguen la leyenda del resumen. Los nombres de tablas y campos son conceptuales y neutros: la implementación puede cambiarlos sin cambiar el diseño.
 
 ## 1. Requisitos de seguridad que rigen L4
 

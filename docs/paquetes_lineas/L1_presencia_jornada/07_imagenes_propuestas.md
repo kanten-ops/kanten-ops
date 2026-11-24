@@ -1,6 +1,6 @@
 # L1 Presencia y jornada: imágenes propuestas
 
-Versión 0.1, 21 de noviembre de 2026. Son ocho imágenes que ilustrarían el paquete. Serían ilustraciones creadas con IA y no muestran un producto concreto, igual que las del paquete del modelo C. Ninguna debe presentarse como fotografía de un cliente ni de un producto real.
+Versión 0.2, 24 de noviembre de 2026. Son ocho imágenes que ilustrarían el paquete. Serían ilustraciones creadas con IA y no muestran un producto concreto, igual que las del paquete del modelo C. Ninguna debe presentarse como fotografía de un cliente ni de un producto real.
 
 ## Indicaciones comunes de generación
 

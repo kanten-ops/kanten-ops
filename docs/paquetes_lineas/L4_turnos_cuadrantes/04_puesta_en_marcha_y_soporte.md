@@ -1,6 +1,6 @@
 # L4, Turnos y cuadrantes: puesta en marcha y soporte
 
-Versión 0.1, borrador del 21 de noviembre de 2026. Todos los plazos, tiempos y cifras son propuesta NV. Kanten no tiene clientes todavía, de modo que este recorrido se validará con el piloto. Para L4 no hay instalación de hardware propia: usa las placas, terminales y dispositivos de L1. Cuando una tarea dependa de ellos se remite a la guía de L1.
+Versión 0.2, borrador del 24 de noviembre de 2026. Todos los plazos, tiempos y cifras son propuesta NV. Kanten no tiene clientes todavía, de modo que este recorrido se validará con el piloto. Para L4 no hay instalación de hardware propia: usa las placas, terminales y dispositivos de L1. Cuando una tarea dependa de ellos se remite a la guía de L1.
 
 ## 1. Requisitos previos antes del primer cliente de pago
 

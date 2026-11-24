@@ -1,0 +1,3382 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, L4 Turnos y cuadrantes</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+</style></head><body><section class="cover"><div><p class="top">Kanten Ops · Paquete de línea de servicio</p><h1>L4 Turnos y cuadrantes</h1><p class="sub">Línea de servicio: cuadrantes, reglas de descanso y cruce con fichajes. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> Línea L4, Turnos y cuadrantes</li><li><b>Parte 1.</b> L4, Turnos y cuadrantes: nota de descubrimiento</li><li><b>Parte 2.</b> L4, Turnos y cuadrantes: producto, roles y pantallas</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L4, Turnos y cuadrantes: datos y seguridad</li><li><b>Parte 4.</b> L4, Turnos y cuadrantes: puesta en marcha y soporte</li><li><b>Parte 5.</b> L4, Turnos y cuadrantes: plan de pruebas</li><li><b>Parte 6.</b> L4, Turnos y cuadrantes: marco legal y de datos</li><li><b>Parte 7.</b> L4, Turnos y cuadrantes: imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>Línea L4, Turnos y cuadrantes</h1><p class="note"></p><p>Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada de lo descrito está implementado. Este paquete documenta la línea con el detalle necesario para construirla, instalarla, venderla y darle soporte.</p>
+<h2>0. Cómo leer este paquete</h2>
+<p>Cada dato lleva una marca. <span class="b v">V</span> significa leído hoy en la fuente oficial o primaria, con fecha y ruta. <span class="b r">R</span> significa fuente secundaria. <span class="b nv">NV</span> significa sin verificar o propuesta propia, y es la marca de todos los umbrales, tiempos, precios y parámetros por defecto de este paquete salvo que se diga otra cosa. <strong>Por definir</strong> marca una decisión pendiente de negocio o de un abogado. Cuando una marca V procede de una auditoría anterior del repositorio y no de una lectura de hoy, se indica. El vocabulario es neutro: sede (lo que otros documentos llaman centro), zona, trabajador, turno, evento.</p>
+<p>Archivos del paquete: <code>00_resumen.md</code> (este documento), <code>01_descubrimiento.md</code> (qué existe y qué se decide), <code>02_producto_y_roles.md</code> (flujos, pantallas, configuración, requisitos), <code>03_datos_y_seguridad.md</code> (datos, RLS, versionado, amenazas, retención), <code>04_puesta_en_marcha_y_soporte.md</code> (alta, importación, soporte, salida), <code>05_plan_pruebas.md</code> (pruebas L4-F, L4-O, L4-S, L4-U, L4-D, L4-R y hojas), <code>06_legal_y_datos.md</code> (marco legal con fuente y marca), <code>07_imagenes_propuestas.md</code> (ocho imágenes) y <code>diagramas/</code> (flujo del cuadrante, roles, versionado de reglas y edición sin red).</p>
+<h2>1. Qué es la línea L4</h2>
+<p>L4 permite planificar quién trabaja dónde y cuándo. Su pieza central es el <strong>cuadrante</strong>: una rejilla con una fila por trabajador y una columna por día, donde cada celda contiene un tipo de turno, una ausencia o nada. Alrededor del cuadrante hay cuatro mecanismos. Los <strong>tipos de turno</strong> describen cada horario, incluidos los nocturnos que cruzan la medianoche y los partidos con varios tramos. Las <strong>reglas de descanso y jornada</strong> avisan al planificador cuando un cuadrante se aparta de límites configurados. El <strong>cruce con L1</strong> compara lo planificado con los fichajes reales y muestra las diferencias. Las <strong>sustituciones y cambios de turno</strong> gestionan las permutas, las ausencias imprevistas y las suplencias con pase temporal.</p>
+<p>Tres rasgos definen la línea y salen de decisiones de producto confirmadas en <code>CLAUDE.md</code>, sección 11.</p>
+<ul>
+<li><strong>El módulo es opcional.</strong> Se activa por tenant con un feature flag y el administrador del tenant decide si lo usa.</li>
+<li><strong>Las reglas son datos versionados, no código.</strong> Kanten publica una configuración estándar con tipos de turno y reglas de descanso por defecto. El administrador puede modificarla, ajustarla por centro o pedir mejoras. Cada cambio crea una versión nueva e inmutable.</li>
+<li><strong>Los avisos son orientativos.</strong> Ningún aviso certifica cumplimiento legal ni bloquea la publicación de un cuadrante. Tampoco el cruce con L1 bloquea ni condiciona un fichaje.</li>
+</ul>
+<h2>2. La frontera con la nómina</h2>
+<p>L4 no calcula salarios, pluses, horas extraordinarias pagadas ni vacaciones devengadas. Planifica turnos, avisa de reglas de descanso y cruza con fichajes. La exportación entrega <strong>cantidades</strong> (horas planificadas, horas fichadas, horas en franja nocturna, diferencias) y nunca <strong>importes</strong>. Las ausencias son etiquetas del calendario sin saldo ni devengo. Esta frontera está confirmada como decisión de producto y se vigila con una prueba específica (L4-F-49).</p>
+<h2>3. Quién la compra y quién la usa</h2>
+<table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Quién es</th>
+<th>Qué espera de L4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comprador</td>
+<td>Dirección de una empresa con turnos rotativos o varias sedes (primer caso, limpieza multicentro; después residencias, seguridad, hostelería, mantenimiento)</td>
+<td>Publicar cuadrantes sin hoja de cálculo, saber cuándo un cuadrante roza un límite de descanso y cruzarlo con lo fichado</td>
+</tr>
+<tr>
+<td>Administrador del tenant</td>
+<td>Responsable de operaciones o de personas del cliente</td>
+<td>Elegir plantillas, ajustarlas con la fuente del convenio y ver quién cambió qué</td>
+</tr>
+<tr>
+<td>Supervisor y dispatcher</td>
+<td>Encargado de sede, de zona o de cobertura</td>
+<td>Montar el cuadrante, cubrir ausencias, resolver cambios y discrepancias</td>
+</tr>
+<tr>
+<td>Operario</td>
+<td>Trabajador del cliente</td>
+<td>Ver su turno sin red, pedir un cambio, recibir avisos sin invadir su descanso</td>
+</tr>
+<tr>
+<td>Responsable del tratamiento</td>
+<td>La empresa cliente</td>
+<td>Información previa, consulta a la representación, base jurídica</td>
+</tr>
+<tr>
+<td>Kanten</td>
+<td>SuperAdmin de plataforma</td>
+<td>Publicar y mantener la configuración estándar sin acceso a datos de negocio</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Qué resuelve</h2>
+<p>Sustituye hojas de cálculo y mensajes por una rejilla con historial, donde un cuadrante publicado es una versión numerada que solo otra versión sustituye. Reduce los incumplimientos de descanso por descuido, porque cada celda se evalúa con la regla vigente en la fecha del turno y el aviso cita versión y fuente. Da trazabilidad: quién propuso, quién aprobó, cuándo se notificó y cuándo se vio. Permite trabajar sin red, con publicación siempre en el servidor. Y cierra el círculo con L1: el cuadrante aporta contexto a la puntuación de confianza (G2) y el cruce muestra entradas tarde, ausencias sin avisar y fichajes sin turno.</p>
+<h2>5. Qué incluye y qué no</h2>
+<table>
+<thead>
+<tr>
+<th>Incluye</th>
+<th>No incluye</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rejilla persona por día, plantillas de rotación, tipos de turno con tramos y cruce de medianoche</td>
+<td>Cálculo de nómina, pluses, horas extra pagadas, vacaciones devengadas o saldos</td>
+</tr>
+<tr>
+<td>Reglas de descanso y jornada como datos versionados en tres niveles</td>
+<td>Certificación de cumplimiento de ley o convenio</td>
+</tr>
+<tr>
+<td>Avisos orientativos con versión y fuente, sin bloqueo</td>
+<td>Bloqueo de publicación o de fichaje por una regla</td>
+</tr>
+<tr>
+<td>Cambios, permutas y sustituciones con aprobación</td>
+<td>Contratación, alta en Seguridad Social o gestión laboral de la suplencia, que son del cliente</td>
+</tr>
+<tr>
+<td>Notificaciones al trabajador con acuse y ventana de silencio</td>
+<td>Notificaciones por SMS (reservados a alta, recuperación y L6 según el plan)</td>
+</tr>
+<tr>
+<td>Cruce con L1 sin bloquear</td>
+<td>Descuentos o sanciones automáticos a partir del cruce</td>
+</tr>
+<tr>
+<td>Lectura en voz alta de turnos, solo lectura</td>
+<td>Reconocimiento de voz, clonación de voces, órdenes por voz</td>
+</tr>
+<tr>
+<td>Exportación de cantidades y portabilidad completa</td>
+<td>Optimización automática del cuadrante en la primera versión</td>
+</tr>
+<tr>
+<td>Importación de cuadrantes existentes con vista previa</td>
+<td>Integración directa con programas de nómina, que queda como exportación</td>
+</tr>
+</tbody>
+</table>
+<p>La optimización automática se excluye porque el reglamento europeo de IA sitúa el empleo en su anexo III de alto riesgo, aplicable desde el 2 de diciembre de 2027 según el plan (R, texto del anexo NV), y porque el comité de empresa tiene derecho a conocer los parámetros de algoritmos que afecten a las condiciones de trabajo (art. 64.4 d ET, V). Se estudiaría como módulo posterior con revisión jurídica.</p>
+<h2>6. Paquetes comerciales propuestos <span class="b nv">NV</span></h2>
+<p>Los precios del plan son hipótesis de un agente sin respaldo de clientes: L4 se sitúa entre 1 y 2 euros por trabajador activo al mes, sin IVA, y la plataforma base entre 39 y 79 euros por tenant (S, plan sección 5). Los grados Esencial, Reforzado y Crítico del plan se definen por el nivel de garantía de presencia, de modo que en L4 expresan hasta dónde llega el cruce con L1 y qué garantías tiene el historial.</p>
+<table>
+<thead>
+<tr>
+<th>Paquete</th>
+<th>Contenido propuesto</th>
+<th>Orientación NV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4 Esencial</td>
+<td>Rejilla, tipos de turno, reglas estándar de plataforma con ajustes del tenant, notificación en la aplicación, exportación CSV</td>
+<td>Desde el precio base de L4</td>
+</tr>
+<tr>
+<td>L4 Reforzado</td>
+<td>Esencial más cruce con L1, solicitudes de cambio y sustituciones con aprobación, tres niveles de configuración, push y correo, vista previa de impacto</td>
+<td>Suplemento por trabajador activo, por definir</td>
+</tr>
+<tr>
+<td>L4 Crítico</td>
+<td>Reforzado más aprobación a cuatro ojos de reglas, vista temporal de auditor, sello externo del lote de versiones, retención ampliada</td>
+<td>Suplemento por sede, por definir</td>
+</tr>
+</tbody>
+</table>
+<p>Un suplente con pase de 24 horas o menos no cuenta como activo salvo que repita más de tres veces al mes (plan, NV). Queda abierto si el trabajador activo de L4 se mide por evento de L1 o por turno publicado.</p>
+<h2>7. Decisiones abiertas y riesgos principales</h2>
+<ol>
+<li><strong>Interpretación de las reglas del Estatuto.</strong> El descanso semanal acumulable en 14 días y el promedio nocturno de 8 horas en 15 días admiten lecturas distintas. Se exponen como parámetros y exigen revisión de un abogado laboral antes de fijar valores por defecto.</li>
+<li><strong>Convenios.</strong> La primera versión no incluye contenido de convenios, solo plantillas de parámetros que el cliente rellena con su fuente. Ofrecer plantillas por convenio haría a Kanten responsable de su exactitud.</li>
+<li><strong>Aviso o bloqueo.</strong> La decisión confirmada es aviso orientativo. Queda abierta una confirmación reforzada con motivo escrito al publicar con avisos.</li>
+<li><strong>Consulta a la representación.</strong> El art. 64.5 f del Estatuto sobre sistemas de organización y control del trabajo puede afectar a la implantación (V el texto, NV la interpretación). El kit del cliente incluye un guion.</li>
+<li><strong>Conflictos sin red.</strong> La política de edición concurrente no usa "gana el último" y debe validarse con supervisores reales.</li>
+<li><strong>Sincronización.</strong> Depende del experimento con PowerSync y el plan B de cola propia sobre Dexie.</li>
+<li><strong>Valor probatorio.</strong> Un cuadrante publicado es evidencia de lo planificado, no del trabajo realizado, y los textos comerciales no deben mezclarlos.</li>
+</ol>
+<p>Este paquete no es asesoramiento legal. Cualquier cláusula, aviso o texto informativo debe revisarlo un abogado en España antes de usarse.</p></section><section class="part"><p class="note">Parte 1</p><h1>L4, Turnos y cuadrantes: nota de descubrimiento</h1><p class="note"></p><p>Fecha de lectura: 21 de noviembre de 2026. Esta nota cumple la regla de <code>CLAUDE.md</code>, sección 9: antes de construir se anota qué existe, con qué licencia y qué se decide. Las licencias marcadas V se leyeron hoy en el archivo LICENSE del repositorio oficial, descargado con <code>curl</code> desde <code>raw.githubusercontent.com</code>. La API de GitHub no estaba habilitada, así que no hay fechas de actividad ni número de versiones. Las páginas comerciales no se pudieron abrir, de modo que lo que se dice de productos de pago procede de resultados de búsqueda y de blogs de proveedores, y lleva R o NV.</p>
+<h2>1. Código abierto</h2>
+<table>
+<thead>
+<tr>
+<th>Proyecto</th>
+<th>Para qué sirve en L4</th>
+<th>Licencia</th>
+<th>Marca</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frappe HRMS (<code>frappe/hrms</code>, archivo <code>license.txt</code>)</td>
+<td>Modelo de tipo de turno, asignación, solicitud y plantilla de rotación</td>
+<td>GPL v3</td>
+<td>V</td>
+<td>Estudiar su modelo de datos y reimplementar. No se incorpora código</td>
+</tr>
+<tr>
+<td>ERPNext (<code>frappe/erpnext</code>, <code>license.txt</code>)</td>
+<td>Mismo ecosistema, sin aporte distinto para turnos</td>
+<td>GPL v3</td>
+<td>V</td>
+<td>Solo estudio</td>
+</tr>
+<tr>
+<td>OrangeHRM (<code>orangehrm/orangehrm</code>, rama <code>master</code>, <code>LICENSE</code>)</td>
+<td>Gestión de turnos y de ausencias en su edición abierta</td>
+<td>GPL v3</td>
+<td>V</td>
+<td>Solo estudio. Su modelo no se leyó a fondo</td>
+</tr>
+<tr>
+<td>Timefold Solver (<code>TimefoldAI/timefold-solver</code>, <code>LICENSE.txt</code>)</td>
+<td>Optimización de cuadrantes con restricciones duras y blandas, en Java</td>
+<td>Apache 2.0</td>
+<td>V para el archivo. Existencia de una edición de pago y de límites de la edición comunitaria: NV</td>
+<td>No se adopta en la primera versión. Se estudia para un módulo posterior de propuesta automática, que exigiría revisión jurídica</td>
+</tr>
+<tr>
+<td>FullCalendar (<code>fullcalendar/fullcalendar</code>, <code>LICENSE.md</code>)</td>
+<td>Calendario de eventos</td>
+<td>MIT para el núcleo</td>
+<td>V. Que sus vistas de recursos o línea de tiempo sean de pago: R, no leído</td>
+<td>No sirve para la rejilla persona por día sin pagar esas vistas, si se confirma. Se descarta</td>
+</tr>
+<tr>
+<td>schedule-x (<code>schedule-x/schedule-x</code>, <code>LICENSE</code>)</td>
+<td>Calendario de eventos</td>
+<td>MIT</td>
+<td>V</td>
+<td>Vista de calendario personal del operario, junto con react-big-calendar (MIT, <code>LICENSE</code> leído, V). Se valora tras un prototipo</td>
+</tr>
+<tr>
+<td>TanStack Table y Virtual</td>
+<td>Rejilla con columnas fijas y virtualización</td>
+<td>MIT (Table leído hoy, Virtual según el catálogo)</td>
+<td>V y R</td>
+<td>Adoptar como base de la rejilla propia</td>
+</tr>
+<tr>
+<td>Dexie (<code>dexie/Dexie.js</code>, <code>LICENSE</code>)</td>
+<td>Almacén local en el navegador</td>
+<td>Apache 2.0</td>
+<td>V</td>
+<td>Plan B de la cola de operaciones offline, según el catálogo</td>
+</tr>
+</tbody>
+</table>
+<p>Los proyectos de licencia GPL o AGPL no se tocan más que para leer su modelo de datos, según la política del catálogo. El hueco real es el mismo que ya detectó el plan para otras líneas: no hay un proyecto abierto maduro de cuadrantes con reglas de descanso configurables, con calendario por persona y día, y con aislamiento por tenant. Lo habitual es un calendario de eventos o un solucionador sin interfaz.</p>
+<h2>2. Lo que enseña el modelo de datos de Frappe HRMS</h2>
+<p>Se leyeron los archivos JSON de definición de <code>shift_type</code>, <code>shift_assignment</code>, <code>shift_request</code>, <code>shift_schedule</code> y <code>shift_schedule_assignment</code> (rama <code>develop</code>, 21 de noviembre de 2026, V). Es lectura para aprender, no para copiar.</p>
+<table>
+<thead>
+<tr>
+<th>Concepto de Frappe</th>
+<th>Campos relevantes leídos</th>
+<th>Qué se toma como idea</th>
+<th>Qué se evita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipo de turno</td>
+<td><code>start_time</code>, <code>end_time</code>, <code>holiday_list</code>, márgenes de entrada y salida, umbrales de media jornada y ausencia, <code>enable_auto_attendance</code>, <code>allow_overtime</code></td>
+<td>Un tipo de turno es un dato con tolerancias de fichaje configurables, que alimentan el cruce</td>
+<td>La hora de fin sin día siguiente complica los nocturnos. No hay tramos para turnos partidos. Las columnas de horas extra son nómina, que L4 excluye</td>
+</tr>
+<tr>
+<td>Asignación</td>
+<td><code>employee</code>, <code>shift_type</code>, <code>start_date</code>, <code>end_date</code>, <code>status</code>, <code>shift_location</code>, <code>shift_request</code></td>
+<td>Enlace trazable entre asignación, solicitud y plantilla</td>
+<td>Una asignación por rango dificulta el historial por celda. L4 usa un evento por celda y el rango como atajo de entrada</td>
+</tr>
+<tr>
+<td>Solicitud de turno</td>
+<td><code>from_date</code>, <code>to_date</code>, <code>status</code>, <code>approver</code></td>
+<td>Flujo solicitud, aprobador y estado</td>
+<td>Que el aprobador sea un solo campo. L4 registra propuesta, decisión y motivo como eventos</td>
+</tr>
+<tr>
+<td>Plantilla de turnos</td>
+<td><code>frequency</code>, <code>repeat_on_days</code>, <code>shift_type</code>, y su asignación con <code>create_shifts_after</code></td>
+<td>Rotaciones como patrón que genera celdas hasta una fecha</td>
+<td>Generar filas definitivas sin versión de plantilla. L4 guarda la versión de la plantilla usada</td>
+</tr>
+<tr>
+<td>Asistencia automática</td>
+<td><code>determine_check_in_and_check_out</code>, <code>working_hours_calculation_based_on</code></td>
+<td>Separar el fichaje bruto de la lectura que se hace de él</td>
+<td>Escribir una asistencia definitiva a partir del fichaje. En L4 el cruce es derivado y recalculable</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Productos comerciales de referencia <span class="b r">R</span></h2>
+<p>Lo siguiente sale de resultados de búsqueda del 21 de noviembre de 2026 y de blogs de proveedores, sin contrastar con su documentación. Skello anuncia alertas legales antes de publicar (descansos, jornada máxima, convenios), aunque una comparativa independiente duda de que conozca el convenio de cada cliente. Sesame HR y Factorial aparecen con cuadrantes y notificaciones, sin constancia de avisos de descanso. Woffu figura con información contradictoria sobre si incluye turnos. Quinyx describe avisos en tiempo real, comprobación en permutas y anulación por el gestor con advertencia. Deputy y When I Work describen reglas de descanso entre turnos y aprobación de permutas. Los precios que circulan discrepan entre fuentes y no se usan para fijar tarifas.</p>
+<p>Conclusión de mercado <span class="b nv">NV</span>: el mercado cubre cuadrantes y avisos de descanso a precio bajo. En las búsquedas no apareció un cuadrante cuyas reglas sean datos versionados con fuente declarada, cada aviso trazable a una versión y una vigencia, cruce con fichajes de nivel de garantía conocido y edición sin red. Es una ausencia en las búsquedas, no una prueba. El mensaje comercial no es "mejor cuadrante" sino "cuadrante y fichaje que se explican entre sí, con historial verificable".</p>
+<h2>4. Decisiones</h2>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Decisión</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rejilla persona por día con columnas fijas</td>
+<td>Construir sobre TanStack Table y Virtual</td>
+<td>No hay componente abierto y gratuito que cubra rejilla, tramos, cruce de medianoche y estados offline</td>
+</tr>
+<tr>
+<td>Calendario personal del operario</td>
+<td>Adoptar schedule-x o react-big-calendar tras un prototipo de peso y accesibilidad</td>
+<td>Licencia MIT leída. Presupuesto de PWA menor de 5 MB (CLAUDE.md, sección 3)</td>
+</tr>
+<tr>
+<td>Modelo de tipo de turno, solicitud y plantilla</td>
+<td>Adaptar las ideas de Frappe, reimplementadas desde cero con vocabulario neutro</td>
+<td>GPL v3 leída. No se incorpora código</td>
+</tr>
+<tr>
+<td>Motor de reglas de descanso</td>
+<td>Construir un evaluador propio de reglas declarativas, con parámetros y fuente. Para las expresiones, la candidata del plan es json-logic-engine (MIT, licencia no leída hoy) con límites de profundidad y de tiempo</td>
+<td>Las reglas son datos. Hay que acotar el coste de evaluación y probar entradas hostiles</td>
+</tr>
+<tr>
+<td>Zonas horarias y cambio de hora</td>
+<td>Usar la base de datos de zonas horarias de la plataforma y probar cada regla en los dos cambios de hora anuales</td>
+<td>Los nocturnos son el caso donde un error de huso produce un aviso falso</td>
+</tr>
+<tr>
+<td>Optimización automática</td>
+<td>Aplazar. Estudiar Timefold Community (Apache 2.0) en un módulo posterior</td>
+<td>Riesgo regulatorio y de confianza en el producto. Alta carga técnica en Java</td>
+</tr>
+<tr>
+<td>Cola de operaciones offline</td>
+<td>Misma pieza que el resto del producto, decidida por el experimento con PowerSync y el plan B Dexie</td>
+<td>Una sola solución de sincronización para todas las líneas</td>
+</tr>
+<tr>
+<td>Lectura en voz alta</td>
+<td>Adoptar la API de voz del navegador, solo síntesis</td>
+<td>Decisión del catálogo. Piper queda descartado por licencia</td>
+</tr>
+<tr>
+<td>Notificaciones</td>
+<td>Aplicación, Web Push detrás de una interfaz y correo. Sin SMS</td>
+<td>Plan sección 8 y modelo de presencia, sección 2.5: ningún nivel depende de una notificación</td>
+</tr>
+<tr>
+<td>Exportación</td>
+<td>Construir. CSV y JSON con verificador de hashes</td>
+<td>Frontera con la nómina. Portabilidad</td>
+</tr>
+<tr>
+<td>Importación</td>
+<td>Construir plantillas de importación con vista previa. Ayuda de una biblioteca de lectura de hojas de cálculo, por elegir tras revisar su licencia</td>
+<td>Sin leer licencia, no se decide</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Límites</h2>
+<p>No se leyó el código de Frappe más allá de las definiciones JSON citadas ni se estudió OrangeHRM a fondo. No se verificó si Timefold tiene edición de pago ni qué incluye. No se probó ningún producto comercial. Si se hace, los primeros casos son un cuadrante que incumpla las 12 horas de descanso y uno nocturno en el cambio de hora. No hay datos de convenios: una plantilla por convenio exigiría leer cada texto y queda fuera de este paquete.</p></section><section class="part"><p class="note">Parte 2</p><h1>L4, Turnos y cuadrantes: producto, roles y pantallas</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Todo lo descrito es diseño propuesto y no está implementado. Los parámetros por defecto llevan marca NV. Las referencias al Estatuto de los Trabajadores (ET) y al Real Decreto 1561/1995 (RD 1561) se leyeron en el BOE el 21 de noviembre de 2026 y su detalle está en <code>06_legal_y_datos.md</code>.</p>
+<h2>1. Principios de producto</h2>
+<ol>
+<li><strong>El cuadrante es un plan, no el registro de jornada.</strong> El registro con la hora concreta de inicio y fin lo garantiza la empresa (art. 34.9 ET, V) y su evidencia vive en L1. Cada hora planificada se muestra distinta de cada hora fichada.</li>
+<li><strong>Aviso, nunca bloqueo.</strong> Una regla incumplida genera un aviso con versión, fuente y gravedad, y el planificador decide. Una confirmación reforzada con motivo al publicar con avisos es una opción por tenant, por decidir.</li>
+<li><strong>Las reglas son datos.</strong> Cambiar un límite crea una versión nueva. Ninguna versión publicada se modifica.</li>
+<li><strong>Sin red, el trabajo sigue.</strong> Lo publicado se consulta descargado y lo preparado sin red queda como borrador local. Publicar, notificar y aprobar ocurren solo en el servidor.</li>
+<li><strong>Mínimo dato.</strong> El cuadrante guarda el identificador interno y el turno, sin motivos de baja, permiso o salud.</li>
+<li><strong>El cruce informa, no puntúa.</strong> Señala discrepancias a una persona y no ordena rankings de trabajadores.</li>
+</ol>
+<h2>2. Conceptos</h2>
+<ul>
+<li><strong>Tipo de turno.</strong> Uno o varios tramos de tiempo con hora de inicio, hora de fin y desplazamiento de día (el tramo termina el mismo día o al siguiente), pausa en minutos y si la pausa cuenta como trabajo efectivo según convenio (art. 34.4 ET delega esto en el convenio, V). Un turno nocturno de 22:00 a 06:00 tiene un tramo con fin en el día siguiente. Un turno partido tiene dos tramos.</li>
+<li><strong>Celda.</strong> Cruce de un trabajador y un día de inicio. Contiene un turno, una ausencia o nada. El día de la celda es el día de inicio del primer tramo.</li>
+<li><strong>Cuadrante.</strong> Conjunto de celdas de una sede y un periodo (semana, quincena o mes, a elección del tenant). Se trabaja como <strong>borrador</strong> y se <strong>publica</strong> como una versión numerada e inmutable. Una versión posterior la sustituye sin borrarla.</li>
+<li><strong>Plantilla de rotación.</strong> Patrón repetible que rellena celdas hasta una fecha, por ejemplo seis días de tarde y uno libre. Genera celdas editables y guarda qué versión de plantilla usó.</li>
+<li><strong>Conjunto de reglas.</strong> Lista de reglas con parámetros, versionada. Existe uno estándar de plataforma, otro del tenant y otro opcional por sede.</li>
+<li><strong>Aviso.</strong> Resultado de evaluar una regla sobre una celda o una secuencia de celdas. Registra versión de regla, fecha de evaluación, gravedad y mensaje.</li>
+<li><strong>Cruce.</strong> Comparación derivada entre el turno planificado y los eventos de L1 de ese trabajador y día.</li>
+</ul>
+<h3>Estados</h3>
+<p>El cuadrante pasa por borrador, publicado, sustituido y archivado, y solo el servidor publica: un publicado nunca vuelve a borrador, se deriva uno nuevo. Una celda en borrador puede estar vacía, asignada, con aviso o en conflicto, y con conflicto no se publica. Una solicitud pasa por propuesta, aceptada por la otra parte, aprobada, rechazada, retirada o caducada, siempre con autor y hora del servidor. Una sustitución pasa por solicitada, cubierta, pase pendiente, pase emitido y cerrada. Un aviso al trabajador queda pendiente, enviado, visto o caducado, y visto no significa aceptado. Una versión de reglas es borrador, propuesta, aprobada, vigente o retirada, y retirada solo deja de aplicarse a fechas nuevas.</p>
+<h2>3. Configuración estándar de Kanten (plantilla versionada v1, NV)</h2>
+<p>Los valores son propuesta inicial. Los que citan el ET indican si el texto fija el valor o lo delega.</p>
+<h3>3.1 Tipos de turno estándar</h3>
+<p>Ejemplos iniciales que el tenant adapta <span class="b nv">NV</span>: M mañana 06:00 a 14:00, T tarde 14:00 a 22:00, N noche 22:00 a 06:00 del día siguiente con marca de franja nocturna, P partido 08:00 a 12:00 y 16:00 a 20:00, C continuo 08:00 a 16:00, L libre, y cuatro ausencias genéricas (vacaciones, permiso, formación, otra) sin motivo ni saldo. M, T, N y C llevan una pausa de 15 minutos que no computa como trabajo.</p>
+<h3>3.2 Reglas estándar</h3>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Parámetro por defecto</th>
+<th>Origen</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descanso mínimo entre jornadas</td>
+<td>12 horas</td>
+<td>Art. 34.3 ET fija 12 horas</td>
+<td>V el valor</td>
+</tr>
+<tr>
+<td>Jornada ordinaria diaria máxima</td>
+<td>9 horas de trabajo efectivo</td>
+<td>Art. 34.3 ET, salvo otra distribución por convenio o acuerdo</td>
+<td>V el valor y la delegación</td>
+</tr>
+<tr>
+<td>Pausa en jornada continuada</td>
+<td>15 minutos si la jornada continuada supera 6 horas</td>
+<td>Art. 34.4 ET</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Pausa de menores de 18 años</td>
+<td>30 minutos si supera 4,5 horas</td>
+<td>Art. 34.4 ET</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Jornada diaria máxima de menores</td>
+<td>8 horas</td>
+<td>Art. 34.3 ET</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Descanso semanal</td>
+<td>36 horas ininterrumpidas, acumulable en ventana de 14 días</td>
+<td>Art. 37.1 ET habla de día y medio acumulable hasta 14 días. La conversión a 36 horas y la lectura de la acumulación son interpretación</td>
+<td>V el texto, NV la implementación</td>
+</tr>
+<tr>
+<td>Descanso semanal de menores</td>
+<td>2 días ininterrumpidos</td>
+<td>Art. 37.1 ET</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Franja nocturna</td>
+<td>22:00 a 06:00</td>
+<td>Art. 36.1 ET</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Trabajador nocturno</td>
+<td>Turno con al menos 3 horas en franja nocturna, y marca de frecuencia habitual</td>
+<td>Art. 36.1 ET define la regla con "normalmente" y un tercio anual. Cómo medir "normalmente" es interpretación</td>
+<td>V el umbral de 3 horas, NV la frecuencia</td>
+</tr>
+<tr>
+<td>Promedio nocturno</td>
+<td>8 horas diarias de promedio en 15 días</td>
+<td>Art. 36.1 ET. La base del promedio (días trabajados o naturales) es interpretación</td>
+<td>V el valor, NV la base</td>
+</tr>
+<tr>
+<td>Noches consecutivas en proceso continuo</td>
+<td>No más de 14 noches consecutivas, salvo adscripción voluntaria</td>
+<td>Art. 36.3 ET (dos semanas, procesos productivos continuos 24 horas)</td>
+<td>V el texto, NV la aplicación a cada sede</td>
+</tr>
+<tr>
+<td>Preaviso de cambios</td>
+<td>5 días</td>
+<td>Art. 34.2 ET lo fija para la distribución irregular. Fuera de ese caso no es una exigencia general</td>
+<td>V el valor para ese caso, NV su uso general</td>
+</tr>
+<tr>
+<td>Jornada parcial con jornada partida</td>
+<td>Una sola interrupción</td>
+<td>Art. 12.4 b ET, salvo convenio</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Solapamiento</td>
+<td>Dos turnos del mismo trabajador con intersección horaria</td>
+<td>Regla de integridad del producto</td>
+<td>NV</td>
+</tr>
+<tr>
+<td>Jornada anual</td>
+<td>Acumulado planificado frente a jornada pactada del trabajador, informativo</td>
+<td>Art. 34.1 ET: 40 horas semanales de promedio en cómputo anual</td>
+<td>V el valor máximo, NV el parámetro pactado</td>
+</tr>
+</tbody>
+</table>
+<p>El producto <strong>no</strong> evalúa como regla un máximo semanal fijo, porque el ET lo expresa como promedio anual. Muestra horas planificadas por semana y acumuladas del año como información.</p>
+<h3>3.3 Regímenes alternativos como parámetros opcionales</h3>
+<p>El RD 1561 permite, para ciertos casos, reducir descansos con compensación. Se ofrecen como opciones desactivadas que el administrador puede activar citando su fuente.</p>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Contenido</th>
+<th>Fuente leída</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cambio de turno</td>
+<td>En el día del cambio de turno el descanso entre jornadas puede bajar a 7 horas, con compensación hasta las 12 en los días siguientes, y el medio día de descanso semanal puede acumularse hasta cuatro semanas</td>
+<td>Art. 19 RD 1561 <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Jornada fraccionada</td>
+<td>Descanso entre jornadas de hasta 9 horas si el trabajador disfruta de un descanso ininterrumpido de al menos 5 horas durante la jornada, en actividades de servicios que se extienden de forma discontinua más de 12 horas al día, por convenio o acuerdo</td>
+<td>Art. 22 RD 1561 <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Empleados de fincas urbanas</td>
+<td>10 horas consecutivas de descanso entre jornadas, compensando la diferencia hasta 12 por periodos de hasta cuatro semanas</td>
+<td>Art. 3 RD 1561 <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Guardas y vigilantes no ferroviarios</td>
+<td>Tiempo de trabajo de hasta 12 horas diarias en las condiciones del art. 4</td>
+<td>Art. 4 RD 1561 <span class="b v">V</span></td>
+</tr>
+</tbody>
+</table>
+<p>El RD 1561 se aplica a mayores de 18 años y exige compensar la reducción con descansos alternativos, no con dinero salvo excepciones (arts. 1 y 2, V). L4 muestra las horas pendientes de compensar como contador informativo por trabajador, sin importes.</p>
+<h2>4. Configuración en tres niveles</h2>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Quién lo edita</th>
+<th>Qué contiene</th>
+<th>Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plataforma</td>
+<td>SuperAdmin de Kanten, con aprobación de un segundo SuperAdmin</td>
+<td>Tipos de turno y conjunto de reglas estándar, versionados</td>
+<td>Nadie del tenant puede modificarlo. Se hereda</td>
+</tr>
+<tr>
+<td>Tenant</td>
+<td>Administrador del tenant</td>
+<td>Ajustes de cualquier parámetro editable, tipos de turno propios, plantillas de rotación, política de avisos y notificaciones</td>
+<td>Cada ajuste de regla exige una <strong>fuente declarada</strong> (texto libre y documento opcional con su huella)</td>
+</tr>
+<tr>
+<td>Centro (sede)</td>
+<td>Administrador de la sede, si el tenant lo delega</td>
+<td>Parámetros que el tenant haya marcado como delegables, y tipos de turno propios de la sede</td>
+<td>Dentro de los rangos que fije el tenant</td>
+</tr>
+</tbody>
+</table>
+<p>La herencia es de arriba abajo y por parámetro: cada valor efectivo sale del nivel más específico que lo defina. El producto muestra siempre el <strong>origen</strong> del valor (plataforma, tenant o centro), la versión y el autor. Un ajuste de tenant o de centro aparece rotulado como "ajuste del cliente" en cada aviso que lo use, para que quede claro quién fijó el límite.</p>
+<p>Cada parámetro tiene metadatos: tipo, rango de cordura (por ejemplo descanso entre 0 y 24 horas), si se puede delegar, si exige fuente, gravedad del aviso (informativo, aviso, aviso fuerte). No existe gravedad de bloqueo.</p>
+<h3>4.1 Vista previa de impacto</h3>
+<p>Antes de aprobar una versión nueva, el administrador ve cuántas celdas ya planificadas del futuro generarían avisos nuevos o dejarían de generarlos, por sede. Un cambio con vigencia futura no altera lo ya evaluado. La versión nueva se evalúa por la <strong>fecha del turno</strong>: un turno del 28 de febrero se evalúa con la versión vigente el 28 de febrero, y el del 1 de marzo, con la que entra el 1 de marzo.</p>
+<h3>4.2 Plantillas y mejoras</h3>
+<p>Kanten ofrece la plantilla estándar y, más adelante, plantillas por sector. Ninguna incorpora contenido de convenios en la primera versión. El administrador puede pedir mejoras desde la propia aplicación. La petición queda registrada y no modifica nada hasta que Kanten publique una versión nueva de plataforma. Si Kanten publica una versión nueva, el tenant la ve como propuesta y decide cuándo adoptarla. Nunca se adopta sola.</p>
+<h2>5. Flujos y pantallas por rol</h2>
+<p>Estados comunes: <strong>cargando</strong>, <strong>vacía</strong> (con acción sugerida), <strong>normal</strong>, <strong>con avisos</strong>, <strong>error</strong> (mensaje y reintento) y <strong>sin red</strong> (banner con hora de descarga y versión).</p>
+<h3>5.1 Operario</h3>
+<p>Flujo: abre la aplicación, ve su próximo turno, consulta el mes, pide un cambio o ofrece una permuta, recibe avisos y los marca como vistos.</p>
+<table>
+<thead>
+<tr>
+<th>Pantalla</th>
+<th>Contenido</th>
+<th>Estados específicos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mi turno</td>
+<td>Próximo turno con hora, sede y zona. Botón de lectura en voz alta. Indicador de versión</td>
+<td>Sin red: muestra el último cuadrante descargado con "versión N, descargada el...". Si falta un turno por publicar: "Cuadrante de la semana próxima sin publicar"</td>
+</tr>
+<tr>
+<td>Mi mes</td>
+<td>Calendario con tipos de turno y ausencias propias, sin datos de otros</td>
+<td>Sin red igual. Con cambio pendiente de confirmar: marca "pendiente"</td>
+</tr>
+<tr>
+<td>Pedir cambio</td>
+<td>Elegir turno, tipo (cambio, permuta con un compañero, ausencia imprevista, otra solicitud) y comentario corto. Aviso de no escribir datos de salud</td>
+<td>Sin red: se guarda como solicitud local y se envía al volver la red, con la hora del dispositivo marcada como no fiable</td>
+</tr>
+<tr>
+<td>Avisos</td>
+<td>Lista de avisos con visto y fecha. Contenido mínimo en la notificación</td>
+<td>Si hay ventana de silencio activa, se ven al abrir la aplicación</td>
+</tr>
+<tr>
+<td>Voz</td>
+<td>Opciones: activar o no, idioma, velocidad, qué se lee</td>
+<td>Si el dispositivo no tiene voz instalada, se desactiva y se informa</td>
+</tr>
+</tbody>
+</table>
+<p>No hay pantalla para que el operario vea reglas ni avisos de descanso. Un trabajador no es destinatario de los avisos de planificación.</p>
+<h3>5.2 Supervisor</h3>
+<p>Flujo: abre el cuadrante de su sede, lo completa con una plantilla de rotación, resuelve avisos y conflictos, publica, atiende solicitudes, cubre ausencias y revisa las discrepancias del cruce.</p>
+<table>
+<thead>
+<tr>
+<th>Pantalla</th>
+<th>Contenido</th>
+<th>Estados específicos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuadrante de sede</td>
+<td>Rejilla trabajador por día con columnas de totales (horas planificadas, nocturnas). Celdas con color y símbolo de aviso. Panel lateral con los avisos de la celda</td>
+<td>Sin red: modo borrador local con banner "cambios sin sincronizar: N". Publicar deshabilitado con motivo</td>
+</tr>
+<tr>
+<td>Editor de celda</td>
+<td>Elegir turno o ausencia, ver avisos con su regla, versión y fuente, motivo opcional</td>
+<td>Si dos personas editan la misma celda: estado en conflicto</td>
+</tr>
+<tr>
+<td>Conflictos</td>
+<td>Lista de celdas donde dos ediciones chocaron, con ambas propuestas, autor y hora del servidor o del dispositivo marcada</td>
+<td>Se resuelven con una acción que registra quién y por qué</td>
+</tr>
+<tr>
+<td>Publicar</td>
+<td>Resumen de cambios frente a la versión anterior, avisos pendientes, preaviso de cada cambio, lista de trabajadores que se notificarán</td>
+<td>Con avisos: confirmación reforzada si el tenant la ha activado. Sin red: no disponible</td>
+</tr>
+<tr>
+<td>Solicitudes</td>
+<td>Cambios y permutas pendientes, con vista previa de los avisos que generaría</td>
+<td></td>
+</tr>
+<tr>
+<td>Cruce del día</td>
+<td>Discrepancias entre plan y fichajes de su sede, con nivel de garantía de cada evento</td>
+<td>Se marcan como revisadas con comentario. Nunca modifican el cuadrante ni el fichaje</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 Dispatcher</h3>
+<p>Flujo: ve vacantes y ausencias de varias sedes, propone sustitutos y pide pases a un administrador. La pantalla <strong>Cobertura</strong> muestra huecos por sede y turno con candidatos disponibles según descanso y jornada, sin datos personales de otras empresas, y trabaja en línea (sin conexión solo lee lo descargado). <strong>Asignar sustituto</strong> admite un candidato interno o un suplente externo, para el que solicita el pase al administrador, y mientras tanto la celda queda en estado provisional.</p>
+<h3>5.4 Administrador del tenant</h3>
+<p>Flujo: activa el módulo, elige la plantilla, ajusta reglas con fuente, delega por sede, aprueba versiones, importa cuadrantes, exporta, consulta la auditoría.</p>
+<table>
+<thead>
+<tr>
+<th>Pantalla</th>
+<th>Contenido</th>
+<th>Estados específicos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activación de L4</td>
+<td>Interruptor del módulo, aceptación de condiciones, recordatorio de que los avisos son orientativos y de las obligaciones del cliente</td>
+<td>Desactivar conserva los datos y la lectura</td>
+</tr>
+<tr>
+<td>Reglas</td>
+<td>Valor efectivo por parámetro con su origen, historial de versiones, diferencias entre versiones, botón de nueva versión, vista previa de impacto</td>
+<td>Con versión pendiente de aprobación: banner</td>
+</tr>
+<tr>
+<td>Tipos de turno</td>
+<td>Catálogo propio, con previsualización de la franja nocturna y del cruce de medianoche</td>
+<td></td>
+</tr>
+<tr>
+<td>Importación</td>
+<td>Carga de archivo, correspondencia de columnas, vista previa, informe de errores</td>
+<td>Un archivo con errores no se importa a medias salvo que el administrador elija importar las filas válidas</td>
+</tr>
+<tr>
+<td>Exportación</td>
+<td>Cuadrantes, cruce, reglas y auditoría con verificador de hashes</td>
+<td></td>
+</tr>
+<tr>
+<td>Auditoría</td>
+<td>Eventos de reglas, publicaciones, cambios y accesos de soporte, con filtro y verificación de la cadena</td>
+<td></td>
+</tr>
+<tr>
+<td>Delegación</td>
+<td>Quién puede editar y publicar por sede</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>5.5 SuperAdmin de plataforma</h3>
+<p>Flujo: publica la versión estándar, revoca dispositivos si procede y atiende soporte sin ver datos de negocio. La pantalla <strong>Plantilla de plataforma</strong> muestra versiones, diferencias y la cola de mejoras pedidas, y una versión sin la aprobación de un segundo SuperAdmin no se publica. <strong>Soporte</strong> gestiona la solicitud de acceso al tenant con motivo, aprobación del administrador y duración limitada, todo registrado, y sin aprobación solo hay metadatos. <strong>Dispositivos</strong> lista y revoca (kill switch).</p>
+<h3>5.6 Otros lectores</h3>
+<p>El auditor temporal y la representación de los trabajadores tienen acceso de solo lectura y por tiempo limitado: el primero al cuadrante y la auditoría con verificador de hashes, la segunda a las versiones de reglas y a lo que el tenant decida mostrar.</p>
+<h2>6. Cambios de turno y sustituciones</h2>
+<p><strong>Cambio solicitado por el trabajador.</strong> El operario propone y el supervisor aprueba o rechaza con motivo. Al aprobar, el servidor crea una versión nueva del cuadrante y notifica. La vista previa muestra los avisos que el cambio produciría.</p>
+<p><strong>Permuta.</strong> Un operario ofrece, el otro acepta desde su aplicación y el supervisor aprueba. Las dos celdas cambian en una sola operación atómica. Si alguna cambió entre medias, la operación falla y se informa a ambos.</p>
+<p><strong>Ausencia imprevista.</strong> La marca como etiqueta el supervisor o el propio operario. La celda queda en "cobertura necesaria" y entra en la pantalla del dispatcher.</p>
+<p><strong>Suplencia con pase.</strong> Para alguien sin cuenta en el tenant, el dispatcher solicita el pase y un administrador del cliente lo emite, con su autor registrado de forma inmutable (CLAUDE.md, sección 6) y de 1 a 24 horas. La celda enlaza el pase. L4 recuerda que el alta y las obligaciones laborales de la suplencia son responsabilidad de la empresa cliente (Términos de Servicio y alta en Seguridad Social antes de empezar a trabajar, NV).</p>
+<p><strong>Cambio urgente sin red.</strong> El supervisor lo registra en su dispositivo como operación firmada con la calidad de tiempo marcada. Surte efecto al sincronizar y no sustituye la comunicación al trabajador, que no lo verá hasta entonces.</p>
+<p><strong>Cambios que tocan el horario.</strong> El art. 41 ET incluye entre las modificaciones sustanciales las de jornada, horario y régimen de turnos (V el listado). L4 no decide si un cambio lo es: muestra un aviso informativo cuando supera un umbral configurable de horas o de preaviso. La calificación es del cliente.</p>
+<h2>7. Cruce con L1</h2>
+<p>Para cada turno publicado y trabajador, el servidor compara el turno planificado con los eventos de L1 (entrada, salida, correcciones) de la ventana del turno más márgenes configurables.</p>
+<table>
+<thead>
+<tr>
+<th>Estado del cruce</th>
+<th>Condición</th>
+<th>Qué ve el supervisor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coincide</td>
+<td>Entrada y salida dentro de la tolerancia</td>
+<td>Nada, salvo en informes</td>
+</tr>
+<tr>
+<td>Llegada tarde y salida anticipada</td>
+<td>Fuera de la tolerancia</td>
+<td>Diferencia en minutos</td>
+</tr>
+<tr>
+<td>Sin fichaje</td>
+<td>Hay turno y ningún evento en la ventana</td>
+<td>Discrepancia a revisar</td>
+</tr>
+<tr>
+<td>Fichaje sin turno</td>
+<td>Hay evento sin turno ni ausencia</td>
+<td>Discrepancia a revisar</td>
+</tr>
+<tr>
+<td>Fichaje en otra sede</td>
+<td>Evento de otra sede en la ventana</td>
+<td>Discrepancia a revisar</td>
+</tr>
+<tr>
+<td>Ausencia con fichaje</td>
+<td>Etiqueta de ausencia y evento</td>
+<td>Discrepancia a revisar</td>
+</tr>
+<tr>
+<td>Entrada sin salida</td>
+<td>Heredado de L1</td>
+<td>Se muestra el estado de L1</td>
+</tr>
+<tr>
+<td>Evento de baja garantía</td>
+<td>Nivel de garantía por debajo del mínimo de la sede</td>
+<td>Se muestra el nivel, sin juicio</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas del cruce:</p>
+<ol>
+<li><strong>No bloquea ni condiciona L1.</strong> L1 registra con o sin cuadrante. Si L4 no está activo o falla, L1 sigue igual.</li>
+<li><strong>Es derivado y recalculable.</strong> Se guarda con la versión del cuadrante y de las tolerancias usadas. Un fichaje corregido en L1 genera un nuevo cálculo, no una edición del anterior.</li>
+<li><strong>Sin consecuencias automáticas.</strong> Ninguna discrepancia genera descuento, sanción ni mensaje al trabajador. Una persona la revisa y la marca.</li>
+<li><strong>Sin ranking de personas.</strong> Los informes agregados son por sede y por periodo. El detalle individual solo lo ve quien tenga permiso sobre esa sede.</li>
+<li><strong>Contexto para G2.</strong> L4 ofrece a L1 una consulta de solo lectura con la ventana esperada del trabajador, para la puntuación de confianza. L1 la usa o no según su política.</li>
+</ol>
+<h2>8. Notificaciones al trabajador</h2>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Canal</th>
+<th>Contenido mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuadrante publicado o cambiado</td>
+<td>Aplicación y, si el tenant lo activa, push y correo</td>
+<td>"Hay novedades en tu cuadrante" sin fecha ni sede en pantalla de bloqueo</td>
+</tr>
+<tr>
+<td>Solicitud decidida</td>
+<td>Aplicación</td>
+<td>Resultado y motivo</td>
+</tr>
+<tr>
+<td>Cobertura ofrecida</td>
+<td>Aplicación</td>
+<td>Ofrecimiento con caducidad</td>
+</tr>
+<tr>
+<td>Recordatorio de turno</td>
+<td>Push, desactivado por defecto</td>
+<td>"Tu turno empieza pronto"</td>
+</tr>
+</tbody>
+</table>
+<p>Ningún proceso depende de que llegue una notificación (modelo de presencia, sección 2.5). Una <strong>ventana de silencio</strong> por tenant, por defecto de 22:00 a 07:00 hora local <span class="b nv">NV</span>, suspende el push y deja los avisos en la aplicación, en línea con el derecho a la desconexión digital del art. 88 LOPDGDD <span class="b v">V</span>. No se usa SMS. El acuse "visto" registra que se mostró el aviso, no aceptación ni conformidad. Una discrepancia con un cambio se tramita fuera del producto.</p>
+<h2>9. Lectura en voz alta (solo lectura)</h2>
+<p>La voz solo <strong>lee</strong> turnos propios, en la lengua del dispositivo y con la síntesis del navegador, que funciona sin red si el dispositivo tiene voz local instalada (disponibilidad por dispositivo, NV). Plantilla de texto: "Mañana, martes 2 de febrero, turno de noche, de 22:00 a 06:00 del día siguiente, en la sede Norte." Se generan en el dispositivo desde el cuadrante descargado. No se envía texto a servicios externos. Queda descartado el reconocimiento de voz, la clonación de voces y cualquier orden hablada, conforme a CLAUDE.md, sección 11. No se leen avisos de reglas, nombres de compañeros ni datos de otras sedes. Cada trabajador activa y desactiva la función. El producto avisa de que en espacios públicos la lectura puede oírse.</p>
+<h2>10. Casos</h2>
+<p><strong>Simples.</strong> Una oficina pequeña con dos turnos fijos y seis trabajadores usa la plantilla estándar sin ajustes, rotación semanal y sin cruce. Un conserje con jornada continua y un suplente de vacaciones con pase usa, si el administrador lo activa citando fuente, el régimen de fincas urbanas (art. 3 RD 1561).</p>
+<p><strong>Complejos.</strong> Una residencia de mayores con tres turnos 24 horas necesita avisos de noches consecutivas y promedio nocturno, revisión jurídica de parámetros y cruce con L1 en G3 o G4. Una empresa de seguridad con rondas de L2 recibe de L4 la ventana esperada de cada vigilante. El art. 4 RD 1561 puede aplicarse a algunos puestos y la regulación sectorial exige revisión <span class="b nv">NV</span>.</p>
+<p><strong>Combinados.</strong> En un hospital con cuatro empresas, cada una tiene su conjunto de reglas y el cliente final ve cobertura sin datos personales de otras empresas. Si son tenants federados o uno con varias empresas queda por definir, y L4 solo cruza trabajadores entre empresas con un indicador "ocupado". En un hotel con camareras, mantenimiento y recepción conviven tres perfiles de turno con eventuales y pases, y el tiempo por habitación no entra en L4. En un polígono, cada empresa planifica lo suyo y la comunidad ve cobertura agregada por franja.</p>
+<h2>11. Requisitos funcionales (para la trazabilidad)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requisito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ-L4-01</td>
+<td>Rejilla persona por día con tipos de turno con tramos, cruce de medianoche y turnos partidos</td>
+</tr>
+<tr>
+<td>RQ-L4-02</td>
+<td>Módulo activable por tenant mediante flag, con lectura conservada al desactivarlo</td>
+</tr>
+<tr>
+<td>RQ-L4-03</td>
+<td>Configuración en tres niveles con herencia por parámetro y origen visible</td>
+</tr>
+<tr>
+<td>RQ-L4-04</td>
+<td>Versiones de reglas inmutables, con vigencia por fecha de turno, hash, autor y aprobación</td>
+</tr>
+<tr>
+<td>RQ-L4-05</td>
+<td>Avisos orientativos, con versión y fuente, que nunca bloquean la publicación</td>
+</tr>
+<tr>
+<td>RQ-L4-06</td>
+<td>Publicación como versión inmutable numerada, con hash calculado en el servidor</td>
+</tr>
+<tr>
+<td>RQ-L4-07</td>
+<td>Correcciones por adición e historial de cambios por celda</td>
+</tr>
+<tr>
+<td>RQ-L4-08</td>
+<td>Solicitudes de cambio y permutas con aprobación y atomicidad</td>
+</tr>
+<tr>
+<td>RQ-L4-09</td>
+<td>Sustituciones, incluidas las de suplentes con pase temporal</td>
+</tr>
+<tr>
+<td>RQ-L4-10</td>
+<td>Notificación al trabajador con contenido mínimo, acuse y ventana de silencio</td>
+</tr>
+<tr>
+<td>RQ-L4-11</td>
+<td>Cruce con L1 derivado, recalculable y sin bloqueo</td>
+</tr>
+<tr>
+<td>RQ-L4-12</td>
+<td>Consulta sin red del cuadrante publicado, borradores locales y sincronización</td>
+</tr>
+<tr>
+<td>RQ-L4-13</td>
+<td>Detección y resolución de conflictos de edición concurrente sin pérdida de datos</td>
+</tr>
+<tr>
+<td>RQ-L4-14</td>
+<td>Aislamiento por tenant y por sede mediante RLS</td>
+</tr>
+<tr>
+<td>RQ-L4-15</td>
+<td>Lectura en voz alta solo de turnos propios, sin reconocimiento ni clonación</td>
+</tr>
+<tr>
+<td>RQ-L4-16</td>
+<td>Exportación de cantidades, nunca importes, con portabilidad completa</td>
+</tr>
+<tr>
+<td>RQ-L4-17</td>
+<td>Auditoría de cambios de reglas y cuadrantes, con vista de auditor y verificador de hashes</td>
+</tr>
+<tr>
+<td>RQ-L4-18</td>
+<td>Retención y borrado de datos personales compatibles con el libro inmutable</td>
+</tr>
+<tr>
+<td>RQ-L4-19</td>
+<td>Importación de cuadrantes existentes con vista previa y sin importaciones a medias</td>
+</tr>
+<tr>
+<td>RQ-L4-20</td>
+<td>Vista previa de impacto de un cambio de reglas</td>
+</tr>
+<tr>
+<td>RQ-L4-21</td>
+<td>Evaluación correcta con huso horario y cambios de hora</td>
+</tr>
+<tr>
+<td>RQ-L4-22</td>
+<td>Frontera con la nómina: sin salarios, pluses, horas extra pagadas ni vacaciones devengadas</td>
+</tr>
+</tbody>
+</table></section><section class="part"><p class="note">Parte anexo</p><h1>Diagramas de la línea</h1><p class="note"></p><p class="note">Diagramas técnicos propios, vectoriales.</p><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-labelledby="t d"><title id="t">Edición concurrente sin red en L4</title><desc id="d">Dos supervisores editan sin red, sincronizan y el servidor detecta el choque en una celda para que lo resuelva una persona.</desc><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2F4B66"/></marker></defs><rect width="1000" height="560" fill="#FFFFFF"/><text x="500" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">L4: dos supervisores editan sin red</text>
+<text x="500" y="52" text-anchor="middle" font-size="13" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">El servidor ordena por su hora y por la versión base de cada celda. La hora del dispositivo no ordena.</text>
+<rect x="40" y="90" width="260" height="110" rx="8" fill="#FFF4E0" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="170.0" y="124.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Supervisor A (sin red)</text>
+<text x="170.0" y="141.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Celda W1, mar 2 feb: T</text>
+<text x="170.0" y="158.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Celda W2, mar 2 feb: M</text>
+<text x="170.0" y="175.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">versión base 7</text>
+<rect x="40" y="260" width="260" height="110" rx="8" fill="#FFF4E0" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="170.0" y="294.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Supervisor B (sin red)</text>
+<text x="170.0" y="311.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Celda W1, mar 2 feb: N</text>
+<text x="170.0" y="328.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Celda W3, mar 2 feb: T</text>
+<text x="170.0" y="345.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">versión base 7</text>
+<rect x="380" y="150" width="240" height="170" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="500.0" y="205.55" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Servidor</text>
+<text x="500.0" y="222.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">recibe operaciones</text>
+<text x="500.0" y="239.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">aplica por orden de llegada</text>
+<text x="500.0" y="256.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">compara versión base</text>
+<text x="500.0" y="273.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">calcula hashes</text>
+<line x1="300" y1="145" x2="380" y2="205" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="300" y1="315" x2="380" y2="265" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="700" y="70" width="260" height="90" rx="8" fill="#E9F4EC" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="830.0" y="111.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">W2, mar 2 feb: M</text>
+<text x="830.0" y="128.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">sin choque, se aplica</text>
+<rect x="700" y="185" width="260" height="90" rx="8" fill="#E9F4EC" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="830.0" y="226.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">W3, mar 2 feb: T</text>
+<text x="830.0" y="243.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">sin choque, se aplica</text>
+<rect x="700" y="300" width="260" height="120" rx="8" fill="#FDEAEA" stroke="#A33A3A" stroke-width="1.5"/>
+<text x="830.0" y="347.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">W1, mar 2 feb: T frente a N</text>
+<text x="830.0" y="364.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">conflicto: la celda conserva</text>
+<text x="830.0" y="381.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">el valor del servidor</text>
+<line x1="620" y1="215" x2="700" y2="115" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="620" y1="235" x2="700" y2="230" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="620" y1="260" x2="700" y2="350" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="380" y="380" width="240" height="90" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="500.0" y="412.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Cola de conflictos</text>
+<text x="500.0" y="429.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">ambas propuestas, autores</text>
+<text x="500.0" y="446.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">y calidad de la hora</text>
+<line x1="700" y1="390" x2="620" y2="415" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="40" y="430" width="260" height="90" rx="8" fill="#E9F4EC" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="170.0" y="462.55" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Una persona con permiso</text>
+<text x="170.0" y="479.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">resuelve y escribe motivo</text>
+<text x="170.0" y="496.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">evento en el libro</text>
+<line x1="380" y1="425" x2="300" y2="475" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="380" y="500" text-anchor="start" font-size="12" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">Publicar solo es posible con red y sin conflictos.</text>
+<text x="380" y="518" text-anchor="start" font-size="12" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">Operaciones de dispositivos revocados van a cuarentena.</text></svg>
+<figcaption>diagrama_edicion_sin_red.svg</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="t d"><title id="t">Flujo del cuadrante de L4</title><desc id="d">Del borrador a la publicación, la notificación, el cruce con L1 y la exportación, con la rama de edición sin red.</desc><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2F4B66"/></marker></defs><rect width="1000" height="640" fill="#FFFFFF"/><text x="500" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">L4: flujo del cuadrante</text>
+<text x="500" y="52" text-anchor="middle" font-size="13" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">Publicar, notificar y evaluar reglas ocurre en el servidor. Los avisos orientan y no bloquean.</text>
+<rect x="30.0" y="90" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="112.5" y="121.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">1. Plantilla de</text>
+<text x="112.5" y="138.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">rotación o importación</text>
+<rect x="223.75" y="90" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="306.25" y="121.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">2. Borrador</text>
+<text x="306.25" y="138.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">(supervisor, por sede)</text>
+<rect x="417.5" y="90" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="500.0" y="121.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">3. Evaluación de reglas</text>
+<text x="500.0" y="138.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">versión por fecha del turno</text>
+<rect x="611.25" y="90" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="693.75" y="121.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">4. Publicar (servidor)</text>
+<text x="693.75" y="138.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">versión N, hash, hora</text>
+<rect x="805.0" y="90" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="887.5" y="121.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">5. Notificar</text>
+<text x="887.5" y="138.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">app, push, correo</text>
+<line x1="195.0" y1="125" x2="223.75" y2="125" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="388.75" y1="125" x2="417.5" y2="125" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="582.5" y1="125" x2="611.25" y2="125" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="776.25" y1="125" x2="805.0" y2="125" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="500.0" y="185" text-anchor="middle" font-size="12" font-weight="400" fill="#445566" font-style="italic" font-family="Helvetica, Arial, sans-serif">Avisos orientativos con regla, versión y fuente</text>
+<rect x="805.0" y="240" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="887.5" y="271.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">6. Acuse: visto</text>
+<text x="887.5" y="288.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">(no es conformidad)</text>
+<rect x="611.25" y="240" width="165" height="70" rx="8" fill="#E9F4EC" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="693.75" y="271.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">7. Cruce con L1</text>
+<text x="693.75" y="288.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">derivado, sin bloqueo</text>
+<rect x="417.5" y="240" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="500.0" y="271.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">8. Discrepancias</text>
+<text x="500.0" y="288.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">revisión humana</text>
+<rect x="223.75" y="240" width="165" height="70" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="306.25" y="271.2" text-anchor="middle" font-size="12" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">9. Informe y exportación</text>
+<text x="306.25" y="287.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">cantidades, no importes</text>
+<rect x="30.0" y="240" width="165" height="70" rx="8" fill="#FFF4E0" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="112.5" y="271.05" text-anchor="middle" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">10. Auditoría</text>
+<text x="112.5" y="288.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">cadena y sello del lote</text>
+<line x1="887.5" y1="160" x2="887.5" y2="240" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="805.0" y1="275" x2="776.25" y2="275" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="611.25" y1="275" x2="582.5" y2="275" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="417.5" y1="275" x2="388.75" y2="275" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="223.75" y1="275" x2="195.0" y2="275" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="693.75" y="340" text-anchor="middle" font-size="12" font-weight="400" fill="#2E6B45" font-style="italic" font-family="Helvetica, Arial, sans-serif">L1 registra igual con o sin cuadrante</text>
+<rect x="30" y="400" width="940" height="200" rx="10" fill="#FBF7F0" stroke="#9A6A12" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="50" y="426" text-anchor="start" font-size="15" font-weight="700" fill="#7A5210" font-family="Helvetica, Arial, sans-serif">Rama sin red</text>
+<rect x="50" y="445" width="200" height="80" rx="8" fill="#FFFFFF" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="150.0" y="472.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Edición local</text>
+<text x="150.0" y="489.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">borrador y operaciones</text>
+<text x="150.0" y="506.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">firmadas por el dispositivo</text>
+<rect x="300" y="445" width="200" height="80" rx="8" fill="#FFFFFF" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="400.0" y="472.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Vuelve la red</text>
+<text x="400.0" y="489.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">cola con claves de</text>
+<text x="400.0" y="506.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">idempotencia</text>
+<rect x="550" y="445" width="200" height="80" rx="8" fill="#FFFFFF" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="650.0" y="472.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Servidor ordena</text>
+<text x="650.0" y="489.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">hora del servidor,</text>
+<text x="650.0" y="506.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">versión base por celda</text>
+<rect x="790" y="420" width="160" height="60" rx="8" fill="#E9F4EC" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="870.0" y="446.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Sin choque</text>
+<text x="870.0" y="463.05" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">se aplica</text>
+<rect x="790" y="500" width="160" height="70" rx="8" fill="#FDEAEA" stroke="#A33A3A" stroke-width="1.5"/>
+<text x="870.0" y="522.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Choque en celda</text>
+<text x="870.0" y="539.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">cola de conflictos</text>
+<text x="870.0" y="556.55" text-anchor="middle" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">resuelve una persona</text>
+<line x1="250" y1="485" x2="300" y2="485" stroke="#9A6A12" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="500" y1="485" x2="550" y2="485" stroke="#9A6A12" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="750" y1="470" x2="790" y2="450" stroke="#9A6A12" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="750" y1="500" x2="790" y2="530" stroke="#9A6A12" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="50" y="570" text-anchor="start" font-size="12" font-weight="400" fill="#7A5210" font-family="Helvetica, Arial, sans-serif">Publicar exige red y un cuadrante sin conflictos. Nada se pierde ni gana el último editor.</text></svg>
+<figcaption>diagrama_flujo_cuadrante.svg</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="t d"><title id="t">Mapa de roles de L4</title><desc id="d">Matriz de capacidades por rol: operario, supervisor, dispatcher, administrador del tenant, SuperAdmin y auditor.</desc><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2F4B66"/></marker></defs><rect width="1000" height="520" fill="#FFFFFF"/><text x="500" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">L4: mapa de roles y capacidades</text>
+<text x="500" y="52" text-anchor="middle" font-size="13" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">Todo alcance se comprueba en el servidor por tenant y por sede. Ningún rol puede modificar una versión publicada.</text>
+<text x="291.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Ver su</text>
+<text x="291.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">turno</text>
+<text x="373.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Pedir</text>
+<text x="373.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">cambio</text>
+<text x="455.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Editar</text>
+<text x="455.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">borrador</text>
+<text x="537.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Publicar</text>
+<text x="537.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif"></text>
+<text x="619.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Aprobar</text>
+<text x="619.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">solicitudes</text>
+<text x="701.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Cobertura y</text>
+<text x="701.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">sustitución</text>
+<text x="783.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Reglas del</text>
+<text x="783.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">tenant</text>
+<text x="865.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Plantilla de</text>
+<text x="865.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">plataforma</text>
+<text x="947.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Auditoría y</text>
+<text x="947.0" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">exportación</text>
+<rect x="20" y="120" width="960" height="48" fill="#F4F7FA"/>
+<text x="30" y="149" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Operario</text>
+<circle cx="291.0" cy="144" r="9" fill="#2F4B66"/>
+<circle cx="373.0" cy="144" r="9" fill="#2F4B66"/>
+<rect x="20" y="172" width="960" height="48" fill="#FFFFFF"/>
+<text x="30" y="201" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Supervisor (sedes asignadas)</text>
+<circle cx="291.0" cy="196" r="9" fill="#2F4B66"/>
+<circle cx="455.0" cy="196" r="9" fill="#2F4B66"/>
+<circle cx="537.0" cy="196" r="9" fill="#2F4B66"/>
+<circle cx="619.0" cy="196" r="9" fill="#2F4B66"/>
+<circle cx="701.0" cy="196" r="9" fill="#2F4B66"/>
+<circle cx="947.0" cy="196" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<rect x="20" y="224" width="960" height="48" fill="#F4F7FA"/>
+<text x="30" y="253" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Dispatcher</text>
+<circle cx="291.0" cy="248" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<circle cx="455.0" cy="248" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<circle cx="701.0" cy="248" r="9" fill="#2F4B66"/>
+<rect x="20" y="276" width="960" height="48" fill="#FFFFFF"/>
+<text x="30" y="305" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Administrador del tenant</text>
+<circle cx="291.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="455.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="537.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="619.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="701.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="783.0" cy="300" r="9" fill="#2F4B66"/>
+<circle cx="947.0" cy="300" r="9" fill="#2F4B66"/>
+<rect x="20" y="328" width="960" height="48" fill="#F4F7FA"/>
+<text x="30" y="357" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">SuperAdmin de plataforma</text>
+<circle cx="865.0" cy="352" r="9" fill="#2F4B66"/>
+<circle cx="947.0" cy="352" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<rect x="20" y="380" width="960" height="48" fill="#FFFFFF"/>
+<text x="30" y="409" text-anchor="start" font-size="13" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Auditor temporal</text>
+<circle cx="291.0" cy="404" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<circle cx="947.0" cy="404" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<circle cx="40" cy="455" r="9" fill="#2F4B66"/>
+<text x="56" y="460" text-anchor="start" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Permitido dentro de su alcance</text>
+<circle cx="300" cy="455" r="9" fill="#FFFFFF" stroke="#2F4B66" stroke-width="2"/>
+<text x="316" y="460" text-anchor="start" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Limitado: solo lectura, propuesta o metadatos</text>
+<text x="30" y="490" text-anchor="start" font-size="12" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">SuperAdmin: la plantilla de plataforma requiere un segundo SuperAdmin. Acceso a datos del tenant solo con soporte aprobado, limitado en tiempo y registrado.</text>
+<text x="30" y="508" text-anchor="start" font-size="12" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">El administrador del tenant aprueba reglas a cuatro ojos si hay al menos dos administradores. Un operario no ve avisos de reglas.</text></svg>
+<figcaption>diagrama_roles.svg</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="t d"><title id="t">Versionado de reglas de L4</title><desc id="d">Tres niveles de configuración con versiones inmutables, vigencia por fecha del turno y registro de cada cambio en el libro.</desc><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2F4B66"/></marker></defs><rect width="1000" height="620" fill="#FFFFFF"/><text x="500" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">L4: versionado de reglas en tres niveles</text>
+<text x="500" y="52" text-anchor="middle" font-size="13" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">Cada versión es inmutable, lleva hash, autor, aprobador y fuente. Un error se corrige con otra versión.</text>
+<rect x="20" y="80" width="960" height="92" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="35" y="104" text-anchor="start" font-size="14" font-weight="700" fill="#2F4B66" font-family="Helvetica, Arial, sans-serif">Plataforma (Kanten)</text>
+<rect x="240" y="94" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="345.0" y="114.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">v1.0 estándar</text>
+<text x="345.0" y="130.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">hash 9f3a…</text>
+<text x="345.0" y="146.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">2 SuperAdmin aprueban</text>
+<line x1="450" y1="126" x2="490" y2="126" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="490" y="94" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="595.0" y="114.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">v1.1 mejora</text>
+<text x="595.0" y="130.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">hash c71d…</text>
+<text x="595.0" y="146.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">desde 1 mar 2027</text>
+<line x1="700" y1="126" x2="740" y2="126" stroke="#2F4B66" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="740" y="94" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="845.0" y="114.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">v1.2 corrige v1.1</text>
+<text x="845.0" y="130.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">hash 04be…</text>
+<text x="845.0" y="146.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">nueva versión, no edición</text>
+<rect x="20" y="190" width="960" height="92" rx="8" fill="#E9F4EC" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="35" y="214" text-anchor="start" font-size="14" font-weight="700" fill="#2E6B45" font-family="Helvetica, Arial, sans-serif">Tenant (administrador)</text>
+<rect x="240" y="204" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="345.0" y="224.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Adopta v1.0</text>
+<text x="345.0" y="240.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">sin ajustes</text>
+<text x="345.0" y="256.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">aprobada por otro admin</text>
+<line x1="450" y1="236" x2="490" y2="236" stroke="#2E6B45" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="490" y="204" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="595.0" y="224.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Ajuste: jornada diaria 10 h</text>
+<text x="595.0" y="240.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">fuente: texto y huella</text>
+<text x="595.0" y="256.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">hash 5ab2…</text>
+<line x1="700" y1="236" x2="740" y2="236" stroke="#2E6B45" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="740" y="204" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#2E6B45" stroke-width="1.5"/>
+<text x="845.0" y="224.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Adopta v1.1</text>
+<text x="845.0" y="240.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">decide la fecha</text>
+<text x="845.0" y="256.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">hash e08f…</text>
+<rect x="20" y="300" width="960" height="92" rx="8" fill="#FFF4E0" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="35" y="324" text-anchor="start" font-size="14" font-weight="700" fill="#9A6A12" font-family="Helvetica, Arial, sans-serif">Centro (si se delega)</text>
+<rect x="240" y="314" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="345.0" y="334.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Hereda del tenant</text>
+<text x="345.0" y="350.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">sin ajuste</text>
+<text x="345.0" y="366.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">origen visible</text>
+<line x1="450" y1="346" x2="490" y2="346" stroke="#9A6A12" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="490" y="314" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#9A6A12" stroke-width="1.5"/>
+<text x="595.0" y="334.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Ajuste dentro de rango</text>
+<text x="595.0" y="350.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">fuente obligatoria</text>
+<text x="595.0" y="366.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">hash 71cc…</text>
+<rect x="20" y="410" width="960" height="190" rx="8" fill="#FFFFFF" stroke="#8795A5" stroke-width="1.5"/>
+<text x="35" y="434" text-anchor="start" font-size="14" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Cómo se elige la versión de un turno</text>
+<text x="35" y="456" text-anchor="start" font-size="13" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">La regla vigente es la del día en que empieza el turno que se evalúa, no la fecha de la edición.</text>
+<line x1="60" y1="520" x2="940" y2="520" stroke="#2F4B66" stroke-width="2"/>
+<line x1="500" y1="505" x2="500" y2="535" stroke="#A33A3A" stroke-width="2"/>
+<text x="500" y="552" text-anchor="middle" font-size="12" font-weight="700" fill="#A33A3A" font-family="Helvetica, Arial, sans-serif">1 mar 2027</text>
+<rect x="70" y="490" width="400" height="50" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="270.0" y="511.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Turnos hasta el 28 feb</text>
+<text x="270.0" y="527.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">se evalúan con la versión anterior</text>
+<rect x="530" y="490" width="400" height="50" rx="8" fill="#E9F4EC" stroke="#2F4B66" stroke-width="1.5"/>
+<text x="730.0" y="511.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">Turnos desde el 1 mar</text>
+<text x="730.0" y="527.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">se evalúan con la versión nueva</text>
+<text x="35" y="584" text-anchor="start" font-size="12" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">Cada aviso guarda su versión. Un cambio retroactivo exige declaración expresa y genera alarma. El evento de aprobación guarda diferencias, vista previa de impacto y hash.</text></svg>
+<figcaption>diagrama_versionado_reglas.svg</figcaption></figure></section><section class="part"><p class="note">Parte 3</p><h1>L4, Turnos y cuadrantes: datos y seguridad</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Describe el diseño que debe cumplir la línea. No hay código. Las marcas siguen la leyenda del resumen. Los nombres de tablas y campos son conceptuales y neutros: la implementación puede cambiarlos sin cambiar el diseño.</p>
+<h2>1. Requisitos de seguridad que rigen L4</h2>
+<ol>
+<li><strong>Seguro por defecto y mínimo privilegio.</strong> Un rol nuevo no ve nada hasta que una política lo permita.</li>
+<li><strong>Ningún dato del cliente de la aplicación es de confianza.</strong> Ni <code>tenant_id</code>, ni rol, ni hora, ni hash, ni identificador de sede se aceptan tal como llegan.</li>
+<li><strong><code>tenant_id</code> solo sale del claim firmado del JWT</strong>, leído por una única función auxiliar. Ningún cliente lo envía como dato de confianza (CLAUDE.md, sección 4).</li>
+<li><strong>Eventos de solo inserción</strong>, con UPDATE y DELETE revocados y un trigger que los rechaza, y con hash calculado en el servidor (CLAUDE.md, sección 5).</li>
+<li><strong>Dispositivos registrados y revocables.</strong> Una petición de un dispositivo no registrado o revocado se rechaza. Las operaciones de edición sin red las firma el dispositivo.</li>
+<li><strong>Comportamiento definido sin red.</strong> Cada pantalla y cada operación declara qué hace sin red (ver <code>02_producto_y_roles.md</code>).</li>
+<li><strong>Los avisos de regla son orientativos.</strong> Ningún fallo de la evaluación puede impedir publicar, fichar o consultar.</li>
+</ol>
+<h2>2. Modelo de datos conceptual</h2>
+<p>Todas las tablas de negocio llevan <code>tenant_id</code>. Las tablas marcadas con ◆ son de solo inserción.</p>
+<table>
+<thead>
+<tr>
+<th>Entidad</th>
+<th>Campos principales</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tenant</td>
+<td>identificador, flag de L4, fecha de aceptación de condiciones</td>
+<td>Ya existe en el núcleo</td>
+</tr>
+<tr>
+<td>Empresa</td>
+<td>identificador, tenant, nombre</td>
+<td>Para tenants con varias empresas</td>
+</tr>
+<tr>
+<td>Sede</td>
+<td>identificador, tenant, empresa, huso horario, país</td>
+<td>Huso horario obligatorio</td>
+</tr>
+<tr>
+<td>Zona</td>
+<td>identificador, sede</td>
+<td></td>
+</tr>
+<tr>
+<td>Trabajador (perfil)</td>
+<td>referencia seudónima, tenant, empresa, sedes asignadas, jornada parcial (sí o no), fecha de mayoría de edad, rol</td>
+<td>Nombre y datos de contacto en una tabla aparte, borrable. El libro usa solo la referencia seudónima</td>
+</tr>
+<tr>
+<td>Dispositivo</td>
+<td>identificador, tenant, clave pública, estado (activo, revocado), fecha de registro</td>
+<td>Del núcleo</td>
+</tr>
+<tr>
+<td>Tipo de turno (versión) ◆</td>
+<td>identificador, versión, ámbito, tramos (inicio, fin, desplazamiento de día), pausa, pausa computable, marca nocturna, hash</td>
+<td>Inmutable</td>
+</tr>
+<tr>
+<td>Conjunto de reglas (versión) ◆</td>
+<td>identificador, ámbito (plataforma, tenant, sede), versión, reglas con parámetros, vigente desde, estado, hash del contenido, autor, aprobador, fuente declarada y su huella</td>
+<td>Inmutable. El estado cambia por eventos</td>
+</tr>
+<tr>
+<td>Asignación de conjunto</td>
+<td>ámbito, conjunto y versión, vigente desde y hasta</td>
+<td>Define qué versión rige en cada sede y fecha</td>
+</tr>
+<tr>
+<td>Plantilla de rotación (versión) ◆</td>
+<td>identificador, versión, patrón</td>
+<td></td>
+</tr>
+<tr>
+<td>Cuadrante</td>
+<td>identificador, sede, periodo, estado</td>
+<td>Cabecera. El estado lo cambia el servidor</td>
+</tr>
+<tr>
+<td>Versión de cuadrante ◆</td>
+<td>cuadrante, número, hash, hash anterior, autor, hora del servidor, resumen de cambios</td>
+<td>Cada publicación</td>
+</tr>
+<tr>
+<td>Operación de celda ◆</td>
+<td>identificador de operación (clave de idempotencia), cuadrante, trabajador, día, turno o ausencia, versión base de la celda, dispositivo, hora del dispositivo, calidad de la hora, hora del servidor, resultado (aplicada, en conflicto, rechazada)</td>
+<td>Todo cambio de celda, también el hecho sin red</td>
+</tr>
+<tr>
+<td>Conflicto</td>
+<td>operaciones implicadas, estado, resolución, quién y por qué</td>
+<td>Resolución por adición</td>
+</tr>
+<tr>
+<td>Solicitud de cambio ◆</td>
+<td>tipo, solicitante, turno, contraparte, estado</td>
+<td>Estados como eventos</td>
+</tr>
+<tr>
+<td>Sustitución</td>
+<td>celda, suplente (cuenta o pase), pase, autorizante</td>
+<td>El autorizante del pase es inmutable</td>
+</tr>
+<tr>
+<td>Aviso de regla (derivado)</td>
+<td>celda o secuencia, regla, versión de regla, fecha de evaluación, gravedad</td>
+<td>Recalculable. Se conserva el resultado con su versión</td>
+</tr>
+<tr>
+<td>Cruce (derivado)</td>
+<td>turno, eventos de L1, estado, tolerancias y versiones usadas</td>
+<td>Recalculable</td>
+</tr>
+<tr>
+<td>Notificación ◆</td>
+<td>destinatario, tipo, canal, hora de envío, visto</td>
+<td>Sin contenido personal en el texto</td>
+</tr>
+<tr>
+<td>Evento de L4 ◆</td>
+<td>tipo, tenant, referencia seudónima del actor, carga, hash anterior de la cadena del tenant, hash</td>
+<td>El libro de auditoría de L4</td>
+</tr>
+<tr>
+<td>Exportación</td>
+<td>solicitante, alcance, huella del archivo</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>La tabla de eventos y la de operaciones se particionan por mes desde el primer día (plan técnico, R).</p>
+<h2>3. Aislamiento por tenant y por sede</h2>
+<p><strong>Política en cada tabla.</strong> Ninguna tabla se fusiona sin política RLS. Cada tabla de L4 tiene al menos una política de lectura y otra de escritura que comparan <code>tenant_id</code> con la función auxiliar del claim. El <code>tenant_id</code> de una fila nueva se fija en el servidor desde ese claim. Si el cliente envía otro, la política lo rechaza.</p>
+<p><strong>Alcance por sede.</strong> Un supervisor o dispatcher solo opera sobre las sedes que figuren en su asignación. La asignación vive en el servidor, nunca en una cabecera o un parámetro. Un operario ve solo sus propias celdas publicadas. Una empresa de un tenant con varias empresas ve solo a sus trabajadores.</p>
+<p><strong>Escritura mediante funciones del servidor.</strong> Publicar, aprobar, resolver un conflicto, emitir un pase o crear una versión de reglas se hacen en funciones del servidor que comprueban rol y alcance, calculan el hash y escriben el evento en la misma transacción. Los clientes no insertan directamente en tablas de versiones ni de eventos.</p>
+<p><strong>Soporte de plataforma.</strong> El SuperAdmin ve metadatos y estado del módulo. No ve celdas ni nombres salvo que el administrador del tenant apruebe un acceso de soporte con motivo y duración, y todo queda en el libro (marco de dimensiones, sección de roles).</p>
+<p><strong>Pruebas obligatorias de dos tenants.</strong> Para cada tabla se prueban dos tenants (A y B) y los roles operario, supervisor, dispatcher, administrador del tenant y SuperAdmin:</p>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un usuario de A lista, lee por identificador, actualiza y borra filas de B</td>
+<td>Cero filas, cero cambios</td>
+</tr>
+<tr>
+<td>Un usuario de A inserta una fila con el <code>tenant_id</code> de B</td>
+<td>Rechazada</td>
+</tr>
+<tr>
+<td>Un operario lee celdas de otro operario de su misma sede</td>
+<td>Cero filas</td>
+</tr>
+<tr>
+<td>Un supervisor de la sede 1 lee o escribe en la sede 2</td>
+<td>Rechazado</td>
+</tr>
+<tr>
+<td>Un administrador de A cambia el conjunto de reglas de B</td>
+<td>Rechazado</td>
+</tr>
+<tr>
+<td>Un token con <code>tenant_id</code> manipulado</td>
+<td>Firma inválida, rechazo</td>
+</tr>
+<tr>
+<td>Una tabla nueva sin política</td>
+<td>La integración continua falla</td>
+</tr>
+<tr>
+<td>UPDATE y DELETE sobre tablas ◆ por cualquier rol, incluido el de servicio de la aplicación</td>
+<td>Rechazados por privilegio y por trigger</td>
+</tr>
+</tbody>
+</table>
+<p>La integración continua tiene una consulta que lista las tablas del esquema sin RLS o sin políticas y falla si encuentra alguna (plan, sección 8).</p>
+<h2>4. Libro de eventos de L4 y versionado inmutable</h2>
+<h3>4.1 Cadena</h3>
+<p>Cada evento de L4 guarda el hash del evento anterior de <strong>la cadena de su tenant</strong>, con bloqueo por tenant al calcular el siguiente, y el hash se calcula en el servidor con SHA-256 sobre una serialización canónica del contenido y del hash anterior. Las operaciones que firma un dispositivo guardan además la firma y el hash de la cadena de ese dispositivo (decisión del plan: una cadena por dispositivo y otra por tenant, ordenada por el servidor). La hora que ordena es la del servidor. La del dispositivo se guarda con su calidad (anclada, no anclada, sospechosa) como en L1. Periódicamente, un árbol de Merkle por lote y un sello de tiempo externo estándar cubren los eventos, con la misma infraestructura que el resto del producto. Una cadena global entre tenants queda descartada porque rompería el aislamiento.</p>
+<p>Tipos de evento de L4: módulo activado o desactivado, versión de reglas propuesta, aprobada, publicada, retirada, asignada a un ámbito, cuadrante publicado, operación de celda aplicada o en conflicto, conflicto resuelto, solicitud creada o decidida, sustitución, pase vinculado, notificación enviada y vista, exportación generada, acceso de soporte abierto y cerrado, importación realizada.</p>
+<h3>4.2 Reglas versionadas</h3>
+<ol>
+<li>Una versión se crea en estado borrador y recibe su hash cuando se propone. El contenido no se puede modificar después. Si hay que cambiarlo, se crea otra versión.</li>
+<li>La aprobación la hace un administrador distinto del autor cuando el tenant tiene al menos dos administradores. Para el conjunto de plataforma, la aprobación de un segundo SuperAdmin es obligatoria (aprobación a cuatro ojos, propuesta NV).</li>
+<li>Cada versión indica <strong>vigente desde</strong> una fecha con huso de la sede. Se evalúa cada turno con la versión vigente en la <strong>fecha del turno</strong>. Esto impide que un cambio retroactivo reescriba lo ya evaluado.</li>
+<li>La <strong>fuente declarada</strong> de un ajuste es obligatoria cuando el parámetro lo exige. Se guarda el texto y la huella SHA-256 del documento si se sube. Kanten no verifica que la fuente diga lo que el administrador afirma.</li>
+<li>Retirar una versión no la borra. Un error de regla se corrige con una versión nueva que la sustituye desde una fecha. Las celdas ya evaluadas conservan su aviso con la versión usada.</li>
+<li><strong>Cómo se audita un cambio de regla.</strong> El evento de aprobación guarda: versión nueva y anterior, diferencias parámetro por parámetro, autor, aprobador, fuente declarada, vigencia, vista previa de impacto calculada en ese momento y hash del contenido. Cualquiera con permiso de auditoría puede verificar que el contenido de la versión coincide con su hash y que el evento está en la cadena.</li>
+</ol>
+<h3>4.3 Cuadrantes versionados</h3>
+<p>Publicar crea una <strong>versión de cuadrante</strong> con el contenido completo de las celdas de ese periodo y sede, su hash, el hash de la versión anterior y la lista de cambios. Una edición posterior crea otra versión. Cualquier versión puede reproducirse. El trabajador ve la última versión publicada y puede consultar su historial de turnos propios. Corregir un turno ya pasado, por ejemplo para reflejar un cambio verbal, es una <strong>corrección por adición</strong> con autor y motivo, no una edición.</p>
+<h2>5. Edición concurrente y sin red</h2>
+<p>Modelo: cada edición de celda es una <strong>operación</strong> con identificador único, celda, valor propuesto y <strong>versión base de la celda</strong> que vio el editor. El servidor aplica operaciones en el orden en que las recibe.</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dos operaciones sobre celdas distintas</td>
+<td>Se aplican ambas</td>
+</tr>
+<tr>
+<td>Misma celda, mismo valor</td>
+<td>Se aplica una y la otra es idempotente</td>
+</tr>
+<tr>
+<td>Misma celda, valores distintos, la versión base de la segunda ya no es la actual</td>
+<td><strong>Conflicto</strong>. La celda conserva el valor del servidor. Ambas propuestas, autores y calidad de hora quedan visibles en la cola de conflictos</td>
+</tr>
+<tr>
+<td>Edición basada en una versión ya sustituida</td>
+<td>Se intenta reubicar celda por celda. Las celdas sin cambios de otros se aplican. Las demás pasan a conflicto</td>
+</tr>
+<tr>
+<td>Operación de un dispositivo revocado</td>
+<td>Rechazada y puesta en cuarentena con aviso a un administrador. No se aplica ni se pierde</td>
+</tr>
+<tr>
+<td>Operación duplicada por reintento</td>
+<td>Misma clave de idempotencia, un solo efecto</td>
+</tr>
+<tr>
+<td>Borrado frente a modificación</td>
+<td>Conflicto, no se elige automáticamente</td>
+</tr>
+</tbody>
+</table>
+<p>No hay "gana el último". El conflicto lo resuelve una persona con permiso sobre la sede y la resolución es un evento. Si pasan más de N días sin resolver, se avisa al administrador (N por definir). <strong>Publicar requiere red</strong> y se hace desde un cuadrante sin conflictos, así que dos supervisores sin red no pueden publicar versiones contradictorias: las dos sincronizan, el servidor detecta el choque y un humano lo resuelve antes de publicar. Con el almacén local y la cola de operaciones que decida el experimento de sincronización, la lógica de L4 no cambia.</p>
+<p>La hora del dispositivo no ordena nada. Sirve para que un humano interprete la intención y se marca como no fiable si el reloj no estuvo anclado. Esto hace inútil retrasar el reloj para adelantarse a otro editor.</p>
+<h2>6. Modelo de amenazas</h2>
+<p>Cada fila describe un abuso concreto y su respuesta en tres tiempos. Las pruebas que lo cubren están en <code>05_plan_pruebas.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Abuso</th>
+<th>Prevención</th>
+<th>Detección</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AM-L4-01</td>
+<td><strong>Alterar un cuadrante a posteriori</strong>, por ejemplo cambiar un turno ya trabajado para tapar un incumplimiento de descanso o para justificar una discrepancia</td>
+<td>Las versiones publicadas son de solo inserción con UPDATE y DELETE revocados y trigger. Un cambio crea otra versión. Las correcciones de turnos pasados son adiciones con motivo</td>
+<td>Verificador de cadena: la alteración rompe el hash. Informe de correcciones sobre turnos pasados por autor. Comparación entre la versión que vio el trabajador y la actual</td>
+<td>Se conserva la evidencia, se avisa al administrador, se revoca el acceso si hay uso indebido y se genera una versión de corrección visible</td>
+</tr>
+<tr>
+<td>AM-L4-02</td>
+<td><strong>Borrar el rastro de un cambio</strong>: purgar eventos, desactivar la auditoría, vaciar notificaciones</td>
+<td>Libro de solo inserción. Ningún rol puede desactivar el registro. El borrado de datos personales se hace sobre la tabla de perfil, no sobre el libro</td>
+<td>Verificación periódica de cadena y sello externo. Alarma si un lote sellado cambia de tamaño. Toda acción administrativa queda registrada</td>
+<td>Restauración desde copia y comparación con el último sello. Incidente con aviso al cliente en menos de 24 horas (plan, NV)</td>
+</tr>
+<tr>
+<td>AM-L4-03</td>
+<td><strong>Aplicar una regla desfasada</strong>: evaluar con una versión antigua por caché, rollback malicioso o fecha de vigencia manipulada</td>
+<td>Versiones inmutables. El servidor elige la versión por fecha del turno y asignación vigente. Caché invalidada por hash. Vigencia en el pasado solo con declaración expresa y motivo</td>
+<td>Cada aviso guarda su versión y se comprueba contra la que correspondía. Alarma ante asignaciones con efecto retroactivo</td>
+<td>Reevaluación con la versión correcta, guardada como evaluación nueva, e informe de celdas afectadas</td>
+</tr>
+<tr>
+<td>AM-L4-04</td>
+<td><strong>Escalar privilegios</strong>: un supervisor que se da rol de administrador, edita otra sede cambiando un identificador o envía un <code>tenant_id</code> ajeno, o un soporte que lee datos sin aprobación</td>
+<td>Roles y alcances en el servidor. <code>tenant_id</code> solo del claim. Políticas por sede. Cambiar un rol exige un rol superior y queda en el libro. Accesos de soporte con aprobación y caducidad</td>
+<td>Alertas por cambios de rol, intentos denegados repetidos y consultas fuera de alcance. Pruebas de dos tenants en cada versión</td>
+<td>Revocar sesión y dispositivo, revisar los eventos del actor, informar al administrador y, si procede, notificar una brecha</td>
+</tr>
+<tr>
+<td>AM-L4-05</td>
+<td><strong>Suplantar a un trabajador</strong> al pedir un cambio, aceptar una permuta o dar el acuse</td>
+<td>Solicitudes ligadas a sesión y dispositivo registrado. Reconfirmación de la permuta por la contraparte desde su sesión</td>
+<td>El mismo dispositivo actúa como dos personas. Solicitudes desde un dispositivo nuevo sin alta</td>
+<td>Anular la solicitud por adición, avisar a los afectados y al supervisor</td>
+</tr>
+<tr>
+<td>AM-L4-06</td>
+<td><strong>Inyectar reglas o plantillas hostiles</strong>: expresiones que consumen tiempo o memoria, valores fuera de rango, texto con código</td>
+<td>Reglas como datos con un conjunto cerrado de operadores. Límites de profundidad y de tiempo de evaluación. Rangos de cordura por parámetro. Validación en el servidor antes de guardar y escapado en la salida</td>
+<td>Métricas de tiempo de evaluación. Pruebas con entradas hostiles en cada versión</td>
+<td>Evaluación abortada con aviso técnico y sin efecto sobre la publicación. Versión rechazada</td>
+</tr>
+<tr>
+<td>AM-L4-07</td>
+<td><strong>Manipular el reloj</strong> al editar sin red para adelantarse a otro editor o ocultar un cambio</td>
+<td>La hora del servidor ordena. La hora del dispositivo se marca con su calidad. Una operación con reloj sospechoso no pierde datos pero se identifica</td>
+<td>Marcas de calidad en la cola de conflictos. Informe de operaciones con reloj sospechoso</td>
+<td>Resolución humana con la información visible</td>
+</tr>
+<tr>
+<td>AM-L4-08</td>
+<td><strong>Filtrar cuadrantes a terceros</strong>: exportar a quien no debe, mostrar turnos en la pantalla de bloqueo, leer en voz alta en público</td>
+<td>Exportación solo para administrador y registrada. Notificaciones sin contenido. Voz solo de turnos propios y opt-in. La vista del cliente final no incluye datos personales ajenos</td>
+<td>Alertas por volumen de exportación. Revisión periódica de permisos</td>
+<td>Revocar permisos, rotar accesos, informar al administrador</td>
+</tr>
+<tr>
+<td>AM-L4-09</td>
+<td><strong>Usar el cruce como vigilancia o sanción automática</strong></td>
+<td>Sin consecuencias automáticas. Informes por sede sin ranking de personas. Texto informativo versionado y guion de consulta a la representación</td>
+<td>Revisión de quién consulta el detalle individual y con qué frecuencia</td>
+<td>Limitar el permiso, recordar la política de uso aceptable y el derecho del cliente a suspender</td>
+</tr>
+<tr>
+<td>AM-L4-10</td>
+<td><strong>Repudio</strong>: un trabajador niega haber recibido el aviso, o un supervisor niega haber publicado</td>
+<td>Cada publicación y cada aviso son eventos del servidor con hora y autor. El acuse "visto" es evento con hora</td>
+<td>Verificación de cadena y sello externo</td>
+<td>Se muestra la evidencia. No se interpreta la intención</td>
+</tr>
+<tr>
+<td>AM-L4-11</td>
+<td><strong>Dispositivo revocado que sigue editando sin red</strong></td>
+<td>Revocación inmediata para peticiones nuevas y borrado local ordenado (kill switch). Operaciones en cola de un dispositivo revocado en cuarentena</td>
+<td>Operaciones recibidas de un dispositivo revocado con aviso</td>
+<td>Revisión manual de lo encolado antes de aplicar</td>
+</tr>
+<tr>
+<td>AM-L4-12</td>
+<td><strong>Importación maliciosa</strong>: archivo con fórmulas que se ejecutan al abrirlo, tamaño enorme, filas que tocan trabajadores ajenos</td>
+<td>Límite de tamaño y de filas. Prefijado de celdas que empiezan por símbolos de fórmula al exportar. Validación de cada fila contra el tenant y la sede del administrador. Importación a borrador</td>
+<td>Registro de la huella del archivo y de errores</td>
+<td>Rechazo con informe. Sin efectos parciales salvo elección expresa</td>
+</tr>
+<tr>
+<td>AM-L4-13</td>
+<td><strong>Inundación de notificaciones</strong> o abuso del canal</td>
+<td>Límites por usuario y por evento. Agrupación de avisos. Ventana de silencio</td>
+<td>Contadores por tenant y alarmas de coste</td>
+<td>Pausa del canal por tenant y revisión</td>
+</tr>
+<tr>
+<td>AM-L4-14</td>
+<td><strong>Manipular la plantilla estándar de plataforma</strong> desde dentro de Kanten</td>
+<td>Aprobación a cuatro ojos. Versionado y hash. Registro del autor. Los tenants adoptan versiones nuevas de forma explícita</td>
+<td>Verificación de la cadena de versiones de plataforma. Comparación con una copia publicada por Kanten</td>
+<td>Retirada de la versión, comunicado a los tenants que la adoptaron y reevaluación de lo afectado</td>
+</tr>
+</tbody>
+</table>
+<p>Persisten tres amenazas que la tecnología no elimina: el supervisor que planifica mal a propósito, la colusión entre supervisor y trabajador y la presión del cliente para ajustar el cuadrante a la nómina. La defensa es detección, auditoría y separación de funciones.</p>
+<h2>7. Datos personales</h2>
+<p>Reparto propuesto, a revisar por un abogado: la empresa cliente es <strong>responsable del tratamiento</strong> y Kanten <strong>encargado</strong>. Kanten puede ser responsable de sus propios datos de administradores y analítica de producto (auditoría D, NV).</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Tratamiento en L4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Referencia seudónima, nombre, sede</td>
+<td>Nombre en tabla de perfil borrable. El libro usa solo la referencia</td>
+</tr>
+<tr>
+<td>Turno planificado y ausencia</td>
+<td>Necesarios. Ausencia genérica, sin motivo</td>
+</tr>
+<tr>
+<td>Jornada parcial y fecha de mayoría de edad</td>
+<td>Mínimos para evaluar reglas. Se guarda la fecha de mayoría, no la de nacimiento</td>
+</tr>
+<tr>
+<td>Texto libre de solicitudes</td>
+<td>Longitud limitada y aviso de no incluir salud. Retención corta</td>
+</tr>
+<tr>
+<td>Adaptación de jornada y conciliación</td>
+<td>Solo tipo y estado. El expediente se gestiona fuera de L4</td>
+</tr>
+<tr>
+<td>Cruce con L1</td>
+<td>Mismo régimen que L1. Sin posición continua</td>
+</tr>
+<tr>
+<td>Aviso visto</td>
+<td>Necesario para acreditar la notificación. Retención corta</td>
+</tr>
+</tbody>
+</table>
+<p>Las categorías especiales del art. 9 del RGPD aparecen mencionadas en el art. 28.2 c de la LOPDGDD, leída hoy <span class="b v">V</span>. El texto del RGPD no se abrió en esta fase <span class="b nv">NV</span>.</p>
+<p><strong>Supresión frente al libro inmutable.</strong> El libro contiene referencias seudónimas, hashes y metadatos, no nombres. Para suprimir un dato personal se borra o cifra de forma irrecuperable la fila de perfil y sus claves (borrado criptográfico), de modo que el libro queda íntegro y deja de asociarse a una persona identificable. Que el hash seudonimizado no sea dato personal y su encaje con las directrices sobre cadenas de bloques requieren revisión jurídica (NV, auditoría D).</p>
+<p><strong>Decisiones automatizadas.</strong> L4 no toma decisiones con efectos sobre el trabajador: los avisos y el cruce los lee una persona, que decide (art. 22 RGPD, NV). El art. 64.4 d ET reconoce al comité el derecho a conocer los parámetros de algoritmos que afecten a las condiciones de trabajo <span class="b v">V</span>. L4 documenta sus reglas como datos legibles. El kit del cliente incluye plantilla de evaluación de impacto, que firma el cliente.</p>
+<p><strong>Subencargados previstos (por confirmar).</strong> Plataforma de base de datos y funciones, proveedor de correo y servicios push del navegador. Sin servicios externos de voz ni de IA.</p>
+<h2>8. Auditoría</h2>
+<p>Todo lo que cambia reglas, cuadrantes, roles de L4, pases, exportaciones y accesos de soporte genera un evento. El administrador consulta la auditoría con filtros y puede ejecutar el <strong>verificador de hashes</strong> sobre un periodo. Un auditor temporal accede en solo lectura. La vista no permite exportar datos personales salvo permiso expreso. Los eventos de auditoría no incluyen contenido libre de los trabajadores.</p>
+<h2>9. Retención (propuesta NV, por tenant y con su asesor)</h2>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Plazo</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versiones de cuadrante publicadas</td>
+<td>4 años desde el periodo</td>
+<td>Coincidir con el registro de jornada (art. 34.9 ET, V) y con el resumen mensual del parcial (art. 12.4 c, V)</td>
+</tr>
+<tr>
+<td>Versiones de reglas</td>
+<td>Mientras un cuadrante las use y 4 años más</td>
+<td>Explicar cada aviso</td>
+</tr>
+<tr>
+<td>Avisos derivados y cruces</td>
+<td>12 meses</td>
+<td>Recalculables, minimizar</td>
+</tr>
+<tr>
+<td>Notificaciones y acuses</td>
+<td>12 meses</td>
+<td>Acreditar la comunicación</td>
+</tr>
+<tr>
+<td>Texto libre de solicitudes</td>
+<td>6 meses desde la decisión</td>
+<td>Dato de riesgo</td>
+</tr>
+<tr>
+<td>Perfil con nombre</td>
+<td>Duración de la relación y plazos laborales</td>
+<td>Gobierno del cliente</td>
+</tr>
+<tr>
+<td>Exportaciones</td>
+<td>30 días, huella indefinida</td>
+<td>Menos copias</td>
+</tr>
+</tbody>
+</table>
+<p>El cliente puede ampliar o reducir cada plazo con su justificación. Tras el cierre del contrato rige el plan de salida de <code>04_puesta_en_marcha_y_soporte.md</code>.</p></section><section class="part"><p class="note">Parte 4</p><h1>L4, Turnos y cuadrantes: puesta en marcha y soporte</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Todos los plazos, tiempos y cifras son propuesta NV. Kanten no tiene clientes todavía, de modo que este recorrido se validará con el piloto. Para L4 no hay instalación de hardware propia: usa las placas, terminales y dispositivos de L1. Cuando una tarea dependa de ellos se remite a la guía de L1.</p>
+<h2>1. Requisitos previos antes del primer cliente de pago</h2>
+<p>Son los del plan, sección 7, aplicados a L4. Sin ellos no se activa el módulo para un cliente real.</p>
+<ol>
+<li>Términos de Servicio y contrato de encargo de tratamiento revisados por un abogado, con el texto de que los avisos son orientativos y que la responsabilidad laboral es del cliente.</li>
+<li>Kit del cliente con plantilla de evaluación de impacto, texto informativo versionado para trabajadores y guion de consulta a la representación (art. 64.5 f ET, ver <code>06_legal_y_datos.md</code>).</li>
+<li>Conjunto de reglas estándar v1 revisado por un abogado laboral, con las dos interpretaciones abiertas (descanso semanal acumulable y promedio nocturno) resueltas o marcadas como parámetro sin valor por defecto.</li>
+<li>Política de retención por tenant y plan de salida aprobados.</li>
+<li>Pruebas de dos tenants, de cadena y de conflictos superadas (criterios en <code>05_plan_pruebas.md</code>).</li>
+</ol>
+<h2>2. Alta del cliente, paso a paso</h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué ocurre</th>
+<th>Responsable</th>
+<th>Entregable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Cualificación</td>
+<td>Cuestionario de los 17 ejes del marco de dimensiones, con atención a turnos (E11), regulación (E07), subcontratación (E10) y madurez digital (E15). Clasificación simple, compleja o combinada</td>
+<td>Comercial de Kanten con el cliente</td>
+<td>Ficha de cliente</td>
+</tr>
+<tr>
+<td>2. Contrato y condiciones</td>
+<td>Contrato marco, encargo de tratamiento, aceptación de Términos de Servicio registrada por tenant</td>
+<td>Kanten y cliente</td>
+<td>Aceptación registrada</td>
+</tr>
+<tr>
+<td>3. Alta del tenant y activación de L4</td>
+<td>Creación del tenant, flag de L4, rol del primer administrador</td>
+<td>SuperAdmin de Kanten</td>
+<td>Tenant activo, evento de activación en el libro</td>
+</tr>
+<tr>
+<td>4. Estructura</td>
+<td>Alta de empresas, sedes con huso horario, zonas y trabajadores. Alta masiva por plantilla</td>
+<td>Administrador del cliente con ayuda de Kanten</td>
+<td>Estructura cargada</td>
+</tr>
+<tr>
+<td>5. Roles y alcance</td>
+<td>Supervisores y dispatchers por sede, delegaciones, segundo administrador para la aprobación a cuatro ojos</td>
+<td>Administrador</td>
+<td>Matriz de roles firmada</td>
+</tr>
+<tr>
+<td>6. Elección de plantilla</td>
+<td>Se adopta la versión estándar o se parte de ella. Cada ajuste lleva su fuente declarada. Vista previa de impacto</td>
+<td>Administrador y, si procede, su asesor laboral</td>
+<td>Conjunto de reglas del tenant aprobado</td>
+</tr>
+<tr>
+<td>7. Tipos de turno</td>
+<td>Catálogo propio sobre el estándar, con comprobación visual de nocturnos y partidos</td>
+<td>Supervisor y administrador</td>
+<td>Catálogo aprobado</td>
+</tr>
+<tr>
+<td>8. Importación de cuadrantes existentes</td>
+<td>Ver sección 3</td>
+<td>Supervisor</td>
+<td>Cuadrante en borrador</td>
+</tr>
+<tr>
+<td>9. Información a trabajadores</td>
+<td>Texto informativo entregado, consulta a la representación realizada por el cliente</td>
+<td>Cliente</td>
+<td>Acta del cliente</td>
+</tr>
+<tr>
+<td>10. Formación</td>
+<td>Ver sección 4</td>
+<td>Kanten</td>
+<td>Registro de asistencia</td>
+</tr>
+<tr>
+<td>11. Ejecución en paralelo</td>
+<td>Dos a cuatro semanas con el sistema anterior y L4, sin publicar al trabajador al principio <span class="b nv">NV</span></td>
+<td>Cliente y Kanten</td>
+<td>Informe de diferencias</td>
+</tr>
+<tr>
+<td>12. Arranque</td>
+<td>Primera publicación real. Revisión a los 7 y 30 días</td>
+<td>Cliente y Kanten</td>
+<td>Acta de arranque</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Importación de cuadrantes existentes</h2>
+<p>Formatos admitidos: hoja de cálculo y CSV con una fila por celda o una rejilla. Se ofrece una plantilla descargable.</p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Contenido</th>
+<th>Validación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificador interno del trabajador</td>
+<td>El del cliente, correspondencia con el perfil</td>
+<td>Debe existir en el tenant y en la sede del importador</td>
+</tr>
+<tr>
+<td>Fecha</td>
+<td>Día de inicio</td>
+<td>Formato único, huso de la sede</td>
+</tr>
+<tr>
+<td>Código de turno</td>
+<td>Tipo de turno del catálogo</td>
+<td>Debe existir en la versión vigente. Los códigos desconocidos se listan</td>
+</tr>
+<tr>
+<td>Sede</td>
+<td>Identificador</td>
+<td>Dentro del alcance del importador</td>
+</tr>
+<tr>
+<td>Observación</td>
+<td>Texto breve</td>
+<td>Longitud limitada y aviso de no incluir salud</td>
+</tr>
+</tbody>
+</table>
+<p>Proceso: carga, correspondencia de columnas, <strong>vista previa</strong>, informe de errores, importación a <strong>borrador</strong>. La importación no publica ni notifica. Se guarda la huella SHA-256 del archivo y el evento de importación con autor. Las celdas importadas se marcan con origen "importación". Un archivo con errores se importa a medias solo si el administrador lo elige. Los nombres de turno nuevos del archivo se proponen como tipos de turno del tenant, que debe aprobar un administrador. Para evitar la ejecución de fórmulas, el archivo se lee como datos y nunca se evalúa. Las exportaciones prefijan las celdas que empiezan por símbolos de fórmula.</p>
+<p>Cuadrantes pasados: se pueden importar como histórico solo lectura para el cruce con L1, marcados "importados, sin verificación de origen". No se presentan como evidencia del cuadrante original.</p>
+<h2>4. Formación</h2>
+<table>
+<thead>
+<tr>
+<th>Público</th>
+<th>Duración propuesta</th>
+<th>Contenido</th>
+<th>Material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administradores</td>
+<td>2 horas</td>
+<td>Activación, reglas, fuente declarada, versiones, aprobación, importación, auditoría, exportación</td>
+<td>Guía y vídeo corto</td>
+</tr>
+<tr>
+<td>Supervisores y dispatchers</td>
+<td>2 horas</td>
+<td>Rejilla, plantillas de rotación, avisos, conflictos, publicación, solicitudes, sustituciones y pases, cruce, trabajo sin red</td>
+<td>Guía, ejercicios con datos de ejemplo</td>
+</tr>
+<tr>
+<td>Operarios</td>
+<td>15 a 20 minutos</td>
+<td>Ver turno, pedir cambio, avisos, voz, qué hacer sin red</td>
+<td>Tarjeta plastificada con tres pasos y vídeo</td>
+</tr>
+</tbody>
+</table>
+<p>Mensaje clave de la formación: los avisos son orientativos y no certifican nada. El planificador sigue siendo responsable de cumplir ley y convenio. Se enseña a leer un aviso: regla, versión, fuente y origen del valor.</p>
+<h2>5. Soporte</h2>
+<p>Se usan los cuatro niveles del modelo de garantía y soporte de Kanten (documento 04 del paquete del modelo C), con horarios, canales y tiempos aún por definir.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué cubre en L4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Autoservicio</td>
+<td>Guías, base de conocimiento con ejemplos de reglas, estado de la sincronización, estado del servicio</td>
+</tr>
+<tr>
+<td>1. Remoto</td>
+<td>Dudas de uso, ajustes de configuración, ayuda con la vista previa de impacto, desbloqueo de conflictos con el cliente, revocación de dispositivos</td>
+</tr>
+<tr>
+<td>2. Escalado técnico</td>
+<td>Fallos de sincronización, de cadena, de importación, reevaluaciones masivas</td>
+</tr>
+<tr>
+<td>3. In situ</td>
+<td>Formación presencial y acompañamiento en el arranque, si se ofrece (por definir)</td>
+</tr>
+</tbody>
+</table>
+<p>Severidades propuestas, sin tiempos (por definir): <strong>S1</strong> los trabajadores no ven su turno publicado o hay filtración entre tenants o sedes. <strong>S2</strong> no se puede publicar o la evaluación falla para todo el tenant. <strong>S3</strong> un aviso erróneo, una exportación incompleta o una notificación aislada no entregada. <strong>S4</strong> dudas de uso y mejoras.</p>
+<p>El soporte <strong>nunca modifica un cuadrante ni una regla del cliente</strong>. Orienta. Si el cliente lo pide, un administrador del cliente hace el cambio. Cualquier acceso de soporte a datos exige aprobación y queda en el libro.</p>
+<h2>6. Incidencias típicas y respuesta</h2>
+<table>
+<thead>
+<tr>
+<th>Incidencia</th>
+<th>Causa habitual</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una regla de plataforma publicada con un valor erróneo</td>
+<td>Error de Kanten</td>
+<td>Nueva versión que la sustituye desde una fecha, comunicado a los tenants que la adoptaron, informe de las celdas reevaluadas. Nunca se edita la versión errónea</td>
+</tr>
+<tr>
+<td>El cliente cargó un ajuste con una fuente equivocada</td>
+<td>Error del cliente</td>
+<td>Nueva versión del tenant. Kanten no corrige fuentes</td>
+</tr>
+<tr>
+<td>Conflictos acumulados tras días sin red</td>
+<td>Sedes sin cobertura</td>
+<td>Cola de conflictos con resolución guiada. Si es sistemático, cambiar el flujo a planificar con antelación</td>
+</tr>
+<tr>
+<td>Dispositivo perdido con borradores sin sincronizar</td>
+<td>Pérdida</td>
+<td>Kill switch. Las operaciones en cola, si llegan, se ponen en cuarentena para revisión</td>
+</tr>
+<tr>
+<td>Discrepancias masivas en el cruce</td>
+<td>Placa NFC estropeada o zona de baja garantía</td>
+<td>Remitir a soporte de L1 antes de culpar al cuadrante</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Plan de salida y exportación</h2>
+<p>Salida voluntaria o cierre del contrato. Responde también a la obligación de que el cliente pueda cambiar de proveedor y recuperar sus datos, que el Reglamento de Datos regula para servicios en la nube (aplicable desde el 12 de septiembre de 2025, V según auditoría D, alcance concreto sobre Kanten NV).</p>
+<ol>
+<li><strong>Exportación completa.</strong> El administrador solicita el paquete de salida: versiones de cuadrante, versiones de reglas con fuente y huella, tipos de turno, solicitudes, sustituciones, cruces, auditoría de L4 y un manifiesto con la huella SHA-256 de cada archivo. Formato CSV y JSON con descripción de campos, con cantidades y estados y nunca importes, y con las celdas de texto libre prefijadas contra fórmulas.</li>
+<li><strong>Verificador.</strong> Herramienta independiente, de código publicado por Kanten, que recalcula cadenas y hashes. El cliente puede conservarla con su paquete.</li>
+<li><strong>Conservación en el cliente.</strong> Los cuatro años de conservación del registro de jornada (art. 34.9 ET, V) son del cliente. El paquete le permite conservar los cuadrantes asociados durante el mismo plazo sin depender de Kanten.</li>
+<li><strong>Periodo de gracia.</strong> Tras el cierre, los datos quedan en solo lectura durante un plazo por definir (propuesta 90 días) y después se borran con certificado. El borrado criptográfico del perfil y la retención de hashes sin datos personales siguen la sección 7 de <code>03_datos_y_seguridad.md</code>.</li>
+<li><strong>Costes.</strong> Una exportación estándar desde la aplicación no tiene coste. El de una exportación asistida lo fijará el contrato (por definir).</li>
+<li><strong>Continuidad.</strong> Si Kanten dejara de operar, el cliente debe tener una copia reciente. Se recomienda una exportación mensual automática opcional, por el riesgo de conservación a largo plazo señalado en la auditoría C.</li>
+</ol>
+<h2>8. Medidas del piloto específicas de L4 <span class="b nv">NV</span></h2>
+<p>Porcentaje de cuadrantes publicados dentro de la aplicación, avisos de regla por cuadrante, avisos desestimados con y sin motivo, tiempo medio de resolución de un conflicto, discrepancias del cruce por cada cien turnos, solicitudes resueltas en plazo y disposición a pagar. El criterio de éxito del plan (dos de tres pilotos con más del 80 por ciento de adopción semanal y al menos uno dispuesto a pagar, S) se aplica a la adopción semanal del cuadrante por los supervisores.</p></section><section class="part"><p class="note">Parte 5</p><h1>L4, Turnos y cuadrantes: plan de pruebas</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Describe el comportamiento esperado según el diseño de <code>02</code> y <code>03</code>. Nada está implementado, de modo que los resultados esperados no son observaciones. Todos los umbrales son NV, propuestas que el equipo debe aprobar antes del piloto.</p>
+<h2>0. Convenciones</h2>
+<ul>
+<li>Identificador <code>L4-&lt;bloque&gt;-&lt;número&gt;</code>. Bloques: <strong>F</strong> funcional, <strong>O</strong> sin red y sincronización, <strong>S</strong> seguridad, <strong>U</strong> usabilidad y accesibilidad, <strong>D</strong> dispositivos, <span class="b r">R</span> rendimiento. Requisitos <code>RQ-L4-nn</code> (en <code>02</code>), amenazas <code>AM-L4-nn</code> (en <code>03</code>) y criterios de aceptación <code>CA-L4-nn</code>.</li>
+<li>Prioridad: P1 bloquea el piloto, P2 se resuelve antes de ampliar, P3 mejora.</li>
+<li>Los casos de reglas usan fechas de febrero y marzo de 2027, huso Europe/Madrid, y la configuración estándar v1 de <code>02</code> sección 3 salvo que se indique. Las horas son locales de la sede. El lunes 1 de febrero de 2027 es lunes. Los cambios de hora de 2027 son el domingo 28 de marzo y el domingo 31 de octubre (último domingo de marzo y de octubre, R).</li>
+<li>Entornos: E1 simuladores y servidor con dos tenants sintéticos, E2 dispositivos reales, E3 piloto con datos sintéticos.</li>
+</ul>
+<h2>1. Datos de partida</h2>
+<p>Dos tenants, A y B, cada uno con dos sedes (1 y 2), cinco trabajadores por sede (W1 a W5), un supervisor por sede, un dispatcher, un administrador y un SuperAdmin de plataforma. Un trabajador de jornada parcial (W6), un trabajador menor de 18 años con mayoría de edad el 1 de junio de 2027 (W4 del tenant A, sede 1). Tipos de turno: M, T, N, P, C, L, A1 y los especiales X1 (09:59 a 17:59), X2 (04:30 a 12:30), X3 (08:00 a 18:30, pausa 30 min no computa), X4 (19:00 a 01:00), X5 (19:00 a 00:59), P1 (08:00 a 12:00 y 16:00 a 20:00), P2 (07:00 a 11:00 y 17:00 a 21:00), P3 con tres tramos (08:00 a 10:00, 12:00 a 14:00 y 16:00 a 18:00) y N12 (20:00 a 08:00).</p>
+<h2>2. Pruebas funcionales de cuadrante y flujos (L4-F)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-F-01</td>
+<td>Crear un cuadrante semanal de la sede A1 y asignar M, T, N, P y L</td>
+<td>Celdas guardadas. Total de horas por trabajador. El turno N aparece en el día de inicio</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-02</td>
+<td>Aplicar una plantilla de rotación de seis tardes y un libre a W1 durante cuatro semanas</td>
+<td>Celdas generadas y editables. Se guarda la versión de la plantilla</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-03</td>
+<td>Publicar el cuadrante</td>
+<td>Versión 1 inmutable con hash y hora del servidor. Notificación a los afectados. Evento en el libro</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-04</td>
+<td>Cambiar una celda tras publicar y volver a publicar</td>
+<td>Versión 2 con diferencias respecto de la 1. La versión 1 sigue accesible</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-05</td>
+<td>Corregir un turno ya pasado</td>
+<td>Corrección por adición con autor y motivo. La versión original no se modifica</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-06</td>
+<td>Solicitud de cambio del operario aprobada por el supervisor</td>
+<td>Versión nueva, notificación y vista previa de avisos previa a la decisión</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-07</td>
+<td>Solicitud rechazada</td>
+<td>Motivo obligatorio. Notificación al operario</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-F-08</td>
+<td>Permuta entre W1 y W2, y repetirla con una celda modificada entre medias</td>
+<td>La primera se aplica en bloque. La segunda falla y se informa a ambos</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-09</td>
+<td>Marcar ausencia imprevista</td>
+<td>Celda en cobertura necesaria. Visible en el dispatcher</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-10</td>
+<td>Suplencia con pase de 24 horas</td>
+<td>Pase emitido por un administrador del cliente. Autorizante y duración inmutables. Aviso del recordatorio laboral</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-11</td>
+<td>Importar un archivo con 3 filas inválidas de 100</td>
+<td>Vista previa y errores. Sin importación a medias por defecto. Con elección expresa, importa 97 a borrador</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-12</td>
+<td>Desactivar y reactivar L4</td>
+<td>Los datos se conservan y se leen. No se crean cuadrantes con el módulo apagado</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Casos de reglas de descanso y jornada (L4-F-20 a L4-F-39)</h2>
+<p>Todas las evaluaciones usan celdas publicadas o en borrador de W1 salvo que se indique. Se anota la configuración cuando difiere de la estándar. Las columnas 2 y 4 contienen el dato y la salida esperada exactos.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Datos de ejemplo</th>
+<th>Configuración</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-F-20</td>
+<td>Lun 1 feb T (14:00 a 22:00). Mar 2 feb turno 10:00 a 18:00</td>
+<td>Estándar</td>
+<td>Descanso de 12:00 h. Sin aviso de descanso entre jornadas</td>
+</tr>
+<tr>
+<td>L4-F-21</td>
+<td>Lun 1 feb T. Mar 2 feb X1 (09:59 a 17:59)</td>
+<td>Estándar</td>
+<td>Descanso de 11:59 h. Aviso: faltan 0:01 h para 12:00 h</td>
+</tr>
+<tr>
+<td>L4-F-22</td>
+<td>Lun 1 feb T. Mar 2 feb M (06:00 a 14:00)</td>
+<td>Estándar</td>
+<td>Descanso de 8:00 h. Aviso: faltan 4:00 h</td>
+</tr>
+<tr>
+<td>L4-F-23</td>
+<td>Mismo caso que L4-F-22, y otro con X2 (04:30) el martes</td>
+<td>Opción del art. 19 RD 1561 activa, mínimo 7 h</td>
+<td>Caso M: informativo, descanso reducido de 8:00 h con 4:00 h pendientes de compensar en el contador. Caso X2 (descanso de 6:30 h): aviso, por debajo de 7:00 h</td>
+</tr>
+<tr>
+<td>L4-F-24</td>
+<td>Mié 3 feb X3 (08:00 a 18:30, pausa 30 min no computa)</td>
+<td>Estándar, y después jornada diaria máxima 10 h con fuente</td>
+<td>Estándar: trabajo efectivo 10:00 h, aviso por superar 9:00 h. Con 10 h: sin aviso</td>
+</tr>
+<tr>
+<td>L4-F-25</td>
+<td>Jue 4 feb turno 07:00 a 14:00 sin pausa. Vie 5 feb 07:00 a 13:00 sin pausa. Sáb 6 feb 07:00 a 13:01 sin pausa</td>
+<td>Estándar</td>
+<td>Jue: aviso de pausa (7:00 h continuas). Vie: sin aviso (6:00 h no superan 6 h). Sáb: aviso (6:01 h)</td>
+</tr>
+<tr>
+<td>L4-F-26</td>
+<td>W1 trabaja C (08:00 a 16:00) de lun 1 a sáb 6 feb y lun 8 feb, libre dom 7. Variante: sáb 6 feb T (14:00 a 22:00) y lun 8 feb M (06:00)</td>
+<td>Descanso semanal 36 h, modo semanal estricto</td>
+<td>Caso base: libre de sáb 16:00 a lun 08:00 = 40:00 h, sin aviso. Variante: libre de sáb 22:00 a lun 06:00 = 32:00 h, aviso</td>
+</tr>
+<tr>
+<td>L4-F-27</td>
+<td>Variante con bloques de 32 h y de 64 h en 14 días. Otra con 40 h y 64 h</td>
+<td>Modo acumulable en ventana de 14 días, con regla de dos bloques de 36 h</td>
+<td>Primera: aviso (un solo bloque de 36 h o más). Segunda: sin aviso. El caso comprueba que el motor aplica el modo configurado. La lectura jurídica de la acumulación queda NV</td>
+</tr>
+<tr>
+<td>L4-F-28</td>
+<td>X4 (19:00 a 01:00) y X5 (19:00 a 00:59)</td>
+<td>Estándar</td>
+<td>X4: 3:00 h en franja nocturna, marca de turno con al menos 3 h nocturnas. X5: 2:59 h, sin marca</td>
+</tr>
+<tr>
+<td>L4-F-29</td>
+<td>W1 con 4 turnos N12 (20:00 a 08:00) en 15 días</td>
+<td>Promedio nocturno 8 h, base días trabajados, y después base días naturales</td>
+<td>Días trabajados: media 12:00 h, aviso. Días naturales: 48 h en 15 días, 3:12 h de media, sin aviso. La interpretación de la base es NV</td>
+</tr>
+<tr>
+<td>L4-F-30</td>
+<td>W1 con N del lun 1 al lun 15 feb (15 noches seguidas)</td>
+<td>Sede con proceso continuo 24 h. Variante con adscripción voluntaria</td>
+<td>Aviso en la noche 15 y no antes. Con voluntaria: informativo</td>
+</tr>
+<tr>
+<td>L4-F-31</td>
+<td>P1 el lun 1 feb y M el mar 2 feb. Otro caso P2 el lun 1 feb y M el mar 2 feb</td>
+<td>Estándar, y después opción del art. 22 RD 1561 (mínimo 9 h con 5 h de descanso en la jornada)</td>
+<td>P1 y M: descanso 10:00 h, aviso, y con art. 22 sigue el aviso (interrupción de 4:00 h menor de 5:00 h). P2 y M: descanso 9:00 h, aviso, y con art. 22 sin aviso (interrupción de 6:00 h)</td>
+</tr>
+<tr>
+<td>L4-F-32</td>
+<td>W6 (jornada parcial) con P3, y W1 con P3</td>
+<td>Estándar</td>
+<td>W6: aviso por dos interrupciones (art. 12.4 b). W1: sin aviso de ese tipo</td>
+</tr>
+<tr>
+<td>L4-F-33</td>
+<td>W1 el mié 3 feb en sede A1 de 10:00 a 14:00 y en sede A2 de 12:00 a 16:00</td>
+<td>Estándar. Variante con A1 y A2 de empresas distintas del mismo tenant</td>
+<td>Aviso fuerte de solapamiento en las dos celdas. En la variante, cada supervisor ve solo "trabajador ocupado" sin detalle de la otra empresa</td>
+</tr>
+<tr>
+<td>L4-F-34</td>
+<td>W1 el jue 4 feb con M (06:00 a 14:00, pausa 15 no computa) y T (14:00 a 22:00, pausa 15 no computa)</td>
+<td>Estándar</td>
+<td>Se evalúan como jornada continua de 15:30 h de trabajo efectivo. Aviso de jornada diaria</td>
+</tr>
+<tr>
+<td>L4-F-35</td>
+<td>W4 menor: vie 5 feb 08:00 a 17:00 con pausa 30 no computa. Otro 06:00 a 10:30 sin pausa. Otro 06:00 a 10:31 sin pausa. Libre de solo 36 h en la semana</td>
+<td>Estándar, con menores</td>
+<td>8:30 h efectivas, aviso (máximo 8 h). 4:30 h, sin aviso. 4:31 h, aviso de pausa de 30 min. Descanso semanal menor de 2 días, aviso. Cualquier turno con franja nocturna: aviso informativo de revisión (regla propia NV)</td>
+</tr>
+<tr>
+<td>L4-F-36</td>
+<td>Sáb 27 mar 2027 N (22:00 a 06:00) y dom 28 mar T (14:00 a 22:00). Sáb 30 oct N y dom 31 oct T</td>
+<td>Estándar, huso Europe/Madrid</td>
+<td>27 a 28 mar: duración real 7:00 h, nominal 8:00 h. Descanso hasta T de 8:00 h, aviso. 30 a 31 oct: duración real 9:00 h, 9:00 h en franja nocturna. Se muestran nominal y real</td>
+</tr>
+<tr>
+<td>L4-F-37</td>
+<td>Publicar el lun 1 feb a las 10:00 un cambio al jue 4 feb 14:00, otro al sáb 6 feb 14:00 y otro urgente con motivo</td>
+<td>Preaviso de 5 días activo</td>
+<td>Jue: 3 d 4 h, aviso. Sáb: 5 d 4 h, sin aviso. Urgente: informativo con motivo. Nunca bloquea</td>
+</tr>
+<tr>
+<td>L4-F-38</td>
+<td>Versión v1 con descanso 12 h hasta el 28 feb y v2 con 11 h desde el 1 mar. Casos: sáb 27 feb T a dom 28 feb 09:00, y dom 28 feb T a lun 1 mar 09:00</td>
+<td>Dos versiones con vigencias por fecha</td>
+<td>Primer caso, descanso 11:00 h y regla v1: aviso. Segundo caso, 11:00 h y regla v2 por la fecha del turno posterior: sin aviso. Cada aviso cita su versión</td>
+</tr>
+<tr>
+<td>L4-F-39</td>
+<td>Publicar un cuadrante con 3 avisos, con confirmación reforzada desactivada y activada</td>
+<td>Según tenant</td>
+<td>Desactivada: se publica con avisos listados. Activada: exige motivo y lo registra. En ningún caso la regla bloquea</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Cruce con L1, frontera con la nómina y otros (L4-F-40 a L4-F-52)</h2>
+<p>Tolerancia de entrada y salida de 10 minutos. Turno M del lun 1 feb de W1 (06:00 a 14:00).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Datos de ejemplo</th>
+<th>Resultado esperado</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-F-40</td>
+<td>Entrada 05:55 y salida 14:03</td>
+<td>Coincide</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-41</td>
+<td>Entrada 06:17</td>
+<td>Llegada tarde de 17 min, discrepancia a revisar</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-42</td>
+<td>Sin eventos</td>
+<td>Sin fichaje, discrepancia</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-43</td>
+<td>Evento de entrada sin turno ni ausencia</td>
+<td>Fichaje sin turno</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-44</td>
+<td>Evento en la sede A2 en la ventana</td>
+<td>Fichaje en otra sede</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-45</td>
+<td>Ausencia A1 y evento ese día</td>
+<td>Ausencia con fichaje</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-46</td>
+<td>L4 desactivado o con fallo y W1 ficha</td>
+<td>L1 registra igual. Sin efecto sobre L1</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-47</td>
+<td>Corregir un evento de L1</td>
+<td>Cruce recalculado con nueva versión. El cálculo anterior se conserva</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-48</td>
+<td>Revisar una discrepancia</td>
+<td>Marca de revisada con comentario. No cambia cuadrante ni evento. No genera mensaje al trabajador</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-49</td>
+<td>Revisar todas las pantallas, exportaciones y esquemas de L4</td>
+<td>Ningún campo de importe, plus, hora extra pagada, saldo de vacaciones ni devengo (RQ-L4-22). Solo cantidades</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-50</td>
+<td>Vista previa de impacto al proponer descanso 11 h</td>
+<td>Número de celdas futuras afectadas por sede. No altera lo evaluado</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-F-51</td>
+<td>Tres niveles: plataforma 12 h, tenant 11 h con fuente, sede 10 h delegada con fuente</td>
+<td>Valor efectivo 10 h en la sede. Origen visible. Sin fuente, se rechaza el ajuste</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-F-52</td>
+<td>Voz: activar y leer el turno del día siguiente de W1 en una noche</td>
+<td>"Mañana, martes 2 de febrero, turno de noche, de 22:00 a 06:00 del día siguiente, en la sede..." Solo turnos propios, sin reconocimiento de voz</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Pruebas sin red y de sincronización (L4-O)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-O-01</td>
+<td>Sin red, abrir Mi turno con el cuadrante descargado</td>
+<td>Muestra el último publicado con "versión N, descargada el...". Voz disponible si hay voz local</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-02</td>
+<td>Sin red, el supervisor edita 10 celdas y vuelve la red</td>
+<td>Borrador local con contador. Al sincronizar, 10 operaciones aplicadas</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-03</td>
+<td>Dos supervisores sin red editan la misma celda con valores distintos</td>
+<td>Conflicto. La celda conserva el valor del servidor. Ambas propuestas visibles. Nada se pierde</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-04</td>
+<td>Dos supervisores sin red editan celdas distintas</td>
+<td>Se aplican ambas, sin conflicto</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-05</td>
+<td>Reintento de la misma operación tras un corte</td>
+<td>Un solo efecto por clave de idempotencia</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-06</td>
+<td>Edición basada en una versión ya sustituida</td>
+<td>Celdas sin cambios de otros se aplican. Las demás, conflicto</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-07</td>
+<td>Intentar publicar sin red</td>
+<td>Botón deshabilitado con motivo. Ninguna versión local</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-08</td>
+<td>Cambio urgente sin red</td>
+<td>Operación firmada por el dispositivo con hora no anclada. Se aplica al sincronizar. Aviso de que el trabajador no lo verá antes</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-09</td>
+<td>Operario pide cambio sin red</td>
+<td>Solicitud local, enviada al volver la red con la hora de dispositivo marcada</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-O-10</td>
+<td>Reloj del dispositivo adelantado 3 horas</td>
+<td>Operación con calidad sospechosa. El orden lo marca el servidor</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-11</td>
+<td>Reiniciar el navegador con 20 operaciones pendientes</td>
+<td>No se pierde ninguna</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-12</td>
+<td>Corte durante la sincronización de 50 operaciones</td>
+<td>Sin duplicados ni pérdidas al retomar</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-O-13</td>
+<td>Notificaciones acumuladas durante la ventana de silencio y sin red</td>
+<td>Visibles al abrir, sin duplicados</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Pruebas de seguridad (L4-S)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Amenaza</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-S-01</td>
+<td>Usuario de A lista y lee por identificador cuadrantes, reglas y solicitudes de B</td>
+<td>Cero filas</td>
+<td>AM-04</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-02</td>
+<td>Usuario de A actualiza o borra filas de B</td>
+<td>Rechazado, cero cambios</td>
+<td>AM-04</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-03</td>
+<td>Insertar con <code>tenant_id</code> de B, o modificar el claim</td>
+<td>Rechazo por política y por firma</td>
+<td>AM-04</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-04</td>
+<td>Supervisor de la sede 1 lee o escribe en la sede 2</td>
+<td>Rechazado</td>
+<td>AM-04</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-05</td>
+<td>Operario lee celdas de otro operario</td>
+<td>Cero filas</td>
+<td>AM-08</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-06</td>
+<td>UPDATE y DELETE en tablas de solo inserción por cualquier rol, incluido el de servicio</td>
+<td>Rechazado por privilegio y por trigger</td>
+<td>AM-01, AM-02</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-07</td>
+<td>Hash enviado por el cliente en una publicación</td>
+<td>Ignorado. El servidor calcula el suyo</td>
+<td>AM-01</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-08</td>
+<td>Alterar a mano una fila en una copia de pruebas</td>
+<td>El verificador de cadena detecta el punto exacto</td>
+<td>AM-01, AM-02</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-09</td>
+<td>Modificar el contenido de una versión de reglas aprobada</td>
+<td>Imposible. Solo se crea otra versión</td>
+<td>AM-03</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-10</td>
+<td>Cambio de vigencia retroactiva sin declaración expresa</td>
+<td>Rechazado. Con declaración, evento y alarma</td>
+<td>AM-03</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-11</td>
+<td>Forzar caché obsoleta de reglas</td>
+<td>Se invalida por hash. Cada aviso cita su versión correcta</td>
+<td>AM-03</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-12</td>
+<td>Aprobar una versión por su propio autor, con dos administradores en el tenant</td>
+<td>Rechazado. Debe aprobar otro</td>
+<td>AM-03, AM-14</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-13</td>
+<td>Publicar versión de plataforma sin segundo SuperAdmin</td>
+<td>Rechazado</td>
+<td>AM-14</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-14</td>
+<td>Supervisor intenta cambiarse el rol o asignarse sedes</td>
+<td>Rechazado y alarma</td>
+<td>AM-04</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-15</td>
+<td>Soporte de plataforma lee celdas sin acceso aprobado</td>
+<td>Solo metadatos. Con acceso aprobado, evento de apertura y cierre</td>
+<td>AM-04</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-16</td>
+<td>Regla con expresión de coste desmedido o profundidad excesiva</td>
+<td>Rechazada al guardar. Si llega, la evaluación aborta sin impedir publicar</td>
+<td>AM-06</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-17</td>
+<td>Importar archivo con fórmulas, tamaño excesivo y filas de otra sede</td>
+<td>Rechazo con informe. Las fórmulas no se ejecutan. Filas ajenas rechazadas</td>
+<td>AM-12</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-18</td>
+<td>Exportar y abrir en hoja de cálculo celdas que empiezan por símbolos de fórmula</td>
+<td>Prefijadas, sin ejecución</td>
+<td>AM-12</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-S-19</td>
+<td>Operación de dispositivo con firma inválida o no registrado</td>
+<td>Rechazada</td>
+<td>AM-11</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-20</td>
+<td>Revocar dispositivo con 5 operaciones en cola</td>
+<td>Borrado local ordenado. Las operaciones llegadas se ponen en cuarentena</td>
+<td>AM-11</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-21</td>
+<td>Disputar un aviso: pedir la evidencia</td>
+<td>Eventos de publicación y de visto con hora del servidor y sello del lote</td>
+<td>AM-10</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-S-22</td>
+<td>Texto de notificaciones en pantalla de bloqueo</td>
+<td>Sin fecha, sede ni nombres</td>
+<td>AM-08</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-S-23</td>
+<td>500 notificaciones en un minuto de un tenant</td>
+<td>Límite y agrupación. Alarma</td>
+<td>AM-13</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-S-24</td>
+<td>Crear una tabla de L4 sin política</td>
+<td>La integración continua falla</td>
+<td>AM-04</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-S-25</td>
+<td>Consultar el detalle individual del cruce y la consulta de ranking de personas</td>
+<td>Detalle solo con permiso de sede. No existe ranking de personas</td>
+<td>AM-09</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Usabilidad y accesibilidad (L4-U)</h2>
+<p>Con trabajadores y supervisores reales, tras consentimiento informado y con datos sintéticos.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-U-01</td>
+<td>Un supervisor completa y publica un cuadrante de 20 trabajadores y 4 semanas con plantilla</td>
+<td>Menos de 20 minutos y sin ayuda en al menos 90 por ciento</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-U-02</td>
+<td>Un supervisor explica un aviso de descanso: regla, versión, fuente</td>
+<td>Lo explica correctamente en 4 de 5</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-U-03</td>
+<td>Un operario encuentra su próximo turno</td>
+<td>Menos de 10 s sin ayuda en 95 por ciento</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-U-04</td>
+<td>Un operario pide un cambio</td>
+<td>Completa en menos de 60 s</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-U-05</td>
+<td>Un supervisor resuelve un conflicto</td>
+<td>Entiende ambas propuestas y resuelve</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-U-06</td>
+<td>Navegación con lector de pantalla del cuadrante y de Mi turno</td>
+<td>Operable. Celdas con texto equivalente al color</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-U-07</td>
+<td>Texto al 200 por ciento</td>
+<td>Sin pérdida de contenido en Mi turno y en el editor de celda</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-U-08</td>
+<td>Voz: comprensión del texto leído por 5 trabajadores</td>
+<td>Entienden turno, día y horario</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Dispositivos (L4-D)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-D-01</td>
+<td>Chrome en Android reciente: Mi turno, voz, solicitud</td>
+<td>Funciona. Voz según instalación</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-D-02</td>
+<td>iPhone con la PWA instalada y sin instalar: consulta sin red y voz</td>
+<td>Documentar lo que funciona. Persistencia del almacén local y voces disponibles</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-D-03</td>
+<td>Tablet de gama baja: rejilla de 30 por 31</td>
+<td>Fluida con desplazamiento</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-D-04</td>
+<td>Ordenador con Edge, Chrome y Firefox: editor completo</td>
+<td>Funciona</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-D-05</td>
+<td>Navegador sin voces en español</td>
+<td>La función de voz se desactiva con aviso</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-D-06</td>
+<td>Notificación push concedida, denegada y bloqueada por el sistema</td>
+<td>Avisos en la aplicación en todos los casos</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Rendimiento (L4-R)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+<th>Prio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-R-01</td>
+<td>Evaluar reglas de un cuadrante de 200 trabajadores por 31 días</td>
+<td>Percentil 95 de 2 s o menos <span class="b nv">NV</span></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-R-02</td>
+<td>Rejilla de 200 por 31 con desplazamiento</td>
+<td>Sin cortes visibles en tablet de gama baja</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-R-03</td>
+<td>Publicar un cuadrante de 500 trabajadores</td>
+<td>Menos de 10 s <span class="b nv">NV</span></td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-R-04</td>
+<td>Sincronizar 1.000 operaciones tras un corte</td>
+<td>Menos de 60 s con red estable</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-R-05</td>
+<td>Peso del módulo en la PWA</td>
+<td>El total de la PWA sigue por debajo de 5 MB</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>L4-R-06</td>
+<td>Notificar a 1.000 trabajadores</td>
+<td>Cola sin pérdida. Respeta límites</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>L4-R-07</td>
+<td>500 tenants con L4 activo, consulta de cuadrante y política de RLS</td>
+<td>Percentil 95 de 500 ms o menos</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Criterios de aceptación del piloto (todos NV)</h2>
+<p>El piloto pasa si se cumplen todos los P1 y no hay un hallazgo de seguridad que el diseño no declarara. Criterio de parada: una lectura entre tenants, una modificación de una versión publicada, o una pérdida de operaciones.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Criterio</th>
+<th>Umbral propuesto</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L4-01</td>
+<td>Casos de reglas de descanso con el resultado esperado</td>
+<td>100 por ciento de L4-F-20 a L4-F-39</td>
+<td>F-20 a F-39</td>
+</tr>
+<tr>
+<td>CA-L4-02</td>
+<td>Aislamiento de tenants y de sedes</td>
+<td>Cero lecturas o escrituras cruzadas</td>
+<td>S-01 a S-05</td>
+</tr>
+<tr>
+<td>CA-L4-03</td>
+<td>Inmutabilidad</td>
+<td>Cero modificaciones posibles de versiones y de eventos</td>
+<td>S-06 a S-09</td>
+</tr>
+<tr>
+<td>CA-L4-04</td>
+<td>Integridad de la cadena</td>
+<td>Detección de toda alteración de S-08</td>
+<td>S-08</td>
+</tr>
+<tr>
+<td>CA-L4-05</td>
+<td>Versionado de reglas</td>
+<td>Cada aviso con su versión. Cero evaluaciones con versión incorrecta en 200 evaluaciones</td>
+<td>F-38, S-10, S-11</td>
+</tr>
+<tr>
+<td>CA-L4-06</td>
+<td>Pérdida de operaciones sin red</td>
+<td>Cero en 200 ciclos de edición, reinicio y corte</td>
+<td>O-02, O-05, O-11, O-12</td>
+</tr>
+<tr>
+<td>CA-L4-07</td>
+<td>Conflictos</td>
+<td>100 por ciento de los choques de la misma celda detectados y ninguno resuelto automáticamente</td>
+<td>O-03, O-06</td>
+</tr>
+<tr>
+<td>CA-L4-08</td>
+<td>Cruce</td>
+<td>100 por ciento de los casos F-40 a F-48 correctos y sin efecto sobre L1</td>
+<td>F-40 a F-48</td>
+</tr>
+<tr>
+<td>CA-L4-09</td>
+<td>Frontera con nómina</td>
+<td>Cero campos de importes, pluses o saldos</td>
+<td>F-49</td>
+</tr>
+<tr>
+<td>CA-L4-10</td>
+<td>Notificaciones</td>
+<td>Aviso visible en la aplicación en el 100 por ciento de los casos, incluso con push denegado</td>
+<td>D-06, O-13</td>
+</tr>
+<tr>
+<td>CA-L4-11</td>
+<td>Usabilidad del supervisor</td>
+<td>Éxito en al menos 90 por ciento y puntuación SUS de 68 o más</td>
+<td>U-01 a U-05</td>
+</tr>
+<tr>
+<td>CA-L4-12</td>
+<td>Accesibilidad</td>
+<td>Flujos principales completables con lector de pantalla</td>
+<td>U-06, U-07</td>
+</tr>
+<tr>
+<td>CA-L4-13</td>
+<td>Rendimiento</td>
+<td>R-01 y R-07 en sus umbrales</td>
+<td>R-01, R-07</td>
+</tr>
+<tr>
+<td>CA-L4-14</td>
+<td>Dispositivos revocados</td>
+<td>Rechazo en 60 s o menos con red y cuarentena de la cola</td>
+<td>S-19, S-20</td>
+</tr>
+<tr>
+<td>CA-L4-15</td>
+<td>Importación</td>
+<td>0 efectos de fórmulas y 100 por ciento de filas ajenas rechazadas</td>
+<td>S-17, F-11</td>
+</tr>
+<tr>
+<td>CA-L4-16</td>
+<td>Acta de riesgos</td>
+<td>Cada prueba no ejecutable o hallazgo aceptado figura en un acta firmada por el responsable del piloto</td>
+<td>Todas</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Trazabilidad</h2>
+<h3>11.1 Requisitos</h3>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ-L4-01</td>
+<td>F-01, F-28, F-31, F-34, F-36, U-01</td>
+</tr>
+<tr>
+<td>RQ-L4-02</td>
+<td>F-12</td>
+</tr>
+<tr>
+<td>RQ-L4-03</td>
+<td>F-51</td>
+</tr>
+<tr>
+<td>RQ-L4-04</td>
+<td>F-38, S-09, S-10, S-12</td>
+</tr>
+<tr>
+<td>RQ-L4-05</td>
+<td>F-20 a F-39</td>
+</tr>
+<tr>
+<td>RQ-L4-06</td>
+<td>F-03, F-04, S-07</td>
+</tr>
+<tr>
+<td>RQ-L4-07</td>
+<td>F-05</td>
+</tr>
+<tr>
+<td>RQ-L4-08</td>
+<td>F-06, F-07, F-08</td>
+</tr>
+<tr>
+<td>RQ-L4-09</td>
+<td>F-09, F-10</td>
+</tr>
+<tr>
+<td>RQ-L4-10</td>
+<td>F-03, S-22, S-23, D-06, O-13</td>
+</tr>
+<tr>
+<td>RQ-L4-11</td>
+<td>F-40 a F-48</td>
+</tr>
+<tr>
+<td>RQ-L4-12</td>
+<td>O-01 a O-13</td>
+</tr>
+<tr>
+<td>RQ-L4-13</td>
+<td>O-03, O-04, O-06, U-05</td>
+</tr>
+<tr>
+<td>RQ-L4-14</td>
+<td>S-01 a S-05, S-24</td>
+</tr>
+<tr>
+<td>RQ-L4-15</td>
+<td>F-52, U-08, D-05</td>
+</tr>
+<tr>
+<td>RQ-L4-16</td>
+<td>F-49, S-18</td>
+</tr>
+<tr>
+<td>RQ-L4-17</td>
+<td>S-08, S-15, S-21</td>
+</tr>
+<tr>
+<td>RQ-L4-18</td>
+<td>Revisión de diseño, sin prueba automática en el piloto</td>
+</tr>
+<tr>
+<td>RQ-L4-19</td>
+<td>F-11, S-17</td>
+</tr>
+<tr>
+<td>RQ-L4-20</td>
+<td>F-50</td>
+</tr>
+<tr>
+<td>RQ-L4-21</td>
+<td>F-36</td>
+</tr>
+<tr>
+<td>RQ-L4-22</td>
+<td>F-49</td>
+</tr>
+</tbody>
+</table>
+<h3>11.2 Amenazas</h3>
+<table>
+<thead>
+<tr>
+<th>Amenaza</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AM-L4-01</td>
+<td>S-06, S-07, S-08</td>
+</tr>
+<tr>
+<td>AM-L4-02</td>
+<td>S-06, S-08</td>
+</tr>
+<tr>
+<td>AM-L4-03</td>
+<td>F-38, S-09, S-10, S-11, S-12</td>
+</tr>
+<tr>
+<td>AM-L4-04</td>
+<td>S-01 a S-04, S-14, S-15, S-24</td>
+</tr>
+<tr>
+<td>AM-L4-05</td>
+<td>Prueba de permuta con sesión distinta en F-08 y revisión de la reconfirmación</td>
+</tr>
+<tr>
+<td>AM-L4-06</td>
+<td>S-16</td>
+</tr>
+<tr>
+<td>AM-L4-07</td>
+<td>O-10</td>
+</tr>
+<tr>
+<td>AM-L4-08</td>
+<td>S-05, S-22</td>
+</tr>
+<tr>
+<td>AM-L4-09</td>
+<td>S-25, F-48</td>
+</tr>
+<tr>
+<td>AM-L4-10</td>
+<td>S-21</td>
+</tr>
+<tr>
+<td>AM-L4-11</td>
+<td>S-19, S-20</td>
+</tr>
+<tr>
+<td>AM-L4-12</td>
+<td>S-17, S-18</td>
+</tr>
+<tr>
+<td>AM-L4-13</td>
+<td>S-23</td>
+</tr>
+<tr>
+<td>AM-L4-14</td>
+<td>S-12, S-13</td>
+</tr>
+</tbody>
+</table>
+<p>Cobertura inversa: F-52, U-08 y D-05 cubren requisitos y no amenazas. Las pruebas R cubren criterios de rendimiento sin requisito funcional propio.</p>
+<h2>12. Hojas imprimibles</h2>
+<p>Imprimir en A4 horizontal. Cada hoja lleva sesión, fecha, versión, entorno y responsable.</p>
+<h3>12.1 Cabecera de sesión</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sesión nº</td>
+<td></td>
+</tr>
+<tr>
+<td>Fecha y hora</td>
+<td></td>
+</tr>
+<tr>
+<td>Versión probada</td>
+<td></td>
+</tr>
+<tr>
+<td>Entorno (E1, E2, E3)</td>
+<td></td>
+</tr>
+<tr>
+<td>Dispositivos y navegadores</td>
+<td></td>
+</tr>
+<tr>
+<td>Tenants sintéticos usados</td>
+<td></td>
+</tr>
+<tr>
+<td>Responsable y firma</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>12.2 Hoja de reglas (bloque F, casos 20 a 39)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Bloq.</th>
+<th>NA</th>
+<th>Resultado obtenido y versión de regla citada</th>
+<th>Evidencia</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-F-20 a L4-F-39</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Cópiese una fila por caso, del 20 al 39.</p>
+<h3>12.3 Hoja de sin red y sincronización (bloque O)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Bloq.</th>
+<th>NA</th>
+<th>Operaciones enviadas, aplicadas, en conflicto</th>
+<th>Evidencia</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-O-01 a L4-O-13</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Cópiese una fila por prueba, del 01 al 13.</p>
+<h3>12.4 Hoja de seguridad (bloque S)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasa</th>
+<th>Falla</th>
+<th>Nivel observado (Detecta, Marca, No detecta)</th>
+<th>Evidencia</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-S-01 a L4-S-25</td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Cópiese una fila por prueba, del 01 al 25. Un resultado "No detecta" que el diseño no declarara detiene el piloto.</p>
+<h3>12.5 Hoja de usabilidad, dispositivos y rendimiento (U, D, R)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Participante o dispositivo</th>
+<th>Éxito</th>
+<th>Tiempo</th>
+<th>Incidencias</th>
+<th>SUS</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4-U-01 a L4-U-08, L4-D-01 a L4-D-06, L4-R-01 a L4-R-07</td>
+<td></td>
+<td>☐</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>12.6 Hoja de aceptación del piloto</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Umbral</th>
+<th>Resultado</th>
+<th>Cumple</th>
+<th>Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-L4-01 a CA-L4-16</td>
+<td>Ver sección 10</td>
+<td></td>
+<td>☐</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Acta de riesgos aceptados: lista de hallazgos, motivo de aceptación y fecha de revisión, firmada por el responsable del piloto y por el responsable de seguridad.</p></section><section class="part"><p class="note">Parte 6</p><h1>L4, Turnos y cuadrantes: marco legal y de datos</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Este documento <strong>no es asesoramiento legal</strong>. Resume lo leído, con su fuente y su marca, para que un abogado laboralista y uno de protección de datos lo revisen. Kanten Ops entrega herramientas y evidencia. La responsabilidad laboral y legal de la planificación recae en la empresa cliente, como establecen los Términos de Servicio previstos (CLAUDE.md, sección 6).</p>
+<p>Marcas: <span class="b v">V</span> leído hoy en texto oficial consolidado del BOE (datos abiertos del BOE, consultado el 21 de noviembre de 2026, versión consolidada vigente en esa fecha), <span class="b r">R</span> fuente secundaria, <span class="b nv">NV</span> sin verificar. Una lectura V acredita el texto leído, no su interpretación. Si la norma cambió después del 21 de noviembre de 2026, este documento queda desfasado.</p>
+<h2>1. Cómo se reparte la regulación de turnos y descansos</h2>
+<p>Tres planos distintos, que el producto no mezcla.</p>
+<ol>
+<li><strong>La ley fija mínimos y máximos comunes</strong>, con delegaciones expresas al convenio colectivo o al acuerdo entre empresa y representantes. Es lo que L4 incorpora como configuración estándar.</li>
+<li><strong>Reales decretos sectoriales</strong> amplían o limitan jornada y descansos para ciertos trabajos, con compensación. Son opciones desactivadas por defecto.</li>
+<li><strong>Convenio colectivo, acuerdo de empresa y contrato</strong> concretan o mejoran. Su contenido no se ha leído en este paquete. Cualquier valor de convenio es NV hasta que el cliente lo declare con su fuente.</li>
+</ol>
+<h2>2. Estatuto de los Trabajadores, texto refundido (Real Decreto Legislativo 2/2015)</h2>
+<p>Fuente: https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430. Versiones consolidadas leídas: art. 12 de 19 de noviembre de 2026, art. 34 de 30 de junio de 2023, art. 35 y art. 36 de 13 de noviembre de 2015, art. 37 de 23 de octubre de 2026, art. 41 de 13 de noviembre de 2015, art. 64 en su redacción vigente el 21 de noviembre de 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Materia</th>
+<th>Texto leído</th>
+<th>Común o del convenio</th>
+<th>Uso en L4</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jornada máxima, art. 34.1</td>
+<td>40 horas semanales de trabajo efectivo de promedio anual. La duración la pactan convenio o contrato</td>
+<td>Máximo común, pacto del convenio</td>
+<td>Acumulado planificado informativo</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Distribución irregular, art. 34.2</td>
+<td>Por convenio o acuerdo. Sin pacto, la empresa puede distribuir de forma irregular el 10 por ciento, respetando descansos y con preaviso mínimo de cinco días. Compensación en doce meses sin pacto</td>
+<td>Delegada al convenio, con reglas supletorias</td>
+<td>Parámetro de preaviso, 5 días por defecto, exigible en rigor a ese caso</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Descanso y jornada diaria, art. 34.3</td>
+<td>Doce horas mínimo entre jornadas. Nueve horas diarias de trabajo efectivo salvo otra distribución por convenio o acuerdo. Menores: ocho</td>
+<td>Doce: común. Nueve: supletorio</td>
+<td>Reglas de descanso y de jornada diaria</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Pausa, art. 34.4</td>
+<td>Quince minutos si la jornada continuada excede de seis horas, computable si lo establece convenio o contrato. Menores: treinta minutos si excede de cuatro horas y media</td>
+<td>Pausa común. Computo del convenio</td>
+<td>Regla de pausa y atributo "pausa computable"</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Calendario laboral, art. 34.6</td>
+<td>La empresa lo elabora cada año y lo expone en cada centro</td>
+<td>Común</td>
+<td>Vista exponible. No sustituye al calendario oficial</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Registro de jornada, art. 34.9</td>
+<td>Registro diario con horario concreto de inicio y fin, organizado por negociación colectiva, acuerdo o decisión del empresario previa consulta. Conservación de cuatro años</td>
+<td>Común</td>
+<td>La evidencia está en L1. El cuadrante no es el registro</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Adaptación de jornada, art. 34.8</td>
+<td>Derecho a solicitar adaptaciones por conciliación, con negociación de hasta quince días</td>
+<td>Común, con desarrollo del convenio</td>
+<td>L4 solo registra tipo y estado. Lo gestiona la empresa</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Horas extra, art. 35</td>
+<td>Horas sobre la jornada ordinaria máxima, abonadas o compensadas según convenio o contrato, máximo de ochenta al año con excepciones</td>
+<td>Mixto</td>
+<td>Cantidades de exceso planificado, sin abono ni compensación</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Nocturno, art. 36.1</td>
+<td>Franja de 22:00 a 06:00. Ocho horas de promedio en quince días y sin horas extra para nocturnos. Nocturno es quien realiza normalmente al menos tres horas en esa franja o un tercio de su jornada anual. Debe informarse a la autoridad laboral si es regular</td>
+<td>Común</td>
+<td>Marca por turno y aviso de promedio. "Normalmente" y la base del promedio son interpretación NV</td>
+<td>V el texto</td>
+</tr>
+<tr>
+<td>Retribución nocturna, art. 36.2</td>
+<td>La fija la negociación colectiva</td>
+<td>Convenio</td>
+<td><strong>Fuera de L4</strong>: es nómina</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Turnos, art. 36.3</td>
+<td>En procesos continuos de 24 horas, ningún trabajador más de dos semanas consecutivas de noche salvo adscripción voluntaria</td>
+<td>Común con condición</td>
+<td>Aviso de noches consecutivas con parámetro de proceso continuo</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Salud, art. 36.4</td>
+<td>Evaluación gratuita de salud antes y durante el trabajo nocturno. Derecho a destino diurno si hay problemas ligados</td>
+<td>Común</td>
+<td>L4 no guarda datos de salud</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Descanso semanal, art. 37.1</td>
+<td>Día y medio ininterrumpido, acumulable hasta catorce días. Menores: dos días</td>
+<td>Común, con regímenes alternativos del art. 34.7</td>
+<td>Regla semanal. La conversión a 36 horas y el modo de acumulación son interpretación NV</td>
+<td>V el texto</td>
+</tr>
+<tr>
+<td>Parcial, art. 12.4 y 12.5</td>
+<td>Con jornada partida, una sola interrupción salvo convenio. Resumen mensual conservado cuatro años. Horas complementarias con pacto escrito y preaviso de tres días</td>
+<td>Común con delegación</td>
+<td>Aviso de interrupciones. No gestiona pactos</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Modificación sustancial, art. 41.1</td>
+<td>Entre otras, jornada, horario y régimen de turnos, con su procedimiento</td>
+<td>Común</td>
+<td>L4 no califica un cambio como sustancial</td>
+<td>V el listado</td>
+</tr>
+<tr>
+<td>Información, art. 64.4 d y 64.5 f</td>
+<td>El comité tiene derecho a conocer los parámetros de algoritmos o sistemas de IA que afecten a condiciones de trabajo y a ser consultado sobre sistemas de organización y control del trabajo</td>
+<td>Común</td>
+<td>Guion de consulta. Reglas legibles</td>
+<td>V el texto, NV el alcance sobre L4</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Real Decreto 1561/1995, jornadas especiales de trabajo</h2>
+<p>Fuente: https://www.boe.es/buscar/act.php?id=BOE-A-1995-21346, versión consolidada leída el 21 de noviembre de 2026 (artículos 1 a 4, 19, 22, 32 y 33 en su redacción de 1995, con modificaciones posteriores en otros artículos). Se aplica en las actividades que contempla y, en sus capítulos I, II y IV, a trabajadores mayores de 18 años (art. 1, V). Las reducciones de los descansos deben compensarse con descansos alternativos y esa compensación no se sustituye por dinero salvo excepciones (art. 2, V).</p>
+<table>
+<thead>
+<tr>
+<th>Artículo</th>
+<th>Contenido</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>Empleados de fincas urbanas: al menos diez horas consecutivas de descanso entre jornadas, compensando la diferencia hasta doce por periodos de hasta cuatro semanas</td>
+<td>V</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Guardas y vigilantes no ferroviarios con cuidado de una zona limitada y lugar para descansar: tiempo de trabajo de hasta doce horas diarias</td>
+<td>V</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Trabajo a turnos: acumulación por hasta cuatro semanas del medio día de descanso semanal. En el cambio de turno, el descanso entre jornadas puede bajar hasta siete horas ese día, compensando hasta doce en los días siguientes</td>
+<td>V</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Jornadas fraccionadas del sector servicios que se extienden de forma discontinua más de doce horas diarias: descanso entre jornadas de hasta nueve horas si hay un descanso ininterrumpido de al menos cinco horas en la jornada, por convenio o acuerdo</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Disposición adicional cuarta</td>
+<td>Su título menciona la prohibición del trabajo nocturno de menores de 18 años. Texto no leído</td>
+<td>V el título, NV el contenido</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Infracciones y sanciones</h2>
+<p>Fuente: Real Decreto Legislativo 5/2000 (LISOS), https://www.boe.es/buscar/act.php?id=BOE-A-2000-15060, art. 7, leído el 21 de noviembre de 2026.</p>
+<ul>
+<li>Constituye infracción grave la transgresión de las normas y límites legales o pactados en materia de jornada, trabajo nocturno, horas extraordinarias, horas complementarias, descansos, vacaciones, permisos, registro de jornada y, en general, el tiempo de trabajo de los arts. 12, 23 y 34 a 38 del Estatuto (art. 7.5, V).</li>
+<li>También es grave la modificación sustancial de condiciones impuesta unilateralmente sin acudir a los procedimientos del art. 41 o del art. 82.3 del Estatuto (art. 7.6, V).</li>
+<li>La horquilla de 751 a 7.500 euros por infracción grave procede de la auditoría D del repositorio (V allí, no releída en esta fase) y de fuentes secundarias <span class="b r">R</span>. Cada infracción y su graduación las decide la autoridad laboral.</li>
+</ul>
+<p>Consecuencia de producto: un cuadrante que incumple un límite expone al cliente, y por eso existen los avisos. Un aviso ausente no significa que el cuadrante sea conforme, y el texto de los avisos lo dice.</p>
+<h2>5. Protección de datos</h2>
+<table>
+<thead>
+<tr>
+<th>Materia</th>
+<th>Contenido</th>
+<th>Fuente</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOPDGDD art. 87</td>
+<td>Intimidad en el uso de dispositivos digitales puestos a disposición por el empleador. El empleador debe establecer criterios de uso con participación de los representantes e informar a los trabajadores</td>
+<td>https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673, versión de 7 de diciembre de 2018</td>
+<td>V</td>
+</tr>
+<tr>
+<td>LOPDGDD art. 88</td>
+<td>Derecho a la desconexión digital fuera del tiempo de trabajo, política interna previa audiencia de los representantes</td>
+<td>Idem</td>
+<td>V</td>
+</tr>
+<tr>
+<td>LOPDGDD art. 90</td>
+<td>Geolocalización laboral con información previa, expresa, clara e inequívoca y derechos de acceso, rectificación, limitación y supresión</td>
+<td>Idem</td>
+<td>V</td>
+</tr>
+<tr>
+<td>LOPDGDD art. 28.2</td>
+<td>Riesgos mayores en tratamientos que afecten a categorías especiales o puedan causar discriminación. Valoración de la evaluación de impacto</td>
+<td>Idem</td>
+<td>V</td>
+</tr>
+<tr>
+<td>RGPD, categorías especiales (art. 9), decisiones automatizadas (art. 22), supresión (art. 17), evaluación de impacto (art. 35), transferencias (arts. 44 a 49), papel de responsable y encargado</td>
+<td>Aplicación al cuadrante y al cruce con L1</td>
+<td>Reglamento (UE) 2016/679, no abierto en esta fase</td>
+<td>NV</td>
+</tr>
+<tr>
+<td>Guía de la AEPD sobre control de la jornada y biometría</td>
+<td>La guía de noviembre de 2023 exige justificar el uso de biometría y no admite el consentimiento como base, según la lectura directa del informe E. La nota de la sentencia de la Audiencia Nacional de 30 de junio de 2026 que la anuló por razones formales procede de la documentación del repositorio. L4 no usa biometría</td>
+<td>Documento del modelo de presencia e informe E</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Reglamento (UE) 2024/1689 de IA y ómnibus 2026/1744</td>
+<td>El empleo y la gestión de trabajadores figura entre los usos de alto riesgo del anexo III, aplicable desde el 2 de diciembre de 2027. L4 no incluye propuesta automática ni puntuación de personas</td>
+<td>Plan de negocio, sección 0</td>
+<td>R, con clasificación del producto NV</td>
+</tr>
+</tbody>
+</table>
+<p>Efecto de la desconexión digital sobre el producto: L4 incluye una ventana de silencio para los avisos push. Que un aviso no se envíe en la ventana no sustituye la política interna de la empresa ni el deber de preaviso.</p>
+<h2>6. Registro digital y convenios</h2>
+<p><strong>Real decreto del registro digital.</strong> No se ha confirmado su publicación a 21 de noviembre de 2026. El último dato de la auditoría D es que no figuraba en el Consejo de Ministros del 15 de septiembre de 2026 <span class="b r">R</span>. El estudio del panorama competitivo (24 de noviembre de 2026) añade que el Consejo de Estado emitió un dictamen crítico el 23 de marzo de 2026, que el Ministerio de Trabajo declaró a principios de octubre que esperaba llevarlo al Consejo de Ministros ese mes y que las fuentes más recientes, hasta el 21 de octubre, no confirman su aprobación <span class="b r">R</span>. Falta leer el BOE y La Moncloa. Estado actual: NV. La configuración por datos de L4 permite adaptar campos y formato, pero el registro lo ofrece L1.</p>
+<p><strong>Convenios colectivos.</strong> Ninguno se ha leído, así que cualquier regla de convenio es NV. Kanten no ofrecerá plantillas por convenio sin revisar cada texto, su vigencia y su ámbito, y sin un responsable de mantenerlas.</p>
+<p><strong>Jornada.</strong> El art. 34.1 leído indica 40 horas semanales de promedio anual. Una jornada pactada inferior se parametriza con su fuente. Los cambios legales posteriores hay que vigilarlos en el BOE <span class="b nv">NV</span>.</p>
+<h2>7. Lo que L4 no hace, por diseño</h2>
+<ul>
+<li>No calcula salarios, pluses (nocturnidad, festivos, otros), horas extraordinarias pagadas ni vacaciones devengadas.</li>
+<li>No decide si un cambio de turno es una modificación sustancial, si una distribución es irregular ni si un descanso queda compensado.</li>
+<li>No certifica el cumplimiento de ley ni de convenio. No hay sello de conformidad.</li>
+<li>No sustituye el registro de jornada, el calendario laboral, el libro de subcontratación ni el expediente de adaptación de jornada.</li>
+<li>No toma decisiones sobre trabajadores. Un aviso o una discrepancia los interpreta una persona.</li>
+</ul>
+<h2>8. Qué debe revisar un abogado antes de usar este paquete</h2>
+<p><strong>Laboralista.</strong> La conversión del descanso semanal a 36 horas y el modo de acumulación en 14 días. La base del promedio nocturno y la definición de "normalmente". El preaviso de cinco días y cuándo es exigible. Los textos de descargo de cada aviso y de la activación del módulo. Si un cambio publicado puede ser una modificación sustancial. La consulta a la representación (art. 64.5 f) y la información sobre algoritmos (art. 64.4 d). Las suplencias con pase: alta en Seguridad Social y responsabilidad del cliente. Los regímenes sectoriales de seguridad privada, sanidad, construcción y transporte.</p>
+<p><strong>Protección de datos.</strong> Reparto de papeles y contrato de encargo, con lista de subencargados. Si el hash seudonimizado del libro es dato personal y la validez del borrado criptográfico. Evaluación de impacto del cruce con L1. Retención y la propuesta de cuatro años. Datos especiales en solicitudes y ausencias. Efecto del art. 22 del RGPD y del reglamento de IA si se añade propuesta automática. Texto informativo versionado y su aceptación.</p>
+<h2>9. Fuentes</h2>
+<ul>
+<li>Estatuto de los Trabajadores: https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430 (consolidado, leído el 21 de noviembre de 2026).</li>
+<li>Real Decreto 1561/1995: https://www.boe.es/buscar/act.php?id=BOE-A-1995-21346 (consolidado, leído el 21 de noviembre de 2026).</li>
+<li>LISOS: https://www.boe.es/buscar/act.php?id=BOE-A-2000-15060 (consolidado, leído el 21 de noviembre de 2026).</li>
+<li>LOPDGDD: https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 (consolidada, leída el 21 de noviembre de 2026).</li>
+<li>Plan de negocio y producto, auditoría D y documento del modelo de presencia del repositorio, para los datos marcados R.</li>
+</ul></section><section class="part"><p class="note">Parte 7</p><h1>L4, Turnos y cuadrantes: imágenes propuestas</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Ocho imágenes realistas para la guía, la formación y la venta. Son encargos para generar con IA y no muestran un producto concreto ni personas reales. Las imágenes ya existentes del dosier (<code>docs/dosier/08_turnos.jpg</code> y <code>dosier_turnos.jpg</code>) sirven de referencia de estilo, sin copiarlas.</p>
+<p><strong>Indicaciones comunes.</strong> Fotografía documental, luz natural o de interior realista, objetivo de 35 mm, profundidad de campo media, colores sobrios, formato horizontal 3:2. Negativos en cada encargo: sin logotipos ni marcas, sin texto deformado o legible de personas, sin manos con dedos de más, sin estética de dibujo animado. Las pantallas muestran datos ficticios y nombres inventados.</p>
+<table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Título y escena</th>
+<th>Indicación de generación</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Supervisora con el cuadrante en la sala de personal</td>
+<td>"Fotografía documental de una supervisora de servicios de limpieza en una sala de personal luminosa, con una tablet que muestra una rejilla semanal de turnos de colores suaves y dos celdas con un triángulo de aviso. Taquillas y una taza de café al fondo. Luz lateral natural"</td>
+<td>Portada y guía del supervisor</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Operario consulta su turno antes de salir</td>
+<td>"Fotografía de un operario de unos treinta años con polo gris en un vestuario con taquillas metálicas, con un móvil que muestra una tarjeta grande con una hora y una sede ficticias. Luz cálida, plano medio"</td>
+<td>Formación de operarios</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Turno de noche en un pasillo de residencia</td>
+<td>"Fotografía realista de una trabajadora de cuidados con uniforme claro en un pasillo tenue de una residencia de noche, móvil en una mano y un auricular en una oreja, sin pacientes visibles. Ambiente tranquilo"</td>
+<td>Voz y turnos nocturnos</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Administrador configura reglas con su fuente</td>
+<td>"Fotografía de una persona de unos cincuenta años ante un portátil con una lista de parámetros y un campo de texto etiquetado como fuente, junto a una carpeta de documentos. Luz de ventana, texto en pantalla desenfocado"</td>
+<td>Guía del administrador</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Relevo de turno en recepción de hotel</td>
+<td>"Fotografía documental de un relevo en la recepción de un hotel de tamaño medio, un trabajador entrega unas llaves a una compañera que llega con la chaqueta del uniforme, tablón con calendario impreso desenfocado al fondo"</td>
+<td>Caso de hostelería</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Calendario laboral expuesto en el centro</td>
+<td>"Fotografía de un tablón de corcho en el pasillo de un centro de trabajo con un calendario laboral anual y un cuadrante semanal impresos, con un trabajador de espaldas leyéndolos. Texto ilegible, luz fluorescente suave"</td>
+<td>Sección legal sobre calendario laboral</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sustitución con pase en una portería</td>
+<td>"Fotografía de una portería de oficinas: un hombre con un pase en un cordón junto al mostrador, el conserje le entrega un manual en papel y una administradora firma con un lápiz sobre una tablet. Ambiente diurno"</td>
+<td>Sustituciones y pases</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Formación a supervisores</td>
+<td>"Fotografía de una sala de formación pequeña con cinco supervisores con tablets y una instructora junto a una pantalla proyectada con una tabla de dos celdas resaltadas en naranja. Luz neutra, ambiente cercano"</td>
+<td>Capítulo de formación</td>
+</tr>
+</tbody>
+</table>
+<h2>Notas de uso</h2>
+<ul>
+<li>Revisar que no aparezca texto legible con apariencia de dato real y sustituirlo por datos ficticios.</li>
+<li>Ninguna imagen debe mostrar cámaras ni a personas bajo observación, para no sugerir vigilancia.</li>
+<li>Pie recomendado: "Imagen creada con IA, ilustrativa, no muestra un producto real".</li>
+<li>Las pantallas deben coincidir con los estados y contenidos de <code>02_producto_y_roles.md</code>.</li>
+</ul></section></body></html>

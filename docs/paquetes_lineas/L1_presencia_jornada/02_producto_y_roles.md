@@ -1,6 +1,6 @@
 # L1 Presencia y jornada: producto, roles y pantallas
 
-Versión 0.1, 21 de noviembre de 2026. Todo es diseño propuesto (**NV**) salvo indicación. Cada decisión responde primero a la pregunta de qué ocurre sin red, y la sección 8 reúne las respuestas.
+Versión 0.2, 24 de noviembre de 2026. Todo es diseño propuesto (**NV**) salvo indicación. Cada decisión responde primero a la pregunta de qué ocurre sin red, y la sección 8 reúne las respuestas.
 
 ## 1. Principios de producto de L1
 
@@ -29,7 +29,7 @@ Reglas del flujo:
 
 ### 3.2 Supervisor
 
-Ve quién está dentro ahora en su zona o cuadrilla, atiende alertas (entrada sin salida, salida no confirmada, evento de baja confianza, dispositivo nuevo), revisa la cola, aprueba o rechaza solicitudes de corrección y, si el tenant lo activa, registra presencia de su cuadrilla con el fichaje asistido (modelo G). No puede revisar sus propios eventos ni corregir sin motivo. Una concentración de correcciones del mismo supervisor sobre las mismas personas genera una alerta para el administrador.
+Ve quién está dentro ahora en su zona o cuadrilla, atiende alertas (entrada sin salida, salida no confirmada, evento de baja confianza, dispositivo nuevo), revisa la cola, aprueba o rechaza solicitudes de corrección y, si el tenant lo activa, registra presencia de su cuadrilla con el fichaje asistido (modelo G, sujeto a una reserva normativa que recoge la sección 5). No puede revisar sus propios eventos ni corregir sin motivo. Una concentración de correcciones del mismo supervisor sobre las mismas personas genera una alerta para el administrador.
 
 ### 3.3 Dispatcher
 
@@ -101,6 +101,8 @@ La tabla usa la nomenclatura A a H del encargo y los grados G1 a G5 del modelo d
 | F señales independientes | Crítico, corroboración por alarma o llaves | Suma al grado | Segunda fase. Sin red de la sede, la señal llega por el tercero |
 | G puente de cuadrilla | Fichaje asistido por un supervisor para trabajadores sin dispositivo propio | G3 | Web Bluetooth no existe en iOS, así que el puente por NFC o por lectura de la credencial del trabajador es el camino. Paquete pendiente |
 | H PDA rugerizada | Exteriores, guantes, zonas hostiles | G4 | Modo Kiosco, firma táctil. Gama baja con baterías sellados: ver ciclo de vida |
+
+**Reserva normativa sobre el modelo G.** Una sola fuente secundaria (Genbeta) dice que, según el borrador del real decreto de registro digital, solo la persona trabajadora registraría su jornada con su identificación digital **[R, fuente única]**. Si se confirma tal cual, el fichaje asistido por un supervisor y el puente de cuadrilla necesitarían otra base jurídica o quedarían como excepción documentada. Por eso el modelo G no debe venderse como modelo estándar hasta que lo revise un laboralista, y esta propuesta queda pendiente de esa revisión.
 
 **Correspondencia con los paquetes comerciales.** Esencial usa A, B y G con reglas de anomalía (G1 a G2, con B en G3). Reforzado usa C, D y H (G3 a G4). Crítico añade E, F y sello cualificado (G5). El grado mínimo se configura por zona, no por tenant.
 

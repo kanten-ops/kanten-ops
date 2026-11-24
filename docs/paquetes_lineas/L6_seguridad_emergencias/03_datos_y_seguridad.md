@@ -1,6 +1,6 @@
 # L6: datos y seguridad
 
-Versión 0.1, 21 de noviembre de 2026. Marcas: **V** leído en fuente, **R** secundaria, **NV** propuesta o sin verificar. Describe el modelo conceptual, el aislamiento entre tenants, los eventos inmutables, el análisis de modos de fallo de la cadena de alerta, el modelo de amenazas, los datos personales y la retención. No contiene código ni migraciones: son requisitos para la fase de construcción.
+Versión 0.2, 24 de noviembre de 2026. Marcas: **V** leído en fuente, **R** secundaria, **NV** propuesta o sin verificar. Describe el modelo conceptual, el aislamiento entre tenants, los eventos inmutables, el análisis de modos de fallo de la cadena de alerta, el modelo de amenazas, los datos personales y la retención. No contiene código ni migraciones: son requisitos para la fase de construcción.
 
 ## 1. Requisitos de seguridad de producto
 
