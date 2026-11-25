@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Maqueta 11 · Previsualizar una plantilla de panel (Limpieza con varios centros)" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 11 · Previsualizar una plantilla de panel (Limpieza con varios centros)</title><desc>Vista previa de ranuras numeradas con suelos de plataforma, líneas necesarias, políticas que acompañan y qué puede cambiar el cliente.</desc>
+<rect x="0" y="0" width="960" height="640" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="960" height="26" rx="0" fill="#12262B" stroke="none" stroke-width="1" />
+<text x="12" y="18" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Maqueta 11 · Previsualizar una plantilla de panel (Limpieza con varios centros)</text>
+<rect x="0" y="26" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="34" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="67" y="52" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<text x="140" y="53" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Configuración › Paneles › Limpieza con varios centros</text>
+<rect x="842.755" y="37" width="105.245" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="851.755" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">3 Crear borrador</text>
+<rect x="739.428" y="37" width="97.3266" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="748.428" y="51.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">2 Previsualizar</text>
+<rect x="678.62" y="37" width="54.8078" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="687.62" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">1 Elegir</text>
+<rect x="12" y="82" width="630" height="34" rx="8" fill="#E3EAF8" stroke="#2455B8" stroke-width="1.5" />
+<text x="26" y="104" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">SEC-LIM · Supervisor de sede · versión 1 de plataforma · 10 widgets</text>
+<rect x="12" y="124" width="630" height="436" rx="8" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="24" y="136" width="299" height="74" rx="6" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1.6" stroke-dasharray="5 3" />
+<circle cx="40" cy="154" r="10" fill="#12262B"/>
+<text x="40" y="158" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="56" y="158" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Bandeja de alertas</text>
+<text x="36" y="178" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">core.alertas</text>
+<rect x="299" y="147" width="12" height="9" rx="2" fill="#44595E" stroke="none" stroke-width="0" />
+<path d="M302 147 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#44595E" stroke-width="1.6"/>
+<text x="36" y="196" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Suelo de plataforma: no se quita</text>
+<rect x="331" y="136" width="299" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="347" cy="154" r="10" fill="#12262B"/>
+<text x="347" y="158" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="363" y="158" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Entradas sin salida</text>
+<text x="343" y="178" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L1.sin_salida</text>
+<rect x="24" y="218" width="299" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="40" cy="236" r="10" fill="#12262B"/>
+<text x="40" y="240" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="56" y="240" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Rondas en vivo</text>
+<text x="36" y="260" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L2.rondas_vivo</text>
+<rect x="331" y="218" width="299" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="347" cy="236" r="10" fill="#12262B"/>
+<text x="347" y="240" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="363" y="240" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Alertas de ronda</text>
+<text x="343" y="260" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L2.alertas_ronda</text>
+<rect x="24" y="300" width="299" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="40" cy="318" r="10" fill="#12262B"/>
+<text x="40" y="322" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="56" y="322" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Huecos de turno</text>
+<text x="36" y="342" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L4.huecos</text>
+<rect x="331" y="300" width="299" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="347" cy="318" r="10" fill="#12262B"/>
+<text x="347" y="322" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="363" y="322" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Cruce plan y fichajes</text>
+<text x="343" y="342" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L4.cruce</text>
+<rect x="24" y="382" width="196.667" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="40" cy="400" r="10" fill="#12262B"/>
+<text x="40" y="404" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="56" y="404" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Cola de revisión</text>
+<text x="36" y="424" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L1.revision</text>
+<rect x="228.667" y="382" width="196.667" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="244.667" cy="400" r="10" fill="#12262B"/>
+<text x="244.667" y="404" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="260.667" y="404" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Revisión de rondas</text>
+<text x="240.667" y="424" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L2.revision</text>
+<rect x="433.333" y="382" width="196.667" height="74" rx="6" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1.6" stroke-dasharray="5 3" />
+<circle cx="449.333" cy="400" r="10" fill="#12262B"/>
+<text x="449.333" y="404" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+<text x="465.333" y="404" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Dispositivos y envío</text>
+<text x="445.333" y="424" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">core.dispositivos_sync</text>
+<rect x="606" y="393" width="12" height="9" rx="2" fill="#44595E" stroke="none" stroke-width="0" />
+<path d="M609 393 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#44595E" stroke-width="1.6"/>
+<rect x="24" y="464" width="606" height="56" rx="6" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1.6" stroke-dasharray="5 3" />
+<circle cx="40" cy="482" r="10" fill="#12262B"/>
+<text x="40" y="486" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+<text x="56" y="486" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Integridad del libro</text>
+<text x="36" y="506" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">core.integridad</text>
+<rect x="606" y="475" width="12" height="9" rx="2" fill="#44595E" stroke="none" stroke-width="0" />
+<path d="M609 475 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#44595E" stroke-width="1.6"/>
+<text x="24" y="548" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">El número es el orden de lectura. Cada fila suma tres tercios, dos mitades o un ancho completo.</text>
+<rect x="654" y="82" width="294" height="478" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="668" y="106" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Líneas necesarias</text>
+<rect x="668" y="116" width="59.8078" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="675" y="130.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L1 activa</text>
+<rect x="731.808" y="116" width="62.4937" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="738.808" y="130.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L2 activa</text>
+<rect x="798.302" y="116" width="63.0047" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="805.302" y="130.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L4 activa</text>
+<text x="668" y="152" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Apoyo opcional: L3 y L5, no activadas.</text>
+<text x="668" y="178" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Políticas que acompañan</text>
+<text x="668" y="198" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">• L1: Presencia estándar v1</text>
+<text x="668" y="216" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">• L2: P-L2-01 Inspección por zonas</text>
+<text x="668" y="234" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">• L4: estándar v1, sin convenio precargado</text>
+<text x="668" y="262" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Lo que puede cambiar el cliente</text>
+<text x="668" y="282" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">✓ Orden y ancho de los widgets</text>
+<text x="668" y="300" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">✓ Quitar los que no tienen suelo</text>
+<text x="668" y="318" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">✓ Filtros por defecto y columnas</text>
+<text x="668" y="336" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">✓ Rutas, ventanas y tolerancias</text>
+<text x="668" y="364" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Lo que no cambia</text>
+<text x="668" y="384" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">■ Bandeja de alertas, primera ranura</text>
+<text x="668" y="402" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">■ Dispositivos e integridad del libro</text>
+<text x="668" y="420" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">■ Sin puntuación ni ranking de personas</text>
+<rect x="668" y="468" width="124" height="34" rx="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="730" y="490" font-size="13" font-weight="700" fill="#12262B" text-anchor="middle">Volver</text>
+<rect x="802" y="468" width="132" height="34" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="868" y="490" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Crear borrador</text>
+<text x="668" y="524" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">No publica. Queda un borrador con</text>
+<text x="668" y="540" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">vista previa de impacto y motivo.</text>
+<rect x="0" y="610" width="960" height="30" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="629" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Paso 2 de 3. Los datos de la pantalla son de ejemplo.</text>
+<rect x="760.052" y="614" width="187.948" height="22" rx="11" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.4" />
+<text x="772.052" y="629" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">EJEMPLO, DATOS SINTÉTICOS</text>
+</svg>

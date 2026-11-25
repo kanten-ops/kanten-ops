@@ -1,0 +1,3027 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kanten Ops, catálogo de componentes y plantillas</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+
+h2 { page-break-after: avoid; }
+.fig.dg svg { max-width: 100%; }
+td code, th code { font-size: 7.6pt; word-break: break-word; }
+table { font-size: 8pt; }
+pre { background:#EAF0F0; padding:6pt; font-size:8pt; border-radius:3pt; overflow:hidden; page-break-inside: avoid; }
+pre code { background: none; }
+</style></head><body><section class="cover"><div><p class="top">Kanten Ops · Diseño de paneles</p><h1>Catálogo de componentes y plantillas listas de Kanten Ops</h1><p class="sub">Un conjunto cerrado de bloques, campos y plantillas entre los que el cliente elige, enlazado con lo que ya existe en shadcn/ui.</p></div><div></div><div class="meta">Versión 0.1, borrador para revisión del propietario · 2026-11-25 · Nombre de marca provisional.</div></section><section class="toc"><h1>Contenido</h1><ol><li>1. Resumen de una página</li><li>2. Inventario real de shadcn/ui</li><li>3. Mapa de correspondencia</li><li>4. Campos y formularios ya preparados</li><li>5. Plantillas listas de panel</li><li>6. Plantillas de tareas y rutinas por sector</li><li>7. Reglas de gobierno del catálogo</li><li>8. Qué entra en la fase 1 y qué después</li><li>9. Decisiones para el propietario</li><li>Anexo A. Nombres exactos de los 70 bloques de gráficas</li><li>Anexo B. Fuentes consultadas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído hoy en la fuente oficial o en el archivo del repositorio que se cita. <span class="b r">R</span> fuente secundaria o documento interno que declara haberla leído. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Documento de diseño y documentación: no construye nada y no es asesoramiento legal. Los datos de las maquetas son sintéticos.</p></section><section><p>Versión 0.1, borrador para revisión del propietario, 25 de noviembre de 2026. Es un documento de diseño y documentación: no contiene código de aplicación ni construye nada. Enlaza el diseño de paneles de <code>PANELES_POR_LINEA.md</code> con lo que ya existe en shadcn/ui. <strong><span class="b v">V</span></strong> significa leído hoy en la fuente oficial que se cita (ui.shadcn.com, registry.npmjs.org, el archivo LICENSE del repositorio, BOE y O*NET) o en el archivo del repositorio de Kanten que se cita. <strong><span class="b r">R</span></strong> es una fuente secundaria o un documento interno que declara haber leído la norma o la fuente. <strong><span class="b nv">NV</span></strong> es un dato sin verificar o una propuesta propia. <strong><span class="b pd">por definir</span></strong> es una decisión pendiente. Todo lo propuesto es <span class="b nv">NV</span> aunque no lo repita en cada línea. Los datos de las maquetas son sintéticos.</p>
+<h2>1. Resumen de una página</h2>
+<p><strong>La idea.</strong> Kanten ofrece un conjunto cerrado y probado de bloques, campos y plantillas entre los que el cliente elige. El propietario no tiene que inventar nada: abre la pantalla de elegir plantilla, ve opciones con miniatura, escoge una y la ajusta dentro de límites claros. Casi todo existe ya en shadcn/ui: 65 componentes base, 97 bloques y 471 elementos de registro, con licencia MIT <span class="b v">V</span>. Lo que shadcn no trae, y Kanten construye, son 19 piezas a medida, como el distintivo de nivel de garantía, la franja de integridad del libro y la cola de revisión.</p>
+<p><strong>Qué queda catalogado.</strong> 65 componentes base de shadcn con su nombre exacto, 35 widgets y 17 pantallas por línea con su correspondencia, 102 campos configurables con valores por defecto, límites y nivel de cambio, 17 plantillas de panel (12 por línea y 5 por sector de arranque), 14 rutinas de tareas por sector con la licencia de cada fuente leída, y cinco maquetas nuevas de la pantalla de elegir plantilla y de formularios de configuración.</p>
+<p><strong>La advertencia crítica.</strong> Demasiadas opciones sueltas generan paneles imposibles de mantener. Si cada cliente combina libremente 35 widgets, 100 campos y rejillas a su gusto, soporte no podrá reproducir ningún panel y cada actualización romperá a alguien. Por eso el catálogo ofrece paquetes y plantillas, no piezas sueltas sin orden. El cliente elige una plantilla completa, la ajusta dentro de ranuras fijas de tres tamaños y solo añade widgets que pertenecen a una línea que ya tiene activada. Los suelos de plataforma no se quitan y todo cambio es una versión nueva con autor y motivo. Cada componente nuevo pasa por una puerta de admisión con licencia permisiva leída, prueba de accesibilidad y mapa de uso (sección 7).</p>
+<p><strong>Qué se hace primero.</strong> La fase 1 solo necesita L1: tres paneles fijos (supervisor, dispatcher y administrador), 35 componentes base de shadcn, 8 piezas a medida y 21 campos. El editor, el selector de plantillas y las líneas L2 a L6 llegan después (sección 8).</p>
+<p><strong>Qué decide el propietario.</strong> Las doce decisiones de la sección 9, con una recomendación cada una. Las más importantes son qué base de componentes usar, qué campos son suelo de plataforma, cuántas plantillas oficiales se publican y si el cliente puede añadir widgets sueltos.</p>
+<p><strong>Límites de este documento.</strong> No se probó la accesibilidad real de ningún componente y no se leyeron las licencias de los registros comunitarios de shadcn. Los textos de ESCO y del INSST se tomaron de los informes M y H del descubrimiento y no se releyeron hoy. No existe en el mapa de campos un sector de atención al cliente, de modo que su plantilla es una propuesta <span class="b nv">NV</span>.</p>
+<h2>2. Inventario real de shadcn/ui</h2>
+<h3>2.1 Cómo se leyó</h3>
+<p>Se descargaron el índice de componentes <code>https://ui.shadcn.com/r/index.json</code>, el registro del estilo <code>https://ui.shadcn.com/r/styles/new-york-v4/registry.json</code>, las páginas de documentación de cada componente, el archivo <code>LICENSE.md</code> del repositorio <code>shadcn-ui/ui</code> y los metadatos de los paquetes en <code>registry.npmjs.org</code> <span class="b v">V</span>. La licencia es MIT (Copyright 2023 shadcn) y el paquete <code>shadcn</code> está en la versión 4.23.0, también MIT <span class="b v">V</span>.</p>
+<p>Hay tres cifras que parecen contradecirse y no lo hacen. El índice <code>/r/index.json</code> lista 65 elementos de tipo interfaz <span class="b v">V</span>. El registro del estilo <code>new-york-v4</code> contiene 471 elementos: 239 ejemplos, 97 bloques, 61 de interfaz, 52 fuentes, 13 internos, 5 temas, 2 estilos, 1 biblioteca y 1 hook <span class="b v">V</span>. La diferencia entre 65 y 61 son cuatro componentes que solo aparecen en el índice: <code>code-block</code>, <code>questionnaire</code>, <code>toast</code> y <code>trace</code> <span class="b v">V</span>. Además, el archivo <code>apps/v4/registry.json</code> de la rama principal del repositorio trae 411 elementos y 54 de interfaz, así que el repositorio y el registro publicado no coinciden en este momento <span class="b v">V</span>. Kanten debe trabajar contra el registro publicado y fijar la versión del CLI.</p>
+<p>Las bases de los componentes son tres: Radix, Base UI y React Aria, y cada componente tiene una página de documentación por base <span class="b v">V</span>. Elegir una es la decisión 1.</p>
+<h3>2.2 Componentes base (65)</h3>
+<p>Los nombres de la columna central son los del registro y se leyeron en <code>/r/index.json</code> <span class="b v">V</span>. Las descripciones de uso son propuesta <span class="b nv">NV</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Nombre exacto en el registro</th>
+<th>Uso en Kanten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acciones</td>
+<td><code>button</code>, <code>button-group</code>, <code>toggle</code>, <code>toggle-group</code>, <code>kbd</code></td>
+<td>Botón grande de una acción en el móvil, grupo de botones para confirmar o corregir, selector de grado G2 a G5 con <code>toggle-group</code>.</td>
+</tr>
+<tr>
+<td>Campos y formularios</td>
+<td><code>field</code>, <code>form</code>, <code>input</code>, <code>input-group</code>, <code>input-otp</code>, <code>label</code>, <code>textarea</code>, <code>select</code>, <code>native-select</code>, <code>combobox</code>, <code>checkbox</code>, <code>radio-group</code>, <code>switch</code>, <code>slider</code></td>
+<td>Todos los campos de la sección 4. <code>input-group</code> sirve para número con unidad. <code>input-otp</code> para el código de alta y el PIN de coacción.</td>
+</tr>
+<tr>
+<td>Fechas</td>
+<td><code>calendar</code></td>
+<td>Vigencia de versiones, rango de exportación y vacaciones. El selector de fechas no es un elemento del registro: es un patrón de <code>popover</code> más <code>calendar</code> [V, documentación].</td>
+</tr>
+<tr>
+<td>Búsqueda y comando</td>
+<td><code>command</code></td>
+<td>Buscador de trabajador, sede o activo y paleta de acciones del administrador.</td>
+</tr>
+<tr>
+<td>Capas superpuestas</td>
+<td><code>dialog</code>, <code>alert-dialog</code>, <code>sheet</code>, <code>drawer</code>, <code>popover</code>, <code>hover-card</code>, <code>tooltip</code>, <code>dropdown-menu</code>, <code>context-menu</code></td>
+<td><code>alert-dialog</code> para revocar y publicar. <code>sheet</code> para el detalle de un evento y la campana. <code>drawer</code> para hojas inferiores en móvil. <code>tooltip</code> y <code>popover</code> para los motivos de un nivel de garantía.</td>
+</tr>
+<tr>
+<td>Navegación</td>
+<td><code>sidebar</code>, <code>breadcrumb</code>, <code>pagination</code>, <code>tabs</code>, <code>navigation-menu</code>, <code>menubar</code></td>
+<td><code>sidebar</code> para las líneas activas. <code>tabs</code> para las tres pestañas de política (plataforma, cliente, centro). <code>menubar</code> y <code>navigation-menu</code> no hacen falta.</td>
+</tr>
+<tr>
+<td>Datos y estados</td>
+<td><code>table</code>, <code>badge</code>, <code>avatar</code>, <code>card</code>, <code>item</code>, <code>empty</code>, <code>progress</code>, <code>skeleton</code>, <code>spinner</code>, <code>chart</code>, <code>carousel</code></td>
+<td><code>table</code> con TanStack Table para todas las colas. <code>badge</code> para urgencia y estado. <code>chart</code> para tres gráficas con tabla alternativa. <code>avatar</code> sin fotos de rostro.</td>
+</tr>
+<tr>
+<td>Avisos</td>
+<td><code>alert</code>, <code>sonner</code>, <code>toast</code></td>
+<td><code>alert</code> para banners fijos (aviso orientativo, límite legal, integridad). <code>sonner</code> para confirmaciones breves. <code>toast</code> y <code>sonner</code> solapan: se elige uno.</td>
+</tr>
+<tr>
+<td>Estructura</td>
+<td><code>separator</code>, <code>scroll-area</code>, <code>collapsible</code>, <code>accordion</code>, <code>resizable</code>, <code>aspect-ratio</code>, <code>direction</code></td>
+<td><code>resizable</code> no sirve de rejilla de widgets, pero queda para el detalle a la derecha. <code>direction</code> solo si se añade un idioma de derecha a izquierda.</td>
+</tr>
+<tr>
+<td>Conversación e IA</td>
+<td><code>attachment</code>, <code>bubble</code>, <code>marker</code>, <code>message</code>, <code>message-scroller</code>, <code>questionnaire</code>, <code>trace</code>, <code>code-block</code></td>
+<td>No se usan: son piezas de interfaces de chat. Única excepción a estudiar: <code>questionnaire</code> (cuestionario de varios pasos) como asistente para elegir plantilla <span class="b nv">NV</span>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Patrones documentados que no son elementos del registro.</strong> La tabla de datos (<code>data-table</code>) se construye con el componente <code>table</code> y TanStack Table en su versión 9 [V, documentación]. El selector de fechas (<code>date-picker</code>) se compone con <code>popover</code> y <code>calendar</code> <span class="b v">V</span>. Los formularios se construyen con <code>field</code> y <code>form</code> sobre React Hook Form, TanStack Form o Formisch [V, documentación de Field].</p>
+<p><strong>Lo que el registro no trae.</strong> No hay selector de hora, ni indicador de pasos, ni rejilla de widgets arrastrables, ni cuadrante de turnos, ni mapa. El selector de hora y el indicador de pasos se resuelven con piezas a medida (K-10 y un indicador propio). La rejilla de widgets se resuelve con ranuras fijas y dnd-kit (decisión recogida en <code>PANELES_POR_LINEA.md</code>, sección 5.8), con react-grid-layout como plan B [R, informe N].</p>
+<h3>2.3 Bibliotecas que cargan los componentes</h3>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Biblioteca</th>
+<th>Versión en npm hoy</th>
+<th>Licencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chart</code></td>
+<td>recharts (el registro la fija en 3.8.0)</td>
+<td>3.11.1</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>calendar</code></td>
+<td>react-day-picker (el registro pide la última) y date-fns</td>
+<td>10.0.2</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>command</code></td>
+<td>cmdk</td>
+<td>1.1.1</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>sonner</code></td>
+<td>sonner y next-themes</td>
+<td>2.0.8 y 0.4.6</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>resizable</code></td>
+<td>react-resizable-panels</td>
+<td>4.24.2</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>carousel</code></td>
+<td>embla-carousel-react</td>
+<td>8.6.0</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>input-otp</code></td>
+<td>input-otp</td>
+<td>1.5.0</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>questionnaire</code>, <code>message-scroller</code></td>
+<td>@shadcn/react</td>
+<td>0.3.1</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Base UI</td>
+<td>@base-ui/react (<code>combobox</code>, <code>drawer</code>, <code>toast</code> en la base elegida)</td>
+<td>1.9.0</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Formularios</td>
+<td>react-hook-form, zod, @tanstack/react-form</td>
+<td>7.92.0, 4.6.7, 1.33.5</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Tablas y arrastre</td>
+<td>@tanstack/react-table, @dnd-kit/react</td>
+<td>9.3.1, 0.5.3</td>
+<td>MIT <span class="b v">V</span></td>
+</tr>
+</tbody>
+</table>
+<p>Las dependencias de la columna de bibliotecas se leyeron en el campo <code>dependencies</code> de <code>/r/index.json</code> y cambian según la base elegida <span class="b v">V</span>. Dos puntos exigen cuidado: el registro fija Recharts en 3.8.0 mientras npm ya publica la 3.11.1, y <code>calendar</code> pide siempre la última versión de react-day-picker, que hoy es de la serie 10. Kanten debe fijar ambas versiones y probar antes de subirlas.</p>
+<h3>2.4 Bloques</h3>
+<p>Son 97 bloques <span class="b v">V</span>: <code>dashboard-01</code>, <code>sidebar-01</code> a <code>sidebar-16</code>, <code>login-01</code> a <code>login-05</code>, <code>signup-01</code> a <code>signup-05</code> y 70 variantes de gráficas. Se instalan copiando su código al repositorio, de modo que su mantenimiento pasa a ser de Kanten.</p>
+<p><strong>Panel.</strong> <code>dashboard-01</code> es un panel con barra lateral, gráficas y tabla de datos (descripción del registro, traducida) <span class="b v">V</span>. Depende de <code>sidebar</code>, <code>breadcrumb</code>, <code>separator</code>, <code>label</code>, <code>chart</code>, <code>card</code>, <code>select</code>, <code>tabs</code>, <code>table</code>, <code>toggle-group</code>, <code>badge</code>, <code>button</code>, <code>checkbox</code>, <code>dropdown-menu</code>, <code>drawer</code>, <code>input</code>, <code>avatar</code>, <code>sheet</code> y <code>sonner</code> <span class="b v">V</span>. Es un esqueleto fijo y no un panel reconfigurable [R, informe N]. Sirve de referencia de carcasa.</p>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Qué es (descripción del registro, traducida)</th>
+<th>Uso en Kanten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sidebar-01</code></td>
+<td>Barra simple con navegación agrupada por secciones</td>
+<td>Candidata</td>
+</tr>
+<tr>
+<td><code>sidebar-02</code></td>
+<td>Barra con secciones plegables</td>
+<td>Candidata</td>
+</tr>
+<tr>
+<td><code>sidebar-03</code></td>
+<td>Barra con submenús</td>
+<td>Candidata</td>
+</tr>
+<tr>
+<td><code>sidebar-04</code></td>
+<td>Barra flotante con submenús</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>sidebar-05</code></td>
+<td>Barra con submenús plegables</td>
+<td>Candidata</td>
+</tr>
+<tr>
+<td><code>sidebar-06</code></td>
+<td>Barra con submenús como desplegables</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>sidebar-07</code></td>
+<td>Barra que se pliega a iconos</td>
+<td>Recomendada para escritorio <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>sidebar-08</code></td>
+<td>Barra integrada con navegación secundaria</td>
+<td>Candidata para el bloque Gestión</td>
+</tr>
+<tr>
+<td><code>sidebar-09</code></td>
+<td>Barras anidadas plegables</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>sidebar-10</code></td>
+<td>Barra dentro de un popover</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>sidebar-11</code></td>
+<td>Barra con árbol de archivos plegable</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>sidebar-12</code></td>
+<td>Barra con calendario</td>
+<td>Vigilar para L4</td>
+</tr>
+<tr>
+<td><code>sidebar-13</code></td>
+<td>Barra dentro de un diálogo</td>
+<td>Candidata para el diálogo de ajustes</td>
+</tr>
+<tr>
+<td><code>sidebar-14</code></td>
+<td>Barra a la derecha</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>sidebar-15</code></td>
+<td>Barras a izquierda y derecha</td>
+<td>Vigilar para el detalle de un evento</td>
+</tr>
+<tr>
+<td><code>sidebar-16</code></td>
+<td>Barra con cabecera fija del sitio</td>
+<td>Candidata: encaja con la barra superior de filtros e indicadores</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inicio de sesión y alta.</strong> <code>login-01</code> formulario sencillo, <code>login-02</code> dos columnas con imagen de portada, <code>login-03</code> fondo de color suave, <code>login-04</code> formulario con imagen, <code>login-05</code> solo con correo <span class="b v">V</span>. <code>signup-01</code> a <code>signup-05</code> son las variantes de alta, con la quinta con proveedores sociales <span class="b v">V</span>. Kanten da de alta por código o por invitación, de modo que no usa los bloques de alta. Se propone <code>login-01</code> para supervisor y administrador, o <code>login-05</code> si se entra con enlace al correo <span class="b nv">NV</span>.</p>
+<p><strong>Gráficas.</strong> Hay 70 bloques de gráficas sobre <code>chart</code> y Recharts <span class="b v">V</span>: 10 de áreas, 10 de barras, 10 de líneas, 11 de tarta, 14 de radar, 6 de radiales, 9 de bocadillos de datos. Los nombres exactos van en el anexo A. Kanten usa tres: <code>chart-bar-stacked</code> para la garantía por zona, <code>chart-bar-horizontal</code> para la cobertura y <code>chart-bar-default</code> para las órdenes por prioridad, todas con tabla alternativa <span class="b nv">NV</span>. Se descartan las gráficas de radar y de tarta para personas, porque llevan a comparar trabajadores.</p>
+<h2>3. Mapa de correspondencia</h2>
+<h3>3.1 Los 35 widgets del anexo 9</h3>
+<p>Cada fila dice qué se compone con shadcn y qué hay que construir. Las piezas K-nn están en la sección 3.3.</p>
+<table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>Componentes shadcn</th>
+<th>A medida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core.alertas</code></td>
+<td><code>card</code>, <code>table</code>, <code>badge</code>, <code>tabs</code>, <code>sheet</code> (campana), <code>empty</code>, <code>skeleton</code></td>
+<td>K-04, K-07; orden por urgencia y antigüedad</td>
+</tr>
+<tr>
+<td><code>core.presentes</code></td>
+<td><code>card</code>, <code>table</code>, <code>select</code>, <code>badge</code>, <code>pagination</code>, <code>empty</code></td>
+<td>K-01, K-02</td>
+</tr>
+<tr>
+<td><code>core.dispositivos_sync</code></td>
+<td><code>card</code>, <code>table</code>, <code>badge</code>, <code>progress</code>, <code>alert-dialog</code></td>
+<td>Cola local y botón de revocación conectado al servidor</td>
+</tr>
+<tr>
+<td><code>core.integridad</code></td>
+<td><code>alert</code>, <code>badge</code>, <code>card</code></td>
+<td>K-03; la verificación SHA-256 es del servidor</td>
+</tr>
+<tr>
+<td><code>core.auditoria</code></td>
+<td><code>table</code>, <code>select</code>, <code>calendar</code> con <code>popover</code>, <code>pagination</code></td>
+<td>Verificación de la cadena</td>
+</tr>
+<tr>
+<td><code>L1.cobertura</code></td>
+<td><code>table</code>, <code>badge</code>, <code>progress</code>, <code>select</code></td>
+<td>Cálculo de esperado frente a presente; aviso al supervisor</td>
+</tr>
+<tr>
+<td><code>L1.sin_salida</code></td>
+<td><code>table</code>, <code>badge</code>, <code>dialog</code>, <code>textarea</code>, <code>button</code></td>
+<td>Tolerancia y estado "salida no confirmada"</td>
+</tr>
+<tr>
+<td><code>L1.revision</code></td>
+<td><code>table</code>, <code>sheet</code>, <code>button-group</code>, <code>textarea</code></td>
+<td>K-05, K-01</td>
+</tr>
+<tr>
+<td><code>L1.correcciones</code></td>
+<td><code>table</code>, <code>button</code>, <code>dialog</code>, <code>textarea</code></td>
+<td>Segunda aprobación pasados 7 días</td>
+</tr>
+<tr>
+<td><code>L1.garantia_zona</code></td>
+<td><code>chart</code> (<code>chart-bar-stacked</code>), <code>table</code>, <code>card</code></td>
+<td>Rayado bajo el mínimo y tabla alternativa</td>
+</tr>
+<tr>
+<td><code>L2.rondas_vivo</code></td>
+<td><code>table</code>, <code>badge</code>, <code>progress</code>, <code>tabs</code></td>
+<td>K-16</td>
+</tr>
+<tr>
+<td><code>L2.alertas_ronda</code></td>
+<td><code>table</code>, <code>badge</code>, <code>dialog</code>, <code>textarea</code>, <code>dropdown-menu</code></td>
+<td>Cadena de escalado visible; textos no acusatorios</td>
+</tr>
+<tr>
+<td><code>L2.revision</code></td>
+<td><code>table</code>, <code>button-group</code>, <code>textarea</code></td>
+<td>K-05</td>
+</tr>
+<tr>
+<td><code>L2.etiquetas</code></td>
+<td><code>table</code>, <code>badge</code>, <code>alert</code></td>
+<td>Regla de placas sin lecturas en varias rondas</td>
+</tr>
+<tr>
+<td><code>L2.latido</code></td>
+<td><code>card</code>, <code>badge</code>, <code>alert</code></td>
+<td>Umbral de edad que cambia el color</td>
+</tr>
+<tr>
+<td><code>L3.bandeja</code></td>
+<td><code>table</code>, <code>dialog</code>, <code>combobox</code>, <code>badge</code></td>
+<td>Candidatos no seleccionables con motivo</td>
+</tr>
+<tr>
+<td><code>L3.abiertas_prioridad</code></td>
+<td><code>chart</code> (<code>chart-bar-default</code>), <code>card</code>, <code>table</code></td>
+<td>Tabla alternativa</td>
+</tr>
+<tr>
+<td><code>L3.revision</code></td>
+<td><code>table</code>, <code>sheet</code>, <code>button-group</code></td>
+<td>K-05</td>
+</tr>
+<tr>
+<td><code>L3.actas</code></td>
+<td><code>table</code>, <code>badge</code>, <code>button</code></td>
+<td>Comprobación de huella del acta</td>
+</tr>
+<tr>
+<td><code>L3.cualificaciones</code></td>
+<td><code>table</code>, <code>badge</code>, <code>progress</code></td>
+<td>Solo agregado, sin detalle por persona</td>
+</tr>
+<tr>
+<td><code>L4.huecos</code></td>
+<td><code>table</code>, <code>badge</code>, <code>tabs</code></td>
+<td>Estado provisional si el pase está pendiente</td>
+</tr>
+<tr>
+<td><code>L4.cruce</code></td>
+<td><code>table</code>, <code>badge</code></td>
+<td>K-01 por evento; informa y no puntúa</td>
+</tr>
+<tr>
+<td><code>L4.avisos</code></td>
+<td><code>table</code>, <code>badge</code>, <code>alert</code></td>
+<td>K-19; rótulo "ajuste del cliente"</td>
+</tr>
+<tr>
+<td><code>L4.solicitudes</code></td>
+<td><code>table</code>, <code>dialog</code>, <code>textarea</code>, <code>button</code></td>
+<td>Vista previa de avisos de la solicitud</td>
+</tr>
+<tr>
+<td><code>L4.sustituciones</code></td>
+<td><code>table</code>, <code>button</code>, <code>badge</code></td>
+<td>Solicitud de pase al administrador</td>
+</tr>
+<tr>
+<td><code>L5.presentes</code></td>
+<td><code>table</code>, <code>badge</code>, <code>dialog</code></td>
+<td>Antigüedad exacta del dato y nombre enmascarado</td>
+</tr>
+<tr>
+<td><code>L5.pases</code></td>
+<td><code>table</code>, <code>progress</code>, <code>alert-dialog</code>, <code>badge</code></td>
+<td>K-14</td>
+</tr>
+<tr>
+<td><code>L5.pase_lista</code></td>
+<td><code>toggle-group</code>, <code>table</code>, <code>button</code></td>
+<td>K-15</td>
+</tr>
+<tr>
+<td><code>L5.excepciones</code></td>
+<td><code>table</code>, <code>dialog</code>, <code>textarea</code></td>
+<td>Resolución con motivo</td>
+</tr>
+<tr>
+<td><code>L5.previstas</code></td>
+<td><code>table</code>, <code>input</code>, <code>command</code>, <code>button</code></td>
+<td>Recepción de visita preregistrada</td>
+</tr>
+<tr>
+<td><code>L6.cola</code></td>
+<td><code>table</code>, <code>button</code>, <code>alert-dialog</code>, <code>badge</code></td>
+<td>K-06; acusar y asumir separados</td>
+</tr>
+<tr>
+<td><code>L6.canales</code></td>
+<td><code>card</code>, <code>badge</code>, <code>table</code></td>
+<td>Resultado del canario por canal</td>
+</tr>
+<tr>
+<td><code>L6.sesiones</code></td>
+<td><code>card</code>, <code>badge</code></td>
+<td>Solo agregado, sin contenido de alertas</td>
+</tr>
+<tr>
+<td><code>L6.simulacros</code></td>
+<td><code>table</code>, <code>chart</code> (<code>chart-bar-default</code>)</td>
+<td>Por zona, nunca por trabajador</td>
+</tr>
+<tr>
+<td><code>L6.estados</code></td>
+<td><code>alert</code>, <code>badge</code></td>
+<td>Cuatro estados con texto, icono y color; suelo</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Pantallas de las vistas por línea</h3>
+<table>
+<thead>
+<tr>
+<th>Pantalla</th>
+<th>Contenido</th>
+<th>Componentes shadcn</th>
+<th>A medida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 operario</td>
+<td>Hoy, toque de placa, Mi registro, Mi dispositivo</td>
+<td><code>card</code>, <code>button</code>, <code>badge</code>, <code>alert</code>, <code>table</code>, <code>progress</code></td>
+<td>K-02, K-01; lectura NFC y cola cifrada local; botón "Fichar con la placa"</td>
+</tr>
+<tr>
+<td>L1 supervisor</td>
+<td>Quién está dentro, alertas, cola de revisión, correcciones</td>
+<td>Los cinco widgets de L1 y <code>core.*</code>, <code>tabs</code>, <code>sheet</code></td>
+<td>K-05, K-01</td>
+</tr>
+<tr>
+<td>L1 administrador</td>
+<td>Asistente de arranque de cinco pasos</td>
+<td><code>card</code>, <code>field</code>, <code>button</code>, <code>progress</code></td>
+<td>Indicador de pasos (no hay <code>stepper</code> en el registro <span class="b v">V</span>); bloqueo hasta tener texto informativo y plantilla</td>
+</tr>
+<tr>
+<td>L1 administrador</td>
+<td>Sedes y zonas, placas, dispositivos, trabajadores</td>
+<td><code>table</code>, <code>dialog</code>, <code>alert-dialog</code>, <code>input</code> (archivo CSV), <code>field</code></td>
+<td>Geocerca en mapa (MapLibre y terra-draw, fuera de shadcn); revocación con borrado local</td>
+</tr>
+<tr>
+<td>L1 administrador</td>
+<td>Política, textos informativos, exportaciones</td>
+<td><code>tabs</code>, <code>field</code>, <code>calendar</code>, <code>textarea</code>, <code>select</code></td>
+<td>K-09, K-10, K-17; comparación entre versiones</td>
+</tr>
+<tr>
+<td>L2 operario</td>
+<td>Mis rondas, ronda en curso, lectura de punto, incidencia</td>
+<td><code>card</code>, <code>button</code>, <code>progress</code>, <code>dialog</code></td>
+<td>K-13 y lectura NFC; cola cifrada</td>
+</tr>
+<tr>
+<td>L2 administrador</td>
+<td>Rutas y puntos, plantillas, destinatarios, etiquetas, informes, catálogos</td>
+<td><code>table</code>, <code>field</code>, <code>select</code>, <code>dialog</code>, <code>tabs</code></td>
+<td>Croquis con puntos arrastrables, K-10, K-11, K-17</td>
+</tr>
+<tr>
+<td>L3 operario</td>
+<td>Mis órdenes, identificar activo, tarjeta de acción única, foto, dosificación, cierre y acta</td>
+<td><code>item</code>, <code>card</code>, <code>button</code>, <code>progress</code>, <code>input-group</code>, <code>dialog</code></td>
+<td>K-13, cámara en directo con marcadores SVG, calculadora decimal, firma táctil, acta con pdfmake</td>
+</tr>
+<tr>
+<td>L3 dispatcher y supervisor</td>
+<td>Bandeja y asignación, revisión</td>
+<td><code>table</code>, <code>dialog</code>, <code>combobox</code>, <code>sheet</code></td>
+<td>K-05; candidato sin cualificación no seleccionable</td>
+</tr>
+<tr>
+<td>L3 administrador</td>
+<td>Plantillas, cualificaciones, activos, auditoría</td>
+<td><code>table</code>, <code>field</code>, <code>dialog</code>, <code>input</code> (CSV)</td>
+<td>Dos personas distintas para registrar y verificar una cualificación</td>
+</tr>
+<tr>
+<td>L4 operario</td>
+<td>Mi turno, Mi mes, Pedir cambio, Avisos, Voz</td>
+<td><code>card</code>, <code>calendar</code>, <code>dialog</code>, <code>select</code>, <code>switch</code></td>
+<td>Lectura en voz alta con voces locales; sin pantalla de reglas</td>
+</tr>
+<tr>
+<td>L4 supervisor y administrador</td>
+<td>Cuadrante de sede, reglas, tipos de turno, importación, delegación</td>
+<td><code>table</code>, <code>field</code>, <code>dialog</code>, <code>switch</code>, <code>input</code> (archivo)</td>
+<td>K-12, K-09, K-19, K-17</td>
+</tr>
+<tr>
+<td>L5 recepción</td>
+<td>Quiosco de visitas, formulario, escáner, lista de presentes</td>
+<td><code>card</code>, <code>field</code>, <code>input</code>, <code>select</code>, <code>checkbox</code>, <code>table</code></td>
+<td>Modo quiosco, lectura de invitación, lista local sin red</td>
+</tr>
+<tr>
+<td>L5 administrador</td>
+<td>Emitir pase, pase de lista, excepciones, derechos del visitante</td>
+<td><code>field</code>, <code>select</code>, <code>dialog</code>, <code>toggle-group</code>, <code>table</code>, <code>accordion</code></td>
+<td>K-14, K-15; confirmación con passkey</td>
+</tr>
+<tr>
+<td>L5 sustituto</td>
+<td>Pantalla única del pase</td>
+<td><code>card</code>, <code>button</code>, <code>progress</code>, <code>badge</code></td>
+<td>K-14</td>
+</tr>
+<tr>
+<td>L6 trabajador solitario</td>
+<td>Comprobación previa, sesión, "Estoy bien", SOS, cierre</td>
+<td><code>card</code>, <code>button</code>, <code>progress</code>, <code>alert</code></td>
+<td>Pulsación sostenida de 2 s, cuenta atrás, estados de protección</td>
+</tr>
+<tr>
+<td>L6 responsable y administrador</td>
+<td>Cola, detalle de alerta, política, cadena, canales, simulacros, activación</td>
+<td><code>table</code>, <code>button-group</code>, <code>field</code>, <code>tabs</code>, <code>calendar</code>, <code>alert</code></td>
+<td>K-06, K-11, K-19</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Qué hay que construir a medida (19 piezas)</h3>
+<p>Ninguna de estas piezas existe en shadcn ni en las bibliotecas revisadas en el informe A, o existe con licencia dudosa. Cada una se compone con componentes del registro, de modo que hereda el tema y la accesibilidad básica de la base elegida.</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Pieza</th>
+<th>Se apoya en</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>K-01</code></td>
+<td>Distintivo de nivel de garantía (G1 a G5 con motivos en lenguaje llano)</td>
+<td><code>badge</code>, <code>popover</code>, <code>tooltip</code></td>
+<td>Fase 1</td>
+</tr>
+<tr>
+<td><code>K-02</code></td>
+<td>Franja del dato (última recepción, antigüedad, modo sin red)</td>
+<td><code>alert</code>, <code>badge</code></td>
+<td>Fase 1</td>
+</tr>
+<tr>
+<td><code>K-03</code></td>
+<td>Franja de integridad del libro (íntegro, pendiente, fallo, enlace al verificador)</td>
+<td><code>alert</code>, <code>badge</code></td>
+<td>Fase 1</td>
+</tr>
+<tr>
+<td><code>K-04</code></td>
+<td>Insignia de urgencia (Info, Aviso, Alerta, Crítica con icono y texto)</td>
+<td><code>badge</code></td>
+<td>Fase 1</td>
+</tr>
+<tr>
+<td><code>K-05</code></td>
+<td>Cola de revisión (tabla con detalle lateral, confirmar, pedir aclaración, corregir con motivo)</td>
+<td><code>table</code>, <code>sheet</code>, <code>button-group</code>, <code>dialog</code>, TanStack Table</td>
+<td>Fase 1</td>
+</tr>
+<tr>
+<td><code>K-06</code></td>
+<td>Cola de alertas con acuse y asunción, contador fijo</td>
+<td><code>table</code>, <code>item</code>, <code>button</code>, <code>alert-dialog</code></td>
+<td>E5, solo si se aprueba L6</td>
+</tr>
+<tr>
+<td><code>K-07</code></td>
+<td>Contenedor de widget (cabecera, tamaño S, M o L, candado, estados vacío, antiguo y sin red)</td>
+<td><code>card</code>, <code>empty</code>, <code>skeleton</code>, <code>tooltip</code></td>
+<td>Fase 1</td>
+</tr>
+<tr>
+<td><code>K-08</code></td>
+<td>Editor de distribución por ranuras (mover, ancho, quitar, bloqueados)</td>
+<td><code>sheet</code>, <code>button</code>, <code>select</code>, dnd-kit</td>
+<td>E2</td>
+</tr>
+<tr>
+<td><code>K-09</code></td>
+<td>Campo con origen (chip Plataforma, Cliente o Centro, suelo, versión, fuente declarada)</td>
+<td><code>field</code>, <code>badge</code>, <code>tooltip</code></td>
+<td>Fase 1</td>
+</tr>
+<tr>
+<td><code>K-10</code></td>
+<td>Campo de ventana horaria (dos horas, cruce de medianoche)</td>
+<td>dos <code>input</code> con <code>field</code>; el registro no tiene selector de hora <span class="b v">V</span></td>
+<td>Fase 1</td>
+</tr>
+<tr>
+<td><code>K-11</code></td>
+<td>Editor de cadena de escalado (pasos, canales, plazos, regla de dos canales)</td>
+<td><code>item</code>, <code>select</code>, <code>input-group</code>, dnd-kit</td>
+<td>E3</td>
+</tr>
+<tr>
+<td><code>K-12</code></td>
+<td>Rejilla de cuadrante (trabajador por día, turnos arrastrables)</td>
+<td><code>table</code>, dnd-kit; ninguna biblioteca gratuita lo cubre [R, informe A]</td>
+<td>E4</td>
+</tr>
+<tr>
+<td><code>K-13</code></td>
+<td>Tarjeta de acción única del operario (un paso, un gesto, bloqueo por foto)</td>
+<td><code>card</code>, <code>button</code>, <code>progress</code></td>
+<td>E3</td>
+</tr>
+<tr>
+<td><code>K-14</code></td>
+<td>Estado del pase y cuenta atrás</td>
+<td><code>progress</code>, <code>badge</code></td>
+<td>E4</td>
+</tr>
+<tr>
+<td><code>K-15</code></td>
+<td>Pase de lista de evacuación (tres botones por persona, hoja imprimible)</td>
+<td><code>toggle-group</code>, <code>table</code>, CSS de impresión</td>
+<td>E4</td>
+</tr>
+<tr>
+<td><code>K-16</code></td>
+<td>Línea de tiempo de una ronda</td>
+<td>SVG propio</td>
+<td>E3</td>
+</tr>
+<tr>
+<td><code>K-17</code></td>
+<td>Vista previa de impacto (qué roles, usuarios y alertas cambian)</td>
+<td><code>card</code>, <code>table</code>, <code>alert</code></td>
+<td>E2</td>
+</tr>
+<tr>
+<td><code>K-18</code></td>
+<td>Galería de plantillas con miniaturas (maqueta 10)</td>
+<td><code>card</code>, <code>radio-group</code></td>
+<td>E2</td>
+</tr>
+<tr>
+<td><code>K-19</code></td>
+<td>Banner fijo de límite legal (orientativo en L4, complemento en L2 y L6)</td>
+<td><code>alert</code> que no se puede ocultar</td>
+<td>Con cada línea</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Campos y formularios ya preparados</h2>
+<h3>4.1 Cómo se lee</h3>
+<p>Un campo configurable lleva siempre los mismos metadatos: tipo, valor por defecto de Kanten, rango de cordura, si se puede delegar, si exige fuente declarada y su suelo de plataforma. L4 ya los define, con la gravedad del aviso que nunca es bloqueo [V, doc 02 de L4, sección 4], y el catálogo los generaliza. Todos los campos se pintan con el mismo envoltorio (K-09), con un chip de quién puede cambiarlo, el candado si hay suelo y la versión.</p>
+<p><strong>Niveles.</strong> P es plataforma: solo Kanten, con aprobación de un segundo superadministrador. C es cliente: el administrador del tenant. S es centro o sede, solo si el cliente lo marca como delegable. "Usuario" es la persona que usa la pantalla. Un nivel inferior solo puede endurecer lo que fija el superior y nunca baja un suelo [V, docs 02 de L1, L2, L4 y L6]. <strong>Marca.</strong> La marca de cada fila aplica al valor por defecto y al límite. Los valores de L4 que citan el Estatuto de los Trabajadores y el RD 1561 son <span class="b r">R</span>: el documento de L4 declara haberlos leído en el BOE. Este catálogo no añade ninguna norma legal ni la interpreta.</p>
+<p><strong>Tipos de campo.</strong> Se reducen a diez, todos de shadcn salvo los dos propios: número con unidad (<code>input-group</code>), elección única (<code>select</code> o <code>radio-group</code>), elección corta (<code>toggle-group</code>), elección múltiple (<code>checkbox</code> dentro de <code>field</code>), interruptor (<code>switch</code>), fecha (<code>popover</code> con <code>calendar</code>), texto (<code>textarea</code>), tabla editable (<code>table</code> con <code>dialog</code>), ventana horaria (K-10) y cadena de escalado (K-11). Con pocos tipos, el formulario se genera desde los metadatos y no se dibuja pantalla a pantalla <span class="b nv">NV</span>.</p>
+<h3>4.2 L1 Presencia y jornada (política de presencia) (20 campos)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Defecto de Kanten</th>
+<th>Límite o suelo</th>
+<th>Nivel</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grado_min</code> Grado mínimo por zona</td>
+<td><code>toggle-group</code> (G2 a G5)</td>
+<td>G3</td>
+<td>No baja del mínimo de la plantilla <span class="b pd">por definir</span></td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>metodos</code> Métodos permitidos por sede</td>
+<td><code>checkbox</code> en <code>field</code> (A a H)</td>
+<td>B, C, D</td>
+<td>Solo los que alcanzan el grado mínimo</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>offline_max</code> Antigüedad máxima de un evento sin red</td>
+<td><code>input-group</code> (h)</td>
+<td>72 h</td>
+<td>Pasado el plazo, cuarentena y no aceptación en silencio</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>geocerca_radio</code> Radio de geocerca</td>
+<td><code>input-group</code> (m)</td>
+<td>100 m</td>
+<td>Rango por definir</td>
+<td>S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>posicion_oblig</code> Posición obligatoria</td>
+<td><code>switch</code></td>
+<td>Sí, con alternativa si falla</td>
+<td>La posición solo existe en el instante del evento</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>sin_salida_tol</code> Tolerancia de entrada sin salida</td>
+<td><code>input-group</code> (min)</td>
+<td>Fin de horario más 60 min</td>
+<td>Rango por definir</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>cierre_auto</code> Cierre automático</td>
+<td><code>switch</code></td>
+<td>Activado</td>
+<td>Lo genera el servidor, no el móvil</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>pausas</code> Pausas</td>
+<td><code>select</code></td>
+<td>Registradas por toque, no computadas</td>
+<td>Sin cómputo de nómina</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>desplazamiento</code> Cuenta el desplazamiento entre sedes</td>
+<td><code>switch</code></td>
+<td>No</td>
+<td>Sin posición continua</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>reconfirmaciones</code> Reconfirmaciones por turno</td>
+<td><code>input</code> numérico</td>
+<td>0</td>
+<td>Si están activas, se programan también en local</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>correccion_ventana</code> Ventana de solicitud de corrección</td>
+<td><code>input-group</code> (días)</td>
+<td>14 días</td>
+<td>Rango por definir</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>correccion_2a</code> Segunda aprobación de corrección</td>
+<td><code>input-group</code> (días)</td>
+<td>Más de 7 días</td>
+<td>Requiere servidor</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>bandas</code> Bandas de confianza</td>
+<td>dos <code>input</code> numéricos</td>
+<td>Alta desde 80, media desde 50</td>
+<td>No entra en la fase 1: no hay puntuación numérica hasta el dictamen jurídico</td>
+<td>P, C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>ret_evento</code> Retención del evento</td>
+<td><code>input</code> de solo lectura</td>
+<td>4 años</td>
+<td>Suelo de plataforma</td>
+<td>P</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>ret_posicion</code> Retención de la posición</td>
+<td><code>input-group</code> (días)</td>
+<td>90 días</td>
+<td>Rango por definir</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>ret_ip</code> Retención de la IP de recepción</td>
+<td><code>input-group</code> (días)</td>
+<td>30 días</td>
+<td>Rango por definir</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>byod</code> Móvil personal permitido</td>
+<td><code>switch</code></td>
+<td>Sí, con alternativa obligatoria</td>
+<td>La alternativa no se puede quitar</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>aviso_convenio</code> Aviso de convenio</td>
+<td><code>select</code></td>
+<td>Orientativo, sin bloqueo</td>
+<td>No existe el bloqueo</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>texto_info</code> Texto informativo antes de fichar</td>
+<td><code>textarea</code> y <code>calendar</code> (vigencia)</td>
+<td>Plantilla de Kanten en castellano</td>
+<td>Obligatorio: no se activa el fichaje sin versión</td>
+<td>P, C, S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>esperado</code> Esperado por sede y día de la semana</td>
+<td><code>table</code> editable</td>
+<td>Sin horario</td>
+<td>En la fase 1 es una lista simple: el cuadrante es L4</td>
+<td>S</td>
+<td><span class="b v">V</span></td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 L2 Rondas y puntos de control (plantilla de ronda) (15 campos)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Defecto de Kanten</th>
+<th>Límite o suelo</th>
+<th>Nivel</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l2_plantilla</code> Plantilla de ronda</td>
+<td><code>select</code></td>
+<td>Ninguna elegida (P-L2-01 a P-L2-05)</td>
+<td>P-L2-02 solo con la declaración del cliente</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>ventana_inicio</code> Ventana de inicio</td>
+<td>K-10</td>
+<td>Según plantilla</td>
+<td>Tolerancia máxima de plataforma por definir</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>duracion_max</code> Duración máxima de la ronda</td>
+<td><code>input-group</code> (min)</td>
+<td>Según plantilla</td>
+<td>Rango por definir</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>orden</code> Orden de los puntos</td>
+<td><code>radio-group</code></td>
+<td>Según plantilla: libre, flexible o estricto</td>
+<td>-</td>
+<td>C, S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>t_min_punto</code> Tiempo mínimo desde el punto anterior</td>
+<td><code>input-group</code> (s)</td>
+<td>Según plantilla</td>
+<td>Rango por definir</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>t_max_punto</code> Tiempo máximo desde el punto anterior</td>
+<td><code>input-group</code> (min)</td>
+<td>Según plantilla</td>
+<td>Rango por definir</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>permanencia_min</code> Permanencia mínima en el punto</td>
+<td><code>input-group</code> (s)</td>
+<td>Según plantilla</td>
+<td>Freno a la ráfaga, no prueba de presencia continua</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>obligatorio</code> Punto obligatorio u opcional</td>
+<td><code>switch</code> por fila de <code>table</code></td>
+<td>Obligatorio</td>
+<td>-</td>
+<td>S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>ventana_punto</code> Ventana por punto</td>
+<td>K-10 por fila</td>
+<td>Sin ventana</td>
+<td>-</td>
+<td>S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>severidad</code> Severidad por tipo de alerta (A1 a A11)</td>
+<td><code>select</code> por fila</td>
+<td>Aviso o alerta según tipo</td>
+<td>Crítica solo en zonas críticas; mínimos de plataforma</td>
+<td>C, S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>escalado</code> Cadena de escalado</td>
+<td>K-11</td>
+<td>Supervisor, dispatcher, administrador</td>
+<td>Mínimo dos canales; destinatarios con acuse en zona crítica</td>
+<td>C, S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>motivos_salto</code> Catálogo de motivos de salto</td>
+<td><code>table</code> y <code>dialog</code></td>
+<td>Catálogo base</td>
+<td>-</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>latido_umbral</code> Umbral de edad del latido del evaluador</td>
+<td><code>input-group</code> (min)</td>
+<td>Por definir</td>
+<td>Rojo al superarlo</td>
+<td>C</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td><code>resumen_turno</code> Resumen de turno</td>
+<td><code>switch</code> bloqueado</td>
+<td>Siempre enviado</td>
+<td>No se puede apagar</td>
+<td>P</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>a9_a10</code> Generación de A9 y A10</td>
+<td><code>switch</code> bloqueado</td>
+<td>Activada</td>
+<td>No se puede desactivar</td>
+<td>P</td>
+<td><span class="b v">V</span></td>
+</tr>
+</tbody>
+</table>
+<h3>4.4 L3 Órdenes y mantenimiento (plantilla de orden) (14 campos)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Defecto de Kanten</th>
+<th>Límite o suelo</th>
+<th>Nivel</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l3_plantilla</code> Plantilla de orden</td>
+<td><code>select</code></td>
+<td>PL-L3-01 a PL-L3-06</td>
+<td>Una plantilla retirada por seguridad bloquea el cierre</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>cierre_aprob</code> Cierre con aprobación del supervisor</td>
+<td><code>switch</code></td>
+<td>No</td>
+<td>Nadie reabre una orden cerrada</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>pasos_seg</code> Pasos de seguridad con foto</td>
+<td><code>checkbox</code> por paso</td>
+<td>Según plantilla de seguridad</td>
+<td>El centro no quita el bloqueo</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>cualif_tipos</code> Tipos de cualificación y requisitos</td>
+<td><code>table</code> y <code>combobox</code></td>
+<td>Catálogo base</td>
+<td>Registrar y verificar, dos personas en los tipos regulados</td>
+<td>C, S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>cualif_cache</code> Caché de cualificaciones sin red</td>
+<td><code>input-group</code> (h)</td>
+<td>24 h</td>
+<td>Tope de plataforma propuesto: 72 h</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>ficha_dosis</code> Ficha de dosificación</td>
+<td><code>field</code> en <code>dialog</code></td>
+<td>Vacía: la carga el cliente</td>
+<td>Máximo duro bloquea; Kanten no suministra dosis</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>fotos</code> Fotos mínimas y retención por plantilla</td>
+<td><code>input</code> y <code>select</code></td>
+<td>Según plantilla</td>
+<td>Retención dentro del marco legal; el centro puede prohibir fotos</td>
+<td>C, S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>firma</code> Firma del cliente</td>
+<td><code>select</code> y <code>textarea</code></td>
+<td>Firma simple; cierre sin firma con motivo</td>
+<td>-</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>plazos</code> Objetivos de respuesta por prioridad</td>
+<td><code>input-group</code> (h)</td>
+<td>Solo avisos</td>
+<td>Sin penalizaciones</td>
+<td>C, S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>autoasignacion</code> Autoasignación</td>
+<td><code>switch</code></td>
+<td>Desactivada</td>
+<td>-</td>
+<td>C, S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>conflictos</code> Quién resuelve los conflictos y en cuánto tiempo</td>
+<td><code>select</code> e <code>input-group</code></td>
+<td>Propuesta pendiente, supervisor</td>
+<td>-</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>manuales</code> Aprobación doble de manuales críticos</td>
+<td><code>checkbox</code></td>
+<td>Huella obligatoria; doble en críticos</td>
+<td>La huella no se desactiva</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>voz</code> Lectura en voz alta</td>
+<td><code>switch</code></td>
+<td>Activada con voces locales</td>
+<td>No hay voces remotas</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>garantia_paso</code> Nivel mínimo de garantía por paso</td>
+<td><code>select</code></td>
+<td>Advertir y marcar</td>
+<td>Bloquear exige saber que un iPhone no alcanza G4</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+</tbody>
+</table>
+<h3>4.5 L4 Turnos y cuadrantes (reglas de turno, plantilla estándar v1) (16 campos)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Defecto de Kanten</th>
+<th>Límite o suelo</th>
+<th>Nivel</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tipos_turno</code> Tipos de turno</td>
+<td><code>table</code> y <code>dialog</code></td>
+<td>M, T, N, P, C, L y cuatro ausencias</td>
+<td>Marca de franja nocturna</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>descanso</code> Descanso mínimo entre jornadas</td>
+<td><code>input-group</code> (h)</td>
+<td>12 h</td>
+<td>Cordura 0 a 24 h; fuente obligatoria al cambiar</td>
+<td>C, S</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>jornada_dia</code> Jornada ordinaria diaria máxima</td>
+<td><code>input-group</code> (h)</td>
+<td>9 h</td>
+<td>Fuente obligatoria al cambiar</td>
+<td>C</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>pausa</code> Pausa en jornada continuada</td>
+<td><code>input-group</code> (min) e <code>input</code> (h)</td>
+<td>15 min si supera 6 h</td>
+<td>Fuente obligatoria al cambiar</td>
+<td>C</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>desc_semanal</code> Descanso semanal</td>
+<td><code>input-group</code> (h) e <code>input</code> (días)</td>
+<td>36 h, acumulable en 14 días</td>
+<td>La implementación es interpretación</td>
+<td>C</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>franja_noct</code> Franja nocturna</td>
+<td>K-10</td>
+<td>22:00 a 06:00</td>
+<td>Fuente obligatoria al cambiar</td>
+<td>C</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>noct_umbral</code> Horas en franja para ser trabajador nocturno</td>
+<td><code>input-group</code> (h)</td>
+<td>3 h</td>
+<td>La frecuencia habitual es interpretación</td>
+<td>C</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>noct_prom</code> Promedio nocturno</td>
+<td><code>input-group</code> (h y días)</td>
+<td>8 h en 15 días</td>
+<td>La base del promedio es interpretación</td>
+<td>C</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>noches</code> Noches consecutivas en proceso continuo</td>
+<td><code>input</code> numérico</td>
+<td>14</td>
+<td>Salvo adscripción voluntaria</td>
+<td>C, S</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>preaviso</code> Preaviso de cambios de turno</td>
+<td><code>input-group</code> (días)</td>
+<td>5 días</td>
+<td>La ley lo fija solo para la distribución irregular</td>
+<td>C, S</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>menores</code> Parámetros de menores de 18 años</td>
+<td><code>field</code> en grupo</td>
+<td>8 h diarias, pausa de 30 min si supera 4,5 h, 2 días de descanso</td>
+<td>Fuente obligatoria al cambiar</td>
+<td>C</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>jornada_anual</code> Jornada anual pactada por trabajador</td>
+<td><code>input-group</code> (h)</td>
+<td>Por definir</td>
+<td>Informativo, sin bloqueo</td>
+<td>C</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td><code>alternativos</code> Regímenes alternativos del RD 1561 (cuatro)</td>
+<td><code>switch</code> por opción</td>
+<td>Desactivados</td>
+<td>Cada uno exige fuente</td>
+<td>C</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>gravedad</code> Gravedad del aviso por regla</td>
+<td><code>toggle-group</code></td>
+<td>Según regla: informativo, aviso o aviso fuerte</td>
+<td>No existe el bloqueo</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>fuente</code> Fuente declarada</td>
+<td><code>textarea</code> e <code>input</code> (archivo)</td>
+<td>Vacía</td>
+<td>Obligatoria al cambiar una regla; el archivo guarda su huella</td>
+<td>C, S</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>delegable</code> Parámetro delegable a los centros</td>
+<td><code>switch</code></td>
+<td>No</td>
+<td>Dentro de los rangos del cliente</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+</tbody>
+</table>
+<h3>4.6 L5 Visitantes y accesos (política de accesos) (16 campos)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Defecto de Kanten</th>
+<th>Límite o suelo</th>
+<th>Nivel</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l5_plantilla</code> Plantilla de política</td>
+<td><code>select</code></td>
+<td>Oficina con recepción; Obra o industria con contratistas; Sede desatendida con suplencias; Zona restringida</td>
+<td>Versionadas por Kanten</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>pase_max</code> Duración máxima del pase</td>
+<td><code>input</code> de solo lectura</td>
+<td>24 h</td>
+<td>Tope de plataforma; el cliente solo puede bajarla</td>
+<td>P, C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>pase_defecto</code> Duración por defecto del pase</td>
+<td><code>input-group</code> (h)</td>
+<td>8 h</td>
+<td>1 a 24 h</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>pase_confirma</code> Confirmación reforzada de emisión</td>
+<td><code>switch</code> bloqueado</td>
+<td>Passkey con verificación de usuario</td>
+<td>No puede quitarse</td>
+<td>P</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>pase_2a</code> Segunda aprobación de pase</td>
+<td><code>switch</code> por zona</td>
+<td>Apagada en Esencial, opcional en Reforzado, activa en Crítico</td>
+<td>Por zona</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>pase_silencio</code> Pausa por silencio del pase</td>
+<td><code>input-group</code> (min)</td>
+<td>120 min</td>
+<td>15 a 480 min</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>sms</code> Canal SMS y tope mensual</td>
+<td><code>switch</code> e <code>input</code></td>
+<td>Apagado; tope del doble de la cuota de pases</td>
+<td>Tope obligatorio y máximo de plataforma</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>id_visitante</code> Identificación del visitante</td>
+<td><code>select</code></td>
+<td>Nombre y empresa declarados</td>
+<td>Documento solo exhibido, no copiado</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>foto_visitante</code> Fotografía del visitante</td>
+<td><code>switch</code></td>
+<td>Desactivada</td>
+<td>Exige evaluación de impacto; el reconocimiento facial no existe</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>anfitrion</code> Aprobación del anfitrión</td>
+<td><code>checkbox</code> por zona</td>
+<td>Solo zonas restringidas</td>
+<td>-</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>cierre_visita</code> Cierre automático de visita</td>
+<td><code>input-group</code> (min)</td>
+<td>Fin de ventana más 60 min</td>
+<td>15 a 480 min</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>ret_visitante</code> Retención de datos identificativos</td>
+<td><code>input-group</code> (días)</td>
+<td>30 días tras la salida</td>
+<td>Mínimo de la plantilla</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>ret_prereg</code> Retención del contacto de preregistro</td>
+<td><code>input-group</code> (h)</td>
+<td>24 h tras la visita</td>
+<td>Mínimo de la plantilla</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>edad_lista</code> Antigüedad máxima del dato en la lista de presentes</td>
+<td><code>input-group</code> (min)</td>
+<td>15 min</td>
+<td>-</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>texto_visitante</code> Texto informativo al visitante</td>
+<td><code>textarea</code> versionado</td>
+<td>Plantilla de Kanten en castellano</td>
+<td>Se registra la versión aceptada</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>emisores</code> Quién puede emitir pases</td>
+<td><code>combobox</code> de roles</td>
+<td>Administradores</td>
+<td>Un administrador no se emite un pase a sí mismo</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+</tbody>
+</table>
+<h3>4.7 L6 Seguridad y emergencias (política de protección, oculta hasta la puerta) (10 campos)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Defecto de Kanten</th>
+<th>Límite o suelo</th>
+<th>Nivel</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l6_modos</code> Modos activados: inactividad, check in, SOS</td>
+<td><code>switch</code> por modo</td>
+<td>Todos apagados</td>
+<td>El aviso de caída no existe</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>l6_duracion</code> Duración máxima de sesión</td>
+<td><code>input-group</code> (min)</td>
+<td>Por definir</td>
+<td>Máximo de plataforma</td>
+<td>C, S</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td><code>l6_preaviso</code> Preaviso al trabajador</td>
+<td><code>input-group</code> (s)</td>
+<td>60 s</td>
+<td>Solo reduce falsas alarmas</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>l6_checkin</code> Intervalo de check in</td>
+<td><code>input-group</code> (min)</td>
+<td>60 min</td>
+<td>El centro solo lo endurece</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>l6_margen</code> Margen de tolerancia</td>
+<td><code>input-group</code> (min)</td>
+<td>Un check in más el preaviso</td>
+<td>-</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>l6_sos</code> SOS: pulsación sostenida y cuenta atrás</td>
+<td><code>input-group</code> (s) dos veces</td>
+<td>2 s y 10 s</td>
+<td>-</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>l6_coaccion</code> Código de coacción</td>
+<td><code>switch</code> e <code>input-otp</code></td>
+<td>Opcional</td>
+<td>Distinto del PIN de cancelación</td>
+<td>C</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>l6_cadena</code> Cadena de escalado y plazos</td>
+<td>K-11</td>
+<td>Acuse en 120, 120 y 180 s</td>
+<td>Mínimo dos canales y dos personas verificadas; el centro no relaja</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>l6_canario</code> Prueba periódica de canales (canario)</td>
+<td><code>switch</code> bloqueado</td>
+<td>Activa</td>
+<td>No se desactiva</td>
+<td>P</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>l6_puerta</code> Puerta de activación</td>
+<td><code>checkbox</code> de solo lectura</td>
+<td>Cerrada</td>
+<td>Sin puerta cerrada, L6 no aparece</td>
+<td>P</td>
+<td><span class="b v">V</span></td>
+</tr>
+</tbody>
+</table>
+<h3>4.8 Paneles, marca e idioma (11 campos)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Defecto de Kanten</th>
+<th>Límite o suelo</th>
+<th>Nivel</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>panel_plantilla</code> Plantilla de panel por rol</td>
+<td>K-18</td>
+<td>La de plataforma</td>
+<td>Elegirla crea una copia propia con <code>based_on</code></td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>panel_widgets</code> Widgets visibles</td>
+<td><code>switch</code> por widget</td>
+<td>Los de la plantilla</td>
+<td>Los de suelo no se quitan</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>panel_orden</code> Orden y ancho de los widgets</td>
+<td>K-08</td>
+<td>Según plantilla</td>
+<td>Anchos S, M o L con mínimos del catálogo</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>panel_filtros</code> Filtros por defecto</td>
+<td><code>select</code>, <code>combobox</code>, <code>calendar</code></td>
+<td>Sede propia, periodo turno</td>
+<td>Solo estrechan el alcance</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>panel_columnas</code> Columnas de las tablas</td>
+<td><code>checkbox</code></td>
+<td>Según widget</td>
+<td>-</td>
+<td>C, S</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>panel_antiguedad</code> Umbral de antigüedad del dato</td>
+<td><code>input-group</code> (min)</td>
+<td>Por definir (L5 propone 15 min)</td>
+<td>-</td>
+<td>C, S</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td><code>panel_tope</code> Tope de widgets por panel</td>
+<td><code>input</code> de solo lectura</td>
+<td>Por definir</td>
+<td>Lo fija Kanten</td>
+<td>P</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td><code>panel_logo</code> Logotipo del cliente</td>
+<td><code>input</code> (archivo)</td>
+<td>Marca de Kanten</td>
+<td>Se guarda con la versión del tema</td>
+<td>C</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td><code>panel_color</code> Color primario y texto sobre primario</td>
+<td><code>input</code> (color) con comprobación</td>
+<td>#0B7A6F</td>
+<td>Contraste mínimo 4,5 a 1 en texto; las urgencias no cambian</td>
+<td>C</td>
+<td><span class="b r">R</span></td>
+</tr>
+<tr>
+<td><code>panel_idioma</code> Idioma de la pantalla</td>
+<td><code>select</code></td>
+<td>Castellano</td>
+<td>Una lengua cooficial en el arranque</td>
+<td>Usuario</td>
+<td><span class="b v">V</span></td>
+</tr>
+<tr>
+<td><code>panel_vistas</code> Vistas guardadas</td>
+<td><code>dialog</code>, <code>input</code>, <code>switch</code></td>
+<td>Ninguna</td>
+<td>Compartir solo con el mismo rol y si el administrador lo permite</td>
+<td>Usuario</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+</tbody>
+</table>
+<p>Total: 102 campos. Las maquetas 12, 13 y 14 muestran el aspecto de tres de estos formularios: política de L1, regla de turno de L4 y plantilla de ronda de L2.</p>
+<h3>4.9 Metadatos de un campo (propuesta)</h3>
+<p>Cada campo del catálogo se declara con un esquema pequeño que el formulario lee. Es una propuesta <span class="b nv">NV</span>, sin código de aplicación. Si el esquema es el único sitio donde vive el campo, añadir un campo es añadir una fila y no una pantalla.</p>
+<p><code>json
+{
+  "id": "l4.preaviso",
+  "tipo": "numero_con_unidad",
+  "unidad": "dias",
+  "defecto": 5,
+  "rango_cordura": [
+    0,
+    60
+  ],
+  "delegable": false,
+  "exige_fuente": true,
+  "gravedad_max": "aviso_fuerte",
+  "suelo": null,
+  "niveles": [
+    "plataforma",
+    "cliente"
+  ],
+  "version_campo": 1
+}</code></p>
+<h2>5. Plantillas listas de panel</h2>
+<h3>5.1 Cómo se lee una plantilla</h3>
+<p>Una plantilla es una distribución completa de widgets en ranuras para un rol. Sigue las reglas de <code>PANELES_POR_LINEA.md</code>: 12 columnas con tres anchos, S (un tercio), M (la mitad) y L (completo), de modo que cada fila suma tres tercios, dos mitades o un completo. El orden de las filas es el orden de lectura y la primera ranura es siempre la bandeja de alertas cuando el rol la tiene. "suelo" marca un widget que el cliente no puede quitar. La plantilla se guarda con el formato de la sección 5.6 de ese documento, como una fila de plataforma versionada. Al elegirla, el cliente recibe una copia propia con <code>based_on</code>, de modo que una versión nueva de plataforma le llega como propuesta y nunca se adopta sola.</p>
+<p><strong>Qué cambia el cliente en cualquier plantilla.</strong> Orden y ancho de los widgets dentro de las tres medidas, quitar los que no tienen suelo, añadir widgets de las líneas que ya tiene activadas y que su rol puede ver, filtros por defecto, columnas, umbrales delegados y la marca. <strong>Qué no cambia.</strong> Los suelos de plataforma, que la bandeja de alertas va primero, la ausencia de puntuación y de ranking de personas, y los límites de cada línea. El operario no tiene plantilla: sus pantallas son estados cerrados.</p>
+<h3>5.2 Plantillas por línea (12)</h3>
+<p>Las tres primeras son las de la fase 1. Las demás llegan con cada línea (sección 8).</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Nombre</th>
+<th>Rol</th>
+<th>Líneas</th>
+<th>Filas y ranuras</th>
+<th>Qué cambia el cliente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PNL-L1-SUP</code></td>
+<td>Supervisor de sede</td>
+<td>Supervisor</td>
+<td>L1</td>
+<td>F1: <code>core.alertas</code> (M, suelo) + <code>L1.sin_salida</code> (M)<br>F2: <code>core.presentes</code> (M) + <code>L1.revision</code> (M)<br>F3: <code>L1.correcciones</code> (S) + <code>L1.garantia_zona</code> (S) + <code>core.dispositivos_sync</code> (S, suelo)<br>F4: <code>core.integridad</code> (L, suelo)</td>
+<td>Orden y ancho, quitar correcciones o garantía por zona, filtro de zona, tolerancia de entrada sin salida</td>
+</tr>
+<tr>
+<td><code>PNL-L1-DSP</code></td>
+<td>Dispatcher: cobertura</td>
+<td>Dispatcher</td>
+<td>L1</td>
+<td>F1: <code>core.alertas</code> (M, suelo) + <code>core.dispositivos_sync</code> (M, suelo)<br>F2: <code>L1.cobertura</code> (L)<br>F3: <code>core.presentes</code> (L)</td>
+<td>Orden, filtros por sede y empresa, umbral de antigüedad del dato</td>
+</tr>
+<tr>
+<td><code>PNL-L1-ADM</code></td>
+<td>Administrador del tenant</td>
+<td>Administrador</td>
+<td>L1</td>
+<td>F1: <code>core.alertas</code> (M, suelo) + <code>core.auditoria</code> (M, suelo)<br>F2: <code>core.dispositivos_sync</code> (M, suelo) + <code>core.integridad</code> (M, suelo)<br>F3: <code>L1.correcciones</code> (S) + <code>L1.garantia_zona</code> (S) + <code>L1.cobertura</code> (S)<br>F4: <code>core.presentes</code> (L)</td>
+<td>Orden y ancho, filtros, umbrales de dispositivos</td>
+</tr>
+<tr>
+<td><code>PNL-L2-SUP</code></td>
+<td>Supervisor de rondas</td>
+<td>Supervisor</td>
+<td>L1, L2</td>
+<td>F1: <code>core.alertas</code> (M, suelo) + <code>L2.rondas_vivo</code> (M)<br>F2: <code>L2.alertas_ronda</code> (M) + <code>L2.revision</code> (M)<br>F3: <code>L2.etiquetas</code> (S) + <code>L2.latido</code> (S) + <code>core.dispositivos_sync</code> (S, suelo)<br>F4: <code>core.integridad</code> (L, suelo)</td>
+<td>Orden, columnas de rondas, umbral de placas sin lecturas y de latido</td>
+</tr>
+<tr>
+<td><code>PNL-L2-DSP</code></td>
+<td>Dispatcher: cobertura de rondas</td>
+<td>Dispatcher</td>
+<td>L1, L2</td>
+<td>F1: <code>core.alertas</code> (M, suelo) + <code>L2.alertas_ronda</code> (M)<br>F2: <code>L2.rondas_vivo</code> (L)<br>F3: <code>core.dispositivos_sync</code> (L, suelo)</td>
+<td>Orden, filtros por sede, columnas</td>
+</tr>
+<tr>
+<td><code>PNL-L3-DSP</code></td>
+<td>Dispatcher: bandeja y asignación</td>
+<td>Dispatcher</td>
+<td>L1, L3</td>
+<td>F1: <code>core.alertas</code> (M, suelo) + <code>L3.bandeja</code> (M)<br>F2: <code>L3.abiertas_prioridad</code> (M) + <code>L3.revision</code> (M)<br>F3: <code>core.dispositivos_sync</code> (L, suelo)</td>
+<td>Orden, filtros por prioridad y sede</td>
+</tr>
+<tr>
+<td><code>PNL-L3-SUP</code></td>
+<td>Supervisor de órdenes</td>
+<td>Supervisor</td>
+<td>L1, L3</td>
+<td>F1: <code>core.alertas</code> (M, suelo) + <code>L3.revision</code> (M)<br>F2: <code>L3.actas</code> (M) + <code>L3.abiertas_prioridad</code> (M)<br>F3: <code>core.dispositivos_sync</code> (M, suelo) + <code>core.integridad</code> (M, suelo)</td>
+<td>Orden, filtros, columnas de actas</td>
+</tr>
+<tr>
+<td><code>PNL-L4-SUP</code></td>
+<td>Supervisor de cuadrante</td>
+<td>Supervisor</td>
+<td>L1, L4</td>
+<td>F1: <code>core.alertas</code> (M, suelo) + <code>L4.avisos</code> (M, suelo)<br>F2: <code>L4.huecos</code> (M) + <code>L4.cruce</code> (M)<br>F3: <code>L4.solicitudes</code> (L)<br>F4: <code>core.dispositivos_sync</code> (M, suelo) + <code>core.integridad</code> (M, suelo)</td>
+<td>Orden, filtros por sede, umbral del cruce</td>
+</tr>
+<tr>
+<td><code>PNL-L4-DSP</code></td>
+<td>Dispatcher: huecos y sustituciones</td>
+<td>Dispatcher</td>
+<td>L1, L4</td>
+<td>F1: <code>core.alertas</code> (M, suelo) + <code>L4.huecos</code> (M)<br>F2: <code>L4.sustituciones</code> (L)<br>F3: <code>core.dispositivos_sync</code> (L, suelo)</td>
+<td>Orden, filtros por sede y turno</td>
+</tr>
+<tr>
+<td><code>PNL-L5-REC</code></td>
+<td>Recepción</td>
+<td>Recepción</td>
+<td>L5</td>
+<td>F1: <code>L5.presentes</code> (M) + <code>L5.previstas</code> (M)<br>F2: <code>L5.pases</code> (M) + <code>L5.pase_lista</code> (M)</td>
+<td>Orden, umbral de antigüedad de la lista, columnas</td>
+</tr>
+<tr>
+<td><code>PNL-L5-ADM</code></td>
+<td>Administrador de accesos</td>
+<td>Administrador</td>
+<td>L5</td>
+<td>F1: <code>core.alertas</code> (M, suelo) + <code>L5.excepciones</code> (M)<br>F2: <code>L5.pases</code> (M) + <code>core.presentes</code> (M)<br>F3: <code>core.dispositivos_sync</code> (S, suelo) + <code>core.integridad</code> (S, suelo) + <code>core.auditoria</code> (S, suelo)</td>
+<td>Orden, filtros, umbral de caducidad de pases</td>
+</tr>
+<tr>
+<td><code>PNL-L6-RESP</code></td>
+<td>Responsable de respuesta</td>
+<td>Responsable de respuesta</td>
+<td>L6</td>
+<td>F1: <code>L6.cola</code> (L, suelo)<br>F2: <code>L6.estados</code> (S, suelo) + <code>L6.canales</code> (S) + <code>L6.sesiones</code> (S)</td>
+<td>Orden de los tres widgets inferiores; la cola y el estado no se mueven ni se quitan</td>
+</tr>
+</tbody>
+</table>
+<p>Cada plantilla de L4 lleva además el banner fijo del aviso orientativo y cada plantilla de L6 el banner de "complemento, no central de alarmas" (K-19). <code>PNL-L6-RESP</code> solo existe cuando el cliente ha cumplido la puerta de activación de L6.</p>
+<h3>5.3 Plantillas por sector de arranque (5)</h3>
+<p>Un sector es un paquete: elige líneas, plantillas de política y un panel para su rol principal. Las líneas núcleo y de apoyo salen de <code>matriz_sector_linea.csv</code> del mapa de campos <span class="b v">V</span>. El paquete de un sector no incluye valores de convenio, porque ninguna plantilla de L4 incorpora contenido de convenios en su primera versión [V, doc 02 de L4, sección 4.2]. Las rutinas de cada sector están en la sección 6.</p>
+<p><strong><code>SEC-LIM</code> Limpieza con varios centros.</strong> Rol principal: Supervisor de sede. Sector del mapa: limpieza_oficinas_comercios. Líneas núcleo: L1, L2 y L4. Líneas de apoyo: L3 y L5.</p>
+<table>
+<thead>
+<tr>
+<th>Fila</th>
+<th>Ranuras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td><code>core.alertas</code> (M, suelo) + <code>L1.sin_salida</code> (M)</td>
+</tr>
+<tr>
+<td>F2</td>
+<td><code>L2.rondas_vivo</code> (M) + <code>L2.alertas_ronda</code> (M)</td>
+</tr>
+<tr>
+<td>F3</td>
+<td><code>L4.huecos</code> (M) + <code>L4.cruce</code> (M)</td>
+</tr>
+<tr>
+<td>F4</td>
+<td><code>L1.revision</code> (S) + <code>L2.revision</code> (S) + <code>core.dispositivos_sync</code> (S, suelo)</td>
+</tr>
+<tr>
+<td>F5</td>
+<td><code>core.integridad</code> (L, suelo)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Políticas que acompañan:</em> L1 Presencia estándar v1 (oficinas y comercios, bajo riesgo de fraude) <span class="b v">V</span>; L2 P-L2-01 Inspección de limpieza por zonas <span class="b v">V</span>; L3 PL-L3-04 Limpieza con producto y dosificación <span class="b v">V</span>; L4 estándar v1. <em>Por qué esta composición:</em> Horas facturadas por sede, puntos de control por zona y cuadrantes de muchas sedes con suplencias diarias [V, matriz]. El convenio sectorial delega jornada y turnos en los provinciales, así que el cliente aporta sus valores con fuente [R, informe H]. Variante de dispatcher: <code>core.alertas</code> (M, suelo) + <code>L1.cobertura</code> (M), <code>L4.huecos</code> (M) + <code>L4.sustituciones</code> (M), <code>L2.rondas_vivo</code> (L). <em>Qué cambia el cliente:</em> Rutas y ventanas de ronda, tolerancia de entrada sin salida, orden de widgets, filtro por centro.</p>
+<p><strong><code>SEC-JAR</code> Jardinería y zonas verdes.</strong> Rol principal: Supervisor de cuadrilla. Sector del mapa: jardineria_paisajismo (y parques_jardines_publicos). Líneas núcleo: L1, L2 y L4. Líneas de apoyo: L3 y L6.</p>
+<table>
+<thead>
+<tr>
+<th>Fila</th>
+<th>Ranuras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td><code>core.alertas</code> (M, suelo) + <code>L1.sin_salida</code> (M)</td>
+</tr>
+<tr>
+<td>F2</td>
+<td><code>L2.rondas_vivo</code> (M) + <code>L1.cobertura</code> (M)</td>
+</tr>
+<tr>
+<td>F3</td>
+<td><code>L4.huecos</code> (M) + <code>L4.avisos</code> (M, suelo)</td>
+</tr>
+<tr>
+<td>F4</td>
+<td><code>L1.revision</code> (S) + <code>L2.revision</code> (S) + <code>core.dispositivos_sync</code> (S, suelo)</td>
+</tr>
+<tr>
+<td>F5</td>
+<td><code>core.integridad</code> (L, suelo)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Políticas que acompañan:</em> L1 Presencia estándar v1 con puente de cuadrilla (modelo G); L2 P-L2-01 Inspección por zonas o P-L2-03 Mantenimiento preventivo con lista; L3 PL-L3-05 Inspección con lista; L4 estándar v1 con tipos de turno estacionales. <em>Por qué esta composición:</em> Horas de cuadrilla facturadas y rutas por jardines con orden y frecuencia [V, matriz]. El convenio estatal de jardinería 2025-2030 obliga a registrar la jornada diaria [R, informe H]; el campo de fuente de L4 puede sugerirlo con enlace al BOE, sin precargar valores. <em>Qué cambia el cliente:</em> Rutas por jardín, fuente declarada de las reglas de turno, tipos de turno estacionales, orden de widgets.</p>
+<p><strong><code>SEC-ALM</code> Almacén con plantilla mixta.</strong> Rol principal: Supervisor de turno. Sector del mapa: almacenes_logistica_interna. Líneas núcleo: L1 y L4. Líneas de apoyo: L2, L3, L5 y L6.</p>
+<table>
+<thead>
+<tr>
+<th>Fila</th>
+<th>Ranuras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td><code>core.alertas</code> (M, suelo) + <code>L1.cobertura</code> (M)</td>
+</tr>
+<tr>
+<td>F2</td>
+<td><code>L1.sin_salida</code> (M) + <code>L4.huecos</code> (M)</td>
+</tr>
+<tr>
+<td>F3</td>
+<td><code>L4.cruce</code> (S) + <code>L1.revision</code> (S) + <code>core.dispositivos_sync</code> (S, suelo)</td>
+</tr>
+<tr>
+<td>F4</td>
+<td><code>core.integridad</code> (L, suelo)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Políticas que acompañan:</em> L1 Presencia reforzada v1, con terminal fijo con tarjeta (método D); L3 PL-L3-03 con cualificación para carretilla; L4 estándar v1. <em>Por qué esta composición:</em> Fichaje de empresas de trabajo temporal en terminal fijo y turnos con picos [V, matriz]. No se localizó convenio sectorial estatal [R, informe H]. El administrador suma <code>L3.cualificaciones</code> para los permisos de carretilla. <em>Qué cambia el cliente:</em> Grado mínimo por zona, métodos de fichaje en terminal fijo, tipos de turno, orden de widgets.</p>
+<p><strong><code>SEC-ATC</code> Atención al cliente y servicio de campo.</strong> Rol principal: Dispatcher. Sector del mapa: no existe en el mapa de campos: es una propuesta compuesta <span class="b nv">NV</span>. Líneas núcleo: L1, L3 y L4. Líneas de apoyo: L2, L5.</p>
+<table>
+<thead>
+<tr>
+<th>Fila</th>
+<th>Ranuras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td><code>core.alertas</code> (M, suelo) + <code>L3.bandeja</code> (M)</td>
+</tr>
+<tr>
+<td>F2</td>
+<td><code>L3.abiertas_prioridad</code> (M) + <code>L4.sustituciones</code> (M)</td>
+</tr>
+<tr>
+<td>F3</td>
+<td><code>L1.cobertura</code> (M) + <code>L4.huecos</code> (M)</td>
+</tr>
+<tr>
+<td>F4</td>
+<td><code>core.dispositivos_sync</code> (L, suelo)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Políticas que acompañan:</em> L1 Presencia reforzada v1 (técnicos itinerantes); L3 PL-L3-01 Correctivo con diagnóstico y PL-L3-05 Inspección; L4 estándar v1. <em>Por qué esta composición:</em> Ninguno de los 55 sectores del mapa es un centro de atención al cliente [V, <code>sectores_resumen.csv</code>]. Los más cercanos son ayuda a domicilio y comercio, con L1, L3 y L4 como núcleo [V, matriz]. El convenio de contact center solo se conoce por su título [R, informe H]. <em>Qué cambia el cliente:</em> Prioridades y objetivos de plazo, plantilla de orden, quién resuelve conflictos, orden de widgets.</p>
+<p><strong><code>SEC-MAN</code> Mantenimiento técnico.</strong> Rol principal: Supervisor de mantenimiento. Sector del mapa: mantenimiento_tecnico_edificios (y climatización). Líneas núcleo: L1 y L3. Líneas de apoyo: L2, L4, L5 y L6.</p>
+<table>
+<thead>
+<tr>
+<th>Fila</th>
+<th>Ranuras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td><code>core.alertas</code> (M, suelo) + <code>L3.revision</code> (M)</td>
+</tr>
+<tr>
+<td>F2</td>
+<td><code>L3.abiertas_prioridad</code> (M) + <code>L3.actas</code> (M)</td>
+</tr>
+<tr>
+<td>F3</td>
+<td><code>L1.sin_salida</code> (S) + <code>L1.revision</code> (S) + <code>core.dispositivos_sync</code> (S, suelo)</td>
+</tr>
+<tr>
+<td>F4</td>
+<td><code>core.integridad</code> (L, suelo)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Políticas que acompañan:</em> L1 Presencia reforzada v1; L3 PL-L3-01, PL-L3-02 y PL-L3-03; L4 estándar v1. <em>Por qué esta composición:</em> Presencia por sede y tarea para facturar mano de obra, preventivo, partes con fotos y actas firmadas [V, matriz]. Requiere L3 activa, como muestra la maqueta 10. <em>Qué cambia el cliente:</em> Plantillas de orden, pasos de seguridad con foto, tipos de cualificación, orden de widgets.</p>
+<h3>5.4 Plantillas de configuración que ya existen en los documentos de línea</h3>
+<p>Además de las de panel, los documentos 02 de cada línea ya definen 20 plantillas de política y de contenido. La pantalla de elegir plantilla las ofrece en el mismo sitio.</p>
+<table>
+<thead>
+<tr>
+<th>Línea</th>
+<th>Plantillas</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>Presencia estándar v1, Presencia reforzada v1, Presencia crítica v1 (3)</td>
+<td><span class="b v">V</span> la existencia, <span class="b nv">NV</span> los valores</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>P-L2-01 Inspección de limpieza por zonas, P-L2-02 Ronda de vigilancia nocturna (solo con declaración de empresa de seguridad privada), P-L2-03 Mantenimiento preventivo con lista, P-L2-04 Cierre de instalaciones, P-L2-05 Verificación de zona crítica (5)</td>
+<td><span class="b v">V</span> la existencia, <span class="b nv">NV</span> los valores</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>PL-L3-01 Correctivo con diagnóstico, PL-L3-02 Preventivo con medición, PL-L3-03 Trabajo eléctrico con cualificación, PL-L3-04 Limpieza con producto y dosificación, PL-L3-05 Inspección con lista, PL-L3-06 Cierre sin firma por cliente ausente (6)</td>
+<td><span class="b v">V</span>; son estructuras, el contenido técnico lo redacta el cliente</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Configuración estándar v1: tipos de turno y reglas (1)</td>
+<td><span class="b v">V</span> la existencia, <span class="b r">R</span> los valores legales</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>Oficina con recepción, Obra o industria con contratistas, Sede desatendida con suplencias, Zona restringida (4)</td>
+<td><span class="b v">V</span> la existencia, <span class="b nv">NV</span> los valores</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>Política estándar con todos los modos apagados (1)</td>
+<td><span class="b v">V</span></td>
+</tr>
+</tbody>
+</table>
+<h3>5.5 Maquetas de la elección y de los formularios</h3>
+<p>Las cinco maquetas están en <code>maquetas/</code> como SVG con su PNG a doble densidad y la etiqueta "EJEMPLO, DATOS SINTÉTICOS". Se renderizaron con Playwright y se abrieron para comprobar que el texto no se solapa ni se corta. Son de baja fidelidad: fijan contenido y jerarquía, no el diseño visual final.</p>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Maqueta 10 · Elegir plantilla de panel (Administrador del tenant)" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 10 · Elegir plantilla de panel (Administrador del tenant)</title><desc>Galería de plantillas con filtros por rol, línea y sector, miniaturas de las ranuras y plantillas bloqueadas si falta una línea.</desc>
+<rect x="0" y="0" width="960" height="640" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="960" height="26" rx="0" fill="#12262B" stroke="none" stroke-width="1" />
+<text x="12" y="18" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Maqueta 10 · Elegir plantilla de panel (Administrador del tenant)</text>
+<rect x="0" y="26" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="34" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="67" y="52" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<text x="140" y="53" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Configuración › Paneles › Elegir plantilla</text>
+<rect x="842.755" y="37" width="105.245" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="851.755" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">3 Crear borrador</text>
+<rect x="742.717" y="37" width="94.0375" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="751.717" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">2 Previsualizar</text>
+<rect x="680.744" y="37" width="55.9734" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="689.744" y="51.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">1 Elegir</text>
+<rect x="12" y="82" width="224" height="458" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="24" y="106" font-size="14" font-weight="700" fill="#12262B" text-anchor="start">Filtrar plantillas</text>
+<text x="24" y="130" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Rol</text>
+<rect x="24" y="138" width="77.1547" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="33" y="152.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">Supervisor</text>
+<rect x="107.155" y="138" width="74.2625" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="116.155" y="152.85" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Dispatcher</text>
+<rect x="24" y="166" width="90.9813" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="33" y="180.85" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Administrador</text>
+<rect x="120.981" y="166" width="72.8063" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="129.981" y="180.85" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Recepción</text>
+<text x="24" y="214" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Líneas activas del cliente</text>
+<rect x="24" y="222" width="59.8078" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="31" y="236.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L1 activa</text>
+<rect x="87.8078" y="222" width="62.4937" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="94.8078" y="236.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L2 activa</text>
+<rect x="154.302" y="222" width="63.0047" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="161.302" y="236.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L4 activa</text>
+<rect x="24" y="252" width="77.325" height="22" rx="11" fill="#F6F9F9" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="31" y="267" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L3 no activa</text>
+<rect x="105.325" y="252" width="77.2188" height="22" rx="11" fill="#F6F9F9" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="112.325" y="267" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L5 no activa</text>
+<rect x="24" y="280" width="110.081" height="22" rx="11" fill="#F6F9F9" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="31" y="295" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L6 requiere puerta</text>
+<text x="24" y="330" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Sector de arranque</text>
+<circle cx="30" cy="350" r="6" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1.5"/>
+<circle cx="30" cy="350" r="3" fill="#0B7A6F"/>
+<text x="42" y="354" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Todos</text>
+<circle cx="30" cy="376" r="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.5"/>
+<text x="42" y="380" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Limpieza con varios centros</text>
+<circle cx="30" cy="402" r="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.5"/>
+<text x="42" y="406" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Jardinería y zonas verdes</text>
+<circle cx="30" cy="428" r="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.5"/>
+<text x="42" y="432" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Almacén con plantilla mixta</text>
+<circle cx="30" cy="454" r="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.5"/>
+<text x="42" y="458" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Atención y servicio de campo</text>
+<circle cx="30" cy="480" r="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.5"/>
+<text x="42" y="484" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Mantenimiento técnico</text>
+<rect x="248" y="82" width="224" height="216" rx="10" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<rect x="264" y="96" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="361" y="96" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="264" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="361" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="264" y="128" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="328.667" y="128" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="393.333" y="128" width="62.6667" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="264" y="144" width="192" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<text x="264" y="194" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Supervisor de sede</text>
+<text x="264" y="228" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">PNL-L1-SUP</text>
+<text x="264" y="248" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor</text>
+<text x="264" y="266" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1</text>
+<text x="264" y="284" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">8 widgets · 3 con suelo</text>
+<rect x="488" y="82" width="224" height="216" rx="10" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<rect x="504" y="96" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="601" y="96" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="504" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="601" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="504" y="128" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="568.667" y="128" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="633.333" y="128" width="62.6667" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="504" y="144" width="192" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<text x="504" y="194" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Supervisor de rondas</text>
+<text x="504" y="228" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">PNL-L2-SUP</text>
+<text x="504" y="248" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor</text>
+<text x="504" y="266" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1, L2</text>
+<text x="504" y="284" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">8 widgets · 3 con suelo</text>
+<rect x="728" y="82" width="224" height="216" rx="10" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2.6" />
+<rect x="744" y="96" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="841" y="96" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="744" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="841" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="744" y="128" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="841" y="128" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="744" y="144" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="808.667" y="144" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="873.333" y="144" width="62.6667" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="744" y="160" width="192" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<text x="744" y="194" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Limpieza con varios centros</text>
+<text x="744" y="228" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">SEC-LIM</text>
+<text x="744" y="248" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor de sede</text>
+<text x="744" y="266" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1, L2, L4 y apoyo</text>
+<text x="744" y="284" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">10 widgets · 3 con suelo</text>
+<rect x="882.533" y="268" width="57.4672" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="891.533" y="283" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">Elegida</text>
+<rect x="248" y="310" width="224" height="216" rx="10" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<rect x="264" y="324" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="361" y="324" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="264" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="361" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="264" y="356" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="361" y="356" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="264" y="372" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="328.667" y="372" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="393.333" y="372" width="62.6667" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="264" y="388" width="192" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<text x="264" y="422" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Jardinería y zonas verdes</text>
+<text x="264" y="456" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">SEC-JAR</text>
+<text x="264" y="476" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor de cuadrilla</text>
+<text x="264" y="494" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1, L2, L4 y apoyo</text>
+<text x="264" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">10 widgets · 4 con suelo</text>
+<rect x="488" y="310" width="224" height="216" rx="10" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<rect x="504" y="324" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="601" y="324" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="504" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="601" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="504" y="356" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="568.667" y="356" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="633.333" y="356" width="62.6667" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="504" y="372" width="192" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<text x="504" y="422" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Almacén con plantilla mixta</text>
+<text x="504" y="456" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">SEC-ALM</text>
+<text x="504" y="476" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor de turno</text>
+<text x="504" y="494" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1, L4 y apoyo</text>
+<text x="504" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">8 widgets · 3 con suelo</text>
+<rect x="728" y="310" width="224" height="216" rx="10" fill="#F6F9F9" stroke="#44595E" stroke-width="1.2" stroke-dasharray="5 4" />
+<rect x="744" y="324" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1" />
+<rect x="841" y="324" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="744" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="841" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="744" y="356" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="808.667" y="356" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="873.333" y="356" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1" />
+<rect x="744" y="372" width="192" height="13" rx="3" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1" />
+<text x="744" y="422" font-size="13" font-weight="700" fill="#44595E" text-anchor="start">Mantenimiento técnico</text>
+<text x="744" y="456" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">SEC-MAN</text>
+<text x="744" y="476" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor de mantenimiento</text>
+<text x="744" y="494" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1, L3 y apoyo</text>
+<text x="744" y="512" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">Requiere L3, que no está activada</text>
+<rect x="248" y="548" width="700" height="48" rx="8" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="262" y="569" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Elegir una plantilla crea un borrador. No cambia nada hasta que publiques.</text>
+<text x="262" y="586" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Verde claro en la miniatura: suelo de plataforma, no se quita.</text>
+<rect x="786" y="556" width="150" height="32" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="861" y="576" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Previsualizar</text>
+<rect x="12" y="548" width="224" height="48" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="24" y="568" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Se muestran plantillas de</text>
+<text x="24" y="584" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">las líneas activas del cliente.</text>
+<rect x="0" y="610" width="960" height="30" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="629" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Paso 1 de 3. Los datos de la pantalla son de ejemplo.</text>
+<rect x="760.052" y="614" width="187.948" height="22" rx="11" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.4" />
+<text x="772.052" y="629" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">EJEMPLO, DATOS SINTÉTICOS</text>
+</svg>
+<figcaption>Maqueta 10: elegir plantilla, con filtros por rol, línea y sector, y una plantilla bloqueada porque falta L3</figcaption></figure>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Maqueta 11 · Previsualizar una plantilla de panel (Limpieza con varios centros)" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 11 · Previsualizar una plantilla de panel (Limpieza con varios centros)</title><desc>Vista previa de ranuras numeradas con suelos de plataforma, líneas necesarias, políticas que acompañan y qué puede cambiar el cliente.</desc>
+<rect x="0" y="0" width="960" height="640" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="960" height="26" rx="0" fill="#12262B" stroke="none" stroke-width="1" />
+<text x="12" y="18" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Maqueta 11 · Previsualizar una plantilla de panel (Limpieza con varios centros)</text>
+<rect x="0" y="26" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="34" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="67" y="52" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<text x="140" y="53" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Configuración › Paneles › Limpieza con varios centros</text>
+<rect x="842.755" y="37" width="105.245" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="851.755" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">3 Crear borrador</text>
+<rect x="739.428" y="37" width="97.3266" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="748.428" y="51.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">2 Previsualizar</text>
+<rect x="678.62" y="37" width="54.8078" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="687.62" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">1 Elegir</text>
+<rect x="12" y="82" width="630" height="34" rx="8" fill="#E3EAF8" stroke="#2455B8" stroke-width="1.5" />
+<text x="26" y="104" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">SEC-LIM · Supervisor de sede · versión 1 de plataforma · 10 widgets</text>
+<rect x="12" y="124" width="630" height="436" rx="8" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="24" y="136" width="299" height="74" rx="6" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1.6" stroke-dasharray="5 3" />
+<circle cx="40" cy="154" r="10" fill="#12262B"/>
+<text x="40" y="158" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="56" y="158" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Bandeja de alertas</text>
+<text x="36" y="178" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">core.alertas</text>
+<rect x="299" y="147" width="12" height="9" rx="2" fill="#44595E" stroke="none" stroke-width="0" />
+<path d="M302 147 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#44595E" stroke-width="1.6"/>
+<text x="36" y="196" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Suelo de plataforma: no se quita</text>
+<rect x="331" y="136" width="299" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="347" cy="154" r="10" fill="#12262B"/>
+<text x="347" y="158" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="363" y="158" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Entradas sin salida</text>
+<text x="343" y="178" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L1.sin_salida</text>
+<rect x="24" y="218" width="299" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="40" cy="236" r="10" fill="#12262B"/>
+<text x="40" y="240" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="56" y="240" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Rondas en vivo</text>
+<text x="36" y="260" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L2.rondas_vivo</text>
+<rect x="331" y="218" width="299" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="347" cy="236" r="10" fill="#12262B"/>
+<text x="347" y="240" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="363" y="240" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Alertas de ronda</text>
+<text x="343" y="260" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L2.alertas_ronda</text>
+<rect x="24" y="300" width="299" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="40" cy="318" r="10" fill="#12262B"/>
+<text x="40" y="322" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="56" y="322" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Huecos de turno</text>
+<text x="36" y="342" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L4.huecos</text>
+<rect x="331" y="300" width="299" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="347" cy="318" r="10" fill="#12262B"/>
+<text x="347" y="322" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="363" y="322" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Cruce plan y fichajes</text>
+<text x="343" y="342" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L4.cruce</text>
+<rect x="24" y="382" width="196.667" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="40" cy="400" r="10" fill="#12262B"/>
+<text x="40" y="404" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="56" y="404" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Cola de revisión</text>
+<text x="36" y="424" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L1.revision</text>
+<rect x="228.667" y="382" width="196.667" height="74" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<circle cx="244.667" cy="400" r="10" fill="#12262B"/>
+<text x="244.667" y="404" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="260.667" y="404" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Revisión de rondas</text>
+<text x="240.667" y="424" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L2.revision</text>
+<rect x="433.333" y="382" width="196.667" height="74" rx="6" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1.6" stroke-dasharray="5 3" />
+<circle cx="449.333" cy="400" r="10" fill="#12262B"/>
+<text x="449.333" y="404" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+<text x="465.333" y="404" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Dispositivos y envío</text>
+<text x="445.333" y="424" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">core.dispositivos_sync</text>
+<rect x="606" y="393" width="12" height="9" rx="2" fill="#44595E" stroke="none" stroke-width="0" />
+<path d="M609 393 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#44595E" stroke-width="1.6"/>
+<rect x="24" y="464" width="606" height="56" rx="6" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1.6" stroke-dasharray="5 3" />
+<circle cx="40" cy="482" r="10" fill="#12262B"/>
+<text x="40" y="486" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+<text x="56" y="486" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Integridad del libro</text>
+<text x="36" y="506" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">core.integridad</text>
+<rect x="606" y="475" width="12" height="9" rx="2" fill="#44595E" stroke="none" stroke-width="0" />
+<path d="M609 475 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#44595E" stroke-width="1.6"/>
+<text x="24" y="548" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">El número es el orden de lectura. Cada fila suma tres tercios, dos mitades o un ancho completo.</text>
+<rect x="654" y="82" width="294" height="478" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="668" y="106" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Líneas necesarias</text>
+<rect x="668" y="116" width="59.8078" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="675" y="130.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L1 activa</text>
+<rect x="731.808" y="116" width="62.4937" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="738.808" y="130.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L2 activa</text>
+<rect x="798.302" y="116" width="63.0047" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="805.302" y="130.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L4 activa</text>
+<text x="668" y="152" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Apoyo opcional: L3 y L5, no activadas.</text>
+<text x="668" y="178" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Políticas que acompañan</text>
+<text x="668" y="198" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">• L1: Presencia estándar v1</text>
+<text x="668" y="216" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">• L2: P-L2-01 Inspección por zonas</text>
+<text x="668" y="234" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">• L4: estándar v1, sin convenio precargado</text>
+<text x="668" y="262" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Lo que puede cambiar el cliente</text>
+<text x="668" y="282" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">✓ Orden y ancho de los widgets</text>
+<text x="668" y="300" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">✓ Quitar los que no tienen suelo</text>
+<text x="668" y="318" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">✓ Filtros por defecto y columnas</text>
+<text x="668" y="336" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">✓ Rutas, ventanas y tolerancias</text>
+<text x="668" y="364" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Lo que no cambia</text>
+<text x="668" y="384" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">■ Bandeja de alertas, primera ranura</text>
+<text x="668" y="402" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">■ Dispositivos e integridad del libro</text>
+<text x="668" y="420" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">■ Sin puntuación ni ranking de personas</text>
+<rect x="668" y="468" width="124" height="34" rx="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="730" y="490" font-size="13" font-weight="700" fill="#12262B" text-anchor="middle">Volver</text>
+<rect x="802" y="468" width="132" height="34" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="868" y="490" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Crear borrador</text>
+<text x="668" y="524" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">No publica. Queda un borrador con</text>
+<text x="668" y="540" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">vista previa de impacto y motivo.</text>
+<rect x="0" y="610" width="960" height="30" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="629" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Paso 2 de 3. Los datos de la pantalla son de ejemplo.</text>
+<rect x="760.052" y="614" width="187.948" height="22" rx="11" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.4" />
+<text x="772.052" y="629" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">EJEMPLO, DATOS SINTÉTICOS</text>
+</svg>
+<figcaption>Maqueta 11: previsualizar la plantilla de limpieza con varios centros, con ranuras numeradas y suelos</figcaption></figure>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Maqueta 12 · Formulario de política de presencia de L1 (Administrador del tenant)" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 12 · Formulario de política de presencia de L1 (Administrador del tenant)</title><desc>Campos con su tipo, su valor, quién puede cambiarlo y el suelo de plataforma, con vista previa de impacto y publicación.</desc>
+<rect x="0" y="0" width="960" height="640" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="960" height="26" rx="0" fill="#12262B" stroke="none" stroke-width="1" />
+<text x="12" y="18" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Maqueta 12 · Formulario de política de presencia de L1 (Administrador del tenant)</text>
+<rect x="0" y="26" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="34" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="67" y="52" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<text x="140" y="53" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Configuración › Política de presencia › Borrador v5</text>
+<rect x="894.902" y="37" width="53.0984" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="903.902" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Centro</text>
+<rect x="832.927" y="37" width="55.975" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="841.927" y="51.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">Cliente</text>
+<rect x="763.128" y="37" width="63.7984" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="772.128" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Estándar</text>
+<rect x="12" y="82" width="676" height="516" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="26" y="104" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Campo</text>
+<text x="274" y="104" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Valor</text>
+<text x="568" y="104" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Quién lo cambia</text>
+<line x1="20" y1="112" x2="680" y2="112" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="143" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Plantilla base</text>
+<rect x="274" y="124" width="270" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="284" y="143" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Presencia reforzada v1</text>
+<polyline points="522,135 526,139 530,135" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="568" y="127" width="55.975" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="577" y="141.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente</text>
+<line x1="20" y1="158" x2="680" y2="158" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="189" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Grado mínimo por zona</text>
+<rect x="274" y="171" width="54" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="301" y="188.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">G2</text>
+<rect x="332" y="171" width="54" height="26" rx="5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1.2" />
+<text x="359" y="188.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">G3</text>
+<rect x="390" y="171" width="54" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="417" y="188.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">G4</text>
+<rect x="448" y="171" width="54" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="475" y="188.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">G5</text>
+<rect x="568" y="173" width="102.666" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="577" y="187.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente y centro</text>
+<line x1="20" y1="204" x2="680" y2="204" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="235" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Métodos permitidos por sede</text>
+<rect x="274" y="224" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="294" y="235" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">A</text>
+<rect x="308" y="224" width="14" height="14" rx="3" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1.4" />
+<polyline points="311,231 314,234 319,227" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="328" y="235" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">B</text>
+<rect x="342" y="224" width="14" height="14" rx="3" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1.4" />
+<polyline points="345,231 348,234 353,227" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="362" y="235" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">C</text>
+<rect x="376" y="224" width="14" height="14" rx="3" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1.4" />
+<polyline points="379,231 382,234 387,227" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="396" y="235" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">D</text>
+<rect x="410" y="224" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="430" y="235" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">E</text>
+<rect x="444" y="224" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="464" y="235" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">F</text>
+<rect x="478" y="224" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="498" y="235" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">G</text>
+<rect x="512" y="224" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="532" y="235" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">H</text>
+<rect x="568" y="219" width="102.666" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="577" y="233.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente y centro</text>
+<line x1="20" y1="250" x2="680" y2="250" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="281" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Antigüedad máxima de un evento sin red</text>
+<rect x="274" y="262" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="284" y="280.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">72</text>
+<rect x="401.495" y="262" width="22.5047" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="412.748" y="280" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">h</text>
+<rect x="568" y="265" width="55.975" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="577" y="279.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente</text>
+<line x1="20" y1="296" x2="680" y2="296" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="327" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Radio de geocerca</text>
+<rect x="274" y="308" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="284" y="326.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">100</text>
+<rect x="398.364" y="308" width="25.6359" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="411.182" y="326" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">m</text>
+<rect x="568" y="311" width="102.666" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="577" y="325.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente y centro</text>
+<line x1="20" y1="342" x2="680" y2="342" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="373" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Tolerancia de entrada sin salida</text>
+<rect x="274" y="354" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="284" y="372.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">60</text>
+<rect x="389.202" y="354" width="34.7984" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="406.601" y="372" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">min</text>
+<rect x="568" y="357" width="55.975" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="577" y="371.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente</text>
+<line x1="20" y1="388" x2="680" y2="388" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="419" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Cierre automático</text>
+<rect x="274" y="403" width="38" height="20" rx="10" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1.4" />
+<circle cx="302" cy="413" r="7" fill="#FFFFFF"/>
+<text x="320" y="418" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Sí</text>
+<rect x="568" y="403" width="55.975" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="577" y="417.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente</text>
+<line x1="20" y1="434" x2="680" y2="434" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="465" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Ventana de solicitud de corrección</text>
+<rect x="274" y="446" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="284" y="464.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">14</text>
+<rect x="386.617" y="446" width="37.3828" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="405.309" y="464" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">días</text>
+<rect x="568" y="449" width="55.975" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="577" y="463.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente</text>
+<line x1="20" y1="480" x2="680" y2="480" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="511" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Retención del evento</text>
+<rect x="274" y="492" width="150" height="28" rx="5" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="284" y="510.5" font-size="12" font-weight="400" fill="#44595E" text-anchor="start">4 años</text>
+<rect x="432" y="500" width="12" height="9" rx="2" fill="#44595E" stroke="none" stroke-width="0" />
+<path d="M435 500 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#44595E" stroke-width="1.6"/>
+<rect x="568" y="495" width="112.067" height="22" rx="11" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1" />
+<text x="577" y="509.85" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">Plataforma, suelo</text>
+<line x1="20" y1="526" x2="680" y2="526" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="557" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Texto informativo antes de fichar</text>
+<rect x="274" y="538" width="270" height="28" rx="5" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="284" y="557" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Versión 3 · desde 01/12/2026</text>
+<rect x="568" y="541" width="55.975" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="577" y="555.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente</text>
+<text x="629.975" y="557" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">obligatorio</text>
+<line x1="20" y1="572" x2="680" y2="572" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="588" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Suelo de plataforma: no se puede bajar desde ningún nivel. El radio y la tolerancia tienen rango por definir.</text>
+<rect x="700" y="82" width="248" height="516" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="714" y="106" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Vista previa de impacto</text>
+<text x="714" y="128" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Afecta a 3 centros y 41</text>
+<text x="714" y="145" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">trabajadores (ejemplo).</text>
+<text x="714" y="162" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Los eventos futuros usan la</text>
+<text x="714" y="179" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">versión nueva. Los pasados</text>
+<text x="714" y="196" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">conservan la suya.</text>
+<text x="714" y="225" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Vigencia</text>
+<rect x="714" y="233" width="220" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="724" y="251.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Desde 01/12/2026</text>
+<text x="714" y="281" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Motivo del cambio (obligatorio)</text>
+<rect x="714" y="289" width="220" height="56" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="724" y="313" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Subir el grado mínimo de</text>
+<text x="724" y="331" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">la zona de caja</text>
+<rect x="714" y="365" width="100" height="34" rx="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="764" y="387" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">Descartar</text>
+<rect x="822" y="365" width="112" height="34" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="878" y="387" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Publicar v5</text>
+<text x="714" y="421" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Publicar crea una versión y un</text>
+<text x="714" y="436" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">evento del libro con autor y</text>
+<text x="714" y="451" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">motivo. Para volver atrás se</text>
+<text x="714" y="466" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">publica una copia anterior.</text>
+<rect x="0" y="610" width="960" height="30" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="629" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Cada campo muestra quién puede cambiarlo.</text>
+<rect x="760.052" y="614" width="187.948" height="22" rx="11" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.4" />
+<text x="772.052" y="629" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">EJEMPLO, DATOS SINTÉTICOS</text>
+</svg>
+<figcaption>Maqueta 12: formulario de política de presencia de L1, con quién puede cambiar cada campo</figcaption></figure>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Maqueta 13 · Formulario de regla de turno de L4 con fuente declarada" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 13 · Formulario de regla de turno de L4 con fuente declarada</title><desc>Regla de preaviso con valor de plataforma, ajuste del cliente, fuente obligatoria, gravedad sin bloqueo y regímenes alternativos apagados.</desc>
+<rect x="0" y="0" width="960" height="640" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="960" height="26" rx="0" fill="#12262B" stroke="none" stroke-width="1" />
+<text x="12" y="18" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Maqueta 13 · Formulario de regla de turno de L4 con fuente declarada</text>
+<rect x="0" y="26" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="34" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="67" y="52" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<text x="140" y="53" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Turnos › Reglas › Preaviso de cambios de turno</text>
+<rect x="871.606" y="37" width="76.3937" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="880.606" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Delegación</text>
+<rect x="771.859" y="37" width="93.7469" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="780.859" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Tipos de turno</text>
+<rect x="711.739" y="37" width="54.1203" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="720.739" y="51.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">Reglas</text>
+<rect x="12" y="82" width="936" height="34" rx="8" fill="#FBE7DA" stroke="#B23F0C" stroke-width="1.5" />
+<rect x="24" y="95" width="12" height="9" rx="2" fill="#B23F0C" stroke="none" stroke-width="0" />
+<path d="M27 95 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#B23F0C" stroke-width="1.6"/>
+<text x="44" y="104" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Los avisos son orientativos y no certifican cumplimiento de ley ni de convenio. Este aviso no se puede quitar.</text>
+<rect x="12" y="124" width="640" height="474" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="26" y="148" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Valor de plataforma</text>
+<text x="274" y="148" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">5 días</text>
+<rect x="348" y="132" width="76.8375" height="22" rx="11" fill="#EAF0F0" stroke="#44595E" stroke-width="1" />
+<text x="357" y="146.85" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Plataforma</text>
+<text x="468" y="148" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">versión 1</text>
+<text x="26" y="182" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Ajuste del cliente</text>
+<rect x="274" y="163" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="284" y="181.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">7</text>
+<rect x="386.617" y="163" width="37.3828" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="405.309" y="181" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">días</text>
+<rect x="436" y="166" width="55.975" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="445" y="180.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente</text>
+<text x="274" y="204" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Rango de cordura: 0 a 60 días (ejemplo).</text>
+<text x="26" y="238" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Fuente declarada (obligatoria)</text>
+<rect x="274" y="219" width="364" height="56" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="284" y="239" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Acuerdo de empresa, cláusula 4 (ejemplo)</text>
+<text x="284" y="258" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sin fuente no se puede guardar.</text>
+<text x="26" y="304" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Documento con huella</text>
+<rect x="274" y="285" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="349" y="304" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">Adjuntar archivo</text>
+<text x="436" y="304" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Opcional. Se registra su SHA-256.</text>
+<text x="26" y="348" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Gravedad del aviso</text>
+<rect x="274" y="329" width="84.0938" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="316.047" y="346.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">Informativo</text>
+<rect x="362.094" y="329" width="52.6719" height="26" rx="5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1.2" />
+<text x="388.43" y="346.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Aviso</text>
+<rect x="418.766" y="329" width="88.0656" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="462.798" y="346.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">Aviso fuerte</text>
+<rect x="516.831" y="331" width="111.698" height="22" rx="11" fill="#F6F9F9" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="524.831" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Bloqueo: no existe</text>
+<text x="26" y="388" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Delegable a los centros</text>
+<rect x="274" y="372" width="38" height="20" rx="10" fill="#EAF0F0" stroke="#44595E" stroke-width="1.4" />
+<circle cx="284" cy="382" r="7" fill="#44595E"/>
+<text x="320" y="387" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">No</text>
+<line x1="20" y1="418" x2="644" y2="418" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="442" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Regímenes alternativos (apagados por defecto, cada uno exige fuente)</text>
+<rect x="26" y="451" width="38" height="20" rx="10" fill="#EAF0F0" stroke="#44595E" stroke-width="1.4" />
+<circle cx="36" cy="461" r="7" fill="#44595E"/>
+<text x="78" y="466" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Cambio de turno (RD 1561, art. 19)</text>
+<text x="482" y="466" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Exige fuente</text>
+<rect x="26" y="479" width="38" height="20" rx="10" fill="#EAF0F0" stroke="#44595E" stroke-width="1.4" />
+<circle cx="36" cy="489" r="7" fill="#44595E"/>
+<text x="78" y="494" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Jornada fraccionada (RD 1561, art. 22)</text>
+<text x="482" y="494" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Exige fuente</text>
+<rect x="26" y="507" width="38" height="20" rx="10" fill="#EAF0F0" stroke="#44595E" stroke-width="1.4" />
+<circle cx="36" cy="517" r="7" fill="#44595E"/>
+<text x="78" y="522" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Empleados de fincas urbanas (RD 1561, art. 3)</text>
+<text x="482" y="522" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Exige fuente</text>
+<rect x="26" y="535" width="38" height="20" rx="10" fill="#EAF0F0" stroke="#44595E" stroke-width="1.4" />
+<circle cx="36" cy="545" r="7" fill="#44595E"/>
+<text x="78" y="550" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Guardas y vigilantes (RD 1561, art. 4)</text>
+<text x="482" y="550" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Exige fuente</text>
+<rect x="664" y="124" width="284" height="474" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="678" y="148" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Vista previa de impacto</text>
+<text x="678" y="170" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Con 7 días, 9 celdas futuras</text>
+<text x="678" y="187" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">generarían un aviso nuevo, en</text>
+<text x="678" y="204" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">2 sedes (ejemplo).</text>
+<text x="678" y="221" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Lo ya evaluado no cambia: cada</text>
+<text x="678" y="238" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">turno usa la versión vigente en</text>
+<text x="678" y="255" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">su fecha.</text>
+<text x="678" y="284" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Origen que verá el supervisor</text>
+<rect x="678" y="302" width="256" height="54" rx="6" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="688" y="322" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Preaviso de 7 días</text>
+<text x="688" y="342" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">Ajuste del cliente</text>
+<text x="678" y="378" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Versiones</text>
+<text x="678" y="400" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">v1 · plataforma · 5 días</text>
+<text x="678" y="420" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">v2 · cliente · 7 días · borrador</text>
+<rect x="678" y="454" width="100" height="34" rx="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="728" y="476" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">Descartar</text>
+<rect x="786" y="454" width="148" height="34" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="860" y="476" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Proponer v2</text>
+<text x="678" y="510" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Una versión nueva de plataforma</text>
+<text x="678" y="525" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">llega como propuesta y nunca</text>
+<text x="678" y="540" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">se adopta sola.</text>
+<rect x="0" y="610" width="960" height="30" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="629" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">El ajuste del cliente siempre se rotula como tal en cada aviso.</text>
+<rect x="760.052" y="614" width="187.948" height="22" rx="11" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.4" />
+<text x="772.052" y="629" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">EJEMPLO, DATOS SINTÉTICOS</text>
+</svg>
+<figcaption>Maqueta 13: regla de turno de L4 con fuente declarada, gravedad sin bloqueo y regímenes apagados</figcaption></figure>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Maqueta 14 · Formulario de plantilla de ronda de L2 (Administrador del tenant)" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 14 · Formulario de plantilla de ronda de L2 (Administrador del tenant)</title><desc>Plantilla de ronda con ventanas, tiempos y orden, vista de la línea de tiempo y cadena de escalado con dos canales como mínimo.</desc>
+<rect x="0" y="0" width="960" height="640" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="960" height="26" rx="0" fill="#12262B" stroke="none" stroke-width="1" />
+<text x="12" y="18" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Maqueta 14 · Formulario de plantilla de ronda de L2 (Administrador del tenant)</text>
+<rect x="0" y="26" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="34" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="67" y="52" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<text x="140" y="53" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Rondas › Plantillas › Mantenimiento preventivo con lista</text>
+<rect x="882.841" y="37" width="65.1594" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="891.841" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Escalado</text>
+<rect x="822.92" y="37" width="53.9203" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="831.92" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Puntos</text>
+<rect x="756.219" y="37" width="60.7016" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="765.219" y="51.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">Plantilla</text>
+<rect x="12" y="82" width="620" height="516" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="26" y="106" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Plantilla de partida</text>
+<rect x="262" y="87" width="340" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="106" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">P-L2-03 Mantenimiento preventivo con lista</text>
+<polyline points="580,98 584,102 588,98" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="128" font-size="11" font-weight="400" fill="#B23F0C" text-anchor="start">P-L2-02 vigilancia nocturna: solo con declaración del cliente.</text>
+<text x="26" y="162" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Ventana de inicio</text>
+<rect x="262" y="142" width="90" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="160.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">22:00</text>
+<text x="360" y="161" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">a</text>
+<rect x="376" y="142" width="90" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="386" y="160.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">22:30</text>
+<text x="26" y="202" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Duración máxima de la ronda</text>
+<rect x="262" y="182" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="200.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">45</text>
+<rect x="377.202" y="182" width="34.7984" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="394.601" y="200" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">min</text>
+<text x="26" y="242" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Orden de los puntos</text>
+<rect x="262" y="222" width="62.9453" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="293.473" y="239.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">Estricto</text>
+<rect x="328.945" y="222" width="132.459" height="26" rx="5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1.2" />
+<text x="395.175" y="239.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Flexible por grupos</text>
+<rect x="465.405" y="222" width="48.3563" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="489.583" y="239.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">Libre</text>
+<text x="26" y="282" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Tiempo mínimo desde el punto anterior</text>
+<rect x="262" y="262" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="280.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">90</text>
+<rect x="390.194" y="262" width="21.8062" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="401.097" y="280" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">s</text>
+<text x="26" y="322" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Tiempo máximo desde el punto anterior</text>
+<rect x="262" y="302" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="320.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">10</text>
+<rect x="377.202" y="302" width="34.7984" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="394.601" y="320" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">min</text>
+<text x="26" y="362" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Permanencia mínima en el punto</text>
+<rect x="262" y="342" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="360.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">20</text>
+<rect x="390.194" y="342" width="21.8062" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="401.097" y="360" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">s</text>
+<text x="426" y="356" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Freno a las lecturas en ráfaga,</text>
+<text x="426" y="370" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">no prueba presencia continua.</text>
+<text x="26" y="402" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Tolerancia de inicio</text>
+<rect x="262" y="382" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="400.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">10</text>
+<rect x="377.202" y="382" width="34.7984" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="394.601" y="400" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">min</text>
+<text x="426" y="401" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Máximo de plataforma: por definir</text>
+<line x1="20" y1="428" x2="624" y2="428" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="450" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cadena de escalado</text>
+<text x="62" y="476" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Quién</text>
+<text x="262" y="476" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Canales (mínimo dos)</text>
+<text x="482" y="476" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Acuse en</text>
+<circle cx="36" cy="493" r="10" fill="#12262B"/>
+<text x="36" y="497" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="62" y="498" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Supervisor de la sede</text>
+<text x="262" y="498" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Aplicación + correo</text>
+<text x="482" y="498" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">10 min</text>
+<circle cx="36" cy="519" r="10" fill="#12262B"/>
+<text x="36" y="523" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="62" y="524" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Dispatcher</text>
+<text x="262" y="524" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Aplicación + SMS</text>
+<text x="482" y="524" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">10 min</text>
+<circle cx="36" cy="545" r="10" fill="#12262B"/>
+<text x="36" y="549" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="62" y="550" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Administrador</text>
+<text x="262" y="550" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Correo + llamada</text>
+<text x="482" y="550" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">10 min</text>
+<rect x="644" y="82" width="304" height="516" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="658" y="106" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Línea de tiempo de la ronda</text>
+<rect x="658" y="118" width="276" height="120" rx="6" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<line x1="706" y1="178" x2="886" y2="178" stroke="#44595E" stroke-width="2"/>
+<circle cx="706" cy="178" r="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="706" y="206" font-size="11" font-weight="400" fill="#12262B" text-anchor="middle">Cuarto 1</text>
+<circle cx="766" cy="178" r="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="766" y="206" font-size="11" font-weight="400" fill="#12262B" text-anchor="middle">Cuarto 2</text>
+<circle cx="826" cy="178" r="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="826" y="206" font-size="11" font-weight="400" fill="#12262B" text-anchor="middle">Cuarto 3</text>
+<circle cx="886" cy="178" r="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="886" y="206" font-size="11" font-weight="400" fill="#12262B" text-anchor="middle">Cuarto 4</text>
+<text x="668" y="144" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Inicio 22:00 a 22:30</text>
+<text x="924" y="144" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="end">Fin máx. 45 min</text>
+<text x="658" y="262" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Alertas que genera esta plantilla</text>
+<text x="658" y="284" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">• A4 Ronda incompleta: Alerta</text>
+<text x="658" y="304" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">• A11 Incidencia: según la incidencia</text>
+<text x="658" y="324" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">• Apertura de orden en L3</text>
+<text x="658" y="354" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Vista previa de impacto</text>
+<text x="658" y="376" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Con estos tiempos, 12 rondas de</text>
+<text x="658" y="393" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">los últimos 30 días habrían</text>
+<text x="658" y="410" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">generado 2 alertas (ejemplo).</text>
+<rect x="658" y="441" width="100" height="34" rx="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="708" y="463" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">Descartar</text>
+<rect x="766" y="441" width="168" height="34" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="850" y="463" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Guardar versión nueva</text>
+<text x="658" y="495" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">No se puede guardar con menos de dos</text>
+<text x="658" y="510" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">canales ni con vigencia retroactiva.</text>
+<rect x="0" y="610" width="960" height="30" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="629" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L2 apoya el control. No sustituye a un servicio de respuesta.</text>
+<rect x="760.052" y="614" width="187.948" height="22" rx="11" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.4" />
+<text x="772.052" y="629" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">EJEMPLO, DATOS SINTÉTICOS</text>
+</svg>
+<figcaption>Maqueta 14: plantilla de ronda de L2 con ventanas, tiempos, escalado y vista previa de impacto</figcaption></figure>
+<h2>6. Plantillas de tareas y rutinas por sector</h2>
+<h3>6.1 Fuentes y qué se puede hacer con cada una</h3>
+<p>Un banco de rutinas útil debe nacer de fuentes con licencia leída. Hoy se comprobaron el aviso legal del BOE y la licencia de O<em>NET <span class="b v">V</span>; los enunciados de tareas de O</em>NET y los anexos de los certificados vienen de los informes H, I y M <span class="b r">R</span>. Las condiciones de ESCO y del INSST vienen de los informes M y H y no se releyeron <span class="b r">R</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Licencia leída</th>
+<th>Veredicto</th>
+<th>Atribución exigida</th>
+<th>Qué aporta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOE: certificados de profesionalidad (RD 1378/2009 SSCM0108, RD 1522/2011 COML0110 y COMT0110, RD 1375/2008), convenios y CNO-11</td>
+<td>Reutilización comercial y no comercial; no desnaturalizar el sentido <span class="b v">V</span></td>
+<td>Incorporar con atribución</td>
+<td>"Fuente de los datos: Agencia Estatal Boletín Oficial del Estado" al copiar; "Basado en datos de la Agencia Estatal Boletín Oficial del Estado" al adaptar <span class="b v">V</span></td>
+<td>Unidades de competencia y operaciones por puesto, en español</td>
+</tr>
+<tr>
+<td>O*NET OnLine (ocupaciones 37-2011.00, 37-3011.00, 43-4051.00, 53-7062.00, 49-9071.00)</td>
+<td>CC BY 4.0, salvo fuentes externas <span class="b v">V</span></td>
+<td>Incorporar con atribución y aviso de modificación</td>
+<td>"This page includes information from O<em>NET OnLine by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O</em>NET® is a trademark of USDOL/ETA." Si se traduce o adapta, decir que lo cambió Kanten y que USDOL/ETA no lo ha aprobado <span class="b v">V</span></td>
+<td>Enunciados de tareas en inglés, a traducir y validar</td>
+</tr>
+<tr>
+<td>ESCO (ocupaciones 9112.2, 9214.1, 9333.8, 4225.1)</td>
+<td>Decisión 2011/833/UE: uso con cualquier fin, con reconocimiento y aviso de versión modificada <span class="b r">R</span></td>
+<td>Incorporar con atribución</td>
+<td>"This service uses the ESCO classification of the European Commission" <span class="b r">R</span></td>
+<td>Descripciones y competencias en español, sinónimos de puesto</td>
+</tr>
+<tr>
+<td>INSST: notas técnicas (NTP) y guías</td>
+<td>Reutilización con cinco condiciones: no desnaturalizar, citar el origen, indicar la fecha, no sugerir apoyo y conservar metadatos <span class="b r">R</span></td>
+<td>Incorporar con condiciones; preferir citar y enlazar</td>
+<td>"Origen de los datos: Instituto Nacional de Seguridad y Salud en el Trabajo" <span class="b r">R</span></td>
+<td>Riesgos por tarea; extractos literales, sin reformular consejos de seguridad</td>
+</tr>
+<tr>
+<td>CDC y NIOSH, hojas HDO de la OIT, ICONTEC, Mapfre, ACHS, Wikipedia, réplicas de ESCO sin licencia</td>
+<td>Dominio público con cuatro condiciones (CDC), derechos reservados o sin licencia declarada (resto) <span class="b r">R</span></td>
+<td>Solo citar o enlazar; las réplicas no se usan</td>
+<td>Ninguna: no se copia texto</td>
+<td>Referencia de riesgos</td>
+</tr>
+</tbody>
+</table>
+<p>Ninguna de estas fuentes da frecuencias por zona, tiempos de ejecución ni listas de comprobación completas [R, informe H, sección 9]. Por eso las rutinas siguientes llevan los pasos y dejan la frecuencia y los tiempos al cliente.</p>
+<h3>6.2 Catorce rutinas de partida</h3>
+<p>Cada paso es una propuesta <span class="b nv">NV</span> derivada de la fuente que se cita y debe validarla un experto local o el servicio de prevención del cliente. Los pasos en cursiva no se leyeron: de esa unidad solo consta el título y se marca "por leer". Kanten no redacta procedimientos de seguridad ni dosis [V, doc 02 de L3, secciones 6 y 7].</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Rutina</th>
+<th>Pasos de partida <span class="b nv">NV</span></th>
+<th>Fuentes</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RUT-LIM-01</code></td>
+<td>Limpieza de suelos, paredes y techos</td>
+<td>Seleccionar las tareas tras observar el centro; identificar riesgos y colocar el EPI; ventilar según el protocolo; limpiar suelos; limpiar paredes y techos; eliminar residuos con recogida selectiva; reponer los objetos en su sitio</td>
+<td>RD 1378/2009 SSCM0108 <span class="b r">R</span>; ESCO 9112.2 <span class="b r">R</span>; O*NET 37-2011.00 <span class="b r">R</span></td>
+<td>Con atribución</td>
+</tr>
+<tr>
+<td><code>RUT-LIM-02</code></td>
+<td>Limpieza de mobiliario y aseos</td>
+<td>Limpiar el polvo del mobiliario; limpiar baños; vaciar papeleras; avisar de reparaciones necesarias</td>
+<td>RD 1378/2009 SSCM0108 <span class="b r">R</span>; O*NET 37-2011.00 <span class="b r">R</span></td>
+<td>Con atribución</td>
+</tr>
+<tr>
+<td><code>RUT-LIM-03</code></td>
+<td>Limpieza de cristales y con maquinaria</td>
+<td><em>Por leer en el anexo del RD 1378/2009</em></td>
+<td>RD 1378/2009 SSCM0108, dos unidades de competencia <span class="b r">R</span>; NTP de altura solo para citar <span class="b r">R</span></td>
+<td>Con atribución; riesgos solo citar</td>
+</tr>
+<tr>
+<td><code>RUT-JAR-01</code></td>
+<td>Mantenimiento de una zona verde</td>
+<td>Segar el césped; regar; limpiar el jardín; recoger restos vegetales; transportar planta</td>
+<td>Convenio estatal de jardinería 2025-2030, BOE-A-2026-2227 <span class="b r">R</span>; O*NET 37-3011.00 <span class="b r">R</span></td>
+<td>Con atribución</td>
+</tr>
+<tr>
+<td><code>RUT-JAR-02</code></td>
+<td>Poda y recorte</td>
+<td>Podar y recortar; manejar equipos motorizados; retirar residuos</td>
+<td>Convenio de jardinería <span class="b r">R</span>; O*NET 37-3011.00 <span class="b r">R</span>; NTP 1.119 y 1.120 sobre poda <span class="b r">R</span></td>
+<td>Con atribución; NTP solo citar</td>
+</tr>
+<tr>
+<td><code>RUT-JAR-03</code></td>
+<td>Tratamiento fitosanitario</td>
+<td>Preparar el producto con la ficha que carga el cliente; aplicar el tratamiento. Exige cualificación vigente en L3</td>
+<td>Convenio de jardinería, "preparación y uso de insecticidas" <span class="b r">R</span>; NTP 1.033 <span class="b r">R</span></td>
+<td>Con atribución; NTP solo citar; sin dosis</td>
+</tr>
+<tr>
+<td><code>RUT-ALM-01</code></td>
+<td>Recepción y colocación de cargas</td>
+<td>Leer la orden de trabajo; recibir la mercancía; clasificar la carga; colocarla en su ubicación; proteger el inventario; expedir</td>
+<td>RD 1522/2011 COML0110 <span class="b r">R</span>; ESCO 9333.8 <span class="b r">R</span>; O*NET 53-7062.00 <span class="b r">R</span></td>
+<td>Con atribución</td>
+</tr>
+<tr>
+<td><code>RUT-ALM-02</code></td>
+<td>Preparación de pedidos</td>
+<td><em>Por leer en el anexo del RD 1522/2011</em></td>
+<td>RD 1522/2011 COML0110, unidad de preparación de pedidos <span class="b r">R</span></td>
+<td>Con atribución</td>
+</tr>
+<tr>
+<td><code>RUT-ALM-03</code></td>
+<td>Manipulación con carretilla elevadora</td>
+<td><em>Por leer</em>. Exige cualificación vigente en L3 <span class="b nv">NV</span></td>
+<td>RD 1522/2011 COML0110 <span class="b r">R</span>; NTP 713 a 715 y 1.112 <span class="b r">R</span></td>
+<td>Con atribución; NTP solo citar</td>
+</tr>
+<tr>
+<td><code>RUT-ATC-01</code></td>
+<td>Atención de una consulta y registro de una queja</td>
+<td>Atender la consulta; registrar la interacción y la queja; verificar la resolución</td>
+<td>O*NET 43-4051.00 <span class="b r">R</span>; ESCO 4225.1 <span class="b r">R</span>; RD 1522/2011 COMT0110, solo título <span class="b r">R</span></td>
+<td>Con atribución</td>
+</tr>
+<tr>
+<td><code>RUT-ATC-02</code></td>
+<td>Orden de servicio correctiva en campo</td>
+<td>Identificar el activo; diagnosticar; reparar; pedir piezas; cerrar con acta</td>
+<td>PL-L3-01 <span class="b v">V</span>; O*NET 49-9071.00 <span class="b r">R</span></td>
+<td>Con atribución</td>
+</tr>
+<tr>
+<td><code>RUT-MAN-01</code></td>
+<td>Mantenimiento preventivo con medición</td>
+<td>Inspeccionar y probar el equipo; registrar la medición; reparar si procede; cerrar con acta</td>
+<td>PL-L3-02 <span class="b v">V</span>; O*NET 49-9071.00 <span class="b r">R</span></td>
+<td>Con atribución</td>
+</tr>
+<tr>
+<td><code>RUT-MAN-02</code></td>
+<td>Trabajo en altura con plataforma elevadora</td>
+<td>Los pasos los redacta el cliente con su servicio de prevención</td>
+<td>NTP 1.039, 1.040, 1170, 1204 y 1205 <span class="b r">R</span></td>
+<td>Solo citar</td>
+</tr>
+<tr>
+<td><code>RUT-MAN-03</code></td>
+<td>Trabajo eléctrico con cualificación</td>
+<td>Identificar el activo; comprobar la cualificación vigente; paso de seguridad con foto; ejecutar; cerrar con acta. El cliente decide quién cumple la cualificación</td>
+<td>PL-L3-03 <span class="b v">V</span>; RD 614/2001 [V, doc 02 de L3]</td>
+<td>Con atribución; sin criterio de aptitud</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cómo se incorporan.</strong> Cada rutina guarda su procedencia en tres campos: fuente, versión de la fuente y fórmula de atribución. Si el texto se traduce o se adapta, la rutina lo dice con la fórmula de modificación de cada fuente. Los pasos nunca llevan frecuencia ni tiempo precargados. Una rutina se publica como "borrador a validar por el cliente" hasta que un experto de campo la revise. Las rutinas de seguridad, de altura y de electricidad llevan siempre un paso de seguridad con foto (L3) y ninguna fuente de la tabla aporta el procedimiento.</p>
+<h2>7. Reglas de gobierno del catálogo</h2>
+<h3>7.1 Qué entra y qué no</h3>
+<p>Un componente, widget, campo o plantilla nuevo solo entra si cumple tres condiciones. <strong>Licencia permisiva leída:</strong> MIT, Apache-2.0, BSD o ISC, o CC BY con atribución para contenido, leída del archivo LICENSE o de la página de licencia y anotada con la fecha. <strong>Prueba de accesibilidad:</strong> uso completo con teclado, lector de pantalla, contraste de 4,5 a 1 en texto normal y 3 a 1 en texto grande y componentes [R, WCAG 2.x nivel AA], icono y texto en cada estado, y tabla alternativa en cada gráfica. <strong>Mapa de uso:</strong> una fila que diga en qué widgets, campos o plantillas se usa, qué roles lo ven y qué datos lee. Sin mapa de uso nadie sabe qué se rompe al retirarlo.</p>
+<p>No entran, sea cual sea su utilidad: código con licencia AGPL, GPL o BSL, que se estudia y se reimplementa [V, CLAUDE.md, sección 9]; repositorios sin archivo LICENSE; licencias con restricciones éticas como Hippocratic; componentes cuya licencia declarada depende de una biblioteca con otra licencia, como el caso de <code>swapy</code> en 21st.dev [R, informe N]; piezas que envían datos fuera de la UE sin consentimiento; y cualquier widget que ordene o agregue por trabajador un indicador de rendimiento, tiempo, error o confianza.</p>
+<h3>7.2 Ficha, ciclo de vida y límites</h3>
+<p>Cada elemento del catálogo tiene una ficha con identificador, versión, licencia leída con archivo y fecha, estado de accesibilidad, mapa de uso, roles, datos que lee, responsable y estado. Los estados son propuesto, en prueba, aprobado, obsoleto y retirado. Un elemento publicado nunca se modifica: un cambio es una versión nueva. Un widget retirado se sustituye por el marcador "widget no disponible" y nunca por una página rota [V, PANELES, 5.7].</p>
+<table>
+<thead>
+<tr>
+<th>Límite</th>
+<th>Propuesta</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ranuras por fila</td>
+<td>Tres tercios, dos mitades o un completo</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Widgets por panel</td>
+<td>Hasta 10 en escritorio y 6 en móvil</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>Plantillas oficiales</td>
+<td>Hasta 20 mientras haya menos de cinco clientes</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>Widget nuevo en el catálogo</td>
+<td>Solo si lo piden al menos tres clientes y no cabe en uno existente</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Campos por formulario</td>
+<td>Los de la línea más los de panel; ninguno suelto de otra línea</td>
+<td><span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Versiones de plataforma abiertas</td>
+<td>Los clientes pueden conservar la actual y la anterior</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+</tbody>
+</table>
+<h3>7.3 Versiones y compatibilidad</h3>
+<p>Los componentes de shadcn se copian al repositorio y dejan de actualizarse solos: su mantenimiento es de Kanten [V, informe N]. Se propone una revisión trimestral con el CLI fijado, diff revisado por una persona y prueba de accesibilidad. Las bibliotecas que el registro fija o deja abiertas (Recharts 3.8.0 y react-day-picker) se fijan en el repositorio. El catálogo se versiona con número mayor y menor: el menor añade widgets o campos, el mayor retira un elemento o cambia la forma de un dato guardado. Cada instancia guarda su <code>widget_version</code> y las distribuciones conservan las instancias de líneas desactivadas [R, informe N]. Una versión nueva de plataforma llega al cliente como propuesta con comparación y nunca se adopta sola [V, doc 02 de L4].</p>
+<h3>7.4 Quién decide qué</h3>
+<table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Propietario</th>
+<th>Kanten (equipo técnico y agentes)</th>
+<th>Cliente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué problemas resuelve el catálogo y qué líneas se ofrecen</td>
+<td>Decide</td>
+<td>Propone</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Lista de suelos de plataforma</td>
+<td>Decide</td>
+<td>Propone con razones</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Nombres visibles de widgets, campos y plantillas (vocabulario de campo)</td>
+<td>Decide</td>
+<td>Propone</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Qué plantillas oficiales se publican y cuántas</td>
+<td>Decide</td>
+<td>Propone con uso observado</td>
+<td>Pide mejoras</td>
+</tr>
+<tr>
+<td>Base de componentes y versiones de bibliotecas</td>
+<td>Aprueba si cambia lo que ve el cliente</td>
+<td>Decide</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Licencia, accesibilidad y mapa de uso de un componente</td>
+<td>Recibe el informe</td>
+<td>Decide y registra</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Valores por defecto de campos legales</td>
+<td>Aprueba con revisión de abogado</td>
+<td>Propone con fuente</td>
+<td>Ajusta con fuente declarada</td>
+</tr>
+<tr>
+<td>Plantilla de panel de su empresa y vistas guardadas</td>
+<td>No</td>
+<td>Ofrece</td>
+<td>Decide dentro de los límites</td>
+</tr>
+<tr>
+<td>Rutinas y tareas de su operación</td>
+<td>No</td>
+<td>Ofrece borradores con atribución</td>
+<td>Valida y es responsable</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Qué entra en la fase 1 y qué después</h2>
+<p>La fase 1 solo construye L1 con panel mínimo para supervisor, dispatcher y administrador, con distribución fija y sin editor [V, PLAN_FASE_1, sección 1.7]. El catálogo se recorta a eso.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Fase 1</th>
+<th>Después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Componentes base de shadcn</td>
+<td>35: <code>button</code>, <code>card</code>, <code>table</code>, <code>badge</code>, <code>alert</code>, <code>tabs</code>, <code>dialog</code>, <code>alert-dialog</code>, <code>sheet</code>, <code>select</code>, <code>input</code>, <code>input-group</code>, <code>field</code>, <code>form</code>, <code>checkbox</code>, <code>switch</code>, <code>toggle-group</code>, <code>radio-group</code>, <code>textarea</code>, <code>label</code>, <code>calendar</code>, <code>popover</code>, <code>dropdown-menu</code>, <code>tooltip</code>, <code>sidebar</code>, <code>breadcrumb</code>, <code>pagination</code>, <code>separator</code>, <code>skeleton</code>, <code>spinner</code>, <code>empty</code>, <code>sonner</code>, <code>progress</code>, <code>scroll-area</code>, <code>chart</code></td>
+<td>Los otros 30, cuando una línea los pida (<code>command</code>, <code>combobox</code>, <code>drawer</code>, <code>carousel</code>, <code>accordion</code>, <code>native-select</code>)</td>
+</tr>
+<tr>
+<td>Bloques</td>
+<td><code>sidebar-07</code> o <code>sidebar-16</code> como carcasa, <code>login-01</code> y <code>dashboard-01</code> como referencia, <code>chart-bar-stacked</code></td>
+<td><code>sidebar-08</code>, <code>sidebar-13</code>, otras gráficas</td>
+</tr>
+<tr>
+<td>Widgets</td>
+<td>Los 5 de <code>core.*</code> y los 5 de L1: 10 de 35</td>
+<td>Los 25 de L2 a L6</td>
+</tr>
+<tr>
+<td>Pantallas</td>
+<td>L1 operario (3), supervisor (4), dispatcher (1) y administrador (3 grupos)</td>
+<td>Las de L2 a L6</td>
+</tr>
+<tr>
+<td>Piezas a medida</td>
+<td>K-01, K-02, K-03, K-04, K-05, K-07, K-09 y K-10: 8 de 19</td>
+<td>K-17 y K-08 en E2, y el resto con cada línea</td>
+</tr>
+<tr>
+<td>Campos</td>
+<td>21: los 19 de L1 sin <code>bandas</code> (incluido <code>esperado</code>), <code>panel_idioma</code> y <code>panel_antiguedad</code></td>
+<td>Los otros 81</td>
+</tr>
+<tr>
+<td>Plantillas de panel</td>
+<td><code>PNL-L1-SUP</code>, <code>PNL-L1-DSP</code> y <code>PNL-L1-ADM</code> como una fila fija de plataforma</td>
+<td>Las 14 restantes y el selector (K-18)</td>
+</tr>
+<tr>
+<td>Plantillas de política</td>
+<td>Una sola, la de la decisión 7</td>
+<td>Las otras 19</td>
+</tr>
+<tr>
+<td>Rutinas de tareas</td>
+<td>Ninguna: L1 no tiene tareas</td>
+<td>Las 14, con L3 y L2</td>
+</tr>
+</tbody>
+</table>
+<p>En la fase 1 los tres paneles se declaran con el formato versionado de <code>PANELES_POR_LINEA.md</code>, sección 5.6, como filas de plataforma, para que el editor posterior no obligue a migrar datos. Quedan fuera el editor, la marca blanca, la consola de superadministración y la vista previa de impacto de paneles. La puerta es la del plan: L1-F-32, L1-R-06, L1-U-04, L1-U-06 y L1-U-07 pasan y un supervisor resuelve una alerta en menos de dos minutos [V, PLAN_FASE_1].</p>
+<p><strong>Orden posterior <span class="b nv">NV</span>.</strong> E2: editor por ranuras, selector de plantillas (K-18), vista previa de impacto (K-17) y marca blanca con control de contraste. E3: L2 y L3 con sus plantillas, rutinas de limpieza, mantenimiento y almacén, y la cadena de escalado (K-11). E4: L4 y L5. E5: L6 solo si se aprueba, con su puerta cerrada.</p>
+<h2>9. Decisiones para el propietario</h2>
+<ol>
+<li><strong>Qué base de componentes usar: Radix, Base UI o React Aria.</strong> Recomendación: Radix, de forma provisional, porque el estilo <code>new-york-v4</code> depende de <code>radix-ui</code> <span class="b v">V</span>. Confirmar con dos días de prueba de accesibilidad en una tableta Android barata <span class="b nv">NV</span>.</li>
+<li><strong>Si el cliente puede añadir widgets sueltos.</strong> Recomendación: no. Solo widgets de líneas ya activadas y que su rol puede ver, y siempre desde la plantilla elegida. Es la defensa principal contra los paneles imposibles de mantener.</li>
+<li><strong>Cuántas plantillas oficiales se publican.</strong> Recomendación: Las 3 de L1 en la fase 1 y las 5 de sector con E3. No pasar de 20 hasta tener cinco clientes y observar qué cambian.</li>
+<li><strong>Qué es suelo de plataforma en campos y widgets.</strong> Recomendación: Los 7 widgets con candado, los campos con suelo (retención del evento, texto informativo, tope de pase, canario, resumen de turno, A9 y A10) y los banners legales. Confirmar con <code>PANELES_POR_LINEA.md</code>, sección 3.3.</li>
+<li><strong>Tope de widgets por panel.</strong> Recomendación: 10 en escritorio y 6 en móvil, a ajustar tras el piloto, porque cada widget en vivo consume canal de tiempo real [R, informe N].</li>
+<li><strong>Quién aprueba un componente nuevo.</strong> Recomendación: Kanten decide licencia, accesibilidad y mapa de uso. El propietario aprueba solo lo que cambia lo que ve el cliente o el vocabulario.</li>
+<li><strong>Qué plantilla de política entra en la fase 1.</strong> Recomendación: Presencia estándar v1 (oficinas y comercios, bajo riesgo de fraude), porque L1 mínimo no necesita el refuerzo de G3 y G4 en el primer piloto <span class="b nv">NV</span>.</li>
+<li><strong>Si se precargan rutinas de sector.</strong> Recomendación: Sí, solo las 14 con fuente leída, sin frecuencias ni tiempos, rotuladas "borrador a validar" y con la atribución de cada fuente.</li>
+<li><strong>Cómo tratar el texto del INSST.</strong> Recomendación: Citar y enlazar, sin reformular consejos de seguridad. Un abogado debe confirmar el alcance de las cinco condiciones antes de copiar extractos.</li>
+<li><strong>Si se precargan valores de convenio.</strong> Recomendación: No en la primera versión, como ya dice L4. Ofrecer el campo de fuente con una sugerencia y enlace al BOE.</li>
+<li><strong>Si se crea el sector de atención al cliente y servicio de campo en el mapa de campos.</strong> Recomendación: Sí, antes de publicar <code>SEC-ATC</code>. Hoy es una composición propuesta, sin base en el mapa de 55 sectores <span class="b v">V</span>.</li>
+<li><strong>Cómo se elige una plantilla: galería o asistente de preguntas.</strong> Recomendación: Galería con filtros en E2 (maqueta 10). Estudiar <code>questionnaire</code> como asistente más adelante, tras leer la licencia de su código <span class="b nv">NV</span>.</li>
+</ol>
+<p><strong>Qué debe validar un diseñador humano.</strong> La jerarquía y la densidad de las plantillas, las miniaturas de la galería, el vocabulario de los nombres y la iconografía. <strong>Qué debe validar un usuario del campo.</strong> Que un supervisor elige una plantilla entre las cinco de sector en menos de un minuto, entiende qué es un suelo y sabe qué puede cambiar. Un abogado debe revisar los textos de los banners legales y los valores por defecto de L4 y L5 antes de mostrarlos a clientes.</p>
+<h2>Anexo A. Nombres exactos de los 70 bloques de gráficas</h2>
+<p>Leídos en el registro <code>new-york-v4</code> <span class="b v">V</span>. Cada nombre completo es <code>chart-</code> más la familia más el sufijo.</p>
+<table>
+<thead>
+<tr>
+<th>Familia</th>
+<th>Sufijos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>area</td>
+<td>axes, default, gradient, icons, interactive, legend, linear, stacked-expand, stacked, step</td>
+</tr>
+<tr>
+<td>bar</td>
+<td>active, default, horizontal, interactive, label-custom, label, mixed, multiple, negative, stacked</td>
+</tr>
+<tr>
+<td>line</td>
+<td>default, dots-colors, dots-custom, dots, interactive, label-custom, label, linear, multiple, step</td>
+</tr>
+<tr>
+<td>pie</td>
+<td>donut-active, donut-text, donut, interactive, label-custom, label-list, label, legend, separator-none, simple, stacked</td>
+</tr>
+<tr>
+<td>radar</td>
+<td>default, dots, grid-circle-fill, grid-circle-no-lines, grid-circle, grid-custom, grid-fill, grid-none, icons, label-custom, legend, lines-only, multiple, radius</td>
+</tr>
+<tr>
+<td>radial</td>
+<td>grid, label, shape, simple, stacked, text</td>
+</tr>
+<tr>
+<td>tooltip</td>
+<td>default, indicator-line, indicator-none, label-none, label-custom, label-formatter, formatter, icons, advanced</td>
+</tr>
+</tbody>
+</table>
+<h2>Anexo B. Fuentes consultadas</h2>
+<p>Registro de shadcn (<code>ui.shadcn.com/r/index.json</code>, <code>ui.shadcn.com/r/styles/new-york-v4/registry.json</code>, páginas de documentación), <code>raw.githubusercontent.com/shadcn-ui/ui</code> (LICENSE.md y <code>apps/v4/registry.json</code>), <code>registry.npmjs.org</code> (versiones y licencias de las bibliotecas de la sección 2.3), <code>onetonline.org/help/license</code>, <code>boe.es/informacion/aviso_legal</code>, los informes A, H, I, M y N de <code>docs/descubrimiento/</code>, <code>PANELES_POR_LINEA.md</code>, los documentos 02 de <code>docs/paquetes_lineas/</code>, <code>docs/mapas_de_campos/</code>, <code>tokens.css</code>, <code>PLAN_FASE_1.md</code> y <code>CLAUDE.md</code>. No se consultó la API de GitHub. Las rutas probadas de ESCO y del INSST devolvieron 404, de modo que sus condiciones siguen en <span class="b r">R</span>.</p></section></body></html>

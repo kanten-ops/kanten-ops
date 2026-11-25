@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Maqueta 13 · Formulario de regla de turno de L4 con fuente declarada" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 13 · Formulario de regla de turno de L4 con fuente declarada</title><desc>Regla de preaviso con valor de plataforma, ajuste del cliente, fuente obligatoria, gravedad sin bloqueo y regímenes alternativos apagados.</desc>
+<rect x="0" y="0" width="960" height="640" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="960" height="26" rx="0" fill="#12262B" stroke="none" stroke-width="1" />
+<text x="12" y="18" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Maqueta 13 · Formulario de regla de turno de L4 con fuente declarada</text>
+<rect x="0" y="26" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="34" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="67" y="52" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<text x="140" y="53" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Turnos › Reglas › Preaviso de cambios de turno</text>
+<rect x="871.606" y="37" width="76.3937" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="880.606" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Delegación</text>
+<rect x="771.859" y="37" width="93.7469" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="780.859" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Tipos de turno</text>
+<rect x="711.739" y="37" width="54.1203" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="720.739" y="51.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">Reglas</text>
+<rect x="12" y="82" width="936" height="34" rx="8" fill="#FBE7DA" stroke="#B23F0C" stroke-width="1.5" />
+<rect x="24" y="95" width="12" height="9" rx="2" fill="#B23F0C" stroke="none" stroke-width="0" />
+<path d="M27 95 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#B23F0C" stroke-width="1.6"/>
+<text x="44" y="104" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Los avisos son orientativos y no certifican cumplimiento de ley ni de convenio. Este aviso no se puede quitar.</text>
+<rect x="12" y="124" width="640" height="474" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="26" y="148" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Valor de plataforma</text>
+<text x="274" y="148" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">5 días</text>
+<rect x="348" y="132" width="76.8375" height="22" rx="11" fill="#EAF0F0" stroke="#44595E" stroke-width="1" />
+<text x="357" y="146.85" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Plataforma</text>
+<text x="468" y="148" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">versión 1</text>
+<text x="26" y="182" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Ajuste del cliente</text>
+<rect x="274" y="163" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="284" y="181.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">7</text>
+<rect x="386.617" y="163" width="37.3828" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="405.309" y="181" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">días</text>
+<rect x="436" y="166" width="55.975" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="445" y="180.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Cliente</text>
+<text x="274" y="204" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Rango de cordura: 0 a 60 días (ejemplo).</text>
+<text x="26" y="238" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Fuente declarada (obligatoria)</text>
+<rect x="274" y="219" width="364" height="56" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="284" y="239" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Acuerdo de empresa, cláusula 4 (ejemplo)</text>
+<text x="284" y="258" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sin fuente no se puede guardar.</text>
+<text x="26" y="304" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Documento con huella</text>
+<rect x="274" y="285" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="349" y="304" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">Adjuntar archivo</text>
+<text x="436" y="304" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Opcional. Se registra su SHA-256.</text>
+<text x="26" y="348" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Gravedad del aviso</text>
+<rect x="274" y="329" width="84.0938" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="316.047" y="346.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">Informativo</text>
+<rect x="362.094" y="329" width="52.6719" height="26" rx="5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1.2" />
+<text x="388.43" y="346.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Aviso</text>
+<rect x="418.766" y="329" width="88.0656" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="462.798" y="346.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">Aviso fuerte</text>
+<rect x="516.831" y="331" width="111.698" height="22" rx="11" fill="#F6F9F9" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="524.831" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Bloqueo: no existe</text>
+<text x="26" y="388" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Delegable a los centros</text>
+<rect x="274" y="372" width="38" height="20" rx="10" fill="#EAF0F0" stroke="#44595E" stroke-width="1.4" />
+<circle cx="284" cy="382" r="7" fill="#44595E"/>
+<text x="320" y="387" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">No</text>
+<line x1="20" y1="418" x2="644" y2="418" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="442" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Regímenes alternativos (apagados por defecto, cada uno exige fuente)</text>
+<rect x="26" y="451" width="38" height="20" rx="10" fill="#EAF0F0" stroke="#44595E" stroke-width="1.4" />
+<circle cx="36" cy="461" r="7" fill="#44595E"/>
+<text x="78" y="466" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Cambio de turno (RD 1561, art. 19)</text>
+<text x="482" y="466" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Exige fuente</text>
+<rect x="26" y="479" width="38" height="20" rx="10" fill="#EAF0F0" stroke="#44595E" stroke-width="1.4" />
+<circle cx="36" cy="489" r="7" fill="#44595E"/>
+<text x="78" y="494" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Jornada fraccionada (RD 1561, art. 22)</text>
+<text x="482" y="494" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Exige fuente</text>
+<rect x="26" y="507" width="38" height="20" rx="10" fill="#EAF0F0" stroke="#44595E" stroke-width="1.4" />
+<circle cx="36" cy="517" r="7" fill="#44595E"/>
+<text x="78" y="522" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Empleados de fincas urbanas (RD 1561, art. 3)</text>
+<text x="482" y="522" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Exige fuente</text>
+<rect x="26" y="535" width="38" height="20" rx="10" fill="#EAF0F0" stroke="#44595E" stroke-width="1.4" />
+<circle cx="36" cy="545" r="7" fill="#44595E"/>
+<text x="78" y="550" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Guardas y vigilantes (RD 1561, art. 4)</text>
+<text x="482" y="550" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Exige fuente</text>
+<rect x="664" y="124" width="284" height="474" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="678" y="148" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Vista previa de impacto</text>
+<text x="678" y="170" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Con 7 días, 9 celdas futuras</text>
+<text x="678" y="187" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">generarían un aviso nuevo, en</text>
+<text x="678" y="204" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">2 sedes (ejemplo).</text>
+<text x="678" y="221" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Lo ya evaluado no cambia: cada</text>
+<text x="678" y="238" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">turno usa la versión vigente en</text>
+<text x="678" y="255" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">su fecha.</text>
+<text x="678" y="284" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Origen que verá el supervisor</text>
+<rect x="678" y="302" width="256" height="54" rx="6" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="688" y="322" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Preaviso de 7 días</text>
+<text x="688" y="342" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">Ajuste del cliente</text>
+<text x="678" y="378" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Versiones</text>
+<text x="678" y="400" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">v1 · plataforma · 5 días</text>
+<text x="678" y="420" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">v2 · cliente · 7 días · borrador</text>
+<rect x="678" y="454" width="100" height="34" rx="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="728" y="476" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">Descartar</text>
+<rect x="786" y="454" width="148" height="34" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="860" y="476" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Proponer v2</text>
+<text x="678" y="510" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Una versión nueva de plataforma</text>
+<text x="678" y="525" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">llega como propuesta y nunca</text>
+<text x="678" y="540" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">se adopta sola.</text>
+<rect x="0" y="610" width="960" height="30" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="629" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">El ajuste del cliente siempre se rotula como tal en cada aviso.</text>
+<rect x="760.052" y="614" width="187.948" height="22" rx="11" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.4" />
+<text x="772.052" y="629" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">EJEMPLO, DATOS SINTÉTICOS</text>
+</svg>

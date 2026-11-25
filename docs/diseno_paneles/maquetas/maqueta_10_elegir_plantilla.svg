@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Maqueta 10 · Elegir plantilla de panel (Administrador del tenant)" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 10 · Elegir plantilla de panel (Administrador del tenant)</title><desc>Galería de plantillas con filtros por rol, línea y sector, miniaturas de las ranuras y plantillas bloqueadas si falta una línea.</desc>
+<rect x="0" y="0" width="960" height="640" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="960" height="26" rx="0" fill="#12262B" stroke="none" stroke-width="1" />
+<text x="12" y="18" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Maqueta 10 · Elegir plantilla de panel (Administrador del tenant)</text>
+<rect x="0" y="26" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="34" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="67" y="52" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<text x="140" y="53" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Configuración › Paneles › Elegir plantilla</text>
+<rect x="842.755" y="37" width="105.245" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="851.755" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">3 Crear borrador</text>
+<rect x="742.717" y="37" width="94.0375" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="751.717" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">2 Previsualizar</text>
+<rect x="680.744" y="37" width="55.9734" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="689.744" y="51.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">1 Elegir</text>
+<rect x="12" y="82" width="224" height="458" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="24" y="106" font-size="14" font-weight="700" fill="#12262B" text-anchor="start">Filtrar plantillas</text>
+<text x="24" y="130" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Rol</text>
+<rect x="24" y="138" width="77.1547" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="33" y="152.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">Supervisor</text>
+<rect x="107.155" y="138" width="74.2625" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="116.155" y="152.85" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Dispatcher</text>
+<rect x="24" y="166" width="90.9813" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="33" y="180.85" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Administrador</text>
+<rect x="120.981" y="166" width="72.8063" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="129.981" y="180.85" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Recepción</text>
+<text x="24" y="214" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Líneas activas del cliente</text>
+<rect x="24" y="222" width="59.8078" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="31" y="236.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L1 activa</text>
+<rect x="87.8078" y="222" width="62.4937" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="94.8078" y="236.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L2 activa</text>
+<rect x="154.302" y="222" width="63.0047" height="22" rx="11" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="161.302" y="236.85" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">L4 activa</text>
+<rect x="24" y="252" width="77.325" height="22" rx="11" fill="#F6F9F9" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="31" y="267" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L3 no activa</text>
+<rect x="105.325" y="252" width="77.2188" height="22" rx="11" fill="#F6F9F9" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="112.325" y="267" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L5 no activa</text>
+<rect x="24" y="280" width="110.081" height="22" rx="11" fill="#F6F9F9" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="31" y="295" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L6 requiere puerta</text>
+<text x="24" y="330" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Sector de arranque</text>
+<circle cx="30" cy="350" r="6" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1.5"/>
+<circle cx="30" cy="350" r="3" fill="#0B7A6F"/>
+<text x="42" y="354" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Todos</text>
+<circle cx="30" cy="376" r="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.5"/>
+<text x="42" y="380" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Limpieza con varios centros</text>
+<circle cx="30" cy="402" r="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.5"/>
+<text x="42" y="406" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Jardinería y zonas verdes</text>
+<circle cx="30" cy="428" r="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.5"/>
+<text x="42" y="432" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Almacén con plantilla mixta</text>
+<circle cx="30" cy="454" r="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.5"/>
+<text x="42" y="458" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Atención y servicio de campo</text>
+<circle cx="30" cy="480" r="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.5"/>
+<text x="42" y="484" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Mantenimiento técnico</text>
+<rect x="248" y="82" width="224" height="216" rx="10" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<rect x="264" y="96" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="361" y="96" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="264" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="361" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="264" y="128" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="328.667" y="128" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="393.333" y="128" width="62.6667" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="264" y="144" width="192" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<text x="264" y="194" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Supervisor de sede</text>
+<text x="264" y="228" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">PNL-L1-SUP</text>
+<text x="264" y="248" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor</text>
+<text x="264" y="266" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1</text>
+<text x="264" y="284" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">8 widgets · 3 con suelo</text>
+<rect x="488" y="82" width="224" height="216" rx="10" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<rect x="504" y="96" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="601" y="96" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="504" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="601" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="504" y="128" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="568.667" y="128" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="633.333" y="128" width="62.6667" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="504" y="144" width="192" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<text x="504" y="194" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Supervisor de rondas</text>
+<text x="504" y="228" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">PNL-L2-SUP</text>
+<text x="504" y="248" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor</text>
+<text x="504" y="266" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1, L2</text>
+<text x="504" y="284" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">8 widgets · 3 con suelo</text>
+<rect x="728" y="82" width="224" height="216" rx="10" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2.6" />
+<rect x="744" y="96" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="841" y="96" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="744" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="841" y="112" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="744" y="128" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="841" y="128" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="744" y="144" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="808.667" y="144" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="873.333" y="144" width="62.6667" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="744" y="160" width="192" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<text x="744" y="194" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Limpieza con varios centros</text>
+<text x="744" y="228" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">SEC-LIM</text>
+<text x="744" y="248" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor de sede</text>
+<text x="744" y="266" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1, L2, L4 y apoyo</text>
+<text x="744" y="284" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">10 widgets · 3 con suelo</text>
+<rect x="882.533" y="268" width="57.4672" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="891.533" y="283" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">Elegida</text>
+<rect x="248" y="310" width="224" height="216" rx="10" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<rect x="264" y="324" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="361" y="324" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="264" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="361" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="264" y="356" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="361" y="356" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="264" y="372" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="328.667" y="372" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="393.333" y="372" width="62.6667" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="264" y="388" width="192" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<text x="264" y="422" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Jardinería y zonas verdes</text>
+<text x="264" y="456" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">SEC-JAR</text>
+<text x="264" y="476" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor de cuadrilla</text>
+<text x="264" y="494" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1, L2, L4 y apoyo</text>
+<text x="264" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">10 widgets · 4 con suelo</text>
+<rect x="488" y="310" width="224" height="216" rx="10" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<rect x="504" y="324" width="95" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="601" y="324" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="504" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="601" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="504" y="356" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="568.667" y="356" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="633.333" y="356" width="62.6667" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<rect x="504" y="372" width="192" height="13" rx="3" fill="#D6E9E6" stroke="#0B7A6F" stroke-width="1" />
+<text x="504" y="422" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Almacén con plantilla mixta</text>
+<text x="504" y="456" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">SEC-ALM</text>
+<text x="504" y="476" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor de turno</text>
+<text x="504" y="494" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1, L4 y apoyo</text>
+<text x="504" y="512" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">8 widgets · 3 con suelo</text>
+<rect x="728" y="310" width="224" height="216" rx="10" fill="#F6F9F9" stroke="#44595E" stroke-width="1.2" stroke-dasharray="5 4" />
+<rect x="744" y="324" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1" />
+<rect x="841" y="324" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="744" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="841" y="340" width="95" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="744" y="356" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="808.667" y="356" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<rect x="873.333" y="356" width="62.6667" height="13" rx="3" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1" />
+<rect x="744" y="372" width="192" height="13" rx="3" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="1" />
+<text x="744" y="422" font-size="13" font-weight="700" fill="#44595E" text-anchor="start">Mantenimiento técnico</text>
+<text x="744" y="456" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">SEC-MAN</text>
+<text x="744" y="476" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor de mantenimiento</text>
+<text x="744" y="494" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Líneas: L1, L3 y apoyo</text>
+<text x="744" y="512" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">Requiere L3, que no está activada</text>
+<rect x="248" y="548" width="700" height="48" rx="8" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="262" y="569" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Elegir una plantilla crea un borrador. No cambia nada hasta que publiques.</text>
+<text x="262" y="586" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Verde claro en la miniatura: suelo de plataforma, no se quita.</text>
+<rect x="786" y="556" width="150" height="32" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="861" y="576" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Previsualizar</text>
+<rect x="12" y="548" width="224" height="48" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="24" y="568" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Se muestran plantillas de</text>
+<text x="24" y="584" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">las líneas activas del cliente.</text>
+<rect x="0" y="610" width="960" height="30" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="629" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Paso 1 de 3. Los datos de la pantalla son de ejemplo.</text>
+<rect x="760.052" y="614" width="187.948" height="22" rx="11" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.4" />
+<text x="772.052" y="629" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">EJEMPLO, DATOS SINTÉTICOS</text>
+</svg>

@@ -1,0 +1,992 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Dossier de preguntas para los abogados de Kanten Ops</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+ table{font-size:8pt} h2{page-break-after:avoid} td,th,li,p{overflow-wrap:break-word} code{word-break:break-all}</style></head><body><section><p class="note">Kanten Ops</p><h1>Dossier de preguntas para los abogados de Kanten Ops</h1>
+<p>Versión 0.1, borrador para el propietario, 25 de noviembre de 2026. Este dossier prepara la contratación y el encargo de los especialistas jurídicos. <strong>No es asesoramiento legal</strong>: marca y resume lo que parece aplicable y formula preguntas, y ninguna respuesta de estas páginas sustituye el dictamen de un abogado. Marcas: <span class="b v">V</span> leído en texto oficial de boe.es o eur-lex.europa.eu el 25 de noviembre de 2026 al preparar este dossier, <span class="b r">R</span> fuente secundaria o dato que afirma otro documento del repositorio, <span class="b nv">NV</span> sin verificar, y <span class="b pd">por definir</span> decisión pendiente. Todo lo que este dossier propone es <span class="b nv">NV</span> aunque la frase no lo repita. No contiene cifras de dinero.</p>
+<h2>1. Resumen de una página</h2>
+<p><strong>Cuántos hacen falta.</strong> Seis especialistas en España y, más adelante, uno por cada país de América donde se venda: protección de datos, derecho laboral, mercantil y contratos de servicios tecnológicos, propiedad industrial y marca, seguridad privada, y producto y normativa de equipos. Una misma firma puede cubrir dos de ellos, pero cada dictamen debe firmarlo quien domina la materia.</p>
+<p><strong>Por cuál empezar.</strong> Por protección de datos. La pregunta más cara del proyecto es si el hash que queda en el libro inmutable es dato personal y si el borrado criptográfico cumple el derecho de supresión. Esa respuesta cambia el esquema de la base de datos que se construye en las subetapas 1.1 y 1.2, y el plan ya registra que un abogado puede exigir otro diseño de supresión con probabilidad media y efecto alto [R, <code>PLAN_FASE_1.md</code> sección 10]. Cada semana de retraso encarece el cambio.</p>
+<p><strong>En qué orden.</strong></p>
+<ol>
+<li><strong>Ola 1, ahora:</strong> protección de datos, mercantil y propiedad industrial. El mercantil constituye la sociedad, sin la cual no se firma un contrato, no se registra la marca ni se publica el sitio (aprobación 10 y aviso legal con denominación, domicilio y NIF [V, Ley 34/2002, art. 10.1]). El de marca ya tiene brief propio y plazos largos, y desbloquea el nombre, el dominio y el sitio.</li>
+<li><strong>Ola 2, antes de abrir la subetapa 1.6:</strong> laboralista. Comparte con protección de datos la aprobación 11 y el texto informativo a trabajadores, de modo que conviene coordinarlos. Su consulta sobre el peso probatorio del informe es la hipótesis V7 del plan de verificación <span class="b r">R</span>.</li>
+<li><strong>Ola 3, antes del piloto:</strong> producto y equipos, porque un préstamo de piloto cuenta como comercialización a efectos de residuos [V según <code>K_modelos_de_propiedad.md</code>].</li>
+<li><strong>Ola 4:</strong> seguridad privada, antes de vender rondas (L2) o seguridad y emergencias (L6), que no entran en la fase 1; y abogados locales, antes de abrir otros países.</li>
+</ol>
+<p><strong>Qué se obtiene.</strong> Sesenta y seis preguntas ordenadas por prioridad, 31 de P1, 28 de P2 y 7 de P3. P1 bloquea una aprobación o una decisión de diseño de su fase, P2 es importante y puede esperar a su fase, y P3 es útil. De las catorce aprobaciones de la fase 1, cinco dependen en lo esencial de un dictamen, seis dependen en parte y tres no dependen (anexo B). Ninguna respuesta se da por buena hasta que consta en una ficha escrita, fechada y firmada por el especialista (sección 5 y anexo A).</p>
+<h2>2. Mapa de especialistas</h2>
+<p>Las aprobaciones se numeran como en la sección 11 de <code>docs/PLAN_FASE_1.md</code>. Las fases usan estas etiquetas: antes de datos reales (subetapa 1.6), antes del piloto (subetapa 1.8), antes de producción, antes de publicar el sitio web, antes de otros países y antes de L2 o L6.</p>
+<table>
+<thead>
+<tr>
+<th>Especialista</th>
+<th>Por qué se necesita</th>
+<th>Qué desbloquea</th>
+<th>Cuándo hace falta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Protección de datos</strong> (RGPD, LOPDGDD, Reglamento de IA en lo que toca a datos)</td>
+<td>Kanten guarda posiciones, fichajes y datos de trabajadores. El diseño de supresión, el reparto cliente y encargada, el uso de datos del piloto y la decisión automatizada son preguntas que solo él responde</td>
+<td>11 (encargo, texto informativo, supresión, cláusula de datos), 13, 12 y 14 en lo que toca a proveedores y transferencias, recorte 1 de la aprobación 8</td>
+<td>Antes de datos reales, y cuanto antes para el esquema. Parte antes de publicar el sitio</td>
+</tr>
+<tr>
+<td><strong>Laboralista</strong></td>
+<td>El producto genera el registro de jornada, controla a personas y puede alimentar sanciones. Hay norma nueva (Real Decreto 723/2026) y un proyecto de real decreto de registro digital sin aprobar</td>
+<td>11 (parte laboral), 13, recortes 1 y 8 de la aprobación 8, hipótesis V7</td>
+<td>Antes de datos reales y antes del piloto. Modelo G antes de ofrecerlo</td>
+</tr>
+<tr>
+<td><strong>Mercantil y contratos de servicios tecnológicos</strong></td>
+<td>No existe sociedad, ni Términos de Servicio, ni contrato de piloto, ni política de custodia. Es quien convierte las decisiones del propietario en contratos válidos</td>
+<td>10, 13, 6 y 7 en parte, 12; aviso legal del sitio</td>
+<td>Ahora para la sociedad. Contratos antes del piloto y de producción</td>
+</tr>
+<tr>
+<td><strong>Propiedad industrial y marca</strong> (brief propio: <code>docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md</code>)</td>
+<td>El nombre Kanten y los de las capas no están comprobados en ningún registro, y kantenops.com figura registrado desde el 15 de noviembre de 2026 por un titular por aclarar [V, RDAP según <code>PLAN_SITIO_WEB.md</code>]</td>
+<td>10 (dominio de las placas), 2 como cautela, decisiones A2 y A3 del sitio</td>
+<td>Antes de publicar el sitio y antes de grabar un lote de producción</td>
+</tr>
+<tr>
+<td><strong>Seguridad privada</strong> (Ley 5/2014)</td>
+<td>Los artículos 5.1.a, 5.1.g, 5.2, 7.1 y 41.1.e sitúan las rondas de vigilancia y la monitorización de señales de seguridad en actividad reservada <span class="b v">V</span>. Afecta a L2 y L6, no a L1</td>
+<td>Ninguna de las 14 en la fase 1. Condiciona el orden de líneas tras la fase 1</td>
+<td>Antes de vender L2 y antes de activar L6</td>
+</tr>
+<tr>
+<td><strong>Producto y normativa de equipos</strong> (CE, RED, RoHS, RAEE, baterías, ciberresiliencia, productos defectuosos)</td>
+<td>Kanten compra, presta, alquila o vende placas, lectores y terminales, y su software puede ser producto. Ser distribuidora o fabricante cambia sus obligaciones</td>
+<td>5 (hardware del piloto), 10, 12, 13 (acta de préstamo)</td>
+<td>Antes del piloto y antes de grabar un lote de producción</td>
+</tr>
+<tr>
+<td><strong>Abogado local por país</strong> (Colombia, Chile y otros)</td>
+<td>Cada país tiene su ley de datos, su registro de jornada y su régimen de seguridad privada. Nada de esto se leyó en fuente primaria [NV, <code>I_fuentes_de_seguridad_laboral_america.md</code>]</td>
+<td>Ninguna de las 14</td>
+<td>Antes de otros países</td>
+</tr>
+</tbody>
+</table>
+<p>Cuatro profesionales que no son abogados completan el mapa y quedan fuera de este dossier: un técnico de prevención para L6 [R, <code>L6 06_legal_y_datos.md</code>], un corredor de seguros para las pólizas, la gestoría para la facturación certificada que el plan fecha el 1 de enero de 2027 [R, <code>PLAN_FASE_1.md</code> sección 10] y la persona técnica independiente de la aprobación 6.</p>
+<h2>3. Preguntas por especialista</h2>
+<p><strong>Cómo leer las tablas.</strong> Cada fila lleva el identificador de la pregunta, la prioridad con su fase (P1 bloquea una aprobación o una decisión de diseño de esa fase, P2 es importante y P3 es útil), la pregunta con su contexto, el documento de origen, la decisión de Kanten que depende de la respuesta y la respuesta que se necesita. «Aprob.» remite a la sección 11 del plan de la fase 1.</p>
+<p><strong>Siglas de origen.</strong> PF1 <code>docs/PLAN_FASE_1.md</code>. K <code>docs/descubrimiento/K_modelos_de_propiedad.md</code>. IA <code>docs/NOTA_DISENO_CAPA_IA.md</code>. L1 a L6 <code>docs/paquetes_lineas/Lx_*/06_legal_y_datos.md</code>, con el número de la sección. LT <code>docs/paquetes_lineas/README.md</code>. WEB <code>docs/PLAN_SITIO_WEB.md</code>. PAN <code>docs/diseno_paneles/PANELES_POR_LINEA.md</code>. MARCA <code>docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md</code> y <code>BUSQUEDA_PRELIMINAR_MARCA.md</code>. COR <code>docs/CORRECCIONES_APLICADAS_2026-11-24.md</code>. AM <code>docs/descubrimiento/I_fuentes_de_seguridad_laboral_america.md</code>. HW <code>docs/estudios_sector/hardware_estudio_exhaustivo.md</code>. G <code>docs/descubrimiento/G_bancos_de_datos_abiertos.md</code>. PVE <code>docs/PLAN_VERIFICACION_Y_ESCALAMIENTO.md</code>. CL <code>CLAUDE.md</code>.</p>
+<h3>3.1 Protección de datos</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prioridad y fase</th>
+<th>Pregunta y contexto</th>
+<th>Origen</th>
+<th>Decisión que depende</th>
+<th>Respuesta que se necesita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td><strong>P1</strong>, antes de datos reales y antes de congelar el esquema</td>
+<td>¿El hash seudonimizado que queda en el libro tras destruir la clave del trabajador es dato personal? El libro solo guarda <code>worker_ref</code>, no admite cambios, y el considerando 26 del RGPD valora la identificabilidad con todos los medios razonables <span class="b v">V</span>. Las directrices del CEPD sobre cadenas de bloques no se han leído <span class="b nv">NV</span></td>
+<td>PF1 §7; K §5.7 p.1; L1 §5 p.3</td>
+<td>Esquema de <code>trabajador_pii</code> y <code>ledger</code>; aprob. 11</td>
+<td>Sí o no, con fundamento. Si es sí, qué más debe salir del libro y con qué base se conserva lo demás</td>
+</tr>
+<tr>
+<td>D2</td>
+<td><strong>P1</strong>, antes de datos reales</td>
+<td>¿Basta destruir la clave de los datos personales de un trabajador (borrado criptográfico) para cumplir una supresión, o hace falta eliminar las tablas? El art. 17.3.b RGPD exime si la conservación es obligación legal <span class="b v">V</span>, el art. 34.9 ET impone cuatro años de registro <span class="b v">V</span> y el art. 32 LOPDGDD exige bloquear al suprimir y admite una copia segura con evidencia si el sistema no permite bloquear <span class="b v">V</span></td>
+<td>PF1 §7; K §5.2; L3 §1</td>
+<td>Diseño de supresión; riesgo «el abogado exige cambiar el diseño»</td>
+<td>Una de tres: basta, basta con bloqueo previo, o no basta y se propone alternativa</td>
+</tr>
+<tr>
+<td>D3</td>
+<td><strong>P1</strong>, antes de datos reales</td>
+<td>¿Qué es Kanten en cada tratamiento: encargada, responsable (facturación, seguridad de la plataforma, medición de uso) o corresponsable de las reglas de integridad? El art. 28.10 RGPD hace responsable al encargado que decide fines y medios <span class="b v">V</span></td>
+<td>K §5.7 p.3; L1 §5 p.1</td>
+<td>Estructura del contrato de encargo y del registro de actividades; aprob. 11</td>
+<td>Tabla tratamiento, papel de Kanten y base</td>
+</tr>
+<tr>
+<td>D4</td>
+<td><strong>P1</strong>, antes de datos reales</td>
+<td>¿Puede Kanten medir como encargada métricas técnicas agregadas (uso, errores, sincronización, tasa de revisiones por zona y dispositivo) sin pasar a responsable, con qué cláusula, qué umbral de agregación y qué prueba de anonimización?</td>
+<td>K §5.4 a §5.7; IA §8</td>
+<td>Anexo de métricas del contrato; registro técnico agregado del piloto</td>
+<td>Sí o no, texto mínimo de la cláusula y umbral</td>
+</tr>
+<tr>
+<td>D5</td>
+<td><strong>P1</strong>, antes del piloto</td>
+<td>¿Cómo se redacta la cláusula que permite evaluar y mejorar con datos del piloto (resultados de revisión del supervisor, motivos, versión de reglas) y qué base la sostiene, si el consentimiento del trabajador es base frágil por el desequilibrio laboral [V según IA, AEPD]? ¿Es Kanten encargada o responsable de ese uso, y hay que informar a la representación?</td>
+<td>IA §8, §10.2 p.3; PF1 §2.5 y Anexo A; K §5.4</td>
+<td>Aprob. 11 y 13; recogida de datos del piloto</td>
+<td>Cláusula, papel de Kanten y aviso a la representación; o decisión de no recoger</td>
+</tr>
+<tr>
+<td>D6</td>
+<td><strong>P1</strong>, antes de datos reales</td>
+<td>¿El nivel de garantía con sus motivos y la cola de revisión del supervisor son una decisión automatizada o elaboración de perfiles del art. 22 RGPD <span class="b v">V</span>? La AEPD dice que la presencia formal de una persona no excluye el art. 22 y que la supervisión debe ser material [V según IA, nota de 7 de octubre de 2026]</td>
+<td>IA §9; PF1 §2.3 recorte 1; L1 §5 p.4</td>
+<td>Aprob. 8 (recorte 1); diseño de la cola de revisión</td>
+<td>Sí o no, y requisitos de la revisión humana (tiempo, autoridad, registro de discrepancias)</td>
+</tr>
+<tr>
+<td>D7</td>
+<td><strong>P1</strong>, antes de datos reales</td>
+<td>¿Qué contrato y qué mecanismo de transferencia exige cada proveedor que toque datos personales (base de datos, alojamiento de la PWA, correo, monitorización de errores, dispositivos reales de prueba, sellado de tiempo)? La región de la base propuesta es de la UE, pero otros proveedores pueden transferir fuera <span class="b nv">NV</span></td>
+<td>L1 §5 p.2; PF1 aprob. 3, 12 y 14</td>
+<td>Aprob. 3, 12 y 14</td>
+<td>Lista de proveedores admisibles con su contrato y su mecanismo</td>
+</tr>
+<tr>
+<td>D8</td>
+<td><strong>P1</strong>, antes de datos reales</td>
+<td>¿Qué debe decir el texto informativo a trabajadores y representantes sobre la posición al fichar y la geocerca circular? ¿El resultado de la geocerca al tocar la placa es geolocalización del art. 90 LOPDGDD, que exige información previa, expresa, clara e inequívoca <span class="b v">V</span>?</td>
+<td>L2 §2 y §4 p.4; L1 §2; PF1 §2.5</td>
+<td>Aprob. 11 (texto informativo); aviso en el móvil</td>
+<td>Texto por capas y sí o no sobre el art. 90</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>P2, antes del piloto</td>
+<td>¿Quién hace la evaluación de impacto del art. 35 RGPD de L1, el cliente o Kanten, y basta una plantilla de Kanten? ¿Debe Kanten evaluar sus propios tratamientos?</td>
+<td>L1 §2; L2 §2; L4 §8</td>
+<td>Kit del cliente; aprob. 13</td>
+<td>Reparto y contenido mínimo de la plantilla</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>P2, antes del piloto</td>
+<td>¿Qué plazos son defendibles para posición, IP, dispositivo y navegador, distintos de los cuatro años del registro, y para el registro técnico agregado, hoy <span class="b pd">por definir</span>?</td>
+<td>L1 §2; PF1 §2.5; L5 §3</td>
+<td>Tabla de retención</td>
+<td>Plazo por categoría o criterio para fijarlo</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>P2, antes de producción</td>
+<td>¿Qué plazo contractual de aviso de Kanten al cliente es compatible con las 72 horas del responsable [V, art. 33.1] y con el aviso «sin dilación indebida» del encargado [V, art. 33.2]? ¿Cómo se unifica con la notificación del art. 14 del Reglamento de Ciberresiliencia, aplicable desde el 11 de septiembre de 2026 <span class="b v">V</span>?</td>
+<td>K §5.6 cl.17; L5 §9 p.12</td>
+<td>Anexo de seguridad; procedimiento de incidentes; aprob. 12</td>
+<td>Plazo en horas y un solo flujo de notificación</td>
+</tr>
+<tr>
+<td>D12</td>
+<td>P2, antes del piloto</td>
+<td>¿Es lícito ordenar el borrado local de los datos de la app en el móvil personal del trabajador (kill switch), y qué debe decir la política de uso? El art. 87 LOPDGDD cubre dispositivos facilitados por el empleador <span class="b v">V</span>, y el móvil personal queda en zona gris <span class="b r">R</span></td>
+<td>L1 §2; PF1 §8.1</td>
+<td>Diseño del kill switch; aprob. 13</td>
+<td>Sí o no, y límites (solo el contenedor de la app)</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>P2, antes de L3 y L5</td>
+<td>¿Qué compromisos de producto y de contrato bastan para la política de no biometría (fotos, firma táctil, voz, lectores de terceros)? ¿En qué estado queda la guía de la AEPD de 2023, que la Audiencia Nacional habría anulado por razones formales [R, sentencia no leída]?</td>
+<td>K §5.3; L3 §1; COR §2</td>
+<td>ToS; diseño de la firma en L3</td>
+<td>Texto de cláusula y si la firma por trazos es dato biométrico</td>
+</tr>
+<tr>
+<td>D14</td>
+<td>P2, antes de datos de voz (E2)</td>
+<td>¿Qué consentimiento, retención y revocación exige grabar un corpus de voz a voluntarios ajenos a los clientes, y qué cubre el dictado en servidor propio de la UE con borrado del audio al transcribir? ¿Entra el pulsar y hablar en el art. 89 LOPDGDD?</td>
+<td>IA §6.1 V1, §8</td>
+<td>Aprobación de E2; fuera de la fase 1</td>
+<td>Modelo de consentimiento y sí o no sobre el art. 89</td>
+</tr>
+<tr>
+<td>D15</td>
+<td>P2, antes de cualquier puntuación y de L4</td>
+<td>¿Una regla de integridad escrita a mano es un sistema de IA y, si supervisa o evalúa trabajo, cae en el anexo III, punto 4.b del Reglamento de IA <span class="b v">V</span>? ¿Es Kanten proveedora? La fecha del alto riesgo del anexo III es el 2 de diciembre de 2027 [V, considerando del Reglamento 2026/1744, artículo no leído]</td>
+<td>IA §9, §10.2 p.8</td>
+<td>Funciones A0, F2, F3 y L4</td>
+<td>Clasificación y papel por función</td>
+</tr>
+<tr>
+<td>D16</td>
+<td>P2, antes de L5</td>
+<td>¿Qué base, qué información (art. 14 RGPD si el dato lo da un anfitrión) y qué retención de 30 días, propuesta por Kanten, sirven para visitantes y sustitutos?</td>
+<td>L5 §2 y §3</td>
+<td>Plantillas de L5</td>
+<td>Texto y plazo</td>
+</tr>
+<tr>
+<td>D17</td>
+<td>P3, antes de publicar el sitio</td>
+<td>¿Basta «sin cookies, sin terceros y sin analítica» para no necesitar banner (art. 22.2 de la Ley 34/2002 <span class="b v">V</span>)? ¿Qué base y plazo tiene el formulario de contacto?</td>
+<td>WEB §5.2, §5.3, §5.5</td>
+<td>A5 del sitio</td>
+<td>Sí o no, y texto de privacidad</td>
+</tr>
+<tr>
+<td>D18</td>
+<td>P3, antes del piloto</td>
+<td>¿Es proporcionado que el dispatcher vea nombres solo para asignar o avisar, que auditor y representación los vean enmascarados y que la plataforma acceda en soporte con motivo y consentimiento?</td>
+<td>PAN §3.2 y §8 p.5</td>
+<td>Diseño de paneles</td>
+<td>Matriz sí o no por rol</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Derecho laboral</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prioridad y fase</th>
+<th>Pregunta y contexto</th>
+<th>Origen</th>
+<th>Decisión que depende</th>
+<th>Respuesta que se necesita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td><strong>P1</strong>, antes de datos reales</td>
+<td>¿Qué debe contener hoy el registro de jornada que alimenta L1? El art. 34.9 ET exige registro diario con horario de inicio y fin, y cuatro años de conservación <span class="b v">V</span>. El real decreto digital sigue sin aprobarse según fuentes hasta el 21 de octubre, con dictamen crítico del Consejo de Estado el 23 de marzo de 2026 <span class="b r">R</span>. El Real Decreto-ley 39/2026 modifica el Estatuto sin mencionar el registro de jornada [V, búsqueda en el texto]</td>
+<td>L1 §1; COR #2</td>
+<td>Campos del evento y de la exportación; aprob. 8 y 11</td>
+<td>Lista de campos mínimos hoy, qué vigilar y cuándo revisar</td>
+</tr>
+<tr>
+<td>T2</td>
+<td><strong>P1</strong>, antes del piloto</td>
+<td>¿Puede un piloto con voluntarios correr en paralelo al registro vigente del cliente sin que el sistema de Kanten sea el registro legal? ¿Qué debe constar en el acuerdo con el cliente y con los trabajadores?</td>
+<td>PF1 §2.3 recorte 8, §2.4</td>
+<td>Aprob. 8 (recorte 8) y 13</td>
+<td>Sí o no, y condiciones</td>
+</tr>
+<tr>
+<td>T3</td>
+<td><strong>P1</strong>, antes del piloto</td>
+<td>¿Puede el cliente pedir que el trabajador fiche con su móvil personal? ¿Quién paga datos y batería? El art. 14 de la Ley 31/1995 impide cargar al trabajador el coste de las medidas de seguridad y salud [V según L6], y para el fichaje no se ha leído norma. ¿Qué alternativa mínima debe ofrecer?</td>
+<td>L1 §2 y §5 p.6; PF1 recorte 8</td>
+<td>Voluntariedad del piloto; kit informativo</td>
+<td>Condiciones: voluntariedad, alternativa y reparto de gastos</td>
+</tr>
+<tr>
+<td>T4</td>
+<td><strong>P1</strong>, antes del piloto</td>
+<td>¿El art. 3.2.k del Real Decreto 723/2026 obliga a informar por escrito de las reglas de L1 (emparejado de jornada, alertas, niveles de garantía) como sistema automatizado que decide jornada [V, BOE-A-2026-19200, en vigor a los veinte días de su publicación del 15 de septiembre]? El Real Decreto-ley 39/2026 aplica el capítulo II con independencia de la duración de la relación <span class="b v">V</span>, lo que importa a las suplencias</td>
+<td>IA §9; L1</td>
+<td>Ficha de transparencia por función; aprob. 11</td>
+<td>Sí o no por función y modelo de ficha</td>
+</tr>
+<tr>
+<td>T5</td>
+<td><strong>P1</strong>, antes del piloto</td>
+<td>¿Qué información y consulta previas a la representación son exigibles (art. 64.5.f ET sobre sistemas de organización y control del trabajo <span class="b v">V</span>, art. 64.4.d sobre algoritmos <span class="b v">V</span>, art. 20.3 <span class="b v">V</span>, arts. 87 a 91 LOPDGDD) y qué kit entrega Kanten al cliente?</td>
+<td>L1 §1; L4 §8; IA §9</td>
+<td>Kit del cliente; aprob. 13</td>
+<td>Pasos, plazos y documento</td>
+</tr>
+<tr>
+<td>T6</td>
+<td><strong>P1</strong>, antes de datos reales</td>
+<td>¿Cambia el peso probatorio ante la Inspección o un juzgado que un fichaje lleve nivel de garantía y motivos? ¿Qué expresiones se prohíben («prueba absoluta», «cumplimiento garantizado»)? Es la hipótesis V7, que pide opinión escrita favorable o matizada <span class="b r">R</span></td>
+<td>PVE V7; L1 §5 p.8</td>
+<td>Texto del informe y lenguaje comercial</td>
+<td>Opinión escrita y lista de frases permitidas y prohibidas</td>
+</tr>
+<tr>
+<td>T7</td>
+<td><strong>P1</strong>, antes de ofrecer el modelo G</td>
+<td>¿Es compatible el fichaje asistido por el supervisor (modelo G) con el art. 34.9 ET y con el borrador de real decreto? Una sola fuente secundaria dice que el borrador reservaría el registro a la propia persona con su identificación digital [R, fuente única]</td>
+<td>COR #3; L1 §1; HW §9 p.8</td>
+<td>Si G sigue como modelo estándar de la oferta Esencial</td>
+<td>Sí, no o con condiciones</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>P2, antes del piloto</td>
+<td>¿Es válida la corrección de horas solo por adición, con motivo, segunda aprobación y sin que nadie revise lo propio? ¿Qué consecuencias disciplinarias pueden o no apoyarse en un informe sin revisión humana?</td>
+<td>PF1 §8.1</td>
+<td>Diseño de correcciones y política de revisión</td>
+<td>Sí o no y límites de uso disciplinario</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>P2, antes de L5 y de los temporales de L1</td>
+<td>¿Qué responsabilidad asume Kanten si un cliente emplea a un suplente antes del alta en la Seguridad Social, y bastan la atestación del administrador, el registro inmutable de quién autorizó, el límite de 24 horas y el informe de recurrencia? Contexto: art. 139.1 LGSS y art. 22 LISOS [V según L5]</td>
+<td>L5 §5, §6, §9 p.2; CL §6</td>
+<td>ToS; política de uso aceptable</td>
+<td>Suficiente o no, y cláusulas adicionales</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>P2, antes del piloto</td>
+<td>Al instalar placas en centros del cliente, ¿es Kanten empresa concurrente (art. 24 de la Ley 31/1995 <span class="b v">V</span>, RD 171/2004 arts. 4, 9 y 10 [V según L1])? ¿Qué debe hacer antes de entrar y necesita servicio de prevención?</td>
+<td>L1 §3; HW §8.7</td>
+<td>Guía de instalación; acta de préstamo; aprob. 5 y 13</td>
+<td>Sí o no y lista mínima</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>P3, antes de L4</td>
+<td>Cuadrantes: conversión del descanso semanal, base del promedio nocturno, preaviso de cinco días, textos de descargo de los avisos y si un cambio publicado puede ser modificación sustancial. ¿Puede Kanten ofrecer plantillas por convenio o solo valores que el cliente declara con su fuente?</td>
+<td>L4 §6 y §8; CL §11</td>
+<td>Plantillas estándar de L4</td>
+<td>Respuesta por punto</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Mercantil y contratos de servicios tecnológicos</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prioridad y fase</th>
+<th>Pregunta y contexto</th>
+<th>Origen</th>
+<th>Decisión que depende</th>
+<th>Respuesta que se necesita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td><strong>P1</strong>, ahora</td>
+<td>¿Qué forma societaria, quién la constituye y cuándo? ¿Qué debe ser titular de marca, dominio, código, contratos y seguros? ¿Qué se hace con lo que el propietario registre antes a título personal?</td>
+<td>K §8 p.4; WEB §6</td>
+<td>Aprob. 10; firmar cualquier contrato</td>
+<td>Forma, calendario y cesión de lo previo</td>
+</tr>
+<tr>
+<td>M2</td>
+<td><strong>P1</strong>, antes de publicar el sitio</td>
+<td>Mientras no haya sociedad, ¿qué datos del prestador debe llevar el aviso legal (denominación, domicilio, correo, Registro Mercantil, NIF [V, art. 10.1 Ley 34/2002]) y puede mantenerse el sitio como prototipo privado?</td>
+<td>WEB §5.1, §5.5 p.1 y 2</td>
+<td>A5 y D10 del sitio</td>
+<td>Sí o no y texto</td>
+</tr>
+<tr>
+<td>M3</td>
+<td><strong>P1</strong>, antes del piloto</td>
+<td>¿Cómo se redacta la limitación de responsabilidad entre empresas sin excluir dolo ni negligencia grave, y cómo interactúa con el control de cláusulas abusivas y la Ley 7/1998 de condiciones generales <span class="b nv">NV</span>? Incluye excluir el valor probatorio y entregar evidencia sin sustituir libros oficiales</td>
+<td>K §3.8 p.2, §9 p.6; L1 §5 p.7</td>
+<td>Términos de Servicio; aprob. 13</td>
+<td>Estructura de límites válidos y cláusulas obligatorias</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>P2, antes de producción</td>
+<td>¿Qué cláusulas y atestaciones del administrador hacen vinculante el traslado al cliente de la responsabilidad por suplencias? ¿Qué puede preguntar aún una autoridad a Kanten?</td>
+<td>CL §6; L5 §6</td>
+<td>ToS; política de uso aceptable</td>
+<td>Texto y límite frente a terceros</td>
+</tr>
+<tr>
+<td>M5</td>
+<td><strong>P1</strong>, antes del piloto</td>
+<td>¿Qué figura es el préstamo con acta (comodato u otra) y qué cláusulas mínimas lleva: inventario por serie y chip, fecha de fin, conversión, época de claves, datos, daño y robo, seguro? ¿El piloto es servicio de ensayo exento del cambio de proveedor [V según K, art. 31.2 Reglamento de Datos]?</td>
+<td>K §3.7, §3.8 p.1; PF1 aprob. 13</td>
+<td>Aprob. 13; subetapa 1.8</td>
+<td>Plantilla de contrato de piloto y de acta</td>
+</tr>
+<tr>
+<td>M6</td>
+<td><strong>P1</strong>, antes de grabar un lote de producción</td>
+<td>¿Es válida la custodia de claves por Kanten con revocación al terminar el contrato? ¿Cómo se ofrecen transferencia con reprovisión o depósito en tercero? ¿Es exigible un depósito de claves y del dominio de las placas si Kanten cesa, y con cuántos años de mantenimiento?</td>
+<td>K §3.8 p.7 y 9, §6.7 p.7; PF1 §7</td>
+<td>Política de custodia, aprob. 10</td>
+<td>Cláusula modelo y opción por defecto</td>
+</tr>
+<tr>
+<td>M7</td>
+<td><strong>P1</strong>, antes de producción</td>
+<td>¿Es el servicio un «servicio de tratamiento de datos» del Reglamento de Datos, aplicable desde el 12 de septiembre de 2025 <span class="b v">V</span>? ¿Qué es exportable y qué puede excluirse (plantillas, motor)? ¿Cómo se concilian el preaviso, el periodo transitorio del art. 25 <span class="b v">V</span> y los cuatro años del registro?</td>
+<td>K §5.7 p.6 y 8, §4.5 p.3; L1 §4</td>
+<td>Plan de salida; ToS</td>
+<td>Sí o no, lista de exportables y cláusulas</td>
+</tr>
+<tr>
+<td>M8</td>
+<td><strong>P1</strong>, antes de la aprobación 6</td>
+<td>¿Qué contrato de cesión de derechos, confidencialidad e independencia firma la persona técnica revisora y todo colaborador antes de escribir o revisar código?</td>
+<td>K §6.4, §6.5</td>
+<td>Aprob. 6</td>
+<td>Plantilla firmada antes de empezar</td>
+</tr>
+<tr>
+<td>M9</td>
+<td>P2, antes de producción</td>
+<td>¿Quién es titular del código escrito por agentes de IA bajo revisión humana y por contratistas, y qué ocurre si contiene fragmentos con licencia incompatible?</td>
+<td>K §4.5 p.7, §6.4, §9 p.7</td>
+<td>Registro de procedencia; cláusulas</td>
+<td>Titularidad y cláusulas protectoras</td>
+</tr>
+<tr>
+<td>M10</td>
+<td>P2, antes de producción</td>
+<td>¿Qué efecto tienen sobre el producto que llega al navegador la licencia FSL de PowerSync, el MPL 2.0 de la biblioteca de notificaciones, PostGIS (GPL v2) y un servicio externo AGPL <span class="b r">R</span>? ¿Se publica el verificador del libro y con qué licencia y acuerdo de contribución?</td>
+<td>K §6.3, §9 p.9; PF1 §2.3 y §10</td>
+<td>Aprob. 4; decisión verificador abierto o cerrado</td>
+<td>Licencias admisibles y decisión sobre el verificador</td>
+</tr>
+<tr>
+<td>M11</td>
+<td>P2, antes de producción</td>
+<td>¿Qué valor probatorio da un sello RFC 3161 gratuito frente a un sello cualificado? El eIDAS da presunción de exactitud y de integridad al cualificado [V, art. 41.2 del texto original; la revisión de 2024 no se leyó]. Un sello de lote prueba que el evento existía antes, no cuándo ocurrió sin red <span class="b r">R</span></td>
+<td>PF1 §2.1, aprob. 7; L3 §3</td>
+<td>Decisión posterior de aprob. 7</td>
+<td>Cuándo comprar cualificado y cómo describirlo al cliente</td>
+</tr>
+<tr>
+<td>M12</td>
+<td>P2, antes del piloto</td>
+<td>¿Qué cobertura mínima de responsabilidad civil, producto y ciberriesgo exigen el piloto y la producción, y qué exclusiones (software, errores tecnológicos, lesiones) importan? Requiere corredor</td>
+<td>L1 §4; K §3.8 p.10</td>
+<td>Aprob. 13</td>
+<td>Pólizas mínimas</td>
+</tr>
+<tr>
+<td>M13</td>
+<td>P2, antes de la voz y la foto (E2)</td>
+<td>¿Qué usos permiten las licencias de los bancos de voz, foto y series que se quiere emplear para evaluar (CC0, CC BY, CC BY-NC, CC BY-NC-ND, solo uso académico) en un producto comercial? Varios quedan descartados por no comerciales [V según G]</td>
+<td>G §2 a §6, §8; IA Anexo A</td>
+<td>Elección de bancos de E2</td>
+<td>Lista admisible y forma de atribución</td>
+</tr>
+<tr>
+<td>M14</td>
+<td>P2, antes del piloto</td>
+<td>¿Basta que las mejoras pedidas por un cliente sean de Kanten y que sus sugerencias se licencien sin pago? ¿De quién es la plantilla que el cliente modifica?</td>
+<td>K §4.5 p.1 a 4</td>
+<td>ToS; contrato de piloto</td>
+<td>Sí o no y cláusulas</td>
+</tr>
+<tr>
+<td>M15</td>
+<td>P2, antes de vender hardware</td>
+<td>¿Qué garantía, reserva de dominio e información previa sobre la dependencia del servicio evitan una reclamación por producto defectuoso al salir el cliente? ¿Con qué tope, sin excluir el dolo?</td>
+<td>K §3.7, §3.8 p.2 y 8, §9 p.10</td>
+<td>Contrato de venta y declaración previa</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>M16</td>
+<td>P3, tras el primer cliente</td>
+<td>Marca blanca de revendedores, co marca del cliente, licencia de marca, leasing con tercero y borrado de equipos de una financiera, y depósito de código: ¿qué modelos se pueden ofrecer y con qué cláusulas?</td>
+<td>K §6.2, §3.8 p.7, §4.5 p.6</td>
+<td>Canales posteriores</td>
+<td>Sí o no por modelo</td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 Propiedad industrial y marca</h3>
+<p>El encargo de partida es <code>docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md</code>. Las preguntas siguientes lo completan con las decisiones del plan, y la búsqueda preliminar no consultó ningún registro oficial [R, <code>BUSQUEDA_PRELIMINAR_MARCA.md</code>].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prioridad y fase</th>
+<th>Pregunta y contexto</th>
+<th>Origen</th>
+<th>Decisión que depende</th>
+<th>Respuesta que se necesita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PI1</td>
+<td><strong>P1</strong>, antes de publicar el sitio</td>
+<td>¿Qué riesgo de oposición tienen KANTEN y KANTEN OPS frente a Kantan Software, Kantar, Kantata, Kanta y los demás nombres hallados, todos sin comprobar en registro <span class="b r">R</span>? ¿Qué implica para poner la marca en un soporte físico?</td>
+<td>MARCA; K §6.7 p.2</td>
+<td>Aprob. 2 como cautela; A2 del sitio</td>
+<td>Riesgo por signo y alternativas</td>
+</tr>
+<tr>
+<td>PI2</td>
+<td><strong>P1</strong>, antes de publicar el sitio</td>
+<td>¿Quién solicita y cuándo, en qué clases (9, 35, 42, y 45, 37 y 38 si se activan), con qué estrategia en España, la UE y Madrid, y conviene registrar Flow, Pulse y Veritas?</td>
+<td>MARCA; K §6.7 p.1</td>
+<td>Aprob. 10; A2</td>
+<td>Estrategia y orden de presentación</td>
+</tr>
+<tr>
+<td>PI3</td>
+<td><strong>P1</strong>, antes de grabar un lote</td>
+<td>kantenops.com se registró el 15 de noviembre de 2026 y kanten.com existe desde 1996 [V, RDAP según WEB]. ¿Qué dominio se graba en las placas, a nombre de quién, por cuántos años, y qué se hace si kantenops.com es de un tercero? Falta que el propietario responda si lo registró él</td>
+<td>WEB §6 y D1; MARCA</td>
+<td>Aprob. 10; A3</td>
+<td>Dominio recomendado, titular y plan</td>
+</tr>
+<tr>
+<td>PI4</td>
+<td>P2, antes de publicar el sitio</td>
+<td>¿Puede el sitio usar el nombre y llevar un aviso de marca antes de presentar solicitud, sin símbolo ® ni ™?</td>
+<td>WEB §6; MARCA</td>
+<td>A2 del sitio</td>
+<td>Sí o no y texto del pie</td>
+</tr>
+<tr>
+<td>PI5</td>
+<td>P3, antes de otros países</td>
+<td>¿Qué territorios amplían el informe (Francia, Alemania, Países Bajos, Japón, China) y qué efecto tiene que la palabra signifique agar en japonés y borde en alemán y neerlandés <span class="b nv">NV</span>?</td>
+<td>COR #10; MARCA</td>
+<td>Expansión</td>
+<td>Lista de territorios</td>
+</tr>
+</tbody>
+</table>
+<h3>3.5 Seguridad privada (Ley 5/2014)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prioridad y fase</th>
+<th>Pregunta y contexto</th>
+<th>Origen</th>
+<th>Decisión que depende</th>
+<th>Respuesta que se necesita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><strong>P1</strong>, antes de vender L2</td>
+<td>¿Bastan las seis decisiones de diseño de L2 (Kanten no atiende alertas, no avisa a las fuerzas de seguridad, no vende vigilancia, la plantilla de vigilancia solo con declaración de empresa autorizada, vocabulario neutro, sin central de alarmas) frente a los arts. 5.1.a, 5.1.g, 5.2 y 41.1.e <span class="b v">V</span>? ¿Es un panel con alertas de ronda un «centro de control» del art. 6.1.b?</td>
+<td>L2 §1.3 y §4 p.1</td>
+<td>Oferta y plantilla P-L2-02</td>
+<td>Sí o no y ajustes</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>P1</strong>, antes de activar L6</td>
+<td>¿Recibir un SOS y notificar a personas designadas por el cliente es «monitorización de señales de dispositivos auxiliares para la seguridad de personas» del art. 5.1.g <span class="b v">V</span>? Tres arquitecturas: solo notificación, notificación con central de terceros y pulsador conectado a central</td>
+<td>L6 §1 y §3 p.1</td>
+<td>Puerta de activación de L6</td>
+<td>Calificación por arquitectura</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>P2, antes de vender L2</td>
+<td>Un cliente que no es empresa de seguridad y hace rondas con su plantilla, ¿incumple el art. 7.1, segundo párrafo <span class="b v">V</span>? ¿Basta una declaración del cliente que Kanten no verifica, y un cliente que atiende alertas con personal propio necesita central de uso propio (art. 5.3 <span class="b v">V</span>)?</td>
+<td>L2 §1.3; L6 §3 p.2</td>
+<td>Cláusula de declaración del tenant</td>
+<td>Sí o no y texto</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>P2, antes de L2 y L6</td>
+<td>¿Qué términos son reservados y qué avisos fijos deben llevar la oferta y los paneles («complemento, no central de alarmas»)?</td>
+<td>PAN §3.3, §4.2, §4.6</td>
+<td>Lenguaje comercial; suelo de widgets</td>
+<td>Lista de términos y textos</td>
+</tr>
+</tbody>
+</table>
+<h3>3.6 Producto y normativa de equipos</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prioridad y fase</th>
+<th>Pregunta y contexto</th>
+<th>Origen</th>
+<th>Decisión que depende</th>
+<th>Respuesta que se necesita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td><strong>P1</strong>, antes del piloto</td>
+<td>¿Qué es Kanten a efectos de RAEE según revenda, alquile, preste en piloto o ponga su marca? Productor es quien revende con su marca y quien financia no lo es salvo que actúe como productor [V, RD 110/2015 art. 3.h]. Comercializar incluye el suministro gratuito [V según K]</td>
+<td>K §3.5, §3.8 p.3; HW §8.5</td>
+<td>Aprob. 5; acta de préstamo</td>
+<td>Tabla caso, papel y obligación (inscripción, sistema colectivo)</td>
+</tr>
+<tr>
+<td>E2</td>
+<td><strong>P1</strong>, antes de grabar un lote</td>
+<td>¿Qué obligaciones de fabricante nacen si Kanten pone su marca en una placa (CE, RoHS, RED si procede, RAEE, ciberresiliencia), y cuándo un distribuidor pasa a fabricante [V según HW, RD 188/2016 art. 13]? Los documentos discrepan: K recomienda revender y HW recoge que el propietario señaló marca propia</td>
+<td>K §8 p.1; HW §8.1, §9 p.1</td>
+<td>Marca del hardware; aprob. 10</td>
+<td>Obligaciones por caso y qué puede llevar la placa sin marca</td>
+</tr>
+<tr>
+<td>E3</td>
+<td><strong>P1</strong>, antes de producción</td>
+<td>¿Es una placa NFC pasiva un aparato eléctrico y electrónico y un equipo radioeléctrico? La Directiva 2014/53/UE define equipo radioeléctrico por emitir o recibir ondas intencionadamente <span class="b v">V</span>. Eurosmart dice que los pasivos no lo son <span class="b r">R</span> y el ministerio deja en zona gris la placa fijada a un edificio <span class="b r">R</span></td>
+<td>HW §8.2, §8.5; L1 §4</td>
+<td>Aprob. 5 y 10; lote de producción</td>
+<td>Sí o no por pieza y si consultar al ministerio</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>P2, antes de producción</td>
+<td>¿Cómo se aplica el art. 11 del Reglamento 2023/1542, desde el 18 de febrero de 2027 <span class="b v">V</span>, a PDA rugerizadas y terminales con batería incorporada? ¿Encaja alguna en las excepciones y quién introduce en el mercado un equipo alquilado?</td>
+<td>K §3.5; HW §8.5</td>
+<td>Elección de terminales; modelo H</td>
+<td>Sí o no por modelo e instrucciones</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>P2, antes de producción</td>
+<td>El art. 14 del Reglamento de Ciberresiliencia se aplica desde el 11 de septiembre de 2026 y el resto desde el 11 de diciembre de 2027 <span class="b v">V</span>. ¿Son la PWA con su backend o la aplicación nativa productos con elementos digitales, y qué procedimiento de notificación debe existir ya?</td>
+<td>L1 §4; HW §8.2</td>
+<td>Procedimiento de vulnerabilidades; aprob. 12</td>
+<td>Sí o no y obligaciones inmediatas</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>P2, antes del piloto</td>
+<td>La Directiva 2024/2853 aplica a productos puestos en servicio después del 9 de diciembre de 2026 y declara producto el software [V, considerando]. ¿Entra un SaaS, cuándo se pone en servicio un piloto y en qué estado está la transposición en España?</td>
+<td>L6 §1; L1 §4</td>
+<td>Seguro; ToS; lenguaje</td>
+<td>Sí o no y fecha</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>P2, antes de producción</td>
+<td>¿Son placas, terminales y PDA «producto conectado» del Reglamento de Datos? ¿Qué información previa exige el art. 3.2 antes de vender o alquilar, y se aplica la excepción de pequeña empresa [V según K]?</td>
+<td>K §3.5, §3.8 p.5</td>
+<td>Contrato de venta y alquiler</td>
+<td>Sí o no y texto</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>P3, antes del piloto</td>
+<td>Como distribuidora de hardware ajeno, ¿basta comprobar el CE, la documentación y las instrucciones en castellano y exigir la declaración UE de conformidad antes de comprar cada lote?</td>
+<td>HW §8.2</td>
+<td>Aprob. 5</td>
+<td>Lista de comprobación</td>
+</tr>
+</tbody>
+</table>
+<h3>3.7 Abogado local por país</h3>
+<p>El único material disponible procede de fuentes secundarias. Colombia y Chile se citan con normas que solo constan por Wikipedia y por páginas de aseguradoras y mutualidades [R, AM §9].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prioridad y fase</th>
+<th>Pregunta y contexto</th>
+<th>Origen</th>
+<th>Decisión que depende</th>
+<th>Respuesta que se necesita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X1</td>
+<td><strong>P1</strong>, antes de otros países</td>
+<td>¿Qué ley de datos, de registro de jornada y de seguridad privada aplica al fichaje con móvil y geolocalización, y siguen vigentes las normas que se citan (Ley 1562 de 2012 y Decreto 1072 de 2015 en Colombia, Ley 16.744, Ley 19.628 y Ley Karin en Chile <span class="b r">R</span>)?</td>
+<td>AM §9 a §11</td>
+<td>Variantes por país</td>
+<td>Viabilidad por país</td>
+</tr>
+<tr>
+<td>X2</td>
+<td>P2, antes de otros países</td>
+<td>¿Cuáles son hoy la jornada máxima y las reglas de registro, para cargarlas como datos versionados? La tabla leída está marcada «cita requerida» <span class="b r">R</span></td>
+<td>AM §10; CL §11</td>
+<td>Reglas por país</td>
+<td>Valores con fuente</td>
+</tr>
+<tr>
+<td>X3</td>
+<td>P2, antes de otros países</td>
+<td>¿Qué exige la ley local para alojar en la UE datos de trabajadores de ese país y para el contrato de encargo?</td>
+<td>AM §10</td>
+<td>Región y contratos</td>
+<td>Mecanismo y texto</td>
+</tr>
+<tr>
+<td>X4</td>
+<td>P3, antes de otros países</td>
+<td>¿Qué permiten reutilizar las condiciones de uso de ICONTEC, ACHS, NIOSH y O*NET, y con qué atribución?</td>
+<td>AM §11</td>
+<td>Plantillas de L3 por país</td>
+<td>Permitido o no</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Qué entregar a cada abogado y qué no</h2>
+<p><strong>Regla general.</strong> Cada abogado recibe un paquete a medida, no el repositorio. Antes de enviar nada, el propietario firma con él un acuerdo de confidencialidad. Todos los documentos son diseño y borradores, sin código ni datos reales, y cada paquete debe decirlo en la carta de remisión. Las rutas parten de <code>/home/user/Kanten-Ops/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Abogado</th>
+<th>Documentos que se entregan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Todos</strong></td>
+<td>Este dossier (<code>docs/PREGUNTAS_PARA_ABOGADOS.md</code>), <code>docs/PLAN_FASE_1.md</code> (resumen y secciones 2, 7, 8, 10, 11 y 12), <code>docs/paquetes_lineas/README.md</code> y la ficha de respuesta del anexo A</td>
+</tr>
+<tr>
+<td><strong>Protección de datos</strong></td>
+<td><code>docs/descubrimiento/K_modelos_de_propiedad.md</code> (plano 3), <code>docs/NOTA_DISENO_CAPA_IA.md</code> (secciones 2, 8, 9 y 10), los <code>06_legal_y_datos.md</code> y los <code>03_datos_y_seguridad.md</code> de L1 a L5, <code>docs/diseno_paneles/PANELES_POR_LINEA.md</code>, <code>docs/PLAN_SITIO_WEB.md</code> (sección 5), <code>docs/descubrimiento/G_bancos_de_datos_abiertos.md</code></td>
+</tr>
+<tr>
+<td><strong>Laboralista</strong></td>
+<td><code>docs/paquetes_lineas/L1_presencia_jornada/</code> (<code>00_resumen</code>, <code>02_producto_y_roles</code> y <code>06_legal_y_datos</code>), <code>docs/paquetes_lineas/L4_turnos_cuadrantes/06_legal_y_datos.md</code>, <code>docs/paquetes_lineas/L5_visitantes_accesos/06_legal_y_datos.md</code>, <code>docs/NOTA_DISENO_CAPA_IA.md</code> (sección 9), <code>docs/PLAN_VERIFICACION_Y_ESCALAMIENTO.md</code> (V7), <code>docs/CORRECCIONES_APLICADAS_2026-11-24.md</code>, <code>docs/MODELO_REPORTE_ACCESO_SEGURO.md</code></td>
+</tr>
+<tr>
+<td><strong>Mercantil y contratos</strong></td>
+<td><code>docs/descubrimiento/K_modelos_de_propiedad.md</code> completo, <code>docs/PLAN_SITIO_WEB.md</code> (secciones 5, 6 y 12), <code>docs/descubrimiento/CATALOGO_REUTILIZACION.md</code>, la sección 4 de cada <code>04_puesta_en_marcha_y_soporte.md</code> (plan de salida), <code>docs/PLAN_NEGOCIO_Y_PRODUCTO.md</code></td>
+</tr>
+<tr>
+<td><strong>Propiedad industrial</strong></td>
+<td><code>docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md</code>, <code>docs/marca/BUSQUEDA_PRELIMINAR_MARCA.md</code>, <code>docs/PLAN_SITIO_WEB.md</code> (sección 6), <code>docs/presentacion/identidad/</code> si el agente pide ver la identidad provisional</td>
+</tr>
+<tr>
+<td><strong>Seguridad privada</strong></td>
+<td><code>docs/paquetes_lineas/L2_rondas_puntos_control/06_legal_y_datos.md</code> y <code>02_producto_y_roles.md</code>, lo mismo de L6, <code>docs/diseno_paneles/PANELES_POR_LINEA.md</code> (secciones 4.2 y 4.6)</td>
+</tr>
+<tr>
+<td><strong>Producto y equipos</strong></td>
+<td><code>docs/estudios_sector/hardware_estudio_exhaustivo.md</code> (sección 8 y 9), <code>docs/descubrimiento/K_modelos_de_propiedad.md</code> (plano 1), <code>docs/paquetes/modelo_c/fuentes_editables/04_garantia_soporte_normativa.md</code>, los <code>06_legal_y_datos.md</code> de L1 y L6</td>
+</tr>
+<tr>
+<td><strong>Abogado local</strong></td>
+<td>Solo el dossier, <code>docs/descubrimiento/I_fuentes_de_seguridad_laboral_america.md</code> y el <code>06_legal_y_datos.md</code> de la línea que se quiera vender, con la advertencia de que las normas del país no se leyeron</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Qué no se entrega.</strong> Datos personales de cualquier tipo: nombres o contactos de trabajadores, de clientes piloto o de candidatos, y los datos que el piloto recoja. Claves y secretos: claves maestras de placas, material criptográfico, tokens, el rol <code>service_role</code>, variables de entorno y credenciales de Supabase, GitHub o proveedores. Código fuente y esquemas de base de datos con datos. Los informes de auditoría interna y los borradores comerciales que no se citan en la tabla. Los datos personales del propio propietario solo se facilitan cuando el abogado los necesita para la sociedad o la marca, y por el canal que él indique.</p>
+<h2>5. Cómo contratar, evaluar y registrar las respuestas</h2>
+<h3>5.1 Preguntas para elegir abogado</h3>
+<ol>
+<li>¿Ha asesorado a empresas de software como servicio con datos de trabajadores, o a fabricantes y distribuidores de equipos, según la materia? Se piden dos casos descritos sin nombres.</li>
+<li>¿Trabaja con la forma de la ficha del anexo A, y entrega una respuesta por pregunta?</li>
+<li>¿Distingue en su dictamen lo que lee en la norma de lo que interpreta, y cita el artículo?</li>
+<li>¿Tiene seguro de responsabilidad civil profesional y de qué ámbito?</li>
+<li>¿Tiene conflictos con proveedores o competidores de Kanten, o con titulares de los nombres cercanos a la marca?</li>
+<li>¿Puede coordinarse con los demás especialistas en los puntos compartidos, como el texto informativo y la supresión?</li>
+<li>¿Quién firma el dictamen y quién lo revisa dentro de la firma?</li>
+<li>¿Qué parte de la pregunta considera que excede su especialidad y debe ir a otro profesional?</li>
+</ol>
+<p>Se prefiere el abogado que contesta «depende» y dice de qué, sobre el que da una certeza sin fundamento.</p>
+<h3>5.2 Qué pedir por escrito antes de empezar</h3>
+<ul>
+<li><strong>Alcance cerrado:</strong> los identificadores de las preguntas del dossier que cubre y las que excluye. Cualquier ampliación se pide aparte.</li>
+<li><strong>Plazo:</strong> fecha de entrega por pregunta P1 y por bloque P2 y P3.</li>
+<li><strong>Honorarios cerrados:</strong> un importe por encargo, con lo que incluye y lo que no, y las tasas oficiales por separado cuando existan. Este dossier no fija cifras.</li>
+<li><strong>Entregable:</strong> un dictamen breve con una ficha por pregunta, con la respuesta en las opciones pedidas, el fundamento con norma y artículo, las condiciones, el riesgo residual y la vigencia.</li>
+<li><strong>Confidencialidad, conflictos y seguro</strong> firmados antes de recibir documentos.</li>
+<li><strong>Una ronda de aclaraciones</strong> incluida, tras la cual el propietario puede preguntar por qué la respuesta cambia un documento.</li>
+</ul>
+<h3>5.3 Cómo se registran las respuestas en el repositorio</h3>
+<p>Cada respuesta se guarda como una ficha en <code>docs/legal/dictamenes/</code>, una ruta <span class="b pd">por definir</span> hasta que el propietario la apruebe. El nombre del archivo es <code>AAAA-MM-DD_especialista_ID.md</code>, por ejemplo <code>2026-12-10_datos_D1.md</code>. La ficha usa la plantilla del anexo A y lleva las marcas <span class="b v">V</span>, <span class="b r">R</span> y <span class="b nv">NV</span> sobre cada dato que cite el abogado. El propietario aprueba la ficha por escrito. Después, un agente aplica los cambios a los documentos que la ficha nombra, anota la decisión en el archivo de decisiones antes de implementarla (CL §9) y deja la ficha como estado «aplicada». Una norma que cambia vuelve a abrir la ficha: cada una lleva fecha de revisión. Ninguna decisión del propietario se da por tomada por el solo hecho de recibir un dictamen.</p>
+<h2>6. Anexos</h2>
+<h3>Anexo A. Plantilla de ficha de respuesta</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificador</td>
+<td>AAAA-MM-DD_especialista_ID</td>
+</tr>
+<tr>
+<td>Fecha del dictamen y de la ficha</td>
+<td></td>
+</tr>
+<tr>
+<td>Quién responde</td>
+<td>Nombre, despacho y colegiación o número de agente, cuando proceda</td>
+</tr>
+<tr>
+<td>Preguntas del dossier que responde</td>
+<td>IDs, por ejemplo D1 y D2</td>
+</tr>
+<tr>
+<td>Documentos entregados y versión</td>
+<td>Rutas y fecha de cada documento</td>
+</tr>
+<tr>
+<td>Respuesta</td>
+<td>Sí, no o la opción elegida, en una frase</td>
+</tr>
+<tr>
+<td>Fundamento</td>
+<td>Norma, artículo y fuente con marca <span class="b v">V</span>, <span class="b r">R</span> o <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Condiciones y riesgo residual</td>
+<td>Qué debe cumplirse y qué sigue abierto</td>
+</tr>
+<tr>
+<td>Qué decide en Kanten</td>
+<td>Decisión y número de aprobación afectada</td>
+</tr>
+<tr>
+<td>Qué cambia en los documentos</td>
+<td>Ruta y pasaje que se modifican</td>
+</tr>
+<tr>
+<td>Qué no cubre</td>
+<td>Puntos que el abogado remite a otro especialista</td>
+</tr>
+<tr>
+<td>Quién aprueba y cuándo</td>
+<td>Propietario, fecha</td>
+</tr>
+<tr>
+<td>Vigencia y revisión</td>
+<td>Fecha de revisión y norma que vigilar</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>Borrador, aprobada, aplicada o superada</td>
+</tr>
+</tbody>
+</table>
+<h3>Anexo B. Las 14 aprobaciones del plan de la fase 1</h3>
+<p>«Sí» significa que no se debe dar la aprobación sin el dictamen. «Parcial» significa que la aprobación puede darse, pero un punto concreto depende del dictamen. Todo es <span class="b nv">NV</span>: es una propuesta de este dossier sobre <code>PLAN_FASE_1.md</code> sección 11.</p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Aprobación</th>
+<th>Depende de dictamen</th>
+<th>De qué y de quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Aprobar el plan</td>
+<td>No</td>
+<td>Es el plan que ordena los dictámenes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Crear la organización <code>kanten-ops</code> en GitHub</td>
+<td>No</td>
+<td>Cautela: nombre y marca, PI1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Proyecto de Supabase de desarrollo</td>
+<td>Parcial</td>
+<td>Solo si hubiera datos personales: D7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Experimento PowerSync frente a cola propia</td>
+<td>Parcial</td>
+<td>Licencia FSL: M10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hardware de piloto</td>
+<td>Parcial</td>
+<td>Residuos, CE y préstamo: E1, E3, E8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Revisión técnica humana</td>
+<td>Parcial</td>
+<td>Cesión y confidencialidad: M8</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sellado RFC 3161</td>
+<td>Parcial</td>
+<td>Para la decisión posterior sobre prestador cualificado: M11</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Los nueve recortes</td>
+<td>Sí, recortes 1 y 8</td>
+<td>D6, D15, T2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Enmiendas a <code>CLAUDE.md</code></td>
+<td>No</td>
+<td>Son decisiones técnicas</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Entidad, dominio y custodia de claves</td>
+<td>Sí</td>
+<td>M1, M6, PI3, E2</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Encargo al abogado y al laboralista</td>
+<td>Sí</td>
+<td>D1 a D8, T1 a T6</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Proyecto de producción de Supabase</td>
+<td>Sí</td>
+<td>D7, D11, E5, M7</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Clientes piloto, contratos y actas</td>
+<td>Sí</td>
+<td>M3, M5, D5, T2, T3, T5</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Herramientas con coste</td>
+<td>Parcial</td>
+<td>Proveedores y transferencias: D7</td>
+</tr>
+</tbody>
+</table>
+<p>Resultado: cinco aprobaciones dependen de un dictamen en lo esencial (8, 10, 11, 12 y 13), seis dependen en parte (3, 4, 5, 6, 7 y 14) y tres no dependen (1, 2 y 9).</p>
+<h2>Qué se verificó hoy y qué no</h2>
+<p>Se leyeron el 25 de noviembre de 2026 en boe.es: el Estatuto de los Trabajadores consolidado (arts. 20.3, 34.9, 64.4.d y 64.5.f), el Real Decreto 723/2026 (BOE-A-2026-19200, art. 3.2.k), el Real Decreto-ley 39/2026 (BOE-A-2026-24121, en su texto, sin mención del registro de jornada), la Ley 5/2014 (arts. 5.1.g, 7.1 y 41.1.e), la LOPDGDD (arts. 32, 87 y 90), la Ley 34/2002 (arts. 10 y 22.2) y el Real Decreto 110/2015 (art. 3.h). Se leyeron en eur-lex.europa.eu el RGPD (arts. 4.5, 17, 22, 28 y 33, considerando 26), el Reglamento de Datos (arts. 25 y 50), el Reglamento de Ciberresiliencia (arts. 14 y de aplicación), el eIDAS en su texto original (art. 41), el Reglamento de IA (art. 5.1.f y anexo III), el Reglamento 2026/1744 (considerando sobre fechas), la Directiva 2024/2853 (aplicación y considerando sobre software), el Reglamento 2023/1542 (art. 11) y la Directiva 2014/53/UE (definición de equipo radioeléctrico).</p>
+<p><strong>No se leyó:</strong> el estado actual del real decreto de registro digital en BOE y La Moncloa, la Ley 7/1998, el art. 326 de la LEC, el RD 171/2004 y el RD 188/2016 completos, el art. 139 de la LGSS y el art. 22 de la LISOS, la guía de la AEPD sobre biometría ni la sentencia que la anularía, las notas de la AEPD citadas en la nota de IA, las directrices del CEPD sobre cadenas de bloques, la transposición española de la Directiva 2024/2853, ninguna norma de Colombia, Chile ni Estados Unidos, ningún registro de marcas, y la revisión del eIDAS de 2024. Las marcas <span class="b r">R</span> de las tablas conservan lo que afirman los documentos de origen y esta lectura no las ha confirmado.</p></section></body></html>

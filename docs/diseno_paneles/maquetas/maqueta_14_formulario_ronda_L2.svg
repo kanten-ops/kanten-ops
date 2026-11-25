@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Maqueta 14 · Formulario de plantilla de ronda de L2 (Administrador del tenant)" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 14 · Formulario de plantilla de ronda de L2 (Administrador del tenant)</title><desc>Plantilla de ronda con ventanas, tiempos y orden, vista de la línea de tiempo y cadena de escalado con dos canales como mínimo.</desc>
+<rect x="0" y="0" width="960" height="640" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="960" height="26" rx="0" fill="#12262B" stroke="none" stroke-width="1" />
+<text x="12" y="18" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Maqueta 14 · Formulario de plantilla de ronda de L2 (Administrador del tenant)</text>
+<rect x="0" y="26" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="34" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="67" y="52" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<text x="140" y="53" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Rondas › Plantillas › Mantenimiento preventivo con lista</text>
+<rect x="882.841" y="37" width="65.1594" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="891.841" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Escalado</text>
+<rect x="822.92" y="37" width="53.9203" height="22" rx="11" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="831.92" y="51.85" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Puntos</text>
+<rect x="756.219" y="37" width="60.7016" height="22" rx="11" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="765.219" y="51.85" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">Plantilla</text>
+<rect x="12" y="82" width="620" height="516" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="26" y="106" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Plantilla de partida</text>
+<rect x="262" y="87" width="340" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="106" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">P-L2-03 Mantenimiento preventivo con lista</text>
+<polyline points="580,98 584,102 588,98" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="128" font-size="11" font-weight="400" fill="#B23F0C" text-anchor="start">P-L2-02 vigilancia nocturna: solo con declaración del cliente.</text>
+<text x="26" y="162" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Ventana de inicio</text>
+<rect x="262" y="142" width="90" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="160.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">22:00</text>
+<text x="360" y="161" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">a</text>
+<rect x="376" y="142" width="90" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="386" y="160.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">22:30</text>
+<text x="26" y="202" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Duración máxima de la ronda</text>
+<rect x="262" y="182" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="200.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">45</text>
+<rect x="377.202" y="182" width="34.7984" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="394.601" y="200" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">min</text>
+<text x="26" y="242" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Orden de los puntos</text>
+<rect x="262" y="222" width="62.9453" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="293.473" y="239.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">Estricto</text>
+<rect x="328.945" y="222" width="132.459" height="26" rx="5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1.2" />
+<text x="395.175" y="239.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Flexible por grupos</text>
+<rect x="465.405" y="222" width="48.3563" height="26" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="489.583" y="239.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="middle">Libre</text>
+<text x="26" y="282" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Tiempo mínimo desde el punto anterior</text>
+<rect x="262" y="262" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="280.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">90</text>
+<rect x="390.194" y="262" width="21.8062" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="401.097" y="280" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">s</text>
+<text x="26" y="322" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Tiempo máximo desde el punto anterior</text>
+<rect x="262" y="302" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="320.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">10</text>
+<rect x="377.202" y="302" width="34.7984" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="394.601" y="320" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">min</text>
+<text x="26" y="362" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Permanencia mínima en el punto</text>
+<rect x="262" y="342" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="360.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">20</text>
+<rect x="390.194" y="342" width="21.8062" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="401.097" y="360" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">s</text>
+<text x="426" y="356" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Freno a las lecturas en ráfaga,</text>
+<text x="426" y="370" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">no prueba presencia continua.</text>
+<text x="26" y="402" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Tolerancia de inicio</text>
+<rect x="262" y="382" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="1.2" />
+<text x="272" y="400.5" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">10</text>
+<rect x="377.202" y="382" width="34.7984" height="28" rx="5" fill="#EAF0F0" stroke="#44595E" stroke-width="1.2" />
+<text x="394.601" y="400" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">min</text>
+<text x="426" y="401" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Máximo de plataforma: por definir</text>
+<line x1="20" y1="428" x2="624" y2="428" stroke="#CBD8D9" stroke-width="1"/>
+<text x="26" y="450" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cadena de escalado</text>
+<text x="62" y="476" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Quién</text>
+<text x="262" y="476" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Canales (mínimo dos)</text>
+<text x="482" y="476" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Acuse en</text>
+<circle cx="36" cy="493" r="10" fill="#12262B"/>
+<text x="36" y="497" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="62" y="498" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Supervisor de la sede</text>
+<text x="262" y="498" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Aplicación + correo</text>
+<text x="482" y="498" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">10 min</text>
+<circle cx="36" cy="519" r="10" fill="#12262B"/>
+<text x="36" y="523" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="62" y="524" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Dispatcher</text>
+<text x="262" y="524" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Aplicación + SMS</text>
+<text x="482" y="524" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">10 min</text>
+<circle cx="36" cy="545" r="10" fill="#12262B"/>
+<text x="36" y="549" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="62" y="550" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Administrador</text>
+<text x="262" y="550" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Correo + llamada</text>
+<text x="482" y="550" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">10 min</text>
+<rect x="644" y="82" width="304" height="516" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="658" y="106" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Línea de tiempo de la ronda</text>
+<rect x="658" y="118" width="276" height="120" rx="6" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<line x1="706" y1="178" x2="886" y2="178" stroke="#44595E" stroke-width="2"/>
+<circle cx="706" cy="178" r="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="706" y="206" font-size="11" font-weight="400" fill="#12262B" text-anchor="middle">Cuarto 1</text>
+<circle cx="766" cy="178" r="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="766" y="206" font-size="11" font-weight="400" fill="#12262B" text-anchor="middle">Cuarto 2</text>
+<circle cx="826" cy="178" r="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="826" y="206" font-size="11" font-weight="400" fill="#12262B" text-anchor="middle">Cuarto 3</text>
+<circle cx="886" cy="178" r="8" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2"/>
+<text x="886" y="206" font-size="11" font-weight="400" fill="#12262B" text-anchor="middle">Cuarto 4</text>
+<text x="668" y="144" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">Inicio 22:00 a 22:30</text>
+<text x="924" y="144" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="end">Fin máx. 45 min</text>
+<text x="658" y="262" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Alertas que genera esta plantilla</text>
+<text x="658" y="284" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">• A4 Ronda incompleta: Alerta</text>
+<text x="658" y="304" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">• A11 Incidencia: según la incidencia</text>
+<text x="658" y="324" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">• Apertura de orden en L3</text>
+<text x="658" y="354" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Vista previa de impacto</text>
+<text x="658" y="376" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Con estos tiempos, 12 rondas de</text>
+<text x="658" y="393" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">los últimos 30 días habrían</text>
+<text x="658" y="410" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">generado 2 alertas (ejemplo).</text>
+<rect x="658" y="441" width="100" height="34" rx="6" fill="#FFFFFF" stroke="#44595E" stroke-width="1.4" />
+<text x="708" y="463" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">Descartar</text>
+<rect x="766" y="441" width="168" height="34" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="850" y="463" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Guardar versión nueva</text>
+<text x="658" y="495" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">No se puede guardar con menos de dos</text>
+<text x="658" y="510" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">canales ni con vigencia retroactiva.</text>
+<rect x="0" y="610" width="960" height="30" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="629" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">L2 apoya el control. No sustituye a un servicio de respuesta.</text>
+<rect x="760.052" y="614" width="187.948" height="22" rx="11" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.4" />
+<text x="772.052" y="629" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">EJEMPLO, DATOS SINTÉTICOS</text>
+</svg>
