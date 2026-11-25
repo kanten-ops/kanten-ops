@@ -60,7 +60,7 @@ Niveles comerciales: Nivel 1 Liviano (BYOD, sin coste de hardware), Nivel 2 Indu
 
 Pendiente de sustituir por el contenido de `KANTEN_AI_ENGINEERING_PROTOCOL.md`. Mientras tanto rigen estas reglas, derivadas de las instrucciones del usuario:
 
-* No se escribe código de aplicación ni se ejecutan comandos sin aprobación explícita del plan correspondiente.
+* No se escribe código de aplicación ni se ejecutan comandos sin aprobación explícita del plan correspondiente. Excepción vigente desde el 25-11-2026: el modo continuo descrito al final de esta sección.
 * Se trabaja por fases. Cada fase se propone, se aprueba y recién entonces se ejecuta.
 * No se crean pull requests ni commits sin que el usuario lo pida.
 * Las decisiones de arquitectura nuevas se registran en el historial de decisiones antes de implementarse.
@@ -68,6 +68,9 @@ Pendiente de sustituir por el contenido de `KANTEN_AI_ENGINEERING_PROTOCOL.md`. 
 * **Verificación.** Cada dato de un documento lleva su marca: V leído en la fuente, R fuente secundaria, NV sin verificar. Los agentes especializados trabajan en paralelo y su salida se revisa antes de usarla.
 * **Continuidad.** Al final de cada respuesta el agente dice qué preguntas y acciones del propietario siguen sin responder, y mantiene al día `docs/ESTADO_Y_PENDIENTES.md`. Lo pidió el propietario el 25-11-2026.
 * **Cambio de conversación.** El agente avisa al propietario cuando conviene abrir otra conversación para no perder el hilo, deja el estado guardado en el repositorio y le da un mensaje de arranque, que está en `docs/ESTADO_Y_PENDIENTES.md`.
+* **Modo continuo (D-019, 25-11-2026).** El propietario ordenó construir de forma continua y asistida hasta terminar. Las subetapas 1.1 a 1.7 del plan de la fase 1 se construyen en la rama de trabajo sin pedir aprobación de cada plan. Las decisiones técnicas las toma y registra el equipo de construcción con su razón, y no se trasladan al propietario ni a terceros. Los límites que se mantienen, por ser irreversibles o ajenos al repositorio, son: nunca push forzado, no unir nada a `main` ni publicar en producción sin orden del propietario, no gastar dinero sin su aprobación, no pedir secretos por el chat, y no usar datos reales de personas hasta que el sistema esté construido, probado y garantizado.
+* **Pruebas y garantías.** Las pruebas las hace el equipo con una simulación de empresa real. Ningún producto sale en vivo sin estar desarrollado, programado, probado y garantizado, y el piloto con empresas reales se hace con realidades garantizadas, no para probar. Cada subetapa cierra con un informe de lo que garantiza, lo que no pudo comprobar y el riesgo que queda. Las consultas a abogados se preparan después de construir, con hechos de lo que funciona y se probó.
+* **Reutilizar y no inventar.** Antes de construir algo se usa lo que el repositorio ya contiene (paquetes L1 a L6, catálogo de componentes y plantillas de paneles, catálogo de reutilización, estudios). No se descarta por una idea o una interpretación mínima, y no se inventan plantillas, programas, evaluaciones, experiencia ni resultados.
 
 ## 10. Estilo de redacción de documentación
 

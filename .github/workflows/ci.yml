@@ -1,6 +1,6 @@
 # Integración continua de Kanten Ops: pruebas rápidas del nivel A (plan de la fase 1, sección 5.1).
-# En esta subetapa corren los bloques A1 a A4. Los bloques A5 a A7 se añaden en 1.1 y 1.2,
-# cuando existan las pruebas del verificador, del aislamiento entre clientes y del libro.
+# Corren los bloques A1 a A4 y A6 (aislamiento entre clientes en la base de datos, desde 1.1).
+# Los bloques A5 y A7 se añaden cuando existan las pruebas del verificador y del libro.
 #
 # Reglas de este archivo:
 # - Cada acción de terceros va fijada por la huella de un commit, no por una etiqueta.
@@ -108,3 +108,20 @@ jobs:
       - name: zizmor sobre los flujos de trabajo
         run: |
           "$RUNNER_TEMP/herramientas/bin/zizmor" --offline .github/workflows
+
+  # A6: aislamiento entre clientes. Aplica las migraciones a un PostgreSQL temporal con un
+  # entorno simulado de Supabase y ejecuta las pruebas pgTAP (supabase/tests/database).
+  base-de-datos:
+    name: A6. Base de datos y aislamiento
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar PostgreSQL y pgTAP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-16 postgresql-16-pgtap libtap-parser-sourcehandler-pgtap-perl
+      - name: Pruebas de base de datos
+        run: scripts/db-test.sh
