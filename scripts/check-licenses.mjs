@@ -170,6 +170,10 @@ if (sobrantes.length) {
 if (fallos.length) {
   console.error(`\nFALLO de licencias: ${fallos.length} paquete(s) no permitido(s).`);
   for (const f of fallos) console.error(`  - ${f}`);
+  // Dentro de GitHub Actions, cada fallo sale también como aviso visible en la propia ejecución.
+  if (process.env.GITHUB_ACTIONS === "true") {
+    for (const f of fallos) console.error(`::error title=Licencia no permitida::${f}`);
+  }
   process.exit(1);
 }
 console.log("OK: todas las licencias son permitidas o tienen excepción escrita.");
