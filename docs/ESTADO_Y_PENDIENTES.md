@@ -4,10 +4,11 @@ Este archivo se actualiza al final de cada tanda de trabajo. Sirve para retomar 
 
 ## 1. Dónde estamos
 
-La fase 1 está en la subetapa 1.0, repositorio e integración continua. El repositorio es `kanten-ops/kanten-ops`, privado, y `main` es la rama oficial de los documentos. El trabajo de la aplicación vive en la rama `fase1/1-0-repositorio-e-integracion-continua`, que no se ha unido a `main`. Tiene el esqueleto de la aplicación (Next.js, Serwist, castellano), la integración continua con los bloques A1 a A4 y la comprobación de licencias. Las cuatro comprobaciones pasan en GitHub. La prueba de la puerta, un cambio malo que debe fallar, se hizo en local y se repite en GitHub con ramas desechables.
+La fase 1 está en la subetapa 1.0, repositorio e integración continua. El repositorio es `kanten-ops/kanten-ops`, privado, y `main` es la rama oficial de los documentos. El trabajo de la aplicación vive en la rama `fase1/1-0-repositorio-e-integracion-continua`, que no se ha unido a `main`. Tiene el esqueleto de la aplicación (Next.js, Serwist, castellano), la integración continua con los bloques A1 a A4 y la comprobación de licencias. Las cuatro comprobaciones pasan en GitHub. La prueba de la puerta, un cambio malo que debe fallar, se hizo en local y en GitHub con dos ramas desechables, y las comprobaciones fallaron como se esperaba (D-017).
 
 ## 2. Acciones que dependen del propietario
 
+0. **Borrar en GitHub las ramas `prueba-desechable/puerta-a` y `prueba-desechable/puerta-b`.** La sesión no puede borrarlas. Mientras existan, la comprobación de secretos falla en todas las ramas, porque la A contiene un secreto falso a propósito. Se borran desde la página de ramas del repositorio con el icono de papelera. Después se sube cualquier cambio real y la integración continua vuelve a pasar.
 1. **Plan Team de GitHub.** Aplazado por falta de fondos (D-017). Sin él `main` no tiene protección, y la regla es que nadie sube a `main` sin orden expresa del propietario.
 2. **Conectar el repositorio con Vercel** y fijar el tope de gasto de 20 USD en el panel de facturación de `VisualizaStudio`.
 3. **Dominio.** `kantenops.com` sigue sin apuntar a Vercel según Vercel. Revisar los registros en Bluehost y enviar el archivo de zona de nuevo.
