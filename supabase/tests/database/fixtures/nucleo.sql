@@ -107,10 +107,13 @@ insert into core.aceptacion_tos (tenant_id, version, aceptada_por) values
   (tests.id('tenant-b'), 'v1', tests.id('user-admin_tenant-b'));
 
 -- Sesión de soporte ya caducada sobre B: no debe dar acceso a nadie.
+-- Se desactivan los triggers solo aquí, porque el servidor siempre fija inicio a now().
+set local session_replication_role = replica;
 insert into core.sesion_soporte (id, tenant_id, agente, ticket, motivo, consentimiento_por, inicio, fin) values
   (tests.id('sesion-b-vieja'), tests.id('tenant-b'), tests.id('user-superadmin'), 'T-000',
    'Sesión antigua ya caducada de la simulación', tests.id('user-admin_tenant-b'),
    now() - interval '3 hours', now() - interval '2 hours');
+set local session_replication_role = origin;
 
 insert into core.registro_seguridad (tenant_id, tipo) values
   (tests.id('tenant-a'), 'prueba'), (tests.id('tenant-b'), 'prueba');

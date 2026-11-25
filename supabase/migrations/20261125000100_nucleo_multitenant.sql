@@ -28,16 +28,17 @@ create type core.rol as enum ('operario', 'supervisor', 'dispatcher', 'admin_ten
 -- Funciones auxiliares (esquema app). Única vía al claim.
 -- ---------------------------------------------------------------------------
 
--- Claims de la petición. Un claim caducado se trata como ausente: PostgREST ya lo rechaza,
--- y esto es la segunda barrera dentro de la base de datos.
+-- Claims de la petición. PostgREST ya rechaza un token caducado, y esto es la segunda barrera
+-- dentro de la base de datos.
 create function app.claims() returns jsonb
 language sql stable set search_path = ''
 as $$
+  -- Falla cerrado: sin exp, con exp mal formado o caducado, el claim se trata como ausente.
   select case
-    when (auth.jwt() ->> 'exp') ~ '^[0-9]+$'
-         and (auth.jwt() ->> 'exp')::bigint <= extract(epoch from now())::bigint
-      then '{}'::jsonb
-    else coalesce(auth.jwt(), '{}'::jsonb)
+    when (auth.jwt() ->> 'exp') ~ '^[0-9]{1,11}$'
+         and (auth.jwt() ->> 'exp')::bigint > extract(epoch from now())::bigint
+      then auth.jwt()
+    else '{}'::jsonb
   end
 $$;
 
@@ -181,15 +182,18 @@ create table core.sesion_soporte (
   consentimiento_en timestamptz not null default now(),
   inicio timestamptz not null default now(),
   fin timestamptz not null,
-  check (fin > inicio and fin <= inicio + interval '8 hours')
+  check (fin > inicio and fin <= inicio + interval '8 hours'),
+  unique (tenant_id, id)
 );
 
 -- De solo inserción: cerrar una sesión antes de su caducidad se registra aparte.
 create table core.sesion_soporte_cierre (
-  sesion_id uuid primary key references core.sesion_soporte (id) on delete restrict,
-  tenant_id uuid not null references core.tenant (id) on delete restrict,
+  sesion_id uuid primary key,
+  tenant_id uuid not null,
   cerrada_por uuid not null,
-  cerrada_en timestamptz not null default now()
+  cerrada_en timestamptz not null default now(),
+  -- La clave compuesta impide cerrar la sesión de soporte de otro cliente.
+  foreign key (tenant_id, sesion_id) references core.sesion_soporte (tenant_id, id) on delete restrict
 );
 
 -- Rechazos de seguridad (retención corta, sin datos personales innecesarios).
@@ -224,6 +228,12 @@ create index on core.sesion_soporte (agente, tenant_id);
 create function app.es_superadmin(p_user uuid) returns boolean
 language sql stable security definer set search_path = ''
 as $$ select exists (select 1 from core.rol_usuario where user_id = p_user and rol = 'superadmin') $$;
+
+-- Para la política de alta de sesiones: solo un administrador con segundo factor puede preguntar
+-- si un usuario es superadministrador.
+create function app.es_agente_valido(p_user uuid) returns boolean
+language sql stable security definer set search_path = ''
+as $$ select app.soy_admin_con_mfa() and app.es_superadmin(p_user) $$;
 
 -- Verdadero solo si quien consulta es un superadministrador con una sesión de soporte
 -- vigente sobre ese tenant: dentro de su ventana y sin cierre anticipado.
@@ -282,6 +292,44 @@ $$;
 create trigger validar_sedes_rol before insert or update on core.rol_usuario
   for each row execute function core.validar_sedes_rol();
 
+-- Los instantes de las tablas de evidencia los fija el servidor, nunca el cliente.
+create function core.fijar_instantes() returns trigger
+language plpgsql set search_path = ''
+as $$
+begin
+  if tg_table_name = 'aceptacion_tos' then
+    new.aceptada_en := now();
+  elsif tg_table_name = 'sesion_soporte' then
+    new.inicio := now();
+    new.consentimiento_en := now();
+  elsif tg_table_name = 'sesion_soporte_cierre' then
+    new.cerrada_en := now();
+  end if;
+  return new;
+end
+$$;
+create trigger fijar_instantes before insert on core.aceptacion_tos
+  for each row execute function core.fijar_instantes();
+create trigger fijar_instantes before insert on core.sesion_soporte
+  for each row execute function core.fijar_instantes();
+create trigger fijar_instantes before insert on core.sesion_soporte_cierre
+  for each row execute function core.fijar_instantes();
+
+-- Un trabajador solo se enlaza con un usuario que tenga rol en su mismo cliente.
+create function core.validar_usuario_trabajador() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if new.user_id is not null and not exists (
+       select 1 from core.rol_usuario ru where ru.user_id = new.user_id and ru.tenant_id = new.tenant_id) then
+    raise exception 'El usuario enlazado no tiene rol en el cliente del trabajador' using errcode = '23514';
+  end if;
+  return new;
+end
+$$;
+create trigger validar_usuario_trabajador before insert or update of user_id, tenant_id on core.trabajador
+  for each row execute function core.validar_usuario_trabajador();
+
 -- Tablas de solo inserción: se rechaza modificar, borrar y vaciar, para cualquier rol.
 create function core.rechazar_modificacion() returns trigger
 language plpgsql set search_path = ''
@@ -314,13 +362,17 @@ revoke all on all functions in schema app from public, anon;
 grant execute on all functions in schema app to authenticated;
 -- El hook solo lo ejecuta Supabase Auth.
 revoke execute on function app.custom_access_token_hook(jsonb) from public, anon, authenticated;
+-- es_superadmin solo la usan otras funciones del servidor, no la API.
+revoke execute on function app.es_superadmin(uuid) from authenticated;
 grant usage on schema app to supabase_auth_admin;
 grant execute on function app.custom_access_token_hook(jsonb) to supabase_auth_admin;
 
 grant select on core.tenant to authenticated;
 grant select, insert, update, delete on
-  core.sede, core.zona, core.trabajador, core.trabajador_pii, core.rol_usuario, core.modulo_tenant
+  core.sede, core.zona, core.trabajador, core.trabajador_pii, core.rol_usuario
   to authenticated;
+-- Los módulos los activa la plataforma (rol de servicio), no el cliente.
+grant select on core.modulo_tenant to authenticated;
 grant select, insert on core.aceptacion_tos, core.sesion_soporte, core.sesion_soporte_cierre to authenticated;
 grant select on core.registro_seguridad to authenticated;
 
@@ -419,13 +471,6 @@ create policy rol_borrar on core.rol_usuario for delete to authenticated
 -- modulo_tenant
 create policy modulo_leer on core.modulo_tenant for select to authenticated
   using (app.en_mi_tenant(tenant_id) or app.soporte_abierto(tenant_id));
-create policy modulo_insertar on core.modulo_tenant for insert to authenticated
-  with check (app.en_mi_tenant(tenant_id) and app.soy_admin_con_mfa());
-create policy modulo_actualizar on core.modulo_tenant for update to authenticated
-  using (app.en_mi_tenant(tenant_id) and app.soy_admin_con_mfa())
-  with check (app.en_mi_tenant(tenant_id) and app.soy_admin_con_mfa());
-create policy modulo_borrar on core.modulo_tenant for delete to authenticated
-  using (app.en_mi_tenant(tenant_id) and app.soy_admin_con_mfa());
 
 -- aceptacion_tos
 create policy tos_leer on core.aceptacion_tos for select to authenticated
@@ -439,7 +484,7 @@ create policy soporte_leer on core.sesion_soporte for select to authenticated
   using ((app.en_mi_tenant(tenant_id) and app.current_rol() = 'admin_tenant') or agente = auth.uid());
 create policy soporte_insertar on core.sesion_soporte for insert to authenticated
   with check (app.en_mi_tenant(tenant_id) and app.soy_admin_con_mfa()
-              and consentimiento_por = auth.uid() and app.es_superadmin(agente));
+              and consentimiento_por = auth.uid() and app.es_agente_valido(agente));
 
 create policy cierre_leer on core.sesion_soporte_cierre for select to authenticated
   using (app.en_mi_tenant(tenant_id) and app.current_rol() = 'admin_tenant');

@@ -164,6 +164,31 @@ select tests.actuar('operario', 'a');
 select throws_ok($$insert into core.modulo_tenant (tenant_id, modulo) values (tests.id('tenant-a'), 'x')$$,
   '42501', null, 'el operario no activa módulos');
 
+-- Hallazgos de la revisión independiente (25-11-2026).
+select tests.actuar('admin_tenant', 'a');
+select throws_ok($$insert into core.sesion_soporte_cierre (sesion_id, tenant_id, cerrada_por)
+  values (tests.id('sesion-b-vieja'), tests.id('tenant-a'), auth.uid())$$, '23503', null,
+  'un administrador no cierra la sesión de soporte de otro cliente');
+select throws_ok($$update core.modulo_tenant set activo = true$$, '42501', null,
+  'el administrador no activa módulos por sí mismo');
+select throws_ok($$insert into core.modulo_tenant (tenant_id, modulo, activo) values (tests.id('tenant-a'), 'ia', true)$$,
+  '42501', null, 'el administrador no da de alta módulos');
+select throws_ok($$update core.trabajador set user_id = tests.id('user-operario-b') where id = tests.id('tr-a2')$$,
+  '23514', null, 'un trabajador no se enlaza con un usuario de otro cliente');
+select throws_ok($$select app.es_superadmin(tests.id('user-superadmin'))$$, '42501', null,
+  'la API no ejecuta es_superadmin directamente');
+select lives_ok($$insert into core.aceptacion_tos (tenant_id, version, aceptada_por, aceptada_en)
+  values (tests.id('tenant-a'), 'v9', auth.uid(), '2000-01-01')$$, 'alta de aceptación con fecha forjada');
+select ok((select aceptada_en > now() - interval '1 minute' from core.aceptacion_tos where version = 'v9'),
+  'la fecha de aceptación la fija el servidor');
+-- exp mal formado falla cerrado.
+select tests.actuar('admin_tenant', 'a', 'aal2', 1);
+select set_config('request.jwt.claims', (auth.jwt() || '{"exp": "1000.5"}'::jsonb)::text, true);
+select is((select count(*) from core.sede), 0::bigint, 'un exp no entero se trata como caducado');
+select set_config('request.jwt.claims', (auth.jwt() || '{"exp": "99999999999999999999"}'::jsonb)::text, true);
+select is((select count(*) from core.sede), 0::bigint, 'un exp desmesurado se trata como caducado');
+reset role;
+
 -- Superadministrador: sin sesión de soporte no lee datos de negocio de ningún cliente.
 select tests.actuar('superadmin', 'a');
 select is((select count(*) from core.sede), 0::bigint, 'superadmin sin sesión no lee sedes');
@@ -240,6 +265,18 @@ reset role;
 set local role anon;
 select throws_ok($$select * from core.sede$$, '42501', null, 'el rol anónimo no lee core.sede');
 select throws_ok($$select app.current_tenant_id()$$, '42501', null, 'el rol anónimo no ejecuta funciones de app');
+reset role;
+
+-- Instantes de la sesión fijados por el servidor (al final: esta sesión queda abierta sobre A).
+select tests.actuar('admin_tenant', 'a');
+select lives_ok($$insert into core.sesion_soporte (id, tenant_id, agente, ticket, motivo, consentimiento_por, inicio, consentimiento_en, fin)
+  values (tests.id('sesion-a-futura'), tests.id('tenant-a'), tests.id('user-superadmin'), 'T-8',
+          'Intento de sesión con fechas forjadas', auth.uid(), now() + interval '1 year', '2000-01-01', now() + interval '1 hour')$$,
+  'alta de sesión con fechas forjadas');
+select ok((select inicio <= now() and consentimiento_en > now() - interval '1 minute'
+             from core.sesion_soporte where id = tests.id('sesion-a-futura')),
+  'inicio y consentimiento de la sesión los fija el servidor');
+
 reset role;
 
 select * from finish();
