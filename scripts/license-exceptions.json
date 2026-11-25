@@ -1,0 +1,32 @@
+[
+  {
+    "paquete": "@img/sharp-libvips-*",
+    "licencia": "LGPL-3.0-or-later",
+    "motivo": "Binarios de libvips que Next.js usa en el servidor para optimizar imágenes. No se modifican y no se envían al navegador. La aplicación no usa next/image todavía.",
+    "alcance": "servidor"
+  },
+  {
+    "paquete": "@img/sharp-wasm32",
+    "licencia": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+    "motivo": "Alternativa opcional de sharp compilada a WebAssembly, con el mismo uso de servidor que libvips. No se envía al navegador.",
+    "alcance": "servidor"
+  },
+  {
+    "paquete": "axe-core",
+    "licencia": "MPL-2.0",
+    "motivo": "Motor de accesibilidad que usa el análisis de estilo de ESLint. Solo desarrollo, no forma parte de lo que se publica.",
+    "alcance": "desarrollo"
+  },
+  {
+    "paquete": "caniuse-lite",
+    "licencia": "CC-BY-4.0",
+    "motivo": "Datos de compatibilidad de navegadores que se leen al compilar. Licencia de datos con obligación de atribución, que se cumple aquí. No se envía al navegador.",
+    "alcance": "compilación"
+  },
+  {
+    "paquete": "spdx-exceptions",
+    "licencia": "CC-BY-3.0",
+    "motivo": "Lista de excepciones SPDX que usan las herramientas de licencias. Solo desarrollo.",
+    "alcance": "desarrollo"
+  }
+]

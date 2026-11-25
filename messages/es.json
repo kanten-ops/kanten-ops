@@ -1,0 +1,15 @@
+{
+  "Meta": {
+    "title": "Kanten Ops",
+    "description": "Operaciones de campo con evidencia que se puede comprobar, también sin conexión."
+  },
+  "Home": {
+    "title": "Kanten Ops",
+    "subtitle": "Esqueleto de la subetapa 1.0",
+    "body": "Esta aplicación todavía no tiene funciones de negocio. Existe para comprobar que se compila, se revisa de forma automática y se publica en la UE."
+  },
+  "Offline": {
+    "title": "Sin conexión",
+    "body": "No hay red en este momento. Lo que ya estaba descargado en este dispositivo sigue disponible."
+  }
+}

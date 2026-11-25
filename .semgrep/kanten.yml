@@ -1,0 +1,36 @@
+# Reglas propias de análisis estático de Kanten Ops.
+# Son propias a propósito: las reglas del registro público de Semgrep tienen una licencia
+# distinta a la del motor y el plan de la fase 1 pide revisarla antes de usarlas.
+# Se amplían con cada subetapa, cuando existe el código que protegen.
+rules:
+  - id: kanten-sin-eval
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      No se permite eval ni new Function: ejecutan texto como si fuera código y abren la puerta
+      a inyección de código.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+
+  - id: kanten-sin-html-sin-filtrar
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      No se permite insertar HTML sin filtrar (innerHTML, document.write, dangerouslySetInnerHTML).
+      Si hace falta de verdad, se registra una decisión y se filtra el contenido.
+    pattern-either:
+      - pattern: $X.innerHTML = $Y
+      - pattern: document.write(...)
+      - pattern: <$EL dangerouslySetInnerHTML={...} />
+
+  - id: kanten-clave-de-servicio-en-codigo
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      La clave de servicio (service_role) no puede aparecer en el código de la aplicación. Vive
+      solo en funciones del servidor y nunca llega al navegador ni a esta sesión.
+    pattern-regex: (?i)service[_-]?role
+    paths:
+      include:
+        - src/

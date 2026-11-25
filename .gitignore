@@ -1,0 +1,30 @@
+# Dependencias y compilación
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Service worker generado por Serwist
+public/sw.js
+public/sw.js.map
+public/swe-worker-*.js
+public/swe-worker-*.js.map
+
+# Informes generados por la integración continua
+sbom.cdx.json
+license-report.json
+
+# Secretos y entorno local. Nunca se suben al repositorio.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sistema y editores
+.DS_Store
+.vscode/
+.idea/
+npm-debug.log*

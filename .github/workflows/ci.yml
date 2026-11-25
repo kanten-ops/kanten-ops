@@ -1,0 +1,110 @@
+# Integración continua de Kanten Ops: pruebas rápidas del nivel A (plan de la fase 1, sección 5.1).
+# En esta subetapa corren los bloques A1 a A4. Los bloques A5 a A7 se añaden en 1.1 y 1.2,
+# cuando existan las pruebas del verificador, del aislamiento entre clientes y del libro.
+#
+# Reglas de este archivo:
+# - Cada acción de terceros va fijada por la huella de un commit, no por una etiqueta.
+# - Permisos mínimos: el flujo solo puede leer el repositorio.
+# - Las herramientas se instalan en una versión exacta.
+name: Integración continua
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # La compilación no envía datos de uso a terceros.
+  NEXT_TELEMETRY_DISABLED: "1"
+  SEMGREP_ENABLE_VERSION_CHECK: "0"
+  SEMGREP_SEND_METRICS: "off"
+
+jobs:
+  # A1 (tipos y estilo), A3 (licencias), compilación completa e inventario de componentes.
+  calidad:
+    name: A1 y A3. Tipos, estilo, licencias y compilación
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tipos
+        run: npm run typecheck
+      - name: Estilo
+        run: npm run lint
+      - name: Pruebas de las propias reglas
+        run: npm test
+      - name: Licencias de todo el árbol de dependencias
+        run: npm run licenses
+      - name: Compilación
+        run: npm run build
+      - name: Inventario de componentes de lo que se publica
+        run: npm run sbom
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: inventario-componentes
+          path: sbom.cdx.json
+          if-no-files-found: error
+
+  # A2: secretos en el cambio y en todo el historial.
+  secretos:
+    name: A2. Secretos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Instalar gitleaks
+        run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
+      - name: Buscar secretos
+        run: |
+          "$(go env GOPATH)/bin/gitleaks" git --no-banner --redact --exit-code 1 --verbose .
+
+  # A3: vulnerabilidades conocidas en las dependencias.
+  vulnerabilidades:
+    name: A3. Vulnerabilidades
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar OSV-Scanner
+        run: go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
+      - name: Buscar vulnerabilidades conocidas
+        run: |
+          "$(go env GOPATH)/bin/osv-scanner" scan source --lockfile package-lock.json
+
+  # A4: análisis estático del código y seguridad de los propios flujos de trabajo.
+  analisis:
+    name: A4. Análisis estático y flujos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar Semgrep y zizmor
+        run: |
+          python3 -m venv "$RUNNER_TEMP/herramientas"
+          "$RUNNER_TEMP/herramientas/bin/pip" install --quiet semgrep==1.187.0 zizmor==1.33.1
+      - name: Semgrep con las reglas propias
+        run: |
+          "$RUNNER_TEMP/herramientas/bin/semgrep" scan --config .semgrep --error --metrics=off --quiet
+      - name: zizmor sobre los flujos de trabajo
+        run: |
+          "$RUNNER_TEMP/herramientas/bin/zizmor" --offline .github/workflows

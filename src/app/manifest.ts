@@ -1,0 +1,17 @@
+import type { MetadataRoute } from "next";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "Kanten Ops",
+    short_name: "Kanten",
+    description: "Operaciones de campo con evidencia que se puede comprobar, también sin conexión.",
+    lang: "es",
+    start_url: "/",
+    scope: "/",
+    display: "standalone",
+    background_color: "#ffffff",
+    // Color provisional, igual que en el diseño base.
+    theme_color: "#0b3d4a",
+    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
+  };
+}

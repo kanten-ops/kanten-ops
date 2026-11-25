@@ -1,0 +1,13 @@
+# Responsables de revisión. Con ramas protegidas (plan Team de GitHub), todo cambio
+# exige la aprobación de la persona responsable de cada ruta.
+#
+# Hoy el único responsable es el propietario. Cuando se contrate al revisor técnico
+# (aprobación 6 del plan de la fase 1), se le asigna aquí lo crítico: migraciones,
+# libro de eventos, criptografía, autenticación y configuración de la integración continua.
+* @Universostudio
+
+# Reglas del proyecto y flujos de revisión automática: nadie los cambia sin revisión.
+/CLAUDE.md @Universostudio
+/.github/ @Universostudio
+/scripts/license-exceptions.json @Universostudio
+/.semgrep/ @Universostudio

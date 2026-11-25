@@ -1,0 +1,37 @@
+{
+  "name": "kanten-ops-web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Kanten Ops: PWA de operaciones de campo (esqueleto de la subetapa 1.0)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "sbom": "cyclonedx-npm --omit dev --output-format JSON --output-file sbom.cdx.json",
+    "licenses": "node scripts/check-licenses.mjs",
+    "test": "node --test \"scripts/*.test.mjs\""
+  },
+  "dependencies": {
+    "@serwist/next": "9.6.0",
+    "next": "16.4.6",
+    "next-intl": "4.16.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "serwist": "9.6.0"
+  },
+  "devDependencies": {
+    "@cyclonedx/cyclonedx-npm": "7.0.1",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.1",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "license-report": "6.8.6",
+    "typescript": "5.9.3"
+  }
+}
