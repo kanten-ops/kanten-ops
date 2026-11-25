@@ -16,8 +16,8 @@ La aprobación 14 del plan agrupa las herramientas con coste. Solo una parte hac
 
 | Herramienta | Para qué sirve | Cuándo hace falta | Estado |
 |---|---|---|---|
-| Plan de pago de GitHub para la organización | Ramas protegidas y revisión obligatoria en el repositorio privado | Antes de 1.0, imprescindible | Pendiente de su aprobación. Coste por leer |
-| Alojamiento de la PWA en Vercel, funciones en la UE | Publicar la aplicación y sus previsualizaciones | Antes de 1.0 | Aprobado (D-011). Coste por leer. Falta decidir el equipo de Vercel y el subdominio |
+| Plan de pago de GitHub para la organización | Ramas protegidas y revisión obligatoria en el repositorio privado | Antes de 1.0, imprescindible | Aprobado (D-013), 4 USD por usuario y mes con un puesto [V, vía agente de lectura]. Falta que el propietario lo compre |
+| Alojamiento de la PWA en Vercel, funciones en la UE | Publicar la aplicación y sus previsualizaciones | Antes de 1.0 | Aprobado (D-012): plan Pro, 20 USD al mes con un puesto [V, vía agente de lectura], tope de 20 USD sobre el crédito incluido y equipo `VisualizaStudio`. Falta elegir el subdominio |
 | Dominio `kantenops.com` | Dirección de la aplicación | Antes de 1.0 | Ya comprado, sin coste nuevo. El registro DNS se añade cuando exista el proyecto en Vercel |
 | Proyecto de Supabase de desarrollo | Base de datos de pruebas | Antes de 1.1, no en 1.0 | Es la aprobación 3. Se pide tras comprobar el coste |
 | Copia externa de los volcados cifrados | Retención legal de cuatro años | Antes de cerrar 1.2 | Destino por definir |
@@ -46,9 +46,9 @@ Trabajo en una rama propia, `fase1/1-0-repositorio-e-integracion-continua`, y no
 
 ## 6. Decisiones que necesito del propietario
 
-1. Aprobar el plan de pago de GitHub, tras leer yo el coste en la fuente.
-2. Elegir el subdominio de la aplicación o el dominio raíz.
-3. Decidir si Kanten tendrá un equipo propio en Vercel o usará el equipo existente.
+1. Comprar el plan Team de GitHub, ya aprobado en D-013, como propietario de la organización.
+2. Elegir el subdominio de la aplicación o el dominio raíz. Sigue pendiente.
+3. Contratar el plan Pro de Vercel en el equipo `VisualizaStudio` y fijar el tope de gasto, ya aprobados en D-012.
 4. Decidir si la previsualización en Vercel entra en 1.0 y si el hardware se compra antes de 1.2.
 5. Autorizar los commits en la rama de trabajo y decir si quiere que abra una solicitud de fusión al terminar, porque `CLAUDE.md` exige que lo pida usted.
 6. Dar la orden de empezar, una vez resueltos los puntos anteriores.
