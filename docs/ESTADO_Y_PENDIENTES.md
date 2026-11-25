@@ -18,9 +18,9 @@ La fase 1 está en la subetapa 1.0, repositorio e integración continua. El repo
 ## 3. Preguntas sin responder
 
 1. ¿Quiere las condiciones adicionales de Vercel que llegaron en un mensaje de la sesión principal? Serían regiones solo de la UE incluidas las de respaldo y nunca Londres, sin analítica ni scripts de terceros que envíen datos fuera de la UE, y precio y contrato comprobados por escrito antes de contratar. La condición de un equipo propio de la empresa ya no aplica, porque eligió `VisualizaStudio`.
-2. ¿Cuántos centros tiene cada una de las tres empresas del piloto? Ajusta las cantidades de placas, hoy calculadas para unos 33 centros.
+2. ~~Número de centros de cada empresa del piloto.~~ Resuelta en D-018: no es un requisito del desarrollo. La compra de placas ya cubre unos 33 centros.
 3. ¿Cuándo se une la rama de trabajo a `main`, y quiere solicitud de fusión?
-4. ¿Cómo se llama y quién es la persona técnica que revisará lo crítico? Hace falta antes de la subetapa 1.1.
+4. ¿Acepta mover la revisión técnica humana de «antes de 1.1» a «antes de usar datos reales» (D-018)? Con eso la subetapa 1.1 empieza sin esa persona. Sigue haciendo falta antes de cualquier dato real.
 
 ## 4. Próximas aprobaciones del plan de la fase 1
 
