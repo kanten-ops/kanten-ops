@@ -8,6 +8,8 @@ La fase 1 trabaja en modo continuo (D-019): las subetapas 1.1 a 1.7 se construye
 
 La 1.1 está cerrada con el informe `docs/INFORME_SUBETAPA_1_1.md`: 308 comprobaciones pasan en local, una revisión independiente reprodujo siete hallazgos y se corrigieron seis con su prueba. Falta solo comprobar que A6 pasa en GitHub tras el último push. Límites que pasan a las siguientes subetapas: las funciones SECURITY DEFINER deben comprobar el cliente de forma explícita, y la migración no se ha probado contra un Supabase real [NV].
 
+Por D-021, la subetapa 1.7 construye la carcasa completa de interfaces por perfil con interruptores (`docs/diseno_paneles/INTERFACES_POR_PERFIL.md`) y no solo un panel mínimo.
+
 Después sigue la subetapa 1.2, libro de eventos inmutable (esquema `ledger`, cadena doble, decisiones de la sección 7 del plan ya adoptadas por D-019), reutilizando los paquetes L1 y el catálogo de reutilización. Al final de la fase se prepara el dosier de hechos para los abogados.
 
 ## 2. Acciones que dependen del propietario
