@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+<title>Mapa del sitio público propuesto de Kanten Ops</title>
+<desc>Inicio enlaza a cinco páginas de arranque. Cuatro páginas quedan para después de validar con clientes. Las páginas legales se enlazan desde el pie.</desc>
+<rect width="1200" height="740" fill="#FFFFFF"/>
+<g fill="none" stroke="#44595E" stroke-width="2">
+<path d="M600 100 V145 H130 V190"/><path d="M600 100 V145 H365 V190"/><path d="M600 100 V190"/><path d="M600 100 V145 H835 V190"/><path d="M600 100 V145 H1070 V190"/>
+</g>
+<rect x="450" y="30" width="300" height="70" rx="12" fill="#0B7A6F"/>
+<text x="600" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">Inicio</text>
+<text x="600" y="85" text-anchor="middle" font-size="13" fill="#FFFFFF">Qué es, para quién y estado real</text>
+<g>
+<rect x="25" y="190" width="210" height="96" rx="12" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/>
+<text x="130" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Producto y líneas</text>
+<text x="130" y="252" text-anchor="middle" font-size="12.5" fill="#44595E">L1 a L5 y nota sobre L6</text>
+<rect x="260" y="190" width="210" height="96" rx="12" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/>
+<text x="365" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Cómo funciona</text>
+<text x="365" y="252" text-anchor="middle" font-size="12.5" fill="#44595E">Captura, evidencia, niveles</text>
+<rect x="495" y="190" width="210" height="96" rx="12" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/>
+<text x="600" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Seguridad y privacidad</text>
+<text x="600" y="252" text-anchor="middle" font-size="12.5" fill="#44595E">En llano y con límites</text>
+<rect x="730" y="190" width="210" height="96" rx="12" fill="#FBE7DA" stroke="#B23F0C" stroke-width="3"/>
+<text x="835" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Programa de pilotos</text>
+<text x="835" y="252" text-anchor="middle" font-size="12.5" fill="#44595E">Formulario de contacto</text>
+<rect x="965" y="190" width="210" height="96" rx="12" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/>
+<text x="1070" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Recursos y glosario</text>
+<text x="1070" y="252" text-anchor="middle" font-size="12.5" fill="#44595E">Glosario de una página</text>
+</g>
+<text x="600" y="340" text-anchor="middle" font-size="14" font-style="italic" fill="#44595E">Más adelante, solo tras validar con clientes reales y resolver las puertas</text>
+<g stroke-dasharray="8 6">
+<rect x="95" y="360" width="250" height="90" rx="12" fill="#FFFFFF" stroke="#44595E" stroke-width="2"/>
+<rect x="375" y="360" width="250" height="90" rx="12" fill="#FFFFFF" stroke="#44595E" stroke-width="2"/>
+<rect x="655" y="360" width="250" height="90" rx="12" fill="#FFFFFF" stroke="#44595E" stroke-width="2"/>
+<rect x="935" y="360" width="190" height="90" rx="12" fill="#FFFFFF" stroke="#44595E" stroke-width="2"/>
+</g>
+<g font-size="15" font-weight="700" fill="#12262B" text-anchor="middle">
+<text x="220" y="398">Sectores</text><text x="500" y="398">Para quién</text><text x="780" y="398">Hardware y servicio</text><text x="1030" y="398">Sobre la empresa</text></g>
+<g font-size="12.5" fill="#44595E" text-anchor="middle">
+<text x="220" y="422">Solo con casos validados</text><text x="500" y="422">Al arranque, dentro de Inicio</text><text x="780" y="422">Cuando exista y se haya probado</text><text x="1030" y="422">Cuando haya sociedad</text></g>
+<rect x="25" y="500" width="1150" height="130" rx="14" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="2"/>
+<text x="600" y="530" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Páginas legales, enlazadas desde el pie de todas las páginas</text>
+<g fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2">
+<rect x="50" y="552" width="250" height="56" rx="10"/><rect x="330" y="552" width="250" height="56" rx="10"/><rect x="620" y="552" width="250" height="56" rx="10"/><rect x="900" y="552" width="250" height="56" rx="10"/></g>
+<g font-size="14" font-weight="700" fill="#12262B" text-anchor="middle">
+<text x="175" y="586">Aviso legal</text><text x="455" y="586">Política de privacidad</text><text x="745" y="586">Política de cookies</text><text x="1025" y="586">Condiciones del piloto</text></g>
+<g font-size="13" fill="#12262B">
+<rect x="25" y="660" width="36" height="20" rx="5" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/><text x="72" y="675">Página de arranque</text>
+<rect x="250" y="660" width="36" height="20" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="2" stroke-dasharray="6 4"/><text x="297" y="675">Más adelante</text>
+<rect x="420" y="660" width="36" height="20" rx="5" fill="#FBE7DA" stroke="#B23F0C" stroke-width="3"/><text x="467" y="675">Pide una acción: contacto</text>
+</g>
+<text x="25" y="712" font-size="12.5" fill="#44595E">Español primero, con el idioma como prefijo de la dirección. Ninguna dirección contiene el nombre de la marca.</text>
+</svg>

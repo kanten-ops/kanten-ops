@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" role="img" aria-label="Maqueta 06 · L4 Turnos y cuadrantes, vista del Supervisor y del Dispatcher" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 06 · L4 Turnos y cuadrantes, vista del Supervisor y del Dispatcher</title><desc>Huecos de cobertura, cruce del día entre plan y fichajes, avisos de cuadrante con origen y fuente, solicitudes y sustituciones.</desc>
+<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B23F0C" stroke-width="2.5"/></pattern></defs>
+<rect width="960" height="626" fill="#ffffff"/>
+<rect x="0" y="0" width="960" height="26" fill="#12262B"/>
+<text x="12" y="18" font-size="13" font-weight="700" fill="#ffffff">Maqueta 06 · L4 Turnos y cuadrantes, vista del Supervisor y del Dispatcher</text>
+<g transform="translate(0,26)">
+<rect x="0" y="0" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="8" width="126" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="75" y="26" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<rect x="156" y="9" width="102.365" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="168" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Sede: todas</text>
+<polyline points="240.365,19 244.365,22 248.365,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="264.365" y="9" width="102.365" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="276.365" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Zona: todas</text>
+<polyline points="348.73,19 352.73,22 356.73,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="372.73" y="9" width="127.225" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="384.73" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Periodo: semana</text>
+<polyline points="481.955,19 485.955,22 489.955,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="872" y="9" width="76" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="910" y="26" font-size="11" font-weight="700" fill="#12262B" text-anchor="middle">Exportar</text>
+<path d="M840 28 L841.5 21.1 Q841.5 15 847 15 Q852.5 15 852.5 21.1 L854 28 Z" fill="none" stroke="#12262B" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="847" cy="30" r="1.3" fill="#12262B" stroke="#12262B" stroke-width="0.5"/>
+<rect x="852" y="6" width="16" height="16" rx="8" fill="#B23F0C" stroke="#B23F0C" stroke-width="1" />
+<text x="860" y="18" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="690.56" y="9" width="133.44" height="26" rx="13" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="705.56" cy="22" r="6.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="702.48,22.28 704.72,24.52 708.92,19.76" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="716.56" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">11/12 terminales</text>
+<rect x="532.475" y="9" width="152.085" height="26" rx="13" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<rect x="542.475" y="21.3" width="10" height="7" rx="1.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<path d="M544.115 21.3 v-2.1 a3.36 3.36 0 0 1 6.72 0 v2.1" fill="none" stroke="#0B7A6F" stroke-width="1.5"/>
+<text x="558.475" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Libro íntegro 08:00</text>
+<rect x="0" y="44" width="150" height="528" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="64" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">SUPERVISOR</text>
+<circle cx="19" cy="91" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="95" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Inicio</text>
+<text x="12" y="118" font-size="10" font-weight="700" fill="#6B7C80" text-anchor="start">LÍNEAS ACTIVAS</text>
+<circle cx="19" cy="143" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="147" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">L1 Presencia</text>
+<circle cx="19" cy="173" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="177" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">L2 Rondas</text>
+<rect x="6" y="190" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="203" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="207" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L3 Órdenes</text>
+<rect x="6" y="220" width="138" height="26" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="19" cy="233" r="3.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1"/>
+<text x="30" y="237" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">L4 Turnos</text>
+<circle cx="19" cy="263" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="267" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Cuadrante</text>
+<rect x="6" y="280" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="293" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="297" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L5 Visitantes</text>
+<rect x="6" y="310" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="323" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="327" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L6 Seguridad</text>
+<rect x="0" y="572" width="960" height="28" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="590" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Último dato recibido 09:41:12 · panel actualizado hace 2 min</text>
+<rect x="746" y="576" width="206" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<text x="849" y="590" font-size="10" font-weight="700" fill="#B23F0C" text-anchor="middle">EJEMPLO, DATOS SINTÉTICOS</text>
+<rect x="160" y="54" width="788" height="36" rx="8" fill="#DDE6F6" stroke="#2455B8" stroke-width="1.3" />
+<rect x="172" y="70.2" width="12" height="8" rx="1.5" fill="#2455B8" stroke="#2455B8" stroke-width="1" />
+<path d="M174.16 70.2 v-2.4 a3.84 3.84 0 0 1 7.68 0 v2.4" fill="none" stroke="#2455B8" stroke-width="1.5"/>
+<text x="194" y="70" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">Los avisos son orientativos y no certifican cumplimiento de ley ni de convenio. Los límites</text>
+<text x="194" y="84" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">marcados «ajuste del cliente» los fijó el cliente. La calificación y la decisión son de la empresa.</text>
+<rect x="160" y="100" width="420" height="226" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="172" y="120" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cobertura de huecos</text>
+<text x="172" y="136" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Hoy, por sede y turno (M mañana, T tarde, N noche)</text>
+<text x="300" y="152" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">M</text>
+<text x="372" y="152" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">T</text>
+<text x="444" y="152" font-size="11" font-weight="700" fill="#44595E" text-anchor="middle">N</text>
+<text x="172" y="182" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Sede A</text>
+<rect x="270" y="164" width="60" height="30" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="280.5" cy="178.5" r="6" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="277.64,178.76 279.72,180.84 283.62,176.42" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290" y="183" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">5/5</text>
+<rect x="342" y="164" width="60" height="30" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="352.5" cy="178.5" r="6" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="349.64,178.76 351.72,180.84 355.62,176.42" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="362" y="183" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">4/4</text>
+<rect x="414" y="164" width="60" height="30" rx="6" fill="#F7E3DA" stroke="#B23F0C" stroke-width="1.2" />
+<polyline points="424.5,173 430,184 419,184 424.5,173" fill="none" stroke="#B23F0C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="424.5" y1="176.94" x2="424.5" y2="180.84" stroke="#B23F0C" stroke-width="1.5"/>
+<circle cx="424.5" cy="182.66" r="0.7" fill="#B23F0C" stroke="#B23F0C" stroke-width="0.5"/>
+<text x="434" y="183" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">2/3</text>
+<text x="172" y="216" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Sede B</text>
+<rect x="270" y="198" width="60" height="30" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="280.5" cy="212.5" r="6" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="277.64,212.76 279.72,214.84 283.62,210.42" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290" y="217" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">3/3</text>
+<rect x="342" y="198" width="60" height="30" rx="6" fill="#DDE6F6" stroke="#2455B8" stroke-width="1.2" />
+<circle cx="352.5" cy="212.5" r="6" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="352.5" y1="211.85" x2="352.5" y2="215.75" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="352.5" cy="209.64" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="362" y="217" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">3/4 P</text>
+<rect x="414" y="198" width="60" height="30" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="424.5" cy="212.5" r="6" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="421.64,212.76 423.72,214.84 427.62,210.42" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="434" y="217" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">2/2</text>
+<text x="172" y="250" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Sede C</text>
+<rect x="270" y="232" width="60" height="30" rx="6" fill="#F7E3DA" stroke="#B23F0C" stroke-width="1.2" />
+<polyline points="280.5,241 286,252 275,252 280.5,241" fill="none" stroke="#B23F0C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="280.5" y1="244.94" x2="280.5" y2="248.84" stroke="#B23F0C" stroke-width="1.5"/>
+<circle cx="280.5" cy="250.66" r="0.7" fill="#B23F0C" stroke="#B23F0C" stroke-width="0.5"/>
+<text x="290" y="251" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">1/2</text>
+<rect x="342" y="232" width="60" height="30" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="352.5" cy="246.5" r="6" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="349.64,246.76 351.72,248.84 355.62,244.42" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="362" y="251" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">2/2</text>
+<rect x="414" y="232" width="60" height="30" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="424.5" cy="246.5" r="6" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="421.64,246.76 423.72,248.84 427.62,244.42" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="434" y="251" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">1/1</text>
+<text x="172" y="284" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Sede D</text>
+<rect x="270" y="266" width="60" height="30" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="280.5" cy="280.5" r="6" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="277.64,280.76 279.72,282.84 283.62,278.42" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290" y="285" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">4/4</text>
+<rect x="342" y="266" width="60" height="30" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="352.5" cy="280.5" r="6" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="349.64,280.76 351.72,282.84 355.62,278.42" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="362" y="285" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">4/4</text>
+<rect x="414" y="266" width="60" height="30" rx="6" fill="#F7E3DA" stroke="#B23F0C" stroke-width="1.2" />
+<polyline points="424.5,275 430,286 419,286 424.5,275" fill="none" stroke="#B23F0C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="424.5" y1="278.94" x2="424.5" y2="282.84" stroke="#B23F0C" stroke-width="1.5"/>
+<circle cx="424.5" cy="284.66" r="0.7" fill="#B23F0C" stroke="#B23F0C" stroke-width="0.5"/>
+<text x="434" y="285" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">1/2</text>
+<text x="172" y="320" font-size="10" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Hueco: menos personas que las previstas. P: pase pendiente.</text>
+<rect x="590" y="100" width="358" height="226" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="602" y="120" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cruce del día: plan y fichajes</text>
+<text x="602" y="136" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Discrepancias de tu sede, para revisar</text>
+<text x="602" y="168" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Trab. 003 · M</text>
+<rect x="716" y="154" width="90.08" height="20" rx="10" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="728" cy="164" r="5.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="725.36,164.24 727.28,166.16 730.88,162.08" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="738" y="168" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="start">COINCIDE</text>
+<text x="602" y="204" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Trab. 007 · T</text>
+<rect x="716" y="190" width="140.9" height="20" rx="10" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1.2" />
+<polyline points="728,195 733,205 723,205 728,195" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="728" y1="198.56" x2="728" y2="202.16" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="728" cy="203.84" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="738" y="204" font-size="11" font-weight="700" fill="#9A5B00" text-anchor="start">LLEGADA +12 MIN</text>
+<text x="602" y="240" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Trab. 012 · N</text>
+<rect x="716" y="226" width="111.86" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<polyline points="728,231 733,241 723,241 728,231" fill="none" stroke="#B23F0C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="728" y1="234.56" x2="728" y2="238.16" stroke="#B23F0C" stroke-width="1.5"/>
+<circle cx="728" cy="239.84" r="0.7" fill="#B23F0C" stroke="#B23F0C" stroke-width="0.5"/>
+<text x="738" y="240" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">SIN FICHAJE</text>
+<text x="602" y="276" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Trab. 019 · M</text>
+<rect x="716" y="262" width="133.64" height="20" rx="10" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1.2" />
+<polyline points="728,267 733,277 723,277 728,267" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="728" y1="270.56" x2="728" y2="274.16" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="728" cy="275.84" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="738" y="276" font-size="11" font-weight="700" fill="#9A5B00" text-anchor="start">SALIDA −18 MIN</text>
+<text x="602" y="306" font-size="10" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Se revisa con comentario; no cambia plan ni fichaje.</text>
+<rect x="160" y="336" width="420" height="230" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="172" y="356" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Avisos de cuadrante</text>
+<text x="172" y="372" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Con regla, versión, origen y gravedad</text>
+<rect x="501.7" y="398" width="68.3" height="20" rx="10" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1.2" />
+<polyline points="513.7,403 518.7,413 508.7,413 513.7,403" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="513.7" y1="406.56" x2="513.7" y2="410.16" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="513.7" cy="411.84" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="523.7" y="412" font-size="11" font-weight="700" fill="#9A5B00" text-anchor="start">AVISO</text>
+<text x="172" y="412" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Descanso entre jornadas: 10 h</text>
+<text x="172" y="430" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Regla plataforma v1 · mínimo 12 h · Trab. 012</text>
+<line x1="170" y1="440" x2="570" y2="440" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="450.88" y="454" width="119.12" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<polyline points="462.88,459 467.88,469 457.88,469 462.88,459" fill="none" stroke="#B23F0C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="462.88" y1="462.56" x2="462.88" y2="466.16" stroke="#B23F0C" stroke-width="1.5"/>
+<circle cx="462.88" cy="467.84" r="0.7" fill="#B23F0C" stroke="#B23F0C" stroke-width="0.5"/>
+<text x="472.88" y="468" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">AVISO FUERTE</text>
+<text x="172" y="468" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Noches seguidas: 15</text>
+<text x="172" y="486" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Ajuste del cliente v2 · proceso continuo · Sede A</text>
+<line x1="170" y1="496" x2="570" y2="496" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="508.96" y="510" width="61.04" height="20" rx="10" fill="#DDE6F6" stroke="#2455B8" stroke-width="1.2" />
+<circle cx="520.96" cy="520" r="5.5" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="520.96" y1="519.4" x2="520.96" y2="523" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="520.96" cy="517.36" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="530.96" y="524" font-size="11" font-weight="700" fill="#2455B8" text-anchor="start">INFO</text>
+<text x="172" y="524" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Solapamiento de dos turnos</text>
+<text x="172" y="542" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Integridad del plan · Trab. 021 · Sede C</text>
+<line x1="170" y1="552" x2="570" y2="552" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="590" y="336" width="358" height="110" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="602" y="356" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Solicitudes de cambio</text>
+<text x="602" y="372" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Cambios y permutas pendientes</text>
+<text x="602" y="404" font-size="26" font-weight="700" fill="#0B7A6F" text-anchor="start">3</text>
+<text x="628" y="404" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">pendientes</text>
+<polyline points="608.5,417 614,428 603,428 608.5,417" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="608.5" y1="420.94" x2="608.5" y2="424.84" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="608.5" cy="426.66" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="620" y="427" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">1 produciría avisos: ver vista previa</text>
+<rect x="780" y="380" width="156" height="28" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="858" y="398" font-size="11" font-weight="700" fill="#12262B" text-anchor="middle">Abrir vista previa</text>
+<rect x="590" y="456" width="358" height="110" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="602" y="476" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Sustituciones</text>
+<text x="602" y="492" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Cobertura necesaria y pases</text>
+<text x="602" y="522" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">2 celdas con cobertura necesaria</text>
+<circle cx="608.5" cy="538.5" r="6" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="608.5" y1="537.85" x2="608.5" y2="541.75" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="608.5" cy="535.64" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="620" y="543" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">1 pase pendiente de emitir (administrador)</text>
+<text x="602" y="558" font-size="10" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">El alta laboral es de la empresa cliente.</text>
+</g></svg>

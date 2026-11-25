@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" role="img" aria-label="Maqueta 03 · L1 móvil del operario (pantallas fijas, de una sola acción)" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 03 · L1 móvil del operario (pantallas fijas, de una sola acción)</title><desc>Tres pantallas del operario en móvil: Hoy con red, Hoy sin red y Mi registro, con estado de cola y marca de antigüedad.</desc>
+<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B23F0C" stroke-width="2.5"/></pattern></defs>
+<rect width="960" height="626" fill="#ffffff"/>
+<rect x="0" y="0" width="960" height="26" fill="#12262B"/>
+<text x="12" y="18" font-size="13" font-weight="700" fill="#ffffff">Maqueta 03 · L1 móvil del operario (pantallas fijas, de una sola acción)</text>
+<g transform="translate(0,26)">
+<rect x="0" y="0" width="960" height="600" rx="0" fill="#F6F9F9" stroke="#F6F9F9" stroke-width="1" />
+<rect x="30" y="10" width="270" height="548" rx="26" fill="#FFFFFF" stroke="#12262B" stroke-width="2.5" />
+<rect x="129" y="18" width="72" height="6" rx="3" fill="#CBD8D9" stroke="#CBD8D9" stroke-width="1" />
+<text x="46" y="56" font-size="14" font-weight="700" fill="#12262B" text-anchor="start">Hola, Trab. 007 (ejemplo)</text>
+<text x="46" y="74" font-size="12" font-weight="400" fill="#44595E" text-anchor="start">Sede A · Zona 2</text>
+<rect x="44" y="88" width="242" height="56" rx="10" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.3" />
+<circle cx="64" cy="116" r="9.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="59.6,116.4 62.8,119.6 68.8,112.8" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="112" font-size="14" font-weight="700" fill="#12262B" text-anchor="start">Dentro desde las 07:58</text>
+<text x="84" y="130" font-size="11.5" font-weight="400" fill="#44595E" text-anchor="start">Esperado hoy: 08:00 a 16:00</text>
+<rect x="44" y="158" width="242" height="132" rx="18" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<path d="M147 186.6 a6 6 0 0 1 0 10.8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M150 182.1 a11 11 0 0 1 0 19.8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M153 177.6 a16 16 0 0 1 0 28.8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="165" y="248" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Fichar con la placa</text>
+<text x="165" y="270" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="middle">Acerque la parte trasera del móvil</text>
+<rect x="44" y="306" width="242" height="34" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<circle cx="62" cy="323" r="7.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="58.48,323.32 61.04,325.88 65.84,320.44" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="328" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Todo enviado</text>
+<rect x="44" y="352" width="242" height="56" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="54" y="374" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Tu móvil: garantía G4</text>
+<text x="54" y="392" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Lee placas NFC y tiene clave propia</text>
+<text x="46" y="434" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Botones de 56 px o más,</text>
+<text x="46" y="449" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">texto grande y uso con guantes.</text>
+<rect x="38" y="496" width="254" height="52" rx="16" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<circle cx="75" cy="511" r="3.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1"/>
+<text x="75" y="536" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="middle">Hoy</text>
+<circle cx="165" cy="511" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="165" y="536" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">Mi registro</text>
+<circle cx="255" cy="511" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="255" y="536" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">Mi móvil</text>
+<rect x="345" y="10" width="270" height="548" rx="26" fill="#FFFFFF" stroke="#12262B" stroke-width="2.5" />
+<rect x="444" y="18" width="72" height="6" rx="3" fill="#CBD8D9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="353" y="34" width="254" height="38" rx="8" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1.3" />
+<polyline points="369,46 376,60 362,60 369,46" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="369" y1="51.08" x2="369" y2="55.88" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="369" cy="58.12" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="383" y="49" font-size="11" font-weight="700" fill="#9A5B00" text-anchor="start">Sin conexión. Se guarda en el</text>
+<text x="383" y="62" font-size="11" font-weight="700" fill="#9A5B00" text-anchor="start">móvil y se envía al volver.</text>
+<text x="361" y="102" font-size="14" font-weight="700" fill="#12262B" text-anchor="start">Hola, Trab. 007 (ejemplo)</text>
+<text x="361" y="120" font-size="12" font-weight="400" fill="#44595E" text-anchor="start">Sede A · Zona 2</text>
+<rect x="359" y="134" width="242" height="70" rx="10" fill="#DDE6F6" stroke="#2455B8" stroke-width="1.3" />
+<circle cx="379" cy="156" r="9.5" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="379" y1="155" x2="379" y2="161" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="379" cy="151.6" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="399" y="158" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Guardado en el móvil.</text>
+<text x="399" y="175" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Se enviará al volver la conexión.</text>
+<rect x="359" y="216" width="242" height="122" rx="18" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<path d="M462 242.6 a6 6 0 0 1 0 10.8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M465 238.1 a11 11 0 0 1 0 19.8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M468 233.6 a16 16 0 0 1 0 28.8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="480" y="302" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Fichar con la placa</text>
+<text x="480" y="322" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="middle">Funciona igual sin red</text>
+<rect x="359" y="352" width="242" height="52" rx="8" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1" />
+<polyline points="377,370 384,384 370,384 377,370" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="377" y1="375.08" x2="377" y2="379.88" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="377" cy="382.12" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="393" y="374" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">2 eventos pendientes de envío</text>
+<text x="393" y="392" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Último envío: 09:12</text>
+<text x="361" y="430" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Nunca aparece un error por falta</text>
+<text x="361" y="445" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">de red. Nunca dice «validado»</text>
+<text x="361" y="460" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">antes de que el servidor lo valide.</text>
+<rect x="353" y="496" width="254" height="52" rx="16" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<circle cx="390" cy="511" r="3.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1"/>
+<text x="390" y="536" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="middle">Hoy</text>
+<circle cx="480" cy="511" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="480" y="536" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">Mi registro</text>
+<circle cx="570" cy="511" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="570" y="536" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">Mi móvil</text>
+<rect x="660" y="10" width="270" height="548" rx="26" fill="#FFFFFF" stroke="#12262B" stroke-width="2.5" />
+<rect x="759" y="18" width="72" height="6" rx="3" fill="#CBD8D9" stroke="#CBD8D9" stroke-width="1" />
+<text x="676" y="58" font-size="16" font-weight="700" fill="#12262B" text-anchor="start">Mi registro</text>
+<rect x="674" y="70" width="242" height="26" rx="13" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1.2" />
+<polyline points="689,77 695,89 683,89 689,77" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="689" y1="81.32" x2="689" y2="85.52" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="689" cy="87.48" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="702" y="88" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Datos de hace 14 min</text>
+<rect x="674" y="110" width="242" height="52" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="684" y="130" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Lun 23  07:58 a 16:02</text>
+<rect x="868" y="116" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1.2" />
+<text x="885" y="129" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="middle">G4</text>
+<circle cx="691" cy="147" r="6.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="687.92,147.28 690.16,149.52 694.36,144.76" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="704" y="152" font-size="11.5" font-weight="400" fill="#12262B" text-anchor="start">registrado</text>
+<rect x="674" y="166" width="242" height="52" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="684" y="186" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Mar 24  08:01 a ...</text>
+<rect x="868" y="172" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1.2" />
+<text x="885" y="185" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="middle">G4</text>
+<polyline points="691,197 697,209 685,209 691,197" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="691" y1="201.32" x2="691" y2="205.52" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="691" cy="207.48" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="704" y="208" font-size="11.5" font-weight="400" fill="#12262B" text-anchor="start">por enviar</text>
+<rect x="674" y="222" width="242" height="52" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="684" y="242" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Mié 25  07:55 a 16:00</text>
+<rect x="868" y="228" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1.2" />
+<text x="885" y="241" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="middle">G4</text>
+<circle cx="691" cy="259" r="6.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="687.92,259.28 690.16,261.52 694.36,256.76" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="704" y="264" font-size="11.5" font-weight="400" fill="#12262B" text-anchor="start">registrado</text>
+<rect x="674" y="278" width="242" height="52" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="684" y="298" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Jue 26  08:10 a 16:05</text>
+<rect x="868" y="284" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1.2" />
+<text x="885" y="297" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="middle">G3</text>
+<circle cx="691" cy="315" r="6.5" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="691" y1="314.3" x2="691" y2="318.5" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="691" cy="311.92" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="704" y="320" font-size="11.5" font-weight="400" fill="#12262B" text-anchor="start">retenido</text>
+<text x="676" y="350" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Horas registradas: 31 h 55 min</text>
+<text x="676" y="366" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Ejemplo; no es nómina.</text>
+<rect x="674" y="380" width="242" height="44" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="795" y="406" font-size="13" font-weight="700" fill="#12262B" text-anchor="middle">Pedir corrección</text>
+<text x="795" y="440" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="middle">Sin red: se guarda y se envía luego</text>
+<rect x="674" y="450" width="242" height="34" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="795" y="471" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">Descargar mi copia</text>
+<rect x="668" y="496" width="254" height="52" rx="16" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<circle cx="705" cy="511" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="705" y="536" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">Hoy</text>
+<circle cx="795" cy="511" r="3.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1"/>
+<text x="795" y="536" font-size="11" font-weight="700" fill="#0B7A6F" text-anchor="middle">Mi registro</text>
+<circle cx="885" cy="511" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="885" y="536" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">Mi móvil</text>
+<text x="165" y="575" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">A · Hoy, con red</text>
+<text x="480" y="575" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">B · Hoy, sin red</text>
+<text x="795" y="575" font-size="12" font-weight="700" fill="#12262B" text-anchor="middle">C · Mi registro</text>
+<rect x="377" y="581" width="206" height="18" rx="9" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<text x="480" y="594" font-size="10" font-weight="700" fill="#B23F0C" text-anchor="middle">EJEMPLO, DATOS SINTÉTICOS</text>
+</g></svg>

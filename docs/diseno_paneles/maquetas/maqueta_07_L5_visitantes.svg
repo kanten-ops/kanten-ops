@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" role="img" aria-label="Maqueta 07 · L5 Visitantes y accesos, vista de Recepción y Encargado de centro" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 07 · L5 Visitantes y accesos, vista de Recepción y Encargado de centro</title><desc>Lista de presentes con antigüedad del dato, pase de lista de emergencia, pases temporales con cuenta atrás, excepciones y visitas esperadas.</desc>
+<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B23F0C" stroke-width="2.5"/></pattern></defs>
+<rect width="960" height="626" fill="#ffffff"/>
+<rect x="0" y="0" width="960" height="26" fill="#12262B"/>
+<text x="12" y="18" font-size="13" font-weight="700" fill="#ffffff">Maqueta 07 · L5 Visitantes y accesos, vista de Recepción y Encargado de centro</text>
+<g transform="translate(0,26)">
+<rect x="0" y="0" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="8" width="126" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="75" y="26" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<rect x="156" y="9" width="77.505" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="168" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Sede: A</text>
+<polyline points="215.505,19 219.505,22 223.505,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="239.505" y="9" width="102.365" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="251.505" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Zona: todas</text>
+<polyline points="323.87,19 327.87,22 331.87,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="347.87" y="9" width="108.58" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="359.87" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Periodo: hoy</text>
+<polyline points="438.45,19 442.45,22 446.45,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="872" y="9" width="76" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="910" y="26" font-size="11" font-weight="700" fill="#12262B" text-anchor="middle">Exportar</text>
+<path d="M840 28 L841.5 21.1 Q841.5 15 847 15 Q852.5 15 852.5 21.1 L854 28 Z" fill="none" stroke="#12262B" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="847" cy="30" r="1.3" fill="#12262B" stroke="#12262B" stroke-width="0.5"/>
+<rect x="852" y="6" width="16" height="16" rx="8" fill="#B23F0C" stroke="#B23F0C" stroke-width="1" />
+<text x="860" y="18" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="696.775" y="9" width="127.225" height="26" rx="13" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="711.775" cy="22" r="6.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="708.695,22.28 710.935,24.52 715.135,19.76" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="722.775" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Tablet en línea</text>
+<rect x="538.69" y="9" width="152.085" height="26" rx="13" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<rect x="548.69" y="21.3" width="10" height="7" rx="1.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<path d="M550.33 21.3 v-2.1 a3.36 3.36 0 0 1 6.72 0 v2.1" fill="none" stroke="#0B7A6F" stroke-width="1.5"/>
+<text x="564.69" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Libro íntegro 08:00</text>
+<rect x="0" y="44" width="150" height="528" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="64" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">RECEPCIÓN</text>
+<circle cx="19" cy="91" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="95" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Inicio</text>
+<text x="12" y="118" font-size="10" font-weight="700" fill="#6B7C80" text-anchor="start">LÍNEAS ACTIVAS</text>
+<circle cx="19" cy="143" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="147" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">L1 Presencia</text>
+<rect x="6" y="160" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="173" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="177" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L2 Rondas</text>
+<rect x="6" y="190" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="203" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="207" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L3 Órdenes</text>
+<circle cx="19" cy="233" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="237" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">L4 Turnos</text>
+<rect x="6" y="250" width="138" height="26" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="19" cy="263" r="3.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1"/>
+<text x="30" y="267" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">L5 Visitantes</text>
+<rect x="6" y="280" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="293" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="297" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L6 Seguridad</text>
+<text x="12" y="320" font-size="10" font-weight="700" fill="#6B7C80" text-anchor="start">RECEPCIÓN</text>
+<circle cx="19" cy="345" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="349" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Nueva visita</text>
+<circle cx="19" cy="375" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="379" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Escanear pase</text>
+<rect x="0" y="572" width="960" height="28" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="590" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Último dato recibido 09:41:12 · panel actualizado hace 2 min</text>
+<rect x="746" y="576" width="206" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<text x="849" y="590" font-size="10" font-weight="700" fill="#B23F0C" text-anchor="middle">EJEMPLO, DATOS SINTÉTICOS</text>
+<rect x="160" y="54" width="520" height="280" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="172" y="74" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Lista de presentes</text>
+<text x="172" y="90" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Quién está dentro de la sede ahora</text>
+<rect x="172" y="94" width="226" height="22" rx="11" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="185" cy="105" r="6.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="181.92,105.28 184.16,107.52 188.36,102.76" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="198" y="110" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="start">14 presentes · dato de hace 3 min</text>
+<text x="410" y="110" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Aviso si pasa de 15 min (propuesta)</text>
+<text x="172" y="136" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Persona</text>
+<text x="264" y="136" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Tipo</text>
+<text x="376" y="136" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Anfitrión</text>
+<text x="448" y="136" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Entrada</text>
+<text x="506" y="136" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Prevista</text>
+<text x="566" y="136" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Estado</text>
+<line x1="170" y1="142" x2="672" y2="142" stroke="#CBD8D9" stroke-width="1"/>
+<text x="172" y="162" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">Visitante 12</text>
+<text x="264" y="162" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Visitante</text>
+<text x="376" y="162" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Anf. 02</text>
+<text x="448" y="162" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">09:10</text>
+<text x="506" y="162" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">10:00</text>
+<text x="566" y="162" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">dentro</text>
+<line x1="170" y1="170" x2="672" y2="170" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="189" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">Visitante 14</text>
+<text x="264" y="189" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Visitante</text>
+<text x="376" y="189" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Anf. 05</text>
+<text x="448" y="189" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">09:35</text>
+<text x="506" y="189" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">10:30</text>
+<text x="566" y="189" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">dentro</text>
+<line x1="170" y1="197" x2="672" y2="197" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="216" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">Contrat. 03</text>
+<text x="264" y="216" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Contratista</text>
+<text x="376" y="216" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Anf. 01</text>
+<text x="448" y="216" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">07:30</text>
+<text x="506" y="216" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">17:00</text>
+<text x="566" y="216" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">dentro</text>
+<line x1="170" y1="224" x2="672" y2="224" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="243" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">Sustituto 02</text>
+<text x="264" y="243" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Sustituto con pase</text>
+<text x="376" y="243" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">—</text>
+<text x="448" y="243" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">06:00</text>
+<text x="506" y="243" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">14:00</text>
+<text x="566" y="243" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">dentro</text>
+<line x1="170" y1="251" x2="672" y2="251" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="270" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">Trab. 007</text>
+<text x="264" y="270" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Trabajador</text>
+<text x="376" y="270" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">—</text>
+<text x="448" y="270" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">07:58</text>
+<text x="506" y="270" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">16:00</text>
+<text x="566" y="270" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">dentro</text>
+<line x1="170" y1="278" x2="672" y2="278" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="297" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">Visitante 09</text>
+<text x="264" y="297" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Visitante</text>
+<text x="376" y="297" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Anf. 02</text>
+<text x="448" y="297" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">08:05</text>
+<text x="506" y="297" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">09:00</text>
+<rect x="564" y="283" width="75.56" height="18" rx="9" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1.2" />
+<polyline points="576,287 581,297 571,297 576,287" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="576" y1="290.56" x2="576" y2="294.16" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="576" cy="295.84" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="586" y="296" font-size="11" font-weight="700" fill="#9A5B00" text-anchor="start">PASADA</text>
+<line x1="170" y1="305" x2="672" y2="305" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="324" font-size="10" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Nombre completo solo para Recepción mientras la persona está dentro.</text>
+<rect x="690" y="54" width="258" height="150" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="702" y="74" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Pase de lista de emergencia</text>
+<text x="702" y="90" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Funciona sin red, con la lista local</text>
+<rect x="702" y="96" width="234" height="40" rx="6" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.6" />
+<text x="819" y="120" font-size="13" font-weight="700" fill="#B23F0C" text-anchor="middle">Lanzar pase de lista</text>
+<text x="702" y="156" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Agrupa por zona: localizado, no localizado,</text>
+<text x="702" y="170" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">ausente. Hoja de evacuación imprimible</text>
+<text x="702" y="184" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">y definitiva en papel.</text>
+<rect x="690" y="214" width="258" height="120" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="702" y="234" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Pases temporales activos</text>
+<text x="702" y="250" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Caducan siempre, máximo 24 h</text>
+<text x="702" y="272" font-size="11.5" font-weight="700" fill="#12262B" text-anchor="start">Sustituto 02</text>
+<circle cx="818.5" cy="267.5" r="6" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="815.64,267.76 817.72,269.84 821.62,265.42" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="830" y="272" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">caduca en 03:12</text>
+<text x="702" y="302" font-size="11.5" font-weight="700" fill="#12262B" text-anchor="start">Sustituto 05</text>
+<polyline points="818.5,292 824,303 813,303 818.5,292" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="818.5" y1="295.94" x2="818.5" y2="299.84" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="818.5" cy="301.66" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="830" y="302" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">caduca en 00:14</text>
+<text x="702" y="324" font-size="10" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Los emite el administrador, con autor registrado.</text>
+<rect x="160" y="344" width="400" height="222" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="172" y="364" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cola de excepciones</text>
+<text x="172" y="380" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Cada una exige una acción con motivo</text>
+<rect x="172" y="392" width="104.6" height="20" rx="10" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1.2" />
+<polyline points="184,397 189,407 179,407 184,397" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="184" y1="400.56" x2="184" y2="404.16" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="184" cy="405.84" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="194" y="406" font-size="11" font-weight="700" fill="#9A5B00" text-anchor="start">SIN SALIDA</text>
+<text x="172" y="430" font-size="11.5" font-weight="700" fill="#12262B" text-anchor="start">Visitante 09 · salida no confirmada</text>
+<rect x="392" y="406" width="156" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="470" y="423" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Resolver con motivo</text>
+<line x1="170" y1="440" x2="550" y2="440" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="172" y="444" width="148.16" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<polyline points="184,449 189,459 179,459 184,449" fill="none" stroke="#B23F0C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="184" y1="452.56" x2="184" y2="456.16" stroke="#B23F0C" stroke-width="1.5"/>
+<circle cx="184" cy="457.84" r="0.7" fill="#B23F0C" stroke="#B23F0C" stroke-width="0.5"/>
+<text x="194" y="458" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">FUERA DE VENTANA</text>
+<text x="172" y="482" font-size="11.5" font-weight="700" fill="#12262B" text-anchor="start">Sustituto 05 · evento en cuarentena</text>
+<rect x="392" y="458" width="156" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="470" y="475" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Resolver con motivo</text>
+<line x1="170" y1="492" x2="550" y2="492" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="172" y="496" width="140.9" height="20" rx="10" fill="#DDE6F6" stroke="#2455B8" stroke-width="1.2" />
+<circle cx="184" cy="506" r="5.5" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="184" y1="505.4" x2="184" y2="509" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="184" cy="503.36" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="194" y="510" font-size="11" font-weight="700" fill="#2455B8" text-anchor="start">ENTREGA FALLIDA</text>
+<text x="172" y="534" font-size="11.5" font-weight="700" fill="#12262B" text-anchor="start">Visitante 15 · correo rebotado</text>
+<rect x="392" y="510" width="156" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="470" y="527" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Resolver con motivo</text>
+<line x1="170" y1="544" x2="550" y2="544" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="570" y="344" width="378" height="222" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="582" y="364" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Visitas esperadas hoy</text>
+<text x="582" y="380" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">9 en total, las próximas</text>
+<text x="582" y="408" font-size="12" font-weight="700" fill="#0B7A6F" text-anchor="start">10:00</text>
+<text x="636" y="408" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Visitante 20</text>
+<text x="636" y="424" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Anf. 03 · Zona 1</text>
+<rect x="846" y="396" width="90" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="891" y="413" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Recibir</text>
+<line x1="580" y1="430" x2="938" y2="430" stroke="#EAF0F0" stroke-width="1"/>
+<text x="582" y="446" font-size="12" font-weight="700" fill="#0B7A6F" text-anchor="start">10:30</text>
+<text x="636" y="446" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Visitante 14</text>
+<text x="636" y="462" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Anf. 05 · Zona 2</text>
+<rect x="846" y="434" width="90" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="891" y="451" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Recibir</text>
+<line x1="580" y1="468" x2="938" y2="468" stroke="#EAF0F0" stroke-width="1"/>
+<text x="582" y="484" font-size="12" font-weight="700" fill="#0B7A6F" text-anchor="start">11:15</text>
+<text x="636" y="484" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Contrat. 07</text>
+<text x="636" y="500" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Anf. 01 · Zona 3</text>
+<rect x="846" y="472" width="90" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="891" y="489" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Recibir</text>
+<line x1="580" y1="506" x2="938" y2="506" stroke="#EAF0F0" stroke-width="1"/>
+<text x="582" y="522" font-size="12" font-weight="700" fill="#0B7A6F" text-anchor="start">12:00</text>
+<text x="636" y="522" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Visitante 22</text>
+<text x="636" y="538" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Anf. 02 · Zona 1</text>
+<rect x="846" y="510" width="90" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="891" y="527" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Recibir</text>
+<line x1="580" y1="544" x2="938" y2="544" stroke="#EAF0F0" stroke-width="1"/>
+<text x="582" y="556" font-size="10" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Se conservan pocos días; el borrado es programado.</text>
+</g></svg>

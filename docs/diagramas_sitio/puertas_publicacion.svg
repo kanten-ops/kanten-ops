@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+<title>Etapas del sitio web y aprobaciones del propietario</title>
+<desc>Cuatro etapas, de contenido a publicación, con sus entregables, quién actúa y las cinco aprobaciones numeradas del propietario.</desc>
+<rect width="1200" height="600" fill="#FFFFFF"/>
+<g font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+<rect x="15" y="20" width="270" height="64" rx="12" fill="#0B7A6F"/><text x="150" y="48">E0</text><text x="150" y="70" font-size="14">Contenido y estructura</text>
+<rect x="315" y="20" width="270" height="64" rx="12" fill="#0B7A6F"/><text x="450" y="48">E1</text><text x="450" y="70" font-size="14">Prototipo privado</text>
+<rect x="615" y="20" width="270" height="64" rx="12" fill="#B23F0C"/><text x="750" y="48">E2</text><text x="750" y="70" font-size="14">Revisión legal y de marca</text>
+<rect x="915" y="20" width="270" height="64" rx="12" fill="#2455B8"/><text x="1050" y="48">E3</text><text x="1050" y="70" font-size="14">Publicación</text></g>
+<g fill="none" stroke="#44595E" stroke-width="3"><path d="M288 52 H312"/><path d="M588 52 H612"/><path d="M888 52 H912"/></g>
+<g fill="#EAF0F0" stroke="#CBD8D9" stroke-width="2">
+<rect x="15" y="104" width="270" height="270" rx="12"/><rect x="315" y="104" width="270" height="270" rx="12"/><rect x="615" y="104" width="270" height="270" rx="12"/><rect x="915" y="104" width="270" height="270" rx="12"/></g>
+<g font-size="13.5" fill="#12262B">
+<text x="30" y="134" font-weight="700">Entregables</text>
+<text x="30" y="162">Plan aprobado (A1)</text><text x="30" y="186">Texto de cada página</text><text x="30" y="210">Registro de afirmaciones</text><text x="30" y="234">Lista de términos vigilados</text><text x="30" y="258">Borrador de textos legales</text>
+<text x="30" y="298" font-weight="700">Quién actúa</text><text x="30" y="324">Agentes redactan y el</text><text x="30" y="344">propietario revisa</text>
+<text x="330" y="134" font-weight="700">Entregables</text>
+<text x="330" y="162">Sitio con nombre provisional</text><text x="330" y="186">Acceso protegido, sin indexar</text><text x="330" y="210">Formulario sin envío real</text><text x="330" y="234">Pruebas rápidas y completas</text><text x="330" y="258">Cero peticiones a terceros</text>
+<text x="330" y="298" font-weight="700">Quién actúa</text><text x="330" y="324">Agentes construyen; revisa</text><text x="330" y="344">una persona técnica</text>
+<text x="630" y="134" font-weight="700">Entregables</text>
+<text x="630" y="162">Informe de anterioridades</text><text x="630" y="186">Decisión de nombre y dominio</text><text x="630" y="210">Textos legales revisados</text><text x="630" y="234">Alojamiento y coste aprobados</text><text x="630" y="258">Datos de la sociedad completos</text>
+<text x="630" y="298" font-weight="700">Quién actúa</text><text x="630" y="324">Abogado, agente de marca</text><text x="630" y="344">y propietario</text>
+<text x="930" y="134" font-weight="700">Entregables</text>
+<text x="930" y="162">Puertas P1 a P10 cumplidas</text><text x="930" y="186">Aprobación final por escrito</text><text x="930" y="210">Despliegue e indexación</text><text x="930" y="234">Plan de operación activo</text><text x="930" y="258">Plan de retirada probado</text>
+<text x="930" y="298" font-weight="700">Quién actúa</text><text x="930" y="324">Agentes, con orden escrita</text><text x="930" y="344">del propietario</text></g>
+<text x="15" y="414" font-size="15" font-weight="700" fill="#12262B">Aprobaciones del propietario, una por una</text>
+<g>
+<rect x="15" y="430" width="224" height="88" rx="12" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="3"/>
+<rect x="255" y="430" width="224" height="88" rx="12" fill="#FFFFFF" stroke="#B23F0C" stroke-width="3"/>
+<rect x="495" y="430" width="224" height="88" rx="12" fill="#FFFFFF" stroke="#B23F0C" stroke-width="3"/>
+<rect x="735" y="430" width="224" height="88" rx="12" fill="#FFFFFF" stroke="#B23F0C" stroke-width="3"/>
+<rect x="975" y="430" width="210" height="88" rx="12" fill="#FFFFFF" stroke="#2455B8" stroke-width="3"/></g>
+<g font-size="20" font-weight="700" fill="#12262B"><text x="30" y="462">A1</text><text x="270" y="462">A2</text><text x="510" y="462">A3</text><text x="750" y="462">A4</text><text x="990" y="462">A5</text></g>
+<g font-size="13.5" fill="#12262B"><text x="30" y="488">Aprobar este plan</text><text x="30" y="506" font-size="12" fill="#44595E">antes de E1</text>
+<text x="270" y="488">Aprobar el nombre</text><text x="270" y="506" font-size="12" fill="#44595E">para publicar, tras el informe</text>
+<text x="510" y="488">Decidir el dominio</text><text x="510" y="506" font-size="12" fill="#44595E">con el agente de marca</text>
+<text x="750" y="488">Aprobar alojamiento y coste</text><text x="750" y="506" font-size="12" fill="#44595E">antes de contratar nada</text>
+<text x="990" y="488">Aprobar páginas legales</text><text x="990" y="506" font-size="12" fill="#44595E">tras la revisión del abogado</text></g>
+<text x="15" y="560" font-size="12.5" fill="#44595E">Ninguna etapa se abre sin cumplir la puerta de la anterior. Los plazos están por definir y no se fijan fechas.</text>
+</svg>

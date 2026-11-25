@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" role="img" aria-label="Maqueta 09 · Modo edición de la distribución (Administrador del tenant, panel de inicio del Supervisor)" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 09 · Modo edición de la distribución (Administrador del tenant, panel de inicio del Supervisor)</title><desc>Editor con ranuras, botones de mover, ancho y quitar, widgets bloqueados, catálogo por líneas activas, vista previa de impacto y vigencia.</desc>
+<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B23F0C" stroke-width="2.5"/></pattern></defs>
+<rect width="960" height="626" fill="#ffffff"/>
+<rect x="0" y="0" width="960" height="26" fill="#12262B"/>
+<text x="12" y="18" font-size="13" font-weight="700" fill="#ffffff">Maqueta 09 · Modo edición de la distribución (Administrador del tenant, panel de inicio del Supervisor)</text>
+<g transform="translate(0,26)">
+<rect x="0" y="0" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="8" width="126" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="75" y="26" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<rect x="156" y="9" width="77.505" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="168" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Sede: A</text>
+<polyline points="215.505,19 219.505,22 223.505,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="239.505" y="9" width="127.225" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="251.505" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Rol: Supervisor</text>
+<polyline points="348.73,19 352.73,22 356.73,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="372.73" y="9" width="127.225" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="384.73" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Vista: borrador</text>
+<polyline points="481.955,19 485.955,22 489.955,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="872" y="9" width="76" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="910" y="26" font-size="11" font-weight="700" fill="#12262B" text-anchor="middle">Exportar</text>
+<path d="M840 28 L841.5 21.1 Q841.5 15 847 15 Q852.5 15 852.5 21.1 L854 28 Z" fill="none" stroke="#12262B" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="847" cy="30" r="1.3" fill="#12262B" stroke="#12262B" stroke-width="0.5"/>
+<rect x="852" y="6" width="16" height="16" rx="8" fill="#B23F0C" stroke="#B23F0C" stroke-width="1" />
+<text x="860" y="18" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="709.205" y="9" width="114.795" height="26" rx="13" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="724.205" cy="22" r="6.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="721.125,22.28 723.365,24.52 727.565,19.76" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="735.205" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Solo en línea</text>
+<rect x="551.12" y="9" width="152.085" height="26" rx="13" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<rect x="561.12" y="21.3" width="10" height="7" rx="1.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<path d="M562.76 21.3 v-2.1 a3.36 3.36 0 0 1 6.72 0 v2.1" fill="none" stroke="#0B7A6F" stroke-width="1.5"/>
+<text x="577.12" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Libro íntegro 08:00</text>
+<rect x="0" y="44" width="150" height="528" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="64" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">ADMIN DEL TENANT</text>
+<circle cx="19" cy="91" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="95" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Inicio</text>
+<text x="12" y="118" font-size="10" font-weight="700" fill="#6B7C80" text-anchor="start">LÍNEAS ACTIVAS</text>
+<circle cx="19" cy="143" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="147" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">L1 Presencia</text>
+<circle cx="19" cy="173" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="177" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">L2 Rondas</text>
+<rect x="6" y="190" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="203" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="207" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L3 Órdenes</text>
+<rect x="6" y="220" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="233" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="237" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L4 Turnos</text>
+<rect x="6" y="250" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="263" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="267" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L5 Visitantes</text>
+<rect x="6" y="280" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="293" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="297" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L6 Seguridad</text>
+<text x="12" y="320" font-size="10" font-weight="700" fill="#6B7C80" text-anchor="start">GESTIÓN</text>
+<circle cx="19" cy="345" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="349" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Dispositivos</text>
+<rect x="6" y="362" width="138" height="26" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="19" cy="375" r="3.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1"/>
+<text x="30" y="379" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Configuración</text>
+<rect x="0" y="572" width="960" height="28" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="590" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Último dato recibido 09:41:12 · panel actualizado hace 2 min</text>
+<rect x="746" y="576" width="206" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<text x="849" y="590" font-size="10" font-weight="700" fill="#B23F0C" text-anchor="middle">EJEMPLO, DATOS SINTÉTICOS</text>
+<rect x="160" y="54" width="478" height="34" rx="8" fill="#DDE6F6" stroke="#2455B8" stroke-width="1.3" />
+<circle cx="178" cy="71" r="7.5" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="178" y1="70.2" x2="178" y2="75" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="178" cy="67.48" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="194" y="75" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">Borrador v4 · parte de la v3 del tenant · estándar de plataforma v2</text>
+<rect x="160" y="98" width="234" height="150" rx="8" fill="#F6F9F9" stroke="#44595E" stroke-width="1.6" stroke-dasharray="6 4" />
+<text x="172" y="120" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Bandeja de alertas</text>
+<rect x="370" y="113.2" width="12" height="8" rx="1.5" fill="#44595E" stroke="#44595E" stroke-width="1" />
+<path d="M372.16 113.2 v-2.4 a3.84 3.84 0 0 1 7.68 0 v2.4" fill="none" stroke="#44595E" stroke-width="1.5"/>
+<text x="172" y="138" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">core.alertas</text>
+<rect x="172" y="150" width="210" height="34" rx="4" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<text x="277" y="171" font-size="10.5" font-weight="400" fill="#6B7C80" text-anchor="middle">contenido de ejemplo</text>
+<rect x="172" y="214" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="201" y="231" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Mover</text>
+<rect x="236" y="214" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="265" y="231" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Ancho</text>
+<rect x="300" y="214" width="58" height="26" rx="6" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<text x="329" y="231" font-size="10.5" font-weight="400" fill="#6B7C80" text-anchor="middle">Quitar</text>
+<text x="172" y="198" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Suelo de plataforma: no se puede quitar</text>
+<text x="382" y="138" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="end">tamaño M</text>
+<rect x="404" y="98" width="234" height="150" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.6" stroke-dasharray="6 4" />
+<text x="416" y="120" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Quién está dentro</text>
+<text x="416" y="138" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">core.presentes</text>
+<rect x="416" y="150" width="210" height="34" rx="4" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<text x="521" y="171" font-size="10.5" font-weight="400" fill="#6B7C80" text-anchor="middle">contenido de ejemplo</text>
+<rect x="416" y="214" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="445" y="231" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Mover</text>
+<rect x="480" y="214" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="509" y="231" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Ancho</text>
+<rect x="544" y="214" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.6" />
+<text x="573" y="231" font-size="10.5" font-weight="700" fill="#B23F0C" text-anchor="middle">Quitar</text>
+<text x="626" y="138" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="end">tamaño M</text>
+<rect x="160" y="258" width="234" height="150" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.6" stroke-dasharray="6 4" />
+<text x="172" y="280" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cobertura por sede</text>
+<text x="172" y="298" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">L1.cobertura</text>
+<rect x="172" y="310" width="210" height="34" rx="4" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<text x="277" y="331" font-size="10.5" font-weight="400" fill="#6B7C80" text-anchor="middle">contenido de ejemplo</text>
+<rect x="172" y="374" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="201" y="391" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Mover</text>
+<rect x="236" y="374" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="265" y="391" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Ancho</text>
+<rect x="300" y="374" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.6" />
+<text x="329" y="391" font-size="10.5" font-weight="700" fill="#B23F0C" text-anchor="middle">Quitar</text>
+<text x="382" y="298" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="end">tamaño M</text>
+<rect x="404" y="258" width="234" height="150" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.6" stroke-dasharray="6 4" />
+<text x="416" y="280" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cola de revisión</text>
+<text x="416" y="298" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">L1.revision</text>
+<rect x="416" y="310" width="210" height="34" rx="4" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<text x="521" y="331" font-size="10.5" font-weight="400" fill="#6B7C80" text-anchor="middle">contenido de ejemplo</text>
+<rect x="416" y="374" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="445" y="391" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Mover</text>
+<rect x="480" y="374" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="509" y="391" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Ancho</text>
+<rect x="544" y="374" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.6" />
+<text x="573" y="391" font-size="10.5" font-weight="700" fill="#B23F0C" text-anchor="middle">Quitar</text>
+<text x="626" y="298" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="end">tamaño M</text>
+<rect x="160" y="418" width="234" height="148" rx="8" fill="#F6F9F9" stroke="#44595E" stroke-width="1.6" stroke-dasharray="6 4" />
+<text x="172" y="440" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Dispositivos y envío</text>
+<rect x="370" y="433.2" width="12" height="8" rx="1.5" fill="#44595E" stroke="#44595E" stroke-width="1" />
+<path d="M372.16 433.2 v-2.4 a3.84 3.84 0 0 1 7.68 0 v2.4" fill="none" stroke="#44595E" stroke-width="1.5"/>
+<text x="172" y="458" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">core.dispositivos_sync</text>
+<rect x="172" y="470" width="210" height="34" rx="4" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<text x="277" y="491" font-size="10.5" font-weight="400" fill="#6B7C80" text-anchor="middle">contenido de ejemplo</text>
+<rect x="172" y="532" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="201" y="549" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Mover</text>
+<rect x="236" y="532" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="265" y="549" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Ancho</text>
+<rect x="300" y="532" width="58" height="26" rx="6" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<text x="329" y="549" font-size="10.5" font-weight="400" fill="#6B7C80" text-anchor="middle">Quitar</text>
+<text x="172" y="518" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Suelo de plataforma: no se puede quitar</text>
+<text x="382" y="458" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="end">tamaño M</text>
+<rect x="404" y="418" width="234" height="148" rx="8" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="1.6" stroke-dasharray="6 4" />
+<text x="416" y="440" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Rondas en vivo</text>
+<text x="416" y="458" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">L2.rondas_vivo</text>
+<rect x="416" y="470" width="210" height="34" rx="4" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<text x="521" y="491" font-size="10.5" font-weight="400" fill="#6B7C80" text-anchor="middle">contenido de ejemplo</text>
+<rect x="416" y="532" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="445" y="549" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Mover</text>
+<rect x="480" y="532" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="509" y="549" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Ancho</text>
+<rect x="544" y="532" width="58" height="26" rx="6" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.6" />
+<text x="573" y="549" font-size="10.5" font-weight="700" fill="#B23F0C" text-anchor="middle">Quitar</text>
+<text x="626" y="458" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="end">tamaño M</text>
+<rect x="648" y="54" width="300" height="512" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="660" y="74" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Editar distribución</text>
+<text x="660" y="90" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Los cambios no tocan lo ya publicado</text>
+<text x="660" y="112" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Añadir widget</text>
+<rect x="660" y="120" width="276" height="24" rx="6" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="670" y="136" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">L1 Presencia: 5 widgets</text>
+<text x="924" y="136" font-size="14" font-weight="700" fill="#0B7A6F" text-anchor="end">+</text>
+<rect x="660" y="148" width="276" height="24" rx="6" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="1" />
+<text x="670" y="164" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">L2 Rondas: 4 widgets</text>
+<text x="924" y="164" font-size="14" font-weight="700" fill="#0B7A6F" text-anchor="end">+</text>
+<rect x="660" y="176" width="276" height="24" rx="6" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<text x="670" y="192" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L3 Órdenes: línea no activada</text>
+<rect x="660" y="204" width="276" height="24" rx="6" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<text x="670" y="220" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L6 Seguridad: requiere puerta</text>
+<text x="660" y="250" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Vista previa de impacto</text>
+<text x="660" y="268" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Afecta a 1 rol y 14 usuarios.</text>
+<text x="660" y="283" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Aparece: L2 Rondas en vivo.</text>
+<text x="660" y="298" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">No desaparece ningún widget.</text>
+<text x="660" y="313" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">No se pierde ninguna disposición</text>
+<text x="660" y="328" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">guardada de líneas desactivadas.</text>
+<text x="660" y="356" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Vigencia</text>
+<rect x="660" y="364" width="276" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="670" y="381" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Desde 01/12/2026 (ejemplo), no retroactiva</text>
+<text x="660" y="412" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Motivo del cambio (obligatorio)</text>
+<rect x="660" y="420" width="276" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="670" y="437" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Añadir rondas al panel del supervisor</text>
+<rect x="660" y="458" width="134" height="32" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="727" y="478" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Volver al estándar</text>
+<rect x="802" y="458" width="134" height="32" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="869" y="478" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Publicar v4</text>
+<text x="660" y="512" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Publicar crea una versión nueva y un</text>
+<text x="660" y="527" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">evento del libro con autor y motivo.</text>
+<text x="660" y="542" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">Para volver atrás se publica una copia</text>
+<text x="660" y="557" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">de una versión anterior.</text>
+</g></svg>

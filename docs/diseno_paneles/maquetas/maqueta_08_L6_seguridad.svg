@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" role="img" aria-label="Maqueta 08 · L6 Seguridad y emergencias, vista del Responsable de respuesta (línea activada por el cliente)" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 08 · L6 Seguridad y emergencias, vista del Responsable de respuesta (línea activada por el cliente)</title><desc>Cola de alertas con cadena de escalado, salud de canales, sesiones activas, simulacros y estados de protección. L6 está desactivada por defecto.</desc>
+<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B23F0C" stroke-width="2.5"/></pattern></defs>
+<rect width="960" height="626" fill="#ffffff"/>
+<rect x="0" y="0" width="960" height="26" fill="#12262B"/>
+<text x="12" y="18" font-size="13" font-weight="700" fill="#ffffff">Maqueta 08 · L6 Seguridad y emergencias, vista del Responsable de respuesta (línea activada por el cliente)</text>
+<g transform="translate(0,26)">
+<rect x="0" y="0" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="8" width="126" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="75" y="26" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<rect x="156" y="9" width="102.365" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="168" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Sede: todas</text>
+<polyline points="240.365,19 244.365,22 248.365,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="264.365" y="9" width="102.365" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="276.365" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Zona: todas</text>
+<polyline points="348.73,19 352.73,22 356.73,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="372.73" y="9" width="121.01" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="384.73" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Periodo: turno</text>
+<polyline points="475.74,19 479.74,22 483.74,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="872" y="9" width="76" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="910" y="26" font-size="11" font-weight="700" fill="#12262B" text-anchor="middle">Exportar</text>
+<path d="M840 28 L841.5 21.1 Q841.5 15 847 15 Q852.5 15 852.5 21.1 L854 28 Z" fill="none" stroke="#12262B" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="847" cy="30" r="1.3" fill="#12262B" stroke="#12262B" stroke-width="0.5"/>
+<rect x="852" y="6" width="16" height="16" rx="8" fill="#B23F0C" stroke="#B23F0C" stroke-width="1" />
+<text x="860" y="18" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="696.775" y="9" width="127.225" height="26" rx="13" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1.2" />
+<polyline points="711.775,16 717.775,28 705.775,28 711.775,16" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="711.775" y1="20.32" x2="711.775" y2="24.52" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="711.775" cy="26.48" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="722.775" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Canales: 2 de 3</text>
+<rect x="538.69" y="9" width="152.085" height="26" rx="13" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<rect x="548.69" y="21.3" width="10" height="7" rx="1.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<path d="M550.33 21.3 v-2.1 a3.36 3.36 0 0 1 6.72 0 v2.1" fill="none" stroke="#0B7A6F" stroke-width="1.5"/>
+<text x="564.69" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Libro íntegro 08:00</text>
+<rect x="0" y="44" width="150" height="528" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="64" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">RESPONSABLE</text>
+<circle cx="19" cy="91" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="95" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Inicio</text>
+<text x="12" y="118" font-size="10" font-weight="700" fill="#6B7C80" text-anchor="start">LÍNEAS ACTIVAS</text>
+<circle cx="19" cy="143" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="147" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">L1 Presencia</text>
+<rect x="6" y="160" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="173" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="177" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L2 Rondas</text>
+<rect x="6" y="190" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="203" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="207" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L3 Órdenes</text>
+<rect x="6" y="220" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="233" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="237" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L4 Turnos</text>
+<rect x="6" y="250" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="263" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="267" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L5 Visitantes</text>
+<rect x="6" y="280" width="138" height="26" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="19" cy="293" r="3.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1"/>
+<text x="30" y="297" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">L6 Seguridad</text>
+<text x="12" y="320" font-size="10" font-weight="700" fill="#6B7C80" text-anchor="start">RESPUESTA</text>
+<circle cx="19" cy="345" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="349" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Cola de alertas</text>
+<circle cx="19" cy="375" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="379" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Simulacros</text>
+<rect x="0" y="572" width="960" height="28" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="590" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Último dato recibido 09:41:12 · panel actualizado hace 2 min</text>
+<rect x="746" y="576" width="206" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<text x="849" y="590" font-size="10" font-weight="700" fill="#B23F0C" text-anchor="middle">EJEMPLO, DATOS SINTÉTICOS</text>
+<rect x="160" y="54" width="788" height="34" rx="8" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1.3" />
+<polyline points="178,63 185,77 171,77 178,63" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="178" y1="68.08" x2="178" y2="72.88" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="178" cy="75.12" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="194" y="75" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">Complemento de la evaluación de riesgos del cliente. No es una central de alarmas ni un servicio de respuesta.</text>
+<rect x="160" y="98" width="520" height="278" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="172" y="118" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Cola de alertas</text>
+<text x="172" y="134" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Una alerta no se cierra hasta que una persona la asume</text>
+<rect x="560" y="106" width="110" height="22" rx="11" fill="#B23F0C" stroke="#B23F0C" stroke-width="1" />
+<text x="615" y="121" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sin atender: 1</text>
+<rect x="172" y="146" width="82.82" height="20" rx="10" fill="#B23F0C" stroke="#B23F0C" stroke-width="1.2" />
+<line x1="184" y1="152" x2="184" y2="157.92" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="184" cy="160.56" r="1.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<text x="194" y="160" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">CRÍTICA</text>
+<text x="268" y="160" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">SOS · Trab. 004 · Sede B · Zona 3 · 09:33</text>
+<text x="172" y="198" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Paso 1</text>
+<text x="228" y="198" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Responsable 1 · push, SMS y llamada</text>
+<polyline points="502.5,187 508,198 497,198 502.5,187" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="502.5" y1="190.94" x2="502.5" y2="194.84" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="502.5" cy="196.66" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="514" y="198" font-size="10.5" font-weight="400" fill="#12262B" text-anchor="start">acusó 09:34, sin asumir</text>
+<line x1="170" y1="212" x2="670" y2="212" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="238" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Paso 2</text>
+<text x="228" y="238" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Responsable 2 · SMS, llamada y push</text>
+<polyline points="502.5,227 508,238 497,238 502.5,227" fill="none" stroke="#B23F0C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="502.5" y1="230.94" x2="502.5" y2="234.84" stroke="#B23F0C" stroke-width="1.5"/>
+<circle cx="502.5" cy="236.66" r="0.7" fill="#B23F0C" stroke="#B23F0C" stroke-width="0.5"/>
+<text x="514" y="238" font-size="10.5" font-weight="400" fill="#12262B" text-anchor="start">escalado 09:36, sin acuse</text>
+<line x1="170" y1="252" x2="670" y2="252" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="282" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Acusar es «lo he visto». Asumir es «yo me encargo». La cadena para solo al asumir.</text>
+<text x="172" y="300" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Posición al pulsar: ±25 m, hace 2 min</text>
+<rect x="172" y="322" width="66" height="30" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="205" y="341" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Acusar</text>
+<rect x="244" y="322" width="66" height="30" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="277" y="341" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Asumir</text>
+<rect x="316" y="322" width="140" height="30" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="386" y="341" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Llamar al trabajador</text>
+<rect x="462" y="322" width="96" height="30" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="510" y="341" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Llamar al 112</text>
+<rect x="564" y="322" width="92" height="30" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="610" y="341" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Falsa alarma</text>
+<text x="172" y="368" font-size="10" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">«Llamar» abre el marcador de tu teléfono. Kanten no marca ni avisa a emergencias.</text>
+<rect x="690" y="98" width="258" height="150" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="702" y="118" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Salud de canales</text>
+<text x="702" y="134" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Prueba periódica de cada canal</text>
+<text x="702" y="156" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Push</text>
+<text x="760" y="156" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">última prueba 09:00</text>
+<circle cx="929" cy="151" r="6.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="925.92,151.28 928.16,153.52 932.36,148.76" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="702" y="186" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">SMS</text>
+<text x="760" y="186" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">última prueba 09:00</text>
+<circle cx="929" cy="181" r="6.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="925.92,181.28 928.16,183.52 932.36,178.76" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="702" y="216" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Llamada</text>
+<text x="760" y="216" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">prueba fallida 08:40</text>
+<polyline points="929,205 935,217 923,217 929,205" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="929" y1="209.32" x2="929" y2="213.52" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="929" cy="215.48" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="702" y="240" font-size="10" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Protección degradada: se avisa al responsable.</text>
+<rect x="690" y="258" width="258" height="118" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="702" y="278" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Sesiones de trabajo solitario</text>
+<text x="702" y="294" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Agregado, sin contenido de alertas</text>
+<text x="702" y="332" font-size="22" font-weight="700" fill="#0B7A6F" text-anchor="start">5</text>
+<text x="722" y="332" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">activas</text>
+<text x="702" y="350" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">4 con confirmación al día</text>
+<text x="702" y="366" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">1 con plazo próximo (menos de 10 min)</text>
+<rect x="160" y="386" width="380" height="180" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="172" y="406" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Simulacros y falsas alarmas</text>
+<text x="172" y="422" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Por zona, nunca por trabajador</text>
+<text x="172" y="448" font-size="11.5" font-weight="700" fill="#12262B" text-anchor="start">Último simulacro: tiempo de acuse 74 s (ejemplo)</text>
+<text x="172" y="473" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Zona 1</text>
+<rect x="228" y="462" width="12" height="12" rx="2" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" />
+<text x="248" y="473" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">0 falsas</text>
+<text x="172" y="497" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Zona 2</text>
+<rect x="228" y="486" width="60" height="12" rx="2" fill="#9A5B00" stroke="#9A5B00" stroke-width="1" />
+<text x="296" y="497" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">1 falsa</text>
+<text x="172" y="521" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Zona 3</text>
+<rect x="228" y="510" width="120" height="12" rx="2" fill="#9A5B00" stroke="#9A5B00" stroke-width="1" />
+<text x="356" y="521" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start">2 falsas</text>
+<text x="172" y="544" font-size="10" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">No se usa para evaluar el rendimiento de personas.</text>
+<rect x="550" y="386" width="398" height="180" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="562" y="406" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Estados de protección</text>
+<rect x="926" y="399.3" width="10" height="7" rx="1.5" fill="#44595E" stroke="#44595E" stroke-width="1" />
+<path d="M927.64 399.3 v-2.1 a3.36 3.36 0 0 1 6.72 0 v2.1" fill="none" stroke="#44595E" stroke-width="1.5"/>
+<text x="562" y="422" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Siempre con texto, icono y color</text>
+<circle cx="571.5" cy="446.5" r="7" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="568.2,446.8 570.6,449.2 575.1,444.1" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="586" y="446" font-size="11.5" font-weight="700" fill="#12262B" text-anchor="start">Protección activa</text>
+<text x="586" y="460" font-size="10" font-weight="400" fill="#44595E" text-anchor="start">todo sano, se pueden iniciar sesiones</text>
+<polyline points="571.5,470 578,483 565,483 571.5,470" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="571.5" y1="474.7" x2="571.5" y2="479.2" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="571.5" cy="481.3" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="586" y="476" font-size="11.5" font-weight="700" fill="#12262B" text-anchor="start">Protección degradada</text>
+<text x="586" y="490" font-size="10" font-weight="400" fill="#44595E" text-anchor="start">falta algo no esencial, con motivo</text>
+<circle cx="572" cy="506" r="8" fill="#B23F0C" stroke="#B23F0C" stroke-width="1.5"/>
+<line x1="572" y1="501" x2="572" y2="508.24" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="572" cy="511.32" r="1.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<text x="586" y="506" font-size="11.5" font-weight="700" fill="#12262B" text-anchor="start">Protección no disponible</text>
+<text x="586" y="520" font-size="10" font-weight="400" fill="#44595E" text-anchor="start">impide iniciar una sesión nueva</text>
+<circle cx="571.5" cy="536.5" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="586" y="536" font-size="11.5" font-weight="700" fill="#12262B" text-anchor="start">Protección inactiva</text>
+<text x="586" y="550" font-size="10" font-weight="400" fill="#44595E" text-anchor="start">L6 no activada para la zona</text>
+</g></svg>

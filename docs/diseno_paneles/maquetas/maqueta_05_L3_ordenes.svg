@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" role="img" aria-label="Maqueta 05 · L3 Órdenes y mantenimiento, vista del Dispatcher" font-family="Inter, Arial, Helvetica, sans-serif">
+<title>Maqueta 05 · L3 Órdenes y mantenimiento, vista del Dispatcher</title><desc>Bandeja y asignación con cualificaciones, órdenes abiertas por prioridad, revisión de cierres y actas pendientes.</desc>
+<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B23F0C" stroke-width="2.5"/></pattern></defs>
+<rect width="960" height="626" fill="#ffffff"/>
+<rect x="0" y="0" width="960" height="26" fill="#12262B"/>
+<text x="12" y="18" font-size="13" font-weight="700" fill="#ffffff">Maqueta 05 · L3 Órdenes y mantenimiento, vista del Dispatcher</text>
+<g transform="translate(0,26)">
+<rect x="0" y="0" width="960" height="44" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<rect x="12" y="8" width="126" height="28" rx="4" fill="#FFFFFF" stroke="#44595E" stroke-width="1" stroke-dasharray="4 3" />
+<text x="75" y="26" font-size="11" font-weight="400" fill="#44595E" text-anchor="middle">[logo del cliente]</text>
+<rect x="156" y="9" width="102.365" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="168" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Sede: todas</text>
+<polyline points="240.365,19 244.365,22 248.365,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="264.365" y="9" width="102.365" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="276.365" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Zona: todas</text>
+<polyline points="348.73,19 352.73,22 356.73,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="372.73" y="9" width="108.58" height="26" rx="13" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" />
+<text x="384.73" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Periodo: hoy</text>
+<polyline points="463.31,19 467.31,22 471.31,19" fill="none" stroke="#44595E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="872" y="9" width="76" height="26" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="910" y="26" font-size="11" font-weight="700" fill="#12262B" text-anchor="middle">Exportar</text>
+<path d="M840 28 L841.5 21.1 Q841.5 15 847 15 Q852.5 15 852.5 21.1 L854 28 Z" fill="none" stroke="#12262B" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="847" cy="30" r="1.3" fill="#12262B" stroke="#12262B" stroke-width="0.5"/>
+<rect x="852" y="6" width="16" height="16" rx="8" fill="#B23F0C" stroke="#B23F0C" stroke-width="1" />
+<text x="860" y="18" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="690.56" y="9" width="133.44" height="26" rx="13" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="705.56" cy="22" r="6.5" fill="none" stroke="#0B7A6F" stroke-width="1.4"/>
+<polyline points="702.48,22.28 704.72,24.52 708.92,19.76" fill="none" stroke="#0B7A6F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="716.56" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Central en línea</text>
+<rect x="532.475" y="9" width="152.085" height="26" rx="13" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<rect x="542.475" y="21.3" width="10" height="7" rx="1.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<path d="M544.115 21.3 v-2.1 a3.36 3.36 0 0 1 6.72 0 v2.1" fill="none" stroke="#0B7A6F" stroke-width="1.5"/>
+<text x="558.475" y="26" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Libro íntegro 08:00</text>
+<rect x="0" y="44" width="150" height="528" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="64" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">DISPATCHER</text>
+<circle cx="19" cy="91" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="95" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Inicio</text>
+<text x="12" y="118" font-size="10" font-weight="700" fill="#6B7C80" text-anchor="start">LÍNEAS ACTIVAS</text>
+<circle cx="19" cy="143" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="147" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">L1 Presencia</text>
+<circle cx="19" cy="173" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="177" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">L2 Rondas</text>
+<rect x="6" y="190" width="138" height="26" rx="6" fill="#D5EAE7" stroke="#0B7A6F" stroke-width="1.2" />
+<circle cx="19" cy="203" r="3.5" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1"/>
+<text x="30" y="207" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">L3 Órdenes</text>
+<circle cx="19" cy="233" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="237" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">L4 Turnos</text>
+<rect x="6" y="250" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="263" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="267" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L5 Visitantes</text>
+<rect x="6" y="280" width="138" height="26" rx="6" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<circle cx="19" cy="293" r="3.5" fill="#9AA9AC" stroke="#9AA9AC" stroke-width="1"/>
+<text x="30" y="297" font-size="11" font-weight="400" fill="#6B7C80" text-anchor="start">L6 Seguridad</text>
+<text x="12" y="320" font-size="10" font-weight="700" fill="#6B7C80" text-anchor="start">TRABAJO</text>
+<circle cx="19" cy="345" r="3.5" fill="#44595E" stroke="#44595E" stroke-width="1"/>
+<text x="30" y="349" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Alertas</text>
+<rect x="0" y="572" width="960" height="28" rx="0" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1" />
+<text x="12" y="590" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Último dato recibido 09:41:12 · panel actualizado hace 2 min</text>
+<rect x="746" y="576" width="206" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<text x="849" y="590" font-size="10" font-weight="700" fill="#B23F0C" text-anchor="middle">EJEMPLO, DATOS SINTÉTICOS</text>
+<rect x="160" y="54" width="380" height="246" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="172" y="74" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Bandeja de solicitudes</text>
+<text x="172" y="90" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Pendientes de validar y asignar</text>
+<text x="172" y="110" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Fuga en aseo planta 1</text>
+<text x="172" y="127" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sede A · Activo AS-12</text>
+<rect x="392" y="100" width="82.82" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<polyline points="404,105 409,115 399,115 404,105" fill="none" stroke="#B23F0C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="404" y1="108.56" x2="404" y2="112.16" stroke="#B23F0C" stroke-width="1.5"/>
+<circle cx="404" cy="113.84" r="0.7" fill="#B23F0C" stroke="#B23F0C" stroke-width="0.5"/>
+<text x="414" y="114" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">URGENTE</text>
+<rect x="392" y="126" width="134" height="24" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="459" y="142" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Validar y asignar</text>
+<line x1="170" y1="154" x2="530" y2="154" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="174" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Luminaria fundida pasillo</text>
+<text x="172" y="191" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sede B · Activo LU-31</text>
+<rect x="392" y="164" width="75.56" height="20" rx="10" fill="#DDE6F6" stroke="#2455B8" stroke-width="1.2" />
+<circle cx="404" cy="174" r="5.5" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="404" y1="173.4" x2="404" y2="177" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="404" cy="171.36" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="414" y="178" font-size="11" font-weight="700" fill="#2455B8" text-anchor="start">NORMAL</text>
+<rect x="392" y="190" width="134" height="24" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="459" y="206" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Validar</text>
+<line x1="170" y1="218" x2="530" y2="218" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="238" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Revisión preventiva caldera</text>
+<text x="172" y="255" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Sede C · Activo CA-02</text>
+<rect x="392" y="228" width="104.6" height="20" rx="10" fill="#DDE6F6" stroke="#2455B8" stroke-width="1.2" />
+<circle cx="404" cy="238" r="5.5" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="404" y1="237.4" x2="404" y2="241" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="404" cy="235.36" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="414" y="242" font-size="11" font-weight="700" fill="#2455B8" text-anchor="start">PREVENTIVA</text>
+<rect x="392" y="254" width="134" height="24" rx="6" fill="#FFFFFF" stroke="#12262B" stroke-width="1.2" />
+<text x="459" y="270" font-size="10.5" font-weight="700" fill="#12262B" text-anchor="middle">Validar</text>
+<line x1="170" y1="282" x2="530" y2="282" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="550" y="54" width="398" height="120" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="562" y="74" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Órdenes abiertas por prioridad</text>
+<text x="562" y="90" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Sin penalizaciones: solo avisos de plazo</text>
+<text x="562" y="109" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Urgente</text>
+<rect x="626" y="100" width="42" height="11" rx="2" fill="#B23F0C" stroke="#B23F0C" stroke-width="1" />
+<text x="676" y="110" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">3</text>
+<text x="562" y="125" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Alta</text>
+<rect x="626" y="116" width="98" height="11" rx="2" fill="#9A5B00" stroke="#9A5B00" stroke-width="1" />
+<text x="732" y="126" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">7</text>
+<text x="562" y="141" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Normal</text>
+<rect x="626" y="132" width="168" height="11" rx="2" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="802" y="142" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">12</text>
+<text x="562" y="157" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Baja</text>
+<rect x="626" y="148" width="70" height="11" rx="2" fill="#44595E" stroke="#44595E" stroke-width="1" />
+<text x="704" y="158" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">5</text>
+<rect x="550" y="184" width="398" height="116" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="562" y="204" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Revisión del supervisor</text>
+<text x="562" y="220" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Cierres y excepciones</text>
+<polyline points="568.5,236 574,247 563,247 568.5,236" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="568.5" y1="239.94" x2="568.5" y2="243.84" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="568.5" cy="245.66" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="582" y="246" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">OT-0412</text>
+<text x="644" y="246" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Cierre sin firma: cliente ausente</text>
+<polyline points="568.5,258 574,269 563,269 568.5,258" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="568.5" y1="261.94" x2="568.5" y2="265.84" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="568.5" cy="267.66" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="582" y="268" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">OT-0398</text>
+<text x="644" y="268" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Conflicto de edición, propuesta pendiente</text>
+<circle cx="568.5" cy="285.5" r="6" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="568.5" y1="284.85" x2="568.5" y2="288.75" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="568.5" cy="282.64" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="582" y="290" font-size="11" font-weight="700" fill="#12262B" text-anchor="start">OT-0405</text>
+<text x="644" y="290" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Ejecutada tras reasignación</text>
+<rect x="160" y="310" width="500" height="256" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="172" y="330" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Asignar OT-0415: fuga en aseo</text>
+<text x="172" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Requiere cualificación de fontanería (ejemplo)</text>
+<text x="172" y="382" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Persona</text>
+<text x="262" y="382" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Sede</text>
+<text x="322" y="382" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Cualificación</text>
+<text x="452" y="382" font-size="11" font-weight="700" fill="#44595E" text-anchor="start">Carga hoy</text>
+<text x="532" y="382" font-size="11" font-weight="700" fill="#44595E" text-anchor="start"></text>
+<line x1="170" y1="388" x2="650" y2="388" stroke="#CBD8D9" stroke-width="1"/>
+<text x="172" y="410" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Trab. 003</text>
+<text x="262" y="410" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Sede A</text>
+<text x="322" y="410" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">vigente a 03/2027</text>
+<text x="452" y="410" font-size="11.5" font-weight="400" fill="#12262B" text-anchor="start">2 órdenes</text>
+<rect x="532" y="394" width="108" height="24" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="586" y="410" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Asignar</text>
+<line x1="170" y1="420" x2="650" y2="420" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="444" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Trab. 008</text>
+<text x="262" y="444" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Sede A</text>
+<text x="322" y="444" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">vigente a 11/2026</text>
+<text x="452" y="444" font-size="11.5" font-weight="400" fill="#12262B" text-anchor="start">4 órdenes</text>
+<rect x="532" y="428" width="108" height="24" rx="6" fill="#0B7A6F" stroke="#0B7A6F" stroke-width="1" />
+<text x="586" y="444" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Asignar</text>
+<line x1="170" y1="454" x2="650" y2="454" stroke="#EAF0F0" stroke-width="1"/>
+<text x="172" y="478" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Trab. 011</text>
+<text x="262" y="478" font-size="12" font-weight="400" fill="#12262B" text-anchor="start">Sede B</text>
+<text x="322" y="478" font-size="11" font-weight="400" fill="#B23F0C" text-anchor="start">caducada</text>
+<text x="452" y="478" font-size="11.5" font-weight="400" fill="#12262B" text-anchor="start">1 orden</text>
+<rect x="532" y="462" width="108" height="24" rx="6" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="1" stroke-dasharray="4 3" />
+<text x="586" y="478" font-size="10.5" font-weight="400" fill="#6B7C80" text-anchor="middle">No disponible</text>
+<line x1="170" y1="488" x2="650" y2="488" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="174" y="505.85" width="9" height="6.5" rx="1.5" fill="#44595E" stroke="#44595E" stroke-width="1" />
+<path d="M175.38 505.85 v-1.95 a3.12 3.12 0 0 1 6.24 0 v1.95" fill="none" stroke="#44595E" stroke-width="1.5"/>
+<text x="190" y="511" font-size="11" font-weight="400" fill="#12262B" text-anchor="start">Trab. 011: sin cualificación vigente, no seleccionable.</text>
+<text x="172" y="530" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Orden por identificador, no por rendimiento. El cuadrante se muestra</text>
+<text x="172" y="545" font-size="10.5" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">como contexto y no bloquea una urgencia.</text>
+<rect x="670" y="310" width="278" height="256" rx="8" fill="#FFFFFF" stroke="#CBD8D9" stroke-width="1.2" />
+<text x="682" y="330" font-size="13" font-weight="700" fill="#12262B" text-anchor="start">Actas pendientes</text>
+<text x="682" y="346" font-size="11" font-weight="400" fill="#44595E" text-anchor="start" font-style="italic">Ejecutadas, sin firma o sin sincronizar</text>
+<rect x="682" y="362" width="68.3" height="20" rx="10" fill="#F6E9D2" stroke="#9A5B00" stroke-width="1.2" />
+<polyline points="694,367 699,377 689,377 694,367" fill="none" stroke="#9A5B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="694" y1="370.56" x2="694" y2="374.16" stroke="#9A5B00" stroke-width="1.5"/>
+<circle cx="694" cy="375.84" r="0.7" fill="#9A5B00" stroke="#9A5B00" stroke-width="0.5"/>
+<text x="704" y="376" font-size="11" font-weight="700" fill="#9A5B00" text-anchor="start">AVISO</text>
+<text x="766" y="377" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">OT-0409</text>
+<text x="682" y="400" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Ejecutada: falta firma del cliente</text>
+<line x1="680" y1="408" x2="938" y2="408" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="682" y="408" width="61.04" height="20" rx="10" fill="#DDE6F6" stroke="#2455B8" stroke-width="1.2" />
+<circle cx="694" cy="418" r="5.5" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="694" y1="417.4" x2="694" y2="421" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="694" cy="415.36" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="704" y="422" font-size="11" font-weight="700" fill="#2455B8" text-anchor="start">INFO</text>
+<text x="766" y="423" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">OT-0411</text>
+<text x="682" y="446" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Resguardo provisional (sin red)</text>
+<line x1="680" y1="454" x2="938" y2="454" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="682" y="454" width="61.04" height="20" rx="10" fill="#DDE6F6" stroke="#2455B8" stroke-width="1.2" />
+<circle cx="694" cy="464" r="5.5" fill="none" stroke="#2455B8" stroke-width="1.4"/>
+<line x1="694" y1="463.4" x2="694" y2="467" stroke="#2455B8" stroke-width="1.5"/>
+<circle cx="694" cy="461.36" r="0.8" fill="#2455B8" stroke="#2455B8" stroke-width="0.5"/>
+<text x="704" y="468" font-size="11" font-weight="700" fill="#2455B8" text-anchor="start">INFO</text>
+<text x="766" y="469" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">OT-0402</text>
+<text x="682" y="492" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Acta v2 por corrección</text>
+<line x1="680" y1="500" x2="938" y2="500" stroke="#EAF0F0" stroke-width="1"/>
+<rect x="682" y="500" width="75.56" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />
+<polyline points="694,505 699,515 689,515 694,505" fill="none" stroke="#B23F0C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="694" y1="508.56" x2="694" y2="512.16" stroke="#B23F0C" stroke-width="1.5"/>
+<circle cx="694" cy="513.84" r="0.7" fill="#B23F0C" stroke="#B23F0C" stroke-width="0.5"/>
+<text x="704" y="514" font-size="11" font-weight="700" fill="#B23F0C" text-anchor="start">ALERTA</text>
+<text x="766" y="515" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">OT-0399</text>
+<text x="682" y="538" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Firma no coincide con la huella</text>
+<line x1="680" y1="546" x2="938" y2="546" stroke="#EAF0F0" stroke-width="1"/>
+</g></svg>
