@@ -1,0 +1,1 @@
+Lee `CLAUDE.md`, `docs/ESTADO_Y_PENDIENTES.md` y `docs/REGISTRO_DE_DECISIONES.md`. Dime en diez líneas como máximo: dónde está el proyecto, qué hizo el último trabajo, qué decisiones esperan mi respuesta y cuál es el siguiente paso recomendado. Termina con la lista de mis pendientes.

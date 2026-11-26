@@ -1,60 +1,34 @@
-# Estado del proyecto y pendientes
+# Estado y pendientes
 
-Este archivo se actualiza al final de cada tanda de trabajo. Sirve para retomar el hilo en otra conversación sin perder nada. Última actualización: 25 de noviembre de 2026. Las decisiones detalladas están en `docs/REGISTRO_DE_DECISIONES.md` y los planes en `docs/PLAN_FASE_1.md` y `docs/PLAN_SUBETAPA_1_0.md`.
+Este archivo se actualiza al final de cada tanda de trabajo y sirve para retomar el hilo en otra conversación sin perder nada. Última actualización: 26 de noviembre de 2026. Las decisiones están en `docs/REGISTRO_DE_DECISIONES.md` (D-001 a D-026), el alcance completo del producto en `docs/ALCANCE_COMPLETO.md` y el plan de la fase 1 en `docs/PLAN_FASE_1.md`.
 
 ## 1. Dónde estamos
 
-La fase 1 trabaja en modo continuo (D-019): las subetapas 1.1 a 1.7 se construyen en la rama `fase1/1-0-repositorio-e-integracion-continua` sin pedir aprobación de cada plan. La 1.0 está cerrada: esqueleto de la aplicación, integración continua A1 a A4 y política de licencias. La 1.1 está construida y subida (commit `f0a63ea`): migración `supabase/migrations/20261125000100_nucleo_multitenant.sql`, pruebas pgTAP en `supabase/tests/database`, script `scripts/db-test.sh` y bloque A6 de la integración continua. Las 297 comprobaciones pasan en local, y dos mutaciones deliberadas de las políticas hicieron fallar las pruebas, como debía. Decisiones técnicas en D-020.
+La fase 1 trabaja en modo continuo (D-019) en la rama `fase1/1-0-repositorio-e-integracion-continua`, que no se ha unido a `main`. La subetapa 1.0 está cerrada (esqueleto, integración continua A1 a A4, licencias). La 1.1 está cerrada con su informe (`docs/INFORME_SUBETAPA_1_1.md`): migración multi-tenant, 308 comprobaciones de aislamiento y revisión independiente con seis hallazgos corregidos. Su bloque A6 de la integración continua no se ha visto pasar en GitHub tras el último cambio. La siguiente subetapa de construcción es la 1.2, el libro de eventos inmutable.
 
-La 1.1 está cerrada con el informe `docs/INFORME_SUBETAPA_1_1.md`: 308 comprobaciones pasan en local, una revisión independiente reprodujo siete hallazgos y se corrigieron seis con su prueba. Falta solo comprobar que A6 pasa en GitHub tras el último push. Límites que pasan a las siguientes subetapas: las funciones SECURITY DEFINER deben comprobar el cliente de forma explícita, y la migración no se ha probado contra un Supabase real [NV].
+Además se escribieron, sin tocar código de aplicación: el inventario de interfaces por perfil con interruptores (D-021, `docs/diseno_paneles/INTERFACES_POR_PERFIL.md`), el alcance completo del producto (D-025), la visión de hardware por horizontes, los requisitos de dispositivos y la plantilla de proyecto (`docs/PLANTILLA_DE_PROYECTO/`). El aparato es una modalidad y no una dependencia (D-022), y el piloto es solo una etapa de prueba (D-023).
 
-Por D-021, la subetapa 1.7 construye la carcasa completa de interfaces por perfil con interruptores (`docs/diseno_paneles/INTERFACES_POR_PERFIL.md`) y no solo un panel mínimo.
-
-Después sigue la subetapa 1.2, libro de eventos inmutable (esquema `ledger`, cadena doble, decisiones de la sección 7 del plan ya adoptadas por D-019), reutilizando los paquetes L1 y el catálogo de reutilización. Al final de la fase se prepara el dosier de hechos para los abogados.
+**Estudio de hardware sin tope de precio (D-024).** Hay cinco informes parciales en `docs/estudios_sector/hardware_2026-11-26/`. Se repite con datos completos a partir de las 06:44 UTC del 27-11-2026, cuando se reponen los créditos de Firecrawl. No se compra ni se configura ningún hardware hasta que el propietario apruebe las fichas de qué, cómo, con qué, para qué y por qué.
 
 ## 2. Acciones que dependen del propietario
 
-0. **Borrar en GitHub las ramas `prueba-desechable/puerta-a` y `prueba-desechable/puerta-b`.** La sesión no puede borrarlas. Mientras existan, la comprobación de secretos falla en todas las ramas, porque la A contiene un secreto falso a propósito. Se borran desde la página de ramas del repositorio con el icono de papelera. Después se sube cualquier cambio real y la integración continua vuelve a pasar.
-1. **Plan Team de GitHub.** Aplazado por falta de fondos (D-017). Sin él `main` no tiene protección, y la regla es que nadie sube a `main` sin orden expresa del propietario.
-2. **Conectar el repositorio con Vercel** y fijar el tope de gasto de 20 USD en el panel de facturación de `VisualizaStudio`.
-3. **Dominio.** `kantenops.com` sigue sin apuntar a Vercel según Vercel. Revisar los registros en Bluehost y enviar el archivo de zona de nuevo.
-4. **Hardware (D-016, en pausa por D-024).** No comprar ni configurar nada hasta que el estudio de hardware sin tope de precio termine y el propietario apruebe las fichas de qué, cómo, con qué, para qué y por qué.
-5. **Pruebas con aparatos reales (en pausa por D-024).** Ya no se pide al propietario probar con sus móviles. Saldrá del estudio un protocolo por modalidad, con criterios de pasa o no pasa, que se aprueba antes de ejecutarlo.
+1. **Instalación en el Mac, paso 1.** Escribir `xcode-select --install` y después `git --version`, y decir el resultado. Siguen Node 22, Claude Code, OrbStack y la herramienta de Supabase, uno por uno.
+2. **Borrar dos ramas en GitHub.** Mientras existan, la comprobación de secretos falla en todas las ramas. Se pueden borrar desde el Mac cuando el terminal esté listo.
+3. **Conectar el repositorio con Vercel y fijar el tope de gasto.** Vercel no tiene hoy ningún proyecto de Kanten en el equipo `VisualizaStudio` [V, 26-11-2026].
+4. **Dominio.** Vercel ve `kantenops.com` mal configurado: usa los servidores de nombres de Bluehost y no hay registro A ni CNAME hacia Vercel [V, 26-11-2026].
+5. **Firma de las peticiones de presupuesto.** Decir con qué nombre se firman y si se envían desde su correo o se dejan como borradores.
+6. **Confirmar o rechazar D-025** y **la recomendación de condiciones de Vercel** (sección 3).
+7. Pendientes menores: el modelo de su iPhone, el plan Team de GitHub (aplazado) y cuándo se une la rama de trabajo a `main`.
 
-## 3. Preguntas sin responder
+## 3. Decisiones por confirmar
 
-1. ¿Quiere las condiciones adicionales de Vercel que llegaron en un mensaje de la sesión principal? Serían regiones solo de la UE incluidas las de respaldo y nunca Londres, sin analítica ni scripts de terceros que envíen datos fuera de la UE, y precio y contrato comprobados por escrito antes de contratar. La condición de un equipo propio de la empresa ya no aplica, porque eligió `VisualizaStudio`.
-2. ~~Número de centros de cada empresa del piloto.~~ Resuelta en D-018: no es un requisito del desarrollo. La compra de placas ya cubre unos 33 centros.
-3. ¿Cuándo se une la rama de trabajo a `main`, y quiere solicitud de fusión?
-4. ¿Acepta mover la revisión técnica humana de «antes de 1.1» a «antes de usar datos reales» (D-018)? Con eso la subetapa 1.1 empieza sin esa persona. Sigue haciendo falta antes de cualquier dato real.
+1. **D-025, puertas técnicas en lugar de puertas de demanda.** Recomendación: confirmar. Implica construir el producto completo en el orden de sus dependencias sin esperar a que un cliente lo pida. Cuesta más trabajo por adelantado y arriesga construir algo que nadie use. Se mantienen las puertas que protegen a las personas y al dinero.
+2. **Condiciones de Vercel.** Recomendación: aceptar. Regiones solo de la UE, incluidas las de respaldo y nunca Londres; ninguna analítica ni script de terceros que envíe datos fuera de la UE; precio y contrato por escrito. Como se quiere vender en todo el mundo, el modelo de datos incorporará una región de datos por cliente, con Europa al inicio y otras regiones después.
 
-## 4. Próximas aprobaciones del plan de la fase 1
+## 4. Reglas de continuidad
 
-| N.º | Qué | Cuándo |
-|---|---|---|
-| 6 | Contratar la revisión técnica humana | Antes de 1.1 |
-| 4 | Experimento de sincronización sin red, tres días | Al cerrar 1.1 |
-| 7 | Sellado de tiempo RFC 3161 | Al empezar 1.2 |
-| 9 | Enmiendas a `CLAUDE.md` y decisiones de arquitectura de la sección 7 del plan | Antes de 1.2 |
-| 10 | Entidad jurídica, dominio de las placas y custodia de claves | Antes de 1.3 con placas finales |
-| 11 | Abogado y laboralista | Antes de 1.6 |
-| 12 y 13 | Proyecto de producción y clientes piloto | En 1.8 |
-| 14 | Resto de herramientas con coste: Sentry, servicio de dispositivos reales, tope de Strix, destino de las copias | Cuando haga falta |
+Al final de cada respuesta se dice qué preguntas y acciones del propietario siguen sin responder. Cuando conviene abrir otra conversación, el agente guarda este archivo y entrega el mensaje de arranque de la sección 5.
 
-## 5. Alternativa para seguir sin pagar Supabase todavía
+## 5. Mensaje de arranque para una conversación nueva
 
-El propietario resolverá el pago en las próximas semanas, y mientras tanto el trabajo sigue con datos sintéticos [NV, propuesta de Kanten]:
-- **Base de datos local con Docker** para escribir y probar las migraciones y las pruebas de aislamiento entre clientes, sin coste. En la sesión de trabajo no está probado, porque la descarga de las herramientas de Supabase está bloqueada ahí.
-- **Pruebas en GitHub** con una base efímera por cambio, que es lo que pide el bloque A6 del plan.
-- **El proyecto gratuito Rhema** (D-009), solo para desarrollo con datos sintéticos, aceptando que se pause por inactividad. La conexión de la sesión no lo ve, porque está en otra organización.
-- **Datos reales o piloto:** exigen un proyecto de pago propio de la empresa. Hasta tenerlo, la validación del negocio se hace con datos sintéticos y demostraciones.
-
-## 6. Reglas de continuidad
-
-Estas reglas las pidió el propietario el 25-11-2026 y están en `CLAUDE.md`:
-- Al final de cada respuesta, el agente dice qué preguntas y acciones del propietario siguen sin responder.
-- El agente avisa cuando conviene abrir otra conversación para no perder el hilo, deja este archivo al día y da un mensaje de arranque.
-
-## 7. Mensaje de arranque para una conversación nueva
-
-> Seguimos con Kanten Ops en el repositorio `kanten-ops/kanten-ops`. Lee `CLAUDE.md` (sección 9, modo continuo D-019), `docs/ESTADO_Y_PENDIENTES.md` y `docs/REGISTRO_DE_DECISIONES.md`. Estamos en la rama `fase1/1-0-repositorio-e-integracion-continua`, con la subetapa 1.1 cerrada (informe en `docs/INFORME_SUBETAPA_1_1.md`); sigue la 1.2. Trabaja de forma continua hasta terminar las subetapas 1.1 a 1.7, sin pedirme aprobación de cada plan, con datos sintéticos y reutilizando lo que el repositorio ya contiene. Mantén mis cinco límites: nunca push forzado, nada a `main` ni a producción sin mi orden, no gastar dinero sin mi aprobación, no pedirme secretos por el chat y no usar datos reales de personas. Cada subetapa cierra con un informe de lo que garantizas, lo que no pudiste comprobar y el riesgo que queda. No inventes resultados ni delegues decisiones fuera del equipo. Al final de cada respuesta dime solo las preguntas o acciones mías que sigan pendientes.
+> Seguimos con Kanten Ops en el repositorio `kanten-ops/kanten-ops`. Lee `CLAUDE.md` (sección 9, modo continuo D-019), `docs/ESTADO_Y_PENDIENTES.md`, `docs/REGISTRO_DE_DECISIONES.md` y `docs/ALCANCE_COMPLETO.md`. Estamos en la rama `fase1/1-0-repositorio-e-integracion-continua`, con las subetapas 1.0 y 1.1 cerradas; sigue la 1.2, el libro de eventos inmutable. Trabaja de forma continua con datos sintéticos, reutilizando lo que el repositorio ya contiene y respetando que el producto es completo, las fases solo ordenan, el aparato es una modalidad y el piloto no orienta el diseño. No compres ni configures hardware hasta que apruebe las fichas del estudio. Mantén mis cinco límites: nunca push forzado, nada a `main` ni a producción sin mi orden, no gastar dinero sin mi aprobación, no pedirme secretos por el chat y no usar datos reales de personas. Cada subetapa cierra con un informe de lo que garantizas, lo que no pudiste comprobar y el riesgo que queda. Al final de cada respuesta dime solo las preguntas o acciones mías que sigan pendientes.

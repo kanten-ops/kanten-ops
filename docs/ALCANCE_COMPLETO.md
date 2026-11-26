@@ -34,6 +34,7 @@ Todo lo de esta lista forma parte del producto. Una fase construye una parte y d
 | Multiempresa en un mismo centro | Decisión abierta (L1, decisión 9) | A decidir | Decisión del propietario |
 | Otros sectores y plantillas | Diseñados en el mapa de 55 sectores | Tras L2 y L3 | Receta de implantación repetible |
 | Segundo país | Sin diseño | Tras la madurez | Revisión legal por país |
+| Región de datos por cliente: Europa al inicio, otras regiones después, para vender en todo el mundo | Sin diseño | Antes del segundo país | Revisión legal de transferencias de datos por región |
 | Certificaciones y pentest externo | Previstos | Antes de datos reales | Proyecto de pago propio de la empresa |
 | Hardware como servicio y aparato propio | Horizontes H1 a H3 (`VISION_HARDWARE.md`) | Según el estudio | Decisión sobre reventa o marca propia |
 
