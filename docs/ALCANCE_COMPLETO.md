@@ -1,0 +1,46 @@
+# Alcance completo de Kanten Ops: qué existe en el producto y en qué orden se construye
+
+Versión 0.1, 26 de noviembre de 2026, borrador. El propietario pidió no construir un Kanten a medias ni amputado. Este documento es la lista completa del producto y garantiza que nada sale de una fase sin una etapa, un criterio de entrada y una razón escritos. Las fases ordenan la construcción, no recortan el producto. Marcas: [V] decidido por el propietario o leído en un documento, [R] documento del repositorio, [NV] propuesta de Kanten. Fuentes: `PLAN_FASE_1.md` secciones 2.2 y 2.3, `PLAN_VERIFICACION_Y_ESCALAMIENTO.md` sección 4, `CLAUDE.md` secciones 2 y 11, `NOTA_DISENO_CAPA_IA.md`, D-010, D-019 a D-024.
+
+## 1. Regla
+
+Todo lo de esta lista forma parte del producto. Una fase construye una parte y deja el resto con su lugar en el orden. Nada se descarta salvo por decisión escrita del propietario. Los recortes de la fase 1 que el propietario confirmó (D-010) son recortes de **orden**, no de alcance, y cada uno aparece abajo con la etapa donde vuelve.
+
+## 2. Mapa del producto
+
+| Componente | Estado | Cuándo | Condición de entrada |
+|---|---|---|---|
+| Núcleo multi-tenant, roles, RLS | Construido (1.1) | Fase 1 | Cerrada |
+| Libro de eventos inmutable y verificador | Por construir | 1.2 | Núcleo cerrado |
+| Métodos de presencia: placa NFC (C) y QR fijo (A) | Por construir | 1.3 | Libro cerrado |
+| Cliente sin red, cola cifrada y sincronización | Por construir | 1.4 | Métodos de presencia |
+| L1 Presencia y jornada, motor de emparejado y política | Por construir | 1.5 a 1.6 | Sincronización |
+| Carcasa completa de interfaces por perfil con interruptores (D-021) | Por construir | 1.7 | L1 en marcha |
+| Registro de datos para mejora de IA, con consentimiento | Por construir | 1.2 en adelante | Aviso legal revisado |
+| Métodos B, D, G, H, F, E (QR rotativo, terminal con tarjeta, puente de cuadrilla, PDA, señales independientes, ancla local) | Diseñados, sin construir | Tras 1.7, uno por uno | Cada uno con su prueba de aparato real (D-024) |
+| Alternativa al móvil personal | Diseñada, sin construir | Tras 1.7 | Método D o H en marcha |
+| Contenedor nativo para iPhone y atestación del dispositivo | Decisión abierta | Tras 1.7 | Resultado del estudio de hardware |
+| L2 Rondas y puntos de control | Diseñada | Tras la fase 1 | L1 cerrada |
+| L3 Órdenes y mantenimiento | Diseñada | Tras L2 | L1 cerrada |
+| L4 Turnos y cuadrantes | Diseñada | Tras L3 | L1 cerrada |
+| L5 Visitantes y accesos | Diseñada | Tras L4 | L1 cerrada |
+| L6 Seguridad y emergencias | Diseñada | Al final | Puerta de activación con revisión legal y de seguridad |
+| Capa de IA: dictado, lectura en voz alta, asistente sobre manuales locales | Diseñada | Tras la fase 1, por peldaños | Dictamen jurídico del peldaño correspondiente |
+| Consola de plataforma | Documentada (`INTERFACES_POR_PERFIL.md`) | Tras 1.7 | Interruptores de la capa A estables |
+| Cobro y facturación | Sin diseño | Tras la consola de plataforma | Precio decidido por el propietario |
+| Notificaciones por correo y push | Sin diseño | Tras 1.7 | Proveedor con servidores en la UE |
+| Mapas, polígonos de geocerca y tiempo real | Diseñado el modelo, sin construir | Tras 1.7 | Pruebas de carga |
+| Vista previa de impacto, editor de paneles, marca blanca | Diseñados | Tras 1.7 | Interruptores de la capa B estables |
+| Multiempresa en un mismo centro | Decisión abierta (L1, decisión 9) | A decidir | Decisión del propietario |
+| Otros sectores y plantillas | Diseñados en el mapa de 55 sectores | Tras L2 y L3 | Receta de implantación repetible |
+| Segundo país | Sin diseño | Tras la madurez | Revisión legal por país |
+| Certificaciones y pentest externo | Previstos | Antes de datos reales | Proyecto de pago propio de la empresa |
+| Hardware como servicio y aparato propio | Horizontes H1 a H3 (`VISION_HARDWARE.md`) | Según el estudio | Decisión sobre reventa o marca propia |
+
+## 3. Un conflicto que corrijo
+
+El plan de escalamiento condiciona las etapas E2 a E5 a que «los pilotos usen el producto cada semana y pidan esto» o a que clientes «renueven y pidan la siguiente línea» [R]. Eso ata el alcance a la demanda de un piloto y contradice D-023, el piloto no orienta el diseño, y la petición de no construir un producto amputado. Propongo sustituir esas puertas por puertas técnicas y de calidad: cada parte se construye cuando sus dependencias están cerradas y probadas, en el orden de la tabla. Se mantienen sin cambio las puertas que protegen a las personas o el dinero: la activación de L6, las revisiones legales, el proyecto de pago propio, y toda compra o gasto con aprobación del propietario.
+
+## 4. Lo que este documento no hace
+
+No fija fechas ni tamaños, y las condiciones de entrada son propuesta mía [NV]. Las partes marcadas «sin diseño» necesitan su estudio antes de construirse, y cada una lo recibe con el mismo método que el hardware: qué, cómo, con qué, para qué y por qué.
