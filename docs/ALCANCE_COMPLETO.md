@@ -40,7 +40,7 @@ Todo lo de esta lista forma parte del producto. Una fase construye una parte y d
 
 ## 3. Un conflicto que corrijo
 
-El plan de escalamiento condiciona las etapas E2 a E5 a que «los pilotos usen el producto cada semana y pidan esto» o a que clientes «renueven y pidan la siguiente línea» [R]. Eso ata el alcance a la demanda de un piloto y contradice D-023, el piloto no orienta el diseño, y la petición de no construir un producto amputado. Propongo sustituir esas puertas por puertas técnicas y de calidad: cada parte se construye cuando sus dependencias están cerradas y probadas, en el orden de la tabla. Se mantienen sin cambio las puertas que protegen a las personas o el dinero: la activación de L6, las revisiones legales, el proyecto de pago propio, y toda compra o gasto con aprobación del propietario.
+El plan de escalamiento condiciona las etapas E2 a E5 a que «los pilotos usen el producto cada semana y pidan esto» o a que clientes «renueven y pidan la siguiente línea» [R]. Eso ata el alcance a la demanda de un piloto y contradice D-023, el piloto no orienta el diseño, y la petición de no construir un producto amputado. El propietario confirmó el 26-11-2026 (D-027) sustituir esas puertas por puertas técnicas y de calidad: cada parte se construye cuando sus dependencias están cerradas y probadas, en el orden de la tabla. Se mantienen sin cambio las puertas que protegen a las personas o el dinero: la activación de L6, las revisiones legales, el proyecto de pago propio, y toda compra o gasto con aprobación del propietario.
 
 ## 4. Lo que este documento no hace
 

@@ -12,18 +12,17 @@ Además se escribieron, sin tocar código de aplicación: el inventario de inter
 
 ## 2. Acciones que dependen del propietario
 
-1. **Instalación en el Mac, paso 1.** Escribir `xcode-select --install` y después `git --version`, y decir el resultado. Siguen Node 22, Claude Code, OrbStack y la herramienta de Supabase, uno por uno.
-2. **Borrar dos ramas en GitHub.** Mientras existan, la comprobación de secretos falla en todas las ramas. Se pueden borrar desde el Mac cuando el terminal esté listo.
+1. **Instalación en el Mac.** Paso 1 hecho: las herramientas de Apple ya estaban instaladas. Falta confirmar `git --version`. Siguen Homebrew, Node 22, Claude Code, OrbStack y la herramienta de Supabase, uno por uno.
+2. **Borrar dos ramas en GitHub desde el Mac**, cuando el terminal esté listo. Mientras existan, la comprobación de secretos falla en todas las ramas.
 3. **Conectar el repositorio con Vercel y fijar el tope de gasto.** Vercel no tiene hoy ningún proyecto de Kanten en el equipo `VisualizaStudio` [V, 26-11-2026].
 4. **Dominio.** Vercel ve `kantenops.com` mal configurado: usa los servidores de nombres de Bluehost y no hay registro A ni CNAME hacia Vercel [V, 26-11-2026].
-5. **Firma de las peticiones de presupuesto.** Decir con qué nombre se firman y si se envían desde su correo o se dejan como borradores.
-6. **Confirmar o rechazar D-025** y **la recomendación de condiciones de Vercel** (sección 3).
-7. Pendientes menores: el modelo de su iPhone, el plan Team de GitHub (aplazado) y cuándo se une la rama de trabajo a `main`.
+5. **Enviar las siete peticiones de presupuesto.** Están como borradores en su Gmail, sin destinatario. Falta buscar el correo de contacto de cada proveedor, revisarlas y enviarlas.
+6. Dominios permitidos de la sesión: la solicitud automática fue rechazada. Opcional si se espera a Firecrawl.
+7. Pendientes menores: el plan Team de GitHub (aplazado) y cuándo se une la rama de trabajo a `main`, que se propone al cerrar la 1.2.
 
-## 3. Decisiones por confirmar
+## 3. Decisiones confirmadas el 26-11-2026 (D-027)
 
-1. **D-025, puertas técnicas en lugar de puertas de demanda.** Recomendación: confirmar. Implica construir el producto completo en el orden de sus dependencias sin esperar a que un cliente lo pida. Cuesta más trabajo por adelantado y arriesga construir algo que nadie use. Se mantienen las puertas que protegen a las personas y al dinero.
-2. **Condiciones de Vercel.** Recomendación: aceptar. Regiones solo de la UE, incluidas las de respaldo y nunca Londres; ninguna analítica ni script de terceros que envíe datos fuera de la UE; precio y contrato por escrito. Como se quiere vender en todo el mundo, el modelo de datos incorporará una región de datos por cliente, con Europa al inicio y otras regiones después.
+D-025 (puertas técnicas en lugar de puertas de demanda) y las condiciones de Vercel (regiones solo de la UE sin Londres, sin analítica de terceros, precio por escrito). Como se quiere vender en todo el mundo, el modelo de datos incorporará una región de datos por cliente, con Europa al inicio.
 
 ## 4. Reglas de continuidad
 
