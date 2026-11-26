@@ -24,7 +24,7 @@ Terminales profesionales con NFC que aparecen en el estudio de hardware, como re
 
 ## 3. Requisitos mínimos propuestos para los dispositivos
 
-Son propuestas de producto que valida el piloto, y por eso llevan [NV].
+Son propuestas de producto que se validan con pruebas propias en aparatos reales y, más adelante, con clientes, y por eso llevan [NV].
 
 - **NFC.** Integrado y comprobado en la ficha del modelo exacto.
 - **iPhone.** Para fichar con placa, propuesta de mínimo: iPhone XS o XR en adelante, con lectura en segundo plano, o iPhone 7, 8 y X con iOS 14 o posterior y la lectura activada en el Centro de Control. El iPhone 6 y los anteriores no leen placas y usan el QR. La placa debe dar su mensaje en formato NDEF. Fuente: ShopNFC, página «NFC y iPhone» [R]. Sin probar en un aparato real [NV]. La generación del iPhone SE con lector no está comprobada.
@@ -63,5 +63,4 @@ Son propuestas de producto que valida el piloto, y por eso llevan [NV].
 - Que una placa NTAG 424 DNA, con su mensaje de autenticación dinámico, funciona al tocarla con un iPhone. La página de ShopNFC dice que el iPhone admite los chips NFC Forum de tipo 1 a 5, con NTAG entre ellos, pero no nombra el NTAG 424 DNA ni su firma por toque. Fuente comercial y centrada en iOS 13 y 14, sin versiones posteriores [R]. La lectura del UID que menciona vale para aplicaciones nativas, no para Safari, y Kanten no se apoya en el UID, porque se puede copiar. Si el mensaje dinámico llega al servidor como dirección al tocar el iPhone, el iPhone podría fichar sin aplicación [NV, inferencia de Kanten]. Se prueba con un iPhone real y una placa real antes de prometerlo.
 - Que los lectores de provisión admiten el NTAG 424 DNA y su autenticación.
 - Que los chips llegan con las claves de fábrica.
-- Que el Android del propietario tiene NFC, y qué móviles usarán los trabajadores del piloto.
-- Cuántos centros tendrá cada empresa del piloto.
+- Que el Android del propietario tiene NFC, y qué móviles usará cada cliente.

@@ -1,10 +1,10 @@
-# Visión de hardware: la escalera completa, sin que el piloto fije el techo
+# Visión de hardware: la escalera completa
 
 Versión 0.1, 26 de noviembre de 2026, borrador. El propietario señaló que atarse al piloto limita la previsión de hasta dónde puede llegar Kanten. Este documento ordena el hardware por horizontes de producto y no por lo que necesita el piloto. No repite el estudio: se apoya en `docs/estudios_sector/hardware_estudio_exhaustivo.md` y en `docs/descubrimiento/K_modelos_de_propiedad.md`. Marcas: [V] leído en la fuente, [R] documento del repositorio, [NV] propuesta de Kanten sin comprobar.
 
 ## 1. Idea central
 
-El piloto responde a una sola pregunta, si la placa y el móvil funcionan juntos, y cuesta unos 200 euros de hardware (D-016). El producto responde a otra: qué nivel de garantía y de aparato necesita cada tipo de cliente. Por eso se separan los horizontes. Cada uno tiene su propio criterio de entrada, y ninguno depende de que exista un piloto.
+El producto no se construye pensando en un piloto. La primera prueba con aparatos reales responde a una sola pregunta, si la placa y el móvil funcionan juntos, y cuesta unos 200 euros de hardware (D-016). El producto responde a otra: qué nivel de garantía y de aparato necesita cada tipo de cliente. Por eso se separan los horizontes. Cada uno tiene su propio criterio de entrada, y ninguno depende de que exista un piloto.
 
 ## 1 bis. El aparato es una modalidad, no una dependencia
 
