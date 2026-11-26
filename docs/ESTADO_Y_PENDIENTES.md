@@ -18,7 +18,7 @@ Después sigue la subetapa 1.2, libro de eventos inmutable (esquema `ledger`, ca
 1. **Plan Team de GitHub.** Aplazado por falta de fondos (D-017). Sin él `main` no tiene protección, y la regla es que nadie sube a `main` sin orden expresa del propietario.
 2. **Conectar el repositorio con Vercel** y fijar el tope de gasto de 20 USD en el panel de facturación de `VisualizaStudio`.
 3. **Dominio.** `kantenops.com` sigue sin apuntar a Vercel según Vercel. Revisar los registros en Bluehost y enviar el archivo de zona de nuevo.
-4. **Hardware (D-016).** Comprar la lista aprobada y consultar al vendedor dos cosas: claves de fábrica y compatibilidad de los lectores con el NTAG 424 DNA.
+4. **Hardware (D-016, en pausa por D-024).** No comprar ni configurar nada hasta que el estudio de hardware sin tope de precio termine y el propietario apruebe las fichas de qué, cómo, con qué, para qué y por qué.
 5. **Móvil Android propio.** Comprobar que tiene NFC y Chrome.
 
 ## 3. Preguntas sin responder
