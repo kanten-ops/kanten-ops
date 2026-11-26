@@ -25,6 +25,7 @@ Terminales profesionales con NFC que aparecen en el estudio de hardware, como re
 Son propuestas de producto que valida el piloto, y por eso llevan [NV].
 
 - **NFC.** Integrado y comprobado en la ficha del modelo exacto.
+- **iPhone.** Para fichar con placa, propuesta de mínimo: iPhone XS o XR en adelante, con lectura en segundo plano, o iPhone 7, 8 y X con iOS 14 o posterior y la lectura activada en el Centro de Control. El iPhone 6 y los anteriores no leen placas y usan el QR. La placa debe dar su mensaje en formato NDEF. Fuente: ShopNFC, página «NFC y iPhone» [R]. Sin probar en un aparato real [NV]. La generación del iPhone SE con lector no está comprobada.
 - **Sistema.** Android 10 o superior, con parches de seguridad vigentes, en terminales fijos y PDAs. Chrome actualizado en los móviles.
 - **Batería.** Autonomía que cubra el turno completo con pantalla y NFC. En terminales de mano, batería sustituible.
 - **Protección al agua y al polvo.** Grado IP54 en interior, IP65 donde se limpia con agua e IP67 o superior en exterior.
