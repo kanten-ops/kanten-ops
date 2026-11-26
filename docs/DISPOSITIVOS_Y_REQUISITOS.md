@@ -12,7 +12,7 @@ Sirve si el modelo exacto trae NFC integrado y se usa con Chrome. Muchas tableta
 |---|---|---|---|---|
 | Fichar con la placa NFC | Móvil Android con NFC | Sí | Chrome, porque la lectura web de NFC solo funciona en Chrome para Android | [R] |
 | Fichar con la placa NFC | Tableta Android con NFC | Probablemente | Comprobar el NFC del modelo exacto. No está probada con placas reales | [NV] |
-| Fichar con la placa NFC | iPhone | Con límites | Desde el iPhone XS el sistema lee la placa y abre su dirección en Safari, no en la aplicación instalada. Con aplicación nativa mejora, lo que queda para la etapa E2 | [R] |
+| Fichar con la placa NFC | iPhone | Con límites | Desde el iPhone XS el sistema lee la placa en segundo plano y abre su dirección en Safari, no en la aplicación instalada. Del iPhone 7 al X, con iOS 14 o posterior, la lectura está en el Centro de Control. Con aplicación nativa mejora, lo que queda para la etapa E2 | [R, ShopNFC, página «NFC y iPhone», leída el 26-11-2026] |
 | Fichar con la placa NFC | Tableta Apple | No | No lee NFC | [NV] |
 | Fichar con QR fijo, el método de respaldo | Cualquier móvil o tableta con cámara y navegador | Sí | Es el método que cubre al iPhone y a quien no tiene NFC. Garantía menor que la placa | [R] |
 | Paneles de supervisor, dispatcher y administrador | Ordenador, tableta o móvil con navegador actual | Sí | La compatibilidad exacta se fija en la subetapa 1.7 | [NV] |
@@ -56,6 +56,7 @@ Son propuestas de producto que valida el piloto, y por eso llevan [NV].
 
 ## 5. Qué falta confirmar
 
+- Que una placa NTAG 424 DNA, con su mensaje de autenticación dinámico, funciona al tocarla con un iPhone. La página de ShopNFC dice que el iPhone admite los chips NFC Forum de tipo 1 a 5, con NTAG entre ellos, pero no nombra el NTAG 424 DNA ni su firma por toque. Fuente comercial y centrada en iOS 13 y 14, sin versiones posteriores [R]. La lectura del UID que menciona vale para aplicaciones nativas, no para Safari, y Kanten no se apoya en el UID, porque se puede copiar. Si el mensaje dinámico llega al servidor como dirección al tocar el iPhone, el iPhone podría fichar sin aplicación [NV, inferencia de Kanten]. Se prueba con un iPhone real y una placa real antes de prometerlo.
 - Que los lectores de provisión admiten el NTAG 424 DNA y su autenticación.
 - Que los chips llegan con las claves de fábrica.
 - Que el Android del propietario tiene NFC, y qué móviles usarán los trabajadores del piloto.
