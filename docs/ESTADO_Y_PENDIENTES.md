@@ -18,7 +18,7 @@ Además se escribieron, sin tocar código de aplicación: el inventario de inter
 4. **Dominio.** Vercel ve `kantenops.com` mal configurado: usa los servidores de nombres de Bluehost y no hay registro A ni CNAME hacia Vercel [V, 26-11-2026].
 5. **Enviar las siete peticiones de presupuesto.** Están como borradores en su Gmail, sin destinatario. Falta buscar el correo de contacto de cada proveedor, revisarlas y enviarlas.
 6. Dominios permitidos de la sesión: ampliados con catorce de fabricantes el 26-11-2026 (D-027). No queda nada pendiente.
-7. Pendientes menores: el plan Team de GitHub (aplazado) y cuándo se une la rama de trabajo a `main`, que se propone al cerrar la 1.2.
+7. Pendientes menores: cuándo se une la rama de trabajo a `main`, que se propone al cerrar la 1.2. El plan Team de GitHub no se paga (D-028): se mantiene la organización gratuita y `main` se protege con una regla escrita y un gancho local de Git.
 
 ## 3. Decisiones confirmadas el 26-11-2026 (D-027)
 
