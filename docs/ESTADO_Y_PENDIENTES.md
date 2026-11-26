@@ -17,7 +17,7 @@ Además se escribieron, sin tocar código de aplicación: el inventario de inter
 3. **Conectar el repositorio con Vercel y fijar el tope de gasto.** Vercel no tiene hoy ningún proyecto de Kanten en el equipo `VisualizaStudio` [V, 26-11-2026].
 4. **Dominio.** Vercel ve `kantenops.com` mal configurado: usa los servidores de nombres de Bluehost y no hay registro A ni CNAME hacia Vercel [V, 26-11-2026].
 5. **Enviar las siete peticiones de presupuesto.** Están como borradores en su Gmail, sin destinatario. Falta buscar el correo de contacto de cada proveedor, revisarlas y enviarlas.
-6. Dominios permitidos de la sesión: la solicitud automática fue rechazada. Opcional si se espera a Firecrawl.
+6. Dominios permitidos de la sesión: ampliados con catorce de fabricantes el 26-11-2026 (D-027). No queda nada pendiente.
 7. Pendientes menores: el plan Team de GitHub (aplazado) y cuándo se une la rama de trabajo a `main`, que se propone al cerrar la 1.2.
 
 ## 3. Decisiones confirmadas el 26-11-2026 (D-027)
