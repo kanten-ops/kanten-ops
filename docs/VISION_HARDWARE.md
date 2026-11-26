@@ -6,6 +6,10 @@ Versión 0.1, 26 de noviembre de 2026, borrador. El propietario señaló que ata
 
 El piloto responde a una sola pregunta, si la placa y el móvil funcionan juntos, y cuesta unos 200 euros de hardware (D-016). El producto responde a otra: qué nivel de garantía y de aparato necesita cada tipo de cliente. Por eso se separan los horizontes. Cada uno tiene su propio criterio de entrada, y ninguno depende de que exista un piloto.
 
+## 1 bis. El aparato es una modalidad, no una dependencia
+
+Esto va más allá del piloto: ningún aparato fija el techo ni el suelo del sistema. El iPhone, el Android, la tableta, la PDA, el terminal fijo, el quiosco, el nodo local y los que aún no existen son modalidades de captura que entran por una misma interfaz y declaran su nivel de garantía. Un cliente combina las que quiera y apaga las demás con los interruptores de `INTERFACES_POR_PERFIL.md`. Para que sea cierto en el código, el contrato del evento no lleva campos propios de un aparato (D-022).
+
 ## 2. Los cuatro horizontes
 
 | Horizonte | Qué es | Garantía | Aparatos | Quién lo paga | Estado |

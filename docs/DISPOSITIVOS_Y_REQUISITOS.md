@@ -2,6 +2,8 @@
 
 Versión 0.1, 25 de noviembre de 2026, borrador. Reúne qué dispositivos sirven para Kanten Ops, con qué condiciones, y qué necesita una empresa cliente para poder usarlo. Marcas: [V] leído en la fuente, [R] fuente secundaria, [NV] sin verificar o propuesta de Kanten. Lo que no ha sido probado en un aparato real lleva [NV]. Este documento se entrega al propietario junto con la documentación del kit del cliente, en la subetapa 1.8 del plan de la fase 1, o antes si lo pide.
 
+**Cómo leer este documento.** Ningún aparato de esta lista es una dependencia de Kanten. Cada uno es una modalidad de captura, un camino por el que llega al sistema la evidencia de que alguien estuvo en un lugar, y cada modalidad declara el nivel de garantía que alcanza. El núcleo recibe eventos de cualquier modalidad por una interfaz común y no sabe qué aparato los produjo. Si un aparato no sirve, o desaparece del mercado, se apaga esa modalidad y el resto sigue. Los mínimos que se anotan abajo, por ejemplo los del iPhone, dicen qué modalidad se puede ofrecer con ese aparato y no lo que el sistema necesita para funcionar (D-022).
+
 ## 1. Respuesta corta: ¿sirve una tableta Android?
 
 Sirve si el modelo exacto trae NFC integrado y se usa con Chrome. Muchas tabletas Android económicas no llevan NFC, de modo que hay que mirarlo en la ficha del modelo y no dar por hecho que lo tiene por ser Android. En el móvil o la tableta se comprueba en los ajustes: si existe la opción NFC, el aparato lo tiene. Con la tableta Apple no se puede leer la placa NFC: las tabletas de Apple, hasta donde se sabe, no incorporan lector NFC [NV]. La tableta Apple sí sirve para ver los paneles de supervisor y administrador y para escanear el QR con la cámara.
