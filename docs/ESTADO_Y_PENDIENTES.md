@@ -19,7 +19,7 @@ Después sigue la subetapa 1.2, libro de eventos inmutable (esquema `ledger`, ca
 2. **Conectar el repositorio con Vercel** y fijar el tope de gasto de 20 USD en el panel de facturación de `VisualizaStudio`.
 3. **Dominio.** `kantenops.com` sigue sin apuntar a Vercel según Vercel. Revisar los registros en Bluehost y enviar el archivo de zona de nuevo.
 4. **Hardware (D-016, en pausa por D-024).** No comprar ni configurar nada hasta que el estudio de hardware sin tope de precio termine y el propietario apruebe las fichas de qué, cómo, con qué, para qué y por qué.
-5. **Móvil Android propio.** Comprobar que tiene NFC y Chrome.
+5. **Pruebas con aparatos reales (en pausa por D-024).** Ya no se pide al propietario probar con sus móviles. Saldrá del estudio un protocolo por modalidad, con criterios de pasa o no pasa, que se aprueba antes de ejecutarlo.
 
 ## 3. Preguntas sin responder
 
