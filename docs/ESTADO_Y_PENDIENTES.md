@@ -1,6 +1,6 @@
 # Estado y pendientes
 
-Este archivo se actualiza al final de cada tanda de trabajo y sirve para retomar el hilo en otra conversación sin perder nada. Última actualización: 26 de noviembre de 2026. Las decisiones están en `docs/REGISTRO_DE_DECISIONES.md` (D-001 a D-026), el alcance completo del producto en `docs/ALCANCE_COMPLETO.md` y el plan de la fase 1 en `docs/PLAN_FASE_1.md`.
+Este archivo se actualiza al final de cada tanda de trabajo y sirve para retomar el hilo en otra conversación sin perder nada. Última actualización: 27 de noviembre de 2026. Las decisiones están en `docs/REGISTRO_DE_DECISIONES.md` (D-001 a D-029), el alcance completo del producto en `docs/ALCANCE_COMPLETO.md` y el plan de la fase 1 en `docs/PLAN_FASE_1.md`.
 
 ## 1. Dónde estamos
 
@@ -16,9 +16,10 @@ Además se escribieron, sin tocar código de aplicación: el inventario de inter
 2. **Borrar dos ramas en GitHub desde el Mac**, cuando el terminal esté listo. Mientras existan, la comprobación de secretos falla en todas las ramas.
 3. **Conectar el repositorio con Vercel y fijar el tope de gasto.** Vercel no tiene hoy ningún proyecto de Kanten en el equipo `VisualizaStudio` [V, 26-11-2026].
 4. **Dominio.** Vercel ve `kantenops.com` mal configurado: usa los servidores de nombres de Bluehost y no hay registro A ni CNAME hacia Vercel [V, 26-11-2026].
-5. **Enviar las siete peticiones de presupuesto.** Están como borradores en su Gmail, sin destinatario. Falta buscar el correo de contacto de cada proveedor, revisarlas y enviarlas.
-6. Dominios permitidos de la sesión: ampliados con catorce de fabricantes el 26-11-2026 (D-027). No queda nada pendiente.
-7. Pendientes menores: cuándo se une la rama de trabajo a `main`, que se propone al cerrar la 1.2. El plan Team de GitHub no se paga (D-028): se mantiene la organización gratuita y `main` se protege con una regla escrita y un gancho local de Git.
+5. **Enviar las siete peticiones de presupuesto.** Están como borradores en su Gmail. Cinco tienen destinatario puesto el 26-11-2026 (ShopNFC, Identiv, ACS, Wacom y Seritag) con direcciones de fuente secundaria, por confirmar. Faltan Beontag y Confidex (formulario web) y los terminales (distribuidor de Zebra, Honeywell o Datalogic, o ShopNFC para Sunmi).
+6. **Equipo de agentes (D-029).** Los cinco agentes están en `.claude/agents/` y el plan en `docs/PLAN_OPERATIVO_AGENTES_Y_AHORRO.md`. Quedan por decidir cuándo se incorpora una persona técnica que revise lo crítico, si el plan de Vercel cubre uso comercial y qué tarea cronometrada mide la facilidad de uso. Proyectos de Vercel renombrados el 26-11-2026: `viveplayer` y `viverelay`; falta quitar `conexiovive.como` en el panel.
+7. Dominios permitidos de la sesión: ampliados con catorce de fabricantes el 26-11-2026 (D-027). No queda nada pendiente.
+8. Pendientes menores: cuándo se une la rama de trabajo a `main`, que se propone al cerrar la 1.2. El plan Team de GitHub no se paga (D-028): se mantiene la organización gratuita y `main` se protege con una regla escrita y un gancho local de Git.
 
 ## 3. Decisiones confirmadas el 26-11-2026 (D-027)
 
