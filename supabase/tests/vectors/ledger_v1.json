@@ -1,39 +1,49 @@
 {
   "tenant": "11111111-1111-4111-8111-111111111111",
+  "device": "22222222-2222-4222-8222-222222222222",
   "genesis": "7be069fed07b93dd5c82e4efd64618879157b7087226ee6b3b25ec75dd575c47",
   "eventos": [
     {
-      "eventId": "55555551-5555-4555-8555-555555555555",
-      "deviceId": "22222222-2222-4222-8222-222222222222",
-      "deviceSeq": 1,
       "recibido": "2026-11-27T10:00:01.100001Z",
-      "contenido": "{\"event_id\":\"55555551-5555-4555-8555-555555555555\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":1,\"device_prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:01:00.123456+01:00\",\"t_mono\":1000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"time_quality\":\"anclada\",\"nota\":\"acentuación: ñ é ü 日本\"}",
-      "hashDispositivo": "0e7d245098b1ed1bcf10a0b08e301a31a3bdc788bc6c94b05cfb1a8a43c3953a",
+      "registradoPor": null,
+      "trabajadorEstado": "activo",
+      "estadoCadena": "continua",
+      "firma": null,
+      "firmaAlg": null,
+      "firmaVerificada": false,
+      "contenido": "{\"event_id\":\"55555551-5555-4555-8555-555555555555\",\"origen\":\"aparato\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":1,\"device_prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:01:00.123456+01:00\",\"t_mono\":1000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"time_quality\":\"anclada\",\"metodo\":\"nfc_sdm\",\"g_level\":3}",
+      "hashDispositivo": "6f0fc988ce6eadeb230a79b18176f89b86b4989e155e406aa301fb9d76996283",
       "seq": 1,
       "prev": "7be069fed07b93dd5c82e4efd64618879157b7087226ee6b3b25ec75dd575c47",
-      "hash": "451423cd1e281fbc7d3ab362ba3ef217029bad8feca1f59f52a7721eecb872e2"
+      "hash": "07335775f6d396df38358ca27a0a7016283d1ae093134162d8196c877ebca091"
     },
     {
-      "eventId": "55555552-5555-4555-8555-555555555555",
-      "deviceId": "22222222-2222-4222-8222-222222222222",
-      "deviceSeq": 2,
-      "recibido": "2026-11-27T10:00:02.200001Z",
-      "contenido": "{\"event_id\":\"55555552-5555-4555-8555-555555555555\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":2,\"device_prev_hash\":\"0e7d245098b1ed1bcf10a0b08e301a31a3bdc788bc6c94b05cfb1a8a43c3953a\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:02:00.123456+01:00\",\"t_mono\":2000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"time_quality\":\"anclada\",\"nota\":\"acentuación: ñ é ü 日本\"}",
-      "hashDispositivo": "1df0199bf9e1844d1b2631322e78df33674ee4d9077de608da7d04abf3d4a0c5",
+      "recibido": "2026-11-27T10:00:02.200002Z",
+      "registradoPor": "66666666-6666-4666-8666-666666666666",
+      "trabajadorEstado": "temporal_vigente",
+      "estadoCadena": "continua",
+      "firma": "4c083f461ec66071e1c90d7a4e0315b45b0873adf4c414d7d50ed18193ed82894c083f461ec66071e1c90d7a4e0315b45b0873adf4c414d7d50ed18193ed8289",
+      "firmaAlg": "ecdsa-p256-sha256",
+      "firmaVerificada": false,
+      "contenido": "{\"event_id\":\"55555552-5555-4555-8555-555555555555\",\"origen\":\"aparato\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":2,\"device_prev_hash\":\"6f0fc988ce6eadeb230a79b18176f89b86b4989e155e406aa301fb9d76996283\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:02:00.123456+01:00\",\"t_mono\":2000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"time_quality\":\"anclada\",\"metodo\":\"nfc_sdm\",\"g_level\":3}",
+      "hashDispositivo": "8a4a1362d096b6ccd2906919279dfd89cc56024bd8fdfbed2dcedb630acbf7b9",
       "seq": 2,
-      "prev": "451423cd1e281fbc7d3ab362ba3ef217029bad8feca1f59f52a7721eecb872e2",
-      "hash": "c2035273370e8d3e12ff59b1b3457b29d92a0060349f9f87277078ec6568f921"
+      "prev": "07335775f6d396df38358ca27a0a7016283d1ae093134162d8196c877ebca091",
+      "hash": "1fcb36449e7941443b3f766f3a4513bbad700b9facf6b5404c2f4b27e60d69d7"
     },
     {
-      "eventId": "55555553-5555-4555-8555-555555555555",
-      "deviceId": "22222222-2222-4222-8222-222222222222",
-      "deviceSeq": 3,
-      "recibido": "2026-11-27T10:00:03.300001Z",
-      "contenido": "{\"event_id\":\"55555553-5555-4555-8555-555555555555\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":3,\"device_prev_hash\":\"1df0199bf9e1844d1b2631322e78df33674ee4d9077de608da7d04abf3d4a0c5\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:03:00.123456+01:00\",\"t_mono\":3000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"time_quality\":\"anclada\",\"nota\":\"acentuación: ñ é ü 日本\"}",
-      "hashDispositivo": "5dc4eece48c7ecae7f97ae8619952dcab4c431eca638532a625f6cbb0d4a383f",
+      "recibido": "2026-11-27T10:00:03.300003Z",
+      "registradoPor": null,
+      "trabajadorEstado": "baja",
+      "estadoCadena": "no_aplica",
+      "firma": "aa",
+      "firmaAlg": "ed25519",
+      "firmaVerificada": true,
+      "contenido": "{\"event_id\":\"55555553-5555-4555-8555-555555555555\",\"origen\":\"servidor\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"correccion\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:03:00Z\",\"time_quality\":\"anclada\",\"metodo\":\"servidor\",\"g_level\":0,\"nota_solo_para_el_vector\":\"acentuación ñ é ü 日本 😀\"}",
+      "hashDispositivo": "dad731ef6b49489c9ebf054e88e64ef3b8b2e7df3ca1c6e23df356946136b5f5",
       "seq": 3,
-      "prev": "c2035273370e8d3e12ff59b1b3457b29d92a0060349f9f87277078ec6568f921",
-      "hash": "8efb22660ef20e34753e3ede902b404a2e16b70d3d83966b32da32c02faeb1f6"
+      "prev": "1fcb36449e7941443b3f766f3a4513bbad700b9facf6b5404c2f4b27e60d69d7",
+      "hash": "d4ff39b1952f28ce3aba53b8f370281978785f8054d338f7135414287a0f5559"
     }
   ],
   "merkle": [

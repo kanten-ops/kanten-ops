@@ -127,3 +127,5 @@ jobs:
         run: scripts/db-test.sh
       - name: Restauración de una copia y verificación del libro (L1-S-22)
         run: scripts/db-test-restauracion.sh
+      - name: Concurrencia del libro, sin huecos ni repetidos (L1-R-05, carga corta)
+        run: scripts/db-bench-ledger.sh 5 4 3000

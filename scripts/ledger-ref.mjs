@@ -28,12 +28,27 @@ export const micros = (iso) => {
   return seg * 1000000n + BigInt((m[2] ?? '').padEnd(6, '0') || '0');
 };
 
-export const hashEvento = ({ tenant, seq, prev, eventId, deviceId, deviceSeq, recibido, contenido }) => {
+// Codificaciones con presencia o longitud, iguales a ledger.opt_uuid, ledger.campo y
+// ledger.campo_bytes del servidor.
+const optUuid = (u) => (u == null ? Buffer.alloc(17) : Buffer.concat([Buffer.from([1]), uuidBytes(u)]));
+const campo = (t) => {
+  if (t == null) return int8(-1);
+  const b = Buffer.from(t, 'utf8');
+  return Buffer.concat([int8(b.length), b]);
+};
+const campoBytes = (b) => (b == null ? int8(-1) : Buffer.concat([int8(b.length), b]));
+
+// hash = SHA-256( 'KANTEN-LEDGER-V1' 00 tenant seq prev micros registrado_por estado_trabajador
+//                 estado_cadena firma firma_alg firma_verificada longitud(contenido) contenido ).
+export const hashEvento = ({ tenant, seq, prev, recibido, registradoPor = null, trabajadorEstado,
+  estadoCadena, firma = null, firmaAlg = null, firmaVerificada = false, contenido }) => {
   const c = Buffer.from(contenido, 'utf8');
   return sha256(
     Buffer.from('KANTEN-LEDGER-V1'), Buffer.from([0]),
-    uuidBytes(tenant), int8(seq), prev, uuidBytes(eventId), uuidBytes(deviceId),
-    int8(deviceSeq), int8(micros(recibido)), int8(c.length), c);
+    uuidBytes(tenant), int8(seq), prev, int8(micros(recibido)),
+    optUuid(registradoPor), campo(trabajadorEstado), campo(estadoCadena),
+    campoBytes(firma), campo(firmaAlg), Buffer.from([firmaVerificada ? 1 : 0]),
+    int8(c.length), c);
 };
 
 export const hashDispositivo = (contenido) => sha256(Buffer.from(contenido, 'utf8'));

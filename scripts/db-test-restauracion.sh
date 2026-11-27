@@ -30,7 +30,7 @@ insert into core.sede (id, tenant_id, nombre) select md5('s' || k)::uuid, md5('t
 insert into core.trabajador (tenant_id, worker_ref, sede_id) select md5('t' || k)::uuid, md5('w' || k)::uuid, md5('s' || k)::uuid from generate_series(0, 1) k;
 do $$ declare i int; k int; begin
   for k in 0..1 loop for i in 1..200 loop
-    perform ledger.ingerir(md5('t' || k)::uuid, jsonb_build_object('event_id', gen_random_uuid(), 'device_id', md5('d' || k)::uuid,
+    perform ledger.ingerir(md5('t' || k)::uuid, jsonb_build_object('event_id', gen_random_uuid(), 'origen', 'aparato', 'metodo', 'nfc_sdm', 'g_level', 3, 'device_id', md5('d' || k)::uuid,
       'device_seq', i, 'device_prev_hash', repeat('0', 64), 'worker_ref', md5('w' || k)::uuid, 'event_type', 'entrada',
       'schema_version', 1, 't_wall', '2026-11-27T08:00:00Z', 't_mono', i, 'boot_id', md5('b')::uuid, 'time_quality', 'anclada')::text,
       null, null, false);

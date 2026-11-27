@@ -87,7 +87,7 @@ Español, párrafos cohesionados, voz activa, sin retórica inflada ni guiones p
 
 ## 12. Decisiones abiertas
 
-* Capa a la que pertenece el motor inmutable: el Blueprint lo incluye en el Core, mientras que el documento de marca lo asigna a Veritas.
+* Capa a la que pertenece el motor inmutable: propuesta resuelta en D-030 (esquema propio `ledger`, que Core llama por funciones). Falta que el propietario apruebe el nombre de marca.
 * WatermelonDB usa SQLite solo en React Native; en una PWA corre sobre LokiJS o IndexedDB. Hay que confirmar si el cliente será PWA pura o llevará un contenedor nativo.
 * "HMAC ligado a hardware" en navegador exige WebAuthn o claves WebCrypto no exportables. Hay que fijar el mecanismo exacto.
-* Orden de la cadena SHA-256 con eventos creados offline en varios dispositivos.
+* Orden de la cadena SHA-256 con eventos creados offline en varios dispositivos: resuelto en D-030 (orden de recepción, con cadena de dispositivo marcada y recalculada por el verificador). Falta probarlo con dispositivos reales en la 1.4.
