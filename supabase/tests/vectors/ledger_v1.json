@@ -1,0 +1,77 @@
+{
+  "tenant": "11111111-1111-4111-8111-111111111111",
+  "genesis": "7be069fed07b93dd5c82e4efd64618879157b7087226ee6b3b25ec75dd575c47",
+  "eventos": [
+    {
+      "eventId": "55555551-5555-4555-8555-555555555555",
+      "deviceId": "22222222-2222-4222-8222-222222222222",
+      "deviceSeq": 1,
+      "recibido": "2026-11-27T10:00:01.100001Z",
+      "contenido": "{\"event_id\":\"55555551-5555-4555-8555-555555555555\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":1,\"device_prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:01:00.123456+01:00\",\"t_mono\":1000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"time_quality\":\"anclada\",\"nota\":\"acentuación: ñ é ü 日本\"}",
+      "hashDispositivo": "0e7d245098b1ed1bcf10a0b08e301a31a3bdc788bc6c94b05cfb1a8a43c3953a",
+      "seq": 1,
+      "prev": "7be069fed07b93dd5c82e4efd64618879157b7087226ee6b3b25ec75dd575c47",
+      "hash": "451423cd1e281fbc7d3ab362ba3ef217029bad8feca1f59f52a7721eecb872e2"
+    },
+    {
+      "eventId": "55555552-5555-4555-8555-555555555555",
+      "deviceId": "22222222-2222-4222-8222-222222222222",
+      "deviceSeq": 2,
+      "recibido": "2026-11-27T10:00:02.200001Z",
+      "contenido": "{\"event_id\":\"55555552-5555-4555-8555-555555555555\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":2,\"device_prev_hash\":\"0e7d245098b1ed1bcf10a0b08e301a31a3bdc788bc6c94b05cfb1a8a43c3953a\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:02:00.123456+01:00\",\"t_mono\":2000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"time_quality\":\"anclada\",\"nota\":\"acentuación: ñ é ü 日本\"}",
+      "hashDispositivo": "1df0199bf9e1844d1b2631322e78df33674ee4d9077de608da7d04abf3d4a0c5",
+      "seq": 2,
+      "prev": "451423cd1e281fbc7d3ab362ba3ef217029bad8feca1f59f52a7721eecb872e2",
+      "hash": "c2035273370e8d3e12ff59b1b3457b29d92a0060349f9f87277078ec6568f921"
+    },
+    {
+      "eventId": "55555553-5555-4555-8555-555555555555",
+      "deviceId": "22222222-2222-4222-8222-222222222222",
+      "deviceSeq": 3,
+      "recibido": "2026-11-27T10:00:03.300001Z",
+      "contenido": "{\"event_id\":\"55555553-5555-4555-8555-555555555555\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":3,\"device_prev_hash\":\"1df0199bf9e1844d1b2631322e78df33674ee4d9077de608da7d04abf3d4a0c5\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:03:00.123456+01:00\",\"t_mono\":3000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"time_quality\":\"anclada\",\"nota\":\"acentuación: ñ é ü 日本\"}",
+      "hashDispositivo": "5dc4eece48c7ecae7f97ae8619952dcab4c431eca638532a625f6cbb0d4a383f",
+      "seq": 3,
+      "prev": "c2035273370e8d3e12ff59b1b3457b29d92a0060349f9f87277078ec6568f921",
+      "hash": "8efb22660ef20e34753e3ede902b404a2e16b70d3d83966b32da32c02faeb1f6"
+    }
+  ],
+  "merkle": [
+    {
+      "n": 1,
+      "raiz": "4fd390b5d15be8001c070435b585a4abd28529c26d0e1e55736592ed60b4feb7"
+    },
+    {
+      "n": 2,
+      "raiz": "5973631bf612451032afd352b6e8d0bccab9423024c5efbfdce24abacca8d501"
+    },
+    {
+      "n": 3,
+      "raiz": "fbbf6202a55a3efdc1a833ef61508ca29a924fae006a5982cdb9bef4dbbb637e"
+    },
+    {
+      "n": 4,
+      "raiz": "978ad3815c996aeb79476ba599cce3bb3a7e8627955117d02458e7efc19b182d"
+    },
+    {
+      "n": 5,
+      "raiz": "13bfd081835dff4df6f8be07ae6e0c0c6606a695bb37e72805b689afd34d2fe1"
+    },
+    {
+      "n": 6,
+      "raiz": "10d92f296c65686db58f3b140baefb467ff2a8dfa43fcded161e80b851bf74ac"
+    },
+    {
+      "n": 7,
+      "raiz": "69f06ec9c1656458e4073d0c91625a8e0fa0b32eb4b3c7822311769fc10b8bbf"
+    },
+    {
+      "n": 8,
+      "raiz": "6b4a401932e14df7c8c3dde41cc171a2b257fd5d9b592e03db7f46db99077132"
+    },
+    {
+      "n": 9,
+      "raiz": "bb5343a1e14836dded9a516adca7b175deae4f8d50a0b3179f2cdb316e169acd"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Integración continua de Kanten Ops: pruebas rápidas del nivel A (plan de la fase 1, sección 5.1).
 # Corren los bloques A1 a A4 y A6 (aislamiento entre clientes en la base de datos, desde 1.1).
-# Los bloques A5 y A7 se añaden cuando existan las pruebas del verificador y del libro.
+# El bloque A5 se añade cuando exista el verificador de placas (1.3). El libro (A7) corre dentro de A6.
 #
 # Reglas de este archivo:
 # - Cada acción de terceros va fijada por la huella de un commit, no por una etiqueta.
@@ -125,3 +125,5 @@ jobs:
           sudo apt-get install -y -qq postgresql-16 postgresql-16-pgtap libtap-parser-sourcehandler-pgtap-perl
       - name: Pruebas de base de datos
         run: scripts/db-test.sh
+      - name: Restauración de una copia y verificación del libro (L1-S-22)
+        run: scripts/db-test-restauracion.sh
