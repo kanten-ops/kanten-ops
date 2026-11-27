@@ -63,7 +63,7 @@ Sí conviene trabajar con un repositorio y una carpeta local, y el repositorio e
 2. **Si algo se atasca dos intentos, se para y se anota.** Se escribe qué se intentó y qué se supone, y se cambia de frente. Insistir una tercera vez gasta créditos sin avanzar.
 3. **Lo que depende del propietario no bloquea lo demás.** Cada respuesta termina con la lista de esas dependencias, y mientras tanto avanza lo que no las necesita (hoy: la subetapa 1.2).
 4. **Los experimentos con incógnita real se hacen primero y se acotan en días.** Es el caso de la sincronización sin conexión, que bloquea el resto.
-5. **Revisión humana técnica.** Sin una persona que pueda leer lo crítico, el riesgo de seguridad que queda no se mide bien; hay que decidir cuándo se incorpora.
+5. **Revisión humana técnica.** El propietario dispone de un programador revisor y decidió (27-11-2026) usarlo cuando el desarrollo esté terminado. Hasta entonces la revisión la hacen los agentes, y los informes de subetapa declaran que no ha intervenido una persona técnica. Para que esa revisión final cueste poco, cada subetapa deja una lista de los puntos críticos que el revisor debe leer primero (RLS, libro inmutable, claves). El riesgo de este orden es que un fallo de base se descubra tarde y obligue a rehacer trabajo ya apoyado en él; se compensa con las revisiones cruzadas de los agentes y con las pruebas automáticas, no se elimina.
 
 ## 8. Diseño sin adivinar y reglas de copia
 
@@ -100,7 +100,7 @@ El plan de negocio ya contiene mercado en España, segmentos, competencia, preci
 
 ## 11. Qué falta decidir
 
-1. Cuándo se incorpora una persona técnica que revise lo crítico de seguridad.
+1. Resuelto el 27-11-2026: el programador revisor interviene al terminar el desarrollo. Queda por decidir si conviene una lectura corta anticipada de la subetapa 1.2, el libro inmutable, antes de seguir construyendo encima.
 2. Si el plan de Vercel del equipo cubre uso comercial y el tope de 20 USD.
 3. Qué tarea cronometrada se usa como métrica de facilidad por perfil.
 4. Las cinco decisiones del catálogo de reutilización (experimento de PowerSync, proveedor de VeriFactu, política de licencias, Strix y sellado de tiempo).
