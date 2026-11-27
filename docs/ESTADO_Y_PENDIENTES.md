@@ -36,3 +36,5 @@ Al final de cada respuesta se dice qué preguntas y acciones del propietario sig
 ## 6. Estado del 27-11-2026 por la noche
 
 La subetapa 1.3 queda en espera hasta que el programador revisor lea el libro (D-031, `docs/GUIA_PROGRAMADOR_REVISOR.md`). Avanzó la 1.4 sin tocar el libro: el banco de pruebas está en `experimentos/sin-red/` y sus seis pruebas pasan en Chromium. Falta lo que exige móviles reales y la comparación con PowerSync, que necesita un servicio y por tanto aprobación de gasto. La repetición del estudio de hardware quedó programada para las 07:05 UTC del 28-11-2026, dentro de esta misma sesión, y solo funciona si la sesión sigue viva. Si no, hay que pedirla en una conversación nueva.
+
+La 1.4 se hace entre el propietario (móviles reales, protocolo en `experimentos/sin-red/README.md`) y el equipo. El propietario aprobó el gasto de PowerSync (D-032), pero el plan gratuito basta y no se gasta nada. Falta que el propietario cree la cuenta de PowerSync y ponga las claves solo en su panel. Mientras tanto se prepara el código sin ejecutarlo. La 1.3 sigue esperando la lectura del programador revisor.
