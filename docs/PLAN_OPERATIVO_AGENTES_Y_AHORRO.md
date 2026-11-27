@@ -101,6 +101,6 @@ El plan de negocio ya contiene mercado en España, segmentos, competencia, preci
 ## 11. Qué falta decidir
 
 1. Resuelto el 27-11-2026: el programador revisor interviene al terminar el desarrollo. Queda por decidir si conviene una lectura corta anticipada de la subetapa 1.2, el libro inmutable, antes de seguir construyendo encima.
-2. Si el plan de Vercel del equipo cubre uso comercial y el tope de 20 USD.
+2. Resuelto el 27-11-2026: el plan de Vercel es Pro. El propietario pidió no volver a tratar el tope de 20 USD, y no se le recuerda.
 3. Qué tarea cronometrada se usa como métrica de facilidad por perfil.
 4. Las cinco decisiones del catálogo de reutilización (experimento de PowerSync, proveedor de VeriFactu, política de licencias, Strix y sellado de tiempo).
