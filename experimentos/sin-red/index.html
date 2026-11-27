@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cola sin red: prueba manual</title>
+<style>body{font:16px system-ui;margin:16px;max-width:30rem}button{font:inherit;padding:.6rem 1rem;margin:.25rem 0;display:block;width:100%}pre{background:#eee;padding:.5rem;overflow:auto}</style></head>
+<body>
+<h1>Cola sin red</h1>
+<p>Prueba manual de la subetapa 1.4. Apaga la red, crea eventos, recarga y cierra la página, vuelve a abrirla y sube.</p>
+<button id="crear">Crear 50 eventos</button>
+<button id="subir">Subir pendientes</button>
+<button id="estado">Ver estado</button>
+<pre id="salida">Sin datos todavía.</pre>
+<script type="module">
+import { abrir, crear, contar, subir, eventoDePrueba } from './cola.js';
+const db = abrir(); const o = document.getElementById('salida');
+const ver = async (extra = {}) => { o.textContent = JSON.stringify({ ...(await contar(db)), ...extra, enLinea: navigator.onLine }, null, 2); };
+document.getElementById('crear').onclick = async () => { const t = performance.now(); for (let i = 0; i < 50; i++) await crear(db, eventoDePrueba(i)); await ver({ msCrear50: Math.round(performance.now() - t) }); };
+document.getElementById('subir').onclick = async () => { await ver({ resultado: await subir(db) }); };
+document.getElementById('estado').onclick = () => ver();
+ver();
+</script></body></html>

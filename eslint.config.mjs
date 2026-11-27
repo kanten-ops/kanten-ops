@@ -12,6 +12,8 @@ export default defineConfig([
     "node_modules/**",
     // Los scripts de docs/ generan los PDF y las imágenes de los documentos. No son código de la aplicación.
     "docs/**",
+    // Banco de pruebas de la subetapa 1.4. No es código de la aplicación.
+    "experimentos/**",
     "next-env.d.ts",
     "public/sw.js",
     "public/swe-worker-*.js",
