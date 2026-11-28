@@ -1,0 +1,24 @@
+# Configuración de Supabase local de Kanten Ops (solo pruebas en el Mac, con datos sintéticos).
+project_id = "kanten-ops"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+
+# Ata el claim firmado del JWT (tenant_id y rol) que usa todo el aislamiento entre clientes.
+[auth.hook.custom_access_token]
+enabled = true
+uri = "pg-functions://postgres/app/custom_access_token_hook"
+
+[studio]
+enabled = true
+port = 54323
