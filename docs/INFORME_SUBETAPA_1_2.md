@@ -36,7 +36,7 @@ Una tercera revisión de IA, con el modelo de mayor capacidad y ataques ejecutad
 
 ## Lo que no pude comprobar [NV]
 
-1. **Supabase real.** El entorno es una imitación. Queda sin comprobar el comportamiento de PostgREST, los privilegios por defecto del proyecto, el `statement_timeout` de los roles de la API y el uso de `pg_dump` y `pg_restore` gestionados. La restauración se ensayó con `--disable-triggers`, y es un paso que el procedimiento real debe repetir.
+1. **Supabase real, en parte resuelto.** Las 505 comprobaciones pasan también en un Supabase local real (CLI 3.4.0, PostgreSQL 17, D-038). El entorno de la nube de pruebas es una imitación. Queda sin comprobar el comportamiento de PostgREST, los privilegios por defecto del proyecto, el `statement_timeout` de los roles de la API y el uso de `pg_dump` y `pg_restore` gestionados. La restauración se ensayó con `--disable-triggers`, y es un paso que el procedimiento real debe repetir.
 2. **Firma del dispositivo.** Se guarda, entra en el hash y su marca de verificación vale siempre falso hasta la 1.3. Hoy un usuario autenticado de un cliente puede declarar un dispositivo y una calidad de hora que nadie ha comprobado. El campo `registrado_por` deja constancia de quién lo escribió.
 3. **Reloj.** La hora declarada por el dispositivo es de confianza baja. La de recepción la fija el servidor, y cruzar un cambio de mes con el reloj real no se pudo forzar.
 4. **Volumen y varios nodos.** Nada por encima de 56.000 eventos en un cliente ni con réplicas.

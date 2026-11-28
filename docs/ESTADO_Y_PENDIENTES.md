@@ -62,3 +62,7 @@ La tercera revisión, con el modelo más capaz y ataques ejecutados, dejó cinco
 ## 12. Calendario del revisor humano (28-11-2026)
 
 El propietario fijó que el revisor humano llega la semana siguiente, tras terminar y probar el sistema (D-037). Hasta entonces, la revisión de IA aceptada. Pendientes del propietario ese día: elegir al revisor con el perfil de `docs/PERFIL_REVISOR_HUMANO.md` y enviarle el paquete regenerado.
+
+## 13. Supabase local real (28-11-2026)
+
+Las dos migraciones se aplican sin errores y las 505 comprobaciones pasan en el Supabase local del Mac del propietario (D-038). Falta comprobar PostgREST por HTTP y un proyecto alojado, que esperan a poder pagar. En curso: nota de descubrimiento de la 1.3 y prueba de la cola sin red en teléfonos reales.
