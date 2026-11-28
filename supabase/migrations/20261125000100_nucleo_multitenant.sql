@@ -31,7 +31,7 @@ create type core.rol as enum ('operario', 'supervisor', 'dispatcher', 'admin_ten
 -- Claims de la petición. PostgREST ya rechaza un token caducado, y esto es la segunda barrera
 -- dentro de la base de datos.
 create function app.claims() returns jsonb
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$
   -- Falla cerrado: sin exp, con exp mal formado o caducado, el claim se trata como ausente.
   select case
@@ -43,7 +43,7 @@ as $$
 $$;
 
 create function app.current_tenant_id() returns uuid
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select case
     when (app.claims() ->> 'kanten_tenant_id') ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
@@ -53,7 +53,7 @@ as $$
 $$;
 
 create function app.current_rol() returns core.rol
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select case
     when (app.claims() ->> 'kanten_rol') in ('operario', 'supervisor', 'dispatcher', 'admin_tenant', 'superadmin')
@@ -64,7 +64,7 @@ $$;
 
 -- Ámbito: sedes a las que tiene acceso el supervisor o el operario.
 create function app.current_sedes() returns uuid[]
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select coalesce(
     (select array_agg(e::uuid)
@@ -76,15 +76,15 @@ as $$
 $$;
 
 create function app.tiene_mfa() returns boolean
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$ select coalesce(app.claims() ->> 'aal', '') = 'aal2' $$;
 
 create function app.en_mi_tenant(p_tenant uuid) returns boolean
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$ select p_tenant is not null and p_tenant = app.current_tenant_id() $$;
 
 create function app.soy_admin_con_mfa() returns boolean
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$ select coalesce(app.current_rol() = 'admin_tenant', false) and app.tiene_mfa() $$;
 
 -- ---------------------------------------------------------------------------
@@ -226,19 +226,19 @@ create index on core.sesion_soporte (agente, tenant_id);
 -- ---------------------------------------------------------------------------
 
 create function app.es_superadmin(p_user uuid) returns boolean
-language sql stable security definer set search_path = ''
+language sql stable security definer set search_path = pg_catalog, pg_temp
 as $$ select exists (select 1 from core.rol_usuario where user_id = p_user and rol = 'superadmin') $$;
 
 -- Para la política de alta de sesiones: solo un administrador con segundo factor puede preguntar
 -- si un usuario es superadministrador.
 create function app.es_agente_valido(p_user uuid) returns boolean
-language sql stable security definer set search_path = ''
+language sql stable security definer set search_path = pg_catalog, pg_temp
 as $$ select app.soy_admin_con_mfa() and app.es_superadmin(p_user) $$;
 
 -- Verdadero solo si quien consulta es un superadministrador con una sesión de soporte
 -- vigente sobre ese tenant: dentro de su ventana y sin cierre anticipado.
 create function app.soporte_abierto(p_tenant uuid) returns boolean
-language sql stable security definer set search_path = ''
+language sql stable security definer set search_path = pg_catalog, pg_temp
 as $$
   select coalesce(app.current_rol() = 'superadmin', false)
      and app.es_superadmin(auth.uid())
@@ -253,7 +253,7 @@ $$;
 -- Hook de Supabase Auth (Custom Access Token). Emite tenant, rol y ámbito a partir de
 -- core.rol_usuario. Borra antes cualquier claim con nuestro prefijo que pudiera venir del cliente.
 create function app.custom_access_token_hook(event jsonb) returns jsonb
-language plpgsql stable security definer set search_path = ''
+language plpgsql stable security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v record;
@@ -275,7 +275,7 @@ $$;
 
 -- Las sedes del ámbito de un usuario deben ser de su propio tenant.
 create function core.validar_sedes_rol() returns trigger
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 begin
   if cardinality(new.sedes) > 0 and (
@@ -294,7 +294,7 @@ create trigger validar_sedes_rol before insert or update on core.rol_usuario
 
 -- Los instantes de las tablas de evidencia los fija el servidor, nunca el cliente.
 create function core.fijar_instantes() returns trigger
-language plpgsql set search_path = ''
+language plpgsql set search_path = pg_catalog, pg_temp
 as $$
 begin
   if tg_table_name = 'aceptacion_tos' then
@@ -317,7 +317,7 @@ create trigger fijar_instantes before insert on core.sesion_soporte_cierre
 
 -- Un trabajador solo se enlaza con un usuario que tenga rol en su mismo cliente.
 create function core.validar_usuario_trabajador() returns trigger
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 begin
   if new.user_id is not null and not exists (
@@ -332,7 +332,7 @@ create trigger validar_usuario_trabajador before insert or update of user_id, te
 
 -- Tablas de solo inserción: se rechaza modificar, borrar y vaciar, para cualquier rol.
 create function core.rechazar_modificacion() returns trigger
-language plpgsql set search_path = ''
+language plpgsql set search_path = pg_catalog, pg_temp
 as $$
 begin
   raise exception 'La tabla % es de solo inserción', tg_table_name using errcode = '42501';

@@ -3,6 +3,8 @@
 
 create schema tests;
 grant usage on schema tests to anon, authenticated;
+-- El esquema de ayudas de prueba conserva el permiso por defecto; el de ledger no (A3 de la revisión 3).
+alter default privileges for role postgres in schema tests grant execute on functions to public;
 
 -- Identificadores deterministas para poder referirse a las filas por nombre.
 create function tests.id(p text) returns uuid

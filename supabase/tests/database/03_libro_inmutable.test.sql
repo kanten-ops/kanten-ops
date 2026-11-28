@@ -389,7 +389,7 @@ select tests.actuar('admin_tenant', 'a');
 update core.rol_usuario set sedes = array[tests.id('sede-a1'), tests.id('sede-a2')] where user_id = tests.id('user-supervisor-a');
 reset role;
 select is((select actor from ledger.auditoria_admin where tenant_id = tests.id('tenant-a') order by seq desc limit 1),
-          tests.id('user-admin_tenant-a'), 'el cambio de rol registra al administrador que lo hizo');
+          ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-admin_tenant-a'), false), 'el cambio de rol registra al administrador que lo hizo, con su seudónimo');
 select ok((select antes is not null and despues is not null and accion = 'update' from ledger.auditoria_admin
             where tenant_id = tests.id('tenant-a') order by seq desc limit 1), 'con el antes y el después');
 select is((select count(*) from ledger.auditoria_admin where tenant_id = tests.id('tenant-b') and despues like '%' || tests.id('user-supervisor-a')::text || '%'),
@@ -663,6 +663,72 @@ set local session_replication_role = origin;
 select is((ledger.verificar_cadena(tests.id('tenant-b'))) -> 'primera_discrepancia' ->> 'motivo', 'punto_de_control_sin_cabecera_publicada',
   'retirar todo el libro con un punto de control sin cabecera publicada tampoco verifica');
 rollback to savepoint s17;
+
+-- Tercera revisión de IA (D-036).
+-- A3: la API solo ejecuta las tres funciones previstas, y una función nueva nace sin permiso.
+select is((select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'ledger' and has_function_privilege('authenticated', p.oid, 'execute')),
+          'ingerir_evento,leer_eventos,verificar_mi_cadena', 'solo tres funciones de ledger son ejecutables por la API');
+savepoint s19;
+create function ledger.futura_interna(p_x int) returns int language sql as $$ select 1 $$;
+select is(has_function_privilege('authenticated', 'ledger.futura_interna(int)', 'execute'), false, 'una función nueva en ledger no nace ejecutable por la API');
+select is(has_function_privilege('service_role', 'ledger.futura_interna(int)', 'execute'), false, 'ni por el rol de servicio');
+rollback to savepoint s19;
+-- A2: todas las funciones de la aplicación fijan exactamente pg_catalog, pg_temp.
+select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname in ('app', 'core', 'ledger', 'secure') and p.prokind = 'f'
+              and not coalesce(p.proconfig, '{}') @> array['search_path=pg_catalog, pg_temp']), 0::bigint,
+          'toda función de app, core, ledger y secure fija search_path = pg_catalog, pg_temp');
+-- A4: el reintento de un evento propio ya guardado da duplicado aunque el estado haya cambiado.
+savepoint s20;
+select tests.actuar('operario', 'a');
+select is((tests.ing(tests.contenido(tests.id('f9'), 1, 'a1'))) ->> 'estado', 'creado', 'se registra el evento original');
+reset role;
+update core.trabajador set user_id = tests.id('user-dispatcher-a') where id = tests.id('tr-a1');
+select tests.actuar('operario', 'a');
+select is((tests.ing(tests.contenido(tests.id('f9'), 1, 'a1'))) ->> 'estado', 'duplicado', 'el reintento tras reasignar la cuenta del trabajador da duplicado y no un error');
+reset role;
+rollback to savepoint s20;
+-- A1: un libro sustituido entero con un punto de control inventado no verifica frente a las cabeceras auténticas.
+savepoint s21;
+select ledger.sellar_lote(tests.id('tenant-b'), 100);
+select ledger.publicar_cabecera(tests.id('tenant-b'), 'externo') as cab_ext \gset
+select (:'cab_ext'::jsonb ->> 'seq')::bigint as seq_ext \gset
+set local session_replication_role = replica;
+delete from ledger.evento_clave where tenant_id = tests.id('tenant-b');
+delete from ledger.evento where tenant_id = tests.id('tenant-b');
+delete from ledger.lote where tenant_id = tests.id('tenant-b');
+delete from ledger.cabecera_externa where tenant_id = tests.id('tenant-b');
+delete from ledger.punto_control where tenant_id = tests.id('tenant-b');
+insert into ledger.punto_control (tenant_id, seq, hash, raiz_lote, creado_en)
+  values (tests.id('tenant-b'), :seq_ext + 10, sha256('inventado'), sha256('inventado2'), now() - interval '1 day');
+insert into ledger.cabecera_externa (tenant_id, seq, hash, destino, registrada_en)
+  values (tests.id('tenant-b'), :seq_ext + 10, sha256('inventado'), 'externo', now() - interval '2 days');
+set local session_replication_role = origin;
+select ledger.ingerir(tests.id('tenant-b'), tests.contenido_servidor(900, 'b1'), null, null, false);
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'sin cabeceras de fuera, la sustitución no se ve (límite conocido)');
+select is((ledger.verificar_cadena(tests.id('tenant-b'), jsonb_build_array(:'cab_ext'::jsonb - 'tenant_id'))) -> 'primera_discrepancia' ->> 'motivo',
+          'cabeceras_externas_no_contrastables', 'con la cabecera auténtica aportada, la sustitución por un punto de control inventado se detecta');
+rollback to savepoint s21;
+
+-- A5: el libro y la auditoría no guardan la cuenta en claro, y destruir la clave rompe el enlace.
+savepoint s22;
+select tests.actuar('operario', 'a');
+select tests.ing(tests.contenido(tests.id('f8'), 1, 'a1'));
+reset role;
+select is((select count(*) from ledger.evento where registrado_por = tests.id('user-operario-a')), 0::bigint, 'ningún evento guarda la cuenta de auth en claro');
+select isnt((select registrado_por from ledger.evento where tenant_id = tests.id('tenant-a') and device_id = tests.id('f8')), null::uuid, 'pero sí un seudónimo del autor');
+select is((select registrado_por from ledger.evento where tenant_id = tests.id('tenant-a') and device_id = tests.id('f8')),
+          ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-operario-a'), false), 'que coincide con el que deriva la clave del cliente');
+select isnt(ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-operario-a')), ledger.seudonimo_autor(tests.id('tenant-b'), tests.id('user-operario-a')),
+  'el seudónimo de la misma cuenta es distinto en cada cliente');
+select is((select count(*) from ledger.auditoria_admin where despues like '%' || tests.id('user-supervisor-a')::text || '%' or antes like '%' || tests.id('user-supervisor-a')::text || '%'), 0::bigint,
+  'la auditoría no guarda la cuenta de ningún usuario en claro');
+delete from secure.clave_autor where tenant_id = tests.id('tenant-a') and user_id = tests.id('user-operario-a');
+select is(ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-operario-a'), false), null::uuid, 'sin la clave no se puede volver a derivar el seudónimo');
+select is((ledger.verificar_cadena(tests.id('tenant-a'))) ->> 'ok', 'true', 'y destruir la clave no rompe la verificación de la cadena');
+rollback to savepoint s22;
+select is(tests.intentar('authenticated', 'select ledger.seudonimo_autor(gen_random_uuid(), gen_random_uuid())'), '42501', 'la función de seudónimos no es ejecutable por la API');
 
 -- Estado final: tras todo lo anterior, los dos clientes siguen verificando.
 select is((ledger.verificar_cadena(tests.id('tenant-a'))) ->> 'ok', 'true', 'al terminar, la cadena del cliente A verifica');

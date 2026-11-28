@@ -54,3 +54,7 @@ Un agente revisor de IA independiente leyó el paquete de revisión y encontró 
 ## 10. Segunda revisión de IA del libro (28-11-2026)
 
 La segunda lectura, solo sobre los cambios de D-033, no halló regresiones y dejó cinco puntos. Se corrigieron cuatro con prueba y mutante, y la suite pasó a 489 comprobaciones; la restauración, el banco de concurrencia (unos 3.500 eventos por segundo en ocho clientes) y las pruebas de Node siguen en verde. El quinto, la manipulación del estado de la cadena de dispositivo por un dispositivo sin autenticar, espera a la 1.3. Los cuatro límites documentados están en D-035. Siguiente paso: nota de descubrimiento de la 1.3 y construcción de dispositivos, verificador de la placa y firma ECDSA, con otra revisión de IA al cerrarla.
+
+## 11. Tercera revisión de IA y entorno local (28-11-2026)
+
+La tercera revisión, con el modelo más capaz y ataques ejecutados, dejó cinco puntos que se corrigieron (D-036) y diez menores para las subetapas siguientes. La suite pasa con 505 comprobaciones y siguen en verde la restauración, el banco de concurrencia y las pruebas de Node. El propietario instaló Supabase CLI 3.4.0 en su Mac; `supabase/config.toml` ya está en el repositorio y queda por comprobar `supabase start` con Docker (Colima). Mientras no pueda pagar Supabase ni Vercel, todo se construye y prueba en local y en la nube de pruebas, sin coste. Siguiente paso: nota de descubrimiento de la 1.3.

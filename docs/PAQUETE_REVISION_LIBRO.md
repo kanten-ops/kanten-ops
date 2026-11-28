@@ -70,7 +70,7 @@ Tres cosas, en este orden. Primero, decir si la fórmula del hash y el contrato 
 Hace falta PostgreSQL 16 con pgTAP y `pg_prove`, y Node 22.
 
 ```
-scripts/db-test.sh                       # 489 comprobaciones, con un PostgreSQL temporal
+scripts/db-test.sh                       # 505 comprobaciones, con un PostgreSQL temporal
 scripts/db-test-restauracion.sh          # volcar, restaurar y verificar el libro
 scripts/db-bench-ledger.sh 10 8 50000    # concurrencia y tiempo de verificación
 node --test "scripts/*.test.mjs"         # vectores y segunda implementación en Node
@@ -114,7 +114,7 @@ Una migración (`supabase/migrations/20261127000100_libro_inmutable.sql`) con el
 
 ## Qué garantiza [V]
 
-Sobre un PostgreSQL 16 con un entorno simulado de Supabase, 489 comprobaciones pasan (308 de la 1.1 y 181 nuevas), más cuatro pruebas de las propias reglas en Node y dos scripts de integración.
+Sobre un PostgreSQL 16 con un entorno simulado de Supabase, 505 comprobaciones pasan (308 de la 1.1 y 197 nuevas), más cuatro pruebas de las propias reglas en Node y dos scripts de integración.
 
 * **Cero modificaciones aceptadas (L1-S-19, S-20).** Ningún rol de la API, ni el de servicio, ni los cinco de la aplicación, actualiza, borra, vacía o inserta en las tablas del libro. El propietario tampoco: lo impide un disparador en cada tabla y en cada partición, también al vaciar una partición directamente. Vaciar `lote` lo impide además la clave foránea de `sello`.
 * **Una alteración hecha como propietario se detecta (L1-S-21).** Cambiar un evento, cambiar un evento y recalcular su hash, borrar uno intermedio, cambiar una columna sin tocar el contenido, cambiar la firma o su marca de verificación, alterar la raíz de un lote o corromper el contenido se detectan, y el verificador informa del primer evento afectado sin fallar. Reescribir la cola entera con hashes coherentes pasa la verificación interna, y solo lo delata una cabecera guardada fuera de la base. Truncar la cola se detecta con esa misma cabecera.
@@ -137,6 +137,8 @@ Los tres revisores aportaron más de treinta puntos entre hallazgos, huecos y de
 Después de este informe, un agente de IA con contexto limpio y sin intervención de ninguna persona técnica leyó el paquete completo (`docs/PAQUETE_REVISION_LIBRO.md`), reprodujo ataques y concluyó que firmaría la fórmula del hash pero **no todavía el contrato del evento**. Se corrigieron sus cinco hallazgos principales (D-033): la bifurcación ya no descarta evidencia, el punto de control de retención exige una cabecera publicada, los campos declarados por el cliente se nombran como tales, la auditoría usa una lista blanca de columnas, y escribir o leer exige que el rol siga vigente. También se impidió modificar el seudónimo y el cliente de un trabajador. Cada corrección tiene su prueba y su mutante, y la suite pasó de 467 a 482 comprobaciones.
 
 Una segunda lectura de IA, limitada a esos cambios, no halló regresiones y señaló cinco puntos (D-035). Se corrigieron cuatro: el falso enlace roto tras una bifurcación, la cuenta del trabajador ausente de la auditoría (ahora como huella), el respaldo del punto de control cuando se retira todo el libro, y la cabecera de la base registrada después del punto de control que contaba como respaldo. La suite pasó a 489 comprobaciones y los cuatro arreglos tienen mutante. El quinto punto, que un dispositivo sin autenticar puede manipular el estado de su propia cadena, **no se puede cerrar hasta la 1.3**, que verifica la firma. Siguen sin resolver, por pertenecer a la 1.3 y la 1.5, el rechazo sin rastro de eventos de un rol dado de baja, la falta de tope a la bifurcación, el límite de 200 alertas sin orden y la auditoría ante un cambio de cliente. Lo que dejó para el final está en D-033. **Esa lectura corrigió el diseño, pero sigue siendo de una IA, y no sustituye la de una persona técnica**, que el plan exige antes de datos reales.
+
+Una tercera revisión de IA, con el modelo de mayor capacidad y ataques ejecutados (informe en `docs/REVISION_IA_3_LIBRO.md`), no halló ambigüedad en la fórmula del hash (18.000 casos contrastados con Node, 0 discrepancias) ni cruces entre clientes por la API, y señaló cinco puntos que se corrigieron con prueba y mutante (D-036): la sustitución completa del libro con un punto de control inventado, la suplantación de tipos por el esquema temporal, los permisos por defecto que no se retiraban, el reintento tras un cambio de estado y la cuenta del usuario en claro dentro del libro y la auditoría, que pasa a ser un seudónimo con clave destruible. Siguen sin resolver, por pertenecer a la 1.3, la 1.5 y la 1.8, diez puntos menores recogidos en ese informe.
 
 ## Lo que no pude comprobar [NV]
 
@@ -574,7 +576,7 @@ select tests.actuar('admin_tenant', 'a');
 update core.rol_usuario set sedes = array[tests.id('sede-a1'), tests.id('sede-a2')] where user_id = tests.id('user-supervisor-a');
 reset role;
 select is((select actor from ledger.auditoria_admin where tenant_id = tests.id('tenant-a') order by seq desc limit 1),
-          tests.id('user-admin_tenant-a'), 'el cambio de rol registra al administrador que lo hizo');
+          ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-admin_tenant-a'), false), 'el cambio de rol registra al administrador que lo hizo, con su seudónimo');
 select ok((select antes is not null and despues is not null and accion = 'update' from ledger.auditoria_admin
             where tenant_id = tests.id('tenant-a') order by seq desc limit 1), 'con el antes y el después');
 select is((select count(*) from ledger.auditoria_admin where tenant_id = tests.id('tenant-b') and despues like '%' || tests.id('user-supervisor-a')::text || '%'),
@@ -849,6 +851,72 @@ select is((ledger.verificar_cadena(tests.id('tenant-b'))) -> 'primera_discrepanc
   'retirar todo el libro con un punto de control sin cabecera publicada tampoco verifica');
 rollback to savepoint s17;
 
+-- Tercera revisión de IA (D-036).
+-- A3: la API solo ejecuta las tres funciones previstas, y una función nueva nace sin permiso.
+select is((select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'ledger' and has_function_privilege('authenticated', p.oid, 'execute')),
+          'ingerir_evento,leer_eventos,verificar_mi_cadena', 'solo tres funciones de ledger son ejecutables por la API');
+savepoint s19;
+create function ledger.futura_interna(p_x int) returns int language sql as $$ select 1 $$;
+select is(has_function_privilege('authenticated', 'ledger.futura_interna(int)', 'execute'), false, 'una función nueva en ledger no nace ejecutable por la API');
+select is(has_function_privilege('service_role', 'ledger.futura_interna(int)', 'execute'), false, 'ni por el rol de servicio');
+rollback to savepoint s19;
+-- A2: todas las funciones de la aplicación fijan exactamente pg_catalog, pg_temp.
+select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname in ('app', 'core', 'ledger', 'secure') and p.prokind = 'f'
+              and not coalesce(p.proconfig, '{}') @> array['search_path=pg_catalog, pg_temp']), 0::bigint,
+          'toda función de app, core, ledger y secure fija search_path = pg_catalog, pg_temp');
+-- A4: el reintento de un evento propio ya guardado da duplicado aunque el estado haya cambiado.
+savepoint s20;
+select tests.actuar('operario', 'a');
+select is((tests.ing(tests.contenido(tests.id('f9'), 1, 'a1'))) ->> 'estado', 'creado', 'se registra el evento original');
+reset role;
+update core.trabajador set user_id = tests.id('user-dispatcher-a') where id = tests.id('tr-a1');
+select tests.actuar('operario', 'a');
+select is((tests.ing(tests.contenido(tests.id('f9'), 1, 'a1'))) ->> 'estado', 'duplicado', 'el reintento tras reasignar la cuenta del trabajador da duplicado y no un error');
+reset role;
+rollback to savepoint s20;
+-- A1: un libro sustituido entero con un punto de control inventado no verifica frente a las cabeceras auténticas.
+savepoint s21;
+select ledger.sellar_lote(tests.id('tenant-b'), 100);
+select ledger.publicar_cabecera(tests.id('tenant-b'), 'externo') as cab_ext \gset
+select (:'cab_ext'::jsonb ->> 'seq')::bigint as seq_ext \gset
+set local session_replication_role = replica;
+delete from ledger.evento_clave where tenant_id = tests.id('tenant-b');
+delete from ledger.evento where tenant_id = tests.id('tenant-b');
+delete from ledger.lote where tenant_id = tests.id('tenant-b');
+delete from ledger.cabecera_externa where tenant_id = tests.id('tenant-b');
+delete from ledger.punto_control where tenant_id = tests.id('tenant-b');
+insert into ledger.punto_control (tenant_id, seq, hash, raiz_lote, creado_en)
+  values (tests.id('tenant-b'), :seq_ext + 10, sha256('inventado'), sha256('inventado2'), now() - interval '1 day');
+insert into ledger.cabecera_externa (tenant_id, seq, hash, destino, registrada_en)
+  values (tests.id('tenant-b'), :seq_ext + 10, sha256('inventado'), 'externo', now() - interval '2 days');
+set local session_replication_role = origin;
+select ledger.ingerir(tests.id('tenant-b'), tests.contenido_servidor(900, 'b1'), null, null, false);
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'sin cabeceras de fuera, la sustitución no se ve (límite conocido)');
+select is((ledger.verificar_cadena(tests.id('tenant-b'), jsonb_build_array(:'cab_ext'::jsonb - 'tenant_id'))) -> 'primera_discrepancia' ->> 'motivo',
+          'cabeceras_externas_no_contrastables', 'con la cabecera auténtica aportada, la sustitución por un punto de control inventado se detecta');
+rollback to savepoint s21;
+
+-- A5: el libro y la auditoría no guardan la cuenta en claro, y destruir la clave rompe el enlace.
+savepoint s22;
+select tests.actuar('operario', 'a');
+select tests.ing(tests.contenido(tests.id('f8'), 1, 'a1'));
+reset role;
+select is((select count(*) from ledger.evento where registrado_por = tests.id('user-operario-a')), 0::bigint, 'ningún evento guarda la cuenta de auth en claro');
+select isnt((select registrado_por from ledger.evento where tenant_id = tests.id('tenant-a') and device_id = tests.id('f8')), null::uuid, 'pero sí un seudónimo del autor');
+select is((select registrado_por from ledger.evento where tenant_id = tests.id('tenant-a') and device_id = tests.id('f8')),
+          ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-operario-a'), false), 'que coincide con el que deriva la clave del cliente');
+select isnt(ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-operario-a')), ledger.seudonimo_autor(tests.id('tenant-b'), tests.id('user-operario-a')),
+  'el seudónimo de la misma cuenta es distinto en cada cliente');
+select is((select count(*) from ledger.auditoria_admin where despues like '%' || tests.id('user-supervisor-a')::text || '%' or antes like '%' || tests.id('user-supervisor-a')::text || '%'), 0::bigint,
+  'la auditoría no guarda la cuenta de ningún usuario en claro');
+delete from secure.clave_autor where tenant_id = tests.id('tenant-a') and user_id = tests.id('user-operario-a');
+select is(ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-operario-a'), false), null::uuid, 'sin la clave no se puede volver a derivar el seudónimo');
+select is((ledger.verificar_cadena(tests.id('tenant-a'))) ->> 'ok', 'true', 'y destruir la clave no rompe la verificación de la cadena');
+rollback to savepoint s22;
+select is(tests.intentar('authenticated', 'select ledger.seudonimo_autor(gen_random_uuid(), gen_random_uuid())'), '42501', 'la función de seudónimos no es ejecutable por la API');
+
 -- Estado final: tras todo lo anterior, los dos clientes siguen verificando.
 select is((ledger.verificar_cadena(tests.id('tenant-a'))) ->> 'ok', 'true', 'al terminar, la cadena del cliente A verifica');
 select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'al terminar, la cadena del cliente B verifica');
@@ -887,39 +955,41 @@ Archivo: `supabase/migrations/20261127000100_libro_inmutable.sql`
 create schema if not exists ledger;
 revoke all on schema ledger from public, anon, authenticated;
 grant usage on schema ledger to authenticated;
-alter default privileges in schema ledger revoke execute on functions from public, anon, authenticated, service_role;
+-- Retirar el permiso por defecto solo funciona sin la cláusula IN SCHEMA: PostgreSQL concede
+-- EXECUTE a PUBLIC de forma global, y una función nueva nacería ejecutable por la API.
+alter default privileges for role postgres revoke execute on functions from public;
 
 -- ---------------------------------------------------------------------------
 -- Fórmulas (única fuente). Vectores de contraste en supabase/tests/vectors/.
 -- ---------------------------------------------------------------------------
 
 create function ledger.uuid_bytes(p uuid) returns bytea
-language sql immutable strict set search_path = ''
+language sql immutable strict set search_path = pg_catalog, pg_temp
 as $$ select decode(replace(p::text, '-', ''), 'hex') $$;
 
 create function ledger.micros(p timestamptz) returns bytea
-language sql immutable strict set search_path = ''
+language sql immutable strict set search_path = pg_catalog, pg_temp
 as $$ select int8send((extract(epoch from p) * 1000000)::bigint) $$;
 
 -- Cabecera de una cadena vacía: distinta para cada tenant.
 create function ledger.genesis(p_tenant uuid) returns bytea
-language sql immutable strict set search_path = ''
+language sql immutable strict set search_path = pg_catalog, pg_temp
 as $$ select sha256(convert_to('KANTEN-LEDGER-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)) $$;
 
 -- Codificaciones de ancho fijo o con longitud, sin ambigüedad entre campos. Un valor nulo se
 -- distingue siempre de cualquier otro, incluido el identificador nulo.
 create function ledger.opt_uuid(p uuid) returns bytea
-language sql immutable set search_path = ''
+language sql immutable set search_path = pg_catalog, pg_temp
 as $$ select case when p is null then '\x0000000000000000000000000000000000'::bytea
                   else '\x01'::bytea || ledger.uuid_bytes(p) end $$;
 
 create function ledger.campo(p text) returns bytea
-language sql immutable set search_path = ''
+language sql immutable set search_path = pg_catalog, pg_temp
 as $$ select int8send(case when p is null then -1 else octet_length(convert_to(p, 'UTF8')) end)
              || coalesce(convert_to(p, 'UTF8'), ''::bytea) $$;
 
 create function ledger.campo_bytes(p bytea) returns bytea
-language sql immutable set search_path = ''
+language sql immutable set search_path = pg_catalog, pg_temp
 as $$ select int8send(case when p is null then -1 else octet_length(p) end) || coalesce(p, ''::bytea) $$;
 
 -- hash = SHA-256( 'KANTEN-LEDGER-V1' 00 tenant seq prev t_recibido_en_microsegundos
@@ -932,7 +1002,7 @@ create function ledger.hash_evento(
   p_trabajador_estado text, p_estado_cadena text, p_firma bytea, p_firma_alg text,
   p_firma_verificada boolean, p_contenido text
 ) returns bytea
-language sql immutable set search_path = ''
+language sql immutable set search_path = pg_catalog, pg_temp
 as $$
   select sha256(
     convert_to('KANTEN-LEDGER-V1', 'UTF8') || '\x00'::bytea
@@ -945,13 +1015,13 @@ $$;
 
 -- Hash de la cadena del dispositivo: lo que el dispositivo firma y encadena.
 create function ledger.hash_dispositivo(p_contenido text) returns bytea
-language sql immutable strict set search_path = ''
+language sql immutable strict set search_path = pg_catalog, pg_temp
 as $$ select sha256(convert_to(p_contenido, 'UTF8')) $$;
 
 -- Árbol de Merkle con hojas SHA-256(00 hash) y nodos SHA-256(01 izq der). Un nodo impar sube
 -- sin cambios, lo que coincide con el árbol de la RFC 6962.
 create function ledger.raiz_merkle(p_hojas bytea[]) returns bytea
-language plpgsql immutable strict set search_path = ''
+language plpgsql immutable strict set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_nivel bytea[] := '{}';
@@ -993,7 +1063,7 @@ create type ledger.campos_evento as (
 );
 
 create function ledger.es_uuid(p text) returns boolean
-language sql immutable set search_path = ''
+language sql immutable set search_path = pg_catalog, pg_temp
 as $$ select p ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' $$;
 
 -- El contrato es cerrado. Solo se aceptan estas claves, con estos tipos. Los textos libres no
@@ -1001,7 +1071,7 @@ as $$ select p ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$
 -- notas o coordenadas no entran en un libro que no se puede borrar. La posición viaja como
 -- compromiso (pos_commit) y los datos personales viven en core.trabajador_pii.
 create function ledger.extraer(p_contenido text) returns ledger.campos_evento
-language plpgsql stable set search_path = ''
+language plpgsql stable set search_path = pg_catalog, pg_temp
 as $$
 declare
   j jsonb;
@@ -1298,7 +1368,7 @@ create index registro_seguridad_ritmo_idx on core.registro_seguridad (tenant_id,
 -- ---------------------------------------------------------------------------
 
 create function ledger.rechazar_modificacion() returns trigger
-language plpgsql set search_path = ''
+language plpgsql set search_path = pg_catalog, pg_temp
 as $$
 begin
   raise exception 'La tabla % es de solo inserción', tg_table_name using errcode = '42501';
@@ -1327,7 +1397,7 @@ end $$;
 -- partición a la vez se resuelven por el error de tabla duplicada, sin bloqueos que un usuario
 -- pudiera retener.
 create function ledger.asegurar_particion(p_ts timestamptz) returns text
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_ini timestamptz := date_trunc('month', p_ts at time zone 'UTC') at time zone 'UTC';
@@ -1374,7 +1444,7 @@ revoke all on all tables in schema ledger from public, anon, authenticated, serv
 -- Serializa la escritura de las cadenas de un tenant con un bloqueo de fila que ningún rol de la
 -- API puede alcanzar. FOR NO KEY UPDATE no estorba a las claves foráneas que apuntan al tenant.
 create function ledger.bloquear_tenant(p_tenant uuid) returns void
-language plpgsql set search_path = ''
+language plpgsql set search_path = pg_catalog, pg_temp
 as $$
 begin
   perform 1 from core.tenant t where t.id = p_tenant for no key update;
@@ -1387,7 +1457,7 @@ $$;
 -- Rechazo registrado con autor y con tope por hora, para que repetir un envío malo no llene el
 -- registro de seguridad.
 create function ledger.registrar_rechazo(p_tenant uuid, p_tipo text, p_detalle jsonb, p_actor uuid) returns void
-language plpgsql set search_path = ''
+language plpgsql set search_path = pg_catalog, pg_temp
 as $$
 begin
   if (select count(*) from core.registro_seguridad r
@@ -1403,7 +1473,7 @@ create function ledger.hash_auditoria(
   p_tenant uuid, p_seq bigint, p_prev bytea, p_registrado timestamptz, p_actor uuid,
   p_accion text, p_objeto text, p_antes text, p_despues text
 ) returns bytea
-language sql immutable set search_path = ''
+language sql immutable set search_path = pg_catalog, pg_temp
 as $$
   select sha256(
     convert_to('KANTEN-AUDIT-V1', 'UTF8') || '\x00'::bytea
@@ -1416,7 +1486,7 @@ $$;
 create function ledger.registrar_auditoria(
   p_tenant uuid, p_actor uuid, p_accion text, p_objeto text, p_antes text, p_despues text
 ) returns bigint
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_seq bigint;
@@ -1438,12 +1508,49 @@ begin
 end
 $$;
 
+-- Seudónimo del autor. El libro y la auditoría no guardan la cuenta (auth.users) en claro junto
+-- al seudónimo del trabajador: guardan un seudónimo derivado con una clave por cliente y cuenta.
+-- Destruir esa clave (secure.clave_autor) deja los eventos sin enlace posible con la persona
+-- y sin tocar el hash. El valor es SHA-256(clave de 32 bytes || cuenta): con entradas de
+-- longitud fija no hay extensión de mensaje, y quien no tiene la clave no puede revertirlo.
+create table secure.clave_autor (
+  tenant_id uuid not null references core.tenant (id) on delete restrict,
+  user_id uuid not null,
+  clave bytea not null check (octet_length(clave) = 32),
+  creada_en timestamptz not null default now(),
+  primary key (tenant_id, user_id)
+);
+alter table secure.clave_autor enable row level security;
+
+create function ledger.seudonimo_autor(p_tenant uuid, p_user uuid, p_crear boolean default true) returns uuid
+language plpgsql security definer set search_path = pg_catalog, pg_temp
+as $$
+declare
+  v_clave bytea;
+begin
+  if p_tenant is null or p_user is null then
+    return null;
+  end if;
+  select k.clave into v_clave from secure.clave_autor k where k.tenant_id = p_tenant and k.user_id = p_user;
+  if v_clave is null then
+    if not p_crear then
+      return null;
+    end if;
+    insert into secure.clave_autor (tenant_id, user_id, clave)
+    values (p_tenant, p_user, sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8')))
+    on conflict (tenant_id, user_id) do nothing;
+    select k.clave into v_clave from secure.clave_autor k where k.tenant_id = p_tenant and k.user_id = p_user;
+  end if;
+  return substr(encode(sha256(v_clave || ledger.uuid_bytes(p_user)), 'hex'), 1, 32)::uuid;
+end
+$$;
+
 -- Disparador de auditoría para las tablas privilegiadas de core. No se engancha a
 -- trabajador_pii: guardaría datos personales en una tabla que no se puede borrar. Un cambio
 -- dentro del mismo tenant se anota una vez, con antes y después. Si cambia el tenant, cada
 -- cadena recibe su propio registro.
 create function ledger.auditar_core() returns trigger
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_antes text;
@@ -1457,26 +1564,26 @@ begin
   if tg_op <> 'DELETE' then
     select jsonb_object_agg(e.key, e.value)::text into v_despues from jsonb_each(to_jsonb(new)) e where e.key = any (tg_argv);
   end if;
-  -- La cuenta que autoriza a un operario a escribir por un trabajador es lo que más importa
-  -- auditar, y a la vez enlaza persona y seudónimo. Se guarda su huella SHA-256: permite ver que
-  -- la cuenta cambió y de quién fue sin guardar el identificador en claro.
-  if tg_table_name = 'trabajador' then
+  -- La cuenta que autoriza a un operario a escribir por un trabajador, y la cuenta de cada rol,
+  -- es lo que más importa auditar. Se guarda su seudónimo (ledger.seudonimo_autor), nunca el
+  -- identificador de la cuenta ni un hash sin clave, que se revierte con la lista de usuarios.
+  if tg_table_name in ('trabajador', 'rol_usuario') then
     if tg_op <> 'INSERT' then
-      v_antes := (coalesce(v_antes, '{}')::jsonb || jsonb_build_object('cuenta', encode(sha256(convert_to(coalesce(old.user_id::text, ''), 'UTF8')), 'hex')))::text;
+      v_antes := (coalesce(v_antes, '{}')::jsonb || jsonb_build_object('cuenta', ledger.seudonimo_autor(old.tenant_id, old.user_id)))::text;
     end if;
     if tg_op <> 'DELETE' then
-      v_despues := (coalesce(v_despues, '{}')::jsonb || jsonb_build_object('cuenta', encode(sha256(convert_to(coalesce(new.user_id::text, ''), 'UTF8')), 'hex')))::text;
+      v_despues := (coalesce(v_despues, '{}')::jsonb || jsonb_build_object('cuenta', ledger.seudonimo_autor(new.tenant_id, new.user_id)))::text;
     end if;
   end if;
   -- Un superadministrador de plataforma no tiene tenant: sus altas no entran en una cadena de
   -- cliente. Queda como hueco conocido del informe de la subetapa.
   if tg_op <> 'INSERT' and old.tenant_id is not null then
-    perform ledger.registrar_auditoria(old.tenant_id, auth.uid(), lower(tg_op),
+    perform ledger.registrar_auditoria(old.tenant_id, ledger.seudonimo_autor(old.tenant_id, auth.uid()), lower(tg_op),
       tg_table_schema || '.' || tg_table_name, v_antes, v_despues);
   end if;
   if tg_op <> 'DELETE' and new.tenant_id is not null
      and (tg_op = 'INSERT' or new.tenant_id is distinct from old.tenant_id) then
-    perform ledger.registrar_auditoria(new.tenant_id, auth.uid(), lower(tg_op),
+    perform ledger.registrar_auditoria(new.tenant_id, ledger.seudonimo_autor(new.tenant_id, auth.uid()), lower(tg_op),
       tg_table_schema || '.' || tg_table_name, v_antes, v_despues);
   end if;
   return null;
@@ -1484,20 +1591,20 @@ end
 $$;
 
 create trigger auditar after insert or update or delete on core.rol_usuario
-  for each row execute function ledger.auditar_core('user_id', 'tenant_id', 'rol', 'sedes');
+  for each row execute function ledger.auditar_core('tenant_id', 'rol', 'sedes');
 create trigger auditar after insert or update or delete on core.modulo_tenant
   for each row execute function ledger.auditar_core('tenant_id', 'modulo', 'activo');
 create trigger auditar after insert or update or delete on core.trabajador
   for each row execute function ledger.auditar_core('id', 'tenant_id', 'sede_id', 'estado', 'caduca_en');
 create trigger auditar after insert or update or delete on core.sede
-  for each row execute function ledger.auditar_core('id', 'tenant_id', 'nombre', 'zona_horaria');
+  for each row execute function ledger.auditar_core('id', 'tenant_id', 'zona_horaria');
 create trigger auditar after insert or update or delete on core.zona
-  for each row execute function ledger.auditar_core('id', 'tenant_id', 'sede_id', 'nombre');
+  for each row execute function ledger.auditar_core('id', 'tenant_id', 'sede_id');
 
 -- El seudónimo de un trabajador y su cliente no cambian nunca: cambiarlos dejaría huérfanos sus
 -- eventos o los entregaría a otro trabajador.
 create function ledger.proteger_trabajador() returns trigger
-language plpgsql set search_path = ''
+language plpgsql set search_path = pg_catalog, pg_temp
 as $$
 begin
   if new.worker_ref is distinct from old.worker_ref or new.tenant_id is distinct from old.tenant_id then
@@ -1512,7 +1619,7 @@ create trigger proteger_trabajador before update on core.trabajador
 -- Un trabajador con eventos en el libro no se borra: se da de baja. El borrado de sus datos
 -- personales se hace destruyendo su clave, no la fila de seudónimo.
 create function ledger.impedir_borrado_con_eventos() returns trigger
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 begin
   if exists (select 1 from ledger.evento e where e.tenant_id = old.tenant_id and e.worker_ref = old.worker_ref) then
@@ -1535,7 +1642,7 @@ create function ledger.ingerir(
   p_tenant uuid, p_contenido text, p_firma bytea, p_firma_alg text, p_firma_verificada boolean,
   p_actor uuid default null
 ) returns jsonb
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   c ledger.campos_evento;
@@ -1564,6 +1671,22 @@ begin
   -- Serializa la inserción del tenant: la secuencia no tiene huecos ni repetidos.
   perform ledger.bloquear_tenant(p_tenant);
 
+  -- Idempotencia, antes de las comprobaciones que dependen de estado que puede cambiar (sede,
+  -- zona, cuenta): un reintento de un evento ya guardado no puede dar un error definitivo.
+  -- Antes: el mismo event_id con el mismo contenido (aunque se reserialice) devuelve el
+  -- mismo resultado y no escribe nada. Con otro contenido es un intento sospechoso.
+  select * into v_clave from ledger.evento_clave k where k.tenant_id = p_tenant and k.event_id = c.event_id;
+  if found then
+    select e.contenido into v_anterior from ledger.evento e
+     where e.tenant_id = p_tenant and e.seq = v_clave.seq and e.t_received = v_clave.t_received;
+    if v_clave.hash_dispositivo = v_hd or v_anterior::jsonb = p_contenido::jsonb then
+      return jsonb_build_object('estado', 'duplicado', 'seq', v_clave.seq);
+    end if;
+    perform ledger.registrar_rechazo(p_tenant, 'evento_repetido_distinto',
+      jsonb_build_object('event_id', c.event_id, 'seq', v_clave.seq), p_actor);
+    return jsonb_build_object('estado', 'rechazado', 'motivo', 'evento_repetido_distinto');
+  end if;
+
   select * into w from core.trabajador t where t.tenant_id = p_tenant and t.worker_ref = c.worker_ref;
   if not found then
     raise exception 'El trabajador no pertenece al cliente' using errcode = '42501';
@@ -1590,20 +1713,6 @@ begin
     elsif v_cw <> c.worker_ref then
       raise exception 'Una corrección debe ser del mismo trabajador que el evento corregido' using errcode = '22023';
     end if;
-  end if;
-
-  -- Idempotencia: el mismo event_id con el mismo contenido (aunque se reserialice) devuelve el
-  -- mismo resultado y no escribe nada. Con otro contenido es un intento sospechoso.
-  select * into v_clave from ledger.evento_clave k where k.tenant_id = p_tenant and k.event_id = c.event_id;
-  if found then
-    select e.contenido into v_anterior from ledger.evento e
-     where e.tenant_id = p_tenant and e.seq = v_clave.seq and e.t_received = v_clave.t_received;
-    if v_clave.hash_dispositivo = v_hd or v_anterior::jsonb = p_contenido::jsonb then
-      return jsonb_build_object('estado', 'duplicado', 'seq', v_clave.seq);
-    end if;
-    perform ledger.registrar_rechazo(p_tenant, 'evento_repetido_distinto',
-      jsonb_build_object('event_id', c.event_id, 'seq', v_clave.seq), p_actor);
-    return jsonb_build_object('estado', 'rechazado', 'motivo', 'evento_repetido_distinto');
   end if;
 
   if c.origen = 'aparato' then
@@ -1679,7 +1788,7 @@ $$;
 -- registran eventos de aparato: los de servidor y de terceros los generan funciones internas.
 create function ledger.ingerir_evento(p_contenido text, p_firma bytea default null, p_firma_alg text default null)
 returns jsonb
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_tenant uuid := app.current_tenant_id();
@@ -1687,6 +1796,7 @@ declare
   c ledger.campos_evento;
   w core.trabajador%rowtype;
   v_sedes uuid[];
+  v_dup bigint;
 begin
   if v_tenant is null or v_rol is null or v_rol = 'superadmin' then
     raise exception 'Sin permiso para registrar eventos' using errcode = '42501';
@@ -1702,6 +1812,15 @@ begin
   if c.origen <> 'aparato' then
     raise exception 'Por esta vía solo se registran eventos de aparato' using errcode = '42501';
   end if;
+  -- Reintento de un evento propio ya guardado: se contesta duplicado aunque el ámbito haya
+  -- cambiado desde entonces. Solo a quien lo registró y con el mismo contenido.
+  select k.seq into v_dup from ledger.evento_clave k
+    join ledger.evento e on e.tenant_id = k.tenant_id and e.seq = k.seq and e.t_received = k.t_received
+   where k.tenant_id = v_tenant and k.event_id = c.event_id and e.registrado_por = ledger.seudonimo_autor(v_tenant, auth.uid(), false)
+     and (k.hash_dispositivo = ledger.hash_dispositivo(p_contenido) or e.contenido::jsonb = p_contenido::jsonb);
+  if found then
+    return jsonb_build_object('estado', 'duplicado', 'seq', v_dup);
+  end if;
   select * into w from core.trabajador t where t.tenant_id = v_tenant and t.worker_ref = c.worker_ref;
   if found then
     if v_rol = 'operario' and w.user_id is distinct from auth.uid() then
@@ -1710,7 +1829,7 @@ begin
       raise exception 'El trabajador está fuera del ámbito del supervisor' using errcode = '42501';
     end if;
   end if;
-  return ledger.ingerir(v_tenant, p_contenido, p_firma, p_firma_alg, false, auth.uid());
+  return ledger.ingerir(v_tenant, p_contenido, p_firma, p_firma_alg, false, ledger.seudonimo_autor(v_tenant, auth.uid()));
 end
 $$;
 
@@ -1722,7 +1841,7 @@ returns table (seq bigint, event_id uuid, origen text, worker_ref uuid, event_ty
                g_level_declarado smallint, t_wall timestamptz, t_received timestamptz, time_quality_declarado text,
                cadena_dispositivo text, trabajador_estado text, firma_verificada boolean, hash text,
                contenido text)
-language plpgsql security definer stable set search_path = ''
+language plpgsql security definer stable set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_tenant uuid := app.current_tenant_id();
@@ -1757,7 +1876,7 @@ $$;
 -- ---------------------------------------------------------------------------
 
 create function ledger.sellar_lote(p_tenant uuid, p_max int default 100000) returns jsonb
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_desde bigint;
@@ -1792,7 +1911,7 @@ $$;
 
 -- Registra el hash del evento y la raíz del lote en p_seq, que debe ser el final de un lote.
 create function ledger.crear_punto_control(p_tenant uuid, p_seq bigint) returns jsonb
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_hash bytea;
@@ -1816,7 +1935,7 @@ $$;
 -- Publicar dos veces la misma cabecera en el mismo destino no es un error: un trabajo
 -- programado sin eventos nuevos debe poder repetirse.
 create function ledger.publicar_cabecera(p_tenant uuid, p_destino text, p_seq bigint default null) returns jsonb
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_seq bigint;
@@ -1849,7 +1968,7 @@ $$;
 -- la propia base registrada ANTES de crear el punto (débil, porque ambas viven en la misma base).
 create function ledger.respaldo_punto_control(p_tenant uuid, p_seq bigint, p_hash bytea, p_creado timestamptz, p_externas jsonb)
 returns text
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select case
     when exists (select 1 from jsonb_array_elements(coalesce(p_externas, '[]'::jsonb)) j
@@ -1863,7 +1982,7 @@ $$;
 
 -- Anota una discrepancia en la lista, con tope de 50 entradas.
 create function ledger.anotar(p_lista jsonb, p_seq bigint, p_motivo text, p_extra jsonb default '{}'::jsonb) returns jsonb
-language sql immutable set search_path = ''
+language sql immutable set search_path = pg_catalog, pg_temp
 as $$
   select case when jsonb_array_length(p_lista) >= 50 then p_lista
               else p_lista || (jsonb_build_object('seq', p_seq, 'motivo', p_motivo) || p_extra) end
@@ -1874,7 +1993,7 @@ $$;
 -- comparación que importa cuando quien manipula tiene acceso de propietario. Todo se acota al
 -- mayor seq visible al empezar, de modo que una carga concurrente no produce falsas discrepancias.
 create function ledger.verificar_cadena(p_tenant uuid, p_externas jsonb default null) returns jsonb
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_ini timestamptz := clock_timestamp();
@@ -1903,6 +2022,8 @@ declare
   v_alertas jsonb;
   v_motivo text;
   v_respaldo text := null;
+  v_floor bigint;
+  v_maxext bigint;
 begin
   -- Entradas externas mal formadas se rechazan: un fichero truncado no puede contar como bueno.
   if p_externas is not null then
@@ -1940,12 +2061,14 @@ begin
         v_primera := coalesce(v_primera, jsonb_build_object('seq', cp.seq, 'motivo', 'punto_de_control_sin_cabecera_publicada'));
       end if;
     end if;
+    v_floor := v_min - 1;
     v_esp := v_min;
   elsif v_min is null then
     select * into cp from ledger.punto_control pc where pc.tenant_id = p_tenant order by pc.seq desc limit 1;
     if found then
       v_ult_hash := cp.hash;
       v_ult_seq := cp.seq;
+      v_floor := cp.seq;
       -- Si se retiró todo el libro, el punto de control necesita el mismo respaldo.
       v_respaldo := ledger.respaldo_punto_control(p_tenant, cp.seq, cp.hash, cp.creado_en, p_externas);
       if v_respaldo = 'ninguna' then
@@ -2080,6 +2203,19 @@ begin
     end if;
   end loop;
 
+  -- Si se aportan cabeceras desde fuera y ninguna se puede contrastar con lo que hay en la base
+  -- (todas son anteriores al primer punto conservado), el libro pudo ser sustituido entero con un
+  -- punto de control inventado, y la verificación no puede darse por buena. La cabecera más
+  -- reciente que se publica fuera siempre llega, como mínimo, hasta el punto de control.
+  if p_externas is not null and jsonb_array_length(p_externas) > 0 and v_floor is not null then
+    select max((j.value ->> 'seq')::bigint) into v_maxext from jsonb_array_elements(p_externas) j;
+    if v_maxext < v_floor then
+      v_ndisc := v_ndisc + 1;
+      v_disc := ledger.anotar(v_disc, v_maxext, 'cabeceras_externas_no_contrastables');
+      v_primera := coalesce(v_primera, jsonb_build_object('seq', v_maxext, 'motivo', 'cabeceras_externas_no_contrastables'));
+    end if;
+  end if;
+
   -- Cadenas de dispositivo: huecos y enlaces rotos. No invalidan el libro (un evento sin red
   -- puede perderse o tardar), pero se informan.
   select coalesce(jsonb_agg(a), '[]'::jsonb) into v_alertas from (
@@ -2111,7 +2247,7 @@ $$;
 
 -- Recalcula la cadena de auditoría de administración de un tenant.
 create function ledger.verificar_auditoria(p_tenant uuid) returns jsonb
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   a record;
@@ -2139,7 +2275,7 @@ $$;
 -- modo que se reutiliza el resultado de la última hora. La verificación periódica es un trabajo
 -- programado de la subetapa 1.8.
 create function ledger.verificar_mi_cadena() returns jsonb
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_tenant uuid := app.current_tenant_id();
@@ -2214,7 +2350,7 @@ create type core.rol as enum ('operario', 'supervisor', 'dispatcher', 'admin_ten
 -- Claims de la petición. PostgREST ya rechaza un token caducado, y esto es la segunda barrera
 -- dentro de la base de datos.
 create function app.claims() returns jsonb
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$
   -- Falla cerrado: sin exp, con exp mal formado o caducado, el claim se trata como ausente.
   select case
@@ -2226,7 +2362,7 @@ as $$
 $$;
 
 create function app.current_tenant_id() returns uuid
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select case
     when (app.claims() ->> 'kanten_tenant_id') ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
@@ -2236,7 +2372,7 @@ as $$
 $$;
 
 create function app.current_rol() returns core.rol
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select case
     when (app.claims() ->> 'kanten_rol') in ('operario', 'supervisor', 'dispatcher', 'admin_tenant', 'superadmin')
@@ -2247,7 +2383,7 @@ $$;
 
 -- Ámbito: sedes a las que tiene acceso el supervisor o el operario.
 create function app.current_sedes() returns uuid[]
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select coalesce(
     (select array_agg(e::uuid)
@@ -2259,15 +2395,15 @@ as $$
 $$;
 
 create function app.tiene_mfa() returns boolean
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$ select coalesce(app.claims() ->> 'aal', '') = 'aal2' $$;
 
 create function app.en_mi_tenant(p_tenant uuid) returns boolean
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$ select p_tenant is not null and p_tenant = app.current_tenant_id() $$;
 
 create function app.soy_admin_con_mfa() returns boolean
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$ select coalesce(app.current_rol() = 'admin_tenant', false) and app.tiene_mfa() $$;
 
 -- ---------------------------------------------------------------------------
@@ -2409,19 +2545,19 @@ create index on core.sesion_soporte (agente, tenant_id);
 -- ---------------------------------------------------------------------------
 
 create function app.es_superadmin(p_user uuid) returns boolean
-language sql stable security definer set search_path = ''
+language sql stable security definer set search_path = pg_catalog, pg_temp
 as $$ select exists (select 1 from core.rol_usuario where user_id = p_user and rol = 'superadmin') $$;
 
 -- Para la política de alta de sesiones: solo un administrador con segundo factor puede preguntar
 -- si un usuario es superadministrador.
 create function app.es_agente_valido(p_user uuid) returns boolean
-language sql stable security definer set search_path = ''
+language sql stable security definer set search_path = pg_catalog, pg_temp
 as $$ select app.soy_admin_con_mfa() and app.es_superadmin(p_user) $$;
 
 -- Verdadero solo si quien consulta es un superadministrador con una sesión de soporte
 -- vigente sobre ese tenant: dentro de su ventana y sin cierre anticipado.
 create function app.soporte_abierto(p_tenant uuid) returns boolean
-language sql stable security definer set search_path = ''
+language sql stable security definer set search_path = pg_catalog, pg_temp
 as $$
   select coalesce(app.current_rol() = 'superadmin', false)
      and app.es_superadmin(auth.uid())
@@ -2436,7 +2572,7 @@ $$;
 -- Hook de Supabase Auth (Custom Access Token). Emite tenant, rol y ámbito a partir de
 -- core.rol_usuario. Borra antes cualquier claim con nuestro prefijo que pudiera venir del cliente.
 create function app.custom_access_token_hook(event jsonb) returns jsonb
-language plpgsql stable security definer set search_path = ''
+language plpgsql stable security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v record;
@@ -2458,7 +2594,7 @@ $$;
 
 -- Las sedes del ámbito de un usuario deben ser de su propio tenant.
 create function core.validar_sedes_rol() returns trigger
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 begin
   if cardinality(new.sedes) > 0 and (
@@ -2477,7 +2613,7 @@ create trigger validar_sedes_rol before insert or update on core.rol_usuario
 
 -- Los instantes de las tablas de evidencia los fija el servidor, nunca el cliente.
 create function core.fijar_instantes() returns trigger
-language plpgsql set search_path = ''
+language plpgsql set search_path = pg_catalog, pg_temp
 as $$
 begin
   if tg_table_name = 'aceptacion_tos' then
@@ -2500,7 +2636,7 @@ create trigger fijar_instantes before insert on core.sesion_soporte_cierre
 
 -- Un trabajador solo se enlaza con un usuario que tenga rol en su mismo cliente.
 create function core.validar_usuario_trabajador() returns trigger
-language plpgsql security definer set search_path = ''
+language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 begin
   if new.user_id is not null and not exists (
@@ -2515,7 +2651,7 @@ create trigger validar_usuario_trabajador before insert or update of user_id, te
 
 -- Tablas de solo inserción: se rechaza modificar, borrar y vaciar, para cualquier rol.
 create function core.rechazar_modificacion() returns trigger
-language plpgsql set search_path = ''
+language plpgsql set search_path = pg_catalog, pg_temp
 as $$
 begin
   raise exception 'La tabla % es de solo inserción', tg_table_name using errcode = '42501';
@@ -2758,6 +2894,8 @@ Archivo: `supabase/tests/database/fixtures/nucleo.sql`
 
 create schema tests;
 grant usage on schema tests to anon, authenticated;
+-- El esquema de ayudas de prueba conserva el permiso por defecto; el de ledger no (A3 de la revisión 3).
+alter default privileges for role postgres in schema tests grant execute on functions to public;
 
 -- Identificadores deterministas para poder referirse a las filas por nombre.
 create function tests.id(p text) returns uuid
