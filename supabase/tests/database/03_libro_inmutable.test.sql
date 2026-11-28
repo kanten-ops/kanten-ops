@@ -27,7 +27,7 @@ begin
       'device_prev_hash', v_prev, 'worker_ref', (select worker_ref from tests.w where n = p_worker),
       'event_type', 'entrada', 'schema_version', 1,
       't_wall', '2026-11-27T08:00:00+01:00', 't_mono', i * 1000,
-      'boot_id', md5('boot')::uuid, 'time_quality', 'anclada', 'metodo', 'nfc_sdm', 'g_level', 3) || case when i = p_n then p_extra else '{}' end)::text;
+      'boot_id', md5('boot')::uuid, 'declared_time_quality', 'anclada', 'declared_metodo', 'nfc_sdm', 'declared_g_level', 3) || case when i = p_n then p_extra else '{}' end)::text;
     if i < p_n then v_prev := encode(sha256(convert_to(v_c, 'UTF8')), 'hex'); end if;
   end loop;
   return v_c;
@@ -66,8 +66,8 @@ create function tests.contenido_servidor(p_n int, p_worker text, p_extra jsonb d
 returns text language sql stable as $$
   select (jsonb_build_object('event_id', md5('srv:' || p_n)::uuid, 'origen', 'servidor',
     'worker_ref', (select worker_ref from tests.w where n = p_worker), 'event_type', 'correccion',
-    'schema_version', 1, 't_wall', '2026-11-27T09:00:00Z', 'time_quality', 'anclada',
-    'metodo', 'servidor', 'g_level', 0) || p_extra)::text $$;
+    'schema_version', 1, 't_wall', '2026-11-27T09:00:00Z', 'declared_time_quality', 'anclada',
+    'declared_metodo', 'servidor', 'declared_g_level', 0) || p_extra)::text $$;
 
 -- 1. Catálogo -------------------------------------------------------------------------------
 select is(
@@ -158,15 +158,20 @@ select is((tests.ing(tests.contenido(tests.id('d1'), 2, 'a1'))) ->> 'estado', 'c
 select is((tests.ing(tests.contenido(tests.id('d1'), 3, 'a1'))) ->> 'cadena_dispositivo', 'continua', 'cadena de dispositivo continua');
 select is((tests.ing(tests.contenido(tests.id('d1'), 2, 'a1'))) ->> 'estado', 'duplicado', 'L1-O-04: el mismo evento enviado dos veces devuelve duplicado');
 select is((tests.ing(tests.contenido(tests.id('d1'), 2, 'a1'))) ->> 'seq', '2', 'y con la misma secuencia');
-select is((tests.ing(tests.contenido(tests.id('d1'), 2, 'a1', '{"g_level":4}'))) ->> 'motivo', 'evento_repetido_distinto',
+select is((tests.ing(tests.contenido(tests.id('d1'), 2, 'a1', '{"declared_g_level":4}'))) ->> 'motivo', 'evento_repetido_distinto',
   'mismo event_id con otro contenido se rechaza');
 select is(
-  (tests.ing(jsonb_set(tests.contenido(tests.id('d1'), 2, 'a1')::jsonb, '{event_id}', to_jsonb(md5('otro')::uuid::text))::text)) ->> 'motivo',
-  'bifurcacion_cadena_dispositivo', 'otro evento en una posición ya ocupada del dispositivo se rechaza como bifurcación');
+  (tests.ing(jsonb_set(tests.contenido(tests.id('d1'), 2, 'a1')::jsonb, '{event_id}', to_jsonb(md5('otro')::uuid::text))::text)) ->> 'cadena_dispositivo',
+  'bifurcada', 'otro evento en una posición ya ocupada del dispositivo se guarda marcado como bifurcado, sin descartar ninguno');
 reset role;
-select is((select count(*) from ledger.evento where tenant_id = tests.id('tenant-a')), 3::bigint, 'el libro tiene tres eventos, sin duplicados');
+select is((select count(*) from ledger.evento where tenant_id = tests.id('tenant-a')), 4::bigint, 'el libro tiene cuatro eventos: los tres del dispositivo y el bifurcado');
+select is((select count(*) from ledger.evento where tenant_id = tests.id('tenant-a') and device_id = tests.id('d1') and device_seq = 2), 2::bigint, 'los dos eventos que ocupan la misma posición del dispositivo se conservan');
+select is((select count(*) from jsonb_array_elements(ledger.verificar_cadena(tests.id('tenant-a')) -> 'alertas_dispositivo') a
+            where a ->> 'device_id' = tests.id('d1')::text and a ->> 'tipo' = 'bifurcacion'), 1::bigint, 'el verificador informa de la bifurcación');
+select is((select estado_cadena_dispositivo from ledger.evento where tenant_id = tests.id('tenant-a') and device_id = tests.id('d1') and device_seq = 2 order by seq limit 1),
+          'continua', 'y el primero que llegó conserva su estado');
 select is((select count(*) from core.registro_seguridad where tenant_id = tests.id('tenant-a') and tipo in
-           ('evento_repetido_distinto', 'bifurcacion_cadena_dispositivo')), 2::bigint, 'los dos rechazos quedan en el registro de seguridad');
+           ('evento_repetido_distinto', 'bifurcacion_cadena_dispositivo')), 2::bigint, 'el repetido con otro contenido y la bifurcación quedan en el registro de seguridad');
 select is((select prev_hash from ledger.evento where tenant_id = tests.id('tenant-a') and seq = 2),
           (select hash from ledger.evento where tenant_id = tests.id('tenant-a') and seq = 1), 'el evento 2 enlaza con el hash del 1');
 select is((select prev_hash from ledger.evento where tenant_id = tests.id('tenant-a') and seq = 1),
@@ -428,11 +433,11 @@ insert into tests.w select 'nosede', worker_ref, tenant_id from core.trabajador 
 
 select tests.actuar('operario', 'a');
 select throws_ok(format($$select tests.ing(%L)$$, upper(tests.contenido(tests.id('c1'), 1, 'a1'))), '22023', null, 'los identificadores en mayúsculas se rechazan');
-select throws_ok(format($$select tests.ing(%L)$$, (tests.contenido(tests.id('c1'), 1, 'a1')::jsonb - 'metodo')::text), '22023', null, 'el método de captura es obligatorio');
-select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('c1'), 1, 'a1', '{"g_level": 9}')), '22023', null, 'el nivel de garantía va de 0 a 5');
+select throws_ok(format($$select tests.ing(%L)$$, (tests.contenido(tests.id('c1'), 1, 'a1')::jsonb - 'declared_metodo')::text), '22023', null, 'el método de captura es obligatorio');
+select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('c1'), 1, 'a1', '{"declared_g_level": 9}')), '22023', null, 'el nivel de garantía va de 0 a 5');
 select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('c1'), 1, 'a1', '{"nota": "Juan Pérez"}')), '22023', null, 'una clave fuera de la lista no entra: ni notas ni nombres');
 select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('c1'), 1, 'a1', '{"anchor_proof": "Juan Pérez"}')), '22023', null, 'ni texto libre en un campo de código');
-select throws_ok(format($$select tests.ing(%L)$$, replace(tests.contenido(tests.id('c1'), 1, 'a1'), '"metodo"', '"g_level": 1, "metodo"')), '22023', null, 'una clave repetida en el JSON se rechaza');
+select throws_ok(format($$select tests.ing(%L)$$, replace(tests.contenido(tests.id('c1'), 1, 'a1'), '"declared_metodo"', '"declared_g_level": 1, "declared_metodo"')), '22023', null, 'una clave repetida en el JSON se rechaza');
 select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('c1'), 1, 'a1', '{"t_wall": "2099-12-31T00:00:00Z"}'::jsonb || '{"t_wall": "2101-01-01T00:00:00Z"}')), '22023', null, 't_wall fuera del rango de cordura');
 select throws_ok(format($$select tests.ing(%L)$$, tests.contenido_servidor(1, 'a1')), '42501', null, 'por la API no se registran eventos de servidor');
 select throws_ok(format($$select ledger.ingerir_evento(%L, decode(repeat('ab', 129), 'hex'), 'ed25519')$$, tests.contenido(tests.id('c1'), 1, 'a1')), '22023', null, 'una firma de más de 128 bytes se rechaza');
@@ -485,7 +490,7 @@ rollback to savepoint s11;
 
 -- Límite de rechazos por autor y hora.
 select ledger.ingerir(tests.id('tenant-a'), tests.contenido_servidor(7, 'a1'), null, null, false, tests.id('user-dispatcher-a'));
-select count(ledger.ingerir(tests.id('tenant-a'), tests.contenido_servidor(7, 'a1', jsonb_build_object('g_level', 1 + i % 5)), null, null, false, tests.id('user-dispatcher-a')))
+select count(ledger.ingerir(tests.id('tenant-a'), tests.contenido_servidor(7, 'a1', jsonb_build_object('declared_g_level', 1 + i % 5)), null, null, false, tests.id('user-dispatcher-a')))
   from generate_series(1, 150) i;
 select is((select count(*) from core.registro_seguridad where tenant_id = tests.id('tenant-a') and tipo = 'evento_repetido_distinto'
             and detalle ->> 'actor' = tests.id('user-dispatcher-a')::text), 100::bigint, '150 envíos repetidos del mismo autor dejan como mucho 100 filas de rechazo por hora');
@@ -537,6 +542,19 @@ select is((select count(*) from ledger.lote where tenant_id = tests.id('tenant-b
 select throws_ok($$select ledger.crear_punto_control(tests.id('tenant-b'), 3)$$, '22023', null, 'un punto de control solo se crea al final de un lote');
 select ledger.crear_punto_control(tests.id('tenant-b'), 2);
 
+-- Sin cabecera publicada del punto de control, retirar el principio no verifica (hallazgo de la
+-- revisión externa: era indistinguible de borrar el principio de la cadena).
+savepoint s12a;
+set local session_replication_role = replica;
+delete from ledger.evento_clave where tenant_id = tests.id('tenant-b') and seq <= 2;
+delete from ledger.evento where tenant_id = tests.id('tenant-b') and seq <= 2;
+set local session_replication_role = origin;
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) -> 'primera_discrepancia' ->> 'motivo', 'punto_de_control_sin_cabecera_publicada',
+  'retirar el principio con un punto de control sin cabecera publicada no verifica');
+rollback to savepoint s12a;
+
+select ledger.publicar_cabecera(tests.id('tenant-b'), 'retencion', 2) as cab_cp \gset
+
 savepoint s12;
 set local session_replication_role = replica;
 delete from ledger.evento_clave where tenant_id = tests.id('tenant-b') and seq <= 1;
@@ -550,13 +568,16 @@ set local session_replication_role = replica;
 delete from ledger.evento_clave where tenant_id = tests.id('tenant-b') and seq <= 2;
 delete from ledger.evento where tenant_id = tests.id('tenant-b') and seq <= 2;
 set local session_replication_role = origin;
-select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'con punto de control, los eventos retirados no impiden verificar el resto');
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'con punto de control respaldado por una cabecera publicada, los eventos retirados no impiden verificar el resto');
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'inicio_respaldado_por', 'cabecera_en_la_base', 'y se informa de que el respaldo es la tabla de la propia base');
+select is((ledger.verificar_cadena(tests.id('tenant-b'), jsonb_build_array(:'cab_cp'::jsonb - 'tenant_id'))) ->> 'inicio_respaldado_por', 'cabecera_externa_aportada', 'con la copia guardada fuera, el respaldo es el fuerte');
 select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'n_eventos', '2', 'y quedan los dos eventos conservados');
 rollback to savepoint s13;
 
 savepoint s14;
 select ledger.sellar_lote(tests.id('tenant-b'), 10);
 select ledger.crear_punto_control(tests.id('tenant-b'), (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
+select ledger.publicar_cabecera(tests.id('tenant-b'), 'retencion-2', (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
 set local session_replication_role = replica;
 delete from ledger.evento_clave where tenant_id = tests.id('tenant-b');
 delete from ledger.evento where tenant_id = tests.id('tenant-b');
@@ -565,6 +586,37 @@ select is((ledger.ingerir(tests.id('tenant-b'), tests.contenido_servidor(24, 'b1
   (select (max(seq) + 1)::text from ledger.punto_control where tenant_id = tests.id('tenant-b')), 'tras retirar todo, la secuencia continúa desde el punto de control');
 select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'y la cadena sigue verificando');
 rollback to savepoint s14;
+
+-- 14. Cambios tras la revisión externa independiente ------------------------------------------------------
+-- 1.2: un claim vigente no basta cuando la persona ya no tiene el rol.
+savepoint s15;
+delete from core.rol_usuario where user_id = tests.id('user-dispatcher-a');
+select tests.actuar('dispatcher', 'a');
+select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('r1'), 1, 'a1')), '42501', null, 'con el rol borrado, el claim todavía vigente ya no escribe en el libro');
+select throws_ok($$select * from ledger.leer_eventos(1, 10)$$, '42501', null, 'ni lee el libro');
+reset role;
+rollback to savepoint s15;
+savepoint s16;
+update core.rol_usuario set sedes = array[tests.id('sede-a2')] where user_id = tests.id('user-supervisor-a');
+select tests.actuar('supervisor', 'a');
+select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('r2'), 1, 'a3')), '42501', null, 'las sedes del supervisor salen de la tabla y no del claim: con la sede quitada, no escribe');
+reset role;
+rollback to savepoint s16;
+
+-- 1.4a: la auditoría guarda solo las columnas declaradas.
+alter table core.trabajador add column nombre_claro text;
+update core.trabajador set nombre_claro = 'Juan Perez', estado = 'baja' where id = tests.id('tr-a3');
+select is((select count(*) from ledger.auditoria_admin where despues like '%Juan Perez%' or antes like '%Juan Perez%'), 0::bigint,
+  'una columna nueva con datos personales no entra en la auditoría que no se puede borrar');
+select is((select count(*) from ledger.auditoria_admin where objeto = 'core.trabajador' and (despues like '%worker_ref%' or despues like '%user_id%')), 0::bigint,
+  'ni el seudónimo ni la cuenta del trabajador');
+select is((select despues::jsonb ->> 'estado' from ledger.auditoria_admin where objeto = 'core.trabajador' order by seq desc limit 1), 'baja',
+  'pero sí queda lo que se audita: el estado');
+
+-- 1.5: el seudónimo y el cliente de un trabajador no cambian.
+select is(tests.intentar_sql(format('update core.trabajador set worker_ref = gen_random_uuid() where id = %L', tests.id('tr-a1'))), '42501', 'worker_ref de un trabajador no se modifica');
+select is(tests.intentar_sql(format('update core.trabajador set tenant_id = %L where id = %L', tests.id('tenant-b'), tests.id('tr-a1'))), '42501', 'ni su cliente');
+select is(tests.intentar_sql(format('update core.trabajador set estado = %L where id = %L', 'baja', tests.id('tr-a2'))), 'ok', 'otros cambios, como darlo de baja, siguen permitidos');
 
 -- Estado final: tras todo lo anterior, los dos clientes siguen verificando.
 select is((ledger.verificar_cadena(tests.id('tenant-a'))) ->> 'ok', 'true', 'al terminar, la cadena del cliente A verifica');

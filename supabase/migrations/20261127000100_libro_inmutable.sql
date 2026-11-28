@@ -120,8 +120,8 @@ $$;
 create type ledger.campos_evento as (
   event_id uuid, origen text, device_id uuid, device_seq bigint, device_prev_hash text,
   worker_ref uuid, zona_id uuid, event_type text, schema_version int,
-  t_wall timestamptz, t_mono bigint, boot_id uuid, time_quality text,
-  metodo text, g_level smallint, attestation_level text, corrige_event_id uuid
+  t_wall timestamptz, t_mono bigint, boot_id uuid, time_quality_declarado text,
+  metodo_declarado text, g_level_declarado smallint, attestation_declarado text, corrige_event_id uuid
 );
 
 create function ledger.es_uuid(p text) returns boolean
@@ -142,8 +142,8 @@ declare
   v_origen text;
   v_permitidas constant text[] := array[
     'event_id', 'origen', 'device_id', 'device_seq', 'device_prev_hash', 'boot_id', 't_mono',
-    'worker_ref', 'zona_id', 'event_type', 'schema_version', 't_wall', 'time_quality',
-    'metodo', 'g_level', 'attestation_level', 'corrige_event_id', 'anchor_type', 'anchor_proof',
+    'worker_ref', 'zona_id', 'event_type', 'schema_version', 't_wall', 'declared_time_quality',
+    'declared_metodo', 'declared_g_level', 'declared_attestation_level', 'corrige_event_id', 'anchor_type', 'anchor_proof',
     'time_anchor_id', 'pos_commit', 'geocerca', 'precision_m', 'edad_s', 'trust_score',
     'trust_reasons', 'rules_version'];
   v_codigo constant text := '^[A-Za-z0-9_.:+/=-]{1,255}$';
@@ -182,10 +182,10 @@ begin
   if jsonb_typeof(j -> 'event_type') is distinct from 'string' or (j ->> 'event_type') !~ '^[a-z][a-z0-9_.]{1,63}$' then
     raise exception 'event_type no es válido' using errcode = '22023';
   end if;
-  if jsonb_typeof(j -> 'metodo') is distinct from 'string' or (j ->> 'metodo') !~ '^[a-z][a-z0-9_.]{1,63}$' then
+  if jsonb_typeof(j -> 'declared_metodo') is distinct from 'string' or (j ->> 'declared_metodo') !~ '^[a-z][a-z0-9_.]{1,63}$' then
     raise exception 'metodo ausente o no válido' using errcode = '22023';
   end if;
-  if jsonb_typeof(j -> 'g_level') is distinct from 'number' or (j ->> 'g_level') !~ '^[0-5]$' then
+  if jsonb_typeof(j -> 'declared_g_level') is distinct from 'number' or (j ->> 'declared_g_level') !~ '^[0-5]$' then
     raise exception 'g_level debe ser un entero de 0 a 5' using errcode = '22023';
   end if;
   if jsonb_typeof(j -> 'schema_version') is distinct from 'number' or (j ->> 'schema_version') !~ '^[1-9][0-9]{0,3}$' then
@@ -195,8 +195,8 @@ begin
      or (j ->> 't_wall') !~ '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})$' then
     raise exception 't_wall debe ser una fecha ISO 8601 con zona' using errcode = '22023';
   end if;
-  if jsonb_typeof(j -> 'time_quality') is distinct from 'string'
-     or (j ->> 'time_quality') not in ('anclada', 'no_anclada', 'sospechosa') then
+  if jsonb_typeof(j -> 'declared_time_quality') is distinct from 'string'
+     or (j ->> 'declared_time_quality') not in ('anclada', 'no_anclada', 'sospechosa') then
     raise exception 'time_quality no es válido' using errcode = '22023';
   end if;
   if jsonb_typeof(j -> 'origen') is distinct from 'string' or (j ->> 'origen') not in ('aparato', 'servidor', 'tercero') then
@@ -224,8 +224,8 @@ begin
     raise exception 'Un evento que no es de aparato no lleva campos de aparato' using errcode = '22023';
   end if;
 
-  if j ? 'attestation_level' and (jsonb_typeof(j -> 'attestation_level') is distinct from 'string'
-       or (j ->> 'attestation_level') not in ('ninguna', 'plataforma', 'hardware')) then
+  if j ? 'declared_attestation_level' and (jsonb_typeof(j -> 'declared_attestation_level') is distinct from 'string'
+       or (j ->> 'declared_attestation_level') not in ('ninguna', 'plataforma', 'hardware')) then
     raise exception 'attestation_level no es válido' using errcode = '22023';
   end if;
   foreach k in array array['anchor_type', 'anchor_proof', 'time_anchor_id'] loop
@@ -272,10 +272,10 @@ begin
   end if;
   r.t_mono := (j ->> 't_mono')::bigint;
   r.boot_id := (j ->> 'boot_id')::uuid;
-  r.time_quality := j ->> 'time_quality';
-  r.metodo := j ->> 'metodo';
-  r.g_level := (j ->> 'g_level')::smallint;
-  r.attestation_level := j ->> 'attestation_level';
+  r.time_quality_declarado := j ->> 'declared_time_quality';
+  r.metodo_declarado := j ->> 'declared_metodo';
+  r.g_level_declarado := (j ->> 'declared_g_level')::smallint;
+  r.attestation_declarado := j ->> 'declared_attestation_level';
   r.corrige_event_id := (j ->> 'corrige_event_id')::uuid;
   return r;
 end
@@ -298,7 +298,7 @@ create table ledger.evento (
   device_prev_hash text,
   hash_dispositivo bytea not null check (octet_length(hash_dispositivo) = 32),
   estado_cadena_dispositivo text not null
-    check (estado_cadena_dispositivo in ('continua', 'predecesor_ausente', 'rota', 'no_aplica')),
+    check (estado_cadena_dispositivo in ('continua', 'predecesor_ausente', 'rota', 'bifurcada', 'no_aplica')),
   worker_ref uuid not null,
   zona_id uuid,
   event_type text not null,
@@ -306,10 +306,10 @@ create table ledger.evento (
   t_wall timestamptz not null,
   t_mono bigint,
   boot_id uuid,
-  time_quality text not null,
-  metodo text not null,
-  g_level smallint not null check (g_level between 0 and 5),
-  attestation_level text check (attestation_level in ('ninguna', 'plataforma', 'hardware')),
+  time_quality_declarado text not null,
+  metodo_declarado text not null,
+  g_level_declarado smallint not null check (g_level_declarado between 0 and 5),
+  attestation_declarado text check (attestation_declarado in ('ninguna', 'plataforma', 'hardware')),
   corrige_event_id uuid,
   registrado_por uuid,
   trabajador_estado text not null check (trabajador_estado in ('activo', 'baja', 'temporal_vigente', 'temporal_caducado')),
@@ -343,8 +343,9 @@ create table ledger.evento_clave (
   hash_dispositivo bytea not null,
   primary key (tenant_id, event_id),
   unique (tenant_id, seq),
-  unique (tenant_id, device_id, device_seq)
+  unique (tenant_id, seq)
 );
+create index evento_clave_dispositivo_idx on ledger.evento_clave (tenant_id, device_id, device_seq);
 
 -- Lote sellado: raíz Merkle de un rango contiguo de eventos y enlace con el lote anterior.
 create table ledger.lote (
@@ -576,34 +577,58 @@ $$;
 create function ledger.auditar_core() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
+declare
+  v_antes text;
+  v_despues text;
 begin
+  -- Solo se guardan las columnas que cada disparador declara: una columna nueva con datos
+  -- personales no entra sola en una tabla que no se puede borrar.
+  if tg_op <> 'INSERT' then
+    select jsonb_object_agg(e.key, e.value)::text into v_antes from jsonb_each(to_jsonb(old)) e where e.key = any (tg_argv);
+  end if;
+  if tg_op <> 'DELETE' then
+    select jsonb_object_agg(e.key, e.value)::text into v_despues from jsonb_each(to_jsonb(new)) e where e.key = any (tg_argv);
+  end if;
   -- Un superadministrador de plataforma no tiene tenant: sus altas no entran en una cadena de
   -- cliente. Queda como hueco conocido del informe de la subetapa.
   if tg_op <> 'INSERT' and old.tenant_id is not null then
-    perform ledger.registrar_auditoria(
-      old.tenant_id, auth.uid(), lower(tg_op), tg_table_schema || '.' || tg_table_name,
-      to_jsonb(old)::text, case when tg_op = 'DELETE' then null else to_jsonb(new)::text end);
+    perform ledger.registrar_auditoria(old.tenant_id, auth.uid(), lower(tg_op),
+      tg_table_schema || '.' || tg_table_name, v_antes, v_despues);
   end if;
   if tg_op <> 'DELETE' and new.tenant_id is not null
      and (tg_op = 'INSERT' or new.tenant_id is distinct from old.tenant_id) then
-    perform ledger.registrar_auditoria(
-      new.tenant_id, auth.uid(), lower(tg_op), tg_table_schema || '.' || tg_table_name,
-      case when tg_op = 'INSERT' then null else to_jsonb(old)::text end, to_jsonb(new)::text);
+    perform ledger.registrar_auditoria(new.tenant_id, auth.uid(), lower(tg_op),
+      tg_table_schema || '.' || tg_table_name, v_antes, v_despues);
   end if;
   return null;
 end
 $$;
 
 create trigger auditar after insert or update or delete on core.rol_usuario
-  for each row execute function ledger.auditar_core();
+  for each row execute function ledger.auditar_core('user_id', 'tenant_id', 'rol', 'sedes');
 create trigger auditar after insert or update or delete on core.modulo_tenant
-  for each row execute function ledger.auditar_core();
+  for each row execute function ledger.auditar_core('tenant_id', 'modulo', 'activo');
 create trigger auditar after insert or update or delete on core.trabajador
-  for each row execute function ledger.auditar_core();
+  for each row execute function ledger.auditar_core('id', 'tenant_id', 'sede_id', 'estado', 'caduca_en');
 create trigger auditar after insert or update or delete on core.sede
-  for each row execute function ledger.auditar_core();
+  for each row execute function ledger.auditar_core('id', 'tenant_id', 'nombre', 'zona_horaria');
 create trigger auditar after insert or update or delete on core.zona
-  for each row execute function ledger.auditar_core();
+  for each row execute function ledger.auditar_core('id', 'tenant_id', 'sede_id', 'nombre');
+
+-- El seudónimo de un trabajador y su cliente no cambian nunca: cambiarlos dejaría huérfanos sus
+-- eventos o los entregaría a otro trabajador.
+create function ledger.proteger_trabajador() returns trigger
+language plpgsql set search_path = ''
+as $$
+begin
+  if new.worker_ref is distinct from old.worker_ref or new.tenant_id is distinct from old.tenant_id then
+    raise exception 'worker_ref y tenant_id de un trabajador no se modifican' using errcode = '42501';
+  end if;
+  return new;
+end
+$$;
+create trigger proteger_trabajador before update on core.trabajador
+  for each row execute function ledger.proteger_trabajador();
 
 -- Un trabajador con eventos en el libro no se borra: se da de baja. El borrado de sus datos
 -- personales se hace destruyendo su clave, no la fila de seudónimo.
@@ -640,8 +665,6 @@ declare
   v_t timestamptz;
   v_clave ledger.evento_clave%rowtype;
   v_anterior text;
-  v_pred bytea;
-  v_suc text;
   v_estado text;
   v_test text;
   v_cw uuid;
@@ -705,30 +728,36 @@ begin
   end if;
 
   if c.origen = 'aparato' then
-    -- Bifurcación: otro evento ya ocupa esa posición en la cadena del dispositivo.
+    -- Bifurcación: otro evento ya ocupa esa posición en la cadena del dispositivo. No se descarta
+    -- ninguno, porque un dispositivo no verificado puede ocupar la posición de otro y borrar así
+    -- la evidencia legítima. Ambos quedan guardados, marcados, y la firma de la 1.3 decide.
     if exists (select 1 from ledger.evento_clave k
                 where k.tenant_id = p_tenant and k.device_id = c.device_id and k.device_seq = c.device_seq) then
+      v_estado := 'bifurcada';
       perform ledger.registrar_rechazo(p_tenant, 'bifurcacion_cadena_dispositivo',
         jsonb_build_object('device_id', c.device_id, 'device_seq', c.device_seq, 'event_id', c.event_id), p_actor);
-      return jsonb_build_object('estado', 'rechazado', 'motivo', 'bifurcacion_cadena_dispositivo');
-    end if;
-    -- Continuidad de la cadena del dispositivo. Un evento sin red puede llegar antes que su
-    -- predecesor: se marca y el verificador lo resuelve con los datos completos.
-    if c.device_seq = 1 then
-      v_estado := case when c.device_prev_hash = repeat('0', 64) then 'continua' else 'rota' end;
     else
-      select k.hash_dispositivo into v_pred from ledger.evento_clave k
-       where k.tenant_id = p_tenant and k.device_id = c.device_id and k.device_seq = c.device_seq - 1;
-      v_estado := case when v_pred is null then 'predecesor_ausente'
-                       when encode(v_pred, 'hex') = c.device_prev_hash then 'continua'
-                       else 'rota' end;
-    end if;
-    -- Si el sucesor ya llegó y no encadena con este evento, la cadena está rota.
-    select e.device_prev_hash into v_suc
-      from ledger.evento e where e.tenant_id = p_tenant and e.device_id = c.device_id and e.device_seq = c.device_seq + 1
-      limit 1;
-    if v_suc is not null and v_suc <> encode(v_hd, 'hex') then
-      v_estado := 'rota';
+      -- Continuidad de la cadena del dispositivo. Un evento sin red puede llegar antes que su
+      -- predecesor: se marca y el verificador lo resuelve con los datos completos.
+      if c.device_seq = 1 then
+        v_estado := case when c.device_prev_hash = repeat('0', 64) then 'continua' else 'rota' end;
+      elsif exists (select 1 from ledger.evento_clave k
+                     where k.tenant_id = p_tenant and k.device_id = c.device_id and k.device_seq = c.device_seq - 1
+                       and encode(k.hash_dispositivo, 'hex') = c.device_prev_hash) then
+        v_estado := 'continua';
+      elsif exists (select 1 from ledger.evento_clave k
+                     where k.tenant_id = p_tenant and k.device_id = c.device_id and k.device_seq = c.device_seq - 1) then
+        v_estado := 'rota';
+      else
+        v_estado := 'predecesor_ausente';
+      end if;
+      -- Si el sucesor ya llegó y ninguno encadena con este evento, la cadena está rota.
+      if exists (select 1 from ledger.evento e where e.tenant_id = p_tenant and e.device_id = c.device_id
+                  and e.device_seq = c.device_seq + 1)
+         and not exists (select 1 from ledger.evento e where e.tenant_id = p_tenant and e.device_id = c.device_id
+                          and e.device_seq = c.device_seq + 1 and e.device_prev_hash = encode(v_hd, 'hex')) then
+        v_estado := 'rota';
+      end if;
     end if;
   else
     v_estado := 'no_aplica';
@@ -753,11 +782,11 @@ begin
 
   insert into ledger.evento (tenant_id, seq, t_received, event_id, origen, device_id, device_seq, device_prev_hash,
     hash_dispositivo, estado_cadena_dispositivo, worker_ref, zona_id, event_type, schema_version, t_wall, t_mono,
-    boot_id, time_quality, metodo, g_level, attestation_level, corrige_event_id, registrado_por, trabajador_estado,
+    boot_id, time_quality_declarado, metodo_declarado, g_level_declarado, attestation_declarado, corrige_event_id, registrado_por, trabajador_estado,
     contenido, firma, firma_alg, firma_verificada, prev_hash, hash)
   values (p_tenant, v_seq, v_t, c.event_id, c.origen, c.device_id, c.device_seq, c.device_prev_hash,
     v_hd, v_estado, c.worker_ref, c.zona_id, c.event_type, c.schema_version, c.t_wall, c.t_mono,
-    c.boot_id, c.time_quality, c.metodo, c.g_level, c.attestation_level, c.corrige_event_id, p_actor, v_test,
+    c.boot_id, c.time_quality_declarado, c.metodo_declarado, c.g_level_declarado, c.attestation_declarado, c.corrige_event_id, p_actor, v_test,
     p_contenido, p_firma, p_firma_alg, coalesce(p_firma_verificada, false), v_prev, v_hash);
   insert into ledger.evento_clave (tenant_id, event_id, seq, t_received, device_id, device_seq, hash_dispositivo)
   values (p_tenant, c.event_id, v_seq, v_t, c.device_id, c.device_seq, v_hd);
@@ -778,9 +807,17 @@ declare
   v_rol core.rol := app.current_rol();
   c ledger.campos_evento;
   w core.trabajador%rowtype;
+  v_sedes uuid[];
 begin
   if v_tenant is null or v_rol is null or v_rol = 'superadmin' then
     raise exception 'Sin permiso para registrar eventos' using errcode = '42501';
+  end if;
+  -- El claim puede estar vigente después de perder el rol (dura lo que el token). Para escribir en
+  -- el libro se confirma contra la tabla de roles, y las sedes del supervisor salen de ella.
+  select r.sedes into v_sedes from core.rol_usuario r
+   where r.user_id = auth.uid() and r.tenant_id = v_tenant and r.rol = v_rol;
+  if not found then
+    raise exception 'El rol del usuario ya no está vigente' using errcode = '42501';
   end if;
   c := ledger.extraer(p_contenido);
   if c.origen <> 'aparato' then
@@ -790,7 +827,7 @@ begin
   if found then
     if v_rol = 'operario' and w.user_id is distinct from auth.uid() then
       raise exception 'Un operario solo registra eventos propios' using errcode = '42501';
-    elsif v_rol = 'supervisor' and not coalesce(w.sede_id = any (app.current_sedes()), false) then
+    elsif v_rol = 'supervisor' and not coalesce(w.sede_id = any (v_sedes), false) then
       raise exception 'El trabajador está fuera del ámbito del supervisor' using errcode = '42501';
     end if;
   end if;
@@ -802,8 +839,8 @@ $$;
 -- supervisor, solo los de sus sedes) y el operario solo los suyos. Un evento cuyo trabajador ya
 -- no existe sigue siendo visible para dispatcher y administrador.
 create function ledger.leer_eventos(p_desde bigint default 1, p_limite int default 100)
-returns table (seq bigint, event_id uuid, origen text, worker_ref uuid, event_type text, metodo text,
-               g_level smallint, t_wall timestamptz, t_received timestamptz, time_quality text,
+returns table (seq bigint, event_id uuid, origen text, worker_ref uuid, event_type text, metodo_declarado text,
+               g_level_declarado smallint, t_wall timestamptz, t_received timestamptz, time_quality_declarado text,
                cadena_dispositivo text, trabajador_estado text, firma_verificada boolean, hash text,
                contenido text)
 language plpgsql security definer stable set search_path = ''
@@ -811,19 +848,25 @@ as $$
 declare
   v_tenant uuid := app.current_tenant_id();
   v_rol core.rol := app.current_rol();
+  v_sedes uuid[];
 begin
   if v_tenant is null or v_rol is null or v_rol = 'superadmin' then
     raise exception 'Sin permiso para leer eventos' using errcode = '42501';
   end if;
+  select r.sedes into v_sedes from core.rol_usuario r
+   where r.user_id = auth.uid() and r.tenant_id = v_tenant and r.rol = v_rol;
+  if not found then
+    raise exception 'El rol del usuario ya no está vigente' using errcode = '42501';
+  end if;
   return query
-    select e.seq, e.event_id, e.origen, e.worker_ref, e.event_type, e.metodo, e.g_level, e.t_wall,
-           e.t_received, e.time_quality, e.estado_cadena_dispositivo, e.trabajador_estado,
+    select e.seq, e.event_id, e.origen, e.worker_ref, e.event_type, e.metodo_declarado, e.g_level_declarado, e.t_wall,
+           e.t_received, e.time_quality_declarado, e.estado_cadena_dispositivo, e.trabajador_estado,
            e.firma_verificada, encode(e.hash, 'hex'), e.contenido
       from ledger.evento e
       left join core.trabajador w on w.tenant_id = e.tenant_id and w.worker_ref = e.worker_ref
      where e.tenant_id = v_tenant and e.seq >= p_desde
        and (v_rol in ('dispatcher', 'admin_tenant')
-            or (v_rol = 'supervisor' and w.sede_id = any (app.current_sedes()))
+            or (v_rol = 'supervisor' and w.sede_id = any (v_sedes))
             or (v_rol = 'operario' and w.user_id = auth.uid()))
      order by e.seq
      limit least(greatest(p_limite, 1), 1000);
@@ -893,7 +936,7 @@ $$;
 
 -- Publicar dos veces la misma cabecera en el mismo destino no es un error: un trabajo
 -- programado sin eventos nuevos debe poder repetirse.
-create function ledger.publicar_cabecera(p_tenant uuid, p_destino text) returns jsonb
+create function ledger.publicar_cabecera(p_tenant uuid, p_destino text, p_seq bigint default null) returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
 declare
@@ -901,8 +944,14 @@ declare
   v_hash bytea;
 begin
   perform ledger.bloquear_tenant(p_tenant);
+  -- Con p_seq se publica la cabecera de un evento concreto, que es lo que se hace con el punto
+  -- de control antes de retirar eventos antiguos.
   select e.seq, e.hash into v_seq, v_hash
-    from ledger.evento e where e.tenant_id = p_tenant order by e.seq desc limit 1;
+    from ledger.evento e where e.tenant_id = p_tenant and (p_seq is null or e.seq = p_seq)
+   order by e.seq desc limit 1;
+  if v_seq is null and p_seq is not null then
+    raise exception 'No existe un evento con esa secuencia' using errcode = '22023';
+  end if;
   if v_seq is null then
     select pc.seq, pc.hash into v_seq, v_hash
       from ledger.punto_control pc where pc.tenant_id = p_tenant order by pc.seq desc limit 1;
@@ -958,6 +1007,7 @@ declare
   v_hash_ext bytea;
   v_alertas jsonb;
   v_motivo text;
+  v_respaldo text := null;
 begin
   -- Entradas externas mal formadas se rechazan: un fichero truncado no puede contar como bueno.
   if p_externas is not null then
@@ -986,6 +1036,21 @@ begin
       v_prev := cp.hash;
       v_raiz_ant := cp.raiz_lote;
       v_ult_lote := cp.seq;
+      -- Retirar el principio con un punto de control propio es indistinguible de borrar el
+      -- principio, salvo que una cabecera publicada antes respalde ese punto.
+      v_respaldo := case
+        when exists (select 1 from jsonb_array_elements(coalesce(p_externas, '[]'::jsonb)) j
+                      where (j.value ->> 'seq')::bigint = cp.seq and decode(j.value ->> 'hash', 'hex') = cp.hash)
+          then 'cabecera_externa_aportada'
+        when exists (select 1 from ledger.cabecera_externa ce
+                      where ce.tenant_id = p_tenant and ce.seq = cp.seq and ce.hash = cp.hash)
+          then 'cabecera_en_la_base'
+        else 'ninguna' end;
+      if v_respaldo = 'ninguna' then
+        v_ndisc := v_ndisc + 1;
+        v_disc := ledger.anotar(v_disc, cp.seq, 'punto_de_control_sin_cabecera_publicada');
+        v_primera := coalesce(v_primera, jsonb_build_object('seq', cp.seq, 'motivo', 'punto_de_control_sin_cabecera_publicada'));
+      end if;
     end if;
     v_esp := v_min;
   elsif v_min is null then
@@ -1029,12 +1094,12 @@ begin
     begin
       c := ledger.extraer(e.contenido);
       if (c.event_id, c.origen, c.device_id, c.device_seq, c.device_prev_hash, c.worker_ref, c.zona_id,
-          c.event_type, c.schema_version, c.t_wall, c.t_mono, c.boot_id, c.time_quality, c.metodo,
-          c.g_level, c.attestation_level, c.corrige_event_id)
+          c.event_type, c.schema_version, c.t_wall, c.t_mono, c.boot_id, c.time_quality_declarado, c.metodo_declarado,
+          c.g_level_declarado, c.attestation_declarado, c.corrige_event_id)
          is distinct from
          (e.event_id, e.origen, e.device_id, e.device_seq, e.device_prev_hash, e.worker_ref, e.zona_id,
-          e.event_type, e.schema_version, e.t_wall, e.t_mono, e.boot_id, e.time_quality, e.metodo,
-          e.g_level, e.attestation_level, e.corrige_event_id) then
+          e.event_type, e.schema_version, e.t_wall, e.t_mono, e.boot_id, e.time_quality_declarado, e.metodo_declarado,
+          e.g_level_declarado, e.attestation_declarado, e.corrige_event_id) then
         raise exception 'columnas distintas del contenido';
       end if;
     exception when others then
@@ -1126,21 +1191,22 @@ begin
     select jsonb_build_object('device_id', d.device_id, 'tipo', d.tipo, 'device_seq', d.device_seq) as a
       from (
         select ev.device_id, ev.device_seq,
-               case when lag(ev.device_seq) over w is null and ev.device_seq > 1 then 'hueco_al_inicio'
+               case when lag(ev.device_seq) over w = ev.device_seq then 'bifurcacion'
+                    when lag(ev.device_seq) over w is null and ev.device_seq > 1 then 'hueco_al_inicio'
                     when lag(ev.device_seq) over w is not null and ev.device_seq <> lag(ev.device_seq) over w + 1 then 'hueco'
                     when lag(ev.device_seq) over w is not null
                          and ev.device_prev_hash <> encode(lag(ev.hash_dispositivo) over w, 'hex') then 'enlace_roto'
                     when ev.device_seq = 1 and ev.device_prev_hash <> repeat('0', 64) then 'enlace_roto'
                end as tipo
           from ledger.evento ev where ev.tenant_id = p_tenant and ev.origen = 'aparato' and ev.seq <= v_tope
-        window w as (partition by ev.device_id order by ev.device_seq)
+        window w as (partition by ev.device_id order by ev.device_seq, ev.seq)
       ) d where d.tipo is not null limit 200) q;
 
   return jsonb_build_object(
     'ok', v_ndisc = 0, 'n_eventos', v_n, 'ultima_seq', v_ult_seq, 'ultimo_hash', encode(v_ult_hash, 'hex'),
     'discrepancias', v_ndisc, 'primera_discrepancia', v_primera, 'detalle', v_disc,
     'alertas_dispositivo', v_alertas, 'lotes_verificados', v_lotes, 'cabeceras_verificadas', v_cab,
-    'cabeceras_no_verificables', v_cab_nv,
+    'cabeceras_no_verificables', v_cab_nv, 'inicio_respaldado_por', v_respaldo,
     'duracion_ms', round(extract(epoch from clock_timestamp() - v_ini) * 1000));
 end
 $$;

@@ -114,14 +114,14 @@ Una migración (`supabase/migrations/20261127000100_libro_inmutable.sql`) con el
 
 ## Qué garantiza [V]
 
-Sobre un PostgreSQL 16 con un entorno simulado de Supabase, 467 comprobaciones pasan (308 de la 1.1 y 159 nuevas), más cuatro pruebas de las propias reglas en Node y dos scripts de integración.
+Sobre un PostgreSQL 16 con un entorno simulado de Supabase, 482 comprobaciones pasan (308 de la 1.1 y 174 nuevas), más cuatro pruebas de las propias reglas en Node y dos scripts de integración.
 
 * **Cero modificaciones aceptadas (L1-S-19, S-20).** Ningún rol de la API, ni el de servicio, ni los cinco de la aplicación, actualiza, borra, vacía o inserta en las tablas del libro. El propietario tampoco: lo impide un disparador en cada tabla y en cada partición, también al vaciar una partición directamente. Vaciar `lote` lo impide además la clave foránea de `sello`.
 * **Una alteración hecha como propietario se detecta (L1-S-21).** Cambiar un evento, cambiar un evento y recalcular su hash, borrar uno intermedio, cambiar una columna sin tocar el contenido, cambiar la firma o su marca de verificación, alterar la raíz de un lote o corromper el contenido se detectan, y el verificador informa del primer evento afectado sin fallar. Reescribir la cola entera con hashes coherentes pasa la verificación interna, y solo lo delata una cabecera guardada fuera de la base. Truncar la cola se detecta con esa misma cabecera.
 * **Restauración (L1-S-22).** `scripts/db-test-restauracion.sh` vuelca el libro, lo restaura en otra base y comprueba que la cadena verifica y que la cabeza coincide con la del origen. Con un evento menos, el verificador dice «esperaba el 50 y encontró el 51».
-* **Duplicados cero (L1-O-04).** El mismo evento enviado dos veces, también reserializado con otro orden de claves, devuelve «duplicado» sin escribir. Con otro contenido se rechaza y se registra con su autor, con un tope de cien filas por hora y autor. Dos eventos en la misma posición de la cadena de un dispositivo se rechazan como bifurcación. La base impide dos eventos con el mismo número de secuencia en un cliente.
+* **Duplicados cero (L1-O-04).** El mismo evento enviado dos veces, también reserializado con otro orden de claves, devuelve «duplicado» sin escribir. Con otro contenido se rechaza y se registra con su autor, con un tope de cien filas por hora y autor. Dos eventos en la misma posición de la cadena de un dispositivo se guardan los dos, marcados como bifurcados (ver la revisión externa). La base impide dos eventos con el mismo número de secuencia en un cliente.
 * **Aislamiento entre clientes.** El cliente sale del claim firmado. Un trabajador o una zona de otro cliente, o de otra sede, se rechazan. Un identificador de cliente escrito dentro del contenido se rechaza como clave no permitida. Cada cliente tiene su secuencia y su génesis. Un operario solo escribe y lee lo propio, un supervisor solo lo de sus sedes, y el superadministrador no lee ni escribe eventos. Verificar la cadena exige ser administrador con segundo factor.
-* **Contrato del evento cerrado (D-022).** Método de captura y nivel de garantía obligatorios, origen tipado entre aparato, servidor y tercero con campos de aparato solo para el primero, lista cerrada de claves, identificadores en minúsculas, claves repetidas rechazadas, sin texto libre y con la hora declarada acotada entre 2020 y 2099.
+* **Contrato del evento cerrado (D-022).** Método de captura y nivel de garantía obligatorios, con nombres `declared_*` porque los declara el cliente y el servidor no puede comprobarlos, origen tipado entre aparato, servidor y tercero con campos de aparato solo para el primero, lista cerrada de claves, identificadores en minúsculas, claves repetidas rechazadas, sin texto libre y con la hora declarada acotada entre 2020 y 2099.
 * **Llegada sin orden.** Cinco dispositivos con 145 eventos entregados en orden aleatorio dan una secuencia sin huecos y una cadena que verifica, y el único hueco real se señala sin falsas alertas.
 * **Retención.** Con un punto de control, los eventos antiguos de un cliente se pueden retirar y el resto sigue verificando. Sin punto de control, el verificador lo señala. Tras retirarlo todo, la secuencia continúa desde el punto de control.
 * **Concurrencia (L1-R-05).** Ocho clientes sobre un mismo cliente producen 8.009 eventos en 10 s (unos 800 por segundo), sin huecos ni repetidos y con el verificador conforme. Repartidos en ocho clientes, unos 4.100 por segundo. Este número es de esta máquina y sirve para comparar, no para dimensionar Supabase.
@@ -131,6 +131,10 @@ Sobre un PostgreSQL 16 con un entorno simulado de Supabase, 467 comprobaciones p
 ## Revisión independiente
 
 Los tres revisores aportaron más de treinta puntos entre hallazgos, huecos y decisiones sin registrar. La revisión de seguridad no halló ningún fallo de gravedad alta y reprodujo seis de gravedad media. Se corrigieron, cada uno con su prueba: los rechazos sin ritmo ni autor, el tamaño de firma y algoritmo sin límite, el verificador sin instantánea consistente (daba falsas discrepancias con carga), los trabajadores de baja o caducados (ahora se aceptan marcados, para no perder evidencia), el supervisor con trabajadores sin sede, la lectura que ocultaba eventos de un trabajador borrado, la auditoría que solo cubría dos tablas, las cabeceras externas mal formadas que contaban como verificadas, las columnas fuera del hash, la unicidad de la secuencia, la carrera al crear una partición, las claves repetidas en el JSON, el contenido corrupto que hacía fallar al verificador, el actor nulo confundido con el identificador nulo, las zonas de otra sede, y el bloqueo asesor que un usuario podía derivar. De la revisión de lógica de negocio se aplicaron el método y el nivel de garantía obligatorios, el origen tipado, la lista cerrada de claves, el autor y la firma dentro del hash, el punto de control de retención y la corrección solo del mismo trabajador. De la comprobación funcional, los falsos rechazos por mayúsculas o reserialización, y los mutantes que sobrevivían. Una prueba destapó además un error propio: una expresión regular con 512 repeticiones, que PostgreSQL no admite (el límite es 255).
+
+## Revisión externa independiente
+
+Después de este informe, un agente de IA con contexto limpio y sin intervención de ninguna persona técnica leyó el paquete completo (`docs/PAQUETE_REVISION_LIBRO.md`), reprodujo ataques y concluyó que firmaría la fórmula del hash pero **no todavía el contrato del evento**. Se corrigieron sus cinco hallazgos principales (D-033): la bifurcación ya no descarta evidencia, el punto de control de retención exige una cabecera publicada, los campos declarados por el cliente se nombran como tales, la auditoría usa una lista blanca de columnas, y escribir o leer exige que el rol siga vigente. También se impidió modificar el seudónimo y el cliente de un trabajador. Cada corrección tiene su prueba y su mutante, y la suite pasó de 467 a 482 comprobaciones. Lo que dejó para el final está en D-033. **Esa lectura corrigió el diseño, pero sigue siendo de una IA, y no sustituye la de una persona técnica**, que el plan exige antes de datos reales.
 
 ## Lo que no pude comprobar [NV]
 
@@ -163,9 +167,11 @@ Subetapa 1.3, dispositivos, verificador y provisión, que añade la identidad de
 
 ---
 
-## 2b. Decisión D-030
+## 2b. Decisiones D-030 y D-033
 
 **D-030. Decisiones técnicas de la subetapa 1.2, libro de eventos inmutable** (27-11-2026) [R]. Las toma el equipo de construcción bajo D-019 y las contrastan tres revisores independientes (seguridad, comprobación funcional y lógica de negocio), todos agentes de IA y sin intervención de una persona técnica. Primero, el hash del tenant se calcula en el servidor con una sola fórmula (`ledger.hash_evento`, algoritmo `sha256-v1`) sobre el texto exacto recibido, con campos de ancho fijo o longitud explícita, génesis distinta por tenant y la hora de recepción en microsegundos dentro del hash, de modo que una segunda implementación en Node la contrasta con vectores compartidos y no hay que normalizar JSON. Segundo, entran también en el hash el autor del registro, el estado del trabajador al llegar, el estado de la cadena de dispositivo y la firma con su algoritmo y su marca de verificación, porque una columna que el hash no cubre se puede alterar sin que se note. Tercero, el contrato del evento es cerrado: lista de claves fija, método de captura y nivel de garantía obligatorios (D-022), origen tipado entre aparato, servidor y tercero con campos de aparato solo para el primero, identificadores en minúsculas, claves repetidas rechazadas y ningún texto libre, porque lo que entra en el libro no se puede borrar. La posición viaja como compromiso y los datos personales viven en `trabajador_pii`. Cuarto, el orden de la cadena del tenant es el de recepción, con secuencia sin huecos, y la cadena de cada dispositivo se marca al llegar y se recalcula en el verificador, lo que cierra la decisión abierta de CLAUDE.md sobre eventos creados sin red en varios dispositivos. Quinto, la unicidad vive en `ledger.evento_clave` porque la clave primaria de una tabla particionada debe incluir la columna de partición. Sexto, la escritura de cada cadena se serializa con un bloqueo de fila sobre el tenant que ningún rol de la API puede alcanzar, en lugar de un bloqueo asesor derivable por un usuario. Séptimo, solo tres funciones son ejecutables por la API y los eventos de servidor o de terceros entran por funciones internas. Octavo, un trabajador de baja o con pase caducado no pierde su evidencia: el evento se acepta y queda marcado, y las reglas de jornada de la 1.5 deciden qué hacer con él. Noveno, la retención de cuatro años se hace por tenant con un punto de control verificable y no soltando particiones mensuales compartidas entre clientes. El procedimiento privilegiado que archiva y borra eventos queda para la 1.8. Décimo, los rechazos (evento repetido con otro contenido y bifurcación del dispositivo) no lanzan excepción, se registran con su autor y con un tope de cien por hora y autor, y la verificación del administrador reutiliza el resultado de la última hora. Undécimo, la capa del motor inmutable queda en un esquema propio, `ledger`, y Core solo lo llama por funciones, lo que cierra esa decisión abierta de CLAUDE.md. Lo que no cubre y queda declarado en `docs/INFORME_SUBETAPA_1_2.md`: la verificación de la firma del dispositivo (1.3), el límite de ritmo por dispositivo, la copia externa programada de cabeceras (1.8), el sellado RFC 3161 (1.2b, necesita aprobación 7) y el procedimiento de retirada de eventos. Fuente: `supabase/migrations/20261127000100_libro_inmutable.sql` y `supabase/tests/database/03_libro_inmutable.test.sql`.
+
+**D-033. Cambios del libro tras la revisión externa independiente** (28-11-2026) [R]. Un agente de IA con contexto limpio leyó el paquete de revisión completo, reprodujo ataques en un PostgreSQL temporal y concluyó que firmaría la fórmula del hash pero no el contrato del evento hasta resolver tres puntos. Se resolvieron esos tres y otros dos, todos antes de que exista ningún dato, porque cambian el esquema o la semántica y no se pueden rehacer después. Primero, un evento cuya posición en la cadena del dispositivo ya está ocupada **no se descarta**: se guarda marcado como bifurcado, junto al otro, porque un dispositivo no verificado podía ocupar la posición de otro y borrar así evidencia legítima. La decisión sobre cuál vale la toma la verificación de firma de la subetapa 1.3. Segundo, un punto de control de retención solo verifica si lo respalda una cabecera publicada antes, y el verificador informa de si el respaldo es el aportado desde fuera (fuerte) o solo el de la propia base (débil), porque retirar el principio de la cadena con un punto de control propio era indistinguible de borrar ese principio. Tercero, todo lo que declara el cliente y el servidor no puede comprobar (método, nivel de garantía, atestación y calidad de la hora) pasa a llamarse `declared_*` en el contrato y `*_declarado` en las columnas, y el nivel real se calculará en tablas aparte por el servidor, de modo que el nombre del campo no afirma lo que no se ha verificado. Cuarto, la auditoría de administración guarda solo las columnas que cada disparador declara y no la fila entera, y deja fuera el seudónimo y la cuenta de un trabajador, porque una columna nueva con datos personales entraba sola en una tabla que no se puede borrar y esas dos juntas enlazaban para siempre persona y seudónimo. Quinto, escribir y leer en el libro exige que el rol del claim siga vigente en `core.rol_usuario`, y las sedes del supervisor salen de esa tabla, porque un claim dura lo que el token aunque se haya retirado el rol. Además, `worker_ref` y `tenant_id` de un trabajador no se pueden modificar. Quedan para el final, con su motivo en el informe: la creación de particiones con un bloqueo fuerte (la resuelve un trabajo programado en la 1.8), los números con exponente, el falso positivo del verificador cuando todo está retirado, la llamada programada de `verificar_auditoria`, `boot_id` y `t_mono` obligatorios para una PWA pura (se decide con la 1.4), la sal de `pos_commit` y la exposición del esquema por la API. Fuente: `supabase/migrations/20261127000100_libro_inmutable.sql` y su archivo de pruebas.
 
 
 ---
@@ -204,7 +210,7 @@ begin
       'device_prev_hash', v_prev, 'worker_ref', (select worker_ref from tests.w where n = p_worker),
       'event_type', 'entrada', 'schema_version', 1,
       't_wall', '2026-11-27T08:00:00+01:00', 't_mono', i * 1000,
-      'boot_id', md5('boot')::uuid, 'time_quality', 'anclada', 'metodo', 'nfc_sdm', 'g_level', 3) || case when i = p_n then p_extra else '{}' end)::text;
+      'boot_id', md5('boot')::uuid, 'declared_time_quality', 'anclada', 'declared_metodo', 'nfc_sdm', 'declared_g_level', 3) || case when i = p_n then p_extra else '{}' end)::text;
     if i < p_n then v_prev := encode(sha256(convert_to(v_c, 'UTF8')), 'hex'); end if;
   end loop;
   return v_c;
@@ -243,8 +249,8 @@ create function tests.contenido_servidor(p_n int, p_worker text, p_extra jsonb d
 returns text language sql stable as $$
   select (jsonb_build_object('event_id', md5('srv:' || p_n)::uuid, 'origen', 'servidor',
     'worker_ref', (select worker_ref from tests.w where n = p_worker), 'event_type', 'correccion',
-    'schema_version', 1, 't_wall', '2026-11-27T09:00:00Z', 'time_quality', 'anclada',
-    'metodo', 'servidor', 'g_level', 0) || p_extra)::text $$;
+    'schema_version', 1, 't_wall', '2026-11-27T09:00:00Z', 'declared_time_quality', 'anclada',
+    'declared_metodo', 'servidor', 'declared_g_level', 0) || p_extra)::text $$;
 
 -- 1. Catálogo -------------------------------------------------------------------------------
 select is(
@@ -335,15 +341,20 @@ select is((tests.ing(tests.contenido(tests.id('d1'), 2, 'a1'))) ->> 'estado', 'c
 select is((tests.ing(tests.contenido(tests.id('d1'), 3, 'a1'))) ->> 'cadena_dispositivo', 'continua', 'cadena de dispositivo continua');
 select is((tests.ing(tests.contenido(tests.id('d1'), 2, 'a1'))) ->> 'estado', 'duplicado', 'L1-O-04: el mismo evento enviado dos veces devuelve duplicado');
 select is((tests.ing(tests.contenido(tests.id('d1'), 2, 'a1'))) ->> 'seq', '2', 'y con la misma secuencia');
-select is((tests.ing(tests.contenido(tests.id('d1'), 2, 'a1', '{"g_level":4}'))) ->> 'motivo', 'evento_repetido_distinto',
+select is((tests.ing(tests.contenido(tests.id('d1'), 2, 'a1', '{"declared_g_level":4}'))) ->> 'motivo', 'evento_repetido_distinto',
   'mismo event_id con otro contenido se rechaza');
 select is(
-  (tests.ing(jsonb_set(tests.contenido(tests.id('d1'), 2, 'a1')::jsonb, '{event_id}', to_jsonb(md5('otro')::uuid::text))::text)) ->> 'motivo',
-  'bifurcacion_cadena_dispositivo', 'otro evento en una posición ya ocupada del dispositivo se rechaza como bifurcación');
+  (tests.ing(jsonb_set(tests.contenido(tests.id('d1'), 2, 'a1')::jsonb, '{event_id}', to_jsonb(md5('otro')::uuid::text))::text)) ->> 'cadena_dispositivo',
+  'bifurcada', 'otro evento en una posición ya ocupada del dispositivo se guarda marcado como bifurcado, sin descartar ninguno');
 reset role;
-select is((select count(*) from ledger.evento where tenant_id = tests.id('tenant-a')), 3::bigint, 'el libro tiene tres eventos, sin duplicados');
+select is((select count(*) from ledger.evento where tenant_id = tests.id('tenant-a')), 4::bigint, 'el libro tiene cuatro eventos: los tres del dispositivo y el bifurcado');
+select is((select count(*) from ledger.evento where tenant_id = tests.id('tenant-a') and device_id = tests.id('d1') and device_seq = 2), 2::bigint, 'los dos eventos que ocupan la misma posición del dispositivo se conservan');
+select is((select count(*) from jsonb_array_elements(ledger.verificar_cadena(tests.id('tenant-a')) -> 'alertas_dispositivo') a
+            where a ->> 'device_id' = tests.id('d1')::text and a ->> 'tipo' = 'bifurcacion'), 1::bigint, 'el verificador informa de la bifurcación');
+select is((select estado_cadena_dispositivo from ledger.evento where tenant_id = tests.id('tenant-a') and device_id = tests.id('d1') and device_seq = 2 order by seq limit 1),
+          'continua', 'y el primero que llegó conserva su estado');
 select is((select count(*) from core.registro_seguridad where tenant_id = tests.id('tenant-a') and tipo in
-           ('evento_repetido_distinto', 'bifurcacion_cadena_dispositivo')), 2::bigint, 'los dos rechazos quedan en el registro de seguridad');
+           ('evento_repetido_distinto', 'bifurcacion_cadena_dispositivo')), 2::bigint, 'el repetido con otro contenido y la bifurcación quedan en el registro de seguridad');
 select is((select prev_hash from ledger.evento where tenant_id = tests.id('tenant-a') and seq = 2),
           (select hash from ledger.evento where tenant_id = tests.id('tenant-a') and seq = 1), 'el evento 2 enlaza con el hash del 1');
 select is((select prev_hash from ledger.evento where tenant_id = tests.id('tenant-a') and seq = 1),
@@ -605,11 +616,11 @@ insert into tests.w select 'nosede', worker_ref, tenant_id from core.trabajador 
 
 select tests.actuar('operario', 'a');
 select throws_ok(format($$select tests.ing(%L)$$, upper(tests.contenido(tests.id('c1'), 1, 'a1'))), '22023', null, 'los identificadores en mayúsculas se rechazan');
-select throws_ok(format($$select tests.ing(%L)$$, (tests.contenido(tests.id('c1'), 1, 'a1')::jsonb - 'metodo')::text), '22023', null, 'el método de captura es obligatorio');
-select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('c1'), 1, 'a1', '{"g_level": 9}')), '22023', null, 'el nivel de garantía va de 0 a 5');
+select throws_ok(format($$select tests.ing(%L)$$, (tests.contenido(tests.id('c1'), 1, 'a1')::jsonb - 'declared_metodo')::text), '22023', null, 'el método de captura es obligatorio');
+select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('c1'), 1, 'a1', '{"declared_g_level": 9}')), '22023', null, 'el nivel de garantía va de 0 a 5');
 select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('c1'), 1, 'a1', '{"nota": "Juan Pérez"}')), '22023', null, 'una clave fuera de la lista no entra: ni notas ni nombres');
 select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('c1'), 1, 'a1', '{"anchor_proof": "Juan Pérez"}')), '22023', null, 'ni texto libre en un campo de código');
-select throws_ok(format($$select tests.ing(%L)$$, replace(tests.contenido(tests.id('c1'), 1, 'a1'), '"metodo"', '"g_level": 1, "metodo"')), '22023', null, 'una clave repetida en el JSON se rechaza');
+select throws_ok(format($$select tests.ing(%L)$$, replace(tests.contenido(tests.id('c1'), 1, 'a1'), '"declared_metodo"', '"declared_g_level": 1, "declared_metodo"')), '22023', null, 'una clave repetida en el JSON se rechaza');
 select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('c1'), 1, 'a1', '{"t_wall": "2099-12-31T00:00:00Z"}'::jsonb || '{"t_wall": "2101-01-01T00:00:00Z"}')), '22023', null, 't_wall fuera del rango de cordura');
 select throws_ok(format($$select tests.ing(%L)$$, tests.contenido_servidor(1, 'a1')), '42501', null, 'por la API no se registran eventos de servidor');
 select throws_ok(format($$select ledger.ingerir_evento(%L, decode(repeat('ab', 129), 'hex'), 'ed25519')$$, tests.contenido(tests.id('c1'), 1, 'a1')), '22023', null, 'una firma de más de 128 bytes se rechaza');
@@ -662,7 +673,7 @@ rollback to savepoint s11;
 
 -- Límite de rechazos por autor y hora.
 select ledger.ingerir(tests.id('tenant-a'), tests.contenido_servidor(7, 'a1'), null, null, false, tests.id('user-dispatcher-a'));
-select count(ledger.ingerir(tests.id('tenant-a'), tests.contenido_servidor(7, 'a1', jsonb_build_object('g_level', 1 + i % 5)), null, null, false, tests.id('user-dispatcher-a')))
+select count(ledger.ingerir(tests.id('tenant-a'), tests.contenido_servidor(7, 'a1', jsonb_build_object('declared_g_level', 1 + i % 5)), null, null, false, tests.id('user-dispatcher-a')))
   from generate_series(1, 150) i;
 select is((select count(*) from core.registro_seguridad where tenant_id = tests.id('tenant-a') and tipo = 'evento_repetido_distinto'
             and detalle ->> 'actor' = tests.id('user-dispatcher-a')::text), 100::bigint, '150 envíos repetidos del mismo autor dejan como mucho 100 filas de rechazo por hora');
@@ -714,6 +725,19 @@ select is((select count(*) from ledger.lote where tenant_id = tests.id('tenant-b
 select throws_ok($$select ledger.crear_punto_control(tests.id('tenant-b'), 3)$$, '22023', null, 'un punto de control solo se crea al final de un lote');
 select ledger.crear_punto_control(tests.id('tenant-b'), 2);
 
+-- Sin cabecera publicada del punto de control, retirar el principio no verifica (hallazgo de la
+-- revisión externa: era indistinguible de borrar el principio de la cadena).
+savepoint s12a;
+set local session_replication_role = replica;
+delete from ledger.evento_clave where tenant_id = tests.id('tenant-b') and seq <= 2;
+delete from ledger.evento where tenant_id = tests.id('tenant-b') and seq <= 2;
+set local session_replication_role = origin;
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) -> 'primera_discrepancia' ->> 'motivo', 'punto_de_control_sin_cabecera_publicada',
+  'retirar el principio con un punto de control sin cabecera publicada no verifica');
+rollback to savepoint s12a;
+
+select ledger.publicar_cabecera(tests.id('tenant-b'), 'retencion', 2) as cab_cp \gset
+
 savepoint s12;
 set local session_replication_role = replica;
 delete from ledger.evento_clave where tenant_id = tests.id('tenant-b') and seq <= 1;
@@ -727,13 +751,16 @@ set local session_replication_role = replica;
 delete from ledger.evento_clave where tenant_id = tests.id('tenant-b') and seq <= 2;
 delete from ledger.evento where tenant_id = tests.id('tenant-b') and seq <= 2;
 set local session_replication_role = origin;
-select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'con punto de control, los eventos retirados no impiden verificar el resto');
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'con punto de control respaldado por una cabecera publicada, los eventos retirados no impiden verificar el resto');
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'inicio_respaldado_por', 'cabecera_en_la_base', 'y se informa de que el respaldo es la tabla de la propia base');
+select is((ledger.verificar_cadena(tests.id('tenant-b'), jsonb_build_array(:'cab_cp'::jsonb - 'tenant_id'))) ->> 'inicio_respaldado_por', 'cabecera_externa_aportada', 'con la copia guardada fuera, el respaldo es el fuerte');
 select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'n_eventos', '2', 'y quedan los dos eventos conservados');
 rollback to savepoint s13;
 
 savepoint s14;
 select ledger.sellar_lote(tests.id('tenant-b'), 10);
 select ledger.crear_punto_control(tests.id('tenant-b'), (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
+select ledger.publicar_cabecera(tests.id('tenant-b'), 'retencion-2', (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
 set local session_replication_role = replica;
 delete from ledger.evento_clave where tenant_id = tests.id('tenant-b');
 delete from ledger.evento where tenant_id = tests.id('tenant-b');
@@ -742,6 +769,37 @@ select is((ledger.ingerir(tests.id('tenant-b'), tests.contenido_servidor(24, 'b1
   (select (max(seq) + 1)::text from ledger.punto_control where tenant_id = tests.id('tenant-b')), 'tras retirar todo, la secuencia continúa desde el punto de control');
 select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'y la cadena sigue verificando');
 rollback to savepoint s14;
+
+-- 14. Cambios tras la revisión externa independiente ------------------------------------------------------
+-- 1.2: un claim vigente no basta cuando la persona ya no tiene el rol.
+savepoint s15;
+delete from core.rol_usuario where user_id = tests.id('user-dispatcher-a');
+select tests.actuar('dispatcher', 'a');
+select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('r1'), 1, 'a1')), '42501', null, 'con el rol borrado, el claim todavía vigente ya no escribe en el libro');
+select throws_ok($$select * from ledger.leer_eventos(1, 10)$$, '42501', null, 'ni lee el libro');
+reset role;
+rollback to savepoint s15;
+savepoint s16;
+update core.rol_usuario set sedes = array[tests.id('sede-a2')] where user_id = tests.id('user-supervisor-a');
+select tests.actuar('supervisor', 'a');
+select throws_ok(format($$select tests.ing(%L)$$, tests.contenido(tests.id('r2'), 1, 'a3')), '42501', null, 'las sedes del supervisor salen de la tabla y no del claim: con la sede quitada, no escribe');
+reset role;
+rollback to savepoint s16;
+
+-- 1.4a: la auditoría guarda solo las columnas declaradas.
+alter table core.trabajador add column nombre_claro text;
+update core.trabajador set nombre_claro = 'Juan Perez', estado = 'baja' where id = tests.id('tr-a3');
+select is((select count(*) from ledger.auditoria_admin where despues like '%Juan Perez%' or antes like '%Juan Perez%'), 0::bigint,
+  'una columna nueva con datos personales no entra en la auditoría que no se puede borrar');
+select is((select count(*) from ledger.auditoria_admin where objeto = 'core.trabajador' and (despues like '%worker_ref%' or despues like '%user_id%')), 0::bigint,
+  'ni el seudónimo ni la cuenta del trabajador');
+select is((select despues::jsonb ->> 'estado' from ledger.auditoria_admin where objeto = 'core.trabajador' order by seq desc limit 1), 'baja',
+  'pero sí queda lo que se audita: el estado');
+
+-- 1.5: el seudónimo y el cliente de un trabajador no cambian.
+select is(tests.intentar_sql(format('update core.trabajador set worker_ref = gen_random_uuid() where id = %L', tests.id('tr-a1'))), '42501', 'worker_ref de un trabajador no se modifica');
+select is(tests.intentar_sql(format('update core.trabajador set tenant_id = %L where id = %L', tests.id('tenant-b'), tests.id('tr-a1'))), '42501', 'ni su cliente');
+select is(tests.intentar_sql(format('update core.trabajador set estado = %L where id = %L', 'baja', tests.id('tr-a2'))), 'ok', 'otros cambios, como darlo de baja, siguen permitidos');
 
 -- Estado final: tras todo lo anterior, los dos clientes siguen verificando.
 select is((ledger.verificar_cadena(tests.id('tenant-a'))) ->> 'ok', 'true', 'al terminar, la cadena del cliente A verifica');
@@ -882,8 +940,8 @@ $$;
 create type ledger.campos_evento as (
   event_id uuid, origen text, device_id uuid, device_seq bigint, device_prev_hash text,
   worker_ref uuid, zona_id uuid, event_type text, schema_version int,
-  t_wall timestamptz, t_mono bigint, boot_id uuid, time_quality text,
-  metodo text, g_level smallint, attestation_level text, corrige_event_id uuid
+  t_wall timestamptz, t_mono bigint, boot_id uuid, time_quality_declarado text,
+  metodo_declarado text, g_level_declarado smallint, attestation_declarado text, corrige_event_id uuid
 );
 
 create function ledger.es_uuid(p text) returns boolean
@@ -904,8 +962,8 @@ declare
   v_origen text;
   v_permitidas constant text[] := array[
     'event_id', 'origen', 'device_id', 'device_seq', 'device_prev_hash', 'boot_id', 't_mono',
-    'worker_ref', 'zona_id', 'event_type', 'schema_version', 't_wall', 'time_quality',
-    'metodo', 'g_level', 'attestation_level', 'corrige_event_id', 'anchor_type', 'anchor_proof',
+    'worker_ref', 'zona_id', 'event_type', 'schema_version', 't_wall', 'declared_time_quality',
+    'declared_metodo', 'declared_g_level', 'declared_attestation_level', 'corrige_event_id', 'anchor_type', 'anchor_proof',
     'time_anchor_id', 'pos_commit', 'geocerca', 'precision_m', 'edad_s', 'trust_score',
     'trust_reasons', 'rules_version'];
   v_codigo constant text := '^[A-Za-z0-9_.:+/=-]{1,255}$';
@@ -944,10 +1002,10 @@ begin
   if jsonb_typeof(j -> 'event_type') is distinct from 'string' or (j ->> 'event_type') !~ '^[a-z][a-z0-9_.]{1,63}$' then
     raise exception 'event_type no es válido' using errcode = '22023';
   end if;
-  if jsonb_typeof(j -> 'metodo') is distinct from 'string' or (j ->> 'metodo') !~ '^[a-z][a-z0-9_.]{1,63}$' then
+  if jsonb_typeof(j -> 'declared_metodo') is distinct from 'string' or (j ->> 'declared_metodo') !~ '^[a-z][a-z0-9_.]{1,63}$' then
     raise exception 'metodo ausente o no válido' using errcode = '22023';
   end if;
-  if jsonb_typeof(j -> 'g_level') is distinct from 'number' or (j ->> 'g_level') !~ '^[0-5]$' then
+  if jsonb_typeof(j -> 'declared_g_level') is distinct from 'number' or (j ->> 'declared_g_level') !~ '^[0-5]$' then
     raise exception 'g_level debe ser un entero de 0 a 5' using errcode = '22023';
   end if;
   if jsonb_typeof(j -> 'schema_version') is distinct from 'number' or (j ->> 'schema_version') !~ '^[1-9][0-9]{0,3}$' then
@@ -957,8 +1015,8 @@ begin
      or (j ->> 't_wall') !~ '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})$' then
     raise exception 't_wall debe ser una fecha ISO 8601 con zona' using errcode = '22023';
   end if;
-  if jsonb_typeof(j -> 'time_quality') is distinct from 'string'
-     or (j ->> 'time_quality') not in ('anclada', 'no_anclada', 'sospechosa') then
+  if jsonb_typeof(j -> 'declared_time_quality') is distinct from 'string'
+     or (j ->> 'declared_time_quality') not in ('anclada', 'no_anclada', 'sospechosa') then
     raise exception 'time_quality no es válido' using errcode = '22023';
   end if;
   if jsonb_typeof(j -> 'origen') is distinct from 'string' or (j ->> 'origen') not in ('aparato', 'servidor', 'tercero') then
@@ -986,8 +1044,8 @@ begin
     raise exception 'Un evento que no es de aparato no lleva campos de aparato' using errcode = '22023';
   end if;
 
-  if j ? 'attestation_level' and (jsonb_typeof(j -> 'attestation_level') is distinct from 'string'
-       or (j ->> 'attestation_level') not in ('ninguna', 'plataforma', 'hardware')) then
+  if j ? 'declared_attestation_level' and (jsonb_typeof(j -> 'declared_attestation_level') is distinct from 'string'
+       or (j ->> 'declared_attestation_level') not in ('ninguna', 'plataforma', 'hardware')) then
     raise exception 'attestation_level no es válido' using errcode = '22023';
   end if;
   foreach k in array array['anchor_type', 'anchor_proof', 'time_anchor_id'] loop
@@ -1034,10 +1092,10 @@ begin
   end if;
   r.t_mono := (j ->> 't_mono')::bigint;
   r.boot_id := (j ->> 'boot_id')::uuid;
-  r.time_quality := j ->> 'time_quality';
-  r.metodo := j ->> 'metodo';
-  r.g_level := (j ->> 'g_level')::smallint;
-  r.attestation_level := j ->> 'attestation_level';
+  r.time_quality_declarado := j ->> 'declared_time_quality';
+  r.metodo_declarado := j ->> 'declared_metodo';
+  r.g_level_declarado := (j ->> 'declared_g_level')::smallint;
+  r.attestation_declarado := j ->> 'declared_attestation_level';
   r.corrige_event_id := (j ->> 'corrige_event_id')::uuid;
   return r;
 end
@@ -1060,7 +1118,7 @@ create table ledger.evento (
   device_prev_hash text,
   hash_dispositivo bytea not null check (octet_length(hash_dispositivo) = 32),
   estado_cadena_dispositivo text not null
-    check (estado_cadena_dispositivo in ('continua', 'predecesor_ausente', 'rota', 'no_aplica')),
+    check (estado_cadena_dispositivo in ('continua', 'predecesor_ausente', 'rota', 'bifurcada', 'no_aplica')),
   worker_ref uuid not null,
   zona_id uuid,
   event_type text not null,
@@ -1068,10 +1126,10 @@ create table ledger.evento (
   t_wall timestamptz not null,
   t_mono bigint,
   boot_id uuid,
-  time_quality text not null,
-  metodo text not null,
-  g_level smallint not null check (g_level between 0 and 5),
-  attestation_level text check (attestation_level in ('ninguna', 'plataforma', 'hardware')),
+  time_quality_declarado text not null,
+  metodo_declarado text not null,
+  g_level_declarado smallint not null check (g_level_declarado between 0 and 5),
+  attestation_declarado text check (attestation_declarado in ('ninguna', 'plataforma', 'hardware')),
   corrige_event_id uuid,
   registrado_por uuid,
   trabajador_estado text not null check (trabajador_estado in ('activo', 'baja', 'temporal_vigente', 'temporal_caducado')),
@@ -1105,8 +1163,9 @@ create table ledger.evento_clave (
   hash_dispositivo bytea not null,
   primary key (tenant_id, event_id),
   unique (tenant_id, seq),
-  unique (tenant_id, device_id, device_seq)
+  unique (tenant_id, seq)
 );
+create index evento_clave_dispositivo_idx on ledger.evento_clave (tenant_id, device_id, device_seq);
 
 -- Lote sellado: raíz Merkle de un rango contiguo de eventos y enlace con el lote anterior.
 create table ledger.lote (
@@ -1338,34 +1397,58 @@ $$;
 create function ledger.auditar_core() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
+declare
+  v_antes text;
+  v_despues text;
 begin
+  -- Solo se guardan las columnas que cada disparador declara: una columna nueva con datos
+  -- personales no entra sola en una tabla que no se puede borrar.
+  if tg_op <> 'INSERT' then
+    select jsonb_object_agg(e.key, e.value)::text into v_antes from jsonb_each(to_jsonb(old)) e where e.key = any (tg_argv);
+  end if;
+  if tg_op <> 'DELETE' then
+    select jsonb_object_agg(e.key, e.value)::text into v_despues from jsonb_each(to_jsonb(new)) e where e.key = any (tg_argv);
+  end if;
   -- Un superadministrador de plataforma no tiene tenant: sus altas no entran en una cadena de
   -- cliente. Queda como hueco conocido del informe de la subetapa.
   if tg_op <> 'INSERT' and old.tenant_id is not null then
-    perform ledger.registrar_auditoria(
-      old.tenant_id, auth.uid(), lower(tg_op), tg_table_schema || '.' || tg_table_name,
-      to_jsonb(old)::text, case when tg_op = 'DELETE' then null else to_jsonb(new)::text end);
+    perform ledger.registrar_auditoria(old.tenant_id, auth.uid(), lower(tg_op),
+      tg_table_schema || '.' || tg_table_name, v_antes, v_despues);
   end if;
   if tg_op <> 'DELETE' and new.tenant_id is not null
      and (tg_op = 'INSERT' or new.tenant_id is distinct from old.tenant_id) then
-    perform ledger.registrar_auditoria(
-      new.tenant_id, auth.uid(), lower(tg_op), tg_table_schema || '.' || tg_table_name,
-      case when tg_op = 'INSERT' then null else to_jsonb(old)::text end, to_jsonb(new)::text);
+    perform ledger.registrar_auditoria(new.tenant_id, auth.uid(), lower(tg_op),
+      tg_table_schema || '.' || tg_table_name, v_antes, v_despues);
   end if;
   return null;
 end
 $$;
 
 create trigger auditar after insert or update or delete on core.rol_usuario
-  for each row execute function ledger.auditar_core();
+  for each row execute function ledger.auditar_core('user_id', 'tenant_id', 'rol', 'sedes');
 create trigger auditar after insert or update or delete on core.modulo_tenant
-  for each row execute function ledger.auditar_core();
+  for each row execute function ledger.auditar_core('tenant_id', 'modulo', 'activo');
 create trigger auditar after insert or update or delete on core.trabajador
-  for each row execute function ledger.auditar_core();
+  for each row execute function ledger.auditar_core('id', 'tenant_id', 'sede_id', 'estado', 'caduca_en');
 create trigger auditar after insert or update or delete on core.sede
-  for each row execute function ledger.auditar_core();
+  for each row execute function ledger.auditar_core('id', 'tenant_id', 'nombre', 'zona_horaria');
 create trigger auditar after insert or update or delete on core.zona
-  for each row execute function ledger.auditar_core();
+  for each row execute function ledger.auditar_core('id', 'tenant_id', 'sede_id', 'nombre');
+
+-- El seudónimo de un trabajador y su cliente no cambian nunca: cambiarlos dejaría huérfanos sus
+-- eventos o los entregaría a otro trabajador.
+create function ledger.proteger_trabajador() returns trigger
+language plpgsql set search_path = ''
+as $$
+begin
+  if new.worker_ref is distinct from old.worker_ref or new.tenant_id is distinct from old.tenant_id then
+    raise exception 'worker_ref y tenant_id de un trabajador no se modifican' using errcode = '42501';
+  end if;
+  return new;
+end
+$$;
+create trigger proteger_trabajador before update on core.trabajador
+  for each row execute function ledger.proteger_trabajador();
 
 -- Un trabajador con eventos en el libro no se borra: se da de baja. El borrado de sus datos
 -- personales se hace destruyendo su clave, no la fila de seudónimo.
@@ -1402,8 +1485,6 @@ declare
   v_t timestamptz;
   v_clave ledger.evento_clave%rowtype;
   v_anterior text;
-  v_pred bytea;
-  v_suc text;
   v_estado text;
   v_test text;
   v_cw uuid;
@@ -1467,30 +1548,36 @@ begin
   end if;
 
   if c.origen = 'aparato' then
-    -- Bifurcación: otro evento ya ocupa esa posición en la cadena del dispositivo.
+    -- Bifurcación: otro evento ya ocupa esa posición en la cadena del dispositivo. No se descarta
+    -- ninguno, porque un dispositivo no verificado puede ocupar la posición de otro y borrar así
+    -- la evidencia legítima. Ambos quedan guardados, marcados, y la firma de la 1.3 decide.
     if exists (select 1 from ledger.evento_clave k
                 where k.tenant_id = p_tenant and k.device_id = c.device_id and k.device_seq = c.device_seq) then
+      v_estado := 'bifurcada';
       perform ledger.registrar_rechazo(p_tenant, 'bifurcacion_cadena_dispositivo',
         jsonb_build_object('device_id', c.device_id, 'device_seq', c.device_seq, 'event_id', c.event_id), p_actor);
-      return jsonb_build_object('estado', 'rechazado', 'motivo', 'bifurcacion_cadena_dispositivo');
-    end if;
-    -- Continuidad de la cadena del dispositivo. Un evento sin red puede llegar antes que su
-    -- predecesor: se marca y el verificador lo resuelve con los datos completos.
-    if c.device_seq = 1 then
-      v_estado := case when c.device_prev_hash = repeat('0', 64) then 'continua' else 'rota' end;
     else
-      select k.hash_dispositivo into v_pred from ledger.evento_clave k
-       where k.tenant_id = p_tenant and k.device_id = c.device_id and k.device_seq = c.device_seq - 1;
-      v_estado := case when v_pred is null then 'predecesor_ausente'
-                       when encode(v_pred, 'hex') = c.device_prev_hash then 'continua'
-                       else 'rota' end;
-    end if;
-    -- Si el sucesor ya llegó y no encadena con este evento, la cadena está rota.
-    select e.device_prev_hash into v_suc
-      from ledger.evento e where e.tenant_id = p_tenant and e.device_id = c.device_id and e.device_seq = c.device_seq + 1
-      limit 1;
-    if v_suc is not null and v_suc <> encode(v_hd, 'hex') then
-      v_estado := 'rota';
+      -- Continuidad de la cadena del dispositivo. Un evento sin red puede llegar antes que su
+      -- predecesor: se marca y el verificador lo resuelve con los datos completos.
+      if c.device_seq = 1 then
+        v_estado := case when c.device_prev_hash = repeat('0', 64) then 'continua' else 'rota' end;
+      elsif exists (select 1 from ledger.evento_clave k
+                     where k.tenant_id = p_tenant and k.device_id = c.device_id and k.device_seq = c.device_seq - 1
+                       and encode(k.hash_dispositivo, 'hex') = c.device_prev_hash) then
+        v_estado := 'continua';
+      elsif exists (select 1 from ledger.evento_clave k
+                     where k.tenant_id = p_tenant and k.device_id = c.device_id and k.device_seq = c.device_seq - 1) then
+        v_estado := 'rota';
+      else
+        v_estado := 'predecesor_ausente';
+      end if;
+      -- Si el sucesor ya llegó y ninguno encadena con este evento, la cadena está rota.
+      if exists (select 1 from ledger.evento e where e.tenant_id = p_tenant and e.device_id = c.device_id
+                  and e.device_seq = c.device_seq + 1)
+         and not exists (select 1 from ledger.evento e where e.tenant_id = p_tenant and e.device_id = c.device_id
+                          and e.device_seq = c.device_seq + 1 and e.device_prev_hash = encode(v_hd, 'hex')) then
+        v_estado := 'rota';
+      end if;
     end if;
   else
     v_estado := 'no_aplica';
@@ -1515,11 +1602,11 @@ begin
 
   insert into ledger.evento (tenant_id, seq, t_received, event_id, origen, device_id, device_seq, device_prev_hash,
     hash_dispositivo, estado_cadena_dispositivo, worker_ref, zona_id, event_type, schema_version, t_wall, t_mono,
-    boot_id, time_quality, metodo, g_level, attestation_level, corrige_event_id, registrado_por, trabajador_estado,
+    boot_id, time_quality_declarado, metodo_declarado, g_level_declarado, attestation_declarado, corrige_event_id, registrado_por, trabajador_estado,
     contenido, firma, firma_alg, firma_verificada, prev_hash, hash)
   values (p_tenant, v_seq, v_t, c.event_id, c.origen, c.device_id, c.device_seq, c.device_prev_hash,
     v_hd, v_estado, c.worker_ref, c.zona_id, c.event_type, c.schema_version, c.t_wall, c.t_mono,
-    c.boot_id, c.time_quality, c.metodo, c.g_level, c.attestation_level, c.corrige_event_id, p_actor, v_test,
+    c.boot_id, c.time_quality_declarado, c.metodo_declarado, c.g_level_declarado, c.attestation_declarado, c.corrige_event_id, p_actor, v_test,
     p_contenido, p_firma, p_firma_alg, coalesce(p_firma_verificada, false), v_prev, v_hash);
   insert into ledger.evento_clave (tenant_id, event_id, seq, t_received, device_id, device_seq, hash_dispositivo)
   values (p_tenant, c.event_id, v_seq, v_t, c.device_id, c.device_seq, v_hd);
@@ -1540,9 +1627,17 @@ declare
   v_rol core.rol := app.current_rol();
   c ledger.campos_evento;
   w core.trabajador%rowtype;
+  v_sedes uuid[];
 begin
   if v_tenant is null or v_rol is null or v_rol = 'superadmin' then
     raise exception 'Sin permiso para registrar eventos' using errcode = '42501';
+  end if;
+  -- El claim puede estar vigente después de perder el rol (dura lo que el token). Para escribir en
+  -- el libro se confirma contra la tabla de roles, y las sedes del supervisor salen de ella.
+  select r.sedes into v_sedes from core.rol_usuario r
+   where r.user_id = auth.uid() and r.tenant_id = v_tenant and r.rol = v_rol;
+  if not found then
+    raise exception 'El rol del usuario ya no está vigente' using errcode = '42501';
   end if;
   c := ledger.extraer(p_contenido);
   if c.origen <> 'aparato' then
@@ -1552,7 +1647,7 @@ begin
   if found then
     if v_rol = 'operario' and w.user_id is distinct from auth.uid() then
       raise exception 'Un operario solo registra eventos propios' using errcode = '42501';
-    elsif v_rol = 'supervisor' and not coalesce(w.sede_id = any (app.current_sedes()), false) then
+    elsif v_rol = 'supervisor' and not coalesce(w.sede_id = any (v_sedes), false) then
       raise exception 'El trabajador está fuera del ámbito del supervisor' using errcode = '42501';
     end if;
   end if;
@@ -1564,8 +1659,8 @@ $$;
 -- supervisor, solo los de sus sedes) y el operario solo los suyos. Un evento cuyo trabajador ya
 -- no existe sigue siendo visible para dispatcher y administrador.
 create function ledger.leer_eventos(p_desde bigint default 1, p_limite int default 100)
-returns table (seq bigint, event_id uuid, origen text, worker_ref uuid, event_type text, metodo text,
-               g_level smallint, t_wall timestamptz, t_received timestamptz, time_quality text,
+returns table (seq bigint, event_id uuid, origen text, worker_ref uuid, event_type text, metodo_declarado text,
+               g_level_declarado smallint, t_wall timestamptz, t_received timestamptz, time_quality_declarado text,
                cadena_dispositivo text, trabajador_estado text, firma_verificada boolean, hash text,
                contenido text)
 language plpgsql security definer stable set search_path = ''
@@ -1573,19 +1668,25 @@ as $$
 declare
   v_tenant uuid := app.current_tenant_id();
   v_rol core.rol := app.current_rol();
+  v_sedes uuid[];
 begin
   if v_tenant is null or v_rol is null or v_rol = 'superadmin' then
     raise exception 'Sin permiso para leer eventos' using errcode = '42501';
   end if;
+  select r.sedes into v_sedes from core.rol_usuario r
+   where r.user_id = auth.uid() and r.tenant_id = v_tenant and r.rol = v_rol;
+  if not found then
+    raise exception 'El rol del usuario ya no está vigente' using errcode = '42501';
+  end if;
   return query
-    select e.seq, e.event_id, e.origen, e.worker_ref, e.event_type, e.metodo, e.g_level, e.t_wall,
-           e.t_received, e.time_quality, e.estado_cadena_dispositivo, e.trabajador_estado,
+    select e.seq, e.event_id, e.origen, e.worker_ref, e.event_type, e.metodo_declarado, e.g_level_declarado, e.t_wall,
+           e.t_received, e.time_quality_declarado, e.estado_cadena_dispositivo, e.trabajador_estado,
            e.firma_verificada, encode(e.hash, 'hex'), e.contenido
       from ledger.evento e
       left join core.trabajador w on w.tenant_id = e.tenant_id and w.worker_ref = e.worker_ref
      where e.tenant_id = v_tenant and e.seq >= p_desde
        and (v_rol in ('dispatcher', 'admin_tenant')
-            or (v_rol = 'supervisor' and w.sede_id = any (app.current_sedes()))
+            or (v_rol = 'supervisor' and w.sede_id = any (v_sedes))
             or (v_rol = 'operario' and w.user_id = auth.uid()))
      order by e.seq
      limit least(greatest(p_limite, 1), 1000);
@@ -1655,7 +1756,7 @@ $$;
 
 -- Publicar dos veces la misma cabecera en el mismo destino no es un error: un trabajo
 -- programado sin eventos nuevos debe poder repetirse.
-create function ledger.publicar_cabecera(p_tenant uuid, p_destino text) returns jsonb
+create function ledger.publicar_cabecera(p_tenant uuid, p_destino text, p_seq bigint default null) returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
 declare
@@ -1663,8 +1764,14 @@ declare
   v_hash bytea;
 begin
   perform ledger.bloquear_tenant(p_tenant);
+  -- Con p_seq se publica la cabecera de un evento concreto, que es lo que se hace con el punto
+  -- de control antes de retirar eventos antiguos.
   select e.seq, e.hash into v_seq, v_hash
-    from ledger.evento e where e.tenant_id = p_tenant order by e.seq desc limit 1;
+    from ledger.evento e where e.tenant_id = p_tenant and (p_seq is null or e.seq = p_seq)
+   order by e.seq desc limit 1;
+  if v_seq is null and p_seq is not null then
+    raise exception 'No existe un evento con esa secuencia' using errcode = '22023';
+  end if;
   if v_seq is null then
     select pc.seq, pc.hash into v_seq, v_hash
       from ledger.punto_control pc where pc.tenant_id = p_tenant order by pc.seq desc limit 1;
@@ -1720,6 +1827,7 @@ declare
   v_hash_ext bytea;
   v_alertas jsonb;
   v_motivo text;
+  v_respaldo text := null;
 begin
   -- Entradas externas mal formadas se rechazan: un fichero truncado no puede contar como bueno.
   if p_externas is not null then
@@ -1748,6 +1856,21 @@ begin
       v_prev := cp.hash;
       v_raiz_ant := cp.raiz_lote;
       v_ult_lote := cp.seq;
+      -- Retirar el principio con un punto de control propio es indistinguible de borrar el
+      -- principio, salvo que una cabecera publicada antes respalde ese punto.
+      v_respaldo := case
+        when exists (select 1 from jsonb_array_elements(coalesce(p_externas, '[]'::jsonb)) j
+                      where (j.value ->> 'seq')::bigint = cp.seq and decode(j.value ->> 'hash', 'hex') = cp.hash)
+          then 'cabecera_externa_aportada'
+        when exists (select 1 from ledger.cabecera_externa ce
+                      where ce.tenant_id = p_tenant and ce.seq = cp.seq and ce.hash = cp.hash)
+          then 'cabecera_en_la_base'
+        else 'ninguna' end;
+      if v_respaldo = 'ninguna' then
+        v_ndisc := v_ndisc + 1;
+        v_disc := ledger.anotar(v_disc, cp.seq, 'punto_de_control_sin_cabecera_publicada');
+        v_primera := coalesce(v_primera, jsonb_build_object('seq', cp.seq, 'motivo', 'punto_de_control_sin_cabecera_publicada'));
+      end if;
     end if;
     v_esp := v_min;
   elsif v_min is null then
@@ -1791,12 +1914,12 @@ begin
     begin
       c := ledger.extraer(e.contenido);
       if (c.event_id, c.origen, c.device_id, c.device_seq, c.device_prev_hash, c.worker_ref, c.zona_id,
-          c.event_type, c.schema_version, c.t_wall, c.t_mono, c.boot_id, c.time_quality, c.metodo,
-          c.g_level, c.attestation_level, c.corrige_event_id)
+          c.event_type, c.schema_version, c.t_wall, c.t_mono, c.boot_id, c.time_quality_declarado, c.metodo_declarado,
+          c.g_level_declarado, c.attestation_declarado, c.corrige_event_id)
          is distinct from
          (e.event_id, e.origen, e.device_id, e.device_seq, e.device_prev_hash, e.worker_ref, e.zona_id,
-          e.event_type, e.schema_version, e.t_wall, e.t_mono, e.boot_id, e.time_quality, e.metodo,
-          e.g_level, e.attestation_level, e.corrige_event_id) then
+          e.event_type, e.schema_version, e.t_wall, e.t_mono, e.boot_id, e.time_quality_declarado, e.metodo_declarado,
+          e.g_level_declarado, e.attestation_declarado, e.corrige_event_id) then
         raise exception 'columnas distintas del contenido';
       end if;
     exception when others then
@@ -1888,21 +2011,22 @@ begin
     select jsonb_build_object('device_id', d.device_id, 'tipo', d.tipo, 'device_seq', d.device_seq) as a
       from (
         select ev.device_id, ev.device_seq,
-               case when lag(ev.device_seq) over w is null and ev.device_seq > 1 then 'hueco_al_inicio'
+               case when lag(ev.device_seq) over w = ev.device_seq then 'bifurcacion'
+                    when lag(ev.device_seq) over w is null and ev.device_seq > 1 then 'hueco_al_inicio'
                     when lag(ev.device_seq) over w is not null and ev.device_seq <> lag(ev.device_seq) over w + 1 then 'hueco'
                     when lag(ev.device_seq) over w is not null
                          and ev.device_prev_hash <> encode(lag(ev.hash_dispositivo) over w, 'hex') then 'enlace_roto'
                     when ev.device_seq = 1 and ev.device_prev_hash <> repeat('0', 64) then 'enlace_roto'
                end as tipo
           from ledger.evento ev where ev.tenant_id = p_tenant and ev.origen = 'aparato' and ev.seq <= v_tope
-        window w as (partition by ev.device_id order by ev.device_seq)
+        window w as (partition by ev.device_id order by ev.device_seq, ev.seq)
       ) d where d.tipo is not null limit 200) q;
 
   return jsonb_build_object(
     'ok', v_ndisc = 0, 'n_eventos', v_n, 'ultima_seq', v_ult_seq, 'ultimo_hash', encode(v_ult_hash, 'hex'),
     'discrepancias', v_ndisc, 'primera_discrepancia', v_primera, 'detalle', v_disc,
     'alertas_dispositivo', v_alertas, 'lotes_verificados', v_lotes, 'cabeceras_verificadas', v_cab,
-    'cabeceras_no_verificables', v_cab_nv,
+    'cabeceras_no_verificables', v_cab_nv, 'inicio_respaldado_por', v_respaldo,
     'duracion_ms', round(extract(epoch from clock_timestamp() - v_ini) * 1000));
 end
 $$;
@@ -2798,11 +2922,11 @@ Archivo: `supabase/tests/vectors/ledger_v1.json`
       "firma": null,
       "firmaAlg": null,
       "firmaVerificada": false,
-      "contenido": "{\"event_id\":\"55555551-5555-4555-8555-555555555555\",\"origen\":\"aparato\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":1,\"device_prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:01:00.123456+01:00\",\"t_mono\":1000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"time_quality\":\"anclada\",\"metodo\":\"nfc_sdm\",\"g_level\":3}",
-      "hashDispositivo": "6f0fc988ce6eadeb230a79b18176f89b86b4989e155e406aa301fb9d76996283",
+      "contenido": "{\"event_id\":\"55555551-5555-4555-8555-555555555555\",\"origen\":\"aparato\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":1,\"device_prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:01:00.123456+01:00\",\"t_mono\":1000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"declared_time_quality\":\"anclada\",\"declared_metodo\":\"nfc_sdm\",\"declared_g_level\":3}",
+      "hashDispositivo": "b3d19d8a4621118e8648046bc91cf900837c900f94c69743d240efc4bc173b71",
       "seq": 1,
       "prev": "7be069fed07b93dd5c82e4efd64618879157b7087226ee6b3b25ec75dd575c47",
-      "hash": "07335775f6d396df38358ca27a0a7016283d1ae093134162d8196c877ebca091"
+      "hash": "b23c159b778926ba12afd565d4cec2cabe77f90c9b064f4ba3149c7059e9d767"
     },
     {
       "recibido": "2026-11-27T10:00:02.200002Z",
@@ -2812,11 +2936,11 @@ Archivo: `supabase/tests/vectors/ledger_v1.json`
       "firma": "4c083f461ec66071e1c90d7a4e0315b45b0873adf4c414d7d50ed18193ed82894c083f461ec66071e1c90d7a4e0315b45b0873adf4c414d7d50ed18193ed8289",
       "firmaAlg": "ecdsa-p256-sha256",
       "firmaVerificada": false,
-      "contenido": "{\"event_id\":\"55555552-5555-4555-8555-555555555555\",\"origen\":\"aparato\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":2,\"device_prev_hash\":\"6f0fc988ce6eadeb230a79b18176f89b86b4989e155e406aa301fb9d76996283\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:02:00.123456+01:00\",\"t_mono\":2000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"time_quality\":\"anclada\",\"metodo\":\"nfc_sdm\",\"g_level\":3}",
-      "hashDispositivo": "8a4a1362d096b6ccd2906919279dfd89cc56024bd8fdfbed2dcedb630acbf7b9",
+      "contenido": "{\"event_id\":\"55555552-5555-4555-8555-555555555555\",\"origen\":\"aparato\",\"device_id\":\"22222222-2222-4222-8222-222222222222\",\"device_seq\":2,\"device_prev_hash\":\"b3d19d8a4621118e8648046bc91cf900837c900f94c69743d240efc4bc173b71\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"entrada\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:02:00.123456+01:00\",\"t_mono\":2000,\"boot_id\":\"44444444-4444-4444-8444-444444444444\",\"declared_time_quality\":\"anclada\",\"declared_metodo\":\"nfc_sdm\",\"declared_g_level\":3}",
+      "hashDispositivo": "d3c10f2945cdbde12ab3d07631e8f049c91eb52b7194e097f01c97326042cb27",
       "seq": 2,
-      "prev": "07335775f6d396df38358ca27a0a7016283d1ae093134162d8196c877ebca091",
-      "hash": "1fcb36449e7941443b3f766f3a4513bbad700b9facf6b5404c2f4b27e60d69d7"
+      "prev": "b23c159b778926ba12afd565d4cec2cabe77f90c9b064f4ba3149c7059e9d767",
+      "hash": "424c98c75b03fd7b2ff6b47a6fb218ebab6669209bdaeda5f7d8f7c14de36d8f"
     },
     {
       "recibido": "2026-11-27T10:00:03.300003Z",
@@ -2826,11 +2950,11 @@ Archivo: `supabase/tests/vectors/ledger_v1.json`
       "firma": "aa",
       "firmaAlg": "ed25519",
       "firmaVerificada": true,
-      "contenido": "{\"event_id\":\"55555553-5555-4555-8555-555555555555\",\"origen\":\"servidor\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"correccion\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:03:00Z\",\"time_quality\":\"anclada\",\"metodo\":\"servidor\",\"g_level\":0,\"nota_solo_para_el_vector\":\"acentuación ñ é ü 日本 😀\"}",
-      "hashDispositivo": "dad731ef6b49489c9ebf054e88e64ef3b8b2e7df3ca1c6e23df356946136b5f5",
+      "contenido": "{\"event_id\":\"55555553-5555-4555-8555-555555555555\",\"origen\":\"servidor\",\"worker_ref\":\"33333333-3333-4333-8333-333333333333\",\"event_type\":\"correccion\",\"schema_version\":1,\"t_wall\":\"2026-11-27T08:03:00Z\",\"declared_time_quality\":\"anclada\",\"declared_metodo\":\"servidor\",\"declared_g_level\":0,\"nota_solo_para_el_vector\":\"acentuación ñ é ü 日本 😀\"}",
+      "hashDispositivo": "9321ffee630e98e386764bb7f4e599426a7341bf511f647a8ece4ade598ba7f7",
       "seq": 3,
-      "prev": "1fcb36449e7941443b3f766f3a4513bbad700b9facf6b5404c2f4b27e60d69d7",
-      "hash": "d4ff39b1952f28ce3aba53b8f370281978785f8054d338f7135414287a0f5559"
+      "prev": "424c98c75b03fd7b2ff6b47a6fb218ebab6669209bdaeda5f7d8f7c14de36d8f",
+      "hash": "62b62223d46b23b6cbcc9dda25bf0533b486697685734af8ad824812fdd8c191"
     }
   ],
   "merkle": [

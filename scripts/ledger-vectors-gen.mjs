@@ -13,14 +13,14 @@ const actor = '66666666-6666-4666-8666-666666666666';
 const aparato = (n, prev) => JSON.stringify({
   event_id: `5555555${n}-5555-4555-8555-555555555555`, origen: 'aparato', device_id: dev, device_seq: n,
   device_prev_hash: prev, worker_ref: wrk, event_type: 'entrada', schema_version: 1,
-  t_wall: `2026-11-27T08:0${n}:00.123456+01:00`, t_mono: 1000 * n, boot_id: boot, time_quality: 'anclada',
-  metodo: 'nfc_sdm', g_level: 3
+  t_wall: `2026-11-27T08:0${n}:00.123456+01:00`, t_mono: 1000 * n, boot_id: boot, declared_time_quality: 'anclada',
+  declared_metodo: 'nfc_sdm', declared_g_level: 3
 });
 // El tercero lleva texto con acentos y emojis solo para fijar que la longitud se cuenta en bytes.
 const servidor = JSON.stringify({
   event_id: '55555553-5555-4555-8555-555555555555', origen: 'servidor', worker_ref: wrk,
-  event_type: 'correccion', schema_version: 1, t_wall: '2026-11-27T08:03:00Z', time_quality: 'anclada',
-  metodo: 'servidor', g_level: 0, nota_solo_para_el_vector: 'acentuación ñ é ü 日本 😀'
+  event_type: 'correccion', schema_version: 1, t_wall: '2026-11-27T08:03:00Z', declared_time_quality: 'anclada',
+  declared_metodo: 'servidor', declared_g_level: 0, nota_solo_para_el_vector: 'acentuación ñ é ü 日本 😀'
 });
 const c1 = aparato(1, '0'.repeat(64));
 const h1 = hashDispositivo(c1).toString('hex');

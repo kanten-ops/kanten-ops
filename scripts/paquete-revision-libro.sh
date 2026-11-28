@@ -56,8 +56,10 @@ Al final, una sola línea: si firmarías el diseño del contrato del evento y de
 CABECERA
 seccion "1. Guía del programador revisor" docs/GUIA_PROGRAMADOR_REVISOR.md markdown
 seccion "2a. Informe de cierre de la subetapa 1.2" docs/INFORME_SUBETAPA_1_2.md markdown
-printf '\n\n---\n\n## 2b. Decisión D-030\n\n'
+printf '\n\n---\n\n## 2b. Decisiones D-030 y D-033\n\n'
 grep -F '**D-030.' docs/REGISTRO_DE_DECISIONES.md
+printf '\n'
+grep -F '**D-033.' docs/REGISTRO_DE_DECISIONES.md
 seccion "3a. Pruebas pgTAP de la 1.2" supabase/tests/database/03_libro_inmutable.test.sql sql
 seccion "4. Migración de la 1.2: el libro" supabase/migrations/20261127000100_libro_inmutable.sql sql
 seccion "5. Migración de la 1.1: núcleo multi-tenant y RLS" supabase/migrations/20261125000100_nucleo_multitenant.sql sql
