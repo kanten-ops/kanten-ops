@@ -66,3 +66,7 @@ El propietario fijó que el revisor humano llega la semana siguiente, tras termi
 ## 13. Supabase local real (28-11-2026)
 
 Las dos migraciones se aplican sin errores y las 505 comprobaciones pasan en el Supabase local del Mac del propietario (D-038). Falta comprobar PostgREST por HTTP y un proyecto alojado, que esperan a poder pagar. En curso: nota de descubrimiento de la 1.3 y prueba de la cola sin red en teléfonos reales.
+
+## 14. Motivos, preguntas cerradas e incidencias (propuesta del 28-11-2026, pendiente de confirmar)
+
+El propietario preguntó si, además de la lista cerrada de motivos al marcar fuera de horario, se pueden poner preguntas cerradas ligadas a tareas y ofrecer enlaces para enviar mensajes en horarios concretos sobre eventos o incidencias. Propuesta de Kanten: un solo mecanismo de **catálogos versionados por cliente y por centro** (motivos, preguntas cerradas, tipos de incidencia), con respuestas que se guardan como eventos enlazados al original y sin texto libre en el libro. Los mensajes con texto libre irían a una tabla aparte, borrable y con retención definida, y el libro solo anotaría que existen (identificador y huella, nunca el contenido). Las notificaciones empezarían dentro de la aplicación; los envíos externos (WhatsApp, correo) cuestan dinero y mueven datos personales a terceros, de modo que esperan la aprobación del propietario y el dictamen jurídico. Nada de esto está en el plan de la fase 1: requiere nota de descubrimiento y una decisión registrada antes de construirlo, y entra después de la 1.7.
