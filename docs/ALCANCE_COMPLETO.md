@@ -23,6 +23,10 @@ Todo lo de esta lista forma parte del producto. Una fase construye una parte y d
 | L2 Rondas y puntos de control | Diseñada | Tras la fase 1 | L1 cerrada |
 | L3 Órdenes y mantenimiento | Diseñada | Tras L2 | L1 cerrada |
 | L4 Turnos y cuadrantes | Diseñada | Tras L3 | L1 cerrada |
+| Ausencias y vacaciones (módulo con L4) | Incluido por decisión del propietario (D-041), sin diseño | Con L4 | Reglas de convenio como datos versionados y revisión del laboralista |
+| Variables de nómina: horas, ausencias y pluses listos para exportar a la nómina | Propuesta de Kanten (D-041), pendiente de confirmar | Con L4 | Formatos de los sistemas de nómina comprobados |
+| Cálculo completo de nómina | En estudio (D-041), no decidido | A decidir tras el estudio | Estudio legal y de mercado por país |
+| Contabilidad | Fuera por ahora, posible más adelante (D-041) | Después de la madurez | Decisión del propietario |
 | L5 Visitantes y accesos | Diseñada | Tras L4 | L1 cerrada |
 | L6 Seguridad y emergencias | Diseñada | Al final | Puerta de activación con revisión legal y de seguridad |
 | Capa de IA: dictado, lectura en voz alta, asistente sobre manuales locales | Diseñada | Tras la fase 1, por peldaños | Dictamen jurídico del peldaño correspondiente |
