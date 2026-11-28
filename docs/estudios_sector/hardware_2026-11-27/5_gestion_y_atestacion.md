@@ -1,6 +1,6 @@
 # Área 5. Gestión de dispositivos y atestación
 
-Fecha: 27-11-2026. Repite y completa el borrador de 26-11-2026 (`hardware_2026-11-26/5_gestion_y_atestacion.md`) según D-024: sin tope de precio, por capacidad, con la marca de verificación en cada dato.
+Fecha: 27-11-2026. Repite y completa el borrador de 26-11-2026 (`hardware_2026-11-26/5_gestion_y_atestacion.md`) según D-024: sin tope de precio, por capacidad, con la marca de verificación en cada dato. Verificado en fuente primaria el 28-11-2026: ver la sección «Verificado el 28-11-2026» al final. Las marcas V del 27-11 que no se volvieron a leer ese día conservan su fecha original.
 
 Marcas: **V** leído hoy en la fuente primaria, con URL. **R** fuente secundaria o resumen de buscador, sin lectura directa. **NV** sin verificar: conocimiento previo, inferencia o dato del borrador que no volví a leer hoy.
 
@@ -18,11 +18,11 @@ La segunda es la etiqueta de integridad fuerte. En Android 13 o posterior, las e
 
 La tercera es la reinstalación en iOS. Las claves de App Attest sobreviven a las actualizaciones de la app, pero no a la reinstalación, la migración de dispositivo ni la restauración desde copia de seguridad. Hay que repetir el alta en esos casos (V, `developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity.md`).
 
-En la PWA no hay atestación de dispositivo. Ninguna de las APIs de atestación de Android o de Apple es accesible desde el navegador, porque sus páginas describen solicitudes de una app. El plan de declarar `attestation_level` ninguna sigue siendo coherente. La clave ECDSA P-256 no exportable en WebCrypto no se pudo verificar, porque MDN estaba bloqueado. Las passkeys sincronizadas no demuestran un dispositivo concreto (borrador, NV de la parte de atestación).
+En la PWA no hay atestación de dispositivo. Ninguna de las APIs de atestación de Android o de Apple es accesible desde el navegador, porque sus páginas describen solicitudes de una app. El plan de declarar `attestation_level` ninguna sigue siendo coherente. MDN confirma el 28-11-2026 que con `extractable` en falso la clave no se puede exportar con `exportKey` ni con `wrapKey` (V). MDN no dice dónde se guarda la clave, así que el aislamiento en hardware sigue sin verificar (NV). La especificación WebAuthn de nivel 3 se leyó ese día (V): define la atestación, pero una passkey sincronizada no demuestra un dispositivo concreto (inferencia, NV).
 
-En la gestión de flota no hay un candidato claro. Intune tiene precio de lista verificado hoy (V), pero el de los MDM comerciales más pequeños solo viene de comparativas con cifras contradictorias (R). Entre los abiertos, el servidor de Headwind MDM tiene licencia Apache 2.0 leída hoy (V), y el núcleo de Fleet tiene licencia MIT con una carpeta `ee/` bajo licencia propia (V). Su cobertura de Android e iOS no se verificó (NV).
+En la gestión de flota no hay un candidato claro, pero ya hay precios de fuente primaria para varios. Intune tiene precio de lista verificado (V). Hexnode, Jamf, Miradore y Fleet tienen su página oficial de precios leída el 28-11-2026 (V). Entre los abiertos, el servidor de Headwind MDM tiene licencia Apache 2.0 leída (V), y el núcleo de Fleet tiene licencia MIT (V). Su carpeta `ee/` se rige por una licencia de producción que exige suscripción, así que no es código abierto utilizable (V, 28-11-2026). La cobertura de Android e iOS de Fleet no se verificó (NV).
 
-El borrado remoto tiene un límite estructural. En un terminal sin conexión, el servidor puede revocar la clave y bloquear cualquier envío, pero no puede borrar datos locales sin un agente de gestión instalado. El comando `EraseDevice` de Apple existe (V) y Android tiene `wipeData` (NV en esta sesión). Cumplir el «borrado local inmediato» de CLAUDE.md sección 5 exige MDM o aceptar que el borrado local ocurre cuando el terminal vuelve a conectarse (inferencia, NV).
+El borrado remoto tiene un límite estructural. En un terminal sin conexión, el servidor puede revocar la clave y bloquear cualquier envío, pero no puede borrar datos locales sin un agente de gestión instalado. El comando `EraseDevice` de Apple existe (V) y Android tiene `wipeData`, con sus banderas leídas el 28-11-2026 (V). Si ambos comandos se ejecutan con el terminal sin conexión sigue sin verificarse (NV). Cumplir el «borrado local inmediato» de CLAUDE.md sección 5 exige MDM o aceptar que el borrado local ocurre cuando el terminal vuelve a conectarse (inferencia, NV).
 
 Decisiones que quedan para el propietario, sin tomarlas aquí: el canal de distribución de la app nativa (Google Play o canal propio), si el parque incluirá terminales sin servicios de Google, si el MDM lo pone el cliente o Kanten, y si el borrado sin conexión es requisito o aspiración. Cada una cambia la ficha de atestación y la de kiosco.
 
@@ -38,18 +38,20 @@ Principio aplicado (D-022): el aparato es una modalidad de captura. Cada modalid
 | Play Integrity API | Android nativo | Dispositivo certificado, app de Play, licencia de cuenta | 10 000 solicitudes/día sin vincular. V | Sí si la app va por Play. V |
 | Apple App Attest | iOS nativo | Clave en Secure Enclave certificada por Apple | Precio no leído (NV) | Sí para iOS nativo, con reinstalación. V |
 | DeviceCheck (dos bits) | iOS nativo | Dos bits por dispositivo y desarrollador | Persistencia no leída (NV) | No prioritario. NV |
-| Passkey WebAuthn en PWA | Navegador | Posesión de una credencial | NV | Solo garantía baja. V (sincronización), NV (atestación) |
-| Clave WebCrypto no exportable | Navegador | Clave que no sale del navegador | MDN bloqueado (NV) | Garantía baja y declarada. NV |
+| Passkey WebAuthn en PWA | Navegador | Posesión de una credencial | Atestación leída (V). Sincronización R | Solo garantía baja. Sincronización R |
+| Clave WebCrypto no exportable | Navegador | Clave que el script no puede exportar | MDN leído el 28-11: no exportable con `exportKey` ni `wrapKey` (V). Almacenamiento NV | Garantía baja y declarada. V para la regla de exportación |
+| Device Bound Session Credentials | Chrome, Windows desde Chrome 145 | Clave de dispositivo que liga la sesión | Anuncio leído (V). Otras plataformas NV | Complemento de sesión, no identidad. Ver 3.11 |
+| Web NFC | Navegador con contexto seguro | Lectura NDEF desde la PWA | Especificación leída (V). Compatibilidad NV | Ver 3.12 |
 | Lock task mode | Android | Kiosco: solo apps en lista blanca | Requiere DPC. V | Sí para terminales gestionados. V |
 | Single App Mode | iOS supervisado | Kiosco de una app | Requiere supervisión. R | Sí con MDM. R |
 | Microsoft Intune | Multiplataforma | MDM por usuario | USD 8 por usuario/mes (Plan 1, pago anual). V | Evaluar. Precio V, funciones NV |
-| Hexnode | Multiplataforma | MDM | 1,98 a 2,20 USD por dispositivo/mes (Pro), cifras distintas. R | Evaluar. R |
-| Jamf | Apple | MDM | 12,50 USD por dispositivo/mes en paquete Mac. R | Solo si la flota es Apple. R |
-| Miradore | Multiplataforma | MDM | Cifras contradictorias, gratis hasta 50 dispositivos en una fuente. R | Revisar. R |
+| Hexnode | Multiplataforma | MDM | 2,20 (Pro), 3,20 (Enterprise) y 4,70 (Ultimate) USD por dispositivo y mes, mínimo 15. V | Evaluar. Borrado sin conexión NV |
+| Jamf | Apple, y Android en Jamf for Mobile | MDM | 12,50 USD (Mac) y 5,75 USD (móvil) por dispositivo y mes, anual, mínimo 25. V | Evaluar si la flota tiene Android. Cobertura Android R |
+| Miradore | Multiplataforma | MDM | Gratis hasta 50 dispositivos. Premium 3,30 USD mensual o 2,75 anual, por dispositivo y mes. V | Revisar. Región de datos NV |
 | Headwind MDM (servidor) | Android, iOS | MDM de código abierto | Apache 2.0. V (licencia). Funciones NV | Estudiar, no incorporar. V |
-| Fleet | Multiplataforma, foco en equipos | MDM de código abierto | Núcleo MIT, `ee/` bajo licencia propia. V | Estudiar cobertura móvil. V (licencia) |
-| Android Management API | Android | API de gestión de Google | Gratis, uso restringido a EMM. R | No como atajo. R |
-| Samsung Knox | Android Samsung | Enrolamiento, gestión, bloqueo, atestación | Precio NV. Funciones R | Módulo opcional para flota Samsung. R |
+| Fleet | Multiplataforma, foco en equipos | MDM de código abierto | Núcleo MIT (V). `ee/` exige suscripción para producción (V). Premium 7 USD por host y mes (V) | Solo el núcleo, si se estudia. Cobertura móvil NV |
+| Android Management API | Android | API de gestión de Google | Cuotas por extracto de búsqueda (R). Precio NV | No como atajo. R |
+| Samsung Knox | Android Samsung | Enrolamiento, gestión, bloqueo, atestación | Suite Enterprise, 1 año: 52,50 USD en la tienda de EE. UU. (V). Por dispositivo y funciones NV | Módulo opcional para flota Samsung. R |
 | Zebra StageNow / OEMConfig | Android Zebra | Preparación y configuración de terminales | Precio NV. Versiones mínimas R | Módulo opcional. R |
 | Apple ABM/ASM + MDM | iOS, macOS | Inscripción, supervisión, borrado remoto | Condiciones NV | Necesario para kiosco y borrado en iOS. V (existencia), NV (condiciones) |
 
@@ -65,7 +67,7 @@ Cada ficha responde a las cinco preguntas de D-024: qué es, cómo se usa, con q
 
 **Cómo se usa.** La app genera la clave en el Keystore y pide la cadena con `getCertificateChain()`. La envía a un servidor propio, que no debe validar en el mismo dispositivo. El servidor verifica las firmas, comprueba que la raíz es la de Google, consulta la lista de revocación en `https://android.googleapis.com/attestation/status` y solo confía en la primera aparición de la extensión de atestación (V, misma página). Google ofrece una biblioteca Kotlin de verificación en `github.com/android/keyattestation` (V).
 
-**Con qué se combina.** Con Remote Key Provisioning, que los dispositivos que salen con Android 16 usan de forma obligatoria y que permite revocar por dispositivo (V). Con la nueva raíz ECDSA, que empezó a firmar cadenas el 1 de febrero de 2026, así que el servidor debe incluirla (V). Con la extensión de estado de arranque y de identificadores, que no se leyó porque la especificación de `source.android.com` estaba fuera de alcance (NV). El borrador afirmaba que la atestación de identificadores (serie, IMEI) requiere ser propietario del dispositivo (NV, no releído).
+**Con qué se combina.** Con Remote Key Provisioning, que los dispositivos que salen con Android 16 usan de forma obligatoria y que permite revocar por dispositivo (V). Con la nueva raíz ECDSA, que empezó a firmar cadenas el 1 de febrero de 2026, así que el servidor debe incluirla (V). Con la extensión de estado de arranque y de identificadores: la página de `source.android.com` se leyó el 28-11-2026, pero su extracción no trajo la versión mínima ni el requisito de propietario (NV). El borrador afirmaba que la atestación de identificadores (serie, IMEI) requiere ser propietario del dispositivo, y eso sigue sin verificar (NV).
 
 **Para qué sirve.** Prueba que una clave de la app está en hardware reconocido por Google y que el sistema tenía las propiedades descritas. No prueba quién usa el dispositivo, porque la página no dice nada de la persona (inferencia, NV).
 
@@ -121,7 +123,7 @@ Cada ficha responde a las cinco preguntas de D-024: qué es, cómo se usa, con q
 
 ### 3.5 Passkeys WebAuthn y atestación en la PWA
 
-**Qué es.** Credenciales del navegador que siguen WebAuthn. La especificación de nivel 3 no se pudo leer, porque `www.w3.org` y `w3c.github.io` no resolvieron desde la sesión (NV en todos sus detalles).
+**Qué es.** Credenciales del navegador que siguen WebAuthn. La especificación de nivel 3 se leyó el 28-11-2026 en `www.w3.org/TR/webauthn-3/` (V para los puntos de atestación citados abajo). Los detalles del registro y del proveedor de credenciales no se revisaron (NV).
 
 **Cómo se usa.** Un proveedor de credenciales (Android Credential Manager, desde Android 9, según el borrador, no releído) crea la credencial. La página de Android para passkeys indica que pueden sincronizarse entre dispositivos (borrador, R).
 
@@ -131,11 +133,11 @@ Cada ficha responde a las cinco preguntas de D-024: qué es, cómo se usa, con q
 
 **Por qué sí para el nivel liviano.** Es coherente con el plan de declarar garantía baja. Es el mecanismo de sesión sin coste de hardware.
 
-**Por qué no como garantía de dispositivo.** Solo las claves de seguridad FIDO2 físicas con atestación directa o empresarial pueden identificar un modelo de autenticador, y depende de la política del navegador y del servidor (NV, no leído).
+**Por qué no como garantía de dispositivo.** La especificación dice que con atestación directa el autenticador entrega su declaración tal como la genera, y que con la empresarial puede incluir datos que lo identifican de forma única (V). La palabra «solo» del borrador no aparece en el texto leído, y la política de cada navegador no se leyó (NV).
 
 ### 3.6 Clave WebCrypto no exportable (PWA)
 
-**Qué es.** Una clave ECDSA P-256 generada con `extractable` en falso, que el navegador guarda sin permitir que el script la exporte (NV, MDN estaba bloqueado).
+**Qué es.** Una clave ECDSA P-256 generada con `extractable` en falso. MDN confirma el 28-11-2026 que con esa opción no se puede exportar con `exportKey` ni con `wrapKey` (V). MDN no dice dónde ni cómo la guarda el navegador, así que ese punto sigue sin verificar (NV).
 
 **Cómo se usa.** `crypto.subtle.generateKey` con la curva P-256 y `extractable` en falso. El servidor guarda la clave pública y valida las firmas. El plan la declara con `attestation_level` ninguna, como garantía baja y explícita (dato del encargo).
 
@@ -155,7 +157,7 @@ Cada ficha responde a las cinco preguntas de D-024: qué es, cómo se usa, con q
 
 **Control de la interfaz (V).** `setLockTaskFeatures()` permite activar Inicio, Recientes, notificaciones, información del sistema, pantalla de bloqueo y el menú de apagado. Con `DISALLOW_CREATE_WINDOWS` se evitan las superposiciones de otras apps. La página advierte que, sin el menú de apagado, el usuario normalmente no puede apagar el equipo.
 
-**Con qué se combina.** Con un DPC, que puede ser el MDM del cliente o uno propio. Con Android Enterprise en sus modos de administración, cuya lista exacta no se leyó (NV). La página de Android for enterprise confirma que hay perfil de trabajo, dispositivo dedicado y configuraciones gestionadas (V, `developer.android.com/work/overview`). Con Key Attestation y Play Integrity, para verificar el terminal.
+**Con qué se combina.** Con un DPC, que puede ser el MDM del cliente o uno propio. Con Android Enterprise en sus modos de administración. La página de dispositivos dedicados, leída el 28-11-2026, nombra el dispositivo dedicado (COSU), el totalmente gestionado y el de propiedad de la empresa, con provisión por código QR y por NFC (V, `developer.android.com/work/dpc/dedicated-devices`). La lista completa de modos sigue sin verificar (NV): la visión general de `developer.android.com/work`, leída ese día con otra pregunta, no la contiene. Con Key Attestation y Play Integrity, para verificar el terminal.
 
 **Para qué sirve.** Convierte un terminal Android en un quiosco de placa o de fichaje, con la app de Kanten como única app visible.
 
@@ -165,7 +167,7 @@ Cada ficha responde a las cinco preguntas de D-024: qué es, cómo se usa, con q
 
 ### 3.8 Single App Mode (kiosco iOS)
 
-**Qué es.** Un modo de un iPhone o iPad supervisado que deja abierta una sola app. Según las guías de los proveedores de MDM, se activa por MDM y el dispositivo vuelve a esa app tras reiniciar (R, páginas de ManageEngine y Kaspersky; las páginas de Apple no se pudieron leer).
+**Qué es.** Un modo de un iPhone o iPad supervisado que deja abierta una sola app. Según las guías de los proveedores de MDM, se activa por MDM y el dispositivo vuelve a esa app tras reiniciar (R, páginas de ManageEngine y Kaspersky). El 28-11-2026 la búsqueda devolvió un extracto de Apple sobre los ajustes de App Lock para iPhone y iPad inscritos en un servicio de gestión, y una nota de que algunas restricciones solo existen en dispositivos supervisados (R). La página completa no se pudo leer, porque los créditos se agotaron.
 
 **Cómo se usa.** El MDM envía la restricción del kiosco con el identificador de la app. Para apps que gestionan su propia entrada y salida, Apple documenta un modo autónomo (R, sin lectura directa del texto de Apple).
 
@@ -185,7 +187,7 @@ Esta ficha agrupa los candidatos a gestionar la flota. Ninguno está elegido. La
 
 **Microsoft Intune (V para el precio).** La página de Microsoft lista Plan 1 en 8 USD por usuario y mes, Plan 2 en 4 USD por usuario y mes como complemento, y la Suite en 10 USD por usuario y mes, todos con pago anual (V, `microsoft.com/en-us/security/business/microsoft-Intune-pricing`, leída el 27-11-2026, sin fecha de actualización visible). El precio es por usuario, no por dispositivo. Un terminal compartido por turnos tiene que modelarse con el usuario asignado, y eso cambia la cuenta (inferencia, NV). Las funciones de kiosco, Android Enterprise, atestación y borrado en Intune no se leyeron (NV).
 
-**Hexnode (R).** Las comparativas dan Pro en 1,98 a 2,20 USD por dispositivo y mes, Enterprise en 3,20 y Ultimate en 4,70, con cifras que no coinciden (R, SuperOps y Rework, búsqueda del 27-11). `www.hexnode.com` no resolvió. El borrador citaba región de Frankfurt (R, no releído).
+**Hexnode (V para el precio).** La página oficial, `hexnode.com/pricing/`, que redirige a `/pricing/uem/`, leída el 28-11-2026, da Pro en 2,20 USD, Enterprise en 3,20 y Ultimate en 4,70, por dispositivo y mes, con facturación mensual o anual y un mínimo de 15 dispositivos. El plan Ultra tiene precio bajo pedido. Kiosco y Android Enterprise figuran desde Pro. La tabla no muestra el borrado remoto (NV). La cifra de 1,98 USD de las comparativas no aparece en la página oficial, y el dominio `www.hexnode.com`, que el borrador daba como bloqueado, resuelve hoy. La región de Frankfurt no se releyó (NV).
 
 **Jamf (R).** Las páginas de agregadores dan 12,50 USD por dispositivo y mes en el paquete Jamf for Mac, con mínimo de 25 dispositivos y pago anual, y otras cifras para Jamf Pro que se contradicen (R). `www.jamf.com` no resolvió. Jamf se orienta a Apple (NV).
 
