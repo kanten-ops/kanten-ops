@@ -218,6 +218,30 @@ Esta ficha agrupa los candidatos a gestionar la flota. Ninguno está elegido. La
 
 **Por qué no es un requisito que se pueda prometer sin MDM.** Un terminal sin conexión y sin agente sigue teniendo sus datos locales. Esto debe decirse al cliente antes de vender la garantía.
 
+### 3.11 Device Bound Session Credentials (Chrome)
+
+**Qué es.** Un mecanismo de Chrome que liga la sesión de un sitio a una clave criptográfica del dispositivo. El navegador genera el par de claves en el inicio de sesión y guarda la privada en hardware seguro, como un TPM, cuando existe. Las cookies de sesión son de vida corta y, al caducar, Chrome demuestra que posee la clave antes de renovarlas (R, extracto de búsqueda del 28-11-2026 de `developer.chrome.com/docs/web-platform/device-bound-session-credentials`).
+
+**Plataforma.** El anuncio oficial, leído el 28-11-2026, dice que DBSC está disponible en Chrome 145 para Windows (V, `developer.chrome.com/blog/dbsc-windows-announcement`). La guía para desarrolladores no nombra plataformas en la extracción (V, lectura del 28-11-2026), así que macOS, Android e iOS quedan sin verificar (NV).
+
+**Cómo se usa.** El sitio añade el registro de la sesión en el inicio de sesión y un endpoint de renovación que Chrome llama cuando caduca la cookie corta (R, extracto de la guía). Si el dispositivo no tiene almacenamiento seguro de claves, DBSC vuelve al comportamiento normal sin romper el inicio de sesión (R, extracto).
+
+**Con qué se combina.** Con cualquier sesión web que Kanten use desde Chrome en Windows. No comparte la clave de la PWA, que es una clave WebCrypto distinta con otra garantía (inferencia, NV).
+
+**Para qué sirve.** Dificulta que una cookie robada se use desde otro equipo. No identifica a la persona ni demuestra el modelo del dispositivo (inferencia, NV).
+
+**Por qué no como base.** Hoy solo hay anuncio para Chrome en Windows. Safari en iPhone y Chrome en Android no tienen cobertura verificada, y el terminal de iPhone del propietario queda sin verificar en este mecanismo. Puede servir como capa extra en el escritorio de oficina, con garantía baja, y no sustituye a la atestación de la app nativa (inferencia, NV).
+
+### 3.12 Web NFC (lectura desde la PWA)
+
+**Qué es.** Una API del navegador para leer y escribir mensajes NDEF en etiquetas NFC. La especificación leída es un borrador de Community Group, no una Recomendación del W3C, y así se trata aquí (V, `w3c-cg.github.io/web-nfc/`, a la que redirige `w3c.github.io/web-nfc/`, leída el 28-11-2026).
+
+**Requisitos leídos.** Solo los contextos seguros pueden acceder al contenido NFC (V). El escaneo se activa desde una interacción del usuario y se pausa cuando la página pierde el foco o la pantalla se apaga (V). Los pasos del algoritmo de `scan()` y `write()` no exigen gesto de usuario (V).
+
+**Compatibilidad.** La página de MDN leída el 28-11-2026 no trajo tabla de compatibilidad, así que el soporte por navegador y plataforma sigue sin verificar (NV). Sin esa tabla no se puede decir qué aparatos de Kanten pueden leer desde la PWA.
+
+**Por qué importa.** Si el terminal no tiene Web NFC, leer placas exigirá aplicación nativa, y eso cambia el horizonte H1 de `VISION_HARDWARE.md` (inferencia, NV).
+
 ---
 
 ## 4. Correcciones al borrador
@@ -229,31 +253,68 @@ Esta ficha agrupa los candidatos a gestionar la flota. Ninguno está elegido. La
 5. Key Attestation: confirmado el calendario de la nueva raíz ECDSA (1 de febrero de 2026) y la obligatoriedad de RKP en dispositivos que salen con Android 16 (V).
 6. Managed Device Attestation: el borrador lo daba por no leído tras un 404. Hoy aparece en la sección de gestión de identidad de la documentación de Device Management (V, `developer.apple.com/documentation/devicemanagement.md`). Sus condiciones siguen sin leer (NV).
 7. Fecha de reposición de Firecrawl: el borrador decía el 27-11 a las 06:44 UTC. El error de hoy indica el 28-11 a las 06:44 UTC.
+8. Hexnode: el precio Pro es 2,20 USD por dispositivo y mes según la página oficial (V, 28-11). La cifra de 1,98 USD del borrador no aparece en esa página.
+9. Miradore: el precio de pago de Premium es 3,30 USD mensual o 2,75 anual (V, copia del 27-11). La cifra de 4 USD del borrador no es la vigente, y la URL `/pricing/` devuelve 404.
+10. Jamf: el borrador decía que Jamf se orienta solo a Apple. La página publica un precio para Jamf for Mobile, que la extracción asocia con Android sin cita, así que ese punto queda en R.
+11. Fleet: la carpeta `ee/` tiene una licencia de producción que exige suscripción (V, 28-11). No es una licencia propia de uso libre.
+12. Passkeys: la tabla de candidatos marcaba la sincronización como V y el cuerpo la marcaba como R. Queda como R, porque ninguna fuente leída la confirma.
+13. Samsung Knox: la URL `samsungknox.com/en/knox-suite` del borrador devuelve 404. El precio de la tienda de EE. UU. es 52,50 USD por licencia de un año (V), pero no sabemos si se cobra por dispositivo.
+14. Dominios: `developer.mozilla.org`, `www.w3.org`, `w3c.github.io`, `developers.google.com`, `www.samsung.com`, `www.hexnode.com`, `www.jamf.com` y `support.apple.com` resolvieron en la verificación del 28-11. El borrador los daba como bloqueados.
 
 ---
 
 ## 5. Lo que sigue sin verificar
 
-- Todas las opciones del comando `EraseDevice` y la versión mínima del comando en macOS (NV).
-- Atestación WebAuthn: formatos, preferencias `enterprise`, política del navegador (NV, W3C bloqueado).
-- Clave WebCrypto no exportable: detalle de compatibilidad por navegador (NV, MDN bloqueado).
+- Los campos del comando `EraseDevice` y si se ejecuta con el terminal sin conexión (NV). Las versiones mínimas ya son V.
+- Política de atestación de cada navegador y si acepta la preferencia `enterprise` (NV). Los formatos y preferencias de la especificación se leyeron el 28-11-2026 (V).
+- Clave WebCrypto no exportable: compatibilidad de `generateKey` con P-256 por navegador, y dónde guarda la clave el navegador (NV). La regla de exportación sí se leyó (V).
 - Persistencia de DeviceCheck ante reinstalación (NV).
-- Campo de estado de arranque verificado y atestación de identificadores en Key Attestation (NV, `source.android.com` no leído).
-- Modos de administración de Android Enterprise: totalmente gestionado, dedicado, perfil de trabajo, cuenta gestionada, y su requisito de provisión por QR o cero toques (NV, la página oficial de modos no devolvió contenido).
+- Campo de estado de arranque y atestación de identificadores en Key Attestation: la página se leyó, pero no trae la versión mínima ni el requisito de propietario (NV).
+- Lista completa de modos de administración de Android Enterprise: perfil de trabajo, cuenta gestionada y provisión por cero toques (NV). Dispositivo dedicado, totalmente gestionado y de propiedad de la empresa, con QR y NFC, sí se leyeron (V).
 - Versiones mínimas de Android para `ID_TYPE_*` (NV).
-- Condiciones de supervisión de Apple y Apple Business Manager, y el modo autónomo de Single App Mode (NV, `support.apple.com` no resolvió).
-- Precio de Android Management API y su uso permitido (R, `developers.google.com` no resolvió; la cifra viene de una comunidad y de una búsqueda).
-- Precio de Knox, Zebra, Hexnode, Jamf, Miradore y baramundi, con una fuente primaria para cada uno (R o NV).
-- Funciones de kiosco, atestación y borrado de Intune, Hexnode, Jamf y Miradore (NV).
-- Licencia del agente Android de Headwind y de la carpeta `ee/` de Fleet (NV).
+- Condiciones de supervisión de Apple, de Apple Business Manager y el modo autónomo de Single App Mode (NV). El extracto de Apple sobre App Lock quedó sin leer por falta de créditos (R).
+- Precio y uso permitido de Android Management API (R). El dominio resuelve hoy, pero la página de uso permitido no se pudo leer.
+- Precio de Knox Suite Essentials y de los planes Knox por dispositivo (R o NV), y de Zebra y baramundi (R o NV). Hexnode, Jamf, Miradore, Fleet y Knox Suite Enterprise tienen fuente primaria (V).
+- Funciones de kiosco, atestación y borrado de Intune, Jamf y Miradore (NV). En Hexnode, kiosco y Android Enterprise figuran en la tabla de planes (V), y el borrado remoto no (NV).
+- Licencia del agente Android de Headwind (NV). La carpeta `ee/` de Fleet ya se leyó (V).
+- Borrado sin conexión en Hexnode, Jamf, Miradore y Fleet, y si los comandos MDM de Apple se encolan cuando el terminal está apagado o fuera de cobertura (NV). No se pudo leer por falta de créditos.
 - Cobertura de Android e iOS de Fleet (NV).
 - Soberanía de datos de los MDM europeos y de los servicios de Apple y Google (R, del borrador, sin contrato leído, NV para el análisis RGPD).
 - Atestación en terminales sin Google Play Services, y si Play Integrity funciona en ellos (NV).
 - Comportamiento offline de App Attest, de la verificación de aserciones y de Play Integrity (NV, inferencia).
-- Chrome Device Bound Session Credentials y otros mecanismos de vinculación de sesión a dispositivo en el navegador (no investigado).
+- Cobertura de Device Bound Session Credentials fuera de Windows, y sus requisitos de hardware (NV). Otros mecanismos de vinculación de sesión no se investigaron.
 
 ## 6. Lo que no pude comprobar
 
-Firecrawl no tenía créditos, así que todas las búsquedas y lecturas se hicieron con WebFetch y WebSearch. Estos dominios no resolvieron desde la sesión: `developer.mozilla.org`, `developers.google.com`, `www.w3.org`, `w3c.github.io`, `docs.samsungknox.com`, `www.samsung.com`, `www.hexnode.com`, `www.jamf.com` y `support.apple.com`. Para desbloquear estas fuentes, hay que permitirlas en la configuración de red de la sesión y repetir la lectura. Ninguna cifra de estos dominios se ha tomado como V.
+Firecrawl no tenía créditos el 27-11-2026. El 28-11-2026 sí los tuvo: se leyeron 23 páginas y se hicieron 6 búsquedas. Después se agotaron, y las 7 llamadas restantes fueron rechazadas sin ejecutarse. Los dominios que el 27-11 no resolvieron ahora sí resuelven, con estas excepciones: `samsungknox.com/en/knox-suite` y `miradore.com/pricing/` devuelven 404, y `docs.samsungknox.com` no trae los planes en la extracción. Las cifras que vienen solo de un extracto de búsqueda siguen marcadas R.
 
-Tampoco pude leer la página de opciones de `EraseDevice`, porque Apple sirve esa documentación con contenido dinámico y solo devolvió metadatos. Hay que repetirlo en un navegador o con Firecrawl cuando vuelva el cupo.
+La página de `EraseDeviceCommand` sí se leyó el 28-11-2026, pero no lista los campos del comando, y hay que leerla en un navegador o con Firecrawl. El aviso del servicio indica que la cuota diaria se repone el 29-11-2026 a las 06:44 UTC. Quedan pendientes siete lecturas: la supervisión del modo perdido y de App Lock en Apple, el borrado sin conexión de Hexnode, Jamf, Miradore y Fleet, si los comandos MDM de Apple se encolan, la licencia del agente de Headwind y la página de uso permitido de Android Management API.
+
+## Verificado el 28-11-2026
+
+Lecturas hechas con Firecrawl. «Caché» indica que el servicio devolvió una copia guardada con esa fecha, y «en vivo» que la copia era de ese mismo día. Las marcas de la tabla son las que aplican a cada dato.
+
+| Fuente (URL) | Copia | Resultado | Marca |
+|---|---|---|---|
+| MDN, `SubtleCrypto.generateKey` (`developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey`) | caché 27-11 | `extractable` decide si la clave se exporta con `exportKey` o `wrapKey` | V |
+| W3C, WebAuthn nivel 3 (`www.w3.org/TR/webauthn-3/`) | caché 27-11 | Valores none, indirect, direct y enterprise; enterprise puede incluir datos que identifican al autenticador | V |
+| W3C CG, Web NFC (`w3c.github.io/web-nfc/`, redirige a `w3c-cg.github.io`) | en vivo | Contexto seguro; escaneo activado por interacción; pausa sin foco | V |
+| MDN, Web NFC API (`developer.mozilla.org/en-US/docs/Web/API/Web_NFC_API`) | caché 27-11 | Sin tabla de compatibilidad ni requisito de gesto | NV |
+| Apple, `EraseDeviceCommand` | en vivo | iOS 4.0, iPadOS 4.0, macOS 10.7, tvOS 10.2, visionOS 1.1 y watchOS 10; sin campos | V (versiones), NV (campos) |
+| Apple, `EnableLostModeCommand` | en vivo | iOS 9.3 o posterior; mensaje y número en la pantalla de bloqueo | V (versión y función), NV (supervisión) |
+| Android, `DevicePolicyManager` (referencia) | caché 28-11 | Banderas de `wipeData` con nivel de API; `WIPE_EUICC` atribuido a `wipeDevice(int)` | V |
+| Android, Key and ID attestation (`source.android.com/docs/security/features/keystore/attestation`) | caché 27-11 | Sin versión mínima ni requisito de propietario | NV |
+| Android, dispositivos dedicados (`developer.android.com/work/dpc/dedicated-devices`) | caché 27-11 | COSU, totalmente gestionado, propiedad de la empresa; provisión QR y NFC | V |
+| Android, visión general (`developer.android.com/work`) | en vivo | No contiene la lista de modos | V (solo la ausencia) |
+| Hexnode, precios (`hexnode.com/pricing/`, redirige a `/pricing/uem/`) | en vivo | Pro 2,20; Enterprise 3,20; Ultimate 4,70; Ultra a consultar; mínimo 15; USD | V |
+| Jamf, precios (`jamf.com/pricing/`) | caché 27-11 | Jamf for Mac 12,50; Jamf for Mobile 5,75; Jamf Now desde 4; mínimo 25 | V (precio), R (Android) |
+| Miradore, planes (`miradore.com/plans-pricing/`) | caché 27-11 | Gratis hasta 50 tras 14 días; Premium 3,30 o 2,75 anual; Premium+ 4,75 o 3,95 | V |
+| Miradore, `miradore.com/pricing/` | caché 26-11 | 404 | Sin dato |
+| Fleet, precios (`fleetdm.com/pricing`) | caché 27-11 | Free 0; Premium 7 por host y mes; el plan gratuito no nombra sistemas | V (precio), NV (cobertura) |
+| Fleet, licencia EE (`github.com/fleetdm/fleet/blob/main/ee/LICENSE`) | en vivo | Producción solo con suscripción EE | V |
+| Samsung, `samsungknox.com/en/knox-suite` | en vivo | 404 | Sin dato |
+| Samsung, tienda de EE. UU., Knox Suite Enterprise 1 año (`samsung.com/us/business/software/knox/`) | en vivo | 52,50 USD por licencia de un año; funciones no visibles | V (precio), NV (funciones y alcance por dispositivo) |
+| Samsung, `docs.samsungknox.com` licencias (dos lecturas) | caché 26-11 y en vivo | No trae planes ni tipos de licencia en la extracción | NV |
+| Chrome, anuncio de DBSC (`developer.chrome.com/blog/dbsc-windows-announcement`) | en vivo | Chrome 145 en Windows | V |
+| Chrome, guía de DBSC (`developer.chrome.com/docs/web-platform/device-bound-session-credentials`) | caché 27-11 | No nombra plataformas en la extracción | NV |
+| Búsquedas: Knox Essentials, Knox Platform for Enterprise, App Lock, Android Management API, pasos de DBSC, modos de Android | extractos | Precios de Knox Essentials (30 USD por año) y de Knox Platform for Enterprise gratis desde el 1 de julio de 2021; cuotas de la API de Android Management | R |
