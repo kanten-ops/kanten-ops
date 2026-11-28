@@ -8,11 +8,14 @@
 <button id="crear">Crear 50 eventos</button>
 <button id="subir">Subir pendientes</button>
 <button id="estado">Ver estado</button>
+<button id="reiniciar">Reiniciar la prueba en este teléfono</button>
 <pre id="salida">Sin datos todavía.</pre>
 <script type="module">
 import { abrir, crear, contar, subir, eventoDePrueba } from './cola.js';
 const db = abrir(); const o = document.getElementById('salida');
-const ver = async (extra = {}) => { o.textContent = JSON.stringify({ ...(await contar(db)), ...extra, enLinea: navigator.onLine }, null, 2); };
+const servidor = async () => { try { const r = await fetch('/estado', { cache: 'no-store' }); return await r.json(); } catch { return 'sin conexión'; } };
+const ver = async (extra = {}) => { o.textContent = JSON.stringify({ ...(await contar(db)), ...extra, enLinea: navigator.onLine, servidor: await servidor() }, null, 2); };
+document.getElementById('reiniciar').onclick = async () => { if (confirm('Borra los eventos de prueba de este teléfono. ¿Seguro?')) { await db.delete(); location.reload(); } };
 document.getElementById('crear').onclick = async () => { const t = performance.now(); for (let i = 0; i < 50; i++) await crear(db, eventoDePrueba(i)); await ver({ msCrear50: Math.round(performance.now() - t) }); };
 document.getElementById('subir').onclick = async () => { await ver({ resultado: await subir(db) }); };
 document.getElementById('estado').onclick = () => ver();

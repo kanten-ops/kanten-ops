@@ -32,6 +32,10 @@ export function crearServidor({ perdidaDeRespuesta = 0, semilla = 7 } = {}) {
       res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ estado }));
       return;
     }
+    if (req.method === 'GET' && url.pathname === '/estado') {
+      res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ ...stats, distintos: vistos.size }));
+      return;
+    }
     const f = estaticos[url.pathname];
     if (!f) { res.writeHead(404).end(); return; }
     res.writeHead(200, { 'content-type': f[1] + '; charset=utf-8' }).end(await readFile(path.join(aqui, f[0])));

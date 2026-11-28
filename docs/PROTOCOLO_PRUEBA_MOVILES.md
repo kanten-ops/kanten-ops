@@ -51,3 +51,7 @@ Cualquier mensaje de error o comportamiento raro, tal cual lo ve en pantalla. Co
 ## Al terminar
 
 En ambas ventanas de Terminal, Ctrl+C. Con eso el túnel y el servidor se cierran.
+
+## Cambios del 28-11-2026 tras la primera prueba en iPhone
+
+Ver estado muestra ahora también lo que contó el servidor (`servidor.distintos` son los eventos distintos que recibió; debe coincidir con `enviados` de la página, sumando todos los teléfonos que hayan subido). El botón «Reiniciar la prueba en este teléfono» vacía la cola del teléfono para repetir desde cero. Para tener estos cambios hay que parar el servidor (Ctrl+C en su ventana), ejecutar `git pull origin claude/eager-dijkstra-a4k5is` y volver a lanzar `npm run servir`. El túnel puede seguir encendido.
