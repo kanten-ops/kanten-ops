@@ -540,12 +540,15 @@ select ledger.sellar_lote(tests.id('tenant-b'), 2);
 select ledger.sellar_lote(tests.id('tenant-b'), 2);
 select is((select count(*) from ledger.lote where tenant_id = tests.id('tenant-b')), 2::bigint, 'dos lotes de dos eventos en el cliente B');
 select throws_ok($$select ledger.crear_punto_control(tests.id('tenant-b'), 3)$$, '22023', null, 'un punto de control solo se crea al final de un lote');
+-- La cabecera se publica ANTES de crear el punto de control: el orden es parte del respaldo.
+select ledger.publicar_cabecera(tests.id('tenant-b'), 'retencion', 2) as cab_cp \gset
 select ledger.crear_punto_control(tests.id('tenant-b'), 2);
 
 -- Sin cabecera publicada del punto de control, retirar el principio no verifica (hallazgo de la
 -- revisión externa: era indistinguible de borrar el principio de la cadena).
 savepoint s12a;
 set local session_replication_role = replica;
+delete from ledger.cabecera_externa where tenant_id = tests.id('tenant-b') and seq = 2;
 delete from ledger.evento_clave where tenant_id = tests.id('tenant-b') and seq <= 2;
 delete from ledger.evento where tenant_id = tests.id('tenant-b') and seq <= 2;
 set local session_replication_role = origin;
@@ -553,7 +556,17 @@ select is((ledger.verificar_cadena(tests.id('tenant-b'))) -> 'primera_discrepanc
   'retirar el principio con un punto de control sin cabecera publicada no verifica');
 rollback to savepoint s12a;
 
-select ledger.publicar_cabecera(tests.id('tenant-b'), 'retencion', 2) as cab_cp \gset
+-- Una cabecera de la base registrada DESPUÉS del punto de control no lo respalda.
+savepoint s12b;
+select ledger.publicar_cabecera(tests.id('tenant-b'), 'tarde', 2);
+set local session_replication_role = replica;
+delete from ledger.cabecera_externa where tenant_id = tests.id('tenant-b') and seq = 2 and destino = 'retencion';
+delete from ledger.evento_clave where tenant_id = tests.id('tenant-b') and seq <= 2;
+delete from ledger.evento where tenant_id = tests.id('tenant-b') and seq <= 2;
+set local session_replication_role = origin;
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) -> 'primera_discrepancia' ->> 'motivo', 'punto_de_control_sin_cabecera_publicada',
+  'una cabecera de la base publicada después del punto de control no lo respalda');
+rollback to savepoint s12b;
 
 savepoint s12;
 set local session_replication_role = replica;
@@ -576,8 +589,8 @@ rollback to savepoint s13;
 
 savepoint s14;
 select ledger.sellar_lote(tests.id('tenant-b'), 10);
-select ledger.crear_punto_control(tests.id('tenant-b'), (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
 select ledger.publicar_cabecera(tests.id('tenant-b'), 'retencion-2', (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
+select ledger.crear_punto_control(tests.id('tenant-b'), (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
 set local session_replication_role = replica;
 delete from ledger.evento_clave where tenant_id = tests.id('tenant-b');
 delete from ledger.evento where tenant_id = tests.id('tenant-b');
@@ -586,6 +599,19 @@ select is((ledger.ingerir(tests.id('tenant-b'), tests.contenido_servidor(24, 'b1
   (select (max(seq) + 1)::text from ledger.punto_control where tenant_id = tests.id('tenant-b')), 'tras retirar todo, la secuencia continúa desde el punto de control');
 select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'y la cadena sigue verificando');
 rollback to savepoint s14;
+
+-- 14a. Bifurcación con un sucesor que encadena con el primer evento de la posición.
+select tests.actuar('dispatcher', 'a');
+select tests.ing(tests.contenido(tests.id('f1'), 1, 'a1'));
+select tests.ing(tests.contenido(tests.id('f1'), 2, 'a1'));
+select tests.ing(jsonb_set(tests.contenido(tests.id('f1'), 2, 'a1')::jsonb, '{event_id}', to_jsonb(md5('f1-otro')::uuid::text))::text);
+select is((tests.ing(tests.contenido(tests.id('f1'), 3, 'a1'))) ->> 'cadena_dispositivo', 'continua', 'el sucesor del primero de una posición bifurcada es continuo al llegar');
+reset role;
+select is((select count(*) from jsonb_array_elements(ledger.verificar_cadena(tests.id('tenant-a')) -> 'alertas_dispositivo') a
+            where a ->> 'device_id' = tests.id('f1')::text and a ->> 'tipo' = 'enlace_roto'), 0::bigint,
+  'y el verificador no da un falso enlace roto por la bifurcación');
+select is((select count(*) from jsonb_array_elements(ledger.verificar_cadena(tests.id('tenant-a')) -> 'alertas_dispositivo') a
+            where a ->> 'device_id' = tests.id('f1')::text and a ->> 'tipo' = 'bifurcacion'), 1::bigint, 'pero sí informa de la bifurcación');
 
 -- 14. Cambios tras la revisión externa independiente ------------------------------------------------------
 -- 1.2: un claim vigente no basta cuando la persona ya no tiene el rol.
@@ -608,15 +634,35 @@ alter table core.trabajador add column nombre_claro text;
 update core.trabajador set nombre_claro = 'Juan Perez', estado = 'baja' where id = tests.id('tr-a3');
 select is((select count(*) from ledger.auditoria_admin where despues like '%Juan Perez%' or antes like '%Juan Perez%'), 0::bigint,
   'una columna nueva con datos personales no entra en la auditoría que no se puede borrar');
-select is((select count(*) from ledger.auditoria_admin where objeto = 'core.trabajador' and (despues like '%worker_ref%' or despues like '%user_id%')), 0::bigint,
-  'ni el seudónimo ni la cuenta del trabajador');
+select is((select count(*) from ledger.auditoria_admin where objeto = 'core.trabajador' and (despues like '%worker_ref%' or despues like '%"user_id"%')), 0::bigint,
+  'ni el seudónimo ni la cuenta en claro del trabajador');
+select is((select count(*) from ledger.auditoria_admin where coalesce(despues, antes)::jsonb ? 'tenant_id' is not true), 0::bigint,
+  'toda fila de auditoría trae las columnas esperadas: una lista mal escrita no falla en silencio');
 select is((select despues::jsonb ->> 'estado' from ledger.auditoria_admin where objeto = 'core.trabajador' order by seq desc limit 1), 'baja',
   'pero sí queda lo que se audita: el estado');
+-- Reasignar un trabajador a otra cuenta deja rastro (con la huella de la cuenta, no en claro).
+update core.trabajador set user_id = tests.id('user-dispatcher-a') where id = tests.id('tr-a2');
+select isnt((select antes::jsonb ->> 'cuenta' from ledger.auditoria_admin where objeto = 'core.trabajador' order by seq desc limit 1),
+            (select despues::jsonb ->> 'cuenta' from ledger.auditoria_admin where objeto = 'core.trabajador' order by seq desc limit 1),
+  'reasignar la cuenta de un trabajador deja un rastro distinguible');
 
 -- 1.5: el seudónimo y el cliente de un trabajador no cambian.
 select is(tests.intentar_sql(format('update core.trabajador set worker_ref = gen_random_uuid() where id = %L', tests.id('tr-a1'))), '42501', 'worker_ref de un trabajador no se modifica');
 select is(tests.intentar_sql(format('update core.trabajador set tenant_id = %L where id = %L', tests.id('tenant-b'), tests.id('tr-a1'))), '42501', 'ni su cliente');
 select is(tests.intentar_sql(format('update core.trabajador set estado = %L where id = %L', 'baja', tests.id('tr-a2'))), 'ok', 'otros cambios, como darlo de baja, siguen permitidos');
+
+-- Todo el libro retirado con un punto de control sin cabecera tampoco verifica.
+savepoint s17;
+select ledger.sellar_lote(tests.id('tenant-b'), 100);
+select ledger.crear_punto_control(tests.id('tenant-b'), (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
+set local session_replication_role = replica;
+delete from ledger.cabecera_externa where tenant_id = tests.id('tenant-b');
+delete from ledger.evento_clave where tenant_id = tests.id('tenant-b');
+delete from ledger.evento where tenant_id = tests.id('tenant-b');
+set local session_replication_role = origin;
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) -> 'primera_discrepancia' ->> 'motivo', 'punto_de_control_sin_cabecera_publicada',
+  'retirar todo el libro con un punto de control sin cabecera publicada tampoco verifica');
+rollback to savepoint s17;
 
 -- Estado final: tras todo lo anterior, los dos clientes siguen verificando.
 select is((ledger.verificar_cadena(tests.id('tenant-a'))) ->> 'ok', 'true', 'al terminar, la cadena del cliente A verifica');

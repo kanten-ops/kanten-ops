@@ -70,7 +70,7 @@ Tres cosas, en este orden. Primero, decir si la fórmula del hash y el contrato 
 Hace falta PostgreSQL 16 con pgTAP y `pg_prove`, y Node 22.
 
 ```
-scripts/db-test.sh                       # 467 comprobaciones, con un PostgreSQL temporal
+scripts/db-test.sh                       # 489 comprobaciones, con un PostgreSQL temporal
 scripts/db-test-restauracion.sh          # volcar, restaurar y verificar el libro
 scripts/db-bench-ledger.sh 10 8 50000    # concurrencia y tiempo de verificación
 node --test "scripts/*.test.mjs"         # vectores y segunda implementación en Node
@@ -114,7 +114,7 @@ Una migración (`supabase/migrations/20261127000100_libro_inmutable.sql`) con el
 
 ## Qué garantiza [V]
 
-Sobre un PostgreSQL 16 con un entorno simulado de Supabase, 482 comprobaciones pasan (308 de la 1.1 y 174 nuevas), más cuatro pruebas de las propias reglas en Node y dos scripts de integración.
+Sobre un PostgreSQL 16 con un entorno simulado de Supabase, 489 comprobaciones pasan (308 de la 1.1 y 181 nuevas), más cuatro pruebas de las propias reglas en Node y dos scripts de integración.
 
 * **Cero modificaciones aceptadas (L1-S-19, S-20).** Ningún rol de la API, ni el de servicio, ni los cinco de la aplicación, actualiza, borra, vacía o inserta en las tablas del libro. El propietario tampoco: lo impide un disparador en cada tabla y en cada partición, también al vaciar una partición directamente. Vaciar `lote` lo impide además la clave foránea de `sello`.
 * **Una alteración hecha como propietario se detecta (L1-S-21).** Cambiar un evento, cambiar un evento y recalcular su hash, borrar uno intermedio, cambiar una columna sin tocar el contenido, cambiar la firma o su marca de verificación, alterar la raíz de un lote o corromper el contenido se detectan, y el verificador informa del primer evento afectado sin fallar. Reescribir la cola entera con hashes coherentes pasa la verificación interna, y solo lo delata una cabecera guardada fuera de la base. Truncar la cola se detecta con esa misma cabecera.
@@ -134,7 +134,9 @@ Los tres revisores aportaron más de treinta puntos entre hallazgos, huecos y de
 
 ## Revisión externa independiente
 
-Después de este informe, un agente de IA con contexto limpio y sin intervención de ninguna persona técnica leyó el paquete completo (`docs/PAQUETE_REVISION_LIBRO.md`), reprodujo ataques y concluyó que firmaría la fórmula del hash pero **no todavía el contrato del evento**. Se corrigieron sus cinco hallazgos principales (D-033): la bifurcación ya no descarta evidencia, el punto de control de retención exige una cabecera publicada, los campos declarados por el cliente se nombran como tales, la auditoría usa una lista blanca de columnas, y escribir o leer exige que el rol siga vigente. También se impidió modificar el seudónimo y el cliente de un trabajador. Cada corrección tiene su prueba y su mutante, y la suite pasó de 467 a 482 comprobaciones. Lo que dejó para el final está en D-033. **Esa lectura corrigió el diseño, pero sigue siendo de una IA, y no sustituye la de una persona técnica**, que el plan exige antes de datos reales.
+Después de este informe, un agente de IA con contexto limpio y sin intervención de ninguna persona técnica leyó el paquete completo (`docs/PAQUETE_REVISION_LIBRO.md`), reprodujo ataques y concluyó que firmaría la fórmula del hash pero **no todavía el contrato del evento**. Se corrigieron sus cinco hallazgos principales (D-033): la bifurcación ya no descarta evidencia, el punto de control de retención exige una cabecera publicada, los campos declarados por el cliente se nombran como tales, la auditoría usa una lista blanca de columnas, y escribir o leer exige que el rol siga vigente. También se impidió modificar el seudónimo y el cliente de un trabajador. Cada corrección tiene su prueba y su mutante, y la suite pasó de 467 a 482 comprobaciones.
+
+Una segunda lectura de IA, limitada a esos cambios, no halló regresiones y señaló cinco puntos (D-035). Se corrigieron cuatro: el falso enlace roto tras una bifurcación, la cuenta del trabajador ausente de la auditoría (ahora como huella), el respaldo del punto de control cuando se retira todo el libro, y la cabecera de la base registrada después del punto de control que contaba como respaldo. La suite pasó a 489 comprobaciones y los cuatro arreglos tienen mutante. El quinto punto, que un dispositivo sin autenticar puede manipular el estado de su propia cadena, **no se puede cerrar hasta la 1.3**, que verifica la firma. Siguen sin resolver, por pertenecer a la 1.3 y la 1.5, el rechazo sin rastro de eventos de un rol dado de baja, la falta de tope a la bifurcación, el límite de 200 alertas sin orden y la auditoría ante un cambio de cliente. Lo que dejó para el final está en D-033. **Esa lectura corrigió el diseño, pero sigue siendo de una IA, y no sustituye la de una persona técnica**, que el plan exige antes de datos reales.
 
 ## Lo que no pude comprobar [NV]
 
@@ -723,12 +725,15 @@ select ledger.sellar_lote(tests.id('tenant-b'), 2);
 select ledger.sellar_lote(tests.id('tenant-b'), 2);
 select is((select count(*) from ledger.lote where tenant_id = tests.id('tenant-b')), 2::bigint, 'dos lotes de dos eventos en el cliente B');
 select throws_ok($$select ledger.crear_punto_control(tests.id('tenant-b'), 3)$$, '22023', null, 'un punto de control solo se crea al final de un lote');
+-- La cabecera se publica ANTES de crear el punto de control: el orden es parte del respaldo.
+select ledger.publicar_cabecera(tests.id('tenant-b'), 'retencion', 2) as cab_cp \gset
 select ledger.crear_punto_control(tests.id('tenant-b'), 2);
 
 -- Sin cabecera publicada del punto de control, retirar el principio no verifica (hallazgo de la
 -- revisión externa: era indistinguible de borrar el principio de la cadena).
 savepoint s12a;
 set local session_replication_role = replica;
+delete from ledger.cabecera_externa where tenant_id = tests.id('tenant-b') and seq = 2;
 delete from ledger.evento_clave where tenant_id = tests.id('tenant-b') and seq <= 2;
 delete from ledger.evento where tenant_id = tests.id('tenant-b') and seq <= 2;
 set local session_replication_role = origin;
@@ -736,7 +741,17 @@ select is((ledger.verificar_cadena(tests.id('tenant-b'))) -> 'primera_discrepanc
   'retirar el principio con un punto de control sin cabecera publicada no verifica');
 rollback to savepoint s12a;
 
-select ledger.publicar_cabecera(tests.id('tenant-b'), 'retencion', 2) as cab_cp \gset
+-- Una cabecera de la base registrada DESPUÉS del punto de control no lo respalda.
+savepoint s12b;
+select ledger.publicar_cabecera(tests.id('tenant-b'), 'tarde', 2);
+set local session_replication_role = replica;
+delete from ledger.cabecera_externa where tenant_id = tests.id('tenant-b') and seq = 2 and destino = 'retencion';
+delete from ledger.evento_clave where tenant_id = tests.id('tenant-b') and seq <= 2;
+delete from ledger.evento where tenant_id = tests.id('tenant-b') and seq <= 2;
+set local session_replication_role = origin;
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) -> 'primera_discrepancia' ->> 'motivo', 'punto_de_control_sin_cabecera_publicada',
+  'una cabecera de la base publicada después del punto de control no lo respalda');
+rollback to savepoint s12b;
 
 savepoint s12;
 set local session_replication_role = replica;
@@ -759,8 +774,8 @@ rollback to savepoint s13;
 
 savepoint s14;
 select ledger.sellar_lote(tests.id('tenant-b'), 10);
-select ledger.crear_punto_control(tests.id('tenant-b'), (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
 select ledger.publicar_cabecera(tests.id('tenant-b'), 'retencion-2', (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
+select ledger.crear_punto_control(tests.id('tenant-b'), (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
 set local session_replication_role = replica;
 delete from ledger.evento_clave where tenant_id = tests.id('tenant-b');
 delete from ledger.evento where tenant_id = tests.id('tenant-b');
@@ -769,6 +784,19 @@ select is((ledger.ingerir(tests.id('tenant-b'), tests.contenido_servidor(24, 'b1
   (select (max(seq) + 1)::text from ledger.punto_control where tenant_id = tests.id('tenant-b')), 'tras retirar todo, la secuencia continúa desde el punto de control');
 select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'y la cadena sigue verificando');
 rollback to savepoint s14;
+
+-- 14a. Bifurcación con un sucesor que encadena con el primer evento de la posición.
+select tests.actuar('dispatcher', 'a');
+select tests.ing(tests.contenido(tests.id('f1'), 1, 'a1'));
+select tests.ing(tests.contenido(tests.id('f1'), 2, 'a1'));
+select tests.ing(jsonb_set(tests.contenido(tests.id('f1'), 2, 'a1')::jsonb, '{event_id}', to_jsonb(md5('f1-otro')::uuid::text))::text);
+select is((tests.ing(tests.contenido(tests.id('f1'), 3, 'a1'))) ->> 'cadena_dispositivo', 'continua', 'el sucesor del primero de una posición bifurcada es continuo al llegar');
+reset role;
+select is((select count(*) from jsonb_array_elements(ledger.verificar_cadena(tests.id('tenant-a')) -> 'alertas_dispositivo') a
+            where a ->> 'device_id' = tests.id('f1')::text and a ->> 'tipo' = 'enlace_roto'), 0::bigint,
+  'y el verificador no da un falso enlace roto por la bifurcación');
+select is((select count(*) from jsonb_array_elements(ledger.verificar_cadena(tests.id('tenant-a')) -> 'alertas_dispositivo') a
+            where a ->> 'device_id' = tests.id('f1')::text and a ->> 'tipo' = 'bifurcacion'), 1::bigint, 'pero sí informa de la bifurcación');
 
 -- 14. Cambios tras la revisión externa independiente ------------------------------------------------------
 -- 1.2: un claim vigente no basta cuando la persona ya no tiene el rol.
@@ -791,15 +819,35 @@ alter table core.trabajador add column nombre_claro text;
 update core.trabajador set nombre_claro = 'Juan Perez', estado = 'baja' where id = tests.id('tr-a3');
 select is((select count(*) from ledger.auditoria_admin where despues like '%Juan Perez%' or antes like '%Juan Perez%'), 0::bigint,
   'una columna nueva con datos personales no entra en la auditoría que no se puede borrar');
-select is((select count(*) from ledger.auditoria_admin where objeto = 'core.trabajador' and (despues like '%worker_ref%' or despues like '%user_id%')), 0::bigint,
-  'ni el seudónimo ni la cuenta del trabajador');
+select is((select count(*) from ledger.auditoria_admin where objeto = 'core.trabajador' and (despues like '%worker_ref%' or despues like '%"user_id"%')), 0::bigint,
+  'ni el seudónimo ni la cuenta en claro del trabajador');
+select is((select count(*) from ledger.auditoria_admin where coalesce(despues, antes)::jsonb ? 'tenant_id' is not true), 0::bigint,
+  'toda fila de auditoría trae las columnas esperadas: una lista mal escrita no falla en silencio');
 select is((select despues::jsonb ->> 'estado' from ledger.auditoria_admin where objeto = 'core.trabajador' order by seq desc limit 1), 'baja',
   'pero sí queda lo que se audita: el estado');
+-- Reasignar un trabajador a otra cuenta deja rastro (con la huella de la cuenta, no en claro).
+update core.trabajador set user_id = tests.id('user-dispatcher-a') where id = tests.id('tr-a2');
+select isnt((select antes::jsonb ->> 'cuenta' from ledger.auditoria_admin where objeto = 'core.trabajador' order by seq desc limit 1),
+            (select despues::jsonb ->> 'cuenta' from ledger.auditoria_admin where objeto = 'core.trabajador' order by seq desc limit 1),
+  'reasignar la cuenta de un trabajador deja un rastro distinguible');
 
 -- 1.5: el seudónimo y el cliente de un trabajador no cambian.
 select is(tests.intentar_sql(format('update core.trabajador set worker_ref = gen_random_uuid() where id = %L', tests.id('tr-a1'))), '42501', 'worker_ref de un trabajador no se modifica');
 select is(tests.intentar_sql(format('update core.trabajador set tenant_id = %L where id = %L', tests.id('tenant-b'), tests.id('tr-a1'))), '42501', 'ni su cliente');
 select is(tests.intentar_sql(format('update core.trabajador set estado = %L where id = %L', 'baja', tests.id('tr-a2'))), 'ok', 'otros cambios, como darlo de baja, siguen permitidos');
+
+-- Todo el libro retirado con un punto de control sin cabecera tampoco verifica.
+savepoint s17;
+select ledger.sellar_lote(tests.id('tenant-b'), 100);
+select ledger.crear_punto_control(tests.id('tenant-b'), (select max(seq_hasta) from ledger.lote where tenant_id = tests.id('tenant-b')));
+set local session_replication_role = replica;
+delete from ledger.cabecera_externa where tenant_id = tests.id('tenant-b');
+delete from ledger.evento_clave where tenant_id = tests.id('tenant-b');
+delete from ledger.evento where tenant_id = tests.id('tenant-b');
+set local session_replication_role = origin;
+select is((ledger.verificar_cadena(tests.id('tenant-b'))) -> 'primera_discrepancia' ->> 'motivo', 'punto_de_control_sin_cabecera_publicada',
+  'retirar todo el libro con un punto de control sin cabecera publicada tampoco verifica');
+rollback to savepoint s17;
 
 -- Estado final: tras todo lo anterior, los dos clientes siguen verificando.
 select is((ledger.verificar_cadena(tests.id('tenant-a'))) ->> 'ok', 'true', 'al terminar, la cadena del cliente A verifica');
@@ -1409,6 +1457,17 @@ begin
   if tg_op <> 'DELETE' then
     select jsonb_object_agg(e.key, e.value)::text into v_despues from jsonb_each(to_jsonb(new)) e where e.key = any (tg_argv);
   end if;
+  -- La cuenta que autoriza a un operario a escribir por un trabajador es lo que más importa
+  -- auditar, y a la vez enlaza persona y seudónimo. Se guarda su huella SHA-256: permite ver que
+  -- la cuenta cambió y de quién fue sin guardar el identificador en claro.
+  if tg_table_name = 'trabajador' then
+    if tg_op <> 'INSERT' then
+      v_antes := (coalesce(v_antes, '{}')::jsonb || jsonb_build_object('cuenta', encode(sha256(convert_to(coalesce(old.user_id::text, ''), 'UTF8')), 'hex')))::text;
+    end if;
+    if tg_op <> 'DELETE' then
+      v_despues := (coalesce(v_despues, '{}')::jsonb || jsonb_build_object('cuenta', encode(sha256(convert_to(coalesce(new.user_id::text, ''), 'UTF8')), 'hex')))::text;
+    end if;
+  end if;
   -- Un superadministrador de plataforma no tiene tenant: sus altas no entran en una cadena de
   -- cliente. Queda como hueco conocido del informe de la subetapa.
   if tg_op <> 'INSERT' and old.tenant_id is not null then
@@ -1786,6 +1845,22 @@ begin
 end
 $$;
 
+-- Respaldo de un punto de control: una cabecera aportada desde fuera (fuerte), o una cabecera de
+-- la propia base registrada ANTES de crear el punto (débil, porque ambas viven en la misma base).
+create function ledger.respaldo_punto_control(p_tenant uuid, p_seq bigint, p_hash bytea, p_creado timestamptz, p_externas jsonb)
+returns text
+language sql stable set search_path = ''
+as $$
+  select case
+    when exists (select 1 from jsonb_array_elements(coalesce(p_externas, '[]'::jsonb)) j
+                  where (j.value ->> 'seq')::bigint = p_seq and decode(j.value ->> 'hash', 'hex') = p_hash)
+      then 'cabecera_externa_aportada'
+    when exists (select 1 from ledger.cabecera_externa ce
+                  where ce.tenant_id = p_tenant and ce.seq = p_seq and ce.hash = p_hash and ce.registrada_en <= p_creado)
+      then 'cabecera_en_la_base'
+    else 'ninguna' end
+$$;
+
 -- Anota una discrepancia en la lista, con tope de 50 entradas.
 create function ledger.anotar(p_lista jsonb, p_seq bigint, p_motivo text, p_extra jsonb default '{}'::jsonb) returns jsonb
 language sql immutable set search_path = ''
@@ -1858,14 +1933,7 @@ begin
       v_ult_lote := cp.seq;
       -- Retirar el principio con un punto de control propio es indistinguible de borrar el
       -- principio, salvo que una cabecera publicada antes respalde ese punto.
-      v_respaldo := case
-        when exists (select 1 from jsonb_array_elements(coalesce(p_externas, '[]'::jsonb)) j
-                      where (j.value ->> 'seq')::bigint = cp.seq and decode(j.value ->> 'hash', 'hex') = cp.hash)
-          then 'cabecera_externa_aportada'
-        when exists (select 1 from ledger.cabecera_externa ce
-                      where ce.tenant_id = p_tenant and ce.seq = cp.seq and ce.hash = cp.hash)
-          then 'cabecera_en_la_base'
-        else 'ninguna' end;
+      v_respaldo := ledger.respaldo_punto_control(p_tenant, cp.seq, cp.hash, cp.creado_en, p_externas);
       if v_respaldo = 'ninguna' then
         v_ndisc := v_ndisc + 1;
         v_disc := ledger.anotar(v_disc, cp.seq, 'punto_de_control_sin_cabecera_publicada');
@@ -1878,6 +1946,13 @@ begin
     if found then
       v_ult_hash := cp.hash;
       v_ult_seq := cp.seq;
+      -- Si se retiró todo el libro, el punto de control necesita el mismo respaldo.
+      v_respaldo := ledger.respaldo_punto_control(p_tenant, cp.seq, cp.hash, cp.creado_en, p_externas);
+      if v_respaldo = 'ninguna' then
+        v_ndisc := v_ndisc + 1;
+        v_disc := ledger.anotar(v_disc, cp.seq, 'punto_de_control_sin_cabecera_publicada');
+        v_primera := coalesce(v_primera, jsonb_build_object('seq', cp.seq, 'motivo', 'punto_de_control_sin_cabecera_publicada'));
+      end if;
     end if;
   end if;
 
@@ -2015,7 +2090,10 @@ begin
                     when lag(ev.device_seq) over w is null and ev.device_seq > 1 then 'hueco_al_inicio'
                     when lag(ev.device_seq) over w is not null and ev.device_seq <> lag(ev.device_seq) over w + 1 then 'hueco'
                     when lag(ev.device_seq) over w is not null
-                         and ev.device_prev_hash <> encode(lag(ev.hash_dispositivo) over w, 'hex') then 'enlace_roto'
+                         and not exists (select 1 from ledger.evento p
+                                          where p.tenant_id = ev.tenant_id and p.device_id = ev.device_id
+                                            and p.device_seq = ev.device_seq - 1
+                                            and encode(p.hash_dispositivo, 'hex') = ev.device_prev_hash) then 'enlace_roto'
                     when ev.device_seq = 1 and ev.device_prev_hash <> repeat('0', 64) then 'enlace_roto'
                end as tipo
           from ledger.evento ev where ev.tenant_id = p_tenant and ev.origen = 'aparato' and ev.seq <= v_tope

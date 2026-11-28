@@ -20,7 +20,7 @@ Tres cosas, en este orden. Primero, decir si la fórmula del hash y el contrato 
 Hace falta PostgreSQL 16 con pgTAP y `pg_prove`, y Node 22.
 
 ```
-scripts/db-test.sh                       # 467 comprobaciones, con un PostgreSQL temporal
+scripts/db-test.sh                       # 489 comprobaciones, con un PostgreSQL temporal
 scripts/db-test-restauracion.sh          # volcar, restaurar y verificar el libro
 scripts/db-bench-ledger.sh 10 8 50000    # concurrencia y tiempo de verificación
 node --test "scripts/*.test.mjs"         # vectores y segunda implementación en Node

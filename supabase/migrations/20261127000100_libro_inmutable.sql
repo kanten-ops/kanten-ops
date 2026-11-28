@@ -589,6 +589,17 @@ begin
   if tg_op <> 'DELETE' then
     select jsonb_object_agg(e.key, e.value)::text into v_despues from jsonb_each(to_jsonb(new)) e where e.key = any (tg_argv);
   end if;
+  -- La cuenta que autoriza a un operario a escribir por un trabajador es lo que más importa
+  -- auditar, y a la vez enlaza persona y seudónimo. Se guarda su huella SHA-256: permite ver que
+  -- la cuenta cambió y de quién fue sin guardar el identificador en claro.
+  if tg_table_name = 'trabajador' then
+    if tg_op <> 'INSERT' then
+      v_antes := (coalesce(v_antes, '{}')::jsonb || jsonb_build_object('cuenta', encode(sha256(convert_to(coalesce(old.user_id::text, ''), 'UTF8')), 'hex')))::text;
+    end if;
+    if tg_op <> 'DELETE' then
+      v_despues := (coalesce(v_despues, '{}')::jsonb || jsonb_build_object('cuenta', encode(sha256(convert_to(coalesce(new.user_id::text, ''), 'UTF8')), 'hex')))::text;
+    end if;
+  end if;
   -- Un superadministrador de plataforma no tiene tenant: sus altas no entran en una cadena de
   -- cliente. Queda como hueco conocido del informe de la subetapa.
   if tg_op <> 'INSERT' and old.tenant_id is not null then
@@ -966,6 +977,22 @@ begin
 end
 $$;
 
+-- Respaldo de un punto de control: una cabecera aportada desde fuera (fuerte), o una cabecera de
+-- la propia base registrada ANTES de crear el punto (débil, porque ambas viven en la misma base).
+create function ledger.respaldo_punto_control(p_tenant uuid, p_seq bigint, p_hash bytea, p_creado timestamptz, p_externas jsonb)
+returns text
+language sql stable set search_path = ''
+as $$
+  select case
+    when exists (select 1 from jsonb_array_elements(coalesce(p_externas, '[]'::jsonb)) j
+                  where (j.value ->> 'seq')::bigint = p_seq and decode(j.value ->> 'hash', 'hex') = p_hash)
+      then 'cabecera_externa_aportada'
+    when exists (select 1 from ledger.cabecera_externa ce
+                  where ce.tenant_id = p_tenant and ce.seq = p_seq and ce.hash = p_hash and ce.registrada_en <= p_creado)
+      then 'cabecera_en_la_base'
+    else 'ninguna' end
+$$;
+
 -- Anota una discrepancia en la lista, con tope de 50 entradas.
 create function ledger.anotar(p_lista jsonb, p_seq bigint, p_motivo text, p_extra jsonb default '{}'::jsonb) returns jsonb
 language sql immutable set search_path = ''
@@ -1038,14 +1065,7 @@ begin
       v_ult_lote := cp.seq;
       -- Retirar el principio con un punto de control propio es indistinguible de borrar el
       -- principio, salvo que una cabecera publicada antes respalde ese punto.
-      v_respaldo := case
-        when exists (select 1 from jsonb_array_elements(coalesce(p_externas, '[]'::jsonb)) j
-                      where (j.value ->> 'seq')::bigint = cp.seq and decode(j.value ->> 'hash', 'hex') = cp.hash)
-          then 'cabecera_externa_aportada'
-        when exists (select 1 from ledger.cabecera_externa ce
-                      where ce.tenant_id = p_tenant and ce.seq = cp.seq and ce.hash = cp.hash)
-          then 'cabecera_en_la_base'
-        else 'ninguna' end;
+      v_respaldo := ledger.respaldo_punto_control(p_tenant, cp.seq, cp.hash, cp.creado_en, p_externas);
       if v_respaldo = 'ninguna' then
         v_ndisc := v_ndisc + 1;
         v_disc := ledger.anotar(v_disc, cp.seq, 'punto_de_control_sin_cabecera_publicada');
@@ -1058,6 +1078,13 @@ begin
     if found then
       v_ult_hash := cp.hash;
       v_ult_seq := cp.seq;
+      -- Si se retiró todo el libro, el punto de control necesita el mismo respaldo.
+      v_respaldo := ledger.respaldo_punto_control(p_tenant, cp.seq, cp.hash, cp.creado_en, p_externas);
+      if v_respaldo = 'ninguna' then
+        v_ndisc := v_ndisc + 1;
+        v_disc := ledger.anotar(v_disc, cp.seq, 'punto_de_control_sin_cabecera_publicada');
+        v_primera := coalesce(v_primera, jsonb_build_object('seq', cp.seq, 'motivo', 'punto_de_control_sin_cabecera_publicada'));
+      end if;
     end if;
   end if;
 
@@ -1195,7 +1222,10 @@ begin
                     when lag(ev.device_seq) over w is null and ev.device_seq > 1 then 'hueco_al_inicio'
                     when lag(ev.device_seq) over w is not null and ev.device_seq <> lag(ev.device_seq) over w + 1 then 'hueco'
                     when lag(ev.device_seq) over w is not null
-                         and ev.device_prev_hash <> encode(lag(ev.hash_dispositivo) over w, 'hex') then 'enlace_roto'
+                         and not exists (select 1 from ledger.evento p
+                                          where p.tenant_id = ev.tenant_id and p.device_id = ev.device_id
+                                            and p.device_seq = ev.device_seq - 1
+                                            and encode(p.hash_dispositivo, 'hex') = ev.device_prev_hash) then 'enlace_roto'
                     when ev.device_seq = 1 and ev.device_prev_hash <> repeat('0', 64) then 'enlace_roto'
                end as tipo
           from ledger.evento ev where ev.tenant_id = p_tenant and ev.origen = 'aparato' and ev.seq <= v_tope
