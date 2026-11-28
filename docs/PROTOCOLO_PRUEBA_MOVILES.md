@@ -55,3 +55,7 @@ En ambas ventanas de Terminal, Ctrl+C. Con eso el túnel y el servidor se cierra
 ## Cambios del 28-11-2026 tras la primera prueba en iPhone
 
 Ver estado muestra ahora también lo que contó el servidor (`servidor.distintos` son los eventos distintos que recibió; debe coincidir con `enviados` de la página, sumando todos los teléfonos que hayan subido). El botón «Reiniciar la prueba en este teléfono» vacía la cola del teléfono para repetir desde cero. Para tener estos cambios hay que parar el servidor (Ctrl+C en su ventana), ejecutar `git pull origin claude/eager-dijkstra-a4k5is` y volver a lanzar `npm run servir`. El túnel puede seguir encendido.
+
+## Resultados
+
+**28-11-2026, primera tanda, informada por el propietario, sin cifras ni modelo todavía [V según el propietario].** Con la versión nueva del servidor, el propietario creó eventos sin red, reinició, comprobó que seguían, volvió a conectar y subió: el estado se actualizó y la verificación contra el servidor fue correcta. Faltan por registrar: modelo y versión del sistema del teléfono, si fue Safari normal o la página instalada, si el reinicio fue del teléfono, y las cifras finales de «pendientes», «enviados» y `servidor.distintos`. Sigue sin probarse: el Android, la página instalada en la pantalla de inicio de cada sistema y la espera de ocho días sin tocar el teléfono, que es la que decide si Safari conserva los datos.
