@@ -58,3 +58,7 @@ La segunda lectura, solo sobre los cambios de D-033, no halló regresiones y dej
 ## 11. Tercera revisión de IA y entorno local (28-11-2026)
 
 La tercera revisión, con el modelo más capaz y ataques ejecutados, dejó cinco puntos que se corrigieron (D-036) y diez menores para las subetapas siguientes. La suite pasa con 505 comprobaciones y siguen en verde la restauración, el banco de concurrencia y las pruebas de Node. El propietario instaló Supabase CLI 3.4.0 en su Mac; `supabase/config.toml` ya está en el repositorio y queda por comprobar `supabase start` con Docker (Colima). Mientras no pueda pagar Supabase ni Vercel, todo se construye y prueba en local y en la nube de pruebas, sin coste. Siguiente paso: nota de descubrimiento de la 1.3.
+
+## 12. Calendario del revisor humano (28-11-2026)
+
+El propietario fijó que el revisor humano llega la semana siguiente, tras terminar y probar el sistema (D-037). Hasta entonces, la revisión de IA aceptada. Pendientes del propietario ese día: elegir al revisor con el perfil de `docs/PERFIL_REVISOR_HUMANO.md` y enviarle el paquete regenerado.
