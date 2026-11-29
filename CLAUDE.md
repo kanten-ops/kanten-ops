@@ -12,7 +12,7 @@ Kanten Ops es un SaaS B2B modular (Agile ERP para operaciones de campo) dirigido
 
 * **Kanten Ops**: nombre corporativo y ecosistema.
 * **Kanten Flow** (Core): órdenes de servicio, fichajes, recursos, asignación de tareas y sincronización offline de manuales y PDFs.
-* **Kanten Pulse** (Monitorización): dashboard en vivo, geocercas, alertas, rutas y estado de terminales.
+* **Kanten Pulse** (Monitorización): dashboard en vivo, geocercas (la posición se toma solo en el instante del fichaje, sin seguimiento continuo), alertas, rutas entendidas como la lista de sedes y tareas planificadas del día, y estado de terminales.
 * **Kanten Veritas** (Seguridad y Auditoría): ledger inmutable SHA-256, autenticación HMAC ligada a hardware y actas de servicio firmadas.
 
 Los módulos adicionales se activan por feature flag por tenant: NFC y credenciales físicas, Asistente IA sobre manuales locales, Check-in de accesos y visitantes.
@@ -35,10 +35,10 @@ Los módulos adicionales se activan por feature flag por tenant: NFC y credencia
 
 * **Encadenamiento SHA-256**: cada evento de campo guarda el hash del evento anterior de su cadena. La tabla de eventos es solo de inserción: se revocan UPDATE y DELETE y un trigger los rechaza. El hash se calcula en el servidor, no en el cliente.
 * **HMAC ligado a hardware**: cada terminal se registra con una clave propia y las peticiones de dispositivos no registrados o revocados se rechazan.
-* **Kill Switch remoto**: el SuperAdmin o el Admin del Tenant revoca un dispositivo y ordena el borrado local de forma inmediata.
+* **Kill Switch remoto**: el SuperAdmin o el Admin del Tenant revoca un dispositivo con efecto inmediato en el servidor, que rechaza sus peticiones, y ordena el borrado de los datos de la aplicación en cuanto el dispositivo se reconecta; en un móvil personal solo se borran los datos de la aplicación.
 * **Documentos**: los manuales se guardan cifrados en Supabase Storage y su huella SHA-256 se registra en la base de datos para detectar alteraciones.
 
-## 6. Accesos temporales ("Fantasmas") y marco legal
+## 6. Pases temporales (antes «Fantasmas»; ese nombre no se usa en nada público) y marco legal
 
 * Pases de 1 a 24 horas para suplencias urgentes, emitidos por un administrador del cliente.
 * Se registra de forma inmutable quién autorizó cada pase.

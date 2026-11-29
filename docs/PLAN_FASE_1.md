@@ -10,7 +10,7 @@ Versión 0.1, borrador para aprobación del propietario, 24 de noviembre de 2026
 
 **Qué NO se consigue.** No hay rondas, órdenes, turnos ni visitantes (L2 a L6), ni otros modelos de captura, ni capa de IA, ni otros sectores o países, ni cobro, ni nómina. El piloto no sustituye el registro legal de jornada del cliente: corre en paralelo a su método actual y con trabajadores voluntarios, porque la alternativa obligatoria al móvil personal se difiere a E2.
 
-**Mi crítica.** El alcance pedido es grande para una primera fase. Propongo nueve recortes (sección 2.3), entre ellos no construir la puntuación numérica de confianza hasta que un abogado dictamine, dibujar la geocerca como círculo y no como polígono, no usar tiempo real ni mapas, y aplazar 17 de las 122 pruebas. Propongo también dividir el trabajo en nueve subetapas (1.0 a 1.8) con una puerta medible cada una, y adelantar el experimento de sincronización sin red, porque es la mayor incógnita técnica y bloquea el resto.
+**Mi crítica.** El alcance pedido es grande para una primera fase. Propongo nueve recortes (sección 2.3), entre ellos construir la puntuación numérica de confianza del evento, nunca de personas, y revisar su texto con el abogado en paralelo sin que bloquee la construcción (D-044 y D-054), dibujar la geocerca como círculo y no como polígono, no usar tiempo real ni mapas, y aplazar 17 de las 122 pruebas. Propongo también dividir el trabajo en nueve subetapas (1.0 a 1.8) con una puerta medible cada una, y adelantar el experimento de sincronización sin red, porque es la mayor incógnita técnica y bloquea el resto.
 
 **Lo que necesito de usted.** Catorce aprobaciones, numeradas en la sección 11 y pedidas una por una. Las más urgentes son aprobar este plan, contratar a una persona técnica que revise lo crítico (sin ella no se entra en E1), crear la organización del repositorio y, tras comprobar el coste, el proyecto de Supabase en la organización existente.
 
@@ -59,7 +59,7 @@ Otras dos críticas no son recortes sino avisos. Primero, el panel de supervisor
 
 ### 2.4 Qué es el piloto
 
-Es una prueba controlada de tres a cinco clientes, con trabajadores voluntarios y consentimiento, con datos reales solo después de que el abogado revise el texto informativo y el contrato de encargo (aprobación 11). El criterio comercial del plan de negocio, que dos de tres clientes superen el 80 por ciento de adopción semanal y que al menos uno pague, es [NV] y se mide aparte de los criterios técnicos. Antes de entrar en E1 siguen vigentes las puertas de la etapa E0: hipótesis V1 a V5 favorables, entidad y contratos mínimos, y plan de base de datos aprobado.
+Es una prueba controlada de tres a cinco clientes, con trabajadores voluntarios y consentimiento, con datos reales solo después de que el abogado revise el texto informativo y el contrato de encargo (aprobación 11, tarea paralela que no bloquea la construcción; D-044). El criterio comercial del plan de negocio, que dos de tres clientes superen el 80 por ciento de adopción semanal y que al menos uno pague, es [NV] y se mide aparte de los criterios técnicos. Antes de entrar en E1 siguen vigentes las puertas de la etapa E0: hipótesis V1 a V5 favorables, entidad y contratos mínimos, y plan de base de datos aprobado.
 
 ### 2.5 Datos del piloto
 
@@ -278,7 +278,7 @@ Puerta: L1-F-32, R-06, U-04, U-06 y U-07 pasan, un supervisor resuelve una alert
 
 **1.8 Preparación del piloto y puerta de E1. Tamaño: mediano.**
 Entregables: proyecto de producción (aprobación 12), copias externas y ensayo de restauración, ronda completa del nivel B, prueba de carga con 500 tenants, hojas de aceptación firmadas, kit del cliente (texto informativo, información a la representación, lista de subencargados), actas de préstamo del hardware, y recogida de datos configurada.
-Puerta de E1: las 105 pruebas pasan o quedan documentadas como abiertas con su razón, los criterios CA-L1-01 a CA-L1-08 y CA-L1-11 cumplidos en banco, el revisor ha firmado todo lo crítico, el abogado ha revisado el texto y el encargo (aprobación 11), y existen entidad, dominio y política de claves (aprobación 10). CA-L1-09, CA-L1-10 y CA-L1-12 a CA-L1-16 se miden durante el piloto.
+Puerta de E1: las 105 pruebas pasan o quedan documentadas como abiertas con su razón, los criterios CA-L1-01 a CA-L1-08 y CA-L1-11 cumplidos en banco, el revisor ha firmado todo lo crítico, el abogado ha revisado el texto y el encargo (aprobación 11, tarea paralela y solo para entrar con datos reales), y existen entidad, dominio y política de claves (aprobación 10). CA-L1-09, CA-L1-10 y CA-L1-12 a CA-L1-16 se miden durante el piloto.
 
 ## 7. Decisiones abiertas y propuestas
 
