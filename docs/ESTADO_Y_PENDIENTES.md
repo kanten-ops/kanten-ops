@@ -82,3 +82,11 @@ Pregunta del propietario: cómo ser favorable a esos sistemas sin ofrecer todo s
 ## 17. Estudio internacional y fichas de hardware (29-11-2026)
 
 Se repitieron las lecturas pendientes del estudio de hardware y se escribieron las fichas de compra del lote de prueba en `docs/estudios_sector/hardware_2026-11-27/FICHAS_PARA_APROBAR.md`, que **esperan la aprobación del propietario**; no se compró ni se pidió nada. Se lanzó el estudio de la oferta internacional con cuatro agentes (España, Europa, Latinoamérica, Estados Unidos); el cupo de lectura se agotó en las cuatro regiones y la síntesis es parcial (`docs/descubrimiento/O_panorama_internacional.md`). Continuación programada el 30-11-2026 a las 07:05 UTC. Pendientes del propietario: aprobar o rechazar cada ficha de hardware, subir las capturas de competidores a Drive y avisar, repetir la prueba en Android y con la página instalada, y elegir al revisor humano el 3-12-2026.
+
+## 18. Diez estudios del 29-11-2026
+
+Se entregaron cinco estudios de software (`docs/descubrimiento/P_software_*.md`) y cinco amplios (`Q_*.md`), reunidos en `docs/descubrimiento/SINTESIS_ESTUDIOS_2026-11-29.md`. Ninguno pudo leer fuentes oficiales: solo licencias de repositorios llevan marca V. La continuación programada del 30-11 relee las fuentes pendientes si hay créditos y la red lo permite.
+
+Pendiente del propietario añadido: permitir en la red de la sesión los dominios oficiales o leerlos él; confirmar el estado real de Vercel y si el piloto puede depender de un Mac encendido; confirmar el titular de kantenops.com (D-006 dice Bluehost, el estado dice mal configurado en Vercel); resolver las diez contradicciones del estudio de propósito; decidir si ISC y PostgreSQL License cuentan como permisivas; elegir sistema de RR. HH. o nómina para el primer conector; decidir forma y capital de la sociedad con abogado mercantil, que no puede pagarse antes del 15-12-2026.
+
+Pendiente del equipo: aplicar las correcciones de la sección 3 de la síntesis, integrar las preguntas nuevas en `PREGUNTAS_PARA_ABOGADOS.md` con numeración revisada y registrar las decisiones de software en el registro de decisiones tras la aprobación del propietario.
