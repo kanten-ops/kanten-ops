@@ -1,0 +1,39 @@
+# Plan de financiación pública y ayudas
+
+Creado el 29-11-2026 a partir de una captura de la web de LapsoWork aportada por el propietario y de un resumen que otro asistente le hizo de esa web y de las ayudas. Ese resumen es texto de un tercero sin fuente leída, de modo que todo lo que dice se marca R o NV hasta que se lea la convocatoria oficial. Esta nota no es asesoría y no obliga a parar ningún desarrollo (D-044).
+
+## 1. Qué muestra la captura (V, captura del propietario)
+
+La página de financiación de LapsoWork presenta tres actuaciones: un proyecto de I+D+i cofinanciado por la Unión Europea (FEDER) con presupuesto de 85.000 € y ayuda de 68.000 €, el programa Xpande Digital de una Cámara de Comercio con inversión de 5.350 € y ayuda de 4.547,50 €, y el programa GoToMarket de la Junta de Extremadura. Lo relevante para Kanten: un competidor directo usa la financiación pública como argumento de confianza y como palanca de caja. La misma web, según el resumen de terceros (R), ofrece el plan básico a 2 € por empleado y mes y el avanzado a 3,50 €, con 30 días de prueba y sin permanencia, y declara ENS de nivel medio e ISO 9001 (declaraciones propias, NV). Eso baja otra vez el suelo de precios que tenía el estudio de estrategia (Sesame desde 5,25 €) y obliga a que la oferta base de Kanten compita por evidencia verificable y trabajo sin red, no por precio.
+
+## 2. Líneas candidatas (todas R o NV hasta leer la convocatoria)
+
+| Línea | Qué es | Encaje con Kanten | Marca |
+|---|---|---|---|
+| I+D+i empresarial cofinanciada con FEDER en Andalucía | Ayuda a un proyecto de investigación con reto técnico, en torno al 80 % de gastos elegibles en el ejemplo de LapsoWork | Posible si el proyecto tiene incertidumbre técnica real y la empresa tiene alta en Andalucía | NV |
+| Xpande Digital (Cámaras de Comercio) | Internacionalización digital, ayuda pequeña, convocatoria 2026 cerrada según el resumen | Solo si Kanten vende fuera de España | NV |
+| GoToMarket (Junta de Extremadura) | Regional de Extremadura | No encaja por territorio | R |
+| NEOTEC (CDTI) | Empresas tecnológicas jóvenes | Convocatoria 2026 figuraba cerrada; ver `Q_empresa_y_operaciones.md` | R |
+| ENISA | Préstamos participativos | Ver `Q_empresa_y_operaciones.md` | R |
+| Kit Digital | Digitalización para pymes clientes, no financia a Kanten | Canal de ventas, sin convocatoria confirmada para 10 a 49 empleados | R |
+
+## 3. Requisitos que casi seguro aplican (R, a confirmar en cada convocatoria)
+
+Empresa o autónomo con alta y al corriente con Hacienda y Seguridad Social; proyecto con reto técnico real y no solo desarrollo de gestión; presupuesto de gastos elegibles (personal, colaboraciones externas, amortizaciones); memoria técnica al solicitar y justificación con facturas después; y, lo más delicado, que muchas ayudas exigen **solicitar antes de empezar el trabajo que se quiere financiar**.
+
+## 4. Cómo plantear el proyecto (consejo)
+
+El enfoque de LapsoWork (IA aplicada al estrés y al bienestar) **no es copiable**: la política de Kanten es que la IA no evalúa personas. El reto técnico propio de Kanten, que hay que contrastar con el texto de la convocatoria, es la evidencia de presencia verificable por un tercero con resiliencia sin red: cadena de integridad en el servidor con reconciliación de eventos creados offline en varios dispositivos, supresión de datos personales por destrucción de clave sin romper las huellas, verificación criptográfica de etiquetas NFC con contador y reglas versionadas como datos con herencia no delegable. Son incertidumbres técnicas reales, ya documentadas en los informes de las subetapas. Título provisional: «Evidencia verificable de presencia con resiliencia sin conexión y protección de datos por diseño».
+
+## 5. Qué se puede reclamar y qué no (consejo, a confirmar)
+
+Lo ya construido antes de una solicitud (libro, núcleo multi-tenant, experimento sin red) probablemente no es financiable. Lo que viene después y está bien delimitado sí podría estructurarse como fases del proyecto: verificación con hardware, motor de reglas, libro de ausencias, sellado cualificado, servidor MCP y piloto con datos sintéticos validado. Eso no obliga a parar nada: el desarrollo continúa y el proyecto que se presente describe las fases posteriores a la fecha de solicitud. Si el propietario prefiere asegurar la elegibilidad total, la alternativa es retrasar el inicio de esas fases hasta presentar, y esa decisión es suya.
+
+## 6. Orden de trabajo
+
+1. Leer las bases oficiales de la línea andaluza cuando se confirme su sitio y las de ENISA y CDTI (agentes de lectura ya lanzados, ver `Q_empresa_y_operaciones.md`).
+2. Escribir un borrador de memoria técnica con datos reales del repositorio (informes de subetapa, decisiones, pruebas) y presupuesto de fases.
+3. Constituir la entidad o el alta (desde el 15-12-2026, con el propietario y un asesor).
+4. Solicitar, y después justificar.
+
+Qué debe decidir el propietario: si quiere priorizar la elegibilidad total (retrasar el inicio de las fases futuras) o seguir construyendo sin pausa, y la forma jurídica desde la que se presenta.
