@@ -25,3 +25,13 @@ Hay tres causas posibles y no se pueden distinguir desde aquí: que el dominio a
 ## Decisión
 
 Sin decisión de adoptar, adaptar o construir: no hay material. Esfuerzo que evita: ninguno comprobado (NV). Dudas abiertas: qué es click.es, si es comparable y si el acceso se desbloquea. No se tomaron capturas, por lo que no existe el directorio de capturas con contenido.
+
+## Observaciones de la foto del propietario (29-11-2026, V en la imagen)
+
+El agente no pudo abrir el sitio (certificado incompleto en el servidor, 502 con el navegador y sin resolución con WebFetch; no se sorteó nada). La única vista disponible es una foto que el propietario hizo de su móvil en `click.es/control-…`, que muestra una demo dentro de la página, no la app real: el móvil marca las 19:39 y la tarjeta dice entrada a las 07:57 y 3 h 12 min trabajadas, que no cuadran, de modo que es una maqueta fija.
+
+Qué muestra: una marca «CLICK!» con botón amarillo «Demo gratis» y menú; una tarjeta con la etiqueta verde «En jornada»; un círculo rojo grande con icono de salida y el texto «Fichar salida, pulsa para finalizar tu jornada»; una tarjeta amarilla con «llevas trabajando» y el tiempo, la hora de entrada y la salida estimada a las 15:00; y una franja que declara estar «preparado para la nueva normativa de registro horario» (NV, declaración propia; el registro digital reglamentado no figura aprobado en las fuentes leídas).
+
+Qué no muestra: estado de sincronización o de guardado sin red, qué se registra del trabajador, acceso a su copia, pausas ni la pregunta al salir fuera de hora.
+
+Qué aprovechar en L1 (consejo): botón único cuyo color y texto cambian con el estado, etiqueta de estado y tiempo transcurrido, salida estimada tomada del turno si existe, un recibo breve con «guardado en tu móvil» y «enviado a las HH:MM» con código corto, aviso claro sin red, la pregunta «vuelvo o no vuelvo» de D-043 al salir fuera de hora y un enlace visible a «mis fichajes» y a la copia del trabajador. Falta identificar qué empresa es y ver sus pantallas de precios y de supervisor; se pidieron al propietario.
