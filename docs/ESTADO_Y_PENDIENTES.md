@@ -106,3 +106,5 @@ Páginas que el propietario pidió revisar, a leer en cuanto haya acceso y créd
 | «trankinghtime.com» | Escrito así por el propietario. Probable trackingtime.com (herramienta de seguimiento de tiempo para proyectos): confirmar la grafía |
 | lapsowork.com, sesamehr.es | Capturas del propietario ya analizadas (`PLAN_FINANCIACION_PUBLICA.md`, `D-048`) |
 | Capturas en Drive, carpeta «Evidencias Kanten» (id 1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM) | Un agente las cataloga en `O_evidencias_capturas_drive.md` |
+
+Actualización del 29-11-2026: las 341 capturas de Drive están leídas (`descubrimiento/O_evidencias_capturas_drive*.md`) y resumidas en `descubrimiento/SINTESIS_CAPTURAS_COMPETENCIA.md`, con la recomendación de funciones por grupos. Pendiente del propietario: decidir qué funciones entran en el alcance y exportar el archivo .webp a PNG o JPG. Pendiente del equipo: reflejar las decisiones en `ALCANCE_COMPLETO.md`.
