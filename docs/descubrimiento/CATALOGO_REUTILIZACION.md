@@ -95,3 +95,7 @@ Los informes proponen 13 puertas, entre ellas pruebas de RLS entre dos clientes,
 ## Criterio de licencias (D-045, 29-11-2026)
 
 Permisivas de uso libre: MIT, ISC, BSD de 2 y 3 cláusulas, Apache-2.0, PostgreSQL License, Zlib y CC0. LGPL solo como dependencia sin modificar. AGPL, GPL y BSL: se estudia y se reimplementa, no se incorpora. CC BY y CC BY-SA en datos: no se copian sin registrar el origen. Se anota siempre la licencia leída del archivo LICENSE.
+
+## Apps nativas (D-066, 29-11-2026)
+
+Capacitor 8 (MIT): adaptar como contenedor. Plugins de NFC, App Attest y kiosco de Capgo (MPL-2.0): admitidos como dependencia sin modificar, igual que la LGPL. Descartados: Flutter, nativo puro, Tauri, el plugin de NFC de Capawesome (sponsorware) y flutter_blue_plus (licencia propia). Reserva: React Native con Expo. Detalle y licencias leídas en `T_apps_nativas.md`.
