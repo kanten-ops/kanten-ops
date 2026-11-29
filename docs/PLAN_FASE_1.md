@@ -41,6 +41,8 @@ Quedan fuera L2 a L6, los modelos de captura distintos del C, el hardware a medi
 
 ### 2.3 Críticas al alcance y recortes propuestos
 
+**Nota del 29-11-2026 (D-064).** Estos recortes ordenaban el trabajo para llegar antes a un piloto. El propietario ordenó construir todo el alcance, de modo que dejan de ser un límite: lo que aquí se aplaza se construye en paralelo en cuanto lo permitan sus dependencias técnicas. El recorte 8 se levanta por completo, porque la guía de la AEPD leída hoy dice que es ilícito imponer el móvil personal para geolocalizar y la alternativa debe existir desde el primer piloto.
+
 El alcance pedido cabe en una fase solo si se recorta lo que no sostiene la promesa de evidencia. Estos son los recortes que propongo, con su razón. Necesitan su aprobación (aprobación 8).
 
 | N.º | Recorte | Razón | Efecto en las pruebas |
