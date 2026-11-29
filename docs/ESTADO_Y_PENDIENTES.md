@@ -90,3 +90,19 @@ Se entregaron cinco estudios de software (`docs/descubrimiento/P_software_*.md`)
 Pendiente del propietario añadido: permitir en la red de la sesión los dominios oficiales o leerlos él; confirmar el estado real de Vercel y si el piloto puede depender de un Mac encendido; confirmar el titular de kantenops.com (D-006 dice Bluehost, el estado dice mal configurado en Vercel); resolver las diez contradicciones del estudio de propósito; decidir si ISC y PostgreSQL License cuentan como permisivas; elegir sistema de RR. HH. o nómina para el primer conector; decidir forma y capital de la sociedad con abogado mercantil, que no puede pagarse antes del 15-12-2026.
 
 Pendiente del equipo: aplicar las correcciones de la sección 3 de la síntesis, integrar las preguntas nuevas en `PREGUNTAS_PARA_ABOGADOS.md` con numeración revisada y registrar las decisiones de software en el registro de decisiones tras la aprobación del propietario.
+
+## 19. Cola de revisión de competidores y fuentes (29-11-2026)
+
+Páginas que el propietario pidió revisar, a leer en cuanto haya acceso y créditos:
+
+| Sitio | Estado |
+|---|---|
+| mycontrolhr.com | Leída la página principal el 29-11 (`O_competidor_mycontrolhr.md`); faltan precios, funcionalidades, ayuda y textos legales |
+| click.es | No abre (certificado incompleto del servidor); solo hay una foto del propietario de una demo (`O_interfaz_click_es.md`) |
+| jibble.io | Pendiente de lectura. Permitido en la red de la sesión el 29-11 |
+| worky.mx | Pendiente de lectura. Permitido en la red de la sesión el 29-11. Ya estaba en la lista de Latinoamérica |
+| «trowelaap.com» | Escrito así por el propietario. Una búsqueda no lo encuentra: confirmar la grafía |
+| «kronjop.com» | Escrito así por el propietario. Una búsqueda no lo encuentra (¿kronjob?): confirmar la grafía |
+| «trankinghtime.com» | Escrito así por el propietario. Probable trackingtime.com (herramienta de seguimiento de tiempo para proyectos): confirmar la grafía |
+| lapsowork.com, sesamehr.es | Capturas del propietario ya analizadas (`PLAN_FINANCIACION_PUBLICA.md`, `D-048`) |
+| Capturas en Drive, carpeta «Evidencias Kanten» (id 1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM) | Un agente las cataloga en `O_evidencias_capturas_drive.md` |
