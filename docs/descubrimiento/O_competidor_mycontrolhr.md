@@ -1,74 +1,42 @@
-# Competidor mycontrolhr.com
+# MyControlHR (mycontrolhr.com), ficha de competidor
 
-Fecha de la consulta: 29-11-2026. Región: España. Ficha de referencia: `docs/descubrimiento/O_region_espana.md`.
+Lectura del 29-11-2026 de la página principal `https://mycontrolhr.com/` con curl, sin crear cuentas ni rellenar formularios. Lo que la web afirma de sí misma se escribe como «declara» y queda sin verificar (NV). Los precios y planes tal como se publican en la página son V de lectura de hoy. No se probó el producto. La primera versión de esta ficha, escrita por un agente que no pudo abrir la web, se sustituyó por esta. No se leyeron todavía las páginas de precios, funcionalidades, sectores, ayuda ni los textos legales (pendiente).
 
-**Estado de la nota: lectura no realizada.** Ninguna página de mycontrolhr.com se pudo leer en esta sesión. Esta nota no contiene datos de producto, precios ni declaraciones del proveedor. Todo lo que sigue es pendiente y se marca NV.
+## 1. Quién es y qué ofrece
 
-## 1. Estado de la lectura
+Producto de MYSOLIT, S.L., con domicilio en Torremolinos, Málaga (V, pie de página). Se presenta como control horario y gestión de equipo para pymes de cualquier sector, con fichaje, turnos, vacaciones y documentos «en una sola herramienta». Declara más de 40 empresas y unos 500 trabajadores, una escala pequeña (NV). La lista de sectores incluye limpieza, construcción y reformas, electricidad, fontanería, hostelería, clínicas, comercios y gestorías, es decir, el mismo terreno que Kanten quiere en servicios de campo.
 
-- El dominio `www.mycontrolhr.com` se había permitido en la red de la sesión, según la orden de partida.
-- Al inicio de la sesión, una petición `curl` de página principal devolvió código HTTP 200. Ese código solo confirma que el servidor respondió. No se guardó el contenido, así que no sirve como lectura.
-- Después, cada intento de lectura falló con `getaddrinfo ENOTFOUND www.mycontrolhr.com`. Se intentó la página principal y la de precios con la herramienta de lectura de páginas. Se hizo un reintento de la página principal tras la espera indicada. El error se repitió en los tres intentos.
-- El acceso por `curl` desde la terminal fue denegado por el clasificador de permisos de la sesión. No se buscó otra vía para sortear esa denegación. Según la orden, no se cambió el User-Agent ni se saltó ninguna verificación.
-- Con la información disponible no se puede confirmar si el bloqueo viene de la red de la sesión o del propio dominio. Para completar la lectura, el propietario debe permitir el acceso desde la sesión o autorizar el uso de la terminal.
-- Ninguna cuenta se creó, ningún formulario se rellenó y el producto no se probó.
+## 2. Precios y condiciones (V, página principal)
 
-## 2. Ficha del competidor
-
-Todos los campos siguen sin leer.
-
-| Campo | Estado | Dato |
+| Plan | Precio | Qué incluye |
 |---|---|---|
-| Qué ofrece | NV | Pendiente de la página principal |
-| A quién va dirigido y tamaño declarado | NV | Pendiente de la página principal |
-| Precios y planes | NV | Pendiente de la página de precios. Sin cifras publicadas por ahora |
-| Plan gratuito o prueba | NV | Pendiente |
-| Métodos de fichaje (móvil, tablet, QR, NFC, geolocalización, terminal) | NV | Pendiente de funcionalidades |
-| Sellado, inalterabilidad y trazabilidad | NV | Pendiente de funcionalidades y seguridad |
-| Ausencias y vacaciones | NV | Pendiente de funcionalidades |
-| Nóminas | NV | Pendiente de funcionalidades |
-| Integraciones y API | NV | Pendiente de integraciones y API |
-| Cumplimiento legal | NV | Pendiente de seguridad y cumplimiento |
-| Apps móviles | NV | Pendiente |
-| Financiación o ayudas | NV | Pendiente. Sin página localizada |
-| Términos y política de privacidad (datos y encargo de tratamiento) | NV | Pendiente |
+| Basic | 2,5 € por usuario y mes más IVA | Fichaje por app, web o quiosco, registro con descansos, historial de cambios, horario fijo, turnos y cuadrante, portal del empleado, informes y exportación a Excel |
+| Pro | 4,5 € por usuario y mes más IVA | Lo anterior, más vacaciones y ausencias con aprobación, documentos, firma y reparto de nóminas, multiempresa, centros y departamentos, convenios, contratos y calendario laboral, geolocalización, proyectos y avisos |
 
-No aparece mycontrolhr.com en `docs/descubrimiento/O_semillas_proveedores.md` ni en otras notas del repositorio. La búsqueda se hizo sobre todo el repositorio sin resultados. Por eso no hay datos previos que contrastar.
+Mínimo de 5 usuarios, sin permanencia, alta e implantación incluidas sin coste, prueba de 2 semanas. Con 10 usuarios, 25 € al mes en Basic o 45 € en Pro.
 
-## 3. Comparación con Kanten
+## 3. Cómo lo hacen
 
-La tabla final de tres columnas («qué dicen igual que Kanten», «qué hacen que Kanten no tiene en el alcance» y «qué tiene Kanten que ellos no declaran») no se puede completar. Ninguna de sus tres columnas tiene datos verificados. Escribir filas ahora sería inventar.
+Fichaje desde el móvil (app para iOS y Android, un toque para entrada, pausa y salida), desde una tablet en modo quiosco con documento de identidad, PIN o NFC, y desde el ordenador. Declaran que «se ficha igual sin cobertura y se sincroniza después», de modo que el funcionamiento sin red, que Kanten consideraba un diferenciador, también lo declara un competidor pequeño. Cada cambio de un fichaje queda registrado con qué, quién y cuándo, y se conserva al menos cuatro años, pero la página no habla de sellado de tiempo, cadena de integridad ni verificación por un tercero. Declaran servidores en España, que no usan huella ni reconocimiento facial «porque la AEPD lo desaconseja» y que la geolocalización puede desactivarse. La exportación a gestoría es a Excel y no hay conexión directa con programas de nómina: en Pro, la gestoría devuelve las nóminas y el sistema las reparte en la carpeta de cada empleado. La implantación se vende como servicio: el cliente envía empleados, centros y horarios, ellos lo configuran con turnos, convenio y calendario, y el equipo ficha en un máximo de tres días, con atención por WhatsApp y llamada.
 
-Las preguntas que la lectura debe responder, en el orden en que conviene leer las páginas, son estas:
+## 4. Comparación con Kanten
 
-1. Si declara registro inalterable, cadena de eventos o firma del registro, y cómo lo describe.
-2. Si el fichaje funciona sin conexión y qué hardware usa.
-3. Si el cliente puede corregir un fichaje y cómo queda la corrección en el historial.
-4. Si declara vinculación de terminal por clave de dispositivo.
-5. Qué cumplimiento legal invoca y con qué redacción (nunca como certificación).
-6. Qué tamaño de cliente declara y si publica precio.
+| Qué dicen igual que Kanten | Qué hacen que Kanten no tiene hoy en el alcance | Qué tiene Kanten que ellos no declaran |
+|---|---|---|
+| Fichaje por móvil, tablet con NFC o PIN y web | Implantación en tres días con configuración hecha por ellos y contacto por WhatsApp | Evidencia verificable por un tercero fuera del sistema (paquete y verificador independiente) |
+| Funcionamiento sin red con sincronización posterior | Documentos, firma y reparto de nóminas en una carpeta por empleado | Grados de garantía (esencial, reforzado, crítico) y autenticación ligada al dispositivo |
+| Sin biometría y geolocalización desactivable | Precio muy bajo por usuario con mínimo de 5 | Cadena de integridad con huellas por cliente, sellado y destrucción de clave sin romper huellas |
+| Ausencias, vacaciones y turnos con cuadrante | Lista visible de sectores y mensaje «lo hacemos por ti» | Reglas versionadas como datos con herencia, paquetes por país y servidor MCP previsto |
+| Historial de cambios por fichaje y conservación de 4 años | | Operaciones de campo: rutas del día, sedes y zonas, trabajo con varios dispositivos |
 
-## 4. Decisión
+## 5. Qué aprovechar y qué vigilar (consejo)
 
-**Construir.** La decisión no cambia por esta nota. Como no hay lectura, no hay motivo para adoptar ni adaptar nada de este proveedor. Esta decisión no evalúa al competidor. Solo deja constancia de que la falta de datos no justifica modificar el alcance actual.
+1. **Precio de referencia.** 2,5 a 4,5 € por usuario con mínimo de 5 baja otra vez el suelo de precios frente a Sesame y confirma que la base de Kanten no puede competir por precio unitario. Debe competir por evidencia y por lo que un registro simple no resuelve.
+2. **Promesa de implantación.** «Funcionando en 3 días» y «lo configuramos contigo» es una oferta de servicio concreta. Kanten necesita una plantilla de alta rápida con datos importados para igualarla.
+3. **Lenguaje.** La página explica la obligación del artículo 34.9 y qué exige el registro en lenguaje llano y sin amenazas. Es un buen modelo de tono para el sitio de Kanten.
+4. **Dónde competir.** Su registro es un historial de cambios dentro de su sistema, y la verificación por un tercero que Kanten ofrece no aparece en su página. Ese es el hueco a demostrar, no a afirmar: con el paquete verificable y su verificador de referencia.
+5. **Lo que no hay que copiar.** Mezclar nóminas y firma en el producto base añade responsabilidad. Se mantiene la decisión D-041: variables de nómina ya, cálculo completo en estudio.
 
-**Esfuerzo que evita: NV.** Sin lectura no se puede estimar qué construcción de Kanten se ahorraría.
+## 6. Pendiente de lectura
 
-## 5. Código, textos e imágenes
-
-No se copió código, texto, imagen ni identidad visual de mycontrolhr.com. Como el producto es privado y de pago, la regla de copia no permite reutilizar nada de él. Tampoco se descargó ningún archivo de la web. No hay archivo LICENSE que leer.
-
-## 6. Reservas
-
-Nada que guardar por ahora. Cuando la lectura se haga, las piezas útiles se anotarán aquí con su marca y su enlace.
-
-## 7. Dudas que quedan
-
-- ¿Se puede permitir el acceso al dominio desde la sesión? Sin ese paso no hay lectura.
-- ¿Debe incluirse en el estudio de la oferta española una segunda lectura, con la misma ficha que los demás proveedores?
-- ¿Hace falta un proveedor de contraste para la comparación de fichaje con evidencia, o basta con mycontrolhr.com?
-
-## 8. Referencias
-
-- Fuentes intentadas: página principal `https://www.mycontrolhr.com/` y página de precios `https://www.mycontrolhr.com/precios`. Ninguna se leyó.
-- La ruta de precios se escribió por intuición, no por enlace confirmado desde la página principal. Debe comprobarse cuando el acceso funcione.
+Páginas de precios, funcionalidades, sectores, ayuda y los textos legales (aviso legal, privacidad, términos), para ver qué declaran sobre encargo de tratamiento, retención y garantías, y si existe API o integración.
