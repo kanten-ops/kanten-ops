@@ -13,9 +13,9 @@ La página de financiación de LapsoWork presenta tres actuaciones: un proyecto 
 | I+D+i empresarial cofinanciada con FEDER en Andalucía | Ayuda a un proyecto de investigación con reto técnico, en torno al 80 % de gastos elegibles en el ejemplo de LapsoWork | Posible si el proyecto tiene incertidumbre técnica real y la empresa tiene alta en Andalucía | NV |
 | Xpande Digital (Cámaras de Comercio) | Internacionalización digital, ayuda pequeña, convocatoria 2026 cerrada según el resumen | Solo si Kanten vende fuera de España | NV |
 | GoToMarket (Junta de Extremadura) | Regional de Extremadura | No encaja por territorio | R |
-| NEOTEC (CDTI) | Empresas tecnológicas jóvenes | Convocatoria 2026 figuraba cerrada; ver `Q_empresa_y_operaciones.md` | R |
-| ENISA | Préstamos participativos | Ver `Q_empresa_y_operaciones.md` | R |
-| Kit Digital | Digitalización para pymes clientes, no financia a Kanten | Canal de ventas, sin convocatoria confirmada para 10 a 49 empleados | R |
+| NEOTEC (CDTI) | Empresas tecnológicas jóvenes | Convocatoria 2026 cerró el 14-05-2026; la ayuda cubre el 85 % con tope de 325.000 €; el capital mínimo de 20.000 € que citaba una fuente no consta en el texto leído | V extractos oficiales, 29-11 |
+| ENISA | Préstamos participativos | Préstamo general de 25.000 a 1.500.000 €, con fondos propios iguales al importe (no el 50 % que decía una fuente); «Jóvenes Emprendedores» no aparece en enisa.es; la certificación de empresa emergente es gratuita y solo para sociedades | V enisa.es, 29-11 |
+| Kit Digital | Digitalización para pymes clientes, no financia a Kanten | El agente digitalizador necesita 100.000 € de facturación y el control de presencia no está entre las diez categorías del Anexo IV; no hay convocatoria de 2026 en el BOE leído. Vía de comprador posible con la categoría de gestión de procesos, a confirmar | V bases ETD/1498/2021, 29-11 |
 
 ## 3. Requisitos que casi seguro aplican (R, a confirmar en cada convocatoria)
 
@@ -37,3 +37,7 @@ Lo ya construido antes de una solicitud (libro, núcleo multi-tenant, experiment
 4. Solicitar, y después justificar.
 
 Qué debe decidir el propietario: si quiere priorizar la elegibilidad total (retrasar el inicio de las fases futuras) o seguir construyendo sin pausa, y la forma jurídica desde la que se presenta.
+
+## 7. Lecturas oficiales del 29-11-2026 que afectan a este plan
+
+Véanse la sección 12 de `descubrimiento/Q_empresa_y_operaciones.md` y la sección 11 de `descubrimiento/Q_estrategia_y_modelos.md`. Con un euro de capital el riesgo es el patrimonio neto negativo (art. 363 LSC). En patentes, el software «como tal» queda excluido y publicar antes de presentar impide patentar. Quedan sin leer cdti.es, red.es, BDNS, kitdigital.red.es y euipo.europa.eu por el desafío anti-bot o el cortafuegos, y los buscadores de marca, que pueden exigir formulario.
