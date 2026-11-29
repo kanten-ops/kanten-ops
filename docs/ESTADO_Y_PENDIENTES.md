@@ -112,3 +112,9 @@ Actualización del 29-11-2026: las 341 capturas de Drive están leídas (`descub
 Actualización del 29-11-2026 (noche): fichad.com, trowelaap.com y trankinghtime.com se añadieron a la red tal como las escribió el propietario y no abren desde esta sesión (sin respuesta del servidor), de modo que pueden no existir o estar mal escritas. Pendiente que el propietario las confirme o envíe una captura.
 
 Actualización del 29-11-2026 (noche): el propietario dio las grafías correctas fichap.com, trowelapp.com y trackingtime.co, ya leídas en su portada. fichad.com, trowelaap.com y trankinghtime.com no existían y se pueden retirar de la red permitida.
+
+## 20. Apps nativas, paso 1: contenedor vacío (29-11-2026)
+
+Construido el contenedor de Capacitor 8.6.3 (`capacitor.config.ts`, carpetas `android/` e `ios/`, compilación estática con `npm run build:app`, adaptadores mínimos en `src/plataforma/`). Lint, tipos, 17 pruebas, licencias y las dos compilaciones pasan en Linux. **No se probó en ningún teléfono.** Informe en `docs/INFORME_APP_PASO_1.md` y guía para el propietario en `docs/GUIA_APP_EN_TU_MOVIL.md`. Los cambios están en el árbol de trabajo de `claude/eager-dijkstra-a4k5is` sin commit.
+
+Pendiente del propietario: ordenar el commit y la subida de la rama (la guía supone que `android/` e `ios/` ya están en GitHub); ejecutar la guía en el Mac con el iPhone y el Android y devolver las dos capturas («Con red» y «Sin red») de cada uno; confirmar si su cuenta de Apple es la de pago o la gratuita (D-065). Pendiente del equipo: afinar las firmas de `ProveedorAlmacen` en el paso 2, definir la política de seguridad del contenedor, y registrar el detalle de las dos compilaciones junto a D-066 y la fila de Capacitor en el catálogo de reutilización.

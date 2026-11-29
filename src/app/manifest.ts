@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 
+// Necesario para la exportación estática del contenedor (KANTEN_BUILD=app); en la PWA ya era estático.
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Kanten Ops",

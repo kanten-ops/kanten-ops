@@ -11,5 +11,11 @@
   "Offline": {
     "title": "Sin conexión",
     "body": "No hay red en este momento. Lo que ya estaba descargado en este dispositivo sigue disponible."
+  },
+  "Contenedor": {
+    "title": "Kanten",
+    "conRed": "Con red",
+    "sinRed": "Sin red",
+    "plataforma": "Plataforma: {nombre}"
   }
 }

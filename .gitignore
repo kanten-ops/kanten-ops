@@ -2,6 +2,7 @@
 node_modules/
 .next/
 out/
+out-app/
 build/
 *.tsbuildinfo
 next-env.d.ts
@@ -28,3 +29,25 @@ license-report.json
 .vscode/
 .idea/
 npm-debug.log*
+
+# Apps nativas (Capacitor). Se versionan los proyectos android/ e ios/; no lo que se genera ni lo que firma.
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+ios/**/xcuserdata/
+# Firma, certificados, perfiles y claves de servicios: los gestiona el propietario en su Mac, nunca el repositorio.
+*.jks
+*.keystore
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.provisionprofile
+google-services.json
+GoogleService-Info.plist

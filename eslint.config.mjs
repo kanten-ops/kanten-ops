@@ -8,6 +8,10 @@ export default defineConfig([
   globalIgnores([
     ".next/**",
     "out/**",
+    "out-app/**",
+    // Proyectos nativos generados por Capacitor (Gradle, Xcode). No son código de la aplicación.
+    "android/**",
+    "ios/**",
     "build/**",
     "node_modules/**",
     // Los scripts de docs/ generan los PDF y las imágenes de los documentos. No son código de la aplicación.
