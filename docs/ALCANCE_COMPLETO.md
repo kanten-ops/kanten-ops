@@ -41,6 +41,19 @@ Todo lo de esta lista forma parte del producto. Una fase construye una parte y d
 | Región de datos por cliente: Europa al inicio, otras regiones después, para vender en todo el mundo | Sin diseño | Antes del segundo país | Revisión legal de transferencias de datos por región |
 | Certificaciones y pentest externo | Previstos | Antes de datos reales | Proyecto de pago propio de la empresa |
 | Hardware como servicio y aparato propio | Horizontes H1 a H3 (`VISION_HARDWARE.md`) | Según el estudio | Decisión sobre reventa o marca propia |
+| Aviso «no hay rastreo de ubicación» al cerrar el turno y permiso de ubicación explicado en dos pasos | Añadido por la síntesis de capturas (D-058), sin diseño | Con L1 | Textos informativos del cliente |
+| Estado de sincronización visible y recibo corto del fichaje con código | Añadido (D-058), sin diseño | Con L1 | Experimento sin red cerrado |
+| Carnet digital o tarjeta virtual en el móvil | Añadido (D-058), sin diseño | Con L1 | Método de presencia por QR dinámico |
+| Caducidad de certificaciones y de documentos con aviso | Añadido (D-058), sin diseño | Con L3 | Gestor de documentos del tenant |
+| Disponibilidad declarada del trabajador y alta por enlace con aprobación | Añadido (D-058), sin diseño | Con L4 | Reglas de turnos como datos |
+| Cabecera del supervisor con tres cifras de equipo | Añadido (D-058), sin diseño | Con L1 | Cola de revisión del supervisor |
+| No conformidad que abre una acción correctiva y alarma de servicio no iniciado | Añadido (D-058), sin diseño | Con L2 y L3 | Órdenes y rondas |
+| Formularios con firma del trabajador y del cliente | Añadido (D-058), sin diseño | Con L3 | Actas firmadas de servicio |
+| Traducción automática de avisos y textos al idioma del trabajador | Añadido (D-058), sin diseño | Con L1 | Textos informativos validados por idioma |
+| Servidor MCP de solo lectura por tenant | Incluido (D-048), sin diseño | Tras el núcleo de evidencia y reglas | Nota de descubrimiento con la licencia del SDK |
+| Automatizaciones con disparador, canal de WhatsApp para avisos, bolsa de horas, costes por proyecto, gastos y previsión de demanda | Añadidos para después (D-058), sin diseño | Con la base estable | Motor de reglas y ausencias en marcha |
+| Canal de denuncias de la Ley 2/2023 | Para después (D-056) | Tras la fase 1 | Análisis de anonimato y plazos |
+| Biometría, selfie, reconocimiento facial, control térmico, monitorización de productividad con IA, estimación de burnout, mensajes de presión comercial | No entran (suelos de D-054) | No aplica | No aplica |
 
 ## 3. Un conflicto que corrijo
 
