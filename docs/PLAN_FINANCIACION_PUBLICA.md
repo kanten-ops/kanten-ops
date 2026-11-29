@@ -1,5 +1,7 @@
 # Plan de financiación pública y ayudas
 
+**Estado (29-11-2026, D-053): aplazado.** El propietario no cuenta con caja para cofinanciar, y las bases leídas exigen adelantar el gasto y presentar como sociedad con personal contratado. La reserva de piezas de la sección 8 queda liberada. Este documento se conserva como opción futura.
+
 Creado el 29-11-2026 a partir de una captura de la web de LapsoWork aportada por el propietario y de un resumen que otro asistente le hizo de esa web y de las ayudas. Ese resumen es texto de un tercero sin fuente leída, de modo que todo lo que dice se marca R o NV hasta que se lea la convocatoria oficial. Esta nota no es asesoría y no obliga a parar ningún desarrollo (D-044).
 
 ## 1. Qué muestra la captura (V, captura del propietario)
