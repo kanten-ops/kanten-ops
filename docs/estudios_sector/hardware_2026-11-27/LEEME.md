@@ -27,3 +27,7 @@ Precios de fabricante en lectores y terminales, licencias de SDK, certificacione
 3. Solo entonces redactar las fichas de qué, cómo, con qué, para qué y por qué, que el propietario aprueba. Hasta entonces no se compra ni se configura nada.
 
 Archivos: `1_lectores_y_acceso.md`, `2_terminales_y_pdas.md`, `3_placas_y_credenciales.md`, `4_senales_y_ancla.md`, `5_gestion_y_atestacion.md`.
+
+## Actualización del 29-11-2026
+
+Con los créditos repuestos se repitieron las lecturas de ShopNFC, GoToTags, Beontag y Confidex (24 llamadas), del servicio de claves de NXP, de Samsung XCover7 y de Kontakt.io (13 llamadas). Quedaron sin leer la versión de Android y el soporte de Zebra TC22 y TC27, porque el acceso reforzado a su página fue denegado y no se repitió. Hay seis contradicciones nuevas con la fuente primaria, recogidas en el informe de placas, entre ellas que el tamper loop de GoToTags figura descatalogado. Las fichas de compra del lote de prueba están en `FICHAS_PARA_APROBAR.md` y **esperan la aprobación del propietario**: no se ha comprado ni pedido nada.
