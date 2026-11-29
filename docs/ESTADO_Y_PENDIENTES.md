@@ -101,12 +101,14 @@ Páginas que el propietario pidió revisar, a leer en cuanto haya acceso y créd
 | click.es | No abre (certificado incompleto del servidor); solo hay una foto del propietario de una demo (`O_interfaz_click_es.md`) |
 | jibble.io | Pendiente de lectura. Permitido en la red de la sesión el 29-11 |
 | worky.mx | Pendiente de lectura. Permitido en la red de la sesión el 29-11. Ya estaba en la lista de Latinoamérica |
-| «trowelaap.com» | Escrito así por el propietario. Una búsqueda no lo encuentra: confirmar la grafía |
+| trowelapp.com | Grafía corregida por el propietario; leída la portada (`O_competidores_fichap_trowel_trackingtime.md`); faltan precios y funciones de tiempo |
 | kronjop.com | Existe (Madrid, HRIS con IA); ficha en `O_competidor_kronjop.md`; falta la versión en español, precios y textos legales |
-| «trankinghtime.com» | Escrito así por el propietario. Probable trackingtime.com (herramienta de seguimiento de tiempo para proyectos): confirmar la grafía |
+| trackingtime.co | Grafía corregida; leída la portada (mismo archivo); faltan precios y control de asistencia |
 | lapsowork.com, sesamehr.es | Capturas del propietario ya analizadas (`PLAN_FINANCIACION_PUBLICA.md`, `D-048`) |
 | Capturas en Drive, carpeta «Evidencias Kanten» (id 1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM) | Un agente las cataloga en `O_evidencias_capturas_drive.md` |
 
 Actualización del 29-11-2026: las 341 capturas de Drive están leídas (`descubrimiento/O_evidencias_capturas_drive*.md`) y resumidas en `descubrimiento/SINTESIS_CAPTURAS_COMPETENCIA.md`, con la recomendación de funciones por grupos. Pendiente del propietario: decidir qué funciones entran en el alcance y exportar el archivo .webp a PNG o JPG. Pendiente del equipo: reflejar las decisiones en `ALCANCE_COMPLETO.md`.
 
 Actualización del 29-11-2026 (noche): fichad.com, trowelaap.com y trankinghtime.com se añadieron a la red tal como las escribió el propietario y no abren desde esta sesión (sin respuesta del servidor), de modo que pueden no existir o estar mal escritas. Pendiente que el propietario las confirme o envíe una captura.
+
+Actualización del 29-11-2026 (noche): el propietario dio las grafías correctas fichap.com, trowelapp.com y trackingtime.co, ya leídas en su portada. fichad.com, trowelaap.com y trankinghtime.com no existían y se pueden retirar de la red permitida.

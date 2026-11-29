@@ -52,6 +52,8 @@ Todo lo de esta lista forma parte del producto. Una fase construye una parte y d
 | Traducción automática de avisos y textos al idioma del trabajador | Añadido (D-058), sin diseño | Con L1 | Textos informativos validados por idioma |
 | Servidor MCP de solo lectura por tenant | Incluido (D-048), sin diseño | Tras el núcleo de evidencia y reglas | Nota de descubrimiento con la licencia del SDK |
 | Automatizaciones con disparador, canal de WhatsApp para avisos, bolsa de horas, costes por proyecto, gastos y previsión de demanda | Añadidos para después (D-058), sin diseño | Con la base estable | Motor de reglas y ausencias en marcha |
+| Modo sombra para reglas nuevas: calcular su efecto sobre eventos de prueba sin aplicarlo, antes de publicar la versión | Añadido (D-058), idea de Fichap, sin diseño | Con el motor de reglas | Reglas versionadas como datos |
+| Horas por orden de trabajo exportables y cierre de periodo con aprobación y bloqueo | Añadido (D-058), ideas de Trowel y TrackingTime, sin diseño | Con L3 y las variables de nómina | Libro de ausencias y órdenes de trabajo |
 | Canal de denuncias de la Ley 2/2023 | Para después (D-056) | Tras la fase 1 | Análisis de anonimato y plazos |
 | Biometría, selfie, reconocimiento facial, control térmico, monitorización de productividad con IA, estimación de burnout, mensajes de presión comercial | No entran (suelos de D-054) | No aplica | No aplica |
 
