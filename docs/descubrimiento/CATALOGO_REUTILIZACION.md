@@ -90,3 +90,8 @@ Los informes proponen 13 puertas, entre ellas pruebas de RLS entre dos clientes,
 * 21st.dev no tiene licencia única, sino una por autor. Se usa como inspiración, con registro de licencias.
 * Los esfuerzos ahorrados son estimaciones **NV**.
 * Algunas licencias necesitan confirmación legal antes de adoptarse (PowerSync, Sentry autoalojado, FSL).
+
+
+## Criterio de licencias (D-045, 29-11-2026)
+
+Permisivas de uso libre: MIT, ISC, BSD de 2 y 3 cláusulas, Apache-2.0, PostgreSQL License, Zlib y CC0. LGPL solo como dependencia sin modificar. AGPL, GPL y BSL: se estudia y se reimplementa, no se incorpora. CC BY y CC BY-SA en datos: no se copian sin registrar el origen. Se anota siempre la licencia leída del archivo LICENSE.
