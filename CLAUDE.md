@@ -19,9 +19,9 @@ Los módulos adicionales se activan por feature flag por tenant: NFC y credencia
 
 ## 3. Stack técnico
 
-* Frontend: Next.js como PWA ligera (objetivo menor de 5 MB), sin distribución por tiendas de apps.
+* Frontend: Next.js como PWA ligera (objetivo menor de 5 MB), sin distribución por tiendas de apps en la etapa E1. Un contenedor nativo (Capacitor) llega en E2 para iPhone, atestación del dispositivo y funciones que una PWA no alcanza (D-061).
 * Backend: Supabase (Postgres, Auth, Storage cifrado, Edge Functions).
-* Cliente offline: WatermelonDB sobre SQLite, con cola local cifrada de eventos.
+* Cliente offline: cola local cifrada de eventos en IndexedDB con Dexie, probada en iPhone y Android (WatermelonDB se descartó para la PWA). El almacenamiento queda detrás de una interfaz para pasar a SQLite en el contenedor nativo.
 * Hardware de entrada: smartphones personales, tablets Android económicas, PDAs rugerizadas de gama baja (Ulefone, Oukitel) en Modo Kiosco, tags NTAG 424 DNA.
 
 ## 4. Multi-tenant y RLS
@@ -88,6 +88,6 @@ Español, párrafos cohesionados, voz activa, sin retórica inflada ni guiones p
 ## 12. Decisiones abiertas
 
 * Capa a la que pertenece el motor inmutable: propuesta resuelta en D-030 (esquema propio `ledger`, que Core llama por funciones). Falta que el propietario apruebe el nombre de marca.
-* WatermelonDB usa SQLite solo en React Native; en una PWA corre sobre LokiJS o IndexedDB. Hay que confirmar si el cliente será PWA pura o llevará un contenedor nativo.
+* Cliente: PWA pura en E1 y contenedor nativo en E2, resuelto en D-061.
 * "HMAC ligado a hardware" en navegador exige WebAuthn o claves WebCrypto no exportables. Hay que fijar el mecanismo exacto.
 * Orden de la cadena SHA-256 con eventos creados offline en varios dispositivos: resuelto en D-030 (orden de recepción, con cadena de dispositivo marcada y recalculada por el verificador). Falta probarlo con dispositivos reales en la 1.4.
