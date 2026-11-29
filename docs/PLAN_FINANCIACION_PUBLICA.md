@@ -41,3 +41,16 @@ Qué debe decidir el propietario: si quiere priorizar la elegibilidad total (ret
 ## 7. Lecturas oficiales del 29-11-2026 que afectan a este plan
 
 Véanse la sección 12 de `descubrimiento/Q_empresa_y_operaciones.md` y la sección 11 de `descubrimiento/Q_estrategia_y_modelos.md`. Con un euro de capital el riesgo es el patrimonio neto negativo (art. 363 LSC). En patentes, el software «como tal» queda excluido y publicar antes de presentar impide patentar. Quedan sin leer cdti.es, red.es, BDNS, kitdigital.red.es y euipo.europa.eu por el desafío anti-bot o el cortafuegos, y los buscadores de marca, que pueden exigir formulario.
+
+## 8. Regla de trabajo sobre «desarrollar ahora y presentar después» (29-11-2026)
+
+Se puede desarrollar todo, y no es ilegal. Lo que no se puede es presentar como futuro trabajo que ya está hecho. Las ayudas de I+D tienen casi siempre un requisito de efecto incentivador, que en el reglamento europeo de exención por categorías (651/2014) se resume en que la solicitud se presente antes del inicio de los trabajos del proyecto. Es conocimiento general, sin leer hoy el texto ni la convocatoria andaluza (NV). Consecuencias prácticas: lo ya construido no se financia; si parte del trabajo de un proyecto ya empezó, puede perder la elegibilidad del proyecto entero; y la fecha de inicio se demuestra con el historial de git, que es prueba objetiva. Por eso el proyecto que se presente debe estar formado solo por piezas que no se hayan empezado a la fecha de solicitud, y las piezas ya hechas se mencionan como estado de partida.
+
+**Reserva de piezas (propuesta).** Hasta que se lea una convocatoria abierta y exista entidad, no se empieza: servidor MCP de solo lectura (D-048), libro de ausencias y saldos, sellado de tiempo cualificado y paquete verificable con prestador, y conectores con sistemas de RR. HH. y nómina. Todas están después de la subetapa 1.3 en el orden de construcción, así que no retrasan nada ahora. Cuando lleguemos a ellas sin convocatoria verificada, se decide entonces con la información de ese día. Esta reserva es una propuesta del gerente técnico, a confirmar por el propietario.
+
+## 9. Observaciones de la web de LapsoWork (capturas del propietario, 29-11-2026, V en la captura)
+
+- Su proyecto cofinanciado incluye técnicas de **seudonimización** y algoritmos de IA aplicados al entorno laboral. La seudonimización también es pieza central de Kanten, de modo que hay un ángulo técnico común, pero la parte de IA sobre bienestar no entra en la política de Kanten.
+- Ofrecen ocho módulos (control horario, vacaciones y ausencias, reparto de nóminas, gestor documental, turnos, teletrabajo con geolocalización opcional, app iOS y Android) y un **canal de denuncias** (Ley 2/2023, obligatorio a partir de 50 empleados) como complemento de pago a 299,99 € al año. Es una oportunidad de módulo que Kanten no tiene en el alcance y que su libro inmutable resolvería bien (idea, sin decidir).
+- Su pie de página invita a «preguntar a la IA» con enlaces a ChatGPT, Perplexity, Claude y Google: posicionamiento para buscadores de IA. Se anota para el plan del sitio web.
+- La escala del proyecto financiado es de unos 85.000 € de presupuesto y 9 meses, como referencia de tamaño para el nuestro.
