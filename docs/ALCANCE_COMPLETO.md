@@ -55,7 +55,9 @@ Todo lo de esta lista forma parte del producto. Una fase construye una parte y d
 | Modo sombra para reglas nuevas: calcular su efecto sobre eventos de prueba sin aplicarlo, antes de publicar la versión | Añadido (D-058), idea de Fichap, sin diseño | Con el motor de reglas | Reglas versionadas como datos |
 | Horas por orden de trabajo exportables y cierre de periodo con aprobación y bloqueo | Añadido (D-058), ideas de Trowel y TrackingTime, sin diseño | Con L3 y las variables de nómina | Libro de ausencias y órdenes de trabajo |
 | Canal de denuncias de la Ley 2/2023 | Para después (D-056) | Tras la fase 1 | Análisis de anonimato y plazos |
-| Biometría, selfie, reconocimiento facial, control térmico, monitorización de productividad con IA, estimación de burnout, mensajes de presión comercial | No entran (suelos de D-054) | No aplica | No aplica |
+| Pulso de ánimo voluntario y agregado por equipo, sin identificar a la persona | Añadido (D-059), sin diseño | Con L1, módulo opcional | Información previa al trabajador y tamaño mínimo de grupo |
+| Biometría, riesgo de salida individual, registro automático por actividad, estimación de burnout, monitorización de productividad con IA | **En estudio** (D-059); no se construyen hasta decidir con la evidencia de `S_monitorizacion_y_prediccion_de_trabajadores.md` | Tras el estudio | Decisión del propietario con base legal y de negocio |
+| Mensajes de presión comercial como cuenta atrás con cupón | No entran (decisión de estilo, D-059) | No aplica | No aplica |
 
 ## 3. Un conflicto que corrijo
 
