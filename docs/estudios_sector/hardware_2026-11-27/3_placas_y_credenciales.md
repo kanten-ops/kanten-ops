@@ -1,29 +1,29 @@
 # Placas, etiquetas y credenciales físicas: área 3 del estudio de hardware (repetición)
 
-Fecha: 2026-11-27. Actualizado el 28-11-2026 con lectura en fuente primaria, según la sección «Verificado el 28-11-2026». Marco: D-024 (estudio sin tope de precio, por capacidad) y D-022 (el aparato es una modalidad de captura, la verificación vive en el servidor).
+Fecha: 2026-11-27. Actualizado el 29-11-2026 con lectura en fuente primaria, según las secciones «Verificado el 28-11-2026» y «Verificado el 29-11-2026». Marco: D-024 (estudio sin tope de precio, por capacidad) y D-022 (el aparato es una modalidad de captura, la verificación vive en el servidor).
 
 Marcas de este documento:
 
-* **V**: leído en la fuente primaria, con URL. Las lecturas del 28-11-2026 llevan esa fecha entre paréntesis.
+* **V**: leído en la fuente primaria, con URL. Las lecturas del 28-11-2026 y del 29-11-2026 llevan esa fecha entre paréntesis.
 * **V26**: leído en la fuente el 26-11-2026 por el borrador. No se ha releído.
 * **R**: fuente secundaria. Incluye revendedores, resúmenes de buscador, extractos y foros.
 * **NV**: sin comprobar.
 
 Método. Las cifras de los PDF de NXP y de Identiv se extrajeron con una consulta dirigida sobre el documento completo, que devuelve el valor y su página. No es una lectura íntegra del texto. Las cifras que decidan una compra deben cotejarse con el PDF abierto.
 
-**Aviso de cobertura (actualizado el 28-11-2026).** Hoy se han leído en fuente primaria las hojas y la nota de NXP, la página de producto y la de servicios de NXP, dos páginas de Identiv con su ficha A794 y la ficha de Seritag ST1273. Firecrawl agotó sus créditos tras 23 llamadas ejecutadas, y cuatro búsquedas sobre ShopNFC, GoToTags, Beontag y Confidex no se ejecutaron. Esos proveedores siguen en V26, R o NV.
+**Aviso de cobertura (actualizado el 29-11-2026).** Las lecturas del 28-11-2026 se mantienen: las hojas y la nota de NXP, la página de producto y la de servicios de NXP, dos páginas de Identiv con su ficha A794 y la ficha de Seritag ST1273. El 29-11-2026, con los créditos repuestos, se leyeron en fuente primaria las páginas de ShopNFC (inicio, listado NTAG DNA, siete fichas de producto y servicio de codificación), GoToTags (inicio, catálogo NTAG 424 DNA, tres fichas de producto y listado general) y Beontag (inicio, categorías on-metal e inlays estándar, listado general y nota de prensa sobre Confidex). Confidex no tiene catálogo localizado: confidex.fi redirige a Beontag. Se ejecutaron 24 llamadas de las 25 permitidas. Los PDF de datos de los productos de tienda no se abrieron, de modo que la mayoría de IP, IK y temperaturas de tienda siguen en R o NV, y el IVA de los precios de tienda queda NV.
 
 ## 1. Resumen
 
 Para demostrar que una etiqueta física concreta se ha leído en un momento concreto, el candidato más maduro sigue siendo el NTAG 424 DNA. Usa AES-128, autenticación mutua de tres pasos (R, no releída) y un mensaje SUN que incluye un contador y un código de autenticación (CMAC). La hoja de NXP y la nota AN12196 confirman cómo se configura el SUN, cómo se calcula el CMAC y cómo lo verifica el servidor (V, 28-11-2026). La variante TagTamper añade detección de apertura. NXP indica en su ficha de producto que ambas variantes están «sampling now with select customers» (V, 28-11-2026, ficha revisada el 23-12-2025). Ese muestreo, junto con que NXP solo lista el TagTamper como oblea troceada, obliga a preguntar por la disponibilidad en volumen antes de diseñar sobre él.
 
-Ningún producto con NTAG 424 DNA que se haya encontrado reúne IP68, resistencia a impactos (IK) y un rango extendido de temperatura. La hoja del chip no menciona IP ni IK, y su operación va de -25 a +70 °C (V, 28-11-2026). La ficha del A794 de Identiv tampoco declara IP ni IK, y da -20 a +70 °C para la etiqueta (V). Las etiquetas industriales IP68 y de alta temperatura que sí existen llevan NTAG 213, NTAG 216 o ICODE SLIX2, que no ofrecen autenticación criptográfica del toque (R). Para exterior, el 424 disponible es una pegatina o un disco adhesivo con grado de protección bajo. No se ha identificado ningún soporte antivandálico con IK.
+Ningún producto con NTAG 424 DNA que se haya encontrado reúne IP68, resistencia a impactos (IK) y un rango extendido de temperatura declarados. La hoja del chip no menciona IP ni IK, y su operación va de -25 a +70 °C (V, 28-11-2026). La ficha del A794 de Identiv tampoco declara IP ni IK, y da -20 a +70 °C para la etiqueta (V). En tienda, la tarjeta PVC de ShopNFC declara IP68 en su hoja de datos, sin IK ni temperatura propia (V, 29-11-2026), y la tarjeta de GoToTags declara IP67 y -25 a +70 °C (V, 29-11-2026). Las etiquetas industriales IP68 y de alta temperatura que sí existen llevan NTAG 213, NTAG 216 o ICODE SLIX2, que no ofrecen autenticación criptográfica del toque (R y V de listado, 29-11-2026). Para exterior, el 424 disponible en tienda es una pegatina on-metal de ø22 mm con IP54 declarada (V, 29-11-2026) o una tarjeta con IP67 o IP68 según el vendedor. No se ha identificado ningún soporte antivandálico con IK.
 
 La alternativa con autenticación criptográfica fuera del NTAG 424 es MIFARE DESFire EV3. NXP lo describe como «compatible with NTAG DNA» en su SUN, tanto en la ficha del producto como en la hoja Rev. 3.1 (V, 28-11-2026). La hoja da -25 a +85 °C de operación para el chip, pero recomienda EV2 para diseños nuevos (V), así que la compatibilidad de los lectores queda sin resolver (NV). Hay tarjetas IP68 de revendedores europeos con mínimos bajos (R). La pulsera DESFire EV3 no publica en lo leído ni IP, ni temperatura, ni precio. NTAG 223 DNA ofrece SUN con AES-128 y CMAC en un chip de 144 bytes (V, hoja Rev. 3.2, 06-02-2026). Su hoja no declara autenticación mutua ni canal cifrado, sino verificación de contraseña (PWD_AUTH), y la clave SUNCMAC viene a 00h y debe programarla y bloquearla el cliente (V). La diferencia de garantías frente al 424 sigue siendo una inferencia (NV), pero ahora se apoya en la hoja.
 
-Lo que más pesa en la seguridad del sistema no es el formato de la etiqueta, sino quién genera y guarda las claves AES del chip. NXP ofrece un servicio en el que el cliente aporta sus claves y su dominio. Las claves se insertan en fábrica, derivadas de un maestro guardado en módulos de seguridad FIPS 140-2 nivel 3 (V, folleto de NXP y página de servicios). La página no publica precio, mínimo, plazo ni distribuidor, y el dominio propio se enlaza por DNS al servicio de NXP (V), lo que añade una dependencia que hay que evaluar. La hoja del NTAG 424 DNA fija el valor de fábrica de las claves en 16 bytes a 00h (V, p.14). Los informes de fallos de autenticación en chips supuestamente vírgenes siguen sin comprobar (NV). Seritag indica que el comprador codifica sus discos (V), y la ficha de Identiv no declara precarga de claves (V). Ningún proveedor leído confirma con qué claves entrega su producto.
+Lo que más pesa en la seguridad del sistema no es el formato de la etiqueta, sino quién genera y guarda las claves AES del chip. NXP ofrece un servicio en el que el cliente aporta sus claves y su dominio. Las claves se insertan en fábrica, derivadas de un maestro guardado en módulos de seguridad FIPS 140-2 nivel 3 (V, folleto de NXP y página de servicios). La página no publica precio, mínimo, plazo ni distribuidor, y el dominio propio se enlaza por DNS al servicio de NXP (V), lo que añade una dependencia que hay que evaluar. La hoja del NTAG 424 DNA fija el valor de fábrica de las claves en 16 bytes a 00h (V, p.14). Los informes de fallos de autenticación en chips supuestamente vírgenes siguen sin comprobar (NV). Seritag indica que el comprador codifica sus discos (V), y la ficha de Identiv no declara precarga de claves (V). GoToTags indica que puede preconfigurar claves, SDM y NDEF bajo petición (V, 29-11-2026), y ShopNFC codifica chips que aporta el cliente sin declarar qué claves usa (V, 29-11-2026). Ningún proveedor leído confirma en su ficha con qué claves entrega el chip de fábrica.
 
-Antes de elegir se necesitan las fichas pendientes: los datasheets de Identiv de los modelos ID-Safe (A572, A514, A616 y A680) y de ID-TOM A312, las fichas de ShopNFC, GoToTags, Beontag y Confidex, la ficha de DESFire EV3 para tarjetas y pulseras, y la documentación de ACS para el lector. Sin ellas, ninguna cifra de IP, IK o temperatura de un producto concreto con NTAG 424 pasa de R.
+Antes de elegir se necesitan las fichas pendientes: los datasheets de Identiv de los modelos ID-Safe (A572, A514, A616 y A680) y de ID-TOM A312, las fichas de ShopNFC, GoToTags, Beontag y Confidex, la ficha de DESFire EV3 para tarjetas y pulseras, y la documentación de ACS para el lector. Tampoco se han abierto los PDF de datos de ShopNFC y GoToTags, que serían la fuente de IP, IK y temperatura de sus productos. Sin ellas, ninguna cifra de IP, IK o temperatura de un producto concreto con NTAG 424 pasa de R.
 
 ## 2. Tabla de candidatos
 
@@ -52,7 +52,7 @@ Los precios están en moneda de listado, sin IVA cuando la fuente lo indica. Los
 | Tarjeta DESFire EV3 2K HID IP68 | Gallagher (Nueva Zelanda) | DESFire EV3 2K | IP68; -25 a +50 °C (R) | No | NV | NV | NV | R. Discrepa con el -35 de otros listados |
 | Compuesto DESFire EV3 8K | IDWholesaler (EE. UU.) | DESFire EV3 8K | NV | No | NV | MOQ 200 | 3,35 USD | R |
 | NTAG 223 DNA con SUN | NXP (fabricante del chip) | NTAG 223 DNA, 144 bytes | Operación -25 a +70 °C; almacén -55 a +125 °C (V) | No | AES-128 en CMAC de 8 bytes; clave SUNCMAC a 00h al entregarse, el cliente la programa y la bloquea (V) | NV | NV | V (28-11-2026, NT2H2331G0 Rev. 3.2, 06-02-2026). StatusDetect (NT2H2331S0) no abierta |
-| Personalización con claves del cliente | NXP (Trust Provisioning y servicios de codificación) | NTAG 424 DNA | No aplica | No aplica | Claves del cliente derivadas de un maestro en módulos FIPS 140-2 nivel 3; dominio propio enlazado por DNS al servicio de NXP (V) | No figura en la página de servicios (V) | No figura (V) | V (28-11-2026, páginas «Value-Add NFC Services» y folleto). Coste y plazo sin fuente |
+| Personalización con claves del cliente | NXP (Trust Provisioning y servicios de codificación) | NTAG 424 DNA | No aplica | No aplica | Claves del cliente derivadas de un maestro en módulos FIPS 140-2 nivel 3; dominio propio enlazado por DNS al servicio de NXP (V) | No figura en la página de servicios (V) | No figura (V) | V (28-11-2026 y 29-11-2026, páginas «Value-Add NFC Services» y folleto). Coste y plazo sin fuente |
 | SEOS (HID) | HID Global | SEOS | NV | NV | NV | NV | NV | NV. Sin fuente abierta |
 | Soportes antivandálicos con IK10 o carcasas para checkpoint | Sin fabricante identificado | NA | NA | NA | NA | NA | NA | NV |
 
@@ -194,14 +194,18 @@ Los precios están en moneda de listado, sin IVA cuando la fuente lo indica. Los
 
 **Por qué sí.** Es la única vía de claves propias que se ha encontrado en fuentes oficiales de NXP (V).
 
-**Por qué no todavía.** La página no publica precio, mínimo, plazo, cotización ni distribuidores. Tampoco dice si NXP valida las URL o si el cliente puede validarlas sin NXP (V). El dominio se enlaza al servicio de NXP, pero la página no dice si la validación exige ese servicio (NV). Hay que preguntar a NXP y a los proveedores si ofrecen el mismo servicio sin depender de NXP para validar.
+**Por qué no todavía.** La página no publica precio, mínimo, plazo, cotización ni distribuidores (V, 28-11-2026, y de nuevo V de ausencia el 29-11-2026, con la página de servicios leída ese día). La parte segura de la página exige iniciar sesión y pedir acceso, y no se ha pedido (V). Hay que preguntar a NXP y a los proveedores el coste y el plazo del servicio de claves propias, y si ofrecen el mismo servicio sin depender de NXP para validar.
+
+**Lectura del 29-11-2026.** La página de servicios de NXP (nxp.com/pages/nfc-services:NFC-SERVICES, revisada el 18-01-2023, leída hoy en fuente primaria) describe dos opciones de autenticación. En la de autenticación y redirección, el cliente puede elegir sus propias claves y su propio dominio, y enlazar su DNS al servicio de NXP (V). Ese servicio gestiona en un entorno FIPS 140-2 de nivel 3 las operaciones criptográficas, con mensajes SUN, autenticación y cifrado (V). En la de autenticación «standalone», el cliente gestiona sus etiquetas, pero NXP guarda sus claves secretas dedicadas en el mismo entorno (V). Por tanto, según el texto de NXP, la verificación criptográfica con claves propias se apoya en el servicio de NXP (V). La página no dice si un cliente puede verificar por su cuenta con sus claves, y esa pregunta queda como NV.
+
+**Chip de catálogo, leído el 29-11-2026.** La ficha de la referencia NT4H2421G0DA8 (nxp.com/part/NT4H2421G0DA8, leída hoy) es un NTAG 424 DNA de catálogo cuya denominación indica «Default Key» (V). No es el servicio de claves propias. Declara una cantidad mínima de pedido de 28.000 unidades, un plazo de entrega de 39 semanas y un precio orientativo de 0,24 USD a partir de 1.000 unidades (V). Declara además 22.184 unidades en stock, con envío habitual en 1 a 2 días laborables, sin precisar si están en NXP o en distribuidores (V). Esas cifras corresponden al chip de catálogo y no sirven para presupuestar el servicio de claves.
 
 ## 4. Lo que sigue sin verificar
 
 Las siguientes afirmaciones no tienen una fuente primaria leída. Las que se resolvieron hoy llevan su marca V.
 
 * **Temperatura del chip NTAG 424 DNA**: resuelta. La hoja NT4H2421Gx da -25 a +70 °C de operación y -55 a +125 °C de almacén (V, 28-11-2026). La temperatura de cada etiqueta sigue siendo del fabricante de la etiqueta.
-* **Claves de fábrica**: la hoja fija 16 bytes a 00h (V, p.14). Los informes de fallos de autenticación en chips supuestamente vírgenes siguen sin comprobar (NV). Ningún proveedor confirma con qué claves entrega su producto.
+* **Claves de fábrica**: la hoja fija 16 bytes a 00h (V, p.14). La ficha de la referencia de catálogo NT4H2421G0DA8 la denomina «Default Key» (V, nxp.com, leída el 29-11-2026). Los informes de fallos de autenticación en chips supuestamente vírgenes siguen sin comprobar (NV). Ningún proveedor confirma con qué claves entrega su producto.
 * **IP, IK y temperatura de los NTAG 424 con adhesivo**: el A794 de Identiv no declara IP ni IK (V). Beontag y Confidex no se han releído (NV).
 * **Resistencia a UV**: no declarada en ninguna fuente leída (NV).
 * **IK de cualquier soporte**: ninguna fuente lo declara, y no se ha identificado ningún soporte antivandálico.
@@ -212,10 +216,10 @@ Las siguientes afirmaciones no tienen una fuente primaria leída. Las que se res
 * **Compatibilidad de DESFire EV3 con móviles NFC**: no comprobada (NV). La hoja recomienda EV2 para diseños nuevos, lo que añade una duda sobre el EV3 (NV).
 * **Pulseras DESFire EV3**: temperatura, IP y precio sin fuente primaria (NV).
 * **Aduanas e IVA** de la compra a Seritag tras el Brexit: inferencia propia, sin comprobar (NV).
-* **Coste y condiciones del servicio de claves de NXP**: no figuran en las páginas leídas (V). Sin cifras (NV).
+* **Coste y condiciones del servicio de claves de NXP**: no figuran en las páginas leídas, incluida la de servicios releída el 29-11-2026 (V). Sin cifras (NV).
 * **SEOS**: sin fuente abierta. Su licencia pasa por HID y es un ecosistema cerrado.
 * **Retención del TagTamper**: resuelta como contradicción interna de la hoja NT4H2421Tx (V). Queda pendiente la cifra vigente, que solo puede confirmar el fabricante.
-* **Dependencia del servicio de NXP para validar URL**: abierta (NV), ver 3.11.
+* **Dependencia del servicio de NXP para validar URL**: parcialmente resuelta. Con claves propias, la página de servicios de NXP sitúa las operaciones criptográficas en su servicio de autenticación (V, 29-11-2026). Queda abierto si la validación puede hacerse sin ese servicio (NV), ver 3.11.
 
 ## Verificado el 28-11-2026
 
@@ -244,6 +248,10 @@ Qué contradijo la fuente primaria. La retención del TagTamper se confirma como
 2. **Rutas cambiadas**: la página de producto del TagTamper de NXP y la de Seritag del borrador devuelven 404. Se localizaron las rutas vigentes. Los dominios nxp.com, identiv.com y seritag.com resuelven hoy.
 3. **Fuente de las cifras de NXP**: se leyeron por consulta dirigida sobre el PDF completo, no por lectura íntegra. Las cifras que decidan una compra deben cotejarse con el PDF abierto.
 4. **Fichas no leídas hoy**: ShopNFC (ø22 y ø29), GoToTags, Beontag, Confidex, rfidlabel.com, Avery Dennison, las hojas de ID-Safe A572, A514, A616 y A680 y de ID-TOM A312, la ficha StatusDetect NT2H2331S0, DESFire EV3 para tarjetas y pulseras (IDCOLOR, Hirsch, rfid.it, Gallagher), la documentación del ACR1555U y las declaraciones UE, RoHS y REACH de cualquier producto.
-5. **Coste, plazo y dependencia del servicio de NXP**: no figuran en las páginas leídas. Queda por preguntar si la validación de URL puede hacerse sin el servicio de NXP.
+5. **Coste, plazo y mínimo del servicio de claves de NXP**: no figuran en las páginas leídas el 28-11 ni el 29-11. Queda por preguntar si la validación de URL puede hacerse sin el servicio de NXP (NV).
+
+## Actualización del 29-11-2026
+
+Firecrawl repuso su cupo el 29-11-2026. Con él se leyeron en fuente primaria la página de servicios de NXP y la ficha del chip de catálogo NT4H2421G0DA8, cuyas cifras se describen en la sección 3.11. La página del servicio de claves no aporta coste, mínimo ni plazo, y su parte segura exige acceso. Las lecturas de ShopNFC, GoToTags, Beontag y Confidex siguen pendientes.
 
 Para cerrar el área quedan las lecturas del punto 4, en este orden: las fichas de ShopNFC y GoToTags, las de Beontag y Confidex, las hojas de ID-Safe y ID-TOM restantes, la ficha de DESFire EV3 para tarjetas y pulseras, y el manual del ACR1555U. Después se enviarán las peticiones de presupuesto del borrador de 26-11, que ya formulan las preguntas sobre claves, IP, IK, temperatura, MOQ y declaración de conformidad, y que ahora deben incluir el precio y el plazo del servicio de NXP. Ninguna de las cifras de este documento debe usarse en una decisión de compra antes de esas lecturas, en línea con D-024.

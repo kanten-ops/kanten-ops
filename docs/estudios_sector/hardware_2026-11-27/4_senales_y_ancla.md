@@ -1,6 +1,6 @@
 # Área 4 del estudio de hardware: señales independientes y ancla local de tiempo y lugar
 
-Fecha: 27-11-2026. Estado: repetición del área 4 según D-024, sin tope de precio y por capacidad. Parte del borrador parcial del 26-11-2026, pero cada dato del borrador se ha releído o queda marcado como pendiente. Actualizado el 28-11-2026: las marcas y datos cambiados se explican en la sección «Verificado el 28-11-2026», al final.
+Fecha: 27-11-2026. Estado: repetición del área 4 según D-024, sin tope de precio y por capacidad. Parte del borrador parcial del 26-11-2026, pero cada dato del borrador se ha releído o queda marcado como pendiente. Actualizado el 28-11-2026: las marcas y datos cambiados se explican en la sección «Verificado el 28-11-2026», al final. Actualizado el 29-11-2026 para Kontakt.io: sus lecturas están en la sección «Verificado el 29-11-2026», también al final.
 
 Marcas: V leído en la fuente completa o en su página principal. V* extracto o resumen leído por una herramienta (buscador, resumen de página o fragmento de datasheet), que no sustituye a la lectura entera. R fuente secundaria, comentario o resumen de buscador. NV sin verificar o propuesta de Kanten. Desde el 28-11-2026, V también se aplica a extractos literales de la fuente primaria obtenidos con la herramienta de extracción, según la regla de esa revisión. La lectura entera de cada norma queda pendiente para cualquier uso jurídico.
 
@@ -30,7 +30,7 @@ Precios, de forma resumida. La EYE Beacon cuesta entre 28 y 79 USD según tienda
 | Minew B10 | Pulsador BLE | Botón de emergencia | Cifrado o autenticación no declarados | PDF del fabricante, extracto | V* |
 | Minew i10, MBS02, MBM02, MBM03 | Baliza BLE | Proximidad interior | Autonomía de 6 a 10 años según modelo | Artículo del fabricante | R |
 | Minew MBM04 | Ancla y repetidor BLE | Relé de señal de hasta 100 etiquetas | Sin datos de seguridad | Titular del buscador | V* |
-| Kontakt.io Secure Profile | Baliza BLE con cifrado | Corroboración con identificador rotatorio | Cifrado obligatorio en FW 4.0; barajado cada 24 h opcional; cifrado no nombrado | Documentación de soporte, fragmento (no releída el 28-11; la búsqueda devolvió solo artículos de blog) | V* |
+| Kontakt.io Secure Profile | Baliza BLE con cifrado | Corroboración con identificador rotatorio | Cifrado obligatorio en FW 4.0; barajado cada 24 h opcional; cifrado no nombrado | Documentación de soporte, fragmento (no releída el 28-11; la búsqueda devolvió solo artículos de blog). El 29-11 la sección Security de la ficha de Tags describe el barajado de iBeacon y Eddystone, sin nombrar el Secure Profile (V) | V* |
 | Eddystone-EID | Protocolo abierto | Identificador efímero resoluble por el servicio | Repositorio archivado el 29-12-2022; EID de 8 bytes; cálculo en documento aparte | Página del repositorio, leída el 28-11-2026 | V |
 | Cassia X2000 | Pasarela BLE | Transporte y posible nodo de corroboración | TPM; firmware firmado por certificado; IP66 en el datasheet; CE listado y RED no listado; arranque seguro según nota de prensa | Datasheet del fabricante de 2021 (V); nota de prensa (V*) | V y V* |
 | Cassia E1000 y X1000 | Pasarela BLE | Alternativa interior | Kit E1000 a 384,35 USD; X1000 IP65 | Borrador y referencia secundaria | V* y R |
@@ -78,7 +78,7 @@ Veredicto. Condicionado. Solo como corroboración de grado bajo, y nunca como fu
 
 ### 3.2 Balizas con identificador rotatorio (Kontakt.io Secure Profile, Eddystone-EID)
 
-Qué es. Dos enfoques para que el identificador cambie. En Eddystone-EID, el beacon emite un identificador efímero de 8 bytes que solo el servicio registrado puede resolver (V). La especificación está archivada en GitHub desde el 29-12-2022 (V) y no describe la generación del identificador en esa página, que remite a un documento aparte (V). Ese documento no se ha leído. En Kontakt.io, el firmware 4.0 hace obligatorio el cifrado de comunicaciones, y el barajado de identificadores cada 24 horas es opcional. El cifrado concreto no está nombrado en la documentación leída (V*).
+Qué es. Dos enfoques para que el identificador cambie. En Eddystone-EID, el beacon emite un identificador efímero de 8 bytes que solo el servicio registrado puede resolver (V). La especificación está archivada en GitHub desde el 29-12-2022 (V) y no describe la generación del identificador en esa página, que remite a un documento aparte (V). Ese documento no se ha leído. En Kontakt.io, el firmware 4.0 hace obligatorio el cifrado de comunicaciones, y el barajado de identificadores cada 24 horas es opcional. El cifrado concreto no está nombrado en la documentación leída, ni en la releída el 29-11-2026 (V* y V de ausencia).
 
 Cómo se usa. El beacon se registra en un servicio, que conoce la clave para resolver cada identificador. El nodo local o el servidor consulta la resolución para saber qué baliza era.
 
@@ -88,7 +88,7 @@ Para qué sirve. Reduce el rastreo por terceros, porque el identificador cambia 
 
 Por qué sí. Es el único enfoque leído que cambia el identificador.
 
-Por qué no todavía. No está confirmado que el cifrado de Kontakt.io sea auténtico frente a reproducción. El principio general es que una firma sola no evita la reproducción de un anuncio capturado (R, según el resumen del trabajo arXiv 2107.05868). El borrador citaba ese trabajo como si analizara Eddystone-EID. El trabajo, titulado Security and Privacy of Wireless Beacon Systems, trata balizas en general (R). Hay que leerlo entero antes de usarlo como argumento. Además, la rotación de Eddystone-EID depende de que el servicio resuelva el identificador, lo que hace al servicio un punto de dependencia.
+Por qué no todavía. No está confirmado que el cifrado de Kontakt.io sea auténtico frente a reproducción. El principio general es que una firma sola no evita la reproducción de un anuncio capturado (R, según el resumen del trabajo arXiv 2107.05868). El borrador citaba ese trabajo como si analizara Eddystone-EID. El trabajo, titulado Security and Privacy of Wireless Beacon Systems, trata balizas en general (R). Hay que leerlo entero antes de usarlo como argumento. Además, la rotación de Eddystone-EID depende de que el servicio resuelva el identificador, lo que hace al servicio un punto de dependencia. El 29-11-2026, la documentación de soporte de Kontakt.io describe el barajado de identificadores de sus dispositivos, iBeacon y Eddystone, para evitar la suplantación y la clonación (V). Ese texto no nombra el Secure Profile ni prueba su cifrado, así que no sirve como prueba de resistencia a la reproducción. Un blog de integración dice, en un fragmento de búsqueda, que los paquetes del Secure Profile van cifrados y firmados (R). No se usa como base, porque no se ha leído completo.
 
 Veredicto. Condicionado a una prueba de reproducción en un laboratorio con la baliza real. Sin esa prueba, no se usa como prueba.
 
@@ -267,7 +267,7 @@ Cuenta del propio trabajador. El móvil personal puede simular cualquier señal 
 1. Cassia X2000: marcado RED (el datasheet de 2021 lista CE, FCC, IC, SRRC y CB, pero no RED), reloj con respaldo, operación sin nube y arranque seguro del propio equipo (el datasheet no lo menciona). Hay que leer la declaración UE de conformidad y el manual completo. La ficha de producto devolvió una imagen y no se pudo leer.
 2. Advantech UNO-137 V2: arranque seguro, tipo de pila del RTC, cifrado de disco, SAI, procesador del V2 y temperatura de la configuración exacta. El datasheet leído hoy es del UNO-137 y lista un Atom E3940. La ficha del V2 que cita el borrador devolvió 404.
 3. Blackline G7c: cifrado de datos y autenticación de eventos.
-4. Kontakt.io Secure Profile: cifrado concreto y resistencia a la reproducción. La búsqueda de hoy solo devolvió artículos de blog, no la documentación técnica.
+4. Kontakt.io Secure Profile: cifrado concreto y resistencia a la reproducción. El 29-11-2026 la búsqueda en la base de soporte devolvió 24 resultados, y los visibles son de producto y de gestión sin nombrar el cifrado del Secure Profile. Falta la documentación técnica del Secure Profile, que debe pedirse a Kontakt.io.
 5. Eddystone-EID: el documento eid-computation.md, al que la página remite para el cálculo del identificador y que no se ha leído.
 6. Trabajo arXiv 2107.05868: lectura completa, para confirmar el alcance exacto del argumento sobre firmas.
 7. Teltonika EYE Beacon: datasheet completo, para confirmar IP67 y CE RED, y la lista de certificados, que varía entre documentos (EAC aparece como pendiente en unos y como sí en otros).
@@ -339,3 +339,18 @@ Se leyó con Firecrawl en modo de cita literal la página o el PDF indicado, y c
 Las contradicciones con fuente primaria son siete. El portal de la Comisión no confirma la fecha de adopción del WP 249. La Cassia es IP66 y no IP67. El procesador del datasheet del UNO-137 no coincide con el del borrador para el V2. La temperatura de 60 °C no aparece en el datasheet leído. La cifra de 91 euros del Nitrokey no aparece. El precio del ATECC608B supera el tope del borrador en 100 unidades. El FIPS del YubiHSM 2 tiene una cifra distinta en el reseller austriaco.
 
 Para el diseño, lo leído refuerza dos decisiones que son propuesta de Kanten y no están aprobadas por el propietario (NV). La primera es que la corroboración de presencia no guarde trayectoria, porque la guía de la AEPD sitúa la finalidad del registro en el horario y no en la ubicación. La segunda es que la pasarela de referencia sea la Cassia X2000 solo si se confirma RED y reloj, dado que su IP66 es el dato firme.
+
+## Verificado el 29-11-2026
+
+Se releyeron con Firecrawl las fuentes de Kontakt.io. Las marcas siguen las reglas de la cabecera: V para lectura de la página completa, V* para fragmento de búsqueda y R para fuente secundaria.
+
+| Fuente | URL | Qué se leyó | Resultado |
+|---|---|---|---|
+| Política de seguridad de Kontakt.io (versión EE. UU., modificada el 30-03-2026) | https://kontakt.io/legal-documents/security/ | Cifrado en tránsito con TLS 1.2 o superior; cifrado en reposo en AWS con claves gestionadas en KMS sobre HSM FIPS 140-2; controles de acceso y registro | V para la política corporativa. No describe el cifrado de la baliza ni la resistencia a la reproducción (V de ausencia) |
+| Ficha de soporte «Tags settings and information» | https://support.kontakt.io/hc/en-gb/articles/15522202024604-Tags-settings-and-information | Pestaña Security: barajado de identificadores iBeacon y Eddystone para evitar suplantación y clonación, configurado por la API de gestión de dispositivos | V para el barajado de los dispositivos Tag. No nombra el Secure Profile ni el algoritmo |
+| Búsqueda en la base de soporte (29-11-2026) | https://support.kontakt.io/hc/en-gb/search?query=secure+profile+encryption | 24 resultados. Los visibles son de producto, gestión o planificación, y ninguno es el documento técnico | V de la búsqueda. Sin artículo técnico del Secure Profile entre los visibles |
+| Búsqueda web de Kontakt.io Secure Profile (29-11-2026) | Extracto de un blog de integración (adapptor.com.au) | Paquetes del Secure Profile cifrados y firmados | R. Fragmento, no leído completo |
+
+Resultado de la sesión: el cifrado concreto del Secure Profile y su resistencia a la reproducción siguen sin verificar (NV). La prueba de reproducción con una baliza real sigue siendo necesaria. Queda por pedir a Kontakt.io el documento técnico del Secure Profile, con el algoritmo, el formato del mensaje, el mecanismo anti-reproducción y la dependencia de su servicio para resolver identificadores.
+
+Contradicción nueva: ninguna de las fuentes leídas hoy contradice el borrador. Sí cambia un punto: la política de seguridad describe cifrado en reposo y en tránsito para la plataforma, pero no para el anuncio BLE. No debe leerse como garantía del Secure Profile.
