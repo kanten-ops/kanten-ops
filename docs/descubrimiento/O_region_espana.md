@@ -2,7 +2,7 @@
 
 Fecha de lectura: 29-11-2026. Región: España. Archivo de la semilla de partida: `docs/descubrimiento/O_semillas_proveedores.md`.
 
-**Estado del estudio: incompleto.** Los créditos de Firecrawl se agotaron después de 15 consultas correctas (búsquedas y lecturas de página). Las cuatro búsquedas siguientes devolvieron error de créditos y no se ejecutaron, así que el estudio termina ahí, como indica la instrucción de parar ante un error de créditos. Los créditos diarios de MCP se renuevan el 30-11-2026 a las 06:44 UTC según la respuesta del servicio. Las familias de rondas y de nómina española quedan sin verificar, y varios proveedores de la semilla no se han comprobado.
+**Estado del estudio: parcial tras la actualización del 30-11-2026 (sección 10).** La lectura inicial del 29-11-2026 quedó como histórico. Los créditos de Firecrawl se agotaron después de 15 consultas correctas (búsquedas y lecturas de página). Las cuatro búsquedas siguientes devolvieron error de créditos y no se ejecutaron, así que el estudio termina ahí, como indica la instrucción de parar ante un error de créditos. Los créditos diarios de MCP se renuevan el 30-11-2026 a las 06:44 UTC según la respuesta del servicio. Las familias de rondas y de nómina española quedan sin verificar, y varios proveedores de la semilla no se han comprobado.
 
 ## 1. Método y marcas
 
@@ -95,6 +95,8 @@ El sello cualificado de tiempo, que la semilla propone para Kanten, no aparece e
 
 ## 9. Pendientes
 
+Estado al 30-11-2026: Kenjo, Silvertrac, Patrol Points, Salto, Zucchetti, Personio, Planday, Skello, Fiix, A3innuva, Clockify, Buddy Punch, Jibble y Deputy se leyeron ese día y figuran en la sección 10. Silvertrac y Skello no resolvieron en su dominio .com (error de DNS), así que se usaron sus webs oficiales en trackforce.com y skello.es. Los puntos de esta lista se conservan como histórico.
+
 - Repetir la lectura de Kenjo con una URL de página más pequeña, o con formato de enlaces, para confirmar el precio de Connect y los módulos.
 - Leer Silvertrac, Patrol Points y Salto para cubrir rondas y accesos.
 - Leer Zucchetti, Personio y Planday para la oferta europea de presencia.
@@ -116,4 +118,64 @@ El sello cualificado de tiempo, que la semilla propone para Kanten, no aparece e
 - Se corrigieron cuatro datos de la semilla: tamaño de Sesame, tamaño de Signaturit, propietario de Proxyclick y alcance de las pruebas de Factorial.
 - No se modificó `docs/ESTADO_Y_PENDIENTES.md` porque la instrucción limita la salida a este archivo.
 - No se hizo commit ni push.
+
+## 10. Actualización del 30-11-2026
+
+Esta sección recoge lo leído con los créditos repuestos. Las URL leídas hoy con marca V son las de cada fila. Se usaron las páginas oficiales de cada proveedor y, donde había que contrastar, una fuente secundaria marcada R. Lo que la página no publica se escribe como no publicado, y lo que no se pudo leer queda como NV. Las lecturas fallidas no se repitieron.
+
+### 10.1 Control horario, presencia y turnos
+
+| Proveedor | País y tamaño | Cliente objetivo | Precio publicado | Plan gratuito | Fichaje y sin conexión | Evidencia y seguridad declaradas | Integraciones | Reseñas | Marca |
+|---|---|---|---|---|---|---|---|---|---|
+| Skello | España, sede en Barcelona (V). Declara 30.000 empresas y 700.000 empleados (declaración propia, V) | Equipos operativos: restauración, comercio, farmacia, construcción, industria y limpieza (V) | No publicado en la home ni en la página de control horario (V). Fuentes secundarias citan 59 € y 79 € al mes para planificación y 49 € y 69 € para fichaje, con cifras contradictorias entre ellas (R, NV) | No. Prueba de 14 días (V) | Fichaje con PIN en tablet, o desde la app con geolocalización solo en el momento del fichaje (V). La tablet sigue fichando sin conexión y sincroniza después (V). El móvil necesita cobertura (V) | Foto o firma opcional al fichar. Historial de fichajes para inspección y correcciones antes de validar (V). Conservación de cuatro años (V). La página de seguridad no devolvió contenido legible, así que el cifrado y las certificaciones quedan NV. No se describe encadenamiento de registros (V, por ausencia en lo leído) | Conexión con software de nómina, SIRH y variables de nómina (V). Página de integraciones no leída (NV) | Declaración propia: 4,5/5 en más de 2.000 reseñas de Trustpilot (V, texto de la página) | V |
+| Kenjo | Berlín según Capterra, fundada en 2017 (R). Presente en España (R) | Pymes | Starter 6,0 € y Growth 10,0 € por empleado y mes (V, página de tarifas de Kenjo). Connect a consultar mediante calculadora (V). Capterra muestra un precio inicial de 2,60 € (R), que no coincide con la cifra del proveedor. Se usa la del proveedor | Prueba gratuita (R, Capterra) | Punto de fichaje instalable en el centro, con fichaje por QR o PIN (V). Registro en tiempo real con reloj de fichaje (V, Growth y Connect) | Planilla de horas en PDF firmada con certificado digital de Kenjo (V, Growth). Sin cadena criptográfica publicada (V, por ausencia) | APIs e integraciones en Connect (V). Plantillas de turnos y disponibilidad en Connect (V) | Capterra ES: 4,2 con 56 opiniones, 84 % positivas (R) | V para planes. R para ciudad y precio de Capterra |
+| Zucchetti HR Gestión del Tiempo | España, división del grupo Zucchetti (V). Tamaño NV | Empresas con sedes descentralizadas y varias empresas en un mismo entorno (V) | No publicado. Formulario de demo (V). La metadata de la página indica prueba gratis (V) | No mencionado (NV) | Fichaje por navegador web, terminal y app ZClockIn. Registro de entradas y salidas (V). Sin conexión: NV | Control de accesos por grupo de personas y tipo de sección (V). Registro de quién inserta o modifica datos personales, con seguimiento de cambios (V). Sin cadena criptográfica (V, por ausencia) | HR Analytics, nóminas, costes y vacaciones (V) | Solo testimonios sin nota (V) | V |
+| Personio | España con página propia (V). Declara empresas de 10 a 10.000 empleados (V) | Empresas medianas y grandes (V) | No publicado. Presupuesto a medida y cuota de alta según tamaño (V) | No publicado (NV) | App de registro de entrada, geolocalización y delimitación geográfica aparecen en la comparativa, pero la tabla aplanada no permite asignarlas a cada plan con seguridad (NV) | Documentos y firmas ilimitadas desde CorePro (V). Control de acceso por rol (V). Entorno de pruebas y SLA del 99,9 % solo en Enterprise (V) | Más de 200 integraciones y Marketplace (V). API en CorePro (V) | Sin nota propia. Insignias G2 de la categoría de control horario en España (V, texto de la imagen) | V |
+| Buddy Punch | Estados Unidos, precios en dólares (V). Tamaño NV | Pymes con horarios y turnos (V) | Starter 4,99 USD por usuario y mes con facturación anual, y 5,99 mensual. Pro 6,99 y 7,99. Advanced 12,99 y 13,99. Cuota base de 19 USD al mes (V) | No. Prueba de 14 días sin tarjeta (V) | Fichaje por app móvil y GPS en cada fichaje (V). Modo sin conexión solo en Pro (V). Geovallas y QR solo en Pro (V). Seguimiento GPS en tiempo real como complemento de 2 USD por usuario (V) | Foto al fichar en Pro (V). Registro de actividad de cambios en Pro (V). SSO con Okta y SAML solo en Advanced (V) | Integraciones con nóminas y contabilidad (V). API y MCP desde Pro (V) | Testimonios sin nota (V) | V |
+| Jibble | Estados Unidos (NV). Tamaño NV | Equipos de campo, construcción y empresas grandes (V) | Gratuito para usuarios ilimitados (V) | Sí, gratuito para siempre (V) | Fichaje sin conexión que sincroniza después (V). Kiosco compartido con PIN o NFC (V). Geovallas (V) | Verificación con reconocimiento facial y selfie al fichar (V). GPS en cada fichaje y seguimiento GPS (V). SSO y 2FA en Enterprise (V). Registro de auditoría declarado (V) | Slack, Microsoft Teams, QuickBooks, Xero y Deel (V) | Capterra 4,8 (R, Jibble la publica en su página). App Store 4,8 (R) | V |
+| Deputy | Estados Unidos (V). Tamaño NV | Pymes de hostelería, comercio y servicios (V) | Lite 5 USD, Core 6,50 y Pro 9 por usuario y mes, sin IVA (V). Mínimo de gasto mensual de 30 USD (V) | No. Prueba de 30 días en los complementos (V) | Fichaje con app, tablet, reloj y geolocalización de fichaje (V). Biometría en Core (V). Sin conexión: NV | Pro con SSO y roles personalizados (V). Analytics+ con informes de auditoría (V) | Integraciones con nómina Paycor y RRHH (V). API (V) | Afirma más de 390.000 clientes (declaración propia, V) | V |
+| Clockify | Estados Unidos (V). Tamaño NV | Equipos de cualquier tamaño (V) | Basic 5,49 USD y Standard 7,99 USD por usuario y mes con facturación anual, con 6,99 y 9,99 mensual (V). Resto de planes NV en la asignación | Sí, plan gratuito (V) | Fichaje desde móvil y escritorio, también sin conexión (V). Kiosco con QR, personalizable (V). GPS como función de un plan superior (V) | Foto al fichar en kiosco (V). SSO en un plan superior (V, asignación NV) | 100 integraciones (V). QuickBooks (V) | Sin nota en la página leída | V |
+
+Los datos de precio de Buddy Punch, Jibble, Deputy y Clockify están en dólares. No se convierten a euros ni se añade IVA, porque las páginas no publican tipos para España. Jibble y Clockify publican planes gratuitos con límites de funciones, pero no un registro verificable.
+
+### 10.2 Rondas y vigilancia
+
+| Proveedor | País y tamaño | Cliente objetivo | Precio publicado | Plan gratuito | Fichaje y sin conexión | Evidencia y seguridad declaradas | Integraciones | Reseñas | Marca |
+|---|---|---|---|---|---|---|---|---|---|
+| Patrol Points (Condo Control) | Canadá y Estados Unidos, fundada en 2008 (R, Slashdot). Declara 11 países y 10.000 usuarios (declaración propia, V) | Empresas de seguridad y administradores de propiedades (V) | Planes Core y Premium sin cifra publicada, con petición de presupuesto (V). Cargo adicional por checkpoints NFC (V). Cargos de alta y hardware a 30 días (V) | No | Rondas con NFC desde el móvil, sin hardware específico (V). Modo sin conexión con sincronización (V). Geolocalización opcional al iniciar la patrulla (V) | Premium incluye registro de seguridad, control de llaves, entradas autorizadas y parking (V). Sin cadena criptográfica publicada (V, por ausencia) | Slashdot lista Gmail y Outlook (R). La lista de integraciones de la propia web no se leyó (NV) | Slashdot: 0 valoraciones (R) | V |
+| Silvertrac (Trackforce) | Trackforce, 15 años de historia (V). Origen en Estados Unidos según fuente secundaria (R). Tamaño NV | Empresas de seguridad privada (V) | No publicado. Pagos mensuales sin contratos (V). Una fuente secundaria cita desde 500 USD al mes sin verificar (R, NV) | No publicado (NV) | Rondas con puntos de control ilimitados y GPS con geovallas en tiempo real (V). Alertas de desvío de la ruta (V). Sin conexión: NV | Notificación de incidentes con foto, audio y marca de tiempo (V). Informes diarios automáticos (V). Portal de cliente (V). Sin cadena ni firma declarada (V, por ausencia) | No se leyeron integraciones (NV) | Capterra 4,8 sobre 5 (declaración propia, V) | V |
+
+Silvertrac declara seguimiento GPS en tiempo real. Ese hecho contrasta con la regla de Kanten, que toma la posición solo en el instante del fichaje, y debe tenerse en cuenta al comparar.
+
+### 10.3 Mantenimiento
+
+| Proveedor | País y tamaño | Cliente objetivo | Precio publicado | Plan gratuito | Fichaje y sin conexión | Evidencia y seguridad declaradas | Integraciones | Reseñas | Marca |
+|---|---|---|---|---|---|---|---|---|---|
+| Fiix (Rockwell Automation) | Propiedad de Rockwell Automation (V). Tamaño G por pertenencia (V) | Equipos de mantenimiento, de pequeños a multisite (V). Clientes citados: Siemens, Magna y Ocado (V) | Free 0 USD. Basic 45 USD y Professional 75 USD por usuario y mes. Enterprise a medida. Complemento Lite License por contacto (V). IVA no publicado | Sí, con 25 PM activos, órdenes de trabajo y app móvil (V) | App móvil y web. Trabajo sin conexión declarado (V) | Autenticación multifactor, cifrado SSL de 256 bits, copias diarias (V). Registro de auditoría y firma electrónica solo en Enterprise (V). Política de seguridad no leída (NV) | Integration Hub, API abierta y apps prediseñadas (V). Integraciones ERP y API personalizadas con coste adicional en Enterprise (V) | Más de 900 reseñas en Capterra, Gartner, Software Advice y G2 (V, texto), sin nota leída | V |
+
+### 10.4 Firma y nómina
+
+**A3innuva Nómina (Wolters Kluwer).** Página oficial de la marca leída (V, wolterskluwer.com/es-es/solutions/a3innuva-nomina). Es un programa de nómina en la nube para asesorías y empresas, con cálculo de nóminas y seguros sociales, carga automática de más de 1.400 convenios (V) y presentación directa a TGSS, INSS y SEPE (V). Se integra con a3asesorGes, contabilidad y ERP (V). La firma electrónica cualificada se activa con a3doc cloud (V). El registro horario va por otro producto, a3HRgo, en web y app (V). El precio se pide a presupuesto (V). Tamaño de la marca dentro del grupo Wolters Kluwer (V, por la marca), sin cifra.
+
+Este dato confirma el enlace de Sesame con A3innuva que ya figuraba en la sección 3, y añade que la nómina y el registro horario son productos separados en este proveedor.
+
+**Firma y sello.** No se leyó la documentación del servicio de sellado de Signaturit. La pregunta sobre el sello cualificado de tiempo queda abierta.
+
+### 10.5 Hallazgos
+
+- Ningún proveedor leído hoy publica una cadena de registros criptográfica para el fichaje. Todos hablan de historial, auditoría o correcciones. Skello y Zucchetti declaran correcciones y Skello permite corregir antes de validar. Esa corrección sigue sin describirse en el historial, lo que mantiene abierta la pregunta de la sección 9 sobre si la evidencia sirve para inspección.
+- El modo sin conexión aparece en Skello, Patrol Points, Jibble, Fiix y Buddy Punch (solo Pro). Con esto, la resiliencia offline ya no es un hueco exclusivo en el tramo de microempresa, pero sí lo sigue siendo la combinación con registro verificable.
+- Las herramientas de presencia de precio bajo (Jibble, Clockify, Buddy Punch) venden la geolocalización y el seguimiento GPS como funciones de pago. Eso choca con la regla de Kanten de tomar la posición solo en el fichaje, y puede servir como argumento de diseño.
+- Los precios publicados por proveedores españoles siguen siendo escasos. Skello, Zucchetti y Personio no publican tarifas; solo Kenjo lo hace en euros.
+
+### 10.6 Lo que sigue sin verificar
+
+- Seguridad y certificaciones de Skello: la página de seguridad no devolvió contenido legible y no se reconstruye.
+- Precio de Connect de Kenjo: solo está en calculadora.
+- Asignación por plan de geolocalización, delimitación y SSO de Personio: la tabla aplanada no permite asignarlas con seguridad.
+- Moneda de Planday: la página muestra el símbolo de dólar y su título habla de libras. Hasta resolverlo, los precios de Planday no tienen moneda cierta (V, discrepancia).
+- Silvertrac: precio, sin conexión e integraciones.
+- Salto: no se leyó su producto de rondas ni precios. Sus páginas de seguridad son de cerraduras y control de accesos, no de presencia.
+- Clockify: asignación de funciones de los planes Pro y Enterprise (NV).
+- Sin leer hoy: Clockodo, Papershift, Shiftbase, Quinyx, dormakaba, Brivo, Kisi, SwipedOn, Trackforce Valiant, Lleida.net, Praxedo, Odoo, UpKeep, Limble, Tractian, Connecteam, Jibble y Deputy como proveedores de la semilla (Jibble y Deputy sí se leyeron, pero no sus versiones españolas, si existen).
 </content>
