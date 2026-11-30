@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { CabezaPagina } from "../../../../componentes/Bloques";
 import { Icono } from "../../../../componentes/Iconos";
 import { idiomas, mensajes } from "../../../../lib/i18n";
+import { PUBLICO } from "../../../../lib/modo";
+import { metaPagina } from "../../../../lib/seo";
 
 type P = { params: Promise<{ locale: string; pagina: string }> };
 type Clave = keyof ReturnType<typeof mensajes>["legal"]["paginas"];
@@ -15,7 +17,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, pagina } = await params;
   const d = mensajes(locale).legal.paginas[pagina as Clave];
   const m = mensajes(locale);
-  return { title: `${d.titulo} ${m.legal.sufijoBorrador}`, description: d.descripcion };
+  return metaPagina(locale, `legal/${pagina}`, { title: `${d.titulo} ${m.legal.sufijoBorrador}`, description: d.descripcion });
 }
 
 export default async function Legal({ params }: P) {
@@ -31,6 +33,12 @@ export default async function Legal({ params }: P) {
             <Icono nombre="aviso" />
             {m.legal.borrador}
           </p>
+          {PUBLICO && pagina === "aviso-legal" ? (
+            <p className="banda-borrador" role="note" data-prueba="aviso-pendiente">
+              <Icono nombre="aviso" />
+              {m.legal.avisoPendiente}
+            </p>
+          ) : null}
           {d.secciones.map((s) => (
             <section key={s.h}>
               <h2>{s.h}</h2>

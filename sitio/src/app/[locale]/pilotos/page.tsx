@@ -3,12 +3,15 @@ import FormularioPiloto from "../../../componentes/FormularioPiloto";
 import { CabezaPagina } from "../../../componentes/Bloques";
 import { Icono, type NombreIcono } from "../../../componentes/Iconos";
 import { mensajes, ruta } from "../../../lib/i18n";
+import { CONTACTO, PUBLICO } from "../../../lib/modo";
+import { metaPagina } from "../../../lib/seo";
 
 type P = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const m = mensajes((await params).locale);
-  return { title: m.pilotos.titulo, description: m.pilotos.descripcion };
+  const { locale } = await params;
+  const m = mensajes(locale);
+  return metaPagina(locale, "pilotos", { title: m.pilotos.titulo, description: m.pilotos.descripcion });
 }
 
 const ICONOS: NombreIcono[] = ["equipo", "toque", "persona", "aviso"];
@@ -49,6 +52,8 @@ export default async function Pilotos({ params }: P) {
             </ol>
           </div>
           <FormularioPiloto
+            modo={PUBLICO ? "correo" : "maqueta"}
+            contacto={CONTACTO}
             t={{
               campos: p.campos,
               errores: p.errores,
@@ -59,6 +64,7 @@ export default async function Pilotos({ params }: P) {
               otraVez: p.otraVez,
               enlacePrivacidad: ruta(locale, "legal/privacidad"),
               textoEnlacePrivacidad: p.textoEnlacePrivacidad,
+              correo: p.correo,
             }}
           />
         </div>

@@ -5,13 +5,14 @@ import { LlamadaPiloto } from "../../componentes/Bloques";
 import { Icono } from "../../componentes/Iconos";
 import { ICONOS_LINEA } from "../../lib/iconos-lineas";
 import { marca, mensajes, ruta } from "../../lib/i18n";
+import { metaPagina } from "../../lib/seo";
 
 type P = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale } = await params;
   const m = mensajes(locale);
-  return { title: { absolute: `${marca.completo}: ${marca.descriptor}` }, description: m.inicio.descripcion };
+  return metaPagina(locale, "", { title: { absolute: `${marca.completo}: ${marca.descriptor}` }, description: m.inicio.descripcion });
 }
 
 export default async function Inicio({ params }: P) {

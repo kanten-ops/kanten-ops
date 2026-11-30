@@ -5,7 +5,11 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buscar } from "./terminos-vigilados.mjs";
+import { buscar, buscarModoPublico } from "./terminos-vigilados.mjs";
+import { CAMINOS, IDIOMAS, PAGINAS } from "./paginas.mjs";
+import { generarRaiz, generarRobots, generarSitemap, leerUrlSitio } from "./generar-indexacion.mjs";
+import { construirCorreo } from "../src/lib/correo.ts";
+import { leerContacto, leerUrlSitio as leerUrlSitioTs } from "../src/lib/modo.ts";
 
 const SITIO = fileURLToPath(new URL("..", import.meta.url));
 const lum = (hex) => {
@@ -60,4 +64,140 @@ test("ningún texto ni componente escribe a mano el nombre provisional", () => {
       return /\.(tsx?|json)$/.test(n) && re.test(readFileSync(p, "utf8")) ? [p] : [];
     });
   assert.deepEqual([...revisar(join(SITIO, "src")), ...revisar(join(SITIO, "messages"))], []);
+});
+
+// ---------- Modo público ----------
+const leerJson = (ruta) => JSON.parse(readFileSync(join(SITIO, ruta), "utf8"));
+
+test("los términos vigilados siguen prohibidos y el detector de restos del prototipo privado funciona", () => {
+  for (const v of ["inmutable", "infalsificable", "a prueba de fraude", "certificado", "homologado", "cumple el RGPD", "ISO 27001", "Fichap", "Factorial", "Woffu"]) {
+    assert.ok(buscar(`<p>texto ${v} texto</p>`).length > 0, `no detecta «${v}»`);
+  }
+  assert.deepEqual(buscarModoPublico("<p>Sitio en construcción: buscamos pilotos</p>"), []);
+  for (const resto of ["Prototipo privado", "sin indexar", '<meta name="robots" content="noindex">', "En esta maqueta no se envía nada"]) {
+    assert.ok(buscarModoPublico(`<p>${resto}</p>`).length > 0, `no detecta el resto «${resto}»`);
+  }
+});
+
+test("el texto del modo público no usa términos vigilados ni el nombre escrito a mano", () => {
+  const pub = leerJson("messages/es.publico.json");
+  assert.deepEqual(buscar(JSON.stringify(pub)), []);
+  assert.match(pub.comun.estadoCorto, /^Sitio en construcción: \{marca\} está en desarrollo y buscamos las primeras empresas piloto\.$/);
+  assert.match(pub.pie.aviso, /Sitio en construcción: \{marca\} está en desarrollo y buscamos las primeras empresas piloto/);
+  assert.doesNotMatch(JSON.stringify(pub), /prototipo privado|sin indexar|no se envía nada/i);
+  const es = leerJson("messages/es.json");
+  assert.match(es.pie.aviso, /Prototipo privado sin indexar/); // el modo predeterminado no cambia
+});
+
+test("la superposición pública solo toca claves que existen en es.json, con el mismo tipo", () => {
+  const base = leerJson("messages/es.json");
+  const comprobar = (sobre, ref, ruta) => {
+    for (const [k, v] of Object.entries(sobre)) {
+      assert.ok(k in ref, `${ruta}.${k} no existe en es.json`);
+      assert.equal(Array.isArray(v), Array.isArray(ref[k]), `${ruta}.${k}: distinto tipo`);
+      if (v && typeof v === "object" && !Array.isArray(v)) comprobar(v, ref[k], `${ruta}.${k}`);
+      else assert.equal(typeof v, typeof ref[k], `${ruta}.${k}: distinto tipo`);
+    }
+  };
+  comprobar(leerJson("messages/es.publico.json"), base, "es.publico");
+});
+
+test("el aviso legal público declara pendientes los datos del prestador y no inventa ninguno", () => {
+  const pub = leerJson("messages/es.publico.json");
+  const base = leerJson("messages/es.json");
+  const texto = JSON.stringify(pub.legal.paginas["aviso-legal"]);
+  assert.match(texto, /pendiente/i);
+  assert.match(base.legal.avisoPendiente, /AVISO LEGAL PENDIENTE/);
+  assert.match(pub.legal.borrador, /BORRADOR SIN VALIDEZ/);
+  assert.doesNotMatch(texto, /S\.?L\.?\b|S\.?A\.?\b|\b[A-Z]\d{8}\b|@|calle |avenida /i);
+});
+
+test("vercel.publico.json es vercel.json sin X-Robots-Tag y con el modo público en la compilación", () => {
+  const priv = leerJson("vercel.json");
+  const pub = leerJson("vercel.publico.json");
+  const claves = (c) => c.headers.flatMap((h) => h.headers.map((x) => x.key));
+  assert.ok(claves(priv).includes("X-Robots-Tag"), "vercel.json (prototipo privado) debe seguir con noindex");
+  assert.ok(!claves(pub).includes("X-Robots-Tag"), "vercel.publico.json no debe llevar X-Robots-Tag");
+  assert.ok(!JSON.stringify(pub).includes("noindex"));
+  assert.match(pub.buildCommand, /KANTEN_PUBLICO=1/);
+  assert.doesNotMatch(priv.buildCommand, /KANTEN_PUBLICO/);
+  const sinDiferencias = (c) => ({ ...c, buildCommand: undefined, headers: c.headers.map((h) => ({ ...h, headers: h.headers.filter((x) => x.key !== "X-Robots-Tag") })) });
+  assert.deepEqual(sinDiferencias(pub), sinDiferencias(priv));
+});
+
+test("robots.txt y sitemap.xml del modo público: 13 páginas, alternativas y dirección base", () => {
+  assert.equal(PAGINAS.length, 13);
+  const robots = generarRobots("https://ejemplo.invalid");
+  assert.match(robots, /Allow: \//);
+  assert.doesNotMatch(robots, /Disallow: \//);
+  assert.match(robots, /Sitemap: https:\/\/ejemplo\.invalid\/sitemap\.xml/);
+  const xml = generarSitemap("https://ejemplo.invalid");
+  assert.equal((xml.match(/<loc>/g) ?? []).length, 13);
+  for (const p of PAGINAS) assert.ok(xml.includes(`<loc>https://ejemplo.invalid${p}</loc>`), `falta ${p}`);
+  assert.equal((xml.match(/hreflang="es"/g) ?? []).length, 13);
+  assert.equal((xml.match(/hreflang="x-default"/g) ?? []).length, 13);
+  assert.doesNotMatch(generarRaiz("https://ejemplo.invalid", "Nombre"), /noindex/i);
+  assert.equal(CAMINOS.length, 13);
+});
+
+test("los idiomas del sitemap coinciden con los de src/lib/i18n.ts", () => {
+  const ts = readFileSync(join(SITIO, "src/lib/i18n.ts"), "utf8");
+  const declarados = [...ts.match(/export const idiomas = \[([^\]]*)\]/)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(declarados, IDIOMAS);
+});
+
+test("dirección del sitio: la de KANTEN_URL_SITIO, la de Vercel o ninguna, igual en los dos módulos", () => {
+  for (const f of [leerUrlSitio, leerUrlSitioTs]) {
+    assert.equal(f({ KANTEN_URL_SITIO: "https://dominio.es/" }), "https://dominio.es");
+    assert.equal(f({ VERCEL_PROJECT_PRODUCTION_URL: "proyecto.vercel.app" }), "https://proyecto.vercel.app");
+    assert.equal(f({ KANTEN_URL_SITIO: "https://a.es", VERCEL_PROJECT_PRODUCTION_URL: "b.vercel.app" }), "https://a.es");
+    assert.equal(f({}), null);
+    assert.equal(f({ KANTEN_URL_SITIO: "javascript:alert(1)" }), null);
+  }
+});
+
+test("contacto: sin valor por defecto y solo con formato de correo", () => {
+  assert.equal(leerContacto(undefined), null);
+  assert.equal(leerContacto(""), null);
+  assert.equal(leerContacto("no es un correo"), null);
+  assert.equal(leerContacto("a@b.es?bcc=otro@x.es"), null);
+  assert.equal(leerContacto("pilotos@prueba.invalid"), "pilotos@prueba.invalid");
+  for (const f of ["src/lib/modo.ts", "scripts/salida.mjs", "scripts/e2e.mjs", "package.json", "next.config.ts"]) {
+    assert.doesNotMatch(readFileSync(join(SITIO, f), "utf8"), /KANTEN_CONTACTO\s*[=:]\s*["']?[\w.+-]+@/, `${f} no debe llevar un correo por defecto`);
+  }
+});
+
+test("el mailto lleva asunto y cuerpo con los campos, escapa lo peligroso y no deja saltos en el asunto", () => {
+  const t = leerJson("messages/es.json").pilotos.correo;
+  const { href, asunto, cuerpo } = construirCorreo(
+    "pilotos@prueba.invalid",
+    { nombre: "Ana Ejemplo", correo: "ana@empresa.es", empresa: "Limpiezas\r\nBcc: x@y.es & Co", sector: "Limpieza", centros: "10 a 40", mensaje: "Línea 1\nLínea 2 & más=igual", origen: "" },
+    t,
+  );
+  assert.ok(href.startsWith("mailto:pilotos@prueba.invalid?subject="));
+  assert.equal((href.match(/\?/g) ?? []).length, 1);
+  assert.equal((href.match(/&/g) ?? []).length, 1, "solo el & que separa asunto y cuerpo");
+  assert.ok(!/[\r\n]/.test(asunto) && !/[\r\n]/.test(href));
+  assert.match(asunto, /Solicitud de programa piloto: Limpiezas Bcc: x@y\.es & Co/);
+  const decodificado = decodeURIComponent(href.split("&body=")[1]);
+  assert.equal(decodificado, cuerpo);
+  for (const campo of ["Nombre: Ana Ejemplo", "Correo: ana@empresa.es", "Sector: Limpieza", "Número de centros: 10 a 40", "Línea 1\r\nLínea 2 & más=igual"]) assert.ok(cuerpo.includes(campo), campo);
+  assert.ok(!cuerpo.includes("Cómo conoció"), "los campos opcionales vacíos no aparecen");
+});
+
+test("contraste AA del texto sobre la banda de aviso (aviso de contacto pendiente y borradores legales)", () => {
+  const t = JSON.parse(readFileSync(join(SITIO, "src/generado/contraste.json"), "utf8"));
+  const mezcla = (a, b, p) => {
+    const x = a.replace("#", "").match(/../g).map((h) => parseInt(h, 16));
+    const y = b.replace("#", "").match(/../g).map((h) => parseInt(h, 16));
+    return `#${x.map((v, i) => Math.round(v * p + y[i] * (1 - p)).toString(16).padStart(2, "0")).join("")}`;
+  };
+  for (const modo of ["claro", "oscuro"]) {
+    const v = t[modo];
+    for (const p of [0.16, 0.08]) {
+      const fondo = mezcla(v["--ambar"], v["--fondo"], p);
+      const r = contraste(v["--texto"], fondo);
+      assert.ok(r >= t.minimos.texto_normal, `${modo}: texto sobre banda al ${p * 100}% = ${r.toFixed(2)}`);
+    }
+  }
 });

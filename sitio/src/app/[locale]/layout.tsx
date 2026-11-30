@@ -4,6 +4,8 @@ import "../globals.css";
 import Cabecera, { type DatosCabecera } from "../../componentes/Cabecera";
 import { BarraEstado, Pie } from "../../componentes/Bloques";
 import { idiomas, marca, mensajes } from "../../lib/i18n";
+import { PUBLICO } from "../../lib/modo";
+import { baseMetadatos } from "../../lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -16,8 +18,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { default: `${marca.completo}: ${marca.descriptor}`, template: `%s · ${marca.completo}` },
     description: m.meta.descripcionSitio,
-    // Prototipo privado (E1): nada se indexa. Retirar noindex es la puerta P10 del plan.
-    robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+    metadataBase: baseMetadatos(),
+    // Prototipo privado (predeterminado): nada se indexa. En modo público (KANTEN_PUBLICO=1) no se emite
+    // ninguna etiqueta robots y el sitio queda indexable, como ordenó el propietario (D-068).
+    robots: PUBLICO ? undefined : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
     icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
     formatDetection: { telephone: false, email: false, address: false },
   };

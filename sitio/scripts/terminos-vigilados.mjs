@@ -4,9 +4,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-
-const SITIO = fileURLToPath(new URL("..", import.meta.url));
-const OUT = join(SITIO, "node_modules", ".cache", "sitio-estatico");
+import { OUT, PUBLICO, SITIO } from "./salida.mjs";
 
 export const VIGILADOS = [
   // Lenguaje sobre evidencia y cumplimiento que el sitio no puede afirmar.
@@ -18,6 +16,10 @@ export const VIGILADOS = [
   "fichap", "bizneo", "sesame", "factorial", "connecteam", "skello", "woffu", "mycontrolhr", "kenjo", "tamigo",
   "shiftbase", "lapsowork", "trowel", "trackingtime", "checkingplan", "nubhora", "vigilant",
 ];
+
+// Textos que dependen del modo. En el prototipo privado no puede faltar nada de lo que sigue; en modo
+// público no puede quedar ningún resto del prototipo privado ni de la maqueta del formulario.
+export const PROHIBIDOS_PUBLICO = ["prototipo privado", "sin indexar", "noindex", "en esta maqueta no se envía nada", "x-robots-tag"];
 
 function archivos(dir) {
   const r = [];
@@ -37,6 +39,11 @@ export function textoBuscable(html) {
     .toLowerCase();
 }
 
+export function buscarModoPublico(texto) {
+  const t = textoBuscable(texto);
+  return PROHIBIDOS_PUBLICO.filter((v) => t.includes(v));
+}
+
 export function buscar(texto) {
   const t = textoBuscable(texto);
   return VIGILADOS.filter((v) => {
@@ -53,9 +60,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   const fallos = [];
   for (const f of lista) {
-    for (const v of buscar(readFileSync(f, "utf8"))) fallos.push(`${relative(SITIO, f)}: «${v}»`);
+    const texto = readFileSync(f, "utf8");
+    for (const v of buscar(texto)) fallos.push(`${relative(SITIO, f)}: «${v}»`);
+    if (PUBLICO && !/(^|[/\\])(404(\.html|[/\\])|_not-found)/.test(relative(OUT, f))) for (const v of buscarModoPublico(texto)) fallos.push(`${relative(SITIO, f)}: resto del prototipo privado «${v}»`);
   }
-  console.log(`Términos vigilados: ${VIGILADOS.length} términos en ${lista.length} archivos.`);
+  console.log(`Términos vigilados (${PUBLICO ? "modo público" : "prototipo privado"}): ${VIGILADOS.length} términos en ${lista.length} archivos.`);
   if (fallos.length) {
     console.error(`FALLO: ${fallos.length} coincidencia(s).`);
     for (const f of fallos) console.error(`  - ${f}`);

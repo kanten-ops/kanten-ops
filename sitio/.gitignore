@@ -4,3 +4,5 @@ node_modules/
 next-env.d.ts
 # Copiadas desde node_modules por scripts/sincronizar-marca.mjs
 public/fuentes/
+# Exportación para despliegue (KANTEN_DESPLIEGUE=vercel)
+out/

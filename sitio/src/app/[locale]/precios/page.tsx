@@ -3,13 +3,15 @@ import Calculadora from "../../../componentes/Calculadora";
 import { CabezaPagina, LlamadaPiloto } from "../../../componentes/Bloques";
 import { Icono } from "../../../componentes/Iconos";
 import { mensajes } from "../../../lib/i18n";
+import { metaPagina } from "../../../lib/seo";
 import { calcular, euros, precios } from "../../../lib/precios";
 
 type P = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const m = mensajes((await params).locale);
-  return { title: m.precios.titulo, description: m.precios.descripcion };
+  const { locale } = await params;
+  const m = mensajes(locale);
+  return metaPagina(locale, "precios", { title: m.precios.titulo, description: m.precios.descripcion });
 }
 
 export default async function Precios({ params }: P) {

@@ -3,12 +3,14 @@ import Link from "../../../componentes/Enlace";
 import { CabezaPagina, enlace } from "../../../componentes/Bloques";
 import { Icono } from "../../../componentes/Iconos";
 import { mensajes } from "../../../lib/i18n";
+import { metaPagina } from "../../../lib/seo";
 
 type P = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const m = mensajes((await params).locale);
-  return { title: m.recursos.titulo, description: m.recursos.descripcion };
+  const { locale } = await params;
+  const m = mensajes(locale);
+  return metaPagina(locale, "recursos", { title: m.recursos.titulo, description: m.recursos.descripcion });
 }
 
 export default async function Recursos({ params }: P) {

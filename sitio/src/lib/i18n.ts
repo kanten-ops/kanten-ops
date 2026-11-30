@@ -1,5 +1,7 @@
 import es from "../../messages/es.json";
+import esPublico from "../../messages/es.publico.json";
 import marca from "../generado/marca.json";
+import { PUBLICO } from "./modo";
 
 // Idiomas disponibles. Para añadir uno: crear messages/<id>.json con la misma forma,
 // sumarlo aquí y revisar la traducción de los textos legales y de límites antes de publicar.
@@ -8,7 +10,18 @@ export type Idioma = (typeof idiomas)[number];
 export const idiomaPorDefecto: Idioma = "es";
 
 export type Mensajes = typeof es;
-const catalogo: Record<Idioma, Mensajes> = { es };
+// En modo público (KANTEN_PUBLICO=1) se superpone messages/<id>.publico.json: solo los textos que
+// cambian respecto al prototipo privado. Los objetos se funden y las listas se sustituyen enteras.
+type Superposicion = { [k: string]: unknown };
+function fundir<T>(base: T, sobre: unknown): T {
+  if (sobre && typeof sobre === "object" && !Array.isArray(sobre) && base && typeof base === "object" && !Array.isArray(base)) {
+    const r: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+    for (const [k, v] of Object.entries(sobre as Superposicion)) r[k] = k in r ? fundir(r[k], v) : v;
+    return r as T;
+  }
+  return (sobre === undefined ? base : sobre) as T;
+}
+const catalogo: Record<Idioma, Mensajes> = { es: PUBLICO ? fundir(es, esPublico) : es };
 
 // Sustituye {marca}, {nombre}, {sufijo} y {descriptor} en todo el árbol de textos.
 // Así ningún texto contiene el nombre provisional escrito a mano.

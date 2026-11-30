@@ -107,6 +107,7 @@ ul { margin: 0; padding: 0; }
 .btn svg { width: 18px; height: 18px; }
 .btn-primario { background: var(--primario); color: var(--sobre-primario); }
 .btn-primario:hover { box-shadow: 0 8px 24px color-mix(in srgb, var(--primario) 35%, transparent); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn-secundario { background: transparent; color: var(--texto); border-color: var(--borde); }
 .btn-secundario:hover { border-color: var(--texto-2); }
 .hero .btn-primario, .banda .btn-primario { background: #54A29A; color: #0C1A1E; }

@@ -1,9 +1,13 @@
 "use client";
 
-// Formulario del programa de pilotos. Valida en el navegador y NO envía nada:
-// no tiene action, no hace peticiones de red y no guarda nada en el dispositivo.
+// Formulario del programa de pilotos. Valida en el navegador y no tiene action ni hace peticiones de red.
+//   modo "maqueta" (prototipo privado): no envía nada.
+//   modo "correo" (modo público): con un contacto configurado (KANTEN_CONTACTO) abre el programa de
+//   correo del visitante con un mailto: ya redactado; sin contacto muestra un aviso y el botón queda
+//   desactivado. En ningún modo se guarda nada en el sitio ni en el dispositivo.
 import { useRef, useState, type FormEvent } from "react";
 import { Icono } from "./Iconos";
+import { construirCorreo, type TextosCorreo } from "../lib/correo";
 
 export type TextosFormulario = {
   campos: {
@@ -18,6 +22,10 @@ export type TextosFormulario = {
   otraVez: string;
   enlacePrivacidad: string;
   textoEnlacePrivacidad: string;
+  correo: TextosCorreo & {
+    enviar: string; pendienteTitulo: string; pendienteTexto: string; avisoPrivacidad: string; listoTitulo: string; listoTexto: string;
+    abrirCorreo: string; direccion: string; textoMensaje: string; volver: string;
+  };
 };
 
 type Campo = "nombre" | "correo" | "empresa" | "sector" | "centros" | "mensaje" | "privacidad";
@@ -41,10 +49,12 @@ export function validar(d: Record<string, string | boolean>, e: TextosFormulario
   return errores;
 }
 
-export default function FormularioPiloto({ t }: { t: TextosFormulario }) {
+export default function FormularioPiloto({ t, modo = "maqueta", contacto = null }: { t: TextosFormulario; modo?: "maqueta" | "correo"; contacto?: string | null }) {
   const [errores, setErrores] = useState<Partial<Record<Campo, string>>>({});
   const [intentado, setIntentado] = useState(false);
   const [exito, setExito] = useState(false);
+  const [correo, setCorreo] = useState<{ href: string; cuerpo: string } | null>(null);
+  const sinCanal = modo === "correo" && !contacto;
   const resumenRef = useRef<HTMLDivElement>(null);
   const exitoRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -58,17 +68,28 @@ export default function FormularioPiloto({ t }: { t: TextosFormulario }) {
       sector: String(f.get("sector") ?? ""),
       centros: String(f.get("centros") ?? ""),
       mensaje: String(f.get("mensaje") ?? ""),
+      origen: String(f.get("origen") ?? ""),
       privacidad: f.get("privacidad") === "si",
     };
   }
 
   function alEnviar(ev: FormEvent<HTMLFormElement>) {
-    ev.preventDefault(); // En esta maqueta no se envía nada.
-    const nuevos = validar(leer(ev.currentTarget), t.errores);
+    ev.preventDefault(); // El formulario nunca envía nada por red.
+    if (sinCanal) return;
+    const datos = leer(ev.currentTarget);
+    const nuevos = validar(datos, t.errores);
     setErrores(nuevos);
     setIntentado(true);
     if (Object.keys(nuevos).length > 0) {
       requestAnimationFrame(() => resumenRef.current?.focus());
+      return;
+    }
+    if (modo === "correo" && contacto) {
+      const { href, cuerpo } = construirCorreo(contacto, datos, t.correo);
+      setCorreo({ href, cuerpo });
+      setExito(true);
+      requestAnimationFrame(() => exitoRef.current?.focus());
+      window.location.assign(href); // abre el programa de correo del visitante
       return;
     }
     setExito(true);
@@ -77,6 +98,43 @@ export default function FormularioPiloto({ t }: { t: TextosFormulario }) {
 
   function revalidar() {
     if (intentado && formRef.current) setErrores(validar(leer(formRef.current), t.errores));
+  }
+
+  if (exito && correo && contacto) {
+    return (
+      <div className="exito" ref={exitoRef} tabIndex={-1} role="status" data-prueba="correo-listo">
+        <Icono nombre="check" />
+        <h3>{t.correo.listoTitulo}</h3>
+        <p>{t.correo.listoTexto}</p>
+        <p>
+          {t.correo.direccion}: <strong data-prueba="direccion-contacto">{contacto}</strong>
+        </p>
+        <div className="campo">
+          <label htmlFor="texto-correo">{t.correo.textoMensaje}</label>
+          <textarea id="texto-correo" readOnly rows={8} value={correo.cuerpo} />
+        </div>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <a className="btn btn-primario" href={correo.href} data-prueba="enlace-mailto">
+            {t.correo.abrirCorreo}
+          </a>
+          <button
+            type="button"
+            className="btn btn-secundario"
+            onClick={() => {
+              setExito(false);
+              setCorreo(null);
+              setIntentado(false);
+              setErrores({});
+            }}
+          >
+            {t.correo.volver}
+          </button>
+        </div>
+        <p className="ayuda" style={{ margin: 0, color: "var(--texto-2)" }}>
+          {t.correo.avisoPrivacidad}
+        </p>
+      </div>
+    );
   }
 
   if (exito) {
@@ -129,6 +187,16 @@ export default function FormularioPiloto({ t }: { t: TextosFormulario }) {
       <p id="form-texto" className="ayuda" style={{ margin: 0, color: "var(--texto-2)" }}>
         {t.formTexto}
       </p>
+      {sinCanal ? (
+        <div className="banda-borrador" role="note" data-prueba="contacto-pendiente" style={{ marginBottom: 0 }}>
+          <Icono nombre="aviso" />
+          <div>
+            <strong>{t.correo.pendienteTitulo}</strong>
+            <br />
+            <span style={{ fontWeight: 400 }}>{t.correo.pendienteTexto}</span>
+          </div>
+        </div>
+      ) : null}
       {lista.length > 0 ? (
         <div className="resumen-errores" tabIndex={-1} ref={resumenRef} role="alert" data-prueba="resumen-errores">
           <h3>{t.errores.resumen}</h3>
@@ -232,11 +300,16 @@ export default function FormularioPiloto({ t }: { t: TextosFormulario }) {
         </p>
       </div>
       <div>
-        <button type="submit" className="btn btn-primario">
-          {c.enviar}
+        <button type="submit" className="btn btn-primario" disabled={sinCanal}>
+          {modo === "correo" ? t.correo.enviar : c.enviar}
           <Icono nombre="flecha" />
         </button>
       </div>
+      {modo === "correo" ? (
+        <p className="capa-privacidad" data-prueba="aviso-privacidad-correo">
+          {t.correo.avisoPrivacidad}
+        </p>
+      ) : null}
       <p className="capa-privacidad">{t.privacidadCapa}</p>
     </form>
   );

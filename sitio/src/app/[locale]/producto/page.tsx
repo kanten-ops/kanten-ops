@@ -3,12 +3,14 @@ import { CabezaPagina, LlamadaPiloto } from "../../../componentes/Bloques";
 import { Icono, type NombreIcono } from "../../../componentes/Iconos";
 import { ICONOS_LINEA } from "../../../lib/iconos-lineas";
 import { mensajes } from "../../../lib/i18n";
+import { metaPagina } from "../../../lib/seo";
 
 type P = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const m = mensajes((await params).locale);
-  return { title: m.producto.titulo, description: m.producto.descripcion };
+  const { locale } = await params;
+  const m = mensajes(locale);
+  return metaPagina(locale, "producto", { title: m.producto.titulo, description: m.producto.descripcion });
 }
 
 const ICONOS_CANAL: NombreIcono[] = ["movil", "monitor", "chip"];

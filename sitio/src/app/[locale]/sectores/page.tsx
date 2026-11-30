@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { CabezaPagina, LlamadaPiloto } from "../../../componentes/Bloques";
 import { Icono, type NombreIcono } from "../../../componentes/Iconos";
 import { mensajes } from "../../../lib/i18n";
+import { metaPagina } from "../../../lib/seo";
 
 type P = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const m = mensajes((await params).locale);
-  return { title: m.sectores.titulo, description: m.sectores.descripcion };
+  const { locale } = await params;
+  const m = mensajes(locale);
+  return metaPagina(locale, "sectores", { title: m.sectores.titulo, description: m.sectores.descripcion });
 }
 
 const ICONOS: Record<string, NombreIcono> = { limpieza: "escoba", mantenimiento: "llaveInglesa", seguridad: "escudo", instalaciones: "edificio", profesionales: "maletin" };

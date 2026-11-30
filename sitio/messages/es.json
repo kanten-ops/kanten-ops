@@ -1,7 +1,8 @@
 {
   "meta": {
     "descripcionSitio": "{marca}: {descriptor}. Producto en construcción con programa de pilotos para empresas de servicios de campo.",
-    "idioma": "es_ES"
+    "idioma": "es_ES",
+    "imagenAlt": "Logotipo de {marca} sobre fondo oscuro"
   },
   "comun": {
     "saltar": "Saltar al contenido",
@@ -783,7 +784,30 @@
     "exitoTitulo": "Formulario validado. En esta maqueta no se envía nada",
     "exitoTexto": "Los datos no han salido de tu navegador: no hay servidor, ni cookies, ni servicios de terceros. En la versión publicada, responderá una persona y no se enviarán mensajes automáticos.",
     "otraVez": "Rellenar de nuevo",
-    "textoEnlacePrivacidad": "Leer la política de privacidad (borrador)"
+    "textoEnlacePrivacidad": "Leer la política de privacidad (borrador)",
+    "correo": {
+      "enviar": "Preparar el correo",
+      "asunto": "Solicitud de programa piloto: {empresa}",
+      "lineas": {
+        "nombre": "Nombre",
+        "correo": "Correo",
+        "empresa": "Empresa",
+        "sector": "Sector",
+        "centros": "Número de centros",
+        "mensaje": "Mensaje",
+        "origen": "Cómo conoció la página"
+      },
+      "cierre": "Enviado desde el formulario del programa de pilotos. No incluyo datos personales de trabajadores.",
+      "pendienteTitulo": "Canal de contacto pendiente de configurar",
+      "pendienteTexto": "Todavía no hay una dirección de correo configurada para recibir solicitudes, así que este formulario no se puede usar. Vuelve más tarde.",
+      "avisoPrivacidad": "Al preparar el correo se abre tu programa de correo con el mensaje ya redactado. Solo se envía si tú lo envías, desde tu propia dirección. Este sitio no guarda nada: ni los datos del formulario, ni cookies.",
+      "listoTitulo": "Hemos preparado el correo",
+      "listoTexto": "Debería haberse abierto tu programa de correo con el mensaje redactado. Revísalo y envíalo desde tu dirección. Si no se ha abierto, usa el enlace de abajo o copia el texto y escribe a la dirección indicada.",
+      "abrirCorreo": "Abrir el correo de nuevo",
+      "direccion": "Dirección de contacto",
+      "textoMensaje": "Texto del mensaje",
+      "volver": "Volver al formulario"
+    }
   },
   "faq": {
     "titulo": "Preguntas frecuentes",
@@ -985,6 +1009,7 @@
       }
     },
     "etiqueta": "Legal",
-    "sufijoBorrador": "(borrador)"
+    "sufijoBorrador": "(borrador)",
+    "avisoPendiente": "AVISO LEGAL PENDIENTE: los datos del prestador de este sitio (denominación social, domicilio, NIF y datos del Registro Mercantil) todavía no están publicados."
   }
 }

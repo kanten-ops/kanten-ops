@@ -6,10 +6,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { fileURLToPath } from "node:url";
 import { PAGINAS } from "./paginas.mjs";
+import { OUT } from "./salida.mjs";
 
-const OUT = join(fileURLToPath(new URL("..", import.meta.url)), "node_modules", ".cache", "sitio-estatico");
 const PRESUPUESTO_KB = 200;
 const kb = (n) => (n / 1024).toFixed(1);
 

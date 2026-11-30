@@ -2,7 +2,7 @@
   "name": "kanten-sitio-prototipo",
   "version": "0.1.0",
   "private": true,
-  "description": "Prototipo privado del sitio web de venta (etapa E1 de docs/PLAN_SITIO_WEB.md). Exportación estática, noindex, sin envíos ni terceros.",
+  "description": "Sitio web de venta (etapa E1 de docs/PLAN_SITIO_WEB.md). Exportación estática. Por defecto prototipo privado (noindex, sin envíos ni terceros); con KANTEN_PUBLICO=1, modo público.",
   "engines": {
     "node": ">=22"
   },
@@ -12,7 +12,7 @@
     "dev": "next dev --webpack",
     "prebuild": "node scripts/sincronizar-marca.mjs",
     "build": "next build --webpack",
-    "postbuild": "node scripts/limpiar-intermedios.mjs",
+    "postbuild": "node scripts/generar-indexacion.mjs && node scripts/limpiar-intermedios.mjs",
     "serve": "node scripts/servir.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -21,7 +21,12 @@
     "test:peso": "node scripts/medir-peso.mjs",
     "test:unit": "node --test \"scripts/*.test.mjs\"",
     "test:e2e": "node scripts/e2e.mjs",
-    "test": "npm run test:unit && npm run test:terminos && npm run test:peso && npm run test:e2e"
+    "test": "npm run test:unit && npm run test:terminos && npm run test:peso && npm run test:e2e",
+    "build:publico": "KANTEN_PUBLICO=1 KANTEN_DESPLIEGUE=vercel npm run build",
+    "build:publico-prueba": "KANTEN_PUBLICO=1 KANTEN_URL_SITIO=${KANTEN_URL_SITIO:-https://prueba.invalid} npm run build",
+    "serve:publico": "KANTEN_PUBLICO=1 node scripts/servir.mjs",
+    "test:publico": "node scripts/probar-publico.mjs",
+    "test:todo": "npm test && npm run test:publico"
   },
   "dependencies": {
     "next": "16.4.6",

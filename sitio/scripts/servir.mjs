@@ -5,12 +5,13 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { OUT as RAIZ, PUBLICO } from "./salida.mjs";
 
-const RAIZ = join(fileURLToPath(new URL("..", import.meta.url)), "node_modules", ".cache", "sitio-estatico");
+// Con KANTEN_PUBLICO=1 sirve la exportación pública y no añade X-Robots-Tag, como haría vercel.publico.json.
 export { RAIZ };
 const TIPOS = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".json": "application/json", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2",
+  ".json": "application/json", ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2",
   ".png": "image/png", ".ico": "image/x-icon",
 };
 
@@ -36,7 +37,7 @@ export function crearServidor() {
       }
       res.writeHead(200, {
         "Content-Type": TIPOS[extname(archivo)] ?? "application/octet-stream",
-        "X-Robots-Tag": "noindex, nofollow",
+        ...(PUBLICO ? {} : { "X-Robots-Tag": "noindex, nofollow" }),
         "Cache-Control": "no-store",
       });
       res.end(await readFile(archivo));
@@ -48,5 +49,5 @@ export function crearServidor() {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const puerto = Number(process.argv[2] ?? process.env.PORT ?? 4321);
-  crearServidor().listen(puerto, "127.0.0.1", () => console.log(`Prototipo en http://localhost:${puerto}/es/  (Ctrl+C para parar)`));
+  crearServidor().listen(puerto, "127.0.0.1", () => console.log(`${PUBLICO ? "Modo público" : "Prototipo"} en http://localhost:${puerto}/es/  (Ctrl+C para parar)`));
 }
