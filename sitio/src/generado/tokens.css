@@ -1,0 +1,66 @@
+/* Generado por scripts/sincronizar-marca.mjs desde docs/presentacion/identidad/assets/tokens.json. No editar a mano. */
+:root {
+  --tinta: #12262B;
+  --texto: #12262B;
+  --texto-2: #44595E;
+  --primario: #0B7A6F;
+  --primario-texto: #0B7A6F;
+  --sobre-primario: #FFFFFF;
+  --acento: #B23F0C;
+  --azul: #2455B8;
+  --ambar: #9A5B00;
+  --borde: #CBD8D9;
+  --fondo: #FFFFFF;
+  --fondo-suave: #EAF0F0;
+  --fondo-claro: #F6F9F9;
+  --superficie: #FFFFFF;
+  --banda: #12262B;
+  --sobre-banda: #EAF0F0;
+  --sobre-banda-2: #B9C9CB;
+  --fuente-titulos: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fuente-cuerpo: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --paso-0: 0.8000rem;
+  --paso-1: 1.0000rem;
+  --paso-2: 1.2500rem;
+  --paso-3: 1.5625rem;
+  --paso-4: 1.9531rem;
+  --paso-5: 2.4413rem;
+  --paso-6: 3.0519rem;
+  --paso-7: 3.8150rem;
+  --esp-0: 0.25rem;
+  --esp-1: 0.5rem;
+  --esp-2: 0.75rem;
+  --esp-3: 1rem;
+  --esp-4: 1.5rem;
+  --esp-5: 2rem;
+  --esp-6: 3rem;
+  --esp-7: 4rem;
+  --esp-8: 6rem;
+  --radio-sm: 6px;
+  --radio-md: 12px;
+  --radio-lg: 20px;
+  --radio-pill: 999px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tinta: #EAF0F0;
+    --texto: #EAF0F0;
+    --texto-2: #A4B1B3;
+    --primario: #54A29A;
+    --primario-texto: #54A29A;
+    --sobre-primario: #0C1A1E;
+    --acento: #CE8463;
+    --azul: #7796D3;
+    --ambar: #B98E4F;
+    --borde: #34545A;
+    --fondo: #0C1A1E;
+    --fondo-suave: #12262B;
+    --fondo-claro: #0F2125;
+    --superficie: #12262B;
+    --banda: #081215;
+    --sobre-banda: #EAF0F0;
+    --sobre-banda-2: #A4B1B3;
+    color-scheme: dark;
+  }
+}

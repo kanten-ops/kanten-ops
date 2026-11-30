@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { CabezaPagina, LlamadaPiloto } from "../../../componentes/Bloques";
+import { Icono } from "../../../componentes/Iconos";
+import { mensajes } from "../../../lib/i18n";
+
+type P = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const m = mensajes((await params).locale);
+  return { title: m.faq.titulo, description: m.faq.descripcion };
+}
+
+export default async function Faq({ params }: P) {
+  const { locale } = await params;
+  const m = mensajes(locale);
+  const f = m.faq;
+  return (
+    <>
+      <CabezaPagina idioma={locale} etiqueta={f.etiqueta} titulo={f.h1} intro={f.intro} migas={[{ texto: m.nav.recursos.titulo }, { texto: f.titulo }]} />
+      <section className="seccion" aria-label={f.titulo}>
+        <div className="contenedor">
+          <div className="faq">
+            {f.lista.map((x) => (
+              <details key={x.p}>
+                <summary>
+                  {x.p}
+                  <Icono nombre="cruz" />
+                </summary>
+                <div className="respuesta">
+                  <p>{x.r}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <LlamadaPiloto idioma={locale} />
+    </>
+  );
+}

@@ -1,0 +1,6 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+# Copiadas desde node_modules por scripts/sincronizar-marca.mjs
+public/fuentes/

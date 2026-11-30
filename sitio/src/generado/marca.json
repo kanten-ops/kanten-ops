@@ -1,0 +1,14 @@
+{
+  "nombre": "Kanten",
+  "sufijo": "Ops",
+  "completo": "Kanten Ops",
+  "descriptor": "Evidencia verificable de presencia y trabajo de campo",
+  "capas": [
+    "Flow",
+    "Pulse",
+    "Veritas"
+  ],
+  "provisional": true,
+  "version": "0.1 provisional",
+  "fuente": "docs/presentacion/identidad/assets/build/marca.config.json"
+}

@@ -1,0 +1,45 @@
+{
+  "claro": {
+    "--tinta": "#12262B",
+    "--texto": "#12262B",
+    "--texto-2": "#44595E",
+    "--primario": "#0B7A6F",
+    "--primario-texto": "#0B7A6F",
+    "--sobre-primario": "#FFFFFF",
+    "--acento": "#B23F0C",
+    "--azul": "#2455B8",
+    "--ambar": "#9A5B00",
+    "--borde": "#CBD8D9",
+    "--fondo": "#FFFFFF",
+    "--fondo-suave": "#EAF0F0",
+    "--fondo-claro": "#F6F9F9",
+    "--superficie": "#FFFFFF",
+    "--banda": "#12262B",
+    "--sobre-banda": "#EAF0F0",
+    "--sobre-banda-2": "#B9C9CB"
+  },
+  "oscuro": {
+    "--tinta": "#EAF0F0",
+    "--texto": "#EAF0F0",
+    "--texto-2": "#A4B1B3",
+    "--primario": "#54A29A",
+    "--primario-texto": "#54A29A",
+    "--sobre-primario": "#0C1A1E",
+    "--acento": "#CE8463",
+    "--azul": "#7796D3",
+    "--ambar": "#B98E4F",
+    "--borde": "#34545A",
+    "--fondo": "#0C1A1E",
+    "--fondo-suave": "#12262B",
+    "--fondo-claro": "#0F2125",
+    "--superficie": "#12262B",
+    "--banda": "#081215",
+    "--sobre-banda": "#EAF0F0",
+    "--sobre-banda-2": "#A4B1B3"
+  },
+  "minimos": {
+    "texto_normal": 4.5,
+    "texto_grande": 3,
+    "no_texto": 3
+  }
+}

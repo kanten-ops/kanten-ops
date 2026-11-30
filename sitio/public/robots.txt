@@ -1,0 +1,3 @@
+# Prototipo privado (etapa E1): no se indexa nada.
+User-agent: *
+Disallow: /

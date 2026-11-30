@@ -1,0 +1,35 @@
+{
+  "aviso": "Precios de ejemplo de la maqueta, sin compromiso",
+  "moneda": "€",
+  "iva": "IVA no incluido",
+  "base": {
+    "id": "base",
+    "nombre": "Base por centro de trabajo",
+    "precioCentroMes": 9,
+    "incluye": [
+      "L1 Presencia y jornada en nivel esencial",
+      "App nativa para el equipo y portal web para la oficina",
+      "Registro íntegro con paquete de evidencia descargable",
+      "El trabajador ve y descarga su propio registro"
+    ]
+  },
+  "modulos": [
+    { "id": "l2", "nombre": "L2 Rondas y puntos de control", "precioCentroMes": 6 },
+    { "id": "l3", "nombre": "L3 Órdenes y mantenimiento", "precioCentroMes": 8 },
+    { "id": "l4", "nombre": "L4 Turnos y cuadrantes", "precioCentroMes": 5 },
+    { "id": "l5", "nombre": "L5 Visitantes y accesos", "precioCentroMes": 12 },
+    { "id": "reforzado", "nombre": "Nivel de garantía reforzado", "precioCentroMes": 6 }
+  ],
+  "aMedida": [
+    "Nivel de garantía crítico, con terminal o nodo en el centro",
+    "L6 Seguridad y emergencias, solo tras su puerta de activación legal"
+  ],
+  "hardware": "Placas NFC, tarjetas y terminales se presupuestan aparte. El móvil personal no es obligatorio: se ofrece siempre una alternativa.",
+  "ejemplo": {
+    "titulo": "Ejemplo ficticio",
+    "centros": 12,
+    "trabajadores": 60,
+    "modulos": ["l4"]
+  },
+  "minimoMes": 49
+}
