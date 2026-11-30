@@ -13,7 +13,8 @@ const config: NextConfig = {
   // La exportación estática va a node_modules/.cache/sitio-estatico, carpeta que el ESLint y el
   // TypeScript de la raíz del repositorio ya ignoran, sin tocar su configuración. Los intermedios
   // que Next deja en .next los borra scripts/limpiar-intermedios.mjs al terminar la compilación.
-  distDir: "node_modules/.cache/sitio-estatico",
+  // Con KANTEN_DESPLIEGUE=vercel la exportación va a la carpeta estándar `out`, que es la que publica Vercel.
+  ...(process.env.KANTEN_DESPLIEGUE ? {} : { distDir: "node_modules/.cache/sitio-estatico" }),
   // El sitio es un proyecto aparte dentro del repositorio: su raíz es esta carpeta.
   turbopack: { root: __dirname },
   outputFileTracingRoot: __dirname,
