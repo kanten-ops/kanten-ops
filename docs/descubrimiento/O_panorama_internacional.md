@@ -35,3 +35,37 @@ Infraspeak (precio), Odoo, Proxyclick, PayFit, Quinyx y Lucca en Europa. Silvert
 ## Qué significa para Kanten (propuesta, NV)
 
 La combinación de **evidencia que se puede verificar fuera de Kanten, presencia por placa con firma y trabajo sin red con garantías declaradas** sigue sin aparecer en lo leído, y eso apoya el mapa de decisiones. Pero tres competidores ya cubren una parte: Buddy Punch (registro y modo sin conexión), FiscalCloud (registros no editables y geocerca) y Jibble (NFC y sin red). El siguiente paso útil es compararlos en detalle y, sobre todo, hablar con empresas del nicho para saber si pagarían por esa diferencia.
+
+## Actualización del 30-11-2026: las cuatro regiones, unidas
+
+Con los créditos de lectura repuestos se completaron los estudios de España (`O_region_espana.md`, sección 10), Europa, Latinoamérica incluido México (sección 6) y Estados Unidos. Lo que sigue resume solo lo leído hoy (V, con las URL en cada archivo), lo de fuente secundaria (R) y lo que cada empresa declara de sí misma (NV). Las capturas del propietario y las fichas de competidores del 29-11 se enlazan, no se repiten (`SINTESIS_CAPTURAS_COMPETENCIA.md`).
+
+### Tabla comparativa por tamaño de proveedor y de cliente
+
+| Segmento | Proveedores leídos | Cliente típico | Precio publicado (V) | Fichaje | Lo que no publican |
+|---|---|---|---|---|---|
+| Microproveedor de control horario | MyControlHR, LapsoWork, Fichap, Jibble, Click | Pyme de 5 a 200 personas | Desde 0,8 a 4,5 € por usuario y mes; en México desde 99 pesos al mes (Aspel) | Móvil, tableta, QR y a veces NFC; varios declaran modo sin conexión | Cadena de integridad, firma por dispositivo, paquete verificable |
+| Suite de personas mediana | Kenjo (Starter 6,0 € y Growth 10,0 € por empleado), Personio, Planday, Worky, Buk, Skello, Sesame | Pyme y mediana, de 20 a 500 | Por usuario y módulo, con mínimos (Worky 30 usuarios) y cotizadores | Fichaje como módulo de una suite | Evidencia entre dispositivos; varios venden GPS o seguimiento en tiempo real |
+| Campo y servicios | ClockShark (sin plan gratuito, contrato de tres años), Fieldwire (gratis hasta 5 usuarios), Connecteam, Patrol Points, PatrolTech, ControlRondas, Silvertrac, Trowel | Servicios de campo y obra | Por centro o por usuario, con planes gratuitos pequeños | NFC y rondas en los de seguridad; GPS en los de obra | Registro verificable por un tercero |
+| ERP y gran empresa | Odoo (desde 31,10 dólares por usuario), Infraspeak, Quinyx, Kronjop, ADP, UKG, Paycom, Paylocity, Brivo, Zucchetti | Mediana y gran empresa | Cotización a medida salvo Odoo | Módulos dentro de ERP, nómina o acceso físico | Precios y registro que no se pueda alterar |
+
+### Huecos que deja cada tamaño
+
+- **Microproveedores:** compiten por precio y rapidez de alta. No ofrecen evidencia que un tercero pueda comprobar ni informe de qué respaldo tiene cada fichaje.
+- **Suites medianas:** el fichaje es un módulo más; varios añaden seguimiento en tiempo real o predicción por persona, lo que deja libre el posicionamiento de «evidencia sin vigilancia».
+- **Campo y servicios:** cubren rondas y órdenes, pero no unen jornada, tarea y evidencia en un único registro con niveles de garantía.
+- **Grandes:** no son competidores directos en pymes y su fichaje no es inalterable ni verificable por fuera.
+
+### Qué proveedores dicen lo mismo que Kanten, y qué no
+
+- **Funcionamiento sin conexión:** lo declaran Fichap, Jibble, PatrolTech, ControlRondas, MyControlHR y otros. **Deja de ser un diferenciador** (corrige el panorama anterior, que lo daba por hueco).
+- **Historial de correcciones de un fichaje:** varios lo declaran, ninguno publica cómo se garantiza que no se altera.
+- **Cadena criptográfica, firma por dispositivo, acta firmada y paquete con verificador independiente:** **ningún proveedor leído lo anuncia.** Es el hueco que queda y el que Kanten debe demostrar.
+- **Seguimiento en tiempo real, predicción de salida y estimación de burnout:** los ofrecen Fichap y Sesame; son prácticas que Kanten construye solo como módulos opcionales con compuertas (D-060).
+
+### Consecuencias para el plan (consejo)
+
+1. El precio unitario está en el suelo en todas las regiones: Kanten compite por evidencia y no por precio; el modelo por centro de trabajo (D-058, plan de precios) encaja con campo.
+2. Cambiar el mensaje del sitio: de «funciona sin red» a «cada fichaje lleva su prueba y la puede comprobar un tercero». El sitio ya habla de paquete verificable; conviene priorizarlo frente al modo sin conexión.
+3. En México, el precio de entrada es muy bajo (desde 99 pesos al mes) y hay presencia local de Fichap, Worky y Buk; el paquete de datos de México (D-051) debe incluir calendarios y reglas locales antes de vender.
+4. Pendientes de lectura: Lucca, tarifas de Skello, Clockodo, Papershift, Swept, CleanTelligent, Trackforce Valiant, Salto, Fiix, eMaint, Limble, Tractian, reseñas independientes y los países de Chile, Colombia, Argentina y Brasil.
