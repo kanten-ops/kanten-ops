@@ -29,3 +29,21 @@ Ninguno. El nombre Kanten, sus cuatro subnombres y la prohibición de usar «Fan
 Se añadieron a la red de la sesión `branddb.wipo.int`, `www.wipo.int` y `www3.wipo.int`. La página `https://branddb.wipo.int/en/` responde (V, HTTP 200) pero no muestra ningún cuadro de búsqueda ni texto en el navegador de la sesión (V). La causa observada es que carga un control anti-bot de prueba de trabajo, Altcha, desde `cdn.jsdelivr.net`, que el proxy bloquea (V, `ERR_TUNNEL_CONNECTION_FAILED`). Es un control anti-bot, así que no se intentó superarlo ni sustituirlo, y no se escribió ninguna consulta. Resultado: **no consultada**, igual que OEPM y TMview. Tampoco se consultó el Madrid Monitor.
 
 Para cerrarlo, el propietario puede buscar en `https://branddb.wipo.int/en/` en un navegador normal, con «Kanten» como denominación y mirando también las variantes de la sección 2. Esa base reúne las marcas internacionales de la OMPI (sistema de Madrid) y de muchas oficinas nacionales, de modo que complementa a la OEPM y a TMview sin sustituirlos. La nota completa de resultados se rellenará con lo que el propietario anote.
+
+## 6. Resultados de la Base Mundial de Marcas de la OMPI, buscados por el propietario (1-12-2026)
+
+El propietario hizo la búsqueda en un navegador normal y pegó tres resultados, que se recogen tal como los envió. Marca R: fuente primaria, la propia base de la OMPI, pero transcrita por el propietario y sin que el equipo haya podido abrirla, de modo que no se sabe cuántos resultados más había ni qué filtros se usaron. El texto llega traducido de forma automática: «EN LA CANTA» es casi seguro «PÅ KANTEN», el nombre noruego de la titular, y «Buena clase» es la clase de Niza.
+
+| Denominación | Titular | Clases de Niza | Oficina y tipo | Estado | Número |
+|---|---|---|---|---|---|
+| PAPÁ KANTEN | Mariane, Indonesia | 29 (carne, pescado, conservas, lácteos) | Indonesia, registro nacional | Caducado el 6-9-2014 | IDM000071402 |
+| PÅ KANTEN (aparece como «EN LA CANTA») | Stiftelsen På Kanten, Kragerø Filosofifestival, Noruega | 41 (educación, formación, actividades culturales) | Noruega, solicitud nacional | Finalizado | 200804014 |
+| INA KANTEN | Ina Food Industry Co., Ltd., Japón | 1, 3 y 29 | Reino Unido, registro nacional | Registrado el 15-10-2021 | UK00003603730 |
+
+**Lectura para Kanten, no es asesoramiento jurídico.** Ninguno de los tres está en las clases 9, 35, 42 ni 45, que son las de software, gestión y servicios tecnológicos que interesan a Kanten (R, clasificación de Niza). Uno está caducado hace doce años, otro finalizado y el tercero es de alimentación en el Reino Unido, un sector sin relación con el producto. Con estos tres, «Kanten» como palabra sola aparece en uso ajeno en otros sectores y países, pero no en los de Kanten. Eso es una buena señal y no una conclusión, porque faltan estos puntos:
+
+* No se sabe si la búsqueda de la OMPI devolvió más resultados que estos tres, ni si cubría la UE, España y las marcas internacionales del sistema de Madrid (NV).
+* Siguen sin consultarse la OEPM y TMview, que son las que cubren España y la UE, y la clase 45 y las variantes fonéticas (Kantan, Kantar, Canten, Kanthen) (NV).
+* «Kanten» tiene además significado propio: es una palabra noruega («På kanten», al borde), y en japonés *kanten* es el agar, el gelificante, de ahí que una empresa de alimentación japonesa la use. No es un obstáculo de marca por sí mismo, pero conviene que el agente de la propiedad industrial lo valore, junto con el riesgo de confusión con marcas de clases afines a 9, 35, 42 y 45.
+
+**Siguiente paso.** Cuando el propietario busque en OEPM y TMview, se añaden sus resultados aquí. Cuando haya presupuesto asignado a ello, el informe de anterioridades de un agente de la propiedad industrial es lo que da valor jurídico. No hay decisión que tomar todavía y no se registra nada.
