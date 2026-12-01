@@ -639,7 +639,7 @@ select is((select count(*) from l4.ausencia), 0::bigint, 'otra persona no ve las
 
 -- Adjuntos: dato de salud reforzado.
 select tests.actuar('operario', 'a');
-insert into tests.k values ('adj', l4.registrar_adjunto((tests.v('b1')::jsonb ->> 'id')::uuid, sha256('justificante'::bytea), 'ausencias/a1/b1.enc')::text);
+insert into tests.k values ('adj', l4.registrar_adjunto((tests.v('b1')::jsonb ->> 'id')::uuid, sha256('justificante'::bytea), tests.id('tenant-a') || '/ausencias/a1/b1.enc')::text);
 select is((select count(*) from l4.ausencia_adjunto), 1::bigint, 'la persona sube la huella de su justificante y la ve');
 select throws_ok(format('select l4.borrar_adjunto(%L)', tests.v('adj')), '42501', null, 'pero no lo borra: lo hace el administrador');
 select tests.actuar('supervisor', 'a');
@@ -754,7 +754,7 @@ select tests.fichar('b', 'tr-b2', 'entrada', now() - interval '20 hours', 'b2_in
 select tests.actuar('operario', 'b');
 select is((l1.responder_salida(tests.ev('b_out'), 'no_vuelvo')) ->> 'estado', 'registrada', 'B responde a una salida');
 insert into tests.k values ('crb', l1.proponer_correccion(tests.wr('tr-b1'), 'cambiar_hora', tests.ev('b_out'), now() - interval '4 hours', 'olvido')::text);
-insert into tests.k values ('adjb', l4.registrar_adjunto((tests.v('sb')::jsonb ->> 'id')::uuid, sha256('b'::bytea), 'ausencias/b.enc')::text);
+insert into tests.k values ('adjb', l4.registrar_adjunto((tests.v('sb')::jsonb ->> 'id')::uuid, sha256('b'::bytea), tests.id('tenant-b') || '/ausencias/b.enc')::text);
 select tests.actuar('admin_tenant', 'b');
 select is((l4.decidir_ausencia((tests.v('sb')::jsonb ->> 'id')::uuid, 'aprobada')) ->> 'estado', 'aprobada', 'B aprueba una ausencia');
 select is((l1.decidir_correccion((tests.v('crb')::jsonb ->> 'id')::uuid, 'aprobada')) ->> 'estado', 'aprobada', 'B aprueba una corrección');
@@ -781,7 +781,7 @@ begin
 end $$;
 -- El adjunto de A se borró en la sección 7: se sube otro para la matriz.
 select tests.actuar('operario', 'a');
-select l4.registrar_adjunto((tests.v('b1')::jsonb ->> 'id')::uuid, sha256('otro'::bytea), 'ausencias/a1/otro.enc');
+select l4.registrar_adjunto((tests.v('b1')::jsonb ->> 'id')::uuid, sha256('otro'::bytea), tests.id('tenant-a') || '/ausencias/a1/otro.enc');
 reset role;
 select is(tests.vacias(), '', 'las dieciséis tablas tienen filas en los dos clientes');
 select is((select count(*) from tests.k k where false), 0::bigint, 'la tabla de pruebas no interfiere');
