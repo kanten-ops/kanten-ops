@@ -47,3 +47,9 @@ El propietario hizo la búsqueda en un navegador normal y pegó tres resultados,
 * «Kanten» tiene además significado propio: es una palabra noruega («På kanten», al borde), y en japonés *kanten* es el agar, el gelificante, de ahí que una empresa de alimentación japonesa la use. No es un obstáculo de marca por sí mismo, pero conviene que el agente de la propiedad industrial lo valore, junto con el riesgo de confusión con marcas de clases afines a 9, 35, 42 y 45.
 
 **Siguiente paso.** Cuando el propietario busque en OEPM y TMview, se añaden sus resultados aquí. Cuando haya presupuesto asignado a ello, el informe de anterioridades de un agente de la propiedad industrial es lo que da valor jurídico. No hay decisión que tomar todavía y no se registra nada.
+
+## 7. Reintento de la OMPI con `www.google.com`, `www.gstatic.com` y `cdn.jsdelivr.net` permitidos (1-12-2026)
+
+El propietario indica que su búsqueda de la OMPI devuelve unas 90 páginas de resultados. Tras permitir los tres dominios, la página de la Base Mundial de Marcas ya carga, pero muestra una casilla «No soy un robot» con el mensaje «Verificación fallida, inténtalo más tarde» (V), porque la petición de verificación a `api.branddb.wipo.int/captcha` sigue sin salir del proxy de la sesión. Es una verificación anti-bot que pide una persona: no se hace clic en ella ni se resuelve con un programa, y no se escribió ninguna consulta. Resultado: **la OMPI sigue sin poder consultarse desde esta sesión.**
+
+Con unas 90 páginas, lo útil no es leerlas todas sino filtrar. En la propia base, el propietario puede limitar por clase de Niza (9, 35, 42 y 45) y por estado «Registrada» o «Pendiente», lo que reduce las 90 páginas a unas pocas. De lo que salga, solo importan las coincidencias o parecidos con «Kanten» en esas clases, con su titular, oficina y estado. Las demás, como las clases 1, 3, 29 o 41 de la sección 6, no afectan a Kanten salvo que un agente de la propiedad industrial diga lo contrario.
