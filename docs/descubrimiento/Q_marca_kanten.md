@@ -53,3 +53,26 @@ El propietario hizo la búsqueda en un navegador normal y pegó tres resultados,
 El propietario indica que su búsqueda de la OMPI devuelve unas 90 páginas de resultados. Tras permitir los tres dominios, la página de la Base Mundial de Marcas ya carga, pero muestra una casilla «No soy un robot» con el mensaje «Verificación fallida, inténtalo más tarde» (V), porque la petición de verificación a `api.branddb.wipo.int/captcha` sigue sin salir del proxy de la sesión. Es una verificación anti-bot que pide una persona: no se hace clic en ella ni se resuelve con un programa, y no se escribió ninguna consulta. Resultado: **la OMPI sigue sin poder consultarse desde esta sesión.**
 
 Con unas 90 páginas, lo útil no es leerlas todas sino filtrar. En la propia base, el propietario puede limitar por clase de Niza (9, 35, 42 y 45) y por estado «Registrada» o «Pendiente», lo que reduce las 90 páginas a unas pocas. De lo que salga, solo importan las coincidencias o parecidos con «Kanten» en esas clases, con su titular, oficina y estado. Las demás, como las clases 1, 3, 29 o 41 de la sección 6, no afectan a Kanten salvo que un agente de la propiedad industrial diga lo contrario.
+
+## 8. Exportación de la OMPI aportada por el propietario (1-12-2026, 7:39)
+
+El propietario adjuntó el PDF que exporta la Base Mundial de Marcas (`export_2026-12-01.pdf`, una página, 7 registros). Marca V: leído directamente en el archivo, aunque la consulta la hizo el propietario y no el equipo.
+
+**Qué consulta es.** La consulta exportada es: denominación que contiene la palabra «Kanten ops» Y clasificación de Niza «todas de [9, 45, 35, 42]». Hay dos limitaciones que condicionan la lectura. Primera, solo busca «Kanten ops» entera, no «Kanten» sola, que es la que más importa. Segunda, «todas de» exige que la marca cubra a la vez las cuatro clases, de modo que deja fuera cualquier marca que esté solo en una o dos de ellas, que es lo habitual en las marcas de software.
+
+**Resultados.** Ningún registro contiene «Kanten». Los siete salen por la palabra «ops»:
+
+| Denominación | Titular y país | Estado | Clases |
+|---|---|---|---|
+| OPS (tres registros) | Organización Panamericana de la Salud (Canadá y EE. UU.), una marca alemana de Martin Klocke que figura como terminada | Registradas en 2000 (Canadá); la alemana terminada | Casi todas las clases, incluidas 9, 35, 42 y 45 |
+| OPS CHIMP | Evco Ltd, Reino Unido | Registrada el 28-2-2025, vence el 2-12-2034 | 9, 35, 42 y 45 |
+| OPS READY | AUM Biosync, Francia | Registrada el 12-7-2024, vence el 2-1-2034 | 9, 10, 13, 14, 35, 36, 38, 41, 42, 43, 44, 45 |
+| PRO SALUTE OPS PAHO NOVI MUNDI | Organización Panamericana de la Salud, Canadá | Registrada en 2000 | Casi todas las clases |
+| OPS ONTARIO PROVINCIAL STANDARDS MEA MOE MTO | Gobierno de Ontario, Canadá | Registrada en 1992 | Casi todas las clases |
+
+**Lectura para Kanten, no es asesoramiento jurídico.**
+* **«Kanten» como palabra:** esta consulta no la busca sola, de modo que no dice nada sobre ella. Hay que repetirla con la denominación «Kanten» y las clases 9, 35, 42 y 45 con «alguna de» y no «todas de».
+* **«Ops» como elemento de «Kanten Ops»:** hay dos marcas recientes y vigentes que contienen «ops» en las mismas clases que interesan a Kanten, OPS CHIMP (Reino Unido, 2025, clases 9, 35, 42 y 45, que son exactamente las cuatro) y OPS READY (Francia, 2024). No son «Kanten Ops», pero una palabra corta y común como «Ops» es débil como marca por sí sola. Eso favorece tratar «Kanten» como el elemento distintivo y «Ops», «Flow», «Pulse» y «Veritas» como descriptivos, algo que debe valorar un agente de la propiedad industrial.
+* **Las marcas canadienses de la Organización Panamericana de la Salud y de Ontario** cubren casi todas las clases, pero su elemento es el acrónimo OPS y su titular es un organismo público, de modo que no parecen un obstáculo práctico para «Kanten Ops». Es una impresión, no una conclusión.
+
+**Para completar la búsqueda.** El propietario puede repetirla en la OMPI con tres cambios: denominación que contiene «Kanten» solo, clases de Niza «alguna de» 9, 35, 42 y 45, y de nuevo sin filtrar por clase para ver cualquier marca parecida. Después, lo mismo con las variantes Kantan, Kantar, Canten y Kanthen. OEPM y TMview siguen sin consultarse.
