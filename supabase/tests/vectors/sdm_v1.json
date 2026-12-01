@@ -1,0 +1,2437 @@
+{
+ "version": "kanten-sdm-v1",
+ "procedencia": {
+  "rfc4493": "RFC 4493 sección 4",
+  "an10922": "AN10922 p.7-8, valor esperado NV frente al PDF",
+  "an12196": "AN12196 p.11-16 vía FUENTES_NXP.md y D-039",
+  "sdm_backend": "github.com/nfc-developer/sdm-backend tests/test_libsdm.py, MIT, Copyright (c) 2019 Michał Leszczyński",
+  "kanten": "generados por este oráculo con claves ficticias y semilla fija"
+ },
+ "rfc4493": {
+  "k": "2b7e151628aed2a6abf7158809cf4f3c",
+  "casos": [
+   {
+    "m": "",
+    "t": "bb1d6929e95937287fa37d129b756746"
+   },
+   {
+    "m": "6bc1bee22e409f96e93d7e117393172a",
+    "t": "070a16b46b4d4144f79bdd9dd04a287c"
+   },
+   {
+    "m": "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411",
+    "t": "dfa66747de9ae63030ca32611497c827"
+   },
+   {
+    "m": "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710",
+    "t": "51f0bebf7e3b9d92fc49741779363cfe"
+   }
+  ]
+ },
+ "an10922": {
+  "k": "00112233445566778899aabbccddeeff",
+  "m": "04782e21801d803042f54e585020416275",
+  "esperado": "a8dd63a3b89d54b37ca802473fda9175"
+ },
+ "sdm_publicos": [
+  {
+   "nombre": "an12196_sun1",
+   "fuente": "AN12196 p.11-16 (R), D-039 (V)",
+   "k_meta": "00000000000000000000000000000000",
+   "k_file": "00000000000000000000000000000000",
+   "picc": "ef963ff7828658a599f3041510671e88",
+   "entrada": "",
+   "mac": "94eed9ee65337086",
+   "uid": "04de5f1eacc040",
+   "contador": 61
+  },
+  {
+   "nombre": "sdmbackend_sun2",
+   "fuente": "sdm-backend tests/test_libsdm.py test_sun2 (R)",
+   "k_meta": "00000000000000000000000000000000",
+   "k_file": "00000000000000000000000000000000",
+   "picc": "fd91ec264309878be6345cbe53badf40",
+   "entrada": "434545394135334533453436334546314634353936333537333637333839363226636d61633d",
+   "mac": "ecc1e7f6c6c73bf6",
+   "uid": "04958caa5c5e80",
+   "contador": 8
+  },
+  {
+   "nombre": "sdmbackend_sun3",
+   "fuente": "sdm-backend tests/test_libsdm.py test_sun3_custom (R)",
+   "k_meta": "42aff114f2cb3b6141be6dc95dfc5416",
+   "k_file": "b62a9baf092439bd43c62aee96b970c5",
+   "picc": "8acaddef0a9b62cdae39a16b83fc14de",
+   "entrada": "4238343336453131463632374242374635343346434330433145304431413839",
+   "mac": "238b2543a8debad8",
+   "uid": "041d3c8a2d6b80",
+   "contador": 291
+  }
+ ],
+ "sdm_plano": {
+  "nombre": "sdmbackend_plano",
+  "k_file": "00000000000000000000000000000000",
+  "uid": "041e3c8a2d6b80",
+  "contador": 6,
+  "mac": "4b00064004b0b3d3"
+ },
+ "maestras": {
+  "a": "00000000000000000000000000000000",
+  "b": "00112233445566778899aabbccddeeff"
+ },
+ "k_meta": {
+  "a": "0f1fd8a7baf25b5d123d665ef852701d",
+  "b": "ff818e2342f94e57301304407cea6d93"
+ },
+ "claves_derivadas": [
+  {
+   "tenant": "a",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "n": 0,
+   "clave": "34955ce2f0b6c9cf0c05018128d28bc4"
+  },
+  {
+   "tenant": "a",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "n": 1,
+   "clave": "0f1fd8a7baf25b5d123d665ef852701d"
+  },
+  {
+   "tenant": "a",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "n": 2,
+   "clave": "1c1d54d52556450b0ab304b8ba5f2379"
+  },
+  {
+   "tenant": "a",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "n": 3,
+   "clave": "1ccf0e1c1b3f7fdc293d99b7549d67c3"
+  },
+  {
+   "tenant": "a",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "n": 4,
+   "clave": "379e01ac5518a926c0d30f09925261b2"
+  },
+  {
+   "tenant": "a",
+   "uid": "04a10000000001",
+   "epoca": 2,
+   "n": 0,
+   "clave": "d68704ce0efa597b644aea303a309e9d"
+  },
+  {
+   "tenant": "a",
+   "uid": "04a10000000001",
+   "epoca": 2,
+   "n": 1,
+   "clave": "0f1fd8a7baf25b5d123d665ef852701d"
+  },
+  {
+   "tenant": "a",
+   "uid": "04a10000000001",
+   "epoca": 2,
+   "n": 2,
+   "clave": "60f9009fc8aa5b6cea49f57646e2cc83"
+  },
+  {
+   "tenant": "a",
+   "uid": "04a10000000001",
+   "epoca": 2,
+   "n": 3,
+   "clave": "8f7c4e54ef5cd603f8459a0559397358"
+  },
+  {
+   "tenant": "a",
+   "uid": "04a10000000001",
+   "epoca": 2,
+   "n": 4,
+   "clave": "76fb41085de5c3d04f9742ebcece4a79"
+  },
+  {
+   "tenant": "b",
+   "uid": "04b10000000001",
+   "epoca": 1,
+   "n": 0,
+   "clave": "25a789140e8c4fdcbab7f1ae811467ec"
+  },
+  {
+   "tenant": "b",
+   "uid": "04b10000000001",
+   "epoca": 1,
+   "n": 1,
+   "clave": "ff818e2342f94e57301304407cea6d93"
+  },
+  {
+   "tenant": "b",
+   "uid": "04b10000000001",
+   "epoca": 1,
+   "n": 2,
+   "clave": "a303e3319b3a23fb4bffffd41e8e776a"
+  },
+  {
+   "tenant": "b",
+   "uid": "04b10000000001",
+   "epoca": 1,
+   "n": 3,
+   "clave": "49507c8d32cb0ae0c598951279196d79"
+  },
+  {
+   "tenant": "b",
+   "uid": "04b10000000001",
+   "epoca": 1,
+   "n": 4,
+   "clave": "c765762ca86111cbd5c8c9a105aa79a2"
+  }
+ ],
+ "escenario": [
+  {
+   "nombre": "a1_e1_c1",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 1,
+   "picc": "fbbd675900b6d914a20085b9aee7c086",
+   "mac": "e95f5956b62a8382"
+  },
+  {
+   "nombre": "a1_e1_c2",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 2,
+   "picc": "e26ffd648304bd72fd2c4205f2940c38",
+   "mac": "0d3e76c4bc8cb95f"
+  },
+  {
+   "nombre": "a1_e1_c3",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 3,
+   "picc": "41fdba1bafda2a92356fc010ee67cd33",
+   "mac": "b54b958977216b94"
+  },
+  {
+   "nombre": "a1_e1_c4",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 4,
+   "picc": "15d6dd6c3f5486e2ceae03e7bf37f62c",
+   "mac": "a8e5d9fa91c5ff71"
+  },
+  {
+   "nombre": "a1_e1_c5",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 5,
+   "picc": "8783bec97bd2e94fb71d8d0cd3351dbf",
+   "mac": "bdba31f65cef5bdc"
+  },
+  {
+   "nombre": "a1_e1_c6",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 6,
+   "picc": "8a404d0cf71bb6ec0a6593184b91b137",
+   "mac": "2fd5ed63b1fcfc06"
+  },
+  {
+   "nombre": "a1_e1_c7",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 7,
+   "picc": "65bf20aebec4fbbbb903bffeaa55c75c",
+   "mac": "e8a99a94415f3360"
+  },
+  {
+   "nombre": "a1_e1_c8",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 8,
+   "picc": "8f0b61a0b35375c7f320a35990558a00",
+   "mac": "18203c6e32e05b98"
+  },
+  {
+   "nombre": "a1_e1_c10",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 10,
+   "picc": "dd8a93a6b30091eb6bdb6840763f8045",
+   "mac": "8a3fd387f54c1fda"
+  },
+  {
+   "nombre": "a1_e1_c200",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 200,
+   "picc": "ce399f070961d11d97ae04a9200e70d9",
+   "mac": "6936bb27f7a473f5"
+  },
+  {
+   "nombre": "a1_e1_c201",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 201,
+   "picc": "5f60c5729e3300e697d76e9319d3e7ff",
+   "mac": "884cc8f8dd9cbb21"
+  },
+  {
+   "nombre": "a1_e2_c1",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 2,
+   "contador": 1,
+   "picc": "7e7e4f1bf395c023398e1813d62b2af6",
+   "mac": "62da309fc9019877"
+  },
+  {
+   "nombre": "a1_e2_c2",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 2,
+   "contador": 2,
+   "picc": "c845629c25619fcaad1806379704396e",
+   "mac": "92ee2156629d3f26"
+  },
+  {
+   "nombre": "a1_e2_c3",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 2,
+   "contador": 3,
+   "picc": "3000ffb26eead2cc208c6a247b904f9c",
+   "mac": "204909e549e31424"
+  },
+  {
+   "nombre": "a2_e1_c1",
+   "tenant": "a",
+   "placa": "a2",
+   "uid": "04a10000000002",
+   "epoca": 1,
+   "contador": 1,
+   "picc": "ab8b978f47be23a7dceaab6fa944b8a9",
+   "mac": "359a916f1426d5b8"
+  },
+  {
+   "nombre": "a3_e1_c1",
+   "tenant": "a",
+   "placa": "a3",
+   "uid": "04a10000000003",
+   "epoca": 1,
+   "contador": 1,
+   "picc": "d04d6d97aa86d02567c920fee749af34",
+   "mac": "741b00dfbca25928"
+  },
+  {
+   "nombre": "a4_e1_c1",
+   "tenant": "a",
+   "placa": "a4",
+   "uid": "04a10000000004",
+   "epoca": 1,
+   "contador": 1,
+   "picc": "5081a73bc07668dd5ad4163f8956a5d2",
+   "mac": "fdbbad1820333cd8"
+  },
+  {
+   "nombre": "b1_e1_c1",
+   "tenant": "b",
+   "placa": "b1",
+   "uid": "04b10000000001",
+   "epoca": 1,
+   "contador": 1,
+   "picc": "8bbc861a7627f2ba636bef8c0c1f392c",
+   "mac": "3536163566090067"
+  },
+  {
+   "nombre": "a2_e1_c2",
+   "tenant": "a",
+   "placa": "a2",
+   "uid": "04a10000000002",
+   "epoca": 1,
+   "contador": 2,
+   "picc": "5e37213848e32bc9f7999cb217c1dae0",
+   "mac": "1c4b5c2f8ae05711"
+  },
+  {
+   "nombre": "a3_e1_c2",
+   "tenant": "a",
+   "placa": "a3",
+   "uid": "04a10000000003",
+   "epoca": 1,
+   "contador": 2,
+   "picc": "41f5612643a138127e78bcb411a8f80e",
+   "mac": "ffef2c62aa9360b2"
+  },
+  {
+   "nombre": "a4_e1_c2",
+   "tenant": "a",
+   "placa": "a4",
+   "uid": "04a10000000004",
+   "epoca": 1,
+   "contador": 2,
+   "picc": "b679bdfc86581e0f21420a547ff7e800",
+   "mac": "80c16aa3c07d6ccf"
+  },
+  {
+   "nombre": "b1_e1_c2",
+   "tenant": "b",
+   "placa": "b1",
+   "uid": "04b10000000001",
+   "epoca": 1,
+   "contador": 2,
+   "picc": "f617d25ba2acf2b2c1535402ab84048b",
+   "mac": "50ffe5ed3db4d356"
+  },
+  {
+   "nombre": "b1_con_maestra_a",
+   "tenant": "a",
+   "placa": "b1",
+   "uid": "04b10000000001",
+   "epoca": 1,
+   "contador": 3,
+   "picc": "6f28a90434680290a61ebe0a81a6105a",
+   "mac": "e4b20d7a763fba1f"
+  },
+  {
+   "nombre": "a1_e1_c16777215",
+   "tenant": "a",
+   "placa": "a1",
+   "uid": "04a10000000001",
+   "epoca": 1,
+   "contador": 16777215,
+   "picc": "7377b2020d163cae8b71952c48ec1ce3",
+   "mac": "2fd8c3f46168a53c"
+  }
+ ],
+ "diferencial": [
+  {
+   "maestra": "ed471ed3237250055ec665696236cd76",
+   "uid": "04d98c3fe4c2ec",
+   "epoca": 574305164,
+   "contador": 7644797,
+   "k_meta": "f7761e13626c1bcb8043aad43e15fc26",
+   "k_file": "31241c17ccf7958a7ff927afe9528de3",
+   "picc": "94f09c7b3f0aa4eb906ebd928173fcec",
+   "mac": "ba603a31c949fa12"
+  },
+  {
+   "maestra": "84ac739f58994a0694481f984bf8bee6",
+   "uid": "04fefcc53f4b0b",
+   "epoca": 1246468682,
+   "contador": 8571892,
+   "k_meta": "ac6d115b5e88cc49fc0ce2cee2caa314",
+   "k_file": "2fe56e3a6b05bcf3d031885a3aa12367",
+   "picc": "292c9dac004c29cfa7657120c97fadab",
+   "mac": "3cacba1517116b83"
+  },
+  {
+   "maestra": "efd8ebc86ac788b9ed0d00d2e808d982",
+   "uid": "044d1fa028ee19",
+   "epoca": 1561736102,
+   "contador": 4921152,
+   "k_meta": "b0c152abae617d83c7007fd0dcf89d04",
+   "k_file": "b9f07a47f2a05d3e832a27eef79925be",
+   "picc": "c6fa13bc448fa86b3512b5e3f9694e49",
+   "mac": "972600726ed03d91"
+  },
+  {
+   "maestra": "e305102cfbc8cac8329dde0ad22f18bf",
+   "uid": "0472951708fa89",
+   "epoca": 1979152360,
+   "contador": 6629636,
+   "k_meta": "07e419a7d90b38328e9a8c60a60efcbb",
+   "k_file": "7a3c9baf1df2b93cfda5c97804a65984",
+   "picc": "edb2430fbbfe5778ec554a89a82131f9",
+   "mac": "8a35d9c61816dcb4"
+  },
+  {
+   "maestra": "41ed87fa4d75e6392029181113896588",
+   "uid": "04cc41dd4cbc7e",
+   "epoca": 345986876,
+   "contador": 5467248,
+   "k_meta": "15d778ecaba28241201869bff1859327",
+   "k_file": "d83bd8f2bbc1b585e13281bb38c7f443",
+   "picc": "6ae1ee717f365944230277dabc6d8eb1",
+   "mac": "60b66add36dce69a"
+  },
+  {
+   "maestra": "4d09f16add1ce185a2dc173de8f629d6",
+   "uid": "04958fc0e958b2",
+   "epoca": 1727079319,
+   "contador": 13062584,
+   "k_meta": "f5c9c008dc38942ee3d051fe36f5331e",
+   "k_file": "5b6b090ec4175025814e43747275b6ee",
+   "picc": "33e0c7b9b570404e09d44b4aaaed2da6",
+   "mac": "3aab3471df0e4694"
+  },
+  {
+   "maestra": "a20617197551e050602cb4f33923566e",
+   "uid": "0476b46ad0ab58",
+   "epoca": 335837579,
+   "contador": 15475608,
+   "k_meta": "084523d63f56cdd1939824732e64673d",
+   "k_file": "796133e9baa233b377d12d44a17a0fc9",
+   "picc": "53103da80655ae3012106d93c308fd4d",
+   "mac": "c2b5686ed71dbe2a"
+  },
+  {
+   "maestra": "4cf8a25f5a261739f5fad474b4096961",
+   "uid": "04bcee7892ab18",
+   "epoca": 2076853375,
+   "contador": 8324276,
+   "k_meta": "2ac8febc97db3af29b25fcc2cd90fdd7",
+   "k_file": "5d07a01166e6bf0277a315ce23563184",
+   "picc": "bc89ceccc26a8871066f3100846f42f3",
+   "mac": "5568ba423920dec0"
+  },
+  {
+   "maestra": "9bff49940a4c5ae7b4ed34c79868d06b",
+   "uid": "043f0a007862e0",
+   "epoca": 262785294,
+   "contador": 10554333,
+   "k_meta": "a6b7a8958d2aef2c882f6ce96bdf8dcd",
+   "k_file": "cddd68c631635c146ac79df26cb66387",
+   "picc": "d8faf1a68e7e4a94edffee13ef574e85",
+   "mac": "ddafdd69cfe1f847"
+  },
+  {
+   "maestra": "17fe55646849bbce50dc4b27ebb1f59f",
+   "uid": "045ea17f5ea015",
+   "epoca": 844749525,
+   "contador": 2626779,
+   "k_meta": "f3e5c0c72961e40f846edebd4558f8b0",
+   "k_file": "3cf1b54cbbc881fb65d20638c72946ab",
+   "picc": "4aa72a3a83dfccc406b175ea8b294368",
+   "mac": "7d5892711f3e8bca"
+  },
+  {
+   "maestra": "2540652e522b8cbe85cfce6dcf70bfa2",
+   "uid": "047dae13e246cf",
+   "epoca": 225139833,
+   "contador": 13275835,
+   "k_meta": "dd8407f7aae8155057ea16997789997e",
+   "k_file": "42668185be1e8ee29d114fb98d4d1a0d",
+   "picc": "8a92d3bdf0c1a03f9b34ee0e9126dcdd",
+   "mac": "57708818d0f80b0d"
+  },
+  {
+   "maestra": "fba7ab41755d8dccf952b1e6245b7273",
+   "uid": "046ce34505c074",
+   "epoca": 1892246679,
+   "contador": 7594551,
+   "k_meta": "af4ac95f512e9a9ad2c3a3ac6183d571",
+   "k_file": "4c901e9df7d9e4322a2a8abd0ec3821b",
+   "picc": "6008608d16d7b6fe6b5087f8751ba5f1",
+   "mac": "83b2f79c19aba2a9"
+  },
+  {
+   "maestra": "342add1df96d761d3ea005d6f6299221",
+   "uid": "04f3d548af0924",
+   "epoca": 1206389469,
+   "contador": 1256785,
+   "k_meta": "61896ce1d6a139516425e1bc9e617753",
+   "k_file": "d36e272c0407242e892dd1507dca2aa5",
+   "picc": "7a145c5eaff31f41d83f5ec36f6594ea",
+   "mac": "dbf2614c6728aa9f"
+  },
+  {
+   "maestra": "a437eb9faa6eac0de2adba8b92ef6696",
+   "uid": "04e43aa10a70ad",
+   "epoca": 776667870,
+   "contador": 7610109,
+   "k_meta": "62f85d89f28a300ef3b4c0e76c077669",
+   "k_file": "ab23979df0c05fe7bfa3a8ba845e789f",
+   "picc": "dc030588a965becc7565ac0bf37957ab",
+   "mac": "8a07e1a7d94a50f6"
+  },
+  {
+   "maestra": "896616f2a0fd47d2a8d09b1170dc1447",
+   "uid": "04420cc1b06de0",
+   "epoca": 358267222,
+   "contador": 3035555,
+   "k_meta": "3f2cf47cf52b4bd1c530f456ad5f22ad",
+   "k_file": "f5c654828577e81ace67dd4270061891",
+   "picc": "4f9749300e4f11316eb14ea8844d658d",
+   "mac": "6def435b54998117"
+  },
+  {
+   "maestra": "52a9036e7bae974ccd713e5ac36be243",
+   "uid": "04ee9030293184",
+   "epoca": 1097413471,
+   "contador": 5360392,
+   "k_meta": "236233e16db4b917c7e19e5a21fbc7b3",
+   "k_file": "8af7cceb27b5068a1bdaf5e37a53faf3",
+   "picc": "20648efcfc379178f1fa5fdb163e857d",
+   "mac": "c3dc8e7185356470"
+  },
+  {
+   "maestra": "f43bf87f3e436fb300f3c9a7e06a4017",
+   "uid": "04875333209dce",
+   "epoca": 1419805462,
+   "contador": 10190482,
+   "k_meta": "7fa5728458849aa58c7155bd9c4cf747",
+   "k_file": "c7a691526547d46a8f12f3948bc275bb",
+   "picc": "4b34a6f80240cd330f2ff996e5f6cac2",
+   "mac": "5728f03b40923da6"
+  },
+  {
+   "maestra": "6e0975fe3ab3814bcc55c41a56ed14d2",
+   "uid": "0417b10c47bfe2",
+   "epoca": 633414080,
+   "contador": 9096029,
+   "k_meta": "93c7f15266e4b3c5e9db24faca58462c",
+   "k_file": "2fe6cca4ded0c4b970722d630cc56387",
+   "picc": "1b765cb196843db6aaa86adb8bd5dcf2",
+   "mac": "f8cd614471f1368a"
+  },
+  {
+   "maestra": "c239af7cc9c5e5937791fe6696641070",
+   "uid": "049fae1d2013c3",
+   "epoca": 1425063867,
+   "contador": 3085172,
+   "k_meta": "17d0b72a69863caad9fbccc1830d7c7e",
+   "k_file": "12f2fa02e03f2b84e9fb8e7e8c8402d2",
+   "picc": "6570a04bb4e3cf3f00c7a1692a0cd39a",
+   "mac": "1819cf2e0f50d5c5"
+  },
+  {
+   "maestra": "6dbe3487e5dd6f5d5f463420955416d2",
+   "uid": "0447e36fa6b9e1",
+   "epoca": 1808759797,
+   "contador": 5579347,
+   "k_meta": "59a41b447c499c2e8e400bbdae30dafc",
+   "k_file": "de54bd85141bd25feabc8622b306cef9",
+   "picc": "1a221e32f519b7a92d6b7643f0b46802",
+   "mac": "470921ad2279f9cb"
+  },
+  {
+   "maestra": "7d1bc5d3b21c98417f59b0143c3b5bac",
+   "uid": "04afcbd4250c76",
+   "epoca": 2097577411,
+   "contador": 13871985,
+   "k_meta": "f3327e21f7716f1bf8122ca324feb449",
+   "k_file": "6c04b9ae09b162938156c81d8661a2f0",
+   "picc": "a488b3cab576e09d1fee316d0efce677",
+   "mac": "78b1bfa6b5d5974f"
+  },
+  {
+   "maestra": "1c0ab9a45dc45d71c2fca2a63d312c59",
+   "uid": "04b33f8eb510dc",
+   "epoca": 764754014,
+   "contador": 5241582,
+   "k_meta": "bfe3338015e8dfe50e945827fc16ea2e",
+   "k_file": "bd6ea6c37afa8c6825607aa20c9f5bcc",
+   "picc": "825ff87d37c78a0a75d80722d8f5ae0b",
+   "mac": "dd50e590ef61aa26"
+  },
+  {
+   "maestra": "331d5792920a25a88a7ddb4be16b634f",
+   "uid": "04c2cabd5a3ae2",
+   "epoca": 406678296,
+   "contador": 9191257,
+   "k_meta": "4ed18e7b1757b2805cdb58c0535fa7c6",
+   "k_file": "c69a86a4789aac0aaad2055cf3483c4d",
+   "picc": "6515af585dbd3a2a8519ebd5bafc87bd",
+   "mac": "dfdde5e2dff7c747"
+  },
+  {
+   "maestra": "94a72070bd5629f242341b89ac589f34",
+   "uid": "044b4a390921f5",
+   "epoca": 1164031964,
+   "contador": 659930,
+   "k_meta": "ac60f6020ccb3cf5e99996f8bae2c592",
+   "k_file": "0fc66204f7891311dddfc93e485a150e",
+   "picc": "0e232745119cf961c3c6e421b8d58b14",
+   "mac": "5a4ac5c16dbf9f72"
+  },
+  {
+   "maestra": "cce2935a0e9d69e9b3be00dc9013b94e",
+   "uid": "0492fce57bdac0",
+   "epoca": 2071576976,
+   "contador": 14359914,
+   "k_meta": "09f049ee206f95d9ba90216a4507fdc9",
+   "k_file": "dc862e69b8d15bdac68a9a83067b14ac",
+   "picc": "b583d8a89e08cfa3cfb9f1c6e3063682",
+   "mac": "641e40f383d473c4"
+  },
+  {
+   "maestra": "f8e37090ed8b80c275ba2e6ca5d3da45",
+   "uid": "041ef04b6ef72c",
+   "epoca": 519146923,
+   "contador": 8667471,
+   "k_meta": "732d10afe966f231ed7b9ca0277af015",
+   "k_file": "73a8a684aeae3af3ddac8cb17789ce3e",
+   "picc": "537b5088c78cb164707268fc72912cca",
+   "mac": "9099a6b0f9443a9f"
+  },
+  {
+   "maestra": "0adbbe5e659217768674efc03ccfad20",
+   "uid": "04898ecf8b3c8b",
+   "epoca": 1181211458,
+   "contador": 15128316,
+   "k_meta": "6fa2a433d4c25f9ff994270c970edf71",
+   "k_file": "9141f94f8e8ee4e1d96d7e2e1f8e4f1d",
+   "picc": "92bfd1f6a6f6c15f9704387e198c15c6",
+   "mac": "9e5ceb2ed6af9f6c"
+  },
+  {
+   "maestra": "9b8b7bedeef3cd44938e3f90c8a2d6dd",
+   "uid": "04481a0501e088",
+   "epoca": 1388213080,
+   "contador": 4573022,
+   "k_meta": "d80430224098dabc21bacbca8561437f",
+   "k_file": "a221d2a2c3212f72b4dd2f116eb50513",
+   "picc": "b2df452bbfb0ed252f59f6b544e68315",
+   "mac": "77b675d8761e36fc"
+  },
+  {
+   "maestra": "b3a418f3e3d67eb4e518e4b6c6afa30e",
+   "uid": "0431566d0239d6",
+   "epoca": 522864299,
+   "contador": 15679861,
+   "k_meta": "7f71d3fe6704f0c3fb30614cb5e9467a",
+   "k_file": "dbe48320ef4010720050223662fd5f68",
+   "picc": "14fae32f1630923edee3efec5ad1a71d",
+   "mac": "e0ae381f9fbffd27"
+  },
+  {
+   "maestra": "481dd5637196dba0757d256c55321e6b",
+   "uid": "04a13ef1a21e61",
+   "epoca": 1145094646,
+   "contador": 1864411,
+   "k_meta": "bd1ab01be1c1ae52e8b42a87de48503f",
+   "k_file": "b788e5fc304f50664b0c3a4aa922f5ea",
+   "picc": "e6a0ebd5d7f64a01ef9039480f362f97",
+   "mac": "50fe742a66a3d818"
+  },
+  {
+   "maestra": "40a88cd74d2b83a9572f94734e10a43b",
+   "uid": "04fae21c2d46b0",
+   "epoca": 1351566804,
+   "contador": 7430864,
+   "k_meta": "5b7c0f6b219f0fd50a7bb54ef1b81b46",
+   "k_file": "a29fb44e064121fba59789569702ba53",
+   "picc": "84e82686e8efa1259da1b57167111c46",
+   "mac": "e9ddbe881486a9f9"
+  },
+  {
+   "maestra": "f023c539abf367d7918dc74c579223ad",
+   "uid": "047b1f5fea0c81",
+   "epoca": 1498563966,
+   "contador": 11293493,
+   "k_meta": "a4ebf453e7a14924a828e732e266a8c7",
+   "k_file": "d39c1dd67a02797f3c005bfb226f7719",
+   "picc": "a666399545391624187b28d2bcdbfc37",
+   "mac": "78a3834c63f52b76"
+  },
+  {
+   "maestra": "04ad061a822328e6e216021640bc4601",
+   "uid": "04d1677607ef9c",
+   "epoca": 1538913380,
+   "contador": 4206844,
+   "k_meta": "4862f83e0ef5aed4ae0d3b437c736e87",
+   "k_file": "4602288499b0497ef9d6ba2151b304d6",
+   "picc": "94573e2829971d875e40e0aed3d12be9",
+   "mac": "5018576289fbc4e7"
+  },
+  {
+   "maestra": "c7779c331ec7af3d50f12f5c60eba65f",
+   "uid": "04d310569127e4",
+   "epoca": 1412279868,
+   "contador": 8132140,
+   "k_meta": "66cc3dc1e5edbe9f2ab12b7e21947689",
+   "k_file": "307ffd36ecc534ef992ecc1e80ca80e8",
+   "picc": "8b93520d6b18d0340dd2b134b5a9936e",
+   "mac": "b21c652f24053485"
+  },
+  {
+   "maestra": "552fe9fc3d35d584e1cd541857f19468",
+   "uid": "04e26d8232c1a4",
+   "epoca": 222233602,
+   "contador": 7977603,
+   "k_meta": "581dc36297e42448ea34abe433f2682a",
+   "k_file": "9b97481c388411ee2715cf060efc28e1",
+   "picc": "483a3ce4930621b03bc67908cf2eb052",
+   "mac": "7c8277defcf7ac72"
+  },
+  {
+   "maestra": "4198d3e17222d8f17510596c95d5d844",
+   "uid": "04aa979ddf88ba",
+   "epoca": 258540497,
+   "contador": 8251850,
+   "k_meta": "9a9cccf090cfc5c041ea08db0e44c315",
+   "k_file": "2e287c8a996f62218d9a80563364f61f",
+   "picc": "db92e2935a24cbefd1db4197dda4e59e",
+   "mac": "9b29cbefcd59f198"
+  },
+  {
+   "maestra": "7654ed6dcd4907bd1dcba8d723d76fb1",
+   "uid": "0479e3b8720f6a",
+   "epoca": 1105480820,
+   "contador": 7515557,
+   "k_meta": "0459db40cd9b11198a903e357f201df7",
+   "k_file": "1931ddce0c0aaf211aae1d5fa6047e9c",
+   "picc": "410288bf714a28a1fd9a095177518461",
+   "mac": "65a08be1194ce66d"
+  },
+  {
+   "maestra": "8d6d7ae11030f441452aed67b51c7454",
+   "uid": "04a97f1c9d21f6",
+   "epoca": 1091099184,
+   "contador": 11470346,
+   "k_meta": "17a6f572d2e3716cce5f6e7095863aa2",
+   "k_file": "7c02257787e8f23a7cb19bacd9811563",
+   "picc": "71f9629140fcdfeb3fe000784fb9cc2b",
+   "mac": "07febd81d733cd33"
+  },
+  {
+   "maestra": "ff444af1259560c15662ab5988f32b4a",
+   "uid": "04d0536bd9861b",
+   "epoca": 1107146807,
+   "contador": 7736284,
+   "k_meta": "56753a3bd04245210f8b458c4afde486",
+   "k_file": "03e3b037d306d8268fe4377589486c5a",
+   "picc": "e2128ef0f1d3c8d6dd80757289bc9c80",
+   "mac": "880c1d7b4fdb790f"
+  },
+  {
+   "maestra": "ebb096d384fb225c01adf4de1edd32b7",
+   "uid": "0470715bcaa780",
+   "epoca": 183316324,
+   "contador": 12201503,
+   "k_meta": "5d4886fcb5a741ad5fac24eff44101b0",
+   "k_file": "b2d192d2e2d83ef4df4af6d4b9d8be1f",
+   "picc": "6c7316eaf975f112744eda3f5f218256",
+   "mac": "7555adbd994d8349"
+  },
+  {
+   "maestra": "0ab48b40d0cdefba00d37599d45c9516",
+   "uid": "04b83190e17cc1",
+   "epoca": 1518378946,
+   "contador": 8487957,
+   "k_meta": "802136fc00cc8a10bf96d75fca6db65b",
+   "k_file": "9fa1cc35dc36801bbed22295f7cddc7a",
+   "picc": "186dc9a8c0e4aa4ac1548e049da0f76d",
+   "mac": "cdfab15d2a414e91"
+  },
+  {
+   "maestra": "1a7ead47401db547ec2dc70a9ccbcf4e",
+   "uid": "042bf95002e277",
+   "epoca": 1047695029,
+   "contador": 7292442,
+   "k_meta": "7012082c1309c48c5e14098cd05af1bb",
+   "k_file": "1d8cadd62e6ecbde0420510076dcd826",
+   "picc": "e6ac6243871fc077fc316d4220a362a5",
+   "mac": "e7385751e3b2051c"
+  },
+  {
+   "maestra": "5de267d99ede40e8695adae72f0f381e",
+   "uid": "0423d78fba310b",
+   "epoca": 1795238009,
+   "contador": 5817608,
+   "k_meta": "bdbd599db469d83aafd7b69c2bc6d20f",
+   "k_file": "2f73b3472121320c8f3a5967b7356602",
+   "picc": "91c110c58b96d2093d64a328029bbd5a",
+   "mac": "134873ad06fea1fc"
+  },
+  {
+   "maestra": "e42884a5ecb1ac6f179f477e3c8e1a48",
+   "uid": "04ceb9f8cc2bc3",
+   "epoca": 1014772686,
+   "contador": 14651602,
+   "k_meta": "eb9a0ea55b5827e6a575cbe435bd630d",
+   "k_file": "8e9bbf69dfcd9a44a0dba8a2837fce72",
+   "picc": "be2b5f60e9b72ea8e7911d69bab1e6d8",
+   "mac": "163d6311f1fe1bb9"
+  },
+  {
+   "maestra": "d89b41361b26ceab400256bdce8de1f3",
+   "uid": "045c5da343551b",
+   "epoca": 1080486203,
+   "contador": 1906683,
+   "k_meta": "3d3c2b845249f66dd750b9c2ec134fa1",
+   "k_file": "3c812955e9cb8854968f4ca8342ed53f",
+   "picc": "04e68fa2672d49884ff8fbac7677589f",
+   "mac": "fc569a92280fd0c5"
+  },
+  {
+   "maestra": "2a4757f4c06ee0252627588d723ed577",
+   "uid": "0408906ced41dd",
+   "epoca": 1152667081,
+   "contador": 12289669,
+   "k_meta": "7458c00919b85037c190a09243bf3a93",
+   "k_file": "4a454ed67aa8820f5f7dacce963762a8",
+   "picc": "cfa0fcad240d0b05b01509f979d874bc",
+   "mac": "a99a100b7a305797"
+  },
+  {
+   "maestra": "a7d4d44210ae6c9179eddd5e5bcc34bb",
+   "uid": "042ef7b4ceb93a",
+   "epoca": 896483868,
+   "contador": 9235909,
+   "k_meta": "caf9ac717d57ee39593deb837ff5fa12",
+   "k_file": "5976fb4030de4bd2687b394ed0d9e484",
+   "picc": "8cfba9bbdb951e503843473b3e51f36e",
+   "mac": "00f5409bfb096ce4"
+  },
+  {
+   "maestra": "8e4dc8bab20d6621778628cc023a276d",
+   "uid": "04b051a6b3db29",
+   "epoca": 1440882960,
+   "contador": 14700327,
+   "k_meta": "54da5f5e2241f302b5c7ae2a27f8051b",
+   "k_file": "90c3e1073f9a5967d9f2f032629b5140",
+   "picc": "b92f40ab450c8a1331ec6bac1958e0e0",
+   "mac": "ab40c75cde9960ac"
+  },
+  {
+   "maestra": "c68954f5a0a4341f4847b8b2246ca914",
+   "uid": "04f3a2d09837af",
+   "epoca": 976499373,
+   "contador": 3850250,
+   "k_meta": "8d4810f69d7c2ead777d1acd751b8a81",
+   "k_file": "138d9f6a63638c83d8ca89feace74b4b",
+   "picc": "93e4e71819584e8f1f6f6b5fd69523ef",
+   "mac": "5cb6e4c3014cbc49"
+  },
+  {
+   "maestra": "89a6c0f80f790264d5a614630c2b9593",
+   "uid": "04be483f08cc12",
+   "epoca": 922771977,
+   "contador": 14518105,
+   "k_meta": "53697836544bfe521b0719cd4b321117",
+   "k_file": "785345243204d8d910e60b13a8b02ebb",
+   "picc": "0393225b917a1edcf6fbb5f41767ebde",
+   "mac": "eb6772f067765903"
+  },
+  {
+   "maestra": "1d84fd7d0075371a48954fb4abf53900",
+   "uid": "0409e6894847a5",
+   "epoca": 45656459,
+   "contador": 11449880,
+   "k_meta": "f14d3b7b7f34d51e0b761d273ddca21f",
+   "k_file": "8d327cd06f5c737a32567574f10f4531",
+   "picc": "be13a7aec3a5a2adf349b132f8e36196",
+   "mac": "9c42a744a4fd56b6"
+  },
+  {
+   "maestra": "1b07ea6d61722f78bb4a10f7241954ce",
+   "uid": "044aed142a8bcf",
+   "epoca": 1897033304,
+   "contador": 15295606,
+   "k_meta": "e5d4108c2ed9009f1f212f3fed848846",
+   "k_file": "287855dffad5e06627f3e663eb8fb2e6",
+   "picc": "798e0d72a7693eba5ffe8ab50fcb3ff1",
+   "mac": "57c40764e5a4dc62"
+  },
+  {
+   "maestra": "90af0bf6261b66b141661ea2fb4116a1",
+   "uid": "04fbb5c5a73ee3",
+   "epoca": 362812098,
+   "contador": 2505336,
+   "k_meta": "e484ba6a1b698931617d0d00fbcb5189",
+   "k_file": "6434078dac9f6f934728de6591520333",
+   "picc": "6867f63e786a8525dda562aa0ff0ce70",
+   "mac": "55351d30e8fabf64"
+  },
+  {
+   "maestra": "991f3d57c1a541850667e01193deb2a2",
+   "uid": "04e1c611001d5e",
+   "epoca": 476165294,
+   "contador": 15237449,
+   "k_meta": "abd28bd276d0802d4e27203af8337bb1",
+   "k_file": "a136a1d2e98525e8503ae382ea21a079",
+   "picc": "0b861652f8cdf8b5d68c6ac866a17640",
+   "mac": "ba5f73e79dda1312"
+  },
+  {
+   "maestra": "dadb0119bc9508c85161e984a7afd223",
+   "uid": "04799c318203a7",
+   "epoca": 1153972507,
+   "contador": 797350,
+   "k_meta": "4cf36cbcd9ddca048eff5c9de8c9f905",
+   "k_file": "c00294221b96b15f520d1b140ef66e07",
+   "picc": "eecdd2b0961593b32c1848057afc5568",
+   "mac": "b1c17adcda3dc184"
+  },
+  {
+   "maestra": "5ea132eba5817cdbe98bd454657423c3",
+   "uid": "04f29c00835db9",
+   "epoca": 1415070218,
+   "contador": 7167199,
+   "k_meta": "13eac19b7f5d8ca21afe0be25e00d734",
+   "k_file": "ad2121a222505736622ef4c45cb5d91b",
+   "picc": "b5865791a0250502b99128da37f36c62",
+   "mac": "2939d3fcb8f57486"
+  },
+  {
+   "maestra": "18ec33b4419ac42ac4fbcf0dde966d58",
+   "uid": "04a55c7069b2b8",
+   "epoca": 322163347,
+   "contador": 13136677,
+   "k_meta": "b4953a659fc42e685b79a09035e0939a",
+   "k_file": "695f2dcc03a574530e44f331685474d9",
+   "picc": "7fe870869fe74d1a008d34e468812a93",
+   "mac": "09c8a2ddbd538a8e"
+  },
+  {
+   "maestra": "c50122bbde388d3d36bc808341d32023",
+   "uid": "04d14de1c097f3",
+   "epoca": 616172792,
+   "contador": 144545,
+   "k_meta": "c368a429b9a816f206ca1f1fcac5aa8b",
+   "k_file": "7838f2071ddf436aa425fced92dfaa87",
+   "picc": "3b14837f32a1446838e2714f7d2a2e56",
+   "mac": "c99bf87247d910af"
+  },
+  {
+   "maestra": "13032883b237b34dd7e9c307960fde5b",
+   "uid": "041a5c7321fca5",
+   "epoca": 1214644213,
+   "contador": 3409605,
+   "k_meta": "4c672452551734a1735a7c17941a6793",
+   "k_file": "14c9ce9b963e8d5600c0bcbd448ba4c0",
+   "picc": "925e006e6a654c3baada984ae6207a8b",
+   "mac": "2674fec852eb705f"
+  },
+  {
+   "maestra": "80a1784ed7e4367466c65d050af7c040",
+   "uid": "04bf694e410573",
+   "epoca": 522058040,
+   "contador": 8230848,
+   "k_meta": "36320e4065311b31b70d09d40ed7eba9",
+   "k_file": "b796e7a0146b0ee608b579650e2ccf60",
+   "picc": "58336b5934bbdc95036551ec533e2340",
+   "mac": "19d1f8c5774bc522"
+  },
+  {
+   "maestra": "fa0eaf23a0868652893886bb6bb6c34d",
+   "uid": "04b49c3d184bef",
+   "epoca": 1423647807,
+   "contador": 6504119,
+   "k_meta": "41f26f7c00b937fc80699f8920916af6",
+   "k_file": "803a2950b4208ae2c602f40b7f0b5442",
+   "picc": "4840b21a5390b680b86222c7b40fbea7",
+   "mac": "e029f023014ac105"
+  },
+  {
+   "maestra": "9cd5fa9610b39f337a65c8a542a1e15b",
+   "uid": "04c1074a99132b",
+   "epoca": 1819731350,
+   "contador": 7121402,
+   "k_meta": "c60fa3810a7c729daab048f5caae8b4c",
+   "k_file": "26bbdc6c82487b986504efe561b1e10d",
+   "picc": "a770bd5d16ee1597df8d0ef49dd67024",
+   "mac": "116877789db64811"
+  },
+  {
+   "maestra": "bdac3b4c3d655e74908fb4f71cc11ef9",
+   "uid": "0481c28830a6e5",
+   "epoca": 1266403817,
+   "contador": 13839145,
+   "k_meta": "b53a6047566a9283f21e509e3a6c87dd",
+   "k_file": "0e6e067a76c992d3595cfe712f90c80c",
+   "picc": "c6b0c9dea67d42a6d513c24ccb7c42bb",
+   "mac": "6809d62c68a38b61"
+  },
+  {
+   "maestra": "0ee497d70e73a69968a2e8bf87f3e4a3",
+   "uid": "0408f86c559ce8",
+   "epoca": 658051087,
+   "contador": 2076297,
+   "k_meta": "0af097a2366e2d3dd31bc88508614903",
+   "k_file": "fc6b24055de98a39877c29f0dfc70dc0",
+   "picc": "6fa3a895649f0b96cbc000bf8da19185",
+   "mac": "0836e5e2cfb5d3d5"
+  },
+  {
+   "maestra": "595b10d3a6ab60dab84991e5132c2165",
+   "uid": "04a9a2d6dd2850",
+   "epoca": 25135565,
+   "contador": 5286737,
+   "k_meta": "b44d476955aae558d0bd3b7c1a053773",
+   "k_file": "c51e53b72d75f008af60c7dbd30b9ef2",
+   "picc": "c9f5cd5f3b3f7e8ad2e0b10a291d157c",
+   "mac": "36ae1fc33b844676"
+  },
+  {
+   "maestra": "93de49da1dbbfd4c3bd3db982e1fba3e",
+   "uid": "047a97de42eb9a",
+   "epoca": 479512089,
+   "contador": 14418539,
+   "k_meta": "1a42d62fcd23ea26bf76a3090eda4758",
+   "k_file": "afa5217fb65da4bdfc2d0f1ed3b216e4",
+   "picc": "84c18b76a2238f6214db4c79ca65db22",
+   "mac": "cec2c4158d5ce318"
+  },
+  {
+   "maestra": "2676a67d0c6f19a79f35894b79af97c4",
+   "uid": "042a5c6b1b1775",
+   "epoca": 139239666,
+   "contador": 771643,
+   "k_meta": "adde7b2628e570f48168b88d4a30cfef",
+   "k_file": "1fa78d4d7e070e8f1971b561e36f909d",
+   "picc": "0dd62f15eb841a30274f55d9d3631e8b",
+   "mac": "7cbd14b9ea57c4da"
+  },
+  {
+   "maestra": "21e931326f41168dfd1ef5d3957def92",
+   "uid": "04753a38759b91",
+   "epoca": 2134656664,
+   "contador": 1818723,
+   "k_meta": "94535c839e8aa0b22446d5c55f3afd2f",
+   "k_file": "62d69a7a0ee07e0db5cc4cf4f3b4b0b7",
+   "picc": "37aacea892590d8ddfcca211152d5eb0",
+   "mac": "932c6a4967e7086a"
+  },
+  {
+   "maestra": "7d584b1aa5271c94966abf1aec6c7f2b",
+   "uid": "04683a896a7396",
+   "epoca": 524345554,
+   "contador": 7617180,
+   "k_meta": "5fcc591ef028090d8c58a04269a62d61",
+   "k_file": "02cab77a4660445c6d69f1981d9e9708",
+   "picc": "9e11c762a85a18861babd27b5b921458",
+   "mac": "6dac899dc73904cf"
+  },
+  {
+   "maestra": "089dbaef2f3e0411cfe85f054fddfde9",
+   "uid": "040307e001a00c",
+   "epoca": 1041767648,
+   "contador": 7043335,
+   "k_meta": "9fbf024a6b3b07bf6071208c8553513d",
+   "k_file": "3fe3c878060eeca4f7a90dbe71e23f21",
+   "picc": "10e96b49885683399dea326dc5980d03",
+   "mac": "13eeaa2260860721"
+  },
+  {
+   "maestra": "b3db63123c5f1a3fab519894eba6f63c",
+   "uid": "04a4505f98f638",
+   "epoca": 1500165430,
+   "contador": 12554186,
+   "k_meta": "6b6df2cdd13d0c62d7c18acf485c5746",
+   "k_file": "de0555023cf10b0e911265328054c116",
+   "picc": "59b19bfc5977a5e467615c75f7b180c8",
+   "mac": "797fddb96f0a752d"
+  },
+  {
+   "maestra": "b4e928172b2d4f2cf0051303c5bd9efd",
+   "uid": "04ff2a33963030",
+   "epoca": 970524699,
+   "contador": 6559525,
+   "k_meta": "f75de2e6a4c80c7829406a7f18ef914a",
+   "k_file": "d5226ee1a6f5659657af8911e8d2374e",
+   "picc": "513863a9e74250b008c2bc949cec02c8",
+   "mac": "d5f3594213aa4551"
+  },
+  {
+   "maestra": "22335be44e205ac8c7f9c9e26ac122e8",
+   "uid": "04698f57d7071a",
+   "epoca": 990018390,
+   "contador": 8169856,
+   "k_meta": "99b7218a15e5450efea7e27794242492",
+   "k_file": "a8449b5dd73f65d7473f2ee094fffc3e",
+   "picc": "ea69f6c242bcb3dd6a7f4c1e71e23d80",
+   "mac": "54db5e59b17bb133"
+  },
+  {
+   "maestra": "e15f0e32b1ebc92cf21d6bba61434ff9",
+   "uid": "04090c4bb991e5",
+   "epoca": 708743472,
+   "contador": 4066699,
+   "k_meta": "3f8d8ea1afca5be0e7d3e1134c4ba44c",
+   "k_file": "a0a86b06402dfc0962967bc09798a9a6",
+   "picc": "f7bf9fcb67bdfd22eb36cda03f57b8dc",
+   "mac": "6fa5a80875d0e542"
+  },
+  {
+   "maestra": "c9ccf272df41ba94763addaa458b994a",
+   "uid": "04e5a8ef265802",
+   "epoca": 1379041145,
+   "contador": 265241,
+   "k_meta": "2b51b95b0f78994ec047bb70cc58147a",
+   "k_file": "f53c960f84799fde32bf4e25f5b3868e",
+   "picc": "5b917eb8b72b57acaf3bccce5a07ffaf",
+   "mac": "949da75a7749e9cd"
+  },
+  {
+   "maestra": "fdee357e8ea8c53ac179ecc8c24518ed",
+   "uid": "04b384895c4606",
+   "epoca": 1504986825,
+   "contador": 9158971,
+   "k_meta": "898379babfaa17d165a1715dce0804ca",
+   "k_file": "070405f828c93f28c579c2555eba5ac8",
+   "picc": "3f22bc7577fff155bcb3b5a80ede7118",
+   "mac": "bd4d18dd47d9b3f0"
+  },
+  {
+   "maestra": "3ed006389165aad53444da4b8fe42d18",
+   "uid": "04e2d84880b66f",
+   "epoca": 214550499,
+   "contador": 7997769,
+   "k_meta": "88457a51a114ab2a67aec823ef19fc91",
+   "k_file": "08a8e7fbf4b977084468a6de4e300f2e",
+   "picc": "9756db5f3dc643b4452abfc3a1423f5e",
+   "mac": "16b2bd2d354e0326"
+  },
+  {
+   "maestra": "b7022deacc0b33fd2e568dc36014a720",
+   "uid": "045aa644475d22",
+   "epoca": 1464357020,
+   "contador": 16096630,
+   "k_meta": "d53d7efff0ba4dd86428164113d55f7b",
+   "k_file": "60dddb92b4cb4eed52c76a7e4c399b38",
+   "picc": "309fb8b7e310822464ca7aeac14204cb",
+   "mac": "1d950f48aab537de"
+  },
+  {
+   "maestra": "ffaf650b66c890f42ce1240e8e9d32b1",
+   "uid": "04aec8fb8eadc2",
+   "epoca": 1481440332,
+   "contador": 220085,
+   "k_meta": "314240d8c7a5b0afad44081cfa623c42",
+   "k_file": "f67d6976b49c08d35a6442bb27493cd9",
+   "picc": "05b7672512776ee31479319a9191de84",
+   "mac": "37a91c829977692c"
+  },
+  {
+   "maestra": "ee9e3664c3167ab13be58042276a8d68",
+   "uid": "041b73a4b3c1ff",
+   "epoca": 327979545,
+   "contador": 6852017,
+   "k_meta": "0b60e74f108c7dabbc5dc20bf0e5a9f9",
+   "k_file": "aa2697e0bb5a549fc94d2bbc72fd5d44",
+   "picc": "446bea89371009944f3f485b1fc46cc4",
+   "mac": "a5175d444fe346cd"
+  },
+  {
+   "maestra": "24af5570e5b2a35facac1a7dfddeac73",
+   "uid": "046c97d8b777ca",
+   "epoca": 6949197,
+   "contador": 8911599,
+   "k_meta": "d0cdace408ff50a43e3550509ea0cbdb",
+   "k_file": "6a96fa981dae6027d36b262cd1452fe5",
+   "picc": "006d32c0fa351900f48976b6b4b08ef5",
+   "mac": "3e29e59e689ee408"
+  },
+  {
+   "maestra": "555ff1e1ce38af8e4203e6d8f202d56f",
+   "uid": "047270dbbd6637",
+   "epoca": 464295563,
+   "contador": 12241774,
+   "k_meta": "a41275ac8211aeb874c4576d6e0414ad",
+   "k_file": "d4d9b0cd580edcb5ed137dccabc1a5f7",
+   "picc": "1a1ec92ad037300fabb78e6cd1fa8696",
+   "mac": "7aeb6e1f0959065f"
+  },
+  {
+   "maestra": "31acb7a5e22d858f3431add0da48c716",
+   "uid": "040c9b55d08bc9",
+   "epoca": 636744386,
+   "contador": 8325381,
+   "k_meta": "ba667d1dafede8ce54e3108549cf6e3d",
+   "k_file": "f025cb126f3116f0104c3c5ceb36a2bf",
+   "picc": "bf5eca86d3ec522ae8e755de1ba11d91",
+   "mac": "bbd643cf13c87a53"
+  },
+  {
+   "maestra": "2e0204c5fce73f45cc7e3b2e77248df5",
+   "uid": "04aa3e15335351",
+   "epoca": 1546469993,
+   "contador": 16733721,
+   "k_meta": "e5415323baf4bf7590012477315c94f0",
+   "k_file": "22134331c43c90deb3d16ddeebf633fb",
+   "picc": "8b9fc537c17b4fae0e937fd4719a1fc5",
+   "mac": "4f2c066d157869a0"
+  },
+  {
+   "maestra": "9fbd94d8740850736a53988450230a32",
+   "uid": "04dd5d34fc6657",
+   "epoca": 199410426,
+   "contador": 3803698,
+   "k_meta": "af4595a371cdf5e20d7176b58eaf28eb",
+   "k_file": "a75611b96b243dfb814da9c081f6776b",
+   "picc": "cda5556a07e57c1de63b643ccbc786f7",
+   "mac": "ba45f158a058e83c"
+  },
+  {
+   "maestra": "6aa8b0d0a31093426acd47a1d266a79d",
+   "uid": "0465cb39fa7a68",
+   "epoca": 1109905891,
+   "contador": 11388029,
+   "k_meta": "9991ea8c9de6156c4eb313de05dabcb5",
+   "k_file": "2119128126f6652f19a8764761f7bc46",
+   "picc": "4acdc86a89ab3459faac29f58b66b78f",
+   "mac": "e1c82e57d21ce7af"
+  },
+  {
+   "maestra": "27bc062df9a2a29f294b918ca681e5d8",
+   "uid": "0498796aa3be7b",
+   "epoca": 1296819743,
+   "contador": 5627174,
+   "k_meta": "c000ccfa2c092cf930d94a01578a6b40",
+   "k_file": "f7406b6663156b20119fced53f3cd2cd",
+   "picc": "3bfb2b7000489943ffef83af5f8bfd76",
+   "mac": "313451faa8c4264f"
+  },
+  {
+   "maestra": "2e59ee8a1458567c3eae5c580a5edc46",
+   "uid": "04bfe4324d592d",
+   "epoca": 345580123,
+   "contador": 13356153,
+   "k_meta": "af08d4ed8b8a6bad5e263851dc3d0cd4",
+   "k_file": "026951429b994525cc6f7e5ca83f13b9",
+   "picc": "6eae57b867aabab9cce17602238d173f",
+   "mac": "2b30fd92d48864e1"
+  },
+  {
+   "maestra": "7f558f73840287055e6d59ee2096c26a",
+   "uid": "04f154d2cd0f9b",
+   "epoca": 147277056,
+   "contador": 11252145,
+   "k_meta": "c65462ece8e6e0be1fb7868bb11be014",
+   "k_file": "db0e03da30337f9a169f7062a6b9ae2b",
+   "picc": "27fe9f1c241381af31c54bd737edf43b",
+   "mac": "b2f5421b616798ce"
+  },
+  {
+   "maestra": "01d3a93a4ea0042b4cdb7aabb2cf6210",
+   "uid": "04d163b6d1a723",
+   "epoca": 1477020177,
+   "contador": 14064633,
+   "k_meta": "95c6162edd6f88f9d27b6664af9396d6",
+   "k_file": "2e04eee6127bdeb67a1397f7ce76d23d",
+   "picc": "97d35e546c74eb5fb73ab7133a91f508",
+   "mac": "46e514197b91cce4"
+  },
+  {
+   "maestra": "8987dba5ae5ac89eb44ca3f75799e4fb",
+   "uid": "045df21425220c",
+   "epoca": 907099151,
+   "contador": 16721993,
+   "k_meta": "780f9352c7ec95fe7757a08688264cd1",
+   "k_file": "a19762b3f8cb18cf48ae5eeafc3c5d13",
+   "picc": "0077f5fb91b079abd93258c3416c6763",
+   "mac": "9ceda58efbb694ca"
+  },
+  {
+   "maestra": "22ba6769f36eee69ea3e90bc3a11b95e",
+   "uid": "0400379f3a41de",
+   "epoca": 333396569,
+   "contador": 14576953,
+   "k_meta": "de4ba714c434b62c21b4fe10c7791fd0",
+   "k_file": "bfe49a38fa3a6201d38dea43904bc9b4",
+   "picc": "281123d14409c268e9f081d6fd893d99",
+   "mac": "7280abc188114c67"
+  },
+  {
+   "maestra": "928704c0ca4f91204285f3b046de9a71",
+   "uid": "04d2cd3c9762e7",
+   "epoca": 413419202,
+   "contador": 471525,
+   "k_meta": "8ff150c19426ef38bb8f3a2c06e3e51d",
+   "k_file": "a95c0a998e9d6d817f3fbde34870b40b",
+   "picc": "54bdad4d773bfc922dd080c1441eaa77",
+   "mac": "2945f7f376395142"
+  },
+  {
+   "maestra": "1d4707b8e0bece836b7fd2f277d1efa8",
+   "uid": "04fae1af2c91da",
+   "epoca": 2080104757,
+   "contador": 10158532,
+   "k_meta": "a9f9c1bf9145b374f2484e9f580e7f77",
+   "k_file": "63f38c00edb8198a049ebd2708140f67",
+   "picc": "9c5459df2067c8290dd72da8fd654906",
+   "mac": "81cb0ab9aef99641"
+  },
+  {
+   "maestra": "9bbd47fbd42b1096f7e49b85c4a19e24",
+   "uid": "0426bc355aa615",
+   "epoca": 1600148602,
+   "contador": 7077161,
+   "k_meta": "f1a7b7d084cc718bcbf9763c6ca32009",
+   "k_file": "b561b607c466749d7576b2226bb2e7f7",
+   "picc": "20652ba9cda523e531ffcaaf28848d02",
+   "mac": "da0f3187fef91930"
+  },
+  {
+   "maestra": "4dceb7810da9574d201e6b69f30fc07e",
+   "uid": "04d474d85a351e",
+   "epoca": 2146751028,
+   "contador": 8400032,
+   "k_meta": "3c23bb7e969c752bb1fd4c1cece5b929",
+   "k_file": "ec181203888b530b87b3e623fb7e17c7",
+   "picc": "0c00ac67f75f13ef696df565546baa4e",
+   "mac": "3f01e22a99db77f2"
+  },
+  {
+   "maestra": "9360db4ace5efed7c520daa6fd3aa121",
+   "uid": "049336df7c5d38",
+   "epoca": 1287206453,
+   "contador": 7716331,
+   "k_meta": "0448b938649b3ecd334500e2d3231d65",
+   "k_file": "7c355cbcfaa10b355f9ca3c75e9f2464",
+   "picc": "6aaa9fc596f9666682736b9f6b1958f4",
+   "mac": "ea07a7c0917a0651"
+  },
+  {
+   "maestra": "d551ebd06d5b1b71c97f4f8595b73870",
+   "uid": "04b9d1eda9b256",
+   "epoca": 81070486,
+   "contador": 7638180,
+   "k_meta": "51f712ae8a4036845d4620387670049e",
+   "k_file": "a9d716ed7c2f34f21e0c3b342410bc78",
+   "picc": "f2d364ff9e93654e6941108d06758526",
+   "mac": "4a69e0cd6933d1d1"
+  },
+  {
+   "maestra": "0b077799ae270eba803c5d902c01a994",
+   "uid": "04197bb3a8473f",
+   "epoca": 1450828568,
+   "contador": 5756926,
+   "k_meta": "0913a18229e8fe34533229cb8d187c6c",
+   "k_file": "d23bf446b2f261515fffe5e63317d2d5",
+   "picc": "86350d88f5a75d535cd6cbbd421ac6e1",
+   "mac": "4a85fa9132d2b6a6"
+  },
+  {
+   "maestra": "62a946431abd9fe6dec5bbbe8cec76e9",
+   "uid": "04b30628c08b4e",
+   "epoca": 2079512016,
+   "contador": 8393379,
+   "k_meta": "0d09e1ed6adb7e99486049577ad95195",
+   "k_file": "188044a9850b51a407bee875aa69aed9",
+   "picc": "5da0f9b42d12d94b06ce50c656f74eeb",
+   "mac": "c1bbb028897d0cd1"
+  },
+  {
+   "maestra": "de347583e84ad9b05b326507fbe81f49",
+   "uid": "04d4230b68f048",
+   "epoca": 506770247,
+   "contador": 6397056,
+   "k_meta": "9abb15ea005a06a6035f74778ac657b0",
+   "k_file": "f7338dde7d096e6572466f49e3e85075",
+   "picc": "853ee9d715b58602bde4516e47fcc9b3",
+   "mac": "60eb84f7780ced12"
+  },
+  {
+   "maestra": "a93d12a259a133b4fa4c52fb9ad0a471",
+   "uid": "048d929337a498",
+   "epoca": 1346475168,
+   "contador": 12828481,
+   "k_meta": "57a03cc7999f5ec164be97d5611e636b",
+   "k_file": "61e38f1820363b3038d8e7762d9c4a98",
+   "picc": "f47c0e47d3e0d53fc8f14ab21f8f44e2",
+   "mac": "23b7c6e2c4c0524c"
+  },
+  {
+   "maestra": "c5c025a44fa9599b350feb8aa46c31c6",
+   "uid": "048dbcb6fde7b6",
+   "epoca": 714239966,
+   "contador": 4314327,
+   "k_meta": "544412b37821641e1f5d1a7e69e7a494",
+   "k_file": "b839d6631757d71ee55ea0ee8719d4d0",
+   "picc": "409cb8ec144d8539e5e40f9a5410ebbc",
+   "mac": "0062600a8a131c63"
+  },
+  {
+   "maestra": "1e7116e227d8c36f8e1df18485f89e7d",
+   "uid": "04e62ee5ed2ca3",
+   "epoca": 971320701,
+   "contador": 3760668,
+   "k_meta": "d369e8487b34d49617af9db679df3998",
+   "k_file": "ede4abe55e1c5b8ab3b9249704f2f3bb",
+   "picc": "e872e7b8197582dad2e2dc8f47bc8f44",
+   "mac": "80aa14c7b8a11d23"
+  },
+  {
+   "maestra": "49ca31d167aa227a3d33db89072677d7",
+   "uid": "04822b818adb7a",
+   "epoca": 667627462,
+   "contador": 7465999,
+   "k_meta": "f85f4656cb8cde6f046d4146595f478e",
+   "k_file": "acfc10f36700a6e4b22184be85830bf2",
+   "picc": "6cb1ec53dfd073419bcad1b03015853f",
+   "mac": "6a946af1d9bf9e5f"
+  },
+  {
+   "maestra": "17505a023da3878aa4116426744d11a3",
+   "uid": "04db937d78c1c0",
+   "epoca": 1708001872,
+   "contador": 218027,
+   "k_meta": "b91fd7a4a5fbc1dd19977a674a297671",
+   "k_file": "ca4d1bad368ce4efb5fde7d8671eccf0",
+   "picc": "3b5b846fc9b6b4026421708342176209",
+   "mac": "ce707d860298ab99"
+  },
+  {
+   "maestra": "63acbeff8a1631b378206b88d6e283ff",
+   "uid": "049134ed8ea290",
+   "epoca": 162163239,
+   "contador": 9115538,
+   "k_meta": "b14c1528ed88b7e192a8a36152d78d58",
+   "k_file": "1d4a44d6dc8397de63ae81cd65c761e5",
+   "picc": "4993821503c7016e13fc530d3c9ea9a0",
+   "mac": "dbf85bb413b2a57c"
+  },
+  {
+   "maestra": "5525ea8b8f57997d1bd83a628ca3a370",
+   "uid": "044213e733bbbd",
+   "epoca": 1104352547,
+   "contador": 4681567,
+   "k_meta": "a50d0fcb8d41726702f22402686b722a",
+   "k_file": "fb60b432797a6108073db271ff193e2c",
+   "picc": "a15af2dc4320ca2f62567dd7d1a975dc",
+   "mac": "d96a5e89f9eeae3f"
+  },
+  {
+   "maestra": "4132c62501dea7218fb83449fc05593e",
+   "uid": "04fbcad04e820e",
+   "epoca": 1187483076,
+   "contador": 12000244,
+   "k_meta": "2566974328b45f9a3337e8e121f0f628",
+   "k_file": "0f034a1dec31cfd19f3a39a4cccae0a6",
+   "picc": "b3a4b07f7e58a635d5bb436dd659bf19",
+   "mac": "93e5efe6f8c16ea7"
+  },
+  {
+   "maestra": "918553e5e386243cd249578adede2f80",
+   "uid": "04dc14013326b6",
+   "epoca": 684427079,
+   "contador": 4509863,
+   "k_meta": "976811c3499726d9244fa1f97fd51942",
+   "k_file": "952f50fc5a9c55f9fc43fbc11a9206ca",
+   "picc": "86bc63503e147d12a58cb44e18eff094",
+   "mac": "151983b2167296f6"
+  },
+  {
+   "maestra": "5d224828d8e5b9a716f246fda55c46be",
+   "uid": "04e7957ceb2261",
+   "epoca": 1960454950,
+   "contador": 10658006,
+   "k_meta": "f1697b307865f2252d838a6f01e23dba",
+   "k_file": "2448cf19fa0e92cc1ce9dc7d1df8f911",
+   "picc": "024709a55dc612c43c50511b435e06df",
+   "mac": "a35b8b3352df08e1"
+  },
+  {
+   "maestra": "84b33321a251e8ebfcd24118fcdb986e",
+   "uid": "04ffe4b96b6b95",
+   "epoca": 699453036,
+   "contador": 7364149,
+   "k_meta": "bd3bf4adca4229542eb29c12a0ea7e07",
+   "k_file": "d31508420728f7df908ec3269ad60466",
+   "picc": "d4a371ee3a46b6c8bc71870fdbaca96f",
+   "mac": "7bcfda4977ea7bef"
+  },
+  {
+   "maestra": "5915d7bce4520da4d96d739738f4fcc6",
+   "uid": "043f961f31114c",
+   "epoca": 1960544752,
+   "contador": 3814127,
+   "k_meta": "cb70e3b2181d1860b36895c5e99e832c",
+   "k_file": "75f1391b9b33046cb57770dddbaad93d",
+   "picc": "f0fc01dc3c6c84a45e4c3ed8bef49068",
+   "mac": "63133d415f0d2a57"
+  },
+  {
+   "maestra": "d66bd7c0487d7de15aa9e0d57f0b3f57",
+   "uid": "04049751d30842",
+   "epoca": 445691467,
+   "contador": 9945495,
+   "k_meta": "7b365a7ed7fe797d64f8d2b92f285aec",
+   "k_file": "dbc1c50c65c6045d86aced263c76cfa7",
+   "picc": "51d219152ec0807f21496f57edef2dff",
+   "mac": "1ea68a0bb3199a8d"
+  },
+  {
+   "maestra": "4fbbd90ee43d185d501ea79d8b3ee09b",
+   "uid": "04d6a40f2ebf39",
+   "epoca": 937892745,
+   "contador": 3439434,
+   "k_meta": "73af1411eff568346e1e0663313f86ea",
+   "k_file": "fabba8bf885ec0c41c9d2326c6f043cb",
+   "picc": "6acea76aa2d92730b704c469ae7e61e4",
+   "mac": "8847c86d113e9322"
+  },
+  {
+   "maestra": "3f8842b9ead4b0d05f6d9fc404a44b0a",
+   "uid": "04e5cc8ba1f6e9",
+   "epoca": 1658863873,
+   "contador": 16043559,
+   "k_meta": "9deb5824c5c828e5b2209afeb739a965",
+   "k_file": "9b30159c88bc871ee0698b10b7f5f8a0",
+   "picc": "421f55e99f199ccc02be6e722ce49efa",
+   "mac": "baa32822dacb6911"
+  },
+  {
+   "maestra": "14313e2d844830c4e2da7e38cee6eda0",
+   "uid": "0444004c351839",
+   "epoca": 544245866,
+   "contador": 3224938,
+   "k_meta": "18a8a376a9eec1c9ddeed0d73df85d8a",
+   "k_file": "b1e13fcbf9696e91adc16b7dc8497e66",
+   "picc": "c62cd653ae221949227e236f941e6fc0",
+   "mac": "d7f3a52234c7f258"
+  },
+  {
+   "maestra": "90d91b6ad82a0b2713d90b944d722c0b",
+   "uid": "0480737651bad3",
+   "epoca": 1081482694,
+   "contador": 8363272,
+   "k_meta": "d4c3f74c0b8a18e2b8876b1a0880f86a",
+   "k_file": "002ec4057e6274cb41c740da97b589e4",
+   "picc": "ca5f55f75d1dc85ab76102b594193e00",
+   "mac": "23adf25aee6444a4"
+  },
+  {
+   "maestra": "749d6a060ffc06e14f22c260f78e6a99",
+   "uid": "0434ddec3a3211",
+   "epoca": 344338693,
+   "contador": 10997731,
+   "k_meta": "9f1c55e7f8aa9d54460bb2dc279d8518",
+   "k_file": "2364fac553a9bc61d98f169a07297148",
+   "picc": "a51a5680971daf12396a2bdb2272629a",
+   "mac": "fb3d450e4239d1d5"
+  },
+  {
+   "maestra": "3e0a7cf5b338a3b39611e4bcd523e63d",
+   "uid": "049ee73fe01ced",
+   "epoca": 1595071403,
+   "contador": 12878876,
+   "k_meta": "1344dd43926e8bfb72f80aedd905e894",
+   "k_file": "55c2d9cb795da04a902105207790c42b",
+   "picc": "2b5e25f324e13a624b8017f965157740",
+   "mac": "79da52de9450e2aa"
+  },
+  {
+   "maestra": "8de62d456ed4c2f39ac1bdb84723d707",
+   "uid": "04a605e3ff1104",
+   "epoca": 254876932,
+   "contador": 12860521,
+   "k_meta": "c34c845fa37429850a19c7189777599e",
+   "k_file": "a29ed971235e691d95b63b6fc5280e82",
+   "picc": "3a8720d4e9ca36db1e2044b09e751778",
+   "mac": "29f9a53e24328fd7"
+  },
+  {
+   "maestra": "83f669c07e041846622b1d3acec70cb3",
+   "uid": "041ba3356954c5",
+   "epoca": 632522250,
+   "contador": 1222911,
+   "k_meta": "7f6360d3e177bc1f24670770cbd4e269",
+   "k_file": "368929470177845f7b8204b0eb1d7e21",
+   "picc": "3d88d0855cf520fdd1167be55a091ec2",
+   "mac": "59c2fecae1227ca6"
+  },
+  {
+   "maestra": "a62d0324f32739e03fb75831d7a8e09a",
+   "uid": "04ed485996fb68",
+   "epoca": 1787764635,
+   "contador": 10013325,
+   "k_meta": "3e332576090e259730a651dc9b2c955c",
+   "k_file": "0ce9203f5454a09413f831d9705548b4",
+   "picc": "443bd3040db857378c64ef0ab534f1f6",
+   "mac": "d71c4077d63843cc"
+  },
+  {
+   "maestra": "767237d1cd5d60824b26b3b0a28e1e4c",
+   "uid": "04ef495292fa7a",
+   "epoca": 712029071,
+   "contador": 2488840,
+   "k_meta": "9ac1e22552755ee96ba5408bad75ff20",
+   "k_file": "a3a5efb5fd7523016a7b084b36e9b246",
+   "picc": "ddb49a554ae0acee7719c1199f7dfbb7",
+   "mac": "820989a1b18665ca"
+  },
+  {
+   "maestra": "6d19bb4b788bce1ad6c107bf02a24465",
+   "uid": "047ec4b6ef3452",
+   "epoca": 250165918,
+   "contador": 10427803,
+   "k_meta": "c6c551a74edc42c7288dc14b0e2695d7",
+   "k_file": "962f316c5319fff8a37db3c47766b5ff",
+   "picc": "266e5a33f4b3829baecca81d07cfca04",
+   "mac": "48118f9c1c2df4b0"
+  },
+  {
+   "maestra": "7ca99ee6d6d0f0bb796a12aa410cd251",
+   "uid": "04a29762f6f193",
+   "epoca": 1460825834,
+   "contador": 3589740,
+   "k_meta": "4e6c1a9788fa10e5e7b29cb6e58bb4cf",
+   "k_file": "3fdebb0dff685f70e3542fecb43faf4c",
+   "picc": "14972d22d2084c1d0e62d2ccfe0025c6",
+   "mac": "37dbbe8b9892626f"
+  },
+  {
+   "maestra": "6199683401dd8da0f8833fc9a1fea639",
+   "uid": "04224770c3b231",
+   "epoca": 654098890,
+   "contador": 11568504,
+   "k_meta": "134ed82f33a669f3a29aa14ef60d9858",
+   "k_file": "4b8439662df60c5efc92ad7a5ba5ee98",
+   "picc": "36c9e64a962070e3387b8524c6d572fd",
+   "mac": "ac27f91dbe15e098"
+  },
+  {
+   "maestra": "28f2618505456273c192515cfb2af23c",
+   "uid": "04b168f22c9525",
+   "epoca": 1659478385,
+   "contador": 16181632,
+   "k_meta": "c1e99ffc07addb0eed66174939b44688",
+   "k_file": "062c08ce8e276449fd7342d5e8d7a749",
+   "picc": "3cd188361dc070f0ef65d1d3faa53cd5",
+   "mac": "b408897699d6e110"
+  },
+  {
+   "maestra": "c44d2370f4b92fabbb9a3fb218f86a16",
+   "uid": "04783eb9727467",
+   "epoca": 1746962338,
+   "contador": 4231200,
+   "k_meta": "39b77a33df11b87f034a83a2e7fcc950",
+   "k_file": "7f4932060b0eccd7f39afcc946815aab",
+   "picc": "4d546ba5fd9f52b44b17a3db2e85480a",
+   "mac": "0cf9072e270f13ca"
+  },
+  {
+   "maestra": "e0f9c99c1c7be51b33ca698c6444f1d5",
+   "uid": "0433e2f24d3f54",
+   "epoca": 2061042277,
+   "contador": 14252662,
+   "k_meta": "7785a42e862f944579e225f75172335a",
+   "k_file": "eed9a793314adf19d01e987a0ed715ec",
+   "picc": "a63ed08c9a29b2973cc52daeae34eb48",
+   "mac": "f496a6af77725203"
+  },
+  {
+   "maestra": "aca03623ba0775c06fd65ff490aba7f8",
+   "uid": "04b6022666e0ad",
+   "epoca": 1961832630,
+   "contador": 2046870,
+   "k_meta": "6d433de5eb86d37291ecbf2fb9ad276a",
+   "k_file": "650ef458b0311fa95f17d7177f114abe",
+   "picc": "3308c0a9f6e434e3d44b55b5342ab67b",
+   "mac": "545f2e647db8713b"
+  },
+  {
+   "maestra": "e9f46a5d9e1161d3923d0ab4eb5257ce",
+   "uid": "0444fe61b116b9",
+   "epoca": 1535011019,
+   "contador": 11101503,
+   "k_meta": "97d8586d4e8f2a83d1250fbea8f09c41",
+   "k_file": "0a88434fa168fdaa3a609130c4700bf5",
+   "picc": "2e467f82e273d76fdb0688d2b9c7b107",
+   "mac": "48d51ddcfada4f2d"
+  },
+  {
+   "maestra": "d2b09659fccc24c532f62e7bd95b28ca",
+   "uid": "04712e9b73abd8",
+   "epoca": 917358712,
+   "contador": 5822049,
+   "k_meta": "dcff88869ec281f5e77013a96328d8fa",
+   "k_file": "0bb01581e645ace61b338dcb4acdc79d",
+   "picc": "96b49185b476cb685bc7a49d79b8c9a4",
+   "mac": "a596ccf76ea7069f"
+  },
+  {
+   "maestra": "7752516c7f2eba75c4fb72a20f99f2f7",
+   "uid": "0478a3f831a771",
+   "epoca": 185927160,
+   "contador": 11190092,
+   "k_meta": "36d09d511cb2057e8c5501f9f8eb2a77",
+   "k_file": "4cf840d42b5f5cb1df1a54efae2a392d",
+   "picc": "af1476ddeca192465c724e7ceff8b5ec",
+   "mac": "b61380fd59eea6fa"
+  },
+  {
+   "maestra": "1d7c51d30ee94ce149188afd7cdbdacc",
+   "uid": "04ef7c17052f2f",
+   "epoca": 2096026670,
+   "contador": 11490000,
+   "k_meta": "fceee1930f7a23eb34eb28a476a3cae0",
+   "k_file": "ead260bb9799f697c4043557826ff22e",
+   "picc": "64c2463a32a39d52b0022f63809032bc",
+   "mac": "20cbfecd17935053"
+  },
+  {
+   "maestra": "969bd3b8004dd30afa98cd7ee541bb92",
+   "uid": "044578931a4cb4",
+   "epoca": 1739389687,
+   "contador": 6759740,
+   "k_meta": "09bdd38ab793b925a3eeaca9cce074ab",
+   "k_file": "184cd3d748e144d7a303da64a77e510f",
+   "picc": "974e49007f93c672f59f9c37347b7a24",
+   "mac": "1f5f785892b108f2"
+  },
+  {
+   "maestra": "ce4a73621bfc4148f76cb455ad5a9b0f",
+   "uid": "04a7f5e95f032b",
+   "epoca": 195065151,
+   "contador": 13193936,
+   "k_meta": "357fa7ee4ef79136e194f6253d088306",
+   "k_file": "d7eb8b3c1f0bfa2ce0dfb3782c6ccc1a",
+   "picc": "ab449ef430dae90787a89b519b91c290",
+   "mac": "8d338b3bb83ee030"
+  },
+  {
+   "maestra": "cfd71696fe4f838f538ada27e7ccd985",
+   "uid": "0456c06c0e89d5",
+   "epoca": 1524427054,
+   "contador": 9162685,
+   "k_meta": "9f616fffd3e725b8d256a101da48ffb0",
+   "k_file": "857db1d0e8f590eb761a9080670df9c3",
+   "picc": "26a3e32becd7e1b9b938730d03bc1a87",
+   "mac": "053b402e54cdbd0f"
+  },
+  {
+   "maestra": "c2e64ddb07f259befff6321f925fe504",
+   "uid": "04d3a3c946cf57",
+   "epoca": 1062073428,
+   "contador": 716237,
+   "k_meta": "f63510b3bd17882ed162fc56b3e450f7",
+   "k_file": "69f59619bdc39daf3e2b7cc7ffc38d26",
+   "picc": "bfb9e8b4e9db00ca6a2b44bf04de6c3b",
+   "mac": "3bb0ce9e1a4e2da3"
+  },
+  {
+   "maestra": "358ce6761c7830001bf7844e09383702",
+   "uid": "045c94fedeb01d",
+   "epoca": 587809387,
+   "contador": 15037675,
+   "k_meta": "2c818dbfbd9345aee1bfa2aa33eeebde",
+   "k_file": "73f11e29a2af3d632feb754499aa8d32",
+   "picc": "590c2681f611d3d3640861bf539487ef",
+   "mac": "76147e4266588c56"
+  },
+  {
+   "maestra": "2d15a8fcf04ed90c8e6aea782adfee22",
+   "uid": "04af51695ccbea",
+   "epoca": 249614649,
+   "contador": 26350,
+   "k_meta": "619665e9e585fa81cf82983dfc67fa3e",
+   "k_file": "7499c25ad11265f1a3174987b1cbd72e",
+   "picc": "59fa2a55dc55285220cb201f24372222",
+   "mac": "02580b44296cb224"
+  },
+  {
+   "maestra": "88cda2826ca27d829b4ac3e7d38cc263",
+   "uid": "046631ff7d4700",
+   "epoca": 657587167,
+   "contador": 4853147,
+   "k_meta": "0129d85d721842f7cdf0b27ad628225f",
+   "k_file": "a2c10b948ac638742860b2c15405ea29",
+   "picc": "c92b184694f509254b0dfae65e439068",
+   "mac": "ddeb718df1f45a17"
+  },
+  {
+   "maestra": "c0fdee8b6d1979d552f71d11d29d95f8",
+   "uid": "04d6f0e897770d",
+   "epoca": 1343702018,
+   "contador": 4923292,
+   "k_meta": "56a9ce996ac3c9cead03154648eb4507",
+   "k_file": "29d113edf28c412b42cecc5356cbe70f",
+   "picc": "c36e68fcb42703cea2ed54999e08a408",
+   "mac": "230594e2979a9d11"
+  },
+  {
+   "maestra": "6db5c88ed7d1e849bb9db911248b2a76",
+   "uid": "04d9048672e26a",
+   "epoca": 1416367022,
+   "contador": 10807287,
+   "k_meta": "093806c9596043b72028284f5d583259",
+   "k_file": "cf4a2f3a169e062fe32db83a2bcfae25",
+   "picc": "1ade833e2fea0b16f4520dd57a77bb64",
+   "mac": "d39d7cc76918dcf2"
+  },
+  {
+   "maestra": "3898a35ef7efee96785496e28d80375f",
+   "uid": "046b00df298d8b",
+   "epoca": 1461399193,
+   "contador": 9147211,
+   "k_meta": "b1070c8759218f6413f574f71f527e92",
+   "k_file": "28af8917eee91bc7502ba2358eaa8719",
+   "picc": "e0ba223d3295a4ea48628f8ac913c8da",
+   "mac": "1f01846b68c426c0"
+  },
+  {
+   "maestra": "f0743fe38a5ca1493361ec177b02f3c8",
+   "uid": "0402deae54d2db",
+   "epoca": 1843099482,
+   "contador": 1181078,
+   "k_meta": "3026bafcba0c003b404667a3a694ac2a",
+   "k_file": "00956bd5964c78c9a7f1d9e9ba23beb9",
+   "picc": "0dbd8faac969f049916b7c29566d6c3a",
+   "mac": "f5eb632088f32831"
+  },
+  {
+   "maestra": "a4ff8c6eb4f169de1e230c8b25041c74",
+   "uid": "0497ebefe2ad15",
+   "epoca": 57351847,
+   "contador": 8712994,
+   "k_meta": "0663916175584adbfd8c191067911773",
+   "k_file": "fdc37ed9666a9b844455ba477c822562",
+   "picc": "5a0d2691dbb72bc41b220dbfd916289f",
+   "mac": "0719ee8295d74ab1"
+  },
+  {
+   "maestra": "0c82b21250dbec845409017bbe710fe7",
+   "uid": "043befde544450",
+   "epoca": 1911754565,
+   "contador": 4596243,
+   "k_meta": "c9a15e1c99099f33f202c14a260af52e",
+   "k_file": "7c224e3756dcc43cc05d301664dc1812",
+   "picc": "eaab3f1747fa3348c635ae07caf103df",
+   "mac": "40d50f05cf6e24e2"
+  },
+  {
+   "maestra": "56e58c3ba5c0ad71f9f49724b951f84d",
+   "uid": "040494a6208a14",
+   "epoca": 1514364950,
+   "contador": 14914911,
+   "k_meta": "dbe165660e8b72713d8fea31ef210952",
+   "k_file": "6c59b85fe56801772f365e0a925989e2",
+   "picc": "42dbfab86668fa7d9481d9639124c6a8",
+   "mac": "013255f6d8037dac"
+  },
+  {
+   "maestra": "00b8529c692482010d6ba3b69cf98939",
+   "uid": "042b026021baed",
+   "epoca": 394419555,
+   "contador": 10087282,
+   "k_meta": "ee6ab5a31baf593f53d3a8602f28c3a9",
+   "k_file": "d0b1da7ce5cf4ed2fd417e4cc6bc4385",
+   "picc": "239164631e3debed2dfb06e2433fede4",
+   "mac": "e4d0dba0bc915b25"
+  },
+  {
+   "maestra": "1d487db10141030a509b68af214d7d40",
+   "uid": "0465dd4c3a2880",
+   "epoca": 441091117,
+   "contador": 9789285,
+   "k_meta": "cf5175525ca25f54d98b0c0190ba0f5a",
+   "k_file": "916f34de0316166d0ee69dfdb0a3f182",
+   "picc": "35c7bcc18a276975f0ee07ecb82b2073",
+   "mac": "3d6a55a4a0e30eba"
+  },
+  {
+   "maestra": "192167b70a6a2a996f679a8de2dec1f5",
+   "uid": "044545bdb9ecf1",
+   "epoca": 1545606898,
+   "contador": 16630481,
+   "k_meta": "8e4cbd3144ab7db2a0b401b2d072a586",
+   "k_file": "085d158035c693960cf9a61844a6b9e9",
+   "picc": "da1862b04a63cfa5f8c220b1ff188c05",
+   "mac": "218167c42a82975b"
+  },
+  {
+   "maestra": "f7a798f04938ab8fb0df4be0943e9959",
+   "uid": "04cd6f6867ce81",
+   "epoca": 336236816,
+   "contador": 16607392,
+   "k_meta": "2480afe7ae9cb4e71d38a40aa1de8e7b",
+   "k_file": "e56591fbc145ed84edb441ce177fa23a",
+   "picc": "ac928b132a3ce4ebd186909bf9844de7",
+   "mac": "00a6f6187f6dbacf"
+  },
+  {
+   "maestra": "091d6ef23414d8bcad38191571f4296a",
+   "uid": "044276d5280e18",
+   "epoca": 763288857,
+   "contador": 4874167,
+   "k_meta": "164afa74437bec526facd6f4876b93ed",
+   "k_file": "39de5b1b5f5f82c3a554335444011bac",
+   "picc": "2f2ade31624d970d0375ed4724d38089",
+   "mac": "d1cfa40235fb3d7c"
+  },
+  {
+   "maestra": "687387310b73a363099c1c9d2413fcc6",
+   "uid": "046eb7388c26fe",
+   "epoca": 605535102,
+   "contador": 2778594,
+   "k_meta": "f7accfc7edd9cf5aabecc798c24609d3",
+   "k_file": "9dcbb532be1937b26664eee52ddf1666",
+   "picc": "227e99d27a6e05863c8c2f19879e046c",
+   "mac": "af8c42e6ab239f3e"
+  },
+  {
+   "maestra": "e43fa0784a77e5a70455d8b2fc301591",
+   "uid": "04a63937d25796",
+   "epoca": 1676188832,
+   "contador": 11385366,
+   "k_meta": "96f9ce7cc82fc2965e9f951c6bf99bcf",
+   "k_file": "2c134477fa833f4c22376d7a348c089d",
+   "picc": "227c2e44225d9192bfb9cd94e21d43bf",
+   "mac": "d853cca6a39c04b1"
+  },
+  {
+   "maestra": "2bed4c71ad4de8a0151b2bec59784c20",
+   "uid": "04bf3d5edd55cc",
+   "epoca": 748793047,
+   "contador": 2972224,
+   "k_meta": "5a4de75890559309687834ea04d61cfc",
+   "k_file": "f29562f102d68c5ba9c6566fe7fc512d",
+   "picc": "a59cd3186888d02abbcda8192812b3ce",
+   "mac": "741b9f85e01f37f5"
+  },
+  {
+   "maestra": "48b06ad2a78b5fc2489b411b97f8413c",
+   "uid": "040fb0a9e4570a",
+   "epoca": 1711605883,
+   "contador": 6044364,
+   "k_meta": "e6ebae1976f5661d2cb19a564f88a568",
+   "k_file": "5a0732a29f222664ab6aaeba9ed691c2",
+   "picc": "62a0773782d7e493b20869b41203d330",
+   "mac": "bdadce418c7192ab"
+  },
+  {
+   "maestra": "9c16697c0c36c8335da0d45b878a94b0",
+   "uid": "04c49e6275bbfb",
+   "epoca": 1947528710,
+   "contador": 6313041,
+   "k_meta": "997673b8a0f5ea46639aaee428edc115",
+   "k_file": "ff7f725c324f1b83f27a83494b6ba164",
+   "picc": "26022f0fb01860968573637e66c0b20c",
+   "mac": "db71072fc7ed6108"
+  },
+  {
+   "maestra": "da70dd1384dc6b3353726d69f1c138de",
+   "uid": "04e2ccbd14f676",
+   "epoca": 1848940074,
+   "contador": 6121057,
+   "k_meta": "7c55d3f0db7be6c4ae32ae95fa10c0e9",
+   "k_file": "0032e8c1f2601151e70f961381f9e812",
+   "picc": "b7b126cea30de617ae422d9bad67a68d",
+   "mac": "38e6450f56fa3ab7"
+  },
+  {
+   "maestra": "096e24527809c93fb7430c3e961702bc",
+   "uid": "04a76c236790f1",
+   "epoca": 1639159287,
+   "contador": 758513,
+   "k_meta": "c625b3c278cab606bf35ab75aa8407a8",
+   "k_file": "99e8d53902952a992e589ab15a7fd77b",
+   "picc": "1949ca13da38bab1d2a269dcf7f15dd4",
+   "mac": "6b308dafdb5f0484"
+  },
+  {
+   "maestra": "aada2090730eb002e344cf5d73644ea2",
+   "uid": "04fee98eeda4a5",
+   "epoca": 1527781287,
+   "contador": 12629077,
+   "k_meta": "0c16f325ee33fce95b731a83e038e17c",
+   "k_file": "dd5600520e0b716837d9aa8ed4c720aa",
+   "picc": "088b8babb09a84ea70a8b069274b3b42",
+   "mac": "fe55f50cfcad795d"
+  },
+  {
+   "maestra": "00cf520ec69367fbf02df4bdd529e32e",
+   "uid": "04a82afa63f416",
+   "epoca": 469905377,
+   "contador": 8522713,
+   "k_meta": "36f4aa4373ae9bda8d43d6c4e49d8408",
+   "k_file": "671d3ef22a8049b76fdb671a9800b396",
+   "picc": "00b2cde959f35f7846dbc4c7a694afbf",
+   "mac": "bc19c4fc92350dbc"
+  },
+  {
+   "maestra": "afa7cf2ede9fa02bc0dbdce58431ca3b",
+   "uid": "04fdbb8368bcf2",
+   "epoca": 1175365249,
+   "contador": 10675621,
+   "k_meta": "f2515ec92fc9dc28789d6bd816ef6321",
+   "k_file": "d8816d93664b5c4fc7e3aaa270d884c0",
+   "picc": "8ea4e607ce22680d9de9ea23d6606710",
+   "mac": "cd819b6541ed695d"
+  },
+  {
+   "maestra": "0d8664c00e1030ee34f125afa43cbfec",
+   "uid": "044919d15e4a79",
+   "epoca": 158430929,
+   "contador": 8889575,
+   "k_meta": "e1ef5ee2c82095be2ae88933e9dcb010",
+   "k_file": "90f33888948c5f4b4555bc511a96ce04",
+   "picc": "28b97dc725af34aac3adab395fcfa2f4",
+   "mac": "6ffc1c2a24434041"
+  },
+  {
+   "maestra": "072b0d41ea4029638cb741b5887f10a9",
+   "uid": "0492e18c7c9c64",
+   "epoca": 973438553,
+   "contador": 252901,
+   "k_meta": "b7d950f6a906ac35c42eefedf6870ae1",
+   "k_file": "8a0cd5a40c7b11287a968027c8acde7e",
+   "picc": "0fb101c576b1bd7046c232bfe2cd6c80",
+   "mac": "20b7dd248bd4b3db"
+  },
+  {
+   "maestra": "9e25b3640a7199fc9199ed9ce4bc8c33",
+   "uid": "04c0109eb02a2c",
+   "epoca": 500778077,
+   "contador": 3063442,
+   "k_meta": "5f24896f74baf60d7016d12be17c6da2",
+   "k_file": "fcdbf78391cb3a0b23477ca1e6bfdd05",
+   "picc": "61fafcc940ba4955b6e2a703fc09b595",
+   "mac": "ad5ed0f49f3019aa"
+  },
+  {
+   "maestra": "f6597ff34549159e54b1e0deafa08eb5",
+   "uid": "044f655c4e93f5",
+   "epoca": 550403118,
+   "contador": 9742847,
+   "k_meta": "cec27e0dc05d0456c25f9c643a84c432",
+   "k_file": "4e477f769a3c6436b28d5676cdfa9599",
+   "picc": "1a22a606e3dc8dae81ec5e932ffbc38a",
+   "mac": "ce75dff5cc1442ec"
+  },
+  {
+   "maestra": "afb17c4206e8dde63127148308683f7f",
+   "uid": "040c90ad080ef8",
+   "epoca": 897763841,
+   "contador": 14930057,
+   "k_meta": "d333bcd31cd22579b7a3b7c18ad70c10",
+   "k_file": "9530cc848b987964876b414bb4e1b9e6",
+   "picc": "a027023a9a6287a65e70282e3aaf4392",
+   "mac": "abac96792c51527c"
+  },
+  {
+   "maestra": "9e8dce2ce4e076b3b3706c1361262fdf",
+   "uid": "041e7b6c86b261",
+   "epoca": 852823188,
+   "contador": 5392983,
+   "k_meta": "0d59e9e45576fbcd3427c75118cb3f18",
+   "k_file": "177a425f1a6f11aae6d530d71ab83b4f",
+   "picc": "78e69fb1a9cd5ad1f95674c56e9c5d06",
+   "mac": "63c9d51ab810ffb3"
+  },
+  {
+   "maestra": "db4eb5d7426699cc025db87ef3439c89",
+   "uid": "04133737f4ddbc",
+   "epoca": 1101222523,
+   "contador": 11326263,
+   "k_meta": "621c51ed4d589e4c436f51bbbf8f73da",
+   "k_file": "75cdaade2094f6c0d506ed4394834d09",
+   "picc": "790574fa828a224e2e08a13f1e9f4baa",
+   "mac": "9d0854c240eb96b5"
+  },
+  {
+   "maestra": "eb44bdb5abef58a730fb486e3a15ec87",
+   "uid": "04ffe186af122a",
+   "epoca": 683991,
+   "contador": 9772981,
+   "k_meta": "8969e5fa3fadd10f3a328b1b72668239",
+   "k_file": "82b295086e3b7bb39a0ecb9d372cdf18",
+   "picc": "78a87b47dc16fb48cf20a5697269132b",
+   "mac": "9cdcddb631f3f0d8"
+  },
+  {
+   "maestra": "605f72aa4cdb8d520a32d040897de26f",
+   "uid": "04cafa422ac30e",
+   "epoca": 2130501500,
+   "contador": 3575471,
+   "k_meta": "6ff49c95a59456eba698ea75a59bbd80",
+   "k_file": "446f781bec91465404d6e063f236cd5c",
+   "picc": "47efe22340cfa92ec32a7e9ad3a6fdee",
+   "mac": "b9f7f9c633d6ea28"
+  },
+  {
+   "maestra": "a0aad51b42a33d1b9f2e228a0d85174e",
+   "uid": "0465c513a7f618",
+   "epoca": 1389137013,
+   "contador": 15490753,
+   "k_meta": "a829cd0c6b419670e4c426ba9b8dc0e8",
+   "k_file": "1aa976d4e200f6d6cdeef02c79c4fca2",
+   "picc": "3270d47c292033ed95b86fda28acab46",
+   "mac": "7f130db177ab8b2b"
+  },
+  {
+   "maestra": "33ac488831694d00996a723610242757",
+   "uid": "047171b9951720",
+   "epoca": 524995974,
+   "contador": 2426945,
+   "k_meta": "fae0e04dd7f7bdd35da6c5863b8dd0b7",
+   "k_file": "7f9d1d3b031cd4ff6f7ad0a3643b15ff",
+   "picc": "92d41b6b0de4a2f503688af974a750a9",
+   "mac": "8c542430da648ab0"
+  },
+  {
+   "maestra": "8d5605c4319da6fdf305ec15bd29c199",
+   "uid": "044224270f092e",
+   "epoca": 1065831417,
+   "contador": 1599827,
+   "k_meta": "7700d689defceaf0f5f7c7ffac9c3192",
+   "k_file": "d49deaddd08fa34a0be3a85f9ab13bc0",
+   "picc": "78c5568bcd09639be8485738e97b7df9",
+   "mac": "52380fa5b83dab35"
+  },
+  {
+   "maestra": "59423c760a21d50371cf4809c6ea5935",
+   "uid": "0424e4aa6e56cb",
+   "epoca": 1924659511,
+   "contador": 12826167,
+   "k_meta": "d7d942e7f71618b79ce3bbf5c9b18339",
+   "k_file": "ec17c190e5f77e08cbe0b4de4abeda87",
+   "picc": "c18203661fa6ce9a6b0197591713d061",
+   "mac": "874ad6b352e2bb70"
+  },
+  {
+   "maestra": "934fcf26edebf64f520a242da42c3caa",
+   "uid": "04264959f345dd",
+   "epoca": 832664014,
+   "contador": 12486521,
+   "k_meta": "207b25572efda09910b2ad4ee9622606",
+   "k_file": "87936c28529a99f5d5e6400e294e67c8",
+   "picc": "4c071455034affaa1c05028e8289eb3c",
+   "mac": "e1c52bc8e5f8077e"
+  },
+  {
+   "maestra": "bb4a194f337f075bd3e80bc320922feb",
+   "uid": "044438b443ee23",
+   "epoca": 1268078499,
+   "contador": 8124420,
+   "k_meta": "09f786b6816c70eeb7a9f63ed0249465",
+   "k_file": "e877131f2dd27b1339d332e6755089ae",
+   "picc": "7dc5171b8c3d80ed89254809cd6c37d0",
+   "mac": "db81d9e54aed5667"
+  },
+  {
+   "maestra": "a030e02c62c5f9e4149b9239169eea53",
+   "uid": "046bf4e9f5ec65",
+   "epoca": 1777822803,
+   "contador": 12058587,
+   "k_meta": "e9d9eb5bfb95f24312a9492815be8876",
+   "k_file": "6284b3e5f1bb53c1ea65376485c62714",
+   "picc": "4917b9ac1f2b2fb206746c053489529b",
+   "mac": "7f56d27bf4a3fc5a"
+  },
+  {
+   "maestra": "5334879d2bf5c4485f3869f5e6aa2215",
+   "uid": "04c8bd411b6397",
+   "epoca": 551477986,
+   "contador": 1743434,
+   "k_meta": "619b150af9bd7b5d7b42ae128656dc38",
+   "k_file": "156925782bab11b8bd48e35723c940f3",
+   "picc": "06ed69322ce2e683f75df6564af79a87",
+   "mac": "51bb3161acd0cf9b"
+  },
+  {
+   "maestra": "ea0687e120cc3931677ec2f28295a7e0",
+   "uid": "048fa8dc16d88e",
+   "epoca": 1740470187,
+   "contador": 11766020,
+   "k_meta": "984396852e793e3051c84a86e00a05be",
+   "k_file": "0ad9d1f6601470ec565445c4583dddf2",
+   "picc": "f07d0877506229eee8db30547084dd1b",
+   "mac": "5f77ab15515fded9"
+  },
+  {
+   "maestra": "0075e6769b4a015d4ab04d66d6da6857",
+   "uid": "0490043e798e09",
+   "epoca": 2083623424,
+   "contador": 11825333,
+   "k_meta": "c453ff490d97eac283742e0db2b8f1c7",
+   "k_file": "29774244711995effeee226c0b4537bb",
+   "picc": "7e799bcdd94eb435e0b4a41b4f169f94",
+   "mac": "9cf27f0496c87f8c"
+  },
+  {
+   "maestra": "02ed764ba2316243dbecea4d9cf20205",
+   "uid": "04385a07c6da94",
+   "epoca": 2127011376,
+   "contador": 4667441,
+   "k_meta": "bce55234a53ce9896002b0fa862b3e9c",
+   "k_file": "75a70fc5f3cd248c2979b12be9607d7f",
+   "picc": "a77eee9998340f3dfcbefcb89dd033a9",
+   "mac": "cc034f15d8f0cb19"
+  },
+  {
+   "maestra": "fff05600cc9d4b9b1067e3b4653390ca",
+   "uid": "04b4344da3fd82",
+   "epoca": 1891022820,
+   "contador": 5722214,
+   "k_meta": "07dfc29312ecc387e9369d0ee7a50a1f",
+   "k_file": "0276edc4d7d8bb556d3bcb4e044373bc",
+   "picc": "f543cb4c6d1ddba6eb1e7196da611f9b",
+   "mac": "d95ad15cb6594c65"
+  },
+  {
+   "maestra": "edc875c42349e3153aad3a8debbfa0f1",
+   "uid": "0424388693b94c",
+   "epoca": 1566822194,
+   "contador": 10209179,
+   "k_meta": "ea15e73edc977fc62c976a702f87938d",
+   "k_file": "111dae122cd0c2ead039a5c6c5acf635",
+   "picc": "58ef565f2b04b11a5b03bee26194efe3",
+   "mac": "19dbb1fca09cd41d"
+  },
+  {
+   "maestra": "0c068587a1de6f78dcdfa92a33e9442a",
+   "uid": "04e2a0a4e87c0e",
+   "epoca": 494042754,
+   "contador": 6045870,
+   "k_meta": "14e7e6b1b0b6d4e6f954787f9c86af32",
+   "k_file": "bc4b4d86eed79778eb002d4a23bd64f5",
+   "picc": "a4a1cd63debda5d5ad180f965c7039c6",
+   "mac": "8c1b33cd78f8d334"
+  },
+  {
+   "maestra": "acd3127f999de3c808747d0957b69adb",
+   "uid": "0423b52ed354a2",
+   "epoca": 1412046878,
+   "contador": 4575971,
+   "k_meta": "47f8892364afa4966dd04a38d782a260",
+   "k_file": "6e70c135e22a23236e1a32252920087d",
+   "picc": "5b648d910a014b8618cc43f655df09c5",
+   "mac": "fec2641d90201705"
+  },
+  {
+   "maestra": "ae19d69606cfdbb1061af289599e4788",
+   "uid": "049924394c863e",
+   "epoca": 1280055994,
+   "contador": 4523400,
+   "k_meta": "1e9ff81176202059a8afe0a599030c68",
+   "k_file": "2819cbabe82eb31026ccd1a5e088753c",
+   "picc": "f2ea1f973695519eef778ea01033186d",
+   "mac": "2fce12ad5d07a408"
+  },
+  {
+   "maestra": "eb5d3aaee64e1b0c46129125ab0873ab",
+   "uid": "047eda83a010f0",
+   "epoca": 1116785124,
+   "contador": 11666836,
+   "k_meta": "2f5a3e05255eb317f60c9773c8fe4435",
+   "k_file": "6422befcac0a0c6f20a6cf473c6f94d6",
+   "picc": "e4ea715807411c610dc0c51aa334dcf5",
+   "mac": "63c6db08b3ccf048"
+  },
+  {
+   "maestra": "eda5d65d72dc903b71027fd74b37f8ee",
+   "uid": "04f42b9740ea68",
+   "epoca": 1811621726,
+   "contador": 8083688,
+   "k_meta": "de482aa5b12ba724a03695cb04fdc5e2",
+   "k_file": "f3d7986b67457a4398138fbf67750256",
+   "picc": "6be1217eb2607252983a913e8d2b7f7d",
+   "mac": "2c44b4d1e2ac4e30"
+  },
+  {
+   "maestra": "d5d561df29e412003ad22061d1316438",
+   "uid": "04447bb6c38d7a",
+   "epoca": 295668721,
+   "contador": 15803358,
+   "k_meta": "da7664fb5fa9c7676b75e7b586759c5b",
+   "k_file": "6ca54a44cf55e830a338665a109851eb",
+   "picc": "c8ca9fc440dea928f40c88c2c63c5fc1",
+   "mac": "1682e3d85a7731c6"
+  },
+  {
+   "maestra": "44fcb725aebac81ca5cdcf299929b6c2",
+   "uid": "046ef22ecc2704",
+   "epoca": 518948149,
+   "contador": 12983344,
+   "k_meta": "966c8316289c855391b394344ce277c6",
+   "k_file": "b98efa4c640dbb9b8b0129d289b7a214",
+   "picc": "af713b628276d0e327dc367d4e6d7696",
+   "mac": "91b303f955b3b78a"
+  },
+  {
+   "maestra": "8910c48bc5424e4e28a065ebbd449c9f",
+   "uid": "04ecb7225e7922",
+   "epoca": 60287879,
+   "contador": 5346387,
+   "k_meta": "938a94158e52e6f9a949cb9af7ae41e3",
+   "k_file": "d860345370fcc01073af7fb8c0f91deb",
+   "picc": "cd78273b921a9ad51d5b9fe1bd8b21b8",
+   "mac": "3df7ca022236c252"
+  },
+  {
+   "maestra": "1ba64d1cd84ec8fdbc57bb30293a3419",
+   "uid": "040920d021ec95",
+   "epoca": 313450493,
+   "contador": 8575743,
+   "k_meta": "c501c0850e12d5fef774ececf5e1e1c3",
+   "k_file": "7fbd44ad4e7afbfe20d98b73812ebafb",
+   "picc": "d94032686b4ae95ad53b33231c4570d7",
+   "mac": "cc114c90e497d668"
+  },
+  {
+   "maestra": "d1b050aad13169017bdee6163ca1856d",
+   "uid": "041afdb8c5f719",
+   "epoca": 591720092,
+   "contador": 16593881,
+   "k_meta": "bfa32813398b4602891c5b41256c438d",
+   "k_file": "2f2727b5dfe7f0004b4ef68b81a8233f",
+   "picc": "68e94bbacaa712aab6782d5fa6189aea",
+   "mac": "f993bb62556701b8"
+  },
+  {
+   "maestra": "d5c13417d3a3cf35d69ae1424fb7cae7",
+   "uid": "04cc4833d35290",
+   "epoca": 19587368,
+   "contador": 12110593,
+   "k_meta": "4e75f3dcf349926f0b9b20073bacef8f",
+   "k_file": "91e54175b57bdc1e75c16332efab1b93",
+   "picc": "f4a533dc97133875f08722de3431d845",
+   "mac": "47db053828f1a546"
+  },
+  {
+   "maestra": "f607270e7ce2d550b7b49703915e5452",
+   "uid": "0404200de5b961",
+   "epoca": 610449713,
+   "contador": 12536985,
+   "k_meta": "a06a286211077939d692ec0f8d95548f",
+   "k_file": "898be1800b9c5fb1fb15850b74cdcc38",
+   "picc": "c5cf348359917177482410e5fcea1683",
+   "mac": "9f6fbbe6909490b4"
+  },
+  {
+   "maestra": "cb81191dabdf1d455f3d8ceda4e7de98",
+   "uid": "04f4333341b001",
+   "epoca": 589850491,
+   "contador": 5767580,
+   "k_meta": "b22e1d5e3c9c68d8de3621a4a48d0f52",
+   "k_file": "87a87995c271aaf30aa0d9b77e919524",
+   "picc": "de60bfecc525205383959937230cda31",
+   "mac": "c8fcb3fc1d8562c6"
+  },
+  {
+   "maestra": "60ced479d7fcce23d7058e6c3c21358e",
+   "uid": "048e48dafbe284",
+   "epoca": 735773828,
+   "contador": 11656743,
+   "k_meta": "463bc700e5d582c6c9bcfb996446755a",
+   "k_file": "72d0eef19f3969e261ac8f60fc66e137",
+   "picc": "9dbc09a40a77079ed66ca51e88ef7144",
+   "mac": "09379147f82715d3"
+  }
+ ]
+}

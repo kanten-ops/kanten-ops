@@ -245,8 +245,11 @@ select is(
                        'insert into ledger.%I select * from ledger.%I limit 0']) s
     where tests.intentar(r, case when s like '%select *%' then format(s, t, t) else format(s, t) end) <> '42501'),
   0::bigint, 'ningún rol, incluidos servicio y los cinco de la aplicación, modifica, borra, vacía ni inserta en las tablas del libro');
-select throws_ok($$update ledger.evento set worker_ref = worker_ref$$, '42501', 'La tabla evento_202611 es de solo inserción', 'el propietario tampoco: lo rechaza el disparador (update)');
-select throws_ok($$delete from ledger.evento$$, '42501', 'La tabla evento_202611 es de solo inserción', 'el propietario tampoco: lo rechaza el disparador (delete)');
+-- La partición es la del mes en curso (la prueba fijaba noviembre de 2026 y fallaba al cambiar de mes).
+select throws_ok($$update ledger.evento set worker_ref = worker_ref$$, '42501',
+  format('La tabla evento_%s es de solo inserción', to_char(now() at time zone 'UTC', 'YYYYMM')), 'el propietario tampoco: lo rechaza el disparador (update)');
+select throws_ok($$delete from ledger.evento$$, '42501',
+  format('La tabla evento_%s es de solo inserción', to_char(now() at time zone 'UTC', 'YYYYMM')), 'el propietario tampoco: lo rechaza el disparador (delete)');
 select throws_ok($$truncate ledger.evento$$, '42501', 'La tabla evento es de solo inserción', 'el propietario tampoco: lo rechaza el disparador (truncate)');
 select throws_ok($$truncate ledger.evento_202611$$, '42501', 'La tabla evento_202611 es de solo inserción', 'ni vaciando una partición directamente');
 select throws_ok($$update ledger.auditoria_admin set actor = null$$, '42501', 'La tabla auditoria_admin es de solo inserción', 'la auditoría de administración es de solo inserción');
