@@ -76,7 +76,7 @@ create function tests.ev(p_key text, p_worker text, p_dev uuid, p_seq int, p_ext
 language sql stable as $$
   select (jsonb_build_object('event_id', md5('ev13:' || p_key)::uuid, 'origen', 'aparato', 'device_id', p_dev,
     'device_seq', p_seq, 'device_prev_hash', repeat('0', 64), 'worker_ref', (select worker_ref from tests.w where n = p_worker),
-    'event_type', 'entrada', 'schema_version', 1, 't_wall', to_char(now() at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+    'event_type', 'entrada', 'schema_version', 1, 't_wall', to_char((now() + interval '1 hour') at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
     't_mono', 1000, 'boot_id', md5('boot13')::uuid, 'declared_time_quality', 'anclada', 'declared_metodo', 'qr_dinamico',
     'declared_g_level', 2) || p_extra)::text $$;
 
@@ -199,7 +199,7 @@ select is((select dispositivos.an10922(k, m) from vec_an10922), (select esperado
 select is(dispositivos.an10922('\x2b7e151628aed2a6abf7158809cf4f3c', '\x0102'),
           (select dispositivos.aes_ecb('\x2b7e151628aed2a6abf7158809cf4f3c'::bytea,
              dispositivos.xor(dispositivos.aes_ecb('\x2b7e151628aed2a6abf7158809cf4f3c'::bytea, '\x01010280000000000000000000000000'),
-                              dispositivos.dbl(dispositivos.dbl(dispositivos.dbl(dispositivos.aes_ecb('\x2b7e151628aed2a6abf7158809cf4f3c'::bytea, dispositivos.ceros(16)))))))),
+                              dispositivos.dbl(dispositivos.dbl(dispositivos.aes_ecb('\x2b7e151628aed2a6abf7158809cf4f3c'::bytea, dispositivos.ceros(16))))))),
           'AN10922 con M corto rellena a 32 bytes y usa K2 (no coincide con CMAC)');
 select isnt(dispositivos.an10922('\x2b7e151628aed2a6abf7158809cf4f3c', '\x0102'),
             dispositivos.cmac('\x2b7e151628aed2a6abf7158809cf4f3c', '\x010102'), 'y por eso difiere de CMAC en ese caso');
@@ -424,7 +424,7 @@ select tests.actuar('operario', 'a');
 select throws_ok(format($$select ledger.ingerir_evento(%L)$$, tests.ev('f8', 'a1', tests.d('dev_op_a'), 3)), '42501', null,
   'la vía sin firma ya no admite el identificador de un dispositivo registrado (cierra el punto de D-035)');
 select throws_ok(format($$select ledger.ingerir_evento(%L)$$, tests.ev('f9', 'a1', tests.id('dev-libre'), 1,
-  jsonb_build_object('declared_metodo', 'nfc_sdm', 'sdm', (select picc || ':' || mac from vec_msg where nombre = 'a1_e1_c2'))))), '42501', null,
+  jsonb_build_object('declared_metodo', 'nfc_sdm', 'sdm', (select picc || ':' || mac from vec_msg where nombre = 'a1_e1_c2')))), '42501', null,
   'ni un mensaje de placa, que solo se verifica por la vía firmada');
 select is((ledger.ingerir_evento(tests.ev('f10', 'a1', tests.id('dev-libre'), 1))) ->> 'estado', 'creado',
   'un aparato no registrado sigue pudiendo usarla, sin firma verificada, mientras el cliente no lo prohíba');
@@ -583,7 +583,8 @@ select throws_ok(format($$select dispositivos.cambiar_estado_placa(%L, 'reserva'
   'ni se cambia el estado de una placa de otro cliente');
 reset role;
 
--- Eventos de fichaje con placa. Dispositivo del kiosco del cliente A con la cuenta del operario.
+-- Eventos de fichaje con placa. La hora declarada de tests.ev es una hora después del inicio de
+-- la transacción, para que sea posterior a las revocaciones hechas durante la prueba. Dispositivo del kiosco del cliente A con la cuenta del operario.
 select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.evp('p1', 'a1', tests.d('dev_kiosco_a'), 1, 'a1_e1_c2'))) ->> 'estado', 'creado',
   'L1-F-28: una placa activa autentica el fichaje');
 select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.evp('p1', 'a1', tests.d('dev_kiosco_a'), 1, 'a1_e1_c2'))) ->> 'estado', 'duplicado',
@@ -616,7 +617,7 @@ select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.ev('q2', 'a1', 
   'placa_no_valida', 'L1-S-04: cambiar un dígito del PICCData cifrado invalida el mensaje');
 select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.ev('q3', 'a1', tests.d('dev_kiosco_a'), 10,
             jsonb_build_object('declared_metodo', 'nfc_sdm', 'sdm',
-              (select picc from vec_msg where nombre = 'a1_e1_c7') || ':' || overlay((select mac from vec_msg where nombre = 'a1_e1_c7') placing '0' from 16 for 1))))) ->> 'motivo',
+              (select picc from vec_msg where nombre = 'a1_e1_c7') || ':' || (select left(mac, 15) || case when right(mac, 1) = '0' then '1' else '0' end from vec_msg where nombre = 'a1_e1_c7'))))) ->> 'motivo',
   'placa_no_valida', 'L1-S-05: un MAC alterado se rechaza');
 select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.ev('q4', 'a1', tests.d('dev_kiosco_a'), 11,
             jsonb_build_object('declared_metodo', 'nfc_sdm', 'sdm',
@@ -635,7 +636,7 @@ select is((tests.bi('operario-b', tests.d('dev_kiosco_b'), tests.evp('q8', 'b1',
   'placa_no_valida', 'un mensaje válido de una placa de A no vale en B');
 select is((tests.bi('operario-b', tests.d('dev_kiosco_b'), tests.evp('q9', 'b1', tests.d('dev_kiosco_b'), 3, 'b1_e1_c2'))) ->> 'estado',
   'creado', 'la placa de B funciona en B');
-select is(tests.n_alertas('a', 'placa_mac_invalido'), 3::bigint, 'los mensajes alterados quedan registrados como alertas');
+select is(tests.n_alertas('a', 'placa_mac_invalido'), 4::bigint, 'los cuatro mensajes alterados del cliente A quedan registrados como alertas');
 -- F-28 y S-26: estados.
 select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.evp('s1', 'a1', tests.d('dev_kiosco_a'), 13, 'a2_e1_c2'))) ->> 'motivo',
   'placa_en_reserva', 'L1-S-26 y F-28: una placa en reserva no autentica');

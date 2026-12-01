@@ -581,7 +581,8 @@ begin
       o_uid := v_uid;
       o_epoca := p.epoca;
       o_contador := get_byte(v_ctr, 0) + get_byte(v_ctr, 1) * 256 + get_byte(v_ctr, 2) * 65536;
-      resultado := case p.estado when 'activa' then 'valido' else 'placa_' || p.estado end;
+      resultado := case p.estado when 'activa' then 'valido' when 'reserva' then 'placa_en_reserva'
+                                 else 'placa_' || p.estado end;
       return;
     end if;
     if p.epoca > 1 and dispositivos.iguales(v_mac,
@@ -823,7 +824,8 @@ begin
     return jsonb_build_object('estado', 'rechazado', 'motivo', 'clave_ya_registrada');
   end if;
   insert into dispositivos.dispositivo (tenant_id, tipo, sede_id, usuario_id, clave_publica, huella)
-  values (c.tenant_id, c.tipo, c.sede_id, coalesce(c.usuario_id, p_usuario), p_clave_publica, v_huella)
+  -- Solo queda ligado a una cuenta si el código la nombraba: un kiosco no es de quien lo instala.
+  values (c.tenant_id, c.tipo, c.sede_id, c.usuario_id, p_clave_publica, v_huella)
   returning id into v_id;
   update dispositivos.codigo_alta set usado_en = clock_timestamp(), dispositivo_id = v_id where id = c.id;
   perform dispositivos.auditar(c.tenant_id, p_usuario, 'alta_dispositivo', 'dispositivos.dispositivo', null,
