@@ -68,8 +68,11 @@ export function mensajeAlta(codigo: string, spki: Uint8Array): Uint8Array {
   return out;
 }
 
-export function mensajeEstado(dispositivoId: string, instante: string, nonce: string): Uint8Array {
-  return UTF8.encode(`KANTEN-ESTADO-V1\n${dispositivoId}\n${instante}\n${nonce}`);
+// La consulta de estado y la confirmación de borrado llevan prefijos distintos: la firma de una
+// consulta no sirve para confirmar un borrado que no se hizo (D-071, M1).
+export function mensajeEstado(dispositivoId: string, instante: string, nonce: string, accion: 'estado' | 'borrado' = 'estado'): Uint8Array {
+  const prefijo = accion === 'borrado' ? 'KANTEN-BORRADO-V1' : 'KANTEN-ESTADO-V1';
+  return UTF8.encode(`${prefijo}\n${dispositivoId}\n${instante}\n${nonce}`);
 }
 
 export function mensajeEvento(contenido: string): Uint8Array {
@@ -112,14 +115,28 @@ export interface Dependencias {
   // dispositivos.borde_canjear_alta, borde_ingerir, borde_estado, borde_confirmar_borrado
   canjearAlta(codigo: string, spki: Uint8Array, usuario: string | null): Promise<unknown>;
   ingerir(usuario: string, dispositivoId: string, huella: Uint8Array, contenido: string, firma: Uint8Array): Promise<unknown>;
-  estado(dispositivoId: string, huella: Uint8Array): Promise<unknown>;
-  confirmarBorrado(dispositivoId: string, huella: Uint8Array): Promise<unknown>;
+  // El valor aleatorio va a la base, que lo anota y rechaza su repetición (D-071, M1).
+  estado(dispositivoId: string, huella: Uint8Array, nonce: string): Promise<unknown>;
+  confirmarBorrado(dispositivoId: string, huella: Uint8Array, nonce: string): Promise<unknown>;
   ahora(): Date;
 }
 
-export type Respuesta = { status: number; cuerpo: unknown };
+export type Respuesta = { status: number; cuerpo: unknown; cabeceras?: Record<string, string> };
 
 const rechazo = (status: number, motivo: string): Respuesta => ({ status, cuerpo: { estado: 'rechazado', motivo } });
+
+// Traduce un error lanzado por la base (postgres.js pone el SQLSTATE en `code`). 22023 (contenido
+// inválido) y 42501 (sin permiso) son definitivos: reintentarlos no cambia nada, así que salen como
+// 4xx y el teléfono los marca rechazados sin bloquear la cola. Lo demás (conexión, clave de
+// envoltura ausente, fallos internos) es del servidor: 500 sin detalle, que el teléfono reintenta.
+// borde_ingerir ya devuelve esos casos como rechazo con motivo (D-071, A3); esto cubre el resto
+// de rutas y cualquier caso que se escape.
+export function respuestaDeErrorBase(e: unknown): Respuesta {
+  const code = typeof e === 'object' && e !== null ? (e as { code?: unknown }).code : undefined;
+  if (code === '22023') return rechazo(422, 'contenido_no_valido');
+  if (code === '42501') return rechazo(403, 'sin_permiso');
+  return { status: 500, cuerpo: { estado: 'error' } };
+}
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 // Comprueba la firma con la clave registrada del dispositivo. Un dispositivo revocado conserva su
@@ -172,11 +189,21 @@ export async function registrarEvento(dep: Dependencias, token: string | null, c
   if (!usuario) return rechazo(401, 'sin_sesion');
   const f = await firmaDelDispositivo(dep, cuerpo.dispositivo_id, mensajeEvento(cuerpo.contenido), cuerpo.firma);
   if (!f.ok) return rechazo(f.motivo === 'dispositivo_no_registrado' ? 403 : 400, f.motivo);
-  return { status: 200, cuerpo: await dep.ingerir(usuario.id, cuerpo.dispositivo_id, f.huella, cuerpo.contenido, f.firma) };
+  const r = await dep.ingerir(usuario.id, cuerpo.dispositivo_id, f.huella, cuerpo.contenido, f.firma);
+  // Pasajero (hoy, ritmo por dispositivo): 429 con Retry-After, para que el teléfono espere y
+  // reintente en lugar de dar el evento por rechazado (D-071, A2). Creado, duplicado, rechazado y
+  // retenido son respuestas de la aplicación y van con 200.
+  const c = (r ?? {}) as { estado?: unknown; espera_s?: unknown };
+  if (c.estado === 'reintentar') {
+    const espera = typeof c.espera_s === 'number' && Number.isFinite(c.espera_s) ? Math.max(1, Math.ceil(c.espera_s)) : 60;
+    return { status: 429, cuerpo: r, cabeceras: { 'retry-after': String(espera) } };
+  }
+  return { status: 200, cuerpo: r };
 }
 
-// Consulta de estado al reconectar. La firma cubre un instante y un valor aleatorio, y se admite
-// un desfase de cinco minutos, para que una consulta grabada no sirva mucho después.
+// Consulta de estado al reconectar. La firma cubre la acción, un instante y un valor aleatorio, y
+// se admite un desfase de cinco minutos; dentro de ese margen la base rechaza el valor repetido,
+// de modo que una petición grabada no se puede volver a presentar (D-071, M1).
 export async function consultarEstado(dep: Dependencias, cuerpo: { dispositivo_id?: unknown; instante?: unknown; nonce?: unknown; firma?: unknown }, confirmar = false): Promise<Respuesta> {
   const { dispositivo_id: id, instante, nonce, firma } = cuerpo;
   if (typeof id !== 'string' || typeof instante !== 'string' || typeof nonce !== 'string' || typeof firma !== 'string'
@@ -185,7 +212,7 @@ export async function consultarEstado(dep: Dependencias, cuerpo: { dispositivo_i
   }
   const t = Date.parse(instante);
   if (!Number.isFinite(t) || Math.abs(dep.ahora().getTime() - t) > 5 * 60 * 1000) return rechazo(400, 'instante_fuera_de_margen');
-  const f = await firmaDelDispositivo(dep, id, mensajeEstado(id, instante, nonce), firma);
+  const f = await firmaDelDispositivo(dep, id, mensajeEstado(id, instante, nonce, confirmar ? 'borrado' : 'estado'), firma);
   if (!f.ok) return rechazo(f.motivo === 'dispositivo_no_registrado' ? 403 : 400, f.motivo);
-  return { status: 200, cuerpo: confirmar ? await dep.confirmarBorrado(id, f.huella) : await dep.estado(id, f.huella) };
+  return { status: 200, cuerpo: confirmar ? await dep.confirmarBorrado(id, f.huella, nonce) : await dep.estado(id, f.huella, nonce) };
 }

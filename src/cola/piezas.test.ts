@@ -1,8 +1,8 @@
 // Piezas pequeñas de la cola: identificadores, recibo y contrato del contenido frente a la migración.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { CLAVES_PERMITIDAS, componerContenido } from "./contenido.ts";
+import { CLAVES_PERMITIDAS, componerContenido, ErrorEventoInvalido } from "./contenido.ts";
 import { aBase64, desdeBase64, uuidV4, uuidV7 } from "./identificadores.ts";
 import { ALFABETO_RECIBO, codigoRecibo, horaMinuto, textoRecibo, type Recibo } from "./recibo.ts";
 import { datosEvento } from "./ayudas-prueba.ts";
@@ -46,9 +46,22 @@ test("texto del recibo con los textos de la maqueta y la hora en HH:MM", () => {
   assert.equal(textoRecibo({ ...base, estado: "rechazado", motivo: "x" }), "Guardado en tu móvil, no aceptado por el servidor");
 });
 
-test("las claves permitidas coinciden con las de ledger.extraer en la migración", () => {
-  const sql = readFileSync(new URL("../../supabase/migrations/20261127000100_libro_inmutable.sql", import.meta.url), "utf8");
-  const bloque = /v_permitidas constant text\[\] := array\[([\s\S]*?)\];/.exec(sql)?.[1];
+test("las claves permitidas coinciden con las de la última definición de ledger.extraer en las migraciones", () => {
+  // Las migraciones se aplican en orden de nombre; la última que define ledger.extraer es la que rige
+  // (desde la 1.3, 20261201000100_dispositivos.sql, que añade sdm). D-071, M5.
+  const dir = new URL("../../supabase/migrations/", import.meta.url);
+  const definiciones = readdirSync(dir)
+    .filter((f) => f.endsWith(".sql"))
+    .sort()
+    .flatMap((f) => {
+      const sql = readFileSync(new URL(f, dir), "utf8");
+      const partes = sql.split(/create (?:or replace )?function ledger\.extraer\(/).slice(1);
+      return partes.map((p) => ({ f, cuerpo: p }));
+    });
+  assert.ok(definiciones.length >= 2, "se encontraron las definiciones de la 1.2 y de la 1.3");
+  const ultima = definiciones[definiciones.length - 1]!;
+  assert.equal(ultima.f, "20261201000100_dispositivos.sql");
+  const bloque = /v_permitidas constant text\[\] := array\[([\s\S]*?)\];/.exec(ultima.cuerpo)?.[1];
   assert.ok(bloque, "se encontró la lista en la migración");
   const claves = [...bloque.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
   assert.deepEqual(claves, [...CLAVES_PERMITIDAS]);
@@ -68,4 +81,24 @@ test("el contenido tiene orden de claves fijo: los mismos datos dan los mismos b
   const dos = componerContenido({ precision_m: 15, geocerca: "dentro", ...datosEvento() }, { ...aparato });
   assert.equal(uno, dos);
   assert.deepEqual(Object.keys(JSON.parse(uno)), CLAVES_PERMITIDAS.filter((k) => k in JSON.parse(uno)));
+});
+
+test("M5: el mensaje de placa (sdm) se admite con el formato cerrado de la última ledger.extraer y va con nfc_sdm", () => {
+  const aparato = {
+    event_id: uuidV7(),
+    device_id: uuidV4(),
+    device_seq: 1,
+    device_prev_hash: "0".repeat(64),
+    boot_id: uuidV4(),
+    t_mono: 1,
+    t_wall: "2026-12-01T09:00:00.000Z",
+  };
+  const sdm = `${"ab".repeat(16)}:${"cd".repeat(8)}`;
+  const texto = componerContenido(datosEvento({ declared_metodo: "nfc_sdm", sdm }), aparato);
+  assert.equal(JSON.parse(texto).sdm, sdm);
+  for (const malo of [`${"AB".repeat(16)}:${"cd".repeat(8)}`, `${"ab".repeat(16)}:${"cd".repeat(4)}`, "ab", `${"ab".repeat(16)}${"cd".repeat(8)}`]) {
+    assert.throws(() => componerContenido(datosEvento({ declared_metodo: "nfc_sdm", sdm: malo }), aparato), ErrorEventoInvalido, malo);
+  }
+  assert.throws(() => componerContenido(datosEvento({ declared_metodo: "nfc_sdm" }), aparato), ErrorEventoInvalido, "nfc_sdm sin mensaje");
+  assert.throws(() => componerContenido(datosEvento({ sdm }), aparato), ErrorEventoInvalido, "mensaje con otro método");
 });

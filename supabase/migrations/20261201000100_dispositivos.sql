@@ -440,6 +440,21 @@ create table dispositivos.evento_retenido (
   unique (tenant_id, event_id),
   foreign key (tenant_id, dispositivo_id) references dispositivos.dispositivo (tenant_id, id) on delete restrict
 );
+-- Para contar deprisa los retenidos pendientes de un dispositivo (tope de D-071).
+create index on dispositivos.evento_retenido (tenant_id, dispositivo_id) where estado = 'pendiente';
+
+-- Valores aleatorios ya usados en las consultas firmadas de estado y de borrado (D-071, M1). El
+-- borde admite cinco minutos de desfase en el instante firmado; cada valor se guarda quince
+-- minutos, de modo que una petición grabada no se puede repetir mientras su firma sigue en margen.
+create table dispositivos.nonce_usado (
+  tenant_id uuid not null references core.tenant (id) on delete restrict,
+  dispositivo_id uuid not null,
+  accion text not null check (accion in ('estado', 'borrado')),
+  nonce text not null check (nonce ~ '^[A-Za-z0-9_-]{16,64}$'),
+  usado_en timestamptz not null default clock_timestamp(),
+  primary key (dispositivo_id, accion, nonce),
+  foreign key (tenant_id, dispositivo_id) references dispositivos.dispositivo (tenant_id, id) on delete restrict
+);
 
 create function dispositivos.rechazar_modificacion() returns trigger
 language plpgsql set search_path = pg_catalog, pg_temp
@@ -836,16 +851,48 @@ begin
 end
 $$;
 
--- Estado del dispositivo al reconectar, con la orden de borrado si procede.
-create function dispositivos.borde_estado(p_dispositivo uuid, p_huella bytea) returns jsonb
+-- Interna (D-071, M1). Anota un valor aleatorio de un solo uso para una acción del dispositivo.
+-- Devuelve 'ok', 'no_valido' o 'repetido'. Purga los de ese dispositivo con más de quince minutos.
+create function dispositivos.usar_nonce(p_tenant uuid, p_dispositivo uuid, p_accion text, p_nonce text) returns text
+language plpgsql security definer set search_path = pg_catalog, pg_temp
+as $$
+declare
+  n int;
+begin
+  if p_nonce is null or p_nonce !~ '^[A-Za-z0-9_-]{16,64}$' then
+    return 'no_valido';
+  end if;
+  delete from dispositivos.nonce_usado
+   where dispositivo_id = p_dispositivo and usado_en < clock_timestamp() - interval '15 minutes';
+  insert into dispositivos.nonce_usado (tenant_id, dispositivo_id, accion, nonce)
+  values (p_tenant, p_dispositivo, p_accion, p_nonce)
+  on conflict do nothing;
+  get diagnostics n = row_count;
+  if n = 0 then
+    perform ledger.registrar_rechazo(p_tenant, 'nonce_repetido',
+      jsonb_build_object('device_id', p_dispositivo, 'accion', p_accion), null);
+    return 'repetido';
+  end if;
+  return 'ok';
+end
+$$;
+
+-- Estado del dispositivo al reconectar, con la orden de borrado si procede. El borde ya verificó
+-- la firma sobre el identificador, el instante y el valor aleatorio; aquí se impide repetirlo.
+create function dispositivos.borde_estado(p_dispositivo uuid, p_huella bytea, p_nonce text) returns jsonb
 language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   d dispositivos.dispositivo%rowtype;
+  v_n text;
 begin
   select * into d from dispositivos.dispositivo x where x.id = p_dispositivo and x.huella = p_huella for update;
   if not found then
     return jsonb_build_object('estado', 'no_registrado', 'orden', 'ninguna');
+  end if;
+  v_n := dispositivos.usar_nonce(d.tenant_id, d.id, 'estado', p_nonce);
+  if v_n <> 'ok' then
+    return jsonb_build_object('estado', 'rechazado', 'motivo', 'nonce_' || v_n);
   end if;
   update dispositivos.dispositivo set ultimo_contacto_en = clock_timestamp() where id = d.id;
   return jsonb_build_object('estado', d.estado,
@@ -855,15 +902,20 @@ begin
 end
 $$;
 
-create function dispositivos.borde_confirmar_borrado(p_dispositivo uuid, p_huella bytea) returns jsonb
+create function dispositivos.borde_confirmar_borrado(p_dispositivo uuid, p_huella bytea, p_nonce text) returns jsonb
 language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   d dispositivos.dispositivo%rowtype;
+  v_n text;
 begin
   select * into d from dispositivos.dispositivo x where x.id = p_dispositivo and x.huella = p_huella for update;
   if not found or d.estado <> 'revocado' or d.modo_revocacion <> 'revocar_y_borrar' then
     return jsonb_build_object('estado', 'rechazado', 'motivo', 'sin_orden_de_borrado');
+  end if;
+  v_n := dispositivos.usar_nonce(d.tenant_id, d.id, 'borrado', p_nonce);
+  if v_n <> 'ok' then
+    return jsonb_build_object('estado', 'rechazado', 'motivo', 'nonce_' || v_n);
   end if;
   if d.borrado_confirmado_en is null then
     update dispositivos.dispositivo set borrado_confirmado_en = clock_timestamp() where id = d.id;
@@ -875,9 +927,15 @@ end
 $$;
 
 -- Registro de un evento firmado por un dispositivo registrado. Orden de las comprobaciones:
--- contrato, dispositivo y huella, cuenta y rol vigentes, idempotencia, revocación, ritmo, ámbito,
--- placa (MAC, estado y contador) y, por último, el libro con la firma marcada como verificada.
--- Los rechazos no lanzan excepción para que lo registrado (ritmo, alertas) se conserve.
+-- contrato, dispositivo y huella, cuenta y rol vigentes, idempotencia (también de retenidos),
+-- revocación, ritmo, trabajador, ámbito y zona, placa (MAC, estado, sede y contador), tope de
+-- retenidos y, por último, el libro con la firma marcada como verificada.
+-- Los rechazos no lanzan excepción para que lo registrado (ritmo, alertas) se conserve, y los
+-- errores definitivos del libro (22023, 42501) se devuelven como rechazo con motivo, no como
+-- excepción, para que la función de borde no los convierta en un 500 que el teléfono reintentaría
+-- sin fin (D-071, A3). Cuatro estados de respuesta: creado o duplicado (del libro), rechazado
+-- (definitivo, con motivo), retenido (guardado para revisión humana, con motivo) y reintentar
+-- (pasajero, con los segundos de espera; hoy solo por ritmo, D-071, A2).
 create function dispositivos.borde_ingerir(p_usuario uuid, p_dispositivo uuid, p_huella bytea, p_contenido text, p_firma bytea)
 returns jsonb
 language plpgsql security definer set search_path = pg_catalog, pg_temp
@@ -892,13 +950,19 @@ declare
   v_ret dispositivos.evento_retenido%rowtype;
   v_sdm record;
   p dispositivos.placa%rowtype;
+  v_sede_placa uuid;
+  v_zona_ok boolean;
   v_epoca int;
   v_contador int;
   v_resultado text;
   v_marcas text[] := '{}';
   v_motivo_ret text;
   v_res jsonb;
+  v_codigo text;
+  v_mensaje text;
   v_ahora timestamptz := clock_timestamp();
+  -- Tope de retenidos pendientes por dispositivo (D-071, M2). Fijo hasta la política de la 1.5.
+  c_tope_retenidos constant int := 50;
 begin
   begin
     c := ledger.extraer(p_contenido);
@@ -937,13 +1001,18 @@ begin
   if exists (select 1 from ledger.evento_clave k where k.tenant_id = d.tenant_id and k.event_id = c.event_id) then
     return ledger.ingerir(d.tenant_id, p_contenido, p_firma, 'ecdsa-p256-sha256', true, v_actor);
   end if;
+  -- Un retenido admitido ya está en el libro y contesta duplicado arriba. Uno pendiente contesta
+  -- retenido otra vez; uno descartado contesta rechazado, para que el teléfono deje de esperar.
   select * into v_ret from dispositivos.evento_retenido x where x.tenant_id = d.tenant_id and x.event_id = c.event_id;
   if found then
-    if v_ret.contenido::jsonb = j then
-      return jsonb_build_object('estado', 'retenido', 'motivo', v_ret.motivo, 'id', v_ret.id);
+    if v_ret.contenido::jsonb <> j then
+      perform ledger.registrar_rechazo(d.tenant_id, 'evento_repetido_distinto', jsonb_build_object('event_id', c.event_id), v_actor);
+      return jsonb_build_object('estado', 'rechazado', 'motivo', 'evento_repetido_distinto');
     end if;
-    perform ledger.registrar_rechazo(d.tenant_id, 'evento_repetido_distinto', jsonb_build_object('event_id', c.event_id), v_actor);
-    return jsonb_build_object('estado', 'rechazado', 'motivo', 'evento_repetido_distinto');
+    if v_ret.estado = 'descartado' then
+      return jsonb_build_object('estado', 'rechazado', 'motivo', 'retenido_descartado');
+    end if;
+    return jsonb_build_object('estado', 'retenido', 'motivo', v_ret.motivo, 'id', v_ret.id);
   end if;
 
   -- L1-S-24: revocado. Lo declarado anterior a la revocación se retiene (L1-S-25); lo demás se rechaza.
@@ -960,92 +1029,140 @@ begin
     v_motivo_ret := 'previo_a_revocacion';
   end if;
 
-  -- L1-S-32: ritmo por dispositivo, ventana de un minuto y 60 eventos.
+  -- L1-S-32: ritmo por dispositivo, ventana de un minuto y 60 eventos. Superarlo es pasajero: el
+  -- teléfono que sube lo acumulado sin red debe esperar y reintentar, no perder el evento (A2).
   if d.ventana_inicio is null or d.ventana_inicio <= v_ahora - interval '1 minute' then
     update dispositivos.dispositivo set ventana_inicio = v_ahora, ventana_n = 1, ultimo_contacto_en = v_ahora where id = d.id;
   elsif d.ventana_n >= 60 then
     perform ledger.registrar_rechazo(d.tenant_id, 'ritmo_excedido', jsonb_build_object('device_id', d.id), v_actor);
-    return jsonb_build_object('estado', 'rechazado', 'motivo', 'ritmo_excedido');
+    return jsonb_build_object('estado', 'reintentar', 'motivo', 'ritmo_excedido',
+      'espera_s', greatest(1, ceil(extract(epoch from (d.ventana_inicio + interval '1 minute' - v_ahora)))::int));
   else
     update dispositivos.dispositivo set ventana_n = ventana_n + 1, ultimo_contacto_en = v_ahora where id = d.id;
   end if;
 
-  -- Ámbito, igual que en ledger.ingerir_evento.
+  -- Trabajador, ámbito y zona, con las mismas reglas que ledger.ingerir pero como rechazo con
+  -- motivo y antes de tocar la placa, para no consumir su contador ni retener lo que el libro no
+  -- admitiría (A3).
   select * into w from core.trabajador t where t.tenant_id = d.tenant_id and t.worker_ref = c.worker_ref;
-  if found then
-    if ru.rol = 'operario' and w.user_id is distinct from p_usuario then
-      return jsonb_build_object('estado', 'rechazado', 'motivo', 'fuera_de_ambito');
-    elsif ru.rol = 'supervisor' and not coalesce(w.sede_id = any (ru.sedes), false) then
-      return jsonb_build_object('estado', 'rechazado', 'motivo', 'fuera_de_ambito');
-    end if;
+  if not found then
+    return jsonb_build_object('estado', 'rechazado', 'motivo', 'trabajador_desconocido');
+  end if;
+  if ru.rol = 'operario' and w.user_id is distinct from p_usuario then
+    return jsonb_build_object('estado', 'rechazado', 'motivo', 'fuera_de_ambito');
+  elsif ru.rol = 'supervisor' and not coalesce(w.sede_id = any (ru.sedes), false) then
+    return jsonb_build_object('estado', 'rechazado', 'motivo', 'fuera_de_ambito');
+  end if;
+  -- Con placa, la zona se compara primero con la de la placa (más abajo); sin placa, aquí.
+  v_zona_ok := c.zona_id is null or exists (
+    select 1 from core.zona z where z.tenant_id = d.tenant_id and z.id = c.zona_id
+       and (w.sede_id is null or z.sede_id = w.sede_id));
+  if not v_zona_ok and not (j ? 'sdm') then
+    return jsonb_build_object('estado', 'rechazado', 'motivo', 'zona_no_valida');
   end if;
 
   -- Placa: el método nfc_sdm y la clave sdm van siempre juntos.
   if (c.metodo_declarado = 'nfc_sdm') <> (j ? 'sdm') then
     return jsonb_build_object('estado', 'rechazado', 'motivo', 'metodo_y_mensaje_de_placa_no_coinciden');
   end if;
-  if j ? 'sdm' then
-    select * into v_sdm from dispositivos.verificar_sdm(d.tenant_id, j ->> 'sdm');
-    if v_sdm.resultado <> 'valido' then
-      -- L1-S-04 a S-06 (MAC), F-28 y S-26 (reserva), placa revocada o retirada, época antigua.
-      perform ledger.registrar_rechazo(d.tenant_id,
-        case when v_sdm.resultado like 'placa\_%' then v_sdm.resultado else 'placa_' || v_sdm.resultado end,
-        jsonb_build_object('device_id', d.id, 'event_id', c.event_id, 'placa_id', v_sdm.o_placa), v_actor);
-      return jsonb_build_object('estado', 'rechazado', 'motivo',
-        case when v_sdm.resultado in ('mac_invalido', 'formato') then 'placa_no_valida' else v_sdm.resultado end);
-    end if;
-    select * into p from dispositivos.placa x where x.id = v_sdm.o_placa;
-    v_epoca := v_sdm.o_epoca;
-    v_contador := v_sdm.o_contador;
-    if c.zona_id is not null and p.zona_id is not null and c.zona_id <> p.zona_id then
-      return jsonb_build_object('estado', 'rechazado', 'motivo', 'zona_distinta_de_la_placa');
-    end if;
-    -- L1-S-01 y S-02: contador ya visto en esta época, desde este u otro dispositivo.
-    if exists (select 1 from dispositivos.lectura_placa l where l.tenant_id = d.tenant_id and l.placa_id = p.id
-                  and l.epoca = v_sdm.o_epoca and l.contador = v_sdm.o_contador) then
-      perform ledger.registrar_rechazo(d.tenant_id, 'placa_contador_repetido',
-        jsonb_build_object('device_id', d.id, 'event_id', c.event_id, 'placa_id', p.id, 'contador', v_sdm.o_contador), v_actor);
-      return jsonb_build_object('estado', 'rechazado', 'motivo', 'contador_repetido');
-    end if;
-    -- L1-S-08: antigüedad declarada mayor de 12 horas, se marca.
-    if v_ahora - c.t_wall > interval '12 hours' then
-      v_marcas := v_marcas || 'antigua'::text;
-    end if;
-    if p.contador_max is not null and v_sdm.o_contador < p.contador_max then
-      -- L1-S-03: menor que el máximo y nunca visto. Normal con dos móviles sin red, pero no se
-      -- acepta en silencio: se retiene para revisión.
-      v_resultado := 'retenida';
-      v_marcas := v_marcas || 'contador_menor'::text;
-      v_motivo_ret := coalesce(v_motivo_ret, 'contador_menor');
-    elsif v_motivo_ret is not null then
-      v_resultado := 'retenida';
-      v_marcas := v_marcas || v_motivo_ret;
-    elsif p.contador_max is not null and v_sdm.o_contador - p.contador_max > 50 then
-      -- L1-S-39: salto grande sin eventos intermedios. No se deniega; se marca y se alerta.
-      v_resultado := 'aceptada_salto';
-      perform ledger.registrar_rechazo(d.tenant_id, 'placa_salto_contador',
-        jsonb_build_object('placa_id', p.id, 'desde', p.contador_max, 'hasta', v_sdm.o_contador), v_actor);
-    else
-      v_resultado := 'aceptada';
-    end if;
-    insert into dispositivos.lectura_placa (tenant_id, placa_id, epoca, contador, resultado, marcas, dispositivo_id, event_id)
-    values (d.tenant_id, p.id, v_sdm.o_epoca, v_sdm.o_contador, v_resultado, v_marcas, d.id, c.event_id);
-    if p.contador_max is null or v_sdm.o_contador > p.contador_max then
-      update dispositivos.placa set contador_max = v_sdm.o_contador, contador_max_en = v_ahora where id = p.id;
-    end if;
-  end if;
 
-  if v_motivo_ret is not null then
-    insert into dispositivos.evento_retenido (tenant_id, dispositivo_id, event_id, contenido, firma, actor, motivo,
-                                              placa_id, epoca, contador)
-    values (d.tenant_id, d.id, c.event_id, p_contenido, p_firma, v_actor, v_motivo_ret, p.id, v_epoca, v_contador)
-    returning * into v_ret;
-    perform ledger.registrar_rechazo(d.tenant_id, 'evento_retenido',
-      jsonb_build_object('id', v_ret.id, 'motivo', v_motivo_ret, 'device_id', d.id), v_actor);
-    return jsonb_build_object('estado', 'retenido', 'motivo', v_motivo_ret, 'id', v_ret.id);
-  end if;
+  -- Lo que sigue escribe (lectura de placa, retenido, libro). Si el libro lanza un error definitivo,
+  -- el bloque se deshace entero y el evento vuelve rechazado con motivo, sin lectura consumida.
+  begin
+    if j ? 'sdm' then
+      select * into v_sdm from dispositivos.verificar_sdm(d.tenant_id, j ->> 'sdm');
+      if v_sdm.resultado <> 'valido' then
+        -- L1-S-04 a S-06 (MAC), F-28 y S-26 (reserva), placa revocada o retirada, época antigua.
+        perform ledger.registrar_rechazo(d.tenant_id,
+          case when v_sdm.resultado like 'placa\_%' then v_sdm.resultado else 'placa_' || v_sdm.resultado end,
+          jsonb_build_object('device_id', d.id, 'event_id', c.event_id, 'placa_id', v_sdm.o_placa), v_actor);
+        return jsonb_build_object('estado', 'rechazado', 'motivo',
+          case when v_sdm.resultado in ('mac_invalido', 'formato') then 'placa_no_valida' else v_sdm.resultado end);
+      end if;
+      select * into p from dispositivos.placa x where x.id = v_sdm.o_placa;
+      v_epoca := v_sdm.o_epoca;
+      v_contador := v_sdm.o_contador;
+      if c.zona_id is not null and p.zona_id is not null and c.zona_id <> p.zona_id then
+        return jsonb_build_object('estado', 'rechazado', 'motivo', 'zona_distinta_de_la_placa');
+      end if;
+      if not v_zona_ok then
+        return jsonb_build_object('estado', 'rechazado', 'motivo', 'zona_no_valida');
+      end if;
+      -- M4: el teléfono no puede saber de qué placa es el mensaje (el UID va cifrado), de modo que
+      -- un evento puede no declarar zona. La sede de la placa (la suya o la de su zona) tiene que
+      -- ser la del trabajador; la zona exacta queda en la lectura de placa enlazada al evento.
+      v_sede_placa := coalesce(p.sede_id, (select z.sede_id from core.zona z where z.tenant_id = p.tenant_id and z.id = p.zona_id));
+      if v_sede_placa is not null and w.sede_id is not null and v_sede_placa <> w.sede_id then
+        perform ledger.registrar_rechazo(d.tenant_id, 'placa_de_otra_sede',
+          jsonb_build_object('device_id', d.id, 'event_id', c.event_id, 'placa_id', p.id), v_actor);
+        return jsonb_build_object('estado', 'rechazado', 'motivo', 'sede_distinta_de_la_placa');
+      end if;
+      -- L1-S-01 y S-02: contador ya visto en esta época, desde este u otro dispositivo.
+      if exists (select 1 from dispositivos.lectura_placa l where l.tenant_id = d.tenant_id and l.placa_id = p.id
+                    and l.epoca = v_sdm.o_epoca and l.contador = v_sdm.o_contador) then
+        perform ledger.registrar_rechazo(d.tenant_id, 'placa_contador_repetido',
+          jsonb_build_object('device_id', d.id, 'event_id', c.event_id, 'placa_id', p.id, 'contador', v_sdm.o_contador), v_actor);
+        return jsonb_build_object('estado', 'rechazado', 'motivo', 'contador_repetido');
+      end if;
+      -- L1-S-08: antigüedad declarada mayor de 12 horas, se marca.
+      if v_ahora - c.t_wall > interval '12 hours' then
+        v_marcas := v_marcas || 'antigua'::text;
+      end if;
+      if p.contador_max is not null and v_sdm.o_contador < p.contador_max then
+        -- L1-S-03: menor que el máximo y nunca visto. Normal con dos móviles sin red, pero no se
+        -- acepta en silencio: se retiene para revisión.
+        v_resultado := 'retenida';
+        v_marcas := v_marcas || 'contador_menor'::text;
+        v_motivo_ret := coalesce(v_motivo_ret, 'contador_menor');
+      elsif v_motivo_ret is not null then
+        v_resultado := 'retenida';
+        v_marcas := v_marcas || v_motivo_ret;
+      elsif p.contador_max is not null and v_sdm.o_contador - p.contador_max > 50 then
+        -- L1-S-39: salto grande sin eventos intermedios. No se deniega; se marca y se alerta.
+        v_resultado := 'aceptada_salto';
+        perform ledger.registrar_rechazo(d.tenant_id, 'placa_salto_contador',
+          jsonb_build_object('placa_id', p.id, 'desde', p.contador_max, 'hasta', v_sdm.o_contador), v_actor);
+      else
+        v_resultado := 'aceptada';
+      end if;
+    end if;
 
-  v_res := ledger.ingerir(d.tenant_id, p_contenido, p_firma, 'ecdsa-p256-sha256', true, v_actor);
+    -- M2: tope de retenidos pendientes por dispositivo. Por encima se rechaza sin retener y sin
+    -- consumir la lectura de la placa, para que un dispositivo (por ejemplo, uno robado que declara
+    -- horas anteriores a su revocación) no llene la tabla ni la cola de revisión.
+    if v_motivo_ret is not null and (select count(*) from dispositivos.evento_retenido x
+          where x.tenant_id = d.tenant_id and x.dispositivo_id = d.id and x.estado = 'pendiente') >= c_tope_retenidos then
+      perform ledger.registrar_rechazo(d.tenant_id, 'retenidos_tope_excedido',
+        jsonb_build_object('device_id', d.id, 'event_id', c.event_id, 'tope', c_tope_retenidos), v_actor);
+      return jsonb_build_object('estado', 'rechazado', 'motivo', 'demasiados_retenidos');
+    end if;
+
+    if p.id is not null then
+      insert into dispositivos.lectura_placa (tenant_id, placa_id, epoca, contador, resultado, marcas, dispositivo_id, event_id)
+      values (d.tenant_id, p.id, v_sdm.o_epoca, v_sdm.o_contador, v_resultado, v_marcas, d.id, c.event_id);
+      if p.contador_max is null or v_sdm.o_contador > p.contador_max then
+        update dispositivos.placa set contador_max = v_sdm.o_contador, contador_max_en = v_ahora where id = p.id;
+      end if;
+    end if;
+
+    if v_motivo_ret is not null then
+      insert into dispositivos.evento_retenido (tenant_id, dispositivo_id, event_id, contenido, firma, actor, motivo,
+                                                placa_id, epoca, contador)
+      values (d.tenant_id, d.id, c.event_id, p_contenido, p_firma, v_actor, v_motivo_ret, p.id, v_epoca, v_contador)
+      returning * into v_ret;
+      perform ledger.registrar_rechazo(d.tenant_id, 'evento_retenido',
+        jsonb_build_object('id', v_ret.id, 'motivo', v_motivo_ret, 'device_id', d.id), v_actor);
+      return jsonb_build_object('estado', 'retenido', 'motivo', v_motivo_ret, 'id', v_ret.id);
+    end if;
+
+    v_res := ledger.ingerir(d.tenant_id, p_contenido, p_firma, 'ecdsa-p256-sha256', true, v_actor);
+  exception when sqlstate '22023' or sqlstate '42501' then
+    get stacked diagnostics v_codigo = returned_sqlstate, v_mensaje = message_text;
+    perform ledger.registrar_rechazo(d.tenant_id, 'evento_no_admitido',
+      jsonb_build_object('device_id', d.id, 'event_id', c.event_id, 'sqlstate', v_codigo, 'detalle', left(v_mensaje, 200)), v_actor);
+    return jsonb_build_object('estado', 'rechazado',
+      'motivo', case v_codigo when '22023' then 'contenido_no_valido' else 'sin_permiso' end);
+  end;
   if p.id is not null then
     v_res := v_res || jsonb_build_object('placa', jsonb_build_object('resultado', v_resultado, 'marcas', to_jsonb(v_marcas)));
   end if;
@@ -1408,8 +1525,8 @@ grant execute on function dispositivos.revisar_retenido(uuid, text) to authentic
 
 grant execute on function dispositivos.borde_clave(uuid) to kanten_borde;
 grant execute on function dispositivos.borde_canjear_alta(text, bytea, uuid) to kanten_borde;
-grant execute on function dispositivos.borde_estado(uuid, bytea) to kanten_borde;
-grant execute on function dispositivos.borde_confirmar_borrado(uuid, bytea) to kanten_borde;
+grant execute on function dispositivos.borde_estado(uuid, bytea, text) to kanten_borde;
+grant execute on function dispositivos.borde_confirmar_borrado(uuid, bytea, text) to kanten_borde;
 grant execute on function dispositivos.borde_ingerir(uuid, uuid, bytea, text, bytea) to kanten_borde;
 grant execute on function dispositivos.borde_provision_claves(uuid, boolean, bytea, uuid, uuid, text) to kanten_borde;
 grant execute on function dispositivos.borde_provision_confirmar(uuid, boolean, uuid, text) to kanten_borde;
@@ -1430,6 +1547,7 @@ alter table dispositivos.codigo_alta enable row level security;
 alter table dispositivos.placa enable row level security;
 alter table dispositivos.lectura_placa enable row level security;
 alter table dispositivos.evento_retenido enable row level security;
+alter table dispositivos.nonce_usado enable row level security;
 
 -- Dispositivos: el administrador y el dispatcher ven todos los del cliente; el supervisor, los de
 -- sus sedes; el operario, solo los suyos.
@@ -1455,4 +1573,9 @@ create policy lectura_placa_leer on dispositivos.lectura_placa for select to aut
                                  and p.sede_id = any (app.current_sedes())))));
 
 create policy evento_retenido_leer on dispositivos.evento_retenido for select to authenticated
+  using (app.en_mi_tenant(tenant_id) and app.current_rol() = 'admin_tenant');
+
+-- Valores aleatorios usados: sin permiso de lectura para la API (no hay GRANT). La política existe
+-- para que la tabla cumpla la regla de RLS con política; solo la usan las funciones del borde.
+create policy nonce_usado_leer on dispositivos.nonce_usado for select to authenticated
   using (app.en_mi_tenant(tenant_id) and app.current_rol() = 'admin_tenant');

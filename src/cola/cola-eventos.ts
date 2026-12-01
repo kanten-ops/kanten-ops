@@ -12,7 +12,12 @@
 //    la cadena se guardan en una sola escritura atómica.
 //  - Cifrado en reposo con ProveedorClave (AES-GCM, clave no exportable). El event_id va como dato
 //    asociado: un texto cifrado movido a otro registro no se descifra.
-//  - Estados pendiente, enviando, enviado y rechazado (con motivo). Un rechazo no bloquea la cola.
+//  - Estados pendiente, enviando, enviado, rechazado y retenido (estos dos con motivo). Ni un
+//    rechazo ni un retenido bloquean la cola. Un retenido (guardado aparte por el servidor para
+//    revisión humana) conserva su texto cifrado y no se reenvía solo: se reconsulta a petición
+//    (D-071, A1).
+//  - Ritmo: la cola no envía más de `maxPorMinuto` eventos por minuto (50 por defecto, por debajo
+//    de los 60 del servidor) y, si aun así el servidor pide esperar, espera lo que pide (D-071, A2).
 //  - Si la app se cierra a mitad de un envío, lo que quedó «enviando» vuelve a «pendiente» al
 //    reabrir y se reenvía; lo que el servidor ya tenía vuelve como duplicado.
 //  - Orden FIFO por dispositivo: se envía por device_seq y un lote no se adelanta a otro.
@@ -48,12 +53,15 @@ export interface Contadores {
   enviando: number;
   enviados: number;
   rechazados: number;
+  /** En revisión en el servidor: no bloquean ni se reenvían solos. */
+  retenidos: number;
 }
 
 export interface ResumenSincronizacion {
   enviados: number;
   duplicados: number;
   rechazados: number;
+  retenidos: number;
   /** Eventos que quedaron pendientes por un fallo pasajero. */
   reintentar: number;
   lotes: number;
@@ -63,6 +71,8 @@ export interface ResumenSincronizacion {
   omitido: boolean;
   /** Milisegundos hasta el próximo intento automático; 0 si no hay espera. */
   esperaMs: number;
+  /** Verdadero si se paró por el límite propio de eventos por minuto (no es un fallo). */
+  pausaPorRitmo: boolean;
 }
 
 export interface OpcionesCola {
@@ -79,6 +89,11 @@ export interface OpcionesCola {
   tamLote?: number;
   esperaBaseMs?: number;
   esperaMaxMs?: number;
+  /**
+   * Eventos como máximo por minuto. El servidor admite 60 por dispositivo (L1-S-32); 50 deja margen
+   * para el desfase de relojes y para otras peticiones del mismo dispositivo.
+   */
+  maxPorMinuto?: number;
 }
 
 interface Registro {
@@ -119,7 +134,7 @@ function aRecibo(r: Registro): Recibo {
     estado: r.estado,
     guardado_en: r.guardado_en,
     enviado_en: r.enviado_en,
-    motivo: r.estado === "rechazado" ? r.motivo : null,
+    motivo: r.estado === "rechazado" || r.estado === "retenido" ? r.motivo : null,
   };
 }
 
@@ -137,6 +152,9 @@ export class ColaEventos {
   readonly #tamLote: number;
   readonly #esperaBaseMs: number;
   readonly #esperaMaxMs: number;
+  readonly #maxPorMinuto: number;
+  /** Instantes de envío del último minuto, para no pasar de #maxPorMinuto. */
+  #envios: number[] = [];
   readonly #oyentes = new Set<() => void>();
   #fallosSeguidos = 0;
   #proximoIntento = 0;
@@ -153,6 +171,7 @@ export class ColaEventos {
     this.#tamLote = Math.max(1, o.tamLote ?? 25);
     this.#esperaBaseMs = o.esperaBaseMs ?? 2_000;
     this.#esperaMaxMs = o.esperaMaxMs ?? 5 * 60_000;
+    this.#maxPorMinuto = Math.max(1, o.maxPorMinuto ?? 50);
   }
 
   /** Abre la cola y devuelve a «pendiente» lo que quedó «enviando» si la app se cerró a mitad. */
@@ -230,7 +249,9 @@ export class ColaEventos {
    * fallo; con `forzar` (al volver la red o al pulsar «Enviar ahora») intenta en el acto.
    */
   async sincronizar(opciones: { forzar?: boolean } = {}): Promise<ResumenSincronizacion> {
-    const resumen: ResumenSincronizacion = { enviados: 0, duplicados: 0, rechazados: 0, reintentar: 0, lotes: 0, error: null, omitido: false, esperaMs: 0 };
+    const resumen: ResumenSincronizacion = {
+      enviados: 0, duplicados: 0, rechazados: 0, retenidos: 0, reintentar: 0, lotes: 0, error: null, omitido: false, esperaMs: 0, pausaPorRitmo: false,
+    };
     if (!opciones.forzar && this.esperaRestanteMs() > 0) {
       return { ...resumen, omitido: true, esperaMs: this.esperaRestanteMs() };
     }
@@ -238,10 +259,21 @@ export class ColaEventos {
       // Con el bloqueo de envío tomado nadie más envía: lo que esté «enviando» es de un cierre a mitad.
       await this.#recuperar();
       for (;;) {
-        const lote = await this.#almacen.listar<Registro>(COLECCION_EVENTOS, { indice: "pendiente", limite: this.#tamLote });
+        // Límite propio por minuto: si se agotó, se pausa sin contarlo como fallo (también con forzar).
+        const ahoraRitmo = this.#reloj.ahoraMs();
+        this.#envios = this.#envios.filter((t) => t > ahoraRitmo - 60_000);
+        const disponible = this.#maxPorMinuto - this.#envios.length;
+        const lote = await this.#almacen.listar<Registro>(COLECCION_EVENTOS, { indice: "pendiente", limite: Math.max(1, Math.min(this.#tamLote, disponible)) });
         if (lote.length === 0) {
           this.#fallosSeguidos = 0;
           this.#proximoIntento = 0;
+          break;
+        }
+        if (disponible <= 0) {
+          const espera = Math.max(1, (this.#envios[0] ?? ahoraRitmo) + 60_000 - ahoraRitmo);
+          this.#proximoIntento = ahoraRitmo + espera;
+          resumen.esperaMs = espera;
+          resumen.pausaPorRitmo = true;
           break;
         }
         resumen.lotes++;
@@ -274,8 +306,15 @@ export class ColaEventos {
         // Las respuestas pueden llegar en cualquier orden: se casan por event_id, nunca por posición.
         const porId = new Map<string, ResultadoEvento>();
         for (const x of resultados) if (x && typeof x.event_id === "string") porId.set(x.event_id, x);
+        // El límite propio cuenta como el servidor: lo nuevo que contesta. Un duplicado no cuenta
+        // (borde_ingerir lo reconoce antes de mirar el ritmo), un «reintentar» tampoco y lo que no
+        // llegó a contestarse no se sabe; si por eso se pasa, el servidor pide esperar y se espera.
+        for (const x of porId.values()) {
+          if (x.resultado === "creado" || x.resultado === "rechazado" || x.resultado === "retenido") this.#envios.push(ahora);
+        }
 
         let pasajero = errorLote !== null;
+        let esperaServidor = 0;
         const cierre = this.#reloj.ahoraMs();
         const ops = enCurso.map((r): OperacionAlmacen => {
           if (ilegibles.has(r.event_id)) {
@@ -292,6 +331,13 @@ export class ColaEventos {
             resumen.rechazados++;
             return poner({ ...r, estado: "rechazado", motivo: res.motivo ?? "rechazado" });
           }
+          if (res?.resultado === "retenido") {
+            // Guardado en el servidor para revisión humana. Se conserva el texto cifrado para poder
+            // reconsultarlo (el servidor solo lo reconoce por su contenido) y no se reenvía solo.
+            resumen.retenidos++;
+            return poner({ ...r, estado: "retenido", motivo: res.motivo ?? "retenido" });
+          }
+          if (res?.esperaMs !== undefined) esperaServidor = Math.max(esperaServidor, res.esperaMs);
           pasajero = true;
           resumen.reintentar++;
           return poner({ ...r, estado: "pendiente", motivo: res?.motivo ?? errorLote ?? "sin_respuesta" });
@@ -302,7 +348,8 @@ export class ColaEventos {
         if (pasajero) {
           this.#fallosSeguidos++;
           const tope = Math.min(this.#esperaMaxMs, this.#esperaBaseMs * 2 ** Math.min(this.#fallosSeguidos - 1, 30));
-          const espera = Math.round(tope / 2 + this.#azar() * (tope / 2));
+          // Si el servidor dijo cuánto esperar (ritmo), se espera al menos eso.
+          const espera = Math.max(esperaServidor, Math.round(tope / 2 + this.#azar() * (tope / 2)));
           this.#proximoIntento = this.#reloj.ahoraMs() + espera;
           resumen.error = errorLote ?? "fallo_pasajero_en_el_lote";
           resumen.esperaMs = espera;
@@ -328,10 +375,16 @@ export class ColaEventos {
   }
 
   async contadores(): Promise<Contadores> {
-    const [pendientes, enviando, enviados, rechazados] = await Promise.all(
-      (["pendiente", "enviando", "enviado", "rechazado"] as const).map((e) => this.#almacen.contar(COLECCION_EVENTOS, e)),
+    const [pendientes, enviando, enviados, rechazados, retenidos] = await Promise.all(
+      (["pendiente", "enviando", "enviado", "rechazado", "retenido"] as const).map((e) => this.#almacen.contar(COLECCION_EVENTOS, e)),
     );
-    return { pendientes: (pendientes ?? 0) + (enviando ?? 0), enviando: enviando ?? 0, enviados: enviados ?? 0, rechazados: rechazados ?? 0 };
+    return {
+      pendientes: (pendientes ?? 0) + (enviando ?? 0),
+      enviando: enviando ?? 0,
+      enviados: enviados ?? 0,
+      rechazados: rechazados ?? 0,
+      retenidos: retenidos ?? 0,
+    };
   }
 
   /** Últimos recibos, del más reciente al más antiguo. */
@@ -345,15 +398,36 @@ export class ColaEventos {
     return filas.map(aRecibo);
   }
 
+  /** Eventos en revisión en el servidor. */
+  async retenidos(limite = 50): Promise<Recibo[]> {
+    const filas = await this.#almacen.listar<Registro>(COLECCION_EVENTOS, { indice: "retenido", limite });
+    return filas.map(aRecibo);
+  }
+
   /**
    * Devuelve a la cola un evento rechazado, sin cambiar su contenido (por ejemplo, cuando se
    * restituye un permiso). Devuelve falso si no existe o no estaba rechazado.
    */
-  async reintentarRechazado(eventId: string): Promise<boolean> {
+  reintentarRechazado(eventId: string): Promise<boolean> {
+    return this.#devolverACola(eventId, "rechazado");
+  }
+
+  /**
+   * Vuelve a preguntar al servidor por un evento retenido, sin cambiar su contenido. No hay
+   * reintento automático: el servidor ya lo tiene guardado y contestaría lo mismo mientras siga en
+   * revisión. Se llama cuando la persona lo pide o cuando el servidor avisa de una decisión.
+   * Respuestas posibles: «retenido» otra vez, «duplicado» si se admitió (queda enviado) o
+   * «rechazado» con motivo retenido_descartado si se descartó.
+   */
+  reconsultarRetenido(eventId: string): Promise<boolean> {
+    return this.#devolverACola(eventId, "retenido");
+  }
+
+  async #devolverACola(eventId: string, desde: "rechazado" | "retenido"): Promise<boolean> {
     const hecho = await this.#bloqueo.ejecutar("envio", async () => {
       let despuesDe: string | undefined;
       for (;;) {
-        const filas = await this.#almacen.listar<Registro>(COLECCION_EVENTOS, { indice: "rechazado", limite: 200, despuesDe });
+        const filas = await this.#almacen.listar<Registro>(COLECCION_EVENTOS, { indice: desde, limite: 200, despuesDe });
         const r = filas.find((x) => x.event_id === eventId);
         if (r) {
           if (r.sobre === null) return false;

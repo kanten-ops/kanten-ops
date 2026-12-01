@@ -71,7 +71,9 @@ export interface Banco {
   reabrir(transporte?: TransporteEventos): Promise<ColaEventos>;
 }
 
-export async function crearBanco(o: { almacen?: ProveedorAlmacen; clave?: ProveedorClave; semilla?: number; tamLote?: number } = {}): Promise<Banco> {
+export async function crearBanco(
+  o: { almacen?: ProveedorAlmacen; clave?: ProveedorClave; semilla?: number; tamLote?: number; maxPorMinuto?: number } = {},
+): Promise<Banco> {
   const almacen = o.almacen ?? crearAlmacenMemoria();
   const clave = o.clave ?? crearClaveMemoria();
   const servidor = new ServidorSimulado();
@@ -80,7 +82,10 @@ export async function crearBanco(o: { almacen?: ProveedorAlmacen; clave?: Provee
   const deviceId = uuidV4();
   const azar = crearAzar((o.semilla ?? 1) + 1000);
   const abrir = (t: TransporteEventos = transporte) =>
-    ColaEventos.abrir({ almacen, clave, transporte: t, deviceId, reloj, azar, tamLote: o.tamLote ?? 10, esperaBaseMs: 1_000, esperaMaxMs: 60_000 });
+    ColaEventos.abrir({
+      almacen, clave, transporte: t, deviceId, reloj, azar, tamLote: o.tamLote ?? 10, esperaBaseMs: 1_000, esperaMaxMs: 60_000,
+      maxPorMinuto: o.maxPorMinuto,
+    });
   const cola = await abrir();
   return { cola, almacen, clave, servidor, transporte, reloj, deviceId, reabrir: abrir };
 }

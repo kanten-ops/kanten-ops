@@ -11,6 +11,7 @@ import { crearBanco, conFallos, datosEvento, esperarA, TRABAJADOR } from "./ayud
 import { desdeBase64, uuidV4 } from "./identificadores.ts";
 import { textoRecibo } from "./recibo.ts";
 import { crearAzar, ServidorSimulado, TransporteSimulado } from "./transporte-simulado.ts";
+import type { EventoSaliente, ResultadoEvento, TransporteEventos } from "./transporte.ts";
 
 let nBase = 0;
 const nombreBase = (b: string) => `${b}-${process.pid}-${++nBase}`;
@@ -31,7 +32,7 @@ test("encolar guarda sin red y devuelve un recibo pendiente con código corto", 
   assert.equal(r.estado, "pendiente");
   assert.match(r.codigo, /^[A-HJ-NP-Z2-9]{2}-[A-HJ-NP-Z2-9]{4}$/);
   assert.equal(textoRecibo(r, undefined, MADRID), "Guardado en tu móvil, pendiente de envío");
-  assert.deepEqual(await b.cola.contadores(), { pendientes: 1, enviando: 0, enviados: 0, rechazados: 0 });
+  assert.deepEqual(await b.cola.contadores(), { pendientes: 1, enviando: 0, enviados: 0, rechazados: 0, retenidos: 0 });
   assert.equal(b.servidor.recibidos, 0, "encolar no usa la red");
 });
 
@@ -82,7 +83,11 @@ test("orden FIFO: los eventos llegan al servidor en el orden en que se guardaron
   const ids: string[] = [];
   for (let i = 0; i < 60; i++) ids.push((await b.cola.encolar(datosEvento())).event_id);
   b.transporte.guion.push("red_caida", "ninguno", "caida_a_mitad", "respuesta_perdida", "ninguno", "caida_a_mitad");
-  for (let i = 0; i < 30 && (await b.cola.contadores()).pendientes > 0; i++) await b.cola.sincronizar({ forzar: true });
+  // Un minuto entre intentos: 60 eventos superan el límite propio de 50 por minuto (D-071).
+  for (let i = 0; i < 30 && (await b.cola.contadores()).pendientes > 0; i++) {
+    await b.cola.sincronizar({ forzar: true });
+    b.reloj.avanzar(60_000);
+  }
   assert.deepEqual(b.servidor.llegadas, ids, "primera llegada de cada evento en orden de device_seq");
   // Ningún lote contiene un evento posterior a uno pendiente que no vaya en el mismo lote.
   for (const lote of b.transporte.lotes) {
@@ -103,7 +108,7 @@ test("idempotencia: tras un éxito parcial, el reintento recibe «duplicado» y 
   const s2 = await b.cola.sincronizar({ forzar: true });
   assert.equal(s2.duplicados, procesados);
   assert.equal(s2.enviados, 10 - procesados);
-  assert.deepEqual(await b.cola.contadores(), { pendientes: 0, enviando: 0, enviados: 10, rechazados: 0 });
+  assert.deepEqual(await b.cola.contadores(), { pendientes: 0, enviando: 0, enviados: 10, rechazados: 0, retenidos: 0 });
   assert.equal(b.servidor.eventos.size, 10);
   assert.equal(b.servidor.rechazados, 0, "ningún reintento llevó un contenido distinto");
 });
@@ -124,7 +129,7 @@ test("5xx, 5xx tras procesar y 409 se reintentan sin pérdidas ni duplicados", a
   for (let i = 0; i < 12; i++) await b.cola.encolar(datosEvento());
   b.transporte.guion.push("error_5xx", "conflicto_409", "error_5xx_tras_procesar", "error_5xx");
   for (let i = 0; i < 20 && (await b.cola.contadores()).pendientes > 0; i++) await b.cola.sincronizar({ forzar: true });
-  assert.deepEqual(await b.cola.contadores(), { pendientes: 0, enviando: 0, enviados: 12, rechazados: 0 });
+  assert.deepEqual(await b.cola.contadores(), { pendientes: 0, enviando: 0, enviados: 12, rechazados: 0, retenidos: 0 });
   assert.equal(b.servidor.eventos.size, 12);
 });
 
@@ -150,7 +155,7 @@ test("un rechazo queda con su motivo y no bloquea a los siguientes", async () =>
   const s = await b.cola.sincronizar();
   assert.equal(s.rechazados, 1);
   assert.equal(s.error, null, "un rechazo no es un fallo pasajero");
-  assert.deepEqual(await b.cola.contadores(), { pendientes: 0, enviando: 0, enviados: 2, rechazados: 1 });
+  assert.deepEqual(await b.cola.contadores(), { pendientes: 0, enviando: 0, enviados: 2, rechazados: 1, retenidos: 0 });
   assert.ok(b.servidor.eventos.has(a.event_id) && b.servidor.eventos.has(c.event_id));
   const [r] = await b.cola.rechazados();
   assert.equal(r?.event_id, malo.event_id);
@@ -160,7 +165,7 @@ test("un rechazo queda con su motivo y no bloquea a los siguientes", async () =>
   b.servidor.rechazar = undefined;
   assert.equal(await b.cola.reintentarRechazado(malo.event_id), true);
   await b.cola.sincronizar({ forzar: true });
-  assert.deepEqual(await b.cola.contadores(), { pendientes: 0, enviando: 0, enviados: 3, rechazados: 0 });
+  assert.deepEqual(await b.cola.contadores(), { pendientes: 0, enviando: 0, enviados: 3, rechazados: 0, retenidos: 0 });
   assert.equal(await b.cola.reintentarRechazado(uuidV4()), false);
 });
 
@@ -209,10 +214,10 @@ test("cierre de la app a mitad de envío: al reabrir no se pierde ni se duplica 
   assert.ok(procesados > 0 && procesados < 20);
 
   const b = await abrir(new TransporteSimulado(servidor, 4)); // la app se vuelve a abrir
-  assert.deepEqual(await b.contadores(), { pendientes: 20, enviando: 0, enviados: 0, rechazados: 0 }, "lo que estaba «enviando» vuelve a pendiente");
+  assert.deepEqual(await b.contadores(), { pendientes: 20, enviando: 0, enviados: 0, rechazados: 0, retenidos: 0 }, "lo que estaba «enviando» vuelve a pendiente");
   const s = await b.sincronizar();
   assert.equal(s.duplicados, procesados);
-  assert.deepEqual(await b.contadores(), { pendientes: 0, enviando: 0, enviados: 20, rechazados: 0 });
+  assert.deepEqual(await b.contadores(), { pendientes: 0, enviando: 0, enviados: 20, rechazados: 0, retenidos: 0 });
   assert.equal(servidor.eventos.size, 20);
   assert.deepEqual(await servidor.problemasDeCadena(), []);
   // Un evento nuevo tras reabrir continúa la cadena del dispositivo.
@@ -297,7 +302,7 @@ test("purgar enviados conserva los más recientes y no toca los pendientes", asy
   await b.cola.sincronizar();
   await b.cola.encolar(datosEvento());
   assert.equal(await b.cola.purgarEnviados(3), 5);
-  assert.deepEqual(await b.cola.contadores(), { pendientes: 1, enviando: 0, enviados: 3, rechazados: 0 });
+  assert.deepEqual(await b.cola.contadores(), { pendientes: 1, enviando: 0, enviados: 3, rechazados: 0, retenidos: 0 });
   await b.cola.sincronizar();
   assert.deepEqual(await b.servidor.problemasDeCadena(), [], "purgar no afecta a la cadena");
 });
@@ -375,10 +380,13 @@ test("200 ciclos de caída y recuperación: cero pérdidas, cero duplicados y ca
 
   // Vuelve la red buena del todo.
   b.transporte.probabilidades = {};
-  for (let i = 0; i < 50 && (await cola.contadores()).pendientes > 0; i++) await cola.sincronizar({ forzar: true });
+  for (let i = 0; i < 50 && (await cola.contadores()).pendientes > 0; i++) {
+    await cola.sincronizar({ forzar: true });
+    b.reloj.avanzar(60_000); // el límite propio de 50 por minuto sigue activo (D-071)
+  }
 
   const c = await cola.contadores();
-  assert.deepEqual(c, { pendientes: 0, enviando: 0, enviados: guardados.size, rechazados: 0 });
+  assert.deepEqual(c, { pendientes: 0, enviando: 0, enviados: guardados.size, rechazados: 0, retenidos: 0 });
   assert.equal(b.servidor.eventos.size, guardados.size, "el servidor tiene exactamente los eventos guardados");
   for (const id of guardados) assert.ok(b.servidor.eventos.has(id), `falta ${id}`);
   assert.equal(b.servidor.rechazados, 0, "ningún reintento llevó contenido distinto");
@@ -386,4 +394,173 @@ test("200 ciclos de caída y recuperación: cero pérdidas, cero duplicados y ca
   assert.ok(guardados.size > 150, `eventos guardados: ${guardados.size}`);
   assert.ok(b.servidor.duplicados > 0, "hubo reenvíos reconocidos como duplicados");
   assert.ok(cierres > 0 && escriturasFallidas > 0, `cierres ${cierres}, escrituras fallidas ${escriturasFallidas}`);
+});
+
+// ---------------------------------------------------------------------------------------------
+// Correcciones de la revisión de seguridad de la 1.3 (D-071).
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Servidor con el límite de ritmo de dispositivos.borde_ingerir: 60 eventos nuevos por minuto y
+ * dispositivo; un reintento de un evento ya guardado no cuenta (la idempotencia va antes). Por
+ * encima contesta «reintentar» con la espera hasta que se abre la ventana, como la función de borde.
+ */
+class TransporteConRitmo implements TransporteEventos {
+  inicio: number | null = null;
+  n = 0;
+  excesos = 0;
+  readonly servidor: ServidorSimulado;
+  readonly reloj: { ahoraMs(): number };
+  readonly limite: number;
+  constructor(servidor: ServidorSimulado, reloj: { ahoraMs(): number }, limite = 60) {
+    this.servidor = servidor;
+    this.reloj = reloj;
+    this.limite = limite;
+  }
+  async enviar(lote: readonly EventoSaliente[]): Promise<ResultadoEvento[]> {
+    const fuera: ResultadoEvento[] = [];
+    for (const ev of lote) {
+      if (!this.servidor.eventos.has(ev.event_id)) {
+        const ahora = this.reloj.ahoraMs();
+        if (this.inicio === null || this.inicio <= ahora - 60_000) {
+          this.inicio = ahora;
+          this.n = 1;
+        } else if (this.n >= this.limite) {
+          this.excesos++;
+          // La función de borde se detiene en el primer pasajero: los siguientes vuelven sin resultado.
+          fuera.push({ event_id: ev.event_id, resultado: "reintentar", motivo: "ritmo_excedido", esperaMs: this.inicio + 60_000 - ahora });
+          break;
+        } else {
+          this.n++;
+        }
+      }
+      fuera.push(this.servidor.procesar(ev));
+    }
+    return fuera;
+  }
+}
+
+async function subirTodo(b: { cola: ColaEventos; reloj: { avanzar(ms: number): void } }, maxVueltas = 200) {
+  let vueltas = 0;
+  while ((await b.cola.contadores()).pendientes > 0 && vueltas++ < maxVueltas) {
+    await b.cola.sincronizar();
+    b.reloj.avanzar(Math.max(b.cola.esperaRestanteMs(), 1_000));
+  }
+}
+
+test("A2: 150 eventos acumulados sin red suben todos, sin ningún rechazo, sin superar el ritmo del servidor", async () => {
+  const b = await crearBanco();
+  const t = new TransporteConRitmo(b.servidor, b.reloj);
+  const cola = await b.reabrir(t);
+  for (let i = 0; i < 150; i++) await cola.encolar(datosEvento({ event_type: i % 2 ? "salida" : "entrada" }));
+  const inicio = b.reloj.ahoraMs();
+  const primera = await cola.sincronizar({ forzar: true });
+  assert.equal(primera.pausaPorRitmo, true, "la cola se pausa sola al llegar a su límite por minuto");
+  assert.equal(primera.error, null, "pausar por ritmo no es un fallo");
+  assert.ok(primera.esperaMs > 0 && primera.esperaMs <= 60_000);
+  await subirTodo({ cola, reloj: b.reloj });
+  assert.deepEqual(await cola.contadores(), { pendientes: 0, enviando: 0, enviados: 150, rechazados: 0, retenidos: 0 });
+  assert.equal(b.servidor.eventos.size, 150);
+  assert.equal(b.servidor.rechazados, 0);
+  assert.equal(t.excesos, 0, "con la pausa propia, el servidor nunca tiene que frenar");
+  assert.ok(b.reloj.ahoraMs() - inicio >= 2 * 60_000, "150 a 50 por minuto exigen al menos tres ventanas");
+  assert.deepEqual(await b.servidor.problemasDeCadena(), []);
+});
+
+test("A2: sin pausa propia (otra versión de la app), el «reintentar» del servidor tampoco pierde ni rechaza nada", async () => {
+  const b = await crearBanco({ maxPorMinuto: Number.POSITIVE_INFINITY });
+  const t = new TransporteConRitmo(b.servidor, b.reloj);
+  const cola = await b.reabrir(t);
+  for (let i = 0; i < 150; i++) await cola.encolar(datosEvento());
+  const primera = await cola.sincronizar({ forzar: true });
+  assert.equal(primera.rechazados, 0);
+  assert.ok(primera.reintentar > 0 && primera.esperaMs >= 1_000, "espera lo que dice el servidor");
+  await subirTodo({ cola, reloj: b.reloj });
+  assert.ok(t.excesos > 0, "el servidor frenó");
+  assert.deepEqual(await cola.contadores(), { pendientes: 0, enviando: 0, enviados: 150, rechazados: 0, retenidos: 0 });
+  assert.equal(b.servidor.eventos.size, 150);
+});
+
+test("A1: un retenido no bloquea la cola, queda con su motivo y no se reenvía solo hasta que se pide", async () => {
+  const b = await crearBanco();
+  let decision: "retenido" | "duplicado" | "descartado" = "retenido";
+  const vistos: string[] = [];
+  let retenidoId = "";
+  const t: TransporteEventos = {
+    async enviar(lote) {
+      return lote.map((ev) => {
+        vistos.push(ev.event_id);
+        if (ev.event_id !== retenidoId) return b.servidor.procesar(ev);
+        if (decision === "retenido") return { event_id: ev.event_id, resultado: "retenido", motivo: "contador_menor" };
+        if (decision === "descartado") return { event_id: ev.event_id, resultado: "rechazado", motivo: "retenido_descartado" };
+        return { ...b.servidor.procesar(ev), resultado: "duplicado" };
+      });
+    },
+  };
+  const cola = await b.reabrir(t);
+  const a = await cola.encolar(datosEvento());
+  const r = await cola.encolar(datosEvento({ declared_metodo: "nfc_sdm", sdm: `${"0a".repeat(16)}:${"0b".repeat(8)}` }));
+  retenidoId = r.event_id;
+  const c = await cola.encolar(datosEvento({ event_type: "salida" }));
+  const s = await cola.sincronizar();
+  assert.equal(s.retenidos, 1);
+  assert.equal(s.error, null, "un retenido no es un fallo pasajero");
+  assert.equal(cola.esperaRestanteMs(), 0, "ni activa la espera exponencial");
+  assert.ok(b.servidor.eventos.has(a.event_id) && b.servidor.eventos.has(c.event_id), "el anterior y el siguiente se envían");
+  assert.deepEqual(await cola.contadores(), { pendientes: 0, enviando: 0, enviados: 2, rechazados: 0, retenidos: 1 });
+  const [ret] = await cola.retenidos();
+  assert.deepEqual([ret?.event_id, ret?.estado, ret?.motivo], [r.event_id, "retenido", "contador_menor"]);
+  assert.equal(textoRecibo(ret!), "Guardado en tu móvil, en revisión en el servidor");
+  // Sin reintento automático: otra sincronización no lo vuelve a enviar.
+  const antes = vistos.length;
+  await cola.encolar(datosEvento());
+  await cola.sincronizar({ forzar: true });
+  assert.equal(vistos.filter((x) => x === r.event_id).length, 1, "el retenido se envió una sola vez");
+  assert.equal(vistos.length, antes + 1);
+  // Reconsulta a petición: sigue en revisión, después lo admiten (duplicado) y queda enviado.
+  assert.equal(await cola.reconsultarRetenido(r.event_id), true);
+  await cola.sincronizar({ forzar: true });
+  assert.equal((await cola.contadores()).retenidos, 1, "si sigue en revisión, vuelve a retenido");
+  decision = "duplicado";
+  assert.equal(await cola.reconsultarRetenido(r.event_id), true);
+  await cola.sincronizar({ forzar: true });
+  assert.deepEqual(await cola.contadores(), { pendientes: 0, enviando: 0, enviados: 4, rechazados: 0, retenidos: 0 });
+  assert.equal(await cola.reconsultarRetenido(r.event_id), false, "un enviado ya no es un retenido");
+});
+
+test("A1: un retenido que el administrador descarta acaba rechazado con su motivo al reconsultar", async () => {
+  const b = await crearBanco();
+  let descartado = false;
+  const t: TransporteEventos = {
+    async enviar(lote) {
+      return lote.map((ev) =>
+        descartado
+          ? { event_id: ev.event_id, resultado: "rechazado" as const, motivo: "retenido_descartado" }
+          : { event_id: ev.event_id, resultado: "retenido" as const, motivo: "previo_a_revocacion" },
+      );
+    },
+  };
+  const cola = await b.reabrir(t);
+  const r = await cola.encolar(datosEvento());
+  await cola.sincronizar();
+  descartado = true;
+  assert.equal(await cola.reconsultarRetenido(r.event_id), true);
+  await cola.sincronizar({ forzar: true });
+  const [x] = await cola.rechazados();
+  assert.deepEqual([x?.event_id, x?.motivo], [r.event_id, "retenido_descartado"]);
+});
+
+test("A2: los intentos sin red y los duplicados no gastan el cupo por minuto, como en el servidor", async () => {
+  const b = await crearBanco({ tamLote: 25 });
+  for (let i = 0; i < 50; i++) await b.cola.encolar(datosEvento());
+  for (let i = 0; i < 4; i++) {
+    b.transporte.guion.push("red_caida");
+    await b.cola.sincronizar({ forzar: true });
+  }
+  b.transporte.guion.push("respuesta_perdida");
+  await b.cola.sincronizar({ forzar: true });
+  const s = await b.cola.sincronizar({ forzar: true });
+  assert.equal(s.pausaPorRitmo, false, "cuatro caídas y una respuesta perdida no agotan el cupo");
+  assert.deepEqual(await b.cola.contadores(), { pendientes: 0, enviando: 0, enviados: 50, rechazados: 0, retenidos: 0 });
+  assert.ok(s.duplicados > 0, "lo procesado sin respuesta vuelve como duplicado sin contar");
 });

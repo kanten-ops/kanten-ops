@@ -62,6 +62,22 @@ MUTANTES = [
     ("lecturas de placa modificables",
      "create trigger solo_insercion_fila before update or delete on dispositivos.lectura_placa\n  for each row execute function dispositivos.rechazar_modificacion();",
      ""),
+    # Correcciones de la revisión de seguridad (D-071).
+    ("A1: retenido descartado contesta retenido para siempre", "if v_ret.estado = 'descartado' then", "if false then"),
+    ("A2: ritmo excedido como rechazo definitivo",
+     "return jsonb_build_object('estado', 'reintentar', 'motivo', 'ritmo_excedido',",
+     "return jsonb_build_object('estado', 'rechazado', 'motivo', 'ritmo_excedido',"),
+    ("A3: errores del libro salen como excepción",
+     "exception when sqlstate '22023' or sqlstate '42501' then\n    get stacked",
+     "exception when sqlstate 'P9999' then\n    get stacked"),
+    ("A3: trabajador desconocido sin rechazo propio",
+     "return jsonb_build_object('estado', 'rechazado', 'motivo', 'trabajador_desconocido');", "null;"),
+    ("A3: zona ajena sin rechazo propio", "if not v_zona_ok and not (j ? 'sdm') then", "if false then"),
+    ("M2: sin tope de retenidos", ") >= c_tope_retenidos then", ") >= 1000000 then"),
+    ("M4: placa de otra sede aceptada",
+     "if v_sede_placa is not null and w.sede_id is not null and v_sede_placa <> w.sede_id then", "if false then"),
+    ("M1: valor aleatorio repetible", "  if n = 0 then\n    perform ledger.registrar_rechazo(p_tenant, 'nonce_repetido',",
+     "  if false then\n    perform ledger.registrar_rechazo(p_tenant, 'nonce_repetido',"),
 ]
 
 

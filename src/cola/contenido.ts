@@ -1,17 +1,18 @@
-// Contenido de un evento de aparato según el contrato cerrado de ledger.extraer
-// (supabase/migrations/20261127000100_libro_inmutable.sql). La cola lo valida al encolar para que
+// Contenido de un evento de aparato según el contrato cerrado de ledger.extraer en su última
+// definición (supabase/migrations/20261201000100_dispositivos.sql, que añade sdm a la de
+// 20261127000100_libro_inmutable.sql). La cola lo valida al encolar para que
 // un evento mal formado falle en el momento, delante de la persona, y no días después en el
 // servidor. La validación del servidor sigue siendo la que manda; esta es una copia para avisar
 // antes. Si la migración cambia, hay que cambiar esto (lo vigila la prueba del contrato).
 import { UUID_MINUSCULAS } from "./identificadores.ts";
 
-/** Claves que admite ledger.extraer, en el mismo orden que la migración. */
+/** Claves que admite la última ledger.extraer, en el mismo orden que la migración. */
 export const CLAVES_PERMITIDAS = [
   "event_id", "origen", "device_id", "device_seq", "device_prev_hash", "boot_id", "t_mono",
   "worker_ref", "zona_id", "event_type", "schema_version", "t_wall", "declared_time_quality",
   "declared_metodo", "declared_g_level", "declared_attestation_level", "corrige_event_id", "anchor_type", "anchor_proof",
   "time_anchor_id", "pos_commit", "geocerca", "precision_m", "edad_s", "trust_score",
-  "trust_reasons", "rules_version",
+  "trust_reasons", "rules_version", "sdm",
 ] as const;
 
 export const MAX_BYTES_CONTENIDO = 8192;
@@ -38,6 +39,12 @@ export interface DatosEvento {
   trust_score?: number;
   trust_reasons?: string[];
   rules_version?: number;
+  /**
+   * Mensaje SUN de una placa NTAG 424 DNA: PICCData cifrado y MAC truncado, en hexadecimal minúsculo
+   * (32 y 16 caracteres separados por «:»). Va siempre con declared_metodo «nfc_sdm», como exige
+   * dispositivos.borde_ingerir; el teléfono no lo descifra, solo lo transporta firmado.
+   */
+  sdm?: string;
 }
 
 /** Campos que pone la cola. */
@@ -109,6 +116,10 @@ export function componerContenido(datos: DatosEvento, aparato: CamposAparato): s
   for (const k of ["precision_m", "edad_s", "trust_score", "rules_version"]) {
     if (todo[k] !== undefined) exigir(entero(todo[k], 0, 999_999_999), `Campo ${k} debe ser un entero no negativo`);
   }
+  if (todo.sdm !== undefined) {
+    exigir(typeof todo.sdm === "string" && /^[0-9a-f]{32}:[0-9a-f]{16}$/.test(todo.sdm), "sdm debe ser PICCData y MAC en hexadecimal (32:16)");
+  }
+  exigir((todo.declared_metodo === "nfc_sdm") === (todo.sdm !== undefined), "El método nfc_sdm y el mensaje de placa van siempre juntos");
   if (todo.trust_reasons !== undefined) {
     const r = todo.trust_reasons;
     exigir(Array.isArray(r) && r.length <= 20 && r.every((x) => typeof x === "string" && /^[a-z0-9_.]{1,64}$/.test(x)), "trust_reasons no es válido");

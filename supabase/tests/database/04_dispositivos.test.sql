@@ -477,13 +477,13 @@ create function tests.estado_dev(p uuid) returns jsonb language plpgsql as $$
 declare r jsonb; v_h bytea;
 begin
   reset role; select huella into v_h from dispositivos.dispositivo where id = p;
-  set local role kanten_borde; r := dispositivos.borde_estado(p, v_h); reset role; return r;
+  set local role kanten_borde; r := dispositivos.borde_estado(p, v_h, replace(gen_random_uuid()::text, '-', '')); reset role; return r;
 end $$;
 create function tests.confirmar_borrado(p uuid) returns jsonb language plpgsql as $$
 declare r jsonb; v_h bytea;
 begin
   reset role; select huella into v_h from dispositivos.dispositivo where id = p;
-  set local role kanten_borde; r := dispositivos.borde_confirmar_borrado(p, v_h); reset role; return r;
+  set local role kanten_borde; r := dispositivos.borde_confirmar_borrado(p, v_h, replace(gen_random_uuid()::text, '-', '')); reset role; return r;
 end $$;
 select is(tests.estado_dev(tests.d('dev_op_a')) - 'x', '{"orden": "borrar_datos_app", "estado": "revocado", "alcance": "solo_datos_de_la_aplicacion"}'::jsonb,
   'al reconectar recibe la orden; en un móvil personal solo alcanza a los datos de la aplicación (D-054)');
@@ -741,6 +741,114 @@ select is((ledger.verificar_auditoria(tests.id('tenant-a'))) ->> 'ok', 'true', '
 select is((ledger.verificar_auditoria(tests.id('tenant-b'))) ->> 'ok', 'true', 'y la de B');
 select is((select count(*) from ledger.evento where tenant_id = tests.id('tenant-a') and metodo_declarado = 'nfc_sdm' and not firma_verificada),
   0::bigint, 'ningún fichaje con placa entró en el libro sin firma verificada');
+
+-- ===========================================================================================
+-- Correcciones de la revisión de seguridad de la 1.3 (D-071). Cada bloque falla con la migración
+-- anterior a la corrección y pasa con la corregida.
+-- ===========================================================================================
+create function tests.ayer() returns jsonb language sql stable as $$
+  select jsonb_build_object('t_wall', to_char((now() - interval '1 day') at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')) $$;
+
+-- A1: un retenido es un estado propio. Pendiente contesta «retenido»; descartado deja de serlo.
+select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.evp('t4', 'a1', tests.d('dev_kiosco_a'), 22, 'a1_e1_c201'))) ->> 'estado',
+  'retenido', 'A1: el reintento de un retenido pendiente contesta retenido, sin consumir ritmo ni contador');
+select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.evp('p7', 'a1', tests.d('dev_kiosco_a'), 6, 'a1_e1_c3'))) ->> 'motivo',
+  'retenido_descartado', 'A1: el reintento de un retenido que un administrador descartó contesta rechazado con motivo');
+select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.evp('p5', 'a1', tests.d('dev_kiosco_a'), 4, 'a1_e1_c4'))) ->> 'estado',
+  'duplicado', 'A1: y el de un retenido admitido contesta duplicado, porque ya está en el libro');
+
+-- A2: el exceso de ritmo es pasajero y dice cuánto esperar.
+savepoint s_ritmo2;
+update dispositivos.dispositivo set ventana_inicio = clock_timestamp(), ventana_n = 60 where id = tests.d('dev_admin_a');
+insert into tests.k values ('ritmo2', tests.bi('admin_tenant-a', tests.d('dev_admin_a'), tests.ev('r2_61', 'a2', tests.d('dev_admin_a'), 61))::text);
+select is((select v::jsonb ->> 'estado' from tests.k where n = 'ritmo2'), 'reintentar',
+  'A2: superar el ritmo no es un rechazo definitivo: el servidor pide reintentar');
+select is((select v::jsonb ->> 'motivo' from tests.k where n = 'ritmo2'), 'ritmo_excedido', 'con el motivo ritmo_excedido');
+select ok((select (v::jsonb ->> 'espera_s')::int between 1 and 60 from tests.k where n = 'ritmo2'),
+  'y los segundos que faltan para que la ventana se abra');
+select is(tests.n_alertas('a', 'ritmo_excedido'), 1::bigint, 'el exceso sigue quedando registrado');
+update dispositivos.dispositivo set ventana_inicio = clock_timestamp() - interval '2 minutes' where id = tests.d('dev_admin_a');
+select is((tests.bi('admin_tenant-a', tests.d('dev_admin_a'), tests.ev('r2_61', 'a2', tests.d('dev_admin_a'), 61))) ->> 'estado', 'creado',
+  'A2: el mismo evento, reenviado tras la espera, entra en el libro');
+rollback to savepoint s_ritmo2;
+
+-- A3: los errores definitivos de la base vuelven como rechazo con motivo, no como excepción.
+-- tests.bi_o_error devuelve el SQLSTATE en lugar de abortar, para que la regresión falle aquí.
+create function tests.bi_o_error(p_user text, p_dev uuid, p_cont text) returns jsonb language plpgsql as $$
+begin
+  return tests.bi(p_user, p_dev, p_cont);
+exception when others then
+  reset role;
+  return jsonb_build_object('estado', 'excepcion', 'motivo', sqlstate);
+end $$;
+select is((tests.bi_o_error('admin_tenant-a', tests.d('dev_admin_a'), tests.ev('x1', 'a1', tests.d('dev_admin_a'), 70,
+            jsonb_build_object('worker_ref', md5('worker-inexistente')::uuid)))) ->> 'motivo',
+  'trabajador_desconocido', 'A3: un worker_ref inexistente se rechaza con motivo, sin el 42501 que el borde convertía en 500');
+select is((tests.bi_o_error('admin_tenant-a', tests.d('dev_admin_a'), tests.ev('x2', 'a1', tests.d('dev_admin_a'), 71,
+            jsonb_build_object('zona_id', tests.id('zona-b1'))))) ->> 'motivo',
+  'zona_no_valida', 'A3: una zona de otro cliente también');
+select is((tests.bi_o_error('admin_tenant-a', tests.d('dev_admin_a'), tests.ev('x3', 'a1', tests.d('dev_admin_a'), 72,
+            jsonb_build_object('zona_id', tests.id('zona-a2'))))) ->> 'motivo',
+  'zona_no_valida', 'A3: y una zona de una sede que no es la del trabajador');
+select is((tests.bi_o_error('admin_tenant-a', tests.d('dev_admin_a'), tests.ev('x4', 'a1', tests.d('dev_admin_a'), 73,
+            jsonb_build_object('corrige_event_id', md5('evento-inexistente')::uuid)))) ->> 'motivo',
+  'contenido_no_valido', 'A3: un 22023 del libro (corregir un evento inexistente) vuelve como rechazo definitivo');
+select is(tests.n_alertas('a', 'evento_no_admitido'), 1::bigint, 'y queda registrado con su código');
+select is((select count(*) from ledger.evento where event_id in (md5('ev13:x1')::uuid, md5('ev13:x2')::uuid, md5('ev13:x3')::uuid, md5('ev13:x4')::uuid)),
+  0::bigint, 'ninguno de los cuatro entra en el libro');
+
+-- M4: una placa de otra sede no vale para un trabajador de otra sede, aunque el evento no declare zona.
+savepoint s_sede;
+select is((tests.bi('admin_tenant-a', tests.d('dev_admin_a'), tests.evp('y1', 'a2', tests.d('dev_admin_a'), 80, 'a1_e2_c3'))) ->> 'motivo',
+  'sede_distinta_de_la_placa', 'M4: un nfc_sdm sin zona con la placa de otra sede se rechaza');
+select is((select count(*) from dispositivos.lectura_placa where placa_id = tests.pl('a1') and epoca = 2 and contador = 3), 0::bigint,
+  'y la lectura de la placa no se consume');
+select is(tests.n_alertas('a', 'placa_de_otra_sede'), 1::bigint, 'y alerta');
+select is((tests.bi('admin_tenant-a', tests.d('dev_admin_a'), tests.evp('y2', 'a1', tests.d('dev_admin_a'), 81, 'a1_e2_c3'))) ->> 'estado',
+  'creado', 'la misma lectura vale para un trabajador de la sede de la placa');
+rollback to savepoint s_sede;
+
+-- M2: tope de retenidos pendientes por dispositivo.
+savepoint s_tope;
+insert into dispositivos.evento_retenido (tenant_id, dispositivo_id, event_id, contenido, firma, actor, motivo)
+  select tests.id('tenant-a'), tests.d('dev_op_a'), md5('tope:' || i)::uuid, '{}', sha256('\x01'::bytea) || sha256('\x02'::bytea), null, 'previo_a_revocacion'
+    from generate_series(1, 49 - (select count(*)::int from dispositivos.evento_retenido
+                                    where dispositivo_id = tests.d('dev_op_a') and estado = 'pendiente')) i;
+select is((tests.bi('operario-a', tests.d('dev_op_a'), tests.ev('z1', 'a1', tests.d('dev_op_a'), 90, tests.ayer()))) ->> 'estado',
+  'retenido', 'M2: por debajo del tope, un evento previo a la revocación se retiene');
+select is((tests.bi('operario-a', tests.d('dev_op_a'), tests.evp('z2', 'a1', tests.d('dev_op_a'), 91, 'a1_e2_c3', tests.ayer()))) ->> 'motivo',
+  'demasiados_retenidos', 'M2: con 50 retenidos pendientes, el siguiente se rechaza sin retenerlo');
+select is((select count(*) from dispositivos.evento_retenido where dispositivo_id = tests.d('dev_op_a') and estado = 'pendiente'), 50::bigint,
+  'los retenidos pendientes no pasan del tope');
+select is((select count(*) from dispositivos.lectura_placa where placa_id = tests.pl('a1') and epoca = 2 and contador = 3), 0::bigint,
+  'el rechazado no consume la lectura de la placa');
+select is(tests.n_alertas('a', 'retenidos_tope_excedido'), 1::bigint, 'y alerta');
+rollback to savepoint s_tope;
+
+-- M1: valores aleatorios de un solo uso en /estado y /borrado.
+create function tests.estado_n(p uuid, p_nonce text, p_borrar boolean default false) returns jsonb language plpgsql as $$
+declare r jsonb; v_h bytea;
+begin
+  reset role; select huella into v_h from dispositivos.dispositivo where id = p;
+  set local role kanten_borde;
+  if p_borrar then r := dispositivos.borde_confirmar_borrado(p, v_h, p_nonce);
+  else r := dispositivos.borde_estado(p, v_h, p_nonce); end if;
+  reset role; return r;
+end $$;
+select is((tests.estado_n(tests.d('dev_kiosco_a'), 'nonce-fijo-0123456789')) ->> 'estado', 'activo',
+  'M1: una consulta de estado con un valor aleatorio nuevo se atiende');
+select is((tests.estado_n(tests.d('dev_kiosco_a'), 'nonce-fijo-0123456789')) ->> 'motivo', 'nonce_repetido',
+  'M1: la misma consulta repetida se rechaza');
+select is(tests.n_alertas('a', 'nonce_repetido'), 1::bigint, 'y la repetición queda registrada');
+select is((tests.estado_n(tests.d('dev_kiosco_a'), 'corto')) ->> 'motivo', 'nonce_no_valido', 'un valor mal formado no se admite');
+select is((tests.estado_n(tests.d('dev_op_a'), 'nonce-borrado-0123456789', true)) ->> 'estado', 'confirmado',
+  'M1: la confirmación de borrado con un valor nuevo se atiende');
+select is((tests.estado_n(tests.d('dev_op_a'), 'nonce-borrado-0123456789', true)) ->> 'motivo', 'nonce_repetido',
+  'M1: y una confirmación grabada no se puede repetir');
+update dispositivos.nonce_usado set usado_en = clock_timestamp() - interval '16 minutes' where dispositivo_id = tests.d('dev_kiosco_a');
+select is((tests.estado_n(tests.d('dev_kiosco_a'), 'nonce-otro-0123456789')) ->> 'estado', 'activo', 'otra consulta con otro valor se atiende');
+select is((select count(*) from dispositivos.nonce_usado where dispositivo_id = tests.d('dev_kiosco_a')), 1::bigint,
+  'y los valores con más de quince minutos, fuera del margen de cinco que admite el borde, se purgan');
 
 select * from finish();
 rollback;

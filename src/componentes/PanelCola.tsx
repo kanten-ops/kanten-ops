@@ -101,7 +101,9 @@ export default function PanelCola() {
           ? `${t("enviado")} ${new Date(ultimo.enviado_en).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", hour12: false })}`
           : ultimo.estado === "rechazado"
             ? t("rechazado")
-            : t("pendiente")
+            : ultimo.estado === "retenido"
+              ? t("retenido")
+              : t("pendiente")
       }`
     : t("sinEventos");
 
@@ -115,6 +117,7 @@ export default function PanelCola() {
         <li>{t("pendientes", { n: contadores?.pendientes ?? "…" })}</li>
         <li>{t("enviados", { n: contadores?.enviados ?? "…" })}</li>
         <li>{t("rechazados", { n: contadores?.rechazados ?? "…" })}</li>
+        <li>{t("retenidos", { n: contadores?.retenidos ?? "…" })}</li>
       </ul>
       <div role="status" aria-live="polite" data-testid="recibo-cola" style={{ border: "1px solid #ccc", borderRadius: 8, padding: "0.6rem" }}>
         {ultimo && (

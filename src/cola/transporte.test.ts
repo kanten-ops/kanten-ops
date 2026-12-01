@@ -95,3 +95,37 @@ test("fetch admite el cuerpo de la función de borde y su motivo de rechazo", as
 test("sin destino configurado, el transporte falla y todo queda pendiente", async () => {
   await assert.rejects(transporteSinDestino.enviar([ev(1)]), ErrorTransporte);
 });
+
+// Correcciones de la revisión de seguridad de la 1.3 (D-071), contra las respuestas de
+// dispositivos.borde_ingerir y de la función de borde (supabase/functions/_shared/firma.ts).
+test("A1: «retenido» de borde_ingerir es un estado propio con motivo, no una respuesta desconocida", () => {
+  const r = interpretarRespuesta("e", 200, { estado: "retenido", motivo: "contador_menor", id: "0f0e0d0c-0b0a-4908-8706-050403020100" });
+  assert.deepEqual([r.resultado, r.motivo], ["retenido", "contador_menor"]);
+});
+
+test("A2: el exceso de ritmo es pasajero y trae la espera, en el cuerpo o en Retry-After", () => {
+  const cuerpo = interpretarRespuesta("e", 200, { estado: "reintentar", motivo: "ritmo_excedido", espera_s: 12 });
+  assert.deepEqual([cuerpo.resultado, cuerpo.motivo, cuerpo.esperaMs], ["reintentar", "ritmo_excedido", 12_000]);
+  const cabecera = interpretarRespuesta("e", 429, { estado: "reintentar", motivo: "ritmo_excedido" }, "30");
+  assert.deepEqual([cabecera.resultado, cabecera.esperaMs], ["reintentar", 30_000]);
+  assert.equal(interpretarRespuesta("e", 429, null, "mañana").esperaMs, undefined, "una cabecera ilegible no inventa una espera");
+});
+
+test("A3: los 4xx definitivos de la función de borde se marcan rechazados con su motivo", () => {
+  const r = interpretarRespuesta("e", 422, { estado: "rechazado", motivo: "contenido_no_valido" });
+  assert.deepEqual([r.resultado, r.motivo], ["rechazado", "contenido_no_valido"]);
+  assert.equal(interpretarRespuesta("e", 403, { estado: "rechazado", motivo: "sin_permiso" }).resultado, "rechazado");
+  assert.equal(interpretarRespuesta("e", 500, { estado: "error" }).resultado, "reintentar", "un 500 sin código sigue siendo pasajero");
+});
+
+test("fetch: un retenido no detiene el lote y un 429 sí, con la espera de Retry-After", async () => {
+  const conRetry = new Response(JSON.stringify({ estado: "reintentar", motivo: "ritmo_excedido", espera_s: 7 }), {
+    status: 429,
+    headers: { "content-type": "application/json", "retry-after": "7" },
+  });
+  const { f, llamadas } = fetchFalso([json(200, { estado: "retenido", motivo: "contador_menor" }), json(200, { estado: "creado" }), conRetry, json(200, { estado: "creado" })]);
+  const r = await crearTransporteFetch({ url: "u", fetch: f, perfil: null }).enviar([ev(1), ev(2), ev(3), ev(4)]);
+  assert.equal(llamadas.length, 3);
+  assert.deepEqual(r.map((x) => x.resultado), ["retenido", "creado", "reintentar"]);
+  assert.equal(r[2]?.esperaMs, 7_000);
+});

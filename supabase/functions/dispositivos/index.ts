@@ -19,7 +19,7 @@
 import postgres from 'npm:postgres@3.4.5';
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import {
-  altaDispositivo, base64aBytes, consultarEstado, registrarEvento, type Dependencias, type Usuario,
+  altaDispositivo, base64aBytes, consultarEstado, registrarEvento, respuestaDeErrorBase, type Dependencias, type Usuario,
 } from '../_shared/firma.ts';
 import { deHex } from '../_shared/sdm.ts';
 
@@ -55,9 +55,9 @@ const dep: Dependencias = {
     (await tx((t) => t`select dispositivos.borde_canjear_alta(${codigo}, ${spki}, ${usuario}::uuid) r`))[0]?.r,
   ingerir: async (usuario, id, huella, contenido, firma) =>
     (await tx((t) => t`select dispositivos.borde_ingerir(${usuario}::uuid, ${id}::uuid, ${huella}, ${contenido}, ${firma}) r`))[0]?.r,
-  estado: async (id, huella) => (await tx((t) => t`select dispositivos.borde_estado(${id}::uuid, ${huella}) r`))[0]?.r,
-  confirmarBorrado: async (id, huella) =>
-    (await tx((t) => t`select dispositivos.borde_confirmar_borrado(${id}::uuid, ${huella}) r`))[0]?.r,
+  estado: async (id, huella, nonce) => (await tx((t) => t`select dispositivos.borde_estado(${id}::uuid, ${huella}, ${nonce}) r`))[0]?.r,
+  confirmarBorrado: async (id, huella, nonce) =>
+    (await tx((t) => t`select dispositivos.borde_confirmar_borrado(${id}::uuid, ${huella}, ${nonce}) r`))[0]?.r,
   ahora: () => new Date(),
 };
 
@@ -93,9 +93,11 @@ Deno.serve(async (req: Request) => {
       : ruta === '/borrado' ? await consultarEstado(dep, cuerpo, true)
       : ruta.startsWith('/provision/') ? await provision(token, ruta, cuerpo)
       : { status: 404, cuerpo: { estado: 'rechazado', motivo: 'ruta_desconocida' } };
+    return Response.json(r.cuerpo, { status: r.status, headers: r.cabeceras });
+  } catch (e) {
+    // Sin detalle hacia fuera: los errores de la base pueden llevar datos internos. 22023 y 42501
+    // son definitivos y salen como 4xx para que el teléfono no los reintente sin fin (D-071, A3).
+    const r = respuestaDeErrorBase(e);
     return Response.json(r.cuerpo, { status: r.status });
-  } catch {
-    // Sin detalle hacia fuera: los errores de la base pueden llevar datos internos.
-    return Response.json({ estado: 'error' }, { status: 500 });
   }
 });

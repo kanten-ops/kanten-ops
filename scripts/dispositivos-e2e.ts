@@ -7,8 +7,12 @@ import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import {
   altaDispositivo, bytesABase64, consultarEstado, firmar, generarParNoExportable, importarClavePublica, mensajeAlta,
-  mensajeEstado, mensajeEvento, registrarEvento, verificar, type Dependencias,
+  mensajeEstado, mensajeEvento, registrarEvento, respuestaDeErrorBase, verificar, type Dependencias, type Respuesta,
 } from '../supabase/functions/_shared/firma.ts';
+import { crearAlmacenMemoria } from '../src/plataforma/almacen-memoria.ts';
+import { crearClaveMemoria } from '../src/plataforma/clave-webcrypto.ts';
+import { ColaEventos } from '../src/cola/cola-eventos.ts';
+import { crearTransporteFetch } from '../src/cola/transporte.ts';
 import { PlacaSimulada, provisionar, type ServidorProvision } from '../supabase/functions/_shared/provision.ts';
 import { deHex, hex } from '../supabase/functions/_shared/sdm.ts';
 
@@ -20,11 +24,12 @@ const ADMIN = '7a7a7a7a-0000-4000-8000-0000000000a1';
 const OPER = '7a7a7a7a-0000-4000-8000-0000000000b1';
 const TRAB = '7a7a7a7a-0000-4000-8000-0000000000c1';
 
+// Un error de la base lleva su SQLSTATE en `code`, como los de postgres.js en la función de borde.
 function psql(script: string, vars: Record<string, string> = {}): string[] {
-  const args = ['-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1', '-h', process.env.PGHOST ?? '', '-p', process.env.PGPORT ?? '', '-U', 'postgres', '-d', 'kanten_test'];
+  const args = ['-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose', '-h', process.env.PGHOST ?? '', '-p', process.env.PGPORT ?? '', '-U', 'postgres', '-d', 'kanten_test'];
   for (const [k, v] of Object.entries(vars)) args.push('-v', `${k}=${v}`);
   const r = spawnSync(process.env.PSQL ?? 'psql', args, { input: script, encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(r.stderr);
+  if (r.status !== 0) throw Object.assign(new Error(r.stderr), { code: /ERROR:\s+([0-9A-Z]{5}):/.exec(r.stderr)?.[1] });
   return r.stdout.split('\n').filter((l) => l.startsWith('R:')).map((l) => l.slice(2));
 }
 
@@ -71,8 +76,9 @@ const dep: Dependencias = {
   ingerir: async (usuario, id, huella, contenido, firma) =>
     borde(`dispositivos.borde_ingerir(:'u'::uuid, :'id'::uuid, decode(:'h', 'hex'), :'c', decode(:'f', 'hex'))`,
       { u: usuario, id, h: hex(huella), c: contenido, f: hex(firma) }),
-  estado: async (id, huella) => borde(`dispositivos.borde_estado(:'id'::uuid, decode(:'h', 'hex'))`, { id, h: hex(huella) }),
-  confirmarBorrado: async (id, huella) => borde(`dispositivos.borde_confirmar_borrado(:'id'::uuid, decode(:'h', 'hex'))`, { id, h: hex(huella) }),
+  estado: async (id, huella, nonce) => borde(`dispositivos.borde_estado(:'id'::uuid, decode(:'h', 'hex'), :'n')`, { id, h: hex(huella), n: nonce }),
+  confirmarBorrado: async (id, huella, nonce) =>
+    borde(`dispositivos.borde_confirmar_borrado(:'id'::uuid, decode(:'h', 'hex'), :'n')`, { id, h: hex(huella), n: nonce }),
   ahora: () => new Date(),
 };
 
@@ -158,13 +164,108 @@ const fEstado = bytesABase64(await firmar(privada, mensajeEstado(dev.dispositivo
 const est = await consultarEstado(dep, { dispositivo_id: dev.dispositivo_id, instante, nonce, firma: fEstado });
 assert.deepEqual(est.cuerpo, { estado: 'revocado', orden: 'borrar_datos_app', alcance: 'solo_datos_de_la_aplicacion' });
 paso('al reconectar recibe la orden de borrar solo los datos de la aplicación');
-const conf = await consultarEstado(dep, { dispositivo_id: dev.dispositivo_id, instante, nonce, firma: fEstado }, true);
+const repeticionEstado = await consultarEstado(dep, { dispositivo_id: dev.dispositivo_id, instante, nonce, firma: fEstado });
+assert.deepEqual(repeticionEstado.cuerpo, { estado: 'rechazado', motivo: 'nonce_repetido' });
+paso('D-071, M1: la misma consulta de estado, grabada y repetida dentro del margen, se rechaza');
+const robada = await consultarEstado(dep, { dispositivo_id: dev.dispositivo_id, instante, nonce, firma: fEstado }, true);
+assert.deepEqual(robada.cuerpo, { estado: 'rechazado', motivo: 'firma_no_valida' });
+paso('D-071, M1: la firma de una consulta de estado no confirma un borrado');
+const nonceB = 'e2eb' + crypto.randomUUID().replace(/-/g, '');
+const fBorrado = bytesABase64(await firmar(privada, mensajeEstado(dev.dispositivo_id, instante, nonceB, 'borrado')));
+const conf = await consultarEstado(dep, { dispositivo_id: dev.dispositivo_id, instante, nonce: nonceB, firma: fBorrado }, true);
 assert.deepEqual(conf.cuerpo, { estado: 'confirmado' });
-paso('y confirma el borrado');
+paso('y confirma el borrado con su propia firma');
+const conf2 = await consultarEstado(dep, { dispositivo_id: dev.dispositivo_id, instante, nonce: nonceB, firma: fBorrado }, true);
+assert.deepEqual(conf2.cuerpo, { estado: 'rechazado', motivo: 'nonce_repetido' });
+paso('D-071, M1: una confirmación de borrado grabada no se puede repetir');
 
 // 5. El libro verifica.
 const v = JSON.parse(psql(`select 'R:' || ledger.verificar_cadena('${T}')::text`)[0] as string);
 assert.equal(v.ok, true);
 assert.equal(v.n_eventos, 31);
 paso('la cadena del cliente verifica con sus 31 eventos firmados');
+
+// 6. D-071: la cola del teléfono (src/cola) contra el contrato real. Un fetch falso entra por la
+// lógica de la función de borde (registrarEvento) y responde como index.ts, con su estado HTTP, sus
+// cabeceras y la traducción de errores de la base. Segundo móvil personal del mismo operario.
+const codigo2 = (comoUsuario(ADMIN, 'admin_tenant', `dispositivos.emitir_codigo_alta('movil_personal', null, :'op'::uuid)`, { op: OPER }) as { codigo: string }).codigo;
+const par2 = await generarParNoExportable();
+const alta2 = await altaDispositivo(dep, 'token-operario', { codigo: codigo2, spki: bytesABase64(par2.spki), prueba: bytesABase64(await firmar(par2.privada, mensajeAlta(codigo2, par2.spki))) });
+const dev2 = (alta2.cuerpo as { dispositivo_id: string }).dispositivo_id;
+let peticiones = 0;
+const vistos: string[] = [];
+const fetchBorde = (async (_url: string, init: RequestInit) => {
+  peticiones++;
+  const cuerpo = JSON.parse(String(init.body)) as { contenido: string };
+  vistos.push((JSON.parse(cuerpo.contenido) as { event_id: string }).event_id);
+  let r: Respuesta;
+  try {
+    r = await registrarEvento(dep, 'token-operario', cuerpo);
+  } catch (e) {
+    r = respuestaDeErrorBase(e);
+  }
+  return new Response(JSON.stringify(r.cuerpo), { status: r.status, headers: { 'content-type': 'application/json', ...r.cabeceras } });
+}) as unknown as typeof fetch;
+const cola = await ColaEventos.abrir({
+  almacen: crearAlmacenMemoria(),
+  clave: crearClaveMemoria(),
+  deviceId: dev2,
+  transporte: crearTransporteFetch({
+    url: 'https://borde.invalid/dispositivos/evento', perfil: null, fetch: fetchBorde,
+    componerCuerpo: async (ev) => ({ dispositivo_id: dev2, contenido: ev.contenido, firma: bytesABase64(await firmar(par2.privada, mensajeEvento(ev.contenido))) }),
+  }),
+});
+const dato = (extra: Record<string, unknown> = {}) => ({ worker_ref: workerRef, event_type: 'entrada', declared_metodo: 'qr_dinamico', declared_g_level: 1, ...extra });
+
+// A1: retenido por contador menor, sin bloquear.
+const l1 = await placa.leer();
+const l2 = await placa.leer();
+const evA = await cola.encolar(dato({ declared_metodo: 'nfc_sdm', sdm: l2 }));
+const evB = await cola.encolar(dato({ declared_metodo: 'nfc_sdm', sdm: l1 }));
+const evC = await cola.encolar(dato({ event_type: 'salida' }));
+const s1 = await cola.sincronizar();
+assert.deepEqual([s1.enviados, s1.retenidos, s1.rechazados, s1.error], [2, 1, 0, null]);
+const [ret] = await cola.retenidos();
+assert.deepEqual([ret?.event_id, ret?.motivo], [evB.event_id, 'contador_menor']);
+assert.ok(vistos.includes(evA.event_id) && vistos.includes(evC.event_id));
+paso('A1: borde_ingerir retiene un contador menor; la cola lo marca retenido con su motivo y sigue con el siguiente');
+const antes = peticiones;
+await cola.sincronizar({ forzar: true });
+assert.equal(peticiones, antes, 'sin reintento automático del retenido');
+comoUsuario(ADMIN, 'admin_tenant', `dispositivos.revisar_retenido((select id from dispositivos.evento_retenido where event_id = :'e'::uuid), 'admitir')`, { e: evB.event_id });
+assert.equal(await cola.reconsultarRetenido(evB.event_id), true);
+await cola.sincronizar({ forzar: true });
+assert.deepEqual(await cola.contadores(), { pendientes: 0, enviando: 0, enviados: 3, rechazados: 0, retenidos: 0 });
+paso('A1: no se reenvía solo; tras la admisión de un administrador, la reconsulta contesta duplicado y queda enviado');
+
+// A2: ritmo excedido como pasajero, con la espera de Retry-After.
+psql(`update dispositivos.dispositivo set ventana_inicio = clock_timestamp(), ventana_n = 60 where id = '${dev2}'`);
+const evD = await cola.encolar(dato());
+const s2 = await cola.sincronizar({ forzar: true });
+assert.deepEqual([s2.enviados, s2.rechazados, s2.reintentar], [0, 0, 1]);
+assert.ok(cola.esperaRestanteMs() >= 1_000, `espera ${cola.esperaRestanteMs()} ms`);
+psql(`update dispositivos.dispositivo set ventana_inicio = clock_timestamp() - interval '2 minutes' where id = '${dev2}'`);
+const s3 = await cola.sincronizar({ forzar: true });
+assert.equal(s3.enviados, 1);
+assert.ok(vistos.filter((x) => x === evD.event_id).length === 2);
+paso('A2: el exceso de ritmo llega como 429 con Retry-After, la cola espera sin rechazar y después lo sube');
+
+// A3: errores definitivos con motivo, sin bloquear ni reintentar sin fin.
+const evE = await cola.encolar(dato({ worker_ref: crypto.randomUUID() }));
+const evF = await cola.encolar(dato({ corrige_event_id: crypto.randomUUID() }));
+const evG = await cola.encolar(dato({ event_type: 'salida' }));
+const s4 = await cola.sincronizar({ forzar: true });
+assert.deepEqual([s4.enviados, s4.rechazados, s4.error], [1, 2, null]);
+const motivos = Object.fromEntries((await cola.rechazados()).map((r) => [r.event_id, r.motivo]));
+assert.deepEqual([motivos[evE.event_id], motivos[evF.event_id]], ['trabajador_desconocido', 'contenido_no_valido']);
+assert.ok(vistos.includes(evG.event_id));
+const antes2 = peticiones;
+await cola.sincronizar({ forzar: true });
+assert.equal(peticiones, antes2, 'los rechazados no se reintentan');
+paso('A3: worker_ref inexistente y corrección de un evento inexistente vuelven rechazados con motivo, y el siguiente se sube');
+
+const v2 = JSON.parse(psql(`select 'R:' || ledger.verificar_cadena('${T}')::text`)[0] as string);
+assert.equal(v2.ok, true);
+assert.equal(v2.n_eventos, 36);
+paso('la cadena del cliente sigue verificando con los 5 eventos que subió la cola');
 console.log(`1..${n}`);

@@ -1,6 +1,6 @@
 # Informe de la subetapa 1.3: dispositivos, verificador y provisión (pasos 1 a 6, sin hardware)
 
-1 de diciembre de 2026. Rama `claude/eager-dijkstra-a4k5is`, sin commit. Marcas: [V] comprobado por Kanten ejecutándolo en este entorno, [R] tomado de una fuente secundaria, [NV] sin comprobar. **Ninguna persona técnica ha revisado este trabajo**, y tampoco lo ha revisado todavía otro agente de IA. Lo construyó un agente siguiendo `docs/PLAN_FASE_1.md` (secciones 6 a 8), la nota `docs/descubrimiento/1_3_dispositivos_y_verificador.md` y las decisiones D-030, D-036, D-039, D-045, D-054, D-062 y D-066. Las decisiones técnicas nuevas están en D-070.
+1 de diciembre de 2026. Rama `claude/eager-dijkstra-a4k5is`, sin commit. **Actualización del mismo día:** una revisión de seguridad de IA encontró fallos en el contrato entre la base, la función de borde y la cola del teléfono; están corregidos y documentados en `docs/INFORME_CORRECCIONES_SEGURIDAD_1_3.md` (D-071), y las cifras de este informe son las anteriores a esa corrección. Marcas: [V] comprobado por Kanten ejecutándolo en este entorno, [R] tomado de una fuente secundaria, [NV] sin comprobar. **Ninguna persona técnica ha revisado este trabajo**, y tampoco lo ha revisado todavía otro agente de IA. Lo construyó un agente siguiendo `docs/PLAN_FASE_1.md` (secciones 6 a 8), la nota `docs/descubrimiento/1_3_dispositivos_y_verificador.md` y las decisiones D-030, D-036, D-039, D-045, D-054, D-062 y D-066. Las decisiones técnicas nuevas están en D-070.
 
 ## Qué se construyó
 
@@ -38,7 +38,7 @@
 | L1-S-24 | Petición tras la revocación | pgTAP, extremo a extremo | [V] rechazo inmediato (26 ms en local); [NV] los 60 segundos con red y móvil reales |
 | L1-S-25 | Evento declarado anterior a la revocación | pgTAP | [V] retenido; admitido solo por otro administrador |
 | L1-S-26 y F-28 | Placa en reserva, revocada, en provisión, activa | pgTAP | [V] solo la activa autentica; las demás alertan |
-| L1-S-32 | Ritmo por dispositivo | pgTAP | [V] el evento 61 del minuto se rechaza |
+| L1-S-32 | Ritmo por dispositivo | pgTAP | [V] el evento 61 del minuto no entra; desde D-071 vuelve como «reintentar» con los segundos de espera, no como rechazo definitivo |
 | L1-S-39 | Salto grande y contador máximo de 24 bits | pgTAP | [V] marcado sin denegar; [NV] miles de lecturas con una placa real |
 | L1-F-29 | El UID antiguo no se reasigna | pgTAP | [V]; el método alternativo durante la sustitución es de la 1.5 |
 | L1-F-31 | Segundo uso, caducidad, intentos, cuenta distinta | pgTAP, extremo a extremo | [V] |
@@ -71,6 +71,27 @@ En Linux basta `scripts/db-test.sh` (PostgreSQL 16 con pgTAP), `scripts/db-test-
 6. **Medio.** La custodia de la maestra fuera de la base, su copia sellada, su rotación y la reanudación tras rotar están sin procedimiento (aprobación 10). Si se rota la maestra durante una provisión cortada, la reanudación falla sin tocar la placa.
 7. **Bajo.** El umbral del salto de contador (50), el de antigüedad (12 horas) y el ritmo (60 por minuto) son fijos en el código. Deben pasar a la política versionada de la 1.5.
 8. **Bajo.** Siguen abiertos de la tercera revisión del libro el texto libre codificado en base64 (B7) y el rechazo sin rastro de eventos de un rol dado de baja, que no tocan a esta subetapa.
+
+### Supuestos y riesgos añadidos tras la revisión de seguridad (01-12-2026, D-071)
+
+Una revisión de seguridad de IA, posterior a este informe, dejó tres hallazgos altos (A1 a A3), siete medios (M1 a M7) y ocho bajos (B1 a B8). A1, A2, A3, M1, M2, M4 y M5 se corrigieron con pruebas que fallaban antes y pasan después (`docs/INFORME_CORRECCIONES_SEGURIDAD_1_3.md`). Los demás quedan aquí como supuestos y riesgos.
+
+9. **Medio, de configuración (M3).** La función de borde fija la clave de envoltura con `select set_config('kanten.kek_sdm', $1, true)` dentro de cada transacción. El valor no queda en la base, pero viaja como parámetro de una sentencia, y PostgreSQL puede escribir los parámetros de las sentencias en su registro si el servidor tiene `log_statement = 'all'` (o `'mod'` con otras sentencias), si `log_min_duration_statement` registra la sentencia por lenta, o si un error se registra con sus parámetros [NV: comportamiento descrito de memoria, sin comprobarlo en este entorno ni en Supabase]. Supuesto: en el proyecto real esos ajustes no registran sentencias del rol `kanten_borde`, y quien tiene acceso a los registros de Postgres está dentro de la base de confianza. Antes del piloto hay que leer la configuración de registros del proyecto de Supabase (y su extensión de auditoría si la tiene activada), fijar para `kanten_borde` que no se registren sentencias ni parámetros si la plataforma lo permite, y comprobarlo con una sentencia de prueba y una clave ficticia. Alternativa si no se puede garantizar: desenvolver la maestra en la función de borde y pasar a la base solo claves de placa derivadas, lo que cambia el reparto de la criptografía de D-070.
+10. **Medio, de alcance (M6).** El cifrado de la cola en IndexedDB usa una clave WebCrypto no exportable que se guarda en la misma IndexedDB del mismo origen. Lo que protege de verdad: que el contenido no se lea en claro en las herramientas del navegador ni en una copia de los archivos de la base hecha sin la clave, y que un texto cifrado movido a otro registro no se descifre. Lo que no protege: el código que se ejecute en ese origen (una inyección de script puede descifrar con la clave aunque no pueda exportarla), ni quien tenga acceso al almacenamiento del navegador en el dispositivo, porque el navegador guarda el material de la clave junto a los datos [NV: el formato en disco depende del navegador y no se ha inspeccionado]. Supuesto: la protección fuerte llega con el SQLite cifrado y la clave en Keychain o Keystore del contenedor nativo (paso 2 pendiente de las apps), y hasta entonces el cifrado en IndexedDB es una defensa en profundidad, no una barrera.
+11. **Medio, de confianza (M7).** El administrador del cliente con segundo factor recibe, al provisionar, las cinco claves de la época en curso de cada placa que provisiona, y la clave de metadatos del cliente, que es la misma para todas sus placas. Con ellas puede fabricar mensajes válidos de esas placas, es decir, fichajes que parecen de presencia física, hasta que se reprovisionen; con la de metadatos puede leer el UID y el contador de cualquier placa de su cliente, pero no fabricar su MAC. Volver a pedir las claves de una placa activa sube la época y la deja en provisión, lo que deja de funcionar a la vista de todos y queda en la auditoría. Supuesto de confianza: el administrador del cliente es de confianza para las placas de su propio cliente, y la herramienta de provisión no conserva las claves después de escribirlas [NV: la herramienta real con lector no existe todavía]. Mitigaciones posibles en la 1.5: doble control para provisionar, reprovisión periódica y alerta cuando un mismo administrador provisiona y después ficha con esas placas.
+
+Los ocho hallazgos bajos, una línea cada uno:
+
+12. **B1.** Pendiente: el encargo nombra B1 a B8 sin su texto y el repositorio no contiene la revisión, de modo que no se redactan aquí para no inventarlos.
+13. **B2.** Pendiente por el mismo motivo.
+14. **B3.** Pendiente por el mismo motivo.
+15. **B4.** Pendiente por el mismo motivo.
+16. **B5.** Pendiente por el mismo motivo.
+17. **B6.** Pendiente por el mismo motivo.
+18. **B7.** Pendiente por el mismo motivo. No confundir con el B7 de la tercera revisión del libro citado en el punto 8.
+19. **B8.** Pendiente por el mismo motivo.
+
+El punto 7 queda ampliado: el tope de 50 retenidos pendientes por dispositivo y el límite propio de la cola de 50 eventos por minuto son también fijos y deben pasar a la política versionada de la 1.5.
 
 ## Puntos críticos para el revisor humano
 

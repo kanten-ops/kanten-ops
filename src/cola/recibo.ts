@@ -18,7 +18,11 @@ export function codigoRecibo(eventId: string): string {
   return `${c.slice(0, 2)}-${c.slice(2)}`;
 }
 
-export type EstadoEvento = "pendiente" | "enviando" | "enviado" | "rechazado";
+/**
+ * «retenido»: el servidor lo guardó aparte para revisión humana (contador de placa menor, evento
+ * anterior a una revocación) y no está todavía en el libro. No bloquea la cola ni se reenvía solo.
+ */
+export type EstadoEvento = "pendiente" | "enviando" | "enviado" | "rechazado" | "retenido";
 
 export interface Recibo {
   event_id: string;
@@ -37,6 +41,7 @@ export interface TextosRecibo {
   enviado: string;
   pendiente: string;
   rechazado: string;
+  retenido: string;
 }
 
 /** Textos de messages/es.json (espacio Cola), repetidos aquí para usar el recibo fuera de React. */
@@ -45,6 +50,7 @@ export const TEXTOS_RECIBO_ES: TextosRecibo = {
   enviado: "enviado a las",
   pendiente: "pendiente de envío",
   rechazado: "no aceptado por el servidor",
+  retenido: "en revisión en el servidor",
 };
 
 export function horaMinuto(ms: number, zonaHoraria?: string): string {
@@ -54,5 +60,6 @@ export function horaMinuto(ms: number, zonaHoraria?: string): string {
 export function textoRecibo(r: Recibo, textos: TextosRecibo = TEXTOS_RECIBO_ES, zonaHoraria?: string): string {
   if (r.estado === "enviado" && r.enviado_en !== null) return `${textos.guardado}, ${textos.enviado} ${horaMinuto(r.enviado_en, zonaHoraria)}`;
   if (r.estado === "rechazado") return `${textos.guardado}, ${textos.rechazado}`;
+  if (r.estado === "retenido") return `${textos.guardado}, ${textos.retenido}`;
   return `${textos.guardado}, ${textos.pendiente}`;
 }

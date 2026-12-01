@@ -16,6 +16,8 @@ Versión 0.1, borrador para aprobación, 21 de noviembre de 2026. Resume el desc
 | Actas en PDF | Adoptar | pdfmake | MIT [V] | 1 semana |
 | Marca blanca por cliente | Adaptar | Variables CSS de shadcn leídas de la configuración del tenant, con comprobación de contraste | n/a | 3 a 5 días |
 | Sincronización sin conexión | Adoptar tras prueba | PowerSync, con un experimento de 3 días. Plan B: cola propia sobre Dexie | Apache-2.0 en sus repositorios [V]; sus páginas aún citan otra licencia, por confirmar | 2 a 4 semanas |
+| Almacén local de la cola sin red (navegador y contenedor, hasta el SQLite nativo) | Adoptado en el paso 2 de las apps | Dexie 4.4.7, detrás de `ProveedorAlmacen` (`src/plataforma/almacen-indexeddb.ts`) | Apache-2.0 [V], leída en `node_modules/dexie/LICENSE` el 01-12-2026 (Apache License, Version 2.0, January 2004) y en el campo `license` de su `package.json` | No estimado |
+| IndexedDB en memoria para las pruebas de Node (solo desarrollo, no va en la app) | Adoptado en el paso 2 de las apps | fake-indexeddb 6.2.8, en `devDependencies` | Apache-2.0 [V], leída en `node_modules/fake-indexeddb/LICENSE` el 01-12-2026 (Apache License, Version 2.0, January 2004) y en el campo `license` de su `package.json` | No estimado |
 | Service worker y PWA | Adoptar | Serwist, WebCrypto con claves no exportables, `navigator.storage.persist()` | MIT y estándar | Días |
 | Passkeys y QR rotativo | Adoptar | SimpleWebAuthn y otpauth | MIT | Semanas |
 | Colas y tareas del servidor | Adoptar | pgmq y pg_cron de Supabase | Servicio de Supabase | Semanas |

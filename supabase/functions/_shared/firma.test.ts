@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import {
   altaDispositivo, base64aBytes, bytesABase64, consultarEstado, esSpkiP256, firmar, generarParNoExportable, huella,
-  importarClavePublica, mensajeAlta, mensajeEstado, mensajeEvento, registrarEvento, verificar,
+  importarClavePublica, mensajeAlta, mensajeEstado, mensajeEvento, registrarEvento, respuestaDeErrorBase, verificar,
   type ClaveRegistrada, type Dependencias,
 } from './firma.ts';
 import { deHex, hex } from './sdm.ts';
@@ -121,8 +121,8 @@ function base(registro: Map<string, ClaveRegistrada>, llamadas: string[]): Depen
     claveDe: async (id) => registro.get(id) ?? null,
     canjearAlta: async (codigo, spki, usuario) => { llamadas.push(`alta:${codigo}:${spki.length}:${usuario}`); return { estado: 'registrado' }; },
     ingerir: async (usuario, id, h) => { llamadas.push(`ingerir:${usuario}:${id}:${hex(h).slice(0, 8)}`); return { estado: 'creado' }; },
-    estado: async (id) => { llamadas.push(`estado:${id}`); return { estado: 'revocado', orden: 'borrar_datos_app' }; },
-    confirmarBorrado: async (id) => { llamadas.push(`borrado:${id}`); return { estado: 'confirmado' }; },
+    estado: async (id, _h, nonce) => { llamadas.push(`estado:${id}:${nonce}`); return { estado: 'revocado', orden: 'borrar_datos_app' }; },
+    confirmarBorrado: async (id, _h, nonce) => { llamadas.push(`borrado:${id}:${nonce}`); return { estado: 'confirmado' }; },
     ahora: () => new Date('2026-12-01T10:00:00Z'),
   };
 }
@@ -180,8 +180,36 @@ test('estado y borrado: firma con instante y valor aleatorio, con margen de cinc
   assert.equal((vieja.cuerpo as { motivo: string }).motivo, 'instante_fuera_de_margen');
   const otroNonce = await consultarEstado(dep, { dispositivo_id: id, instante, nonce: nonce + 'x', firma });
   assert.equal((otroNonce.cuerpo as { motivo: string }).motivo, 'firma_no_valida');
-  const conf = await consultarEstado(dep, { dispositivo_id: id, instante, nonce, firma }, true);
+  const conEstado = await consultarEstado(dep, { dispositivo_id: id, instante, nonce, firma }, true);
+  assert.deepEqual(conEstado.cuerpo, { estado: 'rechazado', motivo: 'firma_no_valida' },
+    'M1: la firma de una consulta de estado no sirve para confirmar el borrado');
+  const nonceB = 'b1w2e3r4t5y6u7i8o9p0';
+  const firmaB = bytesABase64(await firmar(privada, mensajeEstado(id, instante, nonceB, 'borrado')));
+  const conf = await consultarEstado(dep, { dispositivo_id: id, instante, nonce: nonceB, firma: firmaB }, true);
   assert.deepEqual(conf.cuerpo, { estado: 'confirmado' });
-  assert.deepEqual(llamadas, [`estado:${id}`, `borrado:${id}`]);
+  assert.deepEqual(llamadas, [`estado:${id}:${nonce}`, `borrado:${id}:${nonceB}`], 'la base recibe el valor aleatorio para impedir repetirlo');
   assert.throws(() => base64aBytes('no es base64!'));
+});
+
+test('evento: un exceso de ritmo sale como 429 con Retry-After, no como rechazo (D-071, A2)', async () => {
+  const { privada, spki } = await generarParNoExportable();
+  const id = '0f0e0d0c-0b0a-4908-8706-050403020102';
+  const dep = base(new Map([[id, { tenant_id: 't', clave_publica: spki, estado: 'activo' }]]), []);
+  dep.ingerir = async () => ({ estado: 'reintentar', motivo: 'ritmo_excedido', espera_s: 17 });
+  const contenido = '{"event_id":"e9","device_id":"' + id + '"}';
+  const f = bytesABase64(await firmar(privada, mensajeEvento(contenido)));
+  const r = await registrarEvento(dep, 'token-bueno', { dispositivo_id: id, contenido, firma: f });
+  assert.equal(r.status, 429);
+  assert.equal(r.cabeceras?.['retry-after'], '17');
+  assert.deepEqual(r.cuerpo, { estado: 'reintentar', motivo: 'ritmo_excedido', espera_s: 17 });
+  dep.ingerir = async () => ({ estado: 'retenido', motivo: 'contador_menor', id: 'x' });
+  const ret = await registrarEvento(dep, 'token-bueno', { dispositivo_id: id, contenido, firma: f });
+  assert.equal(ret.status, 200, 'A1: retenido es una respuesta de la aplicación, no un error');
+});
+
+test('errores de la base: 22023 y 42501 salen como 4xx definitivos; lo demás, 500 sin detalle (D-071, A3)', () => {
+  assert.deepEqual(respuestaDeErrorBase({ code: '22023', message: 'interno' }), { status: 422, cuerpo: { estado: 'rechazado', motivo: 'contenido_no_valido' } });
+  assert.deepEqual(respuestaDeErrorBase({ code: '42501', message: 'interno' }), { status: 403, cuerpo: { estado: 'rechazado', motivo: 'sin_permiso' } });
+  assert.deepEqual(respuestaDeErrorBase(new Error('conexión perdida')), { status: 500, cuerpo: { estado: 'error' } });
+  assert.deepEqual(respuestaDeErrorBase({ code: '28000' }), { status: 500, cuerpo: { estado: 'error' } }, 'sin clave de envoltura es un fallo del servidor, pasajero');
 });
