@@ -20,9 +20,15 @@ Lo útil para Kanten es la separación inicial entre quien gestiona y quien fich
 
 ## 3. Planificador de turnos de una app de gestión (identidad sin confirmar)
 
-Cuatro capturas muestran un calendario semanal con la acción «Añadir» por día, una búsqueda y un resumen semanal de turnos, y la pantalla de ajustes del planificador (V). Los ajustes permiten avisos una hora antes del turno, al empezar, al publicar un horario, al cambiar el estado de un turno y ante una solicitud de oferta de turno, así como correos al asignar, editar o eliminar un turno, y sincronizar con el calendario del teléfono (V). El nombre del producto tampoco aparece, de modo que queda en NV.
+Cuatro capturas muestran un calendario semanal con la acción «Añadir» por día, una búsqueda y un resumen semanal de turnos, y la pantalla de ajustes del planificador (V). Los ajustes permiten avisos una hora antes del turno, al empezar, al publicar un horario, al cambiar el estado de un turno y ante una solicitud de oferta de turno, así como correos al asignar, editar o eliminar un turno, y sincronizar con el calendario del teléfono (V). Una tercera tanda de 16 capturas, enviada después, muestra el canal de bienvenida «Connecteam Tips» dentro de la misma app, de modo que el planificador es Connecteam (V, ver sección 3 bis).
 
 Esto confirma el alcance ya registrado para los cuadrantes de turnos (CLAUDE.md, sección 11): aviso de publicación, aviso de cambio, oferta e intercambio de turno y sincronización de calendario. Las ofertas de turno entre personas son la pieza que Kanten todavía no tiene diseñada y conviene incluirla en la subetapa de reglas y turnos, con la regla de descanso comprobada antes de aceptar el cambio.
+
+## 3 bis. Connecteam, la app del planificador (identificada)
+
+La app con el calendario es Connecteam (V: su canal de ayuda se llama «Connecteam Tips» y su cuenta de prueba trae contactos de muestra). Las capturas muestran lo siguiente. El calendario ofrece cuatro vistas, Lista, Día, 3 días y Semana, y cuatro pestañas, Solo yo, Todos, Mi disponibilidad y Sustitutos (V). La persona puede declarar indisponibilidad por todo el día o por franja horaria, con nota opcional y preferencias repetitivas, y también solicitar una licencia de tipo Time Off, Sick leave o Unpaid Leave según la política de la empresa (V). Al pedir una licencia, la app avisa de que ya hay un turno en esas fechas y enseña el turno, con el puesto de trabajo y el horario, bajo el título «Descansos que se superponen con turnos» (V). La hoja de horas marca «1 conflicto en las planillas de horas» (V). El chat interno tiene grupos, transmisión a todos y un mensaje «según el estado laboral» marcado como nuevo, además de mensajes destacados y conversaciones archivadas, y una pestaña Admin con un aviso pendiente (V).
+
+Lo aprovechable para Kanten es el aviso de choque entre una ausencia solicitada y un turno ya asignado, que encaja con el libro de ausencias (D-057) y con las reglas de turno, y la pestaña de sustitutos, que encaja con los pases temporales de la sección 6 de CLAUDE.md. La mensajería interna y los mensajes según estado laboral quedan fuera del alcance mínimo, porque Kanten no compite como herramienta de comunicación, y se valoran solo si un piloto lo pide. El producto de la sección 2 sigue sin identificar.
 
 ## 4. Cartesia y búsquedas de voz con IA (no son competencia directa)
 
@@ -32,4 +38,4 @@ Para Kanten tienen un solo uso: la lectura en voz alta de pasos y valores al ope
 
 ## 5. Qué cambia en el repositorio
 
-No cambia ninguna decisión registrada. Quedan tres anotaciones para las subetapas siguientes: elegir rol en la primera pantalla de la app, ofertas e intercambios de turno con comprobación de descanso y lectura en voz alta con las voces del sistema. Las dos apps sin nombre se identifican cuando el propietario lo confirme, y las capturas originales siguen en su teléfono y en la carpeta de Drive.
+No cambia ninguna decisión registrada. Quedan tres anotaciones para las subetapas siguientes: elegir rol en la primera pantalla de la app, ofertas e intercambios de turno con comprobación de descanso y lectura en voz alta con las voces del sistema. La app de la sección 2 se identifica cuando el propietario lo confirme, y las capturas originales siguen en su teléfono y en la carpeta de Drive.
