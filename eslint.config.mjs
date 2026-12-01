@@ -18,6 +18,9 @@ export default defineConfig([
     "docs/**",
     // Banco de pruebas de la subetapa 1.4. No es código de la aplicación.
     "experimentos/**",
+    // Punto de entrada de la función de borde en Deno (importaciones npm:, global Deno). Su lógica
+    // está en supabase/functions/_shared, que sí se analiza.
+    "supabase/functions/dispositivos/**",
     "next-env.d.ts",
     "public/sw.js",
     "public/swe-worker-*.js",

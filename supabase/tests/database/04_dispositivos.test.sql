@@ -295,6 +295,8 @@ select is(tests.estado('authenticated', $$select tests.actuar('operario','a'); s
   'la API no puede canjear directamente: solo la función de borde, que verifica la posesión de la clave');
 select is((tests.canjear((select v from tests.k where n = 'cod1'), tests.spki(1), tests.u('operario-b'))) ->> 'motivo', 'cuenta_distinta',
   'un móvil personal no lo canjea otra cuenta');
+select is((tests.canjear((select v from tests.k where n = 'cod1'), tests.spki(1), tests.u('supervisor-a'))) ->> 'motivo', 'cuenta_distinta',
+  'ni otra cuenta del mismo cliente');
 select is((tests.canjear((select v from tests.k where n = 'cod1'), '\x3059'::bytea, tests.u('operario-a'))) ->> 'motivo', 'clave_publica_no_valida',
   'una clave pública que no es SPKI de P-256 se rechaza');
 select is((tests.canjear(lower((select v from tests.k where n = 'cod1')), tests.spki(1), tests.u('operario-a'))) ->> 'estado', 'registrado',
@@ -571,6 +573,10 @@ select is((tests.conf('admin_tenant-a', tests.pl('a2'), 'a2_e1_c1')) ->> 'estado
 insert into tests.k values ('prov_a3', tests.prov('admin_tenant-a', '\x04a10000000003', tests.id('sede-a1'))::text);
 select tests.conf('admin_tenant-a', tests.pl('a3'), 'a3_e1_c1');
 insert into tests.k values ('prov_a4', tests.prov('admin_tenant-a', '\x04a10000000004', tests.id('sede-a1'))::text);
+select is((tests.prov('admin_tenant-a', '\x04a10000000004', tests.id('sede-a1'))) ->> 'epoca', '1',
+  'pedir otra vez las claves de una placa que sigue en provisión no sube la época: se puede reanudar');
+select is((select v::jsonb -> 'claves' from tests.k where n = 'prov_a4'), (tests.prov('admin_tenant-a', '\x04a10000000004')) -> 'claves',
+  'y devuelve las mismas claves');
 insert into tests.k values ('prov_b1', tests.prov('admin_tenant-b', '\x04b10000000001', tests.id('sede-b1'))::text);
 select is((tests.conf('admin_tenant-b', tests.pl('b1'), 'b1_e1_c1')) ->> 'estado', 'activa', 'el cliente B provisiona su placa con su propia maestra');
 select is(tests.estado('kanten_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000001')$$, tests.u('admin_tenant-b'))), '42501',
@@ -671,6 +677,11 @@ select is((select v::jsonb -> 'claves' from tests.k where n = 'prov_a1_e2'),
           (select jsonb_agg(encode(clave, 'hex') order by n) from vec_clave where tenant = 'a' and uid = '\x04a10000000001' and epoca = 2),
   'con claves nuevas, iguales a las del oráculo para la época 2');
 select is((select v::jsonb ->> 'placa_id' from tests.k where n = 'prov_a1_e2'), tests.pl('a1')::text, 'la placa conserva su identidad');
+select is((select v::jsonb -> 'claves_anteriores' from tests.k where n = 'prov_a1_e2'),
+          (select jsonb_agg(encode(clave, 'hex') order by n) from vec_clave where tenant = 'a' and uid = '\x04a10000000001' and epoca = 1),
+  'y la herramienta recibe las de la época 1 para autenticarse y cambiarlas');
+select is((select v::jsonb -> 'claves_anteriores' ->> 0 from tests.k where n = 'prov_a2'), repeat('0', 32),
+  'en una placa nueva, las anteriores son las de fábrica (cero)');
 select is((tests.conf('admin_tenant-a', tests.pl('a1'), 'a1_e2_c1')) ->> 'estado', 'activa', 'y se confirma con un mensaje de la época 2');
 select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.evp('u1', 'a1', tests.d('dev_kiosco_a'), 23, 'a1_e1_c201'))) ->> 'motivo',
   'epoca_antigua', 'un mensaje de la época anterior, nunca presentado, se rechaza');
@@ -682,8 +693,10 @@ select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.evp('u3', 'a1',
 select tests.actuar('admin_tenant', 'a');
 select dispositivos.cambiar_estado_placa(tests.pl('a3'), 'retirada');
 reset role;
-select is(tests.estado('kanten_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000003')$$, tests.u('admin_tenant-a'))), '42501',
-  'L1-F-29: el UID de una placa revocada y retirada no se vuelve a provisionar');
+set local role kanten_borde;
+select throws_ok(format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000003')$$, tests.u('admin_tenant-a')), '42501',
+  'Ese UID no se puede provisionar', 'L1-F-29: el UID de una placa revocada y retirada no se vuelve a provisionar');
+reset role;
 select is(tests.estado('kanten_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000003')$$, tests.u('admin_tenant-b'))), '42501',
   'ni en otro cliente');
 select throws_ok(format($$update dispositivos.placa set estado = 'activa' where id = %L$$, tests.pl('a3')), '42501', null,

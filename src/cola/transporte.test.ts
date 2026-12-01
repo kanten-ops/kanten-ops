@@ -84,6 +84,14 @@ test("fetch: una respuesta que no es JSON se reintenta", async () => {
   assert.equal(r?.resultado, "reintentar");
 });
 
+test("fetch admite el cuerpo de la función de borde y su motivo de rechazo", async () => {
+  const { f, llamadas } = fetchFalso([json(403, { estado: "rechazado", motivo: "dispositivo_no_registrado" })]);
+  const t = crearTransporteFetch({ url: "u", fetch: f, perfil: null, componerCuerpo: (e) => ({ dispositivo_id: "d", contenido: e.contenido, firma: "AAAA" }) });
+  const [r] = await t.enviar([ev(1)]);
+  assert.deepEqual([r?.resultado, r?.motivo], ["rechazado", "sin_permiso: dispositivo_no_registrado"]);
+  assert.deepEqual(JSON.parse(String(llamadas[0]!.init.body)), { dispositivo_id: "d", contenido: ev(1).contenido, firma: "AAAA" });
+});
+
 test("sin destino configurado, el transporte falla y todo queda pendiente", async () => {
   await assert.rejects(transporteSinDestino.enviar([ev(1)]), ErrorTransporte);
 });

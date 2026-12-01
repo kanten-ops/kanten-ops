@@ -33,7 +33,8 @@ PSQL=("$BIN/psql" -X -q -v ON_ERROR_STOP=1 -h "$WORK" -p "$PORT" -U postgres)
 "${PSQL[@]}" -d kanten_test -c "create extension pgtap" >/dev/null
 "${PSQL[@]}" -d kanten_test -f "$REPO/supabase/tests/support/supabase_stub.sql" >/dev/null
 
-for f in "$REPO"/supabase/migrations/*.sql; do
+# DB_TEST_MIGRACIONES permite apuntar a una copia alterada (pruebas de mutantes).
+for f in "${DB_TEST_MIGRACIONES:-$REPO/supabase/migrations}"/*.sql; do
   echo "# migración: $(basename "$f")"
   "${PSQL[@]}" -d kanten_test -f "$f" >/dev/null
 done

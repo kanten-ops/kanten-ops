@@ -17,6 +17,8 @@ export default function PanelCola() {
   const [ultimo, setUltimo] = useState<Recibo | null>(null);
   const [servidor, setServidor] = useState("");
   const [aviso, setAviso] = useState("");
+  // Hasta que la cola está abierta no se muestran cifras ni se aceptan órdenes: se perderían.
+  const [listo, setListo] = useState(false);
 
   const refrescar = useCallback(async () => {
     const a = app.current;
@@ -50,6 +52,7 @@ export default function PanelCola() {
         if (!vivo) return;
         app.current = a;
         setServidor(a.prueba.servidor);
+        setListo(true);
         quitar = a.cola.suscribir(() => void refrescar());
         void refrescar();
         void enviar(true);
@@ -109,9 +112,9 @@ export default function PanelCola() {
       </h2>
       <p style={{ opacity: 0.7, fontSize: "0.85rem" }}>{t("ficticio")}</p>
       <ul data-testid="contadores-cola" style={{ listStyle: "none", padding: 0 }}>
-        <li>{t("pendientes", { n: contadores?.pendientes ?? 0 })}</li>
-        <li>{t("enviados", { n: contadores?.enviados ?? 0 })}</li>
-        <li>{t("rechazados", { n: contadores?.rechazados ?? 0 })}</li>
+        <li>{t("pendientes", { n: contadores?.pendientes ?? "…" })}</li>
+        <li>{t("enviados", { n: contadores?.enviados ?? "…" })}</li>
+        <li>{t("rechazados", { n: contadores?.rechazados ?? "…" })}</li>
       </ul>
       <div role="status" aria-live="polite" data-testid="recibo-cola" style={{ border: "1px solid #ccc", borderRadius: 8, padding: "0.6rem" }}>
         {ultimo && (
@@ -121,19 +124,20 @@ export default function PanelCola() {
         )}
         <p style={{ margin: "0.3rem 0 0" }}>{textoUltimo}</p>
       </div>
-      <button type="button" style={estilo.boton} onClick={() => void guardarEvento()}>
+      <button type="button" style={estilo.boton} disabled={!listo} onClick={() => void guardarEvento()}>
         {t("guardarUno")}
       </button>
-      <button type="button" style={estilo.boton} onClick={() => void guardar50()}>
+      <button type="button" style={estilo.boton} disabled={!listo} onClick={() => void guardar50()}>
         {t("guardar50")}
       </button>
-      <button type="button" style={estilo.boton} onClick={() => void enviar(true)}>
+      <button type="button" style={estilo.boton} disabled={!listo} onClick={() => void enviar(true)}>
         {t("enviarAhora")}
       </button>
       <label style={{ display: "block", marginTop: "1rem", fontSize: "0.9rem" }}>
         {t("servidor")}
         <input
           type="url"
+          disabled={!listo}
           inputMode="url"
           autoCapitalize="off"
           autoCorrect="off"

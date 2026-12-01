@@ -33,12 +33,15 @@ const lanzar = (dir) => chromium.launchPersistentContext(dir, { headless: true, 
 const contadores = (page) => page.getByTestId('contadores-cola');
 
 async function banco(opciones, cuerpo) {
+  const contextos = [];
   const ingesta = crearServidor(opciones);
   const app = servirApp();
   const urlIngesta = await escuchar(ingesta.server);
   const urlApp = await escuchar(app);
   const dir = await mkdtemp(path.join(os.tmpdir(), 'kanten-paso2-'));
-  try { await cuerpo({ urlIngesta, urlApp, dir, stats: ingesta.stats }); } finally {
+  const abrir = async () => { const c = await lanzar(dir); contextos.push(c); return c; };
+  try { await cuerpo({ urlIngesta, urlApp, abrir, stats: ingesta.stats }); } finally {
+    for (const c of contextos) await c.close().catch(() => {});
     await cerrar(ingesta.server); await cerrar(app); await rm(dir, { recursive: true, force: true });
   }
 }
@@ -46,8 +49,8 @@ async function banco(opciones, cuerpo) {
 const hayApp = existsSync(path.join(RAIZ_APP, 'index.html'));
 
 test('la app guarda 50 eventos sin red, los conserva al recargar y al cerrar, y los sube sin pérdidas ni duplicados', { skip: !hayApp && 'falta out-app: ejecute npm run build:app en la raíz' }, async () => {
-  await banco({}, async ({ urlIngesta, urlApp, dir, stats }) => {
-    let ctx = await lanzar(dir);
+  await banco({}, async ({ urlIngesta, urlApp, abrir, stats }) => {
+    let ctx = await abrir();
     await ctx.route(`${urlIngesta}/**`, (r) => r.abort('internetdisconnected')); // sin red hacia el servidor
     let page = await ctx.newPage();
     await page.goto(urlApp);
@@ -61,7 +64,7 @@ test('la app guarda 50 eventos sin red, los conserva al recargar y al cerrar, y 
     await page.reload();
     await contadores(page).getByText('Pendientes: 50').waitFor();
     await ctx.close();
-    ctx = await lanzar(dir);
+    ctx = await abrir();
     await ctx.route(`${urlIngesta}/**`, (r) => r.abort('internetdisconnected'));
     page = await ctx.newPage();
     await page.goto(urlApp);
@@ -72,10 +75,10 @@ test('la app guarda 50 eventos sin red, los conserva al recargar y al cerrar, y 
     const crudo = await page.evaluate(() => new Promise((ok, mal) => {
       const r = indexedDB.open('kanten-cola');
       r.onerror = () => mal(r.error);
-      r.onsuccess = () => { const q = r.result.transaction('documentos').objectStore('documentos').getAll(); q.onsuccess = () => ok(JSON.stringify(q.result)); };
+      r.onsuccess = () => { const q = r.result.transaction('documentos').objectStore('documentos').getAll(); q.onsuccess = () => ok(JSON.stringify(q.result.filter((d) => d.coleccion === 'cola_eventos'))); };
     }));
     assert.ok(crudo.includes('"estado":"pendiente"'));
-    assert.ok(!crudo.includes('prueba'), 'el método declarado va cifrado');
+    assert.ok(!crudo.includes('declared_metodo') && !crudo.includes('worker_ref'), 'el contenido del evento va cifrado');
 
     await ctx.unroute(`${urlIngesta}/**`);
     await page.getByRole('button', { name: 'Enviar ahora' }).click();
@@ -89,8 +92,8 @@ test('la app guarda 50 eventos sin red, los conserva al recargar y al cerrar, y 
 });
 
 test('la app con un 35 % de respuestas perdidas termina con 50 eventos distintos en el servidor', { skip: !hayApp && 'falta out-app' }, async () => {
-  await banco({ perdidaDeRespuesta: 0.35, semilla: 11 }, async ({ urlIngesta, urlApp, dir, stats }) => {
-    const ctx = await lanzar(dir);
+  await banco({ perdidaDeRespuesta: 0.35, semilla: 11 }, async ({ urlIngesta, urlApp, abrir, stats }) => {
+    const ctx = await abrir();
     const page = await ctx.newPage();
     await page.goto(urlApp);
     await page.getByText('Pendientes: 0').waitFor();

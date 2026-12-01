@@ -4,6 +4,6 @@
   "private": true,
   "description": "Subetapa 1.4: banco de pruebas de la cola de eventos sin red. No forma parte de la aplicación.",
   "type": "module",
-  "scripts": { "test": "node --test protocolo.test.mjs", "servir": "node servidor.mjs" },
+  "scripts": { "test": "node --test protocolo.test.mjs app.test.mjs", "servir": "node servidor.mjs" },
   "dependencies": { "dexie": "4.4.7" }
 }

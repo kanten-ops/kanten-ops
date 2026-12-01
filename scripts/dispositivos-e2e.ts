@@ -1,0 +1,170 @@
+// Prueba de extremo a extremo de la subetapa 1.3 sin hardware y sin red: dispositivo con clave
+// WebCrypto no exportable, lógica real de la función de borde (supabase/functions/_shared/firma.ts),
+// herramienta de provisión con una placa simulada (provision.ts) y la base real con las migraciones,
+// llamada como el rol kanten_borde. Lo lanza scripts/db-test-dispositivos-e2e.sh, que levanta un
+// PostgreSQL temporal. Todo es sintético: un cliente, una sede y dos cuentas inventadas.
+import { spawnSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import {
+  altaDispositivo, bytesABase64, consultarEstado, firmar, generarParNoExportable, importarClavePublica, mensajeAlta,
+  mensajeEstado, mensajeEvento, registrarEvento, verificar, type Dependencias,
+} from '../supabase/functions/_shared/firma.ts';
+import { PlacaSimulada, provisionar, type ServidorProvision } from '../supabase/functions/_shared/provision.ts';
+import { deHex, hex } from '../supabase/functions/_shared/sdm.ts';
+
+const KEK = '00'.repeat(32); // ficticia
+const T = '7a7a7a7a-0000-4000-8000-000000000001';
+const SEDE = '7a7a7a7a-0000-4000-8000-000000000002';
+const ZONA = '7a7a7a7a-0000-4000-8000-000000000003';
+const ADMIN = '7a7a7a7a-0000-4000-8000-0000000000a1';
+const OPER = '7a7a7a7a-0000-4000-8000-0000000000b1';
+const TRAB = '7a7a7a7a-0000-4000-8000-0000000000c1';
+
+function psql(script: string, vars: Record<string, string> = {}): string[] {
+  const args = ['-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1', '-h', process.env.PGHOST ?? '', '-p', process.env.PGPORT ?? '', '-U', 'postgres', '-d', 'kanten_test'];
+  for (const [k, v] of Object.entries(vars)) args.push('-v', `${k}=${v}`);
+  const r = spawnSync(process.env.PSQL ?? 'psql', args, { input: script, encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(r.stderr);
+  return r.stdout.split('\n').filter((l) => l.startsWith('R:')).map((l) => l.slice(2));
+}
+
+// Llamada como la haría la función de borde: rol kanten_borde y clave de envoltura en la transacción.
+function borde(llamada: string, vars: Record<string, string>): unknown {
+  const r = psql(`begin;
+set local role kanten_borde;
+select set_config('kanten.kek_sdm', :'kek', true) is null;
+select 'R:' || (${llamada})::text;
+commit;`, { kek: KEK, ...vars });
+  return JSON.parse(r[0] ?? 'null');
+}
+
+function comoUsuario(user: string, rol: string, llamada: string, vars: Record<string, string> = {}): unknown {
+  const claims = JSON.stringify({ sub: user, role: 'authenticated', aal: 'aal2', exp: Math.floor(Date.now() / 1000) + 600,
+    kanten_tenant_id: T, kanten_rol: rol, kanten_sedes: [SEDE] });
+  const r = psql(`begin;
+select set_config('request.jwt.claims', :'claims', true) is null;
+set local role authenticated;
+select 'R:' || (${llamada})::text;
+commit;`, { claims, ...vars });
+  return JSON.parse(r[0] ?? 'null');
+}
+
+psql(`
+insert into core.tenant (id, nombre) values ('${T}', 'Empresa simulada E2E');
+insert into core.sede (id, tenant_id, nombre) values ('${SEDE}', '${T}', 'Sede simulada');
+insert into core.zona (id, tenant_id, sede_id, nombre) values ('${ZONA}', '${T}', '${SEDE}', 'Zona simulada');
+insert into auth.users (id, email) values ('${ADMIN}', 'admin@e2e.invalid'), ('${OPER}', 'operario@e2e.invalid');
+insert into core.rol_usuario (user_id, tenant_id, rol, sedes) values ('${ADMIN}', '${T}', 'admin_tenant', '{}'), ('${OPER}', '${T}', 'operario', '{${SEDE}}');
+insert into core.trabajador (id, tenant_id, user_id, sede_id) values ('${TRAB}', '${T}', '${OPER}', '${SEDE}');
+`);
+const workerRef = psql(`select 'R:' || worker_ref from core.trabajador where id = '${TRAB}'`)[0] as string;
+
+// Dependencias de la función de borde contra la base real.
+const dep: Dependencias = {
+  usuario: async (token) => (token === 'token-operario' ? { id: OPER, mfa: false } : null),
+  claveDe: async (id) => {
+    const r = borde(`(select row_to_json(x) from dispositivos.borde_clave(:'id'::uuid) x)`, { id }) as { tenant_id: string; clave_publica: string; estado: string } | null;
+    return r ? { tenant_id: r.tenant_id, clave_publica: deHex(r.clave_publica.replace(/^\\x/, '')), estado: r.estado } : null;
+  },
+  canjearAlta: async (codigo, spki, usuario) =>
+    borde(`dispositivos.borde_canjear_alta(:'codigo', decode(:'spki', 'hex'), nullif(:'u', '')::uuid)`, { codigo, spki: hex(spki), u: usuario ?? '' }),
+  ingerir: async (usuario, id, huella, contenido, firma) =>
+    borde(`dispositivos.borde_ingerir(:'u'::uuid, :'id'::uuid, decode(:'h', 'hex'), :'c', decode(:'f', 'hex'))`,
+      { u: usuario, id, h: hex(huella), c: contenido, f: hex(firma) }),
+  estado: async (id, huella) => borde(`dispositivos.borde_estado(:'id'::uuid, decode(:'h', 'hex'))`, { id, h: hex(huella) }),
+  confirmarBorrado: async (id, huella) => borde(`dispositivos.borde_confirmar_borrado(:'id'::uuid, decode(:'h', 'hex'))`, { id, h: hex(huella) }),
+  ahora: () => new Date(),
+};
+
+const servidorProvision: ServidorProvision = {
+  pedirClaves: async (uid) => borde(`dispositivos.borde_provision_claves(:'u'::uuid, true, decode(:'uid', 'hex'), :'s'::uuid, :'z'::uuid)`,
+    { u: ADMIN, uid: hex(uid), s: SEDE, z: ZONA }) as never,
+  confirmar: async (placaId, sdm) => borde(`dispositivos.borde_provision_confirmar(:'u'::uuid, true, :'p'::uuid, :'sdm')`,
+    { u: ADMIN, p: placaId, sdm }) as never,
+};
+
+let n = 0;
+const paso = (s: string) => console.log(`ok ${++n} - ${s}`);
+
+// 1. Alta del móvil personal del operario.
+const codigo = (comoUsuario(ADMIN, 'admin_tenant', `dispositivos.emitir_codigo_alta('movil_personal', null, :'op'::uuid)`, { op: OPER }) as { codigo: string }).codigo;
+const { privada, spki } = await generarParNoExportable();
+assert.equal(privada.extractable, false);
+const alta = await altaDispositivo(dep, 'token-operario', { codigo, spki: bytesABase64(spki), prueba: bytesABase64(await firmar(privada, mensajeAlta(codigo, spki))) });
+const dev = (alta.cuerpo as { estado: string; dispositivo_id: string });
+assert.equal(dev.estado, 'registrado');
+paso('alta con código de un solo uso y prueba de posesión de una clave no exportable');
+const repetida = await altaDispositivo(dep, 'token-operario', { codigo, spki: bytesABase64(spki), prueba: bytesABase64(await firmar(privada, mensajeAlta(codigo, spki))) });
+assert.equal((repetida.cuerpo as { motivo: string }).motivo, 'codigo_no_valido');
+paso('el segundo uso del código se rechaza');
+
+// 2. Provisión de una placa con la maestra generada al azar dentro de la base.
+const placa = new PlacaSimulada(deHex('04e2e000000001'));
+const prov = await provisionar(placa, servidorProvision);
+assert.equal(prov.estado, 'activa');
+paso(`provisión: cinco claves derivadas del servidor escritas en la placa simulada, época ${prov.epoca}`);
+
+// 3. Fichajes firmados con lectura de placa.
+let seq = 0;
+async function fichar(lectura: string, extra: Record<string, unknown> = {}) {
+  seq++;
+  const contenido = JSON.stringify({
+    event_id: crypto.randomUUID(), origen: 'aparato', device_id: dev.dispositivo_id, device_seq: seq, device_prev_hash: '0'.repeat(64),
+    worker_ref: workerRef, event_type: 'entrada', schema_version: 1, t_wall: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
+    t_mono: 1000 * seq, boot_id: '7a7a7a7a-0000-4000-8000-0000000000d1', declared_time_quality: 'anclada',
+    declared_metodo: 'nfc_sdm', declared_g_level: 3, sdm: lectura, ...extra,
+  });
+  const firma = await firmar(privada, mensajeEvento(contenido));
+  const r = await registrarEvento(dep, 'token-operario', { dispositivo_id: dev.dispositivo_id, contenido, firma: bytesABase64(firma) });
+  return { r: r.cuerpo as { estado: string; motivo?: string; seq?: number }, contenido, firma };
+}
+const primero = await fichar(await placa.leer());
+assert.equal(primero.r.estado, 'creado');
+paso('fichaje firmado con placa: creado en el libro');
+
+const fila = psql(`select 'R:' || json_build_object('firma', encode(firma, 'hex'), 'verificada', firma_verificada, 'contenido', contenido,
+  'hd', encode(hash_dispositivo, 'hex'))::text from ledger.evento where tenant_id = '${T}' and seq = ${primero.r.seq}`)[0] as string;
+const guardado = JSON.parse(fila) as { firma: string; verificada: boolean; contenido: string; hd: string };
+assert.equal(guardado.verificada, true);
+assert.equal(guardado.contenido, primero.contenido);
+assert.equal(guardado.firma, hex(primero.firma));
+const hd = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(guardado.contenido)));
+assert.equal(hex(hd), guardado.hd);
+assert.equal(await verificar(await importarClavePublica(spki), mensajeEvento(guardado.contenido), deHex(guardado.firma)), true);
+paso('un verificador externo vuelve a comprobar la firma con lo que guarda el libro: contenido exacto, firma y hash de dispositivo');
+
+const lecturas: string[] = [];
+for (let i = 0; i < 30; i++) lecturas.push(await placa.leer());
+for (const l of lecturas) assert.equal((await fichar(l)).r.estado, 'creado');
+paso('30 lecturas nuevas generadas en TypeScript con relleno aleatorio: el verificador SQL acepta todas');
+
+const repeticion = await fichar(lecturas[29] as string);
+assert.equal(repeticion.r.motivo, 'contador_repetido');
+paso('repetir una lectura con otro evento se rechaza por contador');
+const alterada = lecturas[29]!.slice(0, 40) + (lecturas[29]!.charAt(40) === '0' ? '1' : '0') + lecturas[29]!.slice(41);
+assert.equal((await fichar(alterada)).r.motivo, 'placa_no_valida');
+paso('una lectura con el MAC alterado se rechaza');
+
+// 4. Kill switch.
+comoUsuario(ADMIN, 'admin_tenant', `dispositivos.revocar_dispositivo(:'d'::uuid, 'revocar_y_borrar', 'robo')`, { d: dev.dispositivo_id });
+const t0 = performance.now();
+const tras = await fichar(await placa.leer());
+const ms = Math.round(performance.now() - t0);
+assert.equal(tras.r.motivo, 'dispositivo_revocado');
+paso(`la primera petición tras la revocación se rechaza (${ms} ms en local, sin red)`);
+const instante = new Date().toISOString();
+const nonce = 'e2e' + crypto.randomUUID().replace(/-/g, '');
+const fEstado = bytesABase64(await firmar(privada, mensajeEstado(dev.dispositivo_id, instante, nonce)));
+const est = await consultarEstado(dep, { dispositivo_id: dev.dispositivo_id, instante, nonce, firma: fEstado });
+assert.deepEqual(est.cuerpo, { estado: 'revocado', orden: 'borrar_datos_app', alcance: 'solo_datos_de_la_aplicacion' });
+paso('al reconectar recibe la orden de borrar solo los datos de la aplicación');
+const conf = await consultarEstado(dep, { dispositivo_id: dev.dispositivo_id, instante, nonce, firma: fEstado }, true);
+assert.deepEqual(conf.cuerpo, { estado: 'confirmado' });
+paso('y confirma el borrado');
+
+// 5. El libro verifica.
+const v = JSON.parse(psql(`select 'R:' || ledger.verificar_cadena('${T}')::text`)[0] as string);
+assert.equal(v.ok, true);
+assert.equal(v.n_eventos, 31);
+paso('la cadena del cliente verifica con sus 31 eventos firmados');
+console.log(`1..${n}`);

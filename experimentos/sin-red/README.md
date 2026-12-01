@@ -7,7 +7,7 @@ Banco de pruebas de la subetapa 1.4 del plan de la fase 1. No forma parte de la 
 ```
 cd experimentos/sin-red
 npm install
-npm test            # seis pruebas en Chromium con Playwright
+npm test            # ocho pruebas en Chromium con Playwright (app.test.mjs necesita antes `npm run build:app` en la raíz)
 npm run servir      # sirve la página manual en http://localhost:8787
 ```
 

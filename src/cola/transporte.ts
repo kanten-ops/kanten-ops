@@ -55,7 +55,9 @@ export function interpretarRespuesta(eventId: string, status: number, cuerpo: un
     if (c.estado === "rechazado") return { event_id: eventId, resultado: "rechazado", motivo: recortar(String(c.motivo ?? "rechazado")) };
     return { event_id: eventId, resultado: "reintentar", motivo: "respuesta_desconocida" };
   }
-  const detalle = typeof c.message === "string" ? `: ${recortar(c.message)}` : "";
+  // PostgREST da {"code","message"}; la función de borde de la 1.3 da {"estado":"rechazado","motivo"}.
+  const texto = typeof c.message === "string" ? c.message : typeof c.motivo === "string" ? c.motivo : null;
+  const detalle = texto ? `: ${recortar(texto)}` : "";
   // Pasajeros: sesión caducada, tiempo agotado, conflicto de concurrencia, límite de peticiones y 5xx.
   if (status === 401 || status === 408 || status === 409 || status === 425 || status === 429 || status >= 500) {
     return { event_id: eventId, resultado: "reintentar", motivo: `http_${status}${detalle}` };
@@ -80,6 +82,12 @@ export interface OpcionesTransporteFetch {
   perfil?: string | null;
   fetch?: typeof fetch;
   tiempoMaximoMs?: number;
+  /**
+   * Cuerpo de cada petición. Por defecto el de la RPC, {"p_contenido": texto}. La función de borde
+   * de la 1.3 (supabase/functions/_shared/firma.ts, en construcción por otro agente a 1-12-2026)
+   * pide {"dispositivo_id", "contenido", "firma"}: se conecta aquí en el paso 3, con la firma.
+   */
+  componerCuerpo?: (ev: EventoSaliente) => unknown | Promise<unknown>;
 }
 
 /**
@@ -104,7 +112,8 @@ export function crearTransporteFetch(o: OpcionesTransporteFetch): TransporteEven
         const control = new AbortController();
         const reloj = setTimeout(() => control.abort(), o.tiempoMaximoMs ?? 15_000);
         try {
-          r = await f(o.url, { method: "POST", headers: cabeceras, body: JSON.stringify({ p_contenido: ev.contenido }), signal: control.signal });
+          const cuerpo = o.componerCuerpo ? await o.componerCuerpo(ev) : { p_contenido: ev.contenido };
+          r = await f(o.url, { method: "POST", headers: cabeceras, body: JSON.stringify(cuerpo), signal: control.signal });
         } catch (e) {
           clearTimeout(reloj);
           if (resultados.length === 0) throw new ErrorTransporte(`Sin conexión con el servidor: ${(e as Error).message}`);

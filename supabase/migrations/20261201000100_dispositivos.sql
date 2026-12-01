@@ -947,8 +947,10 @@ begin
   end if;
 
   -- L1-S-24: revocado. Lo declarado anterior a la revocación se retiene (L1-S-25); lo demás se rechaza.
+  -- Se compara con el segundo de la revocación: la hora declarada suele venir sin fracciones, y un
+  -- evento del mismo segundo que la orden se trata como posterior (se rechaza, no se retiene).
   if d.estado = 'revocado' then
-    if c.t_wall >= d.revocado_en then
+    if c.t_wall >= date_trunc('second', d.revocado_en) then
       perform ledger.registrar_rechazo(d.tenant_id, 'dispositivo_revocado',
         jsonb_build_object('device_id', d.id, 'event_id', c.event_id), v_actor);
       return jsonb_build_object('estado', 'rechazado', 'motivo', 'dispositivo_revocado',
@@ -1066,6 +1068,7 @@ declare
   v_ver int;
   v_m bytea;
   v_claves jsonb := '[]'::jsonb;
+  v_anteriores jsonb := '[]'::jsonb;
   v_antes jsonb;
   i int;
 begin
@@ -1090,13 +1093,31 @@ begin
       raise exception 'Ese UID no se puede provisionar' using errcode = '42501';
     end if;
     v_antes := jsonb_build_object('id', p.id, 'estado', p.estado, 'epoca', p.epoca);
+    -- Para cambiar una clave de la NTAG 424 DNA hay que autenticarse con la actual: la herramienta
+    -- recibe también las de la época anterior (o las de fábrica). Una placa que sigue en provisión
+    -- (un intento anterior se cortó) conserva su época, y la herramienta prueba en cada ranura la
+    -- clave nueva y la anterior, de modo que reanuda sin dejarla inservible (C-B-13). Límite
+    -- conocido: si entre el corte y la reanudación se rota la maestra, las anteriores se derivan
+    -- con la versión nueva y la reanudación falla sin tocar la placa.
+    if p.estado = 'en_provision' and p.epoca = 1 then
+      select jsonb_agg(repeat('0', 32)) into v_anteriores from generate_series(0, 4);
+    else
+      v_m := dispositivos.maestra(ru.tenant_id, p.version_maestra);
+      for i in 0 .. 4 loop
+        v_anteriores := v_anteriores || to_jsonb(encode(dispositivos.k_placa(v_m, p_uid,
+                          case when p.estado = 'en_provision' then p.epoca - 1 else p.epoca end, i), 'hex'));
+      end loop;
+    end if;
     update dispositivos.placa
-       set epoca = p.epoca + 1, version_maestra = v_ver, estado = 'en_provision', estado_tras_provision = p_estado_final,
+       set epoca = case when p.estado = 'en_provision' then p.epoca else p.epoca + 1 end,
+           version_maestra = v_ver, estado = 'en_provision', estado_tras_provision = p_estado_final,
            sede_id = coalesce(p_sede, p.sede_id), zona_id = coalesce(p_zona, p.zona_id),
            contador_max = null, contador_max_en = null, provision_iniciada_en = now(), actualizada_en = now()
      where id = p.id
      returning * into p;
   else
+    -- Placa de fábrica: las cinco claves son cero.
+    select jsonb_agg(repeat('0', 32)) into v_anteriores from generate_series(0, 4);
     insert into dispositivos.placa (tenant_id, uid, sede_id, zona_id, version_maestra, estado_tras_provision)
     values (ru.tenant_id, p_uid, p_sede, p_zona, v_ver, p_estado_final)
     returning * into p;
@@ -1109,7 +1130,7 @@ begin
     jsonb_build_object('id', p.id, 'uid', encode(p_uid, 'hex'), 'epoca', p.epoca, 'version_maestra', v_ver,
                        'sede_id', p.sede_id, 'zona_id', p.zona_id));
   return jsonb_build_object('placa_id', p.id, 'epoca', p.epoca, 'version_maestra', v_ver,
-                            'claves', v_claves, 'k_meta_ranura', 1, 'k_mac_ranura', 2);
+                            'claves', v_claves, 'claves_anteriores', v_anteriores, 'k_meta_ranura', 1, 'k_mac_ranura', 2);
 end
 $$;
 
