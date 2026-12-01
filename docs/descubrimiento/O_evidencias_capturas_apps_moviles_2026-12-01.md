@@ -10,11 +10,11 @@ El flujo de entrada de Fichap empieza con una introducción de tres pantallas qu
 
 Lo que interesa a Kanten es lo siguiente. El acceso por un código de organización evita buscar la empresa por nombre y sirve de primera barrera, de modo que el equivalente en Kanten es el código de alta de un solo uso de la subetapa 1.3, que ya cumple esa función con más garantía. La verificación por selfie es un método de presencia que Kanten no adopta por defecto: la política de la capa de IA descarta identificar a nadie por biometría, y la AEPD trata el dato biométrico como categoría especial (R, ver `Q_legal_laboral_y_evidencia.md`). Que un competidor lo ofrezca como reclamo comercial es un dato de mercado, no una decisión de producto.
 
-## 2. App con ID de unidad organizativa (identidad sin confirmar)
+## 2. Fichap, versión nueva con elección de tipo de usuario (identificada el 1-12-2026)
 
 Diez capturas muestran otra app de control de jornadas con diseño violeta y verde lima. Pregunta «¿Qué tipo de usuario eres?» con dos opciones, Unidad organizativa (gestiona, administra y crea tareas para el equipo) y Empleado (visualiza jornadas, envía solicitudes y documentos) (V). La opción de unidad organizativa pide un ID de diez dígitos y responde «Código inválido» si no existe (V). El inicio de sesión acepta correo o nombre de usuario y responde «Usuario o contraseña inválida» (V). La introducción promete registrar jornadas con una selfie, contacto directo con gestión humana y consulta de turnos y solicitud de permisos, licencias y vacaciones «con solo un click» (V).
 
-La captura no muestra el nombre del producto, aunque el icono de edificio lleva una «F» (V). La identidad queda en NV, y no se debe atribuir a ninguna empresa hasta que el propietario la confirme.
+La captura no muestra el nombre del producto, aunque el icono de edificio lleva una «F» (V). El propietario respondió «Fichap pero elegir», que se lee como que esta app es Fichap y que lo distintivo es elegir el tipo de usuario al empezar (R: interpretación mía de una frase corta, no confirmada). Coincide con la ficha de la App Store, que usa los mismos colores violeta y verde lima (V). Queda como Fichap con marca R hasta que el propietario lo confirme, y la app navy con el código de organización de la sección 1 pasa a ser la versión anterior o Fichap Point (NV).
 
 Lo útil para Kanten es la separación inicial entre quien gestiona y quien ficha, con dos recorridos distintos desde el primer minuto. Kanten ya distingue roles en el servidor, pero la pantalla de bienvenida de la app puede copiar esa elección sin coste.
 
@@ -28,7 +28,7 @@ Esto confirma el alcance ya registrado para los cuadrantes de turnos (CLAUDE.md,
 
 La app con el calendario es Connecteam (V: su canal de ayuda se llama «Connecteam Tips» y su cuenta de prueba trae contactos de muestra). Las capturas muestran lo siguiente. El calendario ofrece cuatro vistas, Lista, Día, 3 días y Semana, y cuatro pestañas, Solo yo, Todos, Mi disponibilidad y Sustitutos (V). La persona puede declarar indisponibilidad por todo el día o por franja horaria, con nota opcional y preferencias repetitivas, y también solicitar una licencia de tipo Time Off, Sick leave o Unpaid Leave según la política de la empresa (V). Al pedir una licencia, la app avisa de que ya hay un turno en esas fechas y enseña el turno, con el puesto de trabajo y el horario, bajo el título «Descansos que se superponen con turnos» (V). La hoja de horas marca «1 conflicto en las planillas de horas» (V). El chat interno tiene grupos, transmisión a todos y un mensaje «según el estado laboral» marcado como nuevo, además de mensajes destacados y conversaciones archivadas, y una pestaña Admin con un aviso pendiente (V).
 
-Lo aprovechable para Kanten es el aviso de choque entre una ausencia solicitada y un turno ya asignado, que encaja con el libro de ausencias (D-057) y con las reglas de turno, y la pestaña de sustitutos, que encaja con los pases temporales de la sección 6 de CLAUDE.md. La mensajería interna y los mensajes según estado laboral quedan fuera del alcance mínimo, porque Kanten no compite como herramienta de comunicación, y se valoran solo si un piloto lo pide. El producto de la sección 2 sigue sin identificar.
+Lo aprovechable para Kanten es el aviso de choque entre una ausencia solicitada y un turno ya asignado, que encaja con el libro de ausencias (D-057) y con las reglas de turno, y la pestaña de sustitutos, que encaja con los pases temporales de la sección 6 de CLAUDE.md. La mensajería interna y los mensajes según estado laboral quedan fuera del alcance mínimo, porque Kanten no compite como herramienta de comunicación, y se valoran solo si un piloto lo pide. 
 
 ### Hoja de horas, correcciones y canal de avisos de Connecteam (cuarta tanda, 14 capturas)
 
@@ -50,4 +50,4 @@ Para Kanten tienen un solo uso: la lectura en voz alta de pasos y valores al ope
 
 ## 5. Qué cambia en el repositorio
 
-No cambia ninguna decisión registrada. Quedan tres anotaciones para las subetapas siguientes: elegir rol en la primera pantalla de la app, ofertas e intercambios de turno con comprobación de descanso y lectura en voz alta con las voces del sistema. La app de la sección 2 se identifica cuando el propietario lo confirme, y las capturas originales siguen en su teléfono y en la carpeta de Drive.
+No cambia ninguna decisión registrada. Quedan tres anotaciones para las subetapas siguientes: elegir rol en la primera pantalla de la app, ofertas e intercambios de turno con comprobación de descanso y lectura en voz alta con las voces del sistema. La identificación de Fichap en la sección 2 se confirma cuando el propietario lo diga, y las capturas originales siguen en su teléfono y en la carpeta de Drive.
