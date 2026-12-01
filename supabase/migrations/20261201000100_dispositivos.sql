@@ -493,11 +493,6 @@ create trigger proteger_placa before update on dispositivos.placa
 -- Auxiliares internas
 -- ---------------------------------------------------------------------------
 
--- Rol vigente según la tabla de roles (no según el claim, que puede sobrevivir a la baja).
-create function dispositivos.rol_de(p_user uuid) returns core.rol_usuario
-language sql stable security definer set search_path = pg_catalog, pg_temp
-as $$ select r from core.rol_usuario r where r.user_id = p_user $$;
-
 -- Administrador del cliente con segundo factor, confirmado contra la tabla de roles.
 create function dispositivos.exigir_admin(p_tenant uuid) returns void
 language plpgsql stable security definer set search_path = pg_catalog, pg_temp
@@ -687,7 +682,7 @@ begin
         jsonb_build_object('id', d.id, 'modo', d.modo_revocacion), jsonb_build_object('id', d.id, 'modo', p_modo));
     end if;
     return jsonb_build_object('estado', 'revocado', 'revocado_en', d.revocado_en,
-                              'modo', greatest(d.modo_revocacion, p_modo));
+                              'modo', case when p_modo = 'revocar_y_borrar' then p_modo else d.modo_revocacion end);
   end if;
   update dispositivos.dispositivo
      set estado = 'revocado', revocado_en = v_t, modo_revocacion = p_modo, motivo_revocacion = p_motivo
@@ -895,6 +890,8 @@ declare
   v_ret dispositivos.evento_retenido%rowtype;
   v_sdm record;
   p dispositivos.placa%rowtype;
+  v_epoca int;
+  v_contador int;
   v_resultado text;
   v_marcas text[] := '{}';
   v_motivo_ret text;
@@ -993,6 +990,8 @@ begin
         case when v_sdm.resultado in ('mac_invalido', 'formato') then 'placa_no_valida' else v_sdm.resultado end);
     end if;
     select * into p from dispositivos.placa x where x.id = v_sdm.o_placa;
+    v_epoca := v_sdm.o_epoca;
+    v_contador := v_sdm.o_contador;
     if c.zona_id is not null and p.zona_id is not null and c.zona_id <> p.zona_id then
       return jsonb_build_object('estado', 'rechazado', 'motivo', 'zona_distinta_de_la_placa');
     end if;
@@ -1034,7 +1033,7 @@ begin
   if v_motivo_ret is not null then
     insert into dispositivos.evento_retenido (tenant_id, dispositivo_id, event_id, contenido, firma, actor, motivo,
                                               placa_id, epoca, contador)
-    values (d.tenant_id, d.id, c.event_id, p_contenido, p_firma, v_actor, v_motivo_ret, p.id, v_sdm.o_epoca, v_sdm.o_contador)
+    values (d.tenant_id, d.id, c.event_id, p_contenido, p_firma, v_actor, v_motivo_ret, p.id, v_epoca, v_contador)
     returning * into v_ret;
     perform ledger.registrar_rechazo(d.tenant_id, 'evento_retenido',
       jsonb_build_object('id', v_ret.id, 'motivo', v_motivo_ret, 'device_id', d.id), v_actor);
