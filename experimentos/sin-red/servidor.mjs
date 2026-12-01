@@ -20,11 +20,19 @@ export function crearServidor({ perdidaDeRespuesta = 0, semilla = 7 } = {}) {
   const azar = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
+    // La app del paso 2 (src/cola) llama desde otro origen (capacitor://localhost, https://localhost
+    // o el navegador): se permite CORS para /ingerir y /estado. Solo es un banco de pruebas.
+    res.setHeader('access-control-allow-origin', '*');
+    res.setHeader('access-control-allow-headers', 'content-type, apikey, authorization, content-profile');
+    res.setHeader('access-control-allow-methods', 'GET, POST, OPTIONS');
+    if (req.method === 'OPTIONS') { res.writeHead(204).end(); return; }
     if (req.method === 'POST' && url.pathname === '/ingerir') {
       let cuerpo = '';
       for await (const c of req) cuerpo += c;
       let ev;
-      try { ev = JSON.parse(cuerpo); } catch { res.writeHead(400).end('{}'); return; }
+      // Acepta el evento tal cual (cola.js del experimento) o el cuerpo de ledger.ingerir_evento,
+      // {"p_contenido": "<texto JSON del evento>"}, que envía la cola de la app.
+      try { ev = JSON.parse(cuerpo); if (typeof ev.p_contenido === 'string') ev = JSON.parse(ev.p_contenido); } catch { res.writeHead(400).end('{}'); return; }
       stats.recibidos++;
       let estado = 'creado';
       if (vistos.has(ev.event_id)) { estado = 'duplicado'; stats.duplicados++; } else { vistos.set(ev.event_id, ev); stats.unicos++; }

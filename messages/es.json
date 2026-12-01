@@ -17,5 +17,23 @@
     "conRed": "Con red",
     "sinRed": "Sin red",
     "plataforma": "Plataforma: {nombre}"
+  },
+  "Cola": {
+    "titulo": "Cola sin red (paso 2)",
+    "ficticio": "Prueba con datos ficticios: los eventos se guardan cifrados en este teléfono y se envían al servidor de prueba cuando hay red.",
+    "pendientes": "Pendientes: {n}",
+    "enviados": "Enviados: {n}",
+    "rechazados": "Rechazados: {n}",
+    "recibo": "Recibo",
+    "guardado": "Guardado en tu móvil",
+    "enviado": "enviado a las",
+    "pendiente": "pendiente de envío",
+    "rechazado": "no aceptado por el servidor",
+    "sinEventos": "Aún no hay eventos en este teléfono.",
+    "guardarUno": "Guardar un evento de prueba",
+    "guardar50": "Guardar 50 eventos de prueba",
+    "enviarAhora": "Enviar ahora",
+    "servidor": "Dirección del servidor de prueba (vacía: nada sale del teléfono)",
+    "fallo": "No se pudo enviar todavía ({error}). Lo guardado sigue en el teléfono y se reintentará."
   }
 }

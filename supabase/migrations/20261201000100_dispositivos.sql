@@ -984,7 +984,8 @@ begin
     select * into v_sdm from dispositivos.verificar_sdm(d.tenant_id, j ->> 'sdm');
     if v_sdm.resultado <> 'valido' then
       -- L1-S-04 a S-06 (MAC), F-28 y S-26 (reserva), placa revocada o retirada, época antigua.
-      perform ledger.registrar_rechazo(d.tenant_id, 'placa_' || v_sdm.resultado,
+      perform ledger.registrar_rechazo(d.tenant_id,
+        case when v_sdm.resultado like 'placa\_%' then v_sdm.resultado else 'placa_' || v_sdm.resultado end,
         jsonb_build_object('device_id', d.id, 'event_id', c.event_id, 'placa_id', v_sdm.o_placa), v_actor);
       return jsonb_build_object('estado', 'rechazado', 'motivo',
         case when v_sdm.resultado in ('mac_invalido', 'formato') then 'placa_no_valida' else v_sdm.resultado end);

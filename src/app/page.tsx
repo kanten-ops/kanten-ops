@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import EstadoRed from "@/componentes/EstadoRed";
+import PanelCola from "@/componentes/PanelCola";
 
 // KANTEN_BUILD=app compila la exportación estática que empaqueta Capacitor (paso 1 de la nota
-// T_apps_nativas): solo «Kanten» y el estado de la red. Se lee al compilar, no en el dispositivo.
+// T_apps_nativas): «Kanten», el estado de la red y, desde el paso 2, la cola sin red de prueba. Se lee al compilar, no en el dispositivo.
 const esContenedor = process.env.KANTEN_BUILD === "app";
 
 export default async function HomePage() {
@@ -12,6 +13,7 @@ export default async function HomePage() {
       <main style={{ maxWidth: 640, margin: "0 auto", padding: "4rem 1.5rem", textAlign: "center" }}>
         <h1>{t("title")}</h1>
         <EstadoRed />
+        <PanelCola />
       </main>
     );
   }
