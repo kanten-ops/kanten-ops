@@ -483,7 +483,7 @@ select is((select event_type || '/' || origen || '/' || corrige_event_id::text f
 select ok((select registrado_por is not null from ledger.evento
             where event_id = (select evento_corrector from l1.correccion_decision where correccion_id = (tests.v('c_1')::jsonb ->> 'id')::uuid)),
   'con el autor de la aprobación seudonimizado');
-select is((select count(*) from ledger.evento where event_id = md5('kanten-correccion:' || (tests.v('c_2')::jsonb ->> 'id'))::uuid), 0::bigint,
+select is((select count(*) from ledger.evento where event_type = 'correccion.anular' and corrige_event_id = tests.ev('e5')), 0::bigint,
   'una corrección rechazada no escribe en el libro');
 select is((select count(*) from l1.correccion), 6::bigint, 'todas las propuestas se conservan');
 select is((select string_agg(decision, ',' order by decision) from l1.correccion_decision), 'aprobada,aprobada,aprobada,aprobada,rechazada',
@@ -878,7 +878,265 @@ select is((select count(*) from l1.correccion where sede_id = tests.id('sede-a2'
 reset role;
 
 -- ===========================================================================================
--- 10. Estado final
+-- 10. Correcciones de la revisión de seguridad de la 1.5a (D-073)
+-- ===========================================================================================
+-- Ejecuta una sentencia y devuelve su resultado, o el código de error, sin abortar la suite.
+create function tests.intento(p_sql text) returns jsonb language plpgsql as $$
+declare r jsonb;
+begin
+  execute p_sql into r;
+  return r;
+exception when others then
+  return jsonb_build_object('error', sqlstate);
+end $$;
+
+-- A1. Un evento con tipo reservado (correccion.* o salida_automatica) que llega por la API como
+-- evento de aparato queda en el libro, pero no cuenta para la jornada, deja alerta y rechazo.
+create function tests.forjar(p_tipo text, p_tr text, p_corrige uuid, p_t timestamptz, p_key text, p_id uuid default null) returns jsonb
+language plpgsql as $$
+begin
+  return ledger.ingerir_evento((jsonb_build_object('event_id', coalesce(p_id, md5('forja:' || p_key)::uuid), 'origen', 'aparato',
+    'device_id', md5('devforja:' || p_key)::uuid, 'device_seq', 1, 'device_prev_hash', repeat('0', 64),
+    'worker_ref', tests.wr(p_tr), 'event_type', p_tipo, 'schema_version', 1,
+    't_wall', to_char(p_t at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'), 't_mono', 1000,
+    'boot_id', md5('bootforja')::uuid, 'declared_time_quality', 'anclada', 'declared_metodo', 'qr_dinamico',
+    'declared_g_level', 3) || case when p_corrige is null then '{}'::jsonb
+                                   else jsonb_build_object('corrige_event_id', p_corrige) end)::text);
+end $$;
+select tests.actuar('operario', 'a');
+select is((tests.forjar('correccion.cambiar_hora', 'tr-a1', tests.ev('e1'), tests.t0() - interval '2 days' + interval '6 hours', 'f1')) ->> 'estado',
+  'creado', 'A1: el libro guarda un evento de aparato con tipo reservado: la evidencia no se pierde');
+select is((tests.forjar('correccion.anular', 'tr-a1', tests.ev('e4'), now() - interval '1 hour', 'f2')) ->> 'estado', 'creado',
+  'A1: también una anulación enviada por el propio operario');
+select tests.actuar('supervisor', 'a');
+select is((tests.forjar('correccion.anular', 'tr-a3', tests.ev('a3_abierta'), now() - interval '1 hour', 'f3')) ->> 'estado', 'creado',
+  'A1: y una anulación del supervisor sobre la jornada de otra persona de su sede');
+select tests.actuar('operario', 'a');
+select is((select duracion_s from tests.j('tr-a1') where entrada_event_id = tests.ev('e1')), 16200::bigint,
+  'A1: un cambio de hora de aparato no sustituye al original: la jornada no cambia sin segunda aprobación');
+select is((select estado from tests.j('tr-a1') where entrada_event_id = tests.ev('e4')), 'valida',
+  'A1: una anulación de aparato no quita la evidencia');
+select is((l1.proponer_correccion(tests.wr('tr-a1'), 'anular', md5('forja:f1')::uuid, null, 'otro')) ->> 'motivo', 'evento_no_corregible',
+  'A1: sobre un evento reservado que no generó el servidor no se propone una corrección');
+select tests.actuar('admin_tenant', 'a');
+select is((select estado || '/' || computa::text from l1.mi_jornada(tests.wr('tr-a3'), now() - interval '2 days', now())
+            where entrada_event_id = tests.ev('a3_abierta')), 'valida/true',
+  'A1: la anulación del supervisor tampoco tiene efecto sobre la jornada ajena');
+reset role;
+-- Segunda barrera: un evento de origen servidor que no sale de una decisión aprobada ni de la
+-- revisión periódica tampoco cuenta.
+select is((l1.ingerir_servidor(tests.id('tenant-a'), md5('forja:s1')::uuid, tests.wr('tr-a1'), 'correccion.anular',
+  tests.t0() - interval '1 day' + interval '9 hours', 'correccion', tests.ev('e7'),
+  ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-admin_tenant-a')))) ->> 'estado', 'creado',
+  'A1: una anulación de origen servidor sin decisión entra en el libro');
+select is((l1.ingerir_servidor(tests.id('tenant-a'), md5('forja:s2')::uuid, tests.wr('tr-sup-a'), 'salida_automatica',
+  now() - interval '1 hour', 'cierre_automatico', tests.ev('sup_abierta'), null)) ->> 'estado', 'creado',
+  'A1: y una salida automática que no generó la revisión');
+-- Tercera: un evento de aparato con el identificador exacto que daría la revisión (calculado aquí
+-- con la sal, que la API no puede leer) tampoco cuenta, porque no es de origen servidor.
+select tests.fichar('a', 'tr-a2', 'entrada', now() - interval '40 minutes', 'a2_nueva');
+select is(tests.intento(format($f$select ledger.ingerir(%L, jsonb_build_object('event_id', l1.id_cierre(%L, %L), 'origen', 'aparato',
+    'device_id', md5('devforja:s3')::uuid, 'device_seq', 1, 'device_prev_hash', repeat('0', 64), 'worker_ref', %L,
+    'event_type', 'salida_automatica', 'schema_version', 1, 't_wall', to_char((now() - interval '30 minutes') at time zone 'UTC',
+    'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'), 't_mono', 1000, 'boot_id', md5('bootforja')::uuid, 'declared_time_quality', 'anclada',
+    'declared_metodo', 'qr_dinamico', 'declared_g_level', 3, 'corrige_event_id', %L)::text, null, null, false, null)$f$,
+  tests.id('tenant-a'), tests.id('tenant-a'), tests.ev('a2_nueva'), tests.wr('tr-a2'), tests.ev('a2_nueva'))) ->> 'estado', 'creado',
+  'A1: un evento de aparato con el identificador de la revisión entra en el libro');
+select is((select estado from l1.tramos(tests.id('tenant-a'), tests.wr('tr-a1'), tests.t0() - interval '2 days', tests.t0())
+            where entrada_event_id = tests.ev('e7')), 'sospechosa_corta', 'A1: la anulación sin decisión aprobada no tiene efecto');
+select is((select estado from l1.tramos(tests.id('tenant-a'), tests.wr('tr-sup-a'), now() - interval '1 day', now())
+            where entrada_event_id = tests.ev('sup_abierta')), 'abierta', 'A1: ni la salida automática de servidor ajena a la revisión');
+select is((select estado from l1.tramos(tests.id('tenant-a'), tests.wr('tr-a2'), now() - interval '1 day', now())
+            where entrada_event_id = tests.ev('a2_nueva')), 'abierta', 'A1: ni la de aparato con el identificador de la revisión');
+select l1.revisar_jornadas(tests.id('tenant-a'), now());
+select is(tests.n_alertas('a', 'evento_reservado_ignorado'), 6::bigint, 'A1: la revisión deja una alerta por cada evento reservado ignorado');
+select is(tests.n_rechazos('a', 'evento_reservado_ignorado'), 6::bigint, 'A1: y un rechazo registrado');
+select is((l1.revisar_jornadas(tests.id('tenant-a'), now())) ->> 'alertas', '0', 'A1: repetir la revisión no los duplica');
+
+-- Los identificadores de los eventos del servidor no se pueden adivinar: quien envía antes un
+-- evento de aparato con el identificador que tendría (la fórmula sin sal de la primera versión) no
+-- bloquea ni el cierre automático ni la aprobación de una corrección.
+insert into core.trabajador (id, tenant_id, sede_id) values (tests.id('tr-pre'), tests.id('tenant-a'), tests.id('sede-a1'));
+select tests.fichar('a', 'tr-pre', 'entrada', now() - interval '20 hours', 'pre_in');
+select tests.actuar('supervisor', 'a');
+select is((tests.forjar('salida_automatica', 'tr-pre', tests.ev('pre_in'), now() - interval '7 hours', 'p1',
+  md5('kanten-cierre:' || tests.ev('pre_in')::text)::uuid)) ->> 'estado', 'creado', 'A1: alguien se adelanta con el identificador previsible del cierre');
+select tests.como('operario2-a', 'operario', 'a');
+insert into tests.k values ('c_pre', l1.proponer_correccion(tests.wr('tr-a3'), 'anadir_entrada', null,
+  tests.t0() - interval '5 days' + interval '8 hours', 'olvido')::text);
+select is((tests.forjar('correccion.anadir_entrada', 'tr-a3', null, tests.t0() - interval '5 days' + interval '8 hours', 'p2',
+  md5('kanten-correccion:' || (tests.v('c_pre')::jsonb ->> 'id'))::uuid)) ->> 'estado', 'creado',
+  'A1: y con el de la corrección que acaba de proponer');
+reset role;
+select is((l1.revisar_jornadas(tests.id('tenant-a'), now())) ->> 'cierres', '1', 'A1: la revisión cierra igualmente la jornada abierta');
+select is((select estado from l1.tramos(tests.id('tenant-a'), tests.wr('tr-pre'), now() - interval '1 day', now())
+            where entrada_event_id = tests.ev('pre_in')), 'cierre_automatico', 'A1: con su salida automática');
+select tests.actuar('supervisor', 'a');
+select is(tests.intento(format('select l1.decidir_correccion(%L, ''aprobada'')', tests.v('c_pre')::jsonb ->> 'id')) ->> 'estado', 'aprobada',
+  'A1: y el supervisor aprueba la corrección sin que el libro la rechace');
+reset role;
+select is((ledger.verificar_cadena(tests.id('tenant-a'))) ->> 'ok', 'true', 'A1: el libro no cambió y sigue verificando');
+
+-- M1. Un trabajador temporal solo nace de un pase y su caducidad no se esquiva cambiando el estado.
+select tests.actuar('admin_tenant', 'a');
+select throws_ok(format('insert into core.trabajador (tenant_id, sede_id, estado, caduca_en) values (%L, %L, ''temporal'', now() + interval ''30 days'')',
+  tests.id('tenant-a'), tests.id('sede-a1')), '42501', null, 'M1: el administrador no crea un temporal escribiendo en la tabla');
+select throws_ok(format('update core.trabajador set estado = ''temporal'', caduca_en = now() + interval ''2 hours'' where worker_ref = %L', tests.wr('tr-a2')),
+  '42501', null, 'M1: ni convierte a un trabajador fijo en temporal sin pase');
+savepoint s_m1;
+update core.trabajador set estado = 'activo' where worker_ref = tests.v('p1_wr')::uuid;
+update core.trabajador set caduca_en = now() + interval '30 days' where worker_ref = tests.v('p1_wr')::uuid;
+select throws_ok(format('update core.trabajador set estado = ''temporal'' where worker_ref = %L', tests.v('p1_wr')), '42501', null,
+  'M1: sacar al temporal de su estado, alargar la caducidad y devolverlo a temporal se rechaza');
+rollback to savepoint s_m1;
+select tests.actuar('admin_tenant', 'a');
+select lives_ok(format('update core.trabajador set caduca_en = caduca_en - interval ''1 hour'' where worker_ref = %L', tests.v('p1_wr')),
+  'M1: el administrador sigue pudiendo acortar la caducidad');
+savepoint s_m1b;
+select lives_ok(format('update core.trabajador set estado = ''baja'' where worker_ref = %L', tests.wr('tr-a2')),
+  'M1: y dar de baja a un trabajador, sin tocar las reglas de la 1.1');
+rollback to savepoint s_m1b;
+reset role;
+select throws_ok(format('insert into core.trabajador (tenant_id, sede_id, estado, caduca_en) values (%L, %L, ''temporal'', now() + interval ''30 days'')',
+  tests.id('tenant-a'), tests.id('sede-a1')), '42501', null, 'M1: ni una función del servidor crea un temporal con una caducidad mayor que la de un pase');
+select throws_ok(format('update core.trabajador set estado = ''temporal'', caduca_en = now() + interval ''2 hours'' where worker_ref = %L', tests.wr('tr-a2')),
+  '42501', null, 'M1: ni pasa a temporal a alguien sin un pase que lo cubra');
+select throws_ok(format('update core.trabajador set caduca_en = caduca_en + interval ''1 day'' where worker_ref = %L', tests.v('p1_wr')),
+  '42501', null, 'M1: ni alarga la caducidad de un temporal más allá de su último pase');
+
+-- B2. Quien deja de ser temporal no arrastra la marca «fuera de pase».
+savepoint s_b2;
+update core.trabajador set estado = 'activo' where worker_ref = tests.v('p1_wr')::uuid;
+select is((select computa::text || '/' || ('fuera_de_pase' = any (marcas))::text
+             from l1.tramos(tests.id('tenant-a'), tests.v('p1_wr')::uuid, now(), now() + interval '2 days')
+            where entrada_event_id = tests.ev('tmp_in2')), 'true/false', 'B2: sin estado temporal, la jornada no se marca fuera de pase');
+rollback to savepoint s_b2;
+
+-- M2 y M6. Turnos nuevos en el cuadrante de A1 para probar quién es parte de una oferta y la
+-- pausa y el tope de horas de una jornada.
+insert into core.trabajador (id, tenant_id, user_id, sede_id, creado_en) values
+  (tests.id('tr-sup-a-antiguo'), tests.id('tenant-a'), tests.id('user-supervisor-a'), tests.id('sede-a2'), now() - interval '1 year'),
+  (tests.id('tr-op2-antiguo'), tests.id('tenant-a'), tests.id('user-operario2-a'), tests.id('sede-a2'), now() - interval '1 year');
+select tests.actuar('supervisor', 'a');
+select tests.celda('t_sup', 'tr-sup-a', tests.t0() + interval '15 days 8 hours', tests.t0() + interval '15 days 16 hours');
+select tests.celda('t_m1', 'tr-a1', tests.t0() + interval '16 days 8 hours', tests.t0() + interval '16 days 12 hours');
+select tests.celda('t_m2', 'tr-a3', tests.t0() + interval '16 days 12 hours 10 minutes', tests.t0() + interval '16 days 16 hours');
+select is((l4.publicar_cuadrante(tests.v('c1')::uuid)) ->> 'estado', 'publicado', 'se publica una versión con los turnos de la prueba');
+insert into tests.k values ('o_sup', l4.ofrecer_turno(tests.v('t_sup')::uuid, 'cesion')::text);
+select tests.como('operario2-a', 'operario', 'a');
+select is(tests.intento(format('select l4.aceptar_oferta(%L)', tests.v('o_sup')::jsonb ->> 'id')) ->> 'estado', 'aceptada',
+  'M2: quien tiene dos fichas de trabajador acepta con la de la sede de la oferta, no con la más antigua');
+select tests.actuar('supervisor', 'a');
+select is(tests.intento(format('select l4.decidir_oferta(%L, ''aprobada'')', tests.v('o_sup')::jsonb ->> 'id')) ->> 'motivo', 'autoaprobacion',
+  'M2: el supervisor no aprueba su propia oferta aunque tenga otra ficha más antigua');
+reset role;
+select is(tests.n_rechazos('a', 'oferta_autoaprobacion'), 1::bigint, 'M2: el intento queda registrado');
+
+select tests.como('operario2-a', 'operario', 'a');
+insert into tests.k values ('o_m2', l4.ofrecer_turno(tests.v('t_m2')::uuid, 'cesion')::text);
+select tests.actuar('operario', 'a');
+insert into tests.k values ('o_m2a', tests.intento(format('select l4.aceptar_oferta(%L)', tests.v('o_m2')::jsonb ->> 'id'))::text);
+select is(tests.v('o_m2a')::jsonb ->> 'motivo', 'descanso_insuficiente',
+  'M6: aceptar un turno que empieza diez minutos después de otro del mismo día se rechaza');
+select is(tests.v('o_m2a')::jsonb -> 'comprobacion' -> 'acepta' -> 'infracciones' -> 0 ->> 'regla', 'pausa_insuficiente',
+  'M6: por pausa insuficiente entre turnos de la misma jornada');
+reset role;
+select is((l4.comprobar_descanso(tests.id('tenant-a'), tests.id('sede-a1'), tests.wr('tr-a3'), jsonb_build_array(
+    jsonb_build_object('inicio', tests.t0() + interval '17 days 6 hours', 'fin', tests.t0() + interval '17 days 13 hours'),
+    jsonb_build_object('inicio', tests.t0() + interval '17 days 14 hours', 'fin', tests.t0() + interval '17 days 21 hours')), '{}'))
+    -> 'infracciones' -> 0 ->> 'regla', 'jornada_excesiva', 'M6: dos turnos que suman catorce horas en una jornada superan el tope');
+select is((l1.politica_vigente(tests.id('tenant-a'), tests.id('sede-a1'), clock_timestamp())) -> 'origen' ->> 'pausa_min_misma_jornada_min',
+  'plataforma', 'M6: la pausa mínima es un parámetro de la plantilla');
+select tests.actuar('admin_tenant', 'a');
+select ok((l1.publicar_politica('{"valores": {"pausa_min_misma_jornada_min": 5}}')) -> 'errores' ? 'pausa_min_misma_jornada_min: por_debajo_del_suelo',
+  'M6: con suelo de plataforma');
+select ok((l1.publicar_politica('{"valores": {"jornada_max_h": 16}}')) -> 'errores' ? 'jornada_max_h: por_encima_del_maximo',
+  'M6: y el tope de horas por jornada tiene techo de plataforma');
+
+-- M3. El cambio de hora se mide por la hora más antigua de las dos y su distancia está acotada.
+reset role;
+select tests.fichar('a', 'tr-a1', 'entrada', now() - interval '14 days' + interval '3 hours', 'm3_v');
+select tests.fichar('a', 'tr-a1', 'entrada', now() - interval '7 days' + interval '3 hours', 'm3_in');
+select tests.actuar('operario', 'a');
+select is((l1.proponer_correccion(tests.wr('tr-a1'), 'cambiar_hora', tests.ev('e3'), tests.t0() - interval '2 days' - interval '1 hour', 'error_hora')) ->> 'motivo',
+  'desplazamiento_excesivo', 'M3: un cambio de hora de más de doce horas se rechaza');
+select is((l1.proponer_correccion(tests.wr('tr-a1'), 'cambiar_hora', tests.ev('m3_v'), now() - interval '14 days' - interval '3 hours', 'error_hora')) ->> 'motivo',
+  'fuera_de_ventana', 'M3: la ventana del trabajador se mide por la hora nueva si es la más antigua');
+insert into tests.k values ('c_m3', l1.proponer_correccion(tests.wr('tr-a1'), 'cambiar_hora', tests.ev('m3_in'),
+  now() - interval '7 days' - interval '3 hours', 'error_hora')::text);
+select tests.actuar('supervisor', 'a');
+select is(tests.intento(format('select l1.decidir_correccion(%L, ''aprobada'')', tests.v('c_m3')::jsonb ->> 'id')) ->> 'motivo',
+  'requiere_administrador', 'M3: llevar un evento reciente a hace más de siete días exige al administrador');
+
+-- M4. Una ausencia ya empezada no se cancela sin otra persona, ni se pide con fechas pasadas.
+select tests.actuar('operario', 'a');
+select is(tests.intento(format('select l4.solicitar_ausencia(%L, ''solicitada'', ''vacaciones'', current_date - 3, current_date - 1)',
+  tests.wr('tr-a1'))) ->> 'motivo', 'fecha_pasada_requiere_administrador', 'M4: la persona no pide una ausencia con fechas pasadas');
+select tests.actuar('admin_tenant', 'a');
+insert into tests.k values ('s_m4', l4.solicitar_ausencia(tests.wr('tr-a1'), 'solicitada', 'vacaciones', current_date - 2, current_date)::text);
+select is(tests.v('s_m4')::jsonb ->> 'estado', 'solicitada', 'M4: el administrador sí la registra');
+select tests.actuar('supervisor', 'a');
+select is((l4.decidir_ausencia((tests.v('s_m4')::jsonb ->> 'id')::uuid, 'aprobada')) ->> 'saldo', '19.00', 'M4: otra persona la aprueba y consume saldo');
+select tests.actuar('operario', 'a');
+select is(tests.intento(format('select l4.decidir_ausencia(%L, ''cancelada'')', tests.v('s_m4')::jsonb ->> 'id')) ->> 'motivo',
+  'cancelacion_requiere_segunda_persona', 'M4: la persona no cancela una ausencia ya empezada para recuperar saldo');
+select tests.actuar('supervisor', 'a');
+select is(tests.intento(format('select l4.decidir_ausencia(%L, ''cancelada'')', tests.v('s_m4')::jsonb ->> 'id')) ->> 'saldo', '22.00',
+  'M4: la cancela el supervisor, y el saldo vuelve');
+reset role;
+select is(tests.n_rechazos('a', 'ausencia_cancelacion_propia'), 1::bigint, 'M4: el intento de la persona queda registrado');
+
+-- M5. Los días de una ausencia solicitada están acotados por su rango.
+select tests.actuar('operario', 'a');
+select throws_ok(format('select l4.solicitar_ausencia(%L, ''solicitada'', ''vacaciones'', current_date + 70, current_date + 72, 0.1)', tests.wr('tr-a1')),
+  '22023', null, 'M5: menos de medio día no es válido');
+select throws_ok(format('select l4.solicitar_ausencia(%L, ''solicitada'', ''vacaciones'', current_date + 70, current_date + 72, 10)', tests.wr('tr-a1')),
+  '22023', null, 'M5: ni más días que los del rango');
+select is((l4.solicitar_ausencia(tests.wr('tr-a1'), 'solicitada', 'vacaciones', current_date + 70, current_date + 72, 1.5)) ->> 'estado',
+  'solicitada', 'M5: dentro del rango sí');
+
+-- M7. Las versiones de política y de plantilla entran en orden.
+select tests.actuar('admin_tenant', 'a');
+select is((l1.publicar_politica('{"valores": {}}', null, now() + interval '12 hours')) ->> 'motivo', 'vigencia_anterior_a_otra_version',
+  'M7: una versión del cliente no entra antes que otra ya publicada');
+reset role;
+select throws_ok($$select l1.publicar_plantilla('presencia_reforzada', (select documento from l1.politica_version where nivel = 'plataforma' and version = 2),
+  now() + interval '1 day')$$, '22023', null, 'M7: ni una plantilla antes que su versión anterior');
+select throws_ok($$select l1.publicar_plantilla('otra_plantilla', (select documento from l1.politica_version where nivel = 'plataforma' and version = 1),
+  now() - interval '1 hour')$$, '22023', null, 'M7: ni con vigencia pasada, salvo la semilla de la migración');
+select tests.actuar('admin_tenant', 'a');
+select is((l1.publicar_politica('{"valores": {}}', null, now() + interval '5 days')) ->> 'estado', 'publicada', 'M7: después de la última, sí');
+
+-- M9. El dispatcher no ve alertas de ausencia ni saldos.
+select tests.actuar('dispatcher', 'a');
+select is((select count(*) from l1.alerta where tipo = 'ausencia_choca_turno'), 0::bigint, 'M9: el dispatcher no ve alertas de choque con una ausencia');
+select throws_ok(format('select l4.saldo_ausencia(%L, ''vacaciones'')', tests.wr('tr-a1')), '42501', null, 'M9: ni consulta saldos de ausencia');
+select tests.actuar('supervisor', 'a');
+select ok((select count(*) from l1.alerta where tipo = 'ausencia_choca_turno') > 0, 'M9: el supervisor sí las ve');
+
+-- M10. La referencia del adjunto va bajo el prefijo del cliente, sin subir de carpeta.
+select tests.actuar('admin_tenant', 'a');
+select throws_ok(format('select l4.registrar_adjunto(%L, %L, %L)', tests.v('b1')::jsonb ->> 'id', sha256('x'::bytea), 'ausencias/x.enc'),
+  '22023', null, 'M10: un objeto sin el prefijo del cliente se rechaza');
+select throws_ok(format('select l4.registrar_adjunto(%L, %L, %L)', tests.v('b1')::jsonb ->> 'id', sha256('x'::bytea), tests.id('tenant-b') || '/x.enc'),
+  '22023', null, 'M10: uno con el prefijo de otro cliente también');
+select throws_ok(format('select l4.registrar_adjunto(%L, %L, %L)', tests.v('b1')::jsonb ->> 'id', sha256('x'::bytea), tests.id('tenant-a') || '/../x.enc'),
+  '22023', null, 'M10: y uno que sube de carpeta');
+select throws_ok(format('select l4.registrar_adjunto(%L, %L, %L)', tests.v('b1')::jsonb ->> 'id', sha256('x'::bytea), '/' || tests.id('tenant-a') || '/x.enc'),
+  '22023', null, 'M10: y una ruta absoluta');
+
+-- B1. La auxiliar de la política de turnos no responde sobre otro cliente.
+reset role;
+insert into tests.k select 'c1_num', max(numero)::text from l4.cuadrante_version where cuadrante_id = tests.v('c1')::uuid;
+select tests.actuar('admin_tenant', 'b');
+select is(l4.es_vigente(tests.id('tenant-a'), tests.v('c1')::uuid, tests.v('c1_num')::int), false,
+  'B1: el administrador de B no averigua la versión vigente de un cuadrante de A');
+select tests.actuar('admin_tenant', 'a');
+select is(l4.es_vigente(tests.id('tenant-a'), tests.v('c1')::uuid, tests.v('c1_num')::int), true, 'B1: el de A sí');
+reset role;
+
+-- ===========================================================================================
+-- 11. Estado final
 -- ===========================================================================================
 select is((ledger.verificar_cadena(tests.id('tenant-a'))) ->> 'ok', 'true', 'al terminar, la cadena del cliente A verifica');
 select is((ledger.verificar_cadena(tests.id('tenant-b'))) ->> 'ok', 'true', 'y la de B');

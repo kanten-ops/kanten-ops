@@ -17,6 +17,10 @@
 --  4. Los rechazos se registran en core.registro_seguridad con ledger.registrar_rechazo.
 --  5. El libro de ausencias es una cadena SHA-256 propia por cliente (D-057), con génesis distinta
 --     de la del libro de presencia, y el saldo es la suma de sus apuntes.
+--  6. Correcciones de la revisión de seguridad de la 1.5a (D-073), hechas en su sitio porque la
+--     migración no se ha aplicado en ningún proyecto alojado: los tipos reservados del libro solo
+--     cuentan si los generó el servidor (A1), un temporal solo nace de un pase (M1), las partes de
+--     una oferta se comparan por cuenta (M2), y los demás puntos que D-073 enumera.
 
 create schema l1;
 create schema l4;
@@ -87,7 +91,7 @@ create table l1.alerta (
   sede_id uuid,
   worker_ref uuid,
   tipo text not null check (tipo in ('jornada_abierta', 'eventualidad_sin_regreso', 'evento_fuera_de_pase',
-                                     'registro_corto', 'ausencia_choca_turno')),
+                                     'registro_corto', 'ausencia_choca_turno', 'evento_reservado_ignorado')),
   ref uuid not null,
   detalle jsonb not null default '{}'::jsonb,
   creada_en timestamptz not null default clock_timestamp(),
@@ -125,6 +129,7 @@ create table l1.correccion_decision (
   check ((decision = 'aprobada') = (evento_corrector is not null)),
   foreign key (tenant_id, correccion_id) references l1.correccion (tenant_id, id) on delete restrict
 );
+create index on l1.correccion_decision (tenant_id, evento_corrector);
 
 -- Pase temporal de 1 a 24 horas. El autorizante queda aquí, seudonimizado, y en la auditoría.
 create table l1.pase_temporal (
@@ -308,13 +313,28 @@ create table l4.ausencia_adjunto (
   ausencia_id uuid not null,
   worker_ref uuid not null,
   huella bytea not null check (octet_length(huella) = 32),
-  objeto text not null check (objeto ~ '^[A-Za-z0-9_./-]{1,200}$'),
+  -- M10: la referencia va bajo el prefijo del cliente, sin subir de carpeta ni ruta absoluta.
+  objeto text not null check (objeto ~ '^[A-Za-z0-9_./-]{1,200}$' and left(objeto, 37) = tenant_id::text || '/'
+                              and position('..' in objeto) = 0 and position('//' in objeto) = 0),
   clase_dato text not null default 'salud' check (clase_dato = 'salud'),
   retener_hasta date not null,
   subido_por uuid not null,
   subido_en timestamptz not null default clock_timestamp(),
   foreign key (tenant_id, ausencia_id) references l4.ausencia (tenant_id, id) on delete restrict
 );
+
+-- Sal por cliente para el identificador de la salida automática (D-073). Sin ella el identificador
+-- sería predecible y quien conociera la entrada podría adelantarse con un evento de aparato del
+-- mismo identificador: no contaría para la jornada (A1), pero el libro rechazaría después el del
+-- servidor por repetido y la jornada no se cerraría. Vive en secure, sin políticas: ningún rol de
+-- la API llega a ella.
+create table secure.sal_eventos_servidor (
+  tenant_id uuid primary key references core.tenant (id) on delete restrict,
+  sal bytea not null check (octet_length(sal) = 32),
+  creada_en timestamptz not null default now()
+);
+alter table secure.sal_eventos_servidor enable row level security;
+revoke all on secure.sal_eventos_servidor from public, anon, authenticated, service_role;
 
 -- ===========================================================================================
 -- Inmutabilidad: solo inserción en todo salvo el borrador del cuadrante y los adjuntos
@@ -413,6 +433,23 @@ begin
   perform ledger.registrar_rechazo(p_tenant, p_tipo, p_detalle, p_actor);
   return jsonb_build_object('estado', 'rechazado', 'motivo', p_motivo);
 end
+$$;
+
+create function l1.asegurar_sal(p_tenant uuid) returns void
+language sql security definer set search_path = pg_catalog, pg_temp
+as $$
+  insert into secure.sal_eventos_servidor (tenant_id, sal)
+  values (p_tenant, sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8')))
+  on conflict (tenant_id) do nothing
+$$;
+
+-- Identificador de la salida automática que cierra una entrada: estable (repetir la revisión no
+-- duplica) e imposible de calcular sin la sal del cliente. Nulo si el cliente aún no tiene sal.
+create function l1.id_cierre(p_tenant uuid, p_entrada uuid) returns uuid
+language sql stable security definer set search_path = pg_catalog, pg_temp
+as $$
+  select substr(encode(sha256(x.sal || convert_to('kanten-cierre:' || p_entrada::text, 'UTF8')), 'hex'), 1, 32)::uuid
+    from secure.sal_eventos_servidor x where x.tenant_id = p_tenant
 $$;
 
 create function l1.alertar(p_tenant uuid, p_sede uuid, p_worker uuid, p_tipo text, p_ref uuid, p_detalle jsonb)
@@ -825,6 +862,12 @@ as $$ select (p_pol -> 'valores' ->> p_k)::numeric $$;
 
 -- Plantilla de plataforma: interna, la publica Kanten con un guion auditado (recorte 6 del plan).
 -- Revisar un suelo con evidencia (D-059) es publicar otra versión, que se impone desde su fecha.
+-- M7 (D-073): las versiones entran en orden. Una versión nueva no tiene vigencia pasada ni anterior
+-- a la de otra versión de la misma plantilla; la única excepción es la semilla de esta migración,
+-- la primera versión de plataforma. l1.tramos recalcula siempre con la versión vigente en el
+-- instante de cada evento, y como ninguna versión nueva puede empezar antes de ahora ni antes que
+-- otra, una versión publicada no cambia lo ya evaluado; recalcular con otra versión sería una
+-- operación explícita que hoy no existe.
 create function l1.publicar_plantilla(p_plantilla text, p_documento jsonb, p_valid_from timestamptz) returns jsonb
 language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
@@ -851,6 +894,16 @@ begin
   end if;
   if cardinality(e) > 0 then
     raise exception 'Plantilla no válida: %', array_to_string(e[1:5], '; ') using errcode = '22023';
+  end if;
+  perform pg_advisory_xact_lock(hashtextextended('kanten-plantilla:' || p_plantilla, 0));
+  if exists (select 1 from l1.politica_version v where v.nivel = 'plataforma') then
+    if p_valid_from is null or p_valid_from < now() then
+      raise exception 'Una plantilla nueva no tiene vigencia pasada' using errcode = '22023';
+    end if;
+    if p_valid_from < (select max(v.valid_from) from l1.politica_version v
+                        where v.nivel = 'plataforma' and v.plantilla = p_plantilla) then
+      raise exception 'Una plantilla no entra antes que su versión anterior' using errcode = '22023';
+    end if;
   end if;
   select coalesce(max(v.version), 0) + 1 into v_version from l1.politica_version v
    where v.nivel = 'plataforma' and v.plantilla = p_plantilla;
@@ -894,8 +947,14 @@ select l1.publicar_plantilla('presencia_reforzada', $j${"parametros": {
                                      "nivel_minimo": "tenant", "marca": "NV", "fuente": "D-043: sin motivos de salud"},
   "correccion_ventana_dias":        {"tipo": "entero", "valor": 14, "min": 1, "max": 60, "nivel_minimo": "tenant", "marca": "NV"},
   "correccion_segunda_aprobacion_dias": {"tipo": "entero", "valor": 7, "min": 0, "max": 60, "nivel_minimo": "tenant", "marca": "NV"},
+  "correccion_desplazamiento_max_h": {"tipo": "entero", "valor": 12, "min": 1, "max": 24, "nivel_minimo": "tenant", "marca": "NV",
+                                     "fuente": "D-073, M3: distancia máxima entre la hora original y la corregida; cifra propuesta"},
   "descanso_min_entre_jornadas_h":  {"tipo": "entero", "valor": 12, "min": 12, "max": 48, "nivel_minimo": "tenant", "marca": "R",
                                      "fuente": "Art. 34.3 ET citado en el paquete L4; regímenes del RD 1561/1995 fuera (NV)"},
+  "pausa_min_misma_jornada_min":    {"tipo": "entero", "valor": 60, "min": 15, "max": 480, "nivel_minimo": "tenant", "marca": "NV",
+                                     "fuente": "D-073, M6: pausa entre turnos de una misma jornada; cifra propuesta, sin contrastar con convenio"},
+  "jornada_max_h":                  {"tipo": "entero", "valor": 12, "min": 1, "max": 14, "nivel_minimo": "tenant", "marca": "NV",
+                                     "fuente": "D-073, M6: tope de horas de turno por jornada; cifra propuesta, sin contrastar con el art. 34 ET ni con convenio"},
   "ausencia_categorias_con_saldo":  {"tipo": "lista", "valor": ["vacaciones", "asuntos_propios", "permiso_retribuido"],
                                      "permitidos": ["vacaciones", "asuntos_propios", "permiso_retribuido"],
                                      "nivel_minimo": "tenant", "marca": "NV"},
@@ -923,17 +982,20 @@ as $$
                       where v.tenant_id = t.tenant_id and v.cuadrante_id = t.cuadrante_id)
 $$;
 
--- Para la política de lectura: un turno asignado es de la versión vigente de su cuadrante.
+-- Para la política de lectura: un turno asignado es de la versión vigente de su cuadrante. B1
+-- (D-073): solo responde sobre el cliente del claim, porque la API la puede llamar.
 create function l4.es_vigente(p_tenant uuid, p_cuadrante uuid, p_numero int) returns boolean
 language sql stable security definer set search_path = pg_catalog, pg_temp
 as $$
-  select p_numero = (select max(v.numero) from l4.cuadrante_version v
+  select coalesce(p_tenant = app.current_tenant_id(), false)
+     and p_numero = (select max(v.numero) from l4.cuadrante_version v
                       where v.tenant_id = p_tenant and v.cuadrante_id = p_cuadrante)
 $$;
 
 -- Descanso y solapamiento de un trabajador si se añaden unos turnos y se quitan otros. Los turnos
--- que empiezan el mismo día en la zona horaria de la sede forman una jornada (turno partido) y
--- entre ellos no se exige descanso; entre jornadas, el de la política vigente.
+-- que empiezan el mismo día en la zona horaria de la sede forman una jornada (turno partido): entre
+-- ellos se exige la pausa mínima de la misma jornada y, en total, no superan el tope de horas por
+-- jornada (M6, D-073); entre jornadas se exige el descanso de la política vigente.
 create function l4.comprobar_descanso(p_tenant uuid, p_sede uuid, p_worker uuid, p_anadir jsonb, p_quitar uuid[])
 returns jsonb
 language plpgsql stable security definer set search_path = pg_catalog, pg_temp
@@ -941,9 +1003,14 @@ as $$
 declare
   v_pol jsonb := l1.politica_vigente(p_tenant, p_sede, clock_timestamp());
   v_h numeric := l1.num(v_pol, 'descanso_min_entre_jornadas_h');
+  v_pausa numeric := l1.num(v_pol, 'pausa_min_misma_jornada_min');
+  v_max_h numeric := l1.num(v_pol, 'jornada_max_h');
   v_tz text := coalesce((select s.zona_horaria from core.sede s where s.tenant_id = p_tenant and s.id = p_sede), 'UTC');
   r record;
-  v_ant_ini timestamptz;
+  v_dia date;
+  v_jor_dia date;
+  v_jor_s numeric := 0;
+  v_jor_marcada boolean := false;
   v_ant_fin timestamptz;
   v_inf jsonb := '[]';
 begin
@@ -957,28 +1024,67 @@ begin
         from jsonb_array_elements(coalesce(p_anadir, '[]'::jsonb)) a) x
     order by x.inicio, x.fin
   loop
+    v_dia := (r.inicio at time zone v_tz)::date;
     if v_ant_fin is not null then
       if r.inicio < v_ant_fin then
         v_inf := v_inf || jsonb_build_object('regla', 'solapamiento', 'inicio', r.inicio, 'fin_anterior', v_ant_fin);
-      elsif (r.inicio at time zone v_tz)::date <> (v_ant_ini at time zone v_tz)::date
-            and r.inicio - v_ant_fin < make_interval(hours => v_h::int) then
+      elsif v_dia = v_jor_dia then
+        if r.inicio - v_ant_fin < make_interval(mins => v_pausa::int) then
+          v_inf := v_inf || jsonb_build_object('regla', 'pausa_insuficiente', 'inicio', r.inicio, 'fin_anterior', v_ant_fin,
+            'minutos', round(extract(epoch from r.inicio - v_ant_fin) / 60, 1), 'minimo_min', v_pausa);
+        end if;
+      elsif r.inicio - v_ant_fin < make_interval(hours => v_h::int) then
         v_inf := v_inf || jsonb_build_object('regla', 'descanso_insuficiente', 'inicio', r.inicio, 'fin_anterior', v_ant_fin,
           'horas', round(extract(epoch from r.inicio - v_ant_fin) / 3600, 2), 'minimo_h', v_h);
       end if;
     end if;
+    if v_jor_dia is distinct from v_dia then
+      v_jor_dia := v_dia;
+      v_jor_s := 0;
+      v_jor_marcada := false;
+    end if;
+    v_jor_s := v_jor_s + extract(epoch from r.fin - r.inicio);
+    if v_jor_s > v_max_h * 3600 and not v_jor_marcada then
+      v_inf := v_inf || jsonb_build_object('regla', 'jornada_excesiva', 'dia', v_jor_dia,
+        'horas', round(v_jor_s / 3600, 2), 'maximo_h', v_max_h);
+      v_jor_marcada := true;
+    end if;
     if v_ant_fin is null or r.fin > v_ant_fin then
-      v_ant_ini := r.inicio;
       v_ant_fin := r.fin;
     end if;
   end loop;
   return jsonb_build_object('ok', jsonb_array_length(v_inf) = 0, 'infracciones', v_inf,
-    'politica', v_pol -> 'versiones', 'descanso_min_h', v_h);
+    'politica', v_pol -> 'versiones', 'descanso_min_h', v_h, 'pausa_min_min', v_pausa, 'jornada_max_h', v_max_h);
 end
 $$;
 
 -- ===========================================================================================
 -- 2. Emparejado de jornada
 -- ===========================================================================================
+
+-- A1 (D-073): ledger.ingerir_evento admite cualquier event_type de aparato, y el libro no cambia.
+-- Para la jornada solo cuentan la entrada y la salida, y los tipos reservados (salida_automatica y
+-- correccion.*) cuando los generó el servidor: la salida automática de l1.revisar_jornadas, con su
+-- identificador derivado con sal de la entrada que cierra, y el corrector de una corrección aprobada por
+-- l1.decidir_correccion, enlazado desde su decisión. Cualquier otro tipo reservado se ignora y la
+-- revisión periódica deja alerta y rechazo.
+create function l1.evento_cuenta(p_tenant uuid, p_event_id uuid, p_tipo text, p_origen text, p_corrige uuid, p_worker uuid)
+returns boolean
+language sql stable security definer set search_path = pg_catalog, pg_temp
+as $$
+  select coalesce(case
+    when p_tipo in ('entrada', 'salida') then true
+    when p_origen is distinct from 'servidor' then false
+    when p_tipo = 'salida_automatica' then
+      p_corrige is not null and p_event_id = l1.id_cierre(p_tenant, p_corrige)
+    when p_tipo in ('correccion.anadir_entrada', 'correccion.anadir_salida', 'correccion.cambiar_hora', 'correccion.anular') then
+      exists (select 1 from l1.correccion_decision d
+                join l1.correccion c on c.tenant_id = d.tenant_id and c.id = d.correccion_id
+               where d.tenant_id = p_tenant and d.evento_corrector = p_event_id and d.decision = 'aprobada'
+                 and p_tipo = 'correccion.' || c.tipo and c.worker_ref = p_worker
+                 and c.event_ref is not distinct from p_corrige)
+    else false end, false)
+$$;
 
 -- Eventos de un trabajador que cuentan para la jornada, tras aplicar las correcciones aprobadas:
 -- «anular» quita el original, «cambiar_hora» lo sustituye por el corrector con su clase, y
@@ -988,7 +1094,10 @@ returns setof l1.ev_efectivo
 language plpgsql stable security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
-  v_pases boolean := exists (select 1 from l1.pase_temporal p where p.tenant_id = p_tenant and p.worker_ref = p_worker);
+  -- B2 (D-073): la marca «fuera de pase» solo se aplica mientras el trabajador siga siendo temporal.
+  v_pases boolean := exists (select 1 from l1.pase_temporal p where p.tenant_id = p_tenant and p.worker_ref = p_worker)
+                     and exists (select 1 from core.trabajador t where t.tenant_id = p_tenant and t.worker_ref = p_worker
+                                   and t.estado = 'temporal');
 begin
   return query
     with recursive ev as (
@@ -998,6 +1107,7 @@ begin
        where e.tenant_id = p_tenant and e.worker_ref = p_worker
          and e.event_type in ('entrada', 'salida', 'salida_automatica', 'correccion.anadir_entrada',
                               'correccion.anadir_salida', 'correccion.cambiar_hora', 'correccion.anular')
+         and l1.evento_cuenta(p_tenant, e.event_id, e.event_type, e.origen, e.corrige_event_id, e.worker_ref)
     ), sustituidos as (
       select x.corrige_event_id as id from ev x
        where x.event_type in ('correccion.cambiar_hora', 'correccion.anular') and x.corrige_event_id is not null
@@ -1130,6 +1240,7 @@ declare
   v_alertas int := 0;
   v_res jsonb;
 begin
+  perform l1.asegurar_sal(p_tenant);
   for w in select distinct e.worker_ref, t.sede_id
              from ledger.evento e join core.trabajador t on t.tenant_id = e.tenant_id and t.worker_ref = e.worker_ref
             where e.tenant_id = p_tenant and e.t_wall > p_ahora - interval '3 days' and e.t_wall <= p_ahora loop
@@ -1146,7 +1257,7 @@ begin
             v_alertas := v_alertas + 1;
           end if;
           if (v_pol -> 'valores' ->> 'cierre_automatico')::boolean then
-            v_res := l1.ingerir_servidor(p_tenant, md5('kanten-cierre:' || tr.entrada_event_id::text)::uuid, w.worker_ref,
+            v_res := l1.ingerir_servidor(p_tenant, l1.id_cierre(p_tenant, tr.entrada_event_id), w.worker_ref,
                        'salida_automatica', coalesce(v_fin_prev, v_limite), 'cierre_automatico', tr.entrada_event_id, null);
             if v_res ->> 'estado' = 'creado' then
               v_cierres := v_cierres + 1;
@@ -1163,6 +1274,23 @@ begin
         v_alertas := v_alertas + 1;
       end if;
     end loop;
+  end loop;
+
+  -- A1: tipos reservados que no generó el servidor (por ejemplo una anulación enviada como evento
+  -- de aparato). Quedan en el libro, no cuentan para la jornada y dejan una alerta y un rechazo,
+  -- una sola vez por evento.
+  for r in select e.event_id, e.worker_ref, e.event_type, e.origen, t.sede_id
+             from ledger.evento e
+             left join core.trabajador t on t.tenant_id = e.tenant_id and t.worker_ref = e.worker_ref
+            where e.tenant_id = p_tenant and e.t_received > p_ahora - interval '3 days'
+              and (e.event_type = 'salida_automatica' or e.event_type like 'correccion.%')
+              and not l1.evento_cuenta(p_tenant, e.event_id, e.event_type, e.origen, e.corrige_event_id, e.worker_ref) loop
+    if l1.alertar(p_tenant, r.sede_id, r.worker_ref, 'evento_reservado_ignorado', r.event_id,
+                  jsonb_build_object('event_type', r.event_type, 'origen', r.origen)) then
+      v_alertas := v_alertas + 1;
+      perform ledger.registrar_rechazo(p_tenant, 'evento_reservado_ignorado',
+        jsonb_build_object('event_id', r.event_id, 'event_type', r.event_type, 'origen', r.origen), null);
+    end if;
   end loop;
 
   -- D-043: «vuelvo» sin regreso en el plazo que fija el administrador. Una sola alerta.
@@ -1359,6 +1487,13 @@ begin
     return jsonb_build_object('estado', 'rechazado', 'motivo', 'documento_no_valido', 'errores', to_jsonb(e));
   end if;
   perform ledger.bloquear_tenant(s.tenant);
+  -- M7 (D-073): una versión no entra antes que otra ya publicada del mismo nivel (y de la misma
+  -- sede), para que el orden de publicación sea el orden de vigencia.
+  if v_desde < (select max(v.valid_from) from l1.politica_version v
+                 where v.nivel = v_nivel and v.tenant_id = s.tenant and v.sede_id is not distinct from p_sede) then
+    return l1.rechazo(s.tenant, 'politica_rechazada', jsonb_build_object('nivel', v_nivel, 'errores', array['vigencia_anterior_a_otra_version']),
+                      s.actor, 'vigencia_anterior_a_otra_version');
+  end if;
   select coalesce(max(v.version), 0) + 1 into v_version from l1.politica_version v
    where v.nivel = v_nivel and v.tenant_id = s.tenant and v.sede_id is not distinct from p_sede;
   v_hash := l1.hash_politica(v_nivel, s.tenant, p_sede, v_plantilla, v_version, v_basada, v_desde, p_documento);
@@ -1473,13 +1608,14 @@ begin
     raise exception 'Corrección mal formada' using errcode = '22023';
   end if;
   if p_event_ref is not null then
-    select ev.worker_ref, ev.t_wall, ev.event_type into v_orig
+    select ev.worker_ref, ev.t_wall, ev.event_type, ev.origen, ev.corrige_event_id into v_orig
       from ledger.evento_clave k
       join ledger.evento ev on ev.tenant_id = k.tenant_id and ev.seq = k.seq and ev.t_received = k.t_received
      where k.tenant_id = s.tenant and k.event_id = p_event_ref;
     if not found or v_orig.worker_ref <> p_worker_ref
        or v_orig.event_type not in ('entrada', 'salida', 'salida_automatica', 'correccion.anadir_entrada',
-                                    'correccion.anadir_salida', 'correccion.cambiar_hora') then
+                                    'correccion.anadir_salida', 'correccion.cambiar_hora')
+       or not l1.evento_cuenta(s.tenant, p_event_ref, v_orig.event_type, v_orig.origen, v_orig.corrige_event_id, p_worker_ref) then
       return l1.rechazo(s.tenant, 'correccion_rechazada', jsonb_build_object('event_ref', p_event_ref), s.actor,
                         'evento_no_corregible');
     end if;
@@ -1488,8 +1624,14 @@ begin
   if p_nueva_hora is not null and p_nueva_hora > now() + interval '5 minutes' then
     return jsonb_build_object('estado', 'rechazado', 'motivo', 'hora_futura');
   end if;
-  v_ref := coalesce(v_orig_t, p_nueva_hora);
+  -- M3 (D-073): la antigüedad se mide por la más antigua de las dos horas, y un cambio de hora no
+  -- desplaza el evento más que lo que fija la plantilla.
+  v_ref := least(v_orig_t, p_nueva_hora);
   v_pol := l1.politica_vigente(s.tenant, w.sede_id, clock_timestamp());
+  if p_tipo = 'cambiar_hora'
+     and abs(extract(epoch from p_nueva_hora - v_orig_t)) > l1.num(v_pol, 'correccion_desplazamiento_max_h') * 3600 then
+    return jsonb_build_object('estado', 'rechazado', 'motivo', 'desplazamiento_excesivo');
+  end if;
   if s.rol = 'operario' and v_ref < now() - make_interval(days => l1.num(v_pol, 'correccion_ventana_dias')::int) then
     return jsonb_build_object('estado', 'rechazado', 'motivo', 'fuera_de_ventana');
   end if;
@@ -1542,8 +1684,12 @@ begin
       join ledger.evento ev on ev.tenant_id = k.tenant_id and ev.seq = k.seq and ev.t_received = k.t_received
      where k.tenant_id = s.tenant and k.event_id = c.event_ref;
   end if;
-  v_ref := coalesce(v_orig_t, c.nueva_hora);
+  v_ref := least(v_orig_t, c.nueva_hora);
   v_pol := l1.politica_vigente(s.tenant, w.sede_id, clock_timestamp());
+  if p_decision = 'aprobada' and c.tipo = 'cambiar_hora'
+     and abs(extract(epoch from c.nueva_hora - v_orig_t)) > l1.num(v_pol, 'correccion_desplazamiento_max_h') * 3600 then
+    return jsonb_build_object('estado', 'rechazado', 'motivo', 'desplazamiento_excesivo');
+  end if;
   if p_decision = 'aprobada' and v_ref < now() - make_interval(days => l1.num(v_pol, 'correccion_segunda_aprobacion_dias')::int)
      and not (s.rol = 'admin_tenant' and s.mfa) then
     return l1.rechazo(s.tenant, 'correccion_requiere_administrador', jsonb_build_object('correccion_id', c.id), s.actor,
@@ -1551,7 +1697,10 @@ begin
   end if;
   if p_decision = 'aprobada' then
     v_t := case when c.tipo = 'anular' then v_orig_t else c.nueva_hora end;
-    v_ev := md5('kanten-correccion:' || c.id::text)::uuid;
+    -- Identificador aleatorio (D-073): la propuesta es visible para el trabajador y un identificador
+    -- derivado de ella le permitiría adelantarse con un evento de aparato y bloquear la aprobación.
+    -- La decisión, única por propuesta, enlaza el corrector.
+    v_ev := gen_random_uuid();
     v_res := l1.ingerir_servidor(s.tenant, v_ev, c.worker_ref, 'correccion.' || c.tipo, v_t, 'correccion', c.event_ref, s.actor);
     if v_res ->> 'estado' not in ('creado', 'duplicado') then
       raise exception 'El libro no admitió la corrección: %', v_res using errcode = '22023';
@@ -1628,22 +1777,49 @@ $$;
 -- La caducidad de un trabajador con pase no se amplía por encima de lo autorizado: solo otro
 -- pase la amplía. Acortarla sí se puede. Vive en core, junto a la tabla que protege, para que una
 -- copia de core se restaure sin depender de l1 (scripts/db-test-restauracion.sh).
+-- M1 (D-073): también en la inserción y en los cambios de estado. Por la vía directa de la API
+-- (quien escribe no es el dueño de la tabla, es decir, no es una función del servidor) nadie crea
+-- un temporal ni devuelve a alguien a temporal: un temporal solo nace de l1.emitir_pase, que deja
+-- el pase y su autorizante. Salir de temporal (baja o contrato) sí se puede. Las funciones del
+-- servidor tampoco pasan a temporal a nadie con una caducidad que ningún pase cubra, ni crean un
+-- temporal con una caducidad mayor que la que un pase admite (inicio hasta siete días después más
+-- 24 horas). La función es SECURITY INVOKER para ver el rol real que escribe; solo consulta l1
+-- en la vía de las funciones del servidor, que sí pueden leerlo.
 create function core.proteger_caducidad_pase() returns trigger
-language plpgsql security definer set search_path = pg_catalog, pg_temp
+language plpgsql set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_max timestamptz;
+  v_interno boolean := current_user = (select pg_get_userbyid(c.relowner) from pg_class c where c.oid = tg_relid)
+                       or (select r.rolsuper from pg_roles r where r.rolname = current_user);
+  v_a_temporal boolean := new.estado = 'temporal' and (tg_op = 'INSERT' or old.estado is distinct from 'temporal');
 begin
-  if new.estado = 'temporal' and new.caduca_en is distinct from old.caduca_en then
+  if not v_interno then
+    if v_a_temporal then
+      raise exception 'Un trabajador temporal solo nace de un pase (l1.emitir_pase)' using errcode = '42501';
+    end if;
+    if tg_op = 'UPDATE' and new.estado = 'temporal'
+       and (new.caduca_en is null or new.caduca_en > old.caduca_en) then
+      raise exception 'La caducidad de un pase solo se amplía con otro pase' using errcode = '42501';
+    end if;
+    return new;
+  end if;
+  if tg_op = 'INSERT' then
+    if new.estado = 'temporal' and new.caduca_en > clock_timestamp() + interval '7 days 24 hours' then
+      raise exception 'Un temporal no se crea con una caducidad que ningún pase admite' using errcode = '42501';
+    end if;
+    return new;
+  end if;
+  if new.estado = 'temporal' and (v_a_temporal or new.caduca_en is distinct from old.caduca_en) then
     select max(p.fin) into v_max from l1.pase_temporal p where p.tenant_id = old.tenant_id and p.trabajador_id = old.id;
-    if v_max is not null and (new.caduca_en is null or new.caduca_en > v_max) then
+    if (v_a_temporal and v_max is null) or (v_max is not null and (new.caduca_en is null or new.caduca_en > v_max)) then
       raise exception 'La caducidad de un pase solo se amplía con otro pase' using errcode = '42501';
     end if;
   end if;
   return new;
 end
 $$;
-create trigger proteger_caducidad_pase before update on core.trabajador
+create trigger proteger_caducidad_pase before insert or update on core.trabajador
   for each row execute function core.proteger_caducidad_pase();
 revoke all on function core.proteger_caducidad_pase() from public, anon, authenticated, service_role;
 
@@ -1800,9 +1976,14 @@ $$;
 -- Funciones de la API: ofertas e intercambios
 -- ===========================================================================================
 
-create function l4.mi_worker(s l1.sesion) returns uuid
+-- M2 (D-073): una cuenta puede tener varias fichas de trabajador (por ejemplo una fija y otra de
+-- otra sede). Ser parte de una oferta se decide por la cuenta, no por la ficha más antigua.
+create function l4.es_parte(s l1.sesion, p_workers uuid[]) returns boolean
 language sql stable security definer set search_path = pg_catalog, pg_temp
-as $$ select t.worker_ref from core.trabajador t where t.tenant_id = s.tenant and t.user_id = s.usuario order by t.creado_en limit 1 $$;
+as $$
+  select exists (select 1 from core.trabajador t
+                  where t.tenant_id = s.tenant and t.worker_ref = any (p_workers) and t.user_id = s.usuario)
+$$;
 
 create function l4.ofrecer_turno(p_turno_ref uuid, p_tipo text, p_contraparte uuid default null,
                                  p_turno_contraparte uuid default null) returns jsonb
@@ -1890,12 +2071,20 @@ begin
   if not found then
     raise exception 'La oferta no existe en el cliente' using errcode = '42501';
   end if;
-  v_yo := l4.mi_worker(s);
+  -- La ficha con la que acepta es la de la cuenta en la sede de la oferta (la contraparte, si la
+  -- oferta la nombra), y nadie acepta una oferta propia aunque la haga con otra ficha.
+  select t.worker_ref into v_yo from core.trabajador t
+   where t.tenant_id = s.tenant and t.user_id = s.usuario and t.estado <> 'baja'
+     and t.sede_id = o.sede_id
+     and (o.contraparte is null or t.worker_ref = o.contraparte)
+   order by t.creado_en, t.worker_ref
+   limit 1;
   if v_yo is null then
-    raise exception 'Solo acepta un trabajador' using errcode = '42501';
+    raise exception 'Solo acepta un trabajador de la sede al que va la oferta' using errcode = '42501';
   end if;
   w := l1.trabajador(s, v_yo, true);
-  if v_yo = o.ofrece or (o.contraparte is not null and v_yo <> o.contraparte) or w.sede_id is distinct from o.sede_id then
+  if l4.es_parte(s, array[o.ofrece]) or (o.contraparte is not null and v_yo <> o.contraparte)
+     or w.sede_id is distinct from o.sede_id then
     raise exception 'Esta oferta no es para quien la acepta' using errcode = '42501';
   end if;
   if exists (select 1 from l4.oferta_estado e where e.oferta_id = o.id and e.estado in ('aceptada', 'aprobada', 'rechazada')) then
@@ -1923,16 +2112,26 @@ declare
   s l1.sesion := l1.sesion();
   o l4.oferta;
   ac l4.oferta_estado;
-  v_yo uuid;
   v_chk jsonb;
   v_turnos jsonb;
   v_res jsonb;
+  v_cuad_otro uuid;
 begin
   select * into o from l4.oferta x where x.tenant_id = s.tenant and x.id = p_oferta;
   if not found then
     raise exception 'La oferta no existe en el cliente' using errcode = '42501';
   end if;
   perform l4.exigir_sede(s, o.sede_id);
+  -- M8 (D-073): se bloquean primero las cabeceras de los cuadrantes afectados, en orden, para que
+  -- dos decisiones simultáneas no lean la misma versión y una deshaga la otra al publicar.
+  if o.tipo = 'intercambio' then
+    select x.cuadrante_id into v_cuad_otro from l4.turno_asignado x
+     where x.tenant_id = s.tenant and x.turno_ref = o.turno_contraparte limit 1;
+  end if;
+  perform 1 from l4.cuadrante c
+   where c.tenant_id = s.tenant and c.id in (o.cuadrante_id, v_cuad_otro)
+   order by c.id
+     for update;
   if p_decision is null or p_decision not in ('aprobada', 'rechazada') then
     raise exception 'Decisión mal formada' using errcode = '22023';
   end if;
@@ -1940,8 +2139,7 @@ begin
   if not found or exists (select 1 from l4.oferta_estado e where e.oferta_id = o.id and e.estado in ('aprobada', 'rechazada')) then
     return jsonb_build_object('estado', 'rechazado', 'motivo', 'oferta_no_aceptada_o_cerrada');
   end if;
-  v_yo := l4.mi_worker(s);
-  if v_yo is not null and v_yo in (o.ofrece, ac.acepta) then
+  if l4.es_parte(s, array[o.ofrece, ac.acepta]) then
     return l1.rechazo(s.tenant, 'oferta_autoaprobacion', jsonb_build_object('oferta_id', o.id), s.actor, 'autoaprobacion');
   end if;
   if p_decision = 'aprobada' then
@@ -2014,6 +2212,10 @@ as $$
 declare
   s l1.sesion := l1.sesion();
 begin
+  -- M9 (D-073): el dispatcher no ve ausencias, y tampoco sus saldos.
+  if s.rol = 'dispatcher' then
+    raise exception 'El dispatcher no consulta ausencias' using errcode = '42501';
+  end if;
   perform l1.trabajador(s, p_worker_ref, false);
   return l4.saldo(s.tenant, p_worker_ref, p_categoria);
 end
@@ -2045,9 +2247,16 @@ begin
   if p_clase in ('solicitada', 'indisponibilidad') and s.rol not in ('operario', 'admin_tenant') and w.user_id is distinct from s.usuario then
     raise exception 'La pide la propia persona o el administrador' using errcode = '42501';
   end if;
+  -- M4 (D-073): con fechas pasadas solo registra el administrador, de modo que nadie se reserva a
+  -- posteriori un día ya disfrutado sin que lo vea quien administra.
+  if p_desde < current_date and s.rol <> 'admin_tenant' then
+    return l1.rechazo(s.tenant, 'ausencia_fecha_pasada', jsonb_build_object('worker_ref', p_worker_ref, 'desde', p_desde),
+                      s.actor, 'fecha_pasada_requiere_administrador');
+  end if;
+  -- M5 (D-073): los días de una ausencia solicitada van de medio día al número de días del rango.
   v_dias := coalesce(p_dias, (p_hasta - p_desde + 1)::numeric);
-  if v_dias < 0 or v_dias > 367 then
-    raise exception 'Días no válidos' using errcode = '22023';
+  if p_clase = 'solicitada' and (v_dias < 0.5 or v_dias > (p_hasta - p_desde + 1)) then
+    raise exception 'Días no válidos: entre 0,5 y los días del rango' using errcode = '22023';
   end if;
   if p_clase = 'solicitada' then
     v_pol := l1.politica_vigente(s.tenant, w.sede_id, clock_timestamp());
@@ -2114,11 +2323,22 @@ begin
     end if;
   else
     w := l1.trabajador(s, a.worker_ref, true);
-    if not (w.user_id = s.usuario or (s.rol = 'admin_tenant' and s.mfa)) then
-      raise exception 'Cancela la propia persona o el administrador' using errcode = '42501';
-    end if;
     if v_estado in ('rechazada', 'cancelada') then
       return jsonb_build_object('estado', 'rechazado', 'motivo', 'ya_cerrada');
+    end if;
+    -- M4 (D-073): una ausencia ya empezada o disfrutada solo la cancela otra persona, supervisor de
+    -- la sede o administrador con segundo factor, porque cancelarla devuelve saldo. Antes de
+    -- empezar la cancela la propia persona o el administrador.
+    if a.desde <= current_date then
+      if w.user_id is not distinct from s.usuario then
+        return l1.rechazo(s.tenant, 'ausencia_cancelacion_propia', jsonb_build_object('ausencia_id', a.id), s.actor,
+                          'cancelacion_requiere_segunda_persona');
+      end if;
+      if s.rol not in ('supervisor', 'admin_tenant') then
+        raise exception 'Una ausencia ya empezada la cancela el supervisor o el administrador' using errcode = '42501';
+      end if;
+    elsif not (w.user_id = s.usuario or (s.rol = 'admin_tenant' and s.mfa)) then
+      raise exception 'Cancela la propia persona o el administrador' using errcode = '42501';
     end if;
     perform l4.apuntar(s.tenant, a.worker_ref, a.sede_id, 'reversion', a.categoria,
                        case when v_estado = 'aprobada' and a.clase = 'solicitada' then a.dias else 0 end, a.id, s.actor);
@@ -2154,7 +2374,9 @@ begin
   if not (w.user_id = s.usuario or (s.rol = 'admin_tenant' and s.mfa)) then
     raise exception 'Solo la propia persona o el administrador con segundo factor' using errcode = '42501';
   end if;
-  if p_huella is null or octet_length(p_huella) <> 32 or coalesce(p_objeto, '') !~ '^[A-Za-z0-9_./-]{1,200}$' then
+  -- M10 (D-073): la referencia va bajo el prefijo del cliente, sin «..», sin «//» ni ruta absoluta.
+  if p_huella is null or octet_length(p_huella) <> 32 or coalesce(p_objeto, '') !~ '^[A-Za-z0-9_./-]{1,200}$'
+     or left(p_objeto, 37) <> s.tenant::text || '/' or position('..' in p_objeto) > 0 or position('//' in p_objeto) > 0 then
     raise exception 'Adjunto mal formado' using errcode = '22023';
   end if;
   v_pol := l1.politica_vigente(s.tenant, w.sede_id, clock_timestamp());
@@ -2244,9 +2466,12 @@ create policy respuesta_salida_leer on l1.respuesta_salida for select to authent
               or (app.current_rol() = 'operario' and exists (select 1 from core.trabajador t where t.tenant_id = respuesta_salida.tenant_id
                      and t.worker_ref = respuesta_salida.worker_ref and t.user_id = auth.uid()))));
 
+-- M9 (D-073): el dispatcher no ve las alertas de choque con una ausencia, que revelan quién está
+-- ausente y la ausencia concreta.
 create policy alerta_leer on l1.alerta for select to authenticated
   using (app.en_mi_tenant(tenant_id)
-         and (app.current_rol() in ('admin_tenant', 'dispatcher')
+         and (app.current_rol() = 'admin_tenant'
+              or (app.current_rol() = 'dispatcher' and tipo <> 'ausencia_choca_turno')
               or (app.current_rol() = 'supervisor' and sede_id = any (app.current_sedes()))));
 
 create policy correccion_leer on l1.correccion for select to authenticated

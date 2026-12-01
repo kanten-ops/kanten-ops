@@ -81,9 +81,21 @@ Los 38 mutantes rompen a propósito suelos, delegación, vigencia, esquema, ámb
 6. **Bajo.** El validador de esquema es un subconjunto de JSON Schema: un esquema que use palabras clave no implementadas (`oneOf`, `$ref`, formatos) las ignoraría. Hoy los esquemas guardados solo usan las implementadas.
 7. **Bajo.** Los mutantes de la 1.3 y de la 1.5a no corren en la integración continua; solo se ejecutan a mano.
 
+Riesgos que dejó la revisión de seguridad de IA (D-073) y que se documentan sin cambiar el código:
+
+8. **B3, bajo.** `l1.emitir_pase` en renovación no comprueba que la sede sea la del trabajador temporal ni limita cuántas renovaciones encadenadas de 24 horas se emiten, de modo que un administrador puede mantener a alguien como temporal indefinidamente pase a pase, aunque cada pase queda registrado con su autorizante.
+9. **B4, bajo.** Las políticas de lectura usan el claim vigente mientras viva el JWT, igual que en la 1.1: quien pierde su rol sigue leyendo hasta que caduca el token, aunque las funciones que escriben confirman el rol contra la tabla.
+10. **B5, bajo.** El supervisor ve las ausencias de categoría `baja` y `ausencia_justificada` de su sede, y que eso sea aceptable depende de lo que D-057 y el dictamen jurídico entiendan como dato de salud; los adjuntos siguen sin llegarle.
+11. **B6, bajo.** Una sede con un parámetro delegado puede suavizarlo respecto al valor del cliente dentro de los límites de plataforma; es intencional, pero el cliente debe saberlo al delegar.
+12. **B7, bajo.** No hay tope de ausencias por persona, de adjuntos por ausencia ni de intentos `no_valida` por oferta, de modo que una cuenta puede llenar esas tablas; el registro de rechazos sí tiene tope por hora.
+
 ## Puntos críticos para el revisor humano
 
 En este orden: `l1.politica_vigente`, `l1.aplicar_suelo` y `l1.validar_valores`; `l1.tramos` y `l1.eventos_efectivos`, comparando con las reglas de D-043; `l1.decidir_correccion` y su orden de comprobaciones; `l1.emitir_pase` y `core.proteger_caducidad_pase`; `l4.apuntar`, `l4.hash_apunte` y `l4.verificar_ausencias`; `l4.comprobar_descanso` y `l4.decidir_oferta`; las políticas de lectura del final de la migración, en especial las de adjuntos y de turnos asignados.
+
+## Correcciones posteriores
+
+Una revisión de seguridad de IA independiente dejó un hallazgo alto (A1), diez medios (M1 a M10) y siete bajos. Se corrigieron A1, M1 a M10, B1 y B2 en la misma migración, con pruebas que fallaban antes y pasan después, y un fallo nuevo que apareció al corregir A1 (identificadores previsibles de los eventos de servidor). Los datos de este informe describen el estado anterior; el estado y las cifras actuales están en `docs/INFORME_CORRECCIONES_SEGURIDAD_1_5A.md` y en D-073.
 
 ## Siguiente paso
 

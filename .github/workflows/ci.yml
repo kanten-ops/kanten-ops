@@ -129,6 +129,8 @@ jobs:
         run: scripts/db-test-restauracion.sh
       - name: Concurrencia del libro, sin huecos ni repetidos (L1-R-05, carga corta)
         run: scripts/db-bench-ledger.sh 5 4 3000
+      - name: Concurrencia de ofertas del cuadrante con dos sesiones (M8 de D-073)
+        run: scripts/db-test-concurrencia-ofertas.sh
       # Subetapa 1.3: oráculo SDM independiente, extremo a extremo de dispositivos y mutantes.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
