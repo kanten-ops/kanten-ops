@@ -48,6 +48,10 @@ La búsqueda «fichap» devuelve dos apps del mismo desarrollador, Workode SAS: 
 
 Lo aprovechable es doble. La clasificación 18+ de Fichap frente a 4+ de Fichap Point sugiere que el reconocimiento facial condiciona la edad en la tienda, un dato a tener en cuenta si Kanten no usa biometría (NV). Y el permiso de notificaciones se pide antes de iniciar sesión, un orden que Kanten debe invertir: primero se explica para qué sirven y después se pide.
 
+### Calendario y mensajes de Connecteam, repetición (séptima tanda, 16 capturas)
+
+Esta tanda repite en su mayoría pantallas ya catalogadas: solicitud de licencia con aviso de turno solapado, selector de política y adjuntos, canal de ayuda y menú de chat. Aporta tres detalles nuevos (V). El botón flotante del calendario abre dos acciones, «Marcar indisponibilidad» y «Solicitar licencia», de modo que la persona distingue entre no estar disponible y pedir una ausencia formal. La indisponibilidad por franja admite varias franjas por día con «Añadir horas de indisponibilidad». La vista de lista agrupa por semana con un «Resumen de la semana» que cuenta los turnos y se despliega. Para Kanten, la distinción entre indisponibilidad declarada y ausencia solicitada se anota para la subetapa de reglas y turnos, porque la primera no consume saldo y la segunda sí. No hay hallazgos de producto adicionales.
+
 ## 4. Cartesia y búsquedas de voz con IA (no son competencia directa)
 
 Cinco capturas muestran la página de precios de Cartesia, su menú de soluciones, resultados patrocinados de Cartesia y de Ringr.ai y un correo comercial de Cartesia sobre plantillas de agentes de voz (V). Cartesia ofrece planes de 5 y 49 dólares al mes con créditos y clonación de voz instantánea (V). Ringr.ai anuncia voicebots en español con voces españolas (V).
