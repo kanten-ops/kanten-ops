@@ -85,11 +85,12 @@ export async function crearBanco(o: { almacen?: ProveedorAlmacen; clave?: Provee
   return { cola, almacen, clave, servidor, transporte, reloj, deviceId, reabrir: abrir };
 }
 
-/** Espera a que se cumpla una condición, cediendo el turno al bucle de eventos. */
-export async function esperarA(condicion: () => boolean, maxVueltas = 1000): Promise<void> {
-  for (let i = 0; i < maxVueltas; i++) {
+/** Espera a que se cumpla una condición, cediendo el turno (WebCrypto trabaja en otro hilo). */
+export async function esperarA(condicion: () => boolean, maxMs = 10_000): Promise<void> {
+  const limite = Date.now() + maxMs;
+  while (Date.now() < limite) {
     if (condicion()) return;
-    await new Promise((r) => setImmediate(r));
+    await new Promise((r) => setTimeout(r, 1));
   }
   throw new Error("La condición no se cumplió a tiempo");
 }
