@@ -175,3 +175,24 @@ Envía también, por cada teléfono, estas tres cosas escritas: el modelo del te
 ## Cuando termines
 
 Cierra Xcode y Android Studio. No hay nada que guardar ni subir. Envía las capturas y las notas del paso 5 al chat. Con eso el equipo pasa al paso 2 de la nota (almacenamiento y la prueba de cincuenta eventos sin red en tus dos aparatos). Todo se hace con datos ficticios.
+
+## Paso 2 de la nota: la cola sin red dentro de la app (añadido el 1-12-2026)
+
+Este apartado es para cuando el paso 1 ya funcionó en tus teléfonos. La app trae ahora, debajo de «Con red», un bloque llamado «Cola sin red (paso 2)» con tres contadores (pendientes, enviados y rechazados), un recibo con un código corto como `K7-M2QX` y tres botones. Todo son datos ficticios: el trabajador y el dispositivo son identificadores al azar creados en el teléfono. Lo que se guarda va cifrado en el teléfono. En este paso la app guarda en IndexedDB, igual que la página de prueba que ya usaste; el SQLite cifrado nativo llega después y esta prueba se repetirá con él.
+
+**Preparar.** En el Mac, en Terminal: `cd ~/Proyectos/kanten-ops`, `git pull`, `npm ci` y `npm run app:sync`. Después instala la app otra vez en cada teléfono como en los pasos 3 y 4 (botón ▶). Arranca también el servidor de prueba y el túnel como en `docs/PROTOCOLO_PRUEBA_MOVILES.md` (ventana A: `cd experimentos/sin-red`, `npm install` y `npm run servir`; ventana B: `cloudflared tunnel --url http://localhost:8787`). El servidor se actualizó hoy para aceptar a la app; si ya lo tenías abierto, ciérralo con Ctrl+C y vuelve a lanzarlo después del `git pull`.
+
+**Conectar la app al servidor de prueba.** En la app, en el campo «Dirección del servidor de prueba», escribe la dirección del túnel seguida de `/ingerir`, por ejemplo `https://palabras-al-azar.trycloudflare.com/ingerir`, y toca fuera del campo. La app la recuerda. Si el túnel cambia de dirección, cámbiala aquí. Con el campo vacío nada sale del teléfono.
+
+**Qué probar en cada teléfono, en este orden, anotando lo que ves:**
+
+1. Activa el modo avión (y apaga el wifi si se reconecta solo). Toca «Guardar 50 eventos de prueba». Debe decir «Pendientes: 50» y el recibo «Guardado en tu móvil, pendiente de envío».
+2. Cierra la app del todo (en iPhone, desliza hacia arriba desde abajo y aparta la app; en Android, botón de apps recientes y aparta la app). Ábrela otra vez. Debe seguir diciendo «Pendientes: 50».
+3. Reinicia el teléfono con el modo avión puesto. Abre la app. Debe seguir diciendo «Pendientes: 50».
+4. Quita el modo avión con la app abierta y espera hasta quince segundos sin tocar nada. Debe pasar sola a «Pendientes: 0» y «Enviados: 50», y el recibo a «Guardado en tu móvil, enviado a las HH:MM». Si no cambia sola, toca «Enviar ahora» y anota que hizo falta.
+5. En el Mac, abre en el navegador `http://localhost:8787/estado`. El número `distintos` debe ser 50 por cada teléfono que haya subido (100 si subieron los dos) y nunca mayor.
+6. Repite el paso 1 y, con 50 pendientes, quita y pon el modo avión varias veces seguidas mientras envía. Al final deben quedar 0 pendientes y `distintos` debe haber subido exactamente 50.
+
+**Qué enviar de vuelta.** Por teléfono: modelo y versión del sistema, el resultado de cada paso (sí o no, con la cifra que veías), si el paso 4 se envió solo o hizo falta «Enviar ahora», cuánto tardó más o menos en guardar los 50 en el paso 1 y una captura del bloque tras el paso 4. Si aparece algún «Rechazados» distinto de 0 o un texto rojo, copia ese texto tal cual. No envíes la dirección del túnel: no hace falta y deja de funcionar al cerrarlo.
+
+**Al terminar,** Ctrl+C en las dos ventanas de Terminal. El túnel y el servidor se cierran y los eventos de prueba se pierden con ellos, que es lo esperado.
