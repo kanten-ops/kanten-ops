@@ -1,6 +1,6 @@
 # Estado y pendientes
 
-Este archivo se actualiza al final de cada tanda de trabajo y sirve para retomar el hilo en otra conversación sin perder nada. Última actualización: 27 de noviembre de 2026. Las decisiones están en `docs/REGISTRO_DE_DECISIONES.md` (D-001 a D-030), el alcance completo del producto en `docs/ALCANCE_COMPLETO.md` y el plan de la fase 1 en `docs/PLAN_FASE_1.md`.
+Este archivo se actualiza al final de cada tanda de trabajo y sirve para retomar el hilo en otra conversación sin perder nada. Última actualización: 1 de diciembre de 2026 (sección 21). Las decisiones están en `docs/REGISTRO_DE_DECISIONES.md` (D-001 a D-070), el alcance completo del producto en `docs/ALCANCE_COMPLETO.md` y el plan de la fase 1 en `docs/PLAN_FASE_1.md`.
 
 ## 1. Dónde estamos
 
@@ -120,3 +120,10 @@ Construido el contenedor de Capacitor 8.6.3 (`capacitor.config.ts`, carpetas `an
 Pendiente del propietario: ordenar el commit y la subida de la rama (la guía supone que `android/` e `ios/` ya están en GitHub); ejecutar la guía en el Mac con el iPhone y el Android y devolver las dos capturas («Con red» y «Sin red») de cada uno; confirmar si su cuenta de Apple es la de pago o la gratuita (D-065). Pendiente del equipo: afinar las firmas de `ProveedorAlmacen` en el paso 2, definir la política de seguridad del contenedor, y registrar el detalle de las dos compilaciones junto a D-066 y la fila de Capacitor en el catálogo de reutilización.
 
 Actualización del 30-11-2026: se repusieron los créditos de lectura y se completaron los estudios de España, Europa, Latinoamérica y Estados Unidos, unidos en `descubrimiento/O_panorama_internacional.md` (sección «Actualización del 30-11-2026»). Hallazgo central: el funcionamiento sin conexión ya no es un diferenciador; el hueco que nadie anuncia es la evidencia verificable por un tercero. Pendiente del equipo: actualizar el mapa de decisiones publicado si el propietario lo pide, y reforzar en el sitio el mensaje del paquete verificable.
+
+## 21. Subetapa 1.3 construida sin hardware (01-12-2026)
+
+Los pasos 1 a 6 de la nota de descubrimiento de la 1.3 están construidos y probados en la rama `claude/eager-dijkstra-a4k5is`, sin commit (`docs/INFORME_SUBETAPA_1_3.md`, D-070): oráculo SDM propio con `cryptography`, verificador SDM y derivación de claves por UID en la base, esquema `dispositivos` con RLS, alta con código de un solo uso, revocación con los dos modos del kill switch, verificación de firmas ECDSA P-256 para la función de borde, estados, épocas y contadores de placa, y la herramienta de provisión como lógica probada contra una placa simulada. Pasan 725 comprobaciones de base de datos (220 nuevas), 95 pruebas de Node, 12 pasos de extremo a extremo y 23 de 23 mutantes. Coincide con sdm-backend en 217 mensajes válidos y 651 alterados. No se ha ejecutado la función de borde en Deno ni nada en un Supabase alojado, y nada con placas, lectores ni móviles reales. Ninguna persona técnica ni otro agente lo ha revisado. Dos pruebas de la 1.2 fallaban desde el 1 de diciembre por fijar la partición de noviembre y se corrigieron.
+
+Pendiente del equipo: revisión de IA independiente de la 1.3; pasos 7 y 8 cuando haya placas y lectores; probar la función de borde en Deno y las migraciones en el Supabase local del Mac. Pendiente del propietario: aprobar las fichas de hardware (placas NTAG 424 DNA y lectores) y la aprobación 10 (dominio y custodia de claves) antes de cualquier lote de producción; decidir el commit de la rama.
+
