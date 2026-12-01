@@ -23,3 +23,9 @@ Todo: las cinco denominaciones, las variantes fonéticas y de grafía (Kantan, K
 ## 4. Efecto sobre las decisiones
 
 Ninguno. El nombre Kanten, sus cuatro subnombres y la prohibición de usar «Fantasmas» en lo público siguen como estaban. No se registra nada ni se gasta dinero.
+
+## 5. OMPI, Base Mundial de Marcas (1-12-2026, 7:40)
+
+Se añadieron a la red de la sesión `branddb.wipo.int`, `www.wipo.int` y `www3.wipo.int`. La página `https://branddb.wipo.int/en/` responde (V, HTTP 200) pero no muestra ningún cuadro de búsqueda ni texto en el navegador de la sesión (V). La causa observada es que carga un control anti-bot de prueba de trabajo, Altcha, desde `cdn.jsdelivr.net`, que el proxy bloquea (V, `ERR_TUNNEL_CONNECTION_FAILED`). Es un control anti-bot, así que no se intentó superarlo ni sustituirlo, y no se escribió ninguna consulta. Resultado: **no consultada**, igual que OEPM y TMview. Tampoco se consultó el Madrid Monitor.
+
+Para cerrarlo, el propietario puede buscar en `https://branddb.wipo.int/en/` en un navegador normal, con «Kanten» como denominación y mirando también las variantes de la sección 2. Esa base reúne las marcas internacionales de la OMPI (sistema de Madrid) y de muchas oficinas nacionales, de modo que complementa a la OEPM y a TMview sin sustituirlos. La nota completa de resultados se rellenará con lo que el propietario anote.
