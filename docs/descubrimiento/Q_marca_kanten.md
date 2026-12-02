@@ -76,3 +76,11 @@ El propietario adjuntó el PDF que exporta la Base Mundial de Marcas (`export_20
 * **Las marcas canadienses de la Organización Panamericana de la Salud y de Ontario** cubren casi todas las clases, pero su elemento es el acrónimo OPS y su titular es un organismo público, de modo que no parecen un obstáculo práctico para «Kanten Ops». Es una impresión, no una conclusión.
 
 **Para completar la búsqueda.** El propietario puede repetirla en la OMPI con tres cambios: denominación que contiene «Kanten» solo, clases de Niza «alguna de» 9, 35, 42 y 45, y de nuevo sin filtrar por clase para ver cualquier marca parecida. Después, lo mismo con las variantes Kantan, Kantar, Canten y Kanthen. OEPM y TMview siguen sin consultarse.
+
+## 9. Búsqueda de la OMPI por semejanza ortográfica con «Kanten», aportada por el propietario (captura del 3-12-2026, 0:16)
+
+El propietario envió una captura de la Base Mundial de Marcas con la consulta «Nombre de la marca: se asemeja ortográficamente a Kanten» y «Niza: todo 35, 45, 42, 9». El resultado es **«No se hallaron resultados»**. Marca V: leído en la captura; la consulta la hizo el propietario.
+
+**Qué dice y qué no dice.** La búsqueda por semejanza ortográfica sí está bien orientada, porque busca «Kanten» sola y parecidos. Pero «todo» exige que la marca cubra a la vez las cuatro clases, de modo que descarta cualquier marca que esté solo en una, dos o tres de ellas, que es lo habitual. Cero resultados con ese filtro significa que **ninguna marca parecida a «Kanten» abarca a la vez las clases 9, 35, 42 y 45**, y nada más. No significa que «Kanten» esté libre en cada clase por separado, ni cubre las clases 41 ni 45 aisladas, ni la OEPM ni TMview.
+
+**Cómo cerrarlo.** Repetir la misma búsqueda por semejanza cambiando solo el filtro de clases a «alguna de» 9, 35, 42 y 45, y una vez sin filtrar por clase. Cuando haya resultados, anotar denominación, titular, oficina, estado y clases. Las variantes Kantan, Kantar, Canten y Kanthen siguen sin consultarse.
