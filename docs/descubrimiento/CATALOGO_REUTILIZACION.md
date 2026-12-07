@@ -101,3 +101,7 @@ Permisivas de uso libre: MIT, ISC, BSD de 2 y 3 cláusulas, Apache-2.0, PostgreS
 ## Apps nativas (D-066, 29-11-2026)
 
 Capacitor 8 (MIT): adaptar como contenedor. Plugins de NFC, App Attest y kiosco de Capgo (MPL-2.0): admitidos como dependencia sin modificar, igual que la LGPL. Descartados: Flutter, nativo puro, Tauri, el plugin de NFC de Capawesome (sponsorware) y flutter_blue_plus (licencia propia). Reserva: React Native con Expo. Detalle y licencias leídas en `T_apps_nativas.md`.
+
+## Consola de administración del cliente (D-074, 07-12-2026)
+
+Studio Admin (`arhamkhnz/next-shadcn-admin-dashboard`), MIT leída en su LICENSE el 7-12-2026: adaptar el armazón (menú, cabecera, tablas, tema) tras revisar activos y dependencias, y sin su autenticación ni sus pantallas de demostración. Shadcn UI Kit edición gratuita (`bundui/shadcn-ui-kit`), MIT leída el 7-12-2026: reserva, sin comprar la edición de pago. Shadboard, Tailwind Admin, Horizon AI, shadcnspace.com y las plantillas de Vercel: sin licencia leída, no se incorporan. shadcn.io Pro (389, 789 y 1589 dólares al año): no se compra. Detalle en `W_consola_administracion_goodbarber_y_shadcn.md`.
