@@ -68,8 +68,12 @@ Límites que la consola nunca ofrece al administrador: escribir o borrar eventos
 2. Esbozar el armazón de la consola con la política de presencia y los dispositivos como primeras dos pantallas, sobre datos sintéticos y contra el esquema `l1` ya construido.
 3. Añadir las filas al catálogo de reutilización, con la licencia leída y la decisión.
 
-## 6. Lo que queda sin comprobar
+## 6. Revisión de Studio Admin, 7-12-2026 (V sobre el repositorio clonado en un directorio aparte)
+
+Se clonó con profundidad 1 fuera del repositorio de Kanten y no se instaló nada. El repositorio no declara licencia en `package.json`, pero su `LICENSE` es MIT. Tiene 35 dependencias de ejecución y 15 de desarrollo; Next.js figura en la versión 16.5.0, mientras Kanten usa la 16.4.6, de modo que habrá que alinear una u otra al adaptar. De las 574 entradas del archivo de bloqueo, 458 son MIT, 32 ISC, 23 Apache-2.0 y el resto permisivas. **No hay ninguna AGPL, GPL ni BSL.** Quedan tres familias que D-045 solo admite sin modificar: la LGPL de `sharp-libvips`, que viene con el optimizador de imágenes de Next.js; la MPL-2.0 de `lightningcss`, solo de desarrollo; y `caniuse-lite` con CC BY 4.0, que son datos. La fuente `geist` va con la licencia SIL Open Font. Los únicos activos propios del repositorio son capturas e imágenes para redes sociales (`media/` y `src/app/*-image.png`), que Kanten no copia. Las pantallas que existen son panel, correo, chat y acceso, y ninguna se parece al dominio de Kanten, de modo que se aprovecha el armazón y no los contenidos. Pendiente de leer, porque no se hizo aquí: `README.md`, `CONTRIBUTING.md` y el contenido de `src/components/ui/`.
+
+## 7. Lo que queda sin comprobar
 
 * La lectura completa del back office de GoodBarber: lo anterior sale de extractos (R).
-* Los activos y el árbol de dependencias de Studio Admin y de Shadcn UI Kit (NV hasta el paso 1).
+* Los activos y el árbol de dependencias de Shadcn UI Kit, y la lectura de los componentes de `src/components/ui/` de Studio Admin (NV).
 * Las licencias de Shadboard, Tailwind Admin, Horizon AI, shadcnspace.com y de cualquier plantilla de Vercel concreta.
