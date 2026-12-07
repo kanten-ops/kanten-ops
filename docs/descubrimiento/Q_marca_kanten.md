@@ -84,3 +84,20 @@ El propietario envió una captura de la Base Mundial de Marcas con la consulta �
 **Qué dice y qué no dice.** La búsqueda por semejanza ortográfica sí está bien orientada, porque busca «Kanten» sola y parecidos. Pero «todo» exige que la marca cubra a la vez las cuatro clases, de modo que descarta cualquier marca que esté solo en una, dos o tres de ellas, que es lo habitual. Cero resultados con ese filtro significa que **ninguna marca parecida a «Kanten» abarca a la vez las clases 9, 35, 42 y 45**, y nada más. No significa que «Kanten» esté libre en cada clase por separado, ni cubre las clases 41 ni 45 aisladas, ni la OEPM ni TMview.
 
 **Cómo cerrarlo.** Repetir la misma búsqueda por semejanza cambiando solo el filtro de clases a «alguna de» 9, 35, 42 y 45, y una vez sin filtrar por clase. Cuando haya resultados, anotar denominación, titular, oficina, estado y clases. Las variantes Kantan, Kantar, Canten y Kanthen siguen sin consultarse.
+
+## 10. Búsquedas de la OMPI del 7-12-2026 sin filtro de clases, y nombre del software
+
+El propietario exportó dos búsquedas de la Base Mundial de Marcas, hechas el 7-12-2026 a las 21:06: «la denominación contiene Kanten» con 69 registros, y «contiene Kanten ops» con 180. Marca V: leído en los PDF; las consultas las hizo el propietario. Del segundo se leyeron todas las páginas de texto, y a partir del registro 40 son todo marcas «OPS» sin relación con «Kanten».
+
+**Marcas con «Kanten» en software o servicios (clases 9, 35, 38, 42 y 45).**
+* **KanTen**, Japón, registro 6079892, clases 9 y 42, titular 株式会社ナレッジフォーサイト, vigente hasta 2028. Es el único idéntico en software, pero solo consta en Japón.
+* **Ecken Kanten** y su versión figurativa, Unión Europea, registros 010768893 y 010989556, clases 20, 21 y 35, titular Jelenia Plast, vigentes hasta 2032. Es una marca de la UE en clase 35, aunque de otro sector y con «Ecken» delante.
+* **KANTEN**, Indonesia, clase 35, y **KAISO KANTEN**, Indonesia, clase 35, ambos vigentes. Solo Indonesia.
+* **Mit Ecken & Kanten**, **Knust & Kanten** y **Ecken & Kanten So wie das Leben**, Alemania, clase 35 entre otras, de otros sectores.
+* **SPORT Kanten Glättung**, Alemania, clases 9, 38 y 42, caducada.
+
+**Resto.** Las marcas «KANTEN» de la UE (Hikari Miso, IPARLAT), INA KANTEN, MEGUMI KANTEN y Le Kantén Ultra están en clases de alimentación (1, 3, 29 y 30). No hay ninguna «Kanten» en clases 9, 35, 38, 42 ni 45 en la UE ni en el Reino Unido, ni nada en España. De «OPS» solo cuenta como aviso que «Ops» es un elemento común en clases 9, 35 y 42, de modo que protege poco, y que hay marcas recientes como OPS CHIMP y OPS READY (sección 8).
+
+**Qué cierra esto.** La búsqueda sin filtro de clases que faltaba para «Kanten» queda hecha, pero es de tipo «contiene», no de semejanza, y no cubre variantes como Kantan, Kantar, Canten ni Kanthen. Que la base de la OMPI recoja bien la Oficina Española de Patentes y Marcas no está comprobado (NV).
+
+**Nombre del software.** La opción con menos riesgo en lo leído es mantener **Kanten Ops** como nombre del producto y de la empresa, con **Flow**, **Pulse** y **Veritas** como módulos, tal como fija CLAUDE.md, sección 2. «Drop Kiosk» (búsqueda en México del 7-12-2026) queda peor: «Kiosk» es descriptivo y «Drop» tiene registros previos en clase 9. Es una impresión, no asesoramiento jurídico, y debe confirmarla un agente de la propiedad industrial con una búsqueda en la EUIPO y la OEPM antes de pedir el registro.
