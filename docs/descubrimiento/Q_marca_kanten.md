@@ -101,3 +101,26 @@ El propietario exportó dos búsquedas de la Base Mundial de Marcas, hechas el 7
 **Qué cierra esto.** La búsqueda sin filtro de clases que faltaba para «Kanten» queda hecha, pero es de tipo «contiene», no de semejanza, y no cubre variantes como Kantan, Kantar, Canten ni Kanthen. Que la base de la OMPI recoja bien la Oficina Española de Patentes y Marcas no está comprobado (NV).
 
 **Nombre del software.** La opción con menos riesgo en lo leído es mantener **Kanten Ops** como nombre del producto y de la empresa, con **Flow**, **Pulse** y **Veritas** como módulos, tal como fija CLAUDE.md, sección 2. «Drop Kiosk» (búsqueda en México del 7-12-2026) queda peor: «Kiosk» es descriptivo y «Drop» tiene registros previos en clase 9. Es una impresión, no asesoramiento jurídico, y debe confirmarla un agente de la propiedad industrial con una búsqueda en la EUIPO y la OEPM antes de pedir el registro.
+
+## 11. Consultas de variantes para repetir en la OMPI (8-12-2026)
+
+El propietario pidió las consultas de variantes de «Kanten» para repetirlas él mismo en la Base Mundial de Marcas de la OMPI, que exige una persona delante. Cada variante lleva dos búsquedas, una por clases de interés y otra sin filtrar. Después de cada una, exportar el PDF y enviarlo al chat.
+
+**Cómo hacer cada búsqueda.** Abrir la Base Mundial de Marcas, entrar en la búsqueda avanzada, marcar la casilla de verificación cuando la pida, y rellenar:
+
+1. **Nombre de la marca:** elegir «se asemeja ortográficamente a» y escribir la variante. Si la lista ofrece una opción fonética, repetir con ella.
+2. **Clases de Niza:** «alguna de» 9, 35, 42 y 45 en la primera búsqueda, y vacío en la segunda. No usar «todo», que exige las cuatro clases a la vez y descarta casi todo.
+3. **Oficinas:** vacío, para ver todas. Si sale demasiado, repetir solo con la Unión Europea (EM) y con la Organización Mundial (WO).
+4. Exportar el resultado a PDF con el botón de exportar de la página.
+
+| Variante | Búsqueda con clases 9, 35, 42 y 45 | Búsqueda sin filtrar | Resultado |
+|---|---|---|---|
+| Kantan | Pendiente | Pendiente | |
+| Kantar | Pendiente | Pendiente | |
+| Canten | Pendiente | Pendiente | |
+| Kanthen | Pendiente | Pendiente | |
+| Kanten (semejanza, sin filtro) | Hecha el 3-12 con «todo», sin resultados | Pendiente | |
+
+**Qué buscar en los resultados.** Marcas vigentes en clases 9, 35, 42 o 45 con denominación casi igual o de sonido parecido, y su titular y oficina. «Kantar» es un nombre de empresa de datos de mercado muy conocido (NV), así que un resultado ahí no sorprendería y conviene mirar sus clases con cuidado.
+
+**Qué no sustituye esto.** Una búsqueda en la EUIPO y la OEPM por un agente de la propiedad industrial antes de pedir el registro (V, sección 10).
