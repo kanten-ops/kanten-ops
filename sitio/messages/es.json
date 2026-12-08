@@ -286,7 +286,96 @@
       "salida": "salida",
       "anuncioEntrada": "Entrada fichada a las",
       "anuncioSalida": "Salida fichada a las"
-    }
+    },
+    "familiaEtiqueta": "La familia de productos",
+    "familiaTitulo": "Tres capas, seis líneas y módulos que se encienden por cliente",
+    "familiaTexto": "{marca} se compone de capas que trabajan juntas. Cada empresa activa solo las líneas y los módulos que necesita, y apaga el resto.",
+    "familia": [
+      {
+        "nombre": "Flow",
+        "rol": "Núcleo de operación",
+        "texto": "Fichajes, órdenes de servicio, recursos, asignación de tareas y descarga de manuales y PDF para trabajar sin red."
+      },
+      {
+        "nombre": "Pulse",
+        "rol": "Monitorización",
+        "texto": "Panel del día, geocercas que solo miran al fichar, alertas, rutas del día y estado de los terminales."
+      },
+      {
+        "nombre": "Veritas",
+        "rol": "Seguridad y auditoría",
+        "texto": "Registro de solo añadir con huellas encadenadas, claves ligadas a cada dispositivo y actas de servicio firmadas."
+      }
+    ],
+    "modulosTitulo": "Módulos que cada cliente enciende o apaga",
+    "modulos": [
+      "Placa NFC y credenciales físicas",
+      "Asistente sobre manuales locales",
+      "Registro de visitantes y accesos",
+      "Cuadrantes y ausencias",
+      "Pases temporales de 1 a 24 horas"
+    ],
+    "metodosTitulo": "Métodos de presencia intercambiables",
+    "metodos": [
+      "Código QR",
+      "Placa NFC",
+      "Tarjeta con terminal",
+      "Llave de acceso",
+      "Corroboración externa"
+    ],
+    "cadenaEtiqueta": "El registro, paso a paso",
+    "cadenaTitulo": "Cada evento lleva la huella del anterior",
+    "cadenaTexto": "Si alguien cambiara un evento antiguo, todas las huellas posteriores dejarían de coincidir y el verificador independiente lo vería.",
+    "cadenaRotulo": "Ilustración con datos ficticios",
+    "cadenaEventos": [
+      {
+        "tipo": "Entrada",
+        "hora": "08:02"
+      },
+      {
+        "tipo": "Ronda",
+        "hora": "10:15"
+      },
+      {
+        "tipo": "Incidencia",
+        "hora": "12:40"
+      },
+      {
+        "tipo": "Salida",
+        "hora": "16:03"
+      }
+    ],
+    "cadenaAnterior": "huella anterior",
+    "cadenaPropia": "huella propia",
+    "sinRedEtiqueta": "Sin cobertura, sin problema",
+    "sinRedTitulo": "Se guarda en el móvil y se envía al volver la señal",
+    "sinRedTexto": "El fichaje queda cifrado en el teléfono con su recibo. Cuando vuelve la conexión se envía solo, con reintentos que no duplican nada.",
+    "sinRedSinSenal": "Sin señal",
+    "sinRedConSenal": "Con señal",
+    "sinRedPendiente": "Pendiente de envío",
+    "sinRedEnviado": "Enviado",
+    "sinRedRotulo": "Ilustración con datos ficticios",
+    "cifrasEtiqueta": "Lo que se puede comprobar hoy",
+    "cifrasTitulo": "Cifras del propio proyecto, no de clientes",
+    "cifrasTexto": "Son resultados de las pruebas internas del repositorio. No miden clientes, porque todavía no hay empresas que lo usen.",
+    "cifras": [
+      {
+        "valor": 1123,
+        "etiqueta": "comprobaciones automáticas de la base de datos"
+      },
+      {
+        "valor": 66,
+        "etiqueta": "alteraciones de prueba, todas detectadas (66 de 66), en la subetapa de flujos"
+      },
+      {
+        "valor": 0,
+        "etiqueta": "cookies y herramientas de analítica en este sitio"
+      },
+      {
+        "valor": 0,
+        "etiqueta": "peticiones a dominios de terceros al cargar una página"
+      }
+    ]
   },
   "lineas": [
     {

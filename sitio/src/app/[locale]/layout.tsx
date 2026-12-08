@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "../globals.css";
 import Cabecera, { type DatosCabecera } from "../../componentes/Cabecera";
 import { BarraEstado, Pie } from "../../componentes/Bloques";
+import Movimiento from "../../componentes/Movimiento";
 import { idiomas, marca, mensajes } from "../../lib/i18n";
 import { PUBLICO } from "../../lib/modo";
 import { baseMetadatos } from "../../lib/seo";
@@ -70,6 +71,7 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
           {m.comun.saltar}
         </a>
         <BarraEstado idioma={locale} />
+        <Movimiento />
         <Cabecera datos={datos} />
         <main id="contenido" tabIndex={-1}>
           {children}

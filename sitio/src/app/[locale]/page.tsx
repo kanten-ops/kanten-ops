@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "../../componentes/Enlace";
 import MaquetaFichaje from "../../componentes/MaquetaFichaje";
+import FondoRed from "../../componentes/FondoRed";
+import { Cadena, Cifras, Familia, SinRed } from "../../componentes/SeccionesInicio";
 import { LlamadaPiloto } from "../../componentes/Bloques";
 import { Icono } from "../../componentes/Iconos";
 import { ICONOS_LINEA } from "../../lib/iconos-lineas";
@@ -23,6 +25,7 @@ export default async function Inicio({ params }: P) {
   return (
     <>
       <section className="hero">
+        <FondoRed />
         <div className="contenedor hero-grid">
           <div>
             <span className="etiqueta">{i.heroEtiqueta}</span>
@@ -64,6 +67,8 @@ export default async function Inicio({ params }: P) {
           </div>
         </div>
       </section>
+
+      <Familia i={i} />
 
       <section className="seccion" aria-labelledby="lineas">
         <div className="contenedor">
@@ -119,6 +124,10 @@ export default async function Inicio({ params }: P) {
         </div>
       </section>
 
+      <Cadena i={i} />
+
+      <SinRed i={i} />
+
       <section className="seccion" aria-labelledby="para-quien">
         <div className="contenedor">
           <div className="cabeza-seccion">
@@ -139,6 +148,8 @@ export default async function Inicio({ params }: P) {
           </div>
         </div>
       </section>
+
+      <Cifras i={i} />
 
       <section className="seccion banda" aria-labelledby="limites">
         <div className="contenedor">
