@@ -19,8 +19,8 @@ KANTEN OPS (dirección: el propietario, P)
 │     ├── L2 Rondas y puntos de control
 │     ├── L3 Órdenes y mantenimiento
 │     ├── L4 Turnos y cuadrantes (con ausencias y variables de nómina)
-│     ├── L5 Visitantes y accesos (con pases temporales)
-│     └── L6 Seguridad y emergencias ........ apagada por defecto, con cuatro llaves
+│     ├── L5 Visitas (con pases temporales)
+│     └── L6 Aviso ...................... apagada por defecto, con cuatro llaves
 │
 ├── 3. MÓDULOS Y PLANES
 │     ├── Módulos por feature flag: credenciales NFC, asistente sobre manuales, dictado

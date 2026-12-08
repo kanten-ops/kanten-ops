@@ -25,7 +25,7 @@ Kanten Ops se compone de seis tipos de producto que se combinan por cliente y po
 | Tipo | Qué es | Nombre | Se vende solo | Estado |
 |---|---|---|---|---|
 | 1. Plataforma | Núcleo común: aislamiento entre clientes, roles, dispositivos, libro inmutable, cola sin red, política y alertas | Kanten Ops, con las capas **Flow**, **Pulse** y **Veritas** | No, es la base que incluye la primera línea | Núcleo, libro, dispositivos y flujos de L1 construidos en base de datos (V, informes de las subetapas 1.1, 1.2, 1.3 y 1.5a) |
-| 2. Líneas de servicio | Lo que el cliente activa y paga por separado: L1 a L6 | Presencia, Rondas, Órdenes, Turnos, Accesos y Alerta (NV) | Sí | L1 en construcción, L2 a L6 diseñadas |
+| 2. Líneas de servicio | Lo que el cliente activa y paga por separado: L1 a L6 | Presencia, Rondas, Órdenes, Turnos, Visitas y Aviso (aprobados por el propietario el 8-12-2026 para uso interno, sin búsqueda de marca) | Sí | L1 en construcción, L2 a L6 diseñadas |
 | 3. Módulos transversales | Funciones activables por tenant con feature flag | Descriptivos (NV) | Sí, sobre una línea | Diseñados, casi todos sin construir |
 | 4. Planes de garantía | Multiplicador de evidencia por zona | **Esencial**, **Reforzado** y **Crítico** (propuesta pendiente de aprobación) | No | Propuesta |
 | 5. Hardware y accesorios | Placas, terminales, lectores, soportes y nodos | Por referencia de fabricante | Venta, alquiler o custodia | H0 aprobado, H1 a H3 por probar |
@@ -125,11 +125,11 @@ Cada línea declara qué hace, sus sublíneas, sus especificaciones funcionales,
 | Orientación de precio | 1 a 2 euros por trabajador activo (S). |
 | Estado | Esquema `l4` construido en base de datos (1.5a). Pantallas por hacer. |
 
-### 4.5 L5, Visitantes y accesos
+### 4.5 L5, Visitas
 
 | Campo | Contenido |
 |---|---|
-| Identidad | **Accesos**. Registro de quién entra, a quién visita y cuándo sale, más pases temporales de suplencia. |
+| Identidad | **Visitas**. Registro de quién entra, a quién visita y cuándo sale, más pases temporales de suplencia. |
 | Sublíneas | Preregistro por el anfitrión, registro en tablet de recepción o en el móvil del visitante con QR, lista de presentes sin red, pase de lista de emergencia con vía manual, y pases temporales de 1 a 24 horas. |
 | Especificaciones funcionales | Autorizante inmutable en cada pase, caducidad por diseño, nombre declarado por defecto con exhibición de documento sin copia como opción, foto desactivada por defecto. Una cuota de pases por sede igual al 15 % de sus trabajadores activos, con mínimo 5 (S). |
 | Requisitos | Evaluación de impacto del cliente si activa la foto, información a los visitantes y minimización de datos de terceros. |
@@ -138,11 +138,11 @@ Cada línea declara qué hace, sus sublíneas, sus especificaciones funcionales,
 | Orientación de precio | 15 a 40 euros por sede y mes, con cuota de pases incluida, y 0,30 a 0,60 euros por pase adicional (S). Los SMS pueden volver negativo el margen y se evitan con QR y passkey. |
 | Estado | Pases temporales construidos en `l1`. El resto, diseñado, tras L4. |
 
-### 4.6 L6, Seguridad y emergencias, desactivada por defecto
+### 4.6 L6, Aviso, desactivada por defecto
 
 | Campo | Contenido |
 |---|---|
-| Identidad | **Alerta**. Apoyo al trabajador solitario. |
+| Identidad | **Aviso**. Apoyo al trabajador solitario. |
 | Sublíneas | Aviso de inactividad con confirmación antes del vencimiento, check-in periódico, botón SOS con pulsación sostenida y ventana de cancelación. El aviso de caída queda reservado y sin implementar. |
 | Especificaciones funcionales | Plazo vivo en el servidor por sesión, de modo que vence y abre alerta aunque el móvil no conecte. Cada alerta se intenta por más de un canal y a más de una persona, y ningún recibo de entrega sustituye al acuse de una persona. |
 | Puerta de activación | Cuatro llaves a la vez: indicador de plataforma con segundo aprobador, registro de activación firmado, contrato específico aceptado y política de protección con al menos dos canales y dos personas verificadas (V). |
@@ -204,7 +204,7 @@ Ningún aparato es una dependencia: cada uno es una modalidad de captura que ent
 
 **Requisitos físicos mínimos propuestos (NV):** Android 10 o superior con parches vigentes, batería que cubra el turno, IP54 en interior, IP65 donde se limpia con agua e IP67 en exterior, y en exterior un componente que cubra el sol y el frío del lugar. Reventa solo con marcado CE y declaración de conformidad (V, plan, sección 7). El hardware de alquiler exige permanencia de 24 meses y acta de entrega, y las etiquetas se venden y no se alquilan (S).
 
-**Niveles comerciales de hardware.** Liviano (BYOD, sin coste de hardware), Industrial (kiosco fijo NFC) y Crítico (PDA, con opción de custodia por contrato). Se propone renombrarlos Básico, Industrial y Gestionado para que «Crítico» designe solo el plan y el grado G5 (descripción ampliada, sección 5, NV).
+**Niveles comerciales de hardware.** Básico (BYOD, sin coste de hardware), Industrial (kiosco fijo NFC) y Gestionado (PDA, con opción de custodia por contrato), renombrados el 8-12-2026 desde Liviano, Industrial y Crítico para que «Crítico» designe solo el plan y el grado G5 (descripción ampliada, sección 5, NV).
 
 ## 8. Tipo 6: servicios
 

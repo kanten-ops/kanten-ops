@@ -1,5 +1,7 @@
 # Lista simple para aprobar los nombres de línea y los planes
 
+**Estado: aplicada el 8-12-2026.** El propietario pidió aplicar todas las recomendaciones: 1 a 4 se mantienen, 5 pasa a Visitas, 6 a Aviso, 7 se mantiene y 8 pasa a Básico, Industrial y Gestionado. Lo aprobado vale para uso interno; el uso público espera a la búsqueda de marca.
+
 Fecha: 8-12-2026. Pedida por el propietario, que quiere verificar los nombres sin leer el catálogo completo. Solo hay ocho nombres que decidir. Las capas Flow, Pulse y Veritas ya están decididas y no se vuelven a preguntar.
 
 ## Cómo responder
