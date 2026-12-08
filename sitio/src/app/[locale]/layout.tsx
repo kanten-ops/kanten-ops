@@ -23,7 +23,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     // Prototipo privado (predeterminado): nada se indexa. En modo público (KANTEN_PUBLICO=1) no se emite
     // ninguna etiqueta robots y el sitio queda indexable, como ordenó el propietario (D-068).
     robots: PUBLICO ? undefined : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
-    icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/favicon.ico", sizes: "any" },
+      ],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
     formatDetection: { telephone: false, email: false, address: false },
   };
 }
