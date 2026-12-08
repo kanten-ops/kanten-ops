@@ -129,3 +129,5 @@ El propietario pidió las consultas de variantes de «Kanten» para repetirlas �
 
 El propietario informa que las ocho búsquedas de variantes en la OMPI y la consulta en la EUIPO y la OEPM por un agente de propiedad industrial ya se hicieron y que gerencia tiene los hallazgos. El equipo de construcción no los ha visto, por lo que las tablas de la sección 11 siguen en «Pendiente» y todo lo relativo a que «Kanten» y sus variantes estén libres en España y la UE sigue siendo NV hasta que los resultados lleguen al repositorio.
 
+**Corrección del mismo día.** Gerencia respondió que no tiene ninguna coincidencia, variante ni dictamen de un agente de propiedad industrial en su registro, y que el propietario pudo haberlas hecho fuera de su canal. Por tanto no existe en el repositorio ni en gerencia ningún resultado de las búsquedas de variantes ni de la EUIPO y la OEPM. Siguen pendientes y la marca sigue NV. Las tres decisiones (libre en las clases 9, 35, 42 y 45, qué oficina y conflicto con los nombres de línea) son jurídicas y exigen el dictamen de un agente de propiedad industrial.
+
