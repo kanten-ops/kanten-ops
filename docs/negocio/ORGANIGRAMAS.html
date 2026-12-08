@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organigramas de Kanten Ops</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14202b;--mute:#5a6978;--line:#b8c2cc;--a:#0f5c8c;--b:#127a5b;--c:#8a5a00;--d:#6b3fa0;--e:#a33a3a;--f:#2b6f77;--g:#555e8c;--h:#7a6a1c;--i:#37566b}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--card:#18212a;--ink:#e8eef3;--mute:#9db0bf;--line:#3b4956;--a:#5cb3e6;--b:#4cc9a0;--c:#e0b052;--d:#b995e8;--e:#ec8c8c;--f:#6cc4cf;--g:#9aa5e0;--h:#d6c35c;--i:#8fb4cc}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 24px 8px;max-width:1640px;margin:auto}h1{margin:0 0 4px;font-size:1.7rem}p.lead{margin:0;color:var(--mute);max-width:80ch}
+nav{max-width:1640px;margin:12px auto 0;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap}nav a{padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}nav a:hover{border-color:var(--a)}
+section{max-width:1640px;margin:24px auto;padding:0 24px}h2{font-size:1.25rem;margin:0 0 6px}.nota{color:var(--mute);font-size:.88rem;margin:0 0 14px}
+.lienzo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;overflow-x:auto}
+.org,.org ul{list-style:none;margin:0;padding:0}.org{display:flex;width:max-content;margin:0 auto}
+.org ul{display:flex;justify-content:center;padding-top:20px;position:relative}
+.org li{position:relative;padding:20px 8px 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.org li::before,.org li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:20px;border-top:2px solid var(--line)}
+.org li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+.org li:only-child::before,.org li:only-child::after{display:none}.org li:only-child{padding-top:0}
+.org li:first-child::before,.org li:last-child::after{border:0}.org li:last-child::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}.org li:first-child::after{border-radius:8px 0 0 0}
+.org ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--line);height:20px}
+.n{display:inline-block;max-width:170px;min-width:110px;padding:8px 10px;border-radius:10px;background:var(--card);border:2px solid var(--k,var(--a));font-size:.82rem;line-height:1.3;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.n b{display:block;color:var(--k,var(--a));font-size:.86rem}.n small{display:block;color:var(--mute);font-size:.72rem;margin-top:3px}
+.raiz>li>.n{font-size:.95rem;min-width:200px;background:var(--a);color:#fff;border-color:var(--a)}.raiz>li>.n b,.raiz>li>.n small{color:#fff}
+.k1{--k:var(--a)}.k2{--k:var(--b)}.k3{--k:var(--c)}.k4{--k:var(--d)}.k5{--k:var(--e)}.k6{--k:var(--f)}.k7{--k:var(--g)}.k8{--k:var(--h)}.k9{--k:var(--i)}
+.hoja{flex-direction:column;align-items:center;padding-top:12px}.hoja::before{height:12px}.hoja li{padding:6px 0 0}.hoja li::before,.hoja li::after{display:none}.hoja .n{min-width:150px;max-width:170px;font-size:.76rem;padding:6px 8px;border-width:1px}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;color:var(--mute);font-size:.82rem}.leyenda span{display:inline-flex;align-items:center;gap:6px}.leyenda i{width:12px;height:12px;border-radius:3px;display:inline-block;background:var(--k)}
+footer{max-width:1640px;margin:20px auto 40px;padding:0 24px;color:var(--mute);font-size:.84rem}
+@media print{.lienzo{zoom:.98}body{background:#fff;font-size:12px}nav{display:none}section{page-break-before:always;margin:0}.lienzo{border:0}header{page-break-after:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Organigramas de Kanten Ops</h1>
+<p class="lead">Dos vistas separadas, 8 de diciembre de 2026. La primera muestra lo que el negocio es y vende. La segunda muestra los recursos con los que cuenta. Borrador para decisión del propietario: nada aquí es una oferta ni una cifra de clientes. P persona, A agente de IA con revisión, E especialista externo.</p>
+</header>
+<nav><a href="#negocio">Organigrama del negocio</a><a href="#recursos">Organigrama de recursos</a><a href="#cliente">Roles dentro de un cliente</a></nav>
+
+<section id="negocio">
+<h2>1. Organigrama del negocio</h2>
+<p class="nota">Documento completo: ORGANIGRAMA_DEL_NEGOCIO.md. Las unidades 1 a 3 son producto, 4 y 5 oferta física y de servicio, 6 mercado y 7 control.</p>
+<div class="lienzo"><ul class="org raiz"><li><span class="n"><b>KANTEN OPS</b><small>Dirección: propietario (P)</small></span>
+<ul>
+<li class="k1"><span class="n k1"><b>1. Plataforma</b><small>producto base</small></span>
+ <ul class="hoja"><li><span class="n k1"><b>Flow</b><small>núcleo operativo</small></span></li><li><span class="n k1"><b>Pulse</b><small>monitorización</small></span></li><li><span class="n k1"><b>Veritas</b><small>seguridad y auditoría</small></span></li></ul></li>
+<li><span class="n k2"><b>2. Líneas de servicio</b><small>se activan y cobran por separado</small></span>
+ <ul class="hoja"><li><span class="n k2"><b>L1</b><small>Presencia y jornada</small></span></li><li><span class="n k2"><b>L2</b><small>Rondas</small></span></li><li><span class="n k2"><b>L3</b><small>Órdenes y mantenimiento</small></span></li><li><span class="n k2"><b>L4</b><small>Turnos y cuadrantes</small></span></li><li><span class="n k2"><b>L5</b><small>Visitantes y accesos</small></span></li><li><span class="n k2"><b>L6</b><small>Alerta, apagada por defecto</small></span></li></ul></li>
+<li><span class="n k3"><b>3. Módulos y planes</b><small>flags por tenant</small></span>
+ <ul class="hoja"><li><span class="n k3"><b>Módulos</b><small>NFC, manuales, voz, portal, exportación</small></span></li><li><span class="n k3"><b>Planes</b><small>Esencial, Reforzado, Crítico</small></span></li></ul></li>
+<li><span class="n k4"><b>4. Hardware</b><small>aparato = modalidad, no dependencia</small></span>
+ <ul class="hoja"><li><span class="n k4"><b>H0</b><small>prueba, aprobado</small></span></li><li><span class="n k4"><b>H1</b><small>reventa y alquiler</small></span></li><li><span class="n k4"><b>H2</b><small>componente propio</small></span></li><li><span class="n k4"><b>H3</b><small>aparato propio</small></span></li></ul></li>
+<li><span class="n k5"><b>5. Servicios</b><small>P y E, hoy sin rol</small></span>
+ <ul class="hoja"><li><span class="n k5"><b>Implantación</b></span></li><li><span class="n k5"><b>Soporte</b><small>N1, N2, N3, guardia</small></span></li><li><span class="n k5"><b>Cumplimiento</b><small>kit y formación</small></span></li><li><span class="n k5"><b>Pilotos</b></span></li></ul></li>
+<li><span class="n k6"><b>6. Mercados y canales</b><small>P con externo</small></span>
+ <ul class="hoja"><li><span class="n k6"><b>Mercados</b><small>limpieza primero, facility, mantenimiento</small></span></li><li><span class="n k6"><b>Canales</b><small>directo, socios, Kit Digital</small></span></li><li><span class="n k6"><b>Geografía</b><small>España; otros tras revisión legal</small></span></li></ul></li>
+<li><span class="n k7"><b>7. Gobierno y control</b><small>dos personas en lo crítico</small></span>
+ <ul class="hoja"><li><span class="n k7"><b>Decisiones</b><small>registro D-001 a D-074</small></span></li><li><span class="n k7"><b>Revisión</b><small>seguridad, lógica, pruebas</small></span></li></ul></li>
+</ul></li></ul></div></section>
+
+<section id="recursos">
+<h2>2. Organigrama empresarial de recursos</h2>
+<p class="nota">Documento completo: ORGANIGRAMA_DE_RECURSOS.md. Cada caja resume lo que hay hoy y lo que falta.</p>
+<div class="lienzo"><ul class="org raiz"><li><span class="n"><b>RECURSOS DE KANTEN OPS</b><small>el agente propone y la persona aprueba</small></span>
+<ul>
+<li><span class="n k1"><b>Financieros</b><small>sin pago hasta el 15-12-2026</small></span>
+ <ul class="hoja"><li><span class="n k1"><b>Capital</b><small>forma jurídica por decidir</small></span></li><li><span class="n k1"><b>Ayudas</b><small>ENISA, CDTI, Kit Digital</small></span></li><li><span class="n k1"><b>Fiscal</b><small>VeriFactu 2027</small></span></li></ul></li>
+<li><span class="n k2"><b>Humanos</b><small>1 persona, 20 funciones</small></span>
+ <ul class="hoja"><li><span class="n k2"><b>Dirección</b><small>DIR (P)</small></span></li><li><span class="n k2"><b>Técnica</b><small>ARQ, DAT, WEB, MOV (A)</small></span></li><li><span class="n k2"><b>Campo y soporte</b><small>INS, LOG, N1 a N3, GRD</small></span></li></ul></li>
+<li><span class="n k3"><b>Tecnológicos</b><small>con datos sintéticos</small></span>
+ <ul class="hoja"><li><span class="n k3"><b>Plataforma</b><small>Supabase, Next.js</small></span></li><li><span class="n k3"><b>Cliente</b><small>cola sin red, Capacitor</small></span></li><li><span class="n k3"><b>Entornos</b><small>local, prueba, producción</small></span></li></ul></li>
+<li><span class="n k4"><b>Técnicos</b><small>sin aparato real probado</small></span>
+ <ul class="hoja"><li><span class="n k4"><b>Laboratorio</b><small>placas y 2 lectores</small></span></li><li><span class="n k4"><b>Protocolos</b><small>SDM, ECDSA, SHA-256</small></span></li><li><span class="n k4"><b>Verificación</b><small>pgTAP, mutantes, e2e</small></span></li></ul></li>
+<li><span class="n k5"><b>Logísticos</b><small>sin rol ni almacén</small></span>
+ <ul class="hoja"><li><span class="n k5"><b>Compras y stock</b></span></li><li><span class="n k5"><b>Instalación</b></span></li><li><span class="n k5"><b>Custodia y devolución</b></span></li></ul></li>
+<li><span class="n k6"><b>Legales</b><small>sin entidad ni contratos</small></span>
+ <ul class="hoja"><li><span class="n k6"><b>Entidad y contratos</b></span></li><li><span class="n k6"><b>Datos y marca</b><small>DPD, OMPI, dominio</small></span></li><li><span class="n k6"><b>Seguros y normativa</b></span></li></ul></li>
+<li><span class="n k7"><b>Comerciales</b><small>sitio privado</small></span>
+ <ul class="hoja"><li><span class="n k7"><b>Sitio y materiales</b></span></li><li><span class="n k7"><b>Canales y pilotos</b></span></li><li><span class="n k7"><b>Precios</b><small>hipótesis</small></span></li></ul></li>
+<li><span class="n k8"><b>Información</b><small>al día</small></span>
+ <ul class="hoja"><li><span class="n k8"><b>Decisiones y estado</b></span></li><li><span class="n k8"><b>Catálogo y estudios</b></span></li></ul></li>
+<li><span class="n k9"><b>Calidad y seguridad</b><small>falta revisor humano</small></span>
+ <ul class="hoja"><li><span class="n k9"><b>Pruebas</b><small>1123 comprobaciones</small></span></li><li><span class="n k9"><b>Claves y brechas</b></span></li></ul></li>
+</ul></li></ul></div></section>
+
+<section id="cliente">
+<h2>3. Roles dentro de un cliente</h2>
+<p class="nota">Cada cliente es un tenant aislado. El SuperAdmin de plataforma no lee la evidencia y nadie escribe ni borra eventos del libro.</p>
+<div class="lienzo"><ul class="org raiz"><li><span class="n"><b>KANTEN</b><small>SuperAdmin de plataforma</small></span>
+<ul><li><span class="n k1"><b>TENANT</b><small>empresa cliente</small></span>
+<ul>
+<li><span class="n k2"><b>Admin del tenant</b><small>sedes, política, altas, módulos, marca</small></span></li>
+<li><span class="n k3"><b>Dispatcher</b><small>cobertura de sedes</small></span></li>
+<li><span class="n k4"><b>Supervisor</b><small>equipo y cola de revisión</small></span></li>
+<li><span class="n k5"><b>Operario</b><small>ficha y consulta lo suyo</small></span></li>
+<li><span class="n k6"><b>Solo lectura</b><small>representación y auditor temporal</small></span></li>
+</ul></li></ul></li></ul></div></section>
+<footer>Fuentes: CLAUDE.md, PLAN_NEGOCIO_Y_PRODUCTO.md, ALCANCE_COMPLETO.md, VISION_HARDWARE.md y el organigrama operacional. Sin cifras de clientes ni certificaciones.</footer>
+</body></html>

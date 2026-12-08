@@ -150,3 +150,7 @@ Pendiente del equipo: comprobar en el Supabase local del Mac, con `supabase db r
 
 Nota de descubrimiento `W_consola_administracion_goodbarber_y_shadcn.md` y decisión D-074. Se leyeron los LICENSE de Studio Admin y de Shadcn UI Kit, ambos MIT. Se adapta Studio Admin como armazón de la consola del administrador del tenant, sin su autenticación ni sus pantallas de otros sectores, y no se compra nada. Siguiente paso del equipo: clonar en un directorio aparte, revisar activos y dependencias, y esbozar las pantallas de política de presencia y de dispositivos sobre datos sintéticos y contra el esquema `l1`.
 
+## 26. Catálogo de productos y organigramas (08-12-2026)
+
+Carpeta nueva `docs/negocio/` con `CATALOGO_DE_PRODUCTOS.md` (seis tipos de producto, seis líneas con sublíneas, especificaciones, requisitos, accesorios, herramientas y protocolos), `ORGANIGRAMA_DEL_NEGOCIO.md`, `ORGANIGRAMA_DE_RECURSOS.md` y su versión visual `ORGANIGRAMAS.html` y `.pdf`. Decisión D-075. Son propuestas consolidadas de lo ya decidido: los nombres de línea y de módulo son provisionales y los precios siguen siendo hipótesis. El sitio animado lo construye otro proceso y su informe será `docs/INFORME_SITIO_ANIMADO.md`.
+
