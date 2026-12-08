@@ -50,12 +50,12 @@ En el panel de Vercel, proyecto `kanten-sitio`, ve a Settings y luego Deployment
 
 1. En Vercel, proyecto `kanten-sitio`, Settings, Domains: añade `kantenops.com` y `www.kantenops.com`.
 2. Vercel te mostrará los registros DNS que necesita. Normalmente son un registro A para `@` y un CNAME para `www` (los valores exactos te los da Vercel, usa esos y no los de memoria).
-3. Entra en tu proveedor del dominio, que según nuestras notas es Bluehost (D-006, a confirmar), busca la gestión de DNS y crea esos registros. **No cambies los servidores de nombres (nameservers)**: si lo haces, puedes romper el correo del dominio.
+3. Entra en tu proveedor del dominio, que el propietario confirmó el 8-12-2026 que es Bluehost (D-006), busca la gestión de DNS y crea esos registros. **No cambies los servidores de nombres (nameservers)**: si lo haces, puedes romper el correo del dominio.
 4. Espera de unos minutos a unas horas, y abre `https://kantenops.com/es/`.
 
 ## 6. El correo contacto@kantenops.com
 
-El formulario del piloto abre el programa de correo del visitante con el mensaje dirigido a `contacto@kantenops.com`. Para que ese buzón exista, créalo (o un reenvío) en el proveedor de correo de tu dominio. Hasta entonces los mensajes no llegarán a nadie. Puede recibir correo no deseado, porque la dirección queda visible en el sitio.
+El formulario del piloto abre el programa de correo del visitante con el mensaje dirigido a `contacto@kantenops.com`. Para que ese buzón exista, créalo (o un reenvío) en el proveedor de correo de tu dominio, que también es Bluehost según el propietario. En su panel de correo busca «Cuentas de correo» o «Reenviadores» (el nombre exacto depende de tu plan, NV). Hasta entonces los mensajes no llegarán a nadie. Puede recibir correo no deseado, porque la dirección queda visible en el sitio.
 
 ## 7. Qué comprobar después
 

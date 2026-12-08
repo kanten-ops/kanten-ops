@@ -154,3 +154,7 @@ Nota de descubrimiento `W_consola_administracion_goodbarber_y_shadcn.md` y decis
 
 Carpeta nueva `docs/negocio/` con `CATALOGO_DE_PRODUCTOS.md` (seis tipos de producto, seis líneas con sublíneas, especificaciones, requisitos, accesorios, herramientas y protocolos), `ORGANIGRAMA_DEL_NEGOCIO.md`, `ORGANIGRAMA_DE_RECURSOS.md` y su versión visual `ORGANIGRAMAS.html` y `.pdf`. Decisión D-075. Son propuestas consolidadas de lo ya decidido: los nombres de línea y de módulo son provisionales y los precios siguen siendo hipótesis. El sitio animado lo construye otro proceso y su informe será `docs/INFORME_SITIO_ANIMADO.md`.
 
+## 27. Respuestas del propietario y lista simple de nombres (08-12-2026)
+
+Decisión D-076. Dominio y buzón están en Bluehost y el token de Vercel aún no se ha creado. Las búsquedas de marca en la OMPI, la EUIPO y la OEPM están hechas y los hallazgos los tiene gerencia. Precios, mensaje del sitio y «los dos frenos» esperan al final del proyecto. Qué edita el cliente primero lo decide el equipo según la factibilidad, y gerencia cierra seguridad, operatividad y lógica de acceso. Se creó `docs/negocio/LISTA_SIMPLE_PARA_APROBAR.md` con ocho puntos para que el propietario apruebe los nombres. Siguen sin respuesta: si existe un Supabase de pago y qué cuentas hay de Cloudflare, Bird y Resend, y la aprobación de los ocho nombres.
+

@@ -124,3 +124,8 @@ El propietario pidió las consultas de variantes de «Kanten» para repetirlas �
 **Qué buscar en los resultados.** Marcas vigentes en clases 9, 35, 42 o 45 con denominación casi igual o de sonido parecido, y su titular y oficina. «Kantar» es un nombre de empresa de datos de mercado muy conocido (NV), así que un resultado ahí no sorprendería y conviene mirar sus clases con cuidado.
 
 **Qué no sustituye esto.** Una búsqueda en la EUIPO y la OEPM por un agente de la propiedad industrial antes de pedir el registro (V, sección 10).
+
+## 12. Estado de las búsquedas de variantes (8-12-2026)
+
+El propietario informa que las ocho búsquedas de variantes en la OMPI y la consulta en la EUIPO y la OEPM por un agente de propiedad industrial ya se hicieron y que gerencia tiene los hallazgos. El equipo de construcción no los ha visto, por lo que las tablas de la sección 11 siguen en «Pendiente» y todo lo relativo a que «Kanten» y sus variantes estén libres en España y la UE sigue siendo NV hasta que los resultados lleguen al repositorio.
+
