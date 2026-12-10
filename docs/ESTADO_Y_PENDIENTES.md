@@ -164,3 +164,7 @@ Nombres aprobados el 8-12-2026 (D-077): Presencia, Rondas, Órdenes, Turnos, Vis
 
 ShopNFC contesta que las etiquetas NTAG 424 DNA llegan vacías, que pueden usar claves propias y que adaptar su programa a nuestra clave cuesta 500 euros, solo la primera vez. Lectura del equipo: no conviene pagar los 500 euros, porque nuestra herramienta de provisión (subetapa 1.3, `supabase/functions/_shared/provision.ts`) ya cambia las cinco claves de cada placa con claves derivadas del UID y la clave maestra no sale del servidor, algo que un programa de terceros con un solo juego de claves no reproduce. El lector ACR1552U cuesta 54,90 euros (49,90 desde 10 unidades), declara USB CCID y PC/SC y NTAG y DESFire, pero no nombra el NTAG 424 DNA, de modo que la compatibilidad sigue NV hasta probarla con una placa real (D-024). Pendiente de aprobación del propietario: compra de prueba de un lector y unas pocas placas.
 
+
+## 29. Plan de Vercel confirmado (09-12-2026)
+
+El propietario aportó una captura de la facturación del equipo VisualizaStudio: plan Pro activo, periodo del 17-11 al 17-12-2026, con el crédito incluido de 20 dólares agotado y 3,15 dólares de cargos bajo demanda. El plan Pro permite uso comercial, de modo que queda resuelto el punto de la conversación del 25-11 sobre si el plan sirve para publicar el sitio de Kanten. El propietario confirma además que `conexiovive.como` es un error de escritura sin uso real, y que `conexiovive.com` sí existe; quitar el primero del panel de Vercel sigue siendo una acción suya.
