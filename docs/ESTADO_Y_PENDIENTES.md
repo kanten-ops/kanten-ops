@@ -168,3 +168,7 @@ ShopNFC contesta que las etiquetas NTAG 424 DNA llegan vacías, que pueden usar 
 ## 29. Plan de Vercel confirmado (09-12-2026)
 
 El propietario aportó una captura de la facturación del equipo VisualizaStudio: plan Pro activo, periodo del 17-11 al 17-12-2026, con el crédito incluido de 20 dólares agotado y 3,15 dólares de cargos bajo demanda. El plan Pro permite uso comercial, de modo que queda resuelto el punto de la conversación del 25-11 sobre si el plan sirve para publicar el sitio de Kanten. El propietario confirma además que `conexiovive.como` es un error de escritura sin uso real, y que `conexiovive.com` sí existe; quitar el primero del panel de Vercel sigue siendo una acción suya.
+
+## 30. Buzón y cuenta de Supabase de Kanten (12-12-2026)
+
+El propietario informa que el buzón `contacto@kantenops.com` ya está creado en Bluehost y que la cuenta de Supabase propia de Kanten Ops está creada con ese correo (D-079). Quiso entregar un token de la cuenta por el chat; no se recibe por esa vía y se pidió por el formulario seguro del entorno, para el host `api.supabase.com`. La primera comprobación devolvió 401 «JWT could not be decoded», que puede ser retraso en la recogida del token o un valor que no es el token de acceso personal de Supabase (empieza por `sbp_`). Hasta que una consulta de lectura funcione no se crea ni se toca ningún proyecto.
