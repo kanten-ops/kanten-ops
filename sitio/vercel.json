@@ -2,13 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm install",
-  "buildCommand": "KANTEN_DESPLIEGUE=vercel npm run build",
+  "buildCommand": "KANTEN_PUBLICO=1 KANTEN_CONTACTO=contacto@kantenops.com KANTEN_URL_SITIO=https://kantenops.com KANTEN_DESPLIEGUE=vercel npm run build",
   "outputDirectory": "out",
   "cleanUrls": false,
   "trailingSlash": true,
   "headers": [
     { "source": "/(.*)", "headers": [
-      { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
       { "key": "X-Frame-Options", "value": "DENY" },
       { "key": "Referrer-Policy", "value": "no-referrer" }
     ] }
