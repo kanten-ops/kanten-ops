@@ -1,0 +1,211 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops: presentación integral</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+
+
+:root { --ink:#12262B; --teal:#0B7A6F; --acc:#B23F0C; --blue:#2455B8; --amb:#9A5B00; --gray:#44595E; --bord:#CBD8D9; --bg1:#EAF0F0; --bg2:#F6F9F9; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:#fff; color:var(--ink); }
+.layout { display:flex; align-items:flex-start; max-width:1240px; margin:0 auto; }
+nav.toc-side { position:sticky; top:0; align-self:flex-start; width:300px; flex:0 0 300px; max-height:100vh; overflow:auto; padding:18px 16px 24px 20px; border-right:1px solid var(--bord); background:var(--bg2); font-size:13px; line-height:1.35; }
+nav.toc-side .brand { font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif; font-weight:700; font-size:15px; color:var(--teal); margin:0 0 10px; }
+nav.toc-side ol { list-style:none; margin:0; padding:0; }
+nav.toc-side li { margin:0; }
+nav.toc-side a { display:block; padding:4px 0; color:var(--ink); text-decoration:none; word-break:normal; }
+nav.toc-side a:hover { color:var(--teal); }
+nav.toc-side li.l3 a { padding-left:14px; font-size:12px; color:var(--gray); }
+nav.toc-side li.l2 a { font-weight:600; border-top:1px solid var(--bord); }
+nav.toc-side .small { font-size:11.5px; color:var(--gray); margin-top:12px; }
+main { flex:1 1 auto; min-width:0; padding:0 28px 60px; font-size:16px; line-height:1.6; }
+.mtoc { display:none; }
+.cover { height:auto; min-height:0; display:block; padding:34px 0 20px; page-break-after:always; }
+.cover .top { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); margin:0 0 8px; }
+.cover h1 { font-size:42px; color:var(--ink); margin:0 0 10px; line-height:1.1; }
+.cover .sub { font-size:19px; color:#2C4348; max-width:720px; margin:0 0 18px; }
+.cover img { width:100%; height:auto; max-height:420px; object-fit:cover; border-radius:8px; display:block; }
+.cover .meta { font-size:13px; color:var(--gray); border-top:1px solid var(--bord); padding-top:8px; margin-top:12px; }
+main h2 { font-size:27px; margin:44px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--teal); scroll-margin-top:12px; }
+main h3 { font-size:19px; margin:26px 0 8px; color:var(--teal); scroll-margin-top:12px; }
+main p { margin:0 0 12px; }
+main ul, main ol { margin:0 0 12px; padding-left:24px; }
+main li { margin-bottom:5px; }
+blockquote { margin:14px 0; padding:10px 16px; border-left:4px solid var(--acc); background:#FBE7DA; font-size:15px; }
+blockquote p { margin:0 0 6px; } blockquote p:last-child { margin:0; }
+.tw { overflow-x:auto; margin:12px 0 18px; -webkit-overflow-scrolling:touch; }
+table { font-size:14px; min-width:560px; margin:0; }
+th, td { padding:7px 9px; border:1px solid #9FB2B5; }
+th { background:var(--bg1); }
+tr:nth-child(even) td { background:var(--bg2); }
+.fig { margin:18px 0 22px; }
+.fig img { width:100%; height:auto; display:block; border-radius:6px; }
+.fig.dg img { border:1px solid var(--bord); background:#fff; padding:6px; }
+.fig figcaption { font-size:13px; color:var(--gray); margin-top:6px; }
+.b { font-size:11px; padding:0 4px; border-radius:3px; vertical-align:1px; white-space:nowrap; }
+.top-link { position:fixed; right:14px; bottom:14px; background:var(--teal); color:#fff; text-decoration:none; font-size:13px; padding:8px 12px; border-radius:20px; opacity:.92; }
+footer.doc { margin-top:50px; padding-top:10px; border-top:1px solid var(--bord); font-size:12.5px; color:var(--gray); }
+@media (max-width: 1000px) {
+  .layout { display:block; }
+  nav.toc-side { display:none; }
+  main { padding:0 16px 56px; font-size:16px; }
+  .mtoc { display:block; position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--bord); margin:0 -16px 8px; padding:0 16px; }
+  .mtoc summary { cursor:pointer; padding:12px 0; font-weight:700; color:var(--teal); font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif; }
+  .mtoc ol { list-style:none; margin:0; padding:0 0 10px; max-height:65vh; overflow:auto; }
+  .mtoc a { display:block; padding:6px 0; color:var(--ink); text-decoration:none; font-size:15px; }
+  .mtoc li.l3 a { padding-left:14px; font-size:13.5px; color:var(--gray); }
+  .cover h1 { font-size:32px; } .cover .sub { font-size:17px; }
+  main h2 { font-size:23px; }
+}
+@media print {
+  body { font-size:10pt; }
+  .layout { display:block; max-width:none; }
+  nav.toc-side, .mtoc, .top-link { display:none !important; }
+  main { padding:0; font-size:10pt; line-height:1.45; }
+  .cover { padding:0; height:250mm; display:flex; flex-direction:column; justify-content:space-between; }
+  .cover h1 { font-size:34pt; } .cover .sub { font-size:14pt; } .cover img { max-height:105mm; }
+  .cover .meta { font-size:9pt; } .cover .top { font-size:10pt; }
+  main h2 { font-size:15pt; margin:18pt 0 6pt; page-break-after:avoid; }
+  main h3 { font-size:11.5pt; margin:12pt 0 4pt; page-break-after:avoid; }
+  main p, main li { orphans:3; widows:3; }
+  blockquote { font-size:9.5pt; page-break-inside:avoid; }
+  .tw { overflow:visible; }
+  table { font-size:8.2pt; min-width:0; width:100%; }
+  th, td { padding:2.5pt 4pt; border-width:.6pt; }
+  tr { page-break-inside:avoid; }
+  .fig { page-break-inside:avoid; margin:8pt 0 10pt; }
+  .fig img { max-height:112mm; width:auto; max-width:100%; margin:0 auto; }
+  .fig.dg img { width:100%; max-height:150mm; object-fit:contain; }
+  .fig figcaption { font-size:8pt; }
+  .b { font-size:6.5pt; }
+  .tocprint { page-break-after:always; }
+}
+@media screen { .tocprint { display:none; } }
+@page { size:A4; margin:16mm 15mm; }
+</style></head><body><h1>Kanten Ops: presentación integral del sistema</h1>
+<p>Versión 1.0, 13 de diciembre de 2026. Describe la naturaleza completa del producto: qué es, qué hace, cómo está construido, cómo se vende, cómo se instala, cómo se protege y qué límites declara. No describe el estado de avance de la construcción, que se lleva en <code>docs/ESTADO_Y_PENDIENTES.md</code>.</p>
+<p><strong>Cómo leer las cifras y los nombres.</strong> Los precios son hipótesis de trabajo sin respaldo de clientes y no constituyen una oferta. Los niveles de garantía y sus porcentajes de cobertura son estimaciones de diseño, sin medición en campo. Los nombres de línea, de plan y de nivel de hardware están aprobados para uso interno, y ninguno se ha comprobado como marca registrable. Nada de lo que sigue es asesoramiento jurídico, y el marco legal debe revisarlo un abogado antes de vender.</p>
+<h2>1. Qué es Kanten Ops</h2>
+<p>Kanten Ops es un servicio de evidencia verificable para el trabajo de campo. Convierte cada entrada, salida, ronda, orden de trabajo, turno y visita en un evento firmado por un dispositivo registrado, ordenado en un libro donde solo se puede añadir, y acompañado por un nivel de garantía que dice cuánto respalda ese evento y por qué. Combina software en la nube (SaaS multiempresa), aplicaciones para móviles, tabletas y terminales, hardware pasivo y activo opcional, y servicios de implantación y soporte.</p>
+<p>El producto es genérico y configurable. La limpieza multicentro es el primer caso de validación y no el límite del alcance: el vocabulario del sistema es neutro (sede, zona, trabajador, evento) y el cliente configura su política a partir de plantillas estándar que puede modificar. Quedan fuera la paquetería masiva y la logística de última milla.</p>
+<p>Cuatro ideas sostienen la propuesta. La <strong>trazabilidad inmutable</strong> hace que cualquier alteración posterior de un registro se pueda detectar. La <strong>resiliencia sin red</strong> hace que el trabajo continúe cuando no hay cobertura. El <strong>despliegue modular por niveles</strong> permite que cada cliente active solo lo que necesita y pague por ello. La <strong>seguridad criptográfica</strong> liga cada evento a un dispositivo concreto y protege los datos de cada cliente frente a los demás.</p>
+<h2>2. El problema que resuelve</h2>
+<p>Una empresa de servicios debe demostrar a sus trabajadores, a su cliente final y a la Inspección que alguien estuvo en un sitio y cumplió una tarea. El papel firmado a posteriori no convence, el fichaje genérico se apoya en señales débiles como un código que se fotografía o una posición que se falsea, y las soluciones de oficina presuponen un ordenador fijo y una conexión estable que el trabajo de campo no ofrece.</p>
+<p>El problema aparece con claridad en la limpieza multicentro, donde muchas sedes pequeñas tienen pocos trabajadores que se desplazan entre ellas. Aparece también en la vigilancia, donde el cliente exige saber que alguien pasó por cada punto en orden y dentro de una ventana horaria. Se repite en el mantenimiento reglamentario, donde cada revisión debe quedar registrada por quien tiene la habilitación exigida, en las suplencias urgentes, donde hay que dejar escrito quién autorizó a una persona ajena a entrar y hasta cuándo, y en las obras con subcontratas, donde el contratista principal debe saber quién está dentro y con qué permiso.</p>
+<p>Kanten responde registrando cada evento con grado y motivos, funcionando sin red, sin exigir un ordenador por sede, marcando las anomalías en lugar de bloquear el trabajo, dejando rastro de cada corrección y entregando evidencia, no nómina.</p>
+<h2>3. Qué entiende Kanten por evidencia</h2>
+<p>El libro demuestra <strong>integridad</strong>: que un dispositivo registrado emitió un evento en ese orden y que nadie lo modificó después. No demuestra por sí solo <strong>autenticidad</strong>, es decir, quién sostenía el dispositivo ni dónde estaba. Por eso Kanten combina factores de categorías distintas que responden a tres preguntas separadas: quién ficha, dónde y cuándo, y con qué dispositivo. La hora y el lugar se guardan como evidencias distintas y ninguna se da por buena sin contraste.</p>
+<p>Kanten no declara que una persona estuvo en un sitio. Presenta evidencia de presencia con un grado y unos motivos legibles, y una persona decide qué hacer con ella. Una puntuación de confianza baja abre una revisión humana y nunca declara fraude por sí sola.</p>
+<h2>4. A quién sirve</h2>
+<p>El cliente es una empresa de servicios con trabajo distribuido: Facility Services, mantenimiento técnico, control de activos y servicios profesionales. Dentro de cada cliente, el sistema atiende a cinco roles con interfaces distintas.</p>
+<table><thead><tr><th>Rol</th><th>Qué hace</th><th>Qué no puede hacer</th></tr></thead><tbody><tr><td>Operario</td><td>Ficha, recorre rondas, ejecuta órdenes, consulta su cuadrante y su propio registro, pide correcciones</td><td>Editar eventos ni ver los de otros</td></tr><tr><td>Supervisor</td><td>Ve quién está dentro, resuelve entradas sin salida, revisa eventos dudosos, atiende alertas, corrige con motivo</td><td>Borrar ni editar: toda corrección es un evento nuevo</td></tr><tr><td>Dispatcher o call center</td><td>Ve qué sedes están cubiertas, reasigna rondas y órdenes no atendidas</td><td>Configurar política ni dar de alta personas</td></tr><tr><td>Administrador del cliente</td><td>Configura sedes, política, plantillas y cuadrantes, da de alta personas y dispositivos, emite pases, revoca equipos, exporta el registro</td><td>Cambiar el pasado ni ver otros clientes</td></tr><tr><td>Superadministrador de plataforma</td><td>Opera el servicio, mantiene plantillas, activa módulos por cliente</td><td>Acceder a los datos de negocio de un cliente</td></tr></tbody></table>
+<p>Existen además vistas de solo lectura para un auditor o inspector temporal, con verificador de hashes, y para la representación de los trabajadores.</p>
+<h2>5. Arquitectura de oferta</h2>
+<p>La oferta se compone de seis tipos de producto que se combinan por cliente y por zona. Un cliente compra funciones, y el nivel de garantía actúa como multiplicador aparte.</p>
+<h3>5.1 La plataforma y sus tres capas</h3>
+<p>La plataforma lleva la marca <strong>Kanten Ops</strong> y se organiza en tres capas. <strong>Kanten Flow</strong> es el núcleo operativo: órdenes de servicio, fichajes, recursos, asignación de tareas y sincronización de manuales y PDF sin red. <strong>Kanten Pulse</strong> es la monitorización: panel en vivo, geocercas, alertas, rutas del día entendidas como la lista de sedes y tareas planificadas, y estado de terminales. <strong>Kanten Veritas</strong> es la seguridad y la auditoría: libro inmutable con cadena SHA-256, autenticación ligada al dispositivo y actas de servicio firmadas.</p>
+<h3>5.2 Las seis líneas de servicio</h3>
+<p>Cada línea se activa y se factura por separado, y la primera se incluye en la plataforma base.</p>
+<table><thead><tr><th>Línea</th><th>Qué resuelve</th><th>Núcleo funcional</th></tr></thead><tbody><tr><td><strong>Presencia</strong></td><td>Entrada, salida y jornada con evidencia</td><td>Fichaje por varios métodos, emparejado de entradas y salidas, cola de revisión, correcciones por adición con segunda aprobación, pases temporales, exportación a la Inspección con verificador independiente, portal del trabajador</td></tr><tr><td><strong>Rondas</strong></td><td>Rutas de puntos de control con orden y ventanas de tiempo</td><td>Placa en cada punto, evaluador de plazos en el servidor que abre el aviso aunque el móvil no conecte, informe de ronda para el cliente final</td></tr><tr><td><strong>Órdenes</strong></td><td>Trabajo correctivo, preventivo y de inspección</td><td>Nueve estados con puertas en el servidor, activos con QR o placa, manuales sin red con huella, ejecución guiada, actas firmadas por trabajador y cliente, caducidad de certificaciones</td></tr><tr><td><strong>Turnos</strong></td><td>Quién trabaja dónde y cuándo</td><td>Cuadrantes versionados, reglas de descanso y de jornada como datos, cambios de turno con comprobación, ausencias y vacaciones, variables de nómina exportables</td></tr><tr><td><strong>Visitas</strong></td><td>Quién entra, a quién visita y cuándo sale</td><td>Preregistro, registro en recepción o con QR, lista de presentes sin red, pase de lista de emergencia, pases temporales de 1 a 24 horas</td></tr><tr><td><strong>Aviso</strong></td><td>Apoyo al trabajador solitario, desactivado por defecto</td><td>Aviso de inactividad con confirmación, check-in periódico, botón SOS, plazo vivo en el servidor</td></tr></tbody></table>
+<p>La línea Aviso solo se activa con cuatro llaves simultáneas: un indicador de plataforma con segundo aprobador, un registro de activación firmado, un contrato específico aceptado y una política de protección con al menos dos canales y dos personas verificadas. No es una central receptora de alarmas, no llama al 112 y no se vende por grado de garantía.</p>
+<h3>5.3 Módulos transversales</h3>
+<p>Los módulos se activan por cliente con interruptores y se apoyan en una línea. Incluyen las credenciales físicas NFC, el asistente de consulta sobre manuales locales, el dictado de notas y la lectura en voz alta, el libro de ausencias y vacaciones, las variables de nómina, el portal del trabajador, la exportación verificable a la Inspección, la revisión periódica de accesos, un servidor de consulta de solo lectura por cliente, las automatizaciones con avisos por mensajería, y la marca blanca con paneles propios. Un grupo de módulos de monitorización avanzada (biometría verificada en el propio dispositivo, estimación de riesgo individual, productividad con IA) se diseña con compuertas de cumplimiento, permanece apagado por defecto y solo se ofrece por decisión expresa del propietario con asesoramiento jurídico.</p>
+<h3>5.4 Planes de garantía</h3>
+<p>El plan se aplica por zona, de modo que una oficina puede estar en Esencial y una caja fuerte en Reforzado.</p>
+<table><thead><tr><th>Plan</th><th>Garantía</th><th>Qué produce</th><th>Hardware típico</th></tr></thead><tbody><tr><td><strong>Esencial</strong></td><td>G1 a G2</td><td>Integridad del libro y detección por reglas</td><td>Móviles de los trabajadores, sin hardware de Kanten</td></tr><tr><td><strong>Reforzado</strong></td><td>G3 a G4</td><td>Presencia física con contador y código de autenticación de la placa</td><td>Placas NFC por sede, tableta o terminal fijo</td></tr><tr><td><strong>Crítico</strong></td><td>G5</td><td>Lo anterior más ancla local, señales independientes y sello externo</td><td>Terminales gestionados, custodia por contrato</td></tr></tbody></table>
+<h3>5.5 Hardware y servicios</h3>
+<p>El hardware se ofrece en tres niveles: <strong>Básico</strong> (los móviles del cliente, sin coste de equipo), <strong>Industrial</strong> (kiosco fijo con NFC) y <strong>Gestionado</strong> (terminales rugerizados, con opción de hardware como servicio bajo contrato de custodia). Los servicios comprenden implantación, formación, soporte, un kit de cumplimiento y la exportación para la Inspección.</p>
+<h2>6. Los modelos de captura y los niveles de garantía</h2>
+<p>Un modelo de captura es la forma física de obtener la evidencia de presencia. La línea decide qué se registra y el modelo decide cómo se capta. Un cliente combina modelos por zona y fija una garantía mínima por zona. El diseño parte de una idea: el móvil personal no puede ser el único camino, porque obligar a usarlo es una práctica que la jurisprudencia citada por un asesor desaconseja y porque algunos equipos no leen NFC desde el navegador.</p>
+<table><thead><tr><th>Modelo</th><th>Qué es</th><th>Garantía</th></tr></thead><tbody><tr><td>A, QR fijo</td><td>Código impreso que el móvil escanea</td><td>G1 con riesgo declarado</td></tr><tr><td>B, QR rotativo</td><td>Pantalla del centro que muestra un código que caduca en segundos</td><td>G3</td></tr><tr><td>C, placa NFC y móvil</td><td>Placa con chip NTAG 424 DNA que el móvil toca, es el modelo prioritario</td><td>G4</td></tr><tr><td>D, terminal con tarjeta</td><td>Terminal fijo con NFC y tarjeta personal, sin depender del móvil personal</td><td>G4, G5 con corroboración</td></tr><tr><td>E, ancla local</td><td>Nodo del centro que cofirma por la red local, funciona sin internet</td><td>G5</td></tr><tr><td>F, señales del cliente</td><td>Alarmas, armarios de llaves, control de accesos y sensores que corroboran</td><td>Suma y sube el nivel</td></tr><tr><td>G, puente de cuadrilla</td><td>El supervisor recoge los toques por Bluetooth o NFC local</td><td>G3</td></tr><tr><td>H, PDA rugerizada</td><td>PDA con escáner, NFC nativo y firma táctil, para guantes y entornos hostiles</td><td>G4</td></tr></tbody></table>
+<p>Los cinco niveles de garantía son una etiqueta técnica y no una promesa legal. G1 combina QR fijo, geocerca puntual, firma de dispositivo y hora del servidor. G2 añade reglas de anomalía y cola de revisión. G3 usa un QR rotativo de ventana corta. G4 exige la placa NFC con mensaje dinámico. G5 suma ancla local, corroboración independiente y terminales gestionados con atestación y sello externo. Tres amenazas persisten hasta el nivel más alto porque la criptografía no las resuelve: el compañero que ficha por otro, el préstamo voluntario del móvil y la colusión con un supervisor. La defensa es la detección, la auditoría y la separación de funciones, y el producto lo declara abiertamente.</p>
+<p>En la placa NFC, el chip genera un mensaje único en cada toque con un contador de 24 bits y un código de autenticación que solo produce quien tiene la clave. Cada placa lleva claves propias derivadas de una clave maestra que no sale nunca del servidor, y la carga de claves la realiza una herramienta propia de Kanten, sin entregar secretos a terceros. La aplicación añade posición, hora y la firma de su propio dispositivo, y el servidor valida todo y rechaza contadores repetidos.</p>
+<h2>7. Arquitectura técnica</h2>
+<h3>7.1 Cliente</h3>
+<p>La <strong>aplicación nativa es el canal principal</strong> para todos los perfiles, en iPhone, Android, tabletas y terminales rugerizados, con una sola base de código. Una <strong>aplicación web ligera</strong> (Next.js, con un objetivo de peso inferior a 5 MB) cubre los casos en que es necesaria y útil: el primer acceso sin instalar, el visitante con código QR, el portal en un ordenador y el verificador público de evidencias.</p>
+<p>La cola local de eventos está cifrada. Se implementa sobre una base local con una interfaz de almacenamiento que permite pasar a SQLite en el contenedor nativo. La clave de firma del dispositivo es no exportable, y la aplicación decide con una pregunta rectora que gobierna todo el diseño: qué ocurre sin red.</p>
+<h3>7.2 Servidor y datos</h3>
+<p>El servidor se apoya en Postgres con autenticación, almacenamiento cifrado y funciones de borde. Cada tabla de negocio lleva un identificador de cliente y el aislamiento entre clientes lo impone la propia base de datos mediante políticas por fila, nunca solo la aplicación. El identificador de cliente se lee de un dato firmado de la sesión mediante una función única, y ningún dispositivo envía el suyo como dato de confianza. Una tabla sin política de aislamiento no se incorpora al producto, y cada cambio de estructura incluye una prueba con dos clientes distintos.</p>
+<p>La configuración es de <strong>tres niveles</strong>: estándar de plataforma, ajustes del cliente y ajustes por centro, con mínimos de plataforma que el administrador no puede bajar. Las reglas se guardan como <strong>datos versionados</strong>, no como código, de modo que cada decisión puede citar la versión y la fuente que la fundó. Las reglas nuevas pueden evaluarse en modo sombra, calculando su efecto sobre eventos de prueba sin aplicarlo, antes de publicarse.</p>
+<h3>7.3 Libro inmutable</h3>
+<p>Cada evento guarda el hash del evento anterior de su cadena, con una cadena por cliente y otra por dispositivo. La tabla es de solo inserción: se revocan los permisos de modificar y borrar, y un disparador rechaza esas operaciones. El hash lo calcula el servidor, no el cliente. Un verificador recalcula la cadena y la compara con cabeceras guardadas fuera del proveedor principal, y periódicamente la raíz de la cadena se envía a una autoridad de sellado externa. El orden de la cadena con eventos creados sin red en varios dispositivos es el de recepción, con la cadena del dispositivo marcada y recalculada por el verificador. Las correcciones se registran siempre como eventos nuevos por adición.</p>
+<h3>7.4 Funcionamiento sin red</h3>
+<p>Fichar, tocar una placa, recorrer una ronda, ejecutar una orden con los manuales ya descargados, ver la lista de presentes en su último estado y editar un cuadrante funcionan sin conexión. Los eventos se encolan cifrados y se envían al recuperar la red, con reintentos idempotentes y un ritmo moderado por debajo del límite del servidor. La hora de un evento sin red se calcula con un ancla firmada del servidor más un contador monótono, y se marca su calidad: anclada, no anclada o sospechosa. Una revocación no surte efecto hasta que el dispositivo se reconecta, y los eventos anteriores se aceptan como retenidos y se revisan. Los avisos que dependen del servidor, como los de la línea Aviso, tienen plazo vivo en el servidor y degradan de forma declarada si no llegan.</p>
+<h3>7.5 Interfaces y consola</h3>
+<p>Cada rol tiene su interfaz por perfil, con una carcasa común y interruptores que determinan qué módulos ve cada cliente. La consola de administración permite configurar sedes, política, dispositivos, pases, cuadrantes y exportaciones, con vista previa del impacto de cada cambio de política, vigencia futura y sin efecto retroactivo. Un editor de paneles y la marca blanca permiten adaptar la presentación al cliente.</p>
+<h2>8. Seguridad</h2>
+<p>La seguridad no descansa en una sola pieza sino en capas que se complementan, de modo que si una falla las demás limitan el daño o dejan rastro.</p>
+<ol><li><strong>Aislamiento entre clientes</strong> impuesto por la base de datos con políticas por fila y verificado con pruebas de dos clientes en cada cambio.</li><li><strong>Libro inmutable</strong> con hash en el servidor, cadenas por cliente y por dispositivo, verificación periódica y sellado externo.</li><li><strong>Firmas y claves.</strong> Cada dispositivo firma sus eventos con una clave de curva elíptica no exportable. Cada placa NFC tiene claves propias derivadas de una maestra custodiada en el servidor.</li><li><strong>Dispositivos registrados y revocables.</strong> Un equipo se da de alta con un código de un solo uso, queda pendiente de aprobación y puede pasar a revocado con motivo y autor. Se rechaza y se registra toda petición de un equipo no registrado o revocado.</li><li><strong>Kill switch remoto.</strong> El administrador del cliente o el superadministrador revoca un dispositivo con efecto inmediato en el servidor y ordena el borrado de los datos de la aplicación al reconectarse. En un móvil personal solo se borran los datos de la aplicación.</li><li><strong>Auditoría.</strong> Todas las acciones administrativas quedan en un registro inmutable con autor y motivo, y el cliente puede abrir un acceso temporal de solo lectura a un auditor, con paquete exportado y verificador independiente.</li><li><strong>Protección de datos desde el diseño.</strong> La posición se toma solo en el instante del fichaje, sin seguimiento continuo. La biometría está desactivada por defecto. El libro contiene un seudónimo y no el nombre del trabajador, cuyos datos viven en una tabla separada y cifrada que se puede suprimir al terminar el plazo de conservación sin romper la cadena.</li><li><strong>Documentos cifrados.</strong> Los manuales se guardan cifrados, su huella SHA-256 se registra en la base de datos y el dispositivo la comprueba al descargarlos.</li></ol>
+<p>Kanten declara con claridad lo que no puede garantizar: quién sostenía el dispositivo, un reenvío en vivo con un navegador, el estado del equipo del trabajador sin una aplicación nativa, la hora exacta de cada toque sin red, la entrega de avisos por redes que no controla, y el valor probatorio final, que decide quien juzga. Antes de manejar datos reales de personas se prevén una prueba de penetración externa y las certificaciones correspondientes.</p>
+<h2>9. Pases temporales</h2>
+<p>Para suplencias urgentes, un administrador del cliente emite pases de 1 a 24 horas. Se registra de forma inmutable quién los autorizó, caducan por diseño y cada sede dispone de una cuota proporcional a su plantilla. Los Términos de Servicio establecen que Kanten es un proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal de contrataciones y suplencias recae en la empresa cliente. La aceptación de los términos se registra por cliente.</p>
+<h2>10. Inteligencia artificial</h2>
+<p>Kanten no vende inteligencia artificial: la usa como motor interno de sus productos y servicios. La política es de <strong>IA que no evalúa personas</strong>: ninguna decisión automatizada recae sobre trabajadores y ninguna salida de IA altera la evidencia. Las capacidades diseñadas son el dictado de notas a texto, con confirmación de la persona, borrado del audio tras la transcripción y servidor propio en la Unión Europea, la lectura en voz alta de descripciones, pasos y valores, y un asistente que responde consultas sobre manuales descargados al dispositivo. Queda descartada la clonación de voces, la identificación por la voz y la inferencia de estados de ánimo. No se entrena con datos de clientes en el arranque, y la recogida de datos de los pilotos para mejora exige consentimiento, retención definida y una cláusula revisada por un abogado.</p>
+<h2>11. Hardware y logística</h2>
+<p>Ningún aparato es una dependencia obligatoria: cada uno es una modalidad de captura que entra por una interfaz común y declara su garantía. El ecosistema comprende placas NTAG 424 DNA en pegatina o en disco antimetal, lectores de provisión que usa solo Kanten para preparar las placas, móviles y tabletas Android con NFC, terminales fijos de recepción, terminales y PDA rugerizados para vigilancia y exteriores, lectores Bluetooth para tabletas Apple, y, como horizonte, nodos de ancla local y un terminal propio con atestación.</p>
+<p>La logística sigue un ciclo de vida: el cliente solicita placas, Kanten las prepara y personaliza con claves propias, las envía con su identificador, el cliente las instala siguiendo la guía con fotografías y, al instalarse, queda asociada la placa a su sede. Si una pieza falla, se abre un caso con su identificador, se provisionan las claves de la pieza nueva antes del envío y, al instalar la nueva, se revoca la antigua con el autor registrado. La garantía contractual de hardware, entre empresas, se propone con plazos que no superen la que Kanten obtenga de su fabricante, con exclusiones por vandalismo, instalación distinta de la indicada, manipulación del chip y fuerza mayor.</p>
+<p>El soporte de campo para el lector de provisión es mínimo: basta un lector para preparar las placas de todos los clientes, y solo Kanten lo usa. Para fichar no hace falta ningún lector adicional, porque el trabajador usa el NFC de su propio móvil o el de la tableta o el terminal de la sede.</p>
+<h2>12. Propuesta comercial</h2>
+<h3>12.1 Qué se vende</h3>
+<p>El cliente paga una <strong>plataforma base</strong> que incluye la primera línea (con una hipótesis de entre 39 y 79 euros por cliente y mes), líneas adicionales por sede o por trabajador, un multiplicador de plan según la garantía de cada zona, y hardware y servicios aparte.</p>
+<table><thead><tr><th>Concepto</th><th>Hipótesis de precio</th></tr></thead><tbody><tr><td>Presencia, plan Esencial</td><td>4 a 6 euros por sede y mes, más 1,50 a 2,50 por trabajador activo</td></tr><tr><td>Presencia, plan Reforzado</td><td>Se añaden 5 a 9 euros por sede y 0,80 a 1,20 por trabajador</td></tr><tr><td>Presencia, plan Crítico</td><td>Se añaden 25 a 60 euros por sede, hardware aparte</td></tr><tr><td>Rondas</td><td>1,50 a 3 euros por punto y mes, con mínimo de 10 puntos</td></tr><tr><td>Órdenes</td><td>4 a 8 euros por sede, 1 a 2 por trabajador y 10 a 15 por usuario de gestión</td></tr><tr><td>Turnos</td><td>1 a 2 euros por trabajador activo</td></tr><tr><td>Visitas</td><td>15 a 40 euros por sede, con cuota de pases incluida</td></tr><tr><td>Aviso</td><td>3 a 7 euros por trabajador protegido</td></tr></tbody></table>
+<p>Estas cifras son hipótesis de agente sin respaldo de clientes y se validarán con los primeros pilotos. Los precios de ejemplo y el mensaje principal del sitio quedan en espera hasta completar el desarrollo.</p>
+<h3>12.2 Propuesta de valor</h3>
+<p>Kanten ofrece evidencia con nivel de garantía visible en lugar de promesas de prueba o de cumplimiento legal, funcionamiento real sin red, ausencia de ordenador por sede, hardware pasivo de bajo coste que sustituye a los terminales caros, una elección explícita de método de presencia por zona, y un registro exportable con verificador que corre sin depender de Kanten. Frente al fichaje genérico, la diferencia está en que el grado de cada evento y sus motivos son visibles, en que las anomalías se marcan sin bloquear a quien trabaja, y en que ningún dato se corrige sin dejar rastro.</p>
+<p>El lenguaje comercial se limita a lo que el sistema puede sostener. No se promete cumplimiento legal ni valor probatorio, no se usan presiones de venta como cuentas atrás o cupones, y el tono es sobrio, técnico y honesto con los límites.</p>
+<h3>12.3 Canales y expansión</h3>
+<p>El mercado inicial es España, en euros, con un diseño que prepara otros países. La expansión prevista incluye un segundo país tras la madurez, con revisión legal por país, una región de datos por cliente (Europa al inicio y otras regiones después), plantillas para otros sectores que se aprovechan de la receta de implantación, y la posibilidad de revender hardware como servicio o ofrecer un aparato propio según el estudio de mercado.</p>
+<h2>13. Implantación y soporte</h2>
+<h3>13.1 Del contrato a la puesta en marcha</h3>
+<p>La implantación sigue seis pasos: firma del contrato de encargo de tratamiento y de los Términos de Servicio, entrega al cliente del texto informativo para los trabajadores y comunicación a su representación, alta de sedes, zonas, trabajadores y dispositivos con importación masiva, publicación de la política de presencia con vista previa de impacto, instalación de placas con guía fotográfica, y puesta en marcha en paralelo con el registro actual durante un periodo de prueba antes de abandonarlo.</p>
+<h3>13.2 Formación y soporte</h3>
+<p>El soporte se presta a los administradores designados por el cliente, no a los trabajadores. Se estructura en cuatro niveles: autoservicio con base de conocimiento y diagnóstico guiado en la consola, soporte remoto en horario contratado, escalado técnico para incidencias de sincronización y libro, y soporte en sitio para instalación y sustitución de placas. Los tiempos de respuesta, la disponibilidad y los créditos de servicio se fijan en el contrato y no se cifran aquí.</p>
+<h3>13.3 Plan de salida</h3>
+<p>El cliente puede exportar todo su registro con un verificador independiente que comprueba los hashes sin depender de Kanten. La supresión de datos personales al terminar el plazo de conservación no rompe la cadena, porque el libro contiene seudónimos.</p>
+<h2>14. Marco legal y protección de datos</h2>
+<p>El cliente es el responsable del tratamiento y Kanten el encargado, con contrato conforme al artículo 28 del RGPD. La base jurídica es la obligación legal de registro de jornada (artículo 34.9 del Estatuto de los Trabajadores, con conservación de cuatro años) y no el consentimiento. La posición se toma solo al fichar, con información previa expresa a trabajadores y representantes. El uso del móvil personal se ofrece siempre con una alternativa real y sin coste para quien no pueda o no quiera usarlo. La biometría exige justificación, evaluación de impacto y alternativa, y por eso está apagada por defecto. Kanten ofrece plantillas de evaluación de impacto y el cliente decide.</p>
+<p>El cliente acepta que es responsable del tratamiento, de la información a los trabajadores y de la consulta a su representación, que los avisos de convenio son orientativos y no certifican cumplimiento, que la responsabilidad laboral de contrataciones y suplencias es suya, y que Kanten no garantiza el valor probatorio, solo ofrece integridad y trazabilidad. La normativa de producto (marcado CE, equipos radioeléctricos, residuos de aparatos, ciberresiliencia y responsabilidad por productos defectuosos) se revisa antes de comercializar el hardware, y las líneas de Rondas y Aviso requieren además revisión jurídica por su cercanía con la ley de seguridad privada.</p>
+<h2>15. Lo que Kanten no es</h2>
+<p>Kanten no es un sistema de nómina, de finanzas ni de contabilidad: entrega horas, ausencias y pluses exportables, y no calcula salarios. No es una central de alarmas ni una empresa de seguridad privada. No usa biometría ni seguimiento continuo de la posición por defecto. No optimiza turnos de forma automática, porque el empleo es un uso de alto riesgo en el reglamento europeo de IA. No abre puertas ni tornos: registra y valida, no acciona. No garantiza que un registro sea veraz ante un tribunal ni que el cliente cumpla la ley.</p>
+<h2>16. Resumen en una página</h2>
+<p>Kanten Ops es un SaaS B2B modular para operaciones de campo que convierte presencia, rondas, órdenes, turnos y visitas en evidencia verificable. Su base técnica es un libro inmutable con hash en el servidor, aislamiento por cliente impuesto en la base de datos, firma por dispositivo registrado y revocable, y una cola cifrada que funciona sin red. Su oferta se compone de seis líneas activables, ocho modelos de captura con cinco niveles de garantía, tres planes (Esencial, Reforzado, Crítico) y tres niveles de hardware (Básico, Industrial, Gestionado). Su prioridad es la placa NFC con claves propias de Kanten, que permite fichar con el móvil del trabajador sin instalar un ordenador por sede. Su política de IA no evalúa personas, su política de datos minimiza y seudonimiza, y sus límites están declarados sin adornos. Su primer caso de validación es la limpieza multicentro en España, y su diseño es genérico para cualquier operación con trabajo distribuido.</p></body></html>
