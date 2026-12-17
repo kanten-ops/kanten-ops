@@ -14,6 +14,7 @@ import {
 } from "../../../supabase/functions/_shared/cobro/catalogo.ts";
 import { estadoLegible, fechaLegible, nombreComplemento, nombreLinea, nombreModalidad, nombreModulo, nombrePlan, T } from "./textos";
 
+const planInstalacion = (id: string) => (DATOS.instalacion.find((i) => i.id === id)?.nombre ?? id).toLowerCase();
 const VIGENTE = ["active", "trialing", "past_due", "incomplete"];
 const ACTIVA = ["active", "trialing", "past_due"];
 
@@ -310,7 +311,7 @@ function Selector({ estado, suscripcion, alCambiar }: { estado: EstadoCobro; sus
           <select id="instalacion" value={instEf} disabled={!mo.instalacion} onChange={(e) => setInstalacion(e.target.value)}>
             {DATOS.instalacion.map((i) => (
               <option key={i.id} value={i.id} disabled={i.a_presupuesto}>
-                {i.nombre}{i.a_presupuesto ? ` (${T.presupuesto})` : lista.instalacion[i.id] ? ` (${formatoDinero(lista.instalacion[i.id]!.base, moneda)}${i.trabajadores_incluidos ? `, hasta ${i.trabajadores_incluidos} trabajadores` : ""})` : " (gratis)"}
+                {i.nombre}{i.a_presupuesto ? ` (${T.presupuesto})` : mo.instalacion_incluida.includes(i.id) ? ` (${T.incluidaCon} ${mo.id === "anual" ? "anual" : "trienal"})` : lista.instalacion[i.id] ? ` (${formatoDinero(lista.instalacion[i.id]!.base, moneda)}${i.trabajadores_incluidos ? `, hasta ${i.trabajadores_incluidos} trabajadores` : ""})` : " (gratis)"}
               </option>
             ))}
           </select>
@@ -351,6 +352,11 @@ function Selector({ estado, suscripcion, alCambiar }: { estado: EstadoCobro; sus
               <span data-testid="total">{formatoDinero(pedido.total_recurrente_centimos, moneda)}</span>
             </div>
             {pedido.meses_periodo > 1 ? <p className="pequeno suave">{T.equivalente} {formatoDinero(pedido.equivalente_mensual_centimos, moneda)} {T.porMes}</p> : null}
+            {pedido.instalacion_incluida ? (
+              <p className="pequeno" data-testid="instalacion-incluida">
+                {T.instalacionIncluida.replace("{paquete}", planInstalacion(pedido.instalacion_incluida.paquete)).replace("{etiqueta}", pedido.instalacion_incluida.etiqueta).replace("{valor}", formatoDinero(pedido.instalacion_incluida.valor_centimos, moneda))}
+              </p>
+            ) : null}
             {pedido.total_unico_centimos > 0 ? (
               <div className="fila">
                 <span>{T.unico}</span><span className="espacio" /><span data-testid="unico">{formatoDinero(pedido.total_unico_centimos, moneda)}</span>

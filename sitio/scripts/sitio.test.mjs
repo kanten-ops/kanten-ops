@@ -77,7 +77,14 @@ test("precios aprobados: tres planes por trabajador, mínimos, modalidades, inst
   assert.equal(calcular(datos, "completo", "anual", 1, []).total, 290);
   // Complementos e instalación.
   assert.equal(calcular(datos, "esencial", "mensual", 20, ["api_webhooks", "firma_avanzada"]).total, 20 * 1.49 + 19 + 9);
-  assert.equal(calcular(datos, "profesional", "anual", 35, [], "guiada").instalacion, 149 + 15 * 2);
+  // La instalación va incluida con el pago anual (guiada) y con el trienal (guiada y completa); la completa con el anual se cobra.
+  const g35 = calcular(datos, "profesional", "anual", 35, [], "guiada");
+  assert.equal(g35.instalacion, 0, "la guiada va incluida con el pago anual");
+  assert.deepEqual(g35.instalacionIncluida, { id: "guiada", valor: 149 + 15 * 2 });
+  assert.equal(calcular(datos, "profesional", "anual", 35, [], "completa").instalacion, 399, "la completa con el pago anual se cobra");
+  assert.equal(calcular(datos, "completo", "trienal", 50, [], "completa").instalacion, 0, "la completa va incluida con el pago trienal");
+  assert.deepEqual(calcular(datos, "completo", "trienal", 50, [], "completa").instalacionIncluida, { id: "completa", valor: 399 });
+  assert.deepEqual(datos.modalidades.map((m) => [m.id, m.instalacionIncluida]), [["mensual", []], ["anual", ["guiada"]], ["trienal", ["guiada", "completa"]]]);
   assert.equal(calcular(datos, "profesional", "mensual", 35, [], "guiada").instalacion, 0, "la mensual no incluye instalación");
   // Completo también se vende en mensual, con permanencia de 12 meses (6 en Esencial y Profesional).
   assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").planes, ["esencial", "profesional", "completo"]);

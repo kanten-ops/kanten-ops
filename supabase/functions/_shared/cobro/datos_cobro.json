@@ -7,10 +7,36 @@
       "id": "es_europa",
       "nombre": "España y Europa",
       "region": "Europa",
-      "paises": ["ES", "AT", "BE", "BG", "CY", "DE", "EE", "FI", "FR", "GR", "HR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK"],
+      "paises": [
+        "ES",
+        "AT",
+        "BE",
+        "BG",
+        "CY",
+        "DE",
+        "EE",
+        "FI",
+        "FR",
+        "GR",
+        "HR",
+        "IE",
+        "IT",
+        "LT",
+        "LU",
+        "LV",
+        "MT",
+        "NL",
+        "PT",
+        "SI",
+        "SK"
+      ],
       "por_defecto": true,
       "moneda": "eur",
-      "impuesto": { "nombre": "IVA", "tratamiento": "excluido", "nota": "Los importes van sin IVA; el IVA se calcula aparte según el país y el tipo de cliente." },
+      "impuesto": {
+        "nombre": "IVA",
+        "tratamiento": "excluido",
+        "nota": "Los importes van sin IVA; el IVA se calcula aparte según el país y el tipo de cliente."
+      },
       "entidad_vendedora": "Entidad vendedora de España y Europa (por definir)",
       "cuenta_cobro": "principal",
       "estado": "activo"
@@ -19,10 +45,16 @@
       "id": "colombia",
       "nombre": "Colombia",
       "region": "Latinoamérica",
-      "paises": ["CO"],
+      "paises": [
+        "CO"
+      ],
       "por_defecto": false,
       "moneda": "cop",
-      "impuesto": { "nombre": "IVA", "tratamiento": "por_definir", "nota": "Pendiente del estudio de mercado y de la sociedad vendedora." },
+      "impuesto": {
+        "nombre": "IVA",
+        "tratamiento": "por_definir",
+        "nota": "Pendiente del estudio de mercado y de la sociedad vendedora."
+      },
       "entidad_vendedora": null,
       "cuenta_cobro": "colombia",
       "estado": "sin_precios"
@@ -31,10 +63,16 @@
       "id": "mexico",
       "nombre": "México",
       "region": "Latinoamérica",
-      "paises": ["MX"],
+      "paises": [
+        "MX"
+      ],
       "por_defecto": false,
       "moneda": "mxn",
-      "impuesto": { "nombre": "IVA", "tratamiento": "por_definir", "nota": "Pendiente del estudio de mercado y de la sociedad vendedora." },
+      "impuesto": {
+        "nombre": "IVA",
+        "tratamiento": "por_definir",
+        "nota": "Pendiente del estudio de mercado y de la sociedad vendedora."
+      },
       "entidad_vendedora": null,
       "cuenta_cobro": "mexico",
       "estado": "sin_precios"
@@ -43,10 +81,16 @@
       "id": "estados_unidos",
       "nombre": "Estados Unidos",
       "region": "América del Norte",
-      "paises": ["US"],
+      "paises": [
+        "US"
+      ],
       "por_defecto": false,
       "moneda": "usd",
-      "impuesto": { "nombre": "Sales tax", "tratamiento": "por_definir", "nota": "Pendiente del estudio de mercado y de la sociedad vendedora." },
+      "impuesto": {
+        "nombre": "Sales tax",
+        "tratamiento": "por_definir",
+        "nota": "Pendiente del estudio de mercado y de la sociedad vendedora."
+      },
       "entidad_vendedora": null,
       "cuenta_cobro": "estados_unidos",
       "estado": "sin_precios"
@@ -94,10 +138,22 @@
         "Base de conocimiento propia y asistente básico"
       ],
       "modulos": [
-        { "modulo": "metodos_fichaje", "modo": "encendido" },
-        { "modulo": "base_conocimiento", "modo": "encendido" },
-        { "modulo": "asistente_ia", "modo": "encendido" },
-        { "modulo": "pausas", "modo": "encendido" }
+        {
+          "modulo": "metodos_fichaje",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "base_conocimiento",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "asistente_ia",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "pausas",
+          "modo": "encendido"
+        }
       ]
     },
     {
@@ -121,13 +177,34 @@
         "Equipo: tareas, avisos y chat"
       ],
       "modulos": [
-        { "modulo": "ausencias", "modo": "encendido" },
-        { "modulo": "cuadrantes", "modo": "encendido" },
-        { "modulo": "ofertas_turno", "modo": "encendido" },
-        { "modulo": "cierre_nomina", "modo": "encendido" },
-        { "modulo": "firma_hojas", "modo": "encendido" },
-        { "modulo": "documentos_empleado", "modo": "encendido" },
-        { "modulo": "equipo", "modo": "encendido" }
+        {
+          "modulo": "ausencias",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "cuadrantes",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "ofertas_turno",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "cierre_nomina",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "firma_hojas",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "documentos_empleado",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "equipo",
+          "modo": "encendido"
+        }
       ]
     },
     {
@@ -152,13 +229,34 @@
         "Búsqueda externa del asistente, con límite diario"
       ],
       "modulos": [
-        { "modulo": "rondas", "modo": "encendido" },
-        { "modulo": "activos", "modo": "encendido" },
-        { "modulo": "visitas", "modo": "encendido" },
-        { "modulo": "rentabilidad", "modo": "encendido" },
-        { "modulo": "placas_nfc", "modo": "encendido" },
-        { "modulo": "pases_temporales", "modo": "encendido" },
-        { "modulo": "dispositivo_registrado_obligatorio", "modo": "disponible" }
+        {
+          "modulo": "rondas",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "activos",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "visitas",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "rentabilidad",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "placas_nfc",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "pases_temporales",
+          "modo": "encendido"
+        },
+        {
+          "modulo": "dispositivo_registrado_obligatorio",
+          "modo": "disponible"
+        }
       ]
     }
   ],
@@ -172,37 +270,69 @@
       "meses_cubiertos": 1,
       "meses_pagados": 1,
       "descuento_pct": 0,
-      "permanencia_por_plan": { "esencial": 6, "profesional": 6, "completo": 12 },
-      "planes": ["esencial", "profesional", "completo"],
+      "permanencia_por_plan": {
+        "esencial": 6,
+        "profesional": 6,
+        "completo": 12
+      },
+      "planes": [
+        "esencial",
+        "profesional",
+        "completo"
+      ],
       "instalacion": false,
+      "instalacion_incluida": [],
       "factura": "Una factura cada mes."
     },
     {
       "id": "anual",
       "nombre": "Anual prepagada",
-      "descripcion": "Se pagan 10 meses por 12, en una sola factura al año.",
+      "descripcion": "Se pagan 10 meses por 12, en una sola factura al año. La instalación guiada va incluida.",
       "pago": "suscripcion",
       "intervalo": "year",
       "meses_cubiertos": 12,
       "meses_pagados": 10,
       "descuento_pct": null,
-      "permanencia_por_plan": { "esencial": 0, "profesional": 0, "completo": 0 },
-      "planes": ["esencial", "profesional", "completo"],
+      "permanencia_por_plan": {
+        "esencial": 0,
+        "profesional": 0,
+        "completo": 0
+      },
+      "planes": [
+        "esencial",
+        "profesional",
+        "completo"
+      ],
       "instalacion": true,
+      "instalacion_incluida": [
+        "guiada"
+      ],
       "factura": "Una sola factura al año."
     },
     {
       "id": "trienal",
       "nombre": "Trienal prepagada",
-      "descripcion": "25 % de descuento sobre doce meses por tres años, en un único pago. Cubre el número de trabajadores contratado.",
+      "descripcion": "25 % de descuento sobre doce meses por tres años, en un único pago. Cubre el número de trabajadores contratado. Las instalaciones guiada y completa van incluidas.",
       "pago": "prepago",
       "intervalo": null,
       "meses_cubiertos": 36,
       "meses_pagados": 27,
       "descuento_pct": 25,
-      "permanencia_por_plan": { "esencial": 0, "profesional": 0, "completo": 0 },
-      "planes": ["esencial", "profesional", "completo"],
+      "permanencia_por_plan": {
+        "esencial": 0,
+        "profesional": 0,
+        "completo": 0
+      },
+      "planes": [
+        "esencial",
+        "profesional",
+        "completo"
+      ],
       "instalacion": true,
+      "instalacion_incluida": [
+        "guiada",
+        "completa"
+      ],
       "factura": "Una sola factura por los tres años."
     }
   ],
@@ -211,7 +341,11 @@
       "id": "autoservicio",
       "nombre": "Autoservicio",
       "descripcion": "Alta en línea, importación por Excel y guías.",
-      "incluye": ["Alta en línea", "Importación de la plantilla por Excel", "Guías de uso"],
+      "incluye": [
+        "Alta en línea",
+        "Importación de la plantilla por Excel",
+        "Guías de uso"
+      ],
       "trabajadores_incluidos": null,
       "maximo_trabajadores": null,
       "a_presupuesto": false
@@ -220,7 +354,11 @@
       "id": "guiada",
       "nombre": "Guiada",
       "descripcion": "Configuración de sedes y turnos, carga de la plantilla y una hora de formación a distancia.",
-      "incluye": ["Configuración de sedes y turnos", "Carga de la plantilla", "Una hora de formación a distancia"],
+      "incluye": [
+        "Configuración de sedes y turnos",
+        "Carga de la plantilla",
+        "Una hora de formación a distancia"
+      ],
       "trabajadores_incluidos": 20,
       "maximo_trabajadores": null,
       "a_presupuesto": false
@@ -229,7 +367,12 @@
       "id": "completa",
       "nombre": "Completa",
       "descripcion": "Todo lo de la guiada, con importación de historial, tres sesiones de formación y revisión a los 30 días.",
-      "incluye": ["Todo lo de la instalación guiada", "Importación de historial", "Tres sesiones de formación", "Revisión a los 30 días"],
+      "incluye": [
+        "Todo lo de la instalación guiada",
+        "Importación de historial",
+        "Tres sesiones de formación",
+        "Revisión a los 30 días"
+      ],
       "trabajadores_incluidos": 50,
       "maximo_trabajadores": 50,
       "a_presupuesto": false
@@ -238,7 +381,10 @@
       "id": "presencial",
       "nombre": "Presencial",
       "descripcion": "Visita en el centro, a presupuesto.",
-      "incluye": ["Visita en el centro", "Alcance acordado por escrito"],
+      "incluye": [
+        "Visita en el centro",
+        "Alcance acordado por escrito"
+      ],
       "trabajadores_incluidos": null,
       "maximo_trabajadores": null,
       "a_presupuesto": true
@@ -249,19 +395,34 @@
       "id": "api_webhooks",
       "nombre": "API con claves y webhooks",
       "descripcion": "Claves de acceso a la API y avisos por webhook a los sistemas de la empresa.",
-      "modulos": [{ "modulo": "api_webhooks", "modo": "encendido" }]
+      "modulos": [
+        {
+          "modulo": "api_webhooks",
+          "modo": "encendido"
+        }
+      ]
     },
     {
       "id": "conector_gestoria",
       "nombre": "Conector y exportaciones a gestoría",
       "descripcion": "Perfiles de exportación editables para el programa de la gestoría.",
-      "modulos": [{ "modulo": "conector_gestoria", "modo": "encendido" }]
+      "modulos": [
+        {
+          "modulo": "conector_gestoria",
+          "modo": "encendido"
+        }
+      ]
     },
     {
       "id": "firma_avanzada",
       "nombre": "Firma electrónica avanzada de documentos",
       "descripcion": "Firma avanzada de documentos de la empresa, con orden de firmantes y sello de tiempo.",
-      "modulos": [{ "modulo": "firma_avanzada", "modo": "encendido" }]
+      "modulos": [
+        {
+          "modulo": "firma_avanzada",
+          "modo": "encendido"
+        }
+      ]
     }
   ],
   "listas": [
@@ -271,16 +432,39 @@
       "vigente_desde": "2027-01-05",
       "estado": "vigente",
       "fuente": "Decisión del propietario del 2026-12-17; los complementos son importes provisionales.",
-      "trabajador_mes": { "esencial": 149, "profesional": 320, "completo": 520 },
-      "minimo_mes": { "esencial": 1500, "profesional": 2900, "completo": 2900 },
+      "trabajador_mes": {
+        "esencial": 149,
+        "profesional": 320,
+        "completo": 520
+      },
+      "minimo_mes": {
+        "esencial": 1500,
+        "profesional": 2900,
+        "completo": 2900
+      },
       "complemento_mes": {
-        "api_webhooks": { "centimos": 1900, "fuente": "provisional" },
-        "conector_gestoria": { "centimos": 900, "fuente": "provisional" },
-        "firma_avanzada": { "centimos": 900, "fuente": "provisional" }
+        "api_webhooks": {
+          "centimos": 1900,
+          "fuente": "provisional"
+        },
+        "conector_gestoria": {
+          "centimos": 900,
+          "fuente": "provisional"
+        },
+        "firma_avanzada": {
+          "centimos": 900,
+          "fuente": "provisional"
+        }
       },
       "instalacion": {
-        "guiada": { "base": 14900, "trabajador_extra": 200 },
-        "completa": { "base": 39900, "trabajador_extra": null }
+        "guiada": {
+          "base": 14900,
+          "trabajador_extra": 200
+        },
+        "completa": {
+          "base": 39900,
+          "trabajador_extra": null
+        }
       }
     }
   ]

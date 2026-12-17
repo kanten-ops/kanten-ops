@@ -44,6 +44,10 @@ export function generarVerificacion(datos) {
     datos.modalidades.flatMap((m) => m.planes.map((p) => [m.id, p, m.permanencia_por_plan[p] ?? 0])).sort((a, b) => (a[0] + ':' + a[1]).localeCompare(b[0] + ':' + b[1], 'en')).map((x) => x.join(':')).join(';'),
     'los planes de cada modalidad y su permanencia son los de datos_cobro.json');
   comprobar(
+    `select coalesce(string_agg(modalidad || ':' || paquete, ';' order by modalidad, paquete), '') from cobro.modalidad_instalacion_incluida`,
+    datos.modalidades.flatMap((m) => m.instalacion_incluida.map((i) => [m.id, i])).sort((a, b) => (a[0] + ':' + a[1]).localeCompare(b[0] + ':' + b[1], 'en')).map((x) => x.join(':')).join(';'),
+    'las instalaciones bonificadas por modalidad son las de datos_cobro.json');
+  comprobar(
     `select string_agg(concat_ws('|', id, coalesce(trabajadores_incluidos::text, '-'), coalesce(maximo_trabajadores::text, '-'), a_presupuesto), ';' order by id) from cobro.paquete_instalacion`,
     ordenar(datos.instalacion.map((i) => [i.id, n(i.trabajadores_incluidos), n(i.maximo_trabajadores), b(i.a_presupuesto)].join('|'))).join(';'),
     'los paquetes de instalación son los de datos_cobro.json');

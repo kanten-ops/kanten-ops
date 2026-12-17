@@ -27,6 +27,8 @@ export interface ModalidadDatos {
   /** Meses de contrato mínimo por plan (0: sin permanencia). */
   permanencia_por_plan: Record<string, number>;
   planes: string[]; instalacion: boolean; factura: string;
+  /** Paquetes de instalación que esta modalidad bonifica (dato versionado): se piden igual pero no se cobran. */
+  instalacion_incluida: string[];
 }
 export interface InstalacionDatos {
   id: string; nombre: string; descripcion: string; incluye: string[]; trabajadores_incluidos: number | null;
@@ -269,6 +271,8 @@ export interface Pedido {
   trabajadores: number;
   complementos: string[];
   instalacion: string | null;
+  /** Instalación bonificada por la modalidad: el paquete se presta, pero no hay cobro único ni línea en Stripe. */
+  instalacion_incluida: { paquete: string; etiqueta: string; valor_centimos: number } | null;
   lineas: LineaPedido[];
   /** Meses que cubre cada periodo de facturación (1, 12 o 36). */
   meses_periodo: number;
@@ -338,6 +342,7 @@ export function calcularPedido(p: PeticionPedido): Pedido {
   }
 
   let instalacion: string | null = null;
+  let instalacionIncluida: Pedido['instalacion_incluida'] = null;
   if (p.instalacion !== undefined && p.instalacion !== null && p.instalacion !== '') {
     const paq = paqueteInstalacion(p.instalacion);
     if (!paq) throw new ErrorPedido(`Paquete de instalación no válido: ${String(p.instalacion)}`);
@@ -349,10 +354,19 @@ export function calcularPedido(p: PeticionPedido): Pedido {
         throw new ErrorPedido(`La instalación ${paq.nombre.toLowerCase()} llega hasta ${paq.maximo_trabajadores} trabajadores: para más, pida presupuesto.`);
       }
       instalacion = paq.id;
+      const extraN = paq.trabajadores_incluidos !== null && precio.trabajador_extra ? Math.max(0, p.trabajadores - paq.trabajadores_incluidos) : 0;
+      if (mod.instalacion_incluida.includes(paq.id)) {
+        // Bonificada por la modalidad (dato): valor informativo, sin línea ni cobro único.
+        instalacionIncluida = {
+          paquete: paq.id, etiqueta: `incluida con el pago ${mod.id === 'anual' ? 'anual' : mod.id === 'trienal' ? 'trienal' : mod.nombre.toLowerCase()}`,
+          valor_centimos: precio.base + extraN * (precio.trabajador_extra ?? 0),
+        };
+      } else {
       lineas.push({ lookup_key: claveInstalacionBase(paq.id), tipo: 'instalacion', concepto: `Instalación ${paq.nombre.toLowerCase()}`, cantidad: 1, centimos_unidad: precio.base, centimos_total: precio.base, recurrente: false });
       const extra = paq.trabajadores_incluidos !== null && precio.trabajador_extra ? Math.max(0, p.trabajadores - paq.trabajadores_incluidos) : 0;
       if (extra > 0) {
         lineas.push({ lookup_key: claveInstalacionExtra(paq.id), tipo: 'instalacion', concepto: `Instalación ${paq.nombre.toLowerCase()}: trabajadores adicionales`, cantidad: extra, centimos_unidad: precio.trabajador_extra!, centimos_total: precio.trabajador_extra! * extra, recurrente: false });
+      }
       }
     }
     // Autoservicio: gratis, sin línea.
@@ -361,7 +375,7 @@ export function calcularPedido(p: PeticionPedido): Pedido {
   const recurrente = subtotal + ajuste;
   return {
     mercado: mercadoId, moneda: mercado(mercadoId)!.moneda, plan: p.plan, modalidad: mod.id, trabajadores: p.trabajadores,
-    complementos, instalacion, lineas, meses_periodo: mod.meses_cubiertos, subtotal_centimos: subtotal,
+    complementos, instalacion, instalacion_incluida: instalacionIncluida, lineas, meses_periodo: mod.meses_cubiertos, subtotal_centimos: subtotal,
     ajuste_minimo_centimos: ajuste, minimo_periodo_centimos: minimo, total_recurrente_centimos: recurrente,
     total_unico_centimos: unico, total_primera_factura_centimos: recurrente + unico,
     equivalente_mensual_centimos: Math.round(recurrente / mod.meses_cubiertos),

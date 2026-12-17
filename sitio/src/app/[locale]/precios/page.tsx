@@ -84,6 +84,9 @@ export default async function Precios({ params }: P) {
                   <li key={x.id}>
                     <span>
                       <strong>{x.nombre}.</strong> {x.texto}
+                      {d.modalidades.some((m) => (m.instalacionIncluida as string[]).includes(x.id)) ? (
+                        <> {t.incluidaEn.replace("{modalidades}", d.modalidades.filter((m) => (m.instalacionIncluida as string[]).includes(x.id)).map((m) => (t.pagos as Record<string, string>)[m.id] ?? m.id).join(" y "))}</>
+                      ) : null}
                     </span>
                     {x.mesesCubiertos > 1 ? <b>{t.pagas.replace("{pagados}", String(x.mesesPagados)).replace("{cubiertos}", String(x.mesesCubiertos))}</b> : null}
                   </li>
@@ -169,6 +172,8 @@ export default async function Precios({ params }: P) {
               unico: t.unico,
               ajuste: t.ajuste,
               permanencia: t.permanencia,
+              incluida: t.incluida,
+              pagos: t.pagos,
               periodos: t.periodos,
               aviso: d.aviso,
             }}

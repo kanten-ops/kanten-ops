@@ -50,6 +50,10 @@ select is((select 36 * (1 - descuento_pct / 100) = meses_pagados from cobro.moda
 select is((select string_agg(plan || ':' || permanencia_meses, ',' order by plan) from cobro.modalidad_plan where modalidad = 'mensual'), 'completo:12,esencial:6,profesional:6',
   'la mensual existe en los tres planes: permanencia de 6 meses en Esencial y Profesional y de 12 en Completo');
 select is((select sum(permanencia_meses) from cobro.modalidad_plan where modalidad <> 'mensual'), 0::bigint, 'anual y trienal no tienen permanencia');
+select is((select string_agg(modalidad || ':' || paquete, ',' order by modalidad, paquete) from cobro.modalidad_instalacion_incluida), 'anual:guiada,trienal:completa,trienal:guiada',
+  'la instalación va incluida con el pago anual (guiada) y con el trienal (guiada y completa): un dato por modalidad');
+select is((select count(*) from cobro.modalidad_instalacion_incluida where modalidad = 'mensual'), 0::bigint, 'la mensual no bonifica ninguna instalación');
+select is((select count(*) from cobro.modalidad_instalacion_incluida i join cobro.paquete_instalacion p on p.id = i.paquete where p.a_presupuesto or i.paquete = 'autoservicio'), 0::bigint, 'y no se bonifica el autoservicio ni lo presupuestado');
 select is((select trabajadores_incluidos || '/' || coalesce(maximo_trabajadores::text, '-') from cobro.paquete_instalacion where id = 'guiada'), '20/-', 'instalación guiada: hasta 20 trabajadores');
 select is((select maximo_trabajadores from cobro.paquete_instalacion where id = 'completa'), 50, 'instalación completa: hasta 50');
 select is((select a_presupuesto from cobro.paquete_instalacion where id = 'presencial'), true, 'presencial: a presupuesto');
@@ -238,6 +242,8 @@ select is((select count(*) from cobro.plan), 4::bigint, 'puede leer la lista de 
 select is((select count(*) from cobro.precio), 13::bigint, 'y los precios (incluida la versión nueva de la prueba)');
 select alike(tests.pp_intento($$insert into cobro.plan (id, nombre, orden, de_pago) values ('zz', 'Zz', 9, true)$$), '42501:%', 'pero no escribe planes');
 select alike(tests.pp_intento($$update cobro.mercado set estado = 'activo'$$), '42501:%', 'ni mercados');
+select alike(tests.pp_intento($$insert into cobro.modalidad_instalacion_incluida (modalidad, paquete) values ('mensual', 'guiada')$$), '42501:%', 'ni qué instalaciones bonifica cada modalidad');
+select is((select count(*) from cobro.modalidad_instalacion_incluida), 3::bigint, 'pero sí las lee (es un dato de producto)');
 select alike(tests.pp_intento($$insert into cobro.plan_modulo (plan, modulo, modo) values ('esencial', 'rondas', 'encendido')$$), '42501:%', 'ni la equivalencia plan a módulos');
 select alike(tests.pp_intento($$select cobro.aplicar_plan(gen_random_uuid(), 'completo', '{}', 'x', 'plataforma', null, null)$$), '42501:%', 'ni aplica planes');
 select tests.actuar('operario', 'a');
