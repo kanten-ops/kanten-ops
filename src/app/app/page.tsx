@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import EnlaceApp from "@/componentes/app/EnlaceApp";
 import { IcoOk, IcoAviso } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";
+import AvisosPausas from "@/componentes/pausas/AvisosPausas";
 import TarjetaTurno from "@/componentes/app/TarjetaTurno";
 import { TareasHoy } from "@/componentes/equipo/AppTareas";
 import TarjetaRondasHoy from "@/componentes/rondas/TarjetaRondasHoy";
@@ -14,7 +15,7 @@ import { diaLargo, diaMes, fechaLocal, horaLocal } from "@/lib/tiempo";
 
 export default function Inicio() {
   const { perfil } = useSesionLista();
-  const { ficha, sede, turnos, errorTurnos, dentro, contadores, recibos, conRed, saldos, actualizadoEn, desdeCopia, mutaciones } = useApp();
+  const { ficha, sede, turnos, errorTurnos, dentro, pausas, contadores, recibos, conRed, saldos, actualizadoEn, desdeCopia, mutaciones } = useApp();
   const tz = sede?.zona_horaria ?? "Europe/Madrid";
   const saldo = saldos?.find((x) => x.categoria === "vacaciones")?.saldo ?? null;
 
@@ -35,8 +36,11 @@ export default function Inicio() {
       </div>
 
       {dentro ? (
-        <div className="alerta ok" data-testid="estado-dentro"><IcoOk /><div><strong>Estás dentro{entradaReciente ? ` desde las ${horaLocal(new Date(entradaReciente.guardado_en).toISOString(), tz)}` : ""}</strong></div></div>
+        pausas.activo && pausas.estado.enPausa
+          ? <div className="alerta aviso" data-testid="estado-en-pausa"><IcoAviso /><div><strong>Estás en pausa</strong><br /><span className="pequeno">Reanuda desde Fichaje cuando vuelvas.</span></div></div>
+          : <div className="alerta ok" data-testid="estado-dentro"><IcoOk /><div><strong>Estás dentro{entradaReciente ? ` desde las ${horaLocal(new Date(entradaReciente.guardado_en).toISOString(), tz)}` : ""}</strong></div></div>
       ) : null}
+      {pausas.activo ? <AvisosPausas avisos={pausas.avisos} tz={tz} conRed={conRed} alCambiar={pausas.recargarAvisos} /> : null}
 
       <section aria-labelledby="h-hoy" className="pila">
         <h2 id="h-hoy">Hoy · {diaLargo(hoy)} {diaMes(hoy)}</h2>

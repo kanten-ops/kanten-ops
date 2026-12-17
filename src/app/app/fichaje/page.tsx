@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { IcoToque } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";
+import AvisosPausas from "@/componentes/pausas/AvisosPausas";
+import ControlPausa, { type AccionPausa } from "@/componentes/pausas/ControlPausa";
 import CamaraFoto from "@/componentes/fichaje/CamaraFoto";
 import FirmaPad, { type FirmaCapturada } from "@/componentes/fichaje/FirmaPad";
 import EscanerQr from "@/componentes/fichaje/EscanerQr";
@@ -11,6 +13,9 @@ import type { FotoCapturada } from "@/fichaje/captura";
 import { fotoRequerida } from "@/fichaje/evidencia";
 import { registrarPasskey, soportaPasskey, usarPasskey } from "@/fichaje/passkey";
 import { TEXTO_METODO, TEXTO_MOTIVO, type MetodoFichaje } from "@/fichaje/tipos";
+import { esEventoDePausa, type TipoEvento } from "@/pausas/estado";
+import { TEXTO_MOTIVO_PAUSA, rotuloEvento } from "@/pausas/textos";
+import type { MotivoPausa } from "@/pausas/tipos";
 import { useSesionLista } from "@/lib/sesion";
 import { textoRecibo, type Recibo } from "@/cola/recibo";
 import { useApp, type OpcionesFichaje, type ResultadoFichaje } from "@/lib/app-trabajador";
@@ -20,8 +25,11 @@ import { TEXTO_CRUCE } from "@/lib/textos-app";
 
 const SIN_TURNO = "sin-turno";
 
+/** Lo que se va a registrar con el siguiente toque: entrada o salida (el botón grande) o pausa y reanudación. */
+interface Accion { tipo: TipoEvento; motivo?: MotivoPausa }
+
 export default function Fichaje() {
-  const { sede, config, nuevoEventId, turnos, dentro, turnoActivo, recibos, contadores, colaLista, conRed, ahora, fichar, medirUbicacion } = useApp();
+  const { sede, config, nuevoEventId, turnos, dentro, pausas, turnoActivo, recibos, contadores, colaLista, conRed, ahora, fichar, medirUbicacion } = useApp();
   const { cliente } = useSesionLista();
   const tz = sede?.zona_horaria ?? "Europe/Madrid";
   const hoy = fechaLocal(new Date().toISOString(), tz);
@@ -39,6 +47,8 @@ export default function Fichaje() {
   const [llaves, setLlaves] = useState<number | null>(null);
   const [reforzar, setReforzar] = useState(false);
   const [nota, setNota] = useState("");
+  const accionRef = useRef<Accion>({ tipo: "entrada" });
+  const accionPorDefecto = (): Accion => ({ tipo: dentro ? "salida" : "entrada" });
   const usaUbicacion = sede !== null && sede.geocerca_modo !== "off" && sede.latitud !== null;
 
   // Turno de partida: al salir, el de la entrada; al entrar, el que está en marcha o el más cercano.
@@ -73,17 +83,20 @@ export default function Fichaje() {
   async function finalizar(opciones: OpcionesFichaje, foto?: FotoCapturada | "omitir" | null, firma?: FirmaCapturada | "omitir" | null) {
     const eventId = opciones.eventId ?? nuevoEventId();
     if (!eventId) throw new Error("La cola de fichajes todavía no está lista.");
-    if (foto !== "omitir" && !foto && config && config.foto_pct > 0 && (await fotoRequerida(eventId, config.foto_pct))) {
+    const acc = accionRef.current;
+    // La pausa lleva el mismo método, la misma geocerca y el mismo grado que el fichaje, pero ni foto ni firma: ya van en la entrada y la salida.
+    const esPausa = esEventoDePausa(acc.tipo);
+    if (!esPausa && foto !== "omitir" && !foto && config && config.foto_pct > 0 && (await fotoRequerida(eventId, config.foto_pct))) {
       setPendiente({ opciones: { ...opciones, eventId }, eventId, paso: "foto" });
       return;
     }
-    if (firma !== "omitir" && !firma && config?.firma) {
+    if (!esPausa && firma !== "omitir" && !firma && config?.firma) {
       setPendiente({ opciones: { ...opciones, eventId }, eventId, paso: "firma", foto });
       return;
     }
     setPendiente(null);
-    setUltimo(await fichar(dentro ? "salida" : "entrada", seleccion === SIN_TURNO ? null : seleccion, {
-      ...opciones, eventId,
+    setUltimo(await fichar(acc.tipo, esPausa || seleccion === SIN_TURNO ? null : seleccion, {
+      ...opciones, eventId, pausa: acc.motivo ? { motivo: acc.motivo } : undefined,
       foto: foto && foto !== "omitir" ? { base64: foto.base64, sha256: foto.sha256, bytes: foto.bytes } : null,
       firma: firma && firma !== "omitir" ? { base64: firma.base64, sha256: firma.sha256, bytes: firma.bytes } : null,
     }));
@@ -95,7 +108,8 @@ export default function Fichaje() {
     return { ...base, passkeyPrueba: { id: p.prueba_id, verificacionUsuario: p.verificacion_usuario } };
   }
 
-  async function pulsar(extra?: OpcionesFichaje) {
+  async function pulsar(extra?: OpcionesFichaje, accion?: Accion) {
+    accionRef.current = accion ?? accionPorDefecto();
     setEnviando(true);
     setError("");
     setNota("");
@@ -124,7 +138,8 @@ export default function Fichaje() {
     }
   }
 
-  async function conLlave() {
+  async function conLlave(accion?: Accion) {
+    accionRef.current = accion ?? accionPorDefecto();
     setEnviando(true);
     setError("");
     try {
@@ -150,6 +165,14 @@ export default function Fichaje() {
     } finally {
       setEnviando(false);
     }
+  }
+
+  // Pausa y reanudación usan el método de fichaje que la persona tiene elegido.
+  function alPausar(a: AccionPausa) {
+    const accion: Accion = { tipo: a.tipo, motivo: a.motivo };
+    if (metodo === "qr_dinamico") { accionRef.current = accion; setError(""); setEscaneando(true); }
+    else if (metodo === "passkey") void conLlave(accion);
+    else void pulsar(undefined, accion);
   }
 
   const bloqueada = sede?.geocerca_modo === "exigir" && ubicacion !== "dentro";
@@ -216,7 +239,7 @@ export default function Fichaje() {
           onFirma={(f) => { setEnviando(true); finalizar(pendiente.opciones, pendiente.foto, f).catch((e) => setError((e as Error).message)).finally(() => setEnviando(false)); }}
           onOmitir={config && !config.firma_exigir ? () => { setEnviando(true); finalizar(pendiente.opciones, pendiente.foto, "omitir").catch((e) => setError((e as Error).message)).finally(() => setEnviando(false)); } : undefined} />
       ) : metodo === "qr_dinamico" ? (
-        <button className={`boton-fichar${dentro ? " salida" : ""}`} onClick={() => setEscaneando(true)} disabled={enviando || !colaLista || bloqueada} data-testid="boton-escanear">
+        <button className={`boton-fichar${dentro ? " salida" : ""}`} onClick={() => { accionRef.current = accionPorDefecto(); setEscaneando(true); }} disabled={enviando || !colaLista || bloqueada} data-testid="boton-escanear">
           <IcoToque />
           {dentro ? "Escanear QR para fichar salida" : "Escanear QR para fichar entrada"}
           <small>Se comprueba en el servidor con conexión un momento.</small>
@@ -242,18 +265,24 @@ export default function Fichaje() {
           <small>{enviando ? "Guardando…" : "Un toque. Se guarda en el móvil."}</small>
         </button>
       )}
+      {pausas.activo && pausas.estado.enPausa && !pendiente && !escaneando ? <Aviso tipo="info">Estás en pausa. Si fichas la salida ahora, la pausa se cierra con ella.</Aviso> : null}
       {nota ? <Aviso tipo="info">{nota}</Aviso> : null}
       {bloqueada ? <Aviso tipo="aviso">Esta sede exige estar dentro de su zona para fichar.</Aviso> : null}
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
 
+      {pausas.activo && !pendiente && !escaneando ? (
+        <ControlPausa estado={pausas.estado} config={pausas.config} ahora={ahora} tz={tz} ocupado={enviando || !colaLista || bloqueada} onAccion={alPausar} />
+      ) : null}
+      {pausas.activo ? <AvisosPausas avisos={pausas.avisos} tz={tz} conRed={conRed} alCambiar={pausas.recargarAvisos} /> : null}
+
       {ultimo ? (
         <div className="alerta ok" role="status" data-testid="recibo-ultimo">
           <div>
-            <strong>{ultimo.recibo.event_type === "entrada" ? "Entrada" : "Salida"} registrada</strong><br />
+            <strong>{rotuloEvento(ultimo.recibo.event_type)} registrada</strong><br />
             <span data-testid="recibo-texto">{recibos.find((r) => r.event_id === ultimo.recibo.event_id) ? textoRecibo(recibos.find((r) => r.event_id === ultimo.recibo.event_id)!) : textoRecibo(ultimo.recibo)}</span>
             <br /><span className="pequeno">Código <strong>{ultimo.recibo.codigo}</strong>{ultimo.geocerca ? ` · ubicación: ${ultimo.geocerca}` : ""}</span>
             {recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.estado === "rechazado" ? (
-              <><br /><strong data-testid="motivo-rechazo">{TEXTO_MOTIVO[recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.motivo ?? ""] ?? recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.motivo}</strong></>
+              <><br /><strong data-testid="motivo-rechazo">{TEXTO_MOTIVO[recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.motivo ?? ""] ?? TEXTO_MOTIVO_PAUSA[recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.motivo ?? ""] ?? recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.motivo}</strong></>
             ) : null}
           </div>
         </div>
@@ -275,7 +304,7 @@ export default function Fichaje() {
 function FilaRecibo({ r, tz }: { r: Recibo; tz: string }) {
   return (
     <li className="tarjeta" style={{ padding: 12 }}>
-      <strong>{r.event_type === "entrada" ? "Entrada" : "Salida"} · {horaLocal(new Date(r.guardado_en).toISOString(), tz)}</strong>
+      <strong>{rotuloEvento(r.event_type)} · {horaLocal(new Date(r.guardado_en).toISOString(), tz)}</strong>
       <br /><span className="pequeno suave">{textoRecibo(r, undefined, tz)} · código {r.codigo}</span>
     </li>
   );
