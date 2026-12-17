@@ -122,3 +122,5 @@ button[data-slot]:disabled { cursor: not-allowed; }
 input[data-slot], textarea[data-slot], select[data-slot] { background: transparent; color: inherit; font: inherit; }
 [data-slot="table"] { border-collapse: collapse; border: 0; background: transparent; }
 [data-slot="table"] th, [data-slot="table"] td { border: 0; background: transparent; padding: 0; }
+/* Color de borde por defecto de las utilidades «border»: el preflight lo ponía y aquí no se carga. */
+[data-slot], [data-slot] *, .border, .border-b, .border-t, .border-l, .border-r, .border-2, .border-dashed { border-color: var(--border); }

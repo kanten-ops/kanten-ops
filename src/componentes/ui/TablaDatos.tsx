@@ -180,7 +180,7 @@ export default function TablaDatos<T>({
                   return (
                     <TableHead key={h.id} aria-sort={sentido === "asc" ? "ascending" : sentido === "desc" ? "descending" : ordenable ? "none" : undefined} className={cn("text-xs font-bold tracking-wide text-muted-foreground uppercase", numerica && "text-right")}>
                       {h.isPlaceholder ? null : ordenable ? (
-                        <button type="button" onClick={h.column.getToggleSortingHandler()} className={cn("inline-flex min-h-8 items-center gap-1 rounded-md px-1 uppercase hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", numerica && "flex-row-reverse")} data-testid={`${testId}-orden-${h.column.id}`}>
+                        <button type="button" data-slot="orden-columna" onClick={h.column.getToggleSortingHandler()} className={cn("inline-flex min-h-8 items-center gap-1 rounded-md px-1 uppercase hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", numerica && "flex-row-reverse")} data-testid={`${testId}-orden-${h.column.id}`}>
                           {flexRender(h.column.columnDef.header, h.getContext())}
                           {sentido === "asc" ? <ArrowUpIcon className="size-3.5" aria-hidden="true" /> : sentido === "desc" ? <ArrowDownIcon className="size-3.5" aria-hidden="true" /> : <ArrowUpDownIcon className="size-3.5 opacity-50" aria-hidden="true" />}
                         </button>

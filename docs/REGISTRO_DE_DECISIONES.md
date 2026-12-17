@@ -754,4 +754,4 @@ Se ampliaron, por petición aprobada del propietario, los servidores de bancos d
 
 **D-UI-7. El panel no es el inicio por defecto** [V]. `/consola/panel` (atajo g x) y `/app/panel` para el operario. Se mantiene la pantalla de inicio actual de cada rol porque los recorridos de navegador existentes esperan `/consola/planificacion`; pasar el inicio al panel es un cambio de una línea en `src/lib/rutas.ts`. El panel se renueva solo cada minuto; Supabase Realtime queda para una fase posterior.
 
-**D-UI-8. Menú**. Se añade el grupo «Panel» y se sube `MAX_ENTRADAS_ABIERTO` de 15 a 16 para que el menú del administrador con pocos módulos siga saliendo desplegado.
+**D-UI-8. Menú**. Se añade el grupo «Panel» y se sube `MAX_ENTRADAS_ABIERTO` de 15 a 17 para que el menú del administrador con pocos módulos siga saliendo desplegado.

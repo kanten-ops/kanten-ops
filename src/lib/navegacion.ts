@@ -74,6 +74,7 @@ export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
   { href: "/consola/asistente/externo", texto: "Asistente externo", icono: "chat", grupo: "Conocimiento y asistente", modulo: "asistente_ia", roles: ["admin_tenant"], palabras: "ia busqueda fuera internet proveedor clave limites advertencia riesgo" },
   { href: "/consola/sedes", texto: "Sedes y zonas", icono: "sede", grupo: "Ajustes", palabras: "centros ubicaciones geocerca" },
   { href: "/consola/acceso", texto: "Acceso y dispositivos", icono: "candado", grupo: "Ajustes", roles: GESTORES, palabras: "seguridad segundo factor totp llave dispositivos móvil aprobar niveles reautenticación" },
+  { href: "/consola/galeria", texto: "Galería de componentes", icono: "libro", grupo: "Ajustes", atajo: "y", roles: ["admin_tenant"], palabras: "diseño componentes piezas widgets gráficos tablas ejemplos shadcn" },
   { href: "/facturacion", texto: "Facturación", icono: "tarjeta", grupo: "Ajustes", roles: ["admin_tenant"], palabras: "plan suscripción pagos módulos trabajadores precio instalación complementos gratis" },
 ];
 
@@ -85,7 +86,7 @@ export function entradasConsola(c: ContextoMenu): EntradaMenu[] {
 }
 
 /** Con pocas entradas el menú se enseña entero; con muchas, solo la sección activa. La persona puede plegar y desplegar el resto. */
-export const MAX_ENTRADAS_ABIERTO = 16;
+export const MAX_ENTRADAS_ABIERTO = 17;
 export const abiertoPorDefecto = (entradas: readonly EntradaMenu[]): boolean => entradas.length <= MAX_ENTRADAS_ABIERTO;
 
 export interface GrupoMenu { grupo: string; entradas: EntradaMenu[] }
