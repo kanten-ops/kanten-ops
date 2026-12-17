@@ -1,0 +1,88 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { abiertoPorDefecto, agrupar, atajoDe, buscar, destinoActivoApp, ENTRADAS_CONSOLA, entradaActiva, entradasConsola, enMasApp, GRUPOS_CONSOLA, masApp, normalizar } from "./navegacion.ts";
+
+const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes"];
+const hrefs = (l: { href: string }[]) => l.map((e) => e.href);
+
+test("el administrador con todos los módulos ve las 23 entradas y ninguna se pierde respecto al menú anterior", () => {
+  const v = entradasConsola({ rol: "admin_tenant", modulos: TODOS });
+  assert.equal(v.length, ENTRADAS_CONSOLA.length);
+  const antes = ["planificacion", "solicitudes", "fichaje", "plantillas", "contadores", "ausencias", "informes", "conocimiento", "asistente", "asistente/correo", "visitas", "clientes", "activos", "nomina", "nomina/finiquitos", "hojas", "documentos", "sedes", "personas", "equipos", "puestos", "altas"].map((x) => `/consola/${x}`);
+  for (const h of [...antes, "/facturacion"]) assert.ok(hrefs(v).includes(h), `falta ${h}`);
+});
+
+test("con solo los básicos no aparecen módulos ni lo exclusivo del administrador", () => {
+  const v = hrefs(entradasConsola({ rol: "dispatcher", modulos: ["cuadrantes"] }));
+  for (const h of ["/consola/visitas", "/consola/activos", "/consola/nomina", "/consola/hojas", "/consola/asistente", "/facturacion", "/consola/asistente/correo"]) assert.ok(!v.includes(h), `sobra ${h}`);
+  for (const h of ["/consola/planificacion", "/consola/personas", "/consola/conocimiento", "/consola/sedes"]) assert.ok(v.includes(h), `falta ${h}`);
+});
+
+test("el supervisor ve nómina y hojas pero no el correo de avisos ni la facturación; el dispatcher no ve nómina", () => {
+  const s = hrefs(entradasConsola({ rol: "supervisor", modulos: TODOS }));
+  assert.ok(s.includes("/consola/nomina") && s.includes("/consola/hojas"));
+  assert.ok(!s.includes("/consola/asistente/correo") && !s.includes("/facturacion"));
+  assert.ok(!hrefs(entradasConsola({ rol: "dispatcher", modulos: TODOS })).includes("/consola/nomina"));
+});
+
+test("los grupos salen en el orden pedido y sin grupos vacíos", () => {
+  const g = agrupar(entradasConsola({ rol: "admin_tenant", modulos: TODOS }));
+  assert.deepEqual(g.map((x) => x.grupo), [...GRUPOS_CONSOLA]);
+  const b = agrupar(entradasConsola({ rol: "dispatcher", modulos: [] }));
+  assert.ok(!b.some((x) => x.grupo === "Documentos y nómina"));
+  assert.ok(ENTRADAS_CONSOLA.every((e) => (GRUPOS_CONSOLA as readonly string[]).includes(e.grupo)));
+});
+
+test("el buscador ignora tildes y mayúsculas, usa sinónimos y pone primero lo que empieza por la búsqueda", () => {
+  const e = entradasConsola({ rol: "admin_tenant", modulos: TODOS });
+  assert.equal(buscar(e, "nomina")[0]!.href, "/consola/nomina");
+  assert.ok(hrefs(buscar(e, "vacaciones")).includes("/consola/ausencias"));
+  assert.deepEqual(hrefs(buscar(e, "hojas")).slice(0, 1), ["/consola/hojas"]);
+  assert.equal(buscar(e, "zzzz").length, 0);
+  assert.equal(buscar(e, "").length, e.length);
+  assert.equal(normalizar("  Facturación "), "facturacion");
+});
+
+test("la entrada activa es la de la ruta más larga", () => {
+  const e = entradasConsola({ rol: "admin_tenant", modulos: TODOS });
+  assert.equal(entradaActiva("/consola/nomina/finiquitos", e)?.href, "/consola/nomina/finiquitos");
+  assert.equal(entradaActiva("/consola/nomina/cierre/2026-11", e)?.href, "/consola/nomina");
+  assert.equal(entradaActiva("/consola/asistente/correo", e)?.href, "/consola/asistente/correo");
+  assert.equal(entradaActiva("/facturacion/planes", e)?.href, "/facturacion");
+  assert.equal(entradaActiva("/otra", e), null);
+});
+
+test("los atajos son únicos y llevan a su entrada", () => {
+  const letras = ENTRADAS_CONSOLA.map((e) => e.atajo).filter(Boolean);
+  assert.equal(new Set(letras).size, letras.length);
+  assert.equal(atajoDe(ENTRADAS_CONSOLA, "P")?.href, "/consola/planificacion");
+  assert.equal(atajoDe(ENTRADAS_CONSOLA, "ñ"), null);
+});
+
+test("la app tiene cuatro destinos fijos y todo lo demás cuelga de «Más», filtrado por módulo", () => {
+  const todo = masApp(TODOS).flatMap((g) => g.destinos.map((d) => d.href)).sort();
+  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/conocimiento", "/app/cuenta", "/app/documentos", "/app/hojas", "/app/visitas"]);
+  const basico = masApp([]).flatMap((g) => g.destinos.map((d) => d.href)).sort();
+  assert.deepEqual(basico, ["/app/conocimiento", "/app/cuenta"]);
+  assert.ok(!masApp([]).some((g) => g.grupo === "Documentos" || g.grupo === "Operaciones"));
+});
+
+test("los destinos activos de la app", () => {
+  assert.equal(destinoActivoApp("/app"), "/app");
+  assert.equal(destinoActivoApp("/app/turno"), "/app/planificacion");
+  assert.equal(destinoActivoApp("/app/turno/contadores"), "/app/planificacion");
+  assert.equal(destinoActivoApp("/app/turno/ausencias"), "/app/solicitudes");
+  assert.equal(destinoActivoApp("/app/intercambios"), "/app/planificacion");
+  assert.equal(destinoActivoApp("/app/cuenta"), null);
+  assert.equal(destinoActivoApp("/app/planificacion"), "/app/planificacion");
+  assert.equal(destinoActivoApp("/app/fichaje/algo"), "/app/fichaje");
+  assert.equal(enMasApp("/app/cuenta", []), true);
+  assert.equal(enMasApp("/app/hojas", []), false);
+  assert.equal(enMasApp("/app/hojas", TODOS), true);
+});
+
+test("el menú sale entero con pocas entradas y plegado con muchas", () => {
+  assert.equal(abiertoPorDefecto(entradasConsola({ rol: "admin_tenant", modulos: ["cuadrantes"] })), true);
+  assert.equal(abiertoPorDefecto(entradasConsola({ rol: "dispatcher", modulos: [] })), true);
+  assert.equal(abiertoPorDefecto(entradasConsola({ rol: "admin_tenant", modulos: TODOS })), false);
+});

@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoCandado, IcoAviso, IcoChat, IcoCorreo, IcoEquipo, IcoFirma, IcoLibro, IcoMas, IcoNomina, IcoNota, IcoPersonas, IcoPuesto, IcoReloj, IcoSalir, IcoSede, IcoSolicitud, IcoTarjeta } from "@/componentes/Iconos";
+import { IcoAviso, IcoCandado, IcoSalir } from "@/componentes/Iconos";
+import MenuConsola from "@/componentes/navegacion/MenuConsola";
 import CambiarRol from "@/componentes/altas/CambiarRol";
 import { llamar } from "@/lib/api";
 import { ProveedorDatosConsola, useDatosConsola } from "@/lib/datos-consola";
+import { entradasConsola } from "@/lib/navegacion";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
 import { useSesion, useSesionLista } from "@/lib/sesion";
 
@@ -29,44 +31,6 @@ export default function MarcoConsola({ children }: { children: ReactNode }) {
   );
 }
 
-type Enlace = { href: string; texto: string; Icono: typeof IcoSede };
-const ENLACES: Enlace[] = [
-  { href: "/consola/planificacion", texto: "Planificación", Icono: IcoCalendario },
-  { href: "/consola/solicitudes", texto: "Solicitudes", Icono: IcoSolicitud },
-  { href: "/consola/fichaje", texto: "Métodos de fichaje", Icono: IcoReloj },
-  { href: "/consola/plantillas", texto: "Plantillas y rotaciones", Icono: IcoNota },
-  { href: "/consola/contadores", texto: "Contadores de horas", Icono: IcoReloj },
-  { href: "/consola/ausencias", texto: "Ausencias y saldos", Icono: IcoPersonas },
-  { href: "/consola/informes", texto: "Informe y cierre", Icono: IcoCandado },
-  { href: "/consola/conocimiento", texto: "Conocimiento", Icono: IcoLibro },
-];
-// Solo con el módulo contratado: sin él, la entrada no existe en el menú (la base también lo rechaza).
-const ASISTENTE: Enlace[] = [
-  { href: "/consola/asistente", texto: "Asistente", Icono: IcoChat },
-  { href: "/consola/asistente/correo", texto: "Correo de avisos", Icono: IcoCorreo },
-];
-// Visitas y almacén: solo con el módulo contratado.
-const MODULOS = [
-  { href: "/consola/visitas", texto: "Visitas", Icono: IcoCalendario, modulo: "visitas" },
-  { href: "/consola/clientes", texto: "Clientes e inmuebles", Icono: IcoPersonas, modulo: "visitas" },
-  { href: "/consola/activos", texto: "Activos y almacén", Icono: IcoPuesto, modulo: "activos" },
-] as const;
-// Nómina y hojas de horas: solo con el módulo contratado y para quien administra o supervisa.
-const NOMINA: (Enlace & { modulo: string })[] = [
-  { href: "/consola/nomina", texto: "Nómina", Icono: IcoNomina, modulo: "cierre_nomina" },
-  { href: "/consola/nomina/finiquitos", texto: "Finiquitos", Icono: IcoNomina, modulo: "cierre_nomina" },
-  { href: "/consola/hojas", texto: "Hojas de horas", Icono: IcoFirma, modulo: "firma_hojas" },
-  { href: "/consola/documentos", texto: "Documentos", Icono: IcoLibro, modulo: "documentos_empleado" },
-];
-const FACTURACION: Enlace = { href: "/facturacion", texto: "Facturación", Icono: IcoTarjeta };
-const GESTION = [
-  { href: "/consola/sedes", texto: "Sedes y zonas", Icono: IcoSede },
-  { href: "/consola/personas", texto: "Personas", Icono: IcoPersonas },
-  { href: "/consola/equipos", texto: "Equipos", Icono: IcoEquipo },
-  { href: "/consola/puestos", texto: "Puestos", Icono: IcoPuesto },
-  { href: "/consola/altas", texto: "Altas", Icono: IcoMas },
-] as const;
-
 function Cascaron({ children }: { children: ReactNode }) {
   const { perfil, cliente, cerrarSesion } = useSesionLista();
   const { sedes, sedeId, fijarSede } = useDatosConsola();
@@ -80,15 +44,24 @@ function Cascaron({ children }: { children: ReactNode }) {
     return () => { vivo = false; };
   }, [cliente, libro]);
 
-  const enlace = (e: Enlace) => (
-    <Link key={e.href} href={e.href} className="enlace-lateral" aria-current={ruta === e.href || (e.href === "/consola/altas" && ruta.startsWith("/consola/altas")) || (e.href === "/facturacion" && ruta.startsWith("/facturacion/")) || (e.href === "/consola/nomina" && ruta.startsWith("/consola/nomina/") && !ruta.startsWith("/consola/nomina/finiquitos")) ? "page" : undefined}>
-      <e.Icono /> {e.texto}
-    </Link>
-  );
+  const entradas = useMemo(() => entradasConsola({ rol: perfil.rol, modulos: perfil.modulos }), [perfil.rol, perfil.modulos]);
+  // En pantallas estrechas el menú es un cajón: se abre con el botón de la barra, se cierra con Escape, al navegar o al pulsar fuera.
+  const [cajon, setCajon] = useState(false);
+  const boton = useRef<HTMLButtonElement>(null);
+  const cerrarCajon = useCallback(() => setCajon(false), []);
+  useEffect(() => {
+    if (!cajon) return;
+    const alTeclear = (e: KeyboardEvent) => { if (e.key === "Escape") { setCajon(false); boton.current?.focus(); } };
+    document.addEventListener("keydown", alTeclear);
+    return () => document.removeEventListener("keydown", alTeclear);
+  }, [cajon]);
 
   return (
     <div className="consola">
       <header className="consola-barra">
+        <button ref={boton} type="button" className="btn btn-s btn-icono boton-menu" aria-label="Menú" aria-expanded={cajon} aria-controls="menu-principal" onClick={() => setCajon(!cajon)}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
         <div className="marca"><span className="marca-logo" aria-hidden="true">K</span><span>Kanten Ops</span></div>
         <span className="suave" data-testid="nombre-empresa">{perfil.tenant.nombre}</span>
         <div className="espacio" />
@@ -107,14 +80,9 @@ function Cascaron({ children }: { children: ReactNode }) {
         {perfil.trabajadores.length > 0 ? <Link className="btn btn-s" href="/app">Mi app</Link> : null}
         <button className="btn btn-s" onClick={() => void cerrarSesion()}><IcoSalir width={16} height={16} /> Salir</button>
       </header>
-      <nav className="consola-lateral" aria-label="Principal">
-        {ENLACES.map(enlace)}
-        {MODULOS.filter((m) => perfil.modulos.includes(m.modulo)).map(enlace)}
-        {(perfil.rol === "admin_tenant" || perfil.rol === "supervisor") ? NOMINA.filter((e) => perfil.modulos.includes(e.modulo)).map(enlace) : null}
-        {perfil.modulos.includes("asistente_ia") ? ASISTENTE.filter((e) => e.href !== "/consola/asistente/correo" || perfil.rol === "admin_tenant").map(enlace) : null}
-        <div className="grupo">Gestión</div>
-        {GESTION.map(enlace)}
-        {perfil.rol === "admin_tenant" ? enlace(FACTURACION) : null}
+      {cajon ? <div className="consola-fondo" onClick={cerrarCajon} aria-hidden="true" /> : null}
+      <nav id="menu-principal" className={`consola-lateral${cajon ? " abierto" : ""}`} aria-label="Principal">
+        <MenuConsola entradas={entradas} ruta={ruta} abierto={cajon} onNavegar={cerrarCajon} />
       </nav>
       <main className="consola-principal">{children}</main>
     </div>

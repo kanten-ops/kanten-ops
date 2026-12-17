@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { TOTP_ADMIN_A, totp } from "./totp.mjs";
+import { cuentaMenu, irMas } from "./menu.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -73,7 +74,7 @@ try {
   admin.on("pageerror", (e) => console.log("  [error de página admin]", e.message));
   await entrar(admin, "admin@piloto.test", true);
   await admin.waitForURL("**/consola/planificacion");
-  ok((await admin.getByRole("link", { name: "Documentos", exact: true }).count()) === 1 && (await admin.getByRole("link", { name: "Finiquitos", exact: true }).count()) === 1, "Menú: la administradora ve Documentos y Finiquitos");
+  ok((await cuentaMenu(admin, "Documentos", { exact: true })) === 1 && (await cuentaMenu(admin, "Finiquitos", { exact: true })) === 1, "Menú: la administradora ve Documentos y Finiquitos");
 
   await admin.goto(`${BASE}/consola/nomina/ajustes`);
   await admin.getByTestId("tabla-comunidades").waitFor();
@@ -179,7 +180,7 @@ try {
   ana.on("pageerror", (e) => console.log("  [error de página ana]", e.message));
   await entrar(ana, "ana@piloto.test");
   await ana.waitForURL("**/app");
-  await ana.getByRole("link", { name: "Documentos" }).click();
+  await irMas(ana, "Documentos");
   await ana.getByTestId("lista-por-firmar").waitFor();
   ok((await ana.getByTestId("lista-por-firmar").getByTestId("tarjeta-documento").count()) === 1, "Móvil: «Te toca firmar» muestra el contrato");
   await foto(ana, "08_movil_documentos", true);
@@ -243,7 +244,7 @@ try {
   paginaActual = luis;
   await entrar(luis, "luis@piloto.test");
   await luis.waitForURL("**/app");
-  await luis.getByRole("link", { name: "Documentos" }).click();
+  await irMas(luis, "Documentos");
   await luis.getByTestId("lista-por-firmar").getByRole("button", { name: "Abrir" }).click();
   await luis.getByRole("button", { name: /Hay un error/ }).click();
   await luis.getByLabel("¿Qué no es correcto?").fill("El salario no es el que acordamos");
@@ -313,7 +314,7 @@ try {
   paginaActual = otra;
   await entrar(otra, "supervisor@otra.test");
   await otra.waitForURL("**/consola/planificacion");
-  ok((await otra.getByRole("link", { name: "Documentos", exact: true }).count()) === 0 && (await otra.getByRole("link", { name: "Finiquitos", exact: true }).count()) === 0, "Otra empresa: sin los módulos no hay Documentos ni Finiquitos en el menú");
+  ok((await cuentaMenu(otra, "Documentos", { exact: true })) === 0 && (await cuentaMenu(otra, "Finiquitos", { exact: true })) === 0, "Otra empresa: sin los módulos no hay Documentos ni Finiquitos en el menú");
   await otra.goto(`${BASE}/consola/documentos`);
   await otra.getByTestId("modulo-no-contratado").waitFor();
   ok(true, "Otra empresa: /consola/documentos dice que el módulo no está contratado");
