@@ -44,6 +44,23 @@ export function ipDe(cab: { get(n: string): string | null }): string | null {
   return xff.length ? xff[xff.length - 1]!.slice(0, 80) : null;
 }
 
+function esLimite(e: { code?: string; message?: string }): boolean {
+  return e.code === 'PT429' || /demasiados intentos/i.test(e.message ?? '');
+}
+
+/** Cabeceras CORS de la función: el cliente de Supabase y el navegador mandan authorization, apikey y x-client-info. */
+export const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers': 'authorization, apikey, x-client-info, content-type, x-supabase-api-version',
+  'access-control-allow-methods': 'GET, OPTIONS',
+  'access-control-max-age': '86400',
+} as const;
+
+/** Respuesta al preflight OPTIONS. */
+export function preflight(): { estado: number; cabeceras: Record<string, string> } {
+  return { estado: 204, cabeceras: { ...CORS } };
+}
+
 export async function servirArchivo(deps: DepsArchivoPublico, q: URLSearchParams, ip: string | null): Promise<RespuestaHttp> {
   const informe = q.get('t');
   const portal = q.get('p');
@@ -51,10 +68,14 @@ export async function servirArchivo(deps: DepsArchivoPublico, q: URLSearchParams
   if (!id || !UUID.test(id) || (!informe && !portal) || (informe && portal)) return json(400, { error: 'Petición no válida' });
   const token = (informe ?? portal) as string;
   if (!TOKEN.test(token)) return json(404, { error: 'No encontrado' });
-  const r = await deps.rpc(informe ? 'archivo_info' : 'archivo_portal_info', { p_token: token, p_id: id }, ip);
+  const nombre = informe ? 'archivo_info' : 'archivo_portal_info';
+  let r = await deps.rpc(nombre, { p_token: token, p_id: id }, ip);
+  // Si la llamada REST falla por algo que no es la limitación de frecuencia y llevaba la cabecera de IP, se repite una vez
+  // sin ella: la base tolera su ausencia (act.ip_cliente devuelve 'sin-ip'), y un fallo de la cabecera no debe tirar el informe.
+  if (r.error && ip && !esLimite(r.error)) r = await deps.rpc(nombre, { p_token: token, p_id: id }, null);
   if (r.error) {
-    if (r.error.code === 'PT429' || /demasiados intentos/i.test(r.error.message)) return json(429, { error: 'Demasiados intentos. Espera unos minutos.' }, { 'retry-after': '600' });
-    return json(502, { error: 'No se pudo comprobar el enlace' });
+    if (esLimite(r.error)) return json(429, { error: 'Demasiados intentos. Espera unos minutos.' }, { 'retry-after': '600' });
+    return json(502, { error: 'No se pudo comprobar el enlace', codigo: r.error.code ?? null });
   }
   const m = r.datos as { almacen?: string; mime?: string; ruta?: string | null; huella?: string; datos?: string | null } | null;
   if (!m || !m.mime || !MIMES.has(m.mime)) return json(404, { error: 'No encontrado' });
