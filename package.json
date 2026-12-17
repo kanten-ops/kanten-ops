@@ -16,13 +16,15 @@
     "typecheck": "tsc --noEmit",
     "sbom": "cyclonedx-npm --omit dev --output-format JSON --output-file sbom.cdx.json",
     "licenses": "node scripts/check-licenses.mjs",
-    "test": "node --test \"scripts/*.test.mjs\" \"src/**/*.test.ts\" \"supabase/functions/_shared/*.test.ts\""
+    "test": "node --test \"scripts/*.test.mjs\" \"src/**/*.test.ts\" \"supabase/functions/_shared/*.test.ts\" \"supabase/functions/_shared/cobro/*.test.ts\""
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",
     "@capacitor/core": "8.6.3",
     "@capacitor/ios": "8.6.3",
+    "@dnd-kit/core": "^6.3.1",
     "@serwist/next": "9.6.0",
+    "@supabase/supabase-js": "^2.120.1",
     "dexie": "4.4.7",
     "next": "16.4.6",
     "next-intl": "4.16.1",

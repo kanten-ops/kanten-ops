@@ -105,3 +105,12 @@ Capacitor 8 (MIT): adaptar como contenedor. Plugins de NFC, App Attest y kiosco 
 ## Consola de administración del cliente (D-074, 07-12-2026)
 
 Studio Admin (`arhamkhnz/next-shadcn-admin-dashboard`), MIT leída en su LICENSE el 7-12-2026: adaptar el armazón (menú, cabecera, tablas, tema) tras revisar activos y dependencias, y sin su autenticación ni sus pantallas de demostración. Shadcn UI Kit edición gratuita (`bundui/shadcn-ui-kit`), MIT leída el 7-12-2026: reserva, sin comprar la edición de pago. Shadboard, Tailwind Admin, Horizon AI, shadcnspace.com y las plantillas de Vercel: sin licencia leída, no se incorporan. shadcn.io Pro (389, 789 y 1589 dólares al año): no se compra. Detalle en `W_consola_administracion_goodbarber_y_shadcn.md`.
+
+## Planificación semanal y app del trabajador (D-PLAN-5, 17-12-2026)
+
+| Pieza | Licencia (leída del archivo LICENSE) | Decisión |
+|---|---|---|
+| `@dnd-kit/core` 6.3.1 | MIT (Copyright 2021, Claudéric Demers), leída en `node_modules/@dnd-kit/core/LICENSE` | Adoptar para arrastrar turnos en la rejilla |
+| `@supabase/supabase-js` 2.120.1 | MIT | Adoptar como cliente del navegador, solo con URL y clave anónima |
+| PostgREST 12.2.8 | MIT | Solo para pruebas locales de extremo a extremo; no entra en el producto |
+| Rejilla semanal, hora local de sede, geocerca, cola con vínculo de turno | Propios | Construir (el catálogo ya decía que no existe componente de calendario de turnos) |

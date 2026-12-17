@@ -17,13 +17,16 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // La cámara y el NFC se pedirán por función cuando existan. Hoy no se usa nada.
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // La cámara y el micrófono se pedirán por función cuando existan. La ubicación la usa la app del
+  // trabajador solo en el instante de fichar y solo en esta misma web (geocerca configurable por sede).
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
 ];
 
 const comun: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // El indicador de desarrollo tapa la barra inferior de la app móvil y los recorridos de navegador.
+  devIndicators: false,
 };
 
 function configuracionPwa() {

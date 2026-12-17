@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import "./globals.css";
+import { ProveedorSesion } from "@/lib/sesion";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Meta");
@@ -13,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   // Color provisional. Se sustituye por el de la identidad de marca cuando se aplique.
-  themeColor: "#0b3d4a",
+  themeColor: "#0b7a6f",
   width: "device-width",
   initialScale: 1,
 };
@@ -24,8 +26,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang={locale}>
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif" }}>
-        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+      <body>
+        <NextIntlClientProvider messages={messages}>
+          <ProveedorSesion>{children}</ProveedorSesion>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

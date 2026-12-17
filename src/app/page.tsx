@@ -1,30 +1,18 @@
-import { getTranslations } from "next-intl/server";
-import EstadoRed from "@/componentes/EstadoRed";
-import PanelCola from "@/componentes/PanelCola";
+"use client";
 
-// KANTEN_BUILD=app compila la exportación estática que empaqueta Capacitor (paso 1 de la nota
-// T_apps_nativas): «Kanten», el estado de la red y, desde el paso 2, la cola sin red de prueba. Se lee al compilar, no en el dispositivo.
-const esContenedor = process.env.KANTEN_BUILD === "app";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { destinoPorRol } from "@/lib/rutas";
+import { useSesion } from "@/lib/sesion";
 
-export default async function HomePage() {
-  if (esContenedor) {
-    const t = await getTranslations("Contenedor");
-    return (
-      <main style={{ maxWidth: 640, margin: "0 auto", padding: "4rem 1.5rem", textAlign: "center" }}>
-        <h1>{t("title")}</h1>
-        <EstadoRed />
-        <PanelCola />
-      </main>
-    );
-  }
-
-  const t = await getTranslations("Home");
-
-  return (
-    <main style={{ maxWidth: 640, margin: "0 auto", padding: "4rem 1.5rem" }}>
-      <h1>{t("title")}</h1>
-      <h2>{t("subtitle")}</h2>
-      <p>{t("body")}</p>
-    </main>
-  );
+// La entrada no tiene contenido propio: lleva a cada persona a su pantalla según el rol que el
+// servidor confirma (api.mi_perfil), o al acceso si no hay sesión.
+export default function Entrada() {
+  const { estado } = useSesion();
+  const router = useRouter();
+  useEffect(() => {
+    if (estado.fase === "sin_sesion" || estado.fase === "sin_configurar" || estado.fase === "segundo_factor") router.replace("/acceso");
+    else if (estado.fase === "lista") router.replace(destinoPorRol(estado.perfil.rol));
+  }, [estado, router]);
+  return <main className="acceso"><p role="status" className="suave">Cargando…</p></main>;
 }

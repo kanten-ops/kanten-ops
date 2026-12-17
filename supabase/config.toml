@@ -4,7 +4,10 @@ project_id = "kanten-ops"
 [api]
 enabled = true
 port = 54321
-schemas = ["public", "graphql_public"]
+# Solo se expone el esquema api (D-091): vistas de lectura, funciones de escritura y envoltorios de
+# las funciones de ledger, l1 y l4. Ningún otro esquema es alcanzable por la API pública, de modo que
+# una función nueva en un esquema de línea no pasa a ser pública sin pasar por api.
+schemas = ["api", "graphql_public"]
 
 [db]
 port = 54322
@@ -22,3 +25,7 @@ uri = "pg-functions://postgres/app/custom_access_token_hook"
 [studio]
 enabled = true
 port = 54323
+
+# Cobro con Stripe: el webhook se autentica con la firma de Stripe, no con un JWT de usuario.
+[functions.cobro-webhook]
+verify_jwt = false

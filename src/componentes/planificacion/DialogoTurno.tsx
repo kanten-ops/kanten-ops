@@ -1,0 +1,151 @@
+"use client";
+
+import { useMemo, useState, type FormEvent } from "react";
+import Aviso from "../ui/Aviso";
+import Dialogo from "../ui/Dialogo";
+import { fechaLocal, horaLocal, instanteDe, minutosEntre, sumarDias, formatearDuracion } from "@/lib/tiempo";
+import type { Celda, Puesto, Trabajador } from "@/lib/tipos";
+
+export interface ValoresTurno {
+  workerRef: string | null;
+  inicio: string;
+  fin: string;
+  puestoId: string | null;
+  descansoMin: number;
+  nota: string | null;
+}
+
+interface Props {
+  tz: string;
+  celda: Celda | null;
+  /** Valores de partida de un turno nuevo (persona y día de la celda en la que se pulsó). */
+  inicial: { workerRef: string | null; fecha: string };
+  trabajadores: Trabajador[];
+  puestos: Puesto[];
+  dias: string[];
+  onGuardar: (v: ValoresTurno) => Promise<void>;
+  onBorrar: (() => Promise<void>) | null;
+  onCerrar: () => void;
+}
+
+const nombreDe = (t: Trabajador) => t.nombre ?? `Persona ${t.worker_ref.slice(0, 4)}`;
+
+export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos, dias, onGuardar, onBorrar, onCerrar }: Props) {
+  const [workerRef, setWorkerRef] = useState<string>(celda ? (celda.worker_ref ?? "") : (inicial.workerRef ?? ""));
+  const [fecha, setFecha] = useState(celda ? fechaLocal(celda.inicio, tz) : inicial.fecha);
+  const [ini, setIni] = useState(celda ? horaLocal(celda.inicio, tz) : "08:00");
+  const [fin, setFin] = useState(celda ? horaLocal(celda.fin, tz) : "16:00");
+  const [puestoId, setPuestoId] = useState(celda?.puesto_id ?? "");
+  const [descanso, setDescanso] = useState(celda ? String(celda.descanso_min) : "0");
+  const [descansoTocado, setDescansoTocado] = useState(Boolean(celda));
+  const [nota, setNota] = useState(celda?.nota ?? "");
+  const [error, setError] = useState("");
+  const [guardando, setGuardando] = useState(false);
+
+  const { inicioISO, finISO } = useMemo(() => {
+    try {
+      const i = instanteDe(fecha, ini, tz);
+      let f = instanteDe(fecha, fin, tz);
+      if (Date.parse(f) <= Date.parse(i)) f = instanteDe(sumarDias(fecha, 1), fin, tz);
+      return { inicioISO: i, finISO: f };
+    } catch {
+      return { inicioISO: "", finISO: "" };
+    }
+  }, [fecha, ini, fin, tz]);
+  const duracion = inicioISO && finISO ? minutosEntre(inicioISO, finISO) : 0;
+  const cruzaMedianoche = Boolean(finISO) && fechaLocal(finISO, tz) !== fecha;
+
+  function alElegirPuesto(id: string) {
+    setPuestoId(id);
+    const p = puestos.find((x) => x.id === id);
+    if (p && !descansoTocado) setDescanso(String(p.descanso_min));
+  }
+
+  async function guardar(e: FormEvent) {
+    e.preventDefault();
+    const d = Number(descanso);
+    if (!inicioISO || duracion <= 0 || duracion > 24 * 60) return setError("El turno debe durar entre un minuto y 24 horas.");
+    if (!Number.isInteger(d) || d < 0 || d >= duracion) return setError("El descanso debe ser un número de minutos menor que la duración del turno.");
+    setGuardando(true);
+    setError("");
+    try {
+      await onGuardar({ workerRef: workerRef || null, inicio: inicioISO, fin: finISO, puestoId: puestoId || null, descansoMin: d, nota: nota.trim() || null });
+    } catch (x) {
+      setError((x as Error).message);
+      setGuardando(false);
+    }
+  }
+
+  async function borrar() {
+    if (!onBorrar) return;
+    setGuardando(true);
+    try {
+      await onBorrar();
+    } catch (x) {
+      setError((x as Error).message);
+      setGuardando(false);
+    }
+  }
+
+  return (
+    <Dialogo titulo={celda ? "Cambiar turno" : "Nuevo turno"} onCerrar={onCerrar}>
+      <form className="pila" onSubmit={guardar}>
+        <div className="campo">
+          <label htmlFor="t-persona">Persona</label>
+          <select id="t-persona" value={workerRef} onChange={(e) => setWorkerRef(e.target.value)}>
+            <option value="">Sin asignar</option>
+            {trabajadores.map((t) => <option key={t.worker_ref} value={t.worker_ref}>{nombreDe(t)}</option>)}
+          </select>
+        </div>
+        <div className="cuadricula-2">
+          <div className="campo">
+            <label htmlFor="t-fecha">Día</label>
+            <input id="t-fecha" type="date" required value={fecha} min={dias[0]} max={dias[dias.length - 1]} onChange={(e) => setFecha(e.target.value)} />
+          </div>
+          <div className="campo">
+            <label htmlFor="t-puesto">Puesto</label>
+            <select id="t-puesto" value={puestoId} onChange={(e) => alElegirPuesto(e.target.value)}>
+              <option value="">Sin puesto</option>
+              {puestos.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+            </select>
+          </div>
+        </div>
+        <div className="cuadricula-2">
+          <div className="campo">
+            <label htmlFor="t-inicio">Empieza</label>
+            <input id="t-inicio" type="time" required value={ini} onChange={(e) => setIni(e.target.value)} />
+          </div>
+          <div className="campo">
+            <label htmlFor="t-fin">Termina</label>
+            <input id="t-fin" type="time" required value={fin} onChange={(e) => setFin(e.target.value)} />
+          </div>
+        </div>
+        <div className="cuadricula-2">
+          <div className="campo">
+            <label htmlFor="t-descanso">Descanso (minutos)</label>
+            <input id="t-descanso" type="number" min={0} max={480} step={5} value={descanso} onChange={(e) => { setDescanso(e.target.value); setDescansoTocado(true); }} />
+          </div>
+          <div className="campo">
+            <span className="etiqueta">Duración</span>
+            <p style={{ paddingTop: 8 }} data-testid="duracion-turno">
+              {duracion > 0 ? formatearDuracion(duracion) : "—"}
+              {duracion > 0 && Number(descanso) > 0 && Number(descanso) < duracion ? <span className="suave"> ({formatearDuracion(duracion - Number(descanso))} de trabajo)</span> : null}
+            </p>
+          </div>
+        </div>
+        {cruzaMedianoche ? <p className="ayuda">Termina al día siguiente.</p> : null}
+        <div className="campo">
+          <label htmlFor="t-nota">Nota para quien lo hace</label>
+          <textarea id="t-nota" maxLength={500} value={nota} onChange={(e) => setNota(e.target.value)} />
+        </div>
+        {error ? <Aviso tipo="error">{error}</Aviso> : null}
+        <div className="modal-pie">
+          {onBorrar ? <button type="button" className="btn btn-peligro" onClick={() => void borrar()} disabled={guardando}>Eliminar turno</button> : null}
+          <div className="espacio" />
+          <button type="button" className="btn" onClick={onCerrar} disabled={guardando}>Cancelar</button>
+          <button type="submit" className="btn btn-primario" disabled={guardando}>{celda ? "Guardar cambios" : "Crear turno"}</button>
+        </div>
+      </form>
+    </Dialogo>
+  );
+}
