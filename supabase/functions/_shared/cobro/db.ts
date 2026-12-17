@@ -75,13 +75,13 @@ export function crearDbCobro(q: Consulta): DbCobro {
     registrarSesion: async (d) => {
       await q(
         `select cobro.borde_registrar_sesion($1::uuid, $2::uuid, $3, $4, $5, $6::int, $7,
-           coalesce((select array_agg(m) from jsonb_array_elements_text($8::jsonb) m), '{}'::text[]), $9, $10::int, $11::int, $12)::text r`,
+           coalesce((select array_agg(m) from jsonb_array_elements_text(($8::text)::jsonb) m), '{}'::text[]), $9, $10::int, $11::int, $12)::text r`,
         [d.tenant, d.usuario, d.sesion, d.plan, d.modalidad, d.trabajadores, d.instalacion ?? '', JSON.stringify(d.complementos), d.modo,
           d.totalRecurrente, d.totalUnico, d.mercado],
       );
     },
     estado: (u) => una('select cobro.borde_estado($1::uuid) r', [u]),
-    aplicarEvento: async (e) => (await una('select cobro.aplicar_evento($1::jsonb) r', [JSON.stringify(e)])) as Record<string, any>,
+    aplicarEvento: async (e) => (await una('select cobro.aplicar_evento(($1::text)::jsonb) r', [JSON.stringify(e)])) as Record<string, any>,
     pendientes: async (n) => ((await una('select cobro.borde_pendientes($1::int) r', [n])) as string[] | null) ?? [],
     asientosHechos: async (t, ok, error) => {
       await q('select cobro.borde_asientos_hechos($1::uuid, $2::boolean, $3)::text r', [t, ok ? 'true' : 'false', error ?? null]);
