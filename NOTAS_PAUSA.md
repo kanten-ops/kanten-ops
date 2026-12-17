@@ -1,0 +1,19 @@
+# Notas de pausa del bloque activos y partes de visita (rama bloque/activos)
+
+Pausado por orden del coordinador. Nada está commiteado ni probado todavía.
+
+## Hecho
+- Reglas comunes releídas. El anexo cambia el PDF: usar pdfmake (MIT), no pdf-lib. Clonado en /home/user/ref/pdfmake (0.3.16).
+- Clonados y leídos en /home/user/ref: shelf.nu (AGPL, solo estudio), snipe-it (AGPL, estudio), InvenTree (MIT: se adaptan códigos de estado y rastro de movimientos), fleetbase (AGPL, estudio), gauzy (AGPL, estudio; route-planner: vecino más próximo + haversine, a reimplementar), pdfmake (MIT).
+- Hojas de Las Góndolas, inventario xlsx e informe Casa Pegaso leídos (formato solamente; no copiar nombres de personas).
+- node_modules de la copia es un directorio de enlaces al del repositorio principal más pdfmake 0.3.16 y sus dependencias copiadas (sax 1.8.1 anidado en xmldoc), y jsqr 1.4.0. Falta añadir pdfmake y jsqr a package.json y package-lock (npm install --package-lock-only --ignore-scripts pdfmake@0.3.16 jsqr@1.4.0). pdfmake trae su propio generador de QR (js/qrEnc.js, dominio público): puede copiarse para etiquetas QR en pantalla.
+- Migración supabase/migrations/20261224000100_activos_y_visitas.sql escrita por partes: secciones 1 a 6 completas (tablas act.*, RLS, auxiliares, funciones de activos, lecturas, programación de visitas) y, de la sección 7, solo act.us, act.primer_nombre, act.hash_informe y act.exigir_ejecutor.
+
+## Pendiente
+1. Terminar la sección 7 de la migración: api.act_visita_llegar, _tarea, _medicion, _foto, _descartar_foto, _incidencia; act.construir_contenido; api.act_visita_cerrar (huella en ledger.registrar_auditoria con hash y hash del contenido); act.verificar_informe_interno; api.act_verificar_informe, api.act_enlace_informe, api.act_mis_visitas; vistas api.act_clientes/inmuebles/servicios/programaciones/visitas; sección 8 con las funciones pub_visitas.informe, archivo, portal, archivo_portal (únicas con permiso para anon); sección 9 de permisos (revocar en api, act y pub_visitas y conceder las funciones listadas). El diseño completo está descrito en los comentarios de las secciones 1 a 6; las firmas de funciones deben coincidir con los grants.
+2. Añadir "pub_visitas" a schemas en supabase/config.toml (cambio mínimo).
+3. Aplicar la migración en un clúster local, corregir errores y escribir supabase/tests/database/12_activos_y_visitas.test.sql con fixture propio (dos empresas, aislamiento, puerta de módulo, anon solo ejecuta pub_visitas, el enlace solo expone ese informe, cadena de movimientos y manipulación detectada). Si se añaden funciones a api, comprobar que 07_planificacion_y_api.test.sql sigue en verde.
+4. Código TS: src/activos, src/visitas, src/componentes/{activos,visitas}; PDF con pdfmake; lector de xlsx propio con DecompressionStream; firma táctil en canvas; compresión de fotos; salida de operaciones sin red sobre el almacén y la clave existentes; ruta por cercanía (vecino más próximo, haversine).
+5. Rutas: src/app/consola/{activos,visitas,clientes}, src/app/app/{activos,visitas}, src/app/v (informe público y portal con ?t= para ser compatible con la exportación estática). Enlaces mínimos en el menú de consola y de la app.
+6. Entorno de recorrido propio (puertos 3500 y 54700, base act_kanten, esquemas api y pub_visitas en PostgREST), capturas en /tmp/claude-0/s/079110742797/scratchpad/activos/, docs/estado/activos_y_visitas.md, decisiones D-ACT-xx, CATALOGO_REUTILIZACION.md y AVISOS_DE_TERCEROS.md.
+7. Decisiones ya tomadas para registrar: esquema pub_visitas como única superficie anónima; el dispatcher puede programar y asignar visitas; posición solo si el cliente activa guardar_posicion; la llegada se declara por geocerca en el teléfono (no es evento firmado de dispositivo todavía); enlace público con token guardado y regenerable.
