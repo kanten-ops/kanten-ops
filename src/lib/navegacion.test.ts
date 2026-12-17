@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { abiertoPorDefecto, agrupar, atajoDe, buscar, destinoActivoApp, ENTRADAS_CONSOLA, entradaActiva, entradasConsola, enMasApp, GRUPOS_CONSOLA, masApp, normalizar } from "./navegacion.ts";
 
-const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes", "equipo", "rondas", "rentabilidad"];
+const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes", "equipo", "rondas", "rentabilidad", "pausas"];
 const hrefs = (l: { href: string }[]) => l.map((e) => e.href);
 
 test("el administrador con todos los módulos ve todas las entradas y ninguna se pierde respecto al menú anterior", () => {
@@ -14,7 +14,7 @@ test("el administrador con todos los módulos ve todas las entradas y ninguna se
 
 test("con solo los básicos no aparecen módulos ni lo exclusivo del administrador", () => {
   const v = hrefs(entradasConsola({ rol: "dispatcher", modulos: ["cuadrantes"] }));
-  for (const h of ["/consola/visitas", "/consola/activos", "/consola/nomina", "/consola/hojas", "/consola/asistente", "/facturacion", "/consola/asistente/correo", "/consola/asistente/externo", "/consola/rondas", "/consola/rondas/informes"]) assert.ok(!v.includes(h), `sobra ${h}`);
+  for (const h of ["/consola/visitas", "/consola/activos", "/consola/nomina", "/consola/hojas", "/consola/asistente", "/facturacion", "/consola/asistente/correo", "/consola/asistente/externo", "/consola/rondas", "/consola/rondas/informes", "/consola/incidencias", "/consola/pausas", "/consola/pausas/ajustes"]) assert.ok(!v.includes(h), `sobra ${h}`);
   for (const h of ["/consola/planificacion", "/consola/personas", "/consola/conocimiento", "/consola/sedes"]) assert.ok(v.includes(h), `falta ${h}`);
 });
 
@@ -157,7 +157,18 @@ test("horas por cliente: solo con el módulo, el informe para los tres roles de 
   assert.deepEqual(rent("dispatcher", ["rentabilidad"]), ["/consola/rentabilidad", "/consola/rentabilidad/imputacion"]);
   assert.deepEqual(rent("operario", ["rentabilidad"]), []);
   assert.deepEqual(rent("admin_tenant", ["cuadrantes"]), []);
-  assert.equal(atajoDe(ENTRADAS_CONSOLA, "j")?.href, "/consola/rentabilidad");
+  assert.equal(atajoDe(ENTRADAS_CONSOLA, "w")?.href, "/consola/rentabilidad");
   assert.equal(entradaActiva("/consola/rentabilidad/imputacion", ENTRADAS_CONSOLA)?.href, "/consola/rentabilidad/imputacion");
   assert.ok(hrefs(buscar(entradasConsola({ rol: "admin_tenant", modulos: TODOS }), "margen")).includes("/consola/rentabilidad"));
+});
+
+test("las pausas y sus incidencias solo salen con el módulo, con atajos propios y los ajustes solo para quien gestiona", () => {
+  const con = entradasConsola({ rol: "admin_tenant", modulos: TODOS });
+  assert.equal(atajoDe(con, "j")?.href, "/consola/incidencias");
+  assert.equal(atajoDe(con, "q")?.href, "/consola/pausas");
+  assert.equal(atajoDe(con, "v")?.href, "/consola/pausas/ajustes");
+  assert.ok(!hrefs(entradasConsola({ rol: "admin_tenant", modulos: [] })).includes("/consola/incidencias"));
+  const d = hrefs(entradasConsola({ rol: "dispatcher", modulos: TODOS }));
+  assert.ok(d.includes("/consola/incidencias") && d.includes("/consola/pausas") && !d.includes("/consola/pausas/ajustes"));
+  assert.equal(entradaActiva("/consola/pausas/ajustes", con)?.href, "/consola/pausas/ajustes");
 });

@@ -279,3 +279,12 @@ Licencias leídas del archivo LICENSE de `/home/user/ref/` el 17-12-2026. No se 
 | Reutilizado del repositorio | propio | `l1.tramos`, `l4.turnos_vigentes`, `plan.fichaje_turno`, `horario.proyecto`, `act.cliente_final`, `ledger.auditar_core`, el patrón de funciones de api con `l1.sesion()` y de vistas `security_invoker` de nómina | `supabase/migrations/20270104000100_horas_por_cliente.sql` |
 
 No hay en el catálogo un componente abierto de permisos de dinero por rol con RLS que sirva: se construyó con la tabla de ajustes y tres capas (RLS, función de permiso, informe sin dinero).
+## Pausas e incidencias del día (D-PAU-1 a D-PAU-23, 17-12-2026)
+
+No se copió código de ningún proyecto. Se estudiaron dos proyectos de recursos humanos para decidir qué reglas de tolerancia y qué registros separados convenía tener, y se reimplementó todo sobre el libro existente.
+
+| Proyecto | Licencia | Decisión | Qué se tomó |
+|---|---|---|---|
+| `frappe/hrms` (`hr/doctype/shift_type`) | GPL-3.0 | Solo estudiado | Idea de periodos de gracia en la entrada y la salida y de margen antes de dar la ausencia: tolerancias de entrada y salida configurables |
+| `horilla-opensource/horilla` (`attendance/models.py`) | LGPL-2.1 | Solo estudiado | Idea de tiempo de gracia y de registrar la entrada tardía o la salida anticipada como un registro aparte: incidencias separadas del libro |
+| Reutilizado del repositorio | propio | Adaptado | `api.fichar`, `ledger.ingerir`, cola cifrada de la app, `avisos.cola`, `src/lib/xlsx.ts`, `planificacion/exportar`, patrón de versiones de `l1.politica_version` |

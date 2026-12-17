@@ -6,6 +6,9 @@
 // conexión (CLAUDE.md, sección 8).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { abrirColaFichaje, type ColaFichaje } from "../cola/cola-sesion";
+import { CONFIG_APP_POR_DEFECTO, estadoJornada, type EstadoJornada, type TipoEvento } from "../pausas/estado";
+import { misIncidenciasAbiertas, miEstadoPausas } from "../pausas/api";
+import type { ConfigApp, EstadoServidor, IncidenciaFila, MotivoPausa } from "../pausas/tipos";
 import type { Contadores } from "../cola/cola-eventos";
 import type { Recibo } from "../cola/recibo";
 import { abrirSinRed, type SinRed } from "../sinred/almacenes";
@@ -39,6 +42,18 @@ export interface OpcionesFichaje {
   passkeyPrueba?: { id: string; verificacionUsuario: boolean };
   foto?: { base64: string; sha256: string; bytes: number } | null;
   firma?: { base64: string; sha256: string; bytes: number } | null;
+  /** Solo en una pausa: el motivo que eligió la persona. */
+  pausa?: { motivo: MotivoPausa };
+}
+
+/** Pausas de la jornada: módulo, reglas del centro, estado y avisos. Todo funciona sin red con lo guardado en el móvil. */
+export interface PausasApp {
+  activo: boolean;
+  config: ConfigApp;
+  estado: EstadoJornada;
+  /** Incidencias abiertas de la propia persona (de la copia local si no hay red). */
+  avisos: IncidenciaFila[];
+  recargarAvisos: () => Promise<void>;
 }
 
 interface ValorApp {
@@ -50,6 +65,8 @@ interface ValorApp {
   turnos: MiTurno[] | null;
   errorTurnos: string | null;
   dentro: boolean;
+  /** Pausa y reanudación dentro de la jornada. */
+  pausas: PausasApp;
   /** Turno al que se ligó la última entrada de este teléfono, para ligar la salida al mismo. */
   turnoActivo: string | null;
   conRed: boolean;
@@ -81,7 +98,7 @@ interface ValorApp {
   descartarMutacion: (id: string) => Promise<void>;
   recargar: () => Promise<void>;
   sincronizar: (forzar?: boolean) => Promise<void>;
-  fichar: (tipo: "entrada" | "salida", turnoRef: string | null, opciones?: OpcionesFichaje) => Promise<ResultadoFichaje>;
+  fichar: (tipo: TipoEvento, turnoRef: string | null, opciones?: OpcionesFichaje) => Promise<ResultadoFichaje>;
   /** Posición actual comparada con la sede (solo si la sede la usa). */
   medirUbicacion: () => Promise<{ geocerca: ResultadoGeocerca; posicion: Posicion | null }>;
 }
@@ -123,6 +140,14 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
   });
   const [contadores, setContadores] = useState<Contadores | null>(null);
   const [recibos, setRecibos] = useState<Recibo[]>([]);
+  // Pausas: lo último que dijo el servidor se guarda en el móvil para funcionar sin red (como la configuración de fichaje).
+  const activoPausas = perfil.modulos.includes("pausas");
+  const claveP = `kanten-pausas-${perfil.usuario}`;
+  const leerLocal = <T,>(clave: string): T | null => { try { const g = typeof localStorage === "undefined" ? null : localStorage.getItem(clave); return g ? (JSON.parse(g) as T) : null; } catch { return null; } };
+  const guardarLocal = (clave: string, valor: unknown) => { try { localStorage.setItem(clave, JSON.stringify(valor)); } catch { /* sin almacenamiento */ } };
+  const [pausasCopia, setPausasCopia] = useState<{ estado: EstadoServidor | null; config: ConfigApp | null; en: number } | null>(() => leerLocal(claveP));
+  const [avisosPausas, setAvisosPausas] = useState<IncidenciaFila[]>(() => leerLocal<IncidenciaFila[]>(`${claveP}-avisos`) ?? []);
+  const [motivoLocal, setMotivoLocal] = useState<{ event_id: string; motivo: MotivoPausa } | null>(() => leerLocal(`${claveP}-motivo`));
   const conRed = useConRed();
   const conRedInicial = conRed;
   const ahora = useAhora();
@@ -138,6 +163,20 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
     configFichaje(cliente).then((c) => { if (!vivo) return; setConfig(c); try { localStorage.setItem(clave, JSON.stringify(c)); } catch { /* sin almacenamiento */ } }).catch(() => {});
     return () => { vivo = false; };
   }, [cliente, ficha, perfil.usuario, conRedInicial]);
+
+  const recargarPausas = useCallback(async () => {
+    if (!activoPausas || !ficha) return;
+    const [m, av] = await Promise.all([miEstadoPausas(cliente).catch(() => null), misIncidenciasAbiertas(cliente).catch(() => null)]);
+    if (m && m.activo && !m.sin_ficha) {
+      const copia = { estado: m.estado, config: m.config, en: Date.now() };
+      setPausasCopia(copia);
+      try { localStorage.setItem(claveP, JSON.stringify(copia)); } catch { /* sin almacenamiento */ }
+    }
+    if (av) {
+      setAvisosPausas(av);
+      try { localStorage.setItem(`${claveP}-avisos`, JSON.stringify(av)); } catch { /* sin almacenamiento */ }
+    }
+  }, [activoPausas, ficha, cliente, claveP]);
 
   const recargar = useCallback(async () => {
     if (!ficha) return;
@@ -158,6 +197,7 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
       setErrorTurnos(null);
       setDesdeCopia(false);
       setActualizadoEn(Date.now());
+      void recargarPausas();
       if (sinred) {
         await Promise.all([
           sinred.instantaneas.guardar(TIPOS.turnos, t),
@@ -170,7 +210,7 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
       setErrorTurnos((e as Error).message);
       setDesdeCopia(true);
     }
-  }, [cliente, ficha, sinred]);
+  }, [cliente, ficha, sinred, recargarPausas]);
 
   const refrescarCola = useCallback(async (c: ColaFichaje) => {
     setContadores(await c.cola.contadores());
@@ -331,7 +371,7 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
 
   const nuevoEventId = useCallback(() => cola?.nuevoEventId() ?? null, [cola]);
 
-  const fichar = useCallback(async (tipo: "entrada" | "salida", turnoRef: string | null, opciones: OpcionesFichaje = {}): Promise<ResultadoFichaje> => {
+  const fichar = useCallback(async (tipo: TipoEvento, turnoRef: string | null, opciones: OpcionesFichaje = {}): Promise<ResultadoFichaje> => {
     if (!cola || !ficha) throw new Error("La cola de fichajes todavía no está lista.");
     fichando.current = true;
     try {
@@ -349,32 +389,45 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
       if (opciones.passkeyPrueba) evidencia.passkey_prueba = opciones.passkeyPrueba.id;
       if (opciones.foto && sede) evidencia.foto = { ...opciones.foto, ruta: rutaFoto(perfil.tenant.id, sede.id, eventId) };
       if (opciones.firma && sede) evidencia.firma = { ...opciones.firma, ruta: rutaFirma(perfil.tenant.id, sede.id, eventId) };
+      // El motivo de una pausa viaja como detalle del servidor: el libro no admite texto libre.
+      if (tipo === "pausa_inicio" && opciones.pausa) evidencia.pausa = { motivo: opciones.pausa.motivo };
       const nivel = gradoLocal(metodo, opciones.passkeyPrueba?.verificacionUsuario ?? false, metodo !== "passkey" && !!opciones.passkeyPrueba, geocerca === "dentro");
       const recibo = await cola.fichar({
         worker_ref: ficha.worker_ref,
         event_type: tipo,
         declared_metodo: metodo,
         declared_g_level: nivel,
-      }, turnoRef, evidencia, eventId);
-      setTurnoActivo(tipo === "entrada" ? turnoRef : null);
+      }, tipo === "entrada" || tipo === "salida" ? turnoRef : null, evidencia, eventId);
+      if (tipo === "entrada" || tipo === "salida") setTurnoActivo(tipo === "entrada" ? turnoRef : null);
+      if (tipo === "pausa_inicio" && opciones.pausa) {
+        const m = { event_id: recibo.event_id, motivo: opciones.pausa.motivo };
+        setMotivoLocal(m);
+        guardarLocal(`${claveP}-motivo`, m);
+      }
       return { recibo, geocerca };
     } finally {
       fichando.current = false;
       void sincronizar(true);
     }
-  }, [cola, ficha, sede, perfil.tenant.id, medirUbicacion, sincronizar]);
+  }, [cola, ficha, sede, perfil.tenant.id, medirUbicacion, sincronizar, claveP]);
 
-  // Dentro o fuera: lo último que hizo en este teléfono (confirmado o no), y si no hay nada reciente, lo que dice el servidor.
-  const dentro = useMemo(() => {
-    const reciente = recibos.find((r) => r.estado !== "rechazado" && ahora - r.guardado_en < 20 * 3_600_000);
-    if (reciente) return reciente.event_type === "entrada";
-    return tramos.some((t) => t.estado === "abierta" && t.fin === null);
-  }, [recibos, tramos, ahora]);
+  // Dentro o fuera y en pausa o no: lo último que hizo en este teléfono (confirmado o no), y si no hay nada reciente, lo que dice el
+  // servidor. Una pausa no es una salida: el estado de la jornada solo lo cambian entradas y salidas (src/pausas/estado.ts).
+  const estadoServidor = pausasCopia && ahora - pausasCopia.en < 20 * 3_600_000 ? pausasCopia.estado : null;
+  const estadoJ = useMemo(
+    () => estadoJornada(recibos, ahora, estadoServidor, tramos.some((t) => t.estado === "abierta" && t.fin === null), motivoLocal),
+    [recibos, ahora, estadoServidor, tramos, motivoLocal],
+  );
+  const dentro = estadoJ.dentro;
+  const pausas = useMemo<PausasApp>(
+    () => ({ activo: activoPausas, config: pausasCopia?.config ?? CONFIG_APP_POR_DEFECTO, estado: estadoJ, avisos: avisosPausas, recargarAvisos: recargarPausas }),
+    [activoPausas, pausasCopia, estadoJ, avisosPausas, recargarPausas],
+  );
 
   const valor = useMemo<ValorApp>(() => ({
-    config, nuevoEventId, ficha, sede, turnos, errorTurnos, dentro, turnoActivo, conRed, ahora, contadores, recibos, colaLista: cola !== null, recargar, sincronizar, fichar, medirUbicacion,
+    config, nuevoEventId, ficha, sede, turnos, errorTurnos, dentro, pausas, turnoActivo, conRed, ahora, contadores, recibos, colaLista: cola !== null, recargar, sincronizar, fichar, medirUbicacion,
     saldos, ausencias, actualizadoEn, desdeCopia, mutaciones, solicitarAusencia, ofrecerTurno, aceptarOferta, intercambios, intercambiosActualizadoEn, candidatos, cargarIntercambios, descartarMutacion,
-  }), [config, nuevoEventId, ficha, sede, turnos, errorTurnos, dentro, turnoActivo, conRed, ahora, contadores, recibos, cola, recargar, sincronizar, fichar, medirUbicacion, saldos, ausencias, actualizadoEn, desdeCopia, mutaciones, solicitarAusencia, ofrecerTurno, aceptarOferta, intercambios, intercambiosActualizadoEn, candidatos, cargarIntercambios, descartarMutacion]);
+  }), [config, nuevoEventId, ficha, sede, turnos, errorTurnos, dentro, pausas, turnoActivo, conRed, ahora, contadores, recibos, cola, recargar, sincronizar, fichar, medirUbicacion, saldos, ausencias, actualizadoEn, desdeCopia, mutaciones, solicitarAusencia, ofrecerTurno, aceptarOferta, intercambios, intercambiosActualizadoEn, candidatos, cargarIntercambios, descartarMutacion]);
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }
 

@@ -33,6 +33,8 @@ export interface EvidenciaLocal {
   foto?: { base64: string; sha256: string; bytes: number; ruta: string };
   /** Firma manuscrita en PNG, con el mismo camino que la foto. */
   firma?: { base64: string; sha256: string; bytes: number; ruta: string };
+  /** Motivo de una pausa (descanso, comida, gestión u otro). Es detalle del servidor: no entra en el contenido cerrado del libro. */
+  pausa?: { motivo: string };
 }
 
 const aBase64 = (b: Uint8Array) => { let s = ""; for (const x of b) s += String.fromCharCode(x); return btoa(s); };
