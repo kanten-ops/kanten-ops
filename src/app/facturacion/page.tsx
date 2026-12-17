@@ -146,6 +146,16 @@ function PlanActual({ estado, suscripcion, alCambiar }: { estado: EstadoCobro; s
         {suscripcion ? <span className={`insignia ${e.tipo === "ok" ? "info" : e.tipo}`} data-testid="estado">{e.texto}</span> : <span className="insignia neutra">Sin suscripción</span>}
       </div>
       {p ? <p className="suave">{p.resumen}</p> : null}
+      {estado.plan === "gratis" && estado.estado_gratis === "durmiente" ? <Aviso tipo="info"><span data-testid="gratis-durmiente">{T.gratisDurmiente}</span></Aviso> : null}
+      {estado.plan === "gratis" && estado.estado_gratis === "lista_espera" ? <Aviso tipo="aviso"><span data-testid="gratis-lista-espera">{T.gratisListaEspera}</span></Aviso> : null}
+      {estado.plan === "gratis" && estado.estado_gratis === "prueba" && estado.prueba_hasta ? <Aviso tipo="info"><span data-testid="gratis-prueba">{T.gratisPrueba} {fechaLegible(estado.prueba_hasta)}.</span></Aviso> : null}
+      {estado.plan === "gratis" && estado.estado_gratis === "activa" && estado.dias_inactividad && (estado.dias_sin_actividad ?? 0) >= Math.floor(estado.dias_inactividad / 2) ? (
+        <p className="pequeno suave" data-testid="gratis-inactividad">{T.gratisInactividad.replace("{dias}", String(estado.dias_inactividad)).replace("{sin}", `${estado.dias_sin_actividad} días`)}</p>
+      ) : null}
+      {estado.cupo_asistente?.aplica && estado.cupo_asistente.limite ? (
+        <Medidor etiqueta={T.cupoAsistente} valor={estado.cupo_asistente.usadas ?? 0} tope={estado.cupo_asistente.limite} id="m-asistente"
+          ayuda={estado.cupo_asistente.ok ? undefined : T.cupoAgotado} />
+      ) : null}
 
       <div className="rejilla-formulario">
         <Medidor id="m-trabajadores" etiqueta={T.trabajadoresActivos} valor={estado.trabajadores_activos} tope={estado.tope_trabajadores} ayuda={T.trabajadoresAyuda} />

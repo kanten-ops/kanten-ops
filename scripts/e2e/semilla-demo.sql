@@ -87,8 +87,8 @@ begin
   -- 1. La cuenta del administrador y el alta por la plataforma (con los módulos que el cliente contrata ya).
   insert into auth.users (id, email) values (demo.id(v_slug || '-admin'), 'admin@' || v_slug || '.test') on conflict (id) do nothing;
   perform demo.actuar_plataforma();
-  v_alta := plataforma.alta_cliente(c ->> 'nombre', demo.id(v_slug || '-admin'), 'v1-demo', 'demo-' || v_slug,
-              array(select jsonb_array_elements_text(c -> 'modulos')), 'ES');
+  v_alta := api.plataforma_alta_empresa(c ->> 'nombre', demo.id(v_slug || '-admin'), 'v1-demo', 'demo-' || v_slug,
+              'DEMO' || upper(substr(md5(v_slug), 1, 8)), array(select jsonb_array_elements_text(c -> 'modulos')), 'ES');
   v_tenant := (v_alta ->> 'tenant_id')::uuid;
 
   -- 2. El administrador monta sedes, puestos y personas.

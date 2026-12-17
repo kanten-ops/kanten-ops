@@ -154,6 +154,8 @@ export interface Dependencias {
   registro: PuertoRegistro;
   /** Comprueba que la empresa de la persona tiene contratado el módulo asistente_ia. Sin él, se atiende a todos (pruebas). */
   moduloActivo?: () => Promise<boolean>;
+  /** Cupo mensual de preguntas del plan Gratis (dato de plataforma). Sin él no hay cupo. Se consulta antes de llamar al modelo. */
+  cupo?: () => Promise<{ ok: boolean; mensaje?: string | null }>;
   ahora?: () => Date;
   uuid?: () => string;
 }
@@ -174,7 +176,7 @@ export interface SalidaAsistente {
   estado: number;
   cuerpo:
     | { ok: true; conversacion_id: string; registro_id: string; respuesta: string; fuentes: Fuente[]; propuestas: PropuestaCreada[]; modelo: string; aviso: string }
-    | { ok: false; error: 'asistente_sin_configurar' | 'modulo_no_contratado' | 'pregunta_invalida' | 'error_del_asistente'; mensaje: string; registro_id?: string };
+    | { ok: false; error: 'asistente_sin_configurar' | 'modulo_no_contratado' | 'cupo_agotado' | 'pregunta_invalida' | 'error_del_asistente'; mensaje: string; registro_id?: string };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -423,6 +425,18 @@ export async function responder(d: Dependencias, u: Usuario, e: EntradaPregunta)
       cuerpo: { ok: false, error: 'modulo_no_contratado',
         mensaje: 'El asistente de IA no está contratado en tu empresa. Pídele al administrador que lo active en Facturación.' },
     };
+  }
+
+  // El plan Gratis incluye un número de preguntas por trabajador y mes. Agotado, no se llama al modelo ni se gasta nada.
+  if (d.cupo) {
+    const c = await d.cupo();
+    if (!c.ok) {
+      return {
+        estado: 429,
+        cuerpo: { ok: false, error: 'cupo_agotado',
+          mensaje: c.mensaje ?? 'Tu empresa ha usado las preguntas al asistente que incluye el plan Gratis este mes. Pasa a un plan de pago desde Facturación.' },
+      };
+    }
   }
 
   const invalida = validarPregunta(e);

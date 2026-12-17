@@ -3,6 +3,7 @@
 // Zona de la plataforma: la persona que administra Kanten, con segundo factor. No pertenece a ninguna
 // empresa; aquí solo hay lo que hace en nombre de las empresas a las que da servicio.
 import { useEffect, type ReactNode } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
 import { useSesion } from "@/lib/sesion";
@@ -21,6 +22,10 @@ export default function PlataformaLayout({ children }: { children: ReactNode }) 
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "16px" }}>
       <header className="fila-envuelta" style={{ marginBottom: 16 }}>
         <strong>Kanten · Plataforma</strong>
+        <nav aria-label="Plataforma" className="fila-envuelta" style={{ whiteSpace: "nowrap", gap: 16 }}>
+          <Link className="enlace-texto" href="/plataforma/importar">Importar personas</Link>
+          <Link className="enlace-texto" href="/plataforma/gratis">Plan Gratis</Link>
+        </nav>
         <div className="espacio" />
         <button className="btn btn-s" onClick={() => void cerrarSesion()}>Cerrar sesión</button>
       </header>

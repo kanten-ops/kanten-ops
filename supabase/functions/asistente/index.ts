@@ -142,6 +142,15 @@ async function moduloContratado(token: string): Promise<boolean> {
   return ((data as { modulos?: string[] } | null)?.modulos ?? []).includes('asistente_ia');
 }
 
+// Cupo mensual de preguntas del plan Gratis: lo calcula la base de datos (política editable por la plataforma).
+async function cupoDelPlan(tenant: string): Promise<{ ok: boolean; mensaje?: string | null }> {
+  const servicio = createClient(URL_API, SERVICIO, { auth: { persistSession: false } });
+  const { data, error } = await servicio.schema('api').rpc('asistente_cupo', { p_tenant: tenant });
+  if (error) throw new Error(`cupo: ${error.message}`);
+  const r = data as { ok?: boolean; mensaje?: string | null } | null;
+  return { ok: r?.ok !== false, mensaje: r?.mensaje ?? null };
+}
+
 // Escritura de auditoría y propuestas con la clave de servicio, solo a través de funciones de api
 // que el usuario no puede ejecutar. Cliente y usuario salen del JWT verificado, no de la petición.
 function registroDeServicio(): PuertoRegistro {
@@ -181,6 +190,7 @@ Deno.serve(async (req) => {
     datos: datosDelUsuario(token),
     registro: registroDeServicio(),
     moduloActivo: () => moduloContratado(token),
+    cupo: () => cupoDelPlan(usuario.tenant_id),
   };
   const salida = await responder(dep, usuario, entrada);
   return json(salida.estado, salida.cuerpo);

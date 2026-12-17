@@ -293,3 +293,23 @@ test('sin el módulo asistente_ia no se llama al modelo ni se registra nada', as
   assert.equal(modelo.llamadas.length, 0);
   assert.equal(m.registros.length, 0);
 });
+
+test('con el cupo del plan Gratis agotado no se llama al modelo, se responde 429 y se ofrece un plan de pago', async () => {
+  const modelo = new ModeloDoble([() => dice('no debería llegar')]);
+  const m = montar(modelo);
+  m.d.cupo = async () => ({ ok: false, mensaje: 'Pasa a un plan de pago desde Facturación.' });
+  const s = await responder(m.d, USUARIO, { pregunta: 'Hola' });
+  assert.equal(s.estado, 429);
+  assert.equal((s.cuerpo as { error: string }).error, 'cupo_agotado');
+  assert.match((s.cuerpo as { mensaje: string }).mensaje, /plan de pago/);
+  assert.equal(modelo.llamadas.length, 0);
+  assert.equal(m.registros.length, 0);
+});
+
+test('con cupo disponible el asistente responde con normalidad', async () => {
+  const modelo = new ModeloDoble([() => dice('Hola')]);
+  const m = montar(modelo);
+  m.d.cupo = async () => ({ ok: true });
+  const s = await responder(m.d, USUARIO, { pregunta: 'Hola' });
+  assert.equal(s.estado, 200);
+});

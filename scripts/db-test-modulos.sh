@@ -147,22 +147,22 @@ s() { "$BIN/psql" -X -q -At -h "$WORK" -p "$PORT" -U postgres -d c 2>&1 | grep -
 N0="$(q "select count(*) from core.tenant")"
 
 # Misma referencia de contrato desde dos cuentas a la vez: la primera tarda en confirmar.
-( printf '%s\nbegin;\nselect (plataforma.alta_cliente($$Gemela SL$$, tests.id($$user-n1$$), $$v1$$, $$CONTRATO-9$$)) ->> $$estado$$;\nselect pg_sleep(2) \\g /dev/null\ncommit;\n' "$SA" | s r1 ) &
+( printf '%s\nbegin;\nselect (api.plataforma_alta_empresa($$Gemela SL$$, tests.id($$user-n1$$), $$v1$$, $$CONTRATO-9$$, $$B70000001$$)) ->> $$estado$$;\nselect pg_sleep(2) \\g /dev/null\ncommit;\n' "$SA" | s r1 ) &
 sleep 0.7
-( printf '%s\nselect (plataforma.alta_cliente($$Gemela SL$$, tests.id($$user-n2$$), $$v1$$, $$contrato-9$$)) ->> $$estado$$;\n' "$SA" | s r2 ) &
+( printf '%s\nselect (api.plataforma_alta_empresa($$Gemela SL$$, tests.id($$user-n2$$), $$v1$$, $$contrato-9$$, $$B70000002$$)) ->> $$estado$$;\n' "$SA" | s r2 ) &
 wait
 esperar "dos altas a la vez con la misma referencia: la primera crea" "$(cat "$WORK/r1")" "creado "
 esperar "y la segunda recibe el error de referencia repetida, no un 23505 crudo" "$(cat "$WORK/r2")" \
   "ERROR:  Ya hay un cliente dado de alta con la referencia contrato-9 DETAIL:  referencia_de_alta_repetida "
 esperar "solo existe un cliente con ese nombre" "$(q "select count(*) from core.tenant where nombre = 'Gemela SL'")" "1"
 esperar "repetirla después, con otra cuenta, da el mismo error" \
-  "$(printf '%s\nselect (plataforma.alta_cliente($$Gemela SL$$, tests.id($$user-n2$$), $$v1$$, $$CONTRATO-9$$)) ->> $$estado$$;\n' "$SA" | "$BIN/psql" -X -q -At -h "$WORK" -p "$PORT" -U postgres -d c 2>&1 | head -1)" \
+  "$(printf '%s\nselect (api.plataforma_alta_empresa($$Gemela SL$$, tests.id($$user-n2$$), $$v1$$, $$CONTRATO-9$$, $$B70000003$$)) ->> $$estado$$;\n' "$SA" | "$BIN/psql" -X -q -At -h "$WORK" -p "$PORT" -U postgres -d c 2>&1 | head -1)" \
   "ERROR:  Ya hay un cliente dado de alta con la referencia CONTRATO-9"
 
 # Misma cuenta de administrador en dos altas a la vez, con referencias distintas.
-( printf '%s\nbegin;\nselect (plataforma.alta_cliente($$Conc Uno$$, tests.id($$user-n3$$), $$v1$$, $$REF-1$$)) ->> $$estado$$;\nselect pg_sleep(2) \\g /dev/null\ncommit;\n' "$SA" | s c1 ) &
+( printf '%s\nbegin;\nselect (api.plataforma_alta_empresa($$Conc Uno$$, tests.id($$user-n3$$), $$v1$$, $$REF-1$$, $$B70000004$$)) ->> $$estado$$;\nselect pg_sleep(2) \\g /dev/null\ncommit;\n' "$SA" | s c1 ) &
 sleep 0.7
-( printf '%s\nselect (plataforma.alta_cliente($$Conc Dos$$, tests.id($$user-n3$$), $$v1$$, $$REF-2$$)) ->> $$estado$$;\n' "$SA" | s c2 ) &
+( printf '%s\nselect (api.plataforma_alta_empresa($$Conc Dos$$, tests.id($$user-n3$$), $$v1$$, $$REF-2$$, $$B70000005$$)) ->> $$estado$$;\n' "$SA" | s c2 ) &
 wait
 esperar "dos altas a la vez con la misma cuenta: la primera crea" "$(cat "$WORK/c1")" "creado "
 esperar "y la segunda recibe el error de cuenta con rol" "$(cat "$WORK/c2")" "ERROR:  La cuenta del administrador ya tiene un rol DETAIL:  cuenta_con_rol "

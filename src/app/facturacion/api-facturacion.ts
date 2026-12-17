@@ -35,6 +35,12 @@ export interface EstadoCobro {
   ultima_sesion: { estado: string; plan: string; modalidad: string; trabajadores: number | null; instalacion: string | null; complementos: string[]; total_mensual_centimos: number; total_unico_centimos: number; creada_en: string } | null;
   asientos_pendientes: boolean;
   modulos_activos: string[];
+  /** Solo en el plan Gratis: activa, durmiente, lista_espera o prueba. */
+  estado_gratis?: "activa" | "durmiente" | "lista_espera" | "prueba" | null;
+  prueba_hasta?: string | null;
+  dias_inactividad?: number | null;
+  dias_sin_actividad?: number | null;
+  cupo_asistente?: { ok: boolean; aplica: boolean; usadas?: number; limite?: number; por_trabajador?: number; mensaje?: string | null } | null;
   cobro_configurado: boolean;
 }
 

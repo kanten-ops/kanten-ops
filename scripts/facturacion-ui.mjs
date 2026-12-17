@@ -24,7 +24,7 @@ const sesion = { access_token: token, refresh_token: 'r', token_type: 'bearer', 
 const perfil = (rol) => ({ usuario: USER, rol, mfa: true, tenant: { id: '11111111-1111-4111-8111-111111111111', nombre: 'Empresa de ensayo' }, sedes: [], trabajadores: [], modulos: [] });
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
 
-async function preparar(browser, { rol = 'admin_tenant', estado, ancho = 1100, alto = 900 }) {
+async function preparar(browser, { rol = 'admin_tenant', estado, ancho = 1100, alto = 900, rpc = {} }) {
   const ctx = await browser.newContext({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 2 });
   await ctx.addInitScript(([k, v]) => localStorage.setItem(k, v), ['sb-127-auth-token', JSON.stringify(sesion)]);
   const peticiones = [];
@@ -34,6 +34,8 @@ async function preparar(browser, { rol = 'admin_tenant', estado, ancho = 1100, a
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
     const json = (status, cuerpo) => route.fulfill({ status, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });
     if (url.pathname.endsWith('/rpc/mi_perfil')) return json(200, perfil(rol));
+    const nombreRpc = url.pathname.split('/rpc/')[1];
+    if (nombreRpc && nombreRpc in rpc) { peticiones.push({ ruta: nombreRpc, ...JSON.parse(req.postData() ?? '{}') }); return json(200, rpc[nombreRpc]); }
     if (url.pathname.endsWith('/rpc/verificar_mi_cadena')) return json(200, { ok: true });
     if (url.pathname.endsWith('/functions/v1/cobro/estado')) return json(200, typeof estado === 'function' ? estado() : estado);
     if (url.pathname.endsWith('/functions/v1/cobro/checkout')) {
@@ -197,6 +199,87 @@ try {
     await pagina.getByText('Solo el administrador de la empresa gestiona la facturación').waitFor({ timeout: 60000 });
     ok((await pagina.getByRole('button', { name: 'Contratar' }).count()) === 0, 'un supervisor no ve el configurador');
     await ctx.close();
+  }
+  // 6. Plan Gratis con protecciones: durmiente, lista de espera, prueba y cupo del asistente agotado.
+  {
+    const casos = [
+      ['durmiente', { estado_gratis: 'durmiente', dias_inactividad: 60, dias_sin_actividad: 75 }, 'gratis-durmiente'],
+      ['lista-espera', { estado_gratis: 'lista_espera', dias_inactividad: 60, dias_sin_actividad: 1 }, 'gratis-lista-espera'],
+      ['prueba', { estado_gratis: 'prueba', prueba_hasta: '2027-01-16T00:00:00Z', dias_inactividad: 60, dias_sin_actividad: 1 }, 'gratis-prueba'],
+    ];
+    for (const [nombre, extra, id] of casos) {
+      const { ctx, pagina } = await preparar(browser, { estado: { ...base, ...extra } });
+      await pagina.goto(`${APP}/facturacion`);
+      await pagina.getByTestId(id).waitFor({ timeout: 60000 });
+      ok(true, `Gratis ${nombre}: la pantalla de facturación lo explica`);
+      await pagina.screenshot({ path: `${SALIDA}/6-gratis-${nombre}.png`, fullPage: true });
+      await ctx.close();
+    }
+    const cupo = { ...base, estado_gratis: 'activa', dias_inactividad: 60, dias_sin_actividad: 40, cupo_asistente: { ok: false, aplica: true, usadas: 25, limite: 25, por_trabajador: 5, mensaje: 'agotado' } };
+    const { ctx, pagina } = await preparar(browser, { estado: cupo, ancho: 390, alto: 844 });
+    await pagina.goto(`${APP}/facturacion`);
+    await pagina.getByTestId('m-asistente').waitFor({ timeout: 60000 });
+    ok(/25 de 25/.test(await pagina.getByTestId('m-asistente').innerText()) && (await pagina.getByText('Has agotado las preguntas al asistente').count()) === 1, 'el cupo del asistente agotado se ve con su aviso (5 por trabajador y mes)');
+    ok((await pagina.getByTestId('gratis-inactividad').count()) === 1, 'y la inactividad avisa cuando se acerca el límite');
+    ok(!(await pagina.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)), 'a 390 px no hay desbordamiento horizontal');
+    await pagina.screenshot({ path: `${SALIDA}/6-gratis-cupo-movil.png`, fullPage: true });
+    await ctx.close();
+  }
+  // 7. Tarjeta de conversión en la consola del administrador con plan Gratis.
+  {
+    const { ctx, pagina } = await preparar(browser, { estado: base, ancho: 1100, alto: 800 });
+    await pagina.goto(`${APP}/consola/planificacion`);
+    await pagina.getByTestId('tarjeta-planes').waitFor({ timeout: 90000 });
+    const t = await pagina.getByTestId('tarjeta-planes').innerText();
+    ok(/Profesional/.test(t) && /Completo/.test(t) && /Rondas de vigilancia/.test(t) && /Ausencias y saldos/.test(t), 'la tarjeta muestra lo bloqueado de Profesional y Completo');
+    ok(/registro de jornada y su exportación siguen disponibles/.test(t), 'y aclara que el registro de jornada y su exportación no se limitan');
+    ok((await pagina.getByRole('link', { name: 'Cambiar de plan' }).count()) === 1, 'con el botón que lleva a Facturación');
+    await pagina.screenshot({ path: `${SALIDA}/7-tarjeta-planes-escritorio.png` });
+    await ctx.close();
+    const m = await preparar(browser, { estado: { ...base, plan: 'profesional' }, ancho: 390, alto: 844 });
+    await m.pagina.goto(`${APP}/consola/planificacion`);
+    await m.pagina.getByTestId('tarjeta-planes').waitFor({ timeout: 90000 });
+    ok(!/Ausencias y saldos/.test(await m.pagina.getByTestId('tarjeta-planes').innerText()), 'con Profesional solo se enseña lo de Completo');
+    ok(!(await m.pagina.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)), 'la tarjeta no desborda a 390 px');
+    await m.pagina.screenshot({ path: `${SALIDA}/7-tarjeta-planes-movil.png` });
+    await m.ctx.close();
+  }
+  // 8. Panel de plataforma del plan Gratis (solo superadministrador).
+  {
+    const panel = {
+      politica: { dias_inactividad: 60, dias_aviso: 14, limite_empresas: 200, modo_limite: 'lista_espera', prueba_dias: 30, preguntas_ia_trabajador_mes: 5, exigir_identificador_fiscal: true, alerta_db_pct: 70, alerta_gratis_pct: 80, db_incluida_mb: 8192, coste_db_gb_mes_eur: 0.115, coste_almacen_gb_mes_eur: 0.021, actualizado_por: null, actualizado_en: '2026-12-17T00:00:00Z' },
+      resumen: { activas: 164, prueba: 3, durmientes: 41, lista_espera: 2, de_pago: 27, limite: 200 },
+      conversion: [{ mes: '2026-10', altas_gratis: 31, convertidas: 4 }, { mes: '2026-11', altas_gratis: 44, convertidas: 7 }],
+      base: { bytes: 6000000000, incluidos: 8589934592, pct: 69.8, medido_el: '2026-12-17' },
+      empresas: [
+        { tenant_id: 'a', nombre: 'Limpiezas Ejemplo SL', plan: 'gratis', estado_gratis: 'activa', motivo: null, estado_desde: '2026-10-01', ultima_actividad: '2026-12-16T00:00:00Z', trabajadores: 5, bytes_aprox: 52428800, fotos_bytes: 31457280, coste_estimado_eur_mes: 0.0116 },
+        { tenant_id: 'b', nombre: 'Mantenimientos Prueba', plan: 'gratis', estado_gratis: 'durmiente', motivo: 'inactividad', estado_desde: '2026-11-01', ultima_actividad: '2026-09-02T00:00:00Z', trabajadores: 2, bytes_aprox: 9437184, fotos_bytes: 0, coste_estimado_eur_mes: 0.001 },
+      ],
+      alertas: [{ id: '00000000-0000-4000-8000-000000000001', tipo: 'gratis_limite', creada_en: '2026-12-16T00:00:00Z', detalle: { activas: 164, limite: 200, pct: 82, umbral_pct: 80 } }],
+    };
+    const { ctx, pagina, peticiones } = await preparar(browser, { rol: 'superadmin', estado: base, rpc: { plataforma_gratis_panel: panel, plataforma_gratis_politica_guardar: panel.politica, plataforma_alerta_atender: true } });
+    await pagina.goto(`${APP}/plataforma/gratis`);
+    await pagina.getByTestId('resumen-gratis').waitFor({ timeout: 90000 });
+    ok((await pagina.getByTestId('n-activas').innerText()) === '164' && (await pagina.getByTestId('n-durmientes').innerText()) === '41', 'el panel muestra empresas activas y durmientes');
+    ok((await pagina.getByTestId('tabla-conversion').innerText()).includes('2026-11'), 'y la conversión por mes');
+    ok((await pagina.getByTestId('tabla-empresas').innerText()).includes('Limpiezas Ejemplo SL'), 'y el tamaño y coste estimado por empresa');
+    ok((await pagina.getByTestId('alertas').innerText()).includes('82 %'), 'y la alerta de empresas Gratis');
+    await pagina.screenshot({ path: `${SALIDA}/8-panel-plataforma-escritorio.png`, fullPage: true });
+    await pagina.getByLabel('Límite de empresas Gratis activas').fill('250');
+    await pagina.getByRole('button', { name: 'Guardar política' }).evaluate((b) => b.click());
+    await pagina.getByText('Política guardada').waitFor({ timeout: 30000 });
+    const g = peticiones.find((x) => x.ruta === 'plataforma_gratis_politica_guardar');
+    ok(g && g.p.limite_empresas === 250, 'guardar la política envía el nuevo límite');
+    await pagina.getByRole('button', { name: 'Marcar como atendida' }).evaluate((b) => b.click());
+    await new Promise((r) => setTimeout(r, 500));
+    ok(peticiones.some((x) => x.ruta === 'plataforma_alerta_atender'), 'atender una alerta llama a la función de plataforma');
+    await ctx.close();
+    const m = await preparar(browser, { rol: 'superadmin', estado: base, ancho: 390, alto: 844, rpc: { plataforma_gratis_panel: panel } });
+    await m.pagina.goto(`${APP}/plataforma/gratis`);
+    await m.pagina.getByTestId('resumen-gratis').waitFor({ timeout: 90000 });
+    ok(!(await m.pagina.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)), 'el panel no desborda a 390 px');
+    await m.pagina.screenshot({ path: `${SALIDA}/8-panel-plataforma-movil.png`, fullPage: true });
+    await m.ctx.close();
   }
 } finally {
   await browser.close();

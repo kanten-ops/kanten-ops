@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { IcoAviso, IcoCandado, IcoSalir } from "@/componentes/Iconos";
 import MenuConsola from "@/componentes/navegacion/MenuConsola";
 import CambiarRol from "@/componentes/altas/CambiarRol";
+import TarjetaPlanes from "@/componentes/consola/TarjetaPlanes";
 import { llamar } from "@/lib/api";
 import { ProveedorDatosConsola, useDatosConsola } from "@/lib/datos-consola";
 import { entradasConsola } from "@/lib/navegacion";
@@ -84,7 +85,7 @@ function Cascaron({ children }: { children: ReactNode }) {
       <nav id="menu-principal" className={`consola-lateral${cajon ? " abierto" : ""}`} aria-label="Principal">
         <MenuConsola entradas={entradas} ruta={ruta} abierto={cajon} onNavegar={cerrarCajon} />
       </nav>
-      <main className="consola-principal">{children}</main>
+      <main className="consola-principal">{perfil.rol === "admin_tenant" && perfil.mfa && ruta !== "/facturacion" ? <TarjetaPlanes /> : null}{children}</main>
     </div>
   );
 }
