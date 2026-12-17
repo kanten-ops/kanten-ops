@@ -28,7 +28,7 @@ const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const ruta = (idioma, camino) => (camino ? `/${idioma}/${camino}` : `/${idioma}`).replace(/\/?$/, "/");
 
 export function generarRobots(base) {
-  return `# Sitio en construcción en modo público: se permite indexar todo.\nUser-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`;
+  return `# Kanten Ops: se permite indexar todo el sitio.\nUser-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`;
 }
 
 export function generarSitemap(base, caminos = CAMINOS, idiomas = IDIOMAS) {
