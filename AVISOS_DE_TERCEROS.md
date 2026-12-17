@@ -104,3 +104,13 @@ RxDB (Apache-2.0) y Electric (Apache-2.0) sirvieron de modelo para la copia loca
 - **blader/humanizer** (MIT), Copyright (c) 2025 Siqi Chen, **agricidaniel/claude-seo** (MIT), Copyright (c) 2026 agricidaniel, y **nutlope/hallmark** (MIT), Copyright (c) 2026 Hallmark contributors: solo se aplicaron como criterio y lista de comprobación; no se copió código ni texto.
 - **heygen-com/hyperframes** (Apache-2.0): evaluado y no incorporado.
 - **Comparativa de precios**: los nombres Kronjop, Sesame HR y Jibble pertenecen a sus titulares y se citan para informar, con enlace a la fuente pública y fecha de consulta.
+
+## App nativa de iPhone y Android: plugins de Capacitor (paso 3, 17-12-2026)
+
+Todas las licencias se leyeron del archivo LICENSE de cada paquete instalado (versiones exactas de la línea 8, compatible con Capacitor 8.6.3).
+
+- **Capacitor** `@capacitor/core`, `android`, `ios` y `cli` 8.6.3 (MIT), Copyright Ionic y colaboradores. Contenedor de la app.
+- **@capacitor-community/sqlite** 8.1.1 (MIT), Copyright (c) 2020-2024 Quéau Jean Pierre. Base local de la app nativa; trae **SQLCipher** (BSD, Zetetic) y, en iPhone, **ZIPFoundation** (MIT). Aviso del propio plugin: SQLCipher puede exigir una autoclasificación anual de exportación de cifrado en EE. UU. al publicar; se anota para el momento de la publicación (D-065).
+- **@capacitor/geolocation** 8.2.6, **@capacitor/local-notifications** 8.3.1 y **@capacitor/push-notifications** 8.1.3 (MIT), Copyright Ionic.
+- **@capgo/capacitor-nfc** 8.3.12, **@capgo/capacitor-app-attest** 8.2.21 y **@capgo/capacitor-android-kiosk** 8.3.5 (**MPL-2.0**, Mozilla Public License 2.0), de Capgo. Se usan **sin modificar**, como dependencias de npm (D-066: la MPL-2.0 se trata como la LGPL de D-045). Obligación de la MPL-2.0: los archivos del propio plugin siguen bajo la MPL-2.0 y su código fuente está en https://github.com/Cap-go; el código de Kanten que los usa no queda sujeto a ella. Si algún día hubiera que cambiar un archivo del plugin, ese cambio se publicaría o se reimplementaría el plugin.
+- **html5-qrcode** (Apache-2.0), ya listado: sigue siendo el lector de QR dentro del WebView. No se instaló el plugin de escáner de OutSystems ni el de ML Kit: no hacía falta y las condiciones de ML Kit de Google no se han leído.

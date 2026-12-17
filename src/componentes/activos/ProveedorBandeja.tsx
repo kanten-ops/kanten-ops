@@ -5,9 +5,8 @@
 // ruta del día) para consultarlo sin conexión. Comparte almacén, clave y bloqueo con la cola de fichajes.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Bandeja, type Clasificador, type OperacionApartada } from "@/activos/bandeja";
-import { crearAlmacenIndexedDb } from "@/plataforma/almacen-indexeddb";
+import { crearAlmacenLocal, crearClaveLocal } from "@/plataforma/seleccion";
 import { crearBloqueoNavegador } from "@/plataforma/bloqueo";
-import { crearClaveWebCrypto } from "@/plataforma/clave-webcrypto";
 import { aErrorApi, llamar } from "@/lib/api";
 import { llamarFuncion } from "@/rondas/api";
 import { useConRed } from "@/lib/efectos";
@@ -55,8 +54,8 @@ export function ProveedorBandeja({ children }: { children: ReactNode }) {
   useEffect(() => {
     let vivo = true;
     const b = Bandeja.abrir({
-      almacen: crearAlmacenIndexedDb({ nombre: `kanten-bandeja-${perfil.usuario}` }),
-      clave: crearClaveWebCrypto(),
+      almacen: crearAlmacenLocal({ nombre: `kanten-bandeja-${perfil.usuario}` }),
+      clave: crearClaveLocal(),
       bloqueo: crearBloqueoNavegador(),
       nombre: perfil.usuario,
     });

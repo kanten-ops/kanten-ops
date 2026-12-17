@@ -22,6 +22,16 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>NFCReaderUsageDescription</key>
+	<string>Kanten usa el NFC solo para leer la placa de un punto de control o de un fichaje cuando acercas el teléfono. No guarda nada de la placa salvo el mensaje que la identifica.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Kanten usa la cámara solo cuando tocas «Escanear código» para leer el QR de un fichaje, un punto de control o una etiqueta, y para adjuntar la foto de un parte si lo pides.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Kanten mira dónde estás solo en el instante en que fichas, para comprobar que estás en tu centro de trabajo. No te sigue mientras te mueves ni con la app cerrada. Puedes fichar sin permitirlo.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

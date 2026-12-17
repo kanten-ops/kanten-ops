@@ -3,9 +3,8 @@
 // es el de su ficha y el transporte es la función api.registrar_fichaje de Supabase, que registra el
 // evento en el libro y lo liga al turno. El vínculo con el turno va aparte del contenido del evento
 // (cuyo contrato está cerrado) y se guarda en el teléfono con el mismo almacén atómico.
-import { crearAlmacenIndexedDb } from "../plataforma/almacen-indexeddb.ts";
+import { crearAlmacenLocal, crearClaveLocal } from "../plataforma/seleccion.ts";
 import { crearBloqueoNavegador } from "../plataforma/bloqueo.ts";
-import { crearClaveWebCrypto } from "../plataforma/clave-webcrypto.ts";
 import type { ProveedorAlmacen } from "../plataforma/tipos.ts";
 import { ColaEventos } from "./cola-eventos.ts";
 import type { DatosEvento } from "./contenido.ts";
@@ -72,13 +71,13 @@ export function abrirColaFichaje(o: OpcionesColaFichaje): Promise<ColaFichaje> {
 }
 
 async function montar(o: OpcionesColaFichaje): Promise<ColaFichaje> {
-  const almacen: ProveedorAlmacen = crearAlmacenIndexedDb({ nombre: `kanten-cola-${o.usuario}` });
+  const almacen: ProveedorAlmacen = crearAlmacenLocal({ nombre: `kanten-cola-${o.usuario}` });
   let deviceId = await almacen.obtener<string>(META, "device_id");
   if (!deviceId) {
     deviceId = uuidV4();
     await almacen.poner(META, "device_id", deviceId);
   }
-  const clave = crearClaveWebCrypto();
+  const clave = crearClaveLocal();
   const enc = new TextEncoder();
   const dec = new TextDecoder();
   const leerEvidencia = async (eventId: string): Promise<EvidenciaLocal | null> => {

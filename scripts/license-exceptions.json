@@ -34,5 +34,23 @@
     "licencia": "(MIT AND Zlib)",
     "motivo": "Dependencia de jszip (que la app usa para leer y escribir el contrato Word de nómina). MIT y Zlib son licencias permisivas sin copyleft; el aviso de copyright se conserva en AVISOS_DE_TERCEROS.md.",
     "alcance": "navegador: al leer y generar documentos Word (carga bajo demanda)"
+  },
+  {
+    "paquete": "@capgo/capacitor-nfc",
+    "licencia": "MPL-2.0",
+    "motivo": "Plugin de Capacitor para lectura de placas NFC. D-066: la MPL-2.0 se admite como la LGPL, solo como dependencia SIN modificar (copyleft por archivo: obliga a publicar cambios a los archivos del propio plugin, no al código de la app que lo usa). Si hiciera falta tocar el plugin se reimplementa. Se anota en AVISOS_DE_TERCEROS.md y en el catálogo de reutilización.",
+    "alcance": "aplicación nativa"
+  },
+  {
+    "paquete": "@capgo/capacitor-app-attest",
+    "licencia": "MPL-2.0",
+    "motivo": "Plugin de Capacitor para atestación del aparato (inerte tras interruptor). D-066: la MPL-2.0 se admite como la LGPL, solo como dependencia SIN modificar (copyleft por archivo: obliga a publicar cambios a los archivos del propio plugin, no al código de la app que lo usa). Si hiciera falta tocar el plugin se reimplementa. Se anota en AVISOS_DE_TERCEROS.md y en el catálogo de reutilización.",
+    "alcance": "aplicación nativa"
+  },
+  {
+    "paquete": "@capgo/capacitor-android-kiosk",
+    "licencia": "MPL-2.0",
+    "motivo": "Plugin de Capacitor para modo kiosco de Android (inerte tras interruptor). D-066: la MPL-2.0 se admite como la LGPL, solo como dependencia SIN modificar (copyleft por archivo: obliga a publicar cambios a los archivos del propio plugin, no al código de la app que lo usa). Si hiciera falta tocar el plugin se reimplementa. Se anota en AVISOS_DE_TERCEROS.md y en el catálogo de reutilización.",
+    "alcance": "aplicación nativa"
   }
 ]

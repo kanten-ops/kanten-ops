@@ -1,7 +1,6 @@
 // Apertura de los almacenes sin red de una cuenta: una base local cifrada por cuenta y navegador, con
 // la clave WebCrypto no exportable que ya usa la cola de fichajes.
-import { crearAlmacenIndexedDb } from "../plataforma/almacen-indexeddb.ts";
-import { crearClaveWebCrypto } from "../plataforma/clave-webcrypto.ts";
+import { crearAlmacenLocal, crearClaveLocal } from "../plataforma/seleccion.ts";
 import type { ProveedorAlmacen, ProveedorClave } from "../plataforma/tipos.ts";
 import type { ClienteKanten } from "../lib/supabase.ts";
 import { crearEnviador } from "./envio.ts";
@@ -29,8 +28,8 @@ export function abrirSinRed(usuario: string, cliente: Pick<ClienteKanten, "rpc">
   let p = abiertos.get(usuario);
   if (!p) {
     p = (async () => {
-      const a = almacen ?? crearAlmacenIndexedDb({ nombre: `kanten-sinred-${usuario}` });
-      const k = clave ?? (claveUnica ??= crearClaveWebCrypto());
+      const a = almacen ?? crearAlmacenLocal({ nombre: `kanten-sinred-${usuario}` });
+      const k = clave ?? (claveUnica ??= crearClaveLocal());
       return { instantaneas: new AlmacenInstantaneas(a, k), mutaciones: await ColaMutaciones.abrir({ almacen: a, clave: k, enviador: crearEnviador(cliente) }) };
     })().catch((e) => { abiertos.delete(usuario); throw e; });
     abiertos.set(usuario, p);

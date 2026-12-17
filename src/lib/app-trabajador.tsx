@@ -25,6 +25,7 @@ import type { ConfigFichaje, MetodoFichaje } from "../fichaje/tipos";
 import type { EvidenciaLocal } from "../cola/cola-sesion";
 import { useSesionLista } from "./sesion";
 import { configuracionSupabase } from "./supabase";
+import { posicionPuntual } from "../plataforma/ubicacion";
 import type { Ausencia, MiTurno, SedePerfil, Tramo, TrabajadorPerfil } from "./tipos";
 
 export interface SaldoAusencia { categoria: string; saldo: number }
@@ -106,14 +107,8 @@ interface ValorApp {
 const Contexto = createContext<ValorApp | null>(null);
 
 function obtenerPosicion(tiempoMs = 8000): Promise<Posicion | null> {
-  return new Promise((resolver) => {
-    if (typeof navigator === "undefined" || !navigator.geolocation) return resolver(null);
-    navigator.geolocation.getCurrentPosition(
-      (p) => resolver({ latitud: p.coords.latitude, longitud: p.coords.longitude, precisionM: Math.round(p.coords.accuracy) }),
-      () => resolver(null),
-      { enableHighAccuracy: true, timeout: tiempoMs, maximumAge: 30_000 },
-    );
-  });
+  // Solo en el instante de fichar. En la app nativa la lee el plugin de geolocalización; sin permiso devuelve null y se ficha sin posición.
+  return posicionPuntual(tiempoMs, 30_000);
 }
 
 export function ProveedorApp({ children }: { children: ReactNode }) {
