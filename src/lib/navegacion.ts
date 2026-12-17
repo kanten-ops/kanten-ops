@@ -50,6 +50,7 @@ export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
   { href: "/consola/conocimiento", texto: "Conocimiento", icono: "libro", grupo: "Conocimiento y asistente", atajo: "k", palabras: "manuales base guías" },
   { href: "/consola/asistente", texto: "Asistente", icono: "chat", grupo: "Conocimiento y asistente", modulo: "asistente_ia", palabras: "ia preguntas chat" },
   { href: "/consola/asistente/correo", texto: "Correo de avisos", icono: "correo", grupo: "Conocimiento y asistente", modulo: "asistente_ia", roles: ["admin_tenant"], palabras: "email notificaciones" },
+  { href: "/consola/asistente/externo", texto: "Asistente externo", icono: "chat", grupo: "Conocimiento y asistente", modulo: "asistente_ia", roles: ["admin_tenant"], palabras: "ia busqueda fuera internet proveedor clave limites advertencia riesgo" },
   { href: "/consola/sedes", texto: "Sedes y zonas", icono: "sede", grupo: "Ajustes", palabras: "centros ubicaciones geocerca" },
   { href: "/facturacion", texto: "Facturación", icono: "tarjeta", grupo: "Ajustes", roles: ["admin_tenant"], palabras: "plan suscripción pagos módulos" },
 ];

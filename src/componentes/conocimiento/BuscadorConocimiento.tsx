@@ -10,6 +10,8 @@ import type { Origen, ServicioConocimiento } from "../../conocimiento/servicio";
 import { NOMBRE_SECTOR, SECTORES, type Resultado } from "../../conocimiento/tipos";
 import { T } from "../../conocimiento/textos";
 import estilos from "./conocimiento.module.css";
+import BusquedaExterna from "../asistente/BusquedaExterna";
+import type { PuertosExterno } from "../asistente/puertos-externo";
 
 interface Props {
   servicio: ServicioConocimiento;
@@ -18,11 +20,13 @@ interface Props {
   /** Ruta base del visor, sin barra final: /app/conocimiento o /consola/conocimiento. */
   base: string;
   puesto?: string | null;
+  /** Búsqueda fuera de la base (módulo asistente_ia). */
+  externo?: PuertosExterno;
 }
 
 const ORIGEN: Record<Resultado["origen"], string> = { plataforma: T.origenPlataforma, propio: T.origenPropio, adaptado: T.origenAdaptado };
 
-export default function BuscadorConocimiento({ servicio, biblioteca, conRed, base, puesto = null }: Props) {
+export default function BuscadorConocimiento({ servicio, biblioteca, conRed, base, puesto = null, externo }: Props) {
   const [pestana, setPestana] = useState<"biblioteca" | "asignados">("biblioteca");
   const [consulta, setConsulta] = useState("");
   const [sector, setSector] = useState<string | null>(null);
@@ -111,7 +115,12 @@ export default function BuscadorConocimiento({ servicio, biblioteca, conRed, bas
       {pestana === "asignados" && !asig.disponible ? <Aviso tipo="info">{T.asignadosSinRed}</Aviso> : null}
 
       {lista.length === 0 ? (
-        <div className="vacio">{pestana === "asignados" && asig.disponible ? T.asignadosVacio : T.sinResultados}</div>
+        <>
+          <div className="vacio">{pestana === "asignados" && asig.disponible ? T.asignadosVacio : T.sinResultados}</div>
+          {pestana === "biblioteca" && externo && consulta.trim().length >= 5 ? (
+            <BusquedaExterna key={consulta.trim()} pregunta={consulta.trim()} puertos={externo} baseConocimiento={base} conRed={conRed} />
+          ) : null}
+        </>
       ) : (
         <ul className={estilos.lista} data-testid="resultados-conocimiento">
           {lista.map((r) => (

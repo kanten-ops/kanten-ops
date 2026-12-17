@@ -214,3 +214,12 @@ Documentación del fabricante leída el 17-12-2026 (ninguna publica el diseño d
 | `shadcn-ui/ui` | MIT (shadcn) | Solo estudiado, sin copiar código: `apps/v4/registry/new-york-v4/ui/sidebar.tsx` (menú que se convierte en hoja en móvil, atajo de teclado, estado activo por entrada, ancho por variable CSS). Se reescribió sin Radix ni Tailwind (D-REJ-21). | `src/lib/navegacion.ts`, `src/componentes/navegacion/` |
 | `mantinedev/mantine` | MIT (Vitaly Rtishchev) | Solo estudiado: `NavLink` (grupos plegables con aria-expanded y aria-controls) y `AppShell` (barra lateral que se pliega y cajón en pantallas estrechas). | `src/componentes/navegacion/MenuConsola.tsx` |
 
+
+### Asistente externo (IA-EXTERNA, D-IA-1 a D-IA-14, 17-12-2026)
+
+| Proyecto o fuente | Licencia | Qué se hizo | Dónde |
+|---|---|---|---|
+| `vercel/ai` (`ai` 7.0.186 y los paquetes `@ai-sdk/google`, `@ai-sdk/anthropic`, `@ai-sdk/openai-compatible`) | Apache-2.0, Copyright 2023 Vercel, Inc. (leído en `LICENSE` y en cada `package.json`) | Adoptado como dependencia de la función de borde: capa de proveedores intercambiable, búsqueda con fuentes citadas (Google y Anthropic) y servicio compatible con OpenAI | `supabase/functions/_shared/ia_externa_proveedores.ts`, `supabase/functions/asistente-externo/index.ts` |
+| `ItzCrazyKns/Perplexica` | MIT, Copyright (c) 2026 ItzCrazyKns | Estudiado y reescrito, sin copiar código ni texto: clasificador pequeño, recuperación y redacción con citas [n] solo de fuentes existentes | `_shared/ia_externa_proveedores.ts` (instrucciones y recuperación con SearXNG), `_shared/ia_externa_riesgo.ts` (clasificador) |
+| SearXNG | AGPL-3.0 | Solo se llama por HTTP si la empresa lo indica; no se incorpora código | `_shared/ia_externa_proveedores.ts` |
+| Gemini de pago (Búsqueda de Google), Claude (búsqueda web), DeepSeek | Términos de servicio | Se admiten los dos primeros con clave de pago de la empresa; DeepSeek no se incluye (datos en China, investigaciones europeas). Investigación del coordinador, no repetida | D-IA-3 |

@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Fragment, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Aviso from "../ui/Aviso";
 import { dividirConCitas, type ErrorAsistente, type FuenteRespuesta, type PropuestaRespuesta, type RespuestaAsistente } from "../../asistente/cliente-asistente";
 import { LectorVoz, motorDelNavegador } from "../../conocimiento/voz";
 import { T } from "../../conocimiento/textos";
 import estilos from "../conocimiento/conocimiento.module.css";
+import BusquedaExterna from "./BusquedaExterna";
+import type { PuertosExterno } from "./puertos-externo";
 
 export interface PuertosChat {
   preguntar: (p: { pregunta: string; conversacion_id?: string; historial: { role: "user" | "assistant"; text: string }[] }) => Promise<RespuestaAsistente | ErrorAsistente>;
@@ -19,6 +21,8 @@ interface Mensaje {
   fuentes?: FuenteRespuesta[];
   propuestas?: PropuestaRespuesta[];
   error?: boolean;
+  /** Pregunta sin respuesta en la base: debajo se ofrece buscar fuera. */
+  preguntaExterna?: string;
 }
 
 interface Props {
@@ -27,9 +31,11 @@ interface Props {
   baseConocimiento: string;
   /** En la consola el cuadro de entrada no se pega al borde inferior. */
   enConsola?: boolean;
+  /** Búsqueda fuera de la base (módulo asistente_ia): si falta, no se ofrece. */
+  externo?: PuertosExterno;
 }
 
-export default function ChatAsistente({ puertos, baseConocimiento, enConsola = false }: Props) {
+export default function ChatAsistente({ puertos, baseConocimiento, enConsola = false, externo }: Props) {
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [texto, setTexto] = useState("");
   const [esperando, setEsperando] = useState(false);
@@ -50,7 +56,7 @@ export default function ChatAsistente({ puertos, baseConocimiento, enConsola = f
     setEsperando(false);
     if (r.ok) {
       setConversacion(r.conversacion_id);
-      setMensajes((l) => [...l, { quien: "asistente", texto: r.respuesta, fuentes: r.fuentes, propuestas: r.propuestas }]);
+      setMensajes((l) => [...l, { quien: "asistente", texto: r.respuesta, fuentes: r.fuentes, propuestas: r.propuestas, preguntaExterna: externo && r.fuentes.length === 0 && r.propuestas.length === 0 ? pregunta : undefined }]);
     } else {
       setMensajes((l) => [...l, { quien: "asistente", texto: r.error === "asistente_sin_configurar" ? T.sinClave : r.mensaje, error: true }]);
     }
@@ -91,7 +97,8 @@ export default function ChatAsistente({ puertos, baseConocimiento, enConsola = f
 
       <div className={estilos.chat} aria-live="polite" data-testid="mensajes-chat">
         {mensajes.map((m, i) => (
-          <div key={i} className={`${estilos.burbuja} ${m.quien === "yo" ? estilos.burbujaYo : estilos.burbujaAsistente}`}>
+          <Fragment key={i}>
+          <div className={`${estilos.burbuja} ${m.quien === "yo" ? estilos.burbujaYo : estilos.burbujaAsistente}`}>
             {m.error ? <Aviso tipo="aviso">{m.texto}</Aviso> : m.quien === "yo" ? m.texto : (
               <>
                 <div>{dividirConCitas(m.texto).map((s, j) => (s.tipo === "texto" ? <span key={j}>{s.texto}</span> : cita(s.marca, s.ref, `c${j}`, m.fuentes?.find((f) => f.ref === s.ref)?.etiqueta)))}</div>
@@ -125,6 +132,8 @@ export default function ChatAsistente({ puertos, baseConocimiento, enConsola = f
               </>
             )}
           </div>
+          {m.preguntaExterna && externo ? <BusquedaExterna pregunta={m.preguntaExterna} puertos={externo} baseConocimiento={baseConocimiento} permitirAuto /> : null}
+          </Fragment>
         ))}
         {esperando ? <p role="status" className="suave">{T.pensando}</p> : null}
       </div>

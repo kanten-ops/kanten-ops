@@ -72,3 +72,9 @@ Texto de la licencia MIT, común a las tres: se concede permiso, sin cargo, para
 
 ### Estudiados sin copiar código
 RxDB (Apache-2.0) y Electric (Apache-2.0) sirvieron de modelo para la copia local y la cola de escrituras; Gauzy (AGPL-3.0), Horilla (LGPL-2.1) y solidtime (AGPL-3.0) para el diseño de la importación y de las invitaciones. No se incorporó ningún código de ellos.
+
+## Asistente externo (bloque IA-EXTERNA)
+
+- **Vercel AI SDK** (`ai` 7.0.186, `@ai-sdk/google` 4.0.129, `@ai-sdk/anthropic` 4.0.112, `@ai-sdk/openai-compatible` 3.0.97), licencia Apache-2.0, Copyright 2023 Vercel, Inc. https://github.com/vercel/ai. Dependencias de la función de borde `asistente-externo` (importadas con `npm:` bajo Deno, no incluidas en la aplicación web). Adoptadas sin modificar; de su repositorio se tomaron como forma de prueba las respuestas de ejemplo de `packages/anthropic/src/__fixtures__/anthropic-web-search-tool.1.json` (estructura de los bloques `server_tool_use`, `web_search_tool_result` y `citations`), reescritas con datos ficticios en `scripts/e2e-ia/proveedor-simulado.mjs`.
+- **Perplexica** (MIT), Copyright (c) 2026 ItzCrazyKns. https://github.com/ItzCrazyKns/Perplexica. Solo se estudió el patrón de clasificador pequeño, recuperación y redacción con citas numeradas (`src/lib/prompts/search/classifier.ts` y `writer.ts`); los textos y el código están escritos de nuevo en español, sin copia.
+- **SearXNG** (AGPL-3.0): no se incorpora código. La función de borde puede llamar por HTTP a una instancia que la empresa indique, como a cualquier servicio externo.

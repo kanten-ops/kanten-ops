@@ -26,10 +26,16 @@ export default defineConfig([
     // Punto de entrada de la función de borde del asistente (Deno, importaciones npm:). Su lógica
     // está en supabase/functions/_shared/asistente.ts, que sí se analiza.
     "supabase/functions/asistente/**",
+    // Función de borde del asistente externo y sus adaptadores del Vercel AI SDK (Deno, importaciones npm:). Su lógica
+    // está en _shared/ia_externa_*.ts, que sí se analiza; los adaptadores se prueban bajo Deno con un proveedor simulado.
+    "supabase/functions/asistente-externo/**",
+    "supabase/functions/_shared/ia_externa_proveedores.ts",
+    "supabase/functions/_shared/ia_externa_proveedores.deno_test.ts",
     // Punto de entrada de la función de borde de la llave del teléfono (Deno). Su lógica está en _shared/passkey.ts.
     "supabase/functions/fichaje-passkey/**",
     "supabase/functions/fichaje-foto/**",
     "scripts/e2e-fichaje/deno-lanzador.ts",
+    "scripts/e2e-ia/deno-lanzador.ts",
     // Punto de entrada de la función de borde del archivo público de visitas (Deno). Su lógica está en _shared/archivo_publico.ts.
     "supabase/functions/publico-visita-archivo/**",
     "next-env.d.ts",
