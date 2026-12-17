@@ -5,7 +5,7 @@ import {
   calcularPedido, claveAjuste, claveAsiento, DATOS, ErrorPedido, interpretarClave, listaVigente, MERCADO_POR_DEFECTO, mercadoDePais,
   modulosDelCatalogo, modulosDelPlan, modulosEncendidos, planMinimoParaModulos, PLANES_DE_PAGO, todasLasLineas,
 } from './catalogo.ts';
-import { generarSemilla, FIN, INICIO } from '../../../../scripts/cobro-semilla.mjs';
+import { generarVerificacion, FIN, INICIO } from '../../../../scripts/cobro-verificacion.mjs';
 
 const lista = listaVigente(MERCADO_POR_DEFECTO)!;
 const base = (o: Partial<Parameters<typeof calcularPedido>[0]> = {}) => calcularPedido({ plan: 'profesional', modalidad: 'mensual', trabajadores: 10, ...o });
@@ -45,6 +45,8 @@ test('los precios con cifra del sitio coinciden con sitio/src/datos/precios.json
     const real = DATOS.modalidades.find((x) => x.id === m.id)!;
     assert.equal(m.mesesPagados, real.meses_pagados);
     assert.equal(m.mesesCubiertos, real.meses_cubiertos);
+    assert.deepEqual([...m.planes].sort(), [...real.planes].sort(), `planes de la modalidad ${m.id}`);
+    for (const p of real.planes) assert.equal((m.permanenciaMeses as Record<string, number>)[p], real.permanencia_por_plan[p] ?? 0, `permanencia ${m.id}/${p}`);
   }
   assert.match(sitio.iva, /sin IVA/i);
   assert.ok(!('centros' in sitio.ejemplo && 'base' in sitio), 'no quedan cifras por centro');
@@ -77,10 +79,11 @@ test('equivalencia plan a módulos: acumulativa y con Gratis igual a Esencial', 
   assert.equal(planMinimoParaModulos(['rondas']), 'completo');
 });
 
-test('la semilla de la migración es la generada desde datos_cobro.json', () => {
-  const sql = readFileSync(new URL('../../../migrations/20270105000100_precios_por_trabajador.sql', import.meta.url), 'utf8');
+test('la verificación pgTAP del estado final de la base de datos es la generada desde datos_cobro.json', () => {
+  // La migración 20270105000100 ya está aplicada y no se edita: lo que se compara es el estado tras toda la cadena.
+  const sql = readFileSync(new URL('../../../tests/database/19_cobro_datos.test.sql', import.meta.url), 'utf8');
   const dentro = sql.slice(sql.indexOf(INICIO), sql.indexOf(FIN) + FIN.length);
-  assert.equal(dentro, generarSemilla(DATOS));
+  assert.equal(dentro, generarVerificacion(DATOS));
 });
 
 test('claves de búsqueda y productos son únicos, estables e interpretables', () => {
@@ -95,8 +98,9 @@ test('claves de búsqueda y productos son únicos, estables e interpretables', (
   assert.deepEqual(interpretarClave(claveAjuste('trienal')), { tipo: 'ajuste', modalidad: 'trienal' });
   assert.equal(interpretarClave('kanten_base_centro_mensual'), null);
   assert.equal(interpretarClave(undefined), null);
-  // Completo no tiene precio mensual; trienal no es periódico.
-  assert.ok(!l.some((x) => x.lookup_key === claveAsiento('completo', 'mensual')));
+  // Completo también se ofrece en mensual (permanencia de 12 meses); trienal no es periódico.
+  assert.ok(l.some((x) => x.lookup_key === 'kanten_completo_trabajador_mensual'));
+  assert.ok(l.some((x) => x.lookup_key === claveAsiento('completo', 'mensual')));
   assert.equal(l.find((x) => x.lookup_key === claveAsiento('esencial', 'trienal'))!.intervalo, null);
   assert.equal(l.find((x) => x.lookup_key === claveAsiento('esencial', 'anual'))!.intervalo, 'year');
   assert.deepEqual(todasLasLineas('colombia'), []);
@@ -165,9 +169,19 @@ test('modalidad trienal: 25 % de descuento sobre 36 meses en un único pago, con
   assert.equal(t.minimo_periodo_centimos, 2900 * 27);
 });
 
-test('modalidad mensual: contrato mínimo de 6 meses, sin instalación y solo Esencial y Profesional', () => {
+test('modalidad mensual: permanencia por plan (6, 6 y 12 meses), sin instalación', () => {
+  assert.equal(base({ plan: 'esencial' }).permanencia_meses, 6);
   assert.equal(base().permanencia_meses, 6);
-  assert.throws(() => base({ plan: 'completo', modalidad: 'mensual' }), (e) => e instanceof ErrorPedido && /no está disponible para el plan Completo/.test(e.message));
+  const c = base({ plan: 'completo', trabajadores: 10 });
+  assert.equal(c.permanencia_meses, 12);
+  assert.equal(c.total_recurrente_centimos, 10 * 520);
+  // 3 trabajadores a 5,20 € no llegan al mínimo de 29 €: el ajuste lo completa también en Completo mensual.
+  const pocos = base({ plan: 'completo', trabajadores: 3 });
+  assert.equal(pocos.total_recurrente_centimos, 2900);
+  assert.ok(pocos.lineas.some((x) => x.lookup_key === claveAjuste('mensual')));
+  assert.equal(base({ plan: 'completo', modalidad: 'anual' }).permanencia_meses, 0);
+  assert.equal(base({ plan: 'completo', modalidad: 'trienal' }).permanencia_meses, 0);
+  assert.throws(() => base({ plan: 'gratis' }), ErrorPedido);
   assert.throws(() => base({ instalacion: 'guiada' }), (e) => e instanceof ErrorPedido && /no incluye instalación/.test(e.message));
   assert.doesNotThrow(() => base({ instalacion: 'autoservicio' }));
 });

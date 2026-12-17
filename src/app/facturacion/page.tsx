@@ -346,6 +346,7 @@ function Selector({ estado, suscripcion, alCambiar }: { estado: EstadoCobro; sus
                 <span>{T.unico}</span><span className="espacio" /><span data-testid="unico">{formatoDinero(pedido.total_unico_centimos, moneda)}</span>
               </div>
             ) : null}
+            {pedido.permanencia_meses > 0 ? <p className="pequeno suave" data-testid="permanencia-plan">{T.permanenciaPlan.replace("{meses}", String(pedido.permanencia_meses))}</p> : null}
             <p className="pequeno suave">Con tus {estado.trabajadores_activos} trabajadores activos de hoy. Si cambian, la factura se ajusta sola.</p>
           </div>
         ) : <p className="suave">No se puede calcular este pedido.</p>}

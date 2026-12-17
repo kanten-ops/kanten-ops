@@ -67,6 +67,17 @@ function montar(op: {
 
 const sesionStripe = (l: Llamada[]) => l.find((x) => x.ruta === '/v1/checkout/sessions')!;
 
+test('Checkout del plan Completo en mensual: precio kanten_completo_trabajador_mensual y permanencia de 12 meses', async () => {
+  const { d, llamadas, dbLlamadas } = montar();
+  const res = await crearCheckout('tok', { plan: 'completo', modalidad: 'mensual' }, d);
+  assert.equal(res.status, 200);
+  const s = sesionStripe(llamadas);
+  assert.equal(s.cuerpo.get('line_items[0][price]'), 'price_kanten_completo_trabajador_mensual');
+  assert.equal(s.cuerpo.get('line_items[0][quantity]'), '7');
+  assert.equal((res.cuerpo.pedido as { permanencia_meses: number }).permanencia_meses, 12);
+  assert.deepEqual(dbLlamadas, ['cliente:cus_NUEVO', `sesion:cs_test_1:completo:mensual:7:${7 * 520}:0`]);
+});
+
 test('Checkout mensual: cuenta los trabajadores en la base, crea el cliente y abre la sesión con el pedido calculado', async () => {
   const { d, llamadas, dbLlamadas } = montar();
   // El navegador intenta imponer 1 trabajador: se ignora, cuentan los de la base de datos (7).
@@ -141,7 +152,6 @@ test('Checkout: pedido no válido, suscripción ya vigente, catálogo sin crear 
   const m = montar();
   assert.equal((await crearCheckout('tok', { plan: 'esencial', modalidad: 'semanal' }, m.d)).status, 422);
   assert.equal((await crearCheckout('tok', { plan: 'gratis', modalidad: 'mensual' }, m.d)).cuerpo.error, 'pedido_no_valido');
-  assert.equal((await crearCheckout('tok', { plan: 'completo', modalidad: 'mensual' }, m.d)).cuerpo.error, 'pedido_no_valido');
   assert.equal((await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual', instalacion: 'guiada' }, m.d)).cuerpo.error, 'pedido_no_valido');
   const ya = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, montar({ ctx: ctxBase({ cliente: 'cus_1', suscripcion_estado: 'active', suscripcion: susBase() }) }).d);
   assert.equal(ya.status, 409);
@@ -216,6 +226,14 @@ test('Cambiar de plan: la permanencia impide bajar de plan o quitar complementos
   assert.equal((await cambiarSuscripcion('tok', { plan: 'completo', modalidad: 'anual' }, montar({ ctx: pre }).d)).cuerpo.error, 'cambio_no_disponible');
   assert.equal((await cambiarSuscripcion('tok', { plan: 'completo', modalidad: 'anual' }, montar().d)).cuerpo.error, 'sin_suscripcion');
   assert.equal((await cambiarSuscripcion('tok', { plan: 'completo', modalidad: 'trienal' }, montar({ ctx: ctxBase({ suscripcion_estado: 'active', suscripcion: susBase() }) }).d)).cuerpo.error, 'cambio_no_disponible');
+});
+
+test('Cancelar un Completo mensual dentro de sus 12 meses de permanencia programa la baja al terminar esta', async () => {
+  const hasta = new Date(Date.now() + 200 * 86400000);
+  const m = montar({ ctx: ctxBase({ plan: 'completo', suscripcion_estado: 'active', suscripcion: susBase({ plan: 'completo', permanencia_hasta: hasta.toISOString() }) }) });
+  const r = await cancelarSuscripcion('tok', { accion: 'cancelar' }, m.d);
+  assert.equal(r.cuerpo.por_permanencia, true);
+  assert.equal(m.llamadas.find((l) => l.metodo === 'POST')!.cuerpo.get('cancel_at'), String(Math.floor(hasta.getTime() / 1000)));
 });
 
 test('Cancelar: al final del periodo o, si hay permanencia, al terminar esta; y reanudar', async () => {

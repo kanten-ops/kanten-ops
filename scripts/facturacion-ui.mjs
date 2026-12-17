@@ -76,10 +76,16 @@ try {
     await pagina.locator('input[name=modalidad][value=mensual]').check();
     const total = () => pagina.getByTestId('total').innerText();
     ok(euros(await total()) === '29,00€', `con 5 trabajadores en Profesional mensual se aplica la mínima de 29 € (${await total()})`);
+    ok(/Contrato mínimo de 6 meses/.test(await pagina.getByTestId('permanencia-plan').innerText()), 'Profesional mensual avisa de 6 meses de permanencia');
     await pagina.locator('input[name=modalidad][value=anual]').check();
     ok(euros(await total()) === '290,00€', `anual: 10 meses por 12, mínimo 290 € (${await total()})`);
+    ok((await pagina.getByTestId('permanencia-plan').count()) === 0, 'la anual no lleva permanencia');
     await pagina.locator('input[name=plan][value=completo]').check();
-    ok((await pagina.locator('input[name=modalidad][value=mensual]').count()) === 0, 'Completo no ofrece la modalidad mensual');
+    ok((await pagina.locator('input[name=modalidad][value=mensual]').count()) === 1, 'Completo ya ofrece la modalidad mensual');
+    await pagina.locator('input[name=modalidad][value=mensual]').check();
+    ok(euros(await total()) === '29,00€', `Completo mensual con 5 trabajadores: 5 × 5,20 € = 26 € sube al mínimo de 29 € (${await total()})`);
+    ok(/Contrato mínimo de 12 meses/.test(await pagina.getByTestId('permanencia-plan').innerText()), 'Completo mensual avisa de 12 meses de permanencia');
+    await pagina.locator('input[name=modalidad][value=anual]').check();
     ok(euros(await total()) === '290,00€', `Completo anual con 5 trabajadores: 5 × 52 € = 260 € por debajo del mínimo (${await total()})`);
     await pagina.locator('input[name=modalidad][value=trienal]').check();
     ok(euros(await total()) === '783,00€', `trienal: mínimo 29 € × 27 = 783 € (${await total()})`);

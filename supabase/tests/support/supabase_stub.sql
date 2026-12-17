@@ -30,7 +30,9 @@ create schema if not exists auth;
 create table if not exists auth.users (
   id uuid primary key default gen_random_uuid(),
   email text,
-  raw_user_meta_data jsonb not null default '{}'::jsonb
+  raw_user_meta_data jsonb not null default '{}'::jsonb,
+  -- Supabase real lo actualiza al iniciar sesión; el cobro lo lee para saber si el administrador sigue activo.
+  last_sign_in_at timestamptz
 );
 
 create or replace function auth.jwt() returns jsonb

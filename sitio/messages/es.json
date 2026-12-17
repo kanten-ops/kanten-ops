@@ -900,6 +900,7 @@
     "porTrabajadorSufijo": "por trabajador y mes",
     "unico": "Instalación, pago único:",
     "ajuste": "Incluye {importe} para llegar a la facturación mínima.",
+    "permanencia": "Contrato mínimo de {meses} meses.",
     "ejemploTexto": "Una empresa de limpieza con {trabajadores} trabajadores en el plan {plan}, pagado mes a mes, pagaría {total} al mes, unos {porTrabajador} por trabajador.",
     "notas": [
       "Son precios de ejemplo para la maqueta y pueden cambiar por completo.",

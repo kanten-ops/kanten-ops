@@ -92,6 +92,16 @@ esperar "la suscripción cancelada de E conserva su estado" "$(q "select estado 
 esperar "la sesión de Checkout antigua abierta queda expirada" "$(q "select estado from cobro.sesion_checkout where stripe_session_id = 'cs_test_ANTIGUAA'")" "expirada"
 esperar "la completada se conserva" "$(q "select estado from cobro.sesion_checkout where stripe_session_id = 'cs_test_ANTIGUAB'")" "completada"
 
+# Cadena completa: las migraciones posteriores (segunda tanda de precios) se aplican encima sin cambiar lo asignado.
+PLAN_ANTES="$(q "select string_agg(tenant_id || ':' || plan, ',' order by tenant_id) from cobro.plan_tenant")"
+for f in "$MIG"/*.sql; do
+  [[ "$(basename "$f")" > "$PRECIOS" ]] || continue
+  "${P[@]}" -f "$f" >/dev/null 2>&1 || { "${P[@]}" -f "$f" 2>&1 | tail -5 >&2; fallo "la migración posterior $(basename "$f") falla sobre datos antiguos"; }
+done
+esperar "las migraciones posteriores no cambian el plan de ninguna empresa antigua" "$(q "select string_agg(tenant_id || ':' || plan, ',' order by tenant_id) from cobro.plan_tenant")" "$PLAN_ANTES"
+esperar "ninguna empresa antigua es durmiente ni está en lista de espera" "$(q "select count(*) from cobro.plan_tenant where estado_gratis <> 'activa'")" "0"
+esperar "y las evaluaciones diarias no duermen a quien no es Gratis, aunque lleve años sin actividad" "$(q "select (cobro.evaluar_gratis(now() + interval '400 days')) ->> 'durmientes_nuevas'")" "0"
+
 # B tiene 12 trabajadores y 2 centros: más de lo que admite Gratis. Sigue pudiendo crecer porque su plan es Esencial.
 "${P[@]}" -c "insert into core.trabajador (tenant_id) values ('$B'); insert into core.sede (tenant_id, nombre) values ('$B', 'Sede nueva')" >/dev/null
 esperar "B puede dar de alta a un trabajador y un centro más: no se le impone el límite de Gratis" "$(q "select cobro.trabajadores_activos('$B') || '/' || cobro.centros('$B')")" "13/3"
@@ -99,6 +109,7 @@ esperar "B puede dar de alta a un trabajador y un centro más: no se le impone e
 "${P[@]}" >/dev/null <<'SQL'
 begin;
 insert into core.tenant (id, nombre) values (md5('nueva')::uuid, 'Nueva');
+insert into cobro.identificador_fiscal (tenant_id, pais, normalizado, original) values (md5('nueva')::uuid, 'ES', 'B76543210', 'B-76543210');
 insert into plataforma.alta (tenant_id, referencia) values (md5('nueva')::uuid, 'contrato-nueva');
 commit;
 SQL

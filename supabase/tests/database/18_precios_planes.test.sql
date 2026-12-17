@@ -47,7 +47,9 @@ select is((select string_agg(concepto || ':' || referencia || '=' || importe_cen
 select is((select string_agg(id || ':' || meses_cubiertos || '/' || meses_pagados || '/' || permanencia_meses, ',' order by meses_cubiertos) from cobro.modalidad),
   'mensual:1/1/6,anual:12/10/0,trienal:36/27/0', 'modalidades: mensual con 6 meses de permanencia, anual 10 por 12, trienal 27 por 36');
 select is((select 36 * (1 - descuento_pct / 100) = meses_pagados from cobro.modalidad where id = 'trienal'), true, 'el 25 % de la trienal cuadra con los meses pagados');
-select is((select string_agg(plan, ',' order by plan) from cobro.modalidad_plan where modalidad = 'mensual'), 'esencial,profesional', 'la mensual no existe para Completo');
+select is((select string_agg(plan || ':' || permanencia_meses, ',' order by plan) from cobro.modalidad_plan where modalidad = 'mensual'), 'completo:12,esencial:6,profesional:6',
+  'la mensual existe en los tres planes: permanencia de 6 meses en Esencial y Profesional y de 12 en Completo');
+select is((select sum(permanencia_meses) from cobro.modalidad_plan where modalidad <> 'mensual'), 0::bigint, 'anual y trienal no tienen permanencia');
 select is((select trabajadores_incluidos || '/' || coalesce(maximo_trabajadores::text, '-') from cobro.paquete_instalacion where id = 'guiada'), '20/-', 'instalación guiada: hasta 20 trabajadores');
 select is((select maximo_trabajadores from cobro.paquete_instalacion where id = 'completa'), 50, 'instalación completa: hasta 50');
 select is((select a_presupuesto from cobro.paquete_instalacion where id = 'presencial'), true, 'presencial: a presupuesto');
@@ -135,6 +137,7 @@ select lives_ok(format($$insert into core.trabajador (tenant_id) select %L from 
 -- 4. Plan inicial de las altas nuevas y módulos de Gratis
 -- ---------------------------------------------------------------------------------------------
 insert into core.tenant (id, nombre) values (tests.id('tenant-f'), 'Empresa nueva F');
+insert into cobro.identificador_fiscal (tenant_id, pais, normalizado, original) values (tests.id('tenant-f'), 'ES', 'B12345674', 'B-12345674');
 insert into plataforma.alta (tenant_id, referencia) values (tests.id('tenant-f'), 'contrato-prueba-f');
 -- Como hace alta_cliente: después del alta da los módulos que pidió la plataforma.
 insert into core.modulo_tenant (tenant_id, modulo, activo) values (tests.id('tenant-f'), 'base_conocimiento', true), (tests.id('tenant-f'), 'rondas', true);

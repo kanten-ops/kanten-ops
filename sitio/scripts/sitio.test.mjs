@@ -77,6 +77,11 @@ test("precios de ejemplo: tres planes por trabajador, mínimos, modalidades, ins
   assert.equal(calcular(datos, "esencial", "mensual", 20, ["api_webhooks", "firma_avanzada"]).total, 20 * 1.49 + 19 + 9);
   assert.equal(calcular(datos, "profesional", "anual", 35, [], "guiada").instalacion, 149 + 15 * 2);
   assert.equal(calcular(datos, "profesional", "mensual", 35, [], "guiada").instalacion, 0, "la mensual no incluye instalación");
+  // Completo también se vende en mensual, con permanencia de 12 meses (6 en Esencial y Profesional).
+  assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").planes, ["esencial", "profesional", "completo"]);
+  assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").permanenciaMeses, { esencial: 6, profesional: 6, completo: 12 });
+  assert.equal(calcular(datos, "completo", "mensual", 10, []).total, 52);
+  assert.equal(calcular(datos, "completo", "mensual", 2, []).total, 29);
 });
 
 test("ningún texto ni componente escribe a mano el nombre provisional", () => {

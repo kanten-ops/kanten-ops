@@ -23,7 +23,9 @@ export interface PlanDatos {
 }
 export interface ModalidadDatos {
   id: string; nombre: string; descripcion: string; pago: 'suscripcion' | 'prepago'; intervalo: 'month' | 'year' | null;
-  meses_cubiertos: number; meses_pagados: number; descuento_pct: number | null; permanencia_meses: number;
+  meses_cubiertos: number; meses_pagados: number; descuento_pct: number | null;
+  /** Meses de contrato mínimo por plan (0: sin permanencia). */
+  permanencia_por_plan: Record<string, number>;
   planes: string[]; instalacion: boolean; factura: string;
 }
 export interface InstalacionDatos {
@@ -364,7 +366,7 @@ export function calcularPedido(p: PeticionPedido): Pedido {
     total_unico_centimos: unico, total_primera_factura_centimos: recurrente + unico,
     equivalente_mensual_centimos: Math.round(recurrente / mod.meses_cubiertos),
     trabajadores_cubiertos: mod.pago === 'prepago' ? p.trabajadores : null,
-    permanencia_meses: mod.permanencia_meses,
+    permanencia_meses: mod.permanencia_por_plan[p.plan] ?? 0,
   };
 }
 

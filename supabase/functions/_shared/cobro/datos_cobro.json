@@ -166,14 +166,14 @@
     {
       "id": "mensual",
       "nombre": "Mensual",
-      "descripcion": "Autogestionada, sin instalación y con contrato mínimo de 6 meses. Solo para Esencial y Profesional.",
+      "descripcion": "Autogestionada y sin instalación. Contrato mínimo de 6 meses en Esencial y Profesional y de 12 meses en Completo.",
       "pago": "suscripcion",
       "intervalo": "month",
       "meses_cubiertos": 1,
       "meses_pagados": 1,
       "descuento_pct": 0,
-      "permanencia_meses": 6,
-      "planes": ["esencial", "profesional"],
+      "permanencia_por_plan": { "esencial": 6, "profesional": 6, "completo": 12 },
+      "planes": ["esencial", "profesional", "completo"],
       "instalacion": false,
       "factura": "Una factura cada mes."
     },
@@ -186,7 +186,7 @@
       "meses_cubiertos": 12,
       "meses_pagados": 10,
       "descuento_pct": null,
-      "permanencia_meses": 0,
+      "permanencia_por_plan": { "esencial": 0, "profesional": 0, "completo": 0 },
       "planes": ["esencial", "profesional", "completo"],
       "instalacion": true,
       "factura": "Una sola factura al año."
@@ -200,7 +200,7 @@
       "meses_cubiertos": 36,
       "meses_pagados": 27,
       "descuento_pct": 25,
-      "permanencia_meses": 0,
+      "permanencia_por_plan": { "esencial": 0, "profesional": 0, "completo": 0 },
       "planes": ["esencial", "profesional", "completo"],
       "instalacion": true,
       "factura": "Una sola factura por los tres años."

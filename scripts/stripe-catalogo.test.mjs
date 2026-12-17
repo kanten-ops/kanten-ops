@@ -74,6 +74,10 @@ test('crea los productos y precios por trabajador, y repetirlo no duplica nada',
     assert.equal(asiento.recurring.interval, 'month');
     assert.equal(st.precios.find((p) => p.lookup_key === 'kanten_profesional_trabajador_anual').recurring.interval, 'year');
     assert.equal(st.precios.find((p) => p.lookup_key === 'kanten_profesional_trabajador_anual').unit_amount, 3200);
+    const completoMensual = st.precios.find((p) => p.lookup_key === 'kanten_completo_trabajador_mensual');
+    assert.equal(completoMensual.unit_amount, 520);
+    assert.equal(completoMensual.recurring.interval, 'month');
+    assert.ok(st.precios.find((p) => p.lookup_key === 'kanten_ajuste_minimo_mensual'), 'el ajuste mensual cubre también el mínimo de 29 € de Completo');
     const trienal = st.precios.find((p) => p.lookup_key === 'kanten_completo_trabajador_trienal');
     assert.equal(trienal.recurring, null, 'la trienal es un cobro único');
     assert.equal(trienal.unit_amount, 520 * 27);

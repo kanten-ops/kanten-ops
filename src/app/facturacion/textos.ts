@@ -15,6 +15,7 @@ export const T = {
   proximaFacturaAyuda: "Sin IVA. Cambia si das de alta o de baja a trabajadores antes de la renovación.",
   pagadoHasta: "Pagado hasta",
   permanencia: "Permanencia hasta",
+  permanenciaPlan: "Contrato mínimo de {meses} meses con este plan: hasta entonces solo se puede subir de plan o añadir complementos.",
   renovacion: "Próxima renovación",
   finalizaEl: "Finaliza el",
   cancelaAlFinal: "Se cancelará al final del periodo y la empresa pasará al plan Gratis.",

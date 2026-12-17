@@ -2,7 +2,7 @@
 export interface DatosCalculo {
   planes: { id: string; precioTrabajadorMes: number }[];
   minimoMes: Record<string, number>;
-  modalidades: { id: string; nombre: string; mesesCubiertos: number; mesesPagados: number; planes: string[] }[];
+  modalidades: { id: string; nombre: string; mesesCubiertos: number; mesesPagados: number; planes: string[]; permanenciaMeses?: Record<string, number> }[];
   complementos: { id: string; precioMes: number }[];
   instalacion: { id: string; precio?: number; trabajadoresIncluidos?: number; trabajadorExtra?: number }[];
 }
