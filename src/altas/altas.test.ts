@@ -10,6 +10,7 @@ import { problemasDeMapeo, proponerMapeo } from "./mapeo.ts";
 import { clave, correoValido, nombreDesdeCorreo, normalizarTelefonos, separarNombre } from "./normalizar.ts";
 import { qrSvg } from "./qr.ts";
 import { agruparPorEmpresa, filasParaEnviar, resumir, validarFilas, type OpcionesValidacion } from "./validar.ts";
+import { claveDerivada } from "./cliente-altas.ts";
 import { asignarDestinos, aRegla, borradorInicial, codificarDestino, contarPorDestino, problemasDeRegla, valoresDistintos } from "./reparto.ts";
 
 const enc = (s: string) => new TextEncoder().encode(s);
@@ -255,4 +256,12 @@ test("validar con reparto: sin destino se omite, el mismo correo en dos empresas
   assert.deepEqual([...g.keys()].sort(), ["e1", "e2"]);
   const env = filasParaEnviar(r);
   assert.deepEqual(env.map((f) => (f as { sede_id?: string }).sede_id), ["s1", "s2"]);
+});
+
+test("la clave de idempotencia por empresa se deriva de la del conjunto: estable, distinta por empresa y con forma de uuid", async () => {
+  const a = await claveDerivada("11111111-1111-4111-8111-111111111111", "e1");
+  assert.equal(a, await claveDerivada("11111111-1111-4111-8111-111111111111", "e1"));
+  assert.notEqual(a, await claveDerivada("11111111-1111-4111-8111-111111111111", "e2"));
+  assert.notEqual(a, await claveDerivada("22222222-1111-4111-8111-111111111111", "e1"));
+  assert.match(a, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
 });

@@ -6,6 +6,7 @@
 // incluida; solo el servidor de datos (54510) depende de la red. Se comprueba que no hay service worker ni cachés, que la app
 // abre sin red con la planificación guardada cifrada, y que una solicitud hecha sin red llega una sola vez al volver.
 // Se ejecuta tras construir con: NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54510 NEXT_PUBLIC_SUPABASE_ANON_KEY=... npm run build:app
+import { irMas } from "../menu.mjs";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
 import { chromium, contextoMovil, CLAVE, foto, id, ok, sql, terminar } from "./comun.mjs";
@@ -70,7 +71,7 @@ try {
   ok(nAus() === antes, "una solicitud hecha sin red queda guardada y pendiente");
   await ctx.setOffline(false);
   for (let i = 0; i < 80 && nAus() < antes + 1; i++) await page.waitForTimeout(250);
-  await page.getByRole("link", { name: /Cuenta/ }).first().click();
+  await irMas(page, "Cuenta");
   await page.getByRole("button", { name: "Enviar ahora" }).click().catch(() => {});
   await page.waitForTimeout(3000);
   ok(nAus() === antes + 1, "al volver la red llega UNA sola vez");

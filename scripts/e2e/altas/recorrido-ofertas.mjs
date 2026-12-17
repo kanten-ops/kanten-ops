@@ -7,7 +7,8 @@
 //   2. Luis ve la oferta, corta la red, la acepta (queda pendiente) y al volver la red la aceptación llega UNA vez,
 //      también con la primera respuesta perdida.
 // Datos sintéticos. Capturas a 390 px con deviceScaleFactor 2.
-import { BASE, chromium, contextoMovil, entrar, foto, id, ok, sql, terminar } from "./comun.mjs";
+import { irMas } from "../menu.mjs";
+import { chromium, contextoMovil, entrar, foto, id, ok, sql, terminar } from "./comun.mjs";
 
 const A = id("tenant-a");
 const nOfertas = () => Number(sql(`select count(*) from l4.oferta where tenant_id = '${A}'`));
@@ -20,7 +21,7 @@ async function irAIntercambios(page) {
   await page.getByRole("heading", { name: "Intercambios" }).waitFor();
 }
 async function enviarAhora(page) {
-  await page.getByRole("link", { name: /Cuenta/ }).first().click();
+  await irMas(page, "Cuenta");
   await page.getByRole("button", { name: "Enviar ahora" }).click();
 }
 async function controlado(page) {
