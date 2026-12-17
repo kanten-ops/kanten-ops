@@ -12,8 +12,8 @@
 .tareas { width: 100%; font-family: inherit; min-height: 96px; }
 .tablaPropuesta td, .tablaPropuesta th { padding: 6px 10px; }
 .puntos { font-variant-numeric: tabular-nums; }
-.dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
-.dia { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1.5px solid var(--linea); border-radius: 10px; background: #fff; font-weight: 600; }
+.dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; }
+.dia { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; white-space: nowrap; padding: 6px 10px; border: 1.5px solid var(--linea); border-radius: 10px; background: #fff; font-weight: 600; }
 .diaMarcado { border-color: var(--acento); background: var(--acento-suave); }
 .pestanas { display: flex; gap: 6px; flex-wrap: wrap; }
 .panel { display: flex; flex-direction: column; gap: 12px; }

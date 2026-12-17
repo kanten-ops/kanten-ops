@@ -189,10 +189,10 @@ export default function Planificacion() {
         </div>
         <div className="espacio" />
         <div className="fila">
-          <button className="btn btn-icono" aria-label="Semana anterior" onClick={() => setDesde(sumarDias(desde, -7))}><IcoFlechaIzq /></button>
+          <button className="btn btn-icono" aria-label="Semana anterior" onClick={() => { setAviso(""); setDesde(sumarDias(desde, -7)); }}><IcoFlechaIzq /></button>
           <strong data-testid="rango-semana" style={{ minWidth: 168, textAlign: "center" }}>{rangoSemana(desde)}</strong>
-          <button className="btn btn-icono" aria-label="Semana siguiente" onClick={() => setDesde(sumarDias(desde, 7))}><IcoFlechaDer /></button>
-          <button className="btn" onClick={() => setDesde(lunesDe(hoy))}>Hoy</button>
+          <button className="btn btn-icono" aria-label="Semana siguiente" onClick={() => { setAviso(""); setDesde(sumarDias(desde, 7)); }}><IcoFlechaDer /></button>
+          <button className="btn" onClick={() => { setAviso(""); setDesde(lunesDe(hoy)); }}>Hoy</button>
         </div>
         {puedeEditar ? (
           <>

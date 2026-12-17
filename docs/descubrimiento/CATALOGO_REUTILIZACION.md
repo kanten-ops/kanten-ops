@@ -114,3 +114,19 @@ Studio Admin (`arhamkhnz/next-shadcn-admin-dashboard`), MIT leída en su LICENSE
 | `@supabase/supabase-js` 2.120.1 | MIT | Adoptar como cliente del navegador, solo con URL y clave anónima |
 | PostgREST 12.2.8 | MIT | Solo para pruebas locales de extremo a extremo; no entra en el producto |
 | Rejilla semanal, hora local de sede, geocerca, cola con vínculo de turno | Propios | Construir (el catálogo ya decía que no existe componente de calendario de turnos) |
+
+## Planificación completa (bloque rejilla, D-REJ-1 a D-REJ-11, 17-12-2026)
+
+Licencias leídas de los archivos LICENSE de los clones en `/home/user/ref/` el 17-12-2026.
+
+| Proyecto | Licencia | Uso | Dónde |
+|---|---|---|---|
+| `timefold-solver` y `timefold-quickstarts` (ejemplo de turnos de empleados) | Apache-2.0 | Adaptado: el conjunto de restricciones de `use-cases/employee-scheduling/.../EmployeeScheduleConstraintProvider.java` se reimplementó en TypeScript. No se copió código | `src/planificacion/solver/` |
+| `clauderic/dnd-kit` | MIT | Ya era dependencia (`@dnd-kit/core`); se sigue usando para arrastrar turnos en la rejilla, sin cambios | `src/componentes/planificacion/` |
+| `namespace-ee/react-calendar-timeline` | MIT | Solo estudiado (vista de línea de tiempo por recurso); no se incorporó | n/a |
+| `jorani/jorani` | MIT | Adaptado el modelo (tipos de permiso, derechos con vigencia y arrastre, media jornada, festivos y días de contrato, estados) escrito de nuevo en SQL; no se copió código PHP (`legacy/application/models/Leaves_model.php`, `Entitleddays_model.php`, `Types_model.php`, `Dayoffs_model.php`, `Contracts_model.php`) | `supabase/migrations/20261223000100_planificacion_completa.sql` |
+| `PapaParse` | MIT | Estudiada la regla `escapeFormulae` del CSV; reescrita | `src/planificacion/exportar.ts` |
+| `exceljs` | MIT | Probado y retirado: una dependencia transitiva (`buffers`) no declara licencia (D-REJ-10). Excel con escritor propio | `src/planificacion/xlsx.ts` |
+| `horilla-opensource/horilla` | LGPL-2.1 | Solo estudiado (plantillas de turno, rotación, contadores): reimplementado sin copiar | n/a |
+| `ever-co/gauzy` | AGPL-3.0 | Solo estudiado (partes de horas y planificación): reimplementado sin copiar | n/a |
+| `solidtime-io/solidtime` | AGPL-3.0 | Solo estudiado (partes y proyectos): reimplementado sin copiar | n/a |

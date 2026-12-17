@@ -74,7 +74,7 @@ export default function Plantillas() {
       {cargado && pestana === "semanas" ? (
         <section className={css.panel} aria-label="Plantillas de semana">
           <div className="fila"><p className="suave">Una semana tipo: los turnos de cada día con su puesto, descanso, proyecto y tareas. Se aplica a una persona, a varias o a turnos sin asignar.</p><div className="espacio" />
-            {puede ? <button className="btn btn-primario" onClick={() => setEdit({ tipo: "semanas", id: null })}><IcoMas width={16} height={16} /> Nueva plantilla de semana</button> : null}</div>
+            {puede ? <button className="btn btn-primario" style={{ whiteSpace: "nowrap", flexShrink: 0 }} onClick={() => setEdit({ tipo: "semanas", id: null })}><IcoMas width={16} height={16} /> Nueva plantilla de semana</button> : null}</div>
           {semanas.length === 0 ? <div className="vacio">No hay plantillas de semana.</div> : (
             <table className="tabla" data-testid="tabla-semanas">
               <thead><tr><th>Nombre</th><th>Turnos</th><th>Resumen</th><th><span className="solo-lector">Acciones</span></th></tr></thead>
@@ -94,7 +94,7 @@ export default function Plantillas() {
       {cargado && pestana === "turnos" ? (
         <section className={css.panel} aria-label="Plantillas de turno">
           <div className="fila"><p className="suave">Un turno reutilizable: se elige al crear un turno en la rejilla y rellena horario, puesto, descanso, proyecto y tareas.</p><div className="espacio" />
-            {puede ? <button className="btn btn-primario" onClick={() => setEdit({ tipo: "turnos", id: null })}><IcoMas width={16} height={16} /> Nueva plantilla de turno</button> : null}</div>
+            {puede ? <button className="btn btn-primario" style={{ whiteSpace: "nowrap", flexShrink: 0 }} onClick={() => setEdit({ tipo: "turnos", id: null })}><IcoMas width={16} height={16} /> Nueva plantilla de turno</button> : null}</div>
           {turnos.length === 0 ? <div className="vacio">No hay plantillas de turno.</div> : (
             <table className="tabla" data-testid="tabla-turnos">
               <thead><tr><th>Nombre</th><th>Horario</th><th>Puesto</th><th>Tareas</th><th><span className="solo-lector">Acciones</span></th></tr></thead>
@@ -111,7 +111,7 @@ export default function Plantillas() {
       {cargado && pestana === "rotaciones" ? (
         <section className={css.panel} aria-label="Rotaciones">
           <div className="fila"><p className="suave">Un ciclo de varias semanas que se repite por persona o por equipo. Cada persona puede ir desfasada unos pasos para rotar por zonas o turnos sin coincidir.</p><div className="espacio" />
-            {puede ? <button className="btn btn-primario" onClick={() => setEdit({ tipo: "rotaciones", id: null })}><IcoMas width={16} height={16} /> Nueva rotación</button> : null}</div>
+            {puede ? <button className="btn btn-primario" style={{ whiteSpace: "nowrap", flexShrink: 0 }} onClick={() => setEdit({ tipo: "rotaciones", id: null })}><IcoMas width={16} height={16} /> Nueva rotación</button> : null}</div>
           {rotaciones.length === 0 ? <div className="vacio">No hay rotaciones.</div> : (
             <table className="tabla" data-testid="tabla-rotaciones">
               <thead><tr><th>Nombre</th><th>Sede</th><th>Ciclo</th><th>Personas</th><th><span className="solo-lector">Acciones</span></th></tr></thead>
@@ -130,7 +130,7 @@ export default function Plantillas() {
       {cargado && pestana === "proyectos" ? (
         <section className={css.panel} aria-label="Proyectos">
           <div className="fila"><p className="suave">Proyectos o clientes a los que se imputa un turno. La persona los ve en el detalle de su turno.</p><div className="espacio" />
-            {puede ? <button className="btn btn-primario" onClick={() => setEdit({ tipo: "proyectos", id: null })}><IcoMas width={16} height={16} /> Nuevo proyecto</button> : null}</div>
+            {puede ? <button className="btn btn-primario" style={{ whiteSpace: "nowrap", flexShrink: 0 }} onClick={() => setEdit({ tipo: "proyectos", id: null })}><IcoMas width={16} height={16} /> Nuevo proyecto</button> : null}</div>
           {proyectos.length === 0 ? <div className="vacio">No hay proyectos.</div> : (
             <table className="tabla" data-testid="tabla-proyectos">
               <thead><tr><th>Proyecto</th><th>Cliente</th><th>Lugar</th><th><span className="solo-lector">Acciones</span></th></tr></thead>
@@ -350,7 +350,7 @@ function FormRotacion({ rotacion, pasos, asignados, semanas, sedeId, onHecho, on
 
 function DialogoGenerar({ rotacion, onHecho, onCerrar }: { rotacion: Rotacion; onHecho: (t: string) => Promise<void>; onCerrar: () => void }) {
   const { cliente } = useSesionLista();
-  const [desde, setDesde] = useState(lunesDe(fechaLocal(new Date(Date.now() + 7 * 86_400_000).toISOString(), "Europe/Madrid")));
+  const [desde, setDesde] = useState(() => lunesDe(fechaLocal(new Date(Date.now() + 7 * 86_400_000).toISOString(), "Europe/Madrid")));
   const [semanas, setSemanas] = useState("4");
   const [modo, setModo] = useState<"anadir" | "reemplazar">("anadir");
   const [previa, setPrevia] = useState<PasoVistaPrevia[] | null>(null);

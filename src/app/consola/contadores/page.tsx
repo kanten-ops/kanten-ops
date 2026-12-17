@@ -45,6 +45,7 @@ export default function Contadores() {
   }
 
   const sede = sedes.find((s) => s.id === sedeId);
+  const editada = edit ? filas?.find((f) => f.worker_ref === edit.ref) : undefined;
   const nombre = (f: ContadorSede) => f.nombre ?? trabajadores.find((t) => t.worker_ref === f.worker_ref)?.nombre ?? f.worker_ref.slice(0, 6);
   const tono = (min: number | null) => (min === null ? "" : Math.abs(min) <= 30 ? "ok" : min > 0 ? "aviso" : "error");
 
@@ -81,8 +82,8 @@ export default function Contadores() {
                   <td className={css.puntos}>{f.semana.terminada || f.semana.fichado_min > 0 ? horas(f.semana.fichado_min) : "—"}</td>
                   <td>{f.semana.ausencia_min ? horas(f.semana.ausencia_min) : "—"}</td>
                   <td>{f.semana.objetivo_min === null ? "—" : <span className={`insignia ${tono(ref) === "ok" ? "" : tono(ref)}`}>{conSigno(ref)}</span>}</td>
-                  <td className="pequeno">{f.anual.objetivo_min === null ? "—" : <>Proyección {horas(f.anual.proyeccion_min)} de {horas(f.anual.objetivo_min)} <span className={`insignia ${tono(f.anual.desfase_min ?? null) === "ok" ? "" : tono(f.anual.desfase_min ?? null)}`}>{conSigno(f.anual.desfase_min)}</span></>}</td>
-                  <td className={css.puntos}><strong>{conSigno(f.bolsa_min)}</strong></td>
+                  <td className="pequeno">{f.anual.objetivo_min === null ? "—" : <>Con lo planificado: {horas(f.anual.proyeccion_min)} de {horas(f.anual.objetivo_min)} <span className={`insignia ${tono(f.anual.desfase_min ?? null) === "ok" ? "" : tono(f.anual.desfase_min ?? null)}`}>{conSigno(f.anual.desfase_min)}</span></>}</td>
+                  <td className={css.puntos} style={{ whiteSpace: "nowrap" }}><strong>{conSigno(f.bolsa_min)}</strong></td>
                   <td className="fila-envuelta">
                     {puede ? <><button className="btn btn-s" onClick={() => setEdit({ tipo: "contrato", ref: f.worker_ref })}>Contrato</button><button className="btn btn-s" onClick={() => setEdit({ tipo: "bolsa", ref: f.worker_ref })}>Bolsa</button></> : <button className="btn btn-s" onClick={() => setEdit({ tipo: "bolsa", ref: f.worker_ref })}>Bolsa</button>}
                   </td>
@@ -92,8 +93,8 @@ export default function Contadores() {
           </tbody>
         </table>
       )}
-      {edit?.tipo === "contrato" ? <FormContrato fila={filas?.find((f) => f.worker_ref === edit.ref)!} nombre={nombre(filas!.find((f) => f.worker_ref === edit.ref)!)} onCerrar={() => setEdit(null)} onHecho={async (t) => { setAviso(t); setEdit(null); await cargar(); }} /> : null}
-      {edit?.tipo === "bolsa" ? <DialogoBolsa fila={filas?.find((f) => f.worker_ref === edit.ref)!} nombre={nombre(filas!.find((f) => f.worker_ref === edit.ref)!)} puede={puede} onCerrar={() => setEdit(null)} onHecho={async (t) => { setAviso(t); setEdit(null); await cargar(); }} /> : null}
+      {edit?.tipo === "contrato" && editada ? <FormContrato fila={editada} nombre={nombre(editada)} onCerrar={() => setEdit(null)} onHecho={async (t) => { setAviso(t); setEdit(null); await cargar(); }} /> : null}
+      {edit?.tipo === "bolsa" && editada ? <DialogoBolsa fila={editada} nombre={nombre(editada)} puede={puede} onCerrar={() => setEdit(null)} onHecho={async (t) => { setAviso(t); setEdit(null); await cargar(); }} /> : null}
     </>
   );
 }

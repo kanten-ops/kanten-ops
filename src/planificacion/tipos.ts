@@ -104,7 +104,7 @@ export interface Informe {
   sede_id: string; sede: string; desde: string; hasta: string; personas: PersonaInforme[];
   resumen: { personas: number; planificado_min: number; fichado_min: number; ausencia_min: number };
   estado: "abierto" | "cerrado" | "reabierto"; periodo_id: string | null;
-  cierre: { en: string; hash: string; forzado: boolean; estado: string } | null; cambios_tras_cierre: boolean;
+  cierre: { en: string; hash: string | null; forzado: boolean; estado: string } | null; cambios_tras_cierre: boolean;
 }
 export interface ComprobacionPeriodo { ok: boolean; bloqueantes: { codigo: string; n: number; texto: string }[]; avisos: { codigo: string; n: number; texto: string }[] }
 export interface PeriodoFila { id: string; sede_id: string; desde: string; hasta: string; creado_en: string; estado: string | null; estado_en: string | null; hash: string | null }

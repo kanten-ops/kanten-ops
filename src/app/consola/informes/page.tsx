@@ -55,8 +55,8 @@ export default function Informes() {
     try {
       const r = await llamar<{ estado: string; motivo?: string; hash?: string }>(cliente, "cerrar_periodo", { p_sede: sedeId, p_desde: desde, p_hasta: hasta, p_forzar: forzar });
       if (r.estado === "rechazado") setError(r.motivo ?? "No se pudo cerrar el periodo.");
-      else setAviso("Periodo cerrado y bloqueado para nómina. Los cambios en esas fechas quedan impedidos hasta que alguien lo reabra con un motivo.");
       await generar();
+      if (r.estado !== "rechazado") setAviso("Periodo cerrado y bloqueado para nómina. Los cambios en esas fechas quedan impedidos hasta que alguien lo reabra con un motivo.");
     } catch (e) { setError((e as Error).message); }
     setOcupado(false);
   }
@@ -99,7 +99,7 @@ export default function Informes() {
         <>
           <div className="fila-envuelta" style={{ margin: "12px 0" }}>
             <span className={`insignia ${inf.estado === "cerrado" ? "ok" : inf.estado === "reabierto" ? "aviso" : "neutra"}`} data-testid="estado-periodo">Periodo {inf.estado}</span>
-            {inf.cierre ? <span className="suave pequeno" title={inf.cierre.hash}>Huella {inf.cierre.hash.slice(0, 16)}…{inf.cierre.forzado ? " · cerrado con avisos" : ""}</span> : null}
+            {inf.cierre?.hash ? <span className="suave pequeno" title={inf.cierre.hash}>Huella {inf.cierre.hash.slice(0, 16)}…{inf.cierre.forzado ? " · cerrado con avisos" : ""}</span> : null}
             {inf.cambios_tras_cierre ? <span className="insignia error">Hay cambios posteriores al cierre</span> : null}
             <div className="espacio" />
             <button className="btn" onClick={() => void exportar("csv")}>Exportar CSV</button>
@@ -113,7 +113,7 @@ export default function Informes() {
               {comp.avisos.map((b) => <Aviso key={b.codigo} tipo="info">{b.texto} ({b.n})</Aviso>)}
               {comp.bloqueantes.length === 0 && puede && inf.estado !== "cerrado" ? <div><button className="btn btn-s" onClick={() => void cerrar(true)}>Cerrar de todos modos</button></div> : null}
             </div>
-          ) : comp?.ok ? <Aviso tipo="ok">Sin incidencias: el periodo se puede cerrar.</Aviso> : null}
+          ) : comp?.ok && inf.estado !== "cerrado" ? <Aviso tipo="ok">Sin incidencias: el periodo se puede cerrar.</Aviso> : null}
 
           <table className="tabla" data-testid="tabla-informe">
             <thead><tr><th>Persona</th><th>Contrato</th><th>Objetivo</th><th>Planificado</th><th>Fichado</th><th>Ausencia</th><th>Desfase</th><th>Bolsa del periodo</th></tr></thead>
@@ -143,7 +143,7 @@ export default function Informes() {
           <tbody>{periodos.map((p) => <tr key={p.id}><td>{diaMes(p.desde)} – {diaMes(p.hasta)}</td><td><span className={`insignia ${p.estado === "cerrado" ? "ok" : "aviso"}`}>{p.estado ?? "—"}</span></td><td className="pequeno suave">{p.hash ? `${p.hash.slice(0, 16)}…` : "—"}</td></tr>)}</tbody>
         </table>
       )}
-      {reabrir && inf?.periodo_id ? <DialogoReabrir periodo={inf.periodo_id} onCerrar={() => setReabrir(false)} onHecho={async () => { setReabrir(false); setAviso("Periodo reabierto. Queda anotado quién y por qué."); await generar(); }} /> : null}
+      {reabrir && inf?.periodo_id ? <DialogoReabrir periodo={inf.periodo_id} onCerrar={() => setReabrir(false)} onHecho={async () => { setReabrir(false); await generar(); setAviso("Periodo reabierto. Queda anotado quién y por qué."); }} /> : null}
     </>
   );
 }

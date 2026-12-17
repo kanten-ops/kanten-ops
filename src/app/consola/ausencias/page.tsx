@@ -14,7 +14,7 @@ import { CATEGORIA_AUSENCIA } from "@/lib/textos-planificacion";
 import type { Festivo, PlanDevengo, SaldosPersona, TipoAusencia } from "@/planificacion/tipos";
 
 type Pestana = "saldos" | "tipos" | "devengo" | "festivos";
-const dias = (n: number) => `${Math.round(n * 100) / 100}`;
+const dias = (n: number) => String(Math.round(n * 100) / 100).replace(".", ",");
 const CLASES: Record<string, string> = { solicitada: "Se solicita y se aprueba", indisponibilidad: "Indisponibilidad del trabajador", registrada: "La registra la empresa (baja, justificada)" };
 
 export default function Ausencias() {
@@ -97,7 +97,7 @@ export default function Ausencias() {
         <section className={css.panel} aria-label="Tipos de permiso">
           <div className="fila"><p className="suave">El catálogo es de cada empresa. Cada tipo dice si descuenta de un saldo, si admite medio día o horas y si exige justificante.</p><div className="espacio" />
             {puede && tipos.length === 0 ? <button className="btn" onClick={() => void accion("Tipos básicos creados", "sembrar_tipos_ausencia")}>Crear los tipos básicos</button> : null}
-            {puede ? <button className="btn btn-primario" onClick={() => setEdit({ tipo: "tipo", id: null })}><IcoMas width={16} height={16} /> Nuevo tipo</button> : null}</div>
+            {puede ? <button className="btn btn-primario" style={{ whiteSpace: "nowrap", flexShrink: 0 }} onClick={() => setEdit({ tipo: "tipo", id: null })}><IcoMas width={16} height={16} /> Nuevo tipo</button> : null}</div>
           {tipos.length === 0 ? <div className="vacio">El catálogo está vacío.</div> : (
             <table className="tabla" data-testid="tabla-tipos">
               <thead><tr><th>Tipo</th><th>Clase</th><th>Descuenta de</th><th>Admite</th><th><span className="solo-lector">Acciones</span></th></tr></thead>
@@ -118,7 +118,7 @@ export default function Ausencias() {
       {cargado && pestana === "devengo" ? (
         <section className={css.panel} aria-label="Devengo">
           <div className="fila"><p className="suave">Un plan acredita días cada mes o cada año. Con tramos de antigüedad, tope y arrastre al año siguiente (con caducidad opcional).</p><div className="espacio" />
-            {puede ? <button className="btn btn-primario" onClick={() => setEdit({ tipo: "plan", id: null })}><IcoMas width={16} height={16} /> Nuevo plan</button> : null}</div>
+            {puede ? <button className="btn btn-primario" style={{ whiteSpace: "nowrap", flexShrink: 0 }} onClick={() => setEdit({ tipo: "plan", id: null })}><IcoMas width={16} height={16} /> Nuevo plan</button> : null}</div>
           {planes.length === 0 ? <div className="vacio">No hay planes de devengo.</div> : (
             <table className="tabla" data-testid="tabla-planes">
               <thead><tr><th>Plan</th><th>Bolsa</th><th>Días al año</th><th>Frecuencia</th><th>Arrastre</th><th><span className="solo-lector">Acciones</span></th></tr></thead>
@@ -140,8 +140,8 @@ export default function Ausencias() {
       {cargado && pestana === "festivos" ? (
         <section className={css.panel} aria-label="Festivos">
           <div className="fila"><p className="suave">Los festivos no descuentan días de vacaciones y se tienen en cuenta en los contadores. Pueden ser de toda la empresa o de una sede.</p><div className="espacio" />
-            {puede ? <button className="btn" onClick={() => void accion(`Festivos nacionales de ${anio} cargados`, "cargar_festivos", { p_anio: anio, p_region: "ES" })}>Cargar festivos de {anio}</button> : null}
-            {puede ? <button className="btn btn-primario" onClick={() => setEdit({ tipo: "festivo", id: null })}><IcoMas width={16} height={16} /> Nuevo festivo</button> : null}</div>
+            {puede ? <button className="btn" style={{ whiteSpace: "nowrap", flexShrink: 0 }} onClick={() => void accion(`Festivos nacionales de ${anio} cargados`, "cargar_festivos", { p_anio: anio, p_region: "ES" })}>Cargar festivos de {anio}</button> : null}
+            {puede ? <button className="btn btn-primario" style={{ whiteSpace: "nowrap", flexShrink: 0 }} onClick={() => setEdit({ tipo: "festivo", id: null })}><IcoMas width={16} height={16} /> Nuevo festivo</button> : null}</div>
           {festivos.length === 0 ? <div className="vacio">No hay festivos.</div> : (
             <table className="tabla" data-testid="tabla-festivos">
               <thead><tr><th>Fecha</th><th>Nombre</th><th>Alcance</th><th><span className="solo-lector">Acciones</span></th></tr></thead>

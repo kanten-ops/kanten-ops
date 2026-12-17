@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { aCsv, aXlsx, nombreArchivo, protegerFormula, tablasInforme } from "./exportar.ts";
 import type { Informe } from "./tipos.ts";
+import { crc32, crearXlsx, leerZipSinComprimir } from "./xlsx.ts";
 
 const informe: Informe = {
   sede_id: "s", sede: "Sede Centro", desde: "2026-12-07", hasta: "2026-12-13", estado: "cerrado", periodo_id: "p",
@@ -43,16 +44,27 @@ test("las celdas vacías quedan vacías y las tablas de semanas y ausencias sale
 test("el Excel se puede volver a leer y lleva el periodo y la huella", async () => {
   const t = tablasInforme(informe);
   const bytes = await aXlsx([t.resumen, t.semanas, t.ausencias], { titulo: "Informe", sede: informe.sede, desde: informe.desde, hasta: informe.hasta, estado: "cerrado", huella: informe.cierre!.hash });
-  assert.ok(bytes.length > 1000);
   assert.equal(String.fromCharCode(bytes[0]!, bytes[1]!), "PK");
-  const ExcelJS = (await import("exceljs")).default;
-  const libro = new ExcelJS.Workbook();
-  await libro.xlsx.load(bytes as unknown as ArrayBuffer);
-  assert.deepEqual(libro.worksheets.map((h) => h.name), ["Informe", "Resumen", "Semanas", "Ausencias"]);
-  assert.equal(libro.getWorksheet("Informe")?.getCell("B6").value, "ab".repeat(32));
-  assert.equal(libro.getWorksheet("Resumen")?.getCell("C2").value, 32.5);
-  assert.equal(libro.getWorksheet("Resumen")?.getCell("A3").value, "=SUMA(A1:A9)");
-  assert.equal(typeof libro.getWorksheet("Resumen")?.getCell("A3").value, "string", "una fórmula escrita como texto no se evalúa");
+  const ficheros = leerZipSinComprimir(bytes); // comprueba también el CRC de cada entrada
+  const texto = (n: string) => new TextDecoder().decode(ficheros.get(n));
+  assert.deepEqual([...texto("xl/workbook.xml").matchAll(/<sheet name="([^"]+)"/g)].map((m) => m[1]), ["Informe", "Resumen", "Semanas", "Ausencias"]);
+  assert.ok(texto("xl/worksheets/sheet1.xml").includes("ab".repeat(32)));
+  assert.ok(texto("xl/worksheets/sheet2.xml").includes('<c r="C2"><v>32.5</v></c>'), "los números van como números");
+  assert.ok(texto("xl/worksheets/sheet2.xml").includes("Persona"), "la cabecera está");
+});
+
+test("un texto que parece fórmula se escribe como texto y los caracteres de control no rompen el XML", () => {
+  const bytes = crearXlsx([{ nombre: "A/B:C", cabecera: ["x"], filas: [["=SUMA(A1:A9)"], ["a<b & \u0001c"], [true], [null]] }]);
+  const f = leerZipSinComprimir(bytes);
+  const hoja = new TextDecoder().decode(f.get("xl/worksheets/sheet1.xml"));
+  assert.ok(hoja.includes('t="inlineStr"><is><t xml:space="preserve">=SUMA(A1:A9)</t>'));
+  assert.ok(hoja.includes("a&lt;b &amp; c"));
+  assert.ok(hoja.includes('t="b"><v>1</v>'));
+  assert.ok(new TextDecoder().decode(f.get("xl/workbook.xml")).includes('name="A B C"'));
+});
+
+test("el CRC-32 coincide con el valor conocido", () => {
+  assert.equal(crc32(new TextEncoder().encode("123456789")), 0xcbf43926);
 });
 
 test("el nombre de archivo no lleva tildes ni espacios", () => {

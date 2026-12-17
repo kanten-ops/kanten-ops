@@ -19,6 +19,7 @@ export default function PanelPendientes({ sedeId, puedeDecidir, onCambio, versio
   const [ocupado, setOcupado] = useState<string | null>(null);
 
   const cargar = useCallback(async () => {
+    void version; // se recarga cuando cambia la planificación
     if (!puedeDecidir) return;
     try {
       const [r, o] = await Promise.all([
@@ -29,7 +30,6 @@ export default function PanelPendientes({ sedeId, puedeDecidir, onCambio, versio
       setOfertas(o.filter((x) => x.rol === "gestion" && x.turno.sede_id === sedeId));
       setError("");
     } catch (e) { setError((e as Error).message); }
-    // version fuerza la recarga cuando la planificación cambia.
   }, [cliente, sedeId, puedeDecidir, version]);
   useCargaDiferida(cargar);
 

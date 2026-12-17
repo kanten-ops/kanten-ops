@@ -1,7 +1,7 @@
 // Exportación del informe del periodo a CSV y Excel. CSV propio con las reglas de papaparse (comillas, saltos de línea
-// y protección frente a fórmulas: escapeFormulae) y Excel con exceljs (MIT), cargado solo al exportar para no engordar
-// la aplicación. Puro: construye bytes; descargarlos es cosa de la pantalla.
+// y protección frente a fórmulas: escapeFormulae) y Excel con un escritor propio sin dependencias (xlsx.ts). Puro: construye bytes; descargarlos es cosa de la pantalla.
 import type { Informe } from "./tipos.ts";
+import { crearXlsx, type HojaX } from "./xlsx.ts";
 
 export type Celda = string | number | boolean | null;
 export interface Tabla { nombre: string; cabecera: string[]; filas: Celda[][] }
@@ -53,32 +53,11 @@ export interface MetaExportacion { titulo: string; sede: string; desde: string; 
 
 /** Libro de Excel con las tres tablas y una hoja de datos del informe (periodo, estado y huella del cierre). */
 export async function aXlsx(tablas: Tabla[], meta: MetaExportacion): Promise<Uint8Array> {
-  const mod = await import("exceljs");
-  const ExcelJS = (mod as unknown as { default?: typeof import("exceljs") }).default ?? mod;
-  const libro = new ExcelJS.Workbook();
-  libro.creator = "Kanten Ops";
-  libro.created = new Date();
-  const info = libro.addWorksheet("Informe");
-  info.addRows([
-    ["Informe", meta.titulo], ["Sede", meta.sede], ["Desde", meta.desde], ["Hasta", meta.hasta], ["Estado", meta.estado],
-    ["Huella SHA-256 del cierre", meta.huella ?? "El periodo no está cerrado"],
-  ]);
-  info.getColumn(1).font = { bold: true };
-  info.getColumn(1).width = 28;
-  info.getColumn(2).width = 80;
-  for (const t of tablas) {
-    const hoja = libro.addWorksheet(t.nombre);
-    hoja.addRow(t.cabecera).font = { bold: true };
-    // Los textos que parecen fórmula se escriben como texto: exceljs ya los guarda como cadenas, la comilla se omite.
-    for (const f of t.filas) hoja.addRow(f);
-    hoja.views = [{ state: "frozen", ySplit: 1 }];
-    t.cabecera.forEach((h, i) => {
-      const ancho = Math.max(h.length, ...t.filas.map((f) => String(f[i] ?? "").length));
-      hoja.getColumn(i + 1).width = Math.min(48, Math.max(10, ancho + 2));
-    });
-  }
-  const buf = await libro.xlsx.writeBuffer();
-  return new Uint8Array(buf as ArrayBuffer);
+  const info: HojaX = {
+    nombre: "Informe", cabecera: ["Dato", "Valor"], anchos: [28, 80], congelarCabecera: false,
+    filas: [["Informe", meta.titulo], ["Sede", meta.sede], ["Desde", meta.desde], ["Hasta", meta.hasta], ["Estado", meta.estado], ["Huella SHA-256 del cierre", meta.huella ?? "El periodo no está cerrado"]],
+  };
+  return crearXlsx([info, ...tablas.map((t) => ({ nombre: t.nombre, cabecera: t.cabecera, filas: t.filas }))]);
 }
 
 export function nombreArchivo(inf: Pick<Informe, "sede" | "desde" | "hasta">, ext: "csv" | "xlsx"): string {

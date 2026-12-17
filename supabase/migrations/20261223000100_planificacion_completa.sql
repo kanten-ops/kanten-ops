@@ -3831,3 +3831,28 @@ begin
 end $$;
 grant select on all tables in schema api to authenticated;
 
+
+-- ---------------------------------------------------------------------------------------------
+-- 100. Archivos adjuntos de los turnos: cubo privado de Storage. Solo existe donde existe el esquema
+--      storage (Supabase); en la base de pruebas sin Storage este bloque no hace nada.
+--      Ruta del objeto: <tenant>/<turno_ref>/<uuid>-<nombre>. Se lee lo que esté registrado en
+--      horario.turno_adjunto de un turno visible (su RLS decide); se sube solo dentro de la carpeta de la empresa.
+-- ---------------------------------------------------------------------------------------------
+
+do $$
+begin
+  if to_regclass('storage.objects') is null or to_regclass('storage.buckets') is null then
+    return;
+  end if;
+  insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('adjuntos-turno', 'adjuntos-turno', false, 10485760,
+          array['image/jpeg', 'image/png', 'image/webp', 'application/pdf', 'text/plain'])
+  on conflict (id) do nothing;
+  execute 'drop policy if exists adjuntos_turno_leer on storage.objects';
+  execute 'drop policy if exists adjuntos_turno_subir on storage.objects';
+  execute $p$create policy adjuntos_turno_leer on storage.objects for select to authenticated
+    using (bucket_id = 'adjuntos-turno' and exists (select 1 from horario.turno_adjunto a where a.objeto = storage.objects.name))$p$;
+  execute $p$create policy adjuntos_turno_subir on storage.objects for insert to authenticated
+    with check (bucket_id = 'adjuntos-turno' and case when split_part(name, '/', 1) ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+                  then app.en_mi_tenant(split_part(name, '/', 1)::uuid) and app.current_rol() is not null else false end)$p$;
+end $$;
