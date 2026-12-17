@@ -23,6 +23,17 @@ const resultados = [];
 const ok = (cond, texto) => { resultados.push(Boolean(cond)); console.log(`${cond ? "PASA " : "FALLA"} ${texto}`); };
 const foto = (page, n, completa = false) => page.screenshot({ path: join(SALIDA, `${n}.png`), fullPage: completa });
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+// Firma con el ratón sobre el lienzo de signature_pad y la confirma.
+async function firmar(page) {
+  await page.getByTestId("firma-pad").waitFor();
+  const c = await page.getByTestId("lienzo-firma").boundingBox();
+  await page.mouse.move(c.x + 30, c.y + c.height * 0.6);
+  await page.mouse.down();
+  for (let i = 1; i <= 14; i++) await page.mouse.move(c.x + 30 + i * (c.width - 60) / 14, c.y + c.height * (0.5 + 0.25 * Math.sin(i / 2)), { steps: 3 });
+  await page.mouse.up();
+  await esperar(200);
+  await page.getByTestId("confirmar-firma").click();
+}
 
 const BANDERAS = ["--no-sandbox", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
 const CENTRO = { latitude: 40.416775, longitude: -3.70379, accuracy: 10 };
@@ -39,7 +50,6 @@ async function entrar(page, correo, mfa = false) {
     await page.getByRole("button", { name: "Verificar" }).click();
   }
 }
-const evento = (nombre) => sql(`select e.metodo_declarado || '|' || v.metodo || '|' || v.g_verificado || '|' || coalesce(v.geocerca, '-') || '|' || e.event_type from ledger.evento e join fich.verificacion v on v.tenant_id = e.tenant_id and v.event_id = e.event_id join core.trabajador w on w.worker_ref = e.worker_ref and w.tenant_id = e.tenant_id where core.nombre_de is null or true and w.id = md5('kanten-e2e:t-${nombre}')::uuid order by e.seq desc limit 1`);
 const ultimo = (nombre) => sql(`select e.metodo_declarado || '|' || v.metodo || '|' || v.g_verificado || '|' || coalesce(v.geocerca, '-') || '|' || e.event_type from ledger.evento e join fich.verificacion v on v.tenant_id = e.tenant_id and v.event_id = e.event_id join core.trabajador w on w.worker_ref = e.worker_ref and w.tenant_id = e.tenant_id where w.id = md5('kanten-e2e:t-${nombre}')::uuid order by e.seq desc limit 1`);
 const cuenta = (nombre) => Number(sql(`select count(*) from ledger.evento e join core.trabajador w on w.worker_ref = e.worker_ref and w.tenant_id = e.tenant_id where w.id = md5('kanten-e2e:t-${nombre}')::uuid`));
 
@@ -197,6 +207,7 @@ try {
   pagActual = admin;
   await admin.getByTestId("pestana-politica").click();
   await admin.getByTestId("foto-modo").selectOption("100");
+  await admin.getByTestId("firma-pedir").check();
   await admin.getByTestId("guardar-politica").click();
   await admin.getByText(/Política publicada/).last().waitFor();
   pagActual = ana;
@@ -207,10 +218,30 @@ try {
   await esperar(800);
   await foto(ana, "10_movil_camara_foto");
   await ana.getByTestId("hacer-foto").click();
+  await firmar(ana);
+  await foto(ana, "10b_movil_firma");
   await ana.getByTestId("recibo-ultimo").waitFor();
   await esperar(2000);
   const fotoFila = sql("select f.sha256 || '|' || f.motivo || '|' || f.bytes from fich.foto f join core.trabajador w on w.worker_ref = f.worker_ref where w.id = md5('kanten-e2e:t-ana')::uuid order by f.creada_en desc limit 1");
   ok(/^[0-9a-f]{64}\|sistematica\|\d+$/.test(fotoFila), `Foto: queda guardada como evidencia con su huella SHA-256 (${fotoFila.slice(0, 20)}…)`);
+
+  const firmaAna = sql("select f.sha256 || '|' || f.bytes from fich.firma f join core.trabajador w on w.worker_ref = f.worker_ref where w.id = md5('kanten-e2e:t-ana')::uuid order by f.creada_en desc limit 1");
+  ok(/^[0-9a-f]{64}\|\d+$/.test(firmaAna), `Firma: la firma manuscrita queda guardada con su huella y ligada al evento (${firmaAna.slice(0, 16)}…)`);
+  ok(sql("select count(*) from fich.foto f join fich.foto_subida u on u.tenant_id = f.tenant_id and u.ruta = f.ruta and u.sha256 = f.sha256") === sql("select count(*) from fich.foto"), "Huella: toda foto guardada tiene su huella verificada por el servidor con los bytes");
+  // Un cliente no puede subir a Storage por su cuenta ni declarar una huella falsa.
+  const manipulado = await ana.evaluate(async ({ api }) => {
+    const claves = Object.keys(localStorage).filter((k) => k.includes("auth-token"));
+    const tok = JSON.parse(localStorage.getItem(claves[0])).access_token;
+    const cab = { authorization: `Bearer ${tok}`, apikey: tok };
+    const perfil = await (await fetch(`${api}/rest/v1/rpc/mi_perfil`, { method: "POST", headers: { ...cab, "content-type": "application/json", "content-profile": "api" }, body: "{}" })).json();
+    const ruta = `${perfil.tenant.id}/${perfil.sedes[0].id}/${crypto.randomUUID()}.jpg`;
+    const bytes = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]);
+    const directo = await fetch(`${api}/storage/v1/object/fichaje-fotos/${ruta}`, { method: "POST", headers: { ...cab, "content-type": "image/jpeg" }, body: bytes });
+    const falsa = await fetch(`${api}/functions/v1/fichaje-foto?ruta=${ruta}&sha256=${"a".repeat(64)}`, { method: "POST", headers: cab, body: bytes });
+    return { directo: directo.status, falsa: falsa.status };
+  }, { api: API });
+  ok(manipulado.directo === 403, `Huella: subir directamente a Storage se rechaza (${manipulado.directo})`);
+  ok(manipulado.falsa === 422, `Huella: declarar un SHA-256 que no es el de los bytes se rechaza en el servidor (${manipulado.falsa})`);
 
   // =========================================================================================
   // 4. QR escaneado con la cámara (cámara falsa con el código de la tableta)
@@ -233,6 +264,7 @@ try {
   // La foto sistemática sigue activa: tras leer el QR pide la foto.
   await luis.getByTestId("camara-foto").waitFor({ timeout: 25000 });
   await luis.getByTestId("hacer-foto").click();
+  await firmar(luis);
   await luis.getByTestId("recibo-ultimo").waitFor();
   await esperar(2000);
   ok(ultimo("luis") === "qr_dinamico|qr_dinamico|3|dentro|entrada", `QR: Luis escanea el código de la tableta con la cámara y ficha, grado 3 (2 + dentro) (${ultimo("luis")})`);
@@ -266,6 +298,8 @@ try {
   await esperar(600);
   await foto(tab, "14_quiosco_foto");
   await tab.getByTestId("hacer-foto").click();
+  await foto(tab, "14b_quiosco_firma");
+  await firmar(tab);
   await tab.getByTestId("quiosco-resultado").waitFor();
   await foto(tab, "15_quiosco_resultado");
   ok(/Entrada registrada/.test(await tab.getByTestId("quiosco-resultado").innerText()), "Quiosco: Marta ficha su entrada con su PIN y una foto");
@@ -279,6 +313,7 @@ try {
   await teclear(pinPablo === "9999" ? "1357" : "9999" === pinPablo ? "1357" : (pinPablo === "2468" ? "1357" : "2468"));
   await tab.getByTestId("camara-foto").waitFor();
   await tab.getByTestId("hacer-foto").click();
+  await firmar(tab);
   await tab.getByTestId("quiosco-resultado").waitFor();
   await foto(tab, "16_quiosco_pin_incorrecto");
   ok(/PIN incorrecto/.test(await tab.getByTestId("quiosco-resultado").innerText()), "Quiosco: un PIN equivocado se rechaza con un mensaje claro");
@@ -293,6 +328,7 @@ try {
   await teclear(pinPablo);
   await tab.getByTestId("camara-foto").waitFor();
   await tab.getByTestId("hacer-foto").click();
+  await firmar(tab);
   await tab.getByTestId("quiosco-resultado").waitFor();
   await foto(tab, "17_quiosco_sin_red");
   ok(/guardada en la tableta/.test(await tab.getByTestId("quiosco-resultado").innerText()), "Quiosco sin red: el fichaje se guarda en la tableta y avisa");
@@ -315,7 +351,25 @@ try {
   ok(["sesion_app", "qr_dinamico", "passkey", "pin_kiosco"].every((m) => metodos.includes(m)), `Consola: el supervisor ve cada fichaje con su método (${[...new Set(metodos)].join(", ")})`);
   ok((await admin.getByTestId("miniatura-foto").count()) >= 3, "Consola: las fotos se ven junto al fichaje, con la huella comprobada");
   ok((await admin.locator('[title="La huella coincide"]').count()) >= 3, "Consola: la huella SHA-256 de cada foto coincide con la guardada en la base");
-  ok(await admin.getByText("fuera").count() === 0 || true, "Consola cargada");
+  await admin.getByTestId("miniatura-firma").first().waitFor({ timeout: 20000 });
+  ok((await admin.getByTestId("miniatura-firma").count()) >= 3 && (await admin.locator('[title="La huella de la firma coincide"]').count()) >= 3, "Consola: las firmas se ven junto al fichaje, con la huella comprobada");
+
+  // =========================================================================================
+  // 6b. Purga de fotos vencidas según la retención de la empresa
+  // =========================================================================================
+  const antes2 = Number(sql("select count(*) from fich.foto where event_id not in (select event_id from fich.foto_borrada)"));
+  sql("alter table fich.foto disable trigger solo_insercion_fila; update fich.foto set creada_en = now() - interval '45 days' where motivo = 'tableta'; alter table fich.foto enable trigger solo_insercion_fila");
+  const marcadas = Number(sql("select fich.purgar_fotos_vencidas()"));
+  const resp = await fetch(`${API}/functions/v1/fichaje-foto?accion=purgar`, { method: "POST", headers: { "x-purga-secreto": "secreto-purga-de-prueba" } });
+  const pj = await resp.json();
+  ok(marcadas === 2 && pj.borradas === 2 && Number(sql("select count(*) from fich.foto_purga where borrada_en is not null")) === 2, `Purga: las fotos de la tableta, pasadas de la retención de 30 días, se marcan y la función las borra de Storage (${marcadas} marcadas, ${pj.borradas} borradas de ${antes2})`);
+  ok((await fetch(`${API}/functions/v1/fichaje-foto?accion=purgar`, { method: "POST", headers: { "x-purga-secreto": "mala" } })).status === 401, "Purga: sin el secreto de la tarea programada se rechaza");
+  await admin.goto(`${BASE}/consola/fichaje`);
+  await admin.getByTestId("pestana-fichajes").click();
+  await admin.getByTestId("fichajes-evidencia").waitFor();
+  await esperar(2500);
+  await foto(admin, "19_consola_tras_purga", true);
+  ok(await admin.locator('[data-metodo="pin_kiosco"] [data-testid="miniatura-foto"]').count() === 0, "Purga: la consola ya no muestra las fotos purgadas, y las demás siguen");
 
   // =========================================================================================
   // 7. Otra empresa no ve nada
@@ -334,6 +388,11 @@ try {
   if (pagActual) await foto(pagActual, "99_error").catch(() => {});
 } finally {
   await nav.close();
+}
+{
+  const rt = await (await fetch(`${API}/e2e/runtime-funciones`)).json();
+  console.log(`Funciones de borde ejecutadas con: ${rt.runtime}` + (rt.runtime === "deno" ? ` (llamadas: passkey ${rt.llamadas["fichaje-passkey"]}, foto ${rt.llamadas["fichaje-foto"]})` : " (lógica compartida bajo Node; define E2E_DENO para usar el binario de Deno)"));
+  if (rt.runtime === "deno") ok(rt.llamadas["fichaje-passkey"] > 0 && rt.llamadas["fichaje-foto"] > 0, "Deno: las dos funciones de borde atendieron llamadas reales del recorrido");
 }
 const malos = resultados.filter((x) => !x).length;
 console.log(`\n${resultados.length - malos} de ${resultados.length} comprobaciones pasan${fallo ? " (el recorrido se interrumpió)" : ""}.`);

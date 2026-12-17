@@ -126,5 +126,7 @@ Studio Admin (`arhamkhnz/next-shadcn-admin-dashboard`), MIT leída en su LICENSE
 | JamesLMilner/terra-draw (+ adaptador MapLibre) | MIT | Adoptado: dibujo y edición del polígono | `src/componentes/fichaje/Mapa.tsx` |
 | maplibre/maplibre-gl-js | BSD-3-Clause | Adoptado: mapa | idem y `public/maplibre-gl-worker.mjs` |
 | kazuhikoarase/qrcode-generator | MIT | Adoptado: dibujar el QR de la tableta | `src/fichaje/qr-imagen.ts` |
+| szimek/signature_pad | MIT | Adoptado como dependencia: lienzo de la firma manuscrita al fichar | `src/componentes/fichaje/FirmaPad.tsx` |
+| denoland/deno (paquete npm `deno`) | MIT | Solo herramienta de prueba: ejecuta las funciones de borde reales en el recorrido; no entra en el producto | `scripts/e2e-fichaje/deno-lanzador.ts`, `deno.json` |
 | ever-co/gauzy | AGPL-3.0 | Solo estudiado (flujo de fichaje y quiosco del seguimiento de tiempo): no se copió código | |
 | horilla-opensource/horilla | LGPL-2.1 | Solo estudiado (módulos `attendance`, `geofencing`, `facedetection`, `biometric`): no se copió código | |

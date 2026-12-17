@@ -33,7 +33,7 @@ select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.reln
   0::bigint, 'toda tabla de fich lleva tenant_id');
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
             where n.nspname = 'fich' and c.relkind = 'r' and (not c.relrowsecurity
-              or not exists (select 1 from pg_policy p where p.polrelid = c.oid)) and c.relname not in ('secreto', 'qr_emitido', 'qr_canje', 'pin_trabajador', 'passkey', 'passkey_reto', 'passkey_prueba', 'foto_borrada')),
+              or not exists (select 1 from pg_policy p where p.polrelid = c.oid)) and c.relname not in ('secreto', 'qr_emitido', 'qr_canje', 'pin_trabajador', 'passkey', 'passkey_reto', 'passkey_prueba', 'foto_borrada', 'foto_subida', 'foto_purga')),
   0::bigint, 'las tablas legibles de fich tienen RLS y política');
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'fich' and c.relkind = 'r' and not c.relrowsecurity),
   0::bigint, 'toda tabla de fich tiene RLS (las de solo servidor, sin ninguna política)');
@@ -279,6 +279,18 @@ select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'entrada', 'sesion_app', 1, te
 select is((select avisos from fich.verificacion where event_id = tests.id('e-f0')), array['falta_foto'], 'el aviso es falta_foto');
 select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'salida', 'sesion_app', 1, tests.id('e-f1')), null,
   jsonb_build_object('foto', jsonb_build_object('ruta', 'otra/ruta.jpg', 'sha256', repeat('a', 64), 'bytes', 100)))) ->> 'motivo', 'foto_no_valida', 'una ruta que no es del cliente y la sede se rechaza');
+reset role;
+insert into fich.foto_subida (tenant_id, ruta, sha256, bytes, subida_por)
+  values (tests.id('tenant-a'), tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-f2') || '.jpg', repeat('b', 64), 4096, tests.id('user-operario-a'));
+select tests.actuar('operario', 'a');
+select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'salida', 'sesion_app', 1, tests.id('e-f9')), null,
+  jsonb_build_object('foto', jsonb_build_object('ruta', tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-f9') || '.jpg',
+                                                 'sha256', repeat('c', 64), 'bytes', 100)))) ->> 'motivo', 'foto_no_verificada',
+  'una foto que el servidor no ha recibido y verificado se rechaza');
+select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'salida', 'sesion_app', 1, tests.id('e-f8')), null,
+  jsonb_build_object('foto', jsonb_build_object('ruta', tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-f2') || '.jpg',
+                                                 'sha256', repeat('b', 64), 'bytes', 4097)))) ->> 'motivo', 'foto_no_valida',
+  'y una ruta de otro evento no sirve');
 select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'salida', 'sesion_app', 1, tests.id('e-f2')), null,
   jsonb_build_object('foto', jsonb_build_object('ruta', tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-f2') || '.jpg',
                                                  'sha256', repeat('b', 64), 'bytes', 4096)))) ->> 'estado', 'creado', 'con la foto ligada al evento: entra');
@@ -305,6 +317,79 @@ select is(api.marcar_foto_borrada(tests.id('e-f2')), true, 'el administrador mar
 select is((select count(*) from jsonb_array_elements(api.fichajes_con_evidencia(now() - interval '1 day', now() + interval '1 day', tests.id('sede-a1'))) e where e -> 'foto' ->> 'sha256' = repeat('b', 64)), 0::bigint, 'y deja de aparecer');
 
 -- ===========================================================================================
+-- 9b. Firma manuscrita, verificación de la huella en el servidor y purga de fotos (20261221000200)
+-- ===========================================================================================
+reset role;
+select ok((select documento -> 'parametros' ? 'firma_fichaje' and documento -> 'parametros' ? 'firma_exigir' from l1.politica_version where nivel = 'plataforma' and version = 3),
+  'la plantilla v3 añade la firma manuscrita configurable por cliente y sede');
+select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'fich' and c.relkind = 'r' and not c.relrowsecurity), 0::bigint, 'las tablas nuevas también tienen RLS');
+select tests.politica('{"foto_fichaje_pct": 0, "firma_fichaje": true}', null, '["firma_fichaje", "firma_exigir"]');
+select tests.actuar('operario', 'a');
+select is((api.config_fichaje()) -> 'firma', 'true'::jsonb, 'la configuración dice que se pide firma');
+select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'entrada', 'sesion_app', 1, tests.id('e-s0')), null, '{"posicion": {"lat": 40.4170, "lon": -3.7035, "precision_m": 9}}')) ->> 'estado', 'creado',
+  'sin firma y sin «exigir»: entra');
+select is((select avisos from fich.verificacion where event_id = tests.id('e-s0')), array['falta_firma'], 'con el aviso falta_firma');
+reset role;
+insert into fich.foto_subida (tenant_id, ruta, sha256, bytes, subida_por)
+  values (tests.id('tenant-a'), tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-s1') || '.firma.png', repeat('d', 64), 3000, tests.id('user-operario-a'));
+select tests.actuar('operario', 'a');
+select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'salida', 'sesion_app', 1, tests.id('e-s1')), null,
+  jsonb_build_object('posicion', jsonb_build_object('lat', 40.4170, 'lon', -3.7035, 'precision_m', 9),
+    'firma', jsonb_build_object('ruta', tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-s1') || '.firma.png', 'sha256', repeat('e', 64), 'bytes', 3000)))) ->> 'motivo',
+  'firma_no_verificada', 'una firma cuya huella no es la que el servidor calculó se rechaza');
+select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'salida', 'sesion_app', 1, tests.id('e-s1')), null,
+  jsonb_build_object('posicion', jsonb_build_object('lat', 40.4170, 'lon', -3.7035, 'precision_m', 9),
+    'firma', jsonb_build_object('ruta', tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-s1') || '.firma.png', 'sha256', repeat('d', 64), 'bytes', 3000)))) ->> 'estado',
+  'creado', 'con la huella verificada, entra');
+select is((select sha256 || ':' || ruta from fich.firma where event_id = tests.id('e-s1')), repeat('d', 64) || ':' || tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-s1') || '.firma.png', 'y la firma queda ligada al evento con su huella');
+select is((select firma from fich.verificacion where event_id = tests.id('e-s1')), true, 'la verificación anota que hubo firma');
+select tests.politica('{"firma_fichaje": true, "firma_exigir": true}', null, '["firma_fichaje", "firma_exigir"]');
+select tests.actuar('operario', 'a');
+select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'entrada', 'sesion_app', 1, tests.id('e-s2')), null, '{"posicion": {"lat": 40.4170, "lon": -3.7035, "precision_m": 9}}')) ->> 'motivo', 'firma_obligatoria', 'con «exigir», sin firma se rechaza');
+select tests.actuar('supervisor', 'a');
+select is((select count(*) from fich.firma), 1::bigint, 'el supervisor ve las firmas de su sede');
+select is((api.fichajes_con_evidencia(now() - interval '1 day', now() + interval '1 day', tests.id('sede-a1'))) @> ('[{"event_id": "' || tests.id('e-s1') || '"}]')::jsonb, true, 'la lista de fichajes la incluye');
+select is((select count(*) from jsonb_array_elements(api.fichajes_con_evidencia(now() - interval '1 day', now() + interval '1 day', tests.id('sede-a1'))) e where e -> 'firma' ->> 'sha256' = repeat('d', 64)), 1::bigint, 'con su huella');
+select tests.actuar('dispatcher', 'a');
+select is((select count(*) from fich.firma), 0::bigint, 'el dispatcher no ve firmas');
+select tests.actuar('admin_tenant', 'b');
+select is((select count(*) from fich.firma), 0::bigint, 'otro cliente tampoco');
+
+-- Registro de subidas (solo el rol de servicio)
+reset role;
+select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace, unnest(array['anon', 'authenticated']) r
+            where n.nspname = 'api' and p.proname in ('foto_registrar_subida', 'foto_purga_pendientes', 'foto_purga_confirmar') and has_function_privilege(r, p.oid, 'execute')), 0::bigint,
+  'los usuarios no registran subidas ni gestionan la purga');
+set local role service_role;
+select is((api.foto_registrar_subida(tests.id('user-operario-a'), tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-r1') || '.jpg', repeat('a', 64), 1000)) ->> 'estado', 'registrada', 'se registra la subida de un trabajador de la sede');
+select is((api.foto_registrar_subida(tests.id('user-operario-a'), tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-r1') || '.jpg', repeat('a', 64), 1000)) ->> 'estado', 'ya_registrada', 'repetirla es idempotente');
+select throws_ok(format('select api.foto_registrar_subida(%L, %L, %L, 1000)', tests.id('user-operario-a'), tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-r1') || '.jpg', repeat('f', 64)), '23505', null, 'pero no con otra huella en la misma ruta');
+select throws_ok(format('select api.foto_registrar_subida(%L, %L, %L, 1000)', tests.id('user-operario-a'), tests.id('tenant-a') || '/' || tests.id('sede-a2') || '/' || tests.id('e-r2') || '.jpg', repeat('a', 64)), '42501', null, 'un trabajador no sube a otra sede');
+select throws_ok(format('select api.foto_registrar_subida(%L, %L, %L, 1000)', tests.id('user-operario-b'), tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-r3') || '.jpg', repeat('a', 64)), '42501', null, 'ni a otro cliente');
+select is((api.foto_registrar_subida(tests.id('user-supervisor-a'), tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-r4') || '.jpg', repeat('a', 64), 1000)) ->> 'estado', 'registrada', 'la tableta (supervisor de la sede) sube por sus trabajadores');
+select throws_ok(format('select api.foto_registrar_subida(%L, %L, %L, 300000)', tests.id('user-operario-a'), tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || tests.id('e-r5') || '.firma.png', repeat('a', 64)), '22023', null, 'una firma de más de 200 KB se rechaza');
+reset role;
+
+-- Purga por retención de cada cliente
+select is(fich.programar_purga(), 'sin_pg_cron', 'sin pg_cron la programación no hace nada y lo dice');
+select tests.politica('{"foto_retencion_dias": 7}', null);
+reset role;
+insert into fich.foto (tenant_id, event_id, worker_ref, sede_id, ruta, sha256, bytes, motivo, creada_en) values
+  (tests.id('tenant-a'), tests.id('p-vieja'), tests.wr('tr-a1'), tests.id('sede-a1'), 'a/ruta-vieja', repeat('1', 64), 10, 'sistematica', now() - interval '10 days'),
+  (tests.id('tenant-a'), tests.id('p-reciente'), tests.wr('tr-a1'), tests.id('sede-a1'), 'a/ruta-reciente', repeat('2', 64), 10, 'sistematica', now() - interval '3 days'),
+  (tests.id('tenant-b'), tests.id('p-b-10d'), tests.wr('tr-b1'), tests.id('sede-b1'), 'b/ruta-10d', repeat('3', 64), 10, 'sistematica', now() - interval '10 days');
+select is(fich.purgar_fotos_vencidas(), 1::int, 'la purga marca solo la de A (retención de 7 días) que ya tiene 10');
+select is((select count(*) from fich.foto_purga where ruta in ('a/ruta-vieja')), 1::bigint, 'la vieja de A pasa a la cola de borrado');
+select is((select count(*) from fich.foto_purga where ruta in ('a/ruta-reciente', 'b/ruta-10d')), 0::bigint, 'la reciente de A y la de B (retención de 30 días) se conservan');
+select is((select count(*) from fich.foto_borrada where event_id = tests.id('p-vieja') and borrada_por = '00000000-0000-0000-0000-000000000000'), 1::bigint, 'y queda anotado que la borró el sistema');
+select is(fich.purgar_fotos_vencidas(), 0::int, 'repetir la purga no repite nada');
+set local role service_role;
+select is(jsonb_array_length(api.foto_purga_pendientes()) >= 1, true, 'la función de borde ve lo pendiente');
+select is(api.foto_purga_confirmar(tests.id('tenant-a'), tests.id('p-vieja')), true, 'y confirma al borrar el objeto');
+select is(api.foto_purga_confirmar(tests.id('tenant-a'), tests.id('p-vieja')), false, 'una sola vez');
+reset role;
+
+-- ===========================================================================================
 -- 10. Garantía mínima y política por sede
 -- ===========================================================================================
 select tests.politica('{"g_minimo": 1, "foto_fichaje_pct": 0, "foto_exigir": false}', null, '["g_minimo"]');
@@ -326,7 +411,7 @@ select throws_ok($$select api.publicar_politica('{"valores": {}}')$$, '42501', n
 -- ===========================================================================================
 select tests.actuar('admin_tenant', 'b');
 select is((select count(*) from fich.verificacion), 0::bigint, 'B no ve las verificaciones de A');
-select is((select count(*) from fich.foto), 0::bigint, 'ni sus fotos');
+select is((select count(*) from fich.foto where ruta not like 'b/%'), 0::bigint, 'ni sus fotos');
 select is((select count(*) from fich.geocerca_sede), 0::bigint, 'ni sus geocercas');
 select is(jsonb_array_length(api.fichajes_con_evidencia(now() - interval '1 day', now() + interval '1 day')), 0, 'ni su lista de fichajes');
 select is((api.politica_fichaje()) -> 'valores' ->> 'g_minimo', '1', 'y B tiene su propia política, sin la de A');
@@ -343,7 +428,7 @@ create table storage.objects (bucket_id text not null, name text not null, owner
 alter table storage.objects enable row level security;
 select fich.instalar_politicas_storage();
 select is((select count(*) from storage.buckets where id = 'fichaje-fotos' and not public), 1::bigint, 'el cubo fichaje-fotos es privado');
-select is((select count(*) from pg_policies where schemaname = 'storage' and policyname like 'fichaje_fotos_%'), 2::bigint, 'y tiene su política de subida y de lectura');
+select is((select count(*) from pg_policies where schemaname = 'storage' and policyname like 'fichaje_fotos_%'), 1::bigint, 'y solo tiene política de lectura: los clientes no suben directamente (D-FICH-14)');
 select tests.actuar('operario', 'a');
 select is(fich.ruta_foto_ok(tests.id('tenant-a') || '/' || tests.id('sede-a1') || '/' || gen_random_uuid() || '.jpg', true), true, 'el operario sube a la carpeta de su cliente y su sede');
 select is(fich.ruta_foto_ok(tests.id('tenant-b') || '/' || tests.id('sede-b1') || '/' || gen_random_uuid() || '.jpg', true), false, 'pero no a la de otro cliente');

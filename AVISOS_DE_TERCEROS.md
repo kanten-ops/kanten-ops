@@ -11,4 +11,5 @@ añade al incorporarse el componente (`docs/descubrimiento/CATALOGO_REUTILIZACIO
 - **terra-draw** y **terra-draw-maplibre-gl-adapter** (MIT), James Milner. https://github.com/JamesLMilner/terra-draw
 - **MapLibre GL JS** (BSD 3-Clause), MapLibre contributors. https://github.com/maplibre/maplibre-gl-js. El archivo `public/maplibre-gl-worker.mjs` es una copia sin cambios del que trae el paquete.
 - **qrcode-generator** (MIT), Copyright (c) 2009 Kazuhiko Arase. https://github.com/kazuhikoarase/qrcode-generator
+- **signature_pad** (MIT), Copyright (c) 2018 Szymon Nowak. https://github.com/szimek/signature_pad
 - Datos de teselas de **OpenStreetMap** (ODbL), © OpenStreetMap contributors, mostrados en el mapa.

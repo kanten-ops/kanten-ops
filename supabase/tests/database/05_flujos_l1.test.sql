@@ -130,7 +130,7 @@ select is((select string_agg(p.proname, ',' order by p.proname) from pg_proc p j
 -- ===========================================================================================
 -- 2. Política en tres niveles (L1-F-18, F-20, F-21, F-33, S-31, S-33)
 -- ===========================================================================================
-select is((select count(*) from l1.politica_version where nivel = 'plataforma'), 2::bigint, 'la migración siembra una plantilla de plataforma y la 20261221 publica su versión 2 (D-FICH-01)');
+select is((select count(*) from l1.politica_version where nivel = 'plataforma'), 3::bigint, 'la migración siembra una plantilla de plataforma y las 20261221 publican sus versiones 2 y 3 (D-FICH-01, D-FICH-13)');
 select is((select hash from l1.politica_version where nivel = 'plataforma' and version = 1),
           (select l1.hash_politica(nivel, tenant_id, sede_id, plantilla, version, basada_en, valid_from, documento)
              from l1.politica_version where nivel = 'plataforma' and version = 1), 'el hash de la plantilla se recalcula igual');
@@ -220,7 +220,7 @@ select is((l1.publicar_plantilla('presencia_reforzada',
   jsonb_set(jsonb_set(jsonb_set(jsonb_set((select documento from l1.politica_version where nivel = 'plataforma' and version = 1),
     '{parametros,retencion_evento_anios,min}', '5'), '{parametros,retencion_evento_anios,valor}', '5'),
     '{parametros,tolerancia_salida_min,max}', '20'), '{parametros,tolerancia_salida_min,valor}', '15'),
-  now() + interval '3 days')) ->> 'version', '3', 'la plataforma publica una plantilla con suelos más altos y vigencia futura');
+  now() + interval '3 days')) ->> 'version', '4', 'la plataforma publica una plantilla con suelos más altos y vigencia futura');
 select throws_ok($$select l1.publicar_plantilla('presencia_reforzada', '{"parametros": {"x": {"tipo": "entero", "valor": 1, "min": 2, "nivel_minimo": "tenant"}}}', now())$$,
   '22023', null, 'una plantilla cuyo valor por defecto incumple su propio suelo se rechaza');
 select tests.actuar('admin_tenant', 'a');

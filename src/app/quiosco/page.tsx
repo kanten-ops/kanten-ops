@@ -5,11 +5,12 @@ import Link from "next/link";
 import { abrirColaFichaje, type ColaFichaje } from "@/cola/cola-sesion";
 import type { Contadores } from "@/cola/cola-eventos";
 import CamaraFoto from "@/componentes/fichaje/CamaraFoto";
+import FirmaPad, { type FirmaCapturada } from "@/componentes/fichaje/FirmaPad";
 import TecladoPin from "@/componentes/fichaje/TecladoPin";
 import Aviso from "@/componentes/ui/Aviso";
 import { plantillaQuiosco } from "@/fichaje/api-fichaje";
 import type { FotoCapturada } from "@/fichaje/captura";
-import { rutaFoto } from "@/fichaje/evidencia";
+import { rutaFirma, rutaFoto } from "@/fichaje/evidencia";
 import { TEXTO_MOTIVO, type PersonaQuiosco, type PlantillaQuiosco } from "@/fichaje/tipos";
 import { useCargaDiferida, useConRed } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
@@ -19,7 +20,7 @@ import { configuracionSupabase } from "@/lib/supabase";
 // salida y teclea su PIN. Todo pasa por la cola cifrada de la tableta: sin red el fichaje se guarda y
 // el servidor comprueba el PIN al recibirlo (D-FICH-06). Un PIN malo se rechaza entonces, no entra
 // en el libro y suma al contador de intentos de esa persona.
-type Paso = "elegir" | "tipo" | "pin" | "foto" | "resultado";
+type Paso = "elegir" | "tipo" | "pin" | "foto" | "firma" | "resultado";
 const CLAVE_ULTIMO = "kanten-quiosco-ultimo";
 
 export default function Quiosco() {
@@ -77,6 +78,8 @@ export default function Quiosco() {
   const config = plantilla?.config ?? null;
   const longitud = config?.pin_longitud ?? 4;
   const conFoto = (config?.foto_pct ?? 0) > 0;
+  const conFirma = Boolean(config?.firma);
+  const [fotoTomada, setFotoTomada] = useState<FotoCapturada | null>(null);
   const personas = useMemo(() => (plantilla?.personas ?? []).filter((p) => !filtro || (p.nombre ?? "").toLowerCase().includes(filtro.toLowerCase())), [plantilla, filtro]);
 
   function reiniciar(ms = 0) {
@@ -94,7 +97,7 @@ export default function Quiosco() {
     setError("");
   }
 
-  async function guardar(p: string, foto: FotoCapturada | null) {
+  async function guardar(p: string, foto: FotoCapturada | null, firma: FirmaCapturada | null) {
     if (!cola || !persona || !plantilla) return;
     setOcupado(true);
     try {
@@ -102,6 +105,7 @@ export default function Quiosco() {
       const recibo = await cola.fichar({ worker_ref: persona.worker_ref, event_type: tipo, declared_metodo: "pin_kiosco", declared_g_level: 1 }, null, {
         pin: p,
         ...(foto ? { foto: { base64: foto.base64, sha256: foto.sha256, bytes: foto.bytes, ruta: rutaFoto(perfil.tenant.id, plantilla.sede.id, eventId) } } : {}),
+        ...(firma ? { firma: { base64: firma.base64, sha256: firma.sha256, bytes: firma.bytes, ruta: rutaFirma(perfil.tenant.id, plantilla.sede.id, eventId) } } : {}),
       }, eventId);
       try { const m = JSON.parse(localStorage.getItem(CLAVE_ULTIMO) ?? "{}"); m[persona.worker_ref] = tipo; localStorage.setItem(CLAVE_ULTIMO, JSON.stringify(m)); } catch { /* sin almacenamiento */ }
       await cola.cola.sincronizar({ forzar: true }).catch(() => {});
@@ -118,6 +122,7 @@ export default function Quiosco() {
         const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: plantilla.sede.zona_horaria });
         setResultado({ ok: true, texto: r?.estado === "enviado" ? `${tipo === "entrada" ? "Entrada" : "Salida"} registrada a las ${hora}. Código ${recibo.codigo}.` : `${tipo === "entrada" ? "Entrada" : "Salida"} guardada en la tableta a las ${hora}. Se confirmará al volver la conexión. Código ${recibo.codigo}.` });
       }
+      setFotoTomada(null);
       setPaso("resultado");
       reiniciar(5000);
     } catch (e) {
@@ -131,7 +136,8 @@ export default function Quiosco() {
   function alPin(p: string) {
     setPin(p);
     if (conFoto) setPaso("foto");
-    else void guardar(p, null);
+    else if (conFirma) setPaso("firma");
+    else void guardar(p, null, null);
   }
 
   return (
@@ -189,7 +195,15 @@ export default function Quiosco() {
       {paso === "foto" && persona && pin ? (
         <div style={{ maxWidth: 480, width: "100%" }}>
           <CamaraFoto titulo={`${persona.nombre}: foto del fichaje`} onCancelar={() => reiniciar(0)} onError={(m) => { setError(m); reiniciar(0); }}
-            onFoto={(f) => void guardar(pin, f)} />
+            onFoto={(f) => { if (conFirma) { setFotoTomada(f); setPaso("firma"); } else void guardar(pin, f, null); }} />
+        </div>
+      ) : null}
+
+      {paso === "firma" && persona && pin ? (
+        <div style={{ maxWidth: 520, width: "100%" }}>
+          <FirmaPad titulo={`${persona.nombre}: firma del fichaje`} onCancelar={() => reiniciar(0)}
+            onFirma={(f) => void guardar(pin, fotoTomada, f)}
+            onOmitir={config?.firma_exigir ? undefined : () => void guardar(pin, fotoTomada, null)} />
         </div>
       ) : null}
 

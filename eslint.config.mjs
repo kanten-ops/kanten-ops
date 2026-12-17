@@ -28,6 +28,8 @@ export default defineConfig([
     "supabase/functions/asistente/**",
     // Punto de entrada de la función de borde de la llave del teléfono (Deno). Su lógica está en _shared/passkey.ts.
     "supabase/functions/fichaje-passkey/**",
+    "supabase/functions/fichaje-foto/**",
+    "scripts/e2e-fichaje/deno-lanzador.ts",
     "next-env.d.ts",
     "public/sw.js",
     "public/maplibre-gl-worker.mjs",

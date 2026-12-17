@@ -13,7 +13,7 @@ import { useAhora, useCargaDiferida, useConRed } from "./efectos";
 import { evaluarGeocerca, type Posicion, type ResultadoGeocerca } from "./geocerca";
 import { configFichaje } from "../fichaje/api-fichaje";
 import { evaluarLocal } from "../fichaje/geometria";
-import { gradoLocal, rutaFoto } from "../fichaje/evidencia";
+import { gradoLocal, rutaFirma, rutaFoto } from "../fichaje/evidencia";
 import type { ConfigFichaje, MetodoFichaje } from "../fichaje/tipos";
 import type { EvidenciaLocal } from "../cola/cola-sesion";
 import { useSesionLista } from "./sesion";
@@ -32,6 +32,7 @@ export interface OpcionesFichaje {
   qrCanje?: string;
   passkeyPrueba?: { id: string; verificacionUsuario: boolean };
   foto?: { base64: string; sha256: string; bytes: number } | null;
+  firma?: { base64: string; sha256: string; bytes: number } | null;
 }
 
 interface ValorApp {
@@ -199,6 +200,7 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
       if (opciones.qrCanje) evidencia.qr_canje = opciones.qrCanje;
       if (opciones.passkeyPrueba) evidencia.passkey_prueba = opciones.passkeyPrueba.id;
       if (opciones.foto && sede) evidencia.foto = { ...opciones.foto, ruta: rutaFoto(perfil.tenant.id, sede.id, eventId) };
+      if (opciones.firma && sede) evidencia.firma = { ...opciones.firma, ruta: rutaFirma(perfil.tenant.id, sede.id, eventId) };
       const nivel = gradoLocal(metodo, opciones.passkeyPrueba?.verificacionUsuario ?? false, metodo !== "passkey" && !!opciones.passkeyPrueba, geocerca === "dentro");
       const recibo = await cola.fichar({
         worker_ref: ficha.worker_ref,
