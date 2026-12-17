@@ -1,0 +1,41 @@
+/* Estilos de conocimiento y asistente. Usan las variables de globals.css (tinta, acento, línea…). */
+.sectores { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip { flex: none; font: inherit; font-weight: 600; font-size: 13.5px; min-height: 36px; padding: 4px 14px; border-radius: 999px;
+  border: 1.5px solid var(--linea); background: #fff; color: var(--tinta); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+.tarjetaRes { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
+.tarjetaRes:hover h2 { text-decoration: underline; }
+.resumen { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--tinta-2); }
+.lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.estadoRed { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--tinta-2); }
+.pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: paso; }
+.paso { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; background: #fff; border: 1.5px solid var(--linea);
+  border-radius: var(--radio); padding: 12px; font-size: 17px; line-height: 1.5; }
+.paso[data-hecho="true"] { background: var(--acento-suave); border-color: var(--acento); }
+.paso[data-leyendo="true"] { outline: 3px solid var(--info); outline-offset: 2px; }
+.numero { width: 34px; height: 34px; border-radius: 50%; background: var(--tinta); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.paso[data-hecho="true"] .numero { background: var(--acento); }
+.pasoCuerpo { display: flex; flex-direction: column; gap: 8px; }
+.marcar { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--tinta-2); }
+.avisoNivel { display: flex; flex-direction: column; gap: 4px; }
+.imagenes { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.imagenes img { width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--linea); display: block; background: #fff; }
+.fuente { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; font-size: 14px; margin: 0; }
+.fuente dt { font-weight: 700; color: var(--tinta-2); }
+.fuente dd { margin: 0; overflow-wrap: anywhere; }
+.controlesVoz { position: sticky; top: 0; z-index: 5; background: var(--fondo); padding: 8px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.grande { min-height: 48px; font-size: 16px; }
+
+/* Chat */
+.chat { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.burbuja { min-width: 0; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--linea); background: #fff; max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
+.burbujaYo { align-self: flex-end; background: var(--acento-suave); border-color: var(--acento); max-width: 92%; }
+.burbujaAsistente { align-self: stretch; }
+.cita { font-size: 12.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--info-suave); color: var(--info); text-decoration: none; white-space: normal; overflow-wrap: anywhere; max-width: 100%; display: inline-block; border: 1px solid var(--info); }
+.fuentes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.propuesta { border: 2px dashed var(--aviso); background: var(--aviso-suave); border-radius: var(--radio); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.entrada { position: sticky; bottom: 76px; background: var(--fondo); padding: 8px 0; display: flex; flex-direction: column; gap: 8px; }
+.entradaConsola { position: static; }
+.sugerencias { display: flex; flex-wrap: wrap; gap: 8px; }
+.cuadriculaForm { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .imagenes { grid-template-columns: 1fr 1fr; } .cuadriculaForm { grid-template-columns: 1fr 1fr; } }

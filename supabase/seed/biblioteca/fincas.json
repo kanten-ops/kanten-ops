@@ -1,0 +1,226 @@
+[
+  {
+    "slug": "fincas-plaguicidas-almacenar-y-transportar",
+    "titulo": "Almacenar y transportar plaguicidas",
+    "resumen": "Normas del HSE para guardar plaguicidas en su envase original con etiqueta, nunca en botellas de bebida, en almacenes construidos para evitar fugas y nunca en la cabina de un tractor o vehículo. Mantén cerrado con llave el vehículo o el armario cuando no estés a la vista.",
+    "sectores": ["fincas", "limpieza"],
+    "oficios": ["jardinero", "agricultor", "aplicador de plaguicidas"],
+    "tareas": ["almacenamiento de fitosanitarios", "transporte de fitosanitarios"],
+    "fuente": "hse-pesticides",
+    "pasos": [
+      "Compra solo productos autorizados y busca el número de autorización en la etiqueta del envase.",
+      "Guarda cada plaguicida en su envase original con la etiqueta aprobada. Nunca lo trasvases a botellas de bebida u otros envases parecidos.",
+      "Usa un almacén, fijo o móvil, construido para evitar fugas y de material no combustible.",
+      "No transportes plaguicidas en la cabina de un tractor, de una máquina autopropulsada ni de un vehículo.",
+      "Usa un vehículo con mampara entre la cabina y la carga y un contenedor estanco y seguro, o un armario seguro fuera del vehículo o en un remolque.",
+      "Cierra con llave el vehículo o el armario siempre que no lo tengas a la vista.",
+      "Elimina los envases según las normas locales."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "Un plaguicida en una botella de bebida es una causa clásica de intoxicación accidental." },
+      { "nivel": "info", "texto": "La página es del HSE y cita autorizaciones y certificados británicos. Usa los requisitos de tu país." }
+    ],
+    "materiales": ["Armario o almacén para fitosanitarios", "Envases originales"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-fitosanitarios" }, { "tipo": "video", "ref": "napo-chemicals" }]
+  },
+  {
+    "slug": "fincas-plaguicidas-aplicar-con-seguridad",
+    "titulo": "Aplicar plaguicidas con seguridad",
+    "resumen": "Reglas del HSE: leer la etiqueta y la ficha, usar el equipo de protección indicado, pulverizar con buen tiempo para limitar la deriva, no comer, beber ni fumar y lavar enseguida cualquier salpicadura. Hay que llevar un registro de todos los usos.",
+    "sectores": ["fincas", "limpieza"],
+    "oficios": ["jardinero", "agricultor", "aplicador de plaguicidas"],
+    "tareas": ["aplicación de fitosanitarios"],
+    "fuente": "hse-pesticides",
+    "pasos": [
+      "Antes de empezar, lee y comprende la etiqueta y la ficha de datos de seguridad del producto.",
+      "Comprueba que tienes el certificado que se exija al usuario final.",
+      "Usa el equipo de protección que indiquen las instrucciones.",
+      "Pulveriza solo con condiciones meteorológicas adecuadas, para evitar la deriva. La aplicación debe limitarse a la zona objetivo.",
+      "No uses equipos de aplicación defectuosos, no llenes en exceso los depósitos y asegura bien tapas y cierres.",
+      "Evita caminar por las zonas tratadas.",
+      "No comas, bebas ni fumes mientras aplicas.",
+      "Lava de inmediato las salpicaduras de piel y ropa, y lávate antes de comer, beber, fumar o descansar.",
+      "Registra todos los usos de plaguicidas.",
+      "Comunica los casos sospechosos de daño ambiental, intoxicación o reacción adversa."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "No seguir las instrucciones de la etiqueta puede ser una infracción y poner en riesgo a las personas y el entorno." }
+    ],
+    "materiales": ["Equipo de protección indicado en la etiqueta", "Pulverizador en buen estado", "Registro de aplicaciones"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-fitosanitarios" }]
+  },
+  {
+    "slug": "fincas-fitosanitarios-higiene-y-proteccion-personal",
+    "titulo": "Fitosanitarios: plan de uso, higiene y protección personal",
+    "resumen": "Pautas de la ficha ERGA nº 61 del INSST: solo aplica quien tenga formación y carné de manipulador, evita las horas de más calor y el viento en contra, usa ropa que cubra todo el cuerpo y mascarilla, y no te lleves la ropa de trabajo a casa.",
+    "sectores": ["fincas"],
+    "oficios": ["jardinero", "agricultor"],
+    "tareas": ["aplicación de fitosanitarios", "higiene personal"],
+    "fuente": "insst-erga61",
+    "pasos": [
+      "Ten un plan de acción para el uso de fitosanitarios que incluya métodos seguros, higiene y limpieza, transporte y eliminación.",
+      "Aplican solo los trabajadores formados y con carné de manipulador, que además supervisan a quien les ayuda.",
+      "Sigue siempre la etiqueta y la ficha de datos de seguridad.",
+      "No fumes, comas ni bebas mientras manipulas fitosanitarios.",
+      "Evita tratar en las horas de más calor, porque el sudor favorece la penetración del producto, y evita tratar contra el viento.",
+      "Usa sombrero de ala ancha, mascarilla facial que proteja nariz y boca, gafas contra salpicaduras y ropa que cubra todo el cuerpo. Nunca un pañuelo en lugar de la mascarilla.",
+      "Mira la etiqueta antes de empezar para usar la protección que indique.",
+      "Al terminar, lávate la cara y las manos, cámbiate y dúchate en el puesto de trabajo, no lleves la ropa de trabajo a casa y lávala en lugares especializados."
+    ],
+    "avisos": [
+      { "nivel": "info", "texto": "La ficha es de 2008 y habla de la normativa española de entonces. Comprueba los requisitos de formación vigentes." }
+    ],
+    "materiales": ["Sombrero de ala ancha", "Mascarilla facial", "Gafas", "Ropa de trabajo integral"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-fitosanitarios" }]
+  },
+  {
+    "slug": "fincas-cortacesped-en-terreno-inclinado",
+    "titulo": "Manejar un cortacésped, sobre todo en pendiente",
+    "resumen": "Reglas de la ficha ERGA nº 61: pantalón largo y calzado resistente, usarlo andando, cruzar las pendientes de forma transversal, no usarlo en más de 20 grados y parar el motor antes de ajustar la cuchilla.",
+    "sectores": ["fincas"],
+    "oficios": ["jardinero"],
+    "tareas": ["siega de césped"],
+    "fuente": "insst-erga61",
+    "pasos": [
+      "Inspecciona la zona y retira piedras, ramas y otros objetos antes de cortar.",
+      "Comprueba que la máquina tiene marcado CE y no manipules sus dispositivos de seguridad.",
+      "Viste pantalón largo y calzado resistente, y usa protectores auditivos.",
+      "Maneja la máquina andando, sin dejarte arrastrar por ella.",
+      "En terreno inclinado, pásala en sentido transversal a la pendiente en lo posible.",
+      "No la uses en zonas de más de 20 grados de inclinación: peligra su estabilidad.",
+      "Para el motor antes de ajustar la altura de corte y cuando choque con un objeto o vibre de forma anormal, y llévala a reparar."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "Nunca metas la mano ni el pie bajo la carcasa con el motor en marcha." }
+    ],
+    "materiales": ["Cortacésped con marcado CE", "Protectores auditivos", "Calzado resistente"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-cortacesped" }]
+  },
+  {
+    "slug": "fincas-motosierra-normas-basicas",
+    "titulo": "Usar una motosierra con seguridad",
+    "resumen": "Normas básicas de la ficha ERGA nº 61: no usarla sin conocer su funcionamiento, sujetarla siempre con las dos manos, no cortar troncos de diámetro mayor que la espada ni trabajar con ella por encima de los hombros, y apagarla al desplazarte.",
+    "sectores": ["fincas"],
+    "oficios": ["jardinero", "podador"],
+    "tareas": ["poda", "tala"],
+    "fuente": "insst-erga61",
+    "pasos": [
+      "No uses nunca la motosierra sin conocer perfectamente su funcionamiento.",
+      "Usa casco para poda, gafas, protectores auditivos, guantes, calzado de seguridad y ropa que cubra todo el cuerpo.",
+      "Sujétala en todo momento con las dos manos y trabaja con los pies firmes y en equilibrio.",
+      "No cortes troncos de un diámetro mayor que la longitud de la espada.",
+      "No uses la motosierra por encima de los hombros.",
+      "Apaga la máquina para desplazarte y protege la espada con una funda rígida cuando no la uses.",
+      "Antes de empezar, comprueba el estado de la máquina y de las herramientas y retira obstáculos del entorno."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "Una motosierra sobre los hombros pierde el control de la postura y del corte. Cambia de posición o de medio." }
+    ],
+    "materiales": ["Casco", "Gafas", "Protectores auditivos", "Funda rígida de espada"],
+    "medios": []
+  },
+  {
+    "slug": "fincas-herramientas-y-maquinas-revision-previa",
+    "titulo": "Revisar herramientas y máquinas antes de empezar el trabajo",
+    "resumen": "Antes de empezar, revisa mangos, filos y acoplamientos, mantén afiladas y protegidas las herramientas de corte, comprueba el marcado CE de las máquinas y despeja la zona de piedras o ramas. Guía de la ficha ERGA nº 61.",
+    "sectores": ["fincas", "mantenimiento"],
+    "oficios": ["jardinero", "técnico de mantenimiento"],
+    "tareas": ["revisión de herramientas"],
+    "fuente": "insst-erga61",
+    "pasos": [
+      "Revisa los mangos, el filo y las zonas de acoplamiento para detectar roturas o astillas.",
+      "Comprueba que las herramientas de corte están afiladas, sin rebabas ni bordes romos.",
+      "Mantén las herramientas limpias, con la punta y el filo protegidos y sin grasa.",
+      "Guárdalas resguardadas de la intemperie para evitar su deterioro.",
+      "Comprueba que las máquinas tienen marcado CE y no manipules sus dispositivos de seguridad.",
+      "Inspecciona la zona donde vas a usar máquinas y retira piedras, ramas u otros objetos."
+    ],
+    "avisos": [],
+    "materiales": ["Lima o afilador", "Fundas de protección"],
+    "medios": []
+  },
+  {
+    "slug": "fincas-escaleras-en-trabajos-de-jardineria",
+    "titulo": "Escaleras en trabajos de jardinería y poda",
+    "resumen": "La ficha ERGA nº 61 pide revisar las escaleras antes de cada uso, no usar escaleras pintadas porque pueden ocultar defectos, fijarlas, subir de cara y con las dos manos, y asegurarse con sistema anticaídas a más de dos metros.",
+    "sectores": ["fincas"],
+    "oficios": ["jardinero", "podador"],
+    "tareas": ["poda en altura"],
+    "fuente": "insst-erga61",
+    "pasos": [
+      "Revisa la escalera periódicamente y antes de cada uso.",
+      "No uses escaleras de mano pintadas, que pueden esconder defectos importantes.",
+      "Comprueba que tiene sistemas de fijación en la parte superior o inferior.",
+      "Sube y baja siempre de cara a la escalera y sujetándote con las dos manos.",
+      "Una sola persona a la vez en la escalera.",
+      "Si trabajas a más de dos metros de altura, asegúrate con un sistema individual anticaídas."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "Más de dos metros de altura exige sistema anticaídas." }
+    ],
+    "materiales": ["Escalera revisada", "Sistema anticaídas"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-escalera" }, { "tipo": "video", "ref": "napo-height" }]
+  },
+  {
+    "slug": "fincas-calor-y-sol-en-trabajos-al-aire-libre",
+    "titulo": "Protegerte del calor y del sol trabajando al aire libre",
+    "resumen": "Gorra o sombrero, crema solar, beber agua con frecuencia y dejar las tareas más duras para primera hora de la mañana, según la ficha ERGA nº 61. Complementa la ficha de estrés por calor de OSHA.",
+    "sectores": ["fincas", "seguridad", "mantenimiento"],
+    "oficios": ["jardinero", "agricultor"],
+    "tareas": ["trabajo al sol"],
+    "fuente": "insst-erga61",
+    "pasos": [
+      "Usa gorra o sombrero y aplica crema solar protectora.",
+      "Bebe agua con frecuencia, sin esperar a tener sed.",
+      "Planifica las tareas más duras a primera hora de la mañana.",
+      "Haz descansos a la sombra.",
+      "Consulta la ficha de síntomas y primeros auxilios del calor."
+    ],
+    "avisos": [],
+    "materiales": ["Sombrero", "Crema solar", "Agua"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-calor-sombra" }]
+  },
+  {
+    "slug": "fincas-organizar-el-trabajo-y-las-cargas-en-jardineria",
+    "titulo": "Organizar tareas, herramientas y cargas en jardinería",
+    "resumen": "Medidas de la ficha ERGA nº 61: formación periódica, cambios de postura, rotaciones en tareas repetitivas o de esfuerzo, y examinar la carga antes de manipularla. Si es voluminosa, entre dos personas o con ayudas mecánicas.",
+    "sectores": ["fincas"],
+    "oficios": ["jardinero"],
+    "tareas": ["organización del trabajo", "manipulación de cargas"],
+    "fuente": "insst-erga61",
+    "pasos": [
+      "Ten información sobre los riesgos del trabajo y recibe formación periódica en buenas prácticas.",
+      "Organiza el trabajo para favorecer los cambios de postura y reducir movimientos perjudiciales.",
+      "Establece rotaciones en tareas repetitivas (pala, tijeras, raspar) y en las de esfuerzo (motosierra, cortacésped, cortasetos) para evitar sobreesfuerzos.",
+      "Examina la carga (cajas, sacos, troncos, ramas) antes de agarrarla para localizar aristas, bordes afilados o puntas de clavos.",
+      "Levanta con la espalda recta y transporta a la altura de la cadera, lo más cerca posible del cuerpo.",
+      "Si el objeto es voluminoso o de difícil agarre, manéjalo entre dos personas. Usa ayudas mecánicas o, si no, carretillas."
+    ],
+    "avisos": [],
+    "materiales": ["Carretilla", "Guantes de cuero"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-levantar-carga" }]
+  },
+  {
+    "slug": "fincas-plan-de-jornada-en-calor",
+    "titulo": "Plan de trabajo en jornadas de calor en la finca",
+    "resumen": "Combina lo que piden OSHA y el INSST para jornadas calurosas: aclimatación, agua, sombra, tareas pesadas por la mañana, revisión de síntomas entre compañeros y plan de emergencia.",
+    "sectores": ["fincas"],
+    "oficios": ["encargado de finca", "jardinero"],
+    "tareas": ["planificación de jornada"],
+    "fuente": "osha-heat",
+    "fuente_adicional": "insst-erga61",
+    "pasos": [
+      "Planifica la jornada con las tareas más duras a primera hora.",
+      "Pon agua accesible y una zona de sombra para descansar.",
+      "Da tiempo de aclimatación a quien empieza o vuelve a trabajar.",
+      "Pide a todos que se vigilen entre sí por los síntomas de calor.",
+      "Ten claro quién llama a emergencias y qué hacer ante un golpe de calor: enfriar de inmediato.",
+      "Usa sombrero y crema solar."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "Golpe de calor: enfriar de inmediato y llamar a emergencias." }
+    ],
+    "materiales": ["Agua", "Sombra", "Teléfono de emergencias"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-calor-sombra" }]
+  }
+]

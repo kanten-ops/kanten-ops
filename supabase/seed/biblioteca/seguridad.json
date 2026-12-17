@@ -1,0 +1,230 @@
+[
+  {
+    "slug": "seguridad-trabajo-en-solitario",
+    "titulo": "Trabajar a solas: qué debe haber antes y qué te corresponde",
+    "resumen": "Quien trabaja sin supervisión directa, como vigilantes o personal de limpieza, tiene más riesgo porque nadie le ayuda si algo sale mal. El HSE exige al empleador gestionar los riesgos antes de que nadie trabaje solo, mantener el contacto, formar y prevenir la violencia; al trabajador le toca cuidar de sí y cooperar.",
+    "sectores": ["seguridad", "limpieza", "mantenimiento"],
+    "oficios": ["vigilante de seguridad", "limpiador", "técnico de mantenimiento"],
+    "tareas": ["ronda nocturna", "trabajo en solitario"],
+    "fuente": "hse-lone-employer",
+    "fuente_adicional": "hse-lone-worker",
+    "pasos": [
+      "Antes de empezar un turno a solas, confirma con tu supervisor que el riesgo de ese puesto está evaluado y cómo se mantendrá el contacto contigo.",
+      "Comprueba que tienes la formación y el apoyo que necesitas para ese puesto.",
+      "Durante el turno, sigue el sistema de contacto acordado con tu empresa.",
+      "Cuida de tu propia seguridad y la de las personas a las que tus actos puedan afectar.",
+      "Coopera con tu empresa y tus compañeros para que todos cumplan sus deberes.",
+      "Si algo te preocupa, díselo a tu empleador, a un mando o al representante de seguridad y salud.",
+      "Si tras hablar con ellos sigues preocupado por tu seguridad, puedes dirigirte al organismo de control de tu país."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Los trabajadores a solas también se exponen a riesgos de carretera y a la violencia de terceros." }
+    ],
+    "materiales": ["Medio de comunicación acordado con la empresa", "Procedimiento de aviso en emergencia"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-ronda-nocturna" }, { "tipo": "video", "ref": "hse-lone" }]
+  },
+  {
+    "slug": "seguridad-prevenir-la-violencia-y-la-agresion-en-el-trabajo",
+    "titulo": "Prevenir la violencia y la agresión en el trabajo",
+    "resumen": "El HSE define la violencia laboral como cualquier incidente en que una persona es insultada, amenazada o agredida en circunstancias relacionadas con su trabajo, incluidas las amenazas verbales o por teléfono. Esta ficha recoge lo que puedes hacer como trabajador.",
+    "sectores": ["seguridad", "limpieza", "oficinas"],
+    "oficios": ["vigilante de seguridad", "recepcionista"],
+    "tareas": ["atención al público", "control de accesos"],
+    "fuente": "hse-violence-worker",
+    "fuente_adicional": "hse-violence-employer",
+    "pasos": [
+      "Conoce lo que tu empleador debe hacer: evaluar el riesgo, prevenir incidentes, formarte y registrar los incidentes.",
+      "Usa la información y la formación recibidas para evitar incidentes o calmar la situación antes de que escale.",
+      "Ten en cuenta que corres más riesgo si trabajas solo o eres nuevo o aprendiz.",
+      "Coopera con tu empresa y tus compañeros en las medidas de prevención.",
+      "Comunica a tu empleador cualquier incidente de violencia o agresión, también verbal, para que te apoye y mejore la prevención.",
+      "Consulta los ejemplos de soluciones prácticas del HSE para tu tipo de lugar de trabajo."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Esta ficha no sustituye el protocolo de tu empresa ni a los servicios de emergencia. Si hay peligro inmediato, llama a emergencias." }
+    ],
+    "materiales": ["Protocolo de actuación de la empresa", "Medio de comunicación"],
+    "medios": []
+  },
+  {
+    "slug": "seguridad-programa-de-prevencion-de-violencia-osha",
+    "titulo": "Qué debe contener un programa de prevención de violencia laboral",
+    "resumen": "Según OSHA, la prevención se apoya en una política de tolerancia cero que cubre a clientes, visitantes y contratistas, la evaluación del lugar, un programa escrito y controles técnicos, administrativos y de formación. Entre los factores de riesgo cita el trabajo a solas o aislado, de noche o con público inestable.",
+    "sectores": ["seguridad"],
+    "oficios": ["responsable de seguridad", "supervisor de vigilancia"],
+    "tareas": ["evaluación del puesto", "formación"],
+    "fuente": "osha-violence",
+    "pasos": [
+      "Adopta una política de tolerancia cero que cubra a trabajadores, clientes, visitantes y contratistas.",
+      "Evalúa el lugar de trabajo para identificar cómo reducir la probabilidad de incidentes.",
+      "Escribe y aplica un programa de prevención, solo o dentro del programa general de seguridad o del manual de la empresa.",
+      "Combina controles técnicos, controles administrativos y formación.",
+      "Forma a los trabajadores en las señales de posible conducta violenta y en cómo reaccionar.",
+      "Investiga y resuelve con prontitud todas las denuncias.",
+      "Presta atención a los factores de riesgo: manejo de dinero con el público, trabajo a solas o aislado, de noche o en zonas de alta delincuencia, donde se sirve alcohol o con personas inestables."
+    ],
+    "avisos": [
+      { "nivel": "info", "texto": "La página de OSHA no lista señales concretas ni pasos del trabajador durante el incidente: define el protocolo con tu empresa." }
+    ],
+    "materiales": ["Política escrita", "Registro de incidentes"],
+    "medios": []
+  },
+  {
+    "slug": "seguridad-despues-de-un-incidente-de-violencia",
+    "titulo": "Después de un incidente de violencia o agresión",
+    "resumen": "Qué hacer tras un incidente según el HSE: informar a tu empleador, cuidar la salud física y mental y saber a quién acudir si sigues preocupado.",
+    "sectores": ["seguridad", "limpieza", "oficinas"],
+    "oficios": ["vigilante de seguridad", "recepcionista", "limpiador"],
+    "tareas": ["comunicación de incidentes"],
+    "fuente": "hse-violence-worker",
+    "pasos": [
+      "Informa del incidente a tu empleador.",
+      "Piensa que la violencia y la agresión, sobre todo las amenazas o los insultos graves o persistentes, pueden afectar a tu salud física y mental y aumentar el estrés.",
+      "Pregunta si tu empresa ofrece servicio de apoyo psicológico confidencial. También hay organizaciones de apoyo a víctimas.",
+      "Si te preocupa el riesgo que corres, habla con tu empleador, con un mando o supervisor o con tu representante sindical o de seguridad y salud.",
+      "Si después sigues preocupado, puedes acudir al organismo de control de tu país."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Si hay lesión o peligro inmediato, llama a emergencias antes que nada." }
+    ],
+    "materiales": ["Formulario de comunicación de incidentes"],
+    "medios": [{ "tipo": "video", "ref": "napo-stress" }]
+  },
+  {
+    "slug": "seguridad-calor-prevencion-para-trabajo-en-exteriores",
+    "titulo": "Prevenir el estrés por calor en el trabajo",
+    "resumen": "Medidas de OSHA: plan escrito, aclimatación, agua, descansos a la sombra, trabajo duro en las horas frescas, controles técnicos y formación. Es útil para vigilantes en garitas, jardineros, mantenimiento y limpieza exterior.",
+    "sectores": ["seguridad", "fincas", "mantenimiento", "limpieza", "piscinas"],
+    "oficios": ["vigilante de seguridad", "jardinero", "técnico de mantenimiento"],
+    "tareas": ["trabajo al sol", "trabajo en ambientes calurosos"],
+    "fuente": "osha-heat",
+    "pasos": [
+      "Ten un plan escrito de prevención del estrés por calor dentro del programa de seguridad.",
+      "Da tiempo de aclimatación a quien empieza o vuelve: turnos más cortos, más descansos y vigilancia de síntomas.",
+      "Facilita agua y bebidas deportivas y anima a beber con regularidad.",
+      "Programa descansos frecuentes a la sombra o lejos de fuentes de calor y deja el trabajo pesado para la mañana.",
+      "Reduce la carga física, por ejemplo bajando el ritmo de manipulación manual.",
+      "Usa aire acondicionado y mayor ventilación cuando sea posible.",
+      "Ten en cuenta que la ropa y los equipos de protección dificultan liberar calor.",
+      "Mide el estrés térmico con un medidor WBGT, el método más preciso citado. La app NIOSH/OSHA Heat ofrece índice de calor y orientación de carga de trabajo, aunque no mide WBGT.",
+      "Protege a todos, con sus factores de riesgo personales: enfermedades, mala forma física, golpes de calor previos, alcohol, drogas y algunos medicamentos.",
+      "Forma a supervisores y trabajadores al menos en síntomas y primeros auxilios del calor."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "El golpe de calor es una emergencia: enfría de inmediato y llama a emergencias." }
+    ],
+    "materiales": ["Agua", "Zona de sombra o descanso", "Medidor WBGT"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-calor-sombra" }]
+  },
+  {
+    "slug": "seguridad-calor-sintomas-y-primeros-auxilios",
+    "titulo": "Reconocer los síntomas del calor y actuar",
+    "resumen": "OSHA enumera sed, irritabilidad, sarpullido y calambres como primeros signos y, en el extremo, agotamiento por calor y golpe de calor, con confusión, desorientación, habla arrastrada o pérdida de conocimiento. Ante un golpe de calor hay que enfriar al trabajador de inmediato y llamar a emergencias.",
+    "sectores": ["seguridad", "fincas", "mantenimiento", "limpieza", "piscinas"],
+    "oficios": ["vigilante de seguridad", "jardinero", "socorrista"],
+    "tareas": ["primeros auxilios", "vigilancia de compañeros"],
+    "fuente": "osha-heat",
+    "pasos": [
+      "Observa a compañeros y a ti mismo: sed, irritabilidad, sarpullido y calambres son los primeros avisos.",
+      "Si hay síntomas, para el trabajo, ve a la sombra o a un lugar fresco, bebe agua y descansa.",
+      "Si hay confusión, desorientación, habla arrastrada o pérdida de conocimiento, es un golpe de calor.",
+      "Enfría a la persona de inmediato y llama a emergencias.",
+      "No dejes sola a la persona hasta que llegue ayuda.",
+      "Para los pasos detallados de primeros auxilios, consulta la página de OSHA sobre enfermedades por calor y primeros auxilios o a tu servicio médico."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "El golpe de calor es el más grave de los cuadros: no esperes a ver si mejora solo." }
+    ],
+    "materiales": ["Agua fría", "Teléfono de emergencias"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-calor-sombra" }]
+  },
+  {
+    "slug": "seguridad-lista-de-comprobacion-de-temperatura-del-puesto",
+    "titulo": "Comprobar si la temperatura del puesto de trabajo es un riesgo",
+    "resumen": "Lista del HSE para una evaluación básica de la temperatura del lugar de trabajo. Si respondes sí a al menos dos de las preguntas, conviene evaluar el riesgo y ver cómo proteger a la plantilla.",
+    "sectores": ["seguridad", "oficinas", "mantenimiento"],
+    "oficios": ["supervisor", "vigilante de seguridad en garita"],
+    "tareas": ["evaluación de temperatura"],
+    "fuente": "hse-temperature",
+    "pasos": [
+      "Pregunta a las personas del puesto si se han quejado de la temperatura.",
+      "Mira la temperatura del aire: ¿se siente cálido o caliente, o cambia mucho durante el día o con el clima?",
+      "Mira la temperatura radiante: ¿hay fuentes de calor como maquinaria o vapor, o se trabaja al aire libre?",
+      "Mira la humedad: ¿se queja alguien del aire seco o húmedo, o se lleva protección que no deja pasar el aire?",
+      "Mira el movimiento del aire: ¿entra aire frío o cálido directo al puesto, o hay quejas de corrientes?",
+      "Mira el ritmo de trabajo: ¿es moderado o intenso en ambiente cálido, o se está sentado en un ambiente frío?",
+      "Mira la ropa y los equipos de protección: ¿se puede adaptar la ropa a la temperatura? ¿se lleva protección respiratoria o contra productos peligrosos?",
+      "Si respondes sí a al menos dos preguntas, evalúa el riesgo y define medidas."
+    ],
+    "avisos": [],
+    "materiales": ["Lista de comprobación impresa o en el móvil"],
+    "medios": []
+  },
+  {
+    "slug": "seguridad-estres-laboral-que-debe-gestionar-la-empresa",
+    "titulo": "Estrés laboral: las seis áreas que hay que gestionar",
+    "resumen": "El HSE define el estrés como la reacción adversa a presiones excesivas y señala seis áreas del diseño del trabajo que lo influyen: exigencias, control, apoyo, relaciones, papel y cambio. La empresa debe evaluar el riesgo y actuar, igual que con cualquier otro riesgo.",
+    "sectores": ["seguridad", "oficinas", "limpieza"],
+    "oficios": ["supervisor", "responsable de personal"],
+    "tareas": ["gestión de personas", "evaluación psicosocial"],
+    "fuente": "hse-stress-overview",
+    "pasos": [
+      "Evalúa los riesgos de estrés en las seis áreas: demandas, control, apoyo, relaciones, rol y cambio.",
+      "Ajusta las exigencias a las habilidades y el conocimiento de cada persona.",
+      "Da planificación, formación y apoyo para reducir el estrés por plazos ajustados.",
+      "Anima a quien tenga problemas a hablar con su mando, su representante sindical, su médico o salud laboral.",
+      "Ayuda a los mandos a tener conversaciones sencillas y prácticas con la plantilla.",
+      "Si hace falta, haz un plan de acción individual para quien sufre estrés.",
+      "Incluye en la evaluación de primeros auxilios la posible necesidad de apoyar a personas con un problema de salud mental."
+    ],
+    "avisos": [
+      { "nivel": "info", "texto": "Esta ficha describe lo que corresponde a la empresa. El estrés no es una enfermedad, pero puede enfermar." }
+    ],
+    "materiales": ["Ejemplos de evaluación de estrés", "Guías de conversación para mandos"],
+    "medios": [{ "tipo": "video", "ref": "napo-stress" }]
+  },
+  {
+    "slug": "seguridad-senales-de-estres-y-a-quien-acudir",
+    "titulo": "Señales de estrés en uno mismo y a quién acudir",
+    "resumen": "Cambios en cómo piensas, sientes o actúas pueden ser señales de estrés: negatividad, indecisión, aislamiento, nerviosismo, falta de concentración, comer o dormir distinto o beber o fumar para sobrellevarlo. El HSE recomienda hablar pronto con alguien.",
+    "sectores": ["seguridad", "oficinas", "limpieza"],
+    "oficios": ["cualquier puesto"],
+    "tareas": ["autocuidado", "salud mental"],
+    "fuente": "hse-stress-employee",
+    "pasos": [
+      "Observa si te sientes negativo, indeciso, aislado o nervioso, o si no puedes concentrarte.",
+      "Observa si comes más o menos, si fumas, bebes o tomas drogas para sobrellevarlo, o si duermes mal.",
+      "Habla pronto con tu mando: así tiene la oportunidad de ayudar antes de que empeore.",
+      "Si la presión viene de tu mando, mira qué políticas hay. Si no las hay, habla con tu representante sindical o de los trabajadores, con recursos humanos, con el servicio de apoyo si existe o con tu médico.",
+      "Recuerda que el estrés no es una debilidad y puede pasarle a cualquiera.",
+      "Tu empresa debe evaluar los riesgos de estrés y compartir el resultado contigo."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Si sientes que no puedes más o piensas en hacerte daño, pide ayuda urgente a un profesional sanitario o a los servicios de emergencia." }
+    ],
+    "materiales": [],
+    "medios": [{ "tipo": "video", "ref": "napo-stress" }]
+  },
+  {
+    "slug": "seguridad-vias-y-salidas-de-evacuacion",
+    "titulo": "Vías y salidas de evacuación: qué deben cumplir",
+    "resumen": "La guía técnica del INSST sobre lugares de trabajo recoge que las vías y salidas de evacuación deben permanecer expeditas, desembocar lo más directamente posible en el exterior o en una zona de seguridad y permitir evacuar rápidamente. Su número y dimensiones dependen del uso y de las personas presentes.",
+    "sectores": ["seguridad", "oficinas", "limpieza"],
+    "oficios": ["vigilante de seguridad", "responsable de seguridad"],
+    "tareas": ["ronda de comprobación", "plan de emergencia"],
+    "fuente": "insst-guia-lugares",
+    "pasos": [
+      "Comprueba en cada ronda que las vías y salidas de evacuación están libres y expeditas.",
+      "Comprueba que llevan directamente al exterior o a una zona de seguridad.",
+      "Comprueba que, en caso de peligro, las personas pueden evacuar con rapidez y en condiciones de máxima seguridad.",
+      "Recuerda que número, distribución y dimensiones dependen del uso del local, de los equipos y del máximo de personas que puedan estar presentes.",
+      "Pregunta por la normativa de seguridad contra incendios que se aplica al edificio: depende del uso y de la fecha de construcción.",
+      "Comunica cualquier deficiencia a tu responsable."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "Una salida de emergencia bloqueada o cerrada con llave debe resolverse en el acto." }
+    ],
+    "materiales": ["Plano de evacuación", "Registro de ronda"],
+    "medios": []
+  }
+]

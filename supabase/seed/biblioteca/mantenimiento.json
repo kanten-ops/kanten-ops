@@ -1,0 +1,571 @@
+[
+  {
+    "slug": "mantenimiento-escalera-manual-transporte-y-colocacion",
+    "titulo": "Transportar y colocar una escalera manual",
+    "resumen": "Cómo mover una escalera sin dañarla ni dañarte, cómo elegir el lugar, levantarla, darle el ángulo correcto y asegurarla. La NTP 239 fija, entre otras cosas, que la escalera sobrepase 1 m el punto de apoyo y que su inclinación esté entre 70,5 y 75,5 grados.",
+    "sectores": [
+      "mantenimiento",
+      "fincas",
+      "limpieza"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "jardinero"
+    ],
+    "tareas": [
+      "uso de escaleras de mano",
+      "trabajos en altura"
+    ],
+    "fuente": "insst-ntp239",
+    "pasos": [
+      "Transporta la escalera sin tirarla ni usarla para llevar materiales. Una persona solo transporta escaleras simples o de tijera de hasta 25 kg, con la parte delantera hacia abajo y nunca en horizontal.",
+      "Las escaleras transformables necesitan dos personas. Lleva las de tijera plegadas y no arrastres las cuerdas por el suelo.",
+      "En vehículo, fíjala con apoyos de goma y asegúrala sin que cuelgue ni sobresalga más de lo permitido.",
+      "Elige el sitio: no detrás de una puerta que no hayas cerrado, sin objetos junto al apoyo y fuera de un paso. Si es un paso, balízala o pon a alguien que avise.",
+      "Apoya el pie en una superficie plana, horizontal, resistente y no deslizante. Nunca sobre cajas, bidones u otros elementos inestables.",
+      "Dale una inclinación en que el pie quede entre un cuarto y un tercio de la longitud respecto a la vertical, entre 75,5 y 70,5 grados.",
+      "Haz que sobrepase al menos 1 m el punto de apoyo superior y, cuando no esté asegurada, inmoviliza la parte superior con una cuerda.",
+      "Si pesa más de 25 kg o las condiciones son adversas, levántala entre dos personas."
+    ],
+    "avisos": [
+      {
+        "nivel": "critico",
+        "texto": "Una escalera metálica cerca de conducciones eléctricas puede causar contacto eléctrico."
+      },
+      {
+        "nivel": "info",
+        "texto": "La NTP 239 es de 1990 y cita normas anteriores. Comprueba la normativa vigente en tu centro."
+      }
+    ],
+    "materiales": [
+      "Escalera en buen estado con zapatas antideslizantes",
+      "Cuerda de sujeción",
+      "Balizas"
+    ],
+    "medios": [
+      {
+        "tipo": "imagen",
+        "ref": "ilus-escalera"
+      },
+      {
+        "tipo": "video",
+        "ref": "napo-height"
+      }
+    ]
+  },
+  {
+    "slug": "mantenimiento-escalera-manual-uso-seguro",
+    "titulo": "Subir, bajar y trabajar en una escalera manual",
+    "resumen": "Reglas de uso de la NTP 239: subir y bajar siempre de cara a la escalera y con las manos libres, no usarla para trabajos largos o pesados, y una sola persona a la vez. El HSE añade que solo vale para trabajo ligero y de corta duración.",
+    "sectores": [
+      "mantenimiento",
+      "fincas"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "jardinero"
+    ],
+    "tareas": [
+      "uso de escaleras de mano"
+    ],
+    "fuente": "insst-ntp239",
+    "fuente_adicional": "hse-wah-intro",
+    "pasos": [
+      "No uses la escalera si sufres vértigo o algo parecido.",
+      "Calza zapato que sujete bien el pie y con las suelas limpias de grasa u otros materiales deslizantes.",
+      "Sube y baja siempre de cara a la escalera, con las manos libres y usándolas para agarrarte. Lleva lo que necesites colgado del cuerpo o de la cintura.",
+      "Sube solo una persona a la vez.",
+      "Coloca la escalera para llegar al punto de trabajo sin estirarte ni colgarte. Si cambias de punto, recoloca la escalera y vuelve a comprobarla.",
+      "Para trabajo de cierta duración usa una plataforma. Si los pies están a más de 2 m del suelo, usa un cinturón de seguridad anclado a un punto sólido.",
+      "No sobrecargues la escalera ni te estires. No apoyes la escalera en superficies débiles como cristal o canalones de plástico.",
+      "Úsala solo para trabajo ligero y de corta duración, de 30 minutos como máximo seguidos según el HSE."
+    ],
+    "avisos": [
+      {
+        "nivel": "critico",
+        "texto": "No trabajes a menos de 5 m de una línea de alta tensión. Si es imprescindible, usa una escalera de fibra de vidrio aislada."
+      },
+      {
+        "nivel": "atencion",
+        "texto": "No uses una escalera doble como simple ni en horizontal como puente o pasarela."
+      }
+    ],
+    "materiales": [
+      "Escalera adecuada a la tarea",
+      "Calzado sujeto al pie",
+      "Cinturón de seguridad si hay más de 2 m"
+    ],
+    "medios": [
+      {
+        "tipo": "imagen",
+        "ref": "ilus-escalera"
+      },
+      {
+        "tipo": "video",
+        "ref": "napo-height"
+      }
+    ]
+  },
+  {
+    "slug": "mantenimiento-escalera-manual-inspeccion-y-almacenamiento",
+    "titulo": "Inspeccionar y guardar las escaleras manuales",
+    "resumen": "La NTP 239 pide revisar las escaleras al menos cada seis meses y antes de cada uso, retirar las defectuosas y guardarlas en horizontal sobre soportes fijos y a cubierto.",
+    "sectores": [
+      "mantenimiento",
+      "fincas"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "encargado de almacén"
+    ],
+    "tareas": [
+      "inspección de escaleras",
+      "almacenamiento de equipos"
+    ],
+    "fuente": "insst-ntp239",
+    "pasos": [
+      "Antes de cada uso, comprueba el estado de la escalera.",
+      "Haz una inspección completa como máximo cada seis meses.",
+      "Busca peldaños flojos, mal ensamblados, rotos, agrietados o sustituidos por barras, alambres o cuerdas.",
+      "Comprueba los sistemas de sujeción y apoyo y los elementos auxiliares como poleas y cuerdas.",
+      "Si hay cualquier defecto, retira la escalera de circulación. Solo personal especializado puede repararla, o se retira definitivamente.",
+      "No repares, sueldes ni enderezces un montante o un peldaño defectuoso.",
+      "Guarda las escaleras en horizontal sobre soportes fijos adosados a la pared, nunca inclinadas.",
+      "Las de madera, a cubierto de la intemperie y de forma que se puedan inspeccionar. No las cubras con pinturas que oculten defectos."
+    ],
+    "avisos": [
+      {
+        "nivel": "critico",
+        "texto": "Una escalera con un defecto no se repara a pie de obra: se retira."
+      }
+    ],
+    "materiales": [
+      "Registro de inspección",
+      "Soportes de almacenamiento"
+    ],
+    "medios": [
+      {
+        "tipo": "imagen",
+        "ref": "ilus-escalera"
+      }
+    ]
+  },
+  {
+    "slug": "mantenimiento-trabajo-en-altura-evitar-prevenir-minimizar",
+    "titulo": "Planificar un trabajo en altura: evitar, prevenir y minimizar",
+    "resumen": "Orden de decisiones del HSE para cualquier trabajo en altura: evitarlo, prevenir la caída con un lugar o equipo seguro y, si el riesgo persiste, minimizar la distancia y las consecuencias. Primero la protección colectiva y después la personal.",
+    "sectores": [
+      "mantenimiento",
+      "fincas"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "supervisor"
+    ],
+    "tareas": [
+      "trabajos en altura",
+      "planificación de trabajos"
+    ],
+    "fuente": "hse-wah-step",
+    "fuente_adicional": "hse-wah-intro",
+    "pasos": [
+      "Evalúa la altura de la tarea, su duración y frecuencia y el estado de la superficie.",
+      "Pregúntate si puedes evitar el trabajo en altura. Haz desde el suelo todo lo que puedas, por ejemplo con herramientas extensibles.",
+      "Si no se puede evitar, previene la caída usando un lugar de trabajo ya seguro o el equipo adecuado, como plataformas elevadoras de tijera o andamios de torre.",
+      "Si el riesgo persiste, minimiza la distancia y las consecuencias de una caída con redes, colchones de aire o un sistema anticaídas con anclaje alto.",
+      "En cada paso, prefiere la protección colectiva, que no depende de que la persona actúe, antes que la protección personal.",
+      "Asegura el acceso seguro al lugar de trabajo, protege de caídas de objetos y prevé el rescate y la evacuación.",
+      "Toma precauciones en superficies frágiles y no dejes trabajar en altura a quien no sea competente."
+    ],
+    "avisos": [
+      {
+        "nivel": "critico",
+        "texto": "Las caídas de altura, de escaleras y a través de superficies frágiles siguen siendo una de las mayores causas de muertes y lesiones graves."
+      }
+    ],
+    "materiales": [
+      "Plataforma elevadora o andamio",
+      "Arnés y línea de anclaje si procede"
+    ],
+    "medios": [
+      {
+        "tipo": "video",
+        "ref": "napo-height"
+      },
+      {
+        "tipo": "video",
+        "ref": "hse-risk-assessment"
+      }
+    ]
+  },
+  {
+    "slug": "mantenimiento-electricidad-comprobaciones-antes-de-usar",
+    "titulo": "Comprobar un equipo eléctrico antes de usarlo",
+    "resumen": "Los usuarios deben revisar cada vez el equipo eléctrico y retirarlo de inmediato si el enchufe o el conector están dañados, el cable tiene reparaciones con cinta o cables a la vista, o hay marcas de quemaduras. Las reparaciones las hace una persona competente.",
+    "sectores": [
+      "mantenimiento",
+      "oficinas",
+      "limpieza"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "limpiador",
+      "personal de oficina"
+    ],
+    "tareas": [
+      "revisión de herramientas eléctricas",
+      "equipos portátiles"
+    ],
+    "fuente": "hse-elec-intro",
+    "fuente_adicional": "hse-pat",
+    "pasos": [
+      "Antes de cada uso, mira el enchufe, el conector y el cable.",
+      "Retira el equipo de uso de inmediato si el enchufe o el conector están dañados.",
+      "Retíralo si el cable tiene reparaciones con cinta, no está bien sujeto o se ven cables internos.",
+      "Retíralo si hay marcas de quemaduras o manchas que indiquen sobrecalentamiento.",
+      "Avisa para que lo repare una persona competente, con las habilidades, el conocimiento y la experiencia para hacerlo con seguridad.",
+      "Comprueba con más frecuencia las herramientas portátiles y los equipos que se mueven mucho o se usan en ambientes húmedos o polvorientos.",
+      "Cuando el equipo sea nuevo, basta una revisión visual para ver que no está dañado."
+    ],
+    "avisos": [
+      {
+        "nivel": "critico",
+        "texto": "Incluso un enchufe mal cableado puede provocar accidentes mortales o incendios."
+      },
+      {
+        "nivel": "info",
+        "texto": "El HSE aclara que la ley británica no obliga a una prueba anual de aparatos portátiles: la frecuencia depende del tipo de equipo y del entorno."
+      }
+    ],
+    "materiales": [
+      "Lista de comprobación del usuario",
+      "Etiquetas de equipo retirado"
+    ],
+    "medios": [
+      {
+        "tipo": "imagen",
+        "ref": "ilus-revision-cable"
+      }
+    ]
+  },
+  {
+    "slug": "mantenimiento-espacios-confinados-antes-de-entrar",
+    "titulo": "Trabajos en espacios confinados: antes de entrar",
+    "resumen": "Un espacio confinado está cerrado o casi cerrado y tiene un riesgo previsible de fuego, explosión, pérdida de conocimiento, asfixia o ahogamiento. El HSE pide evitar el trabajo dentro, evaluar el riesgo, tener un plan de emergencia y no dejar entrar a nadie hasta estar seguros.",
+    "sectores": [
+      "mantenimiento",
+      "piscinas"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "operario de pozos y depósitos"
+    ],
+    "tareas": [
+      "entrada a depósitos",
+      "entrada a pozos y arquetas"
+    ],
+    "fuente": "hse-confined",
+    "pasos": [
+      "Evita el trabajo dentro del espacio confinado salvo que sea imprescindible.",
+      "Si no puedes evitarlo, evalúa los riesgos de ese espacio concreto y planifica cómo controlarlos.",
+      "Si hay humos nocivos, ventila o extráelos. Si hay riesgo de que entren líquidos o gases, comprueba si se pueden bloquear las válvulas.",
+      "Si falta oxígeno, ventila para subirlo o facilita equipo respiratorio antes de entrar.",
+      "Prepara la emergencia: cómo sabrás que la persona está bien y cómo la sacarás si se desvanece. No basta con contar con los servicios de emergencia.",
+      "Asegura que quien trabaja está capacitado en el trabajo y en el uso del equipo de emergencia.",
+      "Que otros no entren hasta que sea seguro. Que fuera haya siempre una persona pendiente."
+    ],
+    "avisos": [
+      {
+        "nivel": "critico",
+        "texto": "Que un espacio fuera seguro ayer no significa que lo sea hoy. La falta de oxígeno no se ve ni se huele."
+      },
+      {
+        "nivel": "critico",
+        "texto": "En un caso descrito por el HSE, dos compañeros que entraron a rescatar al primero también quedaron inconscientes. Entra solo con equipo y plan de rescate."
+      }
+    ],
+    "materiales": [
+      "Detector de gases",
+      "Equipo de respiración",
+      "Línea de rescate y trípode"
+    ],
+    "medios": [
+      {
+        "tipo": "imagen",
+        "ref": "ilus-espacio-confinado"
+      }
+    ]
+  },
+  {
+    "slug": "mantenimiento-legionella-evaluar-el-riesgo-del-agua",
+    "titulo": "Reconocer cuándo un sistema de agua tiene riesgo de legionela",
+    "resumen": "Un sistema de agua tiene riesgo previsible de legionela si el agua está entre 20 y 45 grados, genera gotas respirables, almacena o recircula agua o contiene nutrientes como óxido, lodos, cal o biopelícula. Todo sistema requiere una evaluación, aunque no todos necesiten controles complejos.",
+    "sectores": [
+      "mantenimiento",
+      "piscinas"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "responsable de instalaciones"
+    ],
+    "tareas": [
+      "control de legionela",
+      "evaluación de riesgo del agua"
+    ],
+    "fuente": "hse-legionella-risk",
+    "pasos": [
+      "Haz una lista de los sistemas de agua del edificio: agua fría y caliente, torres de refrigeración, spas, humidificadores, duchas de emergencia y fuentes interiores.",
+      "Para cada uno, comprueba si el agua está entre 20 y 45 grados, si produce aerosol, si almacena o recircula agua y si hay óxido, lodo, cal o biopelícula.",
+      "Anota el resultado de la evaluación. Un sistema de riesgo bajo y bien gestionado puede no necesitar más acciones.",
+      "Revisa la evaluación con regularidad y siempre que cambie algo en el sistema.",
+      "Quien controla el edificio, como empleador o propietario, tiene el deber de entender y gestionar este riesgo."
+    ],
+    "avisos": [
+      {
+        "nivel": "atencion",
+        "texto": "Los controles concretos (temperaturas, biocidas, frecuencia de limpieza) dependen de la normativa local. Consulta la vigente en tu país."
+      }
+    ],
+    "materiales": [
+      "Plano o lista de sistemas de agua",
+      "Registro de evaluación"
+    ],
+    "medios": []
+  },
+  {
+    "slug": "mantenimiento-legionella-toma-de-muestras",
+    "titulo": "Cuándo y cómo analizar el agua para legionela",
+    "resumen": "El HSE indica que la frecuencia depende del sistema y de la evaluación: en sistemas abiertos como torres de refrigeración o spas, al menos cada trimestre. En agua fría y caliente suele no hacer falta, salvo si hay dudas sobre el control o no se logran las temperaturas o desinfección.",
+    "sectores": [
+      "mantenimiento",
+      "piscinas"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "responsable de instalaciones"
+    ],
+    "tareas": [
+      "análisis de legionela",
+      "contratación de laboratorio"
+    ],
+    "fuente": "hse-legionella-test",
+    "pasos": [
+      "Decide la frecuencia según tu evaluación de riesgos.",
+      "En sistemas abiertos (torres de refrigeración, condensadores evaporativos, spas) haz un análisis rutinario al menos cada trimestre, más a menudo si hace falta.",
+      "En agua fría y caliente cerrada, no suele hacer falta el control microbiológico. Hazlo si dudas de que el control funcione o no se mantienen las temperaturas o la desinfección.",
+      "Toma las muestras con el método normalizado (en el Reino Unido, BS 7592) y neutraliza el biocida si se usa.",
+      "Envía las muestras a un laboratorio acreditado que participe en esquemas de intercomparación.",
+      "Interpreta el resultado según tu sistema y tu evaluación. No lo hagas aislado.",
+      "Si contratas a un tercero, comprueba que está formado y supervisado."
+    ],
+    "avisos": [
+      {
+        "nivel": "atencion",
+        "texto": "Los umbrales y las acciones según el resultado vienen en la guía técnica del HSE y en la normativa de tu país. Esta ficha no los sustituye."
+      }
+    ],
+    "materiales": [
+      "Envases de muestra",
+      "Laboratorio acreditado"
+    ],
+    "medios": []
+  },
+  {
+    "slug": "mantenimiento-amianto-si-encuentras-un-material-sospechoso",
+    "titulo": "Si encuentras un material que puede contener amianto",
+    "resumen": "El amianto es la mayor causa de muertes relacionadas con el trabajo en Gran Bretaña según el HSE. Si encuentras un material sospechoso, para el trabajo, avisa a tu empleador o al propietario y no sigas hasta tener el registro o estudio y la formación necesaria.",
+    "sectores": [
+      "mantenimiento"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "electricista",
+      "fontanero"
+    ],
+    "tareas": [
+      "mantenimiento de edificios",
+      "reformas"
+    ],
+    "fuente": "hse-asbestos-workers",
+    "pasos": [
+      "Si ves un material que crees que puede contener amianto, para el trabajo.",
+      "Habla con tu empleador o con el propietario del edificio para saber si hay amianto.",
+      "Pide ver el registro o el estudio de amianto del edificio y comprueba que hay información suficiente para el trabajo. Si vas a romper la estructura, puede hacer falta un estudio de reforma.",
+      "No empieces hasta tener ese estudio ni si no tienes formación para trabajar con amianto o cerca.",
+      "Recuerda que el estudio puede no haber encontrado todos los puntos: puede haber amianto oculto.",
+      "Si lo alteras sin querer, para de inmediato y sigue la guía de actuación del HSE.",
+      "Cierto trabajo solo puede hacerlo un contratista autorizado."
+    ],
+    "avisos": [
+      {
+        "nivel": "critico",
+        "texto": "No ves, hueles ni sientes las fibras. Los daños aparecen décadas después y no tienen cura."
+      }
+    ],
+    "materiales": [
+      "Registro o estudio de amianto del edificio"
+    ],
+    "medios": [
+      {
+        "tipo": "video",
+        "ref": "hse-asbestos-aware"
+      },
+      {
+        "tipo": "video",
+        "ref": "hse-asbestos-safely"
+      }
+    ]
+  },
+  {
+    "slug": "mantenimiento-permiso-de-trabajo-para-tareas-de-alto-riesgo",
+    "titulo": "Permiso de trabajo para tareas de alto riesgo",
+    "resumen": "Cuando una tarea se identifica como de alto riesgo, el HSE pide un sistema de permiso de trabajo: un procedimiento documentado que autoriza a personas concretas a hacer un trabajo concreto en un tiempo determinado, con las precauciones basadas en la evaluación.",
+    "sectores": [
+      "mantenimiento"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "responsable de mantenimiento"
+    ],
+    "tareas": [
+      "autorización de trabajos especiales"
+    ],
+    "fuente": "hse-coshh-permits",
+    "pasos": [
+      "Identifica que la tarea es de alto riesgo en la evaluación.",
+      "Describe qué trabajo se hará y cómo, con un método de trabajo si hace falta.",
+      "Quien autoriza declara que las precauciones están en su sitio. Quien ejecuta declara que las entiende.",
+      "Limita el permiso a las personas y al tiempo indicados.",
+      "En los cambios de turno o en las ampliaciones del trabajo, añade las declaraciones necesarias.",
+      "Antes de volver a poner en servicio el equipo, recoge la declaración final de la persona responsable."
+    ],
+    "avisos": [],
+    "materiales": [
+      "Formulario de permiso de trabajo"
+    ],
+    "medios": []
+  },
+  {
+    "slug": "mantenimiento-evaluar-riesgos-en-cinco-pasos",
+    "titulo": "Evaluar un riesgo en cinco pasos",
+    "resumen": "Método del HSE: identificar peligros, evaluar los riesgos, controlarlos, registrar los hallazgos y revisar los controles. Incluye tareas no rutinarias como mantenimiento o limpieza y la participación de la plantilla.",
+    "sectores": [
+      "mantenimiento",
+      "limpieza",
+      "seguridad",
+      "oficinas",
+      "piscinas",
+      "fincas"
+    ],
+    "oficios": [
+      "supervisor",
+      "responsable de seguridad"
+    ],
+    "tareas": [
+      "evaluación de riesgos"
+    ],
+    "fuente": "hse-risk-steps",
+    "pasos": [
+      "Identifica los peligros: mira cómo se trabaja, qué equipos y qué sustancias se usan, el estado del local, y las tareas no rutinarias como mantenimiento o limpieza.",
+      "Revisa los registros de accidentes y enfermedades, que muestran peligros menos evidentes.",
+      "Decide quién puede resultar dañado y cómo, incluyendo a contratistas, visitantes y trabajadores vulnerables.",
+      "Valora la probabilidad y la gravedad, lo que ya haces para controlar el riesgo y qué más hace falta, quién lo hace y para cuándo.",
+      "Pon en marcha los controles y registra los hallazgos.",
+      "Revisa los controles y actualiza la evaluación cuando algo cambie.",
+      "Habla con la plantilla: tiene buenas ideas."
+    ],
+    "avisos": [],
+    "materiales": [
+      "Plantilla de evaluación de riesgos"
+    ],
+    "medios": [
+      {
+        "tipo": "video",
+        "ref": "hse-risk-assessment"
+      }
+    ]
+  },
+  {
+    "slug": "mantenimiento-control-de-energia-formacion-bloqueo-y-etiquetado",
+    "titulo": "Bloqueo y etiquetado de energía: qué debe saber quien interviene en una máquina",
+    "resumen": "Resumen de los requisitos de formación del programa de control de energía peligrosa de OSHA. La página no detalla el procedimiento paso a paso, que está en la norma 29 CFR 1910.147 y en la hoja informativa de OSHA.",
+    "sectores": [
+      "mantenimiento"
+    ],
+    "oficios": [
+      "técnico de mantenimiento",
+      "electricista"
+    ],
+    "tareas": [
+      "bloqueo y etiquetado",
+      "intervención en máquinas"
+    ],
+    "fuente": "osha-loto",
+    "pasos": [
+      "Recibe formación sobre el propósito y el funcionamiento del programa de control de energía y sobre cómo aplicar, usar y quitar los dispositivos de control.",
+      "Si estás autorizado a bloquear equipos, aprende a reconocer las fuentes de energía peligrosa del lugar, su tipo y magnitud y cómo aislarlas o controlarlas.",
+      "Si trabajas cerca de equipos bloqueados, aprende el propósito del procedimiento y no intentes reiniciar ni reenergizar nunca un equipo bloqueado o etiquetado.",
+      "Aprende los límites del etiquetado cuando este sistema esté permitido.",
+      "Repite la formación para mantener tu competencia o cuando cambien los métodos de control."
+    ],
+    "avisos": [
+      {
+        "nivel": "critico",
+        "texto": "No reinicies ni reenergices un equipo bloqueado o etiquetado."
+      },
+      {
+        "nivel": "info",
+        "texto": "Este resumen solo cubre la formación. El procedimiento de bloqueo completo debe tomarse de la norma aplicable en tu país."
+      }
+    ],
+    "materiales": [
+      "Candados y etiquetas del programa de la empresa"
+    ],
+    "medios": []
+  },
+  {
+    "slug": "mantenimiento-hielo-y-nieve-en-zonas-de-paso-exteriores",
+    "titulo": "Evitar resbalones por hielo en zonas de paso exteriores",
+    "resumen": "El HSE recomienda tratar con sal o similar las zonas de paso propensas a hielo, avisar donde no se llegue, y retirar los conos cuando el hielo haya desaparecido. La sal necesita tiempo para disolverse y se aplica cuando se prevé helada.",
+    "sectores": [
+      "mantenimiento",
+      "seguridad",
+      "limpieza",
+      "fincas"
+    ],
+    "oficios": [
+      "personal de mantenimiento",
+      "limpiador"
+    ],
+    "tareas": [
+      "tratamiento de hielo",
+      "mantenimiento exterior"
+    ],
+    "fuente": "hse-slips-faq",
+    "pasos": [
+      "Identifica las zonas de paso que más se hielan: entradas, aparcamientos, pasillos, atajos, pendientes y zonas siempre en sombra o mojadas.",
+      "Aplica sal de roca (con o sin tratamiento) cuando se prevea helada, hielo o nieve o cuando el suelo esté húmedo y a temperatura de congelación.",
+      "Los mejores momentos son al principio de la tarde noche, antes de la helada, o a primera hora, antes de que lleguen las personas.",
+      "Recuerda que la sal no actúa al instante: necesita disolverse en la humedad.",
+      "No eches sal bajo lluvia intensa: se lava. La nieve compactada que pasa a hielo es difícil de tratar.",
+      "Si no puedes tratar una zona, desvía el tránsito a otra y sepárala con una barrera. Si usas conos, retíralos cuando el hielo haya desaparecido.",
+      "Avisa a la plantilla de dónde vas a actuar."
+    ],
+    "avisos": [
+      {
+        "nivel": "atencion",
+        "texto": "La helada de madrugada puede formarse sobre superficies secas y es difícil de prever."
+      }
+    ],
+    "materiales": [
+      "Sal de roca",
+      "Barreras y conos"
+    ],
+    "medios": [
+      {
+        "tipo": "video",
+        "ref": "napo-slips"
+      }
+    ]
+  }
+]

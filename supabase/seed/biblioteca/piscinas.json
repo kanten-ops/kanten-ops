@@ -1,0 +1,231 @@
+[
+  {
+    "slug": "piscinas-fases-del-tratamiento-del-agua",
+    "titulo": "Las fases del tratamiento del agua de una piscina",
+    "resumen": "Recorrido del agua por la instalación según la NTP 689: recogida, prefiltrado, bombeo, floculación, filtración, calentamiento, dosificación de desinfectante y corrector de pH, y retorno al vaso. Conocerlo ayuda a saber dónde actuar y qué riesgos hay en cada punto.",
+    "sectores": ["piscinas"],
+    "oficios": ["operario de piscinas", "socorrista", "técnico de mantenimiento"],
+    "tareas": ["control del agua", "mantenimiento de la depuradora"],
+    "fuente": "insst-ntp689",
+    "pasos": [
+      "Recogida: el agua de superficie sale por los rebosaderos (skimmers) y la del fondo por el desagüe de fondo.",
+      "Prefiltrado: un tamiz retiene las partículas grandes.",
+      "Bombeo: las bombas impulsan el agua por los filtros y la devuelven a la piscina.",
+      "Floculación: con filtros de arena se añade un floculante que mejora la filtración, a pH entre 7 y 7,4.",
+      "Filtración: se retienen las partículas finas.",
+      "Calentamiento, en piscinas climatizadas.",
+      "Dosificación del desinfectante y del corrector de pH.",
+      "Retorno: el agua tratada vuelve al vaso por las bocas impulsoras.",
+      "Si hay varios vasos, el tratamiento de cada uno debe ser independiente."
+    ],
+    "avisos": [
+      { "nivel": "info", "texto": "La NTP es de 2005 y menciona normas autonómicas concretas. Los valores obligatorios están en la normativa sanitaria vigente de tu comunidad." }
+    ],
+    "materiales": ["Esquema de la instalación", "Registro de control del agua"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-sala-depuradora" }]
+  },
+  {
+    "slug": "piscinas-recirculacion-y-filtracion",
+    "titulo": "Recirculación y filtración: lo que hay que vigilar",
+    "resumen": "La recirculación recoge, trata y devuelve el agua de forma rápida y continua para eliminar la contaminación de los bañistas. La NTP 689 describe sus tipos, los filtros de cartucho, de tierra de diatomeas y de arena y las revisiones anuales.",
+    "sectores": ["piscinas"],
+    "oficios": ["operario de piscinas", "técnico de mantenimiento"],
+    "tareas": ["filtración", "lavado de filtros"],
+    "fuente": "insst-ntp689",
+    "pasos": [
+      "Comprueba que el sistema recoge de forma continua toda la lámina superficial y que hay control de la aportación de agua nueva y recirculada.",
+      "Vigila que no haya zonas muertas en los ángulos del vaso.",
+      "Filtra antes de desinfectar: así se consume menos desinfectante y se generan menos subproductos molestos.",
+      "En filtros de cartucho, lávalos con agua a presión hasta que el envejecimiento exija cambiarlos. No uses floculantes y revisa soportes y juntas cada año.",
+      "En filtros de tierra de diatomeas, controla la saturación por la diferencia de presión entre entrada y salida y cambia el material filtrante con regularidad.",
+      "En filtros de arena, lávalos a contracorriente unos minutos con agua del vaso y cámbialos una vez al año.",
+      "Renueva todo el agua al menos una vez al año y aprovecha el vaciado para desincrustar y revisar los sistemas de presión y la instalación."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Los desinfectantes son productos de peligrosidad importante: el exceso aumenta los subproductos nocivos para usuarios y trabajadores." }
+    ],
+    "materiales": ["Registro de lavado de filtros", "Material filtrante de repuesto"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-sala-depuradora" }]
+  },
+  {
+    "slug": "piscinas-resbalones-golpes-y-atrapamiento",
+    "titulo": "Resbalones, golpes y atrapamientos en la zona de la piscina",
+    "resumen": "Riesgos físicos habituales y su prevención según la NTP 689: superficies antideslizantes y sin charcos, rutas señalizadas, calzado adecuado, contraste de colores, reglamento de uso y rejillas de desagüe con luz máxima de 8 mm.",
+    "sectores": ["piscinas"],
+    "oficios": ["socorrista", "operario de piscinas"],
+    "tareas": ["ronda de seguridad", "revisión de instalaciones"],
+    "fuente": "insst-ntp689",
+    "pasos": [
+      "Evita charcos y comprueba que los suelos mojados, rampas y escaleras son antideslizantes y tienen barandillas en los desniveles.",
+      "Señaliza rutas seguras hacia vestuarios y vasos y usa calzado antideslizante fijado al pie.",
+      "Comprueba que el color de alrededor de la piscina contrasta con el vaso y que el fondo tiene señales de color visibles en caso de zambullida.",
+      "Aplica el reglamento interno de uso: nada de zambullidas peligrosas ni juegos con balones que puedan golpear.",
+      "Comprueba que las rejillas de los desagües y los impulsores tienen una luz no superior a 8 mm y que la succión no supera 3 m de columna de agua.",
+      "Procura que la luz no provoque reflejos a bañistas y monitores y que haya luces de emergencia."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "Un desagüe con rejilla rota o suelta es un riesgo de atrapamiento: cierra el vaso y avisa." }
+    ],
+    "materiales": ["Señalización", "Calzado antideslizante"],
+    "medios": [{ "tipo": "video", "ref": "napo-slips" }]
+  },
+  {
+    "slug": "piscinas-ventilacion-y-humedad-en-piscinas-cubiertas",
+    "titulo": "Ventilación y humedad en piscinas cubiertas",
+    "resumen": "En piscinas cubiertas, la ventilación controla la humedad y el cloro en el aire. La NTP 689 señala un máximo del 70 % de humedad, el agua a 27 grados como máximo y 0,5 ppm de cloro en aire para evitar irritación; la NTP 341 ve en la mala ventilación y en la cloración defectuosa las dos causas de concentraciones altas.",
+    "sectores": ["piscinas"],
+    "oficios": ["operario de piscinas", "monitor de natación"],
+    "tareas": ["control ambiental", "revisión de ventilación"],
+    "fuente": "insst-ntp689",
+    "fuente_adicional": "insst-ntp341",
+    "pasos": [
+      "Comprueba que el sistema de ventilación mantiene la humedad máxima del 70 %.",
+      "Mantén la temperatura del agua a 27 grados como máximo para evitar el exceso de condensación.",
+      "Mantén el local en depresión. Si las condensaciones se eliminan por ventilación, los caudales deben ser mayores.",
+      "Mantén la concentración de cloro en aire lo más baja posible. La referencia citada para evitar irritación es 0,5 ppm (1,5 mg/m3).",
+      "Revisa que el dosificador automático de cloro funciona y recibe mantenimiento.",
+      "Observa si el cloro del aire sube hacia el final de la jornada o cerca de los surtidores y avisa si ocurre.",
+      "Si hay ozono, controla de forma estricta su presencia en el aire y en el vaso."
+    ],
+    "avisos": [
+      { "nivel": "info", "texto": "Las NTP 341 y 689 son de 1995 y 2005. Verifica los valores en la normativa sanitaria vigente de tu comunidad." }
+    ],
+    "materiales": ["Higrómetro", "Registro de control ambiental"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-sala-depuradora" }]
+  },
+  {
+    "slug": "piscinas-almacenamiento-de-productos-quimicos",
+    "titulo": "Almacenar los productos químicos de la piscina",
+    "resumen": "Reglas de la NTP 689: productos identificados y con etiqueta original, fichas de seguridad, acceso solo a personal autorizado, almacén ventilado al exterior y separación de productos incompatibles, en especial la lejía del salfumán.",
+    "sectores": ["piscinas", "limpieza"],
+    "oficios": ["operario de piscinas", "técnico de mantenimiento"],
+    "tareas": ["almacén de productos", "recepción de productos"],
+    "fuente": "insst-ntp689",
+    "pasos": [
+      "Al recibir un producto, comprueba que mantiene la etiqueta original y que tienes su ficha de seguridad.",
+      "Restringe el uso y la entrada al almacén a personal autorizado y formado.",
+      "Guarda los productos en locales con ventilación directa al exterior, preferiblemente en planta baja.",
+      "Si el volumen es alto, valora alarmas de vertido y fuga.",
+      "Separa por reactividad e inflamabilidad y ten presentes las incompatibilidades químicas.",
+      "Separa siempre el hipoclorito sódico (lejía) del ácido clorhídrico (salfumán).",
+      "Recuerda el riesgo de producción ocasional de hidrógeno, gas inflamable."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "Si el hipoclorito y el ácido clorhídrico se mezclan, se genera cloro gas." }
+    ],
+    "materiales": ["Armarios ventilados", "Fichas de seguridad", "Etiquetas"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-sala-depuradora" }, { "tipo": "video", "ref": "napo-chemicals" }]
+  },
+  {
+    "slug": "piscinas-cloro-gas-y-sus-fugas",
+    "titulo": "Cloro gas: peligros y fugas",
+    "resumen": "El cloro gas es muy irritante y a más de 50 ppm puede ser mortal por edema pulmonar, con síntomas que pueden retrasarse hasta dos días. La NTP 690 señala que los accidentes suelen deberse a fugas en las instalaciones de cloración y que ya no se instala en piscinas nuevas.",
+    "sectores": ["piscinas"],
+    "oficios": ["operario de piscinas", "técnico de mantenimiento"],
+    "tareas": ["cloración", "respuesta a fugas"],
+    "fuente": "insst-ntp690",
+    "pasos": [
+      "Reconoce el cloro gas: amarillo verdoso, olor sofocante e irritante. Con la humedad forma ácido clorhídrico.",
+      "Sé consciente de los efectos: irritación de ojos y vías respiratorias, tos y, en casos graves, edema pulmonar, que se desarrolla antes en quien hace trabajo pesado.",
+      "Atención a los síntomas retardados: pueden aparecer hasta dos días después.",
+      "En una fuga, no intentes arreglarla si no estás formado y equipado. Sal del local, avisa y sigue el plan de emergencia.",
+      "Recuerda que el cloro puede generarse en el sitio al mezclar hipoclorito sódico con ácido clorhídrico.",
+      "Ante cualquier exposición, busca atención médica aunque te encuentres bien al principio."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "Más de 50 ppm de cloro pueden ser mortales. Los síntomas pueden tardar hasta dos días en aparecer." },
+      { "nivel": "info", "texto": "La NTP 690 usa clasificaciones antiguas (frases R y S). Consulta la ficha de seguridad actual del producto." }
+    ],
+    "materiales": ["Detector de cloro", "Equipo de respiración", "Plan de emergencia"],
+    "medios": [{ "tipo": "video", "ref": "napo-chemicals" }]
+  },
+  {
+    "slug": "piscinas-desinfectantes-clorados-estabilizados",
+    "titulo": "Desinfectantes clorados estabilizados: qué hay que saber",
+    "resumen": "La NTP 690 describe el dicloroisocianurato sódico y el ácido tricloroisocianúrico: irritantes para ojos y vías respiratorias, comburentes, que liberan gases tóxicos en contacto con ácidos y que deben guardarse secos, en lugar fresco.",
+    "sectores": ["piscinas"],
+    "oficios": ["operario de piscinas"],
+    "tareas": ["dosificación de desinfectante", "almacenamiento"],
+    "fuente": "insst-ntp690",
+    "pasos": [
+      "Identifica el producto: gránulos blancos o pastillas con olor a cloro.",
+      "Guárdalo en su envase, en lugar fresco y seco. Bien almacenado, su estabilidad mínima es de dos años.",
+      "Aléjalo de materias combustibles y de ácidos: en contacto con ácidos libera gases tóxicos.",
+      "Protégete los ojos y las vías respiratorias al manipularlo.",
+      "No superes la concentración de isocianuro que fije la normativa (la NTP cita 75 mg/l).",
+      "Elimina el producto y su envase como residuo peligroso y evita que llegue al medio ambiente."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "En contacto con ácidos libera gases tóxicos." }
+    ],
+    "materiales": ["Gafas", "Mascarilla", "Almacén seco y fresco"],
+    "medios": []
+  },
+  {
+    "slug": "piscinas-exposicion-a-cloro-en-el-aire",
+    "titulo": "Exposición a cloro en piscinas cubiertas: síntomas y prevención",
+    "resumen": "Monitores de natación y personal de mantenimiento son, tras los nadadores, los más expuestos al cloro. La NTP 341 detalla efectos, causas de las concentraciones altas y señala el pH superior a 7,6 como causa de irritación y de pérdida de eficacia del desinfectante.",
+    "sectores": ["piscinas"],
+    "oficios": ["monitor de natación", "operario de piscinas"],
+    "tareas": ["control del cloro", "vigilancia de la salud"],
+    "fuente": "insst-ntp341",
+    "pasos": [
+      "Conoce los primeros síntomas: irritación de ojos, nariz y garganta y luego tos.",
+      "Atención a la erupción llamada cloracné en exposiciones largas a concentraciones bajas.",
+      "Mantén el pH del agua controlado: por encima de 7,6 hay irritación y el desinfectante pierde eficacia.",
+      "Recuerda que las cloraminas, el cloro combinado, causan el picor de ojos y el olor molesto, no el cloro libre.",
+      "Comprueba el dosificador automático: su mal funcionamiento es la causa de la mayoría de las intoxicaciones agudas.",
+      "Comprueba la ventilación y que la temperatura ambiente es 2 a 4 grados superior a la del agua.",
+      "Avisa si ves que el olor o la irritación aumentan hacia el final de la jornada."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Si tienes tos persistente o falta de aire tras trabajar en la piscina, consulta con vigilancia de la salud." },
+      { "nivel": "info", "texto": "La NTP 341 es de 1995 y los valores del agua que cita son de reglamentos de entonces. Verifica la normativa vigente." }
+    ],
+    "materiales": ["Kit de medición de pH y cloro", "Detector de cloro en aire"],
+    "medios": []
+  },
+  {
+    "slug": "piscinas-riesgo-electrico-en-ambiente-humedo",
+    "titulo": "Riesgo eléctrico en el entorno húmedo de la piscina",
+    "resumen": "La humedad corroe las estructuras metálicas y aumenta mucho el riesgo eléctrico. La NTP 689 pide material adecuado al local, equipos y interruptores mínimos en zonas de libre acceso, máquinas con conexiones protegidas y cuadros fuera del vaso y de alcance de los usuarios.",
+    "sectores": ["piscinas", "mantenimiento"],
+    "oficios": ["técnico de mantenimiento", "electricista"],
+    "tareas": ["revisión eléctrica"],
+    "fuente": "insst-ntp689",
+    "pasos": [
+      "Comprueba que el material eléctrico es el adecuado a las características del local.",
+      "Reduce al mínimo los equipos e interruptores en zonas de libre acceso: solo los imprescindibles, como megafonía o equipos de la actividad.",
+      "Usa para las máquinas de limpieza y mantenimiento conexiones protegidas.",
+      "Centraliza los interruptores en cuadros protegidos, fuera del recinto del vaso y fuera del alcance de los usuarios.",
+      "Revisa la instalación completa con regularidad, porque se deteriora con facilidad en ese ambiente."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "No manipules equipos eléctricos con las manos mojadas ni dentro del recinto del vaso." }
+    ],
+    "materiales": ["Cuadros protegidos", "Registro de revisión eléctrica"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-revision-cable" }]
+  },
+  {
+    "slug": "piscinas-legionela-en-spas-y-agua-caliente",
+    "titulo": "Legionela en spas, duchas y agua caliente de la instalación",
+    "resumen": "Entre las fuentes más comunes de legionela están las torres de refrigeración, los sistemas de agua fría y caliente y los spas. El HSE pide a quien controla la instalación entender y gestionar el riesgo y recuerda que los spas son sistemas abiertos con análisis al menos trimestral.",
+    "sectores": ["piscinas", "mantenimiento"],
+    "oficios": ["operario de piscinas", "responsable de instalaciones"],
+    "tareas": ["control de legionela"],
+    "fuente": "hse-legionella-risk",
+    "fuente_adicional": "hse-legionella-test",
+    "pasos": [
+      "Incluye en la evaluación de legionela los spas, las duchas, el agua caliente y cualquier sistema que produzca aerosol.",
+      "Recuerda que el riesgo existe con agua entre 20 y 45 grados, aerosol, agua almacenada o recirculada y nutrientes como óxido, lodo o cal.",
+      "En los spas y otros sistemas abiertos, programa un análisis rutinario al menos cada trimestre, o más si la evaluación lo pide.",
+      "Toma las muestras con el método normalizado y envíalas a un laboratorio acreditado.",
+      "Revisa la evaluación con regularidad y cuando cambie algo en la instalación."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Las temperaturas, los desinfectantes y las acciones concretas dependen de la normativa de tu país. Esta ficha solo resume la evaluación y los análisis." }
+    ],
+    "materiales": ["Registro de evaluación", "Laboratorio acreditado"],
+    "medios": []
+  }
+]

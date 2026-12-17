@@ -1,0 +1,288 @@
+[
+  {
+    "slug": "limpieza-orden-y-limpieza-del-puesto",
+    "titulo": "Mantener el orden y la limpieza del puesto de trabajo",
+    "resumen": "Rutina diaria para que el orden y la limpieza dejen de ser una campaña ocasional y se conviertan en un hábito que evita caídas, golpes e incendios. El INSST la ordena en cuatro etapas: quitar lo innecesario, dar un sitio a cada cosa, no ensuciar y limpiar enseguida, y consolidar el hábito.",
+    "sectores": ["limpieza", "oficinas", "mantenimiento"],
+    "oficios": ["limpiador", "personal de mantenimiento"],
+    "tareas": ["orden y limpieza", "inspección de orden"],
+    "fuente": "insst-ntp481",
+    "pasos": [
+      "Retira del área de trabajo todo lo que no se necesita y llévalo a un contenedor o espacio de recogida.",
+      "Clasifica lo que queda por frecuencia de uso y por cantidad: lo esporádico y el sobrante se guardan fuera del área de trabajo.",
+      "Asigna un sitio fijo e identificado a cada herramienta o material, cerca de donde se usa y junto con lo que se usa a la vez.",
+      "Limpia enseguida lo que se ensucie. Un derrame se elimina de inmediato, sin excepciones.",
+      "Deja libres las zonas de paso, las salidas y las vías de evacuación en todo momento.",
+      "Al terminar, devuelve cada cosa a su sitio y comprueba el área con la lista de chequeo de orden y limpieza que use tu supervisor.",
+      "Avisa a tu supervisor de lo que no puedas resolver tú, por ejemplo un residuo peligroso o una vía bloqueada."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "La limpieza no debe crear un riesgo nuevo para quien limpia ni para terceros: elige el momento, la forma y los medios adecuados." },
+      { "nivel": "info", "texto": "Esta nota técnica es de 1998 y es una guía de buenas prácticas, no una obligación en sí misma." }
+    ],
+    "materiales": ["Contenedores para residuos", "Soportes o ubicaciones identificadas para herramientas", "Lista de chequeo de orden y limpieza"],
+    "medios": []
+  },
+  {
+    "slug": "limpieza-vias-de-circulacion-y-senalizacion",
+    "titulo": "Mantener libres y señalizadas las vías de circulación y evacuación",
+    "resumen": "Qué comprobar para que pasillos, escaleras, rampas y salidas de emergencia se puedan usar con total seguridad. Las vías de evacuación deben estar siempre libres de obstáculos y el trazado de las vías debe estar claramente señalizado cuando sea necesario para la seguridad.",
+    "sectores": ["limpieza", "seguridad", "oficinas"],
+    "oficios": ["limpiador", "vigilante de seguridad"],
+    "tareas": ["ronda de comprobación", "vías de evacuación"],
+    "fuente": "insst-ntp481",
+    "pasos": [
+      "Recorre pasillos, puertas, escaleras, rampas y muelles de carga y comprueba que pueden usarse de forma fácil y segura.",
+      "Retira cualquier obstáculo de las zonas de paso, de las salidas y de las vías previstas para evacuar en una emergencia.",
+      "Comprueba que las vías de vehículos están delimitadas con franjas continuas bien visibles, preferentemente blancas o amarillas.",
+      "Comprueba que los desniveles y obstáculos que puedan causar caídas o golpes están señalizados, normalmente con franjas amarillas y negras a 45 grados.",
+      "Comprueba que los almacenamientos intermedios, los equipos móviles y los accesos a los medios de extinción están marcados con su propio código y no con franjas amarillas y negras.",
+      "Anota y comunica cualquier vía bloqueada o señal deteriorada para su corrección."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "Una vía de evacuación obstruida es un peligro de vida. Si no puedes liberarla tú, avisa de inmediato." }
+    ],
+    "materiales": ["Cinta o pintura de señalización", "Registro de ronda"],
+    "medios": []
+  },
+  {
+    "slug": "limpieza-no-mezclar-productos-quimicos",
+    "titulo": "No mezclar productos de limpieza",
+    "resumen": "Mezclar productos de limpieza, por ejemplo lejía con ácidos o con productos amoniacales, libera gases tóxicos que irritan los ojos y las vías respiratorias. Esta ficha reúne las reglas de uso para evitarlo.",
+    "sectores": ["limpieza", "piscinas"],
+    "oficios": ["limpiador", "personal de limpieza de edificios"],
+    "tareas": ["limpieza química", "uso de desinfectantes"],
+    "fuente": "insst-basequim022",
+    "pasos": [
+      "Antes de empezar, lee la etiqueta de cada producto que vayas a usar.",
+      "Usa un solo producto por superficie y por tarea. No mezcles productos entre sí, sobre todo lejía con ácidos o con productos con amoniaco.",
+      "Si hay que diluir, sigue las instrucciones del fabricante. Más concentración no limpia mejor ni más rápido.",
+      "Siempre que puedas, elige la presentación ya diluida y lista para usar.",
+      "Trabaja en un local bien ventilado, sobre todo si el producto es inflamable o desprende gases o vapores.",
+      "Mantén los envases bien cerrados y evita que haya otras personas en la zona mientras limpias.",
+      "Si notas irritación en ojos o vías respiratorias, deja la tarea, sal al aire libre y avisa a tu supervisor."
+    ],
+    "avisos": [
+      { "nivel": "critico", "texto": "No mezcles lejía con ácidos ni con productos amoniacales: se liberan gases tóxicos." },
+      { "nivel": "atencion", "texto": "No uses el olfato para averiguar qué contiene un envase." }
+    ],
+    "materiales": ["Guantes de protección química", "Gafas de protección", "Productos listos para usar, etiquetados"],
+    "medios": [{ "tipo": "video", "ref": "napo-chemicals" }]
+  },
+  {
+    "slug": "limpieza-trasvase-etiquetado-y-almacenamiento",
+    "titulo": "Trasvasar, etiquetar y almacenar productos químicos de limpieza",
+    "resumen": "Cómo trasvasar un producto sin salpicaduras, cómo etiquetar el envase y cómo guardar los productos para que no reaccionen entre sí. La ficha del INSST pide etiquetas en el idioma del usuario, ningún envase de alimentos y almacenes ventilados y separados por incompatibilidad.",
+    "sectores": ["limpieza", "piscinas", "mantenimiento"],
+    "oficios": ["limpiador", "encargado de almacén"],
+    "tareas": ["trasvase de productos", "almacenamiento de productos químicos"],
+    "fuente": "insst-basequim022",
+    "pasos": [
+      "Evita el trasvase siempre que puedas. Si no hay otra opción, hazlo en un lugar asignado, despacio y con dosificador o embudo, sin verter en caída libre.",
+      "Ten a mano gafas o pantalla de protección en el lugar del trasvase.",
+      "Etiqueta el envase trasvasado con la información de la etiqueta original, en el idioma de quien lo usa.",
+      "No uses nunca envases de alimentos o bebidas.",
+      "Guarda los productos en un lugar bien ventilado, lejos del calor, la luz y la humedad.",
+      "Mantén separados los envases de productos incompatibles, por ejemplo el aguafuerte lejos de oxidantes y metales.",
+      "Limita en la zona de trabajo la cantidad almacenada a la estrictamente necesaria.",
+      "Elimina los envases vacíos y gestiona como residuo especial los que lo necesiten."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Los productos trasvasados sin etiquetar son una causa habitual de confusiones y accidentes." }
+    ],
+    "materiales": ["Embudo o dosificador", "Etiquetas", "Gafas o pantalla", "Armario ventilado con compartimentos"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-trasvase-productos" }]
+  },
+  {
+    "slug": "limpieza-higiene-personal-y-epi-con-productos-quimicos",
+    "titulo": "Higiene personal y equipos de protección al limpiar con productos químicos",
+    "resumen": "Normas de higiene y de protección individual que reducen la exposición a los productos de limpieza: no comer ni beber en la zona de trabajo, lavar manos y cambiar guantes si entra producto, y comprobar el estado del equipo antes de usarlo.",
+    "sectores": ["limpieza"],
+    "oficios": ["limpiador"],
+    "tareas": ["limpieza química", "uso de EPI"],
+    "fuente": "insst-basequim022",
+    "pasos": [
+      "No comas ni bebas en la zona de trabajo y no lleves botellas de agua en el carro de limpieza.",
+      "Lávate las manos antes de comer, beber, fumar o ir al baño, y al terminar la jornada. Un jabón neutro y una crema hidratante ayudan a cuidar la piel.",
+      "Si entra producto dentro de un guante, lávate las manos y cambia de guantes.",
+      "Evita las lentes de contacto en esta tarea, porque concentran las sustancias irritantes.",
+      "Usa los equipos de protección que indique la evaluación de riesgos: guantes de protección química, gafas, pantalla facial o protección respiratoria.",
+      "Antes de usar un equipo, comprueba que es adecuado para la tarea y que está en buen estado. Comprueba que lleva marcado CE y folleto informativo en castellano.",
+      "Limpia y guarda el equipo como indiquen las instrucciones y avisa para sustituir el que esté dañado o caducado.",
+      "Guarda la ropa de trabajo en taquilla o colgador, separada de tu ropa personal."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Los equipos de protección son la última barrera: primero se eliminan o reducen el producto y la exposición." }
+    ],
+    "materiales": ["Guantes de protección química", "Gafas o pantalla facial", "Jabón neutro y crema de manos", "Solución de lavado de ojos"],
+    "medios": [{ "tipo": "video", "ref": "napo-chemicals" }]
+  },
+  {
+    "slug": "limpieza-metodos-de-trabajo-con-poca-exposicion",
+    "titulo": "Elegir métodos de limpieza que generen menos exposición",
+    "resumen": "Decisiones sencillas de método que bajan la exposición a los productos: sustituir los pulverizadores por dosificadores, usar utensilios con mango, espaciar las tareas más peligrosas y preferir productos menos peligrosos.",
+    "sectores": ["limpieza"],
+    "oficios": ["limpiador", "encargado de limpieza"],
+    "tareas": ["planificación de limpieza", "elección de producto"],
+    "fuente": "insst-basequim022",
+    "pasos": [
+      "Si puedes, sustituye el producto peligroso por otro no peligroso o menos peligroso, por ejemplo un desengrasante sin formaldehído.",
+      "Prefiere métodos que no generen aerosoles: cambia el pulverizador por un dispensador de bombeo.",
+      "Usa utensilios con mango para alejar tu cuerpo de la fuente de contaminación.",
+      "Reduce al mínimo imprescindible la frecuencia de las tareas de mayor riesgo, como el abrillantado de suelos.",
+      "Sigue las indicaciones del fabricante cuando limpies superficies calientes.",
+      "Evita que haya otras personas en la zona mientras limpias."
+    ],
+    "avisos": [],
+    "materiales": ["Dosificadores de bombeo", "Utensilios con mango"],
+    "medios": []
+  },
+  {
+    "slug": "limpieza-suelos-mojados-sin-riesgo-de-resbalon",
+    "titulo": "Limpiar suelos sin crear riesgo de resbalón",
+    "resumen": "La limpieza elimina la suciedad que causa resbalones, pero también puede crear un suelo mojado o cables por el suelo. El HSE recomienda restringir el acceso a los suelos mojados, limpiar por secciones y elegir bien el método y el producto.",
+    "sectores": ["limpieza", "oficinas", "piscinas"],
+    "oficios": ["limpiador"],
+    "tareas": ["fregado de suelos", "señalización de suelo mojado"],
+    "fuente": "hse-slips-cleaning",
+    "pasos": [
+      "Limpia en las horas de menos tránsito si es posible.",
+      "Limpia por secciones para dejar siempre un paso seco.",
+      "Coloca carteles de aviso y retíralos cuando el suelo esté limpio y seco.",
+      "En suelos lisos, déjalos secos al terminar o impide el paso hasta que se sequen.",
+      "Usa la cantidad adecuada del producto adecuado y deja que el detergente actúe sobre las grasas.",
+      "Un mocho seco o un rasqueta acorta el secado, pero el suelo húmedo sigue resbalando.",
+      "Retira enseguida los derrames y comprueba que el método sirve para ese tipo de suelo.",
+      "Mantén el equipo de limpieza en buen estado: un equipo mal mantenido limpia mal."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Un cartel que se queda cuando el suelo ya está seco deja de ser creído. Retíralo." },
+      { "nivel": "atencion", "texto": "Los cables y las mangueras por el suelo también son un riesgo de tropiezo." }
+    ],
+    "materiales": ["Carteles de suelo mojado", "Mocho y rasqueta", "Producto adecuado al suelo"],
+    "medios": [
+      { "tipo": "imagen", "ref": "ilus-suelo-mojado" },
+      { "tipo": "video", "ref": "napo-slips" }
+    ]
+  },
+  {
+    "slug": "limpieza-leer-la-ficha-de-datos-de-seguridad",
+    "titulo": "Leer la ficha de datos de seguridad antes de usar un producto",
+    "resumen": "La ficha de datos de seguridad dice qué peligros tiene un producto y cómo manipularlo, almacenarlo y actuar en caso de accidente. El HSE recuerda que no sustituye a la evaluación de riesgos: sirve para hacerla. OSHA añade que el trabajador debe saber leer etiquetas y fichas.",
+    "sectores": ["limpieza", "mantenimiento", "piscinas", "fincas"],
+    "oficios": ["limpiador", "técnico de mantenimiento", "jardinero"],
+    "tareas": ["uso de productos químicos", "comunicación de peligros"],
+    "fuente": "hse-coshh-sds",
+    "fuente_adicional": "osha-hazcom",
+    "pasos": [
+      "Antes de usar un producto nuevo, pide su ficha de datos de seguridad y léela.",
+      "Busca los peligros del producto, las instrucciones de manipulación y almacenamiento y las medidas de emergencia.",
+      "Mira la etiqueta del envase: lleva palabra de advertencia, pictogramas de peligro e indicaciones de precaución.",
+      "Usa lo que dice la ficha para decidir qué protección y qué ventilación necesitas.",
+      "Si algo no queda claro, pregunta a tu supervisor antes de empezar.",
+      "Guarda la ficha en un sitio accesible para todos los que usan el producto."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "La ficha de datos de seguridad no es una evaluación de riesgos. La información que contiene ayuda a hacerla." }
+    ],
+    "materiales": ["Ficha de datos de seguridad de cada producto"],
+    "medios": [{ "tipo": "video", "ref": "napo-chemicals" }]
+  },
+  {
+    "slug": "limpieza-sustituir-un-producto-peligroso",
+    "titulo": "Decidir si se puede sustituir un producto peligroso",
+    "resumen": "Sustituir un producto o un proceso por otro con menos riesgo es la forma más eficaz de evitar la exposición. El HSE propone siete pasos para decidirlo con criterio, desde ver si hay peligro hasta comprobar cómo funciona el sustituto.",
+    "sectores": ["limpieza", "mantenimiento", "piscinas"],
+    "oficios": ["encargado de limpieza", "responsable de compras"],
+    "tareas": ["elección de producto", "evaluación de riesgos químicos"],
+    "fuente": "hse-coshh-subst",
+    "pasos": [
+      "Decide si el producto o el proceso es un peligro: ¿hay riesgo importante al guardarlo, usarlo o eliminarlo?",
+      "Busca las alternativas posibles.",
+      "Piensa qué podría pasar si usas cada alternativa.",
+      "Compara las alternativas entre sí y con lo que usas ahora.",
+      "Decide si sustituyes.",
+      "Introduce el sustituto.",
+      "Comprueba después cómo funciona y si el riesgo ha bajado de verdad.",
+      "Para informarte, pregunta a asociaciones del sector, a quienes hacen trabajos parecidos y a proveedores."
+    ],
+    "avisos": [],
+    "materiales": ["Fichas de datos de seguridad de las alternativas"],
+    "medios": []
+  },
+  {
+    "slug": "limpieza-levantar-una-carga-con-buena-tecnica",
+    "titulo": "Levantar una carga con buena técnica",
+    "resumen": "Pasos para un levantamiento básico con las dos manos, con la carga delante y cerca del cuerpo y sin giros. El HSE aclara que la buena técnica es un complemento, no un sustituto de las ayudas mecánicas ni de mejorar la tarea.",
+    "sectores": ["limpieza", "mantenimiento", "fincas", "oficinas"],
+    "oficios": ["limpiador", "técnico de mantenimiento", "jardinero"],
+    "tareas": ["manipulación manual de cargas"],
+    "fuente": "hse-mmh-tech",
+    "pasos": [
+      "Piensa antes de levantar: dónde vas a dejar la carga, si necesitas ayuda y qué ayudas mecánicas puedes usar. Retira obstáculos.",
+      "En levantamientos largos, por ejemplo del suelo al hombro, apoya la carga a media altura para cambiar el agarre.",
+      "Acerca la carga y llévala cerca de la cintura. Pon el lado más pesado junto al cuerpo.",
+      "Adopta una postura estable, con los pies separados y una pierna algo adelantada.",
+      "Agarra bien la carga, abrazándola si puedes.",
+      "Dobla ligeramente espalda, caderas y rodillas al empezar. No flexiones la espalda más mientras levantas.",
+      "Evita girar la espalda o inclinarte de lado. Gira moviendo los pies.",
+      "Mantén la cabeza alta y mira al frente, y muévete con suavidad, sin tirones.",
+      "Si hay que colocar la carga con precisión, déjala primero y deslízala después.",
+      "No levantes más de lo que puedes manejar con comodidad. Si dudas, pide ayuda."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Una carga que puedes levantar no siempre es una carga que puedes levantar con seguridad." }
+    ],
+    "materiales": ["Carretilla o transpaleta", "Calzado adecuado, no excesivamente apretado"],
+    "medios": [
+      { "tipo": "imagen", "ref": "ilus-levantar-carga" },
+      { "tipo": "video", "ref": "napo-load" }
+    ]
+  },
+  {
+    "slug": "limpieza-reducir-el-riesgo-en-manipulacion-manual",
+    "titulo": "Evitar, evaluar y reducir el riesgo de la manipulación manual",
+    "resumen": "Secuencia del HSE para tareas de carga: evitar la manipulación manual si se puede, evaluar la que no se puede evitar considerando tarea, carga, entorno y capacidad individual, y reducir el riesgo con ayudas mecánicas o cambios en la tarea.",
+    "sectores": ["limpieza", "mantenimiento", "fincas"],
+    "oficios": ["encargado de limpieza", "supervisor"],
+    "tareas": ["evaluación de manipulación de cargas"],
+    "fuente": "hse-mmh-assess",
+    "fuente_adicional": "hse-mmh-reduce",
+    "pasos": [
+      "Evita la manipulación manual: rediseña la tarea para no mover la carga o mecaniza el proceso con una cinta, un carro o un polipasto.",
+      "Para la que no puedas evitar, evalúa la postura, la distancia de levantamiento y transporte, la frecuencia y el peso.",
+      "Mira también la naturaleza de la carga (caliente, cortante, resbaladiza), el espacio, el suelo, la luz y la temperatura.",
+      "Considera la capacidad de la persona: fuerza, forma física y problemas previos como dolencias de espalda.",
+      "Fíjate en señales de alarma: respiración agitada, sudor, quejas de fatiga o reticencia a una tarea.",
+      "Reduce el riesgo: da ayuda mecánica, haz la carga más pequeña y fácil de agarrar, divide los envíos grandes y acorta los recorridos.",
+      "Evita levantar del suelo o por encima del hombro, ajusta el ritmo de trabajo y mejora el espacio, el suelo y la iluminación.",
+      "Consulta a la plantilla: sabe qué tareas son duras y a menudo propone soluciones prácticas."
+    ],
+    "avisos": [],
+    "materiales": ["Carretillas, cintas o polipastos", "Herramientas de evaluación"],
+    "medios": []
+  },
+  {
+    "slug": "limpieza-riesgo-biologico-en-tareas-de-limpieza",
+    "titulo": "Reducir el riesgo biológico en tareas de limpieza",
+    "resumen": "La limpieza puede poner en contacto con sangre, fluidos, agua contaminada, residuos o ropa de cama. El HSE propone identificar el peligro, quitarlo si se puede, controlarlo con métodos, higiene y protección personal, y ofrecer vacunas cuando existan.",
+    "sectores": ["limpieza", "mantenimiento"],
+    "oficios": ["limpiador", "personal de residuos"],
+    "tareas": ["limpieza de aseos", "gestión de residuos"],
+    "fuente": "hse-bio",
+    "pasos": [
+      "Identifica qué materiales pueden contener agentes biológicos: fluidos corporales, aguas residuales, residuos clínicos o ropa de cama.",
+      "Pregunta quién puede resultar afectado, incluidos trabajadores vulnerables, contratistas y visitantes.",
+      "Primero intenta eliminar el peligro. Si no se puede, limita la exposición con procedimientos de trabajo que reduzcan el contacto.",
+      "Usa superficies fáciles de limpiar, desinfectantes y las medidas de higiene del centro.",
+      "Usa los equipos de protección que indique la evaluación, por ejemplo guantes o ropa de trabajo, y sabe cómo usarlos, guardarlos y eliminarlos.",
+      "Aplica el procedimiento de emergencia y de gestión de residuos contaminados que tengas en el centro.",
+      "Si hay vacunas eficaces para el agente, la empresa debe ofrecerlas gratis. Las vacunas complementan las medidas físicas, no las sustituyen."
+    ],
+    "avisos": [
+      { "nivel": "atencion", "texto": "Si te pinchas, cortas o salpicas con material contaminado, avisa de inmediato a tu supervisor y sigue el protocolo del centro." }
+    ],
+    "materiales": ["Guantes y ropa de trabajo", "Desinfectantes", "Contenedores de residuos"],
+    "medios": []
+  }
+]

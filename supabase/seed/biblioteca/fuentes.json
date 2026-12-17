@@ -1,0 +1,99 @@
+{
+  "_nota": "Fuentes de la biblioteca de plataforma. La licencia se leyó en la propia web del organismo el 2026-12-17 (fecha_consulta). El texto de cada procedimiento es un resumen redactado por Kanten en español, no el texto oficial.",
+  "licencias": {
+    "insst": {
+      "organismo": "Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), España",
+      "licencia": "Reutilización autorizada, comercial y no comercial, con cita de la fuente, sin desnaturalizar el sentido y sin sugerir respaldo del INSST (aviso legal del INSST)",
+      "licencia_url": "https://www.insst.es/informacion-general/aviso-legal",
+      "atribucion": "Origen de los datos: Instituto Nacional de Seguridad y Salud en el Trabajo. Resumen y adaptación de Kanten; el INSST no respalda este resumen.",
+      "nota": "Las NTP más antiguas añaden en su pie «Se autoriza su reproducción sin ánimo de lucro citando la fuente». Kanten no reproduce el texto, solo lo resume; un abogado debe confirmar la compatibilidad antes del piloto. Las NTP son guías de buenas prácticas y su fecha de edición puede dejarlas desfasadas."
+    },
+    "hse": {
+      "organismo": "Health and Safety Executive (HSE), Reino Unido",
+      "licencia": "Open Government Licence v3.0 (material de la Corona reutilizable gratis en cualquier formato, excepto logotipos e imágenes de terceros)",
+      "licencia_url": "https://www.hse.gov.uk/help/copyright.htm",
+      "atribucion": "Contains public sector information published by the Health and Safety Executive and licensed under the Open Government Licence. Resumen en español redactado por Kanten; HSE no lo ha revisado ni lo respalda.",
+      "nota": "El logotipo del HSE y algunas imágenes o multimedia de terceros no se reutilizan. La normativa citada por el HSE es británica."
+    },
+    "osha": {
+      "organismo": "Occupational Safety and Health Administration (OSHA), Departamento de Trabajo de EE. UU.",
+      "licencia": "Obra del gobierno federal de EE. UU.: dominio público en general, sin implicar respaldo; algunas imágenes o textos de terceros pueden estar protegidos (página de derechos de autor del Departamento de Trabajo)",
+      "licencia_url": "https://www.dol.gov/general/aboutdol/copyright",
+      "atribucion": "Fuente: OSHA (U.S. Department of Labor). Resumen en español redactado por Kanten; OSHA no lo respalda.",
+      "nota": "La licencia se leyó en la página de derechos de autor del Departamento de Trabajo, que no nombra a OSHA de forma expresa. La normativa citada es de EE. UU."
+    }
+  },
+  "fuentes": {
+    "insst-ntp481": { "licencia": "insst", "titulo": "NTP 481: Orden y limpieza de lugares de trabajo", "url": "https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/14-serie-ntp-numeros-471-a-505-ano-1999/ntp-481-orden-y-limpieza-de-lugares-de-trabajo", "fecha_publicacion": "1998" },
+    "insst-basequim022": { "licencia": "insst", "titulo": "BASEQUIM 022: Limpieza de edificios y locales, exposición a los agentes químicos utilizados (2016)", "url": "https://www.insst.es/stp/basequim/022-limpieza-de-edificios-y-locales-exposicion-a-los-agentes-quimicos-utilizados-2016", "fecha_publicacion": "2016" },
+    "insst-ntp239": { "licencia": "insst", "titulo": "NTP 239: Escaleras manuales", "url": "https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/7-serie-ntp-numeros-226-a-260-ano-1990/ntp-239-escaleras-manuales", "fecha_publicacion": "1990" },
+    "insst-ntp689": { "licencia": "insst", "titulo": "NTP 689: Piscinas de uso público (I). Riesgos y prevención", "url": "https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/20-serie-ntp-numeros-681-a-715-ano-2005/ntp-689-piscinas-de-uso-publico-i-.-riesgos-y-prevencion", "fecha_publicacion": "2005" },
+    "insst-ntp690": { "licencia": "insst", "titulo": "NTP 690: Piscinas de uso público (II). Peligrosidad de los productos químicos", "url": "https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/20-serie-ntp-numeros-681-a-715-ano-2005/ntp-690-piscinas-de-uso-publico-ii-.-peligrosidad-de-los-productos-quimicos", "fecha_publicacion": "2005" },
+    "insst-ntp341": { "licencia": "insst", "titulo": "NTP 341: Exposición a cloro en piscinas cubiertas", "url": "https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/10-serie-ntp-numeros-331-a-365-ano-1995/ntp-341-exposicion-a-cloro-en-piscinas-cubiertas", "fecha_publicacion": "1995" },
+    "insst-erga61": { "licencia": "insst", "titulo": "ERGA Formación Profesional nº 61: Trabajos de jardinería", "url": "https://www.insst.es/documents/94886/160484/N%C3%BAmero+61.+TRABAJOS+DE+JARDINER%C3%8DA", "fecha_publicacion": "2008" },
+    "insst-guia-dse": { "licencia": "insst", "titulo": "Guía técnica para la evaluación y prevención de los riesgos relativos a la utilización de equipos con pantallas de visualización (RD 488/1997)", "url": "https://www.insst.es/documents/94886/203536/Guia+tecnica+para+la+evaluacion+y+prevencion+de+los+riesgos+relativos+a+la+utilizacion+de+equipos+con+pantallas+de+visualizacion+2021.pdf/581d3633-5a01-9a7d-104f-1fdb6574e2b1?t=1711457089176", "fecha_publicacion": "2021" },
+    "insst-guia-lugares": { "licencia": "insst", "titulo": "Guía técnica para la evaluación y prevención de los riesgos relativos a la utilización de lugares de trabajo (RD 486/1997)", "url": "https://www.insst.es/documentacion/catalogo-de-publicaciones/guia-tecnica-para-la-evaluacion-y-la-prevencion-de-los-riesgos-relativos-a-la-utilizacion-de-los-lugares-de-trabajo", "fecha_publicacion": null },
+    "hse-slips-cleaning": { "licencia": "hse", "titulo": "Slips and trips: Cleaning", "url": "https://www.hse.gov.uk/slips/cleaning.htm", "fecha_publicacion": "2026-01-13" },
+    "hse-slips-faq": { "licencia": "hse", "titulo": "Slips and trips: Frequently asked questions", "url": "https://www.hse.gov.uk/slips/faq.htm", "fecha_publicacion": "2025-06-20" },
+    "hse-coshh-sds": { "licencia": "hse", "titulo": "COSHH: Chemical safety data sheets", "url": "https://www.hse.gov.uk/coshh/basics/datasheets.htm", "fecha_publicacion": "2025-08-22" },
+    "hse-coshh-control": { "licencia": "hse", "titulo": "COSHH: Control measures to prevent or limit exposure to hazardous substances", "url": "https://www.hse.gov.uk/coshh/basics/control.htm", "fecha_publicacion": "2025-08-22" },
+    "hse-coshh-subst": { "licencia": "hse", "titulo": "COSHH: Substance substitution", "url": "https://www.hse.gov.uk/coshh/basics/substitution.htm", "fecha_publicacion": "2025-08-26" },
+    "hse-coshh-permits": { "licencia": "hse", "titulo": "COSHH: Permits to work", "url": "https://www.hse.gov.uk/coshh/basics/permits.htm", "fecha_publicacion": "2025-07-03" },
+    "hse-mmh-tech": { "licencia": "hse", "titulo": "Manual handling at work: Good handling technique", "url": "https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm", "fecha_publicacion": "2025-04-02" },
+    "hse-mmh-assess": { "licencia": "hse", "titulo": "Manual handling at work: Assess manual handling you can't avoid", "url": "https://www.hse.gov.uk/msd/manual-handling/assess-manual-handling.htm", "fecha_publicacion": null },
+    "hse-mmh-reduce": { "licencia": "hse", "titulo": "Manual handling at work: Reduce the risk of injury", "url": "https://www.hse.gov.uk/msd/manual-handling/reduce-risk-injury.htm", "fecha_publicacion": null },
+    "hse-bio": { "licencia": "hse", "titulo": "Preventing incidental exposure to infection at work", "url": "https://www.hse.gov.uk/biosafety/preventing-incidental-exposure-to-infection-at-work.htm", "fecha_publicacion": null },
+    "hse-wah-intro": { "licencia": "hse", "titulo": "Introduction to working at height safely", "url": "https://www.hse.gov.uk/work-at-height/introduction.htm", "fecha_publicacion": "2021-03-01" },
+    "hse-wah-step": { "licencia": "hse", "titulo": "Work at height: Step-by-step guide", "url": "https://www.hse.gov.uk/work-at-height/step-by-step-guide.htm", "fecha_publicacion": "2024-10-29" },
+    "hse-elec-intro": { "licencia": "hse", "titulo": "Introduction to electrical safety", "url": "https://www.hse.gov.uk/electricity/introduction.htm", "fecha_publicacion": null },
+    "hse-pat": { "licencia": "hse", "titulo": "PAT (portable appliance testing): HSE's answers to popular questions", "url": "https://www.hse.gov.uk/electricity/faq-portable-appliance-testing.htm", "fecha_publicacion": null },
+    "hse-confined": { "licencia": "hse", "titulo": "Introduction to working in confined spaces", "url": "https://www.hse.gov.uk/confinedspace/introduction.htm", "fecha_publicacion": "2026-01-12" },
+    "hse-legionella-risk": { "licencia": "hse", "titulo": "Legionella risks in your workplace", "url": "https://www.hse.gov.uk/legionnaires/workplace-risks.htm", "fecha_publicacion": "2024-09-30" },
+    "hse-legionella-test": { "licencia": "hse", "titulo": "Testing and monitoring your water system for legionella", "url": "https://www.hse.gov.uk/legionnaires/testing-monitoring-water-system.htm", "fecha_publicacion": "2024-09-30" },
+    "hse-asbestos-workers": { "licencia": "hse", "titulo": "A worker's guide to asbestos safety", "url": "https://www.hse.gov.uk/asbestos/workers.htm", "fecha_publicacion": null },
+    "hse-risk-steps": { "licencia": "hse", "titulo": "Risk assessment: Steps needed to manage risk", "url": "https://www.hse.gov.uk/simple-health-safety/risk/steps-needed-to-manage-risk.htm", "fecha_publicacion": null },
+    "hse-lone-employer": { "licencia": "hse", "titulo": "Lone working: Protect those working alone", "url": "https://www.hse.gov.uk/lone-working/employer/index.htm", "fecha_publicacion": "2025-02-25" },
+    "hse-lone-worker": { "licencia": "hse", "titulo": "Lone workers: your health and safety", "url": "https://www.hse.gov.uk/lone-working/worker/index.htm", "fecha_publicacion": null },
+    "hse-violence-worker": { "licencia": "hse", "titulo": "Advice for workers on violence in the workplace", "url": "https://www.hse.gov.uk/violence/worker/index.htm", "fecha_publicacion": null },
+    "hse-violence-employer": { "licencia": "hse", "titulo": "How employers can protect workers from violence and aggression at work", "url": "https://www.hse.gov.uk/violence/employer/index.htm", "fecha_publicacion": "2024-11-19" },
+    "hse-temperature": { "licencia": "hse", "titulo": "Workplace temperature checklist", "url": "https://www.hse.gov.uk/temperature/workplace-temperature-checklist.htm", "fecha_publicacion": null },
+    "hse-stress-overview": { "licencia": "hse", "titulo": "Work-related stress and how to manage it", "url": "https://www.hse.gov.uk/stress/overview.htm", "fecha_publicacion": "2024-06-04" },
+    "hse-stress-employee": { "licencia": "hse", "titulo": "Help for employees on stress at work", "url": "https://www.hse.gov.uk/stress/help-employee.htm", "fecha_publicacion": "2025-01-09" },
+    "hse-pesticides": { "licencia": "hse", "titulo": "Pesticides (agriculture)", "url": "https://www.hse.gov.uk/agriculture/topics/pesticides.htm", "fecha_publicacion": null },
+    "hse-dse-assessment": { "licencia": "hse", "titulo": "Working safely with display screen equipment: Workstations and assessment", "url": "https://www.hse.gov.uk/msd/dse/assessment.htm", "fecha_publicacion": null },
+    "hse-dse-posture": { "licencia": "hse", "titulo": "Good posture when using display screen equipment", "url": "https://www.hse.gov.uk/msd/dse/good-posture.htm", "fecha_publicacion": "2025-03-20" },
+    "hse-dse-breaks": { "licencia": "hse", "titulo": "Display screen equipment: Work routine and breaks", "url": "https://www.hse.gov.uk/msd/dse/work-routine.htm", "fecha_publicacion": null },
+    "osha-heat": { "licencia": "osha", "titulo": "Heat: Overview, working in outdoor and indoor heat environments", "url": "https://www.osha.gov/heat-exposure", "fecha_publicacion": null },
+    "osha-violence": { "licencia": "osha", "titulo": "Workplace violence: Overview", "url": "https://www.osha.gov/workplace-violence", "fecha_publicacion": null },
+    "osha-hazcom": { "licencia": "osha", "titulo": "Hazard communication: Overview", "url": "https://www.osha.gov/hazcom", "fecha_publicacion": null },
+    "osha-loto": { "licencia": "osha", "titulo": "Control of hazardous energy (lockout/tagout): Overview", "url": "https://www.osha.gov/control-hazardous-energy", "fecha_publicacion": null },
+    "osha-workstations": { "licencia": "osha", "titulo": "eTools: Computer workstations", "url": "https://www.osha.gov/etools/computer-workstations", "fecha_publicacion": null }
+  },
+  "medios": {
+    "video": {
+      "hse-lone": { "titulo": "Lone Workers (HSE)", "url": "https://www.youtube.com/watch?v=P2MxIL0jopM", "autor": "Health and Safety Executive", "licencia": "Vídeo oficial del HSE en su canal de YouTube; solo se enlaza, no se copia", "pagina": "https://www.hse.gov.uk/lone-working/employer/index.htm" },
+      "hse-asbestos-aware": { "titulo": "Be asbestos aware (HSE)", "url": "https://www.youtube.com/watch?v=HONZz1dsgVk", "autor": "Health and Safety Executive", "licencia": "Vídeo oficial del HSE en su canal de YouTube; solo se enlaza, no se copia", "pagina": "https://www.hse.gov.uk/asbestos/workers.htm" },
+      "hse-asbestos-safely": { "titulo": "Working safely with asbestos (HSE)", "url": "https://www.youtube.com/watch?v=eVfI5hiRCqk", "autor": "Health and Safety Executive", "licencia": "Vídeo oficial del HSE en su canal de YouTube; solo se enlaza, no se copia", "pagina": "https://www.hse.gov.uk/asbestos/workers.htm" },
+      "hse-risk-assessment": { "titulo": "Health and safety risk assessment and management (HSE)", "url": "https://www.youtube.com/watch?v=xyANahuhGs0", "autor": "Health and Safety Executive", "licencia": "Vídeo oficial del HSE en su canal de YouTube; solo se enlaza, no se copia", "pagina": "https://www.hse.gov.uk/simple-health-safety/risk/index.htm" },
+      "napo-slips": { "titulo": "Napo in... no laughing matter (resbalones y tropiezos)", "url": "https://www.napofilm.net/en/napos-films/multimedia-film-episodes-listing-view?filmid=napo-018-no-laughing-matter", "autor": "Napo, proyecto de EU-OSHA y socios (copyright Via Storia)", "licencia": "Uso libre para educación, formación y sensibilización con crédito; prohibido alojar los vídeos en otras webs. Solo se enlaza.", "pagina": "https://www.napofilm.net/en/using-napo/rights-and-permissions" },
+      "napo-height": { "titulo": "Napo in... work at height (trabajo en altura)", "url": "https://www.napofilm.net/en/napos-films/napo-work-height", "autor": "Napo, proyecto de EU-OSHA y socios (copyright Via Storia)", "licencia": "Uso libre para educación, formación y sensibilización con crédito; prohibido alojar los vídeos en otras webs. Solo se enlaza.", "pagina": "https://www.napofilm.net/en/using-napo/rights-and-permissions" },
+      "napo-load": { "titulo": "Napo in... lighten the load (manipulación de cargas)", "url": "https://www.napofilm.net/en/napos-films/napo-lighten-load", "autor": "Napo, proyecto de EU-OSHA y socios (copyright Via Storia)", "licencia": "Uso libre para educación, formación y sensibilización con crédito; prohibido alojar los vídeos en otras webs. Solo se enlaza.", "pagina": "https://www.napofilm.net/en/using-napo/rights-and-permissions" },
+      "napo-stress": { "titulo": "Napo in... when stress strikes (estrés laboral)", "url": "https://www.napofilm.net/en/napos-films/multimedia-film-episodes-listing-view?filmid=napo-019-when-stress-strikes", "autor": "Napo, proyecto de EU-OSHA y socios (copyright Via Storia)", "licencia": "Uso libre para educación, formación y sensibilización con crédito; prohibido alojar los vídeos en otras webs. Solo se enlaza.", "pagina": "https://www.napofilm.net/en/using-napo/rights-and-permissions" },
+      "napo-chemicals": { "titulo": "Napo in... danger: chemicals! (productos químicos)", "url": "https://www.napofilm.net/en/napos-films/multimedia-film-episodes-listing-view?filmid=napo-012-danger-chemicals", "autor": "Napo, proyecto de EU-OSHA y socios (copyright Via Storia)", "licencia": "Uso libre para educación, formación y sensibilización con crédito; prohibido alojar los vídeos en otras webs. Solo se enlaza.", "pagina": "https://www.napofilm.net/en/using-napo/rights-and-permissions" }
+    },
+    "ilustracion": {
+      "ilus-suelo-mojado": { "titulo": "Limpieza de suelo con cartel de suelo mojado", "archivo": "/conocimiento/ilustraciones/ilus-suelo-mojado.webp" },
+      "ilus-trasvase-productos": { "titulo": "Trasvase y almacenamiento separado de productos de limpieza", "archivo": "/conocimiento/ilustraciones/ilus-trasvase-productos.webp" },
+      "ilus-escalera": { "titulo": "Escalera apoyada con ángulo y remate correctos", "archivo": "/conocimiento/ilustraciones/ilus-escalera.webp" },
+      "ilus-levantar-carga": { "titulo": "Levantar una caja con la espalda recta", "archivo": "/conocimiento/ilustraciones/ilus-levantar-carga.webp" },
+      "ilus-sala-depuradora": { "titulo": "Sala de depuración de piscina con productos separados", "archivo": "/conocimiento/ilustraciones/ilus-sala-depuradora.webp" },
+      "ilus-ronda-nocturna": { "titulo": "Vigilante de ronda nocturna con radio y linterna", "archivo": "/conocimiento/ilustraciones/ilus-ronda-nocturna.webp" },
+      "ilus-cortacesped": { "titulo": "Jardinero con cortacésped en pendiente", "archivo": "/conocimiento/ilustraciones/ilus-cortacesped.webp" },
+      "ilus-fitosanitarios": { "titulo": "Aplicación de fitosanitarios con protección completa", "archivo": "/conocimiento/ilustraciones/ilus-fitosanitarios.webp" },
+      "ilus-puesto-oficina": { "titulo": "Puesto de oficina con buena postura", "archivo": "/conocimiento/ilustraciones/ilus-puesto-oficina.webp" },
+      "ilus-calor-sombra": { "titulo": "Descanso en la sombra con agua en un día de calor", "archivo": "/conocimiento/ilustraciones/ilus-calor-sombra.webp" },
+      "ilus-revision-cable": { "titulo": "Revisión visual de cable y enchufe antes de usar una herramienta", "archivo": "/conocimiento/ilustraciones/ilus-revision-cable.webp" },
+      "ilus-espacio-confinado": { "titulo": "Entrada a un pozo con detector de gases y cuerda de rescate", "archivo": "/conocimiento/ilustraciones/ilus-espacio-confinado.webp" }
+    }
+  }
+}

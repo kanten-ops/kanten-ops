@@ -1,0 +1,171 @@
+[
+  {
+    "slug": "oficinas-puesto-con-pantalla-postura-correcta",
+    "titulo": "Configurar el puesto con pantalla para una buena postura",
+    "resumen": "Configuración estándar del HSE: pantalla a la altura de los ojos y a un brazo de distancia, hombros relajados, teclado justo por debajo de la altura del codo, asiento que apoye los muslos y la espalda, y pantalla y teclado centrados.",
+    "sectores": ["oficinas"],
+    "oficios": ["personal administrativo", "recepcionista"],
+    "tareas": ["trabajo con ordenador"],
+    "fuente": "hse-dse-posture",
+    "fuente_adicional": "osha-workstations",
+    "pasos": [
+      "Coloca la parte superior de la pantalla a la altura de los ojos y a un brazo de distancia.",
+      "Relaja los hombros. Sube el asiento lo justo para no tener que encogerlos.",
+      "Pon el teclado justo por debajo de la altura del codo y el ratón en línea con el codo.",
+      "Regula el asiento para que apoye por igual la parte delantera y trasera de los muslos, o usa un cojín para elevarte.",
+      "Apoya la zona lumbar en el respaldo, o usa un cojín de apoyo.",
+      "Deja entre 2 y 3 cm entre el borde del asiento y la parte posterior de la rodilla.",
+      "Coloca el ordenador y la pantalla justo delante de ti, con pantalla y teclado centrados para no girar la espalda.",
+      "Mantén los pies apoyados en el suelo, las muñecas alineadas con los antebrazos y espacio suficiente para teclado y ratón."
+    ],
+    "avisos": [],
+    "materiales": ["Silla regulable", "Cojín lumbar o de asiento si hace falta", "Soporte de pantalla"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-puesto-oficina" }]
+  },
+  {
+    "slug": "oficinas-portatil-uso-prolongado",
+    "titulo": "Usar un portátil durante mucho tiempo",
+    "resumen": "El HSE recomienda separar el teclado y el ratón del portátil para poder elevar la pantalla con un soporte, y usar una pantalla independiente en el uso prolongado.",
+    "sectores": ["oficinas"],
+    "oficios": ["personal administrativo", "personal de campo con portátil"],
+    "tareas": ["trabajo con portátil"],
+    "fuente": "hse-dse-posture",
+    "pasos": [
+      "Conecta un teclado y un ratón independientes.",
+      "Eleva la pantalla del portátil con un soporte para llevarla a la altura de los ojos.",
+      "Si el uso va a ser prolongado, usa una pantalla separada.",
+      "Aplica el resto de pautas de postura: hombros relajados, codos a la altura del teclado y espalda apoyada.",
+      "Haz pausas y cambia de actividad con frecuencia."
+    ],
+    "avisos": [],
+    "materiales": ["Soporte de portátil", "Teclado y ratón externos"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-puesto-oficina" }]
+  },
+  {
+    "slug": "oficinas-pausas-y-cambios-de-actividad",
+    "titulo": "Pausas y cambios de actividad en el trabajo con pantalla",
+    "resumen": "El HSE aconseja pausas cortas y frecuentes mejor que largas y espaciadas, por ejemplo 5 a 10 minutos cada hora, y que permitan levantarse, moverse o al menos estirarse. El software de recordatorios ayuda, pero la empresa sigue siendo responsable de planificar el trabajo.",
+    "sectores": ["oficinas"],
+    "oficios": ["personal administrativo"],
+    "tareas": ["organización de la jornada"],
+    "fuente": "hse-dse-breaks",
+    "pasos": [
+      "Haz pausas cortas y frecuentes: 5 a 10 minutos cada hora es mejor que 20 minutos cada dos horas.",
+      "Aprovecha cambios naturales de actividad: una reunión, una llamada, una gestión.",
+      "En cada pausa levántate y muévete, o al menos estira y cambia de postura.",
+      "Si tu trabajo no tiene cambios naturales, pide que se planifiquen pausas.",
+      "Si usas software de recordatorio, no sustituye la planificación del trabajo."
+    ],
+    "avisos": [
+      { "nivel": "info", "texto": "El HSE indica que no hay una guía legal sobre la duración y frecuencia exactas de las pausas: depende del tipo de trabajo." }
+    ],
+    "materiales": [],
+    "medios": []
+  },
+  {
+    "slug": "oficinas-evaluacion-del-puesto-con-pantalla",
+    "titulo": "Cuándo y cómo evaluar un puesto con pantalla",
+    "resumen": "El HSE indica que hay que evaluar el puesto de quien usa pantalla a diario durante una hora o más seguida: equipo, mobiliario, condiciones, el trabajo y las necesidades especiales de la persona. También cuando hay un puesto nuevo, un usuario nuevo, un cambio o molestias.",
+    "sectores": ["oficinas"],
+    "oficios": ["responsable de prevención", "supervisor administrativo"],
+    "tareas": ["evaluación de puestos"],
+    "fuente": "hse-dse-assessment",
+    "pasos": [
+      "Identifica a las personas que usan pantalla a diario de forma continua durante una hora o más.",
+      "Evalúa todo el puesto: equipo, mobiliario y condiciones de trabajo.",
+      "Evalúa también el trabajo que se hace y los requisitos especiales de la persona, por ejemplo una discapacidad.",
+      "Si hay riesgos, toma medidas para reducirlos.",
+      "Repite la evaluación al montar un puesto nuevo, al llegar un usuario nuevo, ante cualquier cambio del puesto o de su uso, y si la persona se queja de dolor o molestia.",
+      "Usa una lista de comprobación. Si usas software de autoevaluación, que un evaluador formado revise los resultados y resuelva las dudas."
+    ],
+    "avisos": [],
+    "materiales": ["Lista de comprobación del puesto con pantalla"],
+    "medios": []
+  },
+  {
+    "slug": "oficinas-osha-puesto-informatico-orientaciones",
+    "titulo": "Puesto informático: orientaciones de postura de OSHA",
+    "resumen": "La herramienta de OSHA para puestos informáticos pide la parte superior de la pantalla a la altura de los ojos o justo por debajo, cabeza y cuello alineados con el tronco, hombros relajados, codos pegados al cuerpo y apoyados, zona lumbar apoyada, muñecas alineadas y pies planos.",
+    "sectores": ["oficinas"],
+    "oficios": ["personal administrativo"],
+    "tareas": ["trabajo con ordenador"],
+    "fuente": "osha-workstations",
+    "pasos": [
+      "Pon la parte superior de la pantalla a la altura de los ojos o justo por debajo.",
+      "Mantén cabeza y cuello equilibrados y alineados con el tronco.",
+      "Relaja los hombros.",
+      "Mantén los codos cerca del cuerpo y apoyados.",
+      "Apoya la zona lumbar.",
+      "Mantén muñecas y manos en línea con los antebrazos.",
+      "Deja espacio suficiente para el teclado y el ratón.",
+      "Apoya los pies planos en el suelo."
+    ],
+    "avisos": [
+      { "nivel": "info", "texto": "La página no cubre las pausas ni la iluminación. Consulta las fichas del HSE y del INSST sobre ellas." }
+    ],
+    "materiales": ["Silla regulable"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-puesto-oficina" }]
+  },
+  {
+    "slug": "oficinas-lista-de-comprobacion-pantalla-teclado-y-asiento",
+    "titulo": "Lista de comprobación: pantalla, teclado, mesa y asiento",
+    "resumen": "La guía técnica del INSST incluye una lista para revisar el puesto con pantalla. Estas son las preguntas clave sobre pantalla, teclado, mesa y asiento para responder sí, no o no aplica.",
+    "sectores": ["oficinas"],
+    "oficios": ["responsable de prevención", "personal administrativo"],
+    "tareas": ["revisión del puesto"],
+    "fuente": "insst-guia-dse",
+    "pasos": [
+      "Pantalla: los caracteres se ven bien definidos y con tamaño suficiente, la imagen es estable sin destellos, puedes ajustar brillo y contraste, la pantalla se orienta e inclina y no hay reflejos molestos.",
+      "Teclado: es inclinable e independiente de la pantalla, hay espacio delante para apoyar brazos y manos, la superficie es mate y los símbolos de las teclas se leen bien.",
+      "Mesa: la superficie es poco reflectante y de dimensiones suficientes, el portadocumentos es estable y regulable y no obliga a girar mucho la cabeza ni los ojos.",
+      "Asiento: es estable, deja libertad de movimientos y postura cómoda, la altura se regula y el respaldo es reclinable y ajustable en altura.",
+      "Reposapiés: debe estar a disposición de quien lo desee.",
+      "Anota lo que no se cumple y comunícalo a quien gestione la prevención."
+    ],
+    "avisos": [],
+    "materiales": ["Lista de comprobación de la guía técnica"],
+    "medios": [{ "tipo": "imagen", "ref": "ilus-puesto-oficina" }]
+  },
+  {
+    "slug": "oficinas-iluminacion-y-reflejos-en-el-puesto",
+    "titulo": "Iluminación y reflejos en el puesto con pantalla",
+    "resumen": "La guía técnica del INSST pide evitar reflejos y deslumbramientos, orientar los puestos para que la luz no incida directamente sobre pantalla, teclado o documentos y usar cortinas, persianas o difusores. Cita como referencia 300 lux para trabajo principalmente con pantalla y 500 lux con papel.",
+    "sectores": ["oficinas"],
+    "oficios": ["personal administrativo", "responsable de prevención"],
+    "tareas": ["revisión del puesto", "iluminación"],
+    "fuente": "insst-guia-dse",
+    "pasos": [
+      "Orienta y sitúa el puesto de forma que la luz, natural o artificial, no incida directamente sobre la pantalla, el teclado, la mesa o los documentos.",
+      "Atenúa la luz natural con cortinas, persianas o mamparas regulables.",
+      "Usa difusores en las luminarias que puedan deslumbrar.",
+      "Prefiere superficies de acabado mate para reducir los reflejos.",
+      "Como referencia de iluminancia media, 300 lux para oficina con pantalla y 500 lux para oficina con papel.",
+      "Si hay reflejos o deslumbramientos molestos, comunícalo."
+    ],
+    "avisos": [
+      { "nivel": "info", "texto": "Los valores de lux son niveles mínimos medios sugeridos por la guía. Comprueba la norma aplicable." }
+    ],
+    "materiales": ["Luxómetro", "Persianas o cortinas"],
+    "medios": []
+  },
+  {
+    "slug": "oficinas-entorno-del-puesto-espacio-ruido-calor-y-programa",
+    "titulo": "Entorno del puesto: espacio, ruido, calor, humedad y programas",
+    "resumen": "La lista de la guía técnica del INSST también pide revisar el espacio para cambiar de postura, que el ruido y el calor de los equipos no molesten, que la humedad sea aceptable y que el programa informático se adapte a la tarea y a la persona.",
+    "sectores": ["oficinas"],
+    "oficios": ["responsable de prevención", "personal administrativo"],
+    "tareas": ["revisión del puesto"],
+    "fuente": "insst-guia-dse",
+    "pasos": [
+      "Comprueba que hay espacio suficiente para cambiar de postura y moverse.",
+      "Comprueba que el ruido de los equipos no perturba la atención ni la conversación.",
+      "Comprueba que el calor de los equipos no causa molestias y que la humedad ambiental es aceptable.",
+      "Comprueba que el programa está adaptado a la tarea, es fácil de usar y se adapta a los conocimientos y la experiencia de quien lo usa.",
+      "Comprueba que el sistema da indicaciones sobre su desarrollo y muestra la información en un formato y a un ritmo adaptado.",
+      "Si hay dispositivos de control de la actividad, comprueba que se informa a las personas trabajadoras y se consulta a sus representantes."
+    ],
+    "avisos": [],
+    "materiales": ["Lista de comprobación"],
+    "medios": []
+  }
+]
