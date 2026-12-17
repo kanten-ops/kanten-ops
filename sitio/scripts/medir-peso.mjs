@@ -12,7 +12,7 @@ import { OUT } from "./salida.mjs";
 const PRESUPUESTO_KB = 200;
 const kb = (n) => (n / 1024).toFixed(1);
 
-const fuentes = ["inter-400", "inter-600", "space-grotesk-500", "space-grotesk-700"].reduce(
+const fuentes = ["inter-400", "inter-600", "space-grotesk-500", "space-grotesk-700", "space-mono-400"].reduce(
   (s, f) => s + readFileSync(join(OUT, "fuentes", `${f}.woff2`)).length,
   0,
 );
@@ -34,6 +34,16 @@ for (const p of PAGINAS) {
   const total = gzHtml + gzRec;
   if (total / 1024 > PRESUPUESTO_KB) fallo = true;
   console.log(`${p.padEnd(32)} ${kb(gzHtml).padStart(8)} ${kb(gzRec).padStart(10)} ${kb(total).padStart(9)} ${kb(bruto).padStart(8)}`);
+}
+// Informativo, fuera del presupuesto: imágenes de producto que cada página referencia. Solo la primera
+// se carga con prioridad; las demás llegan en diferido al acercarse. Se cuenta la variante AVIF.
+for (const p of PAGINAS) {
+  const html = readFileSync(join(OUT, p, "index.html"), "utf8");
+  const nombres = [...new Set([...html.matchAll(/\/img\/producto\/([a-z-]+)-960\.webp/g)].map((m) => m[1]))];
+  if (!nombres.length) continue;
+  const peso = (n, ancho) => readFileSync(join(OUT, "img", "producto", `${n}-${ancho}.avif`)).length;
+  const prioritaria = /fetchPriority="high"|fetchpriority="high"/.test(html) ? nombres[0] : null;
+  console.log(`Imágenes de ${p}: ${nombres.length}; con prioridad ${prioritaria ? `${kb(peso(prioritaria, 960))} KB a 960 px o ${kb(peso(prioritaria, 1920))} KB a 1920 px` : "ninguna"}; todas a 960 px ${kb(nombres.reduce((s, n) => s + peso(n, 960), 0))} KB.`);
 }
 console.log(`Tipografías (WOFF2, se cargan una vez y se reutilizan): ${kb(fuentes)} KB.`);
 if (fallo) {

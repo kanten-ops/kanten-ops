@@ -101,13 +101,9 @@ export default function MaquetaFichaje({ t }: { t: TextosMaqueta }) {
 
   return (
     <div className="maqueta-zona">
-      <span className="rotulo-maqueta">
-        <Icono nombre="info" width={14} height={14} />
-        {t.rotulo}
-      </span>
+      <span className="rotulo-maqueta">{t.rotulo}</span>
       <div className="telefono" role="group" aria-label={t.rotulo}>
         <div className="telefono-pantalla">
-          <div className="telefono-isla" aria-hidden="true" />
           <div className="app-barra" aria-hidden="true">
             <span>{reloj}</span>
             <span>
@@ -120,10 +116,12 @@ export default function MaquetaFichaje({ t }: { t: TextosMaqueta }) {
             <span className={`chip-red ${sinRed ? "sin" : "con"}`}>{sinRed ? t.sinRed : t.conRed}</span>
           </div>
           <div className="app-cuerpo">
-            <p className="app-estado">{dentro ? t.dentro : t.fuera}</p>
-            <p className="app-tiempo" aria-hidden="true">
-              {dentro && inicio !== null ? duracion(ahora - inicio) : "00:00:00"}
-            </p>
+            <div className={`app-turno${dentro ? " dentro" : ""}`}>
+              <p className="app-estado">{dentro ? t.dentro : t.fuera}</p>
+              <p className="app-tiempo" aria-hidden="true">
+                {dentro && inicio !== null ? duracion(ahora - inicio) : "00:00:00"}
+              </p>
+            </div>
             <button type="button" className={`boton-fichar${dentro ? " salida" : ""}`} onClick={fichar}>
               <Icono nombre={dentro ? "salida" : "entrada"} />
               {dentro ? t.ficharSalida : t.ficharEntrada}
@@ -138,7 +136,7 @@ export default function MaquetaFichaje({ t }: { t: TextosMaqueta }) {
               <>
                 <div className="recibo-titulo">
                   <span>
-                    {t.recibo} · {ultimo.tipo === "entrada" ? t.entrada : t.salida} {ultimo.hora}
+                    {t.recibo} de {ultimo.tipo === "entrada" ? t.entrada : t.salida}, {ultimo.hora}
                   </span>
                   <span className="recibo-codigo">{ultimo.codigo}</span>
                 </div>

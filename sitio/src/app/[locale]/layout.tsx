@@ -7,6 +7,7 @@ import Movimiento from "../../componentes/Movimiento";
 import { idiomas, marca, mensajes } from "../../lib/i18n";
 import { PUBLICO } from "../../lib/modo";
 import { baseMetadatos } from "../../lib/seo";
+import { urlSitioPublico } from "../../lib/modo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -71,9 +72,15 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
     ],
     precios: m.nav.precios,
   };
+  // Datos estructurados mínimos, solo en modo público: el sitio, su idioma y su descripción. No se
+  // declara ninguna organización, dirección ni valoración porque todavía no hay datos del prestador.
+  const datosEstructurados = PUBLICO
+    ? JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: marca.completo, url: `${urlSitioPublico()}/${locale}/`, inLanguage: locale, description: m.meta.descripcionSitio })
+    : null;
   return (
     <html lang={locale}>
       <body>
+        {datosEstructurados ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: datosEstructurados.replace(/</g, "\\u003c") }} /> : null}
         <a className="saltar" href="#contenido">
           {m.comun.saltar}
         </a>

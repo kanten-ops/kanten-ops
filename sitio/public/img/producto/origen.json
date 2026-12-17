@@ -1,0 +1,37 @@
+{
+  "presencia-panel": {
+    "origen": "docs/diseno_paneles/maquetas/maqueta_02_L1_supervisor.svg",
+    "ancho": 1920,
+    "alto": 1200
+  },
+  "presencia-movil": {
+    "origen": "docs/diseno_paneles/maquetas/maqueta_03_L1_movil_operario.svg",
+    "ancho": 1920,
+    "alto": 1200
+  },
+  "rondas-panel": {
+    "origen": "docs/diseno_paneles/maquetas/maqueta_04_L2_rondas.svg",
+    "ancho": 1920,
+    "alto": 1200
+  },
+  "ordenes-panel": {
+    "origen": "docs/diseno_paneles/maquetas/maqueta_05_L3_ordenes.svg",
+    "ancho": 1920,
+    "alto": 1200
+  },
+  "turnos-panel": {
+    "origen": "docs/diseno_paneles/maquetas/maqueta_06_L4_turnos.svg",
+    "ancho": 1920,
+    "alto": 1200
+  },
+  "visitantes-panel": {
+    "origen": "docs/diseno_paneles/maquetas/maqueta_07_L5_visitantes.svg",
+    "ancho": 1920,
+    "alto": 1200
+  },
+  "seguridad-panel": {
+    "origen": "docs/diseno_paneles/maquetas/maqueta_08_L6_seguridad.svg",
+    "ancho": 1920,
+    "alto": 1200
+  }
+}

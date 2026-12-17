@@ -36,7 +36,10 @@ test("contraste AA de los pares de color usados (claro y oscuro)", () => {
     }
   }
   // Colores fijos de la maqueta, el héroe y la barra de estado.
-  const fijos = [["#FFFFFF", "#9A5B00"], ["#0C1A1E", "#54A29A"], ["#FFFFFF", "#0B7A6F"], ["#44595E", "#F6F9F9"], ["#0B6158", "#DDF0ED"], ["#9A3609", "#FBE7DC"], ["#8A4A00", "#FFFFFF"], ["#7FD0C6", "#12262B"], ["#0B4F48", "#FFFFFF"], ["#F2D9A6", "#12262B"]];
+  const fijos = [["#FFFFFF", "#9A5B00"], ["#0C1A1E", "#54A29A"], ["#FFFFFF", "#0B7A6F"], ["#44595E", "#F6F9F9"], ["#0B6158", "#DDF0ED"], ["#9A3609", "#FBE7DC"], ["#8A4A00", "#FFFFFF"], ["#7FD0C6", "#12262B"], ["#0B4F48", "#FFFFFF"], ["#F2D9A6", "#12262B"],
+    // Rediseño del 16-12-2026: pares de estado (hecho, pendiente, alerta, aviso) en claro y oscuro, y textos sobre la banda.
+    ["#8A4A00", "#F6E9D2"], ["#1F4A9E", "#E1E9F8"], ["#8FD9CF", "#143B38"], ["#F2D9A6", "#3D2C0E"], ["#F3B397", "#45200F"], ["#B4C8EF", "#1B2C4D"],
+    ["#F0A583", "#12262B"], ["#F0A583", "#081215"], ["#7FD0C6", "#081215"], ["#FFFFFF", "#5C3A07"], ["#44595E", "#EAF0F0"], ["#0B7A6F", "#EAF0F0"], ["#8FD9CF", "#12262B"], ["#F3B397", "#12262B"]];
   for (const [a, b] of fijos) assert.ok(contraste(a, b) >= 4.5, `${a} sobre ${b} = ${contraste(a, b).toFixed(2)}`);
 });
 
@@ -112,17 +115,18 @@ test("el aviso legal público declara pendientes los datos del prestador y no in
   assert.doesNotMatch(texto, /S\.?L\.?\b|S\.?A\.?\b|\b[A-Z]\d{8}\b|@|calle |avenida /i);
 });
 
-test("vercel.publico.json es vercel.json sin X-Robots-Tag y con el modo público en la compilación", () => {
-  const priv = leerJson("vercel.json");
+// El propietario ordenó publicar el sitio (16-12-2026), de modo que vercel.json despliega ya el modo
+// público y debe coincidir con vercel.publico.json: ninguno lleva noindex.
+test("vercel.json despliega el modo público y coincide con vercel.publico.json, sin noindex", () => {
+  const desplegado = leerJson("vercel.json");
   const pub = leerJson("vercel.publico.json");
   const claves = (c) => c.headers.flatMap((h) => h.headers.map((x) => x.key));
-  assert.ok(claves(priv).includes("X-Robots-Tag"), "vercel.json (prototipo privado) debe seguir con noindex");
-  assert.ok(!claves(pub).includes("X-Robots-Tag"), "vercel.publico.json no debe llevar X-Robots-Tag");
-  assert.ok(!JSON.stringify(pub).includes("noindex"));
-  assert.match(pub.buildCommand, /KANTEN_PUBLICO=1/);
-  assert.doesNotMatch(priv.buildCommand, /KANTEN_PUBLICO/);
-  const sinDiferencias = (c) => ({ ...c, buildCommand: undefined, headers: c.headers.map((h) => ({ ...h, headers: h.headers.filter((x) => x.key !== "X-Robots-Tag") })) });
-  assert.deepEqual(sinDiferencias(pub), sinDiferencias(priv));
+  for (const c of [desplegado, pub]) {
+    assert.ok(!claves(c).includes("X-Robots-Tag"));
+    assert.ok(!JSON.stringify(c).includes("noindex"));
+    assert.match(c.buildCommand, /KANTEN_PUBLICO=1/);
+  }
+  assert.deepEqual(desplegado, pub);
 });
 
 test("robots.txt y sitemap.xml del modo público: 13 páginas, alternativas y dirección base", () => {

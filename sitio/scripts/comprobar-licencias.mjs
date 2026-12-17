@@ -10,7 +10,7 @@ const SITIO = fileURLToPath(new URL("..", import.meta.url));
 const PERMITIDAS = new Set(["MIT", "ISC", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "BlueOak-1.0.0", "CC0-1.0", "Unlicense", "Python-2.0"]);
 // Excepciones escritas, con su motivo. Las tipografías OFL las aprobó tokens.json (SIL OFL 1.1).
 const EXCEPCIONES = [
-  { paquete: /^@fontsource\//, licencia: "OFL-1.1", motivo: "Tipografías Inter y Space Grotesk, SIL OFL 1.1 según tokens.json. Se sirven desde el propio sitio sin modificar." },
+  { paquete: /^@fontsource\//, licencia: "OFL-1.1", motivo: "Tipografías Inter, Space Grotesk y Space Mono, SIL OFL 1.1 (las dos primeras según tokens.json; Space Mono se añadió en el rediseño del sitio). Se sirven desde el propio sitio sin modificar." },
   { paquete: /^@img\/sharp-libvips/, licencia: /LGPL-3\.0/, motivo: "Binarios opcionales de sharp para el servidor de Next. El sitio exportado no los usa ni los envía." },
   { paquete: /^@img\/sharp-wasm32$/, licencia: /LGPL-3\.0/, motivo: "Variante WebAssembly opcional de sharp, mismo uso que libvips." },
   { paquete: /^axe-core$/, licencia: "MPL-2.0", motivo: "Lo usa eslint-plugin-jsx-a11y. Solo desarrollo, sin modificar, no se publica." },

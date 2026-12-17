@@ -104,6 +104,8 @@ const fuentes = [
   ["@fontsource/inter/files/inter-latin-600-normal.woff2", "inter-600.woff2"],
   ["@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2", "space-grotesk-500.woff2"],
   ["@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2", "space-grotesk-700.woff2"],
+  // Monoespaciada para horas, recibos y huellas (rediseño del 16-12-2026). SIL OFL 1.1, como las otras dos.
+  ["@fontsource/space-mono/files/space-mono-latin-400-normal.woff2", "space-mono-400.woff2"],
 ];
 mkdirSync(join(SITIO, "public", "fuentes"), { recursive: true });
 for (const [origen, destino] of fuentes) {

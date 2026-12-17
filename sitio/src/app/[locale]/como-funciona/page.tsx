@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CabezaPagina, LlamadaPiloto } from "../../../componentes/Bloques";
-import { Icono } from "../../../componentes/Iconos";
+import Captura from "../../../componentes/Captura";
 import { mensajes } from "../../../lib/i18n";
 import { metaPagina } from "../../../lib/seo";
 
@@ -98,39 +98,9 @@ export default async function ComoFunciona({ params }: P) {
             <h2>{c.panelTitulo}</h2>
             <p className="lead">{c.panelTexto}</p>
             <p>
-              <span className="rotulo-maqueta claro">
-                <Icono nombre="info" width={14} height={14} />
-                {m.inicio.maqueta.rotulo}
-              </span>
+              <span className="rotulo-maqueta">{m.inicio.maqueta.rotulo}</span>
             </p>
-            <div className="panel-maqueta" role="img" aria-label={`${m.inicio.maqueta.rotulo}: ${c.panel.barra}`}>
-              <div className="panel-barra" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <span>{c.panel.barra}</span>
-              </div>
-              <div className="panel-cuerpo" aria-hidden="true">
-                <div className="cifras">
-                  {c.panel.cifras.map((x) => (
-                    <div className="cifra" key={x.t}>
-                      <b>{x.n}</b>
-                      <span>{x.t}</span>
-                    </div>
-                  ))}
-                </div>
-                {c.panel.filas.map((f) => (
-                  <div className="fila-evento" key={f.ini}>
-                    <span className="avatar">{f.ini}</span>
-                    <span>
-                      {f.nombre}
-                      <small>{f.detalle}</small>
-                    </span>
-                    <span className={`pildora${f.estado === "Por revisar" ? " ambar" : ""}`}>{f.estado}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <Captura nombre="presencia-panel" alt={m.inicio.panelAlt} pie={m.inicio.panelPie} tamanos="(min-width: 980px) 600px, 94vw" />
           </div>
         </div>
       </section>

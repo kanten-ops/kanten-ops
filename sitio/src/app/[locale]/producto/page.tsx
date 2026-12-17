@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CabezaPagina, LlamadaPiloto } from "../../../componentes/Bloques";
+import Captura from "../../../componentes/Captura";
 import { Icono, type NombreIcono } from "../../../componentes/Iconos";
 import { ICONOS_LINEA } from "../../../lib/iconos-lineas";
 import { mensajes } from "../../../lib/i18n";
@@ -14,6 +15,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 }
 
 const ICONOS_CANAL: NombreIcono[] = ["movil", "monitor", "chip"];
+// Maqueta de panel de cada línea (public/img/producto, generadas desde docs/diseno_paneles/maquetas).
+const FIGURA: Record<string, string> = { l1: "presencia-panel", l2: "rondas-panel", l3: "ordenes-panel", l4: "turnos-panel", l5: "visitantes-panel", l6: "seguridad-panel" };
 
 export default async function Producto({ params }: P) {
   const { locale } = await params;
@@ -56,6 +59,12 @@ export default async function Producto({ params }: P) {
                   <p>{l.ejemplo}</p>
                 </div>
               </div>
+              {FIGURA[l.id] ? (
+                <div className="capturas">
+                  <Captura nombre={FIGURA[l.id] ?? ""} alt={p.figuras[l.id as keyof typeof p.figuras] ?? l.titulo} pie={p.figuraPie} prioridad={l.id === "l1"} />
+                  {l.id === "l1" ? <Captura nombre="presencia-movil" alt={p.figuras.l1movil} pie={`${p.movilTitulo}. ${p.figuraPie}`} /> : null}
+                </div>
+              ) : null}
             </article>
           ))}
         </div>

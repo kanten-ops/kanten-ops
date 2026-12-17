@@ -201,37 +201,13 @@
   },
   "inicio": {
     "titulo": "Inicio",
-    "descripcion": "Fichaje de un toque, sin red y con un registro que un tercero puede comprobar. Producto en construcción con programa de pilotos.",
-    "heroEtiqueta": "Para empresas de servicios de campo",
-    "heroTitulo": "La prueba de que el trabajo se hizo, guardada en el bolsillo de quien lo hace",
-    "heroTexto": "{marca} es una app para equipos que trabajan fuera de la oficina: fichar con un toque, seguir funcionando sin cobertura y dejar un registro íntegro que la empresa, su cliente y el propio trabajador pueden revisar.",
-    "heroPuntos": [
-      "Funciona sin red y envía al recuperar la conexión",
-      "La posición solo se toma en el instante de fichar",
-      "Cada persona ve y descarga su propio registro"
-    ],
+    "descripcion": "Fichaje de un toque que funciona sin cobertura y deja un registro que un tercero puede comprobar. Producto en construcción con programa de pilotos.",
+    "heroTitulo": "La prueba de que el trabajo se hizo",
+    "heroTexto": "Un toque para fichar, con o sin cobertura, y un registro que la empresa, su cliente y el propio trabajador pueden revisar.",
     "estadoTitulo": "Estado del proyecto",
     "estadoTexto": "El producto está en construcción. Lo que describe este sitio es lo diseñado, no un servicio en funcionamiento, y todavía no hay empresas que lo usen. Buscamos las primeras empresas para un programa de pilotos.",
-    "lineasEtiqueta": "Seis líneas, un mismo registro",
     "lineasTitulo": "Activa solo lo que tu operación necesita",
     "lineasTexto": "Cada línea se enciende o se apaga por cliente. Todas escriben en el mismo registro de evidencia, de modo que una ronda, una orden o un turno quedan ligados a quién estuvo, dónde y cuándo.",
-    "pasosEtiqueta": "Cómo funciona",
-    "pasosTitulo": "Tres pasos, con o sin cobertura",
-    "pasos": [
-      {
-        "titulo": "Fichar",
-        "texto": "La persona toca el botón de la app, acerca el móvil a una placa NFC o escanea un código del centro. Un solo gesto para entrar y otro para salir."
-      },
-      {
-        "titulo": "Guardar sin red",
-        "texto": "Si no hay cobertura, el fichaje se guarda cifrado en el dispositivo con su recibo y se envía solo cuando vuelve la conexión, sin duplicados."
-      },
-      {
-        "titulo": "Comprobar",
-        "texto": "El servidor añade el evento a un registro de solo añadir. Cualquier cambio posterior quedaría a la vista, y la empresa puede entregar un paquete que un tercero verifica por su cuenta."
-      }
-    ],
-    "paraQuienEtiqueta": "Para quién",
     "paraQuienTitulo": "Tres personas, tres preguntas",
     "paraQuien": [
       {
@@ -250,7 +226,6 @@
         "respuesta": "Los límites están escritos y el cumplimiento sigue siendo de la empresa cliente."
       }
     ],
-    "limitesEtiqueta": "Límites honestos",
     "limitesTitulo": "Lo que {nombre} no hace",
     "limitesTexto": "Preferimos decirlo antes de que nadie lo pregunte.",
     "limites": [
@@ -265,9 +240,9 @@
     "pilotoTexto": "Empresas de servicios de campo con varios centros, empezando por limpieza. Probaremos juntos el fichaje de un toque, con datos ficticios hasta que el sistema esté probado.",
     "pilotoCta": "Ver el programa de pilotos",
     "maqueta": {
-      "rotulo": "Maqueta ilustrativa · datos ficticios",
+      "rotulo": "Maqueta ilustrativa con datos ficticios",
       "saludo": "Hola, Lucía (trabajadora ficticia)",
-      "sede": "Centro de ejemplo · Vestíbulo norte",
+      "sede": "Centro de ejemplo, vestíbulo norte",
       "conRed": "Con red",
       "sinRed": "Sin red",
       "fuera": "Fuera de turno",
@@ -287,8 +262,7 @@
       "anuncioEntrada": "Entrada fichada a las",
       "anuncioSalida": "Salida fichada a las"
     },
-    "familiaEtiqueta": "La familia de productos",
-    "familiaTitulo": "Tres capas, seis líneas y módulos que se encienden por cliente",
+    "familiaTitulo": "Tres capas que trabajan juntas",
     "familiaTexto": "{marca} se compone de capas que trabajan juntas. Cada empresa activa solo las líneas y los módulos que necesita, y apaga el resto.",
     "familia": [
       {
@@ -323,59 +297,199 @@
       "Llave de acceso",
       "Corroboración externa"
     ],
-    "cadenaEtiqueta": "El registro, paso a paso",
     "cadenaTitulo": "Cada evento lleva la huella del anterior",
     "cadenaTexto": "Si alguien cambiara un evento antiguo, todas las huellas posteriores dejarían de coincidir y el verificador independiente lo vería.",
     "cadenaRotulo": "Ilustración con datos ficticios",
     "cadenaEventos": [
       {
         "tipo": "Entrada",
-        "hora": "08:02"
+        "hora": "08:02",
+        "lugar": "Vestíbulo norte"
       },
       {
         "tipo": "Ronda",
-        "hora": "10:15"
+        "hora": "10:15",
+        "lugar": "Punto 3, sótano −1"
       },
       {
         "tipo": "Incidencia",
-        "hora": "12:40"
+        "hora": "12:40",
+        "lugar": "Fuga en la sala de bombas"
       },
       {
         "tipo": "Salida",
-        "hora": "16:03"
+        "hora": "16:03",
+        "lugar": "Vestíbulo norte"
       }
     ],
-    "cadenaAnterior": "huella anterior",
-    "cadenaPropia": "huella propia",
-    "sinRedEtiqueta": "Sin cobertura, sin problema",
-    "sinRedTitulo": "Se guarda en el móvil y se envía al volver la señal",
-    "sinRedTexto": "El fichaje queda cifrado en el teléfono con su recibo. Cuando vuelve la conexión se envía solo, con reintentos que no duplican nada.",
-    "sinRedSinSenal": "Sin señal",
-    "sinRedConSenal": "Con señal",
-    "sinRedPendiente": "Pendiente de envío",
-    "sinRedEnviado": "Enviado",
+    "sinRedTitulo": "En el sótano no hay señal y la ronda sigue",
+    "sinRedTexto": "Cada lectura queda cifrada en el teléfono con su recibo. Cuando vuelve la conexión se envía sola, con reintentos que no duplican nada.",
     "sinRedRotulo": "Ilustración con datos ficticios",
-    "cifrasEtiqueta": "Lo que se puede comprobar hoy",
     "cifrasTitulo": "Cifras del propio proyecto, no de clientes",
     "cifrasTexto": "Son resultados de las pruebas internas del repositorio. No miden clientes, porque todavía no hay empresas que lo usen.",
     "cifras": [
       {
-        "valor": 1123,
+        "valor": "1.123",
         "etiqueta": "comprobaciones automáticas de la base de datos"
       },
       {
-        "valor": 66,
-        "etiqueta": "alteraciones de prueba, todas detectadas (66 de 66), en la subetapa de flujos"
+        "valor": "66 de 66",
+        "etiqueta": "alteraciones de prueba detectadas en la subetapa de flujos"
       },
       {
-        "valor": 0,
+        "valor": "0",
         "etiqueta": "cookies y herramientas de analítica en este sitio"
       },
       {
-        "valor": 0,
+        "valor": "0",
         "etiqueta": "peticiones a dominios de terceros al cargar una página"
       }
-    ]
+    ],
+    "diaAria": "Un turno de ejemplo, hora a hora",
+    "diaNota": "Esta página sigue un turno de ejemplo, de las 08:02 a las 16:03. Todos los datos son ficticios.",
+    "hitos": {
+      "entrada": "Entrada",
+      "ronda": "Ronda",
+      "cuadrante": "Cuadrante",
+      "salida": "Salida"
+    },
+    "heroNotas": [
+      {
+        "titulo": "Sin cobertura",
+        "texto": "El fichaje se guarda en el teléfono y se envía al recuperar la conexión."
+      },
+      {
+        "titulo": "Posición",
+        "texto": "Solo se toma en el instante de fichar. No hay seguimiento continuo."
+      },
+      {
+        "titulo": "Registro propio",
+        "texto": "Cada persona ve y descarga sus propios fichajes."
+      }
+    ],
+    "panelAlt": "Panel del supervisor con la cobertura por sede, las entradas sin salida, la garantía por zona y la cola de revisión de eventos.",
+    "panelPie": "Panel del supervisor de presencia. Maqueta de diseño con datos sintéticos.",
+    "verOtraVez": "Ver otra vez",
+    "sinRedNota": "Sin red, la app dice «guardado, pendiente de envío». Nunca dice «validado» antes de que el servidor lo compruebe.",
+    "sinRedMovil": "En el móvil",
+    "sinRedServidor": "En el servidor",
+    "sinRedCorte": "Sin señal desde las 10:15",
+    "sinRedVuelta": "Señal recuperada a las 10:22",
+    "sinRedPendiente": "pendiente de envío",
+    "sinRedEnviado": "enviado 10:22",
+    "sinRedRecibido": "recibido 10:22",
+    "sinRedPuntos": [
+      {
+        "punto": "Punto 3",
+        "lugar": "Sótano −1",
+        "hora": "10:15",
+        "recibo": "K7-4Q2"
+      },
+      {
+        "punto": "Punto 4",
+        "lugar": "Sala de bombas",
+        "hora": "10:18",
+        "recibo": "M2-8XD"
+      },
+      {
+        "punto": "Punto 5",
+        "lugar": "Garaje",
+        "hora": "10:21",
+        "recibo": "T9-3LH"
+      }
+    ],
+    "sinRedResumen": "3 lecturas, 3 recibos, ningún duplicado",
+    "cuadranteTitulo": "Un hueco el jueves, cubierto a mediodía",
+    "cuadranteTexto": "La supervisora mueve un turno del viernes, donde sobra una persona, al jueves. La cobertura de la sede se recalcula y las reglas de descanso avisan si el cambio las roza.",
+    "cuadranteNota": "Los avisos son orientativos. No certifican el cumplimiento de la ley ni del convenio, y la decisión es de la empresa.",
+    "cuadranteRotulo": "Ilustración con datos ficticios",
+    "cuadranteSede": "Sede A, semana de ejemplo",
+    "cuadranteDias": [
+      "Lun",
+      "Mar",
+      "Mié",
+      "Jue",
+      "Vie"
+    ],
+    "cuadranteFilas": [
+      {
+        "nombre": "Trab. 003",
+        "turnos": [
+          "M",
+          "M",
+          "M",
+          "M",
+          "M"
+        ]
+      },
+      {
+        "nombre": "Trab. 007",
+        "turnos": [
+          "T",
+          "T",
+          "T",
+          "T",
+          "T"
+        ]
+      },
+      {
+        "nombre": "Trab. 012",
+        "turnos": [
+          "T",
+          "T",
+          "",
+          "",
+          "T"
+        ]
+      },
+      {
+        "nombre": "Trab. 019",
+        "turnos": [
+          "",
+          "M",
+          "T",
+          "",
+          "T"
+        ]
+      }
+    ],
+    "cuadranteTurnos": {
+      "M": "Mañana",
+      "T": "Tarde"
+    },
+    "cuadranteCobertura": "Cobertura de tarde",
+    "cuadranteAntes": [
+      "2/2",
+      "2/2",
+      "2/2",
+      "1/2",
+      "3/2"
+    ],
+    "cuadranteDespues": [
+      "2/2",
+      "2/2",
+      "2/2",
+      "2/2",
+      "2/2"
+    ],
+    "cuadranteHueco": "Hueco: falta 1 persona el jueves por la tarde",
+    "cuadranteCubierto": "Jueves cubierto. Descanso entre jornadas de 16 h, sin avisos",
+    "cuadranteMovido": "Trab. 019 pasa de la tarde del viernes a la del jueves",
+    "cadenaHoraAlterada": "10:45",
+    "cadenaColumnas": {
+      "hora": "Hora",
+      "evento": "Evento",
+      "anterior": "Huella anterior",
+      "propia": "Huella propia"
+    },
+    "cadenaAlterar": "Alterar la hora de la ronda",
+    "cadenaRestaurar": "Restaurar el registro",
+    "cadenaBien": "Las 4 huellas encajan con el evento anterior.",
+    "cadenaMal": "La ronda tiene otra huella y la incidencia ya no encaja con ella. Para ocultarlo habría que reescribir todos los eventos posteriores, y la copia del verificador seguiría sin coincidir.",
+    "cadenaCambio": "cambió",
+    "cadenaNoEncaja": "no encaja",
+    "cadenaNota": "Demostración con huellas SHA-256 calculadas al compilar esta página y recortadas a 8 caracteres. En el producto las calcula el servidor.",
+    "lineasApagada": "Desactivada por defecto"
   },
   "lineas": [
     {
@@ -518,7 +632,18 @@
         "nombre": "Veritas",
         "texto": "Registro de solo añadir, claves por dispositivo y actas de servicio firmadas."
       }
-    ]
+    ],
+    "figuraPie": "Maqueta de diseño con datos sintéticos. No es una captura de un servicio en funcionamiento.",
+    "figuras": {
+      "l1": "Panel del supervisor de presencia: cobertura por sede, entradas sin salida, garantía por zona y cola de revisión.",
+      "l1movil": "Tres pantallas del móvil del operario: fichar con la placa con red, fichar sin red y el registro propio.",
+      "l2": "Panel de rondas: estado de cada ronda del turno, línea de tiempo de los puntos y alertas con su motivo.",
+      "l3": "Panel de órdenes y mantenimiento con el estado de cada orden.",
+      "l4": "Panel de turnos: cobertura de huecos por sede y turno, cruce del plan con los fichajes y avisos de cuadrante.",
+      "l5": "Panel de visitantes y accesos con la lista de quién está en el centro.",
+      "l6": "Panel de la línea de seguridad y emergencias, desactivada por defecto."
+    },
+    "movilTitulo": "El móvil del operario"
   },
   "comoFunciona": {
     "titulo": "Cómo funciona",
@@ -599,43 +724,6 @@
     ],
     "panelTitulo": "Lo que ve el supervisor",
     "panelTexto": "Una cola de revisión con lo que necesita atención, no una vigilancia de cada minuto.",
-    "panel": {
-      "barra": "Panel del supervisor · Centro de ejemplo",
-      "cifras": [
-        {
-          "n": "18",
-          "t": "En turno"
-        },
-        {
-          "n": "2",
-          "t": "Por revisar"
-        },
-        {
-          "n": "1",
-          "t": "Sin enviar"
-        }
-      ],
-      "filas": [
-        {
-          "ini": "LM",
-          "nombre": "Lucía M.",
-          "detalle": "Entrada 06:02 · placa del vestíbulo",
-          "estado": "Reforzado"
-        },
-        {
-          "ini": "JR",
-          "nombre": "Jorge R.",
-          "detalle": "Entrada 06:15 · enviada a las 07:40, fichó sin red",
-          "estado": "Esencial"
-        },
-        {
-          "ini": "AS",
-          "nombre": "Ana S.",
-          "detalle": "Corrección pedida: olvidó la salida de ayer",
-          "estado": "Por revisar"
-        }
-      ]
-    },
     "cubre": "Cubre",
     "deja": "Deja abierto",
     "colSituacion": "Situación",
@@ -719,7 +807,7 @@
           "Suplencias con pase temporal",
           "Informe mensual por centro para el cliente"
         ],
-        "lineas": "L1 · L4"
+        "lineas": "L1, L4"
       },
       {
         "id": "mantenimiento",
@@ -730,7 +818,7 @@
           "Manuales descargados en el dispositivo",
           "Actas con firma y horas por orden"
         ],
-        "lineas": "L1 · L3"
+        "lineas": "L1, L3"
       },
       {
         "id": "seguridad",
@@ -741,7 +829,7 @@
           "Alarma si una ronda no empieza",
           "Incidencias con foto y nota"
         ],
-        "lineas": "L1 · L2"
+        "lineas": "L1, L2"
       },
       {
         "id": "instalaciones",
@@ -752,7 +840,7 @@
           "Lista de presentes por centro",
           "Órdenes por servicio y proveedor"
         ],
-        "lineas": "L1 · L3 · L5"
+        "lineas": "L1, L3, L5"
       },
       {
         "id": "profesionales",
@@ -763,7 +851,7 @@
           "Horas por orden o proyecto",
           "Exportación para facturar y para la nómina"
         ],
-        "lineas": "L1 · L3"
+        "lineas": "L1, L3"
       }
     ],
     "comoTitulo": "Cómo ayudaría",
