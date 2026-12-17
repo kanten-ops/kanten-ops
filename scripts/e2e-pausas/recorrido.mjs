@@ -15,7 +15,7 @@ const SALIDA = process.env.E2E_CAPTURAS ?? "/tmp/claude-0/s/079110742797/scratch
 const CLAVE = "Prueba-2026!";
 const PSQL = "/usr/lib/postgresql/16/bin/psql";
 mkdirSync(SALIDA, { recursive: true });
-const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "127.0.0.1", "-p", "55220", "-U", "postgres", "-d", "pau_kanten", "-c", c], { encoding: "utf8" }).trim();
+const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "127.0.0.1", "-p", process.env.E2E_PG_PORT ?? "55220", "-U", "postgres", "-d", process.env.E2E_DB ?? "pau_kanten", "-c", c], { encoding: "utf8" }).trim();
 let fallos = 0;
 const ok = (cond, texto) => { if (!cond) fallos++; console.log(`${cond ? "PASA " : "FALLA"} ${texto}`); };
 const foto = (page, nombre, completa = false) => page.screenshot({ path: join(SALIDA, `${nombre}.png`), fullPage: completa });

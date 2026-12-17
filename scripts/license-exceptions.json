@@ -34,5 +34,11 @@
     "licencia": "(MIT AND Zlib)",
     "motivo": "Dependencia de jszip (que la app usa para leer y escribir el contrato Word de nómina). MIT y Zlib son licencias permisivas sin copyleft; el aviso de copyright se conserva en AVISOS_DE_TERCEROS.md.",
     "alcance": "navegador: al leer y generar documentos Word (carga bajo demanda)"
+  },
+  {
+    "paquete": "lightningcss*",
+    "licencia": "MPL-2.0",
+    "motivo": "Compilador de CSS que Tailwind 4 usa al compilar (dependencia de @tailwindcss/node). Se usa sin modificar y no se envía al navegador. La MPL-2.0 es copyleft de archivo: solo obliga a publicar cambios hechos a los propios archivos de lightningcss, que Kanten no toca. Aviso en AVISOS_DE_TERCEROS.md.",
+    "alcance": "compilación"
   }
 ]

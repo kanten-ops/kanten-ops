@@ -104,3 +104,22 @@ RxDB (Apache-2.0) y Electric (Apache-2.0) sirvieron de modelo para la copia loca
 - **blader/humanizer** (MIT), Copyright (c) 2025 Siqi Chen, **agricidaniel/claude-seo** (MIT), Copyright (c) 2026 agricidaniel, y **nutlope/hallmark** (MIT), Copyright (c) 2026 Hallmark contributors: solo se aplicaron como criterio y lista de comprobación; no se copió código ni texto.
 - **heygen-com/hyperframes** (Apache-2.0): evaluado y no incorporado.
 - **Comparativa de precios**: los nombres Kronjop, Sesame HR y Jibble pertenecen a sus titulares y se citan para informar, con enlace a la fuente pública y fecha de consulta.
+
+## Base visual de la consola (bloque UI, 17-12-2026)
+
+Licencias leídas de los archivos LICENSE de cada paquete en `node_modules` y del clon de shadcn/ui en `/home/user/ref/shadcn-ui` el 17-12-2026.
+
+| Obra | Licencia | Aviso de copyright | Uso en Kanten |
+|---|---|---|---|
+| shadcn/ui (`shadcn-ui/ui`, registro `new-york-v4`) | MIT | Copyright (c) 2023 shadcn | Los componentes de `src/componentes/ui/shadcn/` son copias del repositorio de shadcn/ui, con tres cambios: la importación de `cn` apunta a `src/lib/utils.ts`, las importaciones entre componentes son relativas y cada archivo lleva una línea de atribución. `src/lib/utils.ts` repite su ayudante `cn`. |
+| Tailwind CSS 4.3.5 y `@tailwindcss/postcss` | MIT | Copyright (c) Tailwind Labs, Inc. | Dependencia. Se carga solo el tema y las utilidades, sin la hoja de restablecimiento (`src/app/tailwind.css`). |
+| tw-animate-css 1.5.0 | MIT | Copyright (c) 2025 Wombosvideo | Dependencia: animaciones de entrada y salida de los componentes de shadcn/ui. |
+| Radix UI (`radix-ui` 1.9.0) | MIT | Copyright (c) 2022 WorkOS | Dependencia: primitivas accesibles (diálogo, menú, pestañas, selector, etc.) bajo los componentes de shadcn/ui. |
+| class-variance-authority 0.7.1 | Apache-2.0 | Copyright (c) Joe Bell | Dependencia: variantes de los componentes. |
+| clsx 2.1.1 | MIT | Copyright (c) Luke Edwards | Dependencia: une nombres de clase. |
+| tailwind-merge 3.7.3 | MIT | Copyright (c) 2021 Dany Castillo | Dependencia: resuelve conflictos entre clases de Tailwind. |
+| lucide-react 1.94.0 | ISC | Copyright (c) 2026 Lucide Icons and Contributors | Dependencia: iconos de los componentes nuevos. |
+| TanStack Table 8.21.3 (`@tanstack/react-table`) | MIT | Copyright (c) 2016 Tanner Linsley | Dependencia: motor de la tabla de datos reutilizable (`src/componentes/ui/TablaDatos.tsx`). |
+| Recharts 3.11.3 | MIT | Copyright (c) 2015-present recharts | Dependencia: gráficas de `src/componentes/ui/graficos.tsx` y de los widgets del panel. |
+| PostCSS 8.5.35 | MIT | Copyright 2013 Andrey Sitnik | Dependencia de compilación de Tailwind. |
+| Lightning CSS 1.33.0 (`lightningcss`) | MPL-2.0 | Copyright (c) Devon Govett y colaboradores | Herramienta de compilación que Tailwind 4 trae como dependencia. No se modifica ni se envía al navegador; la MPL-2.0 solo exige publicar cambios a sus propios archivos. Excepción escrita en `scripts/license-exceptions.json`. |
