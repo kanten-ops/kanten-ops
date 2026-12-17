@@ -19,7 +19,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   // La cámara y el micrófono se pedirán por función cuando existan. La ubicación la usa la app del
   // trabajador solo en el instante de fichar y solo en esta misma web (geocerca configurable por sede).
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
+  { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(self)" },
 ];
 
 const comun: NextConfig = {

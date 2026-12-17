@@ -186,3 +186,10 @@ input:disabled, select:disabled { background: var(--fondo); }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .turno { transition: background-color 0.12s, border-color 0.12s; }
 }
+
+/* Quiosco de la sede (tableta) y lista de personas del PIN */
+.quiosco { min-height: 100dvh; background: var(--fondo); }
+.quiosco-cuerpo { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px; max-width: 1100px; margin: 0 auto; }
+.rejilla-personas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.avatar { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 20px; background: var(--acento-suave); color: var(--acento-fuerte); font-weight: 700; }
+.rejilla-formulario { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 20px; align-items: start; }

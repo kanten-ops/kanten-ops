@@ -24,8 +24,11 @@ export default defineConfig([
     // Punto de entrada de la función de borde del asistente (Deno, importaciones npm:). Su lógica
     // está en supabase/functions/_shared/asistente.ts, que sí se analiza.
     "supabase/functions/asistente/**",
+    // Punto de entrada de la función de borde de la llave del teléfono (Deno). Su lógica está en _shared/passkey.ts.
+    "supabase/functions/fichaje-passkey/**",
     "next-env.d.ts",
     "public/sw.js",
+    "public/maplibre-gl-worker.mjs",
     "public/swe-worker-*.js",
   ]),
 ]);

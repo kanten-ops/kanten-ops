@@ -255,6 +255,10 @@ select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'salida', 'sesion_app', 1, tes
   null, '{"posicion": {"lat": 40.4170, "lon": -3.7035, "precision_m": 400}}')) ->> 'motivo', 'ubicacion_no_confirmada', 'con precisión pobre la posición es desconocida');
 select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'salida', 'sesion_app', 1, tests.id('e-g4'), now(), jsonb_build_object('precision_m', 9, 'pos_commit', repeat('a', 64))),
   null, '{"posicion": {"lat": 40.4170, "lon": -3.7035, "precision_m": 9}}')) ->> 'motivo', 'compromiso_de_posicion_no_coincide', 'una posición que no es la comprometida en el evento se rechaza');
+select tests.actuar('supervisor', 'a');
+select is((api.fichar(tests.ev(tests.wr('tr-a1'), 'entrada', 'pin_kiosco', 1, tests.id('e-gp')), null, '{"pin": "7390"}')) ->> 'estado', 'creado', 'la tableta de la sede ficha con PIN aunque la geocerca exija (la geocerca es del teléfono personal)');
+select is((select geocerca from fich.verificacion where event_id = tests.id('e-gp')), null, 'y no deja resultado de geocerca');
+select tests.actuar('operario', 'a');
 select is((select count(*) from information_schema.columns where table_schema = 'fich' and column_name in ('lat', 'lon', 'latitud', 'longitud', 'posicion')), 0::bigint,
   'ninguna tabla guarda la posición: solo el resultado y la distancia');
 select tests.actuar('admin_tenant', 'a');

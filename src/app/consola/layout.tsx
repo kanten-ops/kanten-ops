@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoCandado, IcoAviso, IcoEquipo, IcoPersonas, IcoPuesto, IcoSalir, IcoSede, IcoSolicitud } from "@/componentes/Iconos";
+import { IcoCalendario, IcoReloj, IcoCandado, IcoAviso, IcoEquipo, IcoPersonas, IcoPuesto, IcoSalir, IcoSede, IcoSolicitud } from "@/componentes/Iconos";
 import { llamar } from "@/lib/api";
 import { ProveedorDatosConsola, useDatosConsola } from "@/lib/datos-consola";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
@@ -31,6 +31,7 @@ export default function ConsolaLayout({ children }: { children: ReactNode }) {
 const ENLACES = [
   { href: "/consola/planificacion", texto: "Planificación", Icono: IcoCalendario },
   { href: "/consola/solicitudes", texto: "Solicitudes", Icono: IcoSolicitud },
+  { href: "/consola/fichaje", texto: "Métodos de fichaje", Icono: IcoReloj },
 ] as const;
 const GESTION = [
   { href: "/consola/sedes", texto: "Sedes y zonas", Icono: IcoSede },

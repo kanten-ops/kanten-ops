@@ -197,12 +197,13 @@ export class ColaEventos {
   }
 
   /** Guarda un evento cifrado en el teléfono. No usa la red. Devuelve el recibo. */
-  async encolar(datos: DatosEvento): Promise<Recibo> {
+  async encolar(datos: DatosEvento, opciones?: { eventId?: string; derivar?: (eventId: string) => Promise<Partial<DatosEvento>> }): Promise<Recibo> {
     const recibo = await this.#bloqueo.ejecutar("encolar", async () => {
       const idCabeza = `cabeza:${this.#deviceId}`;
       const cabeza = (await this.#almacen.obtener<Cabeza>(COLECCION_META, idCabeza)) ?? { device_seq: 0, hash: HASH_CERO, event_id: null };
       const ahora = this.#reloj.ahoraMs();
-      const eventId = this.#generarId(ahora);
+      const eventId = opciones?.eventId ?? this.#generarId(ahora);
+      if (opciones?.derivar) datos = { ...datos, ...(await opciones.derivar(eventId)) };
       const deviceSeq = cabeza.device_seq + 1;
       const contenido = componerContenido(datos, {
         event_id: eventId,

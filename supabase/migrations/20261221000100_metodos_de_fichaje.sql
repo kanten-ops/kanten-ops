@@ -587,6 +587,7 @@ declare
   v_pol jsonb;
   v_spec jsonb;
   v_tenant l1.politica_version;
+  v_sede_v l1.politica_version;
   v_claves constant text[] := array['metodos_permitidos', 'g_minimo', 'biometria', 'qr_rotacion_s', 'qr_usos_max',
     'foto_fichaje_pct', 'foto_exigir', 'foto_retencion_dias', 'pin_longitud', 'pin_intentos_max', 'pin_bloqueo_min',
     'geocerca_precision_max_m', 'radio_geocerca_m'];
@@ -596,7 +597,9 @@ begin
     from l1.politica_version p, jsonb_each(p.documento -> 'parametros') e
    where p.id = (v_pol -> 'versiones' ->> 'plataforma')::uuid and e.key = any (v_claves);
   select * into v_tenant from l1.politica_version p where p.id = (v_pol -> 'versiones' ->> 'tenant')::uuid;
+  select * into v_sede_v from l1.politica_version p where p.id = (v_pol -> 'versiones' ->> 'sede')::uuid;
   return jsonb_build_object(
+    'documento_tenant', v_tenant.documento, 'documento_sede', v_sede_v.documento,
     'valores', (select jsonb_object_agg(k, v_pol -> 'valores' -> k) from unnest(v_claves) k),
     'origen', (select jsonb_object_agg(k, v_pol -> 'origen' -> k) from unnest(v_claves) k),
     'parametros', v_spec,
@@ -1159,7 +1162,8 @@ begin
   -- 3. Geocerca en el servidor. La posición se usa y se descarta.
   v_geo := fich.geocerca_vigente(s.tenant, w.sede_id);
   v_modo := coalesce(v_geo ->> 'modo', 'off');
-  if v_modo <> 'off' and (v_geo ->> 'tipo') is not null then
+  -- La tableta de la sede está en la sede: la geocerca es para los métodos del teléfono personal (D-FICH-07).
+  if v_modo <> 'off' and (v_geo ->> 'tipo') is not null and v_metodo <> 'pin_kiosco' then
     if v_ev ? 'posicion' and jsonb_typeof(v_ev -> 'posicion') = 'object' then
       begin
         v_lat := (v_ev -> 'posicion' ->> 'lat')::double precision;
@@ -1210,7 +1214,7 @@ begin
   end if;
 
   -- 5. Grado verificado frente al mínimo de la sede.
-  v_g := fich.grado(v_metodo, v_uv, v_refuerzo is not null, v_res = 'dentro');
+  v_g := fich.grado(v_metodo, v_uv, v_refuerzo is not null, coalesce(v_res = 'dentro', false));
   if v_g < (v_val ->> 'g_minimo')::int then
     return fich.rechazar(s.tenant, s.actor, c.event_id, c.worker_ref, v_metodo, 'garantia_insuficiente');
   end if;
