@@ -64,6 +64,39 @@ try {
   await page.waitForURL(/\/app\/fichaje\/?$/, { timeout: 20000 });
   ok(true, "una recarga más mantiene la ruta");
 
+  // «Conexión y pruebas del móvil»: fuera de un teléfono solo comprueba que el respaldo web responde y que lo nativo avisa de que no está.
+  const ctx2 = await nav.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: "es-ES", isMobile: true, hasTouch: true, permissions: ["geolocation"], geolocation: { latitude: 40.4168, longitude: -3.7038, accuracy: 20 } });
+  const p2 = await ctx2.newPage();
+  p2.on("pageerror", (e) => errores.push(e.message));
+  await p2.goto(`${ORIGEN}/acceso/`);
+  await p2.getByTestId("enlace-pruebas-movil").click();
+  await p2.getByTestId("panel-pruebas-movil").waitFor();
+  ok((await p2.getByTestId("plataforma").innerText()).includes("navegador"), "el panel reconoce que no está dentro de un teléfono");
+  await p2.getByTestId("prueba-almacen").getByRole("button", { name: "Probar" }).click();
+  await p2.getByTestId("resultado-almacen").getByText(/Funciona/).waitFor({ timeout: 10000 });
+  ok(true, "el almacén local responde en el navegador (respaldo IndexedDB)");
+  await p2.getByTestId("prueba-ubicacion").getByRole("button").click();
+  await p2.getByTestId("resultado-ubicacion").getByText(/Funciona/).waitFor({ timeout: 15000 });
+  ok(true, "la ubicación puntual responde por el respaldo del navegador");
+  await p2.getByTestId("prueba-nfc").getByRole("button", { name: "Leer placa" }).click();
+  ok(/no lee placas NFC/.test(await p2.getByTestId("resultado-nfc").innerText()), "sin NFC en el navegador, lo dice con una frase clara");
+  await p2.getByTestId("prueba-aviso").getByRole("button").click();
+  ok(/No disponible/.test(await p2.getByTestId("resultado-aviso").innerText()), "los avisos locales dicen que solo funcionan dentro de la app");
+  await p2.getByTestId("prueba-kiosco").getByRole("button", { name: "Ver estado" }).click();
+  ok(/no disponible/i.test(await p2.getByTestId("resultado-kiosco").innerText()), "el kiosco inerte lo dice");
+  await p2.getByTestId("prueba-atestacion").getByRole("button").click();
+  ok(/Apagada/.test(await p2.getByTestId("resultado-atestacion").innerText()), "la atestación inerte lo dice");
+  // La conexión: rechaza una clave secreta y guarda una pública.
+  await p2.locator("#con-url").fill("https://ejemplo.supabase.co");
+  await p2.locator("#con-clave").fill("sb_secret_inventada");
+  await p2.getByTestId("prueba-conexion").getByRole("button", { name: "Guardar" }).click();
+  ok(/secreta/.test(await p2.getByTestId("resultado-conexion").innerText()), "una clave secreta se rechaza");
+  await p2.locator("#con-clave").fill("sb_publishable_inventada");
+  await p2.getByTestId("prueba-conexion").getByRole("button", { name: "Guardar" }).click();
+  ok(/Guardada/.test(await p2.getByTestId("resultado-conexion").innerText()), "una clave pública se guarda");
+  await p2.screenshot({ path: join(SALIDA, "N04_pruebas_movil.png"), fullPage: true });
+  await ctx2.close();
+
   ok(errores.length === 0, `sin errores de página (${errores.slice(0, 2).join(" | ") || "ninguno"})`);
 } finally {
   await nav.close();

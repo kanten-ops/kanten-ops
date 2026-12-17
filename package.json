@@ -11,6 +11,7 @@
     "build": "next build --webpack",
     "build:app": "node scripts/build-app.mjs",
     "app:sync": "npm run build:app && cap sync",
+    "app:apk": "node scripts/compilar-apk.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

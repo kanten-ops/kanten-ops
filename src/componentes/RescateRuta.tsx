@@ -3,13 +3,15 @@
 // tanto, el HTML de la raíz y Next lo hidrataría con la ruta equivocada. Este guion, que corre antes de la
 // hidratación, guarda la ruta pedida y deja la dirección en «/», y la entrada la recupera después. Solo se
 // emite en la compilación del contenedor.
+import { esContenedor } from "../plataforma/contenedor.ts";
+
 const GUION =
   '(function(){try{var p=location.pathname;if(p!=="/"&&p!=="/index.html"){sessionStorage.setItem("kanten:destino",p+location.search+location.hash);history.replaceState(null,"","/");}}catch(e){}})();';
 
 export const CLAVE_DESTINO = "kanten:destino";
 
 export function GuionRescateRuta() {
-  if (process.env.NEXT_PUBLIC_KANTEN_APP !== "1") return null;
+  if (!esContenedor()) return null;
   return <script dangerouslySetInnerHTML={{ __html: GUION }} />;
 }
 

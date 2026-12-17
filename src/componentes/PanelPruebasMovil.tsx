@@ -14,6 +14,8 @@ import { escucharPlacas } from "@/plataforma/nfc";
 import { notificarLocal } from "@/plataforma/notificaciones";
 import { crearAlmacenLocal, usaSqliteNativo } from "@/plataforma/seleccion";
 import { posicionPuntual } from "@/plataforma/ubicacion";
+import { guardarConexion, leerConexionGuardada, olvidarConexion } from "@/lib/conexion-local";
+import { configuracionSupabase } from "@/lib/supabase";
 
 const ETIQUETA: Record<Capacidad, string> = {
   almacenSqlite: "Base de datos cifrada (SQLite)",
@@ -51,6 +53,19 @@ export default function PanelPruebasMovil() {
   const nativa = plataforma ? { plataforma, nativa: Capacitor.isNativePlatform() } : null;
 
   useEffect(() => () => pararNfc.current?.(), []);
+
+  const conf = configuracionSupabase();
+  const [urlCon, setUrlCon] = useState(() => conf?.url ?? "");
+  const [claveCon, setClaveCon] = useState(() => leerConexionGuardada().claveAnonima ?? "");
+  function guardarCon() {
+    const e = guardarConexion(urlCon, claveCon);
+    poner("conexion", e ?? "Guardada en este teléfono. Cierra la app del todo y ábrela otra vez para usarla.");
+  }
+  function olvidarCon() {
+    olvidarConexion();
+    setClaveCon("");
+    poner("conexion", "Olvidada. Se usará lo que traiga la compilación, si trae algo.");
+  }
 
   async function probarAlmacen() {
     poner("almacen", "Probando…");
@@ -120,6 +135,22 @@ export default function PanelPruebasMovil() {
       <p data-testid="plataforma" style={{ fontWeight: 600 }}>
         {nativa === null ? "…" : nativa.nativa ? `Estás dentro de la app (${nativa.plataforma === "ios" ? "iPhone" : "Android"}).` : "Estás en un navegador: lo nativo no se puede probar aquí."}
       </p>
+
+      <Prueba id="conexion" titulo="Conexión con el servidor" texto={conf ? "Esta app ya tiene una dirección y una clave pública. Solo cámbialas si te lo piden." : "Falta la clave pública del servidor: sin ella no se puede entrar. Pégala aquí una vez (en Supabase: Project Settings, API, clave «anon» o «publishable»). Nunca pegues una clave secreta."}>
+        <div className="campo">
+          <label htmlFor="con-url">Dirección del servidor</label>
+          <input id="con-url" type="url" inputMode="url" autoCapitalize="none" autoCorrect="off" value={urlCon} onChange={(e) => setUrlCon(e.target.value)} placeholder="https://xxxx.supabase.co" />
+        </div>
+        <div className="campo">
+          <label htmlFor="con-clave">Clave pública</label>
+          <input id="con-clave" type="text" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={claveCon} onChange={(e) => setClaveCon(e.target.value)} />
+        </div>
+        <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+          <button className="btn btn-primario" onClick={guardarCon}>Guardar</button>
+          <button className="btn" onClick={olvidarCon}>Olvidar</button>
+        </div>
+        <Resultado id="conexion" texto={res.conexion ?? ""} />
+      </Prueba>
 
       <Prueba id="almacen" titulo="Base de datos del teléfono" texto="Guarda y lee un dato de prueba. Es donde esperan los fichajes cuando no hay red.">
         <button className="btn" onClick={() => void probarAlmacen()}>Probar</button>
