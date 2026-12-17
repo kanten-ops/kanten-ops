@@ -32,6 +32,12 @@ const ENLACES = [
   { href: "/consola/planificacion", texto: "Planificación", Icono: IcoCalendario },
   { href: "/consola/solicitudes", texto: "Solicitudes", Icono: IcoSolicitud },
 ] as const;
+// Módulos opcionales: se muestran solo si la empresa los tiene contratados.
+const MODULOS = [
+  { href: "/consola/visitas", texto: "Visitas", Icono: IcoCalendario, modulo: "visitas" },
+  { href: "/consola/clientes", texto: "Clientes e inmuebles", Icono: IcoPersonas, modulo: "visitas" },
+  { href: "/consola/activos", texto: "Activos y almacén", Icono: IcoPuesto, modulo: "activos" },
+] as const;
 const GESTION = [
   { href: "/consola/sedes", texto: "Sedes y zonas", Icono: IcoSede },
   { href: "/consola/personas", texto: "Personas", Icono: IcoPersonas },
@@ -53,7 +59,7 @@ function Cascaron({ children }: { children: ReactNode }) {
   }, [cliente, libro]);
 
   const enlace = (e: { href: string; texto: string; Icono: typeof IcoSede }) => (
-    <Link key={e.href} href={e.href} className="enlace-lateral" aria-current={ruta === e.href ? "page" : undefined}>
+    <Link key={e.href} href={e.href} className="enlace-lateral" aria-current={ruta === e.href || ruta.startsWith(`${e.href}/`) ? "page" : undefined}>
       <e.Icono /> {e.texto}
     </Link>
   );
@@ -80,6 +86,7 @@ function Cascaron({ children }: { children: ReactNode }) {
       </header>
       <nav className="consola-lateral" aria-label="Principal">
         {ENLACES.map(enlace)}
+        {MODULOS.filter((m) => perfil.modulos.includes(m.modulo)).map(enlace)}
         <div className="grupo">Gestión</div>
         {GESTION.map(enlace)}
       </nav>

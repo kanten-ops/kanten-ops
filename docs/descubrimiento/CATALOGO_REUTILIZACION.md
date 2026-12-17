@@ -114,3 +114,23 @@ Studio Admin (`arhamkhnz/next-shadcn-admin-dashboard`), MIT leída en su LICENSE
 | `@supabase/supabase-js` 2.120.1 | MIT | Adoptar como cliente del navegador, solo con URL y clave anónima |
 | PostgREST 12.2.8 | MIT | Solo para pruebas locales de extremo a extremo; no entra en el producto |
 | Rejilla semanal, hora local de sede, geocerca, cola con vínculo de turno | Propios | Construir (el catálogo ya decía que no existe componente de calendario de turnos) |
+
+## Activos y almacén, parte de visita con prueba (D-ACT-*, 17-12-2026)
+
+Licencia leída del archivo LICENSE de cada copia en `/home/user/ref/`.
+
+| Proyecto | Licencia | Qué se hizo | Dónde queda |
+|---|---|---|---|
+| `pdfmake` 0.3.16 | MIT (Copyright 2014-2015 bpampuch, 2016-2026 liborm85) | Adoptado como dependencia: informe de visita, hojas de entrada, salida, avería y combinada, inventario y etiquetas | `src/activos/pdf.ts`, `pdfmake.d.ts` |
+| `qr.js` (dentro de pdfmake, `js/qrEnc.js`) | Dominio público / CC0 | Copiado con el envoltorio CommonJS quitado | `src/activos/qr/qrEnc.ts`, `src/activos/qr.ts` |
+| `jsqr` 1.4.0 | Apache-2.0 | Adoptado como dependencia para leer el QR de la cámara | `src/componentes/activos/EscanerQr.tsx` |
+| `inventree/InvenTree` | MIT | Adaptado en concepto, sin copiar código: lista de estados de existencias y tipos de historial de movimiento (alta, salida, devolución, avería, traslado, baja) | migración `20261224000100`, `act.movimiento`, `src/activos/tipos.ts` |
+| `Shelf-nu/shelf.nu` | AGPL-3.0 | Solo estudiado: estados disponible, en custodia y fuera de servicio por separado, códigos secuenciales, QR por elemento, cantidad mínima. Reimplementado. Las reservas no se han construido | `act.activo`, `act.nuevo_codigo` |
+| `snipe/snipe-it` | AGPL-3.0 | Solo estudiado: fecha prevista de devolución (`expected_checkin`), etiquetas de estado, mantenimiento. Reimplementado | `act.prestamo`, vencidos |
+| `fleetbase/fleetbase` | AGPL-3.0 | Solo estudiado: órdenes de trabajo, prueba de entrega con firma y foto. Reimplementado | `act.visita`, `act.visita_foto` |
+| `ever-co/gauzy` | AGPL-3.0 | Solo estudiado: `packages/route-planner` (vecino más cercano y distancia haversine). Reimplementado con mejora 2-opt | `src/visitas/ruta.ts` |
+| `Hopding/pdf-lib`, `foliojs/pdfkit` | MIT | Evaluados y descartados a favor de pdfmake, que trae maquetación de tablas y columnas | ninguno |
+
+Piezas propias: lector y escritor de XLSX (`src/activos/xlsx.ts`, con `DecompressionStream`), bandeja de salida
+cifrada y sin red (`src/activos/bandeja.ts`), cadena de movimientos por elemento y huella del informe anclada en el
+libro, página pública de solo lectura.
