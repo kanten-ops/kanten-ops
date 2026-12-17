@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Genera public/og.png (1200x630), la imagen social propia del sitio, con el logotipo inverso de la
-// identidad provisional (docs/presentacion/identidad/assets/svg/logotipo-inverso.svg) y dos líneas de
+// identidad de marca (docs/presentacion/identidad/assets/svg/logotipo-inverso.svg) y dos líneas de
 // texto. Sin imágenes de terceros. Necesita Playwright con Chromium (no es dependencia del sitio) y las
 // tipografías de public/fuentes (se crean con `npm run marca`). Se ejecuta a mano, solo cuando cambie la
 // marca o el texto:  node scripts/generar-og.mjs
-// El logotipo lleva el nombre provisional dibujado: si el nombre cambia, hay que volver a generarla.
+// El logotipo lleva el nombre dibujado: si el nombre cambia, hay que volver a generarla.
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -34,7 +34,7 @@ body{width:1200px;height:630px;background:#0C1A1E;color:#EAF0F0;font-family:Inte
 svg{width:640px;height:auto;display:block}
 p{margin:0}.d{font-size:44px;line-height:1.25;font-weight:600;max-width:900px}
 .e{font-size:30px;color:#7FD0C6;font-weight:400}
-</style><body>${logo.replace(/ width="[^"]+" height="[^"]+"/, "")}<p class="d">${marca.descriptor}</p><p class="e">Sitio en construcción · Buscamos las primeras empresas piloto</p></body>`;
+</style><body>${logo.replace(/ width="[^"]+" height="[^"]+"/, "")}<p class="d">Fichaje, cuadrantes, nómina y partes de visita</p><p class="e">Control horario y partes de trabajo para equipos de campo · Gratis hasta 5 trabajadores</p></body>`;
 
 const dir = mkdtempSync(join(tmpdir(), "og-"));
 const archivo = join(dir, "og.html");

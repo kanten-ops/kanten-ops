@@ -1,7 +1,8 @@
 // Modo de publicación del sitio, fijado al compilar con variables de entorno.
 //   KANTEN_PUBLICO=1     modo público: se indexa, sin rótulos de prototipo privado y con contacto por correo.
-//   (sin definir)        modo prototipo privado, el predeterminado: noindex y formulario de maqueta.
-//   KANTEN_CONTACTO      dirección de correo que recibe las solicitudes del programa de pilotos. No hay
+//   (sin definir)        modo privado, el predeterminado: el sitio completo, pero con noindex en cada página y
+//                        robots.txt que prohíbe indexar. No hay ningún rótulo visible de prototipo.
+//   KANTEN_CONTACTO      dirección de correo que recibe las solicitudes de demo. No hay
 //                        valor por defecto: sin ella el formulario muestra «Canal de contacto pendiente de configurar».
 //   KANTEN_URL_SITIO     dirección pública del sitio (https://dominio) para canónicas, Open Graph y sitemap.
 //                        En Vercel se usa VERCEL_PROJECT_PRODUCTION_URL si no está definida.
@@ -30,7 +31,7 @@ export function leerUrlSitio(env: Record<string, string | undefined>): string | 
   }
 }
 
-export const CONTACTO = PUBLICO ? leerContacto(process.env.KANTEN_CONTACTO) : null;
+export const CONTACTO = leerContacto(process.env.KANTEN_CONTACTO);
 
 /** En modo público la dirección base es obligatoria: sin ella no hay canónicas ni sitemap válidos. */
 export function urlSitioPublico(): string {

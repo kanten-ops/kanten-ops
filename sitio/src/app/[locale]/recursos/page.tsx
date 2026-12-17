@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "../../../componentes/Enlace";
-import { CabezaPagina, enlace } from "../../../componentes/Bloques";
-import { Icono } from "../../../componentes/Iconos";
+import { CabezaPagina } from "../../../componentes/Bloques";
 import { mensajes } from "../../../lib/i18n";
 import { metaPagina } from "../../../lib/seo";
 
@@ -35,20 +33,7 @@ export default async function Recursos({ params }: P) {
       <section className="seccion seccion-alterna" aria-labelledby="mas">
         <div className="contenedor">
           <h2 id="mas">{r.masTitulo}</h2>
-          <div className="rejilla r3 mt-5">
-            {[m.nav.producto.items[1], m.nav.producto.items[2], m.nav.recursos.items[0]].map((x) =>
-              x ? (
-                <Link className="tarjeta" key={x.href} href={enlace(locale, x.href)}>
-                  <h3>{x.titulo}</h3>
-                  <p>{x.desc}</p>
-                  <span className="mas" style={{ color: "var(--primario-texto)", fontWeight: 600, display: "inline-flex", gap: 6, alignItems: "center" }}>
-                    {m.comun.leerMas}
-                    <Icono nombre="flecha" width={16} height={16} />
-                  </span>
-                </Link>
-              ) : null,
-            )}
-          </div>
+          <p style={{ color: "var(--texto-2)" }}>{r.masTexto}</p>
         </div>
       </section>
     </>

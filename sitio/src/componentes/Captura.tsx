@@ -1,6 +1,11 @@
-// Imagen de producto generada por scripts/generar-capturas.mjs a partir de las maquetas propias del
-// repositorio. AVIF primero y WebP de reserva, dos anchos, con dimensiones fijas para que la página
-// no salte al cargar. Todas van autoalojadas en /img/producto/.
+import imagenes from "../datos/imagenes.json";
+
+// Imagen del sitio generada por scripts/preparar-imagenes.mjs: captura real de la aplicación (datos
+// ficticios) o ilustración de sector. AVIF primero y WebP de reserva, dos anchos, con las dimensiones
+// reales en width y height para que la página no salte al cargar. Todas van autoalojadas en /img/.
+type Manifiesto = Record<string, { tipo: string; ancho: number; alto: number; anchos: number[] }>;
+const M = imagenes as Manifiesto;
+
 type Props = {
   nombre: string;
   alt: string;
@@ -12,23 +17,25 @@ type Props = {
   className?: string;
 };
 
-const ANCHO = 1920;
-const ALTO = 1200;
+export function dimensiones(nombre: string) {
+  const m = M[nombre];
+  if (!m) throw new Error(`Imagen desconocida: ${nombre}`);
+  return m;
+}
 
 export default function Captura({ nombre, alt, pie, tamanos = "(min-width: 1280px) 1200px, 94vw", prioridad = false, className }: Props) {
-  const base = `/img/producto/${nombre}`;
-  // En móvil la imagen se muestra a 720 px dentro de un marco que se desplaza (ver globals.css).
-  const sizes = `(max-width: 699px) 720px, ${tamanos}`;
-  const juego = (ext: string) => `${base}-960.${ext} 960w, ${base}-1920.${ext} 1920w`;
+  const m = dimensiones(nombre);
+  const [pequeno, grande] = m.anchos as [number, number];
+  const juego = (ext: string) => `/img/${nombre}-${pequeno}.${ext} ${pequeno}w, /img/${nombre}-${grande}.${ext} ${grande}w`;
   return (
-    <figure className={`captura${className ? ` ${className}` : ""}`}>
+    <figure className={`captura captura-${m.tipo}${className ? ` ${className}` : ""}`}>
       <picture>
-        <source type="image/avif" srcSet={juego("avif")} sizes={sizes} />
-        <source type="image/webp" srcSet={juego("webp")} sizes={sizes} />
+        <source type="image/avif" srcSet={juego("avif")} sizes={tamanos} />
+        <source type="image/webp" srcSet={juego("webp")} sizes={tamanos} />
         <img
-          src={`${base}-960.webp`}
-          width={ANCHO}
-          height={ALTO}
+          src={`/img/${nombre}-${pequeno}.webp`}
+          width={m.ancho}
+          height={m.alto}
           alt={alt}
           loading={prioridad ? "eager" : "lazy"}
           decoding="async"

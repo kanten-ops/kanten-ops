@@ -1,0 +1,322 @@
+{
+  "cuadrante": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "d_planificacion.png"
+  },
+  "ausencias": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "d_ausencias.png"
+  },
+  "acceso-dispositivos": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "d_acceso.png"
+  },
+  "conocimiento": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "d_conocimiento.png"
+  },
+  "fichaje-politica": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "fichaje/01_politica_escritorio.png"
+  },
+  "nomina-variables": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "nomina-capturas/06_exportar_gestoria.png"
+  },
+  "hojas-firma": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "nomina-capturas/19_hojas_seguimiento.png"
+  },
+  "rondas-informe": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "rondas/i02_informe.png"
+  },
+  "rondas-calendario": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "rondas/c10_calendario.png"
+  },
+  "activos-inventario": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "activos/a04_inventario_importado.png"
+  },
+  "incidencias": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "pausas/12_consola_incidencias.png"
+  },
+  "rentabilidad": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "horas/a05_coste_frente_a_ventas.png"
+  },
+  "asistente": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "integracion/32_consola_asistente.png"
+  },
+  "visitas-agenda": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "visitas_real/v05_agenda_visitas.png"
+  },
+  "tablon": {
+    "tipo": "escritorio",
+    "ancho": 2880,
+    "alto": 1600,
+    "anchos": [
+      800,
+      1600
+    ],
+    "origen": "equipo/04d_seguimiento.png"
+  },
+  "m-inicio": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1688,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "m_inicio.png"
+  },
+  "m-turnos": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1688,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "m_turnos.png"
+  },
+  "m-fichaje": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1688,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "m_fichaje.png"
+  },
+  "m-solicitudes": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1688,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "m_solicitudes.png"
+  },
+  "m-pausa": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1688,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "pausas/02_movil_dentro_con_boton_pausar.png"
+  },
+  "m-ronda-firma": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1688,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "rondas3/w02_firma.png"
+  },
+  "m-tarea-foto": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1688,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "equipo/02b_con_foto.png"
+  },
+  "m-hoja-firma": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1688,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "nomina/12_movil_firma_dibujada.png"
+  },
+  "m-visita-ruta": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1688,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "visitas_real/v06_ruta_del_dia_movil.png"
+  },
+  "m-visita-informe": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1688,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "visitas_real/v11_informe_listo_movil.png"
+  },
+  "m-sin-red": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1560,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "offline/o01_sin_red_inicio.png"
+  },
+  "m-qr": {
+    "tipo": "movil",
+    "ancho": 780,
+    "alto": 1540,
+    "anchos": [
+      390,
+      780
+    ],
+    "origen": "fichaje/11_movil_qr_recibo.png"
+  },
+  "informe-visita": {
+    "tipo": "informe",
+    "ancho": 1530,
+    "alto": 2300,
+    "anchos": [
+      640,
+      1200
+    ],
+    "origen": "publico_visita/p01_informe_visita.png"
+  },
+  "sector-limpieza": {
+    "tipo": "ilustracion",
+    "ancho": 2048,
+    "alto": 1536,
+    "anchos": [
+      640,
+      1280
+    ],
+    "origen": "limpieza.png"
+  },
+  "sector-mantenimiento": {
+    "tipo": "ilustracion",
+    "ancho": 2048,
+    "alto": 1536,
+    "anchos": [
+      640,
+      1280
+    ],
+    "origen": "mantenimiento.png"
+  },
+  "sector-vigilancia": {
+    "tipo": "ilustracion",
+    "ancho": 2048,
+    "alto": 1536,
+    "anchos": [
+      640,
+      1280
+    ],
+    "origen": "vigilancia.png"
+  },
+  "sector-profesionales": {
+    "tipo": "ilustracion",
+    "ancho": 2048,
+    "alto": 1536,
+    "anchos": [
+      640,
+      1280
+    ],
+    "origen": "profesionales.png"
+  }
+}

@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { Icono } from "./Iconos";
 import { Logo } from "./Cabecera";
 import { marca, mensajes, ruta } from "../lib/i18n";
+import { titular } from "../lib/entidad";
+import { JsonLd, migasLd } from "./DatosEstructurados";
 
 export function enlace(idioma: string, href: string) {
   const [camino, ancla] = href.split("#");
@@ -27,6 +29,7 @@ export function CabezaPagina({
   const m = mensajes(idioma);
   return (
     <section className="pagina-cabeza">
+      <JsonLd datos={migasLd(idioma, m.comun.inicio, migas.map((x) => ({ texto: x.texto, ruta: x.href ? enlace(idioma, x.href) : undefined })))} />
       <div className="contenedor">
         <nav className="migas" aria-label={m.comun.migas}>
           <ol>
@@ -47,18 +50,18 @@ export function CabezaPagina({
   );
 }
 
-export function LlamadaPiloto({ idioma, titulo, texto, cta }: { idioma: string; titulo?: string; texto?: string; cta?: string }) {
+export function LlamadaDemo({ idioma, titulo, texto, cta }: { idioma: string; titulo?: string; texto?: string; cta?: string }) {
   const m = mensajes(idioma);
   return (
     <section className="seccion">
       <div className="contenedor">
         <div className="llamada">
           <div>
-            <h2>{titulo ?? m.inicio.pilotoTitulo}</h2>
-            <p>{texto ?? m.inicio.pilotoTexto}</p>
+            <h2>{titulo ?? m.inicio.ctaTitulo}</h2>
+            <p>{texto ?? m.inicio.ctaTexto}</p>
           </div>
           <div>
-            <Link className="btn btn-primario" href={ruta(idioma, "pilotos")}>
+            <Link className="btn btn-primario" href={ruta(idioma, "demo")}>
               {cta ?? m.comun.cta}
               <Icono nombre="flecha" />
             </Link>
@@ -69,18 +72,6 @@ export function LlamadaPiloto({ idioma, titulo, texto, cta }: { idioma: string; 
   );
 }
 
-export function BarraEstado({ idioma }: { idioma: string }) {
-  const m = mensajes(idioma);
-  return (
-    <div className="barra-estado" role="note">
-      <div className="contenedor">
-        <span>{m.comun.estadoCorto}</span>
-        <Link href={ruta(idioma, "pilotos")}>{m.comun.estadoEnlace}</Link>
-      </div>
-    </div>
-  );
-}
-
 export function Pie({ idioma }: { idioma: string }) {
   const m = mensajes(idioma);
   return (
@@ -88,7 +79,7 @@ export function Pie({ idioma }: { idioma: string }) {
       <div className="contenedor">
         <div className="pie-rejilla">
           <div className="pie-marca">
-            <Logo idioma={idioma} marca={marca} etiquetaProvisional={m.comun.nombreProvisional} inicio={m.comun.inicio} />
+            <Logo idioma={idioma} marca={marca} inicio={m.comun.inicio} />
             <p style={{ marginTop: 16, maxWidth: 320 }}>{m.pie.resumen}</p>
           </div>
           {m.pie.columnas.map((col) => (
@@ -106,7 +97,9 @@ export function Pie({ idioma }: { idioma: string }) {
         </div>
         <div className="pie-legal">
           <p>{m.pie.aviso}</p>
-          <p>{m.pie.revision}</p>
+          <p>
+            {m.pie.copia.replace("{titular}", titular)}. {m.pie.revision}
+          </p>
         </div>
       </div>
     </footer>

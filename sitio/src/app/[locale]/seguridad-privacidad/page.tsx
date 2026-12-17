@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { CabezaPagina, LlamadaPiloto } from "../../../componentes/Bloques";
+import Link from "../../../componentes/Enlace";
+import { CabezaPagina, LlamadaDemo } from "../../../componentes/Bloques";
 import { Icono, type NombreIcono } from "../../../componentes/Iconos";
-import { mensajes } from "../../../lib/i18n";
+import { mensajes, ruta } from "../../../lib/i18n";
 import { metaPagina } from "../../../lib/seo";
 
 type P = { params: Promise<{ locale: string }> };
@@ -9,27 +10,26 @@ type P = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale } = await params;
   const m = mensajes(locale);
-  return metaPagina(locale, "seguridad-privacidad", { title: m.seguridad.titulo, description: m.seguridad.descripcion });
+  return metaPagina(locale, "seguridad-privacidad", { title: m.seguridad.tituloMeta, description: m.seguridad.descripcion });
 }
-
-const ICONOS_PRINCIPIO: NombreIcono[] = ["equipo", "ubicacion", "ojo", "huella", "europa", "cadena"];
-const ICONOS_TECNICO: NombreIcono[] = ["candado", "llave", "cerrar", "registro"];
 
 export default async function Seguridad({ params }: P) {
   const { locale } = await params;
   const m = mensajes(locale);
-  const s = m.seguridad;
+  const t = m.seguridad;
   return (
     <>
-      <CabezaPagina idioma={locale} etiqueta={s.etiqueta} titulo={s.h1} intro={s.intro} migas={[{ texto: s.titulo }]} />
-
-      <section className="seccion" aria-label={s.titulo}>
+      <CabezaPagina idioma={locale} etiqueta={t.etiqueta} titulo={t.h1} intro={t.intro} migas={[{ texto: t.titulo }]} />
+      <section className="seccion" aria-labelledby="medidas">
         <div className="contenedor">
-          <div className="rejilla r2">
-            {s.principios.map((p, i) => (
+          <div className="cabeza-seccion">
+            <h2 id="medidas">{t.medidasTitulo}</h2>
+          </div>
+          <div className="rejilla r3">
+            {t.principios.map((p) => (
               <div className="principio" key={p.titulo}>
                 <span className="icono">
-                  <Icono nombre={ICONOS_PRINCIPIO[i] ?? "escudo"} />
+                  <Icono nombre={p.icono as NombreIcono} />
                 </span>
                 <div>
                   <h3>{p.titulo}</h3>
@@ -40,49 +40,35 @@ export default async function Seguridad({ params }: P) {
           </div>
         </div>
       </section>
-
-      <section className="seccion seccion-alterna" aria-labelledby="tecnico">
+      <section className="seccion seccion-alterna" aria-labelledby="limites">
         <div className="contenedor">
-          <div className="cabeza-seccion">
-            <h2 id="tecnico">{s.tecnicoTitulo}</h2>
-          </div>
-          <div className="rejilla r4">
-            {s.tecnico.map((t, i) => (
-              <div className="tarjeta" key={t.titulo}>
-                <span className="icono">
-                  <Icono nombre={ICONOS_TECNICO[i] ?? "escudo"} />
-                </span>
-                <h3>{t.titulo}</h3>
-                <p>{t.texto}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="seccion" aria-labelledby="responsabilidad">
-        <div className="contenedor dos-col" style={{ alignItems: "start" }}>
-          <div className="caja-nota">
-            <h2 id="responsabilidad" style={{ fontSize: "1.5rem" }}>
-              {s.responsabilidadTitulo}
-            </h2>
-            <p style={{ margin: 0 }}>{s.responsabilidad}</p>
-          </div>
-          <div className="caja-nota ambar">
-            <h2 style={{ fontSize: "1.5rem" }}>{s.noPuedeTitulo}</h2>
-            <ul className="lista-check">
-              {s.noPuede.map((x) => (
-                <li key={x}>
-                  <Icono nombre="aviso" style={{ color: "var(--ambar)" }} />
-                  {x}
-                </li>
+          <div className="limites-zona">
+            <div className="cabeza-seccion">
+              <h2 id="limites">{t.limitesTitulo}</h2>
+              <p>{t.limitesTexto}</p>
+            </div>
+            <ul className="limites">
+              {t.limites.map((l) => (
+                <li key={l}>{l}</li>
               ))}
             </ul>
           </div>
         </div>
       </section>
-
-      <LlamadaPiloto idioma={locale} />
+      <section className="seccion" aria-labelledby="responsabilidad">
+        <div className="contenedor">
+          <div className="caja-nota" style={{ maxWidth: 820 }}>
+            <h2 id="responsabilidad" style={{ fontSize: "1.5rem" }}>
+              {t.responsabilidadTitulo}
+            </h2>
+            <p>{t.responsabilidad}</p>
+            <p style={{ margin: 0 }}>
+              <Link href={ruta(locale, "legal/privacidad")}>{t.enlaces.privacidad}</Link> · <Link href={ruta(locale, "legal/terminos")}>{t.enlaces.terminos}</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+      <LlamadaDemo idioma={locale} titulo={t.ctaTitulo} texto={t.ctaTexto} />
     </>
   );
 }

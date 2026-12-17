@@ -288,3 +288,21 @@ No se copió código de ningún proyecto. Se estudiaron dos proyectos de recurso
 | `frappe/hrms` (`hr/doctype/shift_type`) | GPL-3.0 | Solo estudiado | Idea de periodos de gracia en la entrada y la salida y de margen antes de dar la ausencia: tolerancias de entrada y salida configurables |
 | `horilla-opensource/horilla` (`attendance/models.py`) | LGPL-2.1 | Solo estudiado | Idea de tiempo de gracia y de registrar la entrada tardía o la salida anticipada como un registro aparte: incidencias separadas del libro |
 | Reutilizado del repositorio | propio | Adaptado | `api.fichar`, `ledger.ingerir`, cola cifrada de la app, `avisos.cola`, `src/lib/xlsx.ts`, `planificacion/exportar`, patrón de versiones de `l1.politica_version` |
+
+## Sitio público vivo (D-SIT-1 a D-SIT-10, 17-12-2026)
+
+Licencias leídas de los archivos LICENSE de los clones en `/home/user` el 17-12-2026. Ningún proyecto de esta tabla aporta código al sitio: aportan criterio, listas de comprobación y herramientas de desarrollo.
+
+| Proyecto | Licencia | Decisión | Uso |
+|---|---|---|---|
+| `blader/humanizer` | MIT | Aplicado a mano como criterio | Sus 26 patrones de escritura (palabras de relleno, tríadas, falsos rangos, elogios vacíos, guiones largos) se aplicaron al repasar todos los textos de `sitio/messages/es.json` y `sitio/src/lib/legal.ts`. Está pensado para inglés; no se ejecutó como habilidad. Cambios típicos: frases concretas con cifras reales, voz activa, sin «soluciones integrales» ni «potenciar» |
+| `agricidaniel/claude-seo` | MIT | Aplicado como lista de comprobación | De `skills/seo-technical` y `seo-schema`: robots.txt y sitemap.xml coherentes con el modo, canónica y hreflang, un solo h1, título de 60 caracteres o menos y descripción de 60 a 165 en cada página (comprobado en `sitio/scripts/e2e.mjs`), datos estructurados Organization, WebSite, BreadcrumbList, FAQPage y Offer con precios reales, imágenes con alt, ancho y alto y carga diferida. No se ejecutaron sus scripts ni se usaron sus APIs de pago |
+| `nutlope/hallmark` | MIT | Ya aplicado (rediseño del 16-12-2026) y mantenido | Guía de diseño (escala tipográfica corta, filetes antes que cajas, movimiento con propósito) que ya recogía `sitio/src/app/globals.css`; se siguió al añadir recorrido, hechos y comparativa. No se ejecutó su analizador |
+| `heygen-com/hyperframes` | Apache-2.0 | Evaluado y descartado por ahora | Convierte HTML en MP4 con Chromium y FFmpeg. No se usó porque el recorrido animado de pantallas ya funciona en la página con las capturas reales (unos 60 KB por pantalla frente a más de 1 MB de un MP4), respeta `prefers-reduced-motion` y no añade peso al presupuesto de 200 KB. Queda como opción para un vídeo explicativo de 20 a 30 segundos cuando el propietario lo pida; habría que instalarlo desde npm, lo que hoy no se hizo |
+| `szimek/signature_pad`, `pdfmake` y demás de bloques previos | MIT | Sin cambios | No se tocan |
+| 21st.dev (`mcp__21st__check`) | servicio | Usado como revisión | Revisión de reglas de interfaz del código nuevo (ver informe); no se copió ningún componente |
+| Magnific (plan del propietario) | servicio de pago del propietario | Usado | 4 ilustraciones de sector, 540 créditos; lista de prompts en `docs/presentacion/magnific.md` |
+| Fontsource Inter, Space Grotesk y Space Mono | SIL OFL 1.1 | Sin cambios | Tipografías autoalojadas del sistema de marca |
+| Listas públicas de precios de otros programas | información pública | Usado con cita | `sitio/messages/es.json` (`comparativa.filas`): precios publicados por cada proveedor, con enlace y fecha de consulta. No se usó la propuesta privada de ningún proveedor |
+
+Descartado en el sitio: las maquetas SVG del panel (`docs/diseno_paneles/maquetas`), que sustituyeron las capturas reales, y el cuadrante animado de datos inventados de la portada.

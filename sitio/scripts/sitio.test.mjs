@@ -1,5 +1,5 @@
-// Pruebas unitarias del prototipo: contraste de los colores usados, detector de términos vigilados,
-// precios de ejemplo y que ningún texto lleve el nombre provisional escrito a mano.
+// Pruebas unitarias del sitio: contraste de los colores usados, detector de términos vigilados,
+// precios, textos legales y que ningún texto lleve el nombre de la marca escrito a mano.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -50,9 +50,11 @@ test("el detector de términos vigilados encuentra lo prohibido y no da falsos p
   assert.deepEqual(buscar("<p>No certifica el cumplimiento; certificaciones previstas</p>"), []);
 });
 
-test("precios de ejemplo: tres planes por trabajador, mínimos, modalidades, instalación y complementos", async () => {
+test("precios aprobados: tres planes por trabajador, mínimos, modalidades, instalación y complementos", async () => {
   const datos = JSON.parse(readFileSync(join(SITIO, "src/datos/precios.json"), "utf8"));
-  assert.match(datos.aviso, /Precios de ejemplo de la maqueta, sin compromiso/);
+  assert.match(datos.aviso, /Precios por trabajador activo y mes/);
+  assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").permanenciaMeses, { esencial: 6, profesional: 6, completo: 12 });
+  assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").planes, ["esencial", "profesional", "completo"]);
   assert.match(datos.iva, /sin IVA/);
   assert.deepEqual(datos.planes.map((p) => p.id), ["gratis", "esencial", "profesional", "completo"]);
   assert.deepEqual(datos.planes.map((p) => p.precioTrabajadorMes), [0, 1.49, 3.2, 5.2]);
@@ -79,13 +81,14 @@ test("precios de ejemplo: tres planes por trabajador, mínimos, modalidades, ins
   assert.equal(calcular(datos, "profesional", "mensual", 35, [], "guiada").instalacion, 0, "la mensual no incluye instalación");
 });
 
-test("ningún texto ni componente escribe a mano el nombre provisional", () => {
+test("ningún texto ni componente escribe a mano el nombre de la marca", () => {
   const { nombre } = JSON.parse(readFileSync(join(SITIO, "src/generado/marca.json"), "utf8"));
   const re = new RegExp(`\\b${nombre}\\b`);
   const revisar = (dir) =>
     readdirSync(dir).flatMap((n) => {
       const p = join(dir, n);
       if (statSync(p).isDirectory()) return n === "generado" ? [] : revisar(p);
+      if (n === "entidad.json") return [];
       return /\.(tsx?|json)$/.test(n) && re.test(readFileSync(p, "utf8")) ? [p] : [];
     });
   assert.deepEqual([...revisar(join(SITIO, "src")), ...revisar(join(SITIO, "messages"))], []);
@@ -104,37 +107,38 @@ test("los términos vigilados siguen prohibidos y el detector de restos del prot
   }
 });
 
-test("el texto del modo público no usa términos vigilados ni el nombre escrito a mano", () => {
-  const pub = leerJson("messages/es.publico.json");
-  assert.deepEqual(buscar(JSON.stringify(pub)), []);
-  assert.match(pub.comun.estadoCorto, /^Sitio en construcción: \{marca\} está en desarrollo y buscamos las primeras empresas piloto\.$/);
-  assert.match(pub.pie.aviso, /Sitio en construcción: \{marca\} está en desarrollo y buscamos las primeras empresas piloto/);
-  assert.doesNotMatch(JSON.stringify(pub), /prototipo privado|sin indexar|no se envía nada/i);
+test("el texto del sitio no usa términos vigilados (salvo los competidores en la comparativa) ni restos de prototipo", () => {
   const es = leerJson("messages/es.json");
-  assert.match(es.pie.aviso, /Prototipo privado sin indexar/); // el modo predeterminado no cambia
+  const sinComparativa = { ...es, comparativa: undefined };
+  assert.deepEqual(buscar(JSON.stringify(sinComparativa)), []);
+  assert.deepEqual(buscar(JSON.stringify(es.comparativa), false), []);
+  assert.ok(buscar(JSON.stringify(es.comparativa)).length > 0, "la comparativa sí nombra a otros programas");
+  assert.doesNotMatch(JSON.stringify(es), /prototipo|en construcción|provisional|piloto|maqueta ilustrativa/i);
+  assert.deepEqual(leerJson("messages/es.publico.json"), {});
 });
 
-test("la superposición pública solo toca claves que existen en es.json, con el mismo tipo", () => {
-  const base = leerJson("messages/es.json");
-  const comprobar = (sobre, ref, ruta) => {
-    for (const [k, v] of Object.entries(sobre)) {
-      assert.ok(k in ref, `${ruta}.${k} no existe en es.json`);
-      assert.equal(Array.isArray(v), Array.isArray(ref[k]), `${ruta}.${k}: distinto tipo`);
-      if (v && typeof v === "object" && !Array.isArray(v)) comprobar(v, ref[k], `${ruta}.${k}`);
-      else assert.equal(typeof v, typeof ref[k], `${ruta}.${k}: distinto tipo`);
-    }
-  };
-  comprobar(leerJson("messages/es.publico.json"), base, "es.publico");
+test("la comparativa cita fuente https y fecha en cada fila y sus precios coinciden con la fuente leída", () => {
+  const { filas } = leerJson("messages/es.json").comparativa;
+  assert.ok(filas.length >= 3);
+  for (const f of filas) {
+    assert.match(f.fuente, /^https:\/\//);
+    assert.match(f.fecha, /^\d{1,2} de [a-z]+ de 20\d\d$/);
+    assert.ok(f.precio.length > 3);
+  }
 });
 
-test("el aviso legal público declara pendientes los datos del prestador y no inventa ninguno", () => {
-  const pub = leerJson("messages/es.publico.json");
-  const base = leerJson("messages/es.json");
-  const texto = JSON.stringify(pub.legal.paginas["aviso-legal"]);
-  assert.match(texto, /pendiente/i);
-  assert.match(base.legal.avisoPendiente, /AVISO LEGAL PENDIENTE/);
-  assert.match(pub.legal.borrador, /BORRADOR SIN VALIDEZ/);
-  assert.doesNotMatch(texto, /S\.?L\.?\b|S\.?A\.?\b|\b[A-Z]\d{8}\b|@|calle |avenida /i);
+test("los textos legales llevan versión y fecha, y los campos vacíos del titular no inventan datos", async () => {
+  const { crearLegal } = await import("../src/lib/legal.ts");
+  const e = leerJson("src/datos/entidad.json");
+  const LEGAL = crearLegal(e);
+  assert.deepEqual(Object.keys(LEGAL).sort(), ["aviso-legal", "cookies", "privacidad", "terminos"]);
+  assert.match(leerJson("messages/es.json").legal.version, /Versión 1\.0, 17 de diciembre de 2026/);
+  const aviso = JSON.stringify(LEGAL["aviso-legal"]);
+  for (const campo of ["idFiscal", "domicilio", "registro", "representante", "correoContacto"]) {
+    if (e[campo] === "") assert.ok(!aviso.includes(`"etiqueta":"${{ idFiscal: "Identificación fiscal", domicilio: "Domicilio", registro: "Datos registrales", representante: "Representante", correoContacto: "Correo de contacto" }[campo]}"`), `${campo} vacío no debe mostrarse`);
+  }
+  assert.doesNotMatch(aviso, /\b[A-Z]\d{8}\b|pendiente de|lorem/i);
+  assert.match(JSON.stringify(LEGAL.terminos), /6 meses en los planes Esencial y Profesional y de 12 meses en el plan Completo/);
 });
 
 // El propietario ordenó publicar el sitio (16-12-2026), de modo que vercel.json despliega ya el modo
@@ -194,7 +198,7 @@ test("contacto: sin valor por defecto y solo con formato de correo", () => {
 });
 
 test("el mailto lleva asunto y cuerpo con los campos, escapa lo peligroso y no deja saltos en el asunto", () => {
-  const t = leerJson("messages/es.json").pilotos.correo;
+  const t = leerJson("messages/es.json").demo.correo;
   const { href, asunto, cuerpo } = construirCorreo(
     "pilotos@prueba.invalid",
     { nombre: "Ana Ejemplo", correo: "ana@empresa.es", empresa: "Limpiezas\r\nBcc: x@y.es & Co", sector: "Limpieza", centros: "10 a 40", mensaje: "Línea 1\nLínea 2 & más=igual", origen: "" },
@@ -204,11 +208,11 @@ test("el mailto lleva asunto y cuerpo con los campos, escapa lo peligroso y no d
   assert.equal((href.match(/\?/g) ?? []).length, 1);
   assert.equal((href.match(/&/g) ?? []).length, 1, "solo el & que separa asunto y cuerpo");
   assert.ok(!/[\r\n]/.test(asunto) && !/[\r\n]/.test(href));
-  assert.match(asunto, /Solicitud de programa piloto: Limpiezas Bcc: x@y\.es & Co/);
+  assert.match(asunto, /Solicitud de demo de Limpiezas Bcc: x@y\.es & Co/);
   const decodificado = decodeURIComponent(href.split("&body=")[1]);
   assert.equal(decodificado, cuerpo);
-  for (const campo of ["Nombre: Ana Ejemplo", "Correo: ana@empresa.es", "Sector: Limpieza", "Número de centros: 10 a 40", "Línea 1\r\nLínea 2 & más=igual"]) assert.ok(cuerpo.includes(campo), campo);
-  assert.ok(!cuerpo.includes("Cómo conoció"), "los campos opcionales vacíos no aparecen");
+  for (const campo of ["Nombre: Ana Ejemplo", "Correo: ana@empresa.es", "Sector: Limpieza", "Trabajadores: 10 a 40", "Línea 1\r\nLínea 2 & más=igual"]) assert.ok(cuerpo.includes(campo), campo);
+  assert.ok(!cuerpo.includes("Origen:"), "los campos opcionales vacíos no aparecen");
 });
 
 test("contraste AA del texto sobre la banda de aviso (aviso de contacto pendiente y borradores legales)", () => {

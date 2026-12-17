@@ -6,15 +6,20 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { OUT, PUBLICO, SITIO } from "./salida.mjs";
 
+// Competidores: el sitio solo los nombra en la comparativa de precios, que cita listas públicas con su
+// fuente y su fecha. En cualquier otra página no pueden aparecer.
+export const COMPETIDORES = [
+  "fichap", "bizneo", "sesame", "factorial", "connecteam", "skello", "woffu", "mycontrolhr", "kenjo", "tamigo",
+  "shiftbase", "lapsowork", "trowel", "trackingtime", "checkingplan", "nubhora", "vigilant", "kronjop", "jibble",
+];
+export const PAGINA_COMPARATIVA = /(^|[/\\])comparativa([/\\]|\.)/;
+
 export const VIGILADOS = [
   // Lenguaje sobre evidencia y cumplimiento que el sitio no puede afirmar.
   "inmutable", "infalsificable", "a prueba de fraude", "a prueba de manipulación", "sin fraude",
   "certificado", "certificada", "homologado", "homologada", "cumple el rgpd", "cumple la ley", "cumple el reglamento",
   "iso 27001", "con validez legal", "garantiza el cumplimiento", "le garantiza", "marca registrada", "®", "™",
   "líder del mercado", "ya confían", "el único", "nadie ofrece",
-  // Competidores: el sitio no los nombra.
-  "fichap", "bizneo", "sesame", "factorial", "connecteam", "skello", "woffu", "mycontrolhr", "kenjo", "tamigo",
-  "shiftbase", "lapsowork", "trowel", "trackingtime", "checkingplan", "nubhora", "vigilant",
 ];
 
 // Textos que dependen del modo. En el prototipo privado no puede faltar nada de lo que sigue; en modo
@@ -44,9 +49,9 @@ export function buscarModoPublico(texto) {
   return PROHIBIDOS_PUBLICO.filter((v) => t.includes(v));
 }
 
-export function buscar(texto) {
+export function buscar(texto, conCompetidores = true) {
   const t = textoBuscable(texto);
-  return VIGILADOS.filter((v) => {
+  return [...VIGILADOS, ...(conCompetidores ? COMPETIDORES : [])].filter((v) => {
     const e = v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp(/^[\p{L}]/u.test(v) ? `(?<![\\p{L}])${e}(?![\\p{L}])` : e, "u").test(t);
   });
@@ -61,10 +66,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const fallos = [];
   for (const f of lista) {
     const texto = readFileSync(f, "utf8");
-    for (const v of buscar(texto)) fallos.push(`${relative(SITIO, f)}: «${v}»`);
+    for (const v of buscar(texto, !PAGINA_COMPARATIVA.test(relative(OUT, f)))) fallos.push(`${relative(SITIO, f)}: «${v}»`);
     if (PUBLICO && !/(^|[/\\])(404(\.html|[/\\])|_not-found)/.test(relative(OUT, f))) for (const v of buscarModoPublico(texto)) fallos.push(`${relative(SITIO, f)}: resto del prototipo privado «${v}»`);
   }
-  console.log(`Términos vigilados (${PUBLICO ? "modo público" : "prototipo privado"}): ${VIGILADOS.length} términos en ${lista.length} archivos.`);
+  console.log(`Términos vigilados (${PUBLICO ? "modo público" : "prototipo privado"}): ${VIGILADOS.length + COMPETIDORES.length} términos en ${lista.length} archivos.`);
   if (fallos.length) {
     console.error(`FALLO: ${fallos.length} coincidencia(s).`);
     for (const f of fallos) console.error(`  - ${f}`);

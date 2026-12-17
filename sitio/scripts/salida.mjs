@@ -14,4 +14,4 @@ export const OUT = process.env.KANTEN_DESPLIEGUE
 
 const FORMATO_CORREO = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]{2,}$/;
 /** Correo de contacto de esta compilación (misma regla que src/lib/modo.ts) o null. */
-export const CONTACTO = PUBLICO && FORMATO_CORREO.test((process.env.KANTEN_CONTACTO ?? "").trim()) ? process.env.KANTEN_CONTACTO.trim() : null;
+export const CONTACTO = FORMATO_CORREO.test((process.env.KANTEN_CONTACTO ?? "").trim()) ? process.env.KANTEN_CONTACTO.trim() : null;

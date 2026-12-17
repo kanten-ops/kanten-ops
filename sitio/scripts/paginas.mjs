@@ -2,17 +2,17 @@
 export const PAGINAS = [
   "/es/",
   "/es/producto/",
-  "/es/como-funciona/",
-  "/es/seguridad-privacidad/",
   "/es/sectores/",
   "/es/precios/",
-  "/es/pilotos/",
+  "/es/comparativa/",
+  "/es/seguridad-privacidad/",
   "/es/preguntas-frecuentes/",
+  "/es/demo/",
   "/es/recursos/",
   "/es/legal/aviso-legal/",
   "/es/legal/privacidad/",
+  "/es/legal/terminos/",
   "/es/legal/cookies/",
-  "/es/legal/condiciones-piloto/",
 ];
 
 // Idiomas publicados (debe coincidir con `idiomas` de src/lib/i18n.ts; una prueba lo comprueba) y

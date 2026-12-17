@@ -96,3 +96,11 @@ RxDB (Apache-2.0) y Electric (Apache-2.0) sirvieron de modelo para la copia loca
 ## Horas por cliente y rentabilidad (bloque HORAS)
 
 - **solidtime** (AGPL-3.0), **Gauzy** (AGPL-3.0) y **frappe/hrms** (GPL-3.0): no se incorpora código; solo se estudiaron el modelo de tarifas por rol y la jerarquía cliente, proyecto y horas, y se reimplementó. El bloque usa pdfmake (MIT, ya listado más arriba) y el motor propio de Excel.
+
+## Sitio público (17-12-2026)
+
+- **Capturas de la aplicación** de `sitio/public/img/*`: son del propio producto, con datos ficticios. Contienen un fragmento de la interfaz de cada pantalla y ningún dato de personas reales.
+- **Ilustraciones de sector** (`sitio/public/img/sector-*`): generadas con Magnific con el plan del propietario (ver `docs/presentacion/magnific.md`). Se usan bajo las condiciones de ese plan.
+- **blader/humanizer** (MIT), Copyright (c) 2025 Siqi Chen, **agricidaniel/claude-seo** (MIT), Copyright (c) 2026 agricidaniel, y **nutlope/hallmark** (MIT), Copyright (c) 2026 Hallmark contributors: solo se aplicaron como criterio y lista de comprobación; no se copió código ni texto.
+- **heygen-com/hyperframes** (Apache-2.0): evaluado y no incorporado.
+- **Comparativa de precios**: los nombres Kronjop, Sesame HR y Jibble pertenecen a sus titulares y se citan para informar, con enlace a la fuente pública y fecha de consulta.

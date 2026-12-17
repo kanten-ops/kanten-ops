@@ -8,7 +8,6 @@
     "Pulse",
     "Veritas"
   ],
-  "provisional": true,
-  "version": "0.1 provisional",
+  "version": "1.0",
   "fuente": "docs/presentacion/identidad/assets/build/marca.config.json"
 }

@@ -10,8 +10,8 @@ type Grupo = { id: string; titulo: string; items: Item[]; iconos: NombreIcono[];
 
 export type DatosCabecera = {
   idioma: string;
-  marca: { nombre: string; sufijo: string; provisional: boolean };
-  textos: { abrirMenu: string; cerrarMenu: string; menuPrincipal: string; cta: string; inicio: string; nombreProvisional: string };
+  marca: { nombre: string; sufijo: string };
+  textos: { abrirMenu: string; cerrarMenu: string; menuPrincipal: string; cta: string; inicio: string; acceder: string; accederHref: string };
   grupos: Grupo[];
   precios: { titulo: string; href: string };
 };
@@ -21,14 +21,13 @@ function enlace(idioma: string, href: string) {
   return `/${idioma}/${camino ? `${camino}/` : ""}${ancla ? `#${ancla}` : ""}`;
 }
 
-export function Logo({ idioma, marca, etiquetaProvisional, inicio }: { idioma: string; marca: DatosCabecera["marca"]; etiquetaProvisional: string; inicio: string }) {
+export function Logo({ idioma, marca, inicio }: { idioma: string; marca: DatosCabecera["marca"]; inicio: string }) {
   return (
     <Link href={`/${idioma}/`} className="logo" aria-label={`${marca.nombre} ${marca.sufijo}, ${inicio}`}>
       <Simbolo />
       <span>
         {marca.nombre} <span className="sufijo">{marca.sufijo}</span>
       </span>
-      {marca.provisional ? <span className="provisional" aria-hidden="true">{etiquetaProvisional}</span> : null}
     </Link>
   );
 }
@@ -67,7 +66,7 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
   return (
     <header className="cabecera">
       <div className="contenedor cabecera-fila">
-        <Logo idioma={idioma} marca={marca} etiquetaProvisional={textos.nombreProvisional} inicio={textos.inicio} />
+        <Logo idioma={idioma} marca={marca} inicio={textos.inicio} />
 
         <nav className="nav-escritorio" aria-label={textos.menuPrincipal} ref={navRef}>
           {grupos.map((g) => (
@@ -110,7 +109,10 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
         </nav>
 
         <div className="cabecera-acciones">
-          <Link className="btn btn-primario" href={enlace(idioma, "pilotos")}>
+          <a className="nav-enlace acceso" href={textos.accederHref}>
+            {textos.acceder}
+          </a>
+          <Link className="btn btn-primario" href={enlace(idioma, "demo")}>
             {textos.cta}
           </Link>
           <button
@@ -148,7 +150,10 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
           <Link className="enlace-simple" href={enlace(idioma, precios.href)} onClick={() => setMovil(false)}>
             {precios.titulo}
           </Link>
-          <Link className="btn btn-primario" href={enlace(idioma, "pilotos")} onClick={() => setMovil(false)}>
+          <a className="enlace-simple" href={textos.accederHref}>
+            {textos.acceder}
+          </a>
+          <Link className="btn btn-primario" href={enlace(idioma, "demo")} onClick={() => setMovil(false)}>
             {textos.cta}
           </Link>
         </div>

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Prueba de extremo a extremo del sitio exportado, con Playwright (instalado en el entorno, no es
 // dependencia del sitio). Corre en los dos modos según KANTEN_PUBLICO (y KANTEN_CONTACTO en el público):
-//   KANTEN_PUBLICO sin definir   prototipo privado: noindex, robots.txt que prohíbe, formulario de maqueta.
-//   KANTEN_PUBLICO=1             modo público: sin noindex, robots.txt y sitemap.xml, metadatos Open Graph,
-//                                banda «Sitio en construcción», y formulario por mailto (con KANTEN_CONTACTO)
-//                                o aviso «Canal de contacto pendiente de configurar» (sin él).
+//   KANTEN_PUBLICO sin definir   modo privado: el mismo sitio, con noindex y robots.txt que prohíbe indexar.
+//   KANTEN_PUBLICO=1             modo público: sin noindex, robots.txt y sitemap.xml, metadatos Open Graph.
+//   En ambos, el formulario de demo abre un mailto (con KANTEN_CONTACTO) o avisa de que el correo
+//   todavía no está disponible (sin él).
 // Comprueba en ambos:
 //   1. Ninguna petición sale a un dominio que no sea el propio.
 //   2. No hay enlaces internos rotos ni anclas que no existan.
@@ -38,9 +38,9 @@ const CAPTURAS =
   process.env.CAPTURAS_DIR ?? "/tmp/claude-0/-home-user-kanten-ops/9b90d00b-00c9-567b-9183-e03940b9713c/scratchpad/sitio";
 const SIN_CAPTURAS = process.env.SIN_CAPTURAS === "1";
 mkdirSync(CAPTURAS, { recursive: true });
-const MODO = PUBLICO ? `público (${CONTACTO ? "con contacto" : "sin contacto"})` : "prototipo privado";
+const MODO = PUBLICO ? `público (${CONTACTO ? "con contacto" : "sin contacto"})` : "modo privado (noindex)";
 const URL_PRUEBA = (process.env.KANTEN_URL_SITIO ?? "").replace(/\/+$/, "") || "https://prueba.invalid";
-const FRASE_ESTADO = "Sitio en construcción: Kanten Ops está en desarrollo y buscamos las primeras empresas piloto";
+const EXTERNOS_PERMITIDOS = new Set(["app.kantenops.com", "kronjop.com", "www.sesamehr.es", "www.jibble.io"]); // acceso a la app y fuentes de la comparativa
 const marcaCompleta = JSON.parse(readFileSync(new URL("../src/generado/marca.json", import.meta.url), "utf8")).completo;
 if (!existsSync(OUT)) {
   console.error(`No hay exportación en ${OUT}. Compila antes en este modo.`);
@@ -81,7 +81,7 @@ try {
   const ctxE = await contexto(1280, 800);
   const enlaces = new Set();
   const descripciones = new Map();
-  const CON_MAQUETA = ["/es/", "/es/como-funciona/"];
+  const CON_MAQUETA = ["/es/"];
   for (const ruta of PAGINAS) {
     const page = await ctxE.newPage();
     const resp = await page.goto(BASE + ruta, { waitUntil: "networkidle" });
@@ -97,11 +97,11 @@ try {
       og: Object.fromEntries([...document.querySelectorAll('meta[property^="og:"]')].map((m) => [m.getAttribute("property"), m.getAttribute("content")])),
       twitter: Object.fromEntries([...document.querySelectorAll('meta[name^="twitter:"]')].map((m) => [m.getAttribute("name"), m.getAttribute("content")])),
       texto: document.body.innerText,
-      barra: document.querySelector(".barra-estado")?.textContent ?? "",
-      provisional: document.body.innerText.toLowerCase().includes("nombre provisional"),
+      ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((x) => x.textContent ?? ""),
       mailtos: document.querySelectorAll('a[href^="mailto:"]').length,
       cookies: document.cookie,
       almacen: localStorage.length + sessionStorage.length,
+      sinDimensiones: [...document.querySelectorAll("main img")].filter((i) => !i.getAttribute("width") || !i.getAttribute("height")).length,
       sinAlt: [...document.querySelectorAll("img")].filter((i) => !i.hasAttribute("alt")).length,
       sinEtiqueta: [...document.querySelectorAll("input, select, textarea")].filter((el) => {
         if (el.type === "hidden") return false;
@@ -114,12 +114,18 @@ try {
     if (info.lang !== "es") fallo(`${ruta}: lang=${info.lang}`);
     if (info.h1 !== 1) fallo(`${ruta}: ${info.h1} elementos h1`);
     if (!info.titulo) fallo(`${ruta}: sin título`);
-    if (!info.provisional) fallo(`${ruta}: falta el rótulo «Nombre provisional»`);
+    if (info.titulo.length > 60) fallo(`${ruta}: título de ${info.titulo.length} caracteres (máximo 60)`);
+    if (info.descripcion.length < 60 || info.descripcion.length > 165) fallo(`${ruta}: descripción de ${info.descripcion.length} caracteres (entre 60 y 165)`);
+    if (/provisional|en construcción|prototipo|piloto|sin indexar/i.test(info.texto)) fallo(`${ruta}: queda un texto de prototipo, piloto o construcción`);
+    if (info.sinDimensiones) fallo(`${ruta}: ${info.sinDimensiones} imágenes sin width y height (saltos de diseño)`);
     if (resp?.headers()["x-robots-tag"] && PUBLICO) fallo(`${ruta}: el servidor envía X-Robots-Tag en modo público`);
     if (PUBLICO) {
       if (/noindex|nofollow/i.test(info.robots)) fallo(`${ruta}: noindex en modo público (${info.robots})`);
-      if (!info.barra.includes(FRASE_ESTADO)) fallo(`${ruta}: la banda superior no dice «${FRASE_ESTADO}»`);
-      if (/prototipo privado|sin indexar/i.test(info.texto)) fallo(`${ruta}: queda un texto de prototipo privado o sin indexar`);
+      if (ruta === "/es/preguntas-frecuentes/" && !info.ld.some((x) => x.includes("FAQPage"))) fallo(`${ruta}: falta el dato estructurado FAQPage`);
+      if (ruta === "/es/precios/" && !info.ld.some((x) => x.includes("UnitPriceSpecification") && x.includes("5.20"))) fallo(`${ruta}: faltan los precios en datos estructurados`);
+      if (ruta !== "/es/" && !info.ld.some((x) => x.includes("BreadcrumbList"))) fallo(`${ruta}: faltan las migas estructuradas`);
+      if (ruta === "/es/" && !info.ld.some((x) => x.includes("Organization"))) fallo(`${ruta}: falta Organization`);
+      for (const x of info.ld) { try { JSON.parse(x); } catch { fallo(`${ruta}: JSON-LD inválido`); } }
       if (!info.descripcion || info.descripcion.length < 40) fallo(`${ruta}: descripción propia ausente o muy corta`);
       descripciones.set(info.descripcion, [...(descripciones.get(info.descripcion) ?? []), ruta]);
       const esperada = `${ruta}`;
@@ -130,12 +136,12 @@ try {
       if (info.twitter["twitter:card"] !== "summary_large_image" || info.twitter["twitter:image"] !== `${URL_PRUEBA}/og.png`) fallo(`${ruta}: tarjeta social incompleta ${JSON.stringify(info.twitter)}`);
     } else {
       if (!/noindex/.test(info.robots)) fallo(`${ruta}: falta noindex`);
-      if (!/Prototipo privado/.test(info.barra)) fallo(`${ruta}: la banda superior del prototipo no dice «Prototipo privado»`);
       if (info.canonica || Object.keys(info.og).length) fallo(`${ruta}: el prototipo privado no debe llevar canónica ni Open Graph`);
     }
     const minusculas = info.texto.toLowerCase();
-    if (CON_MAQUETA.includes(ruta) && !minusculas.includes("maqueta ilustrativa")) fallo(`${ruta}: falta el rótulo «Maqueta ilustrativa»`);
-    if (ruta === "/es/precios/" && !minusculas.includes("precios de ejemplo de la maqueta, sin compromiso")) fallo(`${ruta}: los precios no están marcados como de ejemplo, sin compromiso`);
+    if (CON_MAQUETA.includes(ruta) && !minusculas.includes("maqueta interactiva")) fallo(`${ruta}: falta el rótulo «Maqueta interactiva»`);
+    if (ruta === "/es/precios/" && (!minusculas.includes("sin iva") || !minusculas.includes("1,49") || !minusculas.includes("3,20") || !minusculas.includes("5,20") || !minusculas.includes("hasta 5 trabajadores"))) fallo(`${ruta}: faltan los precios aprobados o la nota «sin IVA»`);
+    if (ruta === "/es/comparativa/" && !/consultado el 17 de diciembre de 2026/i.test(info.texto)) fallo(`${ruta}: la comparativa no indica la fecha de consulta`);
     if (info.mailtos) fallo(`${ruta}: hay enlaces mailto: antes de enviar el formulario`);
     if (info.cookies) fallo(`${ruta}: hay cookies (${info.cookies})`);
     if (info.almacen) fallo(`${ruta}: guarda datos en el almacenamiento del navegador`);
@@ -147,7 +153,7 @@ try {
       } else {
         const u = new URL(h, BASE + ruta);
         if (u.host === PROPIO) enlaces.add(u.pathname + u.hash);
-        else fallo(`${ruta}: enlace externo ${h}`);
+        else if (!EXTERNOS_PERMITIDOS.has(u.host)) fallo(`${ruta}: enlace externo ${h}`);
       }
     }
     if (!SIN_CAPTURAS) await page.screenshot({ path: join(CAPTURAS, `1280_${nombreArchivo(ruta)}.png`), fullPage: true });
@@ -156,8 +162,8 @@ try {
   for (const [d, rutas] of descripciones) if (rutas.length > 1) fallo(`descripción repetida en ${rutas.join(", ")}: ${d}`);
   ok(
     PUBLICO
-      ? `${PAGINAS.length} páginas: sin noindex, banda «Sitio en construcción», «Nombre provisional», descripción, canónica, alternativas, Open Graph y tarjeta social propios`
-      : `${PAGINAS.length} páginas cargadas con lang, h1 único, noindex y banda de prototipo privado, sin cookies ni almacenamiento`,
+      ? `${PAGINAS.length} páginas: sin noindex, sin rótulos de prototipo, descripción, canónica, alternativas, Open Graph y tarjeta social propios`
+      : `${PAGINAS.length} páginas cargadas con lang, h1 único y noindex, sin cookies ni almacenamiento`,
   );
 
   // ---------- Enlaces internos y anclas ----------
@@ -248,7 +254,7 @@ try {
   await pm.locator(".interruptor").click();
   const recibo3 = await pm.locator(".recibo").innerText();
   if (!/enviado a las \d\d:\d\d/.test(recibo3)) fallo(`al volver la red el recibo debería indicar el envío: ${recibo3}`);
-  if (!(await pm.locator(".rotulo-maqueta").first().innerText()).toLowerCase().includes("maqueta ilustrativa")) fallo("falta el rótulo «Maqueta ilustrativa»");
+  if (!(await pm.locator(".rotulo-maqueta").first().innerText()).toLowerCase().includes("maqueta interactiva")) fallo("falta el rótulo «Maqueta interactiva»");
   ok("maqueta: entrada → salida, sin red → pendiente, vuelve la red → enviado, código corto y rótulo");
   await pm.close();
 
@@ -259,14 +265,13 @@ try {
   pf.on("request", (r) => {
     if (vigilar || !["GET", "HEAD"].includes(r.method())) peticionesForm.push(`${r.method()} ${r.url()}`);
   });
-  await pf.goto(BASE + "/es/pilotos/", { waitUntil: "networkidle" });
+  await pf.goto(BASE + "/es/demo/", { waitUntil: "networkidle" });
   const antes = pf.url();
-  const BOTON = PUBLICO ? "Preparar el correo" : "Enviar solicitud";
-  const textoPagina = await pf.locator("main").innerText();
-  if (PUBLICO && !CONTACTO) {
+  const BOTON = "Abrir mi correo";
+  if (!CONTACTO) {
     // Sin KANTEN_CONTACTO: aviso visible, botón desactivado y ningún mailto en la página.
     const aviso = pf.locator('[data-prueba="contacto-pendiente"]');
-    if (!(await aviso.isVisible()) || !(await aviso.innerText()).includes("Canal de contacto pendiente de configurar")) fallo("falta el aviso «Canal de contacto pendiente de configurar»");
+    if (!(await aviso.isVisible()) || !(await aviso.innerText()).includes("El correo de contacto todavía no está disponible")) fallo("falta el aviso de contacto no disponible");
     if (!(await pf.getByRole("button", { name: BOTON }).isDisabled())) fallo("el botón no está desactivado sin canal de contacto");
     await pf.locator("#campo-nombre").fill("Persona Ficticia");
     await pf.locator("#campo-nombre").press("Enter"); // intentar enviar con el teclado
@@ -274,8 +279,7 @@ try {
     if (await pf.locator('[data-prueba="correo-listo"], [data-prueba="exito"]').count()) fallo("sin canal de contacto el formulario no debe dar por enviado nada");
     if (await pf.locator('a[href^="mailto:"]').count()) fallo("hay un mailto: sin contacto configurado");
     if (!SIN_CAPTURAS) await pf.locator('[data-prueba="formulario"]').screenshot({ path: join(CAPTURAS, "1280_formulario_sin_contacto.png") });
-    if (/no se envía nada/i.test(textoPagina)) fallo("el modo público no debe decir «no se envía nada»");
-    ok("público sin contacto: aviso «Canal de contacto pendiente de configurar», botón desactivado, sin mailto");
+    ok("sin contacto: aviso de contacto no disponible, botón desactivado, sin mailto");
   } else {
     await pf.getByRole("button", { name: BOTON }).click();
     const resumen = pf.locator('[data-prueba="resumen-errores"]');
@@ -299,7 +303,7 @@ try {
     await pf.fill("#campo-correo", "persona@empresa-ficticia.es");
     vigilar = true; // desde aquí, cualquier petición del navegador cuenta como un envío
     await pf.getByRole("button", { name: BOTON }).click();
-    if (PUBLICO) {
+    {
       const listo = pf.locator('[data-prueba="correo-listo"]');
       if (!(await listo.isVisible())) fallo("un formulario válido no muestra el correo preparado");
       else {
@@ -309,34 +313,23 @@ try {
         const asunto = decodeURIComponent(cabecera.split("?subject=")[1] ?? "");
         const cuerpo = decodeURIComponent(cuerpoCod ?? "");
         if (!asunto.includes("Limpiezas de Ejemplo")) fallo(`el asunto no lleva la empresa: ${asunto}`);
-        for (const x of ["Nombre: Persona Ficticia", "Correo: persona@empresa-ficticia.es", "Empresa: Limpiezas de Ejemplo", "Sector: ", "Número de centros: ", "Primera línea", "Segunda línea & más"]) {
+        for (const x of ["Nombre: Persona Ficticia", "Correo: persona@empresa-ficticia.es", "Empresa: Limpiezas de Ejemplo", "Sector: ", "Trabajadores: ", "Primera línea", "Segunda línea & más"]) {
           if (!cuerpo.includes(x)) fallo(`el cuerpo del mailto no incluye «${x}»`);
         }
         if ((await pf.locator('[data-prueba="direccion-contacto"]').innerText()) !== CONTACTO) fallo("la dirección de contacto visible no es la configurada");
         const textoListo = await listo.innerText();
-        if (!/no guarda nada/.test(textoListo) || !/desde tu propia dirección/.test(textoListo)) fallo("falta el aviso de privacidad del correo");
+        if (!/copia el mensaje/.test(textoListo)) fallo("falta el aviso de qué hacer si no se abre el correo");
         if (/no se envía nada/i.test(textoListo)) fallo("el modo público no debe decir «no se envía nada»");
         if (!SIN_CAPTURAS) await listo.screenshot({ path: join(CAPTURAS, "1280_formulario_correo.png") });
       }
       const aviso = pf.locator('[data-prueba="aviso-privacidad-correo"]');
       if (await aviso.count()) fallo("el aviso del formulario debería haber dado paso al correo preparado");
-    } else {
-      const exito = pf.locator('[data-prueba="exito"]');
-      if (!(await exito.isVisible())) fallo("un formulario válido no muestra la confirmación");
-      else if (!(await exito.innerText()).includes("En esta maqueta no se envía nada")) fallo("la confirmación no dice que no se envía nada");
-      if (!SIN_CAPTURAS) await exito.screenshot({ path: join(CAPTURAS, "1280_formulario_exito.png") });
     }
     await pf.waitForTimeout(300);
     const sospechosas = peticionesForm.filter((p) => !/\bmailto:/.test(p));
     if (sospechosas.length) fallo(`el formulario hizo peticiones: ${sospechosas.join(", ")}`);
     if (pf.url() !== antes) fallo("el formulario navegó a otra dirección");
-    // El aviso de privacidad breve debe verse antes de pulsar el botón en modo público.
-    if (PUBLICO) {
-      await pf.goto(BASE + "/es/pilotos/", { waitUntil: "networkidle" });
-      const avisoPrevio = await pf.locator('[data-prueba="aviso-privacidad-correo"]').innerText();
-      if (!/desde tu propia dirección/.test(avisoPrevio) || !/no guarda nada/.test(avisoPrevio)) fallo("falta el aviso de privacidad bajo el botón");
-    }
-    ok(PUBLICO ? "público con contacto: errores accesibles, correo profesional, mailto con asunto y cuerpo, aviso de privacidad, cero peticiones" : "formulario: errores accesibles, correo profesional, confirmación «no se envía nada», cero peticiones");
+    ok("formulario: errores accesibles, correo profesional, mailto con asunto y cuerpo, cero peticiones");
   }
   await pf.close();
   await ctxE.close();
