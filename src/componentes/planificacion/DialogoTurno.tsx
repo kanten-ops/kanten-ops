@@ -5,6 +5,7 @@ import Aviso from "../ui/Aviso";
 import Dialogo from "../ui/Dialogo";
 import { fechaLocal, horaLocal, instanteDe, minutosEntre, sumarDias, formatearDuracion } from "@/lib/tiempo";
 import type { Celda, Puesto, Trabajador } from "@/lib/tipos";
+import type { PlantillaTurno, Proyecto } from "@/planificacion/tipos";
 
 export interface ValoresTurno {
   workerRef: string | null;
@@ -13,6 +14,8 @@ export interface ValoresTurno {
   puestoId: string | null;
   descansoMin: number;
   nota: string | null;
+  proyectoId: string | null;
+  tareas: string[];
 }
 
 interface Props {
@@ -23,6 +26,10 @@ interface Props {
   trabajadores: Trabajador[];
   puestos: Puesto[];
   dias: string[];
+  proyectos: Proyecto[];
+  plantillas: PlantillaTurno[];
+  /** Proyecto y tareas que ya tiene la celda del borrador. */
+  extras: { proyectoId: string | null; tareas: string[] };
   onGuardar: (v: ValoresTurno) => Promise<void>;
   onBorrar: (() => Promise<void>) | null;
   onCerrar: () => void;
@@ -30,7 +37,7 @@ interface Props {
 
 const nombreDe = (t: Trabajador) => t.nombre ?? `Persona ${t.worker_ref.slice(0, 4)}`;
 
-export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos, dias, onGuardar, onBorrar, onCerrar }: Props) {
+export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos, dias, proyectos, plantillas, extras, onGuardar, onBorrar, onCerrar }: Props) {
   const [workerRef, setWorkerRef] = useState<string>(celda ? (celda.worker_ref ?? "") : (inicial.workerRef ?? ""));
   const [fecha, setFecha] = useState(celda ? fechaLocal(celda.inicio, tz) : inicial.fecha);
   const [ini, setIni] = useState(celda ? horaLocal(celda.inicio, tz) : "08:00");
@@ -39,6 +46,8 @@ export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos
   const [descanso, setDescanso] = useState(celda ? String(celda.descanso_min) : "0");
   const [descansoTocado, setDescansoTocado] = useState(Boolean(celda));
   const [nota, setNota] = useState(celda?.nota ?? "");
+  const [proyectoId, setProyectoId] = useState(extras.proyectoId ?? "");
+  const [tareas, setTareas] = useState(extras.tareas.join("\n"));
   const [error, setError] = useState("");
   const [guardando, setGuardando] = useState(false);
 
@@ -55,6 +64,19 @@ export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos
   const duracion = inicioISO && finISO ? minutosEntre(inicioISO, finISO) : 0;
   const cruzaMedianoche = Boolean(finISO) && fechaLocal(finISO, tz) !== fecha;
 
+  function alElegirPlantilla(id: string) {
+    const p = plantillas.find((x) => x.id === id);
+    if (!p) return;
+    setIni(p.hora_inicio.slice(0, 5));
+    setFin(p.hora_fin.slice(0, 5));
+    setDescanso(String(p.descanso_min));
+    setDescansoTocado(true);
+    setPuestoId(p.puesto_id ?? "");
+    setProyectoId(p.proyecto_id ?? "");
+    setNota(p.nota ?? "");
+    setTareas(p.tareas.join("\n"));
+  }
+
   function alElegirPuesto(id: string) {
     setPuestoId(id);
     const p = puestos.find((x) => x.id === id);
@@ -69,7 +91,7 @@ export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos
     setGuardando(true);
     setError("");
     try {
-      await onGuardar({ workerRef: workerRef || null, inicio: inicioISO, fin: finISO, puestoId: puestoId || null, descansoMin: d, nota: nota.trim() || null });
+      await onGuardar({ workerRef: workerRef || null, inicio: inicioISO, fin: finISO, puestoId: puestoId || null, descansoMin: d, nota: nota.trim() || null, proyectoId: proyectoId || null, tareas: tareas.split("\n").map((t) => t.trim()).filter(Boolean) });
     } catch (x) {
       setError((x as Error).message);
       setGuardando(false);
@@ -90,6 +112,15 @@ export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos
   return (
     <Dialogo titulo={celda ? "Cambiar turno" : "Nuevo turno"} onCerrar={onCerrar}>
       <form className="pila" onSubmit={guardar}>
+        {!celda && plantillas.length > 0 ? (
+          <div className="campo">
+            <label htmlFor="t-plantilla">Partir de una plantilla de turno</label>
+            <select id="t-plantilla" defaultValue="" onChange={(e) => alElegirPlantilla(e.target.value)}>
+              <option value="">Sin plantilla</option>
+              {plantillas.filter((p) => p.activo).map((p) => <option key={p.id} value={p.id}>{p.nombre} ({p.hora_inicio.slice(0, 5)}–{p.hora_fin.slice(0, 5)})</option>)}
+            </select>
+          </div>
+        ) : null}
         <div className="campo">
           <label htmlFor="t-persona">Persona</label>
           <select id="t-persona" value={workerRef} onChange={(e) => setWorkerRef(e.target.value)}>
@@ -135,8 +166,20 @@ export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos
         </div>
         {cruzaMedianoche ? <p className="ayuda">Termina al día siguiente.</p> : null}
         <div className="campo">
+          <label htmlFor="t-proyecto">Proyecto o cliente</label>
+          <select id="t-proyecto" value={proyectoId} onChange={(e) => setProyectoId(e.target.value)}>
+            <option value="">Sin proyecto</option>
+            {proyectos.filter((p) => p.activo || p.id === proyectoId).map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+          </select>
+        </div>
+        <div className="campo">
           <label htmlFor="t-nota">Nota para quien lo hace</label>
           <textarea id="t-nota" maxLength={500} value={nota} onChange={(e) => setNota(e.target.value)} />
+        </div>
+        <div className="campo">
+          <label htmlFor="t-tareas">Tareas del turno (una por línea)</label>
+          <textarea id="t-tareas" rows={4} value={tareas} onChange={(e) => setTareas(e.target.value)} placeholder={"Revisar instalaciones\nRiego interno\nCierre y registro"} />
+          <span className="ayuda">La persona las marca en su app a medida que las hace.</span>
         </div>
         {error ? <Aviso tipo="error">{error}</Aviso> : null}
         <div className="modal-pie">

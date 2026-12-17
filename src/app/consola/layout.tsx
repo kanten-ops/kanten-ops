@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoCandado, IcoAviso, IcoEquipo, IcoPersonas, IcoPuesto, IcoSalir, IcoSede, IcoSolicitud } from "@/componentes/Iconos";
+import { IcoCalendario, IcoCandado, IcoAviso, IcoEquipo, IcoNota, IcoPersonas, IcoPuesto, IcoReloj, IcoSalir, IcoSede, IcoSolicitud } from "@/componentes/Iconos";
 import { llamar } from "@/lib/api";
 import { ProveedorDatosConsola, useDatosConsola } from "@/lib/datos-consola";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
@@ -31,6 +31,10 @@ export default function ConsolaLayout({ children }: { children: ReactNode }) {
 const ENLACES = [
   { href: "/consola/planificacion", texto: "Planificación", Icono: IcoCalendario },
   { href: "/consola/solicitudes", texto: "Solicitudes", Icono: IcoSolicitud },
+  { href: "/consola/plantillas", texto: "Plantillas y rotaciones", Icono: IcoNota },
+  { href: "/consola/contadores", texto: "Contadores de horas", Icono: IcoReloj },
+  { href: "/consola/ausencias", texto: "Ausencias y saldos", Icono: IcoPersonas },
+  { href: "/consola/informes", texto: "Informe y cierre", Icono: IcoCandado },
 ] as const;
 const GESTION = [
   { href: "/consola/sedes", texto: "Sedes y zonas", Icono: IcoSede },
