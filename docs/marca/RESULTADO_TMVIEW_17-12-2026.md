@@ -49,3 +49,27 @@ Lo que no se puede afirmar. No se comprobó que el titular de la marca española
 La marca KANTAN registrada en España para software (clase 9) desde 2018 es un riesgo real para KANTEN OPS en el mercado donde más se va a vender. Solo una oficina de marcas decide si existe confusión, y en España una marca posterior puede ser objeto de oposición por el titular anterior. Las opciones son mantener el nombre y asumir ese riesgo, elegir un nombre más distintivo antes de publicar en tiendas y de pagar ninguna solicitud, o buscar un acuerdo de coexistencia con el titular. Cambiar de nombre hoy cuesta poco y después de publicar cuesta mucho.
 
 Siguiente paso técnico: el propietario puede crear el marcador de una búsqueda filtrada por clases 9, 35 y 42 y por las oficinas de España, la Unión Europea, Colombia, México, Chile y Perú, y pasar el enlace. También sirve para evaluar nombres candidatos nuevos antes de elegir.
+
+## Tercera búsqueda: KANTAR (17-12-2026, 23:45)
+
+El propietario pasó el enlace directo de resultados de TMview. También se pudo leer con el extractor externo, de modo que los enlaces directos de resultados (`.../tmview/results?...&basicSearch=NOMBRE`) funcionan igual que los marcadores, y el equipo puede lanzar él mismo búsquedas de nombres candidatos. Salen 996 resultados (251 terminadas, 262 caducadas, 81 en trámite y 402 registradas) y solo se leyeron las 30 de la primera página, de modo que la lectura es parcial.
+
+Titular casi siempre The Kantar Group Limited, con TNS Group Holdings y las sociedades Kantar Worldpanel de cada país.
+
+| Territorio | Marca | Clases | Estado | Fecha |
+|---|---|---|---|---|
+| Unión Europea (EUIPO) | KANTAR, 018103185 y 018103182 | 42 (incluye «diseño y desarrollo de hardware y software») y 35 (gestión empresarial) | Registradas | 02-08-2019 |
+| Reino Unido | cuatro registros, entre ellos UK00004303343 | 35 y 42 | Registrados | 2006 a 2025 |
+| Argentina | KANTAR 4626300 | 42 | Registrada | 22-12-2025 |
+| Chile | KANTAR 991927759 (en trámite, 35 y 42); KANTAR 1213335 (35) | 35 y 42 | En trámite y registrada | 2025 y 2016 |
+| Perú, México, Uruguay, Paraguay, República Dominicana, Brasil, Costa Rica | KANTAR de Kantar Worldpanel o TNS | 35 | Registradas, una terminada | 2015 a 2016 |
+| EE. UU., Canadá, OMPI (1630992), China | KANTAR | 35 | Registradas | 1996 a 2021 |
+| Tailandia, Filipinas | KANTAR | 35 y 42 | En trámite | 19-12-2025 |
+
+No aparece Colombia en la primera página, aunque puede figurar entre las filas no leídas. El resto (Turquía, Portugal, Australia) son marcas ajenas de otros sectores.
+
+Lectura. Las clases 35 y 42 de la marca de la Unión Europea cubren el desarrollo de software y la gestión empresarial, que es donde registraría Kanten Ops. Además el grupo sigue ampliando su cobertura: hubo solicitudes nuevas en diciembre de 2025 en Chile, Tailandia y Filipinas, y se registró Argentina en clase 42. KANTAR y KANTEN se parecen menos que KANTAN y KANTEN, pero comparten la raíz KANT y son un titular grande y activo. Riesgo moderado a alto según el territorio.
+
+## Conclusión de las tres búsquedas
+
+Kanten Ops comparte la raíz con dos titulares activos que cubren sus clases: KANTAN en España para software y KANTAR en la Unión Europea y varios países latinoamericanos para software y gestión empresarial. Ninguna de las dos marcas es idéntica, y solo una oficina decide si hay confusión, pero ambas aumentan el riesgo de oposición y de gasto en defensa justo en los mercados objetivo. Recomendación del equipo: elegir un nombre más distintivo y que no empiece por KANT-, antes de publicar en tiendas y antes de pagar ninguna solicitud. El equipo puede preseleccionar candidatos con búsquedas de TMview filtradas por España, la Unión Europea, Colombia, México, Chile y Perú, clases 9, 35 y 42.
