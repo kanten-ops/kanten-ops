@@ -130,19 +130,19 @@ select is((select string_agg(p.proname, ',' order by p.proname) from pg_proc p j
 -- ===========================================================================================
 -- 2. Política en tres niveles (L1-F-18, F-20, F-21, F-33, S-31, S-33)
 -- ===========================================================================================
-select is((select count(*) from l1.politica_version where nivel = 'plataforma'), 1::bigint, 'la migración siembra una plantilla de plataforma');
-select is((select hash from l1.politica_version where nivel = 'plataforma'),
+select is((select count(*) from l1.politica_version where nivel = 'plataforma'), 2::bigint, 'la migración siembra una plantilla de plataforma y la 20261221 publica su versión 2 (D-FICH-01)');
+select is((select hash from l1.politica_version where nivel = 'plataforma' and version = 1),
           (select l1.hash_politica(nivel, tenant_id, sede_id, plantilla, version, basada_en, valid_from, documento)
-             from l1.politica_version where nivel = 'plataforma'), 'el hash de la plantilla se recalcula igual');
-select is(l1.validar_json(l1.esquema('politica_plataforma'), (select documento from l1.politica_version where nivel = 'plataforma')),
+             from l1.politica_version where nivel = 'plataforma' and version = 1), 'el hash de la plantilla se recalcula igual');
+select is(l1.validar_json(l1.esquema('politica_plataforma'), (select documento from l1.politica_version where nivel = 'plataforma' and version = 1)),
           '{}'::text[], 'la plantilla sembrada valida contra su esquema JSON guardado en la base');
-select is((select documento -> 'parametros' -> 'biometria' ->> 'nivel_minimo' from l1.politica_version where nivel = 'plataforma'),
+select is((select documento -> 'parametros' -> 'biometria' ->> 'nivel_minimo' from l1.politica_version where nivel = 'plataforma' and version = 1),
   'plataforma', 'L1-F-33: la biometría es un suelo fijo de plataforma, desactivado');
-select ok((select documento -> 'parametros' -> 'metodos_permitidos' -> 'prohibidos' ? 'biometria' from l1.politica_version where nivel = 'plataforma'),
+select ok((select documento -> 'parametros' -> 'metodos_permitidos' -> 'prohibidos' ? 'biometria' from l1.politica_version where nivel = 'plataforma' and version = 1),
   'L1-F-33: ningún método biométrico se puede activar en la plantilla estándar');
-select is((select documento -> 'parametros' -> 'posicion_continua' ->> 'valor' from l1.politica_version where nivel = 'plataforma'),
+select is((select documento -> 'parametros' -> 'posicion_continua' ->> 'valor' from l1.politica_version where nivel = 'plataforma' and version = 1),
   'false', 'L1-S-31: la posición continua está desactivada como suelo');
-select is((select documento -> 'parametros' -> 'ranking_personas' ->> 'valor' from l1.politica_version where nivel = 'plataforma'),
+select is((select documento -> 'parametros' -> 'ranking_personas' ->> 'valor' from l1.politica_version where nivel = 'plataforma' and version = 1),
   'false', 'L1-S-31: el ranking de personas está desactivado como suelo');
 
 select tests.actuar('admin_tenant', 'a');
@@ -151,7 +151,7 @@ select is((l1.mi_politica()) -> 'versiones' ->> 'tenant', null, 'y la resolució
 insert into tests.k values ('pol_a1', l1.publicar_politica(
   '{"valores": {"tolerancia_salida_min": 30, "g_minimo": 4}, "delegables_sede": ["g_minimo", "radio_geocerca_m"]}')::text);
 select is(tests.v('pol_a1')::jsonb ->> 'estado', 'publicada', 'el administrador con segundo factor publica la política del cliente');
-select is(tests.v('pol_a1')::jsonb ->> 'basada_en', (select id::text from l1.politica_version where nivel = 'plataforma'),
+select is(tests.v('pol_a1')::jsonb ->> 'basada_en', (select id::text from l1.politica_version where nivel = 'plataforma' order by version desc limit 1),
   'herencia explícita: la versión del cliente declara la plantilla de la que parte');
 select is((l1.mi_politica()) -> 'valores' ->> 'tolerancia_salida_min', '30', 'el valor del cliente sustituye al de plataforma');
 select is((l1.mi_politica()) -> 'origen' ->> 'tolerancia_salida_min', 'tenant', 'con su origen visible');
@@ -160,10 +160,10 @@ select is((l1.mi_politica()) -> 'origen' ->> 'retencion_evento_anios', 'platafor
 -- Suelos y validación (L1-F-21): nada por debajo del suelo, nada fijo, nada prohibido.
 select ok((l1.publicar_politica('{"valores": {"retencion_evento_anios": 3}}')) -> 'errores' ? 'retencion_evento_anios: por_debajo_del_suelo',
   'L1-F-21: rebajar la retención de cuatro años se rechaza');
-select ok((l1.publicar_politica('{"valores": {"biometria": true}}')) -> 'errores' ? 'biometria: fijo_en_plataforma',
-  'L1-F-21: activar la biometría se rechaza: es fija en plataforma');
-select ok((l1.publicar_politica('{"valores": {"metodos_permitidos": ["nfc_sdm", "biometria"]}}')) -> 'errores' ? 'metodos_permitidos: valor_prohibido',
-  'L1-F-33: añadir un método biométrico se rechaza');
+select ok((l1.publicar_politica('{"valores": {"biometria": "si"}}')) -> 'errores' ? 'biometria: tipo',
+  'L1-F-21 (D-FICH-01): la biometría del teléfono es una opción del cliente, pero con el tipo equivocado se rechaza');
+select ok((l1.publicar_politica('{"valores": {"metodos_permitidos": ["nfc_sdm", "biometria"]}}')) -> 'errores' ? 'metodos_permitidos: valor_no_permitido',
+  'L1-F-33 (D-FICH-01): un método que Kanten no implementa se rechaza');
 select ok((l1.publicar_politica('{"valores": {"posicion_continua": true}}')) -> 'errores' ? 'posicion_continua: fijo_en_plataforma',
   'L1-S-31: activar la posición continua se rechaza');
 select ok((l1.publicar_politica('{"valores": {"categorias_salida": ["personal", "cita_medica"]}}')) -> 'errores' ? 'categorias_salida: valor_prohibido',
@@ -220,7 +220,7 @@ select is((l1.publicar_plantilla('presencia_reforzada',
   jsonb_set(jsonb_set(jsonb_set(jsonb_set((select documento from l1.politica_version where nivel = 'plataforma' and version = 1),
     '{parametros,retencion_evento_anios,min}', '5'), '{parametros,retencion_evento_anios,valor}', '5'),
     '{parametros,tolerancia_salida_min,max}', '20'), '{parametros,tolerancia_salida_min,valor}', '15'),
-  now() + interval '3 days')) ->> 'version', '2', 'la plataforma publica una plantilla con suelos más altos y vigencia futura');
+  now() + interval '3 days')) ->> 'version', '3', 'la plataforma publica una plantilla con suelos más altos y vigencia futura');
 select throws_ok($$select l1.publicar_plantilla('presencia_reforzada', '{"parametros": {"x": {"tipo": "entero", "valor": 1, "min": 2, "nivel_minimo": "tenant"}}}', now())$$,
   '22023', null, 'una plantilla cuyo valor por defecto incumple su propio suelo se rechaza');
 select tests.actuar('admin_tenant', 'a');
