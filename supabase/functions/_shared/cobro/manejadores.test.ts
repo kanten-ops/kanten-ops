@@ -112,18 +112,25 @@ test('Checkout mensual: cuenta los trabajadores en la base, crea el cliente y ab
   assert.equal((res.cuerpo.pedido as { total_recurrente_centimos: number }).total_recurrente_centimos, 7 * 320 + 1900);
 });
 
-test('Checkout anual con instalación guiada: una sola factura con el cobro único en la primera', async () => {
+test('Checkout anual con instalación guiada: va incluida, sin línea ni cobro único en Stripe', async () => {
   const { d, llamadas, sesiones } = montar({ ctx: ctxBase({ trabajadores_activos: 25 }) });
   const res = await crearCheckout('tok', { plan: 'completo', modalidad: 'anual', instalacion: 'guiada' }, d);
   assert.equal(res.status, 200);
   const s = sesionStripe(llamadas);
   assert.equal(s.cuerpo.get('line_items[0][quantity]'), '25');
-  assert.equal(s.cuerpo.get('line_items[1][price]'), 'price_kanten_instalacion_guiada_base');
-  assert.equal(s.cuerpo.get('line_items[2][price]'), 'price_kanten_instalacion_guiada_trabajador_extra');
-  assert.equal(s.cuerpo.get('line_items[2][quantity]'), '5');
-  assert.equal(sesiones[0]!.instalacion, 'guiada');
-  assert.equal(sesiones[0]!.totalUnico, 14900 + 5 * 200);
+  assert.equal(s.cuerpo.get('line_items[1][price]'), null, 'la instalación bonificada no crea línea en Stripe');
+  assert.equal(sesiones[0]!.instalacion, 'guiada', 'pero el paquete se anota para prestarlo');
+  assert.equal(sesiones[0]!.totalUnico, 0);
   assert.equal(sesiones[0]!.totalRecurrente, 25 * 5200);
+  assert.equal(((res.cuerpo.pedido as { instalacion_incluida: { etiqueta: string } }).instalacion_incluida).etiqueta, 'incluida con el pago anual');
+});
+
+test('Checkout anual con instalación completa: no está bonificada y se cobra aparte', async () => {
+  const { d, llamadas, sesiones } = montar({ ctx: ctxBase({ trabajadores_activos: 25 }) });
+  const res = await crearCheckout('tok', { plan: 'completo', modalidad: 'anual', instalacion: 'completa' }, d);
+  assert.equal(res.status, 200);
+  assert.equal(sesionStripe(llamadas).cuerpo.get('line_items[1][price]'), 'price_kanten_instalacion_completa_base');
+  assert.equal(sesiones[0]!.totalUnico, 39900);
 });
 
 test('Checkout trienal: pago único con factura, no suscripción', async () => {

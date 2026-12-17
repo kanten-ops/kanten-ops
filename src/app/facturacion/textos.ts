@@ -36,6 +36,8 @@ export const T = {
   minimo: "Facturación mínima",
   modalidades: "Modalidad de contratación",
   instalacion: "Instalación (cobro único, opcional)",
+  incluidaCon: "incluida con el pago",
+  instalacionIncluida: "Instalación {paquete}: {etiqueta}. Valor de lista {valor} que no se cobra.",
   instalacionSoloPrepago: "La modalidad mensual no incluye instalación.",
   presupuesto: "A presupuesto",
   complementos: "Complementos (por empresa y mes)",

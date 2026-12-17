@@ -46,6 +46,7 @@ test('los precios con cifra del sitio coinciden con sitio/src/datos/precios.json
     assert.equal(m.mesesPagados, real.meses_pagados);
     assert.equal(m.mesesCubiertos, real.meses_cubiertos);
     assert.deepEqual([...m.planes].sort(), [...real.planes].sort(), `planes de la modalidad ${m.id}`);
+    assert.deepEqual([...m.instalacionIncluida].sort(), [...real.instalacion_incluida].sort(), `instalación incluida de la modalidad ${m.id}`);
     for (const p of real.planes) assert.equal((m.permanenciaMeses as Record<string, number>)[p], real.permanencia_por_plan[p] ?? 0, `permanencia ${m.id}/${p}`);
   }
   assert.match(sitio.iva, /sin IVA/i);
@@ -186,23 +187,56 @@ test('modalidad mensual: permanencia por plan (6, 6 y 12 meses), sin instalació
   assert.doesNotThrow(() => base({ instalacion: 'autoservicio' }));
 });
 
-test('instalación: autoservicio gratis, guiada 149 € hasta 20 (+2 €) y completa 399 € hasta 50, presencial a presupuesto', () => {
+test('instalación: la guiada y la completa se cobran con precio de lista donde no están bonificadas; autoservicio gratis, presencial a presupuesto', () => {
   const auto = base({ modalidad: 'anual', instalacion: 'autoservicio' });
   assert.equal(auto.total_unico_centimos, 0);
   assert.equal(auto.instalacion, null);
-  const g20 = base({ modalidad: 'anual', trabajadores: 20, instalacion: 'guiada' });
-  assert.equal(g20.total_unico_centimos, 14900);
-  const g35 = base({ modalidad: 'anual', trabajadores: 35, instalacion: 'guiada' });
-  assert.equal(g35.total_unico_centimos, 14900 + 15 * 200);
-  assert.equal(g35.lineas.filter((l) => !l.recurrente).length, 2);
-  assert.equal(g35.total_primera_factura_centimos, g35.total_recurrente_centimos + g35.total_unico_centimos);
-  const c50 = base({ plan: 'completo', modalidad: 'trienal', trabajadores: 50, instalacion: 'completa' });
-  assert.equal(c50.total_unico_centimos, 39900);
+  assert.equal(auto.instalacion_incluida, null);
+  // La completa no está bonificada con el pago anual: 399 € hasta 50 trabajadores.
+  const c50a = base({ plan: 'completo', modalidad: 'anual', trabajadores: 50, instalacion: 'completa' });
+  assert.equal(c50a.total_unico_centimos, 39900);
+  assert.equal(c50a.instalacion_incluida, null);
+  assert.equal(c50a.total_primera_factura_centimos, c50a.total_recurrente_centimos + 39900);
   assert.throws(() => base({ modalidad: 'anual', trabajadores: 51, instalacion: 'completa' }), (e) => e instanceof ErrorPedido && /hasta 50 trabajadores/.test(e.message));
   assert.throws(() => base({ modalidad: 'anual', instalacion: 'presencial' }), (e) => e instanceof ErrorPedido && /presupuesta aparte/.test(e.message));
   assert.throws(() => base({ modalidad: 'anual', instalacion: 'inventada' }), ErrorPedido);
-  // La instalación no entra en el mínimo ni en el recurrente.
+  assert.throws(() => base({ instalacion: 'guiada' }), (e) => e instanceof ErrorPedido && /no incluye instalación/.test(e.message), 'en mensual no hay instalación de pago');
+});
+
+test('instalación incluida con el pago anual (guiada) y trienal (guiada y completa): sin cobro único ni línea en Stripe, con su valor a la vista', () => {
+  const g20 = base({ modalidad: 'anual', trabajadores: 20, instalacion: 'guiada' });
+  assert.equal(g20.total_unico_centimos, 0);
+  assert.equal(g20.instalacion, 'guiada');
+  assert.deepEqual(g20.instalacion_incluida, { paquete: 'guiada', etiqueta: 'incluida con el pago anual', valor_centimos: 14900 });
+  assert.equal(g20.lineas.filter((l) => l.tipo === 'instalacion').length, 0);
+  assert.equal(g20.total_primera_factura_centimos, g20.total_recurrente_centimos);
+  // Los trabajadores adicionales (2 € cada uno) también quedan bonificados; el valor los suma.
+  const g35 = base({ modalidad: 'anual', trabajadores: 35, instalacion: 'guiada' });
+  assert.equal(g35.total_unico_centimos, 0);
+  assert.equal(g35.instalacion_incluida!.valor_centimos, 14900 + 15 * 200);
+  assert.equal(g35.lineas.filter((l) => !l.recurrente).length, 0);
+  const c50 = base({ plan: 'completo', modalidad: 'trienal', trabajadores: 50, instalacion: 'completa' });
+  assert.equal(c50.total_unico_centimos, 0);
+  assert.equal(c50.instalacion_incluida!.etiqueta, 'incluida con el pago trienal');
+  assert.equal(c50.instalacion_incluida!.valor_centimos, 39900);
+  assert.equal(base({ modalidad: 'trienal', instalacion: 'guiada' }).instalacion_incluida!.etiqueta, 'incluida con el pago trienal');
+  // Los límites del paquete siguen valiendo aunque se bonifique.
+  assert.throws(() => base({ modalidad: 'trienal', trabajadores: 51, instalacion: 'completa' }), (e) => e instanceof ErrorPedido && /hasta 50 trabajadores/.test(e.message));
+  // No entra en el mínimo ni en el recurrente.
   assert.equal(g20.total_recurrente_centimos, base({ modalidad: 'anual', trabajadores: 20 }).total_recurrente_centimos);
+});
+
+test('la bonificación es un dato: sin ella en el JSON, se cobra a precio de lista', () => {
+  const m = DATOS.modalidades.find((x) => x.id === 'anual')!;
+  const antes = m.instalacion_incluida;
+  try {
+    m.instalacion_incluida = [];
+    const p = base({ modalidad: 'anual', trabajadores: 20, instalacion: 'guiada' });
+    assert.equal(p.total_unico_centimos, 14900);
+    assert.equal(p.instalacion_incluida, null);
+  } finally {
+    m.instalacion_incluida = antes;
+  }
 });
 
 test('complementos: por empresa, con la modalidad aplicada, y cuentan para el mínimo', () => {

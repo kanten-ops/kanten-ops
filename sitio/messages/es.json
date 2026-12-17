@@ -704,11 +704,13 @@
     "planesTitulo": "Elige el plan",
     "gratisPrecio": "0 €",
     "modalidadesTitulo": "Cómo pagas",
-    "modalidadesTexto": "La modalidad mensual tiene permanencia. Las prepagadas ahorran dinero y permiten contratar la instalación.",
+    "modalidadesTexto": "La modalidad mensual tiene permanencia y no incluye instalación. Las prepagadas ahorran dinero y llevan la instalación incluida.",
     "pagas": "pagas {pagados} de {cubiertos} meses",
     "permanencia": "Permanencia de {meses} meses en {plan}.",
     "instalacionTitulo": "Instalación",
-    "instalacionTexto": "El alta en autoservicio no cuesta nada. La instalación guiada y la completa se contratan con la modalidad anual o trienal.",
+    "instalacionTexto": "El alta en autoservicio no cuesta nada. Con el pago anual la instalación guiada va incluida, y con el pago trienal van incluidas la guiada y la completa. Con la modalidad mensual no hay instalación de pago.",
+    "incluidaEn": "Incluida con el pago {modalidades}.",
+    "incluida": "Instalación {paquete}: incluida con el pago {pago}. Es un valor de {valor} que no pagas.",
     "gratisInstalacion": "Gratis",
     "aPresupuesto": "A presupuesto",
     "complementosTitulo": "Complementos",
@@ -729,6 +731,11 @@
       "anual": "al año",
       "trienal": "por los tres años"
     },
+    "pagos": {
+      "mensual": "mensual",
+      "anual": "anual",
+      "trienal": "trienal"
+    },
     "porMes": "Equivale a",
     "porTrabajadorCalc": "Son",
     "porTrabajadorSufijo": "por trabajador y mes",
@@ -740,7 +747,7 @@
       "El plan Gratis admite hasta 5 trabajadores activos y 1 centro, con las funciones del plan Esencial y las fotos de fichaje conservadas 90 días.",
       "Si superas el límite del plan Gratis no se pierde nada: pasas a un plan de pago para dar de alta a más personas.",
       "Los precios no incluyen IVA, que se calcula aparte.",
-      "Los complementos y la instalación guiada o completa pueden cambiar antes de contratarse."
+      "Los complementos y los precios de lista de la instalación pueden cambiar antes de contratarse."
     ],
     "comparativaTitulo": "¿Cómo se compara?",
     "comparativaTexto": "Hemos reunido las listas de precios que otros programas publican en su web, con la fuente y la fecha de consulta.",
@@ -913,7 +920,7 @@
       },
       {
         "p": "¿Cuánto cuesta la instalación?",
-        "r": "El alta en autoservicio es gratis. La instalación guiada cuesta 149 € para hasta 20 trabajadores, más 2 € por cada uno adicional, y la completa 399 € para hasta 50. Se contratan con la modalidad anual o trienal."
+        "r": "El alta en autoservicio es gratis. Con el pago anual la instalación guiada va incluida, y con el pago trienal van incluidas la guiada y la completa. Su precio de lista es de 149 € para hasta 20 trabajadores, más 2 € por cada uno adicional, la guiada, y de 399 € para hasta 50 la completa. Con la modalidad mensual no hay instalación de pago."
       },
       {
         "p": "¿Mis trabajadores necesitan un móvil personal?",

@@ -98,7 +98,15 @@ try {
     await pagina.locator('input[name=modalidad][value=trienal]').check();
     ok(euros(await total()) === '783,00€', `trienal: mínimo 29 € × 27 = 783 € (${await total()})`);
     await pagina.getByLabel(/Instalación/).selectOption('guiada');
-    ok(euros(await pagina.getByTestId('unico').innerText()) === '149,00€', 'la instalación guiada suma 149 € de cobro único');
+    ok((await pagina.getByTestId('unico').count()) === 0, 'con el pago trienal la instalación guiada va incluida: sin cobro único');
+    ok(/incluida con el pago trienal/.test(await pagina.getByTestId('instalacion-incluida').innerText()), 'y el resumen dice «incluida con el pago trienal» con su valor');
+    await pagina.getByLabel(/Instalación/).selectOption('completa');
+    ok((await pagina.getByTestId('unico').count()) === 0 && /399/.test(await pagina.getByTestId('instalacion-incluida').innerText()), 'la completa también va incluida con el trienal (valor 399 €)');
+    await pagina.locator('input[name=modalidad][value=anual]').check();
+    ok(euros(await pagina.getByTestId('unico').innerText()) === '399,00€', 'con el pago anual la completa se cobra (399 € de cobro único)');
+    await pagina.getByLabel(/Instalación/).selectOption('guiada');
+    ok((await pagina.getByTestId('unico').count()) === 0 && /incluida con el pago anual/.test(await pagina.getByTestId('instalacion-incluida').innerText()), 'y la guiada va incluida con el pago anual');
+    await pagina.locator('input[name=modalidad][value=trienal]').check();
     await pagina.getByLabel(/API con claves y webhooks/).check();
     ok(euros(await total()) === '1215,00€', `con el complemento de la API el total sube: 5 × 140,40 € + 19 € × 27 (${await total()})`);
     await pagina.screenshot({ path: `${SALIDA}/1-gratis-escritorio.png`, fullPage: true });

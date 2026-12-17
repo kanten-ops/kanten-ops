@@ -2,7 +2,7 @@
 export interface DatosCalculo {
   planes: { id: string; precioTrabajadorMes: number }[];
   minimoMes: Record<string, number>;
-  modalidades: { id: string; nombre: string; mesesCubiertos: number; mesesPagados: number; planes: string[]; permanenciaMeses?: Record<string, number> }[];
+  modalidades: { id: string; nombre: string; mesesCubiertos: number; mesesPagados: number; planes: string[]; permanenciaMeses?: Record<string, number>; instalacionIncluida?: string[] }[];
   complementos: { id: string; precioMes: number }[];
   instalacion: { id: string; precio?: number; trabajadoresIncluidos?: number; trabajadorExtra?: number }[];
 }
@@ -17,8 +17,10 @@ export type ResultadoPrecio = {
   porMes: number;
   /** Equivalente por trabajador y mes. */
   porTrabajador: number;
-  /** Cobro único de la instalación. */
+  /** Cobro único de la instalación (0 si la modalidad la incluye). */
   instalacion: number;
+  /** Instalación bonificada por la modalidad: paquete y valor de lista que no se cobra. */
+  instalacionIncluida: { id: string; valor: number } | null;
   mesesPeriodo: number;
 };
 
@@ -38,9 +40,11 @@ export function calcular(d: DatosCalculo, planId: string, modalidadId: string, t
   const total = Math.max(minimo, subtotal);
   const inst = d.instalacion.find((i) => i.id === instalacionId) ;
   let instalacion = 0;
+  let instalacionIncluida: ResultadoPrecio["instalacionIncluida"] = null;
   if (inst?.precio && mod.id !== "mensual") {
     const extra = inst.trabajadoresIncluidos && inst.trabajadorExtra ? Math.max(0, n - inst.trabajadoresIncluidos) * inst.trabajadorExtra : 0;
-    instalacion = inst.precio + extra;
+    if (mod.instalacionIncluida?.includes(inst.id)) instalacionIncluida = { id: inst.id, valor: inst.precio + extra };
+    else instalacion = inst.precio + extra;
   }
   return {
     total: total / 100,
@@ -48,6 +52,7 @@ export function calcular(d: DatosCalculo, planId: string, modalidadId: string, t
     porMes: total / 100 / mod.mesesCubiertos,
     porTrabajador: total / 100 / mod.mesesCubiertos / n,
     instalacion,
+    instalacionIncluida,
     mesesPeriodo: mod.mesesCubiertos,
   };
 }

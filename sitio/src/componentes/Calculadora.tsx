@@ -17,7 +17,9 @@ export type TextosCalculadora = {
   unico: string;
   ajuste: string;
   permanencia: string;
+  incluida: string;
   periodos: Record<string, string>;
+  pagos: Record<string, string>;
   aviso: string;
 };
 
@@ -107,6 +109,11 @@ export default function Calculadora({ datos, t }: { datos: DatosPrecios; t: Text
         {r.instalacion > 0 ? (
           <span>
             {t.unico} <span className="por">{euros(r.instalacion)}</span>
+          </span>
+        ) : null}
+        {r.instalacionIncluida ? (
+          <span data-testid="instalacion-incluida">
+            {t.incluida.replace("{paquete}", datos.instalacion.find((i) => i.id === r.instalacionIncluida!.id)?.nombre.toLowerCase() ?? "").replace("{pago}", t.pagos[m.id] ?? "").replace("{valor}", euros(r.instalacionIncluida.valor))}
           </span>
         ) : null}
         {permanencia > 0 ? <span>{t.permanencia.replace("{meses}", String(permanencia))}</span> : null}
