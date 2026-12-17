@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { abiertoPorDefecto, agrupar, atajoDe, buscar, destinoActivoApp, ENTRADAS_CONSOLA, entradaActiva, entradasConsola, enMasApp, GRUPOS_CONSOLA, masApp, normalizar } from "./navegacion.ts";
 
-const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes", "equipo", "rondas"];
+const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes", "equipo", "rondas", "rentabilidad"];
 const hrefs = (l: { href: string }[]) => l.map((e) => e.href);
 
 test("el administrador con todos los módulos ve todas las entradas y ninguna se pierde respecto al menú anterior", () => {
@@ -148,4 +148,16 @@ test("la app del trabajador cuelga las rondas de «Más», dentro de Operaciones
   assert.deepEqual(g?.destinos.map((d) => d.href), ["/app/rondas"]);
   assert.equal(enMasApp("/app/rondas/ejecutar", ["rondas"]), true);
   assert.equal(enMasApp("/app/rondas", []), false);
+});
+
+test("horas por cliente: solo con el módulo, el informe para los tres roles de gestión y el resto para administrador y supervisor", () => {
+  const rent = (rol: "admin_tenant" | "supervisor" | "dispatcher" | "operario", modulos: string[]) => hrefs(entradasConsola({ rol, modulos })).filter((h) => h.startsWith("/consola/rentabilidad"));
+  assert.deepEqual(rent("admin_tenant", ["rentabilidad"]), ["/consola/rentabilidad", "/consola/rentabilidad/servicios", "/consola/rentabilidad/imputacion", "/consola/rentabilidad/ajustes"]);
+  assert.deepEqual(rent("supervisor", ["rentabilidad"]).length, 4);
+  assert.deepEqual(rent("dispatcher", ["rentabilidad"]), ["/consola/rentabilidad", "/consola/rentabilidad/imputacion"]);
+  assert.deepEqual(rent("operario", ["rentabilidad"]), []);
+  assert.deepEqual(rent("admin_tenant", ["cuadrantes"]), []);
+  assert.equal(atajoDe(ENTRADAS_CONSOLA, "j")?.href, "/consola/rentabilidad");
+  assert.equal(entradaActiva("/consola/rentabilidad/imputacion", ENTRADAS_CONSOLA)?.href, "/consola/rentabilidad/imputacion");
+  assert.ok(hrefs(buscar(entradasConsola({ rol: "admin_tenant", modulos: TODOS }), "margen")).includes("/consola/rentabilidad"));
 });

@@ -264,3 +264,18 @@ No existe un proyecto abierto sólido de rondas de vigilancia con placa NFC firm
 | `nfc-developer/sdm-backend` | MIT | Ya adoptado por el bloque de placas | Verificación SDM existente (`dispositivos.verificar_sdm`), sin cambios |
 | `signature_pad`, `jsqr`, `qrcode-generator`, `pdfmake` | MIT, Apache-2.0 o similar (ya en el repositorio) | Reutilizados como dependencia | Firma táctil, lectura de QR con la cámara, QR de etiquetas y PDF de informes y etiquetas |
 | Reutilizado del repositorio | propio | Adaptado | Bandeja cifrada de `ProveedorBandeja`, `fich.evaluar_geocerca`, patrón `pub_visitas`, motor `src/lib/xlsx.ts`, `ledger.ingerir` y `registrar_auditoria` |
+
+## Horas por cliente y rentabilidad (D-HOR-1 a D-HOR-17, 17-12-2026)
+
+Licencias leídas del archivo LICENSE de `/home/user/ref/` el 17-12-2026. No se copió código de ningún proyecto.
+
+| Proyecto o fuente | Licencia | Qué se hizo | Dónde |
+|---|---|---|---|
+| `solidtime-io/solidtime` | AGPL-3.0 | Solo estudiado (`app/Service/BillableRateService.php`, `TimeEntryAggregationService.php`): tarifa por miembro, proyecto y organización, importe congelado y visibilidad de tarifas por rol (`employees_can_see_billable_rates`). Reimplementado sin código: versiones de tarifa con vigencia, y permiso por rol definido por la empresa | `horas.tarifa`, `horas.coste_hora`, `horas.ajuste` |
+| `ever-co/gauzy` | AGPL-3.0 | Solo estudiado (partes de horas y proyectos con clientes): la jerarquía cliente, proyecto y entrada de horas | `horas.cliente`, `horas.servicio` |
+| `frappe/hrms` | GPL-3.0 | Solo estudiado (hoja de horas con coste y facturación por actividad); nada copiado | informe de rentabilidad |
+| `bpampuch/pdfmake` 0.3.16 | MIT | Reutilizado como dependencia ya presente (carga diferida) | `src/horas/exportar.ts` |
+| Motor `src/lib/xlsx.ts` | propio | Reutilizado | `src/horas/exportar.ts` |
+| Reutilizado del repositorio | propio | `l1.tramos`, `l4.turnos_vigentes`, `plan.fichaje_turno`, `horario.proyecto`, `act.cliente_final`, `ledger.auditar_core`, el patrón de funciones de api con `l1.sesion()` y de vistas `security_invoker` de nómina | `supabase/migrations/20270104000100_horas_por_cliente.sql` |
+
+No hay en el catálogo un componente abierto de permisos de dinero por rol con RLS que sirva: se construyó con la tabla de ajustes y tres capas (RLS, función de permiso, informe sin dinero).

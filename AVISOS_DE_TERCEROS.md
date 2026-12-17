@@ -92,3 +92,7 @@ RxDB (Apache-2.0) y Electric (Apache-2.0) sirvieron de modelo para la copia loca
 - **Zulip** (Apache-2.0). https://github.com/zulip/zulip. Solo se estudiaron y reescribieron el patrón de petición idempotente, las marcas de lectura y la clave de conversación directa; no se copió código.
 - **Rocket.Chat** (MIT fuera de los directorios `ee/`), Copyright (c) 2015-2022 Rocket.Chat Technologies Corp. Solo se estudiaron la retención por sala y la moderación; no se copió código.
 - **Vikunja** (AGPL-3.0), **Planka** (PLANKA Community License 1.1), **Focalboard** y **Mattermost** (AGPL y licencia comercial): no se incorpora código; solo se estudiaron.
+
+## Horas por cliente y rentabilidad (bloque HORAS)
+
+- **solidtime** (AGPL-3.0), **Gauzy** (AGPL-3.0) y **frappe/hrms** (GPL-3.0): no se incorpora código; solo se estudiaron el modelo de tarifas por rol y la jerarquía cliente, proyecto y horas, y se reimplementó. El bloque usa pdfmake (MIT, ya listado más arriba) y el motor propio de Excel.
