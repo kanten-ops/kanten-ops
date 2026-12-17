@@ -26,11 +26,14 @@
     "@serwist/next": "9.6.0",
     "@supabase/supabase-js": "^2.120.1",
     "dexie": "4.4.7",
+    "exceljs": "^4.4.0",
     "next": "16.4.6",
     "next-intl": "4.16.1",
+    "pdfmake": "^0.3.16",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "serwist": "9.6.0"
+    "serwist": "9.6.0",
+    "signature_pad": "^5.1.9"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.3",
