@@ -47,10 +47,14 @@ Sobre el alta de clientes no hay ningún estudio en el repositorio: una búsqued
 
 ## 5. Lo que no se construye aquí y por qué
 
-No hay pantalla, función de borde, flujo de acceso ni cobro. Tampoco se cifra la ficha personal, no se permite más de un rol por cuenta (`core.rol_usuario` tiene la cuenta como clave primaria **[V]**), y no hay dependencias entre módulos: `ofertas_turno` se puede encender sin `cuadrantes`, aunque sin turnos publicados no sirva de nada. La puerta no se pone en la lectura de una placa dentro de un evento firmado (`dispositivos.borde_ingerir`), porque rechazar ese evento perdería evidencia de presencia; la razón y el riesgo están en D-082.
+No hay pantalla, función de borde, flujo de acceso ni cobro. Tampoco se cifra la ficha personal, no se permite más de un rol por cuenta (`core.rol_usuario` tiene la cuenta como clave primaria **[V]**), y no hay dependencias declaradas entre módulos: `ofertas_turno` se puede encender sin `cuadrantes`, aunque sin turnos publicados no sirva de nada, y aprobar una oferta exige los dos porque publica un cuadrante (D-087). La puerta no se pone en la lectura de una placa dentro de un evento firmado (`dispositivos.borde_ingerir`), porque rechazar ese evento perdería evidencia de presencia; la razón y el riesgo están en D-082.
 
 ## 6. Dudas que quedan
 
 1. Si el alta de dispositivos debe ser también un módulo. Hoy no lleva puerta: registrar un aparato forma parte de la base de presencia.
 2. Si la aceptación de las condiciones que anota la plataforma al dar de alta basta ante un abogado, o si hace falta además la aceptación del propio administrador en su primer acceso. La política `tos_insertar` ya permite esa segunda aceptación **[V]**.
 3. Cómo se da de alta al primer superadministrador: sigue siendo una inserción del propietario de la base, sin cadena de auditoría de cliente, hueco que la migración 1.2 ya declaraba **[V, comentario de `ledger.auditar_core`]**.
+
+## 7. Correcciones tras la verificación independiente (17-12-2026)
+
+Una verificación independiente encontró seis defectos funcionales, corregidos en la misma migración porque no se había aplicado en ninguna base alojada **[R, lo afirma el encargo]**. Los clientes que ya existen conservan lo que tenían (D-085, que sustituye a D-083), una referencia de contrato da de alta un solo cliente y el texto que se guarda se valida (D-086), y aprobar una oferta exige también `cuadrantes` (D-087). Para la conversión de nombres heredados no se buscó ningún programa: es una regla de datos propia de esta tabla y se construye. Los nombres heredados que se traducen salen de lo que hay en el repositorio y en la base de ensayo local: `nfc_placas` y `presencia` en la siembra de ensayo **[V, leído en el `LEEME.md` de esa base el 16-12-2026]** y `turnos` en la simulación de pruebas anterior **[V, historial de `fixtures/nucleo.sql`]**. Si alguna base tuviera otros nombres, quedan dados de baja con su estado anotado en la auditoría, no traducidos.

@@ -1,8 +1,10 @@
--- Catálogo de módulos, puertas por módulo y alta de clientes por la plataforma (D-081 a D-084).
+-- Catálogo de módulos, puertas por módulo y alta de clientes por la plataforma (D-081 a D-087).
 -- Cubre: el catálogo y su clave foránea, la fórmula del módulo activo, el alta de un cliente por
 -- un superadministrador (camino feliz, rechazos y atomicidad), el encendido y apagado de módulos,
 -- la puerta de cada función de entrada con el módulo apagado y encendido, las lecturas con el
 -- módulo apagado, el aislamiento entre clientes y los registros de auditoría. Todo es sintético.
+-- La migración sobre una base con módulos heredados y las carreras entre dos sesiones no caben
+-- en una transacción de pgTAP: las prueba scripts/db-test-modulos.sh.
 begin;
 select no_plan();
 \ir fixtures/nucleo.sql
@@ -118,7 +120,17 @@ select is((select coalesce(string_agg(grantee || ':' || privilege_type, ',' orde
             where table_schema = 'core' and table_name = 'modulo_catalogo' and grantee <> 'postgres'),
   'authenticated:SELECT', 'la API solo tiene lectura del catálogo, y solo con sesión');
 select is((select convalidated from pg_constraint where conname = 'modulo_tenant_modulo_fk'), true,
-  'la clave foránea de modulo_tenant queda validada cuando no hay filas fuera del catálogo');
+  'la clave foránea de modulo_tenant queda validada');
+select is(plataforma.migrar_modulos_heredados(), '{"clientes_cambiados": 0, "filas_dadas_de_baja": 0}'::jsonb,
+  'la conversión de módulos heredados no encuentra nada que cambiar en una base ya migrada');
+select is((select count(*) from ledger.auditoria_admin where accion = 'plataforma.migrar_modulos'), 0::bigint, 'ni anota nada');
+select is((select prosrc ~ 'core\.modulo_tenant' or prosrc !~ 'app\.modulo_activo_en\(v_tenant, ''dispositivo_registrado_obligatorio''\)'
+             from pg_proc where oid = 'ledger.ingerir_evento(text, bytea, text)'::regprocedure), false,
+  'la vía sin firma consulta dispositivo_registrado_obligatorio por la fórmula única, no por la tabla');
+select is((select coalesce(string_agg(n.nspname || '.' || p.proname, ','), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname in ('l1', 'l4', 'dispositivos', 'ledger', 'plataforma') and p.prosrc ~ 'core\.modulo_tenant'
+              and p.proname not in ('fijar_modulo', 'alta_cliente', 'migrar_modulos_heredados')),
+  '', 'ninguna función del producto lee la tabla de módulos por su cuenta');
 select throws_ok($$insert into core.modulo_tenant (tenant_id, modulo, activo) values (tests.id('tenant-a'), 'inventado', true)$$,
   '23503', null, 'ni el propietario da a un cliente un módulo fuera del catálogo');
 select throws_ok($$update core.modulo_tenant set modulo = 'turnos' where tenant_id = tests.id('tenant-a') and modulo = 'cuadrantes'$$,
@@ -219,6 +231,8 @@ create function tests.alta_sql(p_cuenta text default 'user-admin-nuevo', p_modul
 returns text language sql as $$
   select format($f$select plataforma.alta_cliente('Empresa simulada C', %L, 'tos-2026-12', 'CONTRATO-0001', %s)$f$, tests.id(p_cuenta), p_modulos) $$;
 grant execute on function tests.alta_sql(text, text) to public;
+create function tests.alta_txt(p_nombre text, p_tos text, p_ref text) returns text language sql as $$
+  select tests.intento(format('select plataforma.alta_cliente(%L, %L, %L, %L)', p_nombre, tests.id('user-admin-nuevo'), p_tos, p_ref)) $$;
 
 -- Quién no puede.
 select tests.actuar('admin_tenant', 'a');
@@ -271,14 +285,29 @@ select throws_ok(format($$select plataforma.alta_cliente('C', %L, 'tos-2026-12',
 select throws_ok(format($$select plataforma.alta_cliente('C', %L, 'tos-2026-12', 'CONTRATO-0001', '{}', 'es')$$, tests.id('user-admin-nuevo')),
   '22023', null, 'ni un país mal formado');
 select throws_ok($$select plataforma.alta_cliente('C', null, 'tos-2026-12', 'CONTRATO-0001')$$, '22023', null, 'ni faltar la cuenta');
+-- Texto que va a quedar guardado: sin caracteres de control, de formato ni de dirección.
+select is(tests.alta_txt(E'\t\n\t', 'tos-2026-12', 'CONTRATO-0001'), '22023: Nombre de cliente: texto no válido', 'un nombre hecho de tabuladores y saltos se rechaza');
+select is(tests.alta_txt(E'Empresa\nsimulada', 'tos-2026-12', 'CONTRATO-0001'), '22023: Nombre de cliente: texto no válido', 'y uno con un salto de línea dentro');
+select is(tests.alta_txt(E'Empresa\x07', 'tos-2026-12', 'CONTRATO-0001'), '22023: Nombre de cliente: texto no válido', 'y uno con un carácter de control');
+select is(tests.alta_txt(U&'Empresa \202Eadalumis', 'tos-2026-12', 'CONTRATO-0001'), '22023: Nombre de cliente: texto no válido', 'y uno con una marca de dirección (U+202E)');
+select is(tests.alta_txt(U&'Empresa\200Bsimulada', 'tos-2026-12', 'CONTRATO-0001'), '22023: Nombre de cliente: texto no válido', 'y uno con un espacio de anchura cero');
+select is(tests.alta_txt(U&'\00A0\00A0\00A0', 'tos-2026-12', 'CONTRATO-0001'), '22023: Nombre de cliente: texto no válido', 'y uno hecho de espacios duros');
+select is(tests.alta_txt('Empresa simulada C', 'tos-2026-12', E'\t\t\t'), '22023: Referencia del alta: texto no válido', 'una referencia hecha de tabuladores se rechaza');
+select is(tests.alta_txt('Empresa simulada C', 'tos-2026-12', E'  a\t '), '22023: Referencia del alta: texto no válido', 'y una con un tabulador dentro');
+select is(tests.alta_txt('Empresa simulada C', 'tos-2026-12', '  ab  '), '22023: Referencia del alta: texto no válido', 'y una que recortada no llega a tres caracteres');
+select is(tests.alta_txt('Empresa simulada C', E'tos\n2026', 'CONTRATO-0001'), '22023: Versión de las condiciones de servicio: texto no válido',
+  'y una versión de condiciones con un salto');
+select is(tests.alta_txt(repeat('x', 201), 'tos-2026-12', 'CONTRATO-0001'), '22023: Nombre de cliente: texto no válido', 'y un nombre demasiado largo');
+select throws_ok(format($$select plataforma.alta_cliente('C', %L, 'tos-2026-12', 'CONTRATO-0001', array[array['cuadrantes'], array['ausencias']])$$,
+  tests.id('user-admin-nuevo')), '22023', 'Lista de módulos mal formada', 'una lista de módulos en dos dimensiones se rechaza como dato no válido');
 reset role;
 select is((select count(*) from core.tenant), 2::bigint, 'los rechazos por datos no dejan ningún cliente');
 select is((select count(*) from core.rol_usuario where user_id = tests.id('user-admin-nuevo')), 0::bigint, 'ni ningún rol');
 
 -- Camino feliz.
 select tests.actuar('superadmin', 'a');
-insert into tests.k values ('alta', (plataforma.alta_cliente('  Empresa simulada C ', tests.id('user-admin-nuevo'), 'tos-2026-12',
-  'CONTRATO-0001', array['cuadrantes', 'ausencias', 'cuadrantes']))::text);
+insert into tests.k values ('alta', (plataforma.alta_cliente('  Empresa simulada C ', tests.id('user-admin-nuevo'), '  tos-2026-12 ',
+  ' CONTRATO-0001  ', array['cuadrantes', 'ausencias', 'cuadrantes']))::text);
 insert into tests.k values ('nuevo', tests.v('alta')::jsonb ->> 'tenant_id');
 select is(tests.v('alta')::jsonb ->> 'estado', 'creado', 'el superadministrador con segundo factor da de alta el cliente');
 select is(tests.v('alta')::jsonb -> 'modulos', '["ausencias", "cuadrantes"]'::jsonb, 'con sus módulos, sin repetidos');
@@ -291,7 +320,9 @@ select is((select nombre || '|' || pais from core.tenant where id = tests.nuevo(
 select is((select rol::text || '|' || cardinality(sedes) from core.rol_usuario where user_id = tests.id('user-admin-nuevo') and tenant_id = tests.nuevo()),
   'admin_tenant|0', 'su primer administrador tiene el rol admin_tenant');
 select is((select version || '|' || (aceptada_por = tests.id('user-admin-nuevo')) from core.aceptacion_tos where tenant_id = tests.nuevo()),
-  'tos-2026-12|true', 'la aceptación de las condiciones queda registrada a nombre del administrador');
+  'tos-2026-12|true', 'la aceptación de las condiciones queda registrada a nombre del administrador, con la versión recortada');
+select is((select referencia from plataforma.alta where tenant_id = tests.nuevo()), 'CONTRATO-0001', 'y la referencia del alta queda guardada, recortada');
+select is((select count(*) from plataforma.alta), 1::bigint, 'una sola alta registrada');
 select is((select count(*) from core.aceptacion_tos where tenant_id = tests.nuevo() and aceptada_en > now() - interval '1 minute'), 1::bigint,
   'con el instante que fija el servidor');
 select is(tests.modulos_de(tests.nuevo()), 'ausencias=true,cuadrantes=true', 'y los módulos pedidos quedan activos');
@@ -316,9 +347,21 @@ select is((select count(*) from ledger.auditoria_admin where tenant_id = tests.n
 select is((ledger.verificar_auditoria(tests.nuevo())) ->> 'ok', 'true', 'la cadena de auditoría del cliente nuevo verifica');
 select is((ledger.verificar_auditoria(tests.nuevo())) ->> 'n_registros', '4', 'con sus cuatro registros');
 
--- La misma cuenta no administra dos clientes; otra cuenta sí crea otro, sin módulos.
+-- Una referencia de contrato da de alta un solo cliente, y una cuenta administra uno solo.
 select tests.actuar('superadmin', 'a');
-select throws_ok(tests.alta_sql(), '23505', null, 'repetir el alta con la misma cuenta se rechaza');
+select throws_ok(tests.alta_sql('user-admin-otro'), '23505', 'Ya hay un cliente dado de alta con la referencia CONTRATO-0001',
+  'repetir el alta con la misma referencia desde otra cuenta se rechaza');
+select throws_ok(format($$select plataforma.alta_cliente('Otro nombre', %L, 'tos-2026-12', '  contrato-0001 ')$$, tests.id('user-admin-otro')),
+  '23505', 'Ya hay un cliente dado de alta con la referencia contrato-0001', 'también con otro nombre y la referencia en minúsculas');
+select is(tests.detalle(tests.alta_sql('user-admin-otro')), '23505|referencia_de_alta_repetida|false', 'con un detalle que el cliente reconoce');
+select throws_ok(format($$select plataforma.alta_cliente('Empresa simulada C', %L, 'tos-2026-12', 'CONTRATO-0001-BIS')$$, tests.id('user-admin-nuevo')),
+  '23505', 'La cuenta del administrador ya tiene un rol', 'y con otra referencia, la misma cuenta no administra dos clientes');
+reset role;
+select is((select count(*) from core.tenant), 3::bigint, 'ninguna repetición creó otro cliente');
+select is((select count(*) from core.rol_usuario where user_id = tests.id('user-admin-otro')), 0::bigint, 'ni dio rol a la otra cuenta');
+select throws_ok($$update plataforma.alta set referencia = 'OTRA'$$, '42501', null, 'el registro de altas es de solo inserción');
+select throws_ok($$delete from plataforma.alta$$, '42501', null, 'y no se borra');
+select tests.actuar('superadmin', 'a');
 insert into tests.k values ('otro', (plataforma.alta_cliente('Empresa simulada D', tests.id('user-admin-otro'), 'tos-2026-12', 'CONTRATO-0002'))::text);
 select is(tests.v('otro')::jsonb -> 'modulos', '[]'::jsonb, 'un cliente se puede dar de alta sin módulos: la presencia es la base');
 reset role;
@@ -387,6 +430,10 @@ select throws_ok(format($$select plataforma.activar_modulo(%L, 'cuadrantes', 'TI
 select throws_ok($$select plataforma.activar_modulo(null, 'cuadrantes', 'TICKET-1')$$, '22023', null, 'ni sin cliente');
 select throws_ok(format($$select plataforma.desactivar_modulo(%L, 'cuadrantes', ' ')$$, tests.id('tenant-a')), '22023', null,
   'ni sin la referencia del cambio');
+select throws_ok(format($$select plataforma.desactivar_modulo(%L, 'cuadrantes', E'\t\t\t\t')$$, tests.id('tenant-a')), '22023',
+  'Referencia del cambio: texto no válido', 'ni con una referencia hecha de tabuladores');
+select throws_ok(format($$select plataforma.activar_modulo(%L, 'cuadrantes', U&'TICKET\202E1')$$, tests.id('tenant-a')), '22023', null,
+  'ni con una marca de dirección');
 
 -- Camino feliz sobre el cliente nuevo.
 select is((plataforma.activar_modulo(tests.nuevo(), 'pases_temporales', 'AMPLIACION-7')) ->> 'estado', 'activado', 'el superadministrador enciende un módulo nuevo');
@@ -621,9 +668,22 @@ select tests.actuar_nuevo();
 select is((select count(*) from core.modulo_tenant where tenant_id in (tests.id('tenant-a'), tests.id('tenant-b'))), 0::bigint,
   'el cliente nuevo no ve los módulos de A ni de B');
 select is((select count(*) from l4.cuadrante), 1::bigint, 'y solo ve su propio cuadrante');
+select is((select referencia from plataforma.alta), 'CONTRATO-0001', 'y lee el registro de su propia alta');
+select throws_ok($$insert into plataforma.alta (tenant_id, referencia) values (app.current_tenant_id(), 'FORJADA')$$, '42501', null, 'que no puede escribir');
+reset role;
+insert into auth.users (id, email) values (tests.id('user-operario-nuevo'), 'operario-nuevo@prueba.invalid');
+insert into core.rol_usuario (user_id, tenant_id, rol) values (tests.id('user-operario-nuevo'), tests.nuevo(), 'operario');
+select tests.con_claims(tests.id('user-operario-nuevo'), jsonb_build_object('kanten_tenant_id', tests.nuevo(), 'kanten_rol', 'operario'));
+select is((select count(*) from plataforma.alta), 0::bigint, 'un operario del cliente nuevo no lee la referencia de su contrato');
+select tests.actuar('admin_tenant', 'a');
+select is((select count(*) from plataforma.alta), 0::bigint, 'A no ve el alta de ningún otro cliente');
+select tests.actuar('operario', 'b');
+select is((select count(*) from plataforma.alta), 0::bigint, 'ni un operario de B');
 select tests.actuar('superadmin', 'a');
 select is((select count(*) from core.modulo_tenant), 0::bigint, 'el superadministrador no lee módulos de clientes sin sesión de soporte');
+select is((select count(*) from plataforma.alta), 0::bigint, 'ni el registro de altas');
 select tests.anonimo();
+select throws_ok($$select count(*) from plataforma.alta$$, '42501', null, 'anon no lee el registro de altas');
 select throws_ok($$select count(*) from core.modulo_tenant$$, '42501', null, 'anon no lee módulos de nadie');
 reset role;
 -- El claim de un cliente no sirve para la puerta de otro: A apagado, B encendido, con la misma llamada.
@@ -662,6 +722,37 @@ select is((select count(*) from ledger.auditoria_admin where tenant_id = tests.i
   'todas con el seudónimo del superadministrador y su referencia');
 select is(tests.n_aud(tests.id('tenant-b'), 'plataforma.desactivar_modulo') + tests.n_aud(tests.id('tenant-b'), 'plataforma.activar_modulo'),
   0::bigint, 'y ninguna en la auditoría de B');
+
+-- Aprobar una oferta publica una versión del cuadrante: exige los dos módulos (D-087).
+insert into tests.k select 'o2', id::text from l4.oferta where tenant_id = tests.id('tenant-a') and turno_ref = tests.v('turno2')::uuid;
+select tests.con_claims(tests.id('user-operario2-a'), jsonb_build_object('kanten_tenant_id', tests.id('tenant-a'),
+  'kanten_rol', 'operario', 'kanten_sedes', jsonb_build_array(tests.id('sede-a1'))));
+select is((l4.aceptar_oferta(tests.v('o2')::uuid)) ->> 'estado', 'aceptada', 'otra persona acepta la segunda oferta');
+select tests.actuar('superadmin', 'a');
+select is((plataforma.desactivar_modulo(tests.id('tenant-a'), 'cuadrantes', 'PRUEBA-OFERTAS')) ->> 'estado', 'desactivado',
+  'se apaga cuadrantes y se deja ofertas_turno encendido');
+reset role;
+insert into tests.k select 'versiones', count(*)::text from l4.cuadrante_version where tenant_id = tests.id('tenant-a');
+select tests.actuar('supervisor', 'a');
+select throws_ok(format($$select l4.decidir_oferta(%L, 'aprobada')$$, tests.v('o2')), '42501', 'Módulo no contratado: cuadrantes',
+  'con cuadrantes apagado no se aprueba una oferta, porque aprobar publica un cuadrante');
+select is(tests.puerta(format($$select l4.decidir_oferta(%L, 'rechazada')$$, tests.v('o1')::jsonb ->> 'id')), false,
+  'rechazar una oferta no publica nada y no exige cuadrantes');
+reset role;
+select is((select count(*) from l4.cuadrante_version where tenant_id = tests.id('tenant-a')), tests.v('versiones')::bigint,
+  'y no se creó ninguna versión del cuadrante');
+select tests.con_claims(tests.id('user-operario-a'), jsonb_build_object('kanten_tenant_id', tests.id('tenant-a'),
+  'kanten_rol', 'operario', 'kanten_sedes', jsonb_build_array(tests.id('sede-a1'))));
+select is(tests.puerta(format($$select l4.ofrecer_turno(%L, 'cesion')$$, tests.v('turno1'))), false,
+  'ofrecer no publica nada y sigue abierto con solo ofertas_turno');
+select tests.actuar('superadmin', 'a');
+select is((plataforma.activar_modulo(tests.id('tenant-a'), 'cuadrantes', 'PRUEBA-OFERTAS')) ->> 'estado', 'activado', 'se enciende de nuevo cuadrantes');
+select tests.actuar('supervisor', 'a');
+select is((l4.decidir_oferta(tests.v('o2')::uuid, 'aprobada')) ->> 'estado', 'aprobada', 'y entonces la oferta se aprueba y publica la versión');
+reset role;
+select is((select count(*) from l4.cuadrante_version where tenant_id = tests.id('tenant-a')), tests.v('versiones')::bigint + 1,
+  'con una versión más del cuadrante');
+
 select tests.actuar('admin_tenant', 'a');
 select is((ledger.verificar_mi_cadena()) ->> 'ok', 'true', 'el administrador de A verifica su cadena después de todo');
 reset role;

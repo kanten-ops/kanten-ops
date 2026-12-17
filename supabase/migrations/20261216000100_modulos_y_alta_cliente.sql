@@ -1,33 +1,42 @@
--- Catálogo de módulos, puertas por módulo y alta de clientes por la plataforma (D-081 a D-084).
+-- Catálogo de módulos, puertas por módulo y alta de clientes por la plataforma (D-081 a D-087).
 -- Fuentes: docs/descubrimiento/modulos_y_alta_de_clientes.md, CLAUDE.md (secciones 2, 4 y 6) y
 -- docs/descubrimiento/D_seguridad_calidad_devops.md (apartado 3.3: tabla propia con RLS y auditoría).
 --
 -- Reglas que esta migración impone:
 --  1. core.modulo_catalogo es la lista cerrada de módulos que el código entiende. Es de plataforma
 --     (sin tenant_id), con RLS y solo de lectura para la API. core.modulo_tenant queda atado a ella
---     por clave foránea. Las filas anteriores con un nombre fuera del catálogo se conservan y no
---     activan nada: la restricción nace NOT VALID y se valida aquí mismo si no hay ninguna.
+--     por una clave foránea validada.
 --  2. Una sola fórmula decide si un cliente tiene un módulo: app.modulo_activo_en. La API la
 --     consulta con app.modulo_activo(text), que lee el cliente del claim como el resto de app.*.
---     Sin fila, o con activo = false, el módulo está apagado (se falla cerrado). Esta migración no
---     enciende nada a ningún cliente que ya exista.
---  3. Las funciones de entrada de cada módulo se redefinen con CREATE OR REPLACE, copiadas
+--     Sin fila, o con activo = false, el módulo está apagado (se falla cerrado).
+--  3. Los clientes que ya existen conservan lo que tenían (D-085). Antes de atar la tabla, la
+--     migración traduce los nombres heredados conocidos (nfc_placas es placas_nfc, turnos es
+--     cuadrantes), enciende cada módulo que el cliente ya usaba (tiene datos suyos), da
+--     ofertas_turno a quien tenía cuadrantes, porque antes eran una sola cosa, y da de baja las
+--     filas sin equivalente (presencia, que es la base y no un módulo, y cualquier nombre libre).
+--     Todo queda en la cadena de auditoría del cliente con el estado anterior completo.
+--  4. Las funciones de entrada de cada módulo se redefinen con CREATE OR REPLACE, copiadas
 --     literalmente de 20261201000100_dispositivos.sql y 20261202000100_flujos_l1.sql, con la
 --     puerta como único cambio. Conservan firma, SECURITY DEFINER, search_path y permisos. La
 --     puerta va después de la comprobación de sesión que cada función ya hacía. El error es
 --     siempre el mismo: SQLSTATE 42501, mensaje «Módulo no contratado: <módulo>» y detalle
---     «modulo_no_contratado».
---  4. Apagar un módulo congela sus acciones nuevas y no toca lo ya guardado: las tablas se siguen
+--     «modulo_no_contratado». Aprobar una oferta publica un cuadrante y exige los dos módulos.
+--  5. Apagar un módulo congela sus acciones nuevas y no toca lo ya guardado: las tablas se siguen
 --     leyendo con sus políticas, y no llevan puerta l4.saldo_ausencia, l4.es_vigente (lecturas),
 --     l4.borrar_adjunto (supresión de un dato de salud) ni pasar una placa a reserva, revocarla o
 --     retirarla. La lectura de una placa ya activa dentro de un evento firmado
 --     (dispositivos.borde_ingerir) tampoco lleva puerta, para no perder evidencia de presencia.
---  5. El alta de un cliente y el encendido o apagado de sus módulos son funciones del esquema
+--  6. El alta de un cliente y el encendido o apagado de sus módulos son funciones del esquema
 --     plataforma que solo ejecuta un superadministrador de plataforma con segundo factor,
 --     confirmado contra core.rol_usuario. El identificador de cliente que reciben no viene nunca
 --     de un usuario de cliente. Cada operación queda en la cadena de auditoría del cliente
 --     (ledger.registrar_auditoria) con el actor seudonimizado, además de lo que ya anotan los
---     disparadores de core.rol_usuario y core.modulo_tenant.
+--     disparadores de core.rol_usuario y core.modulo_tenant. Una referencia de contrato da de
+--     alta un solo cliente (plataforma.alta).
+
+create schema plataforma;
+revoke all on schema plataforma from public;
+grant usage on schema plataforma to authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Catálogo de módulos
@@ -62,22 +71,105 @@ alter table core.modulo_catalogo enable row level security;
 -- Lista de producto, sin datos de ningún cliente: la lee cualquier sesión. Nadie la escribe por la API.
 create policy modulo_catalogo_leer on core.modulo_catalogo for select to authenticated using (true);
 
-alter table core.modulo_tenant
-  add constraint modulo_tenant_modulo_fk foreign key (modulo) references core.modulo_catalogo (modulo)
-  on update restrict on delete restrict not valid;
+-- ---------------------------------------------------------------------------
+-- Módulos de los clientes que ya existen (D-085)
+-- ---------------------------------------------------------------------------
+
+-- Interna y repetible: deja core.modulo_tenant solo con nombres del catálogo, sin quitar a ningún
+-- cliente lo que ya tenía. La llama esta migración una vez, antes de crear la clave foránea. Un
+-- módulo queda encendido si el cliente lo tenía encendido (con su nombre o con el heredado), si
+-- ya lo usaba (tiene datos suyos: hasta hoy ninguna función miraba la tabla, de modo que el uso
+-- es el único hecho de lo que tenía) o, para ofertas_turno, si queda con cuadrantes. Una fila
+-- apagada de un módulo sin uso sigue apagada. Las filas sin equivalente se borran, y el estado
+-- anterior completo queda en la auditoría del cliente junto con el motivo de cada módulo.
+create function plataforma.migrar_modulos_heredados() returns jsonb
+language plpgsql security definer set search_path = pg_catalog, pg_temp
+as $$
+declare
+  t record;
+  r record;
+  v_antes jsonb;
+  v_despues jsonb;
+  v_motivos jsonb;
+  v_bajas jsonb;
+  v_clientes int := 0;
+  v_filas_baja int := 0;
+begin
+  for t in select x.id from core.tenant x order by x.id loop
+    select coalesce(jsonb_object_agg(m.modulo, m.activo), '{}') into v_antes from core.modulo_tenant m where m.tenant_id = t.id;
+    select coalesce(jsonb_object_agg(m.modulo, m.activo), '{}') into v_bajas from core.modulo_tenant m
+     where m.tenant_id = t.id and m.modulo not in ('nfc_placas', 'turnos')
+       and not exists (select 1 from core.modulo_catalogo c where c.modulo = m.modulo);
+    v_motivos := '{}';
+    for r in
+      with fila as (
+        select case m.modulo when 'nfc_placas' then 'placas_nfc' when 'turnos' then 'cuadrantes' else m.modulo end as modulo,
+               m.activo, m.modulo as original
+          from core.modulo_tenant m where m.tenant_id = t.id),
+      declarado as (
+        select f.modulo, bool_or(f.activo) as activo,
+               string_agg(f.original, ',' order by f.original) filter (where f.original <> f.modulo) as traducido_de
+          from fila f join core.modulo_catalogo c on c.modulo = f.modulo group by f.modulo),
+      uso as (
+        select 'cuadrantes' as modulo where exists (select 1 from l4.cuadrante x where x.tenant_id = t.id)
+        union all select 'ofertas_turno' where exists (select 1 from l4.oferta x where x.tenant_id = t.id)
+        union all select 'ausencias' where exists (select 1 from l4.ausencia x where x.tenant_id = t.id)
+                                        or exists (select 1 from l4.ausencia_apunte x where x.tenant_id = t.id)
+        union all select 'pases_temporales' where exists (select 1 from l1.pase_temporal x where x.tenant_id = t.id)
+        union all select 'placas_nfc' where exists (select 1 from dispositivos.placa x where x.tenant_id = t.id)),
+      base as (
+        select c.modulo, d.activo as declarado, d.traducido_de, (u.modulo is not null) as usado
+          from core.modulo_catalogo c
+          left join declarado d on d.modulo = c.modulo
+          left join uso u on u.modulo = c.modulo)
+      select b.modulo,
+             (coalesce(b.declarado, false) or b.usado
+              or (b.modulo = 'ofertas_turno' and b.declarado is null
+                  and exists (select 1 from base q where q.modulo = 'cuadrantes' and (coalesce(q.declarado, false) or q.usado)))) as activo,
+             concat_ws('+',
+               case when b.declarado is not null and b.traducido_de is null then 'declarado' end,
+               case when b.traducido_de is not null then 'traducido_de:' || b.traducido_de end,
+               case when b.usado and not coalesce(b.declarado, false) then 'en_uso' end,
+               case when b.modulo = 'ofertas_turno' and b.declarado is null and not b.usado
+                         and exists (select 1 from base q where q.modulo = 'cuadrantes' and (coalesce(q.declarado, false) or q.usado))
+                    then 'desdoble_de_cuadrantes' end) as motivo
+        from base b
+       where b.declarado is not null or b.usado
+          or (b.modulo = 'ofertas_turno'
+              and exists (select 1 from base q where q.modulo = 'cuadrantes' and (coalesce(q.declarado, false) or q.usado)))
+       order by b.modulo
+    loop
+      v_motivos := v_motivos || jsonb_build_object(r.modulo, r.motivo);
+      insert into core.modulo_tenant (tenant_id, modulo, activo) values (t.id, r.modulo, r.activo)
+      on conflict (tenant_id, modulo) do update set activo = excluded.activo
+        where core.modulo_tenant.activo is distinct from excluded.activo;
+    end loop;
+    with borradas as (
+      delete from core.modulo_tenant m
+       where m.tenant_id = t.id and not exists (select 1 from core.modulo_catalogo c where c.modulo = m.modulo)
+      returning 1)
+    select v_filas_baja + count(*) into v_filas_baja from borradas;
+    select coalesce(jsonb_object_agg(m.modulo, m.activo), '{}') into v_despues from core.modulo_tenant m where m.tenant_id = t.id;
+    if v_antes <> v_despues then
+      v_clientes := v_clientes + 1;
+      perform ledger.registrar_auditoria(t.id, null, 'plataforma.migrar_modulos', 'core.modulo_tenant', v_antes::text,
+        jsonb_build_object('modulos', v_despues, 'motivos', v_motivos, 'bajas_sin_equivalente', v_bajas, 'decision', 'D-085')::text);
+    end if;
+  end loop;
+  return jsonb_build_object('clientes_cambiados', v_clientes, 'filas_dadas_de_baja', v_filas_baja);
+end
+$$;
 
 do $$
 declare
-  v_fuera bigint;
+  v jsonb := plataforma.migrar_modulos_heredados();
 begin
-  select count(*) into v_fuera from core.modulo_tenant m
-   where not exists (select 1 from core.modulo_catalogo c where c.modulo = m.modulo);
-  if v_fuera = 0 then
-    alter table core.modulo_tenant validate constraint modulo_tenant_modulo_fk;
-  else
-    raise notice 'core.modulo_tenant conserva % filas con un módulo fuera del catálogo: no activan nada y la restricción queda sin validar', v_fuera;
-  end if;
+  raise notice 'Módulos heredados: %', v;
 end $$;
+
+alter table core.modulo_tenant
+  add constraint modulo_tenant_modulo_fk foreign key (modulo) references core.modulo_catalogo (modulo)
+  on update restrict on delete restrict;
 
 -- ---------------------------------------------------------------------------
 -- Fórmula única del módulo activo y puerta
@@ -336,6 +428,10 @@ declare
   v_cuad_otro uuid;
 begin
   perform app.exigir_modulo('ofertas_turno');
+  -- Aprobar publica una versión nueva del cuadrante: exige también ese módulo (D-087).
+  if p_decision = 'aprobada' then
+    perform app.exigir_modulo('cuadrantes');
+  end if;
   select * into o from l4.oferta x where x.tenant_id = s.tenant and x.id = p_oferta;
   if not found then
     raise exception 'La oferta no existe en el cliente' using errcode = '42501';
@@ -787,13 +883,105 @@ begin
 end
 $$;
 
+-- Módulo de política dispositivo_registrado_obligatorio: la vía sin firma lo consulta ahora por la
+-- fórmula única (D-087). Copia literal de 20261201000100_dispositivos.sql con ese único cambio.
+
+create or replace function ledger.ingerir_evento(p_contenido text, p_firma bytea default null, p_firma_alg text default null)
+returns jsonb
+language plpgsql security definer set search_path = pg_catalog, pg_temp
+as $$
+declare
+  v_tenant uuid := app.current_tenant_id();
+  v_rol core.rol := app.current_rol();
+  c ledger.campos_evento;
+  w core.trabajador%rowtype;
+  v_sedes uuid[];
+  v_dup bigint;
+begin
+  if v_tenant is null or v_rol is null or v_rol = 'superadmin' then
+    raise exception 'Sin permiso para registrar eventos' using errcode = '42501';
+  end if;
+  -- El claim puede estar vigente después de perder el rol (dura lo que el token). Para escribir en
+  -- el libro se confirma contra la tabla de roles, y las sedes del supervisor salen de ella.
+  select r.sedes into v_sedes from core.rol_usuario r
+   where r.user_id = auth.uid() and r.tenant_id = v_tenant and r.rol = v_rol;
+  if not found then
+    raise exception 'El rol del usuario ya no está vigente' using errcode = '42501';
+  end if;
+  c := ledger.extraer(p_contenido);
+  if c.origen <> 'aparato' then
+    raise exception 'Por esta vía solo se registran eventos de aparato' using errcode = '42501';
+  end if;
+  -- Reintento de un evento propio ya guardado: se contesta duplicado aunque el ámbito haya
+  -- cambiado desde entonces. Solo a quien lo registró y con el mismo contenido.
+  select k.seq into v_dup from ledger.evento_clave k
+    join ledger.evento e on e.tenant_id = k.tenant_id and e.seq = k.seq and e.t_received = k.t_received
+   where k.tenant_id = v_tenant and k.event_id = c.event_id and e.registrado_por = ledger.seudonimo_autor(v_tenant, auth.uid(), false)
+     and (k.hash_dispositivo = ledger.hash_dispositivo(p_contenido) or e.contenido::jsonb = p_contenido::jsonb);
+  if found then
+    return jsonb_build_object('estado', 'duplicado', 'seq', v_dup);
+  end if;
+  -- 1.3: reglas de dispositivo.
+  if app.modulo_activo_en(v_tenant, 'dispositivo_registrado_obligatorio') then
+    raise exception 'Este cliente solo admite eventos firmados por un dispositivo registrado' using errcode = '42501';
+  end if;
+  if exists (select 1 from dispositivos.dispositivo d where d.tenant_id = v_tenant and d.id = c.device_id) then
+    raise exception 'Un dispositivo registrado solo registra eventos firmados por su vía' using errcode = '42501';
+  end if;
+  if p_contenido::jsonb ? 'sdm' then
+    raise exception 'El mensaje de placa solo se acepta por la vía firmada, que lo verifica' using errcode = '42501';
+  end if;
+  select * into w from core.trabajador t where t.tenant_id = v_tenant and t.worker_ref = c.worker_ref;
+  if found then
+    if v_rol = 'operario' and w.user_id is distinct from auth.uid() then
+      raise exception 'Un operario solo registra eventos propios' using errcode = '42501';
+    elsif v_rol = 'supervisor' and not coalesce(w.sede_id = any (v_sedes), false) then
+      raise exception 'El trabajador está fuera del ámbito del supervisor' using errcode = '42501';
+    end if;
+  end if;
+  return ledger.ingerir(v_tenant, p_contenido, p_firma, p_firma_alg, false, ledger.seudonimo_autor(v_tenant, auth.uid()));
+end
+$$;
+
 -- ---------------------------------------------------------------------------
 -- Operaciones de plataforma: alta de cliente y módulos
 -- ---------------------------------------------------------------------------
 
-create schema plataforma;
-revoke all on schema plataforma from public;
-grant usage on schema plataforma to authenticated;
+-- Una referencia de contrato da de alta un solo cliente. Solo inserción; la escribe el alta.
+create table plataforma.alta (
+  tenant_id uuid primary key references core.tenant (id) on delete restrict,
+  referencia text not null check (length(referencia) between 3 and 200),
+  creada_en timestamptz not null default now()
+);
+-- Sin distinguir mayúsculas: «Contrato-1» y «CONTRATO-1» son el mismo contrato.
+create unique index alta_referencia_unica on plataforma.alta (lower(referencia));
+create trigger solo_insercion_fila before update or delete on plataforma.alta
+  for each row execute function ledger.rechazar_modificacion();
+create trigger solo_insercion_vaciado before truncate on plataforma.alta
+  for each statement execute function ledger.rechazar_modificacion();
+revoke all on plataforma.alta from public, anon, authenticated, service_role;
+grant select on plataforma.alta to authenticated;
+alter table plataforma.alta enable row level security;
+-- La lee el administrador de su propio cliente, y el soporte con sesión abierta.
+create policy alta_leer on plataforma.alta for select to authenticated
+  using ((app.en_mi_tenant(tenant_id) and app.current_rol() = 'admin_tenant') or app.soporte_abierto(tenant_id));
+
+-- Texto de una sola línea que va a quedar guardado: recortado, con un mínimo de caracteres y sin
+-- caracteres de control, de formato o de dirección (tabuladores, saltos, U+202E, anchura cero) ni
+-- espacios que no sean el espacio corriente. Devuelve el texto recortado o rechaza con 22023.
+create function plataforma.texto_limpio(p_texto text, p_min int, p_max int, p_que text) returns text
+language plpgsql immutable security definer set search_path = pg_catalog, pg_temp
+as $$
+declare
+  v text := btrim(p_texto, ' ');
+begin
+  if v is null or length(v) < p_min or length(v) > p_max
+     or v ~ '[\u0001-\u001F\u007F-\u00A0\u00AD\u061C\u1680\u180E\u2000-\u200F\u2028-\u202F\u205F-\u206F\u3000\uFEFF\uFFF9-\uFFFB]' then
+    raise exception '%: texto no válido', p_que using errcode = '22023';
+  end if;
+  return v;
+end
+$$;
 
 -- Superadministrador de plataforma con segundo factor, confirmado contra la tabla de roles (el
 -- claim dura lo que el token). Devuelve su cuenta.
@@ -815,36 +1003,28 @@ $$;
 -- que ya existe y no tiene rol), la aceptación de las condiciones de servicio y sus módulos.
 -- p_referencia identifica el contrato o pedido firmado que respalda el alta y la aceptación: la
 -- aceptación queda a nombre del administrador del cliente, y la auditoría dice que la anotó la
--- plataforma y con qué referencia.
+-- plataforma y con qué referencia. Una referencia da de alta un solo cliente: repetirla, también
+-- con otra cuenta o a la vez desde otra sesión, se rechaza con 23505 y no crea nada.
 create function plataforma.alta_cliente(p_nombre text, p_admin uuid, p_version_tos text, p_referencia text,
                                         p_modulos text[] default '{}', p_pais text default 'ES') returns jsonb
 language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_actor uuid := plataforma.exigir_superadmin();
+  v_nombre text := plataforma.texto_limpio(p_nombre, 1, 200, 'Nombre de cliente');
+  v_tos text := plataforma.texto_limpio(p_version_tos, 1, 50, 'Versión de las condiciones de servicio');
+  v_ref text := plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del alta');
   v_tenant uuid;
   v_modulos text[];
   v_fuera text[];
 begin
-  if p_nombre is null or length(btrim(p_nombre)) = 0 or length(p_nombre) > 200 then
-    raise exception 'Nombre de cliente no válido' using errcode = '22023';
-  end if;
   if p_pais is null or p_pais !~ '^[A-Z]{2}$' then
     raise exception 'País no válido' using errcode = '22023';
-  end if;
-  if p_version_tos is null or length(btrim(p_version_tos)) = 0 or length(p_version_tos) > 50 then
-    raise exception 'Versión de las condiciones de servicio no válida' using errcode = '22023';
-  end if;
-  if p_referencia is null or length(btrim(p_referencia)) < 3 or length(p_referencia) > 200 then
-    raise exception 'Referencia del alta no válida' using errcode = '22023';
   end if;
   if p_admin is null or not exists (select 1 from auth.users u where u.id = p_admin) then
     raise exception 'La cuenta del administrador no existe' using errcode = '22023';
   end if;
-  if exists (select 1 from core.rol_usuario r where r.user_id = p_admin) then
-    raise exception 'La cuenta del administrador ya tiene un rol' using errcode = '23505';
-  end if;
-  if array_position(coalesce(p_modulos, '{}'), null) is not null then
+  if coalesce(array_ndims(p_modulos), 1) <> 1 or array_position(p_modulos, null) is not null then
     raise exception 'Lista de módulos mal formada' using errcode = '22023';
   end if;
   select coalesce(array_agg(distinct m order by m), '{}') into v_modulos from unnest(coalesce(p_modulos, '{}')) m;
@@ -853,37 +1033,56 @@ begin
   if v_fuera is not null then
     raise exception 'Módulos fuera del catálogo: %', array_to_string(v_fuera, ', ') using errcode = '22023';
   end if;
+  if exists (select 1 from plataforma.alta a where lower(a.referencia) = lower(v_ref)) then
+    raise exception 'Ya hay un cliente dado de alta con la referencia %', v_ref
+      using errcode = '23505', detail = 'referencia_de_alta_repetida';
+  end if;
+  if exists (select 1 from core.rol_usuario r where r.user_id = p_admin) then
+    raise exception 'La cuenta del administrador ya tiene un rol' using errcode = '23505', detail = 'cuenta_con_rol';
+  end if;
 
-  insert into core.tenant (nombre, pais) values (btrim(p_nombre), p_pais) returning id into v_tenant;
+  insert into core.tenant (nombre, pais) values (v_nombre, p_pais) returning id into v_tenant;
+  -- Dos altas simultáneas no se ven entre sí en las comprobaciones de arriba: la segunda espera en
+  -- el índice único y recibe aquí el mismo error que si hubiera llegado después.
+  begin
+    insert into plataforma.alta (tenant_id, referencia) values (v_tenant, v_ref);
+  exception when unique_violation then
+    raise exception 'Ya hay un cliente dado de alta con la referencia %', v_ref
+      using errcode = '23505', detail = 'referencia_de_alta_repetida';
+  end;
   perform ledger.registrar_auditoria(v_tenant, ledger.seudonimo_autor(v_tenant, v_actor),
     'plataforma.alta_cliente', 'core.tenant:' || v_tenant, null,
-    jsonb_build_object('nombre', btrim(p_nombre), 'pais', p_pais,
+    jsonb_build_object('nombre', v_nombre, 'pais', p_pais,
                        'admin', ledger.seudonimo_autor(v_tenant, p_admin),
-                       'tos_version', p_version_tos, 'tos_anotada_por', 'plataforma',
-                       'referencia', btrim(p_referencia), 'modulos', to_jsonb(v_modulos))::text);
+                       'tos_version', v_tos, 'tos_anotada_por', 'plataforma',
+                       'referencia', v_ref, 'modulos', to_jsonb(v_modulos))::text);
   -- Los disparadores de auditoría de core.rol_usuario y core.modulo_tenant anotan cada fila.
-  insert into core.rol_usuario (user_id, tenant_id, rol) values (p_admin, v_tenant, 'admin_tenant');
-  insert into core.aceptacion_tos (tenant_id, version, aceptada_por) values (v_tenant, p_version_tos, p_admin);
+  begin
+    insert into core.rol_usuario (user_id, tenant_id, rol) values (p_admin, v_tenant, 'admin_tenant');
+  exception when unique_violation then
+    raise exception 'La cuenta del administrador ya tiene un rol' using errcode = '23505', detail = 'cuenta_con_rol';
+  end;
+  insert into core.aceptacion_tos (tenant_id, version, aceptada_por) values (v_tenant, v_tos, p_admin);
   insert into core.modulo_tenant (tenant_id, modulo, activo) select v_tenant, m, true from unnest(v_modulos) m;
   return jsonb_build_object('estado', 'creado', 'tenant_id', v_tenant, 'admin', p_admin,
-                            'tos_version', p_version_tos, 'modulos', to_jsonb(v_modulos));
+                            'tos_version', v_tos, 'modulos', to_jsonb(v_modulos));
 end
 $$;
 
 -- Interna: enciende o apaga un módulo del catálogo para un cliente y lo deja en la auditoría.
--- Una orden que no cambia nada también se anota.
+-- Una orden que no cambia nada también se anota. Si otra sesión cambió el mismo módulo mientras
+-- esta trabajaba con una instantánea anterior (REPEATABLE READ), contesta 40001, que es el error
+-- que un cliente de base de datos ya sabe reintentar.
 create function plataforma.fijar_modulo(p_tenant uuid, p_modulo text, p_activo boolean, p_referencia text) returns jsonb
 language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_actor uuid := plataforma.exigir_superadmin();
+  v_ref text := plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del cambio');
   v_antes boolean;
 begin
   if p_tenant is null then
     raise exception 'Falta el cliente' using errcode = '22023';
-  end if;
-  if p_referencia is null or length(btrim(p_referencia)) < 3 or length(p_referencia) > 200 then
-    raise exception 'Referencia del cambio no válida' using errcode = '22023';
   end if;
   if p_modulo is null or not exists (select 1 from core.modulo_catalogo c where c.modulo = p_modulo) then
     raise exception 'Módulo fuera del catálogo: %', coalesce(p_modulo, 'nulo') using errcode = '22023';
@@ -892,7 +1091,12 @@ begin
   perform ledger.bloquear_tenant(p_tenant);
   select m.activo into v_antes from core.modulo_tenant m where m.tenant_id = p_tenant and m.modulo = p_modulo;
   if v_antes is null then
-    insert into core.modulo_tenant (tenant_id, modulo, activo) values (p_tenant, p_modulo, p_activo);
+    begin
+      insert into core.modulo_tenant (tenant_id, modulo, activo) values (p_tenant, p_modulo, p_activo);
+    exception when unique_violation then
+      raise exception 'Otra sesión cambió ese módulo a la vez; repita la operación'
+        using errcode = '40001', detail = 'cambio_concurrente_de_modulo';
+    end;
   elsif v_antes <> p_activo then
     update core.modulo_tenant set activo = p_activo where tenant_id = p_tenant and modulo = p_modulo;
   end if;
@@ -900,7 +1104,7 @@ begin
     case when p_activo then 'plataforma.activar_modulo' else 'plataforma.desactivar_modulo' end,
     'core.modulo_tenant:' || p_modulo,
     jsonb_build_object('activo', coalesce(v_antes, false))::text,
-    jsonb_build_object('activo', p_activo, 'referencia', btrim(p_referencia))::text);
+    jsonb_build_object('activo', p_activo, 'referencia', v_ref)::text);
   return jsonb_build_object('estado', case when coalesce(v_antes, false) = p_activo then 'sin_cambio'
                                            when p_activo then 'activado' else 'desactivado' end,
                             'tenant_id', p_tenant, 'modulo', p_modulo, 'activo', p_activo);

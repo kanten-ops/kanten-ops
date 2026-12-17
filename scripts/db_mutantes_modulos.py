@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Pruebas de mutantes del catálogo de módulos y el alta de clientes (D-081 a D-084): cada mutante
-rompe a propósito una regla de la migración y la suite pgTAP debe fallar. Un mutante que sobrevive
-es una regla sin prueba.
+"""Pruebas de mutantes del catálogo de módulos y el alta de clientes (D-081 a D-087): cada mutante
+rompe a propósito una regla de la migración y la prueba que le toca debe fallar. Un mutante que
+sobrevive es una regla sin prueba. Los de MUTANTES se enfrentan a la suite pgTAP; los de
+MUTANTES_GUION, que tocan la conversión de módulos heredados y las carreras entre dos sesiones, a
+scripts/db-test-modulos.sh.
 
 Uso: python3 scripts/db_mutantes_modulos.py [texto]   (filtra por nombre; necesita lo mismo que scripts/db-test.sh)
 """
@@ -31,9 +33,9 @@ MUTANTES = [
     ("catálogo legible por anon", "grant select on core.modulo_catalogo to authenticated;",
      "grant select on core.modulo_catalogo to authenticated, anon;\ngrant usage on schema core to anon;"),
     ("modulo_tenant sin clave foránea al catálogo",
-     "alter table core.modulo_tenant\n  add constraint modulo_tenant_modulo_fk foreign key (modulo) references core.modulo_catalogo (modulo)\n  on update restrict on delete restrict not valid;",
+     "alter table core.modulo_tenant\n  add constraint modulo_tenant_modulo_fk foreign key (modulo) references core.modulo_catalogo (modulo)\n  on update restrict on delete restrict;",
      "alter table core.modulo_tenant add constraint modulo_tenant_modulo_fk check (modulo is not null) not valid;"),
-    ("clave foránea sin validar", "    alter table core.modulo_tenant validate constraint modulo_tenant_modulo_fk;", "    null;"),
+    ("clave foránea sin validar", "  on update restrict on delete restrict;", "  on update restrict on delete restrict not valid;"),
     ("módulo activo sin mirar activo", "     where m.tenant_id = p_tenant and m.modulo = p_modulo and m.activo)",
      "     where m.tenant_id = p_tenant and m.modulo = p_modulo)"),
     ("módulo activo sin mirar el cliente", "     where m.tenant_id = p_tenant and m.modulo = p_modulo and m.activo)",
@@ -54,20 +56,54 @@ MUTANTES = [
     ("superadmin sin confirmar en la tabla de roles", " or not app.es_superadmin(v_user) then", " then"),
     ("superadmin solo por la tabla, sin mirar el claim", "  if v_user is null or not coalesce(app.current_rol() = 'superadmin', false) or", "  if v_user is null or"),
     ("superadmin con cliente en el claim", "     or app.current_tenant_id() is not null or", "     or"),
-    ("alta: cualquier sesión", "  v_actor uuid := plataforma.exigir_superadmin();\n  v_tenant uuid;", "  v_actor uuid := auth.uid();\n  v_tenant uuid;"),
+    ("alta: cualquier sesión", "  v_actor uuid := plataforma.exigir_superadmin();\n  v_nombre text", "  v_actor uuid := auth.uid();\n  v_nombre text"),
     ("alta: sin comprobar que la cuenta existe", "  if p_admin is null or not exists (select 1 from auth.users u where u.id = p_admin) then", "  if p_admin is null then"),
     ("alta: módulos fuera del catálogo ignorados", "  if v_fuera is not null then\n    raise exception 'Módulos fuera del catálogo: %', array_to_string(v_fuera, ', ') using errcode = '22023';\n  end if;",
      "  select coalesce(array_agg(m order by m), '{}') into v_modulos from unnest(v_modulos) m where exists (select 1 from core.modulo_catalogo c where c.modulo = m);"),
-    ("alta: sin aceptación de condiciones", "  insert into core.aceptacion_tos (tenant_id, version, aceptada_por) values (v_tenant, p_version_tos, p_admin);\n", ""),
-    ("alta: aceptación a nombre del superadministrador", "values (v_tenant, p_version_tos, p_admin);", "values (v_tenant, p_version_tos, v_actor);"),
+    ("alta: sin aceptación de condiciones", "  insert into core.aceptacion_tos (tenant_id, version, aceptada_por) values (v_tenant, v_tos, p_admin);\n", ""),
+    ("alta: aceptación a nombre del superadministrador", "values (v_tenant, v_tos, p_admin);", "values (v_tenant, v_tos, v_actor);"),
+    ("alta: versión de condiciones sin recortar", "values (v_tenant, v_tos, p_admin);", "values (v_tenant, p_version_tos, p_admin);"),
+    ("alta: referencia repetida admitida",
+     [("  if exists (select 1 from plataforma.alta a where lower(a.referencia) = lower(v_ref)) then", "  if false then"),
+      ("create unique index alta_referencia_unica on plataforma.alta (lower(referencia));", "create index alta_referencia_unica on plataforma.alta (lower(referencia));")], None),
+    ("alta: referencia única solo con las mismas mayúsculas",
+     [("  if exists (select 1 from plataforma.alta a where lower(a.referencia) = lower(v_ref)) then", "  if exists (select 1 from plataforma.alta a where a.referencia = v_ref) then"),
+      ("create unique index alta_referencia_unica on plataforma.alta (lower(referencia));", "create unique index alta_referencia_unica on plataforma.alta (referencia);")], None),
+    ("alta: sin guardar la referencia", "    insert into plataforma.alta (tenant_id, referencia) values (v_tenant, v_ref);", "    null;"),
+    ("alta: referencia guardada sin recortar", "    insert into plataforma.alta (tenant_id, referencia) values (v_tenant, v_ref);",
+     "    insert into plataforma.alta (tenant_id, referencia) values (v_tenant, p_referencia);"),
+    ("alta: sin detalle en la referencia repetida", "    raise exception 'Ya hay un cliente dado de alta con la referencia %', v_ref\n      using errcode = '23505', detail = 'referencia_de_alta_repetida';\n  end if;",
+     "    raise exception 'Ya hay un cliente dado de alta con la referencia %', v_ref using errcode = '23505';\n  end if;"),
+    ("alta: lista de módulos en dos dimensiones sin comprobar", "  if coalesce(array_ndims(p_modulos), 1) <> 1 or array_position(p_modulos, null) is not null then",
+     "  if array_position(p_modulos, null) is not null then"),
+    ("registro de altas sin RLS", "alter table plataforma.alta enable row level security;\n", ""),
+    ("registro de altas legible por cualquier cliente", "  using ((app.en_mi_tenant(tenant_id) and app.current_rol() = 'admin_tenant') or app.soporte_abierto(tenant_id));", "  using (true);"),
+    ("registro de altas legible por cualquier rol del cliente", "  using ((app.en_mi_tenant(tenant_id) and app.current_rol() = 'admin_tenant') or app.soporte_abierto(tenant_id));",
+     "  using (app.en_mi_tenant(tenant_id) or app.soporte_abierto(tenant_id));"),
+    ("registro de altas modificable", "create trigger solo_insercion_fila before update or delete on plataforma.alta\n  for each row execute function ledger.rechazar_modificacion();\n", ""),
+    ("registro de altas escribible por la API", "grant select on plataforma.alta to authenticated;", "grant select, insert on plataforma.alta to authenticated;\ncreate policy alta_escribir on plataforma.alta for insert to authenticated with check (true);"),
+    ("texto: caracteres de control y de dirección admitidos",
+     "\n     or v ~ '[\\u0001-\\u001F\\u007F-\\u00A0\\u00AD\\u061C\\u1680\\u180E\\u2000-\\u200F\\u2028-\\u202F\\u205F-\\u206F\\u3000\\uFEFF\\uFFF9-\\uFFFB]' then", " then"),
+    ("texto: solo caracteres de control ASCII",
+     "'[\\u0001-\\u001F\\u007F-\\u00A0\\u00AD\\u061C\\u1680\\u180E\\u2000-\\u200F\\u2028-\\u202F\\u205F-\\u206F\\u3000\\uFEFF\\uFFF9-\\uFFFB]'", "'[\\u0001-\\u001F]'"),
+    ("texto: sin recortar antes de medir", "  v text := btrim(p_texto, ' ');", "  v text := p_texto;"),
+    ("texto: sin longitud máxima", "length(v) < p_min or length(v) > p_max", "length(v) < p_min"),
+    ("oferta: aprobar sin exigir cuadrantes", "  if p_decision = 'aprobada' then\n    perform app.exigir_modulo('cuadrantes');\n  end if;\n", ""),
+    ("oferta: exigir cuadrantes también para rechazar", "  if p_decision = 'aprobada' then\n    perform app.exigir_modulo('cuadrantes');\n  end if;\n", "  perform app.exigir_modulo('cuadrantes');\n"),
+    ("vía sin firma leyendo la tabla de módulos por su cuenta", "  if app.modulo_activo_en(v_tenant, 'dispositivo_registrado_obligatorio') then",
+     "  if exists (select 1 from core.modulo_tenant m where m.tenant_id = v_tenant and m.modulo = 'dispositivo_registrado_obligatorio' and m.activo) then"),
+    ("vía sin firma sin la regla del dispositivo obligatorio", "  if app.modulo_activo_en(v_tenant, 'dispositivo_registrado_obligatorio') then", "  if false then"),
+    ("conversión de heredados ejecutable por la API", "grant execute on function plataforma.desactivar_modulo(uuid, text, text) to authenticated;",
+     "grant execute on function plataforma.desactivar_modulo(uuid, text, text), plataforma.migrar_modulos_heredados() to authenticated;"),
     ("alta: rol distinto de admin_tenant", "values (p_admin, v_tenant, 'admin_tenant');", "values (p_admin, v_tenant, 'supervisor');"),
     ("alta: módulos apagados", "select v_tenant, m, true from unnest(v_modulos) m;", "select v_tenant, m, false from unnest(v_modulos) m;"),
     ("alta: sin auditoría", "  perform ledger.registrar_auditoria(v_tenant, ledger.seudonimo_autor(v_tenant, v_actor),\n    'plataforma.alta_cliente',",
      "  perform pg_catalog.concat(v_tenant, ledger.seudonimo_autor(v_tenant, v_actor),\n    'plataforma.alta_cliente',"),
     ("alta: administrador en claro en la auditoría", "                       'admin', ledger.seudonimo_autor(v_tenant, p_admin),", "                       'admin', p_admin,"),
-    ("alta: sin referencia obligatoria", "  if p_referencia is null or length(btrim(p_referencia)) < 3 or length(p_referencia) > 200 then\n    raise exception 'Referencia del alta no válida'",
-     "  if false then\n    raise exception 'Referencia del alta no válida'"),
-    ("módulo: cualquier sesión lo cambia", "  v_actor uuid := plataforma.exigir_superadmin();\n  v_antes boolean;", "  v_actor uuid := auth.uid();\n  v_antes boolean;"),
+    ("alta: sin referencia obligatoria", "plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del alta')", "coalesce(btrim(p_referencia), '')"),
+    ("alta: referencia de menos de tres caracteres", "plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del alta')", "plataforma.texto_limpio(p_referencia, 1, 200, 'Referencia del alta')"),
+    ("módulo: cualquier sesión lo cambia", "  v_actor uuid := plataforma.exigir_superadmin();\n  v_ref text := plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del cambio');",
+     "  v_actor uuid := auth.uid();\n  v_ref text := plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del cambio');"),
     ("módulo: fuera del catálogo", "  if p_modulo is null or not exists (select 1 from core.modulo_catalogo c where c.modulo = p_modulo) then", "  if p_modulo is null then"),
     ("módulo: sin auditoría del cambio", "    case when p_activo then 'plataforma.activar_modulo' else 'plataforma.desactivar_modulo' end,", "    'otra',"),
     ("módulo: sin auditar la orden que no cambia nada", "  perform ledger.registrar_auditoria(p_tenant, ledger.seudonimo_autor(p_tenant, v_actor),\n    case when p_activo",
@@ -75,11 +111,49 @@ MUTANTES = [
     ("módulo: apagar no apaga", "    update core.modulo_tenant set activo = p_activo where tenant_id = p_tenant and modulo = p_modulo;", "    null;"),
     ("módulo: apaga en todos los clientes", "    update core.modulo_tenant set activo = p_activo where tenant_id = p_tenant and modulo = p_modulo;",
      "    update core.modulo_tenant set activo = p_activo where modulo = p_modulo;"),
-    ("módulo: sin referencia obligatoria", "    raise exception 'Referencia del cambio no válida'", "    null; elsif false then raise exception 'Referencia del cambio no válida'"),
+    ("módulo: sin referencia obligatoria", "plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del cambio')", "coalesce(btrim(p_referencia), '')"),
     ("función interna ejecutable por la API", "grant execute on function plataforma.desactivar_modulo(uuid, text, text) to authenticated;",
      "grant execute on function plataforma.desactivar_modulo(uuid, text, text), plataforma.fijar_modulo(uuid, text, boolean, text) to authenticated;"),
     ("operaciones de plataforma para anon", "grant usage on schema plataforma to authenticated;", "grant usage on schema plataforma to authenticated, anon;"),
 ]
+
+
+# Conversión de módulos heredados y carreras: se enfrentan a scripts/db-test-modulos.sh.
+MUTANTES_GUION = [
+    ("heredados: sin traducir nfc_placas", "case m.modulo when 'nfc_placas' then 'placas_nfc' when 'turnos' then 'cuadrantes' else m.modulo end as modulo",
+     "case m.modulo when 'turnos' then 'cuadrantes' else m.modulo end as modulo"),
+    ("heredados: sin traducir turnos", "case m.modulo when 'nfc_placas' then 'placas_nfc' when 'turnos' then 'cuadrantes' else m.modulo end as modulo",
+     "case m.modulo when 'nfc_placas' then 'placas_nfc' else m.modulo end as modulo"),
+    ("heredados: dos filas del mismo módulo, gana la apagada", "select f.modulo, bool_or(f.activo) as activo,", "select f.modulo, bool_and(f.activo) as activo,"),
+    ("heredados: el uso no enciende nada", "             (coalesce(b.declarado, false) or b.usado\n", "             (coalesce(b.declarado, false)\n"),
+    ("heredados: sin dar ofertas a quien tenía cuadrantes", "              or (b.modulo = 'ofertas_turno' and b.declarado is null\n", "              or (false and b.declarado is null\n"),
+    ("heredados: todo encendido a todos", "       where b.declarado is not null or b.usado\n", "       where true or b.usado\n"),
+    ("heredados: una fila apagada sin uso se enciende", "             (coalesce(b.declarado, false) or b.usado\n", "             (b.declarado is not null or b.usado\n"),
+    ("heredados: las filas sin equivalente se quedan", "       where m.tenant_id = t.id and not exists (select 1 from core.modulo_catalogo c where c.modulo = m.modulo)\n      returning 1)",
+     "       where false\n      returning 1)"),
+    ("heredados: sin anotación de la conversión", "      perform ledger.registrar_auditoria(t.id, null, 'plataforma.migrar_modulos',", "      perform pg_catalog.concat(t.id, null, 'plataforma.migrar_modulos',"),
+    ("heredados: anotación sin el estado anterior", "'plataforma.migrar_modulos', 'core.modulo_tenant', v_antes::text,", "'plataforma.migrar_modulos', 'core.modulo_tenant', null,"),
+    ("heredados: anotación sin las bajas", "'bajas_sin_equivalente', v_bajas,", "'bajas_sin_equivalente', '{}'::jsonb,"),
+    ("heredados: anotación sin los motivos", "jsonb_build_object('modulos', v_despues, 'motivos', v_motivos,", "jsonb_build_object('modulos', v_despues, 'motivos', '{}'::jsonb,"),
+    ("heredados: se anota aunque no cambie nada", "    if v_antes <> v_despues then", "    if true then"),
+    ("heredados: la migración no convierte", "  v jsonb := plataforma.migrar_modulos_heredados();", "  v jsonb := '{}';"),
+    ("heredados: clave foránea sin validar", "  on update restrict on delete restrict;", "  on update restrict on delete restrict not valid;"),
+    ("carrera: referencia repetida sin índice único", "create unique index alta_referencia_unica on plataforma.alta (lower(referencia));", "create index alta_referencia_unica on plataforma.alta (lower(referencia));"),
+    ("carrera: referencia repetida con el error crudo", "    insert into plataforma.alta (tenant_id, referencia) values (v_tenant, v_ref);\n  exception when unique_violation then",
+     "    insert into plataforma.alta (tenant_id, referencia) values (v_tenant, v_ref);\n  exception when division_by_zero then"),
+    ("carrera: cuenta repetida con el error crudo", "values (p_admin, v_tenant, 'admin_tenant');\n  exception when unique_violation then", "values (p_admin, v_tenant, 'admin_tenant');\n  exception when division_by_zero then"),
+    ("carrera: cambio concurrente de módulo con el error crudo", "values (p_tenant, p_modulo, p_activo);\n    exception when unique_violation then", "values (p_tenant, p_modulo, p_activo);\n    exception when division_by_zero then"),
+    ("carrera: cambio concurrente de módulo con otro código", "        using errcode = '40001', detail = 'cambio_concurrente_de_modulo';", "        using errcode = '23505', detail = 'cambio_concurrente_de_modulo';"),
+]
+
+
+def aplicar(origen: str, nombre: str, a, b) -> str:
+    pares = a if isinstance(a, list) else [(a, b)]
+    for x, y in pares:
+        if origen.count(x) != 1:
+            raise SystemExit(f"ERROR: el patrón del mutante «{nombre}» aparece {origen.count(x)} veces: {x[:60]!r}")
+        origen = origen.replace(x, y)
+    return origen
 
 
 def sin_puerta(origen: str, funcion: str, modulo: str) -> tuple[str, str]:
@@ -95,21 +169,20 @@ def main():
     filtro = sys.argv[1] if len(sys.argv) > 1 else ""
     casos = []
     for nombre, a, b in MUTANTES:
-        if origen.count(a) != 1:
-            print(f"ERROR: el patrón del mutante «{nombre}» aparece {origen.count(a)} veces")
-            return 2
-        casos.append((nombre, origen.replace(a, b)))
+        casos.append((nombre, aplicar(origen, nombre, a, b), "pgtap"))
     for funcion, modulo in PUERTAS:
         texto, nombre = sin_puerta(origen, funcion, modulo)
-        casos.append((nombre, texto))
+        casos.append((nombre, texto, "pgtap"))
     for funcion in ("dispositivos.borde_provision_claves", "dispositivos.borde_provision_confirmar"):
         ini = origen.index(f"create or replace function {funcion}(")
         linea = "  perform app.exigir_modulo_en(ru.tenant_id, 'placas_nfc');\n"
         pos = origen.index(linea, ini)
-        casos.append((f"sin puerta en {funcion}", origen[:pos] + origen[pos + len(linea):]))
+        casos.append((f"sin puerta en {funcion}", origen[:pos] + origen[pos + len(linea):], "pgtap"))
+    for nombre, a, b in MUTANTES_GUION:
+        casos.append((nombre, aplicar(origen, nombre, a, b), "guion"))
     casos = [c for c in casos if filtro in c[0]]
     vivos = []
-    for nombre, texto in casos:
+    for nombre, texto, prueba in casos:
         with tempfile.TemporaryDirectory() as tmp:
             for f in (REPO / "supabase/migrations").glob("*.sql"):
                 shutil.copy(f, tmp)
@@ -117,10 +190,10 @@ def main():
             Path(tmp).chmod(0o755)
             for f in Path(tmp).iterdir():
                 f.chmod(0o644)
-            r = subprocess.run([str(REPO / "scripts/db-test.sh"), str(REPO / PRUEBA)],
-                               env={"DB_TEST_MIGRACIONES": tmp, "PATH": "/usr/bin:/bin:/usr/local/bin"},
+            orden = [str(REPO / "scripts/db-test.sh"), str(REPO / PRUEBA)] if prueba == "pgtap" else [str(REPO / "scripts/db-test-modulos.sh")]
+            r = subprocess.run(orden, env={"DB_TEST_MIGRACIONES": tmp, "PATH": "/usr/bin:/bin:/usr/local/bin"},
                                capture_output=True, text=True)
-            fallos = [l for l in r.stdout.splitlines() if l.startswith("not ok")]
+            fallos = [l for l in r.stdout.splitlines() if l.startswith("not ok")] + [l for l in r.stderr.splitlines() if l.startswith("FALLO")]
             muerto = r.returncode != 0
             print(f"{'muerto ' if muerto else 'VIVO   '} {nombre}: {len(fallos)} pruebas fallan", flush=True)
             if not muerto:
