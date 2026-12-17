@@ -253,5 +253,22 @@ select alike(tests.pp_intento($$select * from cobro.plan_tenant$$), '42501:%', '
 select alike(tests.pp_intento($$select * from cobro.plan$$), '42501:%', 'ni la lista de planes');
 reset role;
 
+-- ---------------------------------------------------------------------------------------------
+-- 8. Baja programada con cancel_at (fin de permanencia): la suscripción la refleja
+-- ---------------------------------------------------------------------------------------------
+create function tests.pp_sub_cancel(p_id text, p_creado bigint, p_al_final boolean, p_cancela bigint) returns jsonb language sql immutable as $$
+  select jsonb_build_object('id', p_id, 'tipo', 'customer.subscription.updated', 'creado', p_creado, 'livemode', false, 'customer', 'cus_PRUEBAAAA',
+    'suscripcion', jsonb_build_object('id', 'sub_PRUEBAAAA', 'estado', 'active', 'plan', 'profesional', 'modalidad', 'mensual', 'trabajadores', 3,
+      'complementos', '[]'::jsonb, 'asientos_item_id', 'si_PRUEBA1', 'total_centimos', 2900, 'moneda', 'eur',
+      'periodo_inicio', 1800000000, 'periodo_fin', 1802592000, 'cancelar_al_final', p_al_final, 'cancela_en', p_cancela, 'antigua', false)) $$;
+select is((select cancelar_al_final from cobro.suscripcion where tenant_id = tests.id('tenant-a')), false, 'la suscripción de A no tiene baja programada');
+select is((tests.pp_evento(tests.pp_sub_cancel('evt_CANC1', extract(epoch from now())::bigint + 100, false, 1812000000)) ->> 'resultado'), 'aplicado', 'llega un evento con cancel_at (y sin cancel_at_period_end)');
+select is((select cancelar_al_final from cobro.suscripcion where tenant_id = tests.id('tenant-a')), true, 'la suscripción refleja la baja programada');
+select is((select extract(epoch from cancela_en)::bigint from cobro.suscripcion where tenant_id = tests.id('tenant-a')), 1812000000::bigint, 'con su fecha');
+select is((cobro.borde_estado(tests.id('user-admin_tenant-a')) -> 'suscripcion' ->> 'cancelar_al_final')::boolean, true, 'y la pantalla de facturación la recibe');
+select is((select (cobro.borde_estado(tests.id('user-admin_tenant-a')) -> 'suscripcion' ->> 'cancela_en') is not null), true, 'con la fecha de la baja');
+select is((tests.pp_evento(tests.pp_sub_cancel('evt_CANC2', extract(epoch from now())::bigint + 200, false, null)) ->> 'resultado'), 'aplicado', 'al reanudar llega un evento sin baja programada');
+select is((select cancelar_al_final || '/' || coalesce(cancela_en::text, '-') from cobro.suscripcion where tenant_id = tests.id('tenant-a')), 'false/-', 'y la baja programada desaparece');
+
 select * from finish();
 rollback;

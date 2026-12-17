@@ -47,6 +47,8 @@ export interface OpcionesStripe {
   clave: string | undefined;
   fetchFn?: typeof fetch;
   baseUrl?: string;
+  /** Fija la versión de la API (cabecera Stripe-Version), por ejemplo desde el secreto STRIPE_API_VERSION. Sin ella, la de la cuenta. */
+  version?: string;
 }
 
 export interface ClienteStripe {
@@ -66,6 +68,7 @@ export function crearClienteStripe(o: OpcionesStripe): ClienteStripe {
   async function llamar(metodo: 'GET' | 'POST', ruta: string, params?: Record<string, Valor>, idem?: string): Promise<any> {
     const cuerpo = new URLSearchParams(params ? aFormulario(params) : []);
     const cab: Record<string, string> = { Authorization: `Bearer ${o.clave}` };
+    if (o.version) cab['Stripe-Version'] = o.version;
     let url = base + ruta;
     const init: RequestInit = { method: metodo, headers: cab };
     if (metodo === 'GET') {

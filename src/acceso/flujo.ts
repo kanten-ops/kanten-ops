@@ -23,7 +23,9 @@ function guardarCodigo(solicitud: string, codigo: string) {
 
 export async function comprobarAcceso(cliente: ClienteKanten, usuario: string, regenerar = false): Promise<ResultadoAcceso> {
   let a = await miAcceso(cliente);
-  if (a.estado === "sin_rol" || a.modo === "apagada") return { tipo: "seguir", acceso: a };
+  // Un usuario de plataforma (o cualquiera sin empresa) recibe {estado: "sin_rol"} sin factores ni modo: no hay acceso que gestionar.
+  if (a.estado === "sin_rol" || !a.factores) return { tipo: "seguir", acceso: null };
+  if (a.modo === "apagada") return { tipo: "seguir", acceso: a };
   const exige = a.modo === "exigir";
   if (!a.factores.dispositivo || regenerar) {
     const { data } = await cliente.auth.getSession();

@@ -9,3 +9,9 @@ Sin probar: Stripe real y un webhook firmado por Stripe real (`scripts/cobro-e2e
 Para activar: poner los secretos en Supabase (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, KANTEN_APP_URL, KANTEN_COBRO_CRON_SECRET), ejecutar `node scripts/stripe-catalogo.mjs` con la clave de prueba y registrar en Stripe los eventos `customer.subscription.*`, `checkout.session.completed`, `checkout.session.expired` y `checkout.session.async_payment_succeeded`.
 
 Sin probar de la segunda tanda: envío real de los avisos de inactividad (solo se encolan), pg_cron real, estimación de tamaño con datos reales, reactivación con un inicio de sesión real de Supabase Auth, el cupo del asistente en Deno y el panel contra la base real.
+
+Correcciones de la tercera tanda (migración `20270107000100`, D-PRE-30): UPDATE y DELETE con WHERE para pg-safeupdate, usuario de plataforma sin empresa, formas vigentes de `billing_cycle_anchor` y de reanudar una baja, cancelación programada con `cancel_at` reflejada en la suscripción y en Facturación.
+
+Nota sobre la moneda de Stripe Checkout: la sesión abierta en dólares se debe al Adaptive Pricing de la cuenta del propietario, que es un ajuste de la cuenta y no se ha cambiado. El código manda ya `currency: 'eur'` en la sesión de Checkout. Si, con eso, Checkout sigue mostrando dólares, hay que desactivar Adaptive Pricing en el panel de Stripe o enviar `adaptive_pricing[enabled]=false` en la sesión (cambio de código pendiente de decisión del propietario).
+
+Sin probar de esta tanda: las dos llamadas de Stripe contra Stripe real (solo contra el Stripe simulado, que ahora rechaza las formas antiguas; que `cancel_at=''` quite una baja fijada con `cancel_at` es la convención de Stripe para vaciar un parámetro y no lo cita la documentación consultada), el servicio alojado con pg-safeupdate real (solo la vigilancia estática y la de funciones en la base), y el recorrido del usuario de plataforma sin empresa con la sesión real de Supabase.

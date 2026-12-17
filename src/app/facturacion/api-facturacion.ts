@@ -16,6 +16,8 @@ export interface SuscripcionEstado {
   periodo_inicio: string | null;
   periodo_fin: string | null;
   cancelar_al_final: boolean;
+  /** Baja programada a una fecha (cancel_at), por ejemplo el fin de la permanencia. */
+  cancela_en?: string | null;
   permanencia_hasta: string | null;
 }
 

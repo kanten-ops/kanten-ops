@@ -37,6 +37,7 @@ const secretos: Secretos = {
   STRIPE_WEBHOOK_SECRET: Deno.env.get('STRIPE_WEBHOOK_SECRET'),
   KANTEN_APP_URL: Deno.env.get('KANTEN_APP_URL'),
   STRIPE_PORTAL_CONFIG: Deno.env.get('STRIPE_PORTAL_CONFIG'),
+  STRIPE_API_VERSION: Deno.env.get('STRIPE_API_VERSION'), // opcional: fija la cabecera Stripe-Version (por defecto, la de la cuenta)
   KANTEN_COBRO_CRON_SECRET: Deno.env.get('KANTEN_COBRO_CRON_SECRET'),
 };
 // Una cuenta de cobro por entidad vendedora (alias de cobro.mercado.cuenta_cobro).

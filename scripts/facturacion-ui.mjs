@@ -21,18 +21,24 @@ const ahora = Math.floor(Date.now() / 1000);
 const USER = '22222222-2222-4222-8222-222222222222';
 const token = `${b64u({ alg: 'HS256', typ: 'JWT' })}.${b64u({ sub: USER, role: 'authenticated', aal: 'aal2', aud: 'authenticated', exp: ahora + 86400 })}.${'A'.repeat(43)}`;
 const sesion = { access_token: token, refresh_token: 'r', token_type: 'bearer', expires_in: 86400, expires_at: ahora + 86400, user: { id: USER, aud: 'authenticated', email: 'admin@prueba.invalid', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() } };
+const tokenPlataforma = `${b64u({ alg: 'HS256', typ: 'JWT' })}.${b64u({ sub: USER, role: 'authenticated', aal: 'aal2', aud: 'authenticated', kanten_rol: 'superadmin', exp: ahora + 86400 })}.${'A'.repeat(43)}`;
+const sesionPlataforma = { ...sesion, access_token: tokenPlataforma };
 const perfil = (rol) => ({ usuario: USER, rol, mfa: true, tenant: { id: '11111111-1111-4111-8111-111111111111', nombre: 'Empresa de ensayo' }, sedes: [], trabajadores: [], modulos: [] });
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
 
-async function preparar(browser, { rol = 'admin_tenant', estado, ancho = 1100, alto = 900, rpc = {} }) {
+async function preparar(browser, { rol = 'admin_tenant', estado, ancho = 1100, alto = 900, rpc = {}, plataformaSinEmpresa = false }) {
   const ctx = await browser.newContext({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 2 });
-  await ctx.addInitScript(([k, v]) => localStorage.setItem(k, v), ['sb-127-auth-token', JSON.stringify(sesion)]);
+  await ctx.addInitScript(([k, v]) => localStorage.setItem(k, v), ['sb-127-auth-token', JSON.stringify(plataformaSinEmpresa ? sesionPlataforma : sesion)]);
   const peticiones = [];
   await ctx.route(`${SUPA}/**`, async (route) => {
     const req = route.request();
     const url = new URL(req.url());
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
     const json = (status, cuerpo) => route.fulfill({ status, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });
+    // Usuario de plataforma sin empresa, como en el servicio real: mi_perfil responde 42501, mi_acceso solo «sin_rol».
+    if (plataformaSinEmpresa && url.pathname.endsWith('/rpc/mi_perfil')) return json(403, { code: '42501', message: 'Sin permiso', details: null, hint: null });
+    if (plataformaSinEmpresa && url.pathname.endsWith('/rpc/mi_acceso')) return json(200, { estado: 'sin_rol' });
+    if (plataformaSinEmpresa && url.pathname.endsWith('/rpc/plataforma_perfil')) return json(200, { usuario: USER });
     if (url.pathname.endsWith('/rpc/mi_perfil')) return json(200, perfil(rol));
     const nombreRpc = url.pathname.split('/rpc/')[1];
     if (nombreRpc && nombreRpc in rpc) { peticiones.push({ ruta: nombreRpc, ...JSON.parse(req.postData() ?? '{}') }); return json(200, rpc[nombreRpc]); }
@@ -176,6 +182,18 @@ try {
     await pagina.screenshot({ path: `${SALIDA}/3d-prepago-escritorio.png`, fullPage: true });
     await ctx.close();
   }
+  // 3e. Baja programada con cancel_at (fin de la permanencia): la pantalla la refleja con su fecha y ofrece reanudar.
+  {
+    const programada = { ...profesional, suscripcion: { ...profesional.suscripcion, cancelar_al_final: true, cancela_en: '2027-06-17T00:00:00Z' } };
+    const { ctx, pagina } = await preparar(browser, { estado: programada });
+    await pagina.goto(`${APP}/facturacion`);
+    await pagina.getByTestId('cancelacion-programada').waitFor({ timeout: 60000 });
+    const t = await pagina.getByTestId('cancelacion-programada').innerText();
+    ok(/Cancelación programada el/.test(t) && /2027/.test(t) && /permanencia/.test(t), `la cancelación programada por permanencia se ve con su fecha: ${t.slice(0, 80)}`);
+    ok((await pagina.getByRole('button', { name: 'Mantener la suscripción' }).count()) === 1, 'y se ofrece reanudar');
+    await pagina.screenshot({ path: `${SALIDA}/3e-cancelacion-programada.png`, fullPage: true });
+    await ctx.close();
+  }
   // 4. Cancelación del pago y cobro sin configurar.
   {
     const { ctx, pagina } = await preparar(browser, { estado: { ...base, cobro_configurado: false } });
@@ -280,6 +298,20 @@ try {
     ok(!(await m.pagina.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)), 'el panel no desborda a 390 px');
     await m.pagina.screenshot({ path: `${SALIDA}/8-panel-plataforma-movil.png`, fullPage: true });
     await m.ctx.close();
+  }
+  // 9. Superadministrador de plataforma SIN empresa abre /plataforma/gratis con sesión aal2: no se cae (defecto hallado en vivo).
+  {
+    const panel = { politica: { dias_inactividad: 60, dias_aviso: 14, limite_empresas: 200, modo_limite: 'lista_espera', prueba_dias: 30, preguntas_ia_trabajador_mes: 5, exigir_identificador_fiscal: true, alerta_db_pct: 70, alerta_gratis_pct: 80, db_incluida_mb: 8192, coste_db_gb_mes_eur: 0.115, coste_almacen_gb_mes_eur: 0.021 },
+      resumen: { activas: 1, prueba: 0, durmientes: 0, lista_espera: 0, de_pago: 0, limite: 200 }, conversion: [], base: { bytes: 1, incluidos: 8589934592, pct: 0, medido_el: null }, empresas: [], alertas: [] };
+    const { ctx, pagina } = await preparar(browser, { rol: 'superadmin', estado: base, plataformaSinEmpresa: true, rpc: { plataforma_gratis_panel: panel } });
+    const errores = [];
+    pagina.on('pageerror', (e) => errores.push(e.message));
+    await pagina.goto(`${APP}/plataforma/gratis`);
+    await pagina.getByTestId('resumen-gratis').waitFor({ timeout: 90000 });
+    ok(errores.length === 0, `sin errores de página para un usuario de plataforma sin empresa (${errores.join('; ')})`);
+    ok((await pagina.getByText("Cannot read properties of undefined").count()) === 0, 'y sin el error «reading dispositivo»');
+    await pagina.screenshot({ path: `${SALIDA}/9-plataforma-sin-empresa.png`, fullPage: true });
+    await ctx.close();
   }
 } finally {
   await browser.close();

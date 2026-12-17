@@ -174,7 +174,7 @@ function PlanActual({ estado, suscripcion, alCambiar }: { estado: EstadoCobro; s
               <dt className="suave">{T.proximaFactura}</dt>
               <dd style={{ margin: 0 }}>
                 <span className="negrita" data-testid="proxima-factura">{siguiente ? formatoDinero(siguiente.total_recurrente_centimos, moneda) : formatoDinero(suscripcion.total_mensual_centimos, suscripcion.moneda)}</span>{" "}
-                <span className="suave">({T.totalSinIva}) · {suscripcion.cancelar_al_final ? T.finalizaEl : T.renovacion} {fechaLegible(suscripcion.periodo_fin)}</span>
+                <span className="suave">({T.totalSinIva}) · {suscripcion.cancelar_al_final ? T.finalizaEl : T.renovacion} {fechaLegible(suscripcion.cancelar_al_final && suscripcion.cancela_en ? suscripcion.cancela_en : suscripcion.periodo_fin)}</span>
                 <span className="ayuda" style={{ display: "block" }}>{T.proximaFacturaAyuda}</span>
               </dd>
             </>
@@ -187,7 +187,7 @@ function PlanActual({ estado, suscripcion, alCambiar }: { estado: EstadoCobro; s
         </dl>
       ) : null}
       {suscripcion?.origen === "prepago" ? <Aviso tipo="info">{T.prepagoAviso}</Aviso> : null}
-      {suscripcion?.cancelar_al_final ? <Aviso tipo="aviso">{T.cancelaAlFinal}</Aviso> : null}
+      {suscripcion?.cancelar_al_final ? <Aviso tipo="aviso"><span data-testid="cancelacion-programada">{suscripcion.cancela_en ? T.cancelaProgramada.replace("{fecha}", fechaLegible(suscripcion.cancela_en)) : T.cancelaAlFinal}</span></Aviso> : null}
       {suscripcion?.estado === "past_due" ? <Aviso tipo="aviso">El último cobro falló. Actualiza el método de pago desde el portal para no perder los módulos.</Aviso> : null}
       {aviso ? <Aviso tipo="info">{aviso}</Aviso> : null}
       {error ? <Aviso tipo="error">{error}</Aviso> : null}

@@ -66,7 +66,7 @@ function ConfiguracionAcceso() {
   async function exigir() {
     setOcupado(true); setError(""); setMsg("");
     try {
-      if (!acceso?.factores.dispositivo) {
+      if (!acceso?.factores?.dispositivo) {
         await guardarAjustes(cliente, { vinculacion: "avisar" });
         await recargar();
       }

@@ -215,7 +215,7 @@ function SegundoFactor({ cliente, acceso, onListo, onSalir }: { cliente: NonNull
   const llaveOk = soportaLlave();
   const nivel = acceso?.nivel_exigido ?? 2;
   const puedeLlave = llaveOk && nivel !== 3;
-  const puedeAltaLlave = puedeLlave && !acceso?.llave_registrada && !!acceso?.factores.dispositivo;
+  const puedeAltaLlave = puedeLlave && !acceso?.llave_registrada && !!acceso?.factores?.dispositivo;
   const necesitaTotp = nivel >= 3 || !puedeLlave || (!acceso?.llave_registrada && !puedeAltaLlave) || verTotp;
 
   useEffect(() => {

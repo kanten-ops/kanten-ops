@@ -96,7 +96,7 @@ export default function MisDispositivos() {
           <ul className="pila-s" style={{ margin: 0, paddingLeft: 18 }}>{llavesActivas.map((l) => (
             <li key={l.id}>{l.nombre} · alta {fechaHora(l.creada_en)}{l.ultimo_uso ? ` · usada ${fechaHora(l.ultimo_uso)}` : ""} <button className="btn btn-s btn-peligro" disabled={ocupado} onClick={() => void hacer(() => revocarLlave(cliente, l.id), "Llave revocada.")}>Revocar</button></li>))}</ul>
         )}
-        {soportaLlave() && (acceso?.factores.dispositivo || acceso?.factores.totp || acceso?.factores.llave) ? (
+        {soportaLlave() && (acceso?.factores?.dispositivo || acceso?.factores?.totp || acceso?.factores?.llave) ? (
           <button className="btn btn-primario" disabled={ocupado} onClick={() => void hacer(altaLlave, "Llave dada de alta y comprobada.")} data-testid="alta-llave">Dar de alta la llave de este teléfono</button>
         ) : !soportaLlave() ? <p className="suave pequeno">Este navegador no admite llaves del teléfono.</p> : <p className="suave pequeno">Para dar de alta una llave, este móvil debe estar vinculado.</p>}
       </section>

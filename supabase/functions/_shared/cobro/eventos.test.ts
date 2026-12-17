@@ -73,3 +73,12 @@ test('rechaza un evento sin lo imprescindible', () => {
     assert.throws(() => traducirEvento(x), EventoNoValido);
   }
 });
+
+test('una baja programada con cancel_at (fin de permanencia) cuenta como cancelación programada y guarda su fecha', () => {
+  const e = traducirEvento(sub([item(claveAsiento('completo', 'mensual'), 520, 7, true)], { cancel_at_period_end: false, cancel_at: 1800000000 }));
+  assert.equal(e.suscripcion!.cancelar_al_final, true);
+  assert.equal(e.suscripcion!.cancela_en, 1800000000);
+  const sin = traducirEvento(sub([item(claveAsiento('completo', 'mensual'), 520, 7, true)], { cancel_at_period_end: false, cancel_at: null }));
+  assert.equal(sin.suscripcion!.cancelar_al_final, false);
+  assert.equal(sin.suscripcion!.cancela_en, null);
+});

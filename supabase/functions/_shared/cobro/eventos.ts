@@ -24,6 +24,8 @@ export interface EventoAplicable {
     periodo_inicio: number | null;
     periodo_fin: number | null;
     cancelar_al_final: boolean;
+    /** cancel_at de Stripe (segundos Unix): baja programada a una fecha, por ejemplo el fin de la permanencia. */
+    cancela_en: number | null;
     asientos_item_id: string | null;
     /** Suscripción del modelo anterior (precios por centro): no se aplica. */
     antigua: boolean;
@@ -86,7 +88,9 @@ export function traducirEvento(ev: any): EventoAplicable {
       moneda: String(o.currency ?? items[0]?.price?.currency ?? 'eur'),
       periodo_inicio: it0.current_period_start ?? o.current_period_start ?? null,
       periodo_fin: it0.current_period_end ?? o.current_period_end ?? null,
-      cancelar_al_final: o.cancel_at_period_end === true,
+      // Cualquiera de las dos formas de programar la baja cuenta: al final del periodo o en una fecha (cancel_at).
+      cancelar_al_final: o.cancel_at_period_end === true || typeof o.cancel_at === 'number',
+      cancela_en: typeof o.cancel_at === 'number' ? o.cancel_at : null,
       asientos_item_id: asientosItem,
       antigua: antigua && plan === null,
     };

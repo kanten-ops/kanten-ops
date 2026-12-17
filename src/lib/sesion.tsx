@@ -112,7 +112,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
       if (!sinRed()) {
         try {
           const r = await comprobarAcceso(cliente, data.session.user.id);
-          setAcceso(r.acceso && r.acceso.modo !== "apagada" ? r.acceso : null);
+          setAcceso(r.acceso && r.acceso.estado !== "sin_rol" && r.acceso.factores && r.acceso.modo !== "apagada" ? r.acceso : null);
           if (r.tipo === "incompleto") {
             setPerfilCacheado(false);
             setEstado({ fase: "segundo_factor", perfil: null, tieneFactor: !!r.acceso?.llave_registrada, paso: r.paso, acceso: r.acceso, solicitud: r.solicitud, mensaje: r.mensaje });
@@ -202,7 +202,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
   return (
     <Contexto.Provider value={valor}>
       {children}
-      {estado.fase === "lista" && acceso?.factores.dispositivo && acceso.solicitud ? <AvisoDispositivoNuevo /> : null}
+      {estado.fase === "lista" && acceso?.factores?.dispositivo && acceso.solicitud ? <AvisoDispositivoNuevo /> : null}
       {reauth && cliente ? <DialogoReautenticar cliente={cliente} operacion={reauth.operacion} llaveRegistrada={!!acceso?.llave_registrada} onFin={(ok) => { reauth.resolver(ok); setReauth(null); }} /> : null}
     </Contexto.Provider>
   );

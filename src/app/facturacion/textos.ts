@@ -25,6 +25,7 @@ export const T = {
   renovacion: "Próxima renovación",
   finalizaEl: "Finaliza el",
   cancelaAlFinal: "Se cancelará al final del periodo y la empresa pasará al plan Gratis.",
+  cancelaProgramada: "Cancelación programada el {fecha} (fin de la permanencia): la empresa pasará al plan Gratis. Puedes reanudar la suscripción antes de esa fecha.",
   limiteGratis: "Has llegado al límite del plan Gratis. Para dar de alta a más trabajadores o añadir otro centro, pasa a un plan de pago.",
   excesoGratis: "Tienes más trabajadores o centros de los que admite el plan Gratis. No se pierde nada, pero no podrás dar de alta más hasta pasar a un plan de pago.",
   elegirPlan: "Elige tu plan",

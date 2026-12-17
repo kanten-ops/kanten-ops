@@ -67,7 +67,7 @@ function claveStripeDe(d: Dependencias, cuenta: string): string | undefined {
 }
 
 function stripeDe(d: Dependencias, cuenta: string): ClienteStripe {
-  return crearClienteStripe({ clave: claveStripeDe(d, cuenta), fetchFn: d.fetchFn, baseUrl: d.stripeBaseUrl });
+  return crearClienteStripe({ clave: claveStripeDe(d, cuenta), fetchFn: d.fetchFn, baseUrl: d.stripeBaseUrl, version: d.secretos.STRIPE_API_VERSION || undefined });
 }
 
 function errorAResp(e: unknown): Respuesta {
@@ -179,6 +179,8 @@ export async function crearCheckout(token: string | null, cuerpo: unknown, d: De
     const ventana = Math.floor((d.ahora?.() ?? Date.now()) / 1000 / 600);
     const sesion = await stripe.post('/v1/checkout/sessions', {
       mode: prepago ? 'payment' : 'subscription',
+      // Moneda explícita (la del mercado): Adaptive Pricing de la cuenta no debe decidirla por nosotros.
+      currency: pedido.moneda,
       customer,
       client_reference_id: ctx.tenant_id,
       line_items: pedido.lineas.map((l) => ({ price: pr.ids.get(l.lookup_key)!, quantity: l.cantidad })),
@@ -258,7 +260,8 @@ export async function cambiarSuscripcion(token: string | null, cuerpo: unknown, 
     }
     const cambiaIntervalo = modalidadDe(sus.modalidad)?.intervalo !== modalidadDe(nuevo.modalidad)?.intervalo;
     await stripe.post(`/v1/subscriptions/${sus.referencia}`, {
-      items, proration_behavior: 'create_prorations', ...(cambiaIntervalo ? { billing_cycle_anchor: 'now' } : {}),
+      items, proration_behavior: 'create_prorations', // billing_cycle_anchor es un objeto con type en la API vigente (type=now reinicia el ciclo al cambiar de intervalo).
+      ...(cambiaIntervalo ? { billing_cycle_anchor: { type: 'now' } } : {}),
       metadata: { tenant_id: ctx.tenant_id, plan: nuevo.plan, modalidad: nuevo.modalidad, complementos: nuevo.complementos.join(',') },
     }, `kanten-cambio-${ctx.tenant_id}-${await huella(JSON.stringify([nuevo.plan, nuevo.modalidad, nuevo.complementos, nuevo.trabajadores, sus.referencia]))}-${Math.floor(ahora / 1000 / 600)}`);
     // El plan y los módulos cambian cuando llega el evento firmado de Stripe, no antes.
@@ -285,7 +288,10 @@ export async function cancelarSuscripcion(token: string | null, cuerpo: unknown,
     const stripe = stripeDe(d, cuenta);
     const reanudar = (cuerpo as { reanudar?: unknown } | null)?.reanudar === true;
     if (reanudar) {
-      await stripe.post(`/v1/subscriptions/${sus.referencia}`, { cancel_at_period_end: false, cancel_at: '' });
+      // Stripe rechaza cancel_at_period_end y cancel_at en la misma petición. Documentado: cancel_at_period_end=false detiene la baja
+      // programada. Si la baja se programó con cancel_at (fin de permanencia) y sigue fijada, se quita en una segunda petición.
+      const tras = await stripe.post(`/v1/subscriptions/${sus.referencia}`, { cancel_at_period_end: false });
+      if (tras?.cancel_at !== undefined && tras?.cancel_at !== null) await stripe.post(`/v1/subscriptions/${sus.referencia}`, { cancel_at: '' });
       return r(200, { ok: true, reanudada: true });
     }
     const ahora = d.ahora?.() ?? Date.now();

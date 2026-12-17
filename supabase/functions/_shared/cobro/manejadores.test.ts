@@ -25,11 +25,14 @@ const susBase = (o: Record<string, unknown> = {}) => ({
 
 function montar(op: {
   ctx?: ContextoAdmin | null; usuario?: { id: string; mfa: boolean } | null; secretos?: Record<string, string | undefined>;
-  preciosFaltan?: string[]; livemode?: boolean; items?: { id: string; quantity: number; price: { lookup_key: string } }[]; ahora?: number;
+  preciosFaltan?: string[]; livemode?: boolean; items?: { id: string; quantity: number; price: { lookup_key: string } }[]; ahora?: number; cancelAtFijado?: boolean;
 } = {}) {
   const llamadas: Llamada[] = [];
   const dbLlamadas: string[] = [];
   const sesiones: DatosSesion[] = [];
+  // Baja programada con cancel_at (fin de permanencia): cancel_at_period_end=false NO la quita, hace falta cancel_at vacío.
+  const cancelAtInicial = op.cancelAtFijado ? 'sigue' : 'no';
+  let cancelAt: number | null = op.cancelAtFijado ? 1800000000 : null;
   const claves = todasLasLineas().map((l) => l.lookup_key);
   const fetchFn = (async (url: string, init: RequestInit) => {
     const u = new URL(url);
@@ -41,7 +44,15 @@ function montar(op: {
     if (u.pathname === '/v1/customers') j = { id: 'cus_NUEVO', livemode: lv };
     if (u.pathname === '/v1/checkout/sessions') j = { id: 'cs_test_1', url: 'https://checkout.stripe.com/c/pay/cs_test_1', livemode: lv };
     if (u.pathname === '/v1/billing_portal/sessions') j = { id: 'bps_1', url: 'https://billing.stripe.com/p/session/x', livemode: lv };
-    if (u.pathname.startsWith('/v1/subscriptions/')) j = { id: 'sub_ABC', livemode: lv, items: { data: op.items ?? [] } };
+    if (u.pathname.startsWith('/v1/subscriptions/')) {
+      // Reglas de la API vigente de Stripe, comprobadas con la petición real: formas antiguas se rechazan con 422.
+      const rechazo = (m: string) => new Response(JSON.stringify({ error: { type: 'invalid_request_error', message: m } }), { status: 422 });
+      if (cuerpo.has('billing_cycle_anchor')) return rechazo('Invalid billing_cycle_anchor: expected an object with a type field');
+      if (cuerpo.has('cancel_at_period_end') && cuerpo.has('cancel_at')) return rechazo('Received both cancel_at_period_end and cancel_at parameters. Please pass in only one.');
+      if (init.method === 'POST' && cuerpo.get('cancel_at_period_end') === 'false') cancelAt = cancelAtInicial === 'sigue' ? cancelAt : null;
+      if (init.method === 'POST' && cuerpo.get('cancel_at') === '') cancelAt = null;
+      j = { id: 'sub_ABC', livemode: lv, items: { data: op.items ?? [] }, cancel_at: cancelAt };
+    }
     return new Response(JSON.stringify(j), { status: 200 });
   }) as typeof fetch;
   const ctx = op.ctx === undefined ? ctxBase() : op.ctx;
@@ -201,7 +212,8 @@ test('Cambiar de plan: reutiliza la línea de trabajadores si no cambia, sustitu
   assert.equal(res.status, 200);
   const p = m.llamadas.find((l) => l.ruta === '/v1/subscriptions/sub_ABC' && l.metodo === 'POST')!;
   assert.equal(p.cuerpo.get('proration_behavior'), 'create_prorations');
-  assert.equal(p.cuerpo.get('billing_cycle_anchor'), 'now', 'al pasar de mes a año se reinicia el ciclo');
+  assert.equal(p.cuerpo.get('billing_cycle_anchor[type]'), 'now', 'al pasar de mes a año se reinicia el ciclo (objeto con type, no la cadena antigua)');
+  assert.equal(p.cuerpo.has('billing_cycle_anchor'), false);
   assert.equal(p.cuerpo.get('items[0][price]'), `price_${claveAsiento('completo', 'anual')}`);
   assert.equal(p.cuerpo.get('items[0][quantity]'), '7');
   assert.equal(p.cuerpo.get('items[1][price]'), `price_${claveComplemento('api_webhooks', 'anual')}`);
@@ -247,11 +259,24 @@ test('Cancelar: al final del periodo o, si hay permanencia, al terminar esta; y 
   assert.equal(r2.cuerpo.por_permanencia, true);
   assert.equal(con.llamadas.find((l) => l.metodo === 'POST')!.cuerpo.get('cancel_at'), String(Math.floor(hasta.getTime() / 1000)));
   const re = montar({ ctx: ctxBase({ suscripcion_estado: 'active', suscripcion: susBase({ cancelar_al_final: true }) }) });
-  await cancelarSuscripcion('tok', { reanudar: true }, re.d);
-  const q = re.llamadas.find((l) => l.metodo === 'POST')!;
-  assert.equal(q.cuerpo.get('cancel_at_period_end'), 'false');
-  assert.equal(q.cuerpo.get('cancel_at'), '');
+  const rr = await cancelarSuscripcion('tok', { reanudar: true }, re.d);
+  assert.equal(rr.status, 200, 'reanudar no manda cancel_at_period_end y cancel_at a la vez (Stripe lo rechaza con 422)');
+  const posts = re.llamadas.filter((l) => l.metodo === 'POST');
+  assert.equal(posts.length, 1, 'con la baja al final del periodo basta cancel_at_period_end=false');
+  assert.equal(posts[0]!.cuerpo.get('cancel_at_period_end'), 'false');
+  assert.equal(posts[0]!.cuerpo.has('cancel_at'), false);
   assert.equal((await cancelarSuscripcion('tok', {}, montar().d)).cuerpo.error, 'sin_suscripcion');
+});
+
+test('Reanudar una baja programada con cancel_at (fin de permanencia): primero cancel_at_period_end=false y, si sigue fijada, cancel_at vacío en otra petición', async () => {
+  const m = montar({ cancelAtFijado: true, ctx: ctxBase({ suscripcion_estado: 'active', suscripcion: susBase({ cancelar_al_final: true }) }) });
+  const r = await cancelarSuscripcion('tok', { reanudar: true }, m.d);
+  assert.equal(r.status, 200);
+  const posts = m.llamadas.filter((l) => l.metodo === 'POST');
+  assert.equal(posts.length, 2);
+  assert.equal(posts[0]!.cuerpo.get('cancel_at_period_end'), 'false');
+  assert.equal(posts[1]!.cuerpo.get('cancel_at'), '');
+  assert.equal(posts[1]!.cuerpo.has('cancel_at_period_end'), false);
 });
 
 test('Portal: abre la sesión del cliente de Stripe de la empresa y vuelve a /facturacion', async () => {
@@ -379,4 +404,13 @@ test('Webhook: un evento de producción se rechaza y un fallo de la base pide re
   assert.equal((await recibirWebhook(prueba, await firmarCuerpo(prueba, SECRETO_WH, t), m.d)).status, 400);
   const mala = '{no es json';
   assert.equal((await recibirWebhook(mala, await firmarCuerpo(mala, SECRETO_WH, t), m.d)).cuerpo.error, 'evento_no_valido');
+});
+
+test('Checkout manda la moneda del mercado de forma explícita (EUR) y no deja que la decida Adaptive Pricing', async () => {
+  const m = montar();
+  await crearCheckout('tok', { plan: 'profesional', modalidad: 'mensual' }, m.d);
+  assert.equal(sesionStripe(m.llamadas).cuerpo.get('currency'), 'eur');
+  const t = montar();
+  await crearCheckout('tok', { plan: 'esencial', modalidad: 'trienal' }, t.d);
+  assert.equal(sesionStripe(t.llamadas).cuerpo.get('currency'), 'eur', 'también en el pago único');
 });
