@@ -1,7 +1,7 @@
 /* Estilos de conocimiento y asistente. Usan las variables de globals.css (tinta, acento, línea…). */
 .sectores { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
 .chip { flex: none; font: inherit; font-weight: 600; font-size: 13.5px; min-height: 36px; padding: 4px 14px; border-radius: 999px;
-  border: 1.5px solid var(--linea); background: #fff; color: var(--tinta); cursor: pointer; }
+  border: 1.5px solid var(--linea); background: var(--superficie); color: var(--tinta); cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
 .tarjetaRes { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
 .tarjetaRes:hover h2 { text-decoration: underline; }
@@ -9,7 +9,7 @@
 .lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .estadoRed { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--tinta-2); }
 .pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: paso; }
-.paso { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; background: #fff; border: 1.5px solid var(--linea);
+.paso { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; background: var(--superficie); border: 1.5px solid var(--linea);
   border-radius: var(--radio); padding: 12px; font-size: 17px; line-height: 1.5; }
 .paso[data-hecho="true"] { background: var(--acento-suave); border-color: var(--acento); }
 .paso[data-leyendo="true"] { outline: 3px solid var(--info); outline-offset: 2px; }
@@ -19,7 +19,7 @@
 .marcar { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--tinta-2); }
 .avisoNivel { display: flex; flex-direction: column; gap: 4px; }
 .imagenes { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.imagenes img { width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--linea); display: block; background: #fff; }
+.imagenes img { width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--linea); display: block; background: var(--superficie); }
 .fuente { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; font-size: 14px; margin: 0; }
 .fuente dt { font-weight: 700; color: var(--tinta-2); }
 .fuente dd { margin: 0; overflow-wrap: anywhere; }
@@ -28,7 +28,7 @@
 
 /* Chat */
 .chat { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.burbuja { min-width: 0; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--linea); background: #fff; max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
+.burbuja { min-width: 0; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--linea); background: var(--superficie); max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
 .burbujaYo { align-self: flex-end; background: var(--acento-suave); border-color: var(--acento); max-width: 92%; }
 .burbujaAsistente { align-self: stretch; }
 .cita { font-size: 12.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--info-suave); color: var(--info); text-decoration: none; white-space: normal; overflow-wrap: anywhere; max-width: 100%; display: inline-block; border: 1px solid var(--info); }

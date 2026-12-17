@@ -306,3 +306,17 @@ Licencias leídas de los archivos LICENSE de los clones en `/home/user` el 17-12
 | Listas públicas de precios de otros programas | información pública | Usado con cita | `sitio/messages/es.json` (`comparativa.filas`): precios publicados por cada proveedor, con enlace y fecha de consulta. No se usó la propuesta privada de ningún proveedor |
 
 Descartado en el sitio: las maquetas SVG del panel (`docs/diseno_paneles/maquetas`), que sustituyeron las capturas reales, y el cuadrante animado de datos inventados de la portada.
+
+## Base visual y panel de la consola (bloque UI, D-UI-1 a D-UI-8, 17-12-2026)
+
+Licencias leídas de los archivos LICENSE. Este bloque cumple la fila «Sistema de diseño y componentes del panel» de la sección 1 de este catálogo, que estaba en «Adoptar» sin ejecutar.
+
+| Proyecto | Licencia | Decisión | Uso |
+|---|---|---|---|
+| `shadcn-ui/ui` (`apps/v4/registry/new-york-v4/ui`) | MIT | Copiado | 44 componentes en `src/componentes/ui/shadcn/` (accordion, alert, alert-dialog, avatar, badge, breadcrumb, button, button-group, card, chart, checkbox, collapsible, context-menu, dialog, dropdown-menu, empty, field, hover-card, input, input-group, item, kbd, label, menubar, native-select, navigation-menu, pagination, popover, progress, radio-group, scroll-area, select, separator, sheet, skeleton, slider, spinner, switch, table, tabs, textarea, toggle, toggle-group, tooltip). Cada archivo conserva su origen en una línea de cabecera. |
+| Tailwind CSS 4 | MIT | Adoptado sin «preflight» | `src/app/tailwind.css`: solo tema y utilidades, con `important`, para que las pantallas actuales no cambien. Se comprobó píxel a píxel en 28 capturas (D-UI-2). |
+| TanStack Table 8.21.3 | MIT | Adoptado | `TablaDatos`: orden, búsqueda, paginación, columnas visibles y exportación. Se fija la versión 8 y no la 9 porque la 8 es la que documentan shadcn/ui y su guía de tablas (D-UI-3). |
+| Recharts 3.11 | MIT | Adoptado a través del componente chart de shadcn/ui | `graficos.tsx`: barras, líneas, áreas y anillo con colores que cambian con el tema. |
+| MapLibre GL JS | BSD-3-Clause | Reutilizado (ya estaba en el repositorio por el bloque de fichaje) | Mapa de sedes del panel. |
+| `shadcn-ui/ui` bloque `dashboard-01` | MIT | Solo estudiado como referencia de composición | La composición de tarjetas de indicadores, gráfica y tabla del panel se inspira en él; el código del panel es propio. |
+| Bizneo y Kronjop (capturas de `ESTUDIO_CAPTURAS_COMPETENCIA.md`) | Productos comerciales | Solo referencia funcional, sin copiar nada | Sirvieron para decidir qué piezas faltan (galería, sección «Piezas que aún no existen»). |

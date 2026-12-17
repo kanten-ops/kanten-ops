@@ -62,9 +62,9 @@ test("los atajos son únicos y llevan a su entrada", () => {
 
 test("la app tiene cuatro destinos fijos y todo lo demás cuelga de «Más», filtrado por módulo", () => {
   const todo = masApp(TODOS).flatMap((g) => g.destinos.map((d) => d.href)).sort();
-  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/chat", "/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos", "/app/documentos", "/app/formularios", "/app/hojas", "/app/rondas", "/app/tablon", "/app/tareas", "/app/visitas"]);
+  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/chat", "/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos", "/app/documentos", "/app/formularios", "/app/hojas", "/app/panel", "/app/rondas", "/app/tablon", "/app/tareas", "/app/visitas"]);
   const basico = masApp([]).flatMap((g) => g.destinos.map((d) => d.href)).sort();
-  assert.deepEqual(basico, ["/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos"]);
+  assert.deepEqual(basico, ["/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos", "/app/panel"]);
   assert.ok(!masApp([]).some((g) => g.grupo === "Documentos" || g.grupo === "Operaciones" || g.grupo === "Equipo"));
 });
 

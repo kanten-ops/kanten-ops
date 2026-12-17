@@ -24,12 +24,13 @@ export interface EntradaMenu {
   roles?: readonly Rol[];
 }
 
-export const GRUPOS_CONSOLA = ["Planificación", "Personas", "Operaciones", "Equipo y comunicación", "Documentos y nómina", "Conocimiento y asistente", "Ajustes"] as const;
+export const GRUPOS_CONSOLA = ["Panel", "Planificación", "Personas", "Operaciones", "Equipo y comunicación", "Documentos y nómina", "Conocimiento y asistente", "Ajustes"] as const;
 
 const GESTORES: readonly Rol[] = ["admin_tenant", "supervisor"];
 const ASIGNADORES: readonly Rol[] = ["admin_tenant", "supervisor", "dispatcher"];
 
 export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
+  { href: "/consola/panel", texto: "Panel en vivo", icono: "inicio", grupo: "Panel", atajo: "x", palabras: "inicio resumen indicadores presentes gráficos widgets mapa sedes plantilla" },
   { href: "/consola/planificacion", texto: "Planificación", icono: "calendario", grupo: "Planificación", atajo: "p", palabras: "cuadrante turnos rejilla horario semana" },
   { href: "/consola/plantillas", texto: "Plantillas y rotaciones", icono: "nota", grupo: "Planificación", atajo: "l", palabras: "rotación proyectos turnos tipo" },
   { href: "/consola/contadores", texto: "Contadores de horas", icono: "reloj", grupo: "Planificación", atajo: "c", palabras: "bolsa anualización contrato horas" },
@@ -73,6 +74,7 @@ export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
   { href: "/consola/asistente/externo", texto: "Asistente externo", icono: "chat", grupo: "Conocimiento y asistente", modulo: "asistente_ia", roles: ["admin_tenant"], palabras: "ia busqueda fuera internet proveedor clave limites advertencia riesgo" },
   { href: "/consola/sedes", texto: "Sedes y zonas", icono: "sede", grupo: "Ajustes", palabras: "centros ubicaciones geocerca" },
   { href: "/consola/acceso", texto: "Acceso y dispositivos", icono: "candado", grupo: "Ajustes", roles: GESTORES, palabras: "seguridad segundo factor totp llave dispositivos móvil aprobar niveles reautenticación" },
+  { href: "/consola/galeria", texto: "Galería de componentes", icono: "libro", grupo: "Ajustes", atajo: "y", roles: ["admin_tenant"], palabras: "diseño componentes piezas widgets gráficos tablas ejemplos shadcn" },
   { href: "/facturacion", texto: "Facturación", icono: "tarjeta", grupo: "Ajustes", roles: ["admin_tenant"], palabras: "plan suscripción pagos módulos trabajadores precio instalación complementos gratis" },
 ];
 
@@ -84,7 +86,7 @@ export function entradasConsola(c: ContextoMenu): EntradaMenu[] {
 }
 
 /** Con pocas entradas el menú se enseña entero; con muchas, solo la sección activa. La persona puede plegar y desplegar el resto. */
-export const MAX_ENTRADAS_ABIERTO = 15;
+export const MAX_ENTRADAS_ABIERTO = 17;
 export const abiertoPorDefecto = (entradas: readonly EntradaMenu[]): boolean => entradas.length <= MAX_ENTRADAS_ABIERTO;
 
 export interface GrupoMenu { grupo: string; entradas: EntradaMenu[] }
@@ -155,6 +157,9 @@ export const GRUPOS_MAS_APP: readonly { grupo: string; destinos: readonly Destin
     { href: "/app/visitas", texto: "Visitas", icono: "sede", modulo: "visitas" },
     { href: "/app/activos", texto: "Almacén", icono: "puesto", modulo: "activos" },
     { href: "/app/rondas", texto: "Rondas", icono: "candado", modulo: "rondas" },
+  ] },
+  { grupo: "Mi resumen", destinos: [
+    { href: "/app/panel", texto: "Mi panel", icono: "inicio" },
   ] },
   { grupo: "Mi cuenta", destinos: [
     { href: "/app/cuenta", texto: "Cuenta", icono: "usuario" },
