@@ -1,5 +1,5 @@
 // Textos de nómina y de hojas de horas en castellano.
-import type { EstadoHoja, TipoPendiente } from "./tipos.ts";
+import type { EstadoDocumento, EstadoHoja, TipoDocumento, TipoPendiente } from "./tipos.ts";
 
 export const ETIQUETA_PENDIENTE: Record<TipoPendiente, string> = {
   ficha_incompleta: "Ficha de nómina incompleta",
@@ -71,3 +71,12 @@ export function fechaCorta(iso: string): string {
   const [a, m, d] = iso.slice(0, 10).split("-");
   return `${d}/${m}/${a}`;
 }
+
+export const ESTADO_DOC: Record<EstadoDocumento, { texto: string; clase: string }> = {
+  publicado: { texto: "Publicado", clase: "info" },
+  pendiente_firma: { texto: "Pendiente de firma", clase: "aviso" },
+  firmado: { texto: "Firmado", clase: "" },
+  rechazado: { texto: "Rechazado", clase: "error" },
+  anulado: { texto: "Anulado", clase: "neutra" },
+};
+export const TIPO_DOC: Record<TipoDocumento, string> = { nomina: "Nómina", contrato: "Contrato", anexo: "Anexo", certificado: "Certificado", comunicado: "Comunicado", otro: "Otro" };

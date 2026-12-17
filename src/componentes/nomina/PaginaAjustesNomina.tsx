@@ -4,7 +4,7 @@
 // y firma, festivos, recargos a medida, fichas de nómina, pluses y bolsa de horas. Todo es configurable
 // por empresa: Kanten no impone ninguna política.
 import Link from "next/link";
-import { useCallback, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import Aviso from "@/componentes/ui/Aviso";
 import Dialogo from "@/componentes/ui/Dialogo";
 import ModuloNoContratado from "@/componentes/ui/ModuloNoContratado";
@@ -13,18 +13,12 @@ import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { nomina } from "@/nomina/api-nomina";
 import { fechaCorta, horasMin } from "@/nomina/textos";
+import CalendarioOficial, { Planificador } from "./AjustesAmpliados";
+import { Seccion } from "./Seccion";
 import type { ConfigNomina, Festivo, FichaNomina, PlusNomina, ReglaRecargo, SaldoBolsa } from "@/nomina/tipos";
 
 const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
-function Seccion({ id, titulo, ayuda, children }: { id: string; titulo: string; ayuda?: string; children: ReactNode }) {
-  return (
-    <section id={id} className="tarjeta pila" aria-labelledby={`${id}-t`} style={{ scrollMarginTop: 16 }}>
-      <div><h2 id={`${id}-t`} style={{ margin: 0 }}>{titulo}</h2>{ayuda ? <p className="suave" style={{ margin: "4px 0 0" }}>{ayuda}</p> : null}</div>
-      {children}
-    </section>
-  );
-}
 
 export default function PaginaAjustesNomina() {
   const { perfil } = useSesionLista();
@@ -46,17 +40,19 @@ function Ajustes() {
     <>
       <div className="cabecera-pagina"><h1>Ajustes de nómina</h1><div className="espacio" /><Link className="btn" href="/consola/nomina">Volver a Nómina</Link></div>
       <nav className="fila-envuelta" aria-label="Apartados">
-        {[["jornada", "Jornada y recargos"], ["tolerancias", "Tolerancias y descuento"], ["compensacion", "Compensación y cierre"], ["gestoria", "Gestoría y firma"], ["festivos", "Festivos"], ["reglas", "Recargos a medida"], ["fichas", "Fichas"], ["pluses", "Pluses"], ["bolsa", "Bolsa de horas"]].map(([id, t]) => <a key={id} className="btn btn-s" href={`#${id}`}>{t}</a>)}
+        {[["jornada", "Jornada y recargos"], ["tolerancias", "Tolerancias y descuento"], ["compensacion", "Compensación y cierre"], ["gestoria", "Gestoría y firma"], ["festivos", "Festivos"], ["calendario", "Calendario oficial"], ["reglas", "Recargos a medida"], ["fichas", "Fichas"], ["pluses", "Pluses"], ["bolsa", "Bolsa de horas"], ["planificador", "Planificador"]].map(([id, t]) => <a key={id} className="btn btn-s" href={`#${id}`}>{t}</a>)}
       </nav>
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
       {ok ? <Aviso tipo="ok">{ok}</Aviso> : null}
       {cfg ? <FormConfig cfg={cfg} onGuardado={(c) => { setCfg(c); setOk("Ajustes guardados."); setError(""); }} onError={setError} /> : <p role="status" className="suave">Cargando…</p>}
       <TolerSede />
       <Festivos />
+      <CalendarioOficial />
       <Reglas />
       <Fichas />
       <Pluses />
       <Bolsa />
+      <Planificador />
     </>
   );
 }

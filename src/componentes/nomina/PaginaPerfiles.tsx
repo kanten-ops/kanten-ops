@@ -12,7 +12,7 @@ import ModuloNoContratado from "@/componentes/ui/ModuloNoContratado";
 import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { nomina } from "@/nomina/api-nomina";
-import { CAMPOS_CONCEPTO, CAMPOS_FIJOS, ORIGEN_PERFIL } from "@/nomina/textos";
+import { CAMPOS_CONCEPTO, CAMPOS_FIJOS, fechaCorta, ORIGEN_PERFIL } from "@/nomina/textos";
 import type { ColumnaFija, Concepto, FormatoCantidad, PerfilExport } from "@/nomina/tipos";
 
 const PREFIJOS = [["ausencia", "Ausencia (días), con la categoría"], ["plus", "Plus o concepto manual, con su código"], ["recargo", "Recargo a medida (minutos), con su código"]] as const;
@@ -40,7 +40,16 @@ export default function PaginaPerfiles() {
               <td>{ORIGEN_PERFIL[p.plantilla_origen]}</td>
               <td>{p.filas === "por_empleado" ? "Una fila por persona" : "Una fila por persona y concepto"}<div className="ayuda">{p.conceptos.length} conceptos · separador «{p.separador === "\t" ? "tabulador" : p.separador}» · decimal «{p.decimal_sep}»</div></td>
               <td>{p.formato === "ambos" ? "Excel y CSV" : p.formato === "xlsx" ? "Excel" : "CSV"}</td>
-              <td>{p.verificado ? <span className="insignia">Verificado</span> : <span className="insignia aviso">Sin verificar</span>}{p.activo ? null : <span className="insignia neutra">Oculto</span>}</td>
+              <td>{p.verificado ? <span className="insignia">Verificado</span> : <span className="insignia aviso">Sin verificar</span>}{p.activo ? null : <span className="insignia neutra">Oculto</span>}
+                {p.verificacion?.hallazgo ? (
+                  <details style={{ maxWidth: 360, marginTop: 6 }} data-testid="verificacion-fabricante">
+                    <summary>Qué dice el fabricante</summary>
+                    <p className="ayuda" style={{ margin: "4px 0" }}>{p.verificacion.hallazgo}</p>
+                    {p.verificacion.fuentes?.length ? <ul className="ayuda" style={{ margin: "4px 0", paddingLeft: 18 }}>{p.verificacion.fuentes.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noreferrer">{f.titulo}</a></li>)}</ul> : <p className="ayuda" style={{ margin: "4px 0" }}>Sin documentación del fabricante localizada.</p>}
+                    {p.verificacion.accion ? <p className="ayuda" style={{ margin: "4px 0" }}><strong>Qué hacer:</strong> {p.verificacion.accion}</p> : null}
+                    {p.verificacion.leido_el ? <p className="ayuda" style={{ margin: "4px 0" }}>Leído el {fechaCorta(p.verificacion.leido_el)}.</p> : null}
+                  </details>
+                ) : null}</td>
               <td className="fila"><button className="btn btn-s" onClick={() => setEdit(p)}>Editar</button>
                 <button className="btn btn-s btn-peligro" onClick={() => void nomina.borrarPerfil(cliente, p.id).then(cargar).catch((e: Error) => setError(e.message))}>Borrar</button></td></tr>
           ))}</tbody></table>

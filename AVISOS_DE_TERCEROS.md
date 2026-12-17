@@ -33,19 +33,23 @@ Kanten Ops usa las siguientes obras de terceros bajo licencias permisivas. Se co
 
 | Obra | Licencia | Aviso de copyright | Uso en Kanten |
 |---|---|---|---|
-| exceljs 4.4.0 (`exceljs/exceljs`) | MIT | Copyright (c) 2014-2019 Guyon Roche | Dependencia: genera el Excel de variables de nómina en el navegador (`src/nomina/exportar.ts`). |
 | pdfmake 0.3.16 (`bpampuch/pdfmake`) | MIT | Copyright (c) 2014-2015 bpampuch, 2016-2026 liborm85 | Dependencia: genera el PDF de la hoja de horas en el navegador (`src/nomina/hoja-pdf.ts`). Incluye las fuentes Roboto en su sistema de archivos virtual (Apache-2.0 según su distribución; licencia de las fuentes sin verificar en este repositorio). |
 | signature_pad 5.1.9 (`szimek/signature_pad`) | MIT | Copyright (c) 2018 Szymon Nowak | Dependencia: captura de la firma manuscrita (`src/componentes/nomina/LienzoFirma.tsx`). |
-| pako 1.0.11 (vía jszip, vía exceljs) | MIT AND Zlib | Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn; zlib Copyright (C) 1995-2013 Jean-loup Gailly y Mark Adler | Dependencia transitiva de exceljs. |
 | bbalet/jorani (`legacy/application/models/Dayoffs_model.php`, `Overtime_model.php`, `Entitleddays_model.php`) | MIT | Copyright (c) 2012-2026, Benjamin BALET | Solo se adaptó el modelo de datos de festivos (día completo, mañana o tarde, por contrato) a `nomina.festivo` y la idea de aceptar o rechazar horas extra a `nomina.compensacion`. No se copió código PHP. |
 
+| jszip 3.10.1 (`Stuk/jszip`) | MIT (doble licencia MIT o GPL-3.0; se elige MIT) | Copyright (c) 2009-2016 Stuart Knightley, David Duponchel, Franz Buchinger, António Afonso | Dependencia directa (ya llegaba por exceljs): abre los .docx y .odt de un contrato subido para extraer su texto (`src/nomina/extraer-texto.ts`). |
+| pdfjs-dist 4.10.38 (`mozilla/pdf.js`) | Apache-2.0 | Copyright (c) Mozilla Foundation y colaboradores de PDF.js | Dependencia: extrae el texto de un contrato en PDF con capa de texto (`src/nomina/extraer-texto.ts`), con carga diferida. Su opcional `@napi-rs/canvas` no se usa. |
+| Relación de fiestas laborales (BOE-A-2025-21667 y BOE-A-2026-21254) | Reutilización de la información del BOE, licencia tipo de la Agencia Estatal BOE de 27-06-2024 (https://www.boe.es/informacion/aviso_legal/) | «Basado en datos de la Agencia Estatal Boletín Oficial del Estado» | Datos, no código: las fechas y nombres de las fiestas por comunidad (`src/nomina/calendarios/boe-2026.json`, `boe-2027.json`), reordenados por comunidad con `scripts/calendario/generar-calendario-boe.mjs`. Se cita la fuente y la fecha de actualización, no se altera el sentido y se avisa de la adaptación. |
+
 `unzipper` (dependencia de exceljs) se sustituye por un paquete propio mínimo, `vendor/unzipper-stub`, porque solo lo usa el lector por flujos que Kanten no usa y arrastraba `buffers`, un paquete sin licencia declarada.
+El Excel (inventario, nómina e informe de horas) lo escribe y lee un único módulo propio sin dependencias, `src/lib/xlsx.ts` (D-REJ-12).
 
 ## Estudiadas y no copiadas
 
 `documenso/documenso`, `docusealco/docuseal`, `LibreSign/libresign` y `opensignlabs/opensign` (AGPL-3.0) y `frappe/hrms` (GPL-3.0): solo se leyeron para entender el flujo de firma, los recordatorios y la compensación de horas extra. No se ha copiado ni adaptado ningún código suyo. `vbuch/node-signpdf` (MIT) y `MatthiasValvekens/pyHanko` (MIT): estudiados como diseño de la firma PAdES y del sello de tiempo RFC 3161; no se ha incorporado código.
 ## Planificación completa (bloque rejilla)
 
+- **react-calendar-timeline** (MIT), Copyright Marius Andra y Namespace OÜ. https://github.com/namespace-ee/react-calendar-timeline. De `src/lib/utility/calendar.tsx` se estudiaron la correspondencia tiempo-píxel, el apilado de elementos solapados en carriles, las marcas de escala y el ajuste al arrastrar; `src/planificacion/linea-tiempo.ts` es una reescritura sin código copiado.
 - **Timefold Solver y Timefold Quickstarts** (Apache License 2.0), Copyright Timefold BV. https://github.com/TimefoldAI/timefold-quickstarts. Del ejemplo de turnos de empleados se tomó el conjunto de restricciones (duras y blandas) como modelo; `src/planificacion/solver/` es una reescritura en TypeScript, sin código copiado.
 - **Jorani** (MIT), Copyright (c) Benjamin BALET. https://github.com/jorani/jorani. De su gestión de ausencias se tomó el modelo (tipos, derechos con arrastre, media jornada, festivos); está escrito de nuevo en SQL, sin código copiado.
 - **@dnd-kit/core** (MIT), Copyright (c) 2021 Claudéric Demers. https://github.com/clauderic/dnd-kit. Dependencia ya existente que sigue usándose para arrastrar turnos.

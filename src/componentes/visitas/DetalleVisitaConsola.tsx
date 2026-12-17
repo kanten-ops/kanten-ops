@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import Aviso from "@/componentes/ui/Aviso";
 import InformeVista from "./InformeVista";
 import { estilos } from "@/componentes/activos/comun";
+import { useAlmacen } from "@/componentes/activos/useAlmacen";
 import { leer, llamar } from "@/lib/api";
 import { useDatosConsola } from "@/lib/datos-consola";
 import { useCargaDiferida } from "@/lib/efectos";
@@ -16,6 +17,7 @@ import type { InformePublico, VisitaFila } from "@/activos/tipos";
 function Detalle() {
   const id = useSearchParams().get("id") ?? "";
   const { cliente, perfil } = useSesionLista();
+  const almacen = useAlmacen();
   const { trabajadores } = useDatosConsola();
   const [v, setV] = useState<VisitaFila | null | "no">(null);
   const [informe, setInforme] = useState<InformePublico | null>(null);
@@ -77,7 +79,7 @@ function Detalle() {
           {verif ? <div className={estilos.sello} data-ok={verif.integro ? "1" : "0"} role="status">{verif.integro ? "Íntegro: la huella coincide con el libro." : `Alterado: ${verif.motivos.join(", ")}`}</div> : null}
         </section>
       ) : null}
-      {informe && token ? <InformeVista informe={informe} token={token} urlPublica={publica} cargarArchivo={async (aid) => (await cliente.schema("pub_visitas").rpc("archivo", { p_token: token, p_id: aid })).data as string | null} /> : null}
+      {informe && token ? <InformeVista informe={informe} token={token} urlPublica={publica} cargarArchivo={async (aid) => { const r = await almacen.leer(aid); return r?.integro ? r.src : null; }} /> : null}
     </div>
   );
 }

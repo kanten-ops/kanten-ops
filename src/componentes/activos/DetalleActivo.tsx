@@ -16,13 +16,16 @@ import EtiquetaQr from "./EtiquetaQr";
 import { FormAcuse, FormDevolucion, FormEntrada, FormEstado, FormIncidencia, FormResolver, FormSalida, type Ejecutar, type TrabajadorOpcion } from "./Formularios";
 import { useBandejaOpcional } from "./ProveedorBandeja";
 import { ArchivoImg, Estado, estilos, useDatosActivos } from "./comun";
+import { useAlmacen } from "./useAlmacen";
+import { FormCancelarReserva, FormEntregarReserva, FormReserva, ListaReservas } from "./Reservas";
 
 type Modo = "consola" | "app";
-type Dialogos = null | "entrada" | "salida" | "incidencia" | "estado" | { devolver: string } | { acuse: string } | { resolver: string } | { firmas: MovimientoFila };
+type Dialogos = null | "entrada" | "salida" | "reservar" | { cancelarReserva: string } | { entregarReserva: string } | "incidencia" | "estado" | { devolver: string } | { acuse: string } | { resolver: string } | { firmas: MovimientoFila };
 
 function Detalle({ modo }: { modo: Modo }) {
   const { perfil, cliente } = useSesionLista();
   const bandeja = useBandejaOpcional();
+  const almacen = useAlmacen();
   const codigo = (useSearchParams().get("c") ?? "").toUpperCase();
   const ficha = perfil.trabajadores[0] ?? null;
   const [sedeId, setSedeId] = useState<string | null>(modo === "app" ? ficha?.sede_id ?? null : null);
@@ -67,8 +70,8 @@ function Detalle({ modo }: { modo: Modo }) {
   // En la app todo pasa por la bandeja sin red; en la consola se llama directamente.
   const ejecutar: Ejecutar = useMemo(() => async (fn, args, etiqueta, ambito) => {
     if (modo === "app" && bandeja) { await bandeja.encolar({ ambito, fn, args, etiqueta }); return; }
-    await llamar(cliente, fn, args);
-  }, [modo, bandeja, cliente]);
+    await almacen.llamar(fn, args);
+  }, [modo, bandeja, almacen]);
   const alHecho = useCallback((texto: string) => () => {
     setDialogo(null);
     setAviso(modo === "app" && !bandeja?.conRed ? `${texto} Guardado en el móvil: se enviará al volver la red.` : texto);
@@ -86,7 +89,7 @@ function Detalle({ modo }: { modo: Modo }) {
   }
   async function hojaPdf(m: MovimientoFila) {
     if (!activo) return;
-    const firma = async (id: string | null) => (id ? await llamar<string | null>(cliente, "act_archivo", { p_id: id }) : null);
+    const firma = async (id: string | null) => (id ? (await almacen.leer(id))?.src ?? null : null);
     const [fe, fr] = await Promise.all([firma(m.firma_entrega_id), firma(m.firma_recibe_id)]);
     const base: DatosHoja = {
       empresa: perfil.tenant.nombre, sede: perfil.sedes.find((s) => s.id === activo.sede_id)?.nombre ?? "", fecha: fechaCorta(m.fecha), hora: hora(m.fecha),
@@ -112,6 +115,7 @@ function Detalle({ modo }: { modo: Modo }) {
   const prestamosAbiertos = datos.prestamos.filter((p) => p.activo_id === activo.id && p.estado === "abierto");
   const mios = prestamosAbiertos.filter((p) => (esOperario ? p.mio : true));
   const incidencias = datos.incidencias.filter((i) => i.activo_id === activo.id);
+  const reservasActivo = datos.reservas.filter((r) => r.activo_id === activo.id && (r.estado === "reservada" || r.estado === "en_curso"));
   const fueraDeServicio = ["averia", "danado", "mantenimiento", "perdido", "baja"].includes(activo.estado);
   const abierto = (d: Dialogos) => (typeof d === "object" && d !== null ? d : null);
   const dd = abierto(dialogo);
@@ -143,6 +147,7 @@ function Detalle({ modo }: { modo: Modo }) {
 
       <div className={estilos.acciones} data-testid="acciones-activo">
         <button className="btn btn-primario" onClick={() => setDialogo("salida")} disabled={fueraDeServicio || activo.disponible <= 0}>Salida o préstamo</button>
+        <button className="btn" onClick={() => setDialogo("reservar")} disabled={fueraDeServicio} data-testid="boton-reservar">Reservar</button>
         <button className="btn" onClick={() => setDialogo("entrada")}>Entrada</button>
         <button className="btn btn-peligro" onClick={() => setDialogo("incidencia")}>Parte de avería, daño o pérdida</button>
         {modo === "consola" && gestiona ? <button className="btn" onClick={() => setDialogo("estado")}>Estado y ubicación</button> : null}
@@ -162,6 +167,11 @@ function Detalle({ modo }: { modo: Modo }) {
             {(esOperario ? p.mio : true) ? <button className="btn btn-primario btn-s" onClick={() => setDialogo({ devolver: p.id })}>Devolver</button> : null}
           </div>
         ))}
+      </section>
+
+      <section className="tarjeta pila-s" aria-labelledby="h-reservas">
+        <h2 id="h-reservas" style={{ margin: 0 }}>Reservas</h2>
+        <ListaReservas reservas={reservasActivo} puedeCancelar={() => true} puedeEntregar alCancelar={(r) => setDialogo({ cancelarReserva: r.id })} alEntregar={(r) => setDialogo({ entregarReserva: r.id })} vacio="Sin reservas próximas." />
       </section>
 
       <section className="tarjeta pila-s" aria-labelledby="h-partes">
@@ -203,6 +213,9 @@ function Detalle({ modo }: { modo: Modo }) {
       ) : null}
 
       {dialogo === "entrada" ? <FormEntrada activo={activo} ubicaciones={datos.ubicaciones} miNombre={miNombre} exigirFirmas={exigirFirmas} ejecutar={ejecutar} onCerrar={() => setDialogo(null)} onHecho={alHecho("Entrada registrada.")} /> : null}
+      {dialogo === "reservar" ? <FormReserva activo={activo} trabajadores={trabajadores} esOperario={esOperario} ejecutar={ejecutar} onCerrar={() => setDialogo(null)} onHecho={alHecho("Reserva registrada.")} /> : null}
+      {dd && "cancelarReserva" in dd ? (() => { const r = datos.reservas.find((x) => x.id === dd.cancelarReserva); return r ? <FormCancelarReserva reserva={r} ejecutar={ejecutar} onCerrar={() => setDialogo(null)} onHecho={alHecho("Reserva cancelada.")} /> : null; })() : null}
+      {dd && "entregarReserva" in dd ? (() => { const r = datos.reservas.find((x) => x.id === dd.entregarReserva); return r ? <FormEntregarReserva reserva={r} exigirFirmas={exigirFirmas} ejecutar={ejecutar} onCerrar={() => setDialogo(null)} onHecho={alHecho("Reserva entregada.")} /> : null; })() : null}
       {dialogo === "salida" ? <FormSalida activo={activo} trabajadores={trabajadores} esOperario={esOperario} miNombre={miNombre} exigirFirmas={exigirFirmas} ejecutar={ejecutar} onCerrar={() => setDialogo(null)} onHecho={alHecho("Préstamo registrado.")} /> : null}
       {dialogo === "incidencia" ? <FormIncidencia activo={activo} miNombre={miNombre} exigirFirmas={exigirFirmas} ejecutar={ejecutar} onCerrar={() => setDialogo(null)} onHecho={alHecho("Parte enviado.")} /> : null}
       {dialogo === "estado" ? <FormEstado activo={activo} ubicaciones={datos.ubicaciones} ejecutar={ejecutar} onCerrar={() => setDialogo(null)} onHecho={alHecho("Cambios guardados.")} /> : null}

@@ -16,7 +16,7 @@ import { TOTP_ADMIN_A, totp } from "./totp.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
-const ExcelJS = require("exceljs");
+const { leerXlsx } = await import("../../src/lib/xlsx.ts");
 
 const BASE = process.env.E2E_APP ?? "http://localhost:3600";
 const SALIDA = process.env.E2E_CAPTURAS ?? "/tmp/claude-0/s/079110742797/scratchpad/nomina-capturas";
@@ -165,13 +165,11 @@ try {
   await admin.getByTestId("panel-exportar").waitFor();
   await admin.getByLabel("Perfil").selectOption({ label: "Genérico por empleado" });
   const xlsx = await descargaDe(admin, () => admin.getByRole("button", { name: "Excel" }).click());
-  const libro = new ExcelJS.Workbook();
-  await libro.xlsx.load(xlsx.bytes);
-  const hoja = libro.worksheets[0];
-  const cab = hoja.getRow(1).values.slice(1);
+  const [hoja] = await leerXlsx(new Uint8Array(xlsx.bytes));
+  const cab = hoja.filas[0];
   ok(cab[0] === "Código empleado" && cab.includes("Horas extra"), `Excel: cabecera con los títulos del perfil (${cab.slice(0, 4).join(" | ")}...)`);
-  const filaExcel = hoja.getRows(2, hoja.rowCount - 1).find((f) => f.getCell(2).value === "Ana Ruiz (ejemplo)");
-  ok(filaExcel && typeof filaExcel.getCell(5).value === "number", "Excel: las cantidades son números, no texto");
+  const filaExcel = hoja.filas.slice(1).find((f) => f[1] === "Ana Ruiz (ejemplo)");
+  ok(filaExcel && typeof filaExcel[4] === "number", "Excel: las cantidades son números, no texto");
   const csv = await descargaDe(admin, () => admin.getByRole("button", { name: "CSV" }).click());
   const textoCsv = csv.bytes.toString("utf8");
   ok(textoCsv.startsWith("\uFEFF") && textoCsv.includes(";") && /Ana Ruiz \(ejemplo\);/.test(textoCsv), "CSV: UTF-8 con marca, separador punto y coma y nombres descifrados");

@@ -356,7 +356,7 @@ async function paginaPago(req, res, url) {
 cargarUsuarios();
 const conf = join(tmpdir(), `postgrest-${DB}.conf`);
 writeFileSync(conf, [
-  `db-uri = "postgres://authenticator@localhost:${PG_PUERTO}/${DB}"`, `db-schemas = "api"`, `db-anon-role = "anon"`,
+  `db-uri = "postgres://authenticator@localhost:${PG_PUERTO}/${DB}"`, `db-schemas = "${process.env.E2E_DB_SCHEMAS ?? "api"}"`, `db-anon-role = "anon"`,
   `jwt-secret = "${SECRETO_JWT}"`, `server-port = ${PUERTO_REST}`, `server-host = "127.0.0.1"`, `db-pool = 8`, `log-level = "warn"`,
 ].join("\n"));
 const rest = spawn(POSTGREST, [conf], { stdio: "inherit" });

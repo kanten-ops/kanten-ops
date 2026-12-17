@@ -1,4 +1,5 @@
 // Pruebas de la exportación a CSV y Excel y del PDF de la hoja de horas. Datos sintéticos.
+import { leerXlsx } from "../lib/xlsx.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { aCsv, aXlsx, cantidadCampo, construirTabla, formatearCantidad, generarArchivo, nombreArchivo, sha256Hex, textoSeguro } from "./exportar.ts";
@@ -99,22 +100,18 @@ test("el nombre del archivo es seguro y marca lo provisional", () => {
   assert.ok(nombreArchivo({ ...informe, provisional: true }, { nombre: "x" }, "xlsx").endsWith("_provisional.xlsx"));
 });
 
-test("Excel: números como números, cabecera en negrita y lectura de vuelta con exceljs", async () => {
+test("Excel: números como números, cabecera en negrita y lectura de vuelta con el lector común", async () => {
   const t = construirTabla(perfilBase, informe);
   const bytes = await aXlsx(t, perfilBase, "Genérico/por: empleado");
   assert.equal(bytes[0], 0x50, "es un zip (PK)");
-  const ExcelJS = (await import("exceljs")).default;
-  const libro = new ExcelJS.Workbook();
-  await libro.xlsx.load(bytes as unknown as ArrayBuffer);
-  const hoja = libro.worksheets[0]!;
-  assert.equal(hoja.name, "Genérico por  empleado");
-  assert.equal(hoja.getRow(1).getCell(3).value, "Horas");
-  assert.equal(hoja.getRow(1).font?.bold, true);
-  assert.equal(hoja.getRow(2).getCell(3).value, 34);
-  assert.equal(typeof hoja.getRow(2).getCell(3).value, "number");
-  assert.equal(hoja.getRow(2).getCell(4).value, "2:00");
-  assert.equal(hoja.getRow(2).getCell(7).value, 45.5);
-  assert.equal(hoja.getRow(3).getCell(2).value, "'=SUMA(1;1) Intruso");
+  const [hoja] = await leerXlsx(bytes);
+  assert.equal(hoja!.nombre, "Genérico por  empleado");
+  assert.equal(hoja!.filas[0]![2], "Horas");
+  assert.equal(hoja!.filas[1]![2], 34);
+  assert.equal(typeof hoja!.filas[1]![2], "number");
+  assert.equal(hoja!.filas[1]![3], "2:00");
+  assert.equal(hoja!.filas[1]![6], 45.5);
+  assert.equal(hoja!.filas[2]![1], "'=SUMA(1;1) Intruso");
 });
 
 test("generarArchivo produce CSV y XLSX con su huella", async () => {

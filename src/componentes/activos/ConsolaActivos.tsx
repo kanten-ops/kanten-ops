@@ -10,18 +10,24 @@ import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { descargar, nombreSeguro } from "@/activos/descarga";
 import { fechaCorta, fechaHora } from "@/activos/formato";
-import { filasParaImportar, inventarioACsv, inventarioAXlsx, leerInventarioDeArchivo, type ResultadoLectura } from "@/activos/inventario";
+import { filasParaImportar, inventarioACsv, inventarioAXlsx, leerLibroDeArchivo, type LibroLeido } from "@/activos/inventario";
 import { docEtiquetas, docHojaCombinada, docHojaEntrada, docHojaIncidencia, docHojaSalida, docInventario, generarPdf } from "@/activos/pdf";
 import { ESTADOS_ACTIVO, ROTULO_ESTADO, ROTULO_TIPO_CORTO, type FilaSeguimiento, type MovimientoFila } from "@/activos/tipos";
 import { FormAlta, type Ejecutar } from "./Formularios";
+import { FormCancelarReserva, FormEntregarReserva, FormReserva, ListaReservas } from "./Reservas";
 import { Estado, estilos, useDatosActivos } from "./comun";
+import { useAlmacen } from "./useAlmacen";
 
-type Pestana = "inventario" | "prestamos" | "partes" | "seguimiento" | "datos";
-const PESTANAS: [Pestana, string][] = [["inventario", "Inventario"], ["prestamos", "Préstamos"], ["partes", "Partes de incidencia"], ["seguimiento", "Seguimiento mensual"], ["datos", "Importar y exportar"]];
+interface ResultadoMovimientos { importadas: number; prestamos: number; incidencias: number; omitidas: { fila: number; motivo: string }[]; simulado: boolean }
+type Pestana = "inventario" | "prestamos" | "reservas" | "partes" | "seguimiento" | "datos";
+const PESTANAS: [Pestana, string][] = [["inventario", "Inventario"], ["prestamos", "Préstamos"], ["reservas", "Reservas"], ["partes", "Partes de incidencia"], ["seguimiento", "Seguimiento mensual"], ["datos", "Importar y exportar"]];
 
 export default function ConsolaActivos() {
   const { perfil, cliente } = useSesionLista();
-  const { sedeId, sedes } = useDatosConsola();
+  const { sedeId, sedes, trabajadores } = useDatosConsola();
+  const [dlgReserva, setDlgReserva] = useState<null | "nueva" | { cancelar: string } | { entregar: string }>(null);
+  const [avisoReserva, setAvisoReserva] = useState<string | null>(null);
+  const almacen = useAlmacen();
   const [version, setVersion] = useState(0);
   const d = useDatosActivos(sedeId, version);
   const [pestana, setPestana] = useState<Pestana>("inventario");
@@ -34,7 +40,7 @@ export default function ConsolaActivos() {
   const operativo = gestiona;
   const sede = sedes.find((s) => s.id === sedeId);
   const tieneModulo = perfil.modulos.includes("activos");
-  const ejecutar: Ejecutar = useCallback(async (fn, args) => { await llamar(cliente, fn, args); }, [cliente]);
+  const ejecutar: Ejecutar = useCallback(async (fn, args) => { await almacen.llamar(fn, args); }, [almacen]);
 
   const filtrados = useMemo(() => d.activos.filter((a) =>
     (!busca || `${a.codigo} ${a.nombre} ${a.marca ?? ""} ${a.modelo ?? ""} ${a.num_serie ?? ""}`.toLowerCase().includes(busca.toLowerCase()))
@@ -114,6 +120,18 @@ export default function ConsolaActivos() {
         )
       ) : null}
 
+      {pestana === "reservas" ? (
+        <section className="pila" data-testid="panel-reservas">
+          <div className="fila"><h2 style={{ margin: 0 }}>Reservas de la sede</h2><div className="espacio" /><button className="btn btn-primario" onClick={() => setDlgReserva("nueva")} data-testid="nueva-reserva">Nueva reserva</button></div>
+          {avisoReserva ? <Aviso tipo="ok" rol="status">{avisoReserva}</Aviso> : null}
+          <ListaReservas reservas={d.reservas} puedeCancelar={() => operativo} puedeEntregar={operativo} alCancelar={(r) => setDlgReserva({ cancelar: r.id })} alEntregar={(r) => setDlgReserva({ entregar: r.id })} vacio="Todavía no hay reservas." />
+        </section>
+      ) : null}
+      {dlgReserva === "nueva" ? <FormReserva activos={d.activos} trabajadores={trabajadores.filter((t) => t.sede_id === sedeId).map((t) => ({ worker_ref: t.worker_ref, nombre: t.nombre }))} esOperario={false} ejecutar={ejecutar}
+        onCerrar={() => setDlgReserva(null)} onHecho={() => { setDlgReserva(null); setAvisoReserva("Reserva registrada."); setVersion((v) => v + 1); }} /> : null}
+      {dlgReserva && typeof dlgReserva === "object" && "cancelar" in dlgReserva ? (() => { const r = d.reservas.find((x) => x.id === dlgReserva.cancelar); return r ? <FormCancelarReserva reserva={r} ejecutar={ejecutar} onCerrar={() => setDlgReserva(null)} onHecho={() => { setDlgReserva(null); setAvisoReserva("Reserva cancelada."); setVersion((v) => v + 1); }} /> : null; })() : null}
+      {dlgReserva && typeof dlgReserva === "object" && "entregar" in dlgReserva ? (() => { const r = d.reservas.find((x) => x.id === dlgReserva.entregar); return r ? <FormEntregarReserva reserva={r} exigirFirmas={d.ajuste.exigir_firmas} ejecutar={ejecutar} onCerrar={() => setDlgReserva(null)} onHecho={() => { setDlgReserva(null); setAvisoReserva("Reserva entregada: queda un préstamo abierto."); setVersion((v) => v + 1); }} /> : null; })() : null}
+
       {pestana === "partes" ? (
         d.incidencias.length === 0 ? <div className="vacio">No hay partes de incidencia.</div> : (
           <div className="pila-s" data-testid="lista-partes">
@@ -180,30 +198,52 @@ function ImportarExportar({ sedeId, sedeNombre, empresa, puedeImportar, alImport
 }) {
   const { cliente } = useSesionLista();
   const entrada = useRef<HTMLInputElement>(null);
-  const [lectura, setLectura] = useState<ResultadoLectura | null>(null);
+  const [libro, setLibro] = useState<LibroLeido | null>(null);
   const [sim, setSim] = useState<{ validas: number; errores: { fila: number; error: string }[]; categorias_nuevas: number; ubicaciones_nuevas: number } | null>(null);
+  const [simMov, setSimMov] = useState<ResultadoMovimientos | null>(null);
+  const [mes, setMes] = useState(mesActual());
   const [error, setError] = useState("");
-  const [ok, setOk] = useState("");
+  const [ok, setOk] = useState<string[]>([]);
+  const [omitidas, setOmitidas] = useState<{ fila: number; motivo: string }[]>([]);
   const [trabajando, setTrabajando] = useState(false);
+  const lectura = libro?.inventario ?? null;
 
   async function elegir(f: File | undefined) {
     if (!f) return;
-    setError(""); setOk(""); setSim(null); setLectura(null);
+    setError(""); setOk([]); setOmitidas([]); setSim(null); setSimMov(null); setLibro(null);
     try {
-      const l = await leerInventarioDeArchivo(new Uint8Array(await f.arrayBuffer()));
-      setLectura(l);
-      setSim(await llamar(cliente, "act_importar", { p_sede: sedeId, p_filas: filasParaImportar(l), p_simular: true }));
+      const l = await leerLibroDeArchivo(new Uint8Array(await f.arrayBuffer()));
+      setLibro(l);
+      if (l.seguimiento?.mes) setMes(l.seguimiento.mes.slice(0, 7));
+      if (l.inventario) setSim(await llamar(cliente, "act_importar", { p_sede: sedeId, p_filas: filasParaImportar(l.inventario), p_simular: true }));
+      if (l.movimientos) setSimMov(await llamar<ResultadoMovimientos>(cliente, "act_importar_movimientos", { p_sede: sedeId, p_filas: l.movimientos.filas, p_simular: true }));
     } catch (e) { setError((e as Error).message); }
   }
+  // En orden: primero el inventario (para que existan los elementos), luego lo que habla de ellos.
   async function importar() {
-    if (!lectura) return;
-    setTrabajando(true);
+    if (!libro) return;
+    setTrabajando(true); setError(""); setOk([]); setOmitidas([]);
+    const hecho: string[] = [];
+    const sobran: { fila: number; motivo: string }[] = [];
     try {
-      const r = await llamar<{ validas: number }>(cliente, "act_importar", { p_sede: sedeId, p_filas: filasParaImportar(lectura), p_simular: false });
-      setOk(`Importados ${r.validas} elementos.`);
-      setLectura(null); setSim(null);
+      if (libro.inventario && sim && sim.validas > 0) {
+        const r = await llamar<{ validas: number }>(cliente, "act_importar", { p_sede: sedeId, p_filas: filasParaImportar(libro.inventario), p_simular: false });
+        hecho.push(`Importados ${r.validas} elementos.`);
+      }
+      if (libro.movimientos && libro.movimientos.filas.length > 0) {
+        const r = await llamar<ResultadoMovimientos>(cliente, "act_importar_movimientos", { p_sede: sedeId, p_filas: libro.movimientos.filas, p_simular: false });
+        hecho.push(`Importados ${r.importadas} movimientos (${r.prestamos} préstamos, ${r.incidencias} incidencias).`);
+        sobran.push(...r.omitidas);
+      }
+      if (libro.seguimiento && libro.seguimiento.filas.length > 0) {
+        const r = await llamar<{ importadas: number; omitidas: { fila: number; motivo: string }[] }>(cliente, "act_importar_seguimiento", { p_sede: sedeId, p_mes: `${mes}-01`, p_filas: libro.seguimiento.filas, p_simular: false });
+        hecho.push(`Importadas ${r.importadas} ${r.importadas === 1 ? "fila" : "filas"} de seguimiento de ${mes.split("-").reverse().join(" / ")}.`);
+        sobran.push(...r.omitidas);
+      }
+      setOk(hecho); setOmitidas(sobran);
+      setLibro(null); setSim(null); setSimMov(null);
       alImportar();
-    } catch (e) { setError((e as Error).message); } finally { setTrabajando(false); }
+    } catch (e) { setError((e as Error).message); setOk(hecho); } finally { setTrabajando(false); }
   }
   async function exportarXlsx() {
     const [movimientos, seguimiento] = await Promise.all([
@@ -218,20 +258,37 @@ function ImportarExportar({ sedeId, sedeNombre, empresa, puedeImportar, alImport
     <div className="pila" data-testid="importar-exportar">
       {puedeImportar ? (
         <section className="tarjeta pila">
-          <h2 style={{ margin: 0 }}>Importar el inventario desde Excel</h2>
-          <p className="suave">Acepta el mismo formato de la hoja «Inventario» en papel digital: categoría, descripción, marca y modelo, estado, cantidad, ubicación, responsable y observaciones. Primero se comprueba y después se importa.</p>
+          <h2 style={{ margin: 0 }}>Importar desde Excel</h2>
+          <p className="suave">Acepta el libro del almacén con sus tres hojas: «Inventario» (categoría, descripción, marca y modelo, estado, cantidad, ubicación, responsable y observaciones), «Movimientos y Préstamos» y «Seguimiento Mensual». Cualquiera puede faltar. Primero se comprueba y después se importa, en ese orden. Los movimientos son historia: no cambian existencias ni estados, y los préstamos sin devolver quedan abiertos.</p>
           <div className="fila-envuelta"><input ref={entrada} type="file" accept=".xlsx" aria-label="Archivo de Excel (.xlsx)" onChange={(e) => void elegir(e.target.files?.[0])} /></div>
           {error ? <Aviso tipo="error">{error}</Aviso> : null}
-          {ok ? <Aviso tipo="ok">{ok}</Aviso> : null}
-          {lectura && sim ? (
+          {ok.map((t) => <Aviso key={t} tipo="ok">{t}</Aviso>)}
+          {omitidas.length > 0 ? (
+            <div className="pila-s" data-testid="omitidas"><strong>{omitidas.length} filas no se importaron:</strong>
+              {omitidas.slice(0, 10).map((o, i) => <div key={i} className="suave">Fila {o.fila}: {o.motivo}</div>)}</div>
+          ) : null}
+          {libro ? (
             <div className="pila-s" data-testid="resumen-importacion">
-              <Aviso tipo={sim.errores.length ? "aviso" : "ok"}>Hoja «{lectura.hoja}»: {lectura.filas.length} filas leídas, {sim.validas} válidas{sim.errores.length ? `, ${sim.errores.length} con errores` : ""}. Se crearían {sim.categorias_nuevas === 0 ? "las categorías y ubicaciones que falten" : ""}.</Aviso>
-              {sim.errores.slice(0, 8).map((e) => <div key={e.fila} className="suave">Fila {e.fila}: {e.error}</div>)}
-              {lectura.avisos.slice(0, 3).map((a) => <div key={a} className="suave">{a}</div>)}
-              <table className="tabla"><thead><tr><th>Categoría</th><th>Descripción</th><th>Marca</th><th>Estado</th><th>Cant.</th><th>Ubicación</th></tr></thead>
-                <tbody>{lectura.filas.slice(0, 6).map((f, i) => <tr key={i}><td>{f.categoria}</td><td>{f.descripcion}</td><td>{f.marca}</td><td>{f.estado}</td><td>{f.cantidad}</td><td>{f.ubicacion}</td></tr>)}</tbody></table>
-              {lectura.filas.length > 6 ? <p className="suave">… y {lectura.filas.length - 6} más.</p> : null}
-              <div><button className="btn btn-primario" onClick={() => void importar()} disabled={trabajando || sim.validas === 0}>{trabajando ? "Importando…" : `Importar ${sim.validas} elementos`}</button></div>
+              {lectura && sim ? (
+                <>
+                  <Aviso tipo={sim.errores.length ? "aviso" : "ok"}>Hoja «{lectura.hoja}»: {lectura.filas.length} filas leídas, {sim.validas} válidas{sim.errores.length ? `, ${sim.errores.length} con errores` : ""}.</Aviso>
+                  {sim.errores.slice(0, 8).map((e) => <div key={e.fila} className="suave">Fila {e.fila}: {e.error}</div>)}
+                  {lectura.avisos.slice(0, 3).map((a) => <div key={a} className="suave">{a}</div>)}
+                  <table className="tabla"><thead><tr><th>Categoría</th><th>Descripción</th><th>Marca</th><th>Estado</th><th>Cant.</th><th>Ubicación</th></tr></thead>
+                    <tbody>{lectura.filas.slice(0, 6).map((f, i) => <tr key={i}><td>{f.categoria}</td><td>{f.descripcion}</td><td>{f.marca}</td><td>{f.estado}</td><td>{f.cantidad}</td><td>{f.ubicacion}</td></tr>)}</tbody></table>
+                  {lectura.filas.length > 6 ? <p className="suave">… y {lectura.filas.length - 6} más.</p> : null}
+                </>
+              ) : null}
+              {libro.movimientos ? (
+                <Aviso tipo="ok"><span data-testid="resumen-movimientos">Hoja «{libro.movimientos.hoja}»: {libro.movimientos.filas.length} movimientos leídos{simMov ? `; ${simMov.importadas} casan ya con el inventario` : ""}. Los elementos del Excel que se importen ahora también se casarán al importar.</span></Aviso>
+              ) : null}
+              {libro.seguimiento ? (
+                <div className="pila-s">
+                  <Aviso tipo="ok"><span data-testid="resumen-seguimiento">Hoja «{libro.seguimiento.hoja}»: {libro.seguimiento.filas.length} {libro.seguimiento.filas.length === 1 ? "fila" : "filas"} con algo que importar.</span></Aviso>
+                  <div className="campo"><label htmlFor="mes-seg">Mes del seguimiento{libro.seguimiento.mes ? "" : " (la hoja no lo trae)"}</label><input id="mes-seg" type="month" value={mes} onChange={(e) => setMes(e.target.value)} /></div>
+                </div>
+              ) : null}
+              <div><button className="btn btn-primario" onClick={() => void importar()} disabled={trabajando || (!((sim?.validas ?? 0) > 0) && !libro.movimientos?.filas.length && !libro.seguimiento?.filas.length)}>{trabajando ? "Importando…" : "Importar todo"}</button></div>
             </div>
           ) : null}
         </section>

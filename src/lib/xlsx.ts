@@ -1,4 +1,4 @@
-// Lector y escritor mínimo de hojas de cálculo .xlsx (Office Open XML) sin dependencias: un ZIP con partes
+// ÚNICO lector y escritor de hojas de cálculo .xlsx de Kanten Ops (inventario, nómina e informe de horas). Lector y escritor mínimo de hojas de cálculo .xlsx (Office Open XML) sin dependencias: un ZIP con partes
 // XML. La lectura descomprime con DecompressionStream (navegador y Node 18 o posterior), de modo que el
 // inventario se importa sin red y sin añadir una librería de cientos de kilobytes a la app. La escritura
 // guarda las partes sin comprimir (método 0), que Excel, LibreOffice y Google Hojas abren sin problema.
@@ -188,7 +188,16 @@ function refCol(n: number): string {
   return s;
 }
 
-export interface OpcionesHoja { anchos?: number[]; /** Filas (desde 1) que se pintan como cabecera en negrita. */ cabeceras?: number[] }
+export type FormatoColumna = "general" | "entero" | "decimal2";
+export interface OpcionesHoja {
+  anchos?: number[];
+  /** Filas (desde 1) que se pintan como cabecera en negrita. */
+  cabeceras?: number[];
+  /** Número de filas que se inmovilizan arriba (1 deja fija la cabecera). */
+  congelar?: number;
+  /** Formato numérico por columna: «entero» (0) y «decimal2» (0.00). */
+  formatos?: FormatoColumna[];
+}
 
 /** Escribe un libro con las hojas dadas. */
 export function escribirXlsx(hojas: (HojaXlsx & OpcionesHoja)[]): Uint8Array {
@@ -198,7 +207,7 @@ export function escribirXlsx(hojas: (HojaXlsx & OpcionesHoja)[]): Uint8Array {
   partes.push({ nombre: "_rels/.rels", datos: xml(`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`) });
   partes.push({ nombre: "xl/workbook.xml", datos: xml(`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${hojas.map((h, i) => `<sheet name="${escapar(h.nombre.slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`) });
   partes.push({ nombre: "xl/_rels/workbook.xml.rels", datos: xml(`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`) });
-  partes.push({ nombre: "xl/styles.xml", datos: xml(`<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCEFEC"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>`) });
+  partes.push({ nombre: "xl/styles.xml", datos: xml(`<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCEFEC"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="1" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`) });
   hojas.forEach((h, i) => {
     const cab = new Set(h.cabeceras ?? []);
     const cols = h.anchos ? `<cols>${h.anchos.map((w, k) => `<col min="${k + 1}" max="${k + 1}" width="${w}" customWidth="1"/>`).join("")}</cols>` : "";
@@ -206,14 +215,16 @@ export function escribirXlsx(hojas: (HojaXlsx & OpcionesHoja)[]): Uint8Array {
       const celdas = fila.map((c, k) => {
         if (c === null || c === undefined || c === "") return "";
         const ref = `${refCol(k)}${r + 1}`;
-        const s = cab.has(r + 1) ? ' s="1"' : "";
+        const f = h.formatos?.[k];
+        const s = cab.has(r + 1) ? ' s="1"' : typeof c === "number" && f === "entero" ? ' s="2"' : typeof c === "number" && f === "decimal2" ? ' s="3"' : "";
         if (typeof c === "number") return `<c r="${ref}"${s}><v>${c}</v></c>`;
         if (typeof c === "boolean") return `<c r="${ref}" t="b"${s}><v>${c ? 1 : 0}</v></c>`;
         return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${escapar(c)}</t></is></c>`;
       }).join("");
       return `<row r="${r + 1}">${celdas}</row>`;
     }).join("");
-    partes.push({ nombre: `xl/worksheets/sheet${i + 1}.xml`, datos: xml(`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${cols}<sheetData>${filas}</sheetData></worksheet>`) });
+    const vista = h.congelar ? `<sheetViews><sheetView workbookViewId="0"><pane ySplit="${h.congelar}" topLeftCell="A${h.congelar + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` : "";
+    partes.push({ nombre: `xl/worksheets/sheet${i + 1}.xml`, datos: xml(`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${vista}${cols}<sheetData>${filas}</sheetData></worksheet>`) });
   });
   return zip(partes);
 }

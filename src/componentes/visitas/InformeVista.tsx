@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { descargar, nombreSeguro } from "@/activos/descarga";
-import { duracionTexto, fechaLarga, hora, huellaCorta } from "@/activos/formato";
+import { duracionTexto, fechaLarga, hora, huellaCorta, textoLlegada } from "@/activos/formato";
 import { docInforme, generarPdf } from "@/activos/pdf";
 import type { InformePublico } from "@/activos/tipos";
 import { estilos } from "@/componentes/activos/comun";
@@ -119,7 +119,7 @@ export default function InformeVista({ informe, token, cargarArchivo, urlPublica
       <h2 className="etiqueta" style={{ marginTop: 22 }}>VERIFICACIÓN</h2>
       <div className="pila-s" data-testid="verificacion">
         <div className={estilos.sello} data-ok={v.integro ? "1" : "0"} role="status">{v.integro ? `✓ Integridad del documento · ${huellaCorta(v.hash)}` : `✗ Documento alterado: ${v.motivos.join(", ")}`}</div>
-        <div>{informe.duracion_min !== null ? `En obra ${duracionTexto(informe.duracion_min)} · ` : ""}{informe.geocerca === "dentro" ? "llegada comprobada dentro del inmueble" : informe.geocerca === "fuera" ? "llegada fuera de la zona del inmueble" : "llegada sin ubicación comprobada"}</div>
+        <div>{informe.duracion_min !== null ? `En obra ${duracionTexto(informe.duracion_min)} · ` : ""}<span data-testid="texto-llegada">{textoLlegada(informe)}</span></div>
         <div className="suave" style={{ fontSize: 13 }}>Huella SHA-256 anotada en el libro inalterable del proveedor (registro nº {v.ancla_seq}). Se recalcula cada vez que se abre esta página: si alguien cambiara una foto, una tarea o una hora después de cerrar la visita, aquí aparecería «alterado».</div>
         <div className={estilos.hash} data-testid="huella">{v.hash}</div>
       </div>

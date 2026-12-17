@@ -1,11 +1,14 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useCallback, useMemo, useRef, useState, type FormEvent } from "react";
 import Aviso from "../ui/Aviso";
 import Dialogo from "../ui/Dialogo";
+import { useCargaDiferida } from "@/lib/efectos";
 import { fechaLocal, horaLocal, instanteDe, minutosEntre, sumarDias, formatearDuracion } from "@/lib/tiempo";
 import type { Celda, Puesto, Trabajador } from "@/lib/tipos";
-import type { PlantillaTurno, Proyecto } from "@/planificacion/tipos";
+import { alertasDistintas } from "@/planificacion/alertas";
+import type { AlertaLegal, PlantillaTurno, Proyecto } from "@/planificacion/tipos";
+import css from "./planificacion.module.css";
 
 export interface ValoresTurno {
   workerRef: string | null;
@@ -30,6 +33,8 @@ interface Props {
   plantillas: PlantillaTurno[];
   /** Proyecto y tareas que ya tiene la celda del borrador. */
   extras: { proyectoId: string | null; tareas: string[] };
+  /** Avisos de Estatuto y de convenio que traería este turno; son orientativos y no impiden guardar. */
+  comprobar?: (v: { workerRef: string; inicio: string; fin: string; descansoMin: number; excluir: string | null }) => Promise<AlertaLegal[]>;
   onGuardar: (v: ValoresTurno) => Promise<void>;
   onBorrar: (() => Promise<void>) | null;
   onCerrar: () => void;
@@ -37,7 +42,7 @@ interface Props {
 
 const nombreDe = (t: Trabajador) => t.nombre ?? `Persona ${t.worker_ref.slice(0, 4)}`;
 
-export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos, dias, proyectos, plantillas, extras, onGuardar, onBorrar, onCerrar }: Props) {
+export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos, dias, proyectos, plantillas, extras, comprobar, onGuardar, onBorrar, onCerrar }: Props) {
   const [workerRef, setWorkerRef] = useState<string>(celda ? (celda.worker_ref ?? "") : (inicial.workerRef ?? ""));
   const [fecha, setFecha] = useState(celda ? fechaLocal(celda.inicio, tz) : inicial.fecha);
   const [ini, setIni] = useState(celda ? horaLocal(celda.inicio, tz) : "08:00");
@@ -63,6 +68,24 @@ export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos
   }, [fecha, ini, fin, tz]);
   const duracion = inicioISO && finISO ? minutosEntre(inicioISO, finISO) : 0;
   const cruzaMedianoche = Boolean(finISO) && fechaLocal(finISO, tz) !== fecha;
+
+  const [alertas, setAlertas] = useState<AlertaLegal[]>([]);
+  const ultima = useRef(0);
+  const descansoNum = Number(descanso);
+  const comprobarAhora = useCallback(async () => {
+    const n = ++ultima.current;
+    if (!comprobar || !workerRef || !inicioISO || duracion <= 0 || duracion > 24 * 60) { setAlertas([]); return; }
+    // Se espera a que la persona deje de teclear antes de preguntar al servidor.
+    await new Promise((r) => setTimeout(r, 350));
+    if (n !== ultima.current) return;
+    try {
+      const a = await comprobar({ workerRef, inicio: inicioISO, fin: finISO, descansoMin: Number.isInteger(descansoNum) && descansoNum >= 0 ? descansoNum : 0, excluir: celda?.id ?? null });
+      if (n === ultima.current) setAlertas(alertasDistintas(a));
+    } catch {
+      if (n === ultima.current) setAlertas([]);
+    }
+  }, [comprobar, workerRef, inicioISO, finISO, duracion, descansoNum, celda]);
+  useCargaDiferida(comprobarAhora);
 
   function alElegirPlantilla(id: string) {
     const p = plantillas.find((x) => x.id === id);
@@ -181,6 +204,13 @@ export default function DialogoTurno({ tz, celda, inicial, trabajadores, puestos
           <textarea id="t-tareas" rows={4} value={tareas} onChange={(e) => setTareas(e.target.value)} placeholder={"Revisar instalaciones\nRiego interno\nCierre y registro"} />
           <span className="ayuda">La persona las marca en su app a medida que las hace.</span>
         </div>
+        {alertas.length > 0 ? (
+          <div className={css.alertas} role="status" data-testid="alertas-turno">
+            <strong>Avisos de Estatuto y de convenio</strong>
+            <ul className={css.alertasLista}>{alertas.map((a, i) => <li key={`${a.regla}-${i}`}>{a.texto}</li>)}</ul>
+            <span className="pequeno suave">Son orientativos: puedes guardar el turno igualmente.</span>
+          </div>
+        ) : null}
         {error ? <Aviso tipo="error">{error}</Aviso> : null}
         <div className="modal-pie">
           {onBorrar ? <button type="button" className="btn btn-peligro" onClick={() => void borrar()} disabled={guardando}>Eliminar turno</button> : null}

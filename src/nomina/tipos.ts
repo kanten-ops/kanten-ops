@@ -116,9 +116,19 @@ export interface PerfilExport {
   verificado: boolean;
   notas: string | null;
   activo: boolean;
+  verificacion?: VerificacionFabricante;
 }
 
-export interface Festivo { id: string; sede_id: string | null; fecha: string; nombre: string; tipo: "dia" | "manana" | "tarde"; ambito: string }
+/** Lo que se leyó de la documentación pública del fabricante (migración 20261226000100). */
+export interface VerificacionFabricante {
+  estado?: "verificado" | "no_verificado";
+  leido_el?: string;
+  fuentes?: { titulo: string; url: string }[];
+  hallazgo?: string;
+  accion?: string;
+}
+
+export interface Festivo { id: string; sede_id: string | null; fecha: string; nombre: string; tipo: "dia" | "manana" | "tarde"; ambito: string; fuente?: string | null }
 export interface ReglaRecargo {
   id: string; nombre: string; codigo: string; hora_desde: string | null; hora_hasta: string | null;
   dias_semana: number[]; solo_festivo: boolean; porcentaje: number; activa: boolean;
@@ -180,4 +190,97 @@ export interface HojaCompleta {
 export interface VerificacionHoja {
   firmada: boolean; contenido_ok: boolean; firma_ok?: boolean; sello_ok?: boolean; cadena_ok?: boolean; ok: boolean;
   sello?: { auditoria_seq: number; registrado_en: string; hash: string }; hash_contenido?: string;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Segunda entrega (20261226000100): documentos, plantillas, firma ordenada, finiquito y planificador
+// ---------------------------------------------------------------------------------------------
+
+export type TipoDocumento = "nomina" | "contrato" | "anexo" | "certificado" | "comunicado" | "otro";
+export type EstadoDocumento = "publicado" | "pendiente_firma" | "firmado" | "rechazado" | "anulado";
+
+export interface FilaDocumento {
+  id: string; worker_ref: string; sede_id: string | null; tipo: TipoDocumento; titulo: string;
+  periodo_desde: string | null; periodo_hasta: string | null; archivo_nombre: string; tamano: number; huella: string;
+  plantilla_id: string | null; plantilla_version: number | null; requiere_firma: boolean; estado: EstadoDocumento;
+  motivo: string | null; publicado_en: string; visto_en: string | null; firmado_en: string | null;
+  nombre: string | null; n_firmantes: number; n_firmados: number;
+}
+
+export interface FilaFirmante {
+  id: string; documento_id: string; orden: number; rol: "trabajador" | "empresa"; estado: "pendiente" | "firmado" | "rechazado";
+  motivo: string | null; firmado_en: string | null; hash_firma: string | null; auditoria_seq: number | null;
+  turno_avisado_en: string | null; recordatorios: number; ultimo_recordatorio_en: string | null;
+  soy_yo: boolean | null; nombre: string | null; turno: boolean;
+}
+
+export interface FirmanteCompleto {
+  id: string; orden: number; rol: "trabajador" | "empresa"; estado: "pendiente" | "firmado" | "rechazado"; motivo: string | null;
+  nombre: string | null; soy_yo: boolean; firmado_en: string | null; declaracion: string | null; hash_prev: string | null;
+  hash_firma: string | null; firma_sha256: string | null; firma_png_base64: string | null;
+  sello: { auditoria_seq: number; hash: string; en: string } | null; turno: boolean;
+}
+
+export interface DocumentoCompleto {
+  id: string; worker_ref: string; sede_id: string | null; tipo: TipoDocumento; titulo: string;
+  periodo_desde: string | null; periodo_hasta: string | null; archivo_nombre: string; estado: EstadoDocumento; motivo: string | null;
+  requiere_firma: boolean; publicado_en: string; visto_en: string | null; firmado_en: string | null; huella: string;
+  es_trabajador: boolean; es_firmante: boolean; nombre_persona: string | null; empresa: string; pdf_base64: string;
+  firmantes: FirmanteCompleto[];
+  eventos: { tipo: string; en: string; detalle: Record<string, unknown> }[];
+}
+
+export interface VerificacionDocumento {
+  firmas: number; archivo_ok: boolean; firmas_ok: boolean; sellos_ok: boolean; orden_ok: boolean; cadena_ok: boolean; ok: boolean; huella: string;
+}
+
+export interface FirmanteNuevo { orden: number; rol: "trabajador" | "empresa"; usuario_id?: string; nombre?: string; correo?: string }
+
+export interface DocumentoNuevo {
+  worker_ref: string; tipo: TipoDocumento; titulo: string; archivo_nombre: string; pdf_base64: string; sha256?: string;
+  periodo_desde?: string | null; periodo_hasta?: string | null; correo?: string | null; requiere_firma?: boolean;
+  firmantes?: FirmanteNuevo[]; plantilla_id?: string | null;
+}
+
+export interface Plantilla {
+  id: string; nombre: string; version: number; tipo: "contrato" | "anexo" | "certificado" | "comunicado" | "otro"; texto: string;
+  marcadores: string[]; origen_archivo: string | null; origen_sha256: string | null; vigente: boolean; creada_en: string;
+}
+
+export interface PlantillaAplicada { worker_ref: string; texto: string; sin_resolver: string[]; plantilla_id: string; plantilla_version: number }
+
+export interface ConceptoFiniquito {
+  sentido: "a_favor" | "a_cargo"; codigo: string; descripcion: string; cantidad: number; unidad: "horas" | "dias" | "eur" | "unidades";
+  importe_eur: number | null; automatico: boolean;
+}
+
+export interface CalculoFiniquito {
+  version: number;
+  trabajador: { worker_ref: string; sede_id: string | null; estado: string; nombre: string | null; codigo_empleado: string | null; centro_coste: string | null; sede: string | null };
+  fecha_baja: string; desde: string; hasta: string;
+  variables: VariablesLinea;
+  saldos: { vacaciones: number; asuntos_propios: number; permiso_retribuido: number; bolsa_min: number };
+  conceptos: ConceptoFiniquito[];
+  avisos: { tipo: string; texto: string; periodos?: { periodo: string; desde: string; hasta: string }[]; cantidad?: number }[];
+  motivo?: string;
+  totales?: { a_favor_eur: number; a_cargo_eur: number; neto_eur: number };
+  bolsa_liquidada_min?: number;
+}
+
+export interface FilaFiniquito {
+  id: string; worker_ref: string; sede_id: string | null; nombre: string | null; fecha_baja: string; desde: string; hasta: string;
+  motivo: string; total_a_favor_eur: number; total_a_cargo_eur: number; bolsa_liquidada_min: number; hash: string;
+  auditoria_seq: number; cerrado_en: string; anulado: boolean;
+}
+
+export interface FiniquitoCompleto {
+  id: string; worker_ref: string; fecha_baja: string; desde: string; hasta: string; motivo: string; cerrado_en: string; hash: string;
+  auditoria_seq: number; anulado: boolean; snapshot: CalculoFiniquito; empresa: string;
+}
+
+export interface VerificacionFiniquito { hash_ok: boolean; sello_ok: boolean; cadena_ok: boolean; ok: boolean; hash: string }
+
+export interface EstadoPlanificador {
+  pg_cron: boolean; programado: boolean; trabajo: { nombre: string; cada: string; activo: boolean } | null;
+  recordatorios_vencidos: number; ultimo_recordatorio: string | null;
 }

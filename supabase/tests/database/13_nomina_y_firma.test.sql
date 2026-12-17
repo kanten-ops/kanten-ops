@@ -29,7 +29,7 @@ create function tests.png() returns text language sql immutable as $$
 -- 1. Estructura: tenant_id, RLS, solo lectura y superficie de la API
 -- ===========================================================================================
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'nomina' and c.relkind = 'r'),
-  19::bigint, 'nomina tiene sus diecinueve tablas');
+  26::bigint, 'nomina tiene sus veintiséis tablas (diecinueve del primer bloque y siete de las ampliaciones)');
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
             where n.nspname = 'nomina' and c.relkind = 'r'
               and not exists (select 1 from pg_attribute a where a.attrelid = c.oid and a.attname = 'tenant_id' and not a.attisdropped)),
@@ -54,8 +54,8 @@ select is(has_table_privilege('authenticated', 'nomina.hoja_firma', 'select'), f
 select is(has_column_privilege('authenticated', 'nomina.hoja_firma', 'firma_png', 'select'), false, 'la columna firma_png no se concede');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname = 'nomina' and (has_function_privilege('anon', p.oid, 'execute')
-              or has_function_privilege('service_role', p.oid, 'execute')) and p.proname <> 'procesar_recordatorios'),
-  0::bigint, 'anon y service_role solo ejecutan el procesador de recordatorios');
+              or has_function_privilege('service_role', p.oid, 'execute')) and p.proname not in ('procesar_recordatorios', 'ejecutar_tareas')),
+  0::bigint, 'anon y service_role solo ejecutan el procesador de recordatorios y el planificador');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname = 'api' and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('public', p.oid, 'execute'))),
   0::bigint, 'anon y public no ejecutan ninguna función de api');
