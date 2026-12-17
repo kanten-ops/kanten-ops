@@ -70,15 +70,23 @@ export function ProveedorBandeja({ children }: { children: ReactNode }) {
     return () => { vivo = false; quitar(); };
   }, [perfil.usuario]);
 
+  const repetir = useRef(false);
   const sincronizar = useCallback(async () => {
-    if (!bandeja || sincronizando.current) return;
+    if (!bandeja) return;
+    // Si ya hay un envío en marcha, se anota que hay que volver a pasar al terminar: no se descarta el aviso (antes lo que se
+    // encolaba durante un envío esperaba hasta 15 s).
+    if (sincronizando.current) { repetir.current = true; return; }
     sincronizando.current = true;
     setEnviando(true);
     try {
-      const almacen = contextoAlmacen(cliente, perfil.tenant.id);
-      const r = await bandeja.sincronizar(async (fn, args) => llamar(cliente, fn, await prepararArgumentos(almacen, args)), clasificar);
-      setUltimoError(r.detenidoPor);
-      if (r.enviadas + r.apartadas > 0) setVersion((v) => v + 1);
+      do {
+        repetir.current = false;
+        const almacen = contextoAlmacen(cliente, perfil.tenant.id);
+        const r = await bandeja.sincronizar(async (fn, args) => llamar(cliente, fn, await prepararArgumentos(almacen, args)), clasificar);
+        setUltimoError(r.detenidoPor);
+        if (r.enviadas + r.apartadas > 0) setVersion((v) => v + 1);
+        if (r.detenidoPor) break;
+      } while (repetir.current);
     } finally {
       sincronizando.current = false;
       setEnviando(false);

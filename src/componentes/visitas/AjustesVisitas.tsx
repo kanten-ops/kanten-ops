@@ -21,9 +21,12 @@ export default function AjustesVisitas({ puedeEditar }: { puedeEditar: boolean }
   const [aviso, setAviso] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
+  const [cargado, setCargado] = useState(false);
+  // Hasta que no llegan los ajustes guardados el formulario no se puede editar: lo escrito antes se perdería al llegar.
+  const editable = puedeEditar && cargado;
 
   const cargar = useCallback(async () => {
-    try { const f = await leer<AjusteEmpresa>(cliente.from("act_ajuste").select("*")); if (f[0]) setA(f[0]); } catch (e) { setError((e as Error).message); }
+    try { const f = await leer<AjusteEmpresa>(cliente.from("act_ajuste").select("*")); if (f[0]) setA(f[0]); } catch (e) { setError((e as Error).message); } finally { setCargado(true); }
   }, [cliente]);
   useCargaDiferida(cargar);
 
@@ -48,16 +51,16 @@ export default function AjustesVisitas({ puedeEditar }: { puedeEditar: boolean }
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
       {aviso ? <Aviso tipo="ok" rol="status">{aviso}</Aviso> : null}
       <div className="cuadricula-2">
-        <div className="campo"><label htmlFor="aj-nombre">Nombre en el informe</label><input id="aj-nombre" maxLength={80} value={a.marca_nombre ?? ""} onChange={(e) => campo("marca_nombre")(e.target.value)} disabled={!puedeEditar} /></div>
-        <div className="campo"><label htmlFor="aj-color">Color</label><input id="aj-color" type="color" value={a.marca_color} onChange={(e) => campo("marca_color")(e.target.value)} disabled={!puedeEditar} /></div>
-        <div className="campo"><label htmlFor="aj-tel">Teléfono</label><input id="aj-tel" maxLength={40} value={a.marca_telefono ?? ""} onChange={(e) => campo("marca_telefono")(e.target.value)} disabled={!puedeEditar} /></div>
-        <div className="campo"><label htmlFor="aj-web">Web</label><input id="aj-web" maxLength={120} value={a.marca_web ?? ""} onChange={(e) => campo("marca_web")(e.target.value)} disabled={!puedeEditar} /></div>
+        <div className="campo"><label htmlFor="aj-nombre">Nombre en el informe</label><input id="aj-nombre" maxLength={80} value={a.marca_nombre ?? ""} onChange={(e) => campo("marca_nombre")(e.target.value)} disabled={!editable} /></div>
+        <div className="campo"><label htmlFor="aj-color">Color</label><input id="aj-color" type="color" value={a.marca_color} onChange={(e) => campo("marca_color")(e.target.value)} disabled={!editable} /></div>
+        <div className="campo"><label htmlFor="aj-tel">Teléfono</label><input id="aj-tel" maxLength={40} value={a.marca_telefono ?? ""} onChange={(e) => campo("marca_telefono")(e.target.value)} disabled={!editable} /></div>
+        <div className="campo"><label htmlFor="aj-web">Web</label><input id="aj-web" maxLength={120} value={a.marca_web ?? ""} onChange={(e) => campo("marca_web")(e.target.value)} disabled={!editable} /></div>
       </div>
       <div className="campo"><label htmlFor="aj-logo">Logotipo</label>
         {a.marca_logo_id ? <ArchivoImg id={a.marca_logo_id} alt="Logotipo actual" className={estilos.fotoMini} /> : <span className="suave">Sin logotipo.</span>}
-        <input id="aj-logo" type="file" accept="image/*" disabled={!puedeEditar} onChange={async (e) => { const f = e.target.files?.[0]; if (f) { try { setLogo((await comprimirFoto(f, 400)).b64); } catch (x) { setError((x as Error).message); } } }} />
+        <input id="aj-logo" type="file" accept="image/*" disabled={!editable} onChange={async (e) => { const f = e.target.files?.[0]; if (f) { try { setLogo((await comprimirFoto(f, 400)).b64); } catch (x) { setError((x as Error).message); } } }} />
       </div>
-      <fieldset className="pila-s" style={{ border: 0, padding: 0, margin: 0 }} disabled={!puedeEditar}>
+      <fieldset className="pila-s" style={{ border: 0, padding: 0, margin: 0 }} disabled={!editable}>
         <legend className="etiqueta">Reglas</legend>
         <label className="fila"><input type="checkbox" checked={a.exigir_firmas} onChange={(e) => campo("exigir_firmas")(e.target.checked)} /> Exigir las firmas de quien entrega y de quien recibe en cada movimiento</label>
         <label className="fila"><input type="checkbox" checked={a.exigir_fotos_visita} onChange={(e) => campo("exigir_fotos_visita")(e.target.checked)} /> Exigir las fotos de antes y de después para cerrar una visita</label>
@@ -65,7 +68,7 @@ export default function AjustesVisitas({ puedeEditar }: { puedeEditar: boolean }
         <label className="fila"><input type="checkbox" checked={a.guardar_posicion} onChange={(e) => campo("guardar_posicion")(e.target.checked)} /> Guardar la posición de la llegada (por defecto solo se guarda el resultado dentro o fuera)</label>
         <label className="fila"><input type="checkbox" checked={a.llegada_exige_llave} onChange={(e) => campo("llegada_exige_llave")(e.target.checked)} data-testid="exigir-llave" /> Exigir la llave del teléfono (huella o rostro) para registrar la llegada. Sin red no se podrá llegar.</label>
       </fieldset>
-      {puedeEditar ? <div><button className="btn btn-primario" disabled={guardando}>{guardando ? "Guardando…" : "Guardar ajustes"}</button></div> : null}
+      {puedeEditar ? <div><button className="btn btn-primario" disabled={guardando || !cargado}>{guardando ? "Guardando…" : "Guardar ajustes"}</button></div> : null}
     </form>
   );
 }

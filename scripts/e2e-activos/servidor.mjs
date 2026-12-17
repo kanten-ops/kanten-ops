@@ -93,10 +93,10 @@ async function funcionPasskey(req, res) {
 }
 async function funcionArchivoPublico(req, res, url) {
   const r = await servirArchivo({
-    // Con la clave anónima y la dirección del visitante, como la función real.
+    // Con la clave de servicio y la dirección del visitante, como la función real.
     rpc: async (nombre, args, ip) => {
       const x = await fetch(`http://127.0.0.1:${INTERNO}/rest/v1/rpc/${nombre}`, {
-        method: "POST", headers: { "content-type": "application/json", "content-profile": "pub_visitas", authorization: `Bearer ${CLAVE_ANONIMA}`, ...(ip ? { "cf-connecting-ip": ip } : {}) }, body: JSON.stringify(args) });
+        method: "POST", headers: { "content-type": "application/json", "content-profile": "pub_visitas", authorization: `Bearer ${firmar({ role: "service_role", iat: ahora(), exp: ahora() + 600 })}`, ...(ip ? { "cf-connecting-ip": ip } : {}) }, body: JSON.stringify(args) });
       const j = await x.json().catch(() => null);
       return x.ok ? { datos: j, error: null } : { datos: null, error: { code: j?.code, message: j?.message ?? `HTTP ${x.status}` } };
     },

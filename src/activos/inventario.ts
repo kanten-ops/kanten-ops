@@ -6,6 +6,8 @@ import { ROTULO_ESTADO, type ActivoFila, type FilaSeguimiento, type MovimientoFi
 
 export interface FilaImportada {
   categoria: string; descripcion: string; marca: string; estado: string; cantidad: string; ubicacion: string; responsable: string; observaciones: string;
+  /** Código AC-000123 si el Excel lo trae (lo escribe la exportación de Kanten): sirve para reconocer lo que ya existe. */
+  codigo: string;
 }
 export interface ResultadoLectura { hoja: string; filas: FilaImportada[]; avisos: string[] }
 
@@ -18,7 +20,7 @@ const texto = (c: Celda | undefined): string => {
 };
 
 const COLUMNAS: [keyof FilaImportada, RegExp][] = [
-  ["categoria", /^categoria$/], ["descripcion", /^(descripcion( del elemento)?|elemento|nombre)$/], ["marca", /^marca( \/ modelo)?$|^modelo$/],
+  ["codigo", /^codigo$/], ["categoria", /^categoria$/], ["descripcion", /^(descripcion( del elemento)?|elemento|nombre)$/], ["marca", /^marca( \/ modelo)?$|^modelo$/],
   ["estado", /^estado$/], ["cantidad", /^cant(idad|\.)?$/], ["ubicacion", /^ubicacion$/], ["responsable", /^(resp\.? entrega|responsable)$/],
   ["observaciones", /^observaciones( \/ incidencias)?$/],
 ];
@@ -43,7 +45,7 @@ export function leerInventario(hojas: HojaXlsx[]): ResultadoLectura {
       if (!d("descripcion")) { if (f.some((c) => c !== null && String(c).trim() !== "")) avisos.push(`Fila sin descripción omitida: «${String(f.find((c) => c !== null) ?? "").slice(0, 50)}»`); continue; }
       filas.push({
         categoria: d("categoria"), descripcion: d("descripcion"), marca: d("marca"), estado: d("estado") || "Bueno",
-        cantidad: d("cantidad") || "1", ubicacion: d("ubicacion"), responsable: d("responsable"), observaciones: d("observaciones"),
+        cantidad: d("cantidad") || "1", ubicacion: d("ubicacion"), responsable: d("responsable"), observaciones: d("observaciones"), codigo: d("codigo").toUpperCase(),
       });
     }
     return { hoja: h.nombre, filas, avisos };

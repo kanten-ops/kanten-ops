@@ -3,7 +3,7 @@
 // Lógica pura, sin Deno ni SDK, para probarla con node --test; el envoltorio de borde está en
 // ../publico-visita-archivo/index.ts.
 //
-// 1. Pregunta a la base (esquema pub_visitas, con la clave anónima y la dirección del visitante) si ese enlace
+// 1. Pregunta a la base (esquema pub_visitas, con la clave de servicio y la dirección del visitante) si ese enlace
 //    cubre ese archivo. La base limita la frecuencia por dirección y responde 429 al exceso.
 // 2. Si la fila guarda los bytes, los devuelve. Si están en Storage, los descarga con la clave de servicio.
 // 3. Recalcula el SHA-256 y lo compara con la huella de la fila: un archivo alterado en el cubo no se sirve.

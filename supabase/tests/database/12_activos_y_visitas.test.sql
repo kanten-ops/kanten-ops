@@ -31,7 +31,7 @@ select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.reln
 select is((select array_agg(p.proname order by p.proname)
              from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname in ('api', 'pub_visitas', 'act') and has_function_privilege('anon', p.oid, 'execute')),
-  array['archivo', 'archivo_info', 'archivo_portal', 'archivo_portal_info', 'informe', 'portal']::name[], 'anon solo ejecuta las seis funciones de pub_visitas');
+  array['archivo', 'archivo_portal', 'informe', 'portal']::name[], 'anon solo ejecuta las cuatro funciones de pub_visitas');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname in ('api', 'pub_visitas', 'act') and has_function_privilege('public', p.oid, 'execute')), 0::bigint,
   'public no ejecuta nada de act, api ni pub_visitas');

@@ -38,7 +38,9 @@ const ctxEscritorio = (extra = {}) => browser.newContext({ viewport: { width: 14
 const ctxMovil = (extra = {}) => browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "es-ES", timezoneId: "Europe/Madrid",
   geolocation: POS, permissions: ["geolocation", "camera"], ...extra });
 
+const PAGINAS = [];
 async function entrar(page, correo, mfa = false) {
+  PAGINAS.push(page);
   await page.goto(`${BASE}/acceso`);
   await page.getByLabel("Correo electrónico").fill(correo);
   await page.getByLabel("Contraseña").fill(CLAVE);
@@ -70,6 +72,7 @@ try {
 } catch (e) {
   fallos++;
   console.log(`FALLA excepción: ${e.stack?.split("\n").slice(0, 6).join(" | ")}`);
+  for (const pg of PAGINAS) { try { console.log(`PÁGINA ${pg.url()}: ${(await pg.locator("main").innerText({ timeout: 3000 })).replace(/\s+/g, " ").slice(0, 700)}`); } catch { /* cerrada */ } }
 }
 await browser.close();
 console.log(fallos === 0 ? "RESULTADO: todo en verde" : `RESULTADO: ${fallos} fallos`);
@@ -118,13 +121,27 @@ async function parteActivos() {
   await admin.getByRole("tab", { name: "Importar y exportar" }).click();
   await admin.getByLabel("Archivo de Excel (.xlsx)").setInputFiles(join(FIX, "inventario_ejemplo.xlsx"));
   await admin.getByTestId("resumen-importacion").waitFor();
+  await admin.getByText(/10 filas leídas/).waitFor();
   ok((await admin.getByTestId("resumen-importacion").innerText()).includes("10 filas leídas"), "el Excel en el formato de la hoja se lee: 10 filas");
   await foto(admin, "a03_importar_excel_comprobacion", true);
+  ok((await admin.getByTestId("ya-existen").innerText()).includes("1 de esas filas ya existen"), "la comprobación avisa de que una de las 10 filas (el cortacésped dado de alta a mano) ya existe");
   await admin.getByRole("button", { name: "Importar todo" }).click();
-  await admin.getByText("Importados 10 elementos.").waitFor();
-  ok(sql("select count(*) from act.activo") === "11", "la importación crea los 10 elementos (11 en total)");
+  await admin.getByText("Importados 9 elementos.").waitFor();
+  ok((await admin.getByTestId("omitidas").innerText()).includes("Ya existe en el inventario de la sede (AC-000001)"), "la fila repetida se omite con su motivo y su código");
+  ok(sql("select count(*) from act.activo") === "10", "la importación crea solo los 9 nuevos (10 en total): lo que ya existía no se duplica");
   ok(sql("select count(*) from act.categoria") === "6", "y las categorías del Excel (6 con Maquinaria)");
   ok(sql("select estado from act.activo where nombre = 'Cortacésped sin marca'") === "averia", "el estado Avería del Excel se traduce");
+  // Importar el mismo archivo otra vez no duplica nada.
+  await admin.getByLabel("Archivo de Excel (.xlsx)").setInputFiles(join(FIX, "inventario_ejemplo.xlsx"));
+  await admin.getByTestId("ya-existen").waitFor();
+  ok((await admin.getByTestId("ya-existen").innerText()).includes("10 de esas filas ya existen en el inventario de la sede (0 son nuevas)"), "al importar otra vez el mismo Excel, las 10 filas figuran como ya existentes (0 nuevas)");
+  ok(await admin.getByRole("button", { name: "Importar todo" }).isDisabled(), "y no se ofrece importar nada nuevo");
+  await foto(admin, "a03b_reimportar_detecta_existentes", true);
+  ok(sql("select count(*) from act.activo") === "10", "el inventario sigue con 10 elementos");
+  await admin.getByTestId("actualizar-existentes").check();
+  await admin.getByRole("button", { name: "Importar todo" }).click();
+  await admin.getByText("Actualizados 10 elementos que ya existían.").waitFor();
+  ok(sql("select count(*) from act.activo") === "10", "actualizar lo existente tampoco crea elementos");
   await admin.getByRole("tab", { name: "Inventario" }).click();
   await admin.getByTestId("tabla-inventario").waitFor();
   await foto(admin, "a04_inventario_importado", true);
@@ -188,7 +205,7 @@ async function parteActivos() {
   await foto(ana, "m06_parte_averia");
   await md.getByRole("button", { name: "Enviar parte" }).click();
   await ana.getByText("Parte enviado.").waitFor();
-  await esperar(1500);
+  for (let i = 0; i < 40 && sql("select count(*) from act.incidencia") === "0"; i++) await esperar(500);
   ok(sql("select tipo || '/' || urgente || '/' || (foto_id is not null) || '/' || (firma_id is not null) from act.incidencia") === "averia/true/true/true", "el parte de avería llegó urgente, con foto y firma");
   ok(sql("select estado from act.activo where codigo = 'AC-000001'") === "averia", "el elemento queda en avería");
   await foto(ana, "m07_ficha_con_parte", true);
@@ -293,6 +310,17 @@ async function parteVisitas() {
   const admin = await ctx.newPage();
   await entrar(admin, "admin@piloto.test", true);
 
+  // ---- Marca de la empresa y logotipo (se sirve desde Storage por la función pública) ----
+  await admin.goto(`${BASE}/consola/visitas`);
+  await admin.getByTestId("consola-visitas").waitFor();
+  await admin.getByRole("tab", { name: "Marca y reglas" }).click();
+  await admin.getByTestId("ajustes-visitas").waitFor();
+  await admin.getByLabel("Nombre en el informe", { exact: true }).fill("Empresa Piloto Simulada");
+  await admin.getByLabel("Logotipo", { exact: true }).setInputFiles(join(FIX, "antes.jpg"));
+  await esperar(500);
+  await admin.getByRole("button", { name: "Guardar ajustes" }).click();
+  await admin.getByText("Ajustes guardados.").waitFor();
+
   // ---- Cliente final, inmueble, servicio y programación ----
   await admin.goto(`${BASE}/consola/clientes`);
   await admin.getByTestId("consola-clientes").waitFor();
@@ -309,10 +337,12 @@ async function parteVisitas() {
   await m.getByLabel("Latitud").fill("37.3839");
   await m.getByLabel("Longitud").fill("-5.958");
   await m.getByLabel("Radio de llegada (m)").fill("150");
+  ok((await m.getByLabel(/Sede que lo atiende/).locator("option:checked").innerText()) === "Sede Centro", "el inmueble nuevo toma por defecto la sede activa de la consola (Sede Centro), con el selector visible");
   await foto(admin, "v02_inmueble_form");
   await m.getByRole("button", { name: "Guardar" }).click();
   await admin.getByRole("cell", { name: "Casa Ejemplo" }).first().waitFor();
   ok(sql("select count(*) from act.inmueble") === "1", "el cliente final y su inmueble se guardan con coordenadas");
+  ok(sql("select s.nombre from act.inmueble i join core.sede s on s.id = i.sede_id") === "Sede Centro", "y quedan en la sede activa, no en la última");
 
   await admin.goto(`${BASE}/consola/visitas`);
   await admin.getByTestId("consola-visitas").waitFor();
@@ -416,6 +446,8 @@ async function parteVisitas() {
   await pub.getByTestId("informe-visita").waitFor();
   await pub.getByAltText("Foto de antes").waitFor();
   ok((await pub.getByTestId("informe-empresa").innerText()) === "Empresa Piloto Simulada", "el informe abre sin sesión con el nombre de la empresa");
+  await pub.locator("header img").first().waitFor({ timeout: 15000 });
+  ok(true, "con su logotipo, servido desde Storage por la función publico-visita-archivo (sin sesión)");
   ok((await pub.getByTestId("informe-tareas").locator("li").count()) === 5, "con las cinco tareas");
   ok((await pub.getByTestId("verificacion").innerText()).includes("Integridad del documento"), "con el sello de integridad");
   ok((await pub.getByText("Fuera de rango").count()) > 0, "y la lectura fuera de rango marcada");
@@ -819,6 +851,37 @@ async function parteSegunda() {
   await pub.getByTestId("informe-visita").waitFor();
   ok(true, "y el informe público sigue abriendo en el navegador de siempre");
   ok(Number(sql(`select count(*) from act.intento_publico where cliente = '${IP}' and fallido`)) === 20, "los intentos fallidos quedan anotados por dirección");
+
+  // ---- 7. Sede del inmueble y técnicos de esa sede ----
+  await admin.goto(`${BASE}/consola/clientes`);
+  await admin.getByTestId("tarjeta-cliente").first().waitFor();
+  await admin.getByTestId("tarjeta-cliente").filter({ hasText: "Casa Ejemplo" }).getByRole("button", { name: "Nuevo inmueble" }).click();
+  m = dentroDelModal(admin);
+  await m.getByLabel("Nombre del inmueble").fill("Nave Norte");
+  await m.getByLabel(/Sede que lo atiende/).selectOption({ label: "Sede Norte" });
+  await m.getByRole("button", { name: "Guardar" }).click();
+  await m.waitFor({ state: "detached" });
+  ok(sql("select s.nombre from act.inmueble i join core.sede s on s.id = i.sede_id where i.nombre = 'Nave Norte'") === "Sede Norte", "un inmueble de otra sede se crea en la sede elegida con el selector");
+  await admin.goto(`${BASE}/consola/visitas`);
+  await admin.getByTestId("consola-visitas").waitFor();
+  await admin.getByRole("tab", { name: "Programación recurrente" }).click();
+  await admin.getByRole("button", { name: "Nueva programación" }).click();
+  m = dentroDelModal(admin);
+  await m.locator("#pg-inm").selectOption({ label: "Nave Norte" });
+  const trabNorte = await m.locator("#sel-trab option").allInnerTexts();
+  ok(!trabNorte.some((t) => t.includes("Ana Ruiz")), `con el inmueble de la Sede Norte la lista de técnicos no ofrece a quienes son de la Sede Centro (${trabNorte.join(" | ")})`);
+  await m.locator("#pg-inm").selectOption({ label: "Casa Ejemplo" });
+  const trabCentro = await m.locator("#sel-trab option").allInnerTexts();
+  ok(trabCentro.some((t) => t.includes("Ana Ruiz")), "y con el de la Sede Centro sí ofrece a Ana");
+  await foto(admin, "s15_tecnicos_por_sede_del_inmueble");
+  await m.getByRole("button", { name: "Cancelar" }).click();
+  // La sede activa de la consola manda en el valor por defecto.
+  await admin.getByLabel("Sede", { exact: true }).selectOption({ label: "Sede Norte" });
+  await admin.getByRole("link", { name: "Clientes e inmuebles" }).click();
+  await admin.getByTestId("tarjeta-cliente").first().waitFor();
+  await admin.getByTestId("tarjeta-cliente").filter({ hasText: "Casa Ejemplo" }).getByRole("button", { name: "Nuevo inmueble" }).click();
+  ok((await dentroDelModal(admin).getByLabel(/Sede que lo atiende/).locator("option:checked").innerText()) === "Sede Norte", "con la Sede Norte activa en la cabecera, el inmueble nuevo la toma por defecto");
+  await dentroDelModal(admin).getByRole("button", { name: "Cancelar" }).click();
 
   await ctxL.close(); await ctxP.close(); await ctxM.close(); await ctx.close();
 }

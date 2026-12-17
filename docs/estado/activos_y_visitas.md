@@ -1,6 +1,6 @@
 # Estado: control de activos y parte de visita
 
-Rama `bloque/activos`. Fecha: 17-12-2026. Decisiones `D-ACT-1` a `D-ACT-17` en `docs/REGISTRO_DE_DECISIONES.md`.
+Rama `bloque/activos`. Fecha: 17-12-2026. Decisiones `D-ACT-1` a `D-ACT-21` en `docs/REGISTRO_DE_DECISIONES.md`.
 
 ## Hecho y comprobado
 
@@ -27,6 +27,13 @@ Módulo B, parte de visita (módulo `visitas`):
 - Escaneo del QR con la cámara en vivo ejercitado de extremo a extremo con una cámara falsa (vídeo Y4M con el QR) y jsQR; el recorrido destapó un fallo real (el lector se reiniciaba cada vez que el padre se pintaba) y está corregido.
 - Llegada: geocerca decidida por el servidor, llave del teléfono como prueba (autenticador virtual de Chromium), garantía en el informe y regla de empresa; análisis de riesgo de lo que no cabe en D-ACT-17.
 - Pestaña «Marca y reglas» en Visitas (marca, logotipo, firmas, fotos, posición y llave de llegada), que faltaba.
+
+## Tercera entrega (17-12-2026): fallos del ensayo contra Supabase real
+
+- Sede del inmueble por defecto y técnicos de esa sede (D-ACT-21), con recorrido que lo cubre y el informe público con logotipo servido desde Storage por la función pública.
+- Importación idempotente, con motivo y opción de actualizar (D-ACT-18), con pgTAP y pruebas de unidad.
+- Carrera de la bandeja reproducida y corregida (D-ACT-20), con tres pruebas que fallan sobre el código anterior.
+- Superficie pública revisada: la ruta interna de Storage y las coordenadas de las fotos ya no salen a anon (D-ACT-19).
 
 ## Verificación ejecutada (salida real)
 

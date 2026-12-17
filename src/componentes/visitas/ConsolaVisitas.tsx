@@ -138,7 +138,7 @@ type Trab = ReturnType<typeof useDatosConsola>["trabajadores"];
 
 function SelectorTrabajador({ valor, onCambio, trabajadores, inmuebleSede }: { valor: string; onCambio: (v: string) => void; trabajadores: Trab; inmuebleSede: string | undefined }) {
   const lista = trabajadores.filter((t) => t.estado !== "baja" && (!inmuebleSede || t.sede_id === inmuebleSede));
-  return <select value={valor} onChange={(e) => onCambio(e.target.value)} id="sel-trab"><option value="">Sin asignar</option>{lista.map((t) => <option key={t.worker_ref} value={t.worker_ref}>{t.nombre ?? "Trabajador"}</option>)}</select>;
+  return <select value={valor} onChange={(e) => onCambio(e.target.value)} id="sel-trab"><option value="">Sin asignar</option>{lista.map((t) => <option key={t.worker_ref} value={t.worker_ref}>{t.nombre ?? "Trabajador"}</option>)}{inmuebleSede && lista.length === 0 ? <option value="" disabled>No hay personas en la sede de este inmueble</option> : null}</select>;
 }
 
 function FormPuntual({ inmuebles, servicios, trabajadores, onCerrar, onHecho }: { inmuebles: Inmueble[]; servicios: Servicio[]; trabajadores: Trab; onCerrar: () => void; onHecho: () => Promise<void> }) {
