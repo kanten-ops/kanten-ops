@@ -1,0 +1,1728 @@
+{
+  "anio": 2027,
+  "fuente": {
+    "id": "BOE-A-2026-21254",
+    "titulo": "Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027.",
+    "publicado": "2026-10-13",
+    "actualizado": "2026-11-16",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+    "organismo": "Agencia Estatal Boletín Oficial del Estado",
+    "condiciones": "https://www.boe.es/informacion/aviso_legal/index.php",
+    "cita": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado (https://www.boe.es).",
+    "adaptacion": "Las filas y columnas de la tabla del anexo se reordenaron por comunidad autónoma; las fechas y denominaciones son las del original."
+  },
+  "codigos": {
+    "*": "Fiesta nacional no sustituible",
+    "**": "Fiesta nacional sin sustitución por la comunidad",
+    "***": "Fiesta de la comunidad autónoma"
+  },
+  "notas": [
+    "1. En la Comunidad Autónoma de Canarias, el Decreto 115/2026, de 29 de junio, por el que se determina el calendario de fiestas laborales de la Comunidad Autónoma de Canarias para el año 2027 (BOC de 3 de julio de 2026) dispone que: «En las islas de El Hierro, Fuerteventura, Gran Canaria, La Gomera, La Palma, Lanzarote y La Graciosa, y Tenerife, las fiestas laborales serán, además, las siguientes: en El Hierro: el 24 de septiembre, festividad de Nuestra Señora de los Reyes; en Fuerteventura: el 17 de septiembre, festividad de Nuestra Señora de la Peña; en Gran Canaria: el 8 de septiembre, festividad de Nuestra Señora del Pino; en La Gomera: el 4 de octubre, festividad de Nuestra Señora de Guadalupe; en La Palma: el 5 de agosto, festividad de Nuestra Señora de Las Nieves; en Lanzarote y La Graciosa: el 15 de septiembre, festividad de Nuestra Señora de los Volcanes; en Tenerife: el 2 de febrero, festividad de la Virgen de la Candelaria».",
+    "2. En la Comunidad Autónoma de Cataluña, la Orden EMT/52/2026, de 25 de marzo, por la que se establece el calendario oficial de fiestas laborales en Cataluña para el año 2027 (DOGC de 1 de abril de 2026) dispone que: «En el territorio de Arán, la fiesta del día 29 de marzo (Pasqua Florida) queda sustituida por la de 17 de junio (Fiesta de Arán), jueves»."
+  ],
+  "comunidades": [
+    {
+      "codigo": "ES-AN",
+      "nombre": "Andalucía",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-01",
+          "nombre": "Día de Andalucía",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-08-16",
+          "nombre": "Lunes siguiente a asunción de la Virgen",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-AR",
+      "nombre": "Aragón",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-04-23",
+          "nombre": "San Jorge/Día de Aragón",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-08-16",
+          "nombre": "Lunes siguiente a asunción de la Virgen",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-AS",
+      "nombre": "Asturias",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-08-16",
+          "nombre": "Lunes siguiente a asunción de la Virgen",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-09-08",
+          "nombre": "Día de Asturias",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-IB",
+      "nombre": "Illes Balears",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-01",
+          "nombre": "Día de les Illes Balears",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-29",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CN",
+      "nombre": "Canarias",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-08-16",
+          "nombre": "Lunes siguiente a asunción de la Virgen",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CB",
+      "nombre": "Cantabria",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-07-28",
+          "nombre": "Día de las Instituciones de Cantabria",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-09-15",
+          "nombre": "La Bien Aparecida",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CM",
+      "nombre": "Castilla-La Mancha",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-27",
+          "nombre": "Corpus Christi",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-05-31",
+          "nombre": "Día de Castilla-La Mancha",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CL",
+      "nombre": "Castilla y León",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-04-23",
+          "nombre": "Fiesta de Castilla y León",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-08-16",
+          "nombre": "Lunes siguiente a asunción de la Virgen",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CT",
+      "nombre": "Cataluña",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-29",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-06-24",
+          "nombre": "Día de San Juan",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-09-11",
+          "nombre": "Fiesta Nacional de Cataluña",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-EX",
+      "nombre": "Extremadura",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-09-08",
+          "nombre": "Día de Extremadura",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-11",
+          "nombre": "Sustitución 15 de agosto",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-GA",
+      "nombre": "Galicia",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-19",
+          "nombre": "San José",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-17",
+          "nombre": "Día de las Letras Gallegas",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-MD",
+      "nombre": "Comunidad de Madrid",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-19",
+          "nombre": "San José",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-08-16",
+          "nombre": "Lunes siguiente a asunción de la Virgen",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-MC",
+      "nombre": "Región de Murcia",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-19",
+          "nombre": "San José",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-06-09",
+          "nombre": "Día de la Región de Murcia",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-NC",
+      "nombre": "Comunidad Foral de Navarra",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-19",
+          "nombre": "San José",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-29",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-PV",
+      "nombre": "País Vasco",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-29",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-10-07",
+          "nombre": "Aniversario 1er Gobierno Euskadi",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-RI",
+      "nombre": "La Rioja",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-29",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-06-09",
+          "nombre": "Día de La Rioja",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-VC",
+      "nombre": "Comunitat Valenciana",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-19",
+          "nombre": "San José",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-29",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-10-09",
+          "nombre": "Día de la Comunitat Valenciana",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CE",
+      "nombre": "Ciudad de Ceuta",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-17",
+          "nombre": "Eidul Adha-Fiesta Sacrificio",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-08-05",
+          "nombre": "Nuestra Señora de África",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-ML",
+      "nombre": "Ciudad de Melilla",
+      "festivos": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-10",
+          "nombre": "Fiesta del Eid Fitr",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-05-17",
+          "nombre": "Fiesta Sacrificio-Aid Al Adha",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2027-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-06",
+          "nombre": "Día de la Constitución Española",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2027-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    }
+  ]
+}
