@@ -1,7 +1,7 @@
 // Exportación del informe del periodo a CSV y Excel. CSV propio con las reglas de papaparse (comillas, saltos de línea
 // y protección frente a fórmulas: escapeFormulae) y Excel con un escritor propio sin dependencias (xlsx.ts). Puro: construye bytes; descargarlos es cosa de la pantalla.
 import type { Informe } from "./tipos.ts";
-import { crearXlsx, type HojaX } from "./xlsx.ts";
+import { escribirXlsx, type HojaXlsx, type OpcionesHoja } from "../lib/xlsx.ts";
 
 export type Celda = string | number | boolean | null;
 export interface Tabla { nombre: string; cabecera: string[]; filas: Celda[][] }
@@ -53,11 +53,12 @@ export interface MetaExportacion { titulo: string; sede: string; desde: string; 
 
 /** Libro de Excel con las tres tablas y una hoja de datos del informe (periodo, estado y huella del cierre). */
 export async function aXlsx(tablas: Tabla[], meta: MetaExportacion): Promise<Uint8Array> {
-  const info: HojaX = {
-    nombre: "Informe", cabecera: ["Dato", "Valor"], anchos: [28, 80], congelarCabecera: false,
-    filas: [["Informe", meta.titulo], ["Sede", meta.sede], ["Desde", meta.desde], ["Hasta", meta.hasta], ["Estado", meta.estado], ["Huella SHA-256 del cierre", meta.huella ?? "El periodo no está cerrado"]],
+  const ancho = (t: Tabla) => t.cabecera.map((h, i) => Math.min(48, Math.max(10, Math.max(h.length, ...t.filas.map((f) => String(f[i] ?? "").length)) + 2)));
+  const info: HojaXlsx & OpcionesHoja = {
+    nombre: "Informe", cabeceras: [1], anchos: [28, 80],
+    filas: [["Dato", "Valor"], ["Informe", meta.titulo], ["Sede", meta.sede], ["Desde", meta.desde], ["Hasta", meta.hasta], ["Estado", meta.estado], ["Huella SHA-256 del cierre", meta.huella ?? "El periodo no está cerrado"]],
   };
-  return crearXlsx([info, ...tablas.map((t) => ({ nombre: t.nombre, cabecera: t.cabecera, filas: t.filas }))]);
+  return escribirXlsx([info, ...tablas.map((t): HojaXlsx & OpcionesHoja => ({ nombre: t.nombre, filas: [t.cabecera, ...t.filas], cabeceras: [1], congelar: 1, anchos: ancho(t) }))]);
 }
 
 export function nombreArchivo(inf: Pick<Informe, "sede" | "desde" | "hasta">, ext: "csv" | "xlsx"): string {

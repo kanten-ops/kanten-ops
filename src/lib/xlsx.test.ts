@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { filasParaImportar, inventarioACsv, inventarioAXlsx, leerInventario, leerInventarioDeArchivo } from "./inventario.ts";
+import { filasParaImportar, inventarioACsv, inventarioAXlsx, leerInventario, leerInventarioDeArchivo } from "../activos/inventario.ts";
 import { crc32, escribirXlsx, leerXlsx } from "./xlsx.ts";
-import type { ActivoFila } from "./tipos.ts";
+import type { ActivoFila } from "../activos/tipos.ts";
 
 const activo = (o: Partial<ActivoFila>): ActivoFila => ({
   id: "1", sede_id: "s", categoria_id: null, categoria: "Maquinaria", ubicacion_id: null, ubicacion: "Almacén", codigo: "AC-000001", nombre: "Cortacésped & «prueba»",
@@ -66,4 +66,12 @@ test("el CSV lleva BOM, punto y coma y comillas donde hace falta", () => {
   const csv = inventarioACsv([activo({ nombre: 'Con "comillas"; y punto y coma' })]);
   assert.ok(csv.startsWith("\uFEFFCódigo;"));
   assert.ok(csv.includes('"Con ""comillas""; y punto y coma"'));
+});
+
+test("formatos por columna y cabecera inmovilizada: el libro conserva números y se lee de vuelta", async () => {
+  const bytes = escribirXlsx([{ nombre: "H", filas: [["Persona", "Horas", "Min"], ["Ana", 32.5, 90]], cabeceras: [1], congelar: 1, formatos: ["general", "decimal2", "entero"] }]);
+  const [h] = await leerXlsx(bytes);
+  assert.deepEqual(h!.filas, [["Persona", "Horas", "Min"], ["Ana", 32.5, 90]]);
+  const texto = new TextDecoder("latin1").decode(bytes);
+  assert.ok(texto.includes('state="frozen"') && texto.includes('numFmtId="2"'));
 });

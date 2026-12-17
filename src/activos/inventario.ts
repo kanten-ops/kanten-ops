@@ -1,7 +1,7 @@
 // Importación y exportación del inventario en el formato de la hoja de Excel de un cliente real (tres hojas:
 // «Inventario», «Movimientos y Préstamos» y «Seguimiento Mensual»). Solo se toma el formato: columnas,
 // estados y orden. Ningún dato de ese cliente forma parte del repositorio.
-import { escribirXlsx, leerXlsx, type Celda, type HojaXlsx } from "./xlsx.ts";
+import { escribirXlsx, leerXlsx, type Celda, type HojaXlsx } from "../lib/xlsx.ts";
 import { ROTULO_ESTADO, type ActivoFila, type FilaSeguimiento, type MovimientoFila, ROTULO_MOVIMIENTO } from "./tipos.ts";
 
 export interface FilaImportada {

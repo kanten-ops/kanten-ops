@@ -33,7 +33,6 @@
     "@turf/helpers": "^7.5.1",
     "@turf/point-to-line-distance": "^7.5.1",
     "dexie": "4.4.7",
-    "exceljs": "^4.4.0",
     "html5-qrcode": "^2.3.9",
     "jsqr": "^1.4.0",
     "maplibre-gl": "^6.22.0",
@@ -59,8 +58,5 @@
     "fake-indexeddb": "6.2.8",
     "license-report": "6.8.6",
     "typescript": "5.9.3"
-  },
-  "workspaces": [
-    "vendor/unzipper-stub"
-  ]
+  }
 }

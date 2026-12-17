@@ -16,4 +16,4 @@ Rama `bloque/nomina`. Decisiones D-NOM-1 a D-NOM-9 en `docs/REGISTRO_DE_DECISION
 - Festivos por comunidad autónoma: se introducen a mano o por lista; no se cargan calendarios oficiales.
 - Los precios de los dos módulos son provisionales.
 - Los porcentajes de recargo y las tolerancias parten de cero: cada empresa pone los de su convenio. Los avisos no certifican cumplimiento legal.
-- `buffers` (sin licencia) se evita con `vendor/unzipper-stub`; hay que comprobar que el Excel se sigue generando tras un `npm ci` limpio.
+- El Excel ya no usa exceljs: lo escribe el módulo común `src/lib/xlsx.ts` (D-REJ-12), sin `buffers` ni `unzipper`.
