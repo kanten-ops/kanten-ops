@@ -1,23 +1,31 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Aviso from "@/componentes/ui/Aviso";
-import { comprobarExistentes, importar, sha256Hex, type ResultadoImportacion } from "@/altas/cliente-altas";
+import { comprobarExistentes, empresasDestino, importarReparto, sha256Hex, type Actor, type EmpresaDestino, type ResultadoImportacion, type ResultadoReparto } from "@/altas/cliente-altas";
 import { informeCsv, informeExcel, nombreInforme } from "@/altas/informe";
 import { ErrorLectura, leerTabla, type TablaLeida } from "@/altas/lector";
 import { CAMPOS, problemasDeMapeo, proponerMapeo, type Campo, type Mapeo } from "@/altas/mapeo";
+import { asignarDestinos, aRegla, borradorInicial, contarPorDestino, problemasDeRegla, type BorradorReparto } from "@/altas/reparto";
 import { avisoTexto, motivoTexto } from "@/altas/textos";
 import { resumir, validarFilas, type Existentes, type ResultadoFila } from "@/altas/validar";
 import { useDatosConsola } from "@/lib/datos-consola";
+import PasoReparto, { nombreDeDestino } from "./PasoReparto";
 import { useSesionLista } from "@/lib/sesion";
 import { uuidV4 } from "@/cola/identificadores";
 import estilos from "./altas.module.css";
 
-type Paso = "archivo" | "columnas" | "revision" | "resultado";
-const PASOS: { id: Paso; texto: string }[] = [
-  { id: "archivo", texto: "Archivo" }, { id: "columnas", texto: "Columnas" }, { id: "revision", texto: "Revisión" }, { id: "resultado", texto: "Resultado" },
+type Paso = "archivo" | "columnas" | "reparto" | "revision" | "resultado";
+const PASOS_BASE: { id: Paso; texto: string }[] = [
+  { id: "archivo", texto: "Archivo" }, { id: "columnas", texto: "Columnas" }, { id: "reparto", texto: "Reparto" }, { id: "revision", texto: "Revisión" }, { id: "resultado", texto: "Resultado" },
 ];
+
+function textoAtomicidad(empresas: readonly EmpresaDestino[], repartir: boolean): string {
+  return repartir && empresas.length > 1
+    ? "Cada empresa se importa en su propia operación: si una falla, no se guarda nada de ella, y puedes reintentarla sin duplicar las demás."
+    : "Todo se importa en una sola operación: si algo falla, no se guarda nada.";
+}
 
 function descargar(nombre: string, contenido: BlobPart, tipo: string) {
   const url = URL.createObjectURL(new Blob([contenido], { type: tipo }));
@@ -30,9 +38,43 @@ function descargar(nombre: string, contenido: BlobPart, tipo: string) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
+export interface PropsAsistente {
+  /** Quién importa: el administrador de su empresa, o la plataforma en nombre de las empresas que elija. */
+  actor: Actor;
+  /** Destinos posibles. Para el administrador, su propia empresa (id vacío) con sus sedes. */
+  empresas: EmpresaDestino[];
+  permitido: boolean;
+  alTerminar?: () => Promise<void> | void;
+  /** Enlaces del final (generar invitaciones, ver personas): solo tienen sentido dentro de una empresa. */
+  enlaces?: boolean;
+}
+
+/** Importación del administrador: sus sedes salen de los datos de la consola. */
 export default function AsistenteImportacion() {
-  const { cliente } = useSesionLista();
   const { sedes, esAdmin, recargar } = useDatosConsola();
+  const empresas = useMemo<EmpresaDestino[]>(() => [{ id: "", nombre: "Mi empresa", sedes: sedes.map((s) => ({ id: s.id, nombre: s.nombre })) }], [sedes]);
+  return <AsistenteBase actor="admin" empresas={empresas} permitido={esAdmin} alTerminar={recargar} enlaces />;
+}
+
+/** Importación de la plataforma: elige empresa y sede de cada fila o grupo de filas. */
+export function AsistentePlataforma() {
+  const { cliente } = useSesionLista();
+  const [empresas, setEmpresas] = useState<EmpresaDestino[] | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let vivo = true;
+    empresasDestino(cliente, "plataforma").then((e) => vivo && setEmpresas(e)).catch((x: Error) => vivo && setError(x.message));
+    return () => { vivo = false; };
+  }, [cliente]);
+  if (error) return <Aviso tipo="error">{error}</Aviso>;
+  if (!empresas) return <p role="status" className="suave">Cargando empresas…</p>;
+  return <AsistenteBase actor="plataforma" empresas={empresas} permitido />;
+}
+
+export function AsistenteBase({ actor, empresas, permitido, alTerminar, enlaces = false }: PropsAsistente) {
+  const { cliente } = useSesionLista();
+  const sedes = useMemo(() => (empresas.length === 1 && empresas[0]!.id === "" ? empresas[0]!.sedes : []), [empresas]);
+  const esPlataforma = actor === "plataforma";
   const [paso, setPaso] = useState<Paso>("archivo");
   const [archivo, setArchivo] = useState<{ nombre: string; sha256: string; bytes: Uint8Array } | null>(null);
   const [tabla, setTabla] = useState<TablaLeida | null>(null);
@@ -47,13 +89,24 @@ export default function AsistenteImportacion() {
   const [existentes, setExistentes] = useState<Existentes | undefined>();
   const [vista, setVista] = useState<"problemas" | "validas" | "todas">("problemas");
   const [resultado, setResultado] = useState<ResultadoImportacion | null>(null);
+  const [porEmpresa, setPorEmpresa] = useState<ResultadoReparto[]>([]);
+  const [repartir, setRepartir] = useState(esPlataforma);
+  const [borrador, setBorrador] = useState<BorradorReparto>(borradorInicial);
   const clave = useRef(uuidV4());
   const entrada = useRef<HTMLInputElement>(null);
 
   const sedeDefectoNombre = sedes.find((s) => s.id === sedeDefecto)?.nombre ?? null;
+  const regla = useMemo(() => aRegla(borrador), [borrador]);
+  const problemasReparto = useMemo(() => (repartir && tabla ? problemasDeRegla(regla, tabla.filas.length) : []), [repartir, tabla, regla]);
+  const destinos = useMemo(() => (repartir && tabla ? asignarDestinos(tabla, regla) : undefined), [repartir, tabla, regla]);
+  const cuentas = useMemo(() => contarPorDestino(destinos ?? []), [destinos]);
+  const opcionesValidacion = useMemo(
+    () => ({ nombreDesdeCorreo: nombreDeCorreo, sedeDefecto: sedeDefectoNombre, sedesConocidas: sedes.map((s) => s.nombre), crearSedes: crearSedes && !repartir, ...(destinos ? { destinos } : {}) }),
+    [nombreDeCorreo, sedeDefectoNombre, sedes, crearSedes, repartir, destinos],
+  );
   const resultados = useMemo<ResultadoFila[]>(
-    () => (tabla ? validarFilas(tabla, mapeo, { nombreDesdeCorreo: nombreDeCorreo, sedeDefecto: sedeDefectoNombre, sedesConocidas: sedes.map((s) => s.nombre), crearSedes }, existentes) : []),
-    [tabla, mapeo, nombreDeCorreo, sedeDefectoNombre, sedes, crearSedes, existentes],
+    () => (tabla ? validarFilas(tabla, mapeo, opcionesValidacion, existentes) : []),
+    [tabla, mapeo, opcionesValidacion, existentes],
   );
   const resumen = useMemo(() => resumir(resultados), [resultados]);
   const problemas = tabla ? problemasDeMapeo(mapeo, nombreDeCorreo) : [];
@@ -82,8 +135,8 @@ export default function AsistenteImportacion() {
     setOcupado(true);
     try {
       // Primero se valida el archivo solo; luego se cruza con lo que la empresa ya tiene.
-      const previa = validarFilas(tabla!, mapeo, { nombreDesdeCorreo: nombreDeCorreo, sedeDefecto: sedeDefectoNombre, sedesConocidas: sedes.map((s) => s.nombre), crearSedes });
-      setExistentes(await comprobarExistentes(cliente, previa));
+      const previa = validarFilas(tabla!, mapeo, opcionesValidacion);
+      setExistentes(await comprobarExistentes(cliente, previa, actor));
       setVista("problemas");
       setPaso("revision");
     } catch (e) {
@@ -98,13 +151,21 @@ export default function AsistenteImportacion() {
     setError("");
     setOcupado(true);
     try {
-      const r = await importar(cliente, {
-        clave: clave.current, archivo: archivo.nombre, sha256: archivo.sha256, resultados,
-        opciones: { sede_defecto: sedeDefecto || null, crear_sedes: crearSedes, crear_equipos: crearEquipos },
+      const partes = await importarReparto(cliente, {
+        clave: clave.current, archivo: archivo.nombre, sha256: archivo.sha256, resultados, actor,
+        opciones: { sede_defecto: repartir ? null : sedeDefecto || null, crear_sedes: crearSedes && !repartir, crear_equipos: crearEquipos },
       });
-      setResultado(r);
+      setPorEmpresa(partes);
+      const ok = partes.filter((x) => x.resultado).map((x) => x.resultado!);
+      const fallos = partes.filter((x) => x.error);
+      setResultado({
+        importacion: ok.map((x) => x.importacion).join(","), total: ok.reduce((a, x) => a + x.total, 0), creadas: ok.reduce((a, x) => a + x.creadas, 0),
+        rechazadas: ok.reduce((a, x) => a + x.rechazadas, 0), duplicadas: ok.reduce((a, x) => a + x.duplicadas, 0), con_avisos: ok.reduce((a, x) => a + x.con_avisos, 0),
+        repetida: ok.length > 0 && ok.every((x) => x.repetida), filas: ok.flatMap((x) => x.filas),
+      });
+      if (fallos.length > 0) setError(`${fallos.length === 1 ? "Una empresa no se pudo importar" : `${fallos.length} empresas no se pudieron importar`}; las demás ya están hechas. Puedes pulsar «Reintentar» para completar solo lo que falta.`);
       setPaso("resultado");
-      await recargar();
+      await alTerminar?.();
     } catch (e) {
       setError(`${(e as Error).message} No se importó nada: puedes volver a intentarlo.`);
     } finally {
@@ -125,10 +186,11 @@ export default function AsistenteImportacion() {
 
   const asignar = (i: number, campo: Campo | null) => setMapeo((m) => m.map((c, k) => (k === i ? campo : c)));
   const hayQueImportar = resumen.validas > 0;
-  const sinSede = !sedeDefecto && !mapeo.includes("sede");
+  const sinSede = !repartir && !sedeDefecto && !mapeo.includes("sede");
   const filasVista = resultados.filter((r) => (vista === "todas" ? true : vista === "validas" ? r.estado === "valida" : r.estado !== "valida" || r.avisos.length > 0)).slice(0, 100);
 
-  if (!esAdmin) return <Aviso tipo="info">La importación solo está disponible para el administrador con segundo factor.</Aviso>;
+  const PASOS = repartir ? PASOS_BASE : PASOS_BASE.filter((p) => p.id !== "reparto");
+  if (!permitido) return <Aviso tipo="info">La importación solo está disponible para el administrador con segundo factor.</Aviso>;
 
   return (
     <div className="pila">
@@ -192,18 +254,19 @@ export default function AsistenteImportacion() {
             </table>
           </div>
           <div className={estilos.opciones}>
-            <div className="campo">
+            {esPlataforma ? null : <div className="campo">
               <label htmlFor="sede-defecto">Sede por defecto</label>
               <select id="sede-defecto" value={sedeDefecto} onChange={(e) => setSedeDefecto(e.target.value)}>
                 <option value="">{mapeo.includes("sede") ? "Solo la del archivo" : "Elige una sede…"}</option>
                 {sedes.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
               </select>
               <span className="ayuda">Para las filas sin sede propia.</span>
-            </div>
+            </div>}
             <div className="pila-s">
               <label className={estilos.marca}><input type="checkbox" checked={nombreDeCorreo} onChange={(e) => setNombreDeCorreo(e.target.checked)} /><span><strong>Deducir el nombre del correo</strong> cuando la fila no lo trae (juan.perez@… → Juan Perez).</span></label>
               <label className={estilos.marca}><input type="checkbox" checked={crearEquipos} onChange={(e) => setCrearEquipos(e.target.checked)} /><span><strong>Crear los equipos que no existan</strong> (solo con el módulo de cuadrantes).</span></label>
-              <label className={estilos.marca}><input type="checkbox" checked={crearSedes} onChange={(e) => setCrearSedes(e.target.checked)} /><span><strong>Crear las sedes que no existan</strong> con zona horaria Europa/Madrid.</span></label>
+              {esPlataforma ? null : <label className={estilos.marca}><input type="checkbox" checked={crearSedes} onChange={(e) => setCrearSedes(e.target.checked)} /><span><strong>Crear las sedes que no existan</strong> con zona horaria Europa/Madrid.</span></label>}
+              {esPlataforma ? null : <label className={estilos.marca}><input type="checkbox" checked={repartir} onChange={(e) => setRepartir(e.target.checked)} data-testid="activar-reparto" /><span><strong>Repartir las filas entre sedes</strong> según una columna, por tramos o a partes iguales.</span></label>}
             </div>
           </div>
           {problemas.map((p) => <Aviso key={p} tipo="aviso">{p}</Aviso>)}
@@ -211,7 +274,23 @@ export default function AsistenteImportacion() {
           <div className="fila-envuelta">
             <button className="btn" onClick={() => { setPaso("archivo"); setTabla(null); }}>Cambiar archivo</button>
             <div className="espacio" />
-            <button className="btn btn-primario" data-testid="a-revision" disabled={ocupado || problemas.length > 0 || sinSede} onClick={() => void irARevision()}>{ocupado ? "Comprobando…" : "Revisar filas"}</button>
+            {repartir ? (
+              <button className="btn btn-primario" data-testid="a-reparto" disabled={problemas.length > 0} onClick={() => setPaso("reparto")}>Siguiente: reparto</button>
+            ) : (
+              <button className="btn btn-primario" data-testid="a-revision" disabled={ocupado || problemas.length > 0 || sinSede} onClick={() => void irARevision()}>{ocupado ? "Comprobando…" : "Revisar filas"}</button>
+            )}
+          </div>
+        </section>
+      ) : null}
+
+      {paso === "reparto" && tabla ? (
+        <section className="pila" aria-labelledby="t-reparto">
+          <h2 id="t-reparto">{esPlataforma ? "¿A qué empresa y sede va cada fila?" : "¿A qué sede va cada fila?"}</h2>
+          <PasoReparto tabla={tabla} empresas={empresas} borrador={borrador} onCambio={setBorrador} problemas={problemasReparto} cuentas={cuentas} />
+          <div className="fila-envuelta">
+            <button className="btn" onClick={() => setPaso("columnas")}>Volver a las columnas</button>
+            <div className="espacio" />
+            <button className="btn btn-primario" data-testid="a-revision-reparto" disabled={ocupado || problemasReparto.length > 0 || cuentas.porDestino.size === 0} onClick={() => void irARevision()}>{ocupado ? "Comprobando…" : "Revisar filas"}</button>
           </div>
         </section>
       ) : null}
@@ -224,6 +303,7 @@ export default function AsistenteImportacion() {
             <div className={estilos.cifra} data-tipo="ok"><span>Se importarán</span><strong data-testid="n-validas">{resumen.validas}</strong></div>
             <div className={estilos.cifra} data-tipo="aviso"><span>Duplicadas</span><strong data-testid="n-duplicadas">{resumen.duplicadas}</strong></div>
             <div className={estilos.cifra} data-tipo="error"><span>Rechazadas</span><strong data-testid="n-rechazadas">{resumen.rechazadas}</strong></div>
+            {repartir ? <div className={estilos.cifra}><span>Sin destino</span><strong data-testid="n-omitidas">{resumen.omitidas}</strong></div> : null}
           </div>
           {Object.keys(resumen.porMotivo).length > 0 ? (
             <ul className="suave" style={{ margin: 0, paddingLeft: 18 }}>
@@ -246,17 +326,18 @@ export default function AsistenteImportacion() {
           </div>
           <div className={estilos.envoltorio}>
             <table className="tabla" data-testid="tabla-previa">
-              <thead><tr><th>Fila</th><th>Nombre</th><th>Correo</th><th>Teléfonos</th><th>Puesto</th><th>Estado</th></tr></thead>
+              <thead><tr><th>Fila</th><th>Nombre</th><th>Correo</th><th>Teléfonos</th><th>Puesto</th>{repartir ? <th>Destino</th> : null}<th>Estado</th></tr></thead>
               <tbody>
-                {filasVista.length === 0 ? <tr><td colSpan={6} className="suave">Nada que mostrar en esta vista.</td></tr> : filasVista.map((r) => (
+                {filasVista.length === 0 ? <tr><td colSpan={repartir ? 7 : 6} className="suave">Nada que mostrar en esta vista.</td></tr> : filasVista.map((r) => (
                   <tr key={r.fila}>
                     <td>{r.fila}</td>
                     <td>{`${r.datos.nombre} ${r.datos.apellido}`.trim() || <span className="suave">—</span>}</td>
                     <td>{r.datos.correo ?? <span className="suave">—</span>}</td>
                     <td>{r.datos.telefonos.join(", ") || <span className="suave">—</span>}</td>
                     <td>{r.datos.puesto ?? <span className="suave">—</span>}</td>
+                    {repartir ? <td>{r.datos.destino ? nombreDeDestino(empresas, `${r.datos.destino.empresa}/${r.datos.destino.sede}`) : <span className="suave">—</span>}</td> : null}
                     <td>
-                      {r.estado === "valida" ? <span className={`insignia${r.avisos.length ? " aviso" : ""}`}>{r.avisos.length ? "Con aviso" : "Válida"}</span> : r.estado === "duplicada" ? <span className="insignia aviso">Duplicada</span> : <span className="insignia error">Rechazada</span>}
+                      {r.estado === "valida" ? <span className={`insignia${r.avisos.length ? " aviso" : ""}`}>{r.avisos.length ? "Con aviso" : "Válida"}</span> : r.estado === "duplicada" ? <span className="insignia aviso">Duplicada</span> : r.estado === "omitida" ? <span className="insignia neutra">Sin destino</span> : <span className="insignia error">Rechazada</span>}
                       <div className={estilos.celdaMotivo}>{[...r.motivos.map(motivoTexto), ...r.avisos.map(avisoTexto)].join(" ")}</div>
                     </td>
                   </tr>
@@ -266,13 +347,13 @@ export default function AsistenteImportacion() {
           </div>
           {vista !== "validas" && resultados.length > 100 ? <p className="suave pequeno">Se muestran las primeras 100 filas de la vista; el informe descargable las trae todas.</p> : null}
           <div className="fila-envuelta">
-            <button className="btn" onClick={() => setPaso("columnas")}>Volver a las columnas</button>
+            <button className="btn" onClick={() => setPaso(repartir ? "reparto" : "columnas")}>{repartir ? "Volver al reparto" : "Volver a las columnas"}</button>
             <div className="espacio" />
             <button className="btn btn-primario" data-testid="confirmar-importacion" disabled={ocupado || !hayQueImportar} onClick={() => void confirmar()}>
               {ocupado ? "Importando…" : `Importar ${resumen.validas} ${resumen.validas === 1 ? "persona" : "personas"}`}
             </button>
           </div>
-          <p className="ayuda">Todo se importa en una sola operación: si algo falla, no se guarda nada. Queda registrado en la auditoría de la empresa.</p>
+          <p className="ayuda">{textoAtomicidad(empresas, repartir)} Queda registrado en la auditoría de cada empresa.</p>
         </section>
       ) : null}
 
@@ -286,11 +367,28 @@ export default function AsistenteImportacion() {
             <div className={estilos.cifra} data-tipo="error"><span>Rechazadas</span><strong>{resultado.rechazadas + resumen.rechazadas}</strong></div>
             <div className={estilos.cifra}><span>Con aviso</span><strong>{resultado.con_avisos}</strong></div>
           </div>
+          {porEmpresa.length > 1 || porEmpresa.some((x) => x.error) ? (
+            <div className={estilos.envoltorio}>
+              <table className="tabla" data-testid="tabla-por-empresa">
+                <thead><tr><th>Empresa</th><th>Creadas</th><th>Duplicadas</th><th>Rechazadas</th><th>Estado</th></tr></thead>
+                <tbody>
+                  {porEmpresa.map((x) => (
+                    <tr key={x.empresa}>
+                      <td>{empresas.find((e) => e.id === x.empresa)?.nombre ?? x.empresa}</td>
+                      <td>{x.resultado?.creadas ?? "—"}</td><td>{x.resultado?.duplicadas ?? "—"}</td><td>{x.resultado?.rechazadas ?? "—"}</td>
+                      <td>{x.error ? <span className="insignia error" title={x.error}>No se importó</span> : <span className="insignia">Hecha</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
           <div className="fila-envuelta">
             <button className="btn" onClick={() => descargar(nombreInforme(archivo!.nombre), informeCsv(tabla, finales, true), "text/csv;charset=utf-8")}>Descargar informe de filas no importadas y avisos</button>
+            {porEmpresa.some((x) => x.error) ? <button className="btn btn-primario" data-testid="reintentar-importacion" disabled={ocupado} onClick={() => void confirmar()}>{ocupado ? "Importando…" : "Reintentar"}</button> : null}
             <div className="espacio" />
-            <Link className="btn" href="/consola/altas/invitaciones" data-testid="ir-a-invitaciones">Generar invitaciones</Link>
-            <Link className="btn btn-primario" href="/consola/personas">Ver personas</Link>
+            {enlaces ? <Link className="btn" href="/consola/altas/invitaciones" data-testid="ir-a-invitaciones">Generar invitaciones</Link> : null}
+            {enlaces ? <Link className="btn btn-primario" href="/consola/personas">Ver personas</Link> : null}
           </div>
         </section>
       ) : null}

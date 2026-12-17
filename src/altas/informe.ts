@@ -14,6 +14,7 @@ export function filasDelInforme(tabla: TablaLeida, resultados: readonly Resultad
   const salida: string[][] = [];
   for (const r of resultados) {
     const conAviso = incluirAvisos && r.estado === "valida" && r.avisos.length > 0;
+    if (r.estado === "omitida") continue;
     if (r.estado === "valida" && !conAviso) continue;
     const crudo = tabla.filas[r.fila - 2] ?? [];
     const estado = r.estado === "rechazada" ? "Rechazada" : r.estado === "duplicada" ? "Duplicada" : "Con aviso";

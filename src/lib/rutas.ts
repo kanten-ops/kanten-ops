@@ -9,17 +9,20 @@ export function destinoPorRol(rol: Rol | null | undefined): string {
     case "dispatcher":
     case "admin_tenant":
       return "/consola/planificacion";
+    case "superadmin":
+      return "/plataforma/importar";
     default:
       return "/acceso";
   }
 }
 
 /** La consola es de quien gestiona; la app, de quien ficha. Un supervisor con ficha de trabajador usa las dos. */
-export function puedeEntrar(zona: "consola" | "app", rol: Rol | null | undefined, tieneFicha: boolean): boolean {
+export function puedeEntrar(zona: "consola" | "app" | "plataforma", rol: Rol | null | undefined, tieneFicha: boolean): boolean {
+  if (zona === "plataforma") return rol === "superadmin";
   if (!rol || rol === "superadmin") return false;
   if (zona === "consola") return rol !== "operario";
   return rol === "operario" || tieneFicha;
 }
 
-/** El administrador del cliente debe tener segundo factor para administrar (RLS y funciones lo exigen). */
-export const exigeSegundoFactor = (rol: Rol | null | undefined): boolean => rol === "admin_tenant";
+/** El administrador del cliente y el de la plataforma deben tener segundo factor para administrar (RLS y funciones lo exigen). */
+export const exigeSegundoFactor = (rol: Rol | null | undefined): boolean => rol === "admin_tenant" || rol === "superadmin";

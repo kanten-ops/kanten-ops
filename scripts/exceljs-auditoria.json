@@ -1,0 +1,166 @@
+{
+ "asn1.js": {
+  "version": "5.4.1",
+  "licencia": "MIT"
+ },
+ "bn.js": {
+  "version": "5.2.1",
+  "licencia": "MIT"
+ },
+ "brorand": {
+  "version": "1.1.0",
+  "licencia": "MIT"
+ },
+ "browser-pack": {
+  "version": "6.1.0",
+  "licencia": "MIT"
+ },
+ "browserify-aes": {
+  "version": "1.2.0",
+  "licencia": "MIT"
+ },
+ "browserify-cipher": {
+  "version": "1.0.1",
+  "licencia": "MIT"
+ },
+ "browserify-des": {
+  "version": "1.0.2",
+  "licencia": "MIT"
+ },
+ "browserify-rsa": {
+  "version": "4.1.0",
+  "licencia": "MIT"
+ },
+ "browserify-sign": {
+  "version": "4.2.1",
+  "licencia": "ISC"
+ },
+ "buffer-xor": {
+  "version": "2.0.2",
+  "licencia": "MIT"
+ },
+ "cipher-base": {
+  "version": "1.0.4",
+  "licencia": "MIT"
+ },
+ "core-js": {
+  "version": "3.33.0",
+  "licencia": "MIT"
+ },
+ "create-ecdh": {
+  "version": "4.0.4",
+  "licencia": "MIT"
+ },
+ "create-hash": {
+  "version": "1.2.0",
+  "licencia": "MIT"
+ },
+ "create-hmac": {
+  "version": "1.1.7",
+  "licencia": "MIT"
+ },
+ "crypto-browserify": {
+  "version": "3.12.0",
+  "licencia": "MIT"
+ },
+ "des.js": {
+  "version": "1.1.0",
+  "licencia": "MIT"
+ },
+ "diffie-hellman": {
+  "version": "5.0.3",
+  "licencia": "MIT"
+ },
+ "elliptic": {
+  "version": "6.5.4",
+  "licencia": "MIT"
+ },
+ "events": {
+  "version": "3.3.0",
+  "licencia": "MIT"
+ },
+ "evp_bytestokey": {
+  "version": "1.0.3",
+  "licencia": "MIT"
+ },
+ "hash-base": {
+  "version": "3.1.0",
+  "licencia": "MIT"
+ },
+ "hash.js": {
+  "version": "1.1.7",
+  "licencia": "MIT"
+ },
+ "hmac-drbg": {
+  "version": "1.0.1",
+  "licencia": "MIT"
+ },
+ "md5.js": {
+  "version": "1.3.5",
+  "licencia": "MIT"
+ },
+ "miller-rabin": {
+  "version": "4.0.1",
+  "licencia": "MIT"
+ },
+ "minimalistic-assert": {
+  "version": "1.0.1",
+  "licencia": "ISC"
+ },
+ "minimalistic-crypto-utils": {
+  "version": "1.0.1",
+  "licencia": "MIT"
+ },
+ "parse-asn1": {
+  "version": "5.1.6",
+  "licencia": "ISC"
+ },
+ "pbkdf2": {
+  "version": "3.1.2",
+  "licencia": "MIT"
+ },
+ "process": {
+  "version": "0.11.10",
+  "licencia": "MIT"
+ },
+ "public-encrypt": {
+  "version": "4.0.3",
+  "licencia": "MIT"
+ },
+ "randombytes": {
+  "version": "2.1.0",
+  "licencia": "MIT"
+ },
+ "randomfill": {
+  "version": "1.0.4",
+  "licencia": "MIT"
+ },
+ "regenerator-runtime": {
+  "version": "0.14.0",
+  "licencia": "MIT"
+ },
+ "ripemd160": {
+  "version": "2.0.2",
+  "licencia": "MIT"
+ },
+ "safer-buffer": {
+  "version": "2.1.2",
+  "licencia": "MIT"
+ },
+ "sha.js": {
+  "version": "2.4.11",
+  "licencia": "(MIT AND BSD-3-Clause)"
+ },
+ "stream-browserify": {
+  "version": "3.0.0",
+  "licencia": "MIT"
+ },
+ "timers-browserify": {
+  "version": "2.0.12",
+  "licencia": "MIT"
+ },
+ "util": {
+  "version": "0.12.5",
+  "licencia": "MIT"
+ }
+}

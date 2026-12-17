@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { IcoMas } from "@/componentes/Iconos";
+import RolesCuenta from "@/componentes/altas/RolesCuenta";
 import Aviso from "@/componentes/ui/Aviso";
 import Dialogo from "@/componentes/ui/Dialogo";
 import { llamar } from "@/lib/api";
@@ -13,6 +14,7 @@ export default function Personas() {
   const { cliente, perfil } = useSesionLista();
   const { sedes, sedeId, trabajadores, equipos, miembros, esAdmin, recargar, cargando } = useDatosConsola();
   const [edicion, setEdicion] = useState<Trabajador | "nuevo" | null>(null);
+  const [roles, setRoles] = useState<Trabajador | null>(null);
   const [verTodas, setVerTodas] = useState(false);
   const sede = sedes.find((s) => s.id === sedeId);
   const lista = trabajadores.filter((t) => (verTodas || t.sede_id === sedeId));
@@ -41,12 +43,13 @@ export default function Personas() {
                 <td>{equiposDe(t.id) || <span className="suave">—</span>}</td>
                 <td>{t.estado === "activo" ? <span className="insignia">Activa</span> : t.estado === "baja" ? <span className="insignia neutra">De baja</span> : <span className="insignia info">Temporal</span>}</td>
                 <td>{t.con_cuenta ? <span className="insignia">Con cuenta</span> : <span className="insignia neutra">Sin cuenta</span>}</td>
-                {esAdmin ? <td><button className="btn btn-s" onClick={() => setEdicion(t)}>Editar</button></td> : null}
+                {esAdmin ? <td className="fila-envuelta"><button className="btn btn-s" onClick={() => setEdicion(t)}>Editar</button>{t.con_cuenta ? <button className="btn btn-s" data-testid="roles-persona" onClick={() => setRoles(t)}>Roles</button> : null}</td> : null}
               </tr>
             ))}
           </tbody>
         </table>
       )}
+      {roles ? <RolesCuenta persona={roles} onCerrar={() => setRoles(null)} /> : null}
       {edicion ? <FormularioPersona persona={edicion === "nuevo" ? null : edicion} sedeInicial={sedeId} onCerrar={() => setEdicion(null)} onGuardado={async () => { setEdicion(null); await recargar(); }} cliente={cliente} /> : null}
     </>
   );

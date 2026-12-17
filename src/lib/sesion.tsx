@@ -7,6 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { aErrorApi, llamar } from "./api.ts";
 import { useCargaDiferida } from "./efectos.ts";
 import { exigeSegundoFactor } from "./rutas.ts";
+import { rolDelToken } from "./rol-token.ts";
 import { guardarPerfil, leerPerfilCacheado, olvidarPerfil } from "../sinred/perfil-cache.ts";
 import { clienteSupabase, configuracionSupabase, type ClienteKanten } from "./supabase.ts";
 import type { Perfil } from "./tipos.ts";
@@ -39,6 +40,18 @@ async function olvidarContenidoPropio(): Promise<void> {
   }
 }
 
+
+/** Perfil del superadministrador. Sin segundo factor la base lo rechaza: entonces se devuelve uno mínimo para pedírselo. */
+async function perfilDePlataforma(cliente: ClienteKanten, usuario: string): Promise<Perfil> {
+  const base = { usuario, rol: "superadmin" as const, tenant: { id: "", nombre: "Plataforma" }, sedes: [], trabajadores: [], modulos: [] };
+  try {
+    const p = await llamar<{ usuario: string }>(cliente, "plataforma_perfil");
+    return { ...base, usuario: p.usuario, mfa: true };
+  } catch (e) {
+    if (aErrorApi(e).codigo === "42501") return { ...base, mfa: false };
+    throw e;
+  }
+}
 
 const Contexto = createContext<ValorSesion>({ estado: { fase: "cargando" }, perfilCacheado: false, cliente: null, cerrarSesion: async () => {}, recargar: async () => {} });
 
@@ -88,7 +101,9 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
       } catch (e) {
         const err = aErrorApi(e);
         if ((err.sinRed || sinRed()) && (await desdeCopia())) return;
-        throw e;
+        // El superadministrador de plataforma no pertenece a ninguna empresa: su perfil sale de otra función.
+        if (err.codigo === "42501" && rolDelToken(data.session.access_token) === "superadmin") perfil = await perfilDePlataforma(cliente, data.session.user.id);
+        else throw e;
       }
       setPerfilCacheado(false);
       void guardarPerfil(cliente, perfil).catch(() => {});

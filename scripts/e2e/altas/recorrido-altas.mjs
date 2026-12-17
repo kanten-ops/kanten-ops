@@ -91,6 +91,21 @@ try {
   await foto(page, "A07_excel_duplicados", true);
   ok(await page.getByTestId("confirmar-importacion").isDisabled(), "no deja importar cuando no hay nada nuevo");
 
+  // ==== 2b. El administrador reparte entre las sedes de su empresa ======================================
+  await page.goto(`${BASE}/consola/altas/importar`);
+  await page.getByTestId("archivo-altas").setInputFiles(CSV);
+  await page.getByTestId("tabla-mapeo").waitFor();
+  await page.getByTestId("activar-reparto").check();
+  await page.getByTestId("a-reparto").click();
+  await page.getByTestId("modo-equitativo").check();
+  const opciones = await page.getByLabel("Destino 1", { exact: true }).locator("option").allInnerTexts();
+  ok(opciones.join("|") === "Elige una sede…|Sede Centro|Sede Norte", "el administrador solo puede repartir entre las sedes de su propia empresa");
+  await page.getByLabel("Destino 1", { exact: true }).selectOption({ label: "Sede Centro" });
+  await page.getByRole("button", { name: "Añadir destino" }).click();
+  await page.getByLabel("Destino 2", { exact: true }).selectOption({ label: "Sede Norte" });
+  ok((await page.locator(`[data-destino$="/${id("sede-norte")}"]`).innerText()) === "80", "a partes iguales entre Sede Centro y Sede Norte: 80 y 80");
+  await foto(page, "A07b_admin_reparto_sedes", true);
+
   // ==== 3. Invitaciones en lote y alta por código ====================================================
   await page.goto(`${BASE}/consola/altas/invitaciones`);
   await page.getByTestId("tabla-altas-personas").waitFor();
@@ -163,6 +178,11 @@ try {
   const codRec = (await page.getByTestId("codigo-generado").innerText()).trim();
   await foto(page, "A13_recuperacion_codigo");
   await page.keyboard.press("Escape");
+  // Dos sesiones abiertas de Ana (por ejemplo, un móvil perdido) y una de Luis como control.
+  const anonKey = readFileSync("/tmp/anon.txt", "utf8").trim();
+  const iniciar = async (correo) => (await (await fetch(`${API}/auth/v1/token?grant_type=password`, { method: "POST", headers: { "content-type": "application/json", apikey: anonKey }, body: JSON.stringify({ email: correo, password: CLAVE }) })).json()).refresh_token;
+  const refrescoAna1 = await iniciar("ana@piloto.test"), refrescoAna2 = await iniciar("ana@piloto.test"), refrescoLuis = await iniciar("luis@piloto.test");
+  ok(Boolean(refrescoAna1 && refrescoAna2 && refrescoLuis), "Ana tiene dos sesiones abiertas en otros dispositivos");
   const m3 = await contextoMovil(nav);
   const p3 = await m3.newPage();
   await p3.goto(`${BASE}/acceso/invitacion/recuperar`);
@@ -170,8 +190,14 @@ try {
   await p3.getByLabel("Contraseña nueva").fill("Nueva-clave-de-Ana-2026");
   await p3.getByLabel("Repite la contraseña").fill("Nueva-clave-de-Ana-2026");
   await foto(p3, "A14_movil_recuperar");
+  const respuestaRec = p3.waitForResponse((r) => r.url().includes("/functions/v1/alta-invitacion") && r.request().postData()?.includes("recuperar"));
   await p3.getByRole("button", { name: "Cambiar contraseña" }).click();
   await p3.getByTestId("clave-cambiada").waitFor();
+  const cuerpoRec = await (await respuestaRec).json();
+  ok(cuerpoRec.sesiones_cerradas >= 2, `la recuperación cierra las otras sesiones de la cuenta (${cuerpoRec.sesiones_cerradas})`);
+  const renovar = async (t) => (await fetch(`${API}/auth/v1/token?grant_type=refresh_token`, { method: "POST", headers: { "content-type": "application/json", apikey: anonKey }, body: JSON.stringify({ refresh_token: t }) })).status;
+  ok((await renovar(refrescoAna1)) === 400 && (await renovar(refrescoAna2)) === 400, "y ya no se pueden renovar: quien tuviera el acceso abierto queda fuera");
+  ok((await renovar(refrescoLuis)) === 200, "mientras la sesión de otra persona no se toca");
   ok(true, "la persona cambia su contraseña con el código de recuperación");
   await entrar(p3, "ana@piloto.test", { clave: "Nueva-clave-de-Ana-2026" });
   await p3.waitForURL("**/app", { timeout: 20000 });
@@ -192,7 +218,25 @@ try {
   await m3b.close();
 
   // ==== 5. Varios roles por cuenta =====================================================================
-  sql(`insert into altas.rol_posible (user_id, tenant_id, rol, sedes) select user_id, tenant_id, 'supervisor', sedes from core.rol_usuario where user_id = '${id("u-luis")}'`);
+  await page.goto(`${BASE}/consola/personas`);
+  await page.getByTestId("tabla-personas").waitFor();
+  await page.locator("tbody tr", { hasText: "Luis Prado" }).getByTestId("roles-persona").click();
+  await page.getByTestId("roles-cuenta").waitFor();
+  await foto(page, "A14b_roles_cuenta_dialogo");
+  await page.getByLabel("Rol", { exact: true }).selectOption("supervisor");
+  await page.getByLabel("Sede Centro").check();
+  await page.getByTestId("dar-rol").click();
+  await page.getByTestId("rol-adicional").waitFor();
+  ok(sql(`select count(*) from altas.rol_posible where user_id = '${id("u-luis")}' and rol = 'supervisor' and sedes = array['${id("sede-centro")}']::uuid[]`) === "1", "el administrador da a Luis el rol de supervisor de Sede Centro desde la ficha");
+  ok(Number(sql(`select count(*) from ledger.auditoria_admin where tenant_id = '${A}' and accion = 'altas.dar_rol_adicional'`)) === 1, "y queda en la auditoría");
+  await page.getByLabel("Rol", { exact: true }).selectOption("dispatcher");
+  await page.getByTestId("dar-rol").click();
+  await page.locator("[data-testid=rol-adicional]").nth(1).waitFor();
+  await page.getByRole("button", { name: "Quitar el rol de Dispatcher" }).click();
+  await page.waitForFunction(() => document.querySelectorAll("[data-testid=rol-adicional]").length === 1);
+  ok(sql(`select count(*) from altas.rol_posible where user_id = '${id("u-luis")}' and rol = 'dispatcher'`) === "0", "quitar un rol adicional también se hace desde ahí");
+  await foto(page, "A14c_roles_cuenta_dado");
+  await page.keyboard.press("Escape");
   const m4 = await contextoMovil(nav);
   const p4 = await m4.newPage();
   await entrar(p4, "luis@piloto.test");

@@ -2,6 +2,7 @@
   "version": "5",
   "specifiers": {
     "npm:@simplewebauthn/server@14.2.1": "14.2.1",
+    "npm:@supabase/supabase-js@2": "2.45.4",
     "npm:@supabase/supabase-js@2.45.4": "2.45.4"
   },
   "npm": {

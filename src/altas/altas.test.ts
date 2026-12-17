@@ -1,15 +1,17 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import Papa from "papaparse";
 import { codigoDeEntrada, codigoValido, enlaceInvitacion, formatearCodigo, normalizarCodigo, problemaDeClave } from "./codigos.ts";
 import { CABECERAS_CONTACTOS, generarContactosFicticios } from "./ficticio.ts";
 import { informeCsv, informeExcel } from "./informe.ts";
-import { celdaATexto, ErrorLectura, leerCsv, leerTabla, MAX_FILAS } from "./lector.ts";
+import { celdaATexto, ErrorLectura, leerCsv, leerTabla, MAX_FILAS, type TablaLeida } from "./lector.ts";
 import { problemasDeMapeo, proponerMapeo } from "./mapeo.ts";
 import { clave, correoValido, nombreDesdeCorreo, normalizarTelefonos, separarNombre } from "./normalizar.ts";
 import { qrSvg } from "./qr.ts";
-import { filasParaEnviar, resumir, validarFilas, type OpcionesValidacion } from "./validar.ts";
+import { agruparPorEmpresa, filasParaEnviar, resumir, validarFilas, type OpcionesValidacion } from "./validar.ts";
+import { asignarDestinos, aRegla, borradorInicial, codificarDestino, contarPorDestino, problemasDeRegla, valoresDistintos } from "./reparto.ts";
 
 const enc = (s: string) => new TextEncoder().encode(s);
 const OPC: OpcionesValidacion = { nombreDesdeCorreo: false, sedeDefecto: "Sede Centro", sedesConocidas: ["Sede Centro", "Sede Norte"], crearSedes: false };
@@ -191,4 +193,75 @@ test("el generador ficticio es determinista y no contiene dominios reales", () =
   const b = generarContactosFicticios(40, 3);
   assert.deepEqual(a, b);
   for (const f of a.filas) assert.ok(!/@/.test(f[2]!) || /\.invalid$/i.test(f[2]!.trim()) , f[2]);
+});
+
+// ---- Reparto entre empresas y sedes ----------------------------------------------------------------
+
+const tablaReparto = (): TablaLeida => ({
+  cabeceras: ["Nombre", "Email 1", "Compañía"],
+  filas: [
+    ["Ana Uno", "ana@a.invalid", "Norte"], ["Beto Dos", "beto@a.invalid", "Sur"], ["Cira Tres", "cira@a.invalid", "norte"],
+    ["Dani Cuatro", "dani@a.invalid", ""], ["Eva Cinco", "eva@a.invalid", "Este"],
+  ],
+  hojas: [], hoja: null, avisos: [], formato: "csv",
+});
+const D1 = { empresa: "e1", sede: "s1" }, D2 = { empresa: "e2", sede: "s2" }, D3 = { empresa: "e2", sede: "s3" };
+
+test("reparto por columna: agrupa sin acentos ni mayúsculas, el vacío tiene su grupo y el resto va aparte", () => {
+  const t = tablaReparto();
+  const v = valoresDistintos(t, 2);
+  assert.deepEqual(v.map((x) => [x.clave, x.n]), [["norte", 2], ["este", 1], ["sur", 1], ["(vacío)", 1]].sort((a, b) => (b[1] as number) - (a[1] as number) || String(a[0]).localeCompare(String(b[0]))));
+  const d = asignarDestinos(t, { tipo: "columna", columna: 2, porValor: { norte: D1, sur: D2, "(vacío)": D3 }, resto: null });
+  assert.deepEqual(d, [D1, D2, D1, D3, null]);
+  const c = contarPorDestino(d);
+  assert.equal(c.sinDestino, 1);
+  assert.equal(c.porDestino.get("e1/s1"), 2);
+});
+
+test("reparto por rangos de fila, equitativo y a un solo destino", () => {
+  const t = tablaReparto();
+  assert.deepEqual(asignarDestinos(t, { tipo: "rangos", rangos: [{ desde: 2, hasta: 3, destino: D1 }, { desde: 5, hasta: 6, destino: D2 }], resto: D3 }), [D1, D1, D3, D2, D2]);
+  assert.deepEqual(asignarDestinos(t, { tipo: "equitativo", destinos: [D1, D2] }), [D1, D2, D1, D2, D1]);
+  assert.deepEqual(asignarDestinos(t, { tipo: "equitativo", destinos: [] }), [null, null, null, null, null]);
+  assert.deepEqual(asignarDestinos(t, { tipo: "una", destino: D3 }), [D3, D3, D3, D3, D3]);
+});
+
+test("las reglas con rangos mal puestos se rechazan antes de aplicarse", () => {
+  assert.equal(problemasDeRegla({ tipo: "rangos", rangos: [{ desde: 2, hasta: 4, destino: D1 }, { desde: 4, hasta: 6, destino: D2 }], resto: null }, 10).length, 1, "solapados");
+  assert.equal(problemasDeRegla({ tipo: "rangos", rangos: [{ desde: 1, hasta: 4, destino: D1 }], resto: null }, 10).length, 1, "la fila 1 es la cabecera");
+  assert.equal(problemasDeRegla({ tipo: "rangos", rangos: [{ desde: 5, hasta: 3, destino: D1 }], resto: null }, 10).length, 1, "al revés");
+  assert.equal(problemasDeRegla({ tipo: "rangos", rangos: [{ desde: 2, hasta: 99, destino: D1 }], resto: null }, 10).length, 1, "pasa de la última fila");
+  assert.equal(problemasDeRegla({ tipo: "rangos", rangos: [{ desde: 2, hasta: 5, destino: D1 }, { desde: 6, hasta: 11, destino: D2 }], resto: null }, 10).length, 0);
+  assert.equal(problemasDeRegla({ tipo: "equitativo", destinos: [] }, 10).length, 1);
+});
+
+test("el borrador de la pantalla se convierte en regla", () => {
+  const b = borradorInicial();
+  b.modo = "columna"; b.columna = 2; b.porValor = { norte: codificarDestino(D1), sur: "" }; b.resto = codificarDestino(D3);
+  assert.deepEqual(aRegla(b), { tipo: "columna", columna: 2, porValor: { norte: D1, sur: null }, resto: D3 });
+  b.modo = "equitativo"; b.equitativo = [codificarDestino(D1), "", codificarDestino(D2)];
+  assert.deepEqual(aRegla(b), { tipo: "equitativo", destinos: [D1, D2] });
+});
+
+test("validar con reparto: sin destino se omite, el mismo correo en dos empresas no es duplicado y en la misma sí", () => {
+  const t: TablaLeida = { cabeceras: ["Nombre", "Email 1"], filas: [["Ana", "x@a.invalid"], ["Ana B", "x@a.invalid"], ["Ana C", "x@a.invalid"], ["Ana D", "d@a.invalid"]], hojas: [], hoja: null, avisos: [], formato: "csv" };
+  const mapeo = proponerMapeo(t.cabeceras);
+  const r = validarFilas(t, mapeo, { nombreDesdeCorreo: false, sedeDefecto: null, sedesConocidas: [], crearSedes: false, destinos: [D1, D2, D1, null] });
+  assert.deepEqual(r.map((x) => x.estado), ["valida", "valida", "duplicada", "omitida"]);
+  assert.deepEqual(r[2]!.motivos, ["duplicada_en_archivo"]);
+  assert.deepEqual(r[3]!.motivos, ["sin_destino"]);
+  const res = resumir(r);
+  assert.equal(res.omitidas, 1);
+  assert.equal(res.validas, 2);
+  const g = agruparPorEmpresa(r);
+  assert.deepEqual([...g.keys()].sort(), ["e1", "e2"]);
+  const env = filasParaEnviar(r);
+  assert.deepEqual(env.map((f) => (f as { sede_id?: string }).sede_id), ["s1", "s2"]);
+});
+
+test("el paquete de navegador de exceljs solo contiene código con licencia permisiva (auditoría reproducible sin red)", () => {
+  const salida = execFileSync(process.execPath, ["scripts/auditar-exceljs.mjs"], { encoding: "utf8", env: { ...process.env, PATH: "/nonexistent" } });
+  assert.match(salida, /0 sin licencia permisiva verificada/);
+  assert.ok(!/FALLA/.test(salida));
+  assert.match(salida, /68 paquetes ajenos/);
 });

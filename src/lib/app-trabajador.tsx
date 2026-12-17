@@ -10,7 +10,8 @@ import type { Contadores } from "../cola/cola-eventos";
 import type { Recibo } from "../cola/recibo";
 import { abrirSinRed, type SinRed } from "../sinred/almacenes";
 import { TIPOS } from "../sinred/instantanea";
-import type { ArgsSolicitarAusencia, Mutacion } from "../sinred/mutaciones";
+import type { ArgsAceptarOferta, ArgsOfrecerTurno, ArgsPorTipo, ArgsSolicitarAusencia, Mutacion, TipoMutacion } from "../sinred/mutaciones";
+import type { Intercambio, TurnoJson } from "../planificacion/tipos";
 import { leer, llamar } from "./api";
 import { useAhora, useCargaDiferida, useConRed } from "./efectos";
 import { evaluarGeocerca, type Posicion, type ResultadoGeocerca } from "./geocerca";
@@ -68,6 +69,15 @@ interface ValorApp {
   /** Escrituras guardadas en el teléfono: pendientes, enviadas hace poco o rechazadas con su explicación. */
   mutaciones: Mutacion[];
   solicitarAusencia: (args: ArgsSolicitarAusencia) => Promise<Mutacion>;
+  /** Ofertas y cambios de turno: se guardan en el teléfono y salen cuando hay red, igual que las ausencias. */
+  ofrecerTurno: (args: ArgsOfrecerTurno) => Promise<Mutacion>;
+  aceptarOferta: (args: ArgsAceptarOferta) => Promise<Mutacion>;
+  /** Ofertas de turno que el servidor conoce (de la copia local si no hay red) y cuándo se leyeron. */
+  intercambios: Intercambio[] | null;
+  intercambiosActualizadoEn: number | null;
+  /** Turnos de compañeros con los que se puede cambiar cada turno propio, guardados para verlos sin red. */
+  candidatos: Record<string, TurnoJson[]>;
+  cargarIntercambios: () => Promise<void>;
   descartarMutacion: (id: string) => Promise<void>;
   recargar: () => Promise<void>;
   sincronizar: (forzar?: boolean) => Promise<void>;
@@ -101,6 +111,10 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
   const [actualizadoEn, setActualizadoEn] = useState<number | null>(null);
   const [desdeCopia, setDesdeCopia] = useState(false);
   const [sinred, setSinred] = useState<SinRed | null>(null);
+  const [intercambios, setIntercambios] = useState<Intercambio[] | null>(null);
+  const [intercambiosActualizadoEn, setIntercambiosActualizadoEn] = useState<number | null>(null);
+  const [candidatos, setCandidatos] = useState<Record<string, TurnoJson[]>>({});
+  const intercambiosAbiertos = useRef(false);
   const [mutaciones, setMutaciones] = useState<Mutacion[]>([]);
   const leidoDeRed = useRef(false);
   const [cola, setCola] = useState<ColaFichaje | null>(null);
@@ -189,11 +203,15 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
     abrirSinRed(perfil.usuario, cliente).then(async (s) => {
       if (!vivo) return;
       setSinred(s);
-      const [t, j, sal, aus] = await Promise.all([
+      const [t, j, sal, aus, inter, cand] = await Promise.all([
         s.instantaneas.leer<MiTurno[]>(TIPOS.turnos), s.instantaneas.leer<Tramo[]>(TIPOS.jornada),
         s.instantaneas.leer<SaldoAusencia[]>(TIPOS.saldos), s.instantaneas.leer<Ausencia[]>(TIPOS.ausencias),
+        s.instantaneas.leer<Intercambio[]>(TIPOS.intercambios), s.instantaneas.leer<Record<string, TurnoJson[]>>(TIPOS.candidatos),
       ]);
-      if (!vivo || leidoDeRed.current) return;
+      if (!vivo) return;
+      if (inter) { setIntercambios((x) => x ?? inter.datos); setIntercambiosActualizadoEn((x) => x ?? inter.actualizadoEn); }
+      if (cand) setCandidatos((x) => (Object.keys(x).length > 0 ? x : cand.datos));
+      if (leidoDeRed.current) return;
       if (t) { setTurnos(t.datos); setActualizadoEn(t.actualizadoEn); setDesdeCopia(true); }
       if (j) setTramos(j.datos);
       if (sal) setSaldos(sal.datos);
@@ -210,20 +228,44 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
     return () => { clearTimeout(t); quitar(); };
   }, [sinred, refrescarMutaciones]);
 
+  const candidatosRef = useRef<Record<string, TurnoJson[]>>({});
+  useEffect(() => { candidatosRef.current = candidatos; }, [candidatos]);
+  // Ofertas de turno y turnos candidatos para cambiar. Sin red se queda lo último que se supo.
+  const cargarIntercambios = useCallback(async () => {
+    if (!ficha) return;
+    intercambiosAbiertos.current = true;
+    try {
+      const lista = await llamar<Intercambio[]>(cliente, "mis_intercambios", {});
+      setIntercambios(lista);
+      setIntercambiosActualizadoEn(Date.now());
+      void sinred?.instantaneas.guardar(TIPOS.intercambios, lista).catch(() => {});
+      const futuros = (turnos ?? []).filter((t) => new Date(t.inicio).getTime() > Date.now() + 3_600_000).slice(0, 8);
+      const pares = await Promise.all(futuros.map(async (t) => [t.turno_ref, await llamar<TurnoJson[]>(cliente, "turnos_para_intercambio", { p_turno_ref: t.turno_ref }).catch(() => null)] as const));
+      const nuevo: Record<string, TurnoJson[]> = {};
+      for (const [ref, c] of pares) if (c) nuevo[ref] = c;
+      if (Object.keys(nuevo).length > 0) {
+        setCandidatos((previo) => ({ ...previo, ...nuevo }));
+        void sinred?.instantaneas.guardar(TIPOS.candidatos, { ...candidatosRef.current, ...nuevo }).catch(() => {});
+      }
+    } catch {
+      // sin red: se queda la copia local
+    }
+  }, [cliente, ficha, sinred, turnos]);
+
   const sincronizarMutaciones = useCallback(async (forzar = false) => {
     if (!sinred) return;
     try {
       const r = await sinred.mutaciones.sincronizar({ forzar });
       await refrescarMutaciones(sinred);
-      if (r.enviadas > 0) await recargar();
+      if (r.enviadas > 0) { await recargar(); if (intercambiosAbiertos.current) await cargarIntercambios(); }
     } catch {
       // se reintenta solo
     }
-  }, [sinred, recargar, refrescarMutaciones]);
+  }, [sinred, recargar, refrescarMutaciones, cargarIntercambios]);
 
-  const solicitarAusencia = useCallback(async (args: ArgsSolicitarAusencia): Promise<Mutacion> => {
+  const encolarYEnviar = useCallback(async <T extends TipoMutacion>(tipo: T, args: ArgsPorTipo[T]): Promise<Mutacion> => {
     if (!sinred) throw new Error("El almacenamiento del teléfono todavía no está listo.");
-    const m = await sinred.mutaciones.encolar("solicitar_ausencia", args);
+    const m = await sinred.mutaciones.encolar(tipo, args);
     // Con red se envía ya y se devuelve el resultado; sin red queda guardada en el teléfono.
     if (navigator.onLine) {
       for (let i = 0; i < 2; i++) {
@@ -234,6 +276,9 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
     }
     return (await sinred.mutaciones.listar()).find((x) => x.id === m.id) ?? m;
   }, [sinred, sincronizarMutaciones]);
+  const solicitarAusencia = useCallback((args: ArgsSolicitarAusencia) => encolarYEnviar("solicitar_ausencia", args), [encolarYEnviar]);
+  const ofrecerTurno = useCallback((args: ArgsOfrecerTurno) => encolarYEnviar("ofrecer_turno", args), [encolarYEnviar]);
+  const aceptarOferta = useCallback((args: ArgsAceptarOferta) => encolarYEnviar("aceptar_oferta", args), [encolarYEnviar]);
 
   const descartarMutacion = useCallback(async (id: string) => {
     await sinred?.mutaciones.descartar(id);
@@ -328,8 +373,8 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
 
   const valor = useMemo<ValorApp>(() => ({
     config, nuevoEventId, ficha, sede, turnos, errorTurnos, dentro, turnoActivo, conRed, ahora, contadores, recibos, colaLista: cola !== null, recargar, sincronizar, fichar, medirUbicacion,
-    saldos, ausencias, actualizadoEn, desdeCopia, mutaciones, solicitarAusencia, descartarMutacion,
-  }), [config, nuevoEventId, ficha, sede, turnos, errorTurnos, dentro, turnoActivo, conRed, ahora, contadores, recibos, cola, recargar, sincronizar, fichar, medirUbicacion, saldos, ausencias, actualizadoEn, desdeCopia, mutaciones, solicitarAusencia, descartarMutacion]);
+    saldos, ausencias, actualizadoEn, desdeCopia, mutaciones, solicitarAusencia, ofrecerTurno, aceptarOferta, intercambios, intercambiosActualizadoEn, candidatos, cargarIntercambios, descartarMutacion,
+  }), [config, nuevoEventId, ficha, sede, turnos, errorTurnos, dentro, turnoActivo, conRed, ahora, contadores, recibos, cola, recargar, sincronizar, fichar, medirUbicacion, saldos, ausencias, actualizadoEn, desdeCopia, mutaciones, solicitarAusencia, ofrecerTurno, aceptarOferta, intercambios, intercambiosActualizadoEn, candidatos, cargarIntercambios, descartarMutacion]);
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }
 
