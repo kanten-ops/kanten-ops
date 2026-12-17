@@ -3,7 +3,7 @@
 -- clientes (A y B), los cuatro roles de cliente en cada uno y un operario con cuenta en cada sede.
 
 create schema tests;
-grant usage on schema tests to anon, authenticated;
+grant usage on schema tests to anon, authenticated, service_role;
 alter default privileges for role postgres in schema tests grant execute on functions to public;
 
 create function tests.id(p text) returns uuid
@@ -76,7 +76,7 @@ end $$;
 
 -- Clave pública SPKI de P-256 ficticia (91 bytes: cabecera fija y punto de 64 bytes), en base64.
 create function tests.spki(p text) returns text language sql immutable as $$
-  select encode('\x3059301306072a8648ce3d020106082a8648ce3d03010703420004'::bytea || sha256(convert_to(p, 'UTF8')) || sha256(convert_to(p || 'y', 'UTF8')), 'base64') $$;
+  select replace(encode('\x3059301306072a8648ce3d020106082a8648ce3d03010703420004'::bytea || sha256(convert_to(p, 'UTF8')) || sha256(convert_to(p || 'y', 'UTF8')), 'base64'), E'\n', '') $$;
 
 -- Ejecuta una sentencia con el rol vigente y devuelve «ok» o «SQLSTATE: mensaje».
 create function tests.intento(p_sql text) returns text language plpgsql as $$

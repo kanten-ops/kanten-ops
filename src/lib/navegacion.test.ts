@@ -61,9 +61,9 @@ test("los atajos son únicos y llevan a su entrada", () => {
 
 test("la app tiene cuatro destinos fijos y todo lo demás cuelga de «Más», filtrado por módulo", () => {
   const todo = masApp(TODOS).flatMap((g) => g.destinos.map((d) => d.href)).sort();
-  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/conocimiento", "/app/cuenta", "/app/documentos", "/app/hojas", "/app/visitas"]);
+  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos", "/app/documentos", "/app/hojas", "/app/visitas"]);
   const basico = masApp([]).flatMap((g) => g.destinos.map((d) => d.href)).sort();
-  assert.deepEqual(basico, ["/app/conocimiento", "/app/cuenta"]);
+  assert.deepEqual(basico, ["/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos"]);
   assert.ok(!masApp([]).some((g) => g.grupo === "Documentos" || g.grupo === "Operaciones"));
 });
 
@@ -85,4 +85,13 @@ test("el menú sale entero con pocas entradas y plegado con muchas", () => {
   assert.equal(abiertoPorDefecto(entradasConsola({ rol: "admin_tenant", modulos: ["cuadrantes"] })), true);
   assert.equal(abiertoPorDefecto(entradasConsola({ rol: "dispatcher", modulos: [] })), true);
   assert.equal(abiertoPorDefecto(entradasConsola({ rol: "admin_tenant", modulos: TODOS })), false);
+});
+
+test("Acceso y dispositivos es de quien gestiona (administrador y supervisor) y Mis dispositivos cuelga de Mi cuenta", () => {
+  for (const r of ["admin_tenant", "supervisor"] as const) assert.ok(hrefs(entradasConsola({ rol: r, modulos: [] })).includes("/consola/acceso"));
+  for (const r of ["dispatcher", "operario"] as const) assert.ok(!hrefs(entradasConsola({ rol: r, modulos: [] })).includes("/consola/acceso"));
+  assert.ok(buscar(entradasConsola({ rol: "admin_tenant", modulos: [] }), "segundo factor").some((e) => e.href === "/consola/acceso"));
+  const cuenta = masApp([]).find((g) => g.grupo === "Mi cuenta")!;
+  assert.ok(cuenta.destinos.some((d) => d.href === "/app/cuenta/dispositivos"));
+  assert.ok(enMasApp("/app/cuenta/dispositivos", []));
 });

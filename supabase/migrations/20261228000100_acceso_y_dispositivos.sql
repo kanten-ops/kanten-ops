@@ -473,7 +473,7 @@ $$;
 -- Bytes de una clave pública SPKI recibida en base64 o base64url.
 create function acceso.de_base64(p text) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
-as $$ select decode(translate(p, '-_', '+/') || repeat('=', (4 - length(p) % 4) % 4), 'base64') $$;
+as $$ select decode(q || repeat('=', (4 - length(q) % 4) % 4), 'base64') from (select translate(regexp_replace(p, '[[:space:]=]', '', 'g'), '-_', '+/') q) z $$;
 
 -- Código corto que el dispositivo nuevo enseña para que el anterior lo apruebe. Seis caracteres del
 -- alfabeto de los códigos de alta; se guarda solo su resumen y caduca con la solicitud.
@@ -542,8 +542,8 @@ begin
   end if;
   select count(*) into v_previos from dispositivos.dispositivo x
    where x.usuario_id = sol.usuario_id and x.tipo = 'movil_personal' and x.estado = 'activo';
-  insert into dispositivos.dispositivo (tenant_id, tipo, usuario_id, clave_publica, huella, nombre, plataforma, ultimo_contacto_en)
-  values (sol.tenant_id, 'movil_personal', sol.usuario_id, sol.clave_publica, sol.huella, sol.nombre, sol.plataforma, clock_timestamp())
+  insert into dispositivos.dispositivo (tenant_id, tipo, usuario_id, clave_publica, huella, nombre, plataforma, alta_en, ultimo_contacto_en)
+  values (sol.tenant_id, 'movil_personal', sol.usuario_id, sol.clave_publica, sol.huella, sol.nombre, sol.plataforma, clock_timestamp(), clock_timestamp())
   returning * into d;
   update acceso.solicitud_dispositivo
      set estado = 'aprobada', resuelta_en = clock_timestamp(), via = p_via, con_codigo = p_con_codigo,
@@ -720,7 +720,7 @@ begin
   end if;
   select * into d from dispositivos.dispositivo x where x.id = (v_res ->> 'dispositivo_id')::uuid;
   update dispositivos.dispositivo set nombre = v_nombre, plataforma = nullif(btrim(left(coalesce(p_plataforma, ''), 60)), ''),
-         ultimo_contacto_en = clock_timestamp() where id = d.id;
+         alta_en = clock_timestamp(), ultimo_contacto_en = clock_timestamp() where id = d.id;
   -- Si la clave tenía una solicitud pendiente, queda aprobada por el código del gestor.
   update acceso.solicitud_dispositivo
      set estado = 'aprobada', resuelta_en = clock_timestamp(), via = 'codigo_gestor', con_codigo = true, dispositivo_id = d.id, codigo_hash = null
@@ -747,7 +747,7 @@ end
 $$;
 
 -- Llave del teléfono para el acceso (funciones de la función de borde).
-create function api.acceso_llave_contexto(p_usuario uuid, p_tipo text) returns jsonb
+create function api.acceso_llave_contexto(p_usuario uuid, p_tipo text, p_session uuid default null, p_aal2 boolean default false) returns jsonb
 language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
@@ -761,6 +761,15 @@ begin
   select * into r from core.rol_usuario x where x.user_id = p_usuario;
   if not found then
     raise exception 'La cuenta no tiene rol en ningún cliente' using errcode = '42501';
+  end if;
+  -- Dar de alta una llave es dar de alta un segundo factor: solo desde un dispositivo vinculado y aprobado, o
+  -- desde una sesión que ya tiene segundo factor. Con la contraseña sola, desde un móvil nuevo, no (D-ACC-4).
+  if p_tipo = 'registro' and not coalesce(p_aal2, false)
+     and not exists (select 1 from acceso.vinculo_sesion v join dispositivos.dispositivo d on d.tenant_id = v.tenant_id and d.id = v.dispositivo_id and d.estado = 'activo'
+                      where v.session_id = p_session and v.usuario_id = p_usuario)
+     and not exists (select 1 from acceso.verificacion_sesion v join acceso.llave k on k.tenant_id = v.tenant_id and k.id = v.llave_id and k.revocada_en is null
+                      where v.session_id = p_session and v.usuario_id = p_usuario and v.uv) then
+    raise exception 'Para dar de alta una llave hace falta un dispositivo vinculado o un segundo factor ya comprobado' using errcode = '42501';
   end if;
   delete from acceso.llave_reto where caduca_en < clock_timestamp() - interval '1 hour';
   insert into acceso.llave_reto (tenant_id, usuario_id, tipo, challenge, caduca_en)
@@ -1783,7 +1792,7 @@ grant execute on function
 -- Solo la función de borde (rol de servicio) vincula dispositivos y comprueba llaves.
 grant execute on function
   api.acceso_vincular(uuid, uuid, text, text, text, boolean), api.acceso_canjear_codigo(uuid, uuid, text, text, text, text),
-  api.acceso_llave_contexto(uuid, text), api.acceso_llave_reto_consumir(uuid, uuid, text),
+  api.acceso_llave_contexto(uuid, text, uuid, boolean), api.acceso_llave_reto_consumir(uuid, uuid, text),
   api.acceso_llave_guardar(uuid, text, text, bigint, text[], text), api.acceso_llave_credencial(uuid, text),
   api.acceso_llave_verificada(uuid, uuid, uuid, bigint, boolean)
   to service_role;

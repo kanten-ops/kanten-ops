@@ -214,3 +214,13 @@ Documentación del fabricante leída el 17-12-2026 (ninguna publica el diseño d
 | `shadcn-ui/ui` | MIT (shadcn) | Solo estudiado, sin copiar código: `apps/v4/registry/new-york-v4/ui/sidebar.tsx` (menú que se convierte en hoja en móvil, atajo de teclado, estado activo por entrada, ancho por variable CSS). Se reescribió sin Radix ni Tailwind (D-REJ-21). | `src/lib/navegacion.ts`, `src/componentes/navegacion/` |
 | `mantinedev/mantine` | MIT (Vitaly Rtishchev) | Solo estudiado: `NavLink` (grupos plegables con aria-expanded y aria-controls) y `AppShell` (barra lateral que se pliega y cajón en pantallas estrechas). | `src/componentes/navegacion/MenuConsola.tsx` |
 
+
+## Acceso escalonado y vinculación de dispositivo (D-ACC-*), 17-12-2026
+
+| Proyecto | Licencia (archivo LICENSE leído) | Qué se hizo | Dónde |
+|---|---|---|---|
+| `keycloak/keycloak` (clon en `/home/user/ref/keycloak`, 875feff) | Apache-2.0 | Solo estudiado, sin copiar: `services/.../authenticators/conditional/ConditionalLoaAuthenticator.java` (nivel configurado, nivel pedido y `loa-max-age`: un nivel ya alcanzado vale dentro de su antigüedad) y `ConditionalRoleAuthenticator.java` (la exigencia depende del rol). De ahí salen el nivel mínimo por rol, la ventana de reautenticación y que un nivel superior cumpla uno inferior. | `acceso.politica`, `acceso.exigir_reciente` |
+| `ory/kratos` (clon en `/home/user/ref/kratos`, b86338d) | Apache-2.0 | Solo estudiado, sin copiar: `session/session.go` (sesión con nivel AAL, métodos AMR con su momento y dispositivos de la sesión) y `session/manager_http.go` `IsPrivileged` junto a `privileged_session_max_age` (una sesión es privilegiada si el último factor es más reciente que la ventana). Se reimplementó con el claim `amr` de Supabase y la tabla de llaves comprobadas por sesión. | `acceso.factores_de`, `acceso.exigir_reciente`, `acceso.vinculo_sesion` |
+| `MasterKale/SimpleWebAuthn` | MIT | Adoptado (ya era dependencia): `@simplewebauthn/server` en la función `acceso` y `@simplewebauthn/browser` en el cliente para registrar y comprobar la llave con verificación de usuario obligatoria. | `supabase/functions/_shared/acceso.ts`, `src/acceso/cliente-acceso.ts` |
+| `hectorm/otpauth` (clon en `/home/user/ref/otpauth`, bfac4ef) | MIT | Adoptado como dependencia de desarrollo para generar y verificar TOTP en el simulador y el recorrido. No se usa en producción (lo hace Supabase Auth). | `scripts/e2e-acceso/servidor.mjs`, `scripts/e2e-acceso/recorrido.mjs` |
+| Alta de dispositivo con código de un solo uso de 1.3 | propio | Reutilizado: `dispositivos.codigo_alta` y `dispositivos.borde_canjear_alta` emiten y canjean el código de un gestor. | `api.emitir_codigo_dispositivo`, `api.acceso_canjear_codigo` |

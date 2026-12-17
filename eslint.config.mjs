@@ -23,6 +23,7 @@ export default defineConfig([
     // Punto de entrada de la función de borde en Deno (importaciones npm:, global Deno). Su lógica
     // está en supabase/functions/_shared, que sí se analiza.
     "supabase/functions/dispositivos/**",
+    "supabase/functions/acceso/**",
     // Punto de entrada de la función de borde del asistente (Deno, importaciones npm:). Su lógica
     // está en supabase/functions/_shared/asistente.ts, que sí se analiza.
     "supabase/functions/asistente/**",

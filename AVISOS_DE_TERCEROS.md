@@ -72,3 +72,9 @@ Texto de la licencia MIT, común a las tres: se concede permiso, sin cargo, para
 
 ### Estudiados sin copiar código
 RxDB (Apache-2.0) y Electric (Apache-2.0) sirvieron de modelo para la copia local y la cola de escrituras; Gauzy (AGPL-3.0), Horilla (LGPL-2.1) y solidtime (AGPL-3.0) para el diseño de la importación y de las invitaciones. No se incorporó ningún código de ellos.
+
+## Acceso y dispositivos (bloque acceso)
+
+- **otpauth** (MIT), Copyright © Héctor Molinero Fernández. https://github.com/hectorm/otpauth. Dependencia de desarrollo: el servidor simulado y el recorrido de navegador generan y verifican códigos TOTP con ella.
+- **SimpleWebAuthn** (MIT), Copyright (c) 2020 Matthew Miller. Ya incorporado por el bloque de fichaje; la función de borde `acceso` y `src/acceso/cliente-acceso.ts` lo usan para la llave del teléfono como segundo factor.
+- Keycloak (Apache-2.0) y Ory Kratos (Apache-2.0) se estudiaron para el diseño de niveles de autenticación, política por rol y reautenticación; no se copió código.

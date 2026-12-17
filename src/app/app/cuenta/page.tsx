@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import CambiarRol from "@/componentes/altas/CambiarRol";
 import Aviso from "@/componentes/ui/Aviso";
 import { useApp } from "@/lib/app-trabajador";
@@ -44,6 +45,11 @@ export default function Cuenta() {
         <p data-testid="estado-cola">{conRed ? "Con conexión." : "Sin conexión."} Pendientes de envío: <strong>{contadores?.pendientes ?? 0}</strong> · Enviados: {contadores?.enviados ?? 0}</p>
         <button className="btn" onClick={() => void sincronizar(true)}>Enviar ahora</button>
         <button className="btn" onClick={descargar}>Descargar mi copia</button>
+      </section>
+      <section className="tarjeta pila" aria-labelledby="h-acc">
+        <h2 id="h-acc">Acceso</h2>
+        <p>Los móviles vinculados a tu cuenta y la llave del teléfono.</p>
+        <Link className="btn" href="/app/cuenta/dispositivos" data-testid="ir-mis-dispositivos">Mis dispositivos</Link>
       </section>
       {perfil.trabajadores.length === 0 ? <Aviso tipo="info">Esta cuenta no tiene ficha de trabajador.</Aviso> : null}
       <button className="btn btn-peligro" style={{ minHeight: 52 }} onClick={() => void cerrarSesion()} data-testid="cerrar-sesion">Cerrar sesión</button>

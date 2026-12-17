@@ -51,6 +51,7 @@ export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
   { href: "/consola/asistente", texto: "Asistente", icono: "chat", grupo: "Conocimiento y asistente", modulo: "asistente_ia", palabras: "ia preguntas chat" },
   { href: "/consola/asistente/correo", texto: "Correo de avisos", icono: "correo", grupo: "Conocimiento y asistente", modulo: "asistente_ia", roles: ["admin_tenant"], palabras: "email notificaciones" },
   { href: "/consola/sedes", texto: "Sedes y zonas", icono: "sede", grupo: "Ajustes", palabras: "centros ubicaciones geocerca" },
+  { href: "/consola/acceso", texto: "Acceso y dispositivos", icono: "candado", grupo: "Ajustes", roles: GESTORES, palabras: "seguridad segundo factor totp llave dispositivos móvil aprobar niveles reautenticación" },
   { href: "/facturacion", texto: "Facturación", icono: "tarjeta", grupo: "Ajustes", roles: ["admin_tenant"], palabras: "plan suscripción pagos módulos" },
 ];
 
@@ -62,7 +63,7 @@ export function entradasConsola(c: ContextoMenu): EntradaMenu[] {
 }
 
 /** Con pocas entradas el menú se enseña entero; con muchas, solo la sección activa. La persona puede plegar y desplegar el resto. */
-export const MAX_ENTRADAS_ABIERTO = 14;
+export const MAX_ENTRADAS_ABIERTO = 15;
 export const abiertoPorDefecto = (entradas: readonly EntradaMenu[]): boolean => entradas.length <= MAX_ENTRADAS_ABIERTO;
 
 export interface GrupoMenu { grupo: string; entradas: EntradaMenu[] }
@@ -127,7 +128,10 @@ export const GRUPOS_MAS_APP: readonly { grupo: string; destinos: readonly Destin
     { href: "/app/visitas", texto: "Visitas", icono: "sede", modulo: "visitas" },
     { href: "/app/activos", texto: "Almacén", icono: "puesto", modulo: "activos" },
   ] },
-  { grupo: "Mi cuenta", destinos: [{ href: "/app/cuenta", texto: "Cuenta", icono: "usuario" }] },
+  { grupo: "Mi cuenta", destinos: [
+    { href: "/app/cuenta", texto: "Cuenta", icono: "usuario" },
+    { href: "/app/cuenta/dispositivos", texto: "Mis dispositivos", icono: "candado" },
+  ] },
 ];
 
 /** Lo que cuelga de «Más» para estos módulos, sin grupos vacíos. */

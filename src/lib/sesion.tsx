@@ -4,7 +4,12 @@
 // api.mi_perfil (cliente, rol del claim confirmado en la base, sedes, fichas y módulos) y el nivel
 // de garantía (aal). El rol sale siempre del servidor, nunca de lo que el navegador diga.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { aErrorApi, llamar } from "./api.ts";
+import { aErrorApi, llamar, registrarNivelInsuficiente, registrarReautenticador } from "./api.ts";
+import { miAcceso } from "../acceso/api-acceso.ts";
+import { comprobarAcceso, type PasoAcceso } from "../acceso/flujo.ts";
+import type { MiAcceso } from "../acceso/tipos.ts";
+import AvisoDispositivoNuevo from "../componentes/acceso/AvisoDispositivoNuevo.tsx";
+import DialogoReautenticar from "../componentes/acceso/DialogoReautenticar.tsx";
 import { useCargaDiferida } from "./efectos.ts";
 import { exigeSegundoFactor } from "./rutas.ts";
 import { guardarPerfil, leerPerfilCacheado, olvidarPerfil } from "../sinred/perfil-cache.ts";
@@ -15,8 +20,11 @@ export type FaseSesion =
   | { fase: "cargando" }
   | { fase: "sin_configurar" }
   | { fase: "sin_sesion" }
-  /** Hay sesión de contraseña y el rol exige segundo factor: falta verificarlo o darlo de alta. */
-  | { fase: "segundo_factor"; perfil: Perfil; tieneFactor: boolean }
+  /**
+   * Falta un paso de acceso: el segundo factor del rol, el segundo factor que pide la política de la empresa, o el
+   * dispositivo (nuevo, a la espera de aprobación, o revocado). `paso` dice cuál. Sin tenant ni rol en el token, `perfil` es null.
+   */
+  | { fase: "segundo_factor"; perfil: Perfil | null; tieneFactor: boolean; paso: PasoAcceso; acceso: MiAcceso | null; solicitud?: { id: string; caduca_en: string; codigo: string | null }; mensaje?: string }
   | { fase: "lista"; perfil: Perfil }
   | { fase: "error"; mensaje: string };
 
@@ -24,6 +32,9 @@ interface ValorSesion {
   estado: FaseSesion;
   /** Verdadero si el perfil sale de la copia local porque no hay red: se refresca solo al volver. */
   perfilCacheado: boolean;
+  /** Estado de acceso (nivel, factores, dispositivo, solicitud pendiente); null si la empresa no usa la vinculación. */
+  acceso: MiAcceso | null;
+  refrescarAcceso: () => Promise<void>;
   cliente: ClienteKanten | null;
   cerrarSesion: () => Promise<void>;
   recargar: () => Promise<void>;
@@ -40,12 +51,14 @@ async function olvidarContenidoPropio(): Promise<void> {
 }
 
 
-const Contexto = createContext<ValorSesion>({ estado: { fase: "cargando" }, perfilCacheado: false, cliente: null, cerrarSesion: async () => {}, recargar: async () => {} });
+const Contexto = createContext<ValorSesion>({ estado: { fase: "cargando" }, perfilCacheado: false, acceso: null, refrescarAcceso: async () => {}, cliente: null, cerrarSesion: async () => {}, recargar: async () => {} });
 
 export function ProveedorSesion({ children }: { children: ReactNode }) {
   const cliente = useMemo(() => (configuracionSupabase() ? clienteSupabase() : null), []);
   const [estado, setEstado] = useState<FaseSesion>(() => (configuracionSupabase() ? { fase: "cargando" } : { fase: "sin_configurar" }));
   const [perfilCacheado, setPerfilCacheado] = useState(false);
+  const [acceso, setAcceso] = useState<MiAcceso | null>(null);
+  const [reauth, setReauth] = useState<{ operacion: string; resolver: (ok: boolean) => void } | null>(null);
   const cargando = useRef(false);
 
   const cargar = useCallback(async () => {
@@ -82,6 +95,21 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
         setEstado({ fase: "sin_sesion" });
         return;
       }
+      // Acceso escalonado: dispositivo vinculado y segundo factor que la empresa exige a este perfil. Sin red no bloquea.
+      if (!sinRed()) {
+        try {
+          const r = await comprobarAcceso(cliente, data.session.user.id);
+          setAcceso(r.acceso && r.acceso.modo !== "apagada" ? r.acceso : null);
+          if (r.tipo === "incompleto") {
+            setPerfilCacheado(false);
+            setEstado({ fase: "segundo_factor", perfil: null, tieneFactor: !!r.acceso?.llave_registrada, paso: r.paso, acceso: r.acceso, solicitud: r.solicitud, mensaje: r.mensaje });
+            return;
+          }
+        } catch (e) {
+          // Un servidor sin las funciones de acceso (versión anterior) no bloquea el arranque.
+          console.error("comprobarAcceso falló", aErrorApi(e).message);
+        }
+      }
       let perfil: Perfil;
       try {
         perfil = await llamar<Perfil>(cliente, "mi_perfil");
@@ -92,12 +120,13 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
       }
       setPerfilCacheado(false);
       void guardarPerfil(cliente, perfil).catch(() => {});
-      if (exigeSegundoFactor(perfil.rol)) {
+      // La llave del teléfono comprobada cuenta como segundo factor igual que el código (perfil.mfa lo dice la base).
+      if (exigeSegundoFactor(perfil.rol) && !perfil.mfa) {
         const { data: aal } = await cliente.auth.mfa.getAuthenticatorAssuranceLevel();
-        if (aal?.currentLevel !== "aal2") {
-          setEstado({ fase: "segundo_factor", perfil, tieneFactor: aal?.nextLevel === "aal2" });
-          return;
-        }
+        let a = null as MiAcceso | null;
+        try { a = await miAcceso(cliente); } catch { /* sin funciones de acceso */ }
+        setEstado({ fase: "segundo_factor", perfil, tieneFactor: aal?.nextLevel === "aal2", paso: "factor", acceso: a });
+        return;
       }
       setEstado({ fase: "lista", perfil });
     } catch (e) {
@@ -137,8 +166,31 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
     setEstado({ fase: "sin_sesion" });
   }, [cliente]);
 
-  const valor = useMemo(() => ({ estado, perfilCacheado, cliente, cerrarSesion, recargar: cargar }), [estado, perfilCacheado, cliente, cerrarSesion, cargar]);
-  return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
+  const refrescarAcceso = useCallback(async () => {
+    if (!cliente) return;
+    try { const a = await miAcceso(cliente); setAcceso(a.modo === "apagada" || a.estado === "sin_rol" ? null : a); } catch { /* sin red */ }
+  }, [cliente]);
+  // Mientras hay sesión lista y la empresa usa la vinculación, se mira cada 20 s si otro móvil pide aprobación.
+  useEffect(() => {
+    if (estado.fase !== "lista" || !acceso) return;
+    const id = window.setInterval(() => { if (document.visibilityState === "visible" && navigator.onLine) void refrescarAcceso(); }, 20000);
+    return () => window.clearInterval(id);
+  }, [estado.fase, acceso, refrescarAcceso]);
+  // Operaciones sensibles (KA001) y pérdida de nivel (KA002): las llamadas de toda la aplicación pasan por aquí.
+  useEffect(() => {
+    registrarReautenticador((operacion) => new Promise<boolean>((resolver) => setReauth({ operacion, resolver })));
+    registrarNivelInsuficiente(() => setTimeout(() => void cargar(), 0));
+    return () => { registrarReautenticador(null); registrarNivelInsuficiente(null); };
+  }, [cargar]);
+
+  const valor = useMemo(() => ({ estado, perfilCacheado, acceso, refrescarAcceso, cliente, cerrarSesion, recargar: cargar }), [estado, perfilCacheado, acceso, refrescarAcceso, cliente, cerrarSesion, cargar]);
+  return (
+    <Contexto.Provider value={valor}>
+      {children}
+      {estado.fase === "lista" && acceso?.factores.dispositivo && acceso.solicitud ? <AvisoDispositivoNuevo /> : null}
+      {reauth && cliente ? <DialogoReautenticar cliente={cliente} operacion={reauth.operacion} llaveRegistrada={!!acceso?.llave_registrada} onFin={(ok) => { reauth.resolver(ok); setReauth(null); }} /> : null}
+    </Contexto.Provider>
+  );
 }
 
 export const useSesion = () => useContext(Contexto);
