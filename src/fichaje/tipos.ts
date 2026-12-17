@@ -17,6 +17,8 @@ export interface ConfigFichaje {
   biometria: boolean;
   foto_pct: number;
   foto_exigir: boolean;
+  firma: boolean;
+  firma_exigir: boolean;
   pin_longitud: number;
   qr_rotacion_s: number;
   geocerca: GeocercaVigente | null;
@@ -53,6 +55,8 @@ export interface FichajeConEvidencia {
   avisos: string[];
   foto_requerida: boolean;
   foto: { ruta: string; sha256: string; bytes: number; motivo: string } | null;
+  firma_requerida: boolean;
+  firma: { ruta: string; sha256: string; bytes: number } | null;
 }
 
 export interface PoliticaFichaje {
@@ -83,5 +87,5 @@ export const TEXTO_MOTIVO: Record<string, string> = {
   qr_firma_no_valida: "El código no es válido.", qr_desconocido: "El código no es válido.", qr_ilegible: "No es un código de fichaje.",
   pin_incorrecto: "PIN incorrecto.", pin_bloqueado: "Demasiados intentos. Prueba más tarde o pide que te reinicien el PIN.", sin_pin: "Todavía no tienes PIN. Pídelo a tu supervisor.",
   fuera_de_geocerca: "Estás fuera de la zona de la sede.", ubicacion_no_confirmada: "No se pudo confirmar tu ubicación.",
-  foto_obligatoria: "La sede exige foto al fichar.", passkey_sin_verificacion_de_usuario: "La llave debe desbloquearse con la huella o el rostro del teléfono.",
+  foto_obligatoria: "La sede exige foto al fichar.", firma_obligatoria: "La sede exige firma al fichar.", passkey_sin_verificacion_de_usuario: "La llave debe desbloquearse con la huella o el rostro del teléfono.",
 };

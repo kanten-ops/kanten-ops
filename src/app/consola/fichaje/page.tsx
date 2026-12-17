@@ -1,10 +1,11 @@
+/* eslint-disable @next/next/no-img-element -- las fotos son blobs descargados con el token, no imágenes optimizables */
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCargaDiferida } from "@/lib/efectos";
 import Aviso from "@/componentes/ui/Aviso";
 import Mapa, { type Anillo, type ModoMapa } from "@/componentes/fichaje/Mapa";
-import { configFichaje, fichajesConEvidencia, fijarGeocerca, fijarPin, pinesDeSede, politicaFichaje, publicarPolitica, fotosVencidas, marcarFotoBorrada } from "@/fichaje/api-fichaje";
+import { configFichaje, fichajesConEvidencia, fijarGeocerca, fijarPin, pinesDeSede, politicaFichaje, publicarPolitica, fotosVencidas } from "@/fichaje/api-fichaje";
 import { sha256Hex } from "@/fichaje/evidencia";
 import { circuloComoAnillo } from "@/fichaje/geometria";
 import { TEXTO_METODO, type ConfigFichaje, type FichajeConEvidencia, type PinSede, type PoliticaFichaje } from "@/fichaje/tipos";
@@ -14,7 +15,7 @@ import { configuracionSupabase } from "@/lib/supabase";
 
 type Pestana = "politica" | "geocerca" | "pin" | "fichajes";
 const METODOS = ["sesion_app", "qr_dinamico", "pin_kiosco", "passkey", "nfc_sdm", "tarjeta_terminal"] as const;
-const CLAVES_SEDE = ["metodos_permitidos", "g_minimo", "qr_rotacion_s", "qr_usos_max", "foto_fichaje_pct", "foto_exigir", "geocerca_precision_max_m"];
+const CLAVES_SEDE = ["metodos_permitidos", "g_minimo", "qr_rotacion_s", "qr_usos_max", "foto_fichaje_pct", "foto_exigir", "firma_fichaje", "firma_exigir", "geocerca_precision_max_m"];
 const GRADOS = ["1 · Sesión o PIN", "2 · QR de la sede", "3 · Llave del teléfono", "4 · Llave con huella o rostro", "5 · Varios refuerzos"];
 const MODOS = { off: "Sin control de ubicación", avisar: "Avisar si se ficha fuera", exigir: "Exigir estar dentro para fichar" } as const;
 
@@ -126,6 +127,8 @@ function Politica({ sedeId, nombreSede, esAdmin }: { sedeId: string; nombreSede:
             {num("foto_fichaje_pct") > 0 && num("foto_fichaje_pct") < 100 ? <label className="pila-s"><span className="etiqueta">Porcentaje de fichajes con foto</span>
               <input type="number" min={1} max={99} value={num("foto_fichaje_pct")} disabled={bloqueado} onChange={(e) => poner("foto_fichaje_pct", Number(e.target.value))} data-testid="foto-pct" /></label> : null}
             {num("foto_fichaje_pct") > 0 ? <label className="fila"><input type="checkbox" checked={Boolean(v.foto_exigir)} disabled={bloqueado} onChange={(e) => poner("foto_exigir", e.target.checked)} data-testid="foto-exigir" /> Rechazar el fichaje si falta la foto</label> : null}
+            <label className="fila"><input type="checkbox" checked={Boolean(v.firma_fichaje)} disabled={bloqueado} onChange={(e) => poner("firma_fichaje", e.target.checked)} data-testid="firma-pedir" /> Pedir firma manuscrita al fichar</label>
+            {v.firma_fichaje ? <label className="fila"><input type="checkbox" checked={Boolean(v.firma_exigir)} disabled={bloqueado} onChange={(e) => poner("firma_exigir", e.target.checked)} data-testid="firma-exigir" /> Rechazar el fichaje si falta la firma</label> : null}
             <label className="pila-s"><span className="etiqueta">Rotación del QR (segundos)</span><input type="number" min={10} max={300} data-testid="qr-rotacion" value={num("qr_rotacion_s")} disabled={bloqueado} onChange={(e) => poner("qr_rotacion_s", Number(e.target.value))} /></label>
             <label className="pila-s"><span className="etiqueta">Usos de cada QR</span><input type="number" min={1} max={50} value={num("qr_usos_max")} disabled={bloqueado} onChange={(e) => poner("qr_usos_max", Number(e.target.value))} /></label>
             <label className="pila-s"><span className="etiqueta">Precisión máxima del GPS (m)</span><input type="number" min={20} max={1000} value={num("geocerca_precision_max_m")} disabled={bloqueado} onChange={(e) => poner("geocerca_precision_max_m", Number(e.target.value))} /></label>
@@ -249,6 +252,7 @@ function Fichajes({ sedeId }: { sedeId: string }) {
   const { esAdmin } = useDatosConsola();
   const [filas, setFilas] = useState<FichajeConEvidencia[]>([]);
   const [error, setError] = useState("");
+  const [firmas, setFirmas] = useState<Record<string, { url: string; integra: boolean } | "error">>({});
   const [fotos, setFotos] = useState<Record<string, { url: string; integra: boolean } | "error">>({});
   const [vencidas, setVencidas] = useState(0);
   const pedidas = useRef(new Set<string>());
@@ -257,6 +261,20 @@ function Fichajes({ sedeId }: { sedeId: string }) {
     fichajesConEvidencia(cliente, new Date(ahora - 7 * 86_400_000).toISOString(), new Date(ahora + 86_400_000).toISOString(), sedeId).then(setFilas).catch((e) => setError((e as Error).message));
     if (esAdmin) fotosVencidas(cliente).then((l) => setVencidas(l.length)).catch(() => {});
   }, [cliente, sedeId, esAdmin]);
+
+  const cargarFirma = useCallback(async (f: FichajeConEvidencia) => {
+    if (!f.firma || pedidas.current.has(`f-${f.event_id}`)) return;
+    pedidas.current.add(`f-${f.event_id}`);
+    const cfg = configuracionSupabase();
+    try {
+      const token = (await cliente.auth.getSession()).data.session?.access_token;
+      const r = await fetch(`${cfg!.url}/storage/v1/object/authenticated/fichaje-fotos/${f.firma.ruta}`, { headers: { apikey: cfg!.claveAnonima, authorization: `Bearer ${token}` } });
+      if (!r.ok) throw new Error(String(r.status));
+      const b = await r.arrayBuffer();
+      const integra = (await sha256Hex(new Uint8Array(b))) === f.firma.sha256;
+      setFirmas((a) => ({ ...a, [f.event_id]: { url: URL.createObjectURL(new Blob([b], { type: "image/png" })), integra } }));
+    } catch { setFirmas((a) => ({ ...a, [f.event_id]: "error" })); }
+  }, [cliente]);
 
   const cargarFoto = useCallback(async (f: FichajeConEvidencia) => {
     if (!f.foto || pedidas.current.has(f.event_id)) return;
@@ -272,29 +290,19 @@ function Fichajes({ sedeId }: { sedeId: string }) {
       setFotos((a) => ({ ...a, [f.event_id]: { url: URL.createObjectURL(new Blob([b], { type: "image/jpeg" })), integra } }));
     } catch { setFotos((a) => ({ ...a, [f.event_id]: "error" })); }
   }, [cliente]);
-  useEffect(() => { filas.forEach((f) => void cargarFoto(f)); }, [filas, cargarFoto]);
-
-  async function borrarVencidas() {
-    const l = await fotosVencidas(cliente);
-    const cfg = configuracionSupabase();
-    const token = (await cliente.auth.getSession()).data.session?.access_token;
-    for (const x of l) {
-      const r = await fetch(`${cfg!.url}/storage/v1/object/fichaje-fotos/${x.ruta}`, { method: "DELETE", headers: { apikey: cfg!.claveAnonima, authorization: `Bearer ${token}` } });
-      if (r.ok || r.status === 404) await marcarFotoBorrada(cliente, x.event_id);
-    }
-    setVencidas(0);
-  }
+  useEffect(() => { filas.forEach((f) => { void cargarFoto(f); void cargarFirma(f); }); }, [filas, cargarFoto, cargarFirma]);
 
   return (
     <section className="pila" aria-label="Fichajes con su evidencia" data-testid="fichajes-evidencia">
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
-      {vencidas > 0 ? <Aviso tipo="aviso">{vencidas} foto(s) pasaron el plazo de conservación. <button className="btn btn-s" onClick={() => void borrarVencidas()}>Borrarlas</button></Aviso> : null}
+      {vencidas > 0 ? <Aviso tipo="aviso">{vencidas} foto(s) pasaron el plazo de conservación y se borrarán en la próxima purga programada (cada noche).</Aviso> : null}
       <table className="tabla">
-        <thead><tr><th>Hora</th><th>Persona</th><th>Fichaje</th><th>Método</th><th>Grado</th><th>Ubicación</th><th>Avisos</th><th>Foto</th></tr></thead>
+        <thead><tr><th>Hora</th><th>Persona</th><th>Fichaje</th><th>Método</th><th>Grado</th><th>Ubicación</th><th>Avisos</th><th>Foto</th><th>Firma</th></tr></thead>
         <tbody data-testid="filas-fichajes">
-          {filas.length === 0 ? <tr><td colSpan={8} className="suave">Sin fichajes en los últimos 7 días.</td></tr> : null}
+          {filas.length === 0 ? <tr><td colSpan={9} className="suave">Sin fichajes en los últimos 7 días.</td></tr> : null}
           {filas.map((f) => {
             const ft = fotos[f.event_id];
+            const fm = firmas[f.event_id];
             return (
               <tr key={f.event_id} data-metodo={f.metodo ?? f.metodo_declarado} data-testid="fila-fichaje">
                 <td>{new Date(f.t_wall).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</td>
@@ -304,8 +312,8 @@ function Fichajes({ sedeId }: { sedeId: string }) {
                 <td><span className="insignia neutra" title={`El teléfono declaró ${f.g_declarado}`}>{f.g_verificado ?? f.g_declarado}</span></td>
                 <td>{f.geocerca ? <span className={`insignia ${f.geocerca === "dentro" ? "ok" : "aviso"}`}>{f.geocerca}{f.distancia_m !== null ? ` · ${f.distancia_m} m` : ""}</span> : "—"}</td>
                 <td>{f.avisos.length ? f.avisos.map((a) => <span key={a} className="insignia aviso">{a.replace(/_/g, " ")}</span>) : "—"}</td>
-                <td>{f.foto ? (ft && ft !== "error" ? <a href={ft.url} target="_blank" rel="noreferrer" title={ft.integra ? "La huella coincide" : "La huella NO coincide"}>{/* eslint-disable-next-line @next/next/no-img-element */}
-<img src={ft.url} alt="Foto del fichaje" width={56} height={42} style={{ objectFit: "cover", borderRadius: 6 }} data-testid="miniatura-foto" /> {ft.integra ? "✓" : "⚠"}</a> : ft === "error" ? "no disponible" : "cargando…") : f.foto_requerida ? <span className="insignia aviso">falta</span> : "—"}</td>
+                <td>{f.foto ? (ft && ft !== "error" ? <a href={ft.url} target="_blank" rel="noreferrer" title={ft.integra ? "La huella coincide" : "La huella NO coincide"}><img src={ft.url} alt="Foto del fichaje" width={56} height={42} style={{ objectFit: "cover", borderRadius: 6 }} data-testid="miniatura-foto" /> {ft.integra ? "✓" : "⚠"}</a> : ft === "error" ? "no disponible" : "cargando…") : f.foto_requerida ? <span className="insignia aviso">falta</span> : "—"}</td>
+                <td>{f.firma ? (fm && fm !== "error" ? <a href={fm.url} target="_blank" rel="noreferrer" title={fm.integra ? "La huella de la firma coincide" : "La huella de la firma NO coincide"}><img src={fm.url} alt="Firma del fichaje" width={64} height={32} style={{ objectFit: "contain", background: "#fff", borderRadius: 6, border: "1px solid var(--linea)" }} data-testid="miniatura-firma" /> {fm.integra ? "✓" : "⚠"}</a> : fm === "error" ? "no disponible" : "cargando…") : f.firma_requerida ? <span className="insignia aviso">falta</span> : "—"}</td>
               </tr>
             );
           })}

@@ -31,6 +31,8 @@ export interface EvidenciaLocal {
   passkey_prueba?: string;
   /** JPEG en base64 y su huella; se sube a Storage al sincronizar, antes de registrar el fichaje. */
   foto?: { base64: string; sha256: string; bytes: number; ruta: string };
+  /** Firma manuscrita en PNG, con el mismo camino que la foto. */
+  firma?: { base64: string; sha256: string; bytes: number; ruta: string };
 }
 
 const aBase64 = (b: Uint8Array) => { let s = ""; for (const x of b) s += String.fromCharCode(x); return btoa(s); };
@@ -82,21 +84,22 @@ async function montar(o: OpcionesColaFichaje): Promise<ColaFichaje> {
     if (!fila) return null;
     return JSON.parse(dec.decode(await clave.descifrar(desdeBase64(fila.sobre), enc.encode(eventId)))) as EvidenciaLocal;
   };
-  // Sube la foto a Storage (si hay y aún no está) y devuelve la evidencia lista para el servidor.
-  const subirFoto = async (ev: EvidenciaLocal): Promise<Record<string, unknown>> => {
-    const { foto, ...resto } = ev;
-    if (!foto) return resto;
+  // Sube la foto y la firma por la función fichaje-foto, que calcula el SHA-256 de los bytes en el servidor y
+  // solo guarda el objeto si la huella declarada coincide. Devuelve la evidencia lista para api.fichar.
+  const subirUna = async (x: { base64: string; sha256: string; bytes: number; ruta: string }): Promise<{ ruta: string; sha256: string; bytes: number }> => {
     const token = await o.token();
-    const r = await fetch(`${o.urlBase}/storage/v1/object/fichaje-fotos/${foto.ruta}`, {
+    const r = await fetch(`${o.urlBase}/functions/v1/fichaje-foto?ruta=${encodeURIComponent(x.ruta)}&sha256=${x.sha256}`, {
       method: "POST",
-      headers: { apikey: o.claveApi, authorization: `Bearer ${token}`, "content-type": "image/jpeg", "x-upsert": "false" },
-      body: desdeBase64(foto.base64) as BodyInit,
+      headers: { apikey: o.claveApi, authorization: `Bearer ${token}`, "content-type": "application/octet-stream" },
+      body: desdeBase64(x.base64) as BodyInit,
     });
-    // 200 subida; 400/409 «ya existe» tras un reintento: la huella la comprueba quien la mira.
-    if (!r.ok && r.status !== 409 && !(r.status === 400 && /exists|Duplicate/i.test(await r.clone().text()))) {
-      throw new Error(`No se pudo subir la foto (${r.status})`);
-    }
-    return { ...resto, foto: { ruta: foto.ruta, sha256: foto.sha256, bytes: foto.bytes } };
+    if (!r.ok) throw new Error(`No se pudo subir la evidencia (${r.status})`);
+    const j = (await r.json()) as { sha256: string; bytes: number; ruta: string };
+    return { ruta: j.ruta, sha256: j.sha256, bytes: j.bytes };
+  };
+  const subirFoto = async (ev: EvidenciaLocal): Promise<Record<string, unknown>> => {
+    const { foto, firma, ...resto } = ev;
+    return { ...resto, ...(foto ? { foto: await subirUna(foto) } : {}), ...(firma ? { firma: await subirUna(firma) } : {}) };
   };
   const inner = crearTransporteFetch({
     url: `${o.urlBase}/rest/v1/rpc/fichar`,

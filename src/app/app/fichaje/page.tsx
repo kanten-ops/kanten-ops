@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { IcoToque } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";
 import CamaraFoto from "@/componentes/fichaje/CamaraFoto";
+import FirmaPad, { type FirmaCapturada } from "@/componentes/fichaje/FirmaPad";
 import EscanerQr from "@/componentes/fichaje/EscanerQr";
 import { canjearQr, misPasskeys } from "@/fichaje/api-fichaje";
 import type { FotoCapturada } from "@/fichaje/captura";
@@ -34,7 +35,7 @@ export default function Fichaje() {
   const [metodoElegido, setMetodoElegido] = useState<MetodoFichaje | null>(null);
   const metodo: MetodoFichaje = metodoElegido && metodos.includes(metodoElegido) ? metodoElegido : (metodos[0] ?? "sesion_app");
   const [escaneando, setEscaneando] = useState(false);
-  const [pendiente, setPendiente] = useState<{ opciones: OpcionesFichaje; eventId: string } | null>(null);
+  const [pendiente, setPendiente] = useState<{ opciones: OpcionesFichaje; eventId: string; paso: "foto" | "firma"; foto?: FotoCapturada | "omitir" | null } | null>(null);
   const [llaves, setLlaves] = useState<number | null>(null);
   const [reforzar, setReforzar] = useState(false);
   const [nota, setNota] = useState("");
@@ -68,16 +69,24 @@ export default function Fichaje() {
 
   const tokenSesion = async () => (await cliente.auth.getSession()).data.session?.access_token ?? "";
 
-  // Último paso común: si toca foto, se pide antes de guardar el fichaje; si no, se ficha ya.
-  async function finalizar(opciones: OpcionesFichaje, foto?: FotoCapturada | "omitir" | null) {
+  // Último paso común: si toca foto y firma, se piden antes de guardar el fichaje; si no, se ficha ya.
+  async function finalizar(opciones: OpcionesFichaje, foto?: FotoCapturada | "omitir" | null, firma?: FirmaCapturada | "omitir" | null) {
     const eventId = opciones.eventId ?? nuevoEventId();
     if (!eventId) throw new Error("La cola de fichajes todavía no está lista.");
     if (foto !== "omitir" && !foto && config && config.foto_pct > 0 && (await fotoRequerida(eventId, config.foto_pct))) {
-      setPendiente({ opciones: { ...opciones, eventId }, eventId });
+      setPendiente({ opciones: { ...opciones, eventId }, eventId, paso: "foto" });
+      return;
+    }
+    if (firma !== "omitir" && !firma && config?.firma) {
+      setPendiente({ opciones: { ...opciones, eventId }, eventId, paso: "firma", foto });
       return;
     }
     setPendiente(null);
-    setUltimo(await fichar(dentro ? "salida" : "entrada", seleccion === SIN_TURNO ? null : seleccion, { ...opciones, eventId, foto: foto && foto !== "omitir" ? { base64: foto.base64, sha256: foto.sha256, bytes: foto.bytes } : null }));
+    setUltimo(await fichar(dentro ? "salida" : "entrada", seleccion === SIN_TURNO ? null : seleccion, {
+      ...opciones, eventId,
+      foto: foto && foto !== "omitir" ? { base64: foto.base64, sha256: foto.sha256, bytes: foto.bytes } : null,
+      firma: firma && firma !== "omitir" ? { base64: firma.base64, sha256: firma.sha256, bytes: firma.bytes } : null,
+    }));
   }
 
   async function conLlaveDeRefuerzo(base: OpcionesFichaje): Promise<OpcionesFichaje> {
@@ -196,12 +205,16 @@ export default function Fichaje() {
           <EscanerQr onLeido={(x) => void alLeerQr(x)} onError={(m) => { setEscaneando(false); setError(m); }} />
           <button className="btn" onClick={() => setEscaneando(false)}>Cancelar</button>
         </section>
-      ) : pendiente ? (
+      ) : pendiente && pendiente.paso === "foto" ? (
         <>
           <CamaraFoto titulo="Foto del fichaje" onCancelar={() => { setPendiente(null); setEnviando(false); }} onError={setError}
             onFoto={(f) => { setEnviando(true); finalizar(pendiente.opciones, f).catch((e) => setError((e as Error).message)).finally(() => setEnviando(false)); }} />
           {config && !config.foto_exigir ? <button className="btn" data-testid="sin-foto" onClick={() => { setEnviando(true); const o = pendiente.opciones; finalizar(o, "omitir").catch((e) => setError((e as Error).message)).finally(() => setEnviando(false)); }}>Fichar sin foto</button> : null}
         </>
+      ) : pendiente ? (
+        <FirmaPad titulo="Firma del fichaje" onCancelar={() => { setPendiente(null); setEnviando(false); }}
+          onFirma={(f) => { setEnviando(true); finalizar(pendiente.opciones, pendiente.foto, f).catch((e) => setError((e as Error).message)).finally(() => setEnviando(false)); }}
+          onOmitir={config && !config.firma_exigir ? () => { setEnviando(true); finalizar(pendiente.opciones, pendiente.foto, "omitir").catch((e) => setError((e as Error).message)).finally(() => setEnviando(false)); } : undefined} />
       ) : metodo === "qr_dinamico" ? (
         <button className={`boton-fichar${dentro ? " salida" : ""}`} onClick={() => setEscaneando(true)} disabled={enviando || !colaLista || bloqueada} data-testid="boton-escanear">
           <IcoToque />

@@ -22,5 +22,5 @@
     "paths": { "@/*": ["./src/*"] }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
-  "exclude": ["node_modules", "sitio", "public/sw.js", "out-app", "android", "ios", "supabase/functions/dispositivos", "supabase/functions/asistente", "supabase/functions/cobro", "supabase/functions/cobro-webhook", "supabase/functions/fichaje-passkey"]
+  "exclude": ["node_modules", "sitio", "public/sw.js", "out-app", "android", "ios", "supabase/functions/dispositivos", "supabase/functions/asistente", "supabase/functions/cobro", "supabase/functions/cobro-webhook", "supabase/functions/fichaje-passkey", "supabase/functions/fichaje-foto", "scripts/e2e-fichaje/deno-lanzador.ts"]
 }

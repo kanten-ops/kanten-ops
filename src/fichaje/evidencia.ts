@@ -25,6 +25,10 @@ export async function fotoRequerida(eventId: string, pct: number): Promise<boole
   return parseInt(h.slice(0, 8), 16) % 100 < pct;
 }
 
+export function rutaFirma(tenantId: string, sedeId: string, eventId: string): string {
+  return `${tenantId}/${sedeId}/${eventId}.firma.png`;
+}
+
 export function rutaFoto(tenantId: string, sedeId: string, eventId: string): string {
   return `${tenantId}/${sedeId}/${eventId}.jpg`;
 }
