@@ -568,3 +568,52 @@ Se ampliaron, por petición aprobada del propietario, los servidores de bancos d
 **D-RON-21. Las operaciones de rondas no suben archivos a Storage** (17-12-2026) [V con prueba unitaria; NV contra el servicio alojado]. Defecto hallado en vivo: con el cubo `act-archivos` presente, `prepararArgumentos` (`src/activos/almacen.ts`) cambiaba `{b64}` y `{png}` por una referencia a Storage y `ron.archivo_guardar` respondía 22023 «El archivo debe ser una imagen JPEG, PNG o WebP de hasta 700 kB» (lectura manual con foto, foto de incidencia, firma). Corrección elegida, la más segura: `prepararArgumentosDe(ctx, fn, args)` no toca las funciones `ron_*` (los bytes siguen en la fila, que valida y huella el servidor, D-RON-13) y el resto sigue como antes; la usan la bandeja y `useAlmacen`. La ruta NFC (`edge:ronda-lectura`) nunca pasaba por ahí. No se cambió la función SQL.
 
 **D-RON-22. Tarea pg_cron cada 5 minutos y alerta de dispositivo no vinculado agrupada por ronda** (17-12-2026) [V con pgTAP 16; NV pg_cron real]. Migración `20270102000100`: `ron.programar_mantenimiento` hace `cron.unschedule` (ignorando que no exista) y programa `*/5 * * * *`; el seguimiento abierto ya evalúa cada 15 s. `ron.alertar` usa para `dispositivo_no_vinculado` la clave `ronda:<id>:dispositivo`: una alerta y un aviso por ronda en vez de uno por lectura; la marca sigue en cada lectura y en el informe. Las alertas ya creadas no se modifican.
+
+## Pausas e incidencias del día (D-PAU-1 a D-PAU-23, 17-12-2026)
+
+**D-PAU-1. Una pausa son dos eventos más del mismo libro** (17-12-2026) [V]. `pausa_inicio` y `pausa_fin` entran por `api.fichar` con la cadena SHA-256 calculada en el servidor, el mismo método de presencia, el mismo grado de garantía y la misma firma de dispositivo que una entrada. El libro, su fórmula y su contrato cerrado no cambian: `ledger.extraer` ya admitía cualquier tipo de evento con el alfabeto restringido, y `l1.eventos_efectivos` solo mira entrada, salida y correcciones, de modo que `l1.tramos` no se altera.
+
+**D-PAU-2. `api.fichar` se amplía copiando su última definición** (17-12-2026) [V]. Es la cuarta copia literal de la función (la última estaba en `20261228000100`) con tres cambios: la rama de pausa con la puerta del módulo `pausas`, la validación de estado (`pausas.validar_evento`) y el alta en `pausas.pausa` tras la aceptación. Riesgo conocido: si otro bloque redefine `api.fichar` después, hay que fusionar a mano.
+
+**D-PAU-3. El motivo y el carácter pagado viven fuera del libro** (17-12-2026) [V]. El contenido del evento no admite texto libre y el libro no se borra. El motivo (descanso, comida, gestión, otro) y si la pausa es pagada se guardan en `pausas.pausa`, de solo inserción, con una huella propia fijada por el servidor y la huella de la configuración aplicada. Offline el motivo viaja en `evidencia.pausa.motivo` de la cola cifrada.
+
+**D-PAU-4. Pausa sin foto ni firma** (17-12-2026) [V]. La foto y la firma se piden en la entrada y la salida. Una pausa usa el mismo método y la misma geocerca pero no las repite, para que pausar siga siendo un toque. El grado de garantía mínimo de la política de presencia se aplica igual.
+
+**D-PAU-5. La salida cierra una pausa abierta** (17-12-2026) [V]. Si la persona ficha la salida con una pausa abierta, la pausa pasa a `cerrada_por_salida` y cuenta entera como pausa. Una pausa olvidada se descuenta por completo si es no pagada. No hay flujo de corrección de pausas todavía.
+
+**D-PAU-6. Configuración propia en tres niveles, no la política de presencia** (17-12-2026) [V]. `pausas.config_version` guarda versiones de solo inserción para plataforma, empresa y centro, con herencia por capas y fusión por motivo. No se toca `l1.politica_version` ni sus suelos. El estándar de plataforma arranca en la versión 1 desde 2026-01-01.
+
+**D-PAU-7. La configuración se evalúa en el instante del evento** (17-12-2026) [V]. `pausas.config_vigente(tenant, sede, instante)` devuelve la versión que regía cuando ocurrió el evento, de modo que cambiar un máximo no reescribe el pasado. Para eventos anteriores a toda versión se usa la primera de la plataforma. La API no permite publicar con vigencia pasada.
+
+**D-PAU-8. Publicar es incremental y un nulo quita la clave** (17-12-2026) [V]. `api.pausas_publicar_config` fusiona los cambios sobre la versión vigente del nivel y guarda la versión completa. Un valor nulo devuelve la clave a la herencia; un motivo nulo quita su ajuste propio. Los valores se validan en el servidor con topes (por ejemplo, máximo de 600 minutos por pausa).
+
+**D-PAU-9. Valores del estándar de plataforma** (17-12-2026) [R los valores; NV su adecuación a cada convenio]. Descanso hasta 20 minutos no pagado, comida hasta 60 no pagada, gestión hasta 30 pagada que no cuenta como descanso, «otro» no permitido, hasta 6 pausas por jornada, descanso mínimo de 15 minutos desde las 6 horas, tolerancias de 10 minutos en la entrada y 30 en la salida, y escalado al responsable a los 30 minutos. Son datos, no código: cada empresa y cada centro los ajusta.
+
+**D-PAU-10. Avisos de convenio orientativos** (17-12-2026) [R el artículo 34.4 del Estatuto de los Trabajadores, no releído en la fuente en esta sesión; NV el convenio propio]. Se muestran en la app y en los ajustes con su marca de verificación y una nota de que no certifican cumplimiento. Nunca bloquean un fichaje.
+
+**D-PAU-11. Las horas netas descuentan solo pausas no pagadas** (17-12-2026) [V]. `pausas.neto` calcula horas brutas, pausa pagada y no pagada por trabajador y periodo. `horario.minutos_fichados` se redefine con la misma firma y resta las pausas no pagadas solo si existen eventos de pausa, de modo que los datos sin pausas dan el mismo resultado que antes. La nómina calcula desde `l1.tramos` y no descuenta pausas hasta que adopte `pausas.neto`: queda anotado como riesgo.
+
+**D-PAU-12. Incidencias calculadas en el servidor** (17-12-2026) [V con pgTAP]. `pausas.evaluar` detecta seis tipos a partir del libro y de los cuadrantes: no fichó la entrada a tiempo, olvidó la salida, pausa excedida, fuera de zona, jornada sin descanso mínimo y fichajes duplicados. Cada incidencia tiene una clave única por empresa, de modo que evaluar dos veces no duplica.
+
+**D-PAU-13. Resolución automática de entrada y salida pendientes** (17-12-2026) [V]. Una incidencia de entrada u olvido de salida se resuelve sola, con un movimiento de origen automático, cuando el fichaje llega (por ejemplo, desde la cola sin red). La referencia horaria vive en `detalle.ref_t` y solo se considera dentro de las últimas 34 horas.
+
+**D-PAU-14. Justificar o resolver es otro registro** (17-12-2026) [V]. `pausas.incidencia_estado` (comentada, justificada, resuelta, reabierta) es de solo inserción. Exige un comentario de al menos 3 caracteres salvo origen automático. Gestores (administrador y supervisor) justifican, resuelven y reabren; el despachador solo mira; la persona afectada solo comenta, y comentar no cierra la incidencia.
+
+**D-PAU-15. Avisos escalonados con la cola existente** (17-12-2026) [V; NV el envío real]. Primero se encola un aviso a la persona (plantilla `pausas_aviso_trabajador`, a su correo de acceso). Si la incidencia sigue abierta tras los minutos configurados, se encola otro a los correos del responsable (`destinatarios_responsable`, plantilla `pausas_escalado`). `avisos.cola` solo encola: ningún correo se envía.
+
+**D-PAU-16. Evaluación al abrir el panel y por pg_cron** (17-12-2026) [V la llamada; NV pg_cron real]. El panel llama a `api.pausas_evaluar`, limitada a una vez cada 30 segundos por empresa, y si existe pg_cron se programa cada 5 minutos (`pausas.programar_mantenimiento`, que informa `sin_pg_cron` cuando falta). El entorno de prueba no tiene pg_cron.
+
+**D-PAU-17. La app calcula el estado de la jornada con tres fuentes** (17-12-2026) [V]. El estado de «en pausa» sale, por este orden, de los recibos guardados en el móvil, del estado del servidor (copia con menos de 20 horas) y del tramo abierto. Funciona sin red y los recibos de pausa no cambian el valor de «dentro».
+
+**D-PAU-18. Un solo módulo `pausas`** (17-12-2026) [V]. Se registra en `core.modulo_catalogo` (clase funcional) y se activa por empresa en `core.modulo_tenant`. Sin él, `api.fichar` rechaza pausas y la consola enseña que el módulo no está contratado. El precio queda para el propietario.
+
+**D-PAU-19. Tablas con aislamiento y lectura por función** (17-12-2026) [V con pgTAP]. Las seis tablas llevan `tenant_id` (la configuración de plataforma es la única sin cliente), RLS con políticas de solo lectura, y trabajan solo por funciones `api.pausas_*` SECURITY DEFINER. La prueba 17 comprueba el aislamiento entre dos empresas, entre sedes y entre personas.
+
+**D-PAU-20. Informe de horas netas con tope** (17-12-2026) [V]. `api.pausas_informe` admite hasta 62 días y 400 personas, marca `truncado` si se llega al tope, y solo incluye a quien tiene eventos en el periodo. La descarga a Excel usa `src/lib/xlsx.ts` (hojas Informe, Resumen, Por día y Pausas) y el CSV protege contra fórmulas con las reglas de la planificación.
+
+**D-PAU-21. Menús solo en `src/lib/navegacion.ts`** (17-12-2026) [V]. Tres entradas de consola con el módulo `pausas`: Incidencias del día (atajo j), Horas netas y pausas (q) y Ajustes de pausas (v, solo administrador y supervisor). La prueba de navegación cubre atajos únicos, módulo y roles. La app no necesita entrada nueva: la pausa vive en Fichaje.
+
+**D-PAU-22. Máximos por motivo detectados, no impuestos** (17-12-2026) [V]. Al pausar no se bloquea por superar el máximo, solo por motivo no permitido, sin motivo si es obligatorio, pausa ya abierta o demasiadas pausas. Pasar del máximo genera una incidencia y la app avisa a la persona. Así una pausa real nunca queda sin registrar por una regla.
+
+**D-PAU-23. Alcance de la prueba y vacíos conocidos** (17-12-2026) [V]. Probado con pgTAP, pruebas unitarias y un recorrido en Chromium con móvil de 390 px y consola de escritorio. No se probó móvil físico, cámara ni GPS reales, pg_cron real ni el envío de correo. Los comentarios de la persona sobre una incidencia exigen red.
+

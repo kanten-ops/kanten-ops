@@ -1,5 +1,5 @@
 -- Módulo «pausas»: pausas dentro del fichaje, horas netas e incidencias del día con avisos escalonados.
--- Decisiones D-PAU-1 a D-PAU-22 de docs/REGISTRO_DE_DECISIONES.md. Brecha 1 del estudio de capturas de la competencia.
+-- Decisiones D-PAU-1 a D-PAU-23 de docs/REGISTRO_DE_DECISIONES.md. Brecha 1 del estudio de capturas de la competencia.
 --
 -- Reglas que esta migración impone:
 --  1. El libro de presencia no cambia: ni su fórmula, ni su contrato cerrado, ni sus funciones. Una pausa son dos eventos más del
