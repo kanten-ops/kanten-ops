@@ -62,8 +62,8 @@ Kanten Ops usa las piezas de software libre de abajo. Cada aviso conserva el tit
 ### PapaParse (papaparse 5.5.3), licencia MIT
 Copyright (c) 2015 Matthew Holt. Usada para leer CSV y escribir el informe de filas rechazadas.
 
-### ExcelJS (exceljs 4.4.0), licencia MIT
-Copyright (c) 2014-2019 Guyon Roche. Usada para leer archivos Excel y generar el informe en Excel.
+### ExcelJS (exceljs 4.4.0), licencia MIT: retirada
+Copyright (c) 2014-2019 Guyon Roche. Se usó para leer archivos Excel y generar el informe de rechazadas; ya no es dependencia (D-ALTA-20): el lector y escritor actuales son propios (`src/lib/xlsx.ts`).
 
 ### qrcode-generator 2.0.4, licencia MIT
 Copyright Kazuhiko Arase. Usada para dibujar los códigos QR de las invitaciones.

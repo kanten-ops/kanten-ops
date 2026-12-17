@@ -80,4 +80,4 @@ export class AlmacenInstantaneas {
   }
 }
 
-export const TIPOS = { perfil: "perfil", turnos: "turnos", jornada: "jornada", saldos: "saldos", ausencias: "ausencias" } as const;
+export const TIPOS = { perfil: "perfil", turnos: "turnos", jornada: "jornada", saldos: "saldos", ausencias: "ausencias", intercambios: "intercambios", candidatos: "candidatos" } as const;

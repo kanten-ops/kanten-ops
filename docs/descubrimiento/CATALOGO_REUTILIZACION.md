@@ -186,7 +186,7 @@ Licencias leídas de los archivos LICENSE de los clones en `/home/user/ref/` el 
 | Pieza | Licencia (leída del archivo LICENSE) | Decisión y dónde se usa |
 |---|---|---|
 | PapaParse 5.5.3 | MIT, Copyright (c) 2015 Matthew Holt | Adoptada como dependencia: lectura de CSV (`src/altas/lector.ts`) y generación del informe de rechazadas con `escapeFormulae` (`src/altas/informe.ts`) |
-| ExcelJS 4.4.0 | MIT, Copyright (c) 2014-2019 Guyon Roche | Adoptada como dependencia: leer .xlsx y generar el informe en Excel (`src/altas/lector.ts`, `informe.ts`), cargada bajo demanda |
+| ExcelJS 4.4.0 | MIT, Copyright (c) 2014-2019 Guyon Roche | Usada y RETIRADA (D-ALTA-20): leía .xlsx y generaba el informe de rechazadas; ahora lo hace el motor propio `src/lib/xlsx.ts`, contrastado con ella en 160 filas × 28 columnas (0 diferencias). |
 | qrcode-generator 2.0.4 | MIT, Kazuhiko Arase (campo `license` de su `package.json`) | Adoptada como dependencia: QR de las invitaciones en SVG (`src/altas/qr.ts`) |
 | SheetJS (`SheetJS/sheetjs`) 0.18.12 | Apache-2.0, Copyright (C) 2012-present SheetJS LLC | Estudiada y no elegida: el paquete de npm quedó en 0.18.5 y las versiones nuevas no están en npm |
 | RxDB (`pubkey/rxdb`) | Apache-2.0, Copyright 2016-2026 Daniel Meyer and contributors | Estudiado el protocolo de réplica (`src/replication-protocol/upstream.ts`, `conflicts.ts`, `checkpoint.ts`) y adaptado el modelo, sin copiar código, a `src/sinred/mutaciones.ts` |

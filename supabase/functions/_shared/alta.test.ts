@@ -4,7 +4,7 @@ import { codigoValido, formatear, manejar, problemaDeClave, type DependenciasAlt
 
 const CODIGO = 'K7QM-4TXP-9HRA';
 
-function simulado(opts: { consulta?: unknown; canje?: unknown; reserva?: unknown; bloqueado?: boolean; crear?: 'ok' | 'uso' | 'otro'; errorCambio?: boolean; sinRpc?: boolean } = {}) {
+function simulado(opts: { consulta?: unknown; canje?: unknown; reserva?: unknown; bloqueado?: boolean; crear?: 'ok' | 'uso' | 'otro'; errorCambio?: boolean; sinRpc?: boolean; sinCierre?: boolean } = {}) {
   const llamadas: { nombre: string; args: Record<string, unknown> }[] = [];
   const borrados: string[] = [];
   const dep: DependenciasAlta = {
@@ -17,6 +17,7 @@ function simulado(opts: { consulta?: unknown; canje?: unknown; reserva?: unknown
         case 'invitacion_consultar': case 'recuperacion_consultar': return { data: opts.consulta ?? { valida: true, empresa: 'Empresa X', sede: 'Sede Y', nombre_pila: 'Ana', caduca_en: 'ya' }, error: null };
         case 'invitacion_canjear': return { data: opts.canje ?? { ok: true, empresa: 'Empresa X' }, error: null };
         case 'recuperacion_reservar': return { data: opts.reserva ?? { ok: true, user_id: 'u-1' }, error: null };
+        case 'cerrar_sesiones_cuenta': return opts.sinCierre ? { data: null, error: { message: 'x' } } : { data: 3, error: null };
         default: return { data: true, error: null };
       }
     },
@@ -97,10 +98,19 @@ test('recuperar reserva el código, cambia la contraseña y lo libera si el camb
   const bien = simulado();
   const r = await manejar({ accion: 'recuperar', codigo: CODIGO, clave: CLAVE }, bien.dep);
   assert.equal(r.status, 200);
+  assert.equal(r.cuerpo.sesiones_cerradas, 3, 'dice cuántas sesiones cerró');
+  const cierre = bien.llamadas.find((l) => l.nombre === 'cerrar_sesiones_cuenta');
+  assert.deepEqual(cierre?.args, { p_user: 'u-1' });
+  assert.ok(bien.llamadas.findIndex((l) => l.nombre === 'cerrar_sesiones_cuenta') > bien.llamadas.findIndex((l) => l.nombre === 'recuperacion_reservar'));
+  const sinCierre = simulado({ sinCierre: true });
+  const r3 = await manejar({ accion: 'recuperar', codigo: CODIGO, clave: CLAVE }, sinCierre.dep);
+  assert.equal(r3.status, 200, 'si no se pueden cerrar las sesiones, la contraseña ya cambió y la recuperación vale');
+  assert.equal(r3.cuerpo.sesiones_cerradas, 0);
   const mal = simulado({ errorCambio: true });
   const r2 = await manejar({ accion: 'recuperar', codigo: CODIGO, clave: CLAVE }, mal.dep);
   assert.equal(r2.status, 503);
   assert.ok(mal.llamadas.some((l) => l.nombre === 'recuperacion_liberar'));
+  assert.ok(!mal.llamadas.some((l) => l.nombre === 'cerrar_sesiones_cuenta'), 'si la contraseña no cambió no se cierra nada');
   const usada = simulado({ reserva: { ok: false, motivo: 'usada' } });
   assert.equal((await manejar({ accion: 'recuperar', codigo: CODIGO, clave: CLAVE }, usada.dep)).cuerpo.motivo, 'usada');
 });

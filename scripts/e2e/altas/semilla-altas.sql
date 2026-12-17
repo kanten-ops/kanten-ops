@@ -1,6 +1,12 @@
 -- Semilla extra del recorrido de ALTAS (datos sintéticos). Se carga después de scripts/e2e/semilla.sql.
 -- Publica una planificación de dos semanas para Ana (sede Centro) llamando a las funciones reales de
 -- api con el claim de la administradora, y da a la empresa A un par de sedes y puestos.
+-- Superadministrador de plataforma (sin empresa). Su segundo factor lo da el servidor simulado.
+insert into auth.users (id, email) values (md5('kanten-e2e:u-plataforma')::uuid, 'plataforma@piloto.test');
+insert into core.rol_usuario (user_id, tenant_id, rol, sedes) values (md5('kanten-e2e:u-plataforma')::uuid, null, 'superadmin', '{}');
+-- La otra empresa (B) tiene una segunda sede, para repartir entre dos sedes de una misma empresa.
+insert into core.sede (id, tenant_id, nombre, zona_horaria) values (md5('kanten-e2e:sede-b2')::uuid, md5('kanten-e2e:tenant-b')::uuid, 'Sede B Sur', 'Europe/Madrid');
+
 select set_config('request.jwt.claims', jsonb_build_object(
     'sub', md5('kanten-e2e:u-admin-a')::uuid, 'role', 'authenticated', 'aal', 'aal2', 'exp', extract(epoch from now())::bigint + 3600,
     'kanten_tenant_id', md5('kanten-e2e:tenant-a')::uuid, 'kanten_rol', 'admin_tenant', 'kanten_sedes', '[]'::jsonb)::text, false);

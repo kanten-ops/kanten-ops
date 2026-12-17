@@ -5,7 +5,7 @@ import { crearAlmacenMemoria } from "../plataforma/almacen-memoria.ts";
 import { crearClaveMemoria } from "../plataforma/clave-webcrypto.ts";
 import { clasificarError, clasificarRespuesta, crearEnviador, MAX_INTENTOS_DESCONOCIDOS } from "./envio.ts";
 import { AlmacenInstantaneas } from "./instantanea.ts";
-import { ColaMutaciones, type ArgsSolicitarAusencia, type Enviador, type ResultadoEnvio } from "./mutaciones.ts";
+import { ColaMutaciones, type ArgsSolicitarAusencia, type Mutacion, type Enviador, type ResultadoEnvio } from "./mutaciones.ts";
 
 const ARGS: ArgsSolicitarAusencia = { worker_ref: "w1", clase: "solicitada", categoria: "vacaciones", desde: "2026-12-28", hasta: "2026-12-30", dias: null };
 
@@ -89,7 +89,7 @@ test("mutaciones: un fallo pasajero deja todo pendiente, espera y reintenta con 
 });
 
 test("mutaciones: un rechazo del servidor no bloquea la cola y queda explicado hasta descartarlo", async () => {
-  const { c } = await colaCon(async (m) => (m.args.categoria === "vacaciones"
+  const { c } = await colaCon(async (m) => (m.tipo === "solicitar_ausencia" && m.args.categoria === "vacaciones"
     ? { tipo: "rechazo", motivo: "categoria_sin_saldo", explicacion: "Ese tipo de ausencia no tiene saldo en tu empresa." }
     : { tipo: "ok", resultado: { estado: "solicitada" } }));
   await c.encolar("solicitar_ausencia", ARGS);
@@ -146,4 +146,47 @@ test("envío: llama a la función idempotente con la clave de la mutación", asy
   const rota = crearEnviador({ rpc: async () => { throw new TypeError("Failed to fetch"); } } as never);
   const r2 = await rota({ id: "k-2", tipo: "solicitar_ausencia", args: ARGS, estado: "enviando", creadaEn: 1, intentos: 1, ultimoIntento: 1, enviadaEn: null, resultado: null, explicacion: null, motivo: null });
   assert.equal(r2.tipo, "reintentar");
+});
+
+const base = { estado: "enviando", creadaEn: 1, intentos: 1, ultimoIntento: 1, enviadaEn: null, resultado: null, explicacion: null, motivo: null } as const;
+
+test("ofertas e intercambios: pasan por la misma cola, con su función idempotente y su clave", async () => {
+  const llamadas: { f: string; a: Record<string, unknown> }[] = [];
+  const cliente = { rpc: async (f: string, a: Record<string, unknown>) => { llamadas.push({ f, a }); return { data: { estado: "abierta", id: "of-1" }, error: null }; } } as never;
+  const env = crearEnviador(cliente);
+  const oferta: Mutacion = { ...base, id: "k-of", tipo: "ofrecer_turno", args: { turno_ref: "t-1", tipo: "intercambio", contraparte: "w-2", turno_contraparte: "t-9" } };
+  assert.equal((await env(oferta)).tipo, "ok");
+  assert.deepEqual(llamadas[0], { f: "ofrecer_turno_idem", a: { p_clave: "k-of", p_turno_ref: "t-1", p_tipo: "intercambio", p_contraparte: "w-2", p_turno_contraparte: "t-9" } });
+  const acepta: Mutacion = { ...base, id: "k-ac", tipo: "aceptar_oferta", args: { oferta: "of-7" } };
+  assert.equal((await env(acepta)).tipo, "ok");
+  assert.deepEqual(llamadas[1], { f: "aceptar_oferta_idem", a: { p_clave: "k-ac", p_oferta: "of-7" } });
+});
+
+test("ofertas: el rechazo del servidor se explica según lo que se intentaba", () => {
+  const acepta = clasificarRespuesta({ estado: "rechazado", motivo: "descanso_insuficiente" }, "aceptar_oferta");
+  assert.equal(acepta.tipo === "rechazo" && /descanso entre jornadas/.test(acepta.explicacion), true);
+  const cerrada = clasificarRespuesta({ estado: "rechazado", motivo: "oferta_cerrada" }, "aceptar_oferta");
+  assert.equal(cerrada.tipo === "rechazo" && /ya no estaba abierta/.test(cerrada.explicacion), true);
+  const periodo = clasificarRespuesta({ estado: "rechazado", motivo: "periodo_cerrado" }, "ofrecer_turno");
+  assert.equal(periodo.tipo === "rechazo" && /periodo ya está cerrado/.test(periodo.explicacion), true);
+  const raro = clasificarRespuesta({ estado: "rechazado", motivo: "otra_cosa" }, "ofrecer_turno");
+  assert.equal(raro.tipo === "rechazo" && /tu oferta \(otra_cosa\)/.test(raro.explicacion), true);
+});
+
+test("ofertas sin red: se encolan en orden con las solicitudes de ausencia y se reintentan con la misma clave", async () => {
+  const claves: string[] = [];
+  let hayRed = false;
+  const { c } = await colaCon(async (m) => {
+    claves.push(`${m.tipo}:${m.id}`);
+    return hayRed ? { tipo: "ok", resultado: { estado: "abierta" } } : { tipo: "reintentar", error: "Sin conexión" };
+  });
+  const o = await c.encolar("ofrecer_turno", { turno_ref: "t-1", tipo: "cesion", contraparte: null, turno_contraparte: null });
+  const a = await c.encolar("aceptar_oferta", { oferta: "of-3" });
+  assert.deepEqual(await c.contar(), { pendientes: 2, rechazadas: 0 });
+  const r1 = await c.sincronizar({ forzar: true });
+  assert.equal(r1.enviadas, 0);
+  hayRed = true;
+  const r2 = await c.sincronizar({ forzar: true });
+  assert.equal(r2.enviadas, 2);
+  assert.deepEqual(claves, [`ofrecer_turno:${o.id}`, `ofrecer_turno:${o.id}`, `aceptar_oferta:${a.id}`], "FIFO y misma clave al reintentar");
 });

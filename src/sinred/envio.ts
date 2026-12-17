@@ -4,7 +4,7 @@
 import { aErrorApi, type ErrorApi } from "../lib/api.ts";
 import type { ClienteKanten } from "../lib/supabase.ts";
 import { explicarError, explicarMotivo } from "./explicaciones.ts";
-import type { Enviador, Mutacion, ResultadoEnvio } from "./mutaciones.ts";
+import type { ArgsAceptarOferta, ArgsOfrecerTurno, ArgsSolicitarAusencia, Enviador, Mutacion, ResultadoEnvio } from "./mutaciones.ts";
 
 /** Intentos con un error desconocido antes de darlo por definitivo. */
 export const MAX_INTENTOS_DESCONOCIDOS = 5;
@@ -20,28 +20,46 @@ export function clasificarError(e: ErrorApi, intentos: number): ResultadoEnvio {
   return { tipo: "reintentar", error: e.message };
 }
 
-export function clasificarRespuesta(d: unknown): ResultadoEnvio {
+export function clasificarRespuesta(d: unknown, tipo: Mutacion["tipo"] = "solicitar_ausencia"): ResultadoEnvio {
   const r = (d ?? {}) as Record<string, unknown>;
   if (r.estado === "rechazado") {
     const motivo = typeof r.motivo === "string" ? r.motivo : "rechazado";
-    return { tipo: "rechazo", motivo, explicacion: explicarMotivo(motivo) };
+    return { tipo: "rechazo", motivo, explicacion: explicarMotivo(motivo, tipo) };
   }
   return { tipo: "ok", resultado: r };
 }
 
+/** Función idempotente del servidor y argumentos de cada tipo de escritura. La clave de la mutación es la de idempotencia. */
+function llamadaDe(m: Mutacion): { funcion: string; args: Record<string, unknown> } | null {
+  switch (m.tipo) {
+    case "solicitar_ausencia": {
+      const a = m.args as ArgsSolicitarAusencia;
+      return { funcion: "solicitar_ausencia_idem", args: { p_clave: m.id, p_worker_ref: a.worker_ref, p_clase: a.clase, p_categoria: a.categoria, p_desde: a.desde, p_hasta: a.hasta, p_dias: a.dias } };
+    }
+    case "ofrecer_turno": {
+      const a = m.args as ArgsOfrecerTurno;
+      return { funcion: "ofrecer_turno_idem", args: { p_clave: m.id, p_turno_ref: a.turno_ref, p_tipo: a.tipo, p_contraparte: a.contraparte, p_turno_contraparte: a.turno_contraparte } };
+    }
+    case "aceptar_oferta": {
+      const a = m.args as ArgsAceptarOferta;
+      return { funcion: "aceptar_oferta_idem", args: { p_clave: m.id, p_oferta: a.oferta } };
+    }
+    default:
+      return null;
+  }
+}
+
 export function crearEnviador(cliente: Pick<ClienteKanten, "rpc">): Enviador {
   return async (m: Mutacion): Promise<ResultadoEnvio> => {
-    if (m.tipo !== "solicitar_ausencia") return { tipo: "rechazo", motivo: "tipo_desconocido", explicacion: "Esta app no sabe enviar ese tipo de solicitud." };
+    const l = llamadaDe(m);
+    if (!l) return { tipo: "rechazo", motivo: "tipo_desconocido", explicacion: "Esta app no sabe enviar ese tipo de solicitud." };
     let r;
     try {
-      r = await cliente.rpc("solicitar_ausencia_idem", {
-        p_clave: m.id, p_worker_ref: m.args.worker_ref, p_clase: m.args.clase, p_categoria: m.args.categoria,
-        p_desde: m.args.desde, p_hasta: m.args.hasta, p_dias: m.args.dias,
-      });
+      r = await cliente.rpc(l.funcion, l.args);
     } catch (e) {
       return clasificarError(aErrorApi(e), m.intentos);
     }
     if (r.error) return clasificarError(aErrorApi(r.error), m.intentos);
-    return clasificarRespuesta(r.data);
+    return clasificarRespuesta(r.data, m.tipo);
   };
 }

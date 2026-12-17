@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { IcoFlechaDer, IcoFlechaIzq } from "@/componentes/Iconos";
+import EnlaceApp from "@/componentes/app/EnlaceApp";
 import TarjetaTurno from "@/componentes/app/TarjetaTurno";
 import Aviso from "@/componentes/ui/Aviso";
 import { useApp } from "@/lib/app-trabajador";
@@ -28,7 +29,7 @@ export default function PlanificacionApp() {
       </div>
       <nav className="fila-envuelta" aria-label="Más de mi planificación">
         <Link className="btn btn-s" href="/app/turno/abiertos">Turnos abiertos</Link>
-        <Link className="btn btn-s" href="/app/intercambios">Intercambios</Link>
+        <EnlaceApp className="btn btn-s" href="/app/intercambios">Intercambios</EnlaceApp>
         <Link className="btn btn-s" href="/app/turno/contadores">Mis horas y saldos</Link>
         <Link className="btn btn-s" href="/app/turno/ausencias">Pedir ausencia</Link>
       </nav>

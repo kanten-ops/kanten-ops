@@ -38,6 +38,8 @@ function Cascaron({ children }: { children: ReactNode }) {
   const [masRuta, setMasRuta] = useState<string | null>(null);
   const mas = masRuta === ruta;
   const cerrarMas = useCallback(() => setMasRuta(null), []);
+  // Al navegar la hoja «Más» se cierra del todo: si no, al volver a la misma pantalla se reabría sola.
+  if (masRuta !== null && masRuta !== ruta) setMasRuta(null);
   // Hojas de horas por firmar: se cuentan al entrar y al cambiar de pantalla; sin red se conserva el último número.
   const [porFirmar, setPorFirmar] = useState(0);
   const conHojas = perfil.modulos.includes("firma_hojas");

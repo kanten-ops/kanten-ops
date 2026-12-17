@@ -5,6 +5,7 @@
 import { clave, correoValido, limpiar, listaDeCelda, nombreDesdeCorreo, normalizarCorreo, normalizarTelefonos, separarNombre } from "./normalizar.ts";
 import type { Mapeo } from "./mapeo.ts";
 import type { TablaLeida } from "./lector.ts";
+import type { Destino } from "./reparto.ts";
 
 export interface FilaNormalizada {
   /** Número de fila en el archivo (la cabecera es la 1). */
@@ -17,9 +18,11 @@ export interface FilaNormalizada {
   puesto: string | null;
   equipos: string[];
   sede: string | null;
+  /** Destino exacto elegido en el reparto (empresa y sede por identificador), si lo hay. */
+  destino: Destino | null;
 }
 
-export type Estado = "valida" | "rechazada" | "duplicada";
+export type Estado = "valida" | "rechazada" | "duplicada" | "omitida";
 
 export interface ResultadoFila {
   fila: number;
@@ -39,6 +42,8 @@ export interface OpcionesValidacion {
   /** Nombres de las sedes que existen. */
   sedesConocidas: readonly string[];
   crearSedes: boolean;
+  /** Destino de cada fila (del reparto). Una fila con destino nulo se omite; sin esta lista rige la sede por defecto. */
+  destinos?: readonly (Destino | null)[];
 }
 
 /** Lo que la empresa ya tiene, por número de fila (respuesta de api.altas_comprobar). */
@@ -69,6 +74,7 @@ export function normalizarFila(tabla: TablaLeida, mapeo: Mapeo, indice: number):
     puesto: val("puesto") || null,
     equipos: listaDeCelda(col("equipo") >= 0 ? f[col("equipo")] : ""),
     sede: val("sede") || null,
+    destino: null,
   };
 }
 
@@ -83,6 +89,7 @@ export function validarFilas(tabla: TablaLeida, mapeo: Mapeo, opciones: Opciones
   for (let i = 0; i < tabla.filas.length; i++) {
     const crudo = tabla.filas[i] ?? [];
     const d = normalizarFila(tabla, mapeo, i);
+    if (opciones.destinos) d.destino = opciones.destinos[i] ?? null;
     const motivos: string[] = [];
     const avisos: string[] = [];
     let estado: Estado = "valida";
@@ -93,6 +100,10 @@ export function validarFilas(tabla: TablaLeida, mapeo: Mapeo, opciones: Opciones
       continue;
     }
 
+    if (opciones.destinos && !d.destino) {
+      resultados.push({ fila: d.fila, datos: d, estado: "omitida", motivos: ["sin_destino"], avisos });
+      continue;
+    }
     if (opciones.nombreDesdeCorreo && d.nombre === "" && d.apellido === "" && d.correo && correoValido(d.correo)) {
       d.nombre = nombreDesdeCorreo(d.correo);
       if (d.nombre !== "") avisos.push("nombre_desde_correo");
@@ -101,8 +112,10 @@ export function validarFilas(tabla: TablaLeida, mapeo: Mapeo, opciones: Opciones
     if (d.correo && !correoValido(d.correo)) motivos.push("correo_no_valido");
     if (d.correo2 && !correoValido(d.correo2)) motivos.push("correo2_no_valido");
 
-    // Sede
-    if (d.sede) {
+    // Sede (con reparto, el destino ya trae la sede exacta)
+    if (d.destino) {
+      // nada que comprobar: la sede se eligió de la lista de la empresa
+    } else if (d.sede) {
       if (!sedes.has(clave(d.sede)) && !opciones.crearSedes) motivos.push("sede_no_existe");
     } else if (!opciones.sedeDefecto) {
       motivos.push("sin_sede");
@@ -110,7 +123,7 @@ export function validarFilas(tabla: TablaLeida, mapeo: Mapeo, opciones: Opciones
 
     // Duplicados
     if (motivos.length === 0 && d.correo) {
-      const antes = correosVistos.get(d.correo);
+      const antes = correosVistos.get(llaveCorreo(d, d.correo));
       if (antes !== undefined) {
         estado = "duplicada";
         duplicadaDe = antes;
@@ -123,8 +136,8 @@ export function validarFilas(tabla: TablaLeida, mapeo: Mapeo, opciones: Opciones
     if (motivos.length > 0 && estado === "valida") estado = "rechazada";
 
     if (estado === "valida") {
-      if (d.correo) correosVistos.set(d.correo, d.fila);
-      if (d.correo2) correosVistos.set(d.correo2, d.fila);
+      if (d.correo) correosVistos.set(llaveCorreo(d, d.correo), d.fila);
+      if (d.correo2) correosVistos.set(llaveCorreo(d, d.correo2), d.fila);
       if (!d.correo && d.telefonos.length === 0) avisos.push("sin_contacto");
       // Teléfonos con texto que no dio ninguno válido, o con alguno descartado.
       const brutos = colTel.map((c) => limpiar(crudo[c] ?? "")).filter((t) => t !== "");
@@ -142,25 +155,30 @@ export function validarFilas(tabla: TablaLeida, mapeo: Mapeo, opciones: Opciones
   return resultados;
 }
 
+/** Un mismo correo puede ir a dos empresas distintas: la repetición se mide dentro de cada empresa de destino. */
+const llaveCorreo = (d: FilaNormalizada, correo: string) => `${d.destino?.empresa ?? ""}|${correo}`;
+
 export interface Resumen {
   total: number;
   validas: number;
   conAvisos: number;
   rechazadas: number;
   duplicadas: number;
+  omitidas: number;
   porMotivo: Record<string, number>;
 }
 
 export function resumir(r: readonly ResultadoFila[]): Resumen {
   const porMotivo: Record<string, number> = {};
-  let validas = 0, conAvisos = 0, rechazadas = 0, duplicadas = 0;
+  let validas = 0, conAvisos = 0, rechazadas = 0, duplicadas = 0, omitidas = 0;
   for (const x of r) {
     if (x.estado === "valida") { validas++; if (x.avisos.length > 0) conAvisos++; }
     else if (x.estado === "duplicada") duplicadas++;
+    else if (x.estado === "omitida") { omitidas++; continue; }
     else rechazadas++;
     for (const m of x.motivos) porMotivo[m] = (porMotivo[m] ?? 0) + 1;
   }
-  return { total: r.length, validas, conAvisos, rechazadas, duplicadas, porMotivo };
+  return { total: r.length, validas, conAvisos, rechazadas, duplicadas, omitidas, porMotivo };
 }
 
 /** Filas que se envían a api.importar_trabajadores: solo las válidas. */
@@ -168,5 +186,18 @@ export function filasParaEnviar(r: readonly ResultadoFila[]) {
   return r.filter((x) => x.estado === "valida").map((x) => ({
     fila: x.fila, nombre: x.datos.nombre, apellido: x.datos.apellido, correo: x.datos.correo, correo2: x.datos.correo2,
     telefonos: x.datos.telefonos, puesto: x.datos.puesto, equipos: x.datos.equipos, sede: x.datos.sede,
+    ...(x.datos.destino ? { sede_id: x.datos.destino.sede } : {}),
   }));
+}
+
+/** Filas agrupadas por empresa de destino (sin reparto, todas van a la propia empresa: clave vacía). */
+export function agruparPorEmpresa(r: readonly ResultadoFila[]): Map<string, ResultadoFila[]> {
+  const m = new Map<string, ResultadoFila[]>();
+  for (const x of r) {
+    if (x.estado === "omitida") continue;
+    const k = x.datos.destino?.empresa ?? "";
+    const l = m.get(k);
+    if (l) l.push(x); else m.set(k, [x]);
+  }
+  return m;
 }

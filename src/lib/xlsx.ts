@@ -6,7 +6,15 @@
 // No se interpretan estilos ni fórmulas.
 
 export type Celda = string | number | boolean | null;
-export interface HojaXlsx { nombre: string; filas: Celda[][] }
+export interface HojaXlsx { nombre: string; filas: Celda[][]; /** Solo al leer: la hoja está oculta en el libro. */ oculta?: boolean }
+
+/** Opciones de lectura. Con las de origen (todas apagadas) la lectura es la de siempre. */
+export interface OpcionesLectura {
+  /** Las celdas con formato de fecha u hora salen como texto ISO («2026-12-31», «2026-12-31T08:30») y no como número de serie. */
+  fechas?: boolean;
+  /** Una celda combinada deja su valor en todas las celdas del rango (lo normal al leer tablas); si no, solo en la primera. */
+  rellenarCombinadas?: boolean;
+}
 
 const dec = new TextDecoder();
 const enc = new TextEncoder();
@@ -21,7 +29,10 @@ function leerEntradas(b: Uint8Array): EntradaZip[] {
   for (let i = b.length - 22; i >= Math.max(0, b.length - 65_557); i--) {
     if (v.getUint32(i, true) === 0x06054b50) { fin = i; break; }
   }
-  if (fin < 0) throw new Error("El archivo no es un .xlsx válido (sin directorio central).");
+  if (fin < 0) {
+    if (b.length > 8 && b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0) throw new Error("El archivo está protegido con contraseña o es un Excel antiguo (.xls), no un .xlsx.");
+    throw new Error("El archivo no es un .xlsx válido (sin directorio central).");
+  }
   const n = v.getUint16(fin + 10, true);
   let p = v.getUint32(fin + 16, true);
   const salida: EntradaZip[] = [];
@@ -77,7 +88,46 @@ export function columnaANumero(ref: string): number {
   return n - 1;
 }
 
-function leerHoja(xml: string, compartidas: string[]): Celda[][] {
+// ---- Fechas y estilos ----------------------------------------------------------------------------
+
+/** Formatos de fecha u hora incorporados en Excel (el resto de los números de formato son numéricos o de texto). */
+const FORMATOS_FECHA_INCORPORADOS = new Set([14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 45, 46, 47, 50, 51, 52, 53, 54, 55, 56, 57, 58]);
+
+function esFormatoFecha(codigo: string): boolean {
+  // Se quitan los textos entre comillas, los colores/condiciones entre corchetes (salvo [h], [m], [s]) y los escapes.
+  const limpio = codigo.replace(/"[^"]*"/g, "").replace(/\\./g, "").replace(/\[(?![hms]\])[^\]]*\]/gi, "").replace(/_./g, "");
+  return /[dmyhs]/i.test(limpio.replace(/General/gi, "")) && !/^[#0?.,%\s$€E+-]*$/.test(limpio);
+}
+
+/** Para cada formato de celda (atributo s), si es de fecha. */
+function estilosDeFecha(xml: string | null): boolean[] {
+  if (!xml) return [];
+  const personalizados = new Map<number, string>();
+  for (const m of xml.matchAll(/<numFmt\b([^>]*)\/?>/g)) {
+    const id = /\bnumFmtId="(\d+)"/.exec(m[1] ?? "")?.[1];
+    const cod = /\bformatCode="([^"]*)"/.exec(m[1] ?? "")?.[1];
+    if (id && cod !== undefined) personalizados.set(parseInt(id, 10), desescapar(cod));
+  }
+  const bloque = /<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(xml)?.[1] ?? "";
+  return [...bloque.matchAll(/<xf\b([^>]*)\/?>/g)].map((m) => {
+    const id = parseInt(/\bnumFmtId="(\d+)"/.exec(m[1] ?? "")?.[1] ?? "0", 10);
+    const cod = personalizados.get(id);
+    return cod !== undefined ? esFormatoFecha(cod) : FORMATOS_FECHA_INCORPORADOS.has(id);
+  });
+}
+
+/** Número de serie de Excel a texto ISO. Base 1900 (con el error histórico del 29/02/1900) o 1904. */
+export function serieAFecha(serie: number, base1904 = false): string {
+  const dias = Math.floor(serie);
+  // Excel cuenta un 29/02/1900 que no existió: antes del 1/3/1900 la serie 1 es el 1/1/1900.
+  const ms = base1904 ? Date.UTC(1904, 0, 1) + dias * 86_400_000 : Date.UTC(1899, 11, 30) + (dias < 60 ? dias + 1 : dias) * 86_400_000;
+  const fraccion = Math.round((serie - dias) * 86_400);
+  const d = new Date(ms + fraccion * 1000);
+  const f = d.toISOString();
+  return dias === 0 && !base1904 ? f.slice(11, 16) : fraccion === 0 ? f.slice(0, 10) : f.slice(0, 16);
+}
+
+function leerHoja(xml: string, compartidas: string[], op: OpcionesLectura = {}, fechas: boolean[] = [], base1904 = false): Celda[][] {
   const filas: Celda[][] = [];
   for (const fm of xml.matchAll(/<row\b[^>]*?(?:\sr="(\d+)")?[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g)) {
     const idx = fm[1] ? parseInt(fm[1], 10) - 1 : filas.length;
@@ -86,6 +136,7 @@ function leerHoja(xml: string, compartidas: string[]): Celda[][] {
       const attrs = cm[1] ?? "";
       const ref = /\br="([A-Z]+)[0-9]+"/.exec(attrs)?.[1];
       const tipo = /\bt="([a-zA-Z]+)"/.exec(attrs)?.[1] ?? "n";
+      const estilo = parseInt(/\bs="(\d+)"/.exec(attrs)?.[1] ?? "0", 10);
       const cuerpo = cm[2] ?? "";
       const col = ref ? columnaANumero(ref) : fila.length;
       const v = /<v>([\s\S]*?)<\/v>/.exec(cuerpo)?.[1];
@@ -95,7 +146,11 @@ function leerHoja(xml: string, compartidas: string[]): Celda[][] {
       else if (tipo === "str" && v !== undefined) valor = desescapar(v);
       else if (tipo === "b" && v !== undefined) valor = v === "1";
       else if (tipo === "e") valor = null;
-      else if (v !== undefined && v !== "") { const num = Number(v); valor = Number.isFinite(num) ? num : desescapar(v); }
+      else if (tipo === "d" && v !== undefined) valor = desescapar(v).slice(0, 16).replace(/T00:00$/, "");
+      else if (v !== undefined && v !== "") {
+        const num = Number(v);
+        valor = !Number.isFinite(num) ? desescapar(v) : op.fechas && fechas[estilo] ? serieAFecha(num, base1904) : num;
+      }
       while (fila.length < col) fila.push(null);
       fila[col] = valor;
     }
@@ -105,8 +160,32 @@ function leerHoja(xml: string, compartidas: string[]): Celda[][] {
   return filas;
 }
 
-/** Lee todas las hojas de un .xlsx. */
-export async function leerXlsx(bytes: Uint8Array): Promise<HojaXlsx[]> {
+/** Deja el valor de cada celda combinada en todo su rango (los rangos vienen como «A1:C2»). */
+function rellenarCombinadas(filas: Celda[][], xml: string): void {
+  for (const m of xml.matchAll(/<mergeCell\b[^>]*\bref="([A-Z]+)(\d+):([A-Z]+)(\d+)"/g)) {
+    const c1 = columnaANumero(m[1]!), c2 = columnaANumero(m[3]!), r1 = parseInt(m[2]!, 10) - 1, r2 = parseInt(m[4]!, 10) - 1;
+    const valor = filas[r1]?.[c1] ?? null;
+    if (valor === null || r2 - r1 > 5000 || c2 - c1 > 200) continue;
+    for (let r = r1; r <= r2; r++) {
+      while (filas.length <= r) filas.push([]);
+      const fila = filas[r]!;
+      for (let c = c1; c <= c2; c++) { while (fila.length < c) fila.push(null); if (fila[c] === undefined || fila[c] === null) fila[c] = valor; }
+    }
+  }
+}
+
+/** Lee todas las hojas de un .xlsx. Un archivo dañado lanza un error claro en castellano. */
+export async function leerXlsx(bytes: Uint8Array, opciones: OpcionesLectura = {}): Promise<HojaXlsx[]> {
+  try {
+    return await leerXlsxInterno(bytes, opciones);
+  } catch (e) {
+    const m = e instanceof Error ? e.message : "";
+    if (/protegido|válido|dañado|no parece|compresión/.test(m)) throw e;
+    throw new Error("El archivo .xlsx está dañado o incompleto y no se pudo leer.");
+  }
+}
+
+async function leerXlsxInterno(bytes: Uint8Array, opciones: OpcionesLectura): Promise<HojaXlsx[]> {
   const entradas = leerEntradas(bytes);
   const texto = async (nombre: string) => {
     const e = entradas.find((x) => x.nombre === nombre);
@@ -123,6 +202,8 @@ export async function leerXlsx(bytes: Uint8Array): Promise<HojaXlsx[]> {
   }
   const comp = await texto("xl/sharedStrings.xml");
   const compartidas = comp ? [...comp.matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>|<si\s*\/>/g)].map((m) => textosDe(m[1] ?? "")) : [];
+  const fechas = opciones.fechas ? estilosDeFecha(await texto("xl/styles.xml")) : [];
+  const base1904 = /<workbookPr\b[^>]*\bdate1904="(1|true)"/.test(libro);
   const hojas: HojaXlsx[] = [];
   for (const m of libro.matchAll(/<sheet\b([^>]*)\/?>/g)) {
     const a = m[1] ?? "";
@@ -130,7 +211,11 @@ export async function leerXlsx(bytes: Uint8Array): Promise<HojaXlsx[]> {
     const rid = /\br:id="([^"]+)"/.exec(a)?.[1] ?? /\bid="([^"]+)"/.exec(a)?.[1];
     const ruta = rid ? destinos.get(rid) : undefined;
     const xml = ruta ? await texto(ruta) : null;
-    if (xml) hojas.push({ nombre, filas: leerHoja(xml, compartidas) });
+    if (xml) {
+      const filas = leerHoja(xml, compartidas, opciones, fechas, base1904);
+      if (opciones.rellenarCombinadas) rellenarCombinadas(filas, xml);
+      hojas.push({ nombre, filas, ...(/\bstate="(hidden|veryHidden)"/.test(a) ? { oculta: true } : {}) });
+    }
   }
   return hojas;
 }

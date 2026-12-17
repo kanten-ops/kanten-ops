@@ -14,7 +14,7 @@ import { cuentaMenu, irMas } from "./menu.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
-const ExcelJS = require("exceljs");
+const { leerXlsx } = await import("../../src/lib/xlsx.ts");
 const JSZip = require("jszip");
 
 const BASE = process.env.E2E_APP ?? "http://localhost:3600";
@@ -287,10 +287,7 @@ try {
   ok(pdf.bytes.subarray(0, 5).toString() === "%PDF-" && pdf.bytes.length > 4000, `Finiquito: ${pdf.nombre} (${pdf.bytes.length} bytes) es un PDF válido`);
   await admin.locator("#fq-p").selectOption({ label: "Genérico por empleado" });
   const xls = await descargaDe(admin, () => admin.getByRole("button", { name: "Excel" }).click());
-  const libro = new ExcelJS.Workbook();
-  await libro.xlsx.load(xls.bytes);
-  const hoja = libro.worksheets[0];
-  const filas = hoja.getSheetValues().slice(1).map((r) => r.slice(1));
+  const filas = (await leerXlsx(new Uint8Array(xls.bytes)))[0].filas;
   ok(filas.length === 2 && filas[1].includes("E-001"), `Finiquito: el Excel del perfil genérico tiene su cabecera y una fila de Ana (${JSON.stringify(filas[1]?.slice(0, 3))})`);
   await admin.getByRole("button", { name: "Verificar", exact: true }).click();
   await admin.getByText(/Verificado: la huella del finiquito, su sello y la cadena de auditoría coinciden/).waitFor();

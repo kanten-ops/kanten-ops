@@ -132,8 +132,16 @@ export async function manejar(cuerpo: unknown, dep: DependenciasAlta): Promise<R
     await dep.rpc('recuperacion_liberar', { p_codigo: codigo }).catch(() => null);
     return fallo(503, 'sin_servicio');
   }
+  // Quien recupera el acceso suele haberlo perdido porque otra persona tiene su contraseña o su
+  // dispositivo: se cierran las sesiones que tuviera abiertas (se invalidan sus tokens de renovación).
+  // Los tokens de acceso ya emitidos siguen valiendo hasta que caducan (1 hora como máximo).
+  let cerradas = 0;
+  try {
+    const cs = await dep.rpc('cerrar_sesiones_cuenta', { p_user: String(res.user_id) });
+    if (!cs.error && typeof cs.data === 'number') cerradas = cs.data;
+  } catch { /* la contraseña ya cambió: no se estropea la recuperación por esto */ }
   await anotar(true);
-  return ok();
+  return ok({ sesiones_cerradas: cerradas });
 }
 
 export const CABECERAS_CORS: Record<string, string> = {

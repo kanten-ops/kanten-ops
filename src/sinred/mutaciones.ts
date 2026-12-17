@@ -27,11 +27,28 @@ export interface ArgsSolicitarAusencia {
   dias: number | null;
 }
 
-export interface Mutacion {
+export interface ArgsOfrecerTurno {
+  turno_ref: string;
+  tipo: "cesion" | "intercambio";
+  /** worker_ref del compañero con quien se cambia o a quien se cede; nulo si es para cualquiera de la sede. */
+  contraparte: string | null;
+  turno_contraparte: string | null;
+}
+
+export interface ArgsAceptarOferta {
+  oferta: string;
+}
+
+export type TipoMutacion = "solicitar_ausencia" | "ofrecer_turno" | "aceptar_oferta";
+export interface ArgsPorTipo {
+  solicitar_ausencia: ArgsSolicitarAusencia;
+  ofrecer_turno: ArgsOfrecerTurno;
+  aceptar_oferta: ArgsAceptarOferta;
+}
+
+interface MutacionComun {
   /** También es la clave de idempotencia que se envía al servidor. */
   id: string;
-  tipo: "solicitar_ausencia";
-  args: ArgsSolicitarAusencia;
   estado: EstadoMutacion;
   creadaEn: number;
   intentos: number;
@@ -43,6 +60,13 @@ export interface Mutacion {
   explicacion: string | null;
   motivo: string | null;
 }
+export type MutacionAusencia = MutacionComun & { tipo: "solicitar_ausencia"; args: ArgsSolicitarAusencia };
+export type MutacionOferta = MutacionComun & { tipo: "ofrecer_turno"; args: ArgsOfrecerTurno };
+export type MutacionAceptacion = MutacionComun & { tipo: "aceptar_oferta"; args: ArgsAceptarOferta };
+export type Mutacion = MutacionAusencia | MutacionOferta | MutacionAceptacion;
+export const esAusencia = (m: Mutacion): m is MutacionAusencia => m.tipo === "solicitar_ausencia";
+export const esOferta = (m: Mutacion): m is MutacionOferta => m.tipo === "ofrecer_turno";
+export const esAceptacion = (m: Mutacion): m is MutacionAceptacion => m.tipo === "aceptar_oferta";
 
 export type ResultadoEnvio =
   | { tipo: "ok"; resultado: Record<string, unknown> }
@@ -131,13 +155,13 @@ export class ColaMutaciones {
     return salida;
   }
 
-  async encolar(tipo: Mutacion["tipo"], args: ArgsSolicitarAusencia): Promise<Mutacion> {
+  async encolar<T extends TipoMutacion>(tipo: T, args: ArgsPorTipo[T]): Promise<Mutacion> {
     // Estrictamente creciente: el orden de envío es el de creación aunque dos caigan en el mismo milisegundo.
     this.ultimaCreada = Math.max(this.o.ahoraMs(), this.ultimaCreada + 1);
-    const m: Mutacion = {
+    const m = {
       id: uuidV4(), tipo, args, estado: "pendiente", creadaEn: this.ultimaCreada, intentos: 0, ultimoIntento: null,
       enviadaEn: null, resultado: null, explicacion: null, motivo: null,
-    };
+    } as Mutacion;
     await this.guardar(m);
     this.avisar();
     return m;

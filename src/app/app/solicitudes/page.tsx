@@ -8,7 +8,7 @@ import { useApp } from "@/lib/app-trabajador";
 import { horaCorta } from "@/lib/formato-sinred";
 import { diasEntre, diaMes, fechaLocal } from "@/lib/tiempo";
 import { CATEGORIA_AUSENCIA, ESTADO_AUSENCIA } from "@/lib/textos-planificacion";
-import type { Mutacion } from "@/sinred/mutaciones";
+import { esAusencia, type Mutacion } from "@/sinred/mutaciones";
 
 const TIPOS = [
   { valor: "vacaciones", texto: "Vacaciones", clase: "solicitada" },
@@ -25,8 +25,8 @@ export default function SolicitudesApp() {
 
   // Lo guardado en el teléfono se superpone a lo que ya sabe el servidor: las pendientes y las
   // rechazadas con su explicación. Las enviadas ya salen en la lista del servidor.
-  const pendientes = mutaciones.filter((m) => m.estado === "pendiente" || m.estado === "enviando");
-  const rechazadas = mutaciones.filter((m) => m.estado === "rechazada");
+  const pendientes = mutaciones.filter(esAusencia).filter((m) => m.estado === "pendiente" || m.estado === "enviando");
+  const rechazadas = mutaciones.filter(esAusencia).filter((m) => m.estado === "rechazada");
   const filas = ausencias;
   const enEspera = (filas ?? []).filter((a) => a.clase === "solicitada" && a.estado === null);
   const tratadas = (filas ?? []).filter((a) => !(a.clase === "solicitada" && a.estado === null));

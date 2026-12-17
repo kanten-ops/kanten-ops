@@ -8,6 +8,7 @@ export const MOTIVOS: Record<string, string> = {
   sede_no_existe: "La sede indicada no existe en la empresa.",
   sin_sede: "No se indicó sede: elige una sede por defecto o mapea la columna de sede.",
   fila_vacia: "La fila está vacía.",
+  sin_destino: "Sin destino en el reparto: no se importa.",
 };
 
 export const AVISOS: Record<string, string> = {
