@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { aDataUrl, idDeContenido, leerObjeto, mimeDe, prepararArgumentos, rutaDe, sha256Hex, subirObjeto, type ContextoAlmacen, type MetaArchivo } from "./almacen.ts";
+import { aDataUrl, idDeContenido, leerObjeto, mimeDe, prepararArgumentos, prepararArgumentosDe, rutaDe, sha256Hex, subirObjeto, type ContextoAlmacen, type MetaArchivo } from "./almacen.ts";
 
 const TENANT = "11111111-1111-4111-8111-111111111111";
 const ctx: ContextoAlmacen = { urlBase: "http://x.invalid", claveApi: "k", tenantId: TENANT, token: async () => "t" };
@@ -61,6 +61,18 @@ describe("almacén de archivos", () => {
     globalThis.fetch = (async () => new Response('{"message":"Bucket not found"}', { status: 404 })) as typeof fetch;
     const args = { p_foto: { b64: b64(jpg("q")) } };
     assert.deepEqual(await prepararArgumentos(ctx, args), args);
+  });
+
+  it("con Storage presente, las operaciones de rondas llevan foto y firma en línea y no suben nada (D-RON-13)", async () => {
+    let subidas = 0;
+    globalThis.fetch = (async () => { subidas++; return new Response("{}", { status: 200 }); }) as typeof fetch;
+    const args = { p_id: "x", p_foto: { b64: b64(jpg("ronda")) }, p_firma: { png: b64(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1])) } };
+    for (const fn of ["ron_leer_punto", "ron_incidencia", "ron_saltar"]) assert.deepEqual(await prepararArgumentosDe(ctx, fn, args), args, fn);
+    assert.equal(subidas, 0);
+    // El resto de funciones (activos, visitas) siguen usando Storage.
+    const r = await prepararArgumentosDe(ctx, "act_visita_foto", args);
+    assert.equal(subidas, 2);
+    assert.equal((r.p_foto as { b64?: string }).b64, undefined);
   });
 
   it("un fallo de red se propaga para que la operación siga en la bandeja", async () => {

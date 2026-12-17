@@ -81,6 +81,18 @@ export async function prepararArgumentos(ctx: ContextoAlmacen | null, args: Reco
   return salida;
 }
 
+/**
+ * Funciones cuyos archivos viajan siempre en la fila (b64 o png en línea) aunque exista el cubo: las de rondas. ron.archivo_guardar
+ * valida los bytes y fija su huella en el servidor, y la lectura, su foto y su huella forman una sola unidad (D-RON-13); una referencia
+ * a Storage haría fallar la validación («El archivo debe ser una imagen JPEG, PNG o WebP de hasta 700 kB»).
+ */
+export const guardaArchivosEnFila = (fn: string): boolean => fn.startsWith("ron_");
+
+/** Como prepararArgumentos, pero respeta las funciones que guardan los archivos en la fila. */
+export function prepararArgumentosDe(ctx: ContextoAlmacen | null, fn: string, args: Record<string, unknown>): Promise<Record<string, unknown>> {
+  return guardaArchivosEnFila(fn) ? Promise.resolve(args) : prepararArgumentos(ctx, args);
+}
+
 /** Tipo de imagen por sus primeros bytes (JPEG, PNG o WebP). */
 export function mimeDe(b: Uint8Array): string {
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
