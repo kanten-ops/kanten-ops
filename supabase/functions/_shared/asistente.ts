@@ -152,6 +152,8 @@ export interface Dependencias {
   nombreModelo: string;
   datos: PuertoDatos;
   registro: PuertoRegistro;
+  /** Comprueba que la empresa de la persona tiene contratado el módulo asistente_ia. Sin él, se atiende a todos (pruebas). */
+  moduloActivo?: () => Promise<boolean>;
   ahora?: () => Date;
   uuid?: () => string;
 }
@@ -172,7 +174,7 @@ export interface SalidaAsistente {
   estado: number;
   cuerpo:
     | { ok: true; conversacion_id: string; registro_id: string; respuesta: string; fuentes: Fuente[]; propuestas: PropuestaCreada[]; modelo: string; aviso: string }
-    | { ok: false; error: 'asistente_sin_configurar' | 'pregunta_invalida' | 'error_del_asistente'; mensaje: string; registro_id?: string };
+    | { ok: false; error: 'asistente_sin_configurar' | 'modulo_no_contratado' | 'pregunta_invalida' | 'error_del_asistente'; mensaje: string; registro_id?: string };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -391,9 +393,8 @@ async function ejecutarHerramienta(c: Contexto, nombre: string, entrada: Record<
       default:
         return { texto: `Herramienta desconocida: ${nombre}`, error: true };
     }
-  } catch (e) {
+  } catch {
     // El mensaje no se devuelve tal cual al modelo: podría llevar detalles internos.
-    const _ = e;
     return { texto: 'La consulta ha fallado. Si no puedes responder sin ella, dilo.', error: true };
   }
 }
@@ -414,6 +415,15 @@ export async function responder(d: Dependencias, u: Usuario, e: EntradaPregunta)
     pregunta: typeof e.pregunta === 'string' ? e.pregunta.slice(0, MAX_PREGUNTA) : '',
   };
   const duracion = () => Math.max(0, (d.ahora ?? (() => new Date()))().getTime() - inicio);
+
+  // Sin el módulo contratado no se llama al modelo ni se registra nada: la base también lo rechaza.
+  if (d.moduloActivo && !(await d.moduloActivo())) {
+    return {
+      estado: 403,
+      cuerpo: { ok: false, error: 'modulo_no_contratado',
+        mensaje: 'El asistente de IA no está contratado en tu empresa. Pídele al administrador que lo active en Facturación.' },
+    };
+  }
 
   const invalida = validarPregunta(e);
   if (invalida) {

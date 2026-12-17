@@ -162,6 +162,7 @@ input:disabled, select:disabled { background: var(--fondo); }
 .movil-pestanas { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1.5px solid var(--linea); display: grid; grid-template-columns: repeat(5, 1fr); max-width: 520px; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); z-index: 30; }
 .pestana { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px 10px; text-decoration: none; color: var(--tinta-2); font-size: 11.5px; font-weight: 600; min-height: 56px; }
 .pestana[aria-current="page"] { color: var(--acento-fuerte); }
+.movil-pestanas.densa .pestana { font-size: 10px; padding-left: 0; padding-right: 0; letter-spacing: -0.1px; overflow: hidden; }
 .pestana[aria-current="page"] .punto { background: var(--acento); }
 .pestana .punto { width: 6px; height: 6px; border-radius: 50%; background: transparent; }
 .boton-fichar {

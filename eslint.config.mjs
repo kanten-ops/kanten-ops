@@ -13,6 +13,8 @@ export default defineConfig([
     "android/**",
     "ios/**",
     "build/**",
+    // Exportación estática del sitio público: código generado, no fuente.
+    "sitio/out/**",
     "node_modules/**",
     // Los scripts de docs/ generan los PDF y las imágenes de los documentos. No son código de la aplicación.
     "docs/**",

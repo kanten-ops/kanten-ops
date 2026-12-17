@@ -113,8 +113,9 @@ select is((select c.relrowsecurity from pg_class c where c.oid = 'core.modulo_ca
 select is((select count(*) from pg_policy p where p.polrelid = 'core.modulo_catalogo'::regclass and p.polcmd <> 'r'), 0::bigint,
   'y ninguna política de escritura');
 select is((select string_agg(modulo || ':' || clase, ',' order by modulo) from core.modulo_catalogo),
-  'ausencias:funcional,cuadrantes:funcional,dispositivo_registrado_obligatorio:politica,ofertas_turno:funcional,'
-  || 'pases_temporales:funcional,placas_nfc:funcional', 'el catálogo lista los seis módulos que el código entiende');
+  'asistente_ia:funcional,ausencias:funcional,base_conocimiento:funcional,cuadrantes:funcional,'
+  || 'dispositivo_registrado_obligatorio:politica,ofertas_turno:funcional,pases_temporales:funcional,placas_nfc:funcional',
+  'el catálogo lista los ocho módulos que el código entiende');
 select is((select coalesce(string_agg(grantee || ':' || privilege_type, ',' order by grantee, privilege_type), '')
              from information_schema.role_table_grants
             where table_schema = 'core' and table_name = 'modulo_catalogo' and grantee <> 'postgres'),
@@ -129,7 +130,7 @@ select is((select prosrc ~ 'core\.modulo_tenant' or prosrc !~ 'app\.modulo_activ
   'la vía sin firma consulta dispositivo_registrado_obligatorio por la fórmula única, no por la tabla');
 select is((select coalesce(string_agg(n.nspname || '.' || p.proname, ','), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname in ('l1', 'l4', 'dispositivos', 'ledger', 'plataforma') and p.prosrc ~ 'core\.modulo_tenant'
-              and p.proname not in ('fijar_modulo', 'alta_cliente', 'migrar_modulos_heredados')),
+              and p.proname not in ('fijar_modulo', 'fijar_modulo_interno', 'alta_cliente', 'migrar_modulos_heredados')),
   '', 'ninguna función del producto lee la tabla de módulos por su cuenta');
 select throws_ok($$insert into core.modulo_tenant (tenant_id, modulo, activo) values (tests.id('tenant-a'), 'inventado', true)$$,
   '23503', null, 'ni el propietario da a un cliente un módulo fuera del catálogo');
@@ -140,15 +141,15 @@ select throws_ok($$delete from core.modulo_catalogo where modulo = 'cuadrantes'$
 
 -- Todas las sesiones leen la misma lista; nadie la escribe por la API.
 select tests.actuar('operario', 'a');
-select is((select count(*) from core.modulo_catalogo), 6::bigint, 'el operario de A lee el catálogo');
+select is((select count(*) from core.modulo_catalogo), 8::bigint, 'el operario de A lee el catálogo');
 select tests.actuar('admin_tenant', 'b');
-select is((select count(*) from core.modulo_catalogo), 6::bigint, 'el administrador de B lee el mismo catálogo');
+select is((select count(*) from core.modulo_catalogo), 8::bigint, 'el administrador de B lee el mismo catálogo');
 select throws_ok($$insert into core.modulo_catalogo (modulo, nombre, descripcion, clase) values ('propio', 'x', 'x', 'funcional')$$,
   '42501', null, 'un administrador de cliente no añade módulos al catálogo');
 select throws_ok($$update core.modulo_catalogo set clase = 'politica'$$, '42501', null, 'ni los cambia');
 select throws_ok($$delete from core.modulo_catalogo$$, '42501', null, 'ni los borra');
 select tests.actuar('superadmin', 'a');
-select is((select count(*) from core.modulo_catalogo), 6::bigint, 'el superadministrador lee el catálogo');
+select is((select count(*) from core.modulo_catalogo), 8::bigint, 'el superadministrador lee el catálogo');
 select throws_ok($$insert into core.modulo_catalogo (modulo, nombre, descripcion, clase) values ('propio', 'x', 'x', 'funcional')$$,
   '42501', null, 'y tampoco lo escribe por la API: el catálogo cambia con una migración');
 select tests.anonimo();

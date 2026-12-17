@@ -53,6 +53,9 @@ select pg_temp.trab('t-b1', 'tenant-b', 'sede-b', 'u-op-b', 'Persona de la otra 
 insert into core.modulo_tenant (tenant_id, modulo, activo)
 select pg_temp.id('tenant-' || t), m, true
   from unnest(array['a', 'b']) t, unnest(array['cuadrantes', 'ofertas_turno', 'ausencias']) m;
+-- A contrata además la base de conocimiento propia y el asistente; B no: el recorrido comprueba que B no los ve ni los usa.
+insert into core.modulo_tenant (tenant_id, modulo, activo)
+select pg_temp.id('tenant-a'), m, true from unnest(array['base_conocimiento', 'asistente_ia']) m;
 
 -- Saldo de vacaciones de Ana y de Luis: 22 días cada uno.
 select l4.apuntar(pg_temp.id('tenant-a'), w.worker_ref, w.sede_id, 'devengo', 'vacaciones', 22, null, null)

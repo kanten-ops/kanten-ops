@@ -47,7 +47,7 @@ export const BASE: LineaCatalogo = {
   fuente: 'sitio',
 };
 
-// Una entrada por cada módulo de core.modulo_catalogo (migración 20261216000100).
+// Una entrada por cada módulo de core.modulo_catalogo (migraciones 20261216000100 y 20261220000100).
 export const MODULOS: Readonly<Record<string, LineaCatalogo>> = {
   cuadrantes: {
     lookup_key: 'kanten_mod_cuadrantes_centro_mensual',
@@ -98,6 +98,22 @@ export const MODULOS: Readonly<Record<string, LineaCatalogo>> = {
     // NV la equivalencia: lo decide el propietario].
     centimos: 600,
     fuente: 'sitio_equivalencia',
+  },
+  base_conocimiento: {
+    lookup_key: 'kanten_mod_base_conocimiento_centro_mensual',
+    producto: 'kanten_mod_base_conocimiento',
+    nombre: 'Módulo: base de conocimiento propia',
+    descripcion: 'Procedimientos propios de la empresa, copiados de la biblioteca o escritos, asignados a puestos y tareas.',
+    centimos: 300, // PROVISIONAL
+    fuente: 'provisional',
+  },
+  asistente_ia: {
+    lookup_key: 'kanten_mod_asistente_ia_centro_mensual',
+    producto: 'kanten_mod_asistente_ia',
+    nombre: 'Módulo: asistente de IA',
+    descripcion: 'Asistente que responde con citas y propone acciones que decide una persona. Incluye el correo de avisos.',
+    centimos: 800, // PROVISIONAL
+    fuente: 'provisional',
   },
 };
 

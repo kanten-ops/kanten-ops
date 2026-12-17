@@ -282,3 +282,14 @@ test('el historial llega al modelo antes de la pregunta nueva', async () => {
 test('las instrucciones dependen del rol', () => {
   assert.match(instruccionesDelSistema({ ...USUARIO, rol: 'admin_tenant' }, '2026-12-17'), /«admin_tenant»/);
 });
+
+test('sin el módulo asistente_ia no se llama al modelo ni se registra nada', async () => {
+  const modelo = new ModeloDoble([() => dice('no debería llegar')]);
+  const m = montar(modelo);
+  m.d.moduloActivo = async () => false;
+  const s = await responder(m.d, USUARIO, { pregunta: 'Hola' });
+  assert.equal(s.estado, 403);
+  assert.equal((s.cuerpo as { error: string }).error, 'modulo_no_contratado');
+  assert.equal(modelo.llamadas.length, 0);
+  assert.equal(m.registros.length, 0);
+});

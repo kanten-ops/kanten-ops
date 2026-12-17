@@ -3,7 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoInicio, IcoReloj, IcoSinRed, IcoSolicitud, IcoUsuario } from "@/componentes/Iconos";
+import { IcoCalendario, IcoChat, IcoInicio, IcoLibro, IcoReloj, IcoSinRed, IcoSolicitud, IcoUsuario } from "@/componentes/Iconos";
 import { ProveedorApp, useApp } from "@/lib/app-trabajador";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
 import { useSesion } from "@/lib/sesion";
@@ -23,15 +23,21 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
 const PESTANAS = [
   { href: "/app", texto: "Inicio", Icono: IcoInicio },
-  { href: "/app/planificacion", texto: "Planificación", Icono: IcoCalendario },
+  { href: "/app/planificacion", texto: "Turnos", Icono: IcoCalendario },
   { href: "/app/fichaje", texto: "Fichaje", Icono: IcoReloj },
   { href: "/app/solicitudes", texto: "Solicitudes", Icono: IcoSolicitud },
+  { href: "/app/conocimiento", texto: "Manuales", Icono: IcoLibro },
+  { href: "/app/asistente", texto: "Asistente", Icono: IcoChat },
   { href: "/app/cuenta", texto: "Cuenta", Icono: IcoUsuario },
 ] as const;
 
 function Cascaron({ children }: { children: ReactNode }) {
   const ruta = usePathname();
   const { conRed, contadores } = useApp();
+  const { estado } = useSesion();
+  // El asistente es un módulo: sin él contratado, la pestaña no existe.
+  const conAsistente = estado.fase === "lista" && estado.perfil.modulos.includes("asistente_ia");
+  const pestanas = PESTANAS.filter((p) => p.href !== "/app/asistente" || conAsistente);
   return (
     <div className="movil">
       {!conRed ? (
@@ -40,9 +46,9 @@ function Cascaron({ children }: { children: ReactNode }) {
         </div>
       ) : null}
       <main className="movil-cuerpo">{children}</main>
-      <nav className="movil-pestanas" aria-label="Principal">
-        {PESTANAS.map((p) => (
-          <Link key={p.href} href={p.href} className="pestana" aria-current={ruta === p.href ? "page" : undefined}>
+      <nav className={`movil-pestanas${pestanas.length > 6 ? " densa" : ""}`} aria-label="Principal" style={{ gridTemplateColumns: `repeat(${pestanas.length}, 1fr)` }}>
+        {pestanas.map((p) => (
+          <Link key={p.href} href={p.href} className="pestana" aria-current={ruta === p.href || (p.href !== "/app" && ruta.startsWith(`${p.href}/`)) ? "page" : undefined}>
             <span className="punto" aria-hidden="true" />
             <p.Icono />
             {p.texto}

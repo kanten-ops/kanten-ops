@@ -28,6 +28,12 @@ begin
 end $$;
 grant execute on function tests.como_servicio() to public;
 
+-- Los dos clientes tienen contratados la base de conocimiento propia y el asistente (D-092). La
+-- sección final de la prueba 07 los apaga para comprobar las puertas.
+insert into core.modulo_tenant (tenant_id, modulo, activo)
+select tests.id('tenant-' || t), m, true
+  from unnest(array['a', 'b']) t, unnest(array['base_conocimiento', 'asistente_ia']) m;
+
 -- Biblioteca de plataforma: la siembra real, para probar con los datos reales.
 \ir ../../../seed/biblioteca_plataforma.sql
 

@@ -26,6 +26,16 @@ interface ValorSesion {
   recargar: () => Promise<void>;
 }
 
+/** Borra del dispositivo el contenido propio de la empresa (base de conocimiento). La biblioteca de plataforma se conserva. */
+async function olvidarContenidoPropio(): Promise<void> {
+  try {
+    const { crearContexto } = await import("@/componentes/conocimiento/servicio-cliente");
+    await crearContexto(null, null).biblioteca.olvidarPropios();
+  } catch (e) {
+    console.error("olvidarContenidoPropio falló", e);
+  }
+}
+
 const Contexto = createContext<ValorSesion>({ estado: { fase: "cargando" }, cliente: null, cerrarSesion: async () => {}, recargar: async () => {} });
 
 export function ProveedorSesion({ children }: { children: ReactNode }) {
@@ -65,7 +75,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
     if (!cliente) return;
     const { data } = cliente.auth.onAuthStateChange((evento) => {
       // No se llama a Supabase dentro de la función de aviso (bloquearía su propio candado).
-      if (evento === "SIGNED_OUT") setTimeout(() => setEstado({ fase: "sin_sesion" }), 0);
+      if (evento === "SIGNED_OUT") setTimeout(() => { void olvidarContenidoPropio().finally(() => setEstado({ fase: "sin_sesion" })); }, 0);
       else if (evento === "SIGNED_IN" || evento === "MFA_CHALLENGE_VERIFIED") setTimeout(() => void cargar(), 0);
     });
     return () => data.subscription.unsubscribe();
@@ -73,6 +83,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
 
   const cerrarSesion = useCallback(async () => {
     if (cliente) await cliente.auth.signOut();
+    await olvidarContenidoPropio();
     setEstado({ fase: "sin_sesion" });
   }, [cliente]);
 

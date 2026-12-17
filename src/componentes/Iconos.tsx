@@ -30,3 +30,7 @@ export const IcoSalir = (p: P) => <Base {...p}><path d="M10 4H5v16h5M15 8l4 4-4 
 export const IcoNota = (p: P) => <Base {...p} width="12" height="12"><path d="M5 4h14v12l-5 4H5zM14 20v-4h5" /></Base>;
 export const IcoSinRed = (p: P) => <Base {...p}><path d="M3 9a14 14 0 0 1 4-2.5M21 9a14 14 0 0 0-9-3M6 12.5a9 9 0 0 1 3-1.7M18 12.5a9 9 0 0 0-4-2.1M9.5 16a4 4 0 0 1 5 0M12 19.5v.1M3 3l18 18" /></Base>;
 export const IcoToque = (p: P) => <Base {...p} width="34" height="34"><path d="M9 11V5.5a1.8 1.8 0 0 1 3.6 0V11M12.6 10.5V9a1.8 1.8 0 0 1 3.6 0v2M16.2 11a1.8 1.8 0 0 1 3.6 0v4.5a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4 14a1.8 1.8 0 0 1 2.8-2.2L9 14" /></Base>;
+export const IcoLibro = (p: P) => <Base {...p}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" /><path d="M9 8h7M9 12h5" /></Base>;
+export const IcoChat = (p: P) => <Base {...p}><path d="M4 5h16v11H10l-5 4v-4H4z" /><path d="M8 9.5h8M8 12.5h5" /></Base>;
+export const IcoTarjeta = (p: P) => <Base {...p}><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h4" /></Base>;
+export const IcoCorreo = (p: P) => <Base {...p}><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></Base>;

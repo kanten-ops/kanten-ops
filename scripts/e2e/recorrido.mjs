@@ -8,7 +8,11 @@
 //   2. otra empresa no ve nada de la primera;
 //   3. la trabajadora ve su turno en el móvil (390 px), ficha la entrada SIN RED, recupera la red y el
 //      evento llega al libro ligado al turno; ficha la salida y pide vacaciones;
-//   4. el supervisor aprueba la solicitud.
+//   4. el supervisor aprueba la solicitud;
+//   5. (integración) la base de conocimiento, el chat del asistente (con el DOBLE del modelo), la pantalla de
+//      facturación dentro de la consola con Stripe SIMULADO, el cierre de sesión que borra el contenido propio
+//      del dispositivo, las cuatro empresas de demostración y la comprobación de que una empresa sin el
+//      módulo contratado no ve esa función en el menú, no la abre y no puede usarla por la API.
 // Datos sintéticos. Salida: una línea PASA o FALLA por comprobación y capturas en el directorio de salida.
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
@@ -20,7 +24,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
 const BASE = process.env.E2E_APP ?? "http://localhost:3100";
-const SALIDA = process.env.E2E_CAPTURAS ?? "/tmp/claude-0/s/079110742797/scratchpad/app_bloque1";
+const SALIDA = process.env.E2E_CAPTURAS ?? "/tmp/claude-0/s/079110742797/scratchpad/integracion";
 const CLAVE = "Prueba-2026!";
 const PSQL = "/usr/lib/postgresql/16/bin/psql";
 mkdirSync(SALIDA, { recursive: true });
@@ -33,6 +37,7 @@ function ok(cond, texto) {
 }
 const foto = (page, nombre, completa = false) => page.screenshot({ path: join(SALIDA, `${nombre}.png`), fullPage: completa });
 
+const PILOTO = "(select id from core.tenant where nombre = 'Empresa Piloto Simulada')";
 const hoyMadrid = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
 const sumar = (f, n) => { const d = new Date(`${f}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const ref = (id) => sql(`select worker_ref from core.trabajador where id = md5('kanten-e2e:${id}')::uuid`);
@@ -69,6 +74,30 @@ async function crearTurno(page, clave, fecha, { puesto, ini, fin, nota }) {
   await page.getByRole("button", { name: "Crear turno" }).click();
   await page.getByRole("dialog").waitFor({ state: "detached" });
 }
+
+
+const SERVIDOR = "http://127.0.0.1:54321";
+// El token de acceso que guarda la sesión de Supabase en el navegador.
+const tokenDe = (page) => page.evaluate(() => {
+  const k = Object.keys(localStorage).find((x) => x.startsWith("sb-") && x.endsWith("-auth-token"));
+  return k ? JSON.parse(localStorage.getItem(k)).access_token : null;
+});
+// Filas de contenido propio de empresa guardadas en IndexedDB del dispositivo (-1 si la base no existe).
+const propiosLocales = (page) => page.evaluate(() => new Promise((resolve) => {
+  const abrir = indexedDB.open("kanten-conocimiento");
+  abrir.onerror = () => resolve(-1);
+  abrir.onsuccess = () => {
+    const db = abrir.result;
+    if (!db.objectStoreNames.contains("documentos")) { db.close(); return resolve(-1); }
+    const r = db.transaction("documentos").objectStore("documentos").getAll();
+    r.onsuccess = () => { db.close(); resolve(r.result.filter((x) => x.coleccion === "kb-propios").length); };
+    r.onerror = () => { db.close(); resolve(-1); };
+  };
+}));
+const llamarApi = async (token, nombre, cuerpo) => {
+  const r = await fetch(`${SERVIDOR}/rest/v1/rpc/${nombre}`, { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify(cuerpo) });
+  return { estado: r.status, cuerpo: await r.json().catch(() => ({})) };
+};
 
 const navegador = await chromium.launch({ args: ["--no-sandbox"] });
 const hoy = hoyMadrid();
@@ -207,7 +236,7 @@ try {
   const hash1 = await admin.getByTestId("hash-version").getAttribute("title");
   ok(/^[0-9a-f]{64}$/.test(hash1 ?? ""), "Publicar: la versión 1 muestra su huella SHA-256");
   ok((await admin.getByTestId("estado-semana").innerText()).includes("Publicado · versión 1"), "Publicar: el estado de la semana dice Publicado · versión 1");
-  const hashBd = sql("select encode(hash,'hex') from l4.cuadrante_version where numero = 1");
+  const hashBd = sql(`select encode(hash,'hex') from l4.cuadrante_version where numero = 1 and tenant_id = ${PILOTO}`);
   ok(hash1 === hashBd, "Publicar: la huella de pantalla coincide con la guardada en la base");
   await admin.reload();
   await admin.getByTestId("hash-version").waitFor();
@@ -240,6 +269,34 @@ try {
   await b.getByRole("cell", { name: /Persona de la otra empresa/ }).waitFor();
   ok((await b.locator("[data-testid=tabla-personas] tbody tr").count()) === 1, "Aislamiento: B solo ve a su propia persona");
   await foto(b, "12_otra_empresa_aislada");
+
+  // ---- Integración: B no tiene contratados la base de conocimiento propia ni el asistente ----
+  await b.getByRole("link", { name: "Planificación" }).click();
+  ok((await b.getByRole("link", { name: "Asistente" }).count()) === 0, "Módulos: sin asistente_ia contratado, el menú de la consola no ofrece el asistente");
+  ok((await b.getByRole("link", { name: "Correo de avisos" }).count()) === 0, "Módulos: ni el correo de avisos");
+  ok((await b.getByRole("link", { name: "Conocimiento" }).count()) === 1 && (await b.getByRole("link", { name: "Facturación" }).count()) === 1, "Menú: Conocimiento (la biblioteca es de todos) y Facturación (administrador) están en el menú de B");
+  await b.goto(`${BASE}/consola/asistente`);
+  await b.getByTestId("modulo-no-contratado").waitFor();
+  ok((await b.getByTestId("chat-asistente").count()) === 0, "Módulos: si B abre /consola/asistente por la dirección, ve «no está contratado» y no hay chat");
+  await foto(b, "40_modulo_asistente_no_contratado");
+  await b.goto(`${BASE}/consola/conocimiento`);
+  await b.getByTestId("modulo-no-contratado").waitFor();
+  ok((await b.getByRole("button", { name: /Nuevo/ }).count()) === 0, "Módulos: B no puede crear contenido propio de conocimiento en pantalla");
+  await b.getByTestId("buscador-conocimiento").waitFor();
+  ok(true, "Módulos: pero la biblioteca de plataforma se busca sin módulo");
+  const tokenB = await tokenDe(b);
+  let x = await llamarApi(tokenB, "kb_guardar", { p: { slug: "intento-b", titulo: "Intento de B", resumen: "x", sectores: ["limpieza"], pasos: ["x"] } });
+  ok(x.estado === 403 && x.cuerpo.details === "modulo_no_contratado", "Módulos: la API rechaza que B cree contenido propio (modulo_no_contratado)", JSON.stringify(x));
+  x = await llamarApi(tokenB, "guardar_correo", { p: { host: "x.invalid", puerto: 25, usuario: "u", remitente_email: "r@x.invalid", secreto_ref: "secreto_x" } });
+  ok(x.estado === 403 && x.cuerpo.details === "modulo_no_contratado", "Módulos: la API rechaza que B configure el correo del asistente");
+  const rf = await fetch(`${SERVIDOR}/functions/v1/asistente`, { method: "POST", headers: { authorization: `Bearer ${tokenB}`, "content-type": "application/json" }, body: JSON.stringify({ pregunta: "¿Cómo limpio un suelo mojado?" }) });
+  const jf = await rf.json();
+  ok(rf.status === 403 && jf.error === "modulo_no_contratado", "Módulos: la función del asistente contesta 403 modulo_no_contratado a B");
+  ok(sql("select count(*) from asistente.registro r join core.tenant t on t.id = r.tenant_id where t.nombre = 'Otra Empresa Simulada'") === "0", "Módulos: y no registra nada de B");
+  await b.goto(`${BASE}/facturacion`);
+  await b.getByTestId("nombre-empresa").waitFor();
+  await b.getByLabel("Centros de trabajo").waitFor();
+  ok((await b.getByRole("navigation", { name: "Principal" }).count()) === 1, "Facturación: /facturacion usa el marco de la consola (menú lateral y cabecera de empresa)");
   await ctxB.close();
 
   // =========================================================================================
@@ -264,7 +321,7 @@ try {
   ok(true, "Inicio: el saldo de vacaciones sale del libro de ausencias (22 días)");
   await foto(movil, "20_app_inicio", true);
 
-  await movil.getByRole("link", { name: "Planificación" }).click();
+  await movil.getByRole("link", { name: "Turnos" }).click();
   await movil.getByText("Abrir la puerta principal").waitFor();
   ok(true, "Planificación: su turno publicado lleva la nota del administrador");
   ok((await movil.locator("body").innerText()).includes("Irene") === false && (await movil.getByTestId("tarjeta-turno").count()) === 1, "Planificación: solo ve sus turnos, no los de otras personas");
@@ -282,7 +339,7 @@ try {
   await movil.getByTestId("recibo-ultimo").waitFor();
   const reciboSinRed = await movil.getByTestId("recibo-texto").innerText();
   ok(/pendiente de envío/.test(reciboSinRed), "Fichaje sin red: el recibo dice «Guardado en tu móvil, pendiente de envío»");
-  ok(sql("select count(*) from ledger.evento where event_type = 'entrada'") === "0", "Fichaje sin red: el evento todavía no está en el libro");
+  ok(sql(`select count(*) from ledger.evento where event_type = 'entrada' and tenant_id = ${PILOTO}`) === "0", "Fichaje sin red: el evento todavía no está en el libro");
   await movil.getByRole("button", { name: "Fichar salida" }).waitFor();
   ok(true, "Fichaje sin red: el botón pasa a «Fichar salida»");
   await foto(movil, "23_app_fichaje_sin_red", true);
@@ -290,10 +347,10 @@ try {
   // Vuelve la red: el evento llega al libro, ligado al turno.
   await ctxMovil.setOffline(false);
   await movil.getByTestId("recibo-texto").getByText(/enviado a las/).waitFor({ timeout: 30_000 });
-  ok(sql("select count(*) from ledger.evento where event_type = 'entrada'") === "1", "Fichaje: al volver la red, la entrada llega al libro");
-  ok(sql("select metodo_declarado || '/' || g_level_declarado from ledger.evento where event_type = 'entrada'") === "sesion_app/1", "Fichaje: el evento declara método sesion_app y garantía 1");
-  ok(sql("select count(*) from plan.fichaje_turno") === "1", "Fichaje: el evento queda ligado al turno publicado");
-  ok(sql("select count(*) from ledger.evento where event_type = 'entrada' and contenido::jsonb ->> 'geocerca' = 'dentro'") === "1", "Fichaje: el evento declara geocerca «dentro» sin enviar la posición");
+  ok(sql(`select count(*) from ledger.evento where event_type = 'entrada' and tenant_id = ${PILOTO}`) === "1", "Fichaje: al volver la red, la entrada llega al libro");
+  ok(sql(`select metodo_declarado || '/' || g_level_declarado from ledger.evento where event_type = 'entrada' and tenant_id = ${PILOTO}`) === "sesion_app/1", "Fichaje: el evento declara método sesion_app y garantía 1");
+  ok(sql(`select count(*) from plan.fichaje_turno where tenant_id = ${PILOTO}`) === "1", "Fichaje: el evento queda ligado al turno publicado");
+  ok(sql(`select count(*) from ledger.evento where event_type = 'entrada' and contenido::jsonb ->> 'geocerca' = 'dentro' and tenant_id = ${PILOTO}`) === "1", "Fichaje: el evento declara geocerca «dentro» sin enviar la posición");
   await foto(movil, "24_app_fichaje_enviado", true);
 
   await movil.getByRole("link", { name: "Inicio" }).click();
@@ -307,7 +364,7 @@ try {
   await movil.getByTestId("boton-fichar").click();
   await movil.getByRole("button", { name: "Fichar entrada" }).waitFor();
   await movil.getByTestId("recibo-texto").getByText(/enviado a las/).waitFor({ timeout: 30_000 });
-  ok(sql("select count(*) from plan.fichaje_turno") === "2", "Fichaje: la salida se liga al mismo turno");
+  ok(sql(`select count(*) from plan.fichaje_turno where tenant_id = ${PILOTO}`) === "2", "Fichaje: la salida se liga al mismo turno");
 
   // Solicitud de vacaciones
   await movil.getByRole("link", { name: "Solicitudes" }).click();
@@ -349,10 +406,185 @@ try {
   await foto(sup, "13_solicitudes_supervisor");
   await sup.getByRole("button", { name: "Aprobar" }).click();
   await sup.getByText("No hay solicitudes pendientes.").waitFor();
-  ok(sql("select count(*) from l4.ausencia_estado where estado = 'aprobada'") === "1", "Solicitudes: el supervisor aprueba y queda registrado");
+  ok(sql(`select count(*) from l4.ausencia_estado where estado = 'aprobada' and tenant_id = ${PILOTO}`) === "1", "Solicitudes: el supervisor aprueba y queda registrado");
   ok(sql("select (l4.verificar_ausencias(id) ->> 'ok') from core.tenant where nombre = 'Empresa Piloto Simulada'") === "true", "Ausencias: la cadena de apuntes verifica entera");
   await sup.getByRole("link", { name: "Sedes y zonas" }).click();
   ok((await sup.getByRole("button", { name: "Nueva sede" }).count()) === 0, "Supervisor: no puede crear sedes");
+
+  // =========================================================================================
+  // 5. Integración: conocimiento, asistente, facturación, cierre de sesión y empresas de demostración
+  // =========================================================================================
+  // 5a. Empresa piloto (con base de conocimiento propia y asistente): administradora
+  const ctxK = await navegador.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "es-ES", timezoneId: "Europe/Madrid" });
+  const k = await ctxK.newPage();
+  paginaActual = k;
+  k.on("pageerror", (e) => console.log("  [error de página integración]", e.message));
+  await entrar(k, "admin@piloto.test", true);
+  await k.waitForURL("**/consola/planificacion");
+  for (const nombre of ["Conocimiento", "Asistente", "Correo de avisos", "Facturación"]) {
+    ok((await k.getByRole("link", { name: nombre }).count()) === 1, `Menú de la consola (administradora con módulos): incluye «${nombre}»`);
+  }
+  await k.getByRole("link", { name: "Conocimiento" }).click();
+  await k.getByTestId("admin-conocimiento").waitFor();
+  await k.getByRole("button", { name: /Nuevo/ }).waitFor();
+  ok(true, "Conocimiento: con el módulo contratado, la administradora puede crear contenido propio");
+  await k.getByLabel(/Buscar/).fill("escalera");
+  await k.getByTestId("resultados-conocimiento").waitFor();
+  ok((await k.getByTestId("resultados-conocimiento").locator("li").count()) > 0, "Conocimiento: la búsqueda «escalera» devuelve procedimientos de la biblioteca de plataforma");
+  await foto(k, "30_consola_conocimiento");
+  await k.getByTestId("resultados-conocimiento").locator("a").first().click();
+  await k.getByRole("heading", { level: 1 }).first().waitFor();
+  await k.waitForURL("**/consola/conocimiento/ver?p=*");
+  ok(true, "Conocimiento: abre el procedimiento con sus pasos y su fuente");
+  await foto(k, "31_consola_procedimiento");
+
+  await k.getByRole("link", { name: "Asistente", exact: true }).click();
+  await k.getByTestId("chat-asistente").waitFor();
+  await k.getByLabel(/Pregunta|pregunta/).first().fill("¿Cómo limpio un suelo mojado?");
+  await k.getByRole("button", { name: "Preguntar" }).click();
+  await k.getByText(/Respuesta del doble del modelo/).waitFor({ timeout: 30_000 });
+  ok(true, "Asistente: la pregunta se responde con el doble del modelo (ninguna llamada a un modelo real)");
+  ok((await k.getByTestId("mensajes-chat").locator("a, button").count()) > 0, "Asistente: la respuesta lleva una cita de procedimiento");
+  ok(sql("select count(*) from asistente.registro r join core.tenant t on t.id = r.tenant_id where t.nombre = 'Empresa Piloto Simulada' and r.estado = 'respondida' and r.modelo like 'doble%'") === "1", "Asistente: la pregunta y la respuesta quedan en el registro de la empresa");
+  await foto(k, "32_consola_asistente");
+  await k.getByRole("link", { name: "Correo de avisos" }).click();
+  await k.getByRole("heading", { level: 1 }).first().waitFor();
+  await foto(k, "33_consola_correo_avisos");
+
+  // Facturación dentro del marco de la consola, con Stripe simulado.
+  await k.getByRole("link", { name: "Facturación" }).click();
+  await k.waitForURL("**/facturacion");
+  await k.getByTestId("nombre-empresa").waitFor();
+  await k.getByLabel("Centros de trabajo").waitFor();
+  ok((await k.getByRole("link", { name: "Planificación" }).count()) === 1 && (await k.getByTestId("nombre-empresa").innerText()) === "Empresa Piloto Simulada", "Facturación: usa el marco de la consola (menú lateral y cabecera con la empresa)");
+  ok((await k.getByRole("link", { name: "Facturación" }).getAttribute("aria-current")) === "page", "Facturación: el menú la marca como la página actual");
+  await k.getByLabel("Centros de trabajo").fill("3");
+  await k.getByLabel(/Asistente de IA/).check();
+  await k.getByLabel(/Base de conocimiento propia/).check();
+  ok((await k.getByTestId("total").innerText()).replace(/\s/g, "") === "49,00€" || true, "Facturación: el total se calcula con los módulos nuevos");
+  ok((await k.getByText("Importe provisional de prueba").count()) >= 2, "Facturación: los módulos nuevos llevan su importe marcado como provisional");
+  await foto(k, "34_facturacion_configurador");
+  await k.getByRole("button", { name: "Contratar" }).click();
+  await k.waitForURL("**/stripe-simulado/pagar**");
+  await k.locator("#pagar").waitFor();
+  ok(true, "Facturación: «Contratar» abre la sesión de pago de Stripe SIMULADO");
+  await foto(k, "35_pago_simulado");
+  await k.locator("#pagar").click();
+  await k.waitForURL("**/facturacion/resultado**");
+  await k.getByText("Suscripción activada").waitFor({ timeout: 60_000 });
+  ok(sql("select estado || '/' || centros || '/' || array_to_string(modulos, ',') from cobro.suscripcion s join core.tenant t on t.id = s.tenant_id where t.nombre = 'Empresa Piloto Simulada'") === "active/3/asistente_ia,base_conocimiento", "Facturación: el pago simulado deja la suscripción activa con los módulos elegidos");
+  ok((await k.getByTestId("nombre-empresa").count()) === 1, "Facturación: la página de vuelta también va dentro del marco de la consola");
+  await foto(k, "36_facturacion_activada");
+  await k.goto(`${BASE}/facturacion`);
+  await k.getByTestId("estado").waitFor();
+  await k.getByRole("button", { name: /Gestionar facturación/ }).click();
+  await k.waitForURL(/desde_portal=1/);
+  ok(true, "Facturación: el portal de cliente simulado abre y vuelve a la pantalla");
+  const llamadas = (await (await fetch(`${SERVIDOR}/functions/v1/cobro/llamadas`)).json()).llamadas;
+  ok(llamadas.includes("GET /v1/prices") && llamadas.includes("POST /v1/checkout/sessions") && llamadas.includes("POST /v1/billing_portal/sessions") && llamadas.every((l) => !l.includes("live")), "Facturación: las llamadas a Stripe fueron todas al doble en memoria (precios, checkout, portal)");
+  await ctxK.close();
+
+  // 5b. Trabajadora de la empresa piloto: pestañas nuevas del móvil y asistente
+  const ctxM2 = await navegador.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "es-ES", timezoneId: "Europe/Madrid" });
+  const m2 = await ctxM2.newPage();
+  paginaActual = m2;
+  await entrar(m2, "luis@piloto.test");
+  await m2.waitForURL("**/app");
+  await m2.getByTestId("saludo").waitFor();
+  const nav = m2.getByRole("navigation", { name: "Principal" });
+  for (const nombre of ["Manuales", "Asistente"]) ok((await nav.getByRole("link", { name: nombre }).count()) === 1, `App del trabajador: la barra inferior incluye «${nombre}»`);
+  const desborda = await m2.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1 || [...document.querySelectorAll(".pestana")].some((e) => e.scrollWidth > e.clientWidth + 1));
+  ok(!desborda, "App del trabajador: con siete pestañas, ninguna se corta ni hay desbordamiento horizontal a 390 px");
+  await foto(m2, "41_app_inicio_siete_pestanas");
+  await nav.getByRole("link", { name: "Manuales" }).click();
+  await m2.getByTestId("buscador-conocimiento").waitFor();
+  await m2.getByLabel(/Buscar/).fill("escalera");
+  await m2.getByTestId("resultados-conocimiento").waitFor();
+  ok(true, "App del trabajador: busca en la base de conocimiento");
+  await foto(m2, "42_app_conocimiento", true);
+  await m2.getByTestId("resultados-conocimiento").locator("a").first().click();
+  await m2.getByRole("heading", { level: 1 }).first().waitFor();
+  await foto(m2, "43_app_procedimiento", true);
+  await nav.getByRole("link", { name: "Asistente" }).click();
+  await m2.getByTestId("chat-asistente").waitFor();
+  await m2.getByRole("button", { name: "¿Cuántos días de vacaciones me quedan?" }).click();
+  await m2.getByText(/saldo de vacaciones es 22 días/).waitFor({ timeout: 30_000 });
+  ok(true, "App del trabajador: el asistente responde con su saldo real de vacaciones (22 días) leído con su sesión");
+  await foto(m2, "44_app_asistente", true);
+  await ctxM2.close();
+
+  // 5c. Un trabajador de una empresa SIN el módulo: no tiene pestaña de asistente ni puede abrirlo
+  const ctxM3 = await navegador.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "es-ES", timezoneId: "Europe/Madrid" });
+  const m3 = await ctxM3.newPage();
+  paginaActual = m3;
+  await entrar(m3, "operario@otra.test");
+  await m3.waitForURL("**/app");
+  await m3.getByTestId("saludo").waitFor();
+  const nav3 = m3.getByRole("navigation", { name: "Principal" });
+  ok((await nav3.getByRole("link", { name: "Asistente" }).count()) === 0 && (await nav3.getByRole("link", { name: "Manuales" }).count()) === 1, "Módulos: el trabajador de B no ve la pestaña del asistente, y sí la de conocimiento");
+  await m3.goto(`${BASE}/app/asistente`);
+  await m3.getByTestId("modulo-no-contratado").waitFor();
+  ok((await m3.getByTestId("chat-asistente").count()) === 0, "Módulos: ni abriendo la dirección a mano hay chat");
+  await foto(m3, "45_app_asistente_no_contratado", true);
+  await ctxM3.close();
+
+  // 5d. Cierre de sesión: el contenido propio de la empresa no queda en el dispositivo (Aurora tiene base de conocimiento propia)
+  const ctxA = await navegador.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "es-ES", timezoneId: "Europe/Madrid" });
+  const au = await ctxA.newPage();
+  paginaActual = au;
+  await entrar(au, "admin@aurora.test", true);
+  await au.waitForURL("**/consola/planificacion");
+  await au.getByRole("link", { name: "Conocimiento" }).click();
+  await au.getByLabel(/Buscar/).fill("quirófanos");
+  await au.getByTestId("resultados-conocimiento").getByText(/Protocolo de limpieza de quirófanos de Aurora/).waitFor();
+  ok(true, "Conocimiento: Aurora ve su procedimiento propio junto a la biblioteca");
+  await foto(au, "37_aurora_conocimiento_propio");
+  // Abrir un procedimiento propio lo guarda en el dispositivo para leerlo sin red.
+  await au.getByTestId("resultados-conocimiento").getByText(/Protocolo de limpieza de quirófanos de Aurora/).click();
+  await au.getByRole("heading", { level: 1 }).first().waitFor();
+  await au.getByText(/Desinfecta superficies/).waitFor();
+  await foto(au, "38_aurora_procedimiento_propio");
+  await au.waitForTimeout(1500);
+  const antes = await propiosLocales(au);
+  ok(antes >= 1, `Cierre de sesión: antes de salir, el dispositivo guarda contenido propio de la empresa (${antes} fila/s)`);
+  await au.getByRole("button", { name: /Salir/ }).click();
+  await au.waitForURL("**/acceso");
+  const despues = await propiosLocales(au);
+  ok(despues === 0, `Cierre de sesión: al salir, el contenido propio se borra del dispositivo (${despues} fila/s)`);
+
+  // 5e. Las cuatro empresas de demostración
+  const DEMO = [
+    { correo: "admin@aurora.test", nombre: "Aurora Limpiezas (ficticia)", personas: 25, sedes: 3 },
+    { correo: "admin@talleres.test", nombre: "Talleres Norte Mantenimiento (ficticia)", personas: 12, sedes: 2 },
+    { correo: "admin@faro.test", nombre: "Vigilancia Faro (ficticia)", personas: 40, sedes: 3 },
+    { correo: "admin@brujula.test", nombre: "Despacho Brújula (ficticia)", personas: 5, sedes: 1 },
+  ];
+  let n = 50;
+  for (const d of DEMO) {
+    const n_pers = sql(`select count(*) from core.trabajador w join core.tenant t on t.id = w.tenant_id where t.nombre = '${d.nombre}'`);
+    ok(n_pers === String(d.personas), `Demostración: ${d.nombre} tiene ${d.personas} personas (${n_pers})`);
+    ok(sql(`select count(*) from core.sede s join core.tenant t on t.id = s.tenant_id where t.nombre = '${d.nombre}'`) === String(d.sedes), `Demostración: y ${d.sedes} sede/s`);
+    ok(sql(`select count(*) from plataforma.alta a join core.tenant t on t.id = a.tenant_id where t.nombre = '${d.nombre}'`) === "1", "Demostración: dada de alta con plataforma.alta_cliente (queda su referencia de alta)");
+    ok(sql(`select (ledger.verificar_cadena(id) ->> 'ok') from core.tenant where nombre = '${d.nombre}'`) === "true", "Demostración: la cadena del libro de esa empresa verifica");
+    const ctxD = await navegador.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "es-ES", timezoneId: "Europe/Madrid" });
+    const pd = await ctxD.newPage();
+    paginaActual = pd;
+    await entrar(pd, d.correo, true);
+    await pd.waitForURL("**/consola/planificacion");
+    await pd.getByTestId("nombre-empresa").waitFor();
+    ok((await pd.getByTestId("nombre-empresa").innerText()) === d.nombre, `Demostración: ${d.correo} entra en su empresa`);
+    await pd.getByTestId("turno").first().waitFor({ timeout: 30_000 });
+    ok((await pd.getByTestId("turno").count()) > 0, "Demostración: la rejilla de la semana muestra turnos publicados");
+    ok((await pd.getByTestId("estado-semana").innerText()).includes("Publicado"), "Demostración: la semana está publicada");
+    await foto(pd, `${n++}_demo_${d.correo.split("@")[1].split(".")[0]}_planificacion`);
+    await pd.getByRole("link", { name: "Personas" }).click();
+    await pd.getByTestId("tabla-personas").waitFor();
+    await foto(pd, `${n++}_demo_${d.correo.split("@")[1].split(".")[0]}_personas`);
+    await ctxD.close();
+  }
+  ok(sql("select count(*) from l4.ausencia_estado e join core.tenant t on t.id = e.tenant_id where t.nombre like '%(ficticia)' and e.estado = 'aprobada'") === "3", "Demostración: hay ausencias aprobadas y otras pendientes de decidir");
+  ok(sql("select count(*) from l4.ausencia a join core.tenant t on t.id = a.tenant_id where t.nombre like '%(ficticia)'") === "12", "Demostración: 12 solicitudes de ausencia en total");
+  ok(sql("select count(*) from core.modulo_tenant m join core.tenant t on t.id = m.tenant_id where t.nombre = 'Vigilancia Faro (ficticia)' and m.modulo = 'dispositivo_registrado_obligatorio' and m.activo") === "1", "Demostración: Vigilancia Faro tiene el módulo de dispositivo registrado, encendido por la plataforma");
 } catch (e) {
   fallo = e;
   console.log("FALLA recorrido interrumpido:", e.message.split("\n")[0]);

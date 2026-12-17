@@ -54,6 +54,7 @@ export const T = {
   // Administración
   adminTitulo: "Conocimiento de la empresa",
   adminIntro: "Crea procedimientos propios, adapta los de la biblioteca y asígnalos a una sede, un puesto o una tarea.",
+  bibliotecaIncluida: "La biblioteca de procedimientos de la plataforma sigue disponible para todos: búscala aquí abajo.",
   nuevo: "Nuevo procedimiento",
   propios: "Contenido propio",
   sinPropios: "Todavía no hay contenido propio. Crea uno o adapta un procedimiento de la biblioteca.",

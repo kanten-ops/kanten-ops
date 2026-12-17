@@ -12,9 +12,15 @@ test('los precios con fuente del sitio coinciden con sitio/src/datos/precios.jso
 
 test('hay un módulo de cobro por cada módulo del catálogo de la base de datos', async () => {
   const { readFileSync } = await import('node:fs');
-  const sql = readFileSync(new URL('../../../migrations/20261216000100_modulos_y_alta_cliente.sql', import.meta.url), 'utf8');
-  const bloque = sql.slice(sql.indexOf('insert into core.modulo_catalogo'), sql.indexOf('revoke all on core.modulo_catalogo'));
-  const enBase = [...bloque.matchAll(/^\s*\('([a-z_]+)',/gm)].map((m) => m[1]!).sort();
+  // Los módulos entran al catálogo en 20261216000100 y en 20261220000100: se leen los dos bloques de inserción.
+  const enBase: string[] = [];
+  for (const f of ['20261216000100_modulos_y_alta_cliente.sql', '20261220000100_modulos_conocimiento_asistente_y_fijar_modulo.sql']) {
+    const sql = readFileSync(new URL(`../../../migrations/${f}`, import.meta.url), 'utf8');
+    const ini = sql.indexOf('insert into core.modulo_catalogo');
+    const fin = sql.indexOf(';\n', ini);
+    enBase.push(...[...sql.slice(ini, fin).matchAll(/^\s*\('([a-z_]+)',/gm)].map((m) => m[1]!));
+  }
+  enBase.sort();
   assert.deepEqual(modulosDelCatalogo().sort(), enBase);
 });
 

@@ -2,8 +2,7 @@
 
 // Construye el servicio de conocimiento del navegador: almacén IndexedDB propio (nombre aparte de la
 // cola de eventos), biblioteca incluida en la app y, si hay sesión, el cliente de Supabase.
-// Nota de integración: cuando el cierre de sesión de lib/sesion llame a BibliotecaLocal.olvidarPropios,
-// bastará con exponer `biblioteca` desde aquí; hoy lo llama la pantalla de cuenta de quien integre.
+// El cierre de sesión (lib/sesion.tsx) llama a BibliotecaLocal.olvidarPropios con un contexto de aquí.
 import { useMemo } from "react";
 import { crearAlmacenIndexedDb } from "../../plataforma/almacen-indexeddb.ts";
 import { BibliotecaLocal, descargarBibliotecaIncluida } from "../../conocimiento/almacen-local.ts";

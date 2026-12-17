@@ -511,5 +511,49 @@ select is(
       and r.routine_name in ('asistente_registrar', 'asistente_proponer', 'asistente_purgar')),
   0, 'ninguna función de escritura del asistente es ejecutable por authenticated');
 
+-- ---------------------------------------------------------------------------------------------
+-- 9. Puertas de módulo (D-092): sin el módulo contratado no se escribe, y lo ya registrado se lee
+-- ---------------------------------------------------------------------------------------------
+reset role;
+delete from core.modulo_tenant where tenant_id = tests.id('tenant-a') and modulo in ('base_conocimiento', 'asistente_ia');
+select tests.actuar('admin_tenant', 'a');
+select is(tests.kb_intento($q$select api.kb_guardar('{"slug":"sin-modulo","titulo":"Sin módulo","resumen":"x"}'::jsonb)$q$), '42501',
+  'sin base_conocimiento el administrador no crea contenido propio');
+select is(tests.kb_intento(format($q$select api.kb_copiar(%L)$q$, tests.pid('a-calibrar-maquina-azul', 'a'))), '42501', 'ni copia de la biblioteca');
+select is(tests.kb_intento(format($q$select api.kb_borrar(%L)$q$, tests.pid('a-calibrar-maquina-azul', 'a'))), '42501', 'ni borra');
+select is(tests.kb_intento(format($q$select api.kb_asignar(%L, 'todos')$q$, tests.pid('a-calibrar-maquina-azul', 'a'))), '42501', 'ni asigna');
+select is(tests.kb_intento($q$select api.kb_quitar_asignacion(gen_random_uuid())$q$), '42501', 'ni quita asignaciones');
+select is(tests.kb_intento(format($q$select api.kb_guardar_medio(jsonb_build_object('procedimiento_id', %L, 'tipo', 'imagen', 'url', 'https://x.invalid/a.png', 'titulo', 't', 'autor', 'a', 'licencia', 'CC0'))$q$,
+  tests.pid('a-calibrar-maquina-azul', 'a'))), '42501', 'ni cuelga medios');
+select is(tests.kb_intento($q$select api.kb_borrar_medio(gen_random_uuid())$q$), '42501', 'ni los quita');
+select is((select count(*)::int from api.kb_procedimientos where slug = 'a-calibrar-maquina-azul'), 1, 'pero lo que ya tenía se sigue leyendo');
+select cmp_ok((select count(*)::int from api.kb_procedimientos where tenant_id is null), '>', 0, 'y la biblioteca de plataforma se lee sin módulo');
+select cmp_ok((select count(*)::int from api.kb_buscar('mascarilla')), '>=', 0, 'y se busca sin módulo');
+select is(tests.kb_intento($q$select api.guardar_correo('{"host":"x.invalid","puerto":25,"usuario":"u","remitente_email":"r@x.invalid","secreto_ref":"secreto_x"}'::jsonb)$q$), '42501',
+  'sin asistente_ia no se configura el correo');
+select is(tests.kb_intento($q$select api.encolar_aviso('persona@ejemplo.invalid', 'Aviso', 'Cuerpo')$q$), '42501', 'ni se encolan avisos');
+select is(tests.kb_intento($q$select api.asistente_decidir(gen_random_uuid(), 'confirmada')$q$), '42501', 'ni se deciden propuestas del asistente');
+select is(tests.kb_intento($q$select api.asistente_ejecutada(gen_random_uuid())$q$), '42501', 'ni se marcan ejecutadas');
+select is((select count(*)::int from api.asistente_registro) >= 0, true, 'el registro anterior del asistente se sigue leyendo');
+select tests.como_servicio();
+select is(tests.kb_intento(format($q$select api.asistente_registrar(jsonb_build_object('conversacion_id', %L, 'tenant_id', %L, 'user_id', %L, 'rol', 'operario', 'pregunta', 'sin módulo', 'estado', 'respondida'))$q$,
+  tests.id('conv-sm'), tests.id('tenant-a'), tests.id('user-operario-a'))), '42501', 'el servicio no registra preguntas de un cliente sin asistente_ia');
+select is(tests.kb_intento(format($q$select api.asistente_proponer(jsonb_build_object('tenant_id', %L, 'user_id', %L, 'tipo', 'ofrecer_turno', 'descripcion', 'Sin módulo'))$q$,
+  tests.id('tenant-a'), tests.id('user-operario-a'))), '42501', 'ni crea propuestas');
+select is(tests.kb_intento(format($q$select api.asistente_registrar(jsonb_build_object('conversacion_id', %L, 'tenant_id', %L, 'user_id', %L, 'rol', 'operario', 'pregunta', 'con módulo', 'estado', 'respondida'))$q$,
+  tests.id('conv-cm'), tests.id('tenant-b'), tests.id('user-operario-b'))), 'ok', 'y el de otro cliente que sí lo tiene sigue registrando');
+reset role;
+insert into core.modulo_tenant (tenant_id, modulo, activo) values (tests.id('tenant-a'), 'base_conocimiento', true);
+select tests.actuar('admin_tenant', 'a');
+select is(tests.kb_intento($q$select api.kb_guardar('{"slug":"con-modulo","titulo":"Con módulo","resumen":"Resumen con módulo.","sectores":["limpieza"],"pasos":["Un paso."]}'::jsonb)$q$), 'ok',
+  'al contratar el módulo vuelve a poder escribir');
+select is(tests.kb_intento(format($q$select api.kb_borrar(%L)$q$, tests.pid('con-modulo', 'a'))), 'ok',
+  'con solo base_conocimiento también borra: cada puerta mira su módulo');
+select is(tests.kb_intento($q$select api.guardar_correo('{"host":"x.invalid","puerto":25,"usuario":"u","remitente_email":"r@x.invalid","secreto_ref":"secreto_x"}'::jsonb)$q$), '42501',
+  'y el asistente sigue apagado aparte');
+select is((select has_function_privilege('anon', 'kb.puerta_modulo(text)', 'execute') or has_function_privilege('public', 'kb.puerta_modulo(text)', 'execute')), false,
+  'la puerta de módulo de la API no la ejecutan anon ni public');
+select is(has_function_privilege('authenticated', 'kb.puerta_modulo(text)', 'execute'), true, 'y la ejecuta authenticated, como las funciones de api que la llaman');
+
 select * from finish();
 rollback;

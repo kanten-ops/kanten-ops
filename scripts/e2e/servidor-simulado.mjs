@@ -7,6 +7,13 @@
 //               TOTP. Firma los tokens con un secreto de prueba y les añade los claims que emite el hook
 //               real de la base (app.custom_access_token_hook), como haría Supabase Auth.
 //
+//   /functions/v1/asistente  El MISMO núcleo del asistente (supabase/functions/_shared/asistente.ts) con un DOBLE
+//               del modelo: busca en la base de conocimiento y contesta citando el primer procedimiento. No
+//               llama a ningún modelo real. Lee con el JWT de la persona y registra con el rol de servicio.
+//   /functions/v1/cobro/*    Los MISMOS manejadores de cobro (supabase/functions/_shared/cobro) contra la base
+//               local, con un Stripe SIMULADO en memoria y una página de pago simulada (/stripe-simulado/pagar).
+//               El «pago» entrega al receptor un evento firmado, como haría Stripe.
+//
 // Solo para el equipo de desarrollo, con datos sintéticos. El secreto, las contraseñas y las claves de
 // este archivo no protegen nada y no deben usarse fuera de una máquina de pruebas.
 //
@@ -18,6 +25,11 @@ import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { TOTP_ADMIN_A, totpValido } from "./totp.mjs";
+import { responder as responderAsistente } from "../../supabase/functions/_shared/asistente.ts";
+import { abrirPortal, crearCheckout, estadoCobro, recibirWebhook } from "../../supabase/functions/_shared/cobro/manejadores.ts";
+import { crearDbCobro } from "../../supabase/functions/_shared/cobro/db.ts";
+import { firmarCuerpo } from "../../supabase/functions/_shared/cobro/firma_webhook.ts";
+import { MODULOS, BASE, AJUSTE_MINIMO } from "../../supabase/functions/_shared/cobro/catalogo.ts";
 
 const DB = process.env.E2E_DB ?? "app_kanten";
 const PG_PUERTO = process.env.E2E_PG_PORT ?? "55432";
@@ -50,8 +62,11 @@ function cargarUsuarios() {
     const [id, email] = fila.split("|");
     usuarios.set(email, { id, email, factores: [] });
   }
-  const admin = usuarios.get("admin@piloto.test");
-  if (admin) admin.factores.push({ id: randomUUID(), tipo: "totp", estado: "verified", secreto: TOTP_ADMIN_A });
+  // Los administradores de las empresas del recorrido y de la demostración tienen el mismo factor de prueba. El de
+  // «Otra Empresa Simulada» no: da de alta el suyo en el recorrido.
+  for (const u of usuarios.values()) {
+    if (/^admin@(piloto|aurora|talleres|faro|brujula)\.test$/.test(u.email) || u.email === "plataforma@kanten-demo.test") u.factores.push({ id: randomUUID(), tipo: "totp", estado: "verified", secreto: TOTP_ADMIN_A });
+  }
 }
 const porId = (id) => [...usuarios.values()].find((u) => u.id === id);
 
@@ -173,6 +188,171 @@ function proxy(req, res, url) {
   req.pipe(destino);
 }
 
+// ------------------------------------------------------------------------------------------------
+// Funciones de borde simuladas
+// ------------------------------------------------------------------------------------------------
+const APP = process.env.E2E_APP ?? "http://localhost:3100";
+const URL_REST = `http://127.0.0.1:${PUERTO_REST}`;
+const rpc = async (nombre, cuerpo, token) => {
+  const r = await fetch(`${URL_REST}/rpc/${nombre}`, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` }, body: JSON.stringify(cuerpo ?? {}) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(j?.message ?? `HTTP ${r.status}`);
+  return j;
+};
+const tokenServicio = () => firmar({ role: "service_role", iat: ahora(), exp: ahora() + 3600 });
+
+// -- Asistente: doble del modelo ------------------------------------------------------------------
+const modeloDoble = {
+  async crear(p) {
+    const ultimo = p.mensajes.at(-1);
+    const usage = { input_tokens: 120, output_tokens: 60 };
+    if (typeof ultimo.content === "string") {
+      const pregunta = ultimo.content;
+      if (/turno|horario|trabajo (hoy|mañana)/i.test(pregunta)) return { stop_reason: "tool_use", content: [{ type: "tool_use", id: "u1", name: "mis_turnos", input: {} }], usage };
+      if (/vacaciones|saldo|días libres/i.test(pregunta)) return { stop_reason: "tool_use", content: [{ type: "tool_use", id: "u1", name: "mi_saldo", input: { categoria: "vacaciones" } }], usage };
+      return { stop_reason: "tool_use", content: [{ type: "tool_use", id: "u1", name: "buscar_procedimientos", input: { consulta: pregunta.replace(/[¿?]/g, "").slice(0, 120) } }], usage };
+    }
+    const r = ultimo.content.find((b) => b.type === "tool_result");
+    const nombre = p.mensajes.at(-2)?.content?.find?.((b) => b.type === "tool_use")?.name;
+    if (nombre === "buscar_procedimientos") {
+      try {
+        const lista = JSON.parse(r.content);
+        const x = lista[0];
+        return { stop_reason: "end_turn", content: [{ type: "text", text: `Respuesta del doble del modelo (sin modelo real). El procedimiento más cercano es «${x.titulo}»: ${x.resumen} [P:${x.slug}]` }], usage };
+      } catch {
+        return { stop_reason: "end_turn", content: [{ type: "text", text: "Respuesta del doble del modelo: no he encontrado un procedimiento sobre eso en la base de conocimiento." }], usage };
+      }
+    }
+    if (nombre === "mi_saldo") {
+      let dias = r.content;
+      try { dias = JSON.parse(r.content).saldo ?? dias; } catch { /* el texto crudo basta */ }
+      return { stop_reason: "end_turn", content: [{ type: "text", text: `Respuesta del doble del modelo. Tu saldo de vacaciones es ${dias} días [S:vacaciones]` }], usage };
+    }
+    return { stop_reason: "end_turn", content: [{ type: "text", text: `Respuesta del doble del modelo. Estos son tus próximos turnos: ${String(r.content).slice(0, 200)}` }], usage };
+  },
+};
+function datosDe(token) {
+  return {
+    buscarProcedimientos: (q, sector) => rpc("kb_buscar", { p_q: q, p_sector: sector ?? null, p_limite: 8 }, token),
+    leerProcedimiento: async (slug) => {
+      const r = await fetch(`${URL_REST}/kb_procedimientos?slug=eq.${encodeURIComponent(slug)}&limit=1`, { headers: { authorization: `Bearer ${token}` } });
+      return (await r.json())[0] ?? null;
+    },
+    misTurnos: async (d, h) => (await rpc("mis_turnos", { p_desde: `${d}T00:00:00Z`, p_hasta: `${h}T00:00:00Z` }, token)).map((t) => ({ turno_ref: t.turno_ref, inicio: t.inicio, fin: t.fin })),
+    misFichajes: async (d, h) => (await rpc("mis_turnos", { p_desde: `${d}T00:00:00Z`, p_hasta: `${h}T00:00:00Z` }, token)).map((t) => ({ inicio_turno: t.inicio, entrada: t.entrada, salida: t.salida, cruce: t.cruce })),
+    miSaldo: async (c) => {
+      const perfil = await rpc("mi_perfil", {}, token);
+      const wr = perfil.trabajadores?.[0]?.worker_ref;
+      return wr ? Number(await rpc("saldo_ausencia", { p_worker_ref: wr, p_categoria: c }, token)) : null;
+    },
+  };
+}
+async function asistente(req, res) {
+  const token = (req.headers.authorization ?? "").replace(/^Bearer /i, "");
+  const s = usuarioDelToken(req);
+  const c = s?.claims;
+  if (!c?.kanten_tenant_id || !c?.kanten_rol) return responder(res, 401, { ok: false, error: "no_autenticado", mensaje: "Inicia sesión para usar el asistente." });
+  const entrada = await leerJson(req);
+  const servicio = tokenServicio();
+  const dep = {
+    modelo: modeloDoble, nombreModelo: "doble-del-modelo (simulado)", datos: datosDe(token),
+    registro: {
+      registrar: (r) => rpc("asistente_registrar", { p: r }, servicio),
+      proponer: (p) => rpc("asistente_proponer", { p }, servicio),
+    },
+    moduloActivo: async () => ((await rpc("mi_perfil", {}, token)).modulos ?? []).includes("asistente_ia"),
+  };
+  const salida = await responderAsistente(dep, { id: c.sub, tenant_id: c.kanten_tenant_id, rol: c.kanten_rol }, entrada);
+  responder(res, salida.estado, salida.cuerpo);
+}
+
+// -- Cobro: Stripe simulado ------------------------------------------------------------------------
+const SECRETO_WEBHOOK = "whsec_simulado_solo_para_esta_maquina";
+const consultaCobro = async (texto, params) => {
+  const lit = (v) => (v === null ? "null" : typeof v === "number" ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
+  const q = `select to_jsonb(t.r) from (${texto.replace(/\$(\d+)/g, (_m, n) => lit(params[Number(n) - 1]))}) t`;
+  const out = execFileSync(PSQL, ["-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1", "-h", "localhost", "-p", PG_PUERTO, "-U", "postgres", "-d", DB, "-c", `begin; set local role kanten_cobro; ${q}; commit;`], { encoding: "utf8" }).trim();
+  return [{ r: out === "" ? null : JSON.parse(out.split("\n").filter((l) => l.trim() !== "" && l !== "BEGIN" && l !== "SET" && l !== "COMMIT").at(-1) ?? "null") }];
+};
+const dbCobro = crearDbCobro(consultaCobro);
+const stripeSesiones = new Map();
+const todosLosPrecios = [BASE, ...Object.values(MODULOS), AJUSTE_MINIMO];
+const registroLlamadasStripe = [];
+function formulario(texto) {
+  const o = {};
+  for (const [k, v] of new URLSearchParams(texto)) o[k] = v;
+  return o;
+}
+// Un Stripe de pega: responde solo lo que el cobro de Kanten le pide.
+const fetchStripeSimulado = async (url, init = {}) => {
+  const u = new URL(url);
+  const cuerpo = init.body ? formulario(String(init.body)) : {};
+  registroLlamadasStripe.push(`${init.method ?? "GET"} ${u.pathname}`);
+  const json = (estado, o) => new Response(JSON.stringify({ livemode: false, ...o }), { status: estado, headers: { "content-type": "application/json" } });
+  if (u.pathname === "/v1/prices") {
+    const claves = [...u.searchParams].filter(([k]) => k.startsWith("lookup_keys")).map(([, v]) => v);
+    return json(200, { object: "list", data: todosLosPrecios.filter((l) => claves.includes(l.lookup_key)).map((l) => ({ id: `price_sim_${l.lookup_key}`, lookup_key: l.lookup_key, unit_amount: l.centimos, currency: "eur", livemode: false })) });
+  }
+  if (u.pathname === "/v1/customers") return json(200, { id: `cus_sim${randomBytes(5).toString("hex")}`, name: cuerpo.name });
+  if (u.pathname === "/v1/checkout/sessions") {
+    const id = `cs_test_sim_${randomBytes(6).toString("hex")}`;
+    const lineas = [];
+    for (let i = 0; cuerpo[`line_items[${i}][price]`]; i++) lineas.push({ price: cuerpo[`line_items[${i}][price]`], quantity: Number(cuerpo[`line_items[${i}][quantity]`]) });
+    stripeSesiones.set(id, { id, customer: cuerpo.customer, lineas, success_url: cuerpo.success_url.replace("{CHECKOUT_SESSION_ID}", id), cancel_url: cuerpo.cancel_url });
+    return json(200, { id, url: `http://127.0.0.1:${PUERTO}/stripe-simulado/pagar?s=${id}` });
+  }
+  if (u.pathname === "/v1/billing_portal/sessions") return json(200, { id: "bps_sim", url: `${cuerpo.return_url}?desde_portal=1` });
+  return json(404, { error: { type: "invalid_request_error", message: `Ruta no simulada ${u.pathname}` } });
+};
+const secretosCobro = { STRIPE_SECRET_KEY: "sk_test_simulado0000000000", STRIPE_WEBHOOK_SECRET: SECRETO_WEBHOOK, KANTEN_APP_URL: APP };
+const depCobro = () => ({
+  usuario: async (t) => {
+    try {
+      const [cab, carga, firma] = String(t).split(".");
+      if (createHmac("sha256", SECRETO_JWT).update(`${cab}.${carga}`).digest("base64url") !== firma) return null;
+      const c = JSON.parse(Buffer.from(carga, "base64url").toString());
+      return c.exp < ahora() ? null : { id: c.sub, mfa: c.aal === "aal2" };
+    } catch { return null; }
+  },
+  db: dbCobro, secretos: secretosCobro, fetchFn: fetchStripeSimulado, stripeBaseUrl: "https://stripe.simulado.invalid",
+});
+async function cobro(req, res, url) {
+  const ruta = url.pathname.replace(/\/+$/, "").split("/").pop();
+  const token = (req.headers.authorization ?? "").replace(/^Bearer /i, "") || null;
+  const cuerpo = req.method === "POST" ? await leerJson(req) : null;
+  let r;
+  if (ruta === "estado") r = await estadoCobro(token, depCobro());
+  else if (ruta === "checkout") r = await crearCheckout(token, cuerpo, depCobro());
+  else if (ruta === "portal") r = await abrirPortal(token, depCobro());
+  else if (ruta === "llamadas") r = { status: 200, cuerpo: { llamadas: registroLlamadasStripe } };
+  else r = { status: 404, cuerpo: { error: "ruta_desconocida" } };
+  responder(res, r.status, r.cuerpo);
+}
+// La «página de Stripe»: un botón de pagar que entrega al receptor los eventos firmados.
+async function paginaPago(req, res, url) {
+  const id = url.searchParams.get("s");
+  const ses = stripeSesiones.get(id);
+  if (!ses) { res.writeHead(404, CORS); return res.end("Sesión de pago simulada desconocida"); }
+  if (req.method === "GET") {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    return res.end(`<!doctype html><meta charset="utf-8"><title>Pago simulado</title><body style="font-family:sans-serif;max-width:480px;margin:60px auto"><h1>Pago simulado de Stripe</h1><p>Página de prueba que imita el pago: no se cobra nada ni se contacta con Stripe.</p><form method="post" action="/stripe-simulado/pagar?s=${id}"><button id="pagar" style="padding:12px 20px;font-size:16px">Pagar con la tarjeta de prueba</button></form> <a href="${ses.cancel_url}">Cancelar</a>`);
+  }
+  const t = ahora();
+  const items = ses.lineas.map((l) => {
+    const linea = todosLosPrecios.find((x) => `price_sim_${x.lookup_key}` === l.price);
+    return { price: { lookup_key: linea.lookup_key, unit_amount: linea.centimos, currency: "eur" }, quantity: l.quantity, current_period_start: t, current_period_end: t + 30 * 86400 };
+  });
+  const sub = { id: `sub_sim${randomBytes(5).toString("hex")}`, object: "subscription", customer: ses.customer, status: "active", currency: "eur", cancel_at_period_end: false, items: { data: items } };
+  const enviar = async (tipo, objeto, desfase) => {
+    const ev = JSON.stringify({ id: `evt_sim_${randomBytes(6).toString("hex")}`, object: "event", type: tipo, created: t + desfase, livemode: false, data: { object: objeto } });
+    return recibirWebhook(ev, await firmarCuerpo(ev, SECRETO_WEBHOOK, ahora()), depCobro());
+  };
+  await enviar("customer.subscription.created", sub, 0);
+  await enviar("checkout.session.completed", { id, object: "checkout.session", customer: ses.customer }, 1);
+  res.writeHead(303, { location: ses.success_url });
+  res.end();
+}
+
 cargarUsuarios();
 const conf = join(tmpdir(), `postgrest-${DB}.conf`);
 writeFileSync(conf, [
@@ -190,6 +370,9 @@ createServer(async (req, res) => {
   try {
     if (url.pathname.startsWith("/auth/v1/")) return await auth(req, res, url);
     if (url.pathname.startsWith("/rest/v1/")) return proxy(req, res, url);
+    if (url.pathname === "/functions/v1/asistente") return await asistente(req, res);
+    if (url.pathname.startsWith("/functions/v1/cobro")) return await cobro(req, res, url);
+    if (url.pathname === "/stripe-simulado/pagar") return await paginaPago(req, res, url);
     if (url.pathname === "/salud") return responder(res, 200, { ok: true });
     responder(res, 404, { message: "No simulado" });
   } catch (e) {

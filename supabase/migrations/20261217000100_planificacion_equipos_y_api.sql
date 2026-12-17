@@ -155,7 +155,7 @@ create policy fichaje_turno_leer on plan.fichaje_turno for select to authenticat
 -- ---------------------------------------------------------------------------------------------
 
 -- Quien administra el cliente: administrador con segundo factor.
-create function core.exigir_admin_mfa(s l1.sesion) returns void
+create function l1.exigir_admin_mfa(s l1.sesion) returns void
 language plpgsql stable security definer set search_path = pg_catalog, pg_temp
 as $$
 begin
@@ -166,7 +166,7 @@ end
 $$;
 
 -- Quien gestiona equipos y puestos: administrador con segundo factor o supervisor (de sus sedes).
-create function core.exigir_gestion(s l1.sesion) returns void
+create function l1.exigir_gestion(s l1.sesion) returns void
 language plpgsql stable security definer set search_path = pg_catalog, pg_temp
 as $$
 begin
@@ -339,7 +339,7 @@ declare
   s l1.sesion := l1.sesion();
   v_id uuid := gen_random_uuid();
 begin
-  perform core.exigir_admin_mfa(s);
+  perform l1.exigir_admin_mfa(s);
   if p_zona_horaria is null or not exists (select 1 from pg_timezone_names n where n.name = p_zona_horaria) then
     raise exception 'Zona horaria no válida' using errcode = '22023';
   end if;
@@ -357,7 +357,7 @@ as $$
 declare
   s l1.sesion := l1.sesion();
 begin
-  perform core.exigir_admin_mfa(s);
+  perform l1.exigir_admin_mfa(s);
   if p_zona_horaria is null or not exists (select 1 from pg_timezone_names n where n.name = p_zona_horaria) then
     raise exception 'Zona horaria no válida' using errcode = '22023';
   end if;
@@ -379,7 +379,7 @@ declare
   s l1.sesion := l1.sesion();
   v_id uuid := gen_random_uuid();
 begin
-  perform core.exigir_admin_mfa(s);
+  perform l1.exigir_admin_mfa(s);
   if not exists (select 1 from core.sede x where x.tenant_id = s.tenant and x.id = p_sede) then
     raise exception 'La sede no pertenece al cliente' using errcode = '42501';
   end if;
@@ -394,7 +394,7 @@ as $$
 declare
   s l1.sesion := l1.sesion();
 begin
-  perform core.exigir_admin_mfa(s);
+  perform l1.exigir_admin_mfa(s);
   update core.zona set nombre = btrim(p_nombre) where tenant_id = s.tenant and id = p_id;
   if not found then
     raise exception 'La zona no existe en el cliente' using errcode = '42501';
@@ -409,7 +409,7 @@ as $$
 declare
   s l1.sesion := l1.sesion();
 begin
-  perform core.exigir_admin_mfa(s);
+  perform l1.exigir_admin_mfa(s);
   delete from core.zona where tenant_id = s.tenant and id = p_id;
   if not found then
     raise exception 'La zona no existe en el cliente' using errcode = '42501';
@@ -431,7 +431,7 @@ declare
   v_ref uuid;
   v_clave bytea := extensions.gen_random_bytes(32);
 begin
-  perform core.exigir_admin_mfa(s);
+  perform l1.exigir_admin_mfa(s);
   if p_nombre is null or length(btrim(p_nombre)) not between 1 and 120 then
     raise exception 'Nombre no válido' using errcode = '22023';
   end if;
@@ -454,7 +454,7 @@ declare
   w core.trabajador;
   v_clave bytea;
 begin
-  perform core.exigir_admin_mfa(s);
+  perform l1.exigir_admin_mfa(s);
   select * into w from core.trabajador t where t.tenant_id = s.tenant and t.id = p_id;
   if not found then
     raise exception 'El trabajador no existe en el cliente' using errcode = '42501';
@@ -567,7 +567,7 @@ declare
   v_id uuid := gen_random_uuid();
 begin
   perform app.exigir_modulo('cuadrantes');
-  perform core.exigir_gestion(s);
+  perform l1.exigir_gestion(s);
   insert into plan.puesto (id, tenant_id, nombre, color, descanso_min)
   values (v_id, s.tenant, btrim(p_nombre), upper(coalesce(p_color, '#0B7A6F')), coalesce(p_descanso_min, 0));
   return v_id;
@@ -581,7 +581,7 @@ declare
   s l1.sesion := l1.sesion();
 begin
   perform app.exigir_modulo('cuadrantes');
-  perform core.exigir_gestion(s);
+  perform l1.exigir_gestion(s);
   update plan.puesto set nombre = btrim(p_nombre), color = upper(p_color), descanso_min = coalesce(p_descanso_min, 0),
          activo = coalesce(p_activo, true)
    where tenant_id = s.tenant and id = p_id;
@@ -931,7 +931,7 @@ as $$ select ledger.verificar_mi_cadena() $$;
 -- ---------------------------------------------------------------------------------------------
 
 revoke all on all functions in schema api from public, anon, authenticated, service_role;
-revoke all on function core.exigir_admin_mfa(l1.sesion), core.exigir_gestion(l1.sesion), core.nombre_de(uuid),
+revoke all on function l1.exigir_admin_mfa(l1.sesion), l1.exigir_gestion(l1.sesion), core.nombre_de(uuid),
   core.fijar_miembros(uuid, uuid, uuid, uuid[]),
   l4.validar_turno(uuid, l4.cuadrante, uuid, timestamptz, timestamptz, uuid, int, text)
   from public, anon, authenticated, service_role;

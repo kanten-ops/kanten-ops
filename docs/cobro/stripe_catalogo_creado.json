@@ -9,6 +9,8 @@
     "kanten_mod_pases_temporales": "kanten_mod_pases_temporales",
     "kanten_mod_placas_nfc": "kanten_mod_placas_nfc",
     "kanten_mod_dispositivo_registrado_obligatorio": "kanten_mod_dispositivo_registrado_obligatorio",
+    "kanten_mod_base_conocimiento": "kanten_mod_base_conocimiento",
+    "kanten_mod_asistente_ia": "kanten_mod_asistente_ia",
     "kanten_ajuste_minimo": "kanten_ajuste_minimo"
   },
   "precios": {
@@ -61,6 +63,20 @@
       "moneda": "eur",
       "fuente": "sitio_equivalencia"
     },
+    "kanten_mod_base_conocimiento_centro_mensual": {
+      "id": "price_1UnTsXL1rdC8mdBJMKgkfwrl",
+      "producto": "kanten_mod_base_conocimiento",
+      "centimos": 300,
+      "moneda": "eur",
+      "fuente": "provisional"
+    },
+    "kanten_mod_asistente_ia_centro_mensual": {
+      "id": "price_1UnTsYL1rdC8mdBJrdnwzxmw",
+      "producto": "kanten_mod_asistente_ia",
+      "centimos": 800,
+      "moneda": "eur",
+      "fuente": "provisional"
+    },
     "kanten_ajuste_minimo_centimo": {
       "id": "price_1UnTNzL1rdC8mdBJDHolqt5y",
       "producto": "kanten_ajuste_minimo",
@@ -73,5 +89,10 @@
     "id": "bpc_1UnTNzL1rdC8mdBJfJaFSHvx",
     "es_predeterminada": true
   },
-  "acciones": []
+  "acciones": [
+    "producto creado kanten_mod_base_conocimiento",
+    "precio creado kanten_mod_base_conocimiento_centro_mensual -> price_1UnTsXL1rdC8mdBJMKgkfwrl",
+    "producto creado kanten_mod_asistente_ia",
+    "precio creado kanten_mod_asistente_ia_centro_mensual -> price_1UnTsYL1rdC8mdBJrdnwzxmw"
+  ]
 }

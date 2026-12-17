@@ -2,6 +2,7 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import ModuloNoContratado from "../ui/ModuloNoContratado";
 import { useConRed } from "../../lib/efectos";
 import { adminConocimiento } from "../../conocimiento/api-supabase";
 import { useDatosConsola } from "../../lib/datos-consola";
@@ -25,7 +26,7 @@ function Ver({ base, puedeAdaptar }: { base: string; puedeAdaptar: boolean }) {
   const conRed = useConRed();
   const slug = useSearchParams().get("p") ?? "";
   const { servicio } = useContextoConocimiento(cliente, perfil.tenant.id);
-  const adaptar = puedeAdaptar && perfil.rol === "admin_tenant" && perfil.mfa
+  const adaptar = puedeAdaptar && perfil.modulos.includes("base_conocimiento") && perfil.rol === "admin_tenant" && perfil.mfa
     ? async (p: { id?: string }) => { if (p.id) await adminConocimiento(cliente).copiar(p.id); }
     : undefined;
   return <VisorProcedimiento servicio={servicio} conRed={conRed} slug={slug} volver={base} adaptar={adaptar} />;
@@ -39,10 +40,17 @@ export function PaginaVer({ base, puedeAdaptar = false }: { base: string; puedeA
 export function PaginaAdminConocimiento() {
   const { perfil, cliente } = useSesionLista();
   const { sedes } = useDatosConsola();
-  const esAdmin = perfil.rol === "admin_tenant" && perfil.mfa;
+  const conModulo = perfil.modulos.includes("base_conocimiento");
+  const esAdmin = perfil.rol === "admin_tenant" && perfil.mfa && conModulo;
   return (
     <div className="pila">
-      <AdminConocimiento cliente={cliente} esAdmin={esAdmin} sedes={sedes} base="/consola/conocimiento" />
+      {conModulo ? <AdminConocimiento cliente={cliente} esAdmin={esAdmin} sedes={sedes} base="/consola/conocimiento" /> : (
+        <>
+          <div className="cabecera-pagina"><h1>{T.adminTitulo}</h1></div>
+          <ModuloNoContratado nombre="La base de conocimiento propia" rol={perfil.rol} />
+          <p className="suave">{T.bibliotecaIncluida}</p>
+        </>
+      )}
       <PaginaBuscar base="/consola/conocimiento" />
     </div>
   );

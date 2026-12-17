@@ -134,6 +134,14 @@ function datosDelUsuario(token: string): PuertoDatos {
   };
 }
 
+// El perfil que contesta la base trae los módulos del cliente del claim (api.mi_perfil).
+async function moduloContratado(token: string): Promise<boolean> {
+  const cliente = createClient(URL_API, ANON, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false } });
+  const { data, error } = await cliente.schema('api').rpc('mi_perfil');
+  if (error) throw new Error(error.message);
+  return ((data as { modulos?: string[] } | null)?.modulos ?? []).includes('asistente_ia');
+}
+
 // Escritura de auditoría y propuestas con la clave de servicio, solo a través de funciones de api
 // que el usuario no puede ejecutar. Cliente y usuario salen del JWT verificado, no de la petición.
 function registroDeServicio(): PuertoRegistro {
@@ -172,6 +180,7 @@ Deno.serve(async (req) => {
     nombreModelo: NOMBRE_MODELO,
     datos: datosDelUsuario(token),
     registro: registroDeServicio(),
+    moduloActivo: () => moduloContratado(token),
   };
   const salida = await responder(dep, usuario, entrada);
   return json(salida.estado, salida.cuerpo);

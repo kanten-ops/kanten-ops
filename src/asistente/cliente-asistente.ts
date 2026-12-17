@@ -26,7 +26,7 @@ export interface RespuestaAsistente {
   aviso: string;
 }
 
-export type CodigoError = "asistente_sin_configurar" | "pregunta_invalida" | "error_del_asistente" | "no_autenticado" | "sin_red" | "respuesta_ilegible";
+export type CodigoError = "asistente_sin_configurar" | "modulo_no_contratado" | "pregunta_invalida" | "error_del_asistente" | "no_autenticado" | "sin_red" | "respuesta_ilegible";
 
 export interface ErrorAsistente {
   ok: false;

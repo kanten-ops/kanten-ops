@@ -15,6 +15,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 MIG = "20261216000100_modulos_y_alta_cliente.sql"
+MIG220 = "20261220000100_modulos_conocimiento_asistente_y_fijar_modulo.sql"
+PRUEBAS220 = ["supabase/tests/database/06_modulos_y_alta_cliente.test.sql", "supabase/tests/database/07_conocimiento_y_asistente.test.sql",
+              "supabase/tests/database/08_cobro_stripe.test.sql"]
 PRUEBA = "supabase/tests/database/06_modulos_y_alta_cliente.test.sql"
 
 PUERTAS = [
@@ -102,19 +105,39 @@ MUTANTES = [
     ("alta: administrador en claro en la auditoría", "                       'admin', ledger.seudonimo_autor(v_tenant, p_admin),", "                       'admin', p_admin,"),
     ("alta: sin referencia obligatoria", "plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del alta')", "coalesce(btrim(p_referencia), '')"),
     ("alta: referencia de menos de tres caracteres", "plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del alta')", "plataforma.texto_limpio(p_referencia, 1, 200, 'Referencia del alta')"),
+    ("módulo: sin auditar la orden que no cambia nada", "  perform ledger.registrar_auditoria(p_tenant, ledger.seudonimo_autor(p_tenant, v_actor),\n    case when p_activo",
+     "  if coalesce(v_antes, false) <> p_activo then perform ledger.registrar_auditoria(p_tenant, ledger.seudonimo_autor(p_tenant, v_actor),\n    case when p_activo"),
+    ("función interna ejecutable por la API", "grant execute on function plataforma.desactivar_modulo(uuid, text, text) to authenticated;",
+     "grant execute on function plataforma.desactivar_modulo(uuid, text, text), plataforma.fijar_modulo(uuid, text, boolean, text) to authenticated;"),
+    ("operaciones de plataforma para anon", "grant usage on schema plataforma to authenticated;", "grant usage on schema plataforma to authenticated, anon;"),
+]
+
+
+# Migración 20261220: la ruta única de fijar_modulo, las puertas de conocimiento y asistente y el catálogo.
+# Las pruebas que los matan son 06, 07 y 08; las carreras, scripts/db-test-modulos.sh.
+MUTANTES_220 = [
     ("módulo: cualquier sesión lo cambia", "  v_actor uuid := plataforma.exigir_superadmin();\n  v_ref text := plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del cambio');",
      "  v_actor uuid := auth.uid();\n  v_ref text := plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del cambio');"),
     ("módulo: fuera del catálogo", "  if p_modulo is null or not exists (select 1 from core.modulo_catalogo c where c.modulo = p_modulo) then", "  if p_modulo is null then"),
-    ("módulo: sin auditoría del cambio", "    case when p_activo then 'plataforma.activar_modulo' else 'plataforma.desactivar_modulo' end,", "    'otra',"),
-    ("módulo: sin auditar la orden que no cambia nada", "  perform ledger.registrar_auditoria(p_tenant, ledger.seudonimo_autor(p_tenant, v_actor),\n    case when p_activo",
-     "  if coalesce(v_antes, false) <> p_activo then perform ledger.registrar_auditoria(p_tenant, ledger.seudonimo_autor(p_tenant, v_actor),\n    case when p_activo"),
+    ("módulo: sin auditoría del cambio", "    case when p_activo then p_origen || '.activar_modulo' else p_origen || '.desactivar_modulo' end,", "    'otra',"),
     ("módulo: apagar no apaga", "    update core.modulo_tenant set activo = p_activo where tenant_id = p_tenant and modulo = p_modulo;", "    null;"),
     ("módulo: apaga en todos los clientes", "    update core.modulo_tenant set activo = p_activo where tenant_id = p_tenant and modulo = p_modulo;",
      "    update core.modulo_tenant set activo = p_activo where modulo = p_modulo;"),
     ("módulo: sin referencia obligatoria", "plataforma.texto_limpio(p_referencia, 3, 200, 'Referencia del cambio')", "coalesce(btrim(p_referencia), '')"),
-    ("función interna ejecutable por la API", "grant execute on function plataforma.desactivar_modulo(uuid, text, text) to authenticated;",
-     "grant execute on function plataforma.desactivar_modulo(uuid, text, text), plataforma.fijar_modulo(uuid, text, boolean, text) to authenticated;"),
-    ("operaciones de plataforma para anon", "grant usage on schema plataforma to authenticated;", "grant usage on schema plataforma to authenticated, anon;"),
+    ("catálogo sin el módulo del asistente", "  ('asistente_ia', 'Asistente de IA',", "  ('asistente_ia_otro', 'Asistente de IA',"),
+    ("conocimiento: crear sin puerta", "declare\n  v_id uuid := nullif(p ->> 'id', '')::uuid;\nbegin\n  perform kb.puerta_modulo('base_conocimiento');", "declare\n  v_id uuid := nullif(p ->> 'id', '')::uuid;\nbegin"),
+    ("conocimiento: copiar sin puerta", "begin\n  perform kb.puerta_modulo('base_conocimiento');\n  return kb.copiar_a_mi_empresa(p_id);", "begin\n  return kb.copiar_a_mi_empresa(p_id);"),
+    ("conocimiento: puerta de otro módulo en el borrado", "begin\n  perform kb.puerta_modulo('base_conocimiento');\n  delete from kb.procedimiento", "begin\n  perform kb.puerta_modulo('asistente_ia');\n  delete from kb.procedimiento"),
+    ("asistente: decidir sin puerta", "begin\n  perform kb.puerta_modulo('asistente_ia');\n  return (select to_jsonb(r)", "begin\n  return (select to_jsonb(r)"),
+    ("asistente: correo sin puerta", "begin\n  perform kb.puerta_modulo('asistente_ia');\n  insert into avisos.config_correo", "begin\n  insert into avisos.config_correo"),
+    ("asistente: el servicio registra sin mirar el módulo", "  perform app.exigir_modulo_en((p ->> 'tenant_id')::uuid, 'asistente_ia');\n  insert into asistente.registro", "  insert into asistente.registro"),
+    ("asistente: el servicio propone sin mirar el módulo", "  perform app.exigir_modulo_en((p ->> 'tenant_id')::uuid, 'asistente_ia');\n  insert into asistente.propuesta", "  insert into asistente.propuesta"),
+    ("puerta de conocimiento ejecutable sin sesión de cliente", "grant execute on function kb.puerta_modulo(text) to authenticated;", "grant execute on function kb.puerta_modulo(text) to authenticated, anon;"),
+    ("cobro: no pasa por la ruta única", "$$ select plataforma.fijar_modulo_interno(p_tenant, p_modulo, p_activo, 'cobro', null::uuid, p_referencia) $$;", "$$ select 'sin_cambio'::text $$;"),
+]
+MUTANTES_220_GUION = [
+    ("carrera: cambio concurrente de módulo con el error crudo", "values (p_tenant, p_modulo, p_activo);\n    exception when unique_violation then", "values (p_tenant, p_modulo, p_activo);\n    exception when division_by_zero then"),
+    ("carrera: cambio concurrente de módulo con otro código", "        using errcode = '40001', detail = 'cambio_concurrente_de_modulo';", "        using errcode = '23505', detail = 'cambio_concurrente_de_modulo';"),
 ]
 
 
@@ -142,8 +165,6 @@ MUTANTES_GUION = [
     ("carrera: referencia repetida con el error crudo", "    insert into plataforma.alta (tenant_id, referencia) values (v_tenant, v_ref);\n  exception when unique_violation then",
      "    insert into plataforma.alta (tenant_id, referencia) values (v_tenant, v_ref);\n  exception when division_by_zero then"),
     ("carrera: cuenta repetida con el error crudo", "values (p_admin, v_tenant, 'admin_tenant');\n  exception when unique_violation then", "values (p_admin, v_tenant, 'admin_tenant');\n  exception when division_by_zero then"),
-    ("carrera: cambio concurrente de módulo con el error crudo", "values (p_tenant, p_modulo, p_activo);\n    exception when unique_violation then", "values (p_tenant, p_modulo, p_activo);\n    exception when division_by_zero then"),
-    ("carrera: cambio concurrente de módulo con otro código", "        using errcode = '40001', detail = 'cambio_concurrente_de_modulo';", "        using errcode = '23505', detail = 'cambio_concurrente_de_modulo';"),
 ]
 
 
@@ -169,28 +190,38 @@ def main():
     filtro = sys.argv[1] if len(sys.argv) > 1 else ""
     casos = []
     for nombre, a, b in MUTANTES:
-        casos.append((nombre, aplicar(origen, nombre, a, b), "pgtap"))
+        casos.append((nombre, aplicar(origen, nombre, a, b), "pgtap", MIG))
     for funcion, modulo in PUERTAS:
         texto, nombre = sin_puerta(origen, funcion, modulo)
-        casos.append((nombre, texto, "pgtap"))
+        casos.append((nombre, texto, "pgtap", MIG))
     for funcion in ("dispositivos.borde_provision_claves", "dispositivos.borde_provision_confirmar"):
         ini = origen.index(f"create or replace function {funcion}(")
         linea = "  perform app.exigir_modulo_en(ru.tenant_id, 'placas_nfc');\n"
         pos = origen.index(linea, ini)
-        casos.append((f"sin puerta en {funcion}", origen[:pos] + origen[pos + len(linea):], "pgtap"))
+        casos.append((f"sin puerta en {funcion}", origen[:pos] + origen[pos + len(linea):], "pgtap", MIG))
     for nombre, a, b in MUTANTES_GUION:
-        casos.append((nombre, aplicar(origen, nombre, a, b), "guion"))
+        casos.append((nombre, aplicar(origen, nombre, a, b), "guion", MIG))
+    origen220 = (REPO / "supabase/migrations" / MIG220).read_text(encoding="utf-8")
+    for nombre, a, b in MUTANTES_220:
+        casos.append((nombre, aplicar(origen220, nombre, a, b), "pgtap220", MIG220))
+    for nombre, a, b in MUTANTES_220_GUION:
+        casos.append((nombre, aplicar(origen220, nombre, a, b), "guion", MIG220))
     casos = [c for c in casos if filtro in c[0]]
     vivos = []
-    for nombre, texto, prueba in casos:
+    for nombre, texto, prueba, archivo in casos:
         with tempfile.TemporaryDirectory() as tmp:
             for f in (REPO / "supabase/migrations").glob("*.sql"):
                 shutil.copy(f, tmp)
-            (Path(tmp) / MIG).write_text(texto, encoding="utf-8")
+            (Path(tmp) / archivo).write_text(texto, encoding="utf-8")
             Path(tmp).chmod(0o755)
             for f in Path(tmp).iterdir():
                 f.chmod(0o644)
-            orden = [str(REPO / "scripts/db-test.sh"), str(REPO / PRUEBA)] if prueba == "pgtap" else [str(REPO / "scripts/db-test-modulos.sh")]
+            if prueba == "pgtap":
+                orden = [str(REPO / "scripts/db-test.sh"), str(REPO / PRUEBA)]
+            elif prueba == "pgtap220":
+                orden = [str(REPO / "scripts/db-test.sh")] + [str(REPO / x) for x in PRUEBAS220]
+            else:
+                orden = [str(REPO / "scripts/db-test-modulos.sh")]
             r = subprocess.run(orden, env={"DB_TEST_MIGRACIONES": tmp, "PATH": "/usr/bin:/bin:/usr/local/bin"},
                                capture_output=True, text=True)
             fallos = [l for l in r.stdout.splitlines() if l.startswith("not ok")] + [l for l in r.stderr.splitlines() if l.startswith("FALLO")]
