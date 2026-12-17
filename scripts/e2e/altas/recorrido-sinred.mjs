@@ -13,6 +13,7 @@
 //      lo explica; y con el token caducado también se abre la app sin red.
 // Datos sintéticos. Capturas a deviceScaleFactor 2 (390 px) en SALIDA.
 import { BASE, chromium, contextoMovil, entrar, foto, id, ok, sql, terminar } from "./comun.mjs";
+import { irMas } from "../menu.mjs";
 
 const A = id("tenant-a");
 const ANA = id("t-ana");
@@ -48,7 +49,7 @@ try {
   await page.getByRole("heading", { name: "Solicitudes" }).waitFor();
   await page.getByRole("link", { name: /Fichaje/ }).first().click();
   await page.getByTestId("boton-fichar").waitFor();
-  await page.getByRole("link", { name: /Cuenta/ }).first().click();
+  await irMas(page, "Cuenta");
   await page.getByTestId("cerrar-sesion").waitFor();
   await page.getByRole("link", { name: /Inicio/ }).first().click();
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
@@ -129,7 +130,7 @@ try {
   await page.getByText("Pendiente de envío").first().waitFor({ state: "hidden", timeout: 60000 }).catch(() => {});
   for (let i = 0; i < 80 && nAus() < ausAntes + 1; i++) await page.waitForTimeout(250);
   // El reintento es automático (espera exponencial con azar); se fuerza con «Enviar ahora» si aún espera.
-  await page.getByRole("link", { name: /Cuenta/ }).first().click();
+  await irMas(page, "Cuenta");
   await page.getByRole("button", { name: "Enviar ahora" }).click();
   await page.getByRole("link", { name: /Solicitudes/ }).first().click();
   await page.waitForFunction(() => !document.querySelector("[data-testid=solicitud-pendiente]"), null, { timeout: 60000 });
@@ -176,7 +177,7 @@ try {
   ok(true, "al volver la red se renueva la sesión y los datos se actualizan solos");
 
   // ==== 7. Cerrar sesión borra la copia ===================================================================
-  await page.getByRole("link", { name: /Cuenta/ }).first().click();
+  await irMas(page, "Cuenta");
   await page.getByTestId("cerrar-sesion").click();
   await page.waitForURL("**/acceso");
   const restos = await page.evaluate(async () => {

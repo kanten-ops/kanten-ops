@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import EnlaceApp from "@/componentes/app/EnlaceApp";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoChat, IcoFirma, IcoInicio, IcoLibro, IcoPuesto, IcoReloj, IcoSede, IcoSinRed, IcoSolicitud, IcoUsuario } from "@/componentes/Iconos";
+import { IcoSinRed } from "@/componentes/Iconos";
+import HojaMas from "@/componentes/navegacion/HojaMas";
+import { Icono } from "@/componentes/navegacion/iconos";
 import AvisoBandeja from "@/componentes/activos/AvisoBandeja";
 import { ProveedorBandeja } from "@/componentes/activos/ProveedorBandeja";
 import { ProveedorApp, useApp } from "@/lib/app-trabajador";
 import { horaCorta } from "@/lib/formato-sinred";
+import { DESTINOS_FIJOS_APP, destinoActivoApp, enMasApp, masApp } from "@/lib/navegacion";
+import { hojas } from "@/nomina/api-nomina";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
 import { useSesion, useSesionLista } from "@/lib/sesion";
 
@@ -24,37 +28,33 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   return <ProveedorApp><ProveedorBandeja><Cascaron>{children}</Cascaron></ProveedorBandeja></ProveedorApp>;
 }
 
-const PESTANAS = [
-  { href: "/app", texto: "Inicio", Icono: IcoInicio },
-  { href: "/app/planificacion", texto: "Turnos", Icono: IcoCalendario },
-  { href: "/app/fichaje", texto: "Fichaje", Icono: IcoReloj },
-  { href: "/app/solicitudes", texto: "Solicitudes", Icono: IcoSolicitud },
-  { href: "/app/hojas", texto: "Hojas", Icono: IcoFirma },
-  { href: "/app/conocimiento", texto: "Manuales", Icono: IcoLibro },
-  { href: "/app/asistente", texto: "Asistente", Icono: IcoChat },
-  { href: "/app/cuenta", texto: "Cuenta", Icono: IcoUsuario },
-] as const;
-// Módulos opcionales: aparecen solo si la empresa los tiene contratados.
-const PESTANAS_MODULO = [
-  { href: "/app/visitas", texto: "Visitas", Icono: IcoSede, modulo: "visitas" },
-  { href: "/app/activos", texto: "Almacén", Icono: IcoPuesto, modulo: "activos" },
-  { href: "/app/documentos", texto: "Documentos", Icono: IcoLibro, modulo: "documentos_empleado" },
-] as const;
-
 function Cascaron({ children }: { children: ReactNode }) {
   const ruta = usePathname();
   const { conRed, contadores, mutaciones, actualizadoEn } = useApp();
+  const { cliente, perfil } = useSesionLista();
   const pendientesSolicitud = mutaciones.filter((m) => m.estado === "pendiente" || m.estado === "enviando").length;
-  const { perfil } = useSesionLista();
-  // El asistente es un módulo: sin él contratado, la pestaña no existe.
-  // Asistente y hojas de horas son módulos: sin ellos contratados, la pestaña no existe.
-  const base = PESTANAS.filter((p) => (p.href !== "/app/asistente" || perfil.modulos.includes("asistente_ia")) && (p.href !== "/app/hojas" || perfil.modulos.includes("firma_hojas")));
-  // Visitas y Almacén también son módulos: van antes de «Cuenta», que queda siempre la última.
-  const pestanas = [
-    ...base.filter((p) => p.href !== "/app/cuenta"),
-    ...PESTANAS_MODULO.filter((m) => perfil.modulos.includes(m.modulo)),
-    ...base.filter((p) => p.href === "/app/cuenta"),
-  ];
+  const pendientesFichaje = contadores?.pendientes ?? 0;
+  // La hoja «Más» pertenece a la pantalla en la que se abrió: al navegar deja de coincidir y se cierra sola.
+  const [masRuta, setMasRuta] = useState<string | null>(null);
+  const mas = masRuta === ruta;
+  const cerrarMas = useCallback(() => setMasRuta(null), []);
+  // Hojas de horas por firmar: se cuentan al entrar y al cambiar de pantalla; sin red se conserva el último número.
+  const [porFirmar, setPorFirmar] = useState(0);
+  const conHojas = perfil.modulos.includes("firma_hojas");
+  useEffect(() => {
+    if (!conHojas) return;
+    let vivo = true;
+    hojas.lista(cliente).then((l) => { if (vivo) setPorFirmar(l.filter((h) => h.estado === "enviada" || h.estado === "vista").length); }).catch(() => undefined);
+    return () => { vivo = false; };
+  }, [cliente, conHojas, ruta, conRed]);
+
+  const grupos = masApp(perfil.modulos);
+  const activo = destinoActivoApp(ruta);
+  const enMas = enMasApp(ruta, perfil.modulos);
+  const insignias: Record<string, number> = { "/app/fichaje": pendientesFichaje, "/app/solicitudes": pendientesSolicitud, "/app/hojas": porFirmar };
+  // Todo lo que no cabe en las cuatro pestañas fijas se anuncia en «Más»: las hojas por firmar.
+  const insigniaMas = porFirmar;
+  const nombreMas = `Más${insigniaMas ? `, ${insigniaMas} hoja${insigniaMas === 1 ? "" : "s"} por firmar` : ""}`;
   return (
     <div className="movil">
       {!conRed ? (
@@ -64,17 +64,22 @@ function Cascaron({ children }: { children: ReactNode }) {
       ) : null}
       <AvisoBandeja />
       <main className="movil-cuerpo">{children}</main>
-      <nav className={`movil-pestanas${pestanas.length > 6 ? " densa" : ""}`} aria-label="Principal" style={{ gridTemplateColumns: `repeat(${pestanas.length}, 1fr)` }}>
-        {pestanas.map((p) => (
-          <EnlaceApp key={p.href} href={p.href} className="pestana" aria-current={ruta === p.href || (p.href !== "/app" && ruta.startsWith(`${p.href}/`)) ? "page" : undefined}>
+      <nav className="movil-pestanas" aria-label="Principal">
+        {DESTINOS_FIJOS_APP.map((d) => (
+          <EnlaceApp key={d.href} href={d.href} className="pestana" aria-current={activo === d.href || (d.href === "/app" && ruta === "/app") ? "page" : undefined}>
             <span className="punto" aria-hidden="true" />
-            <p.Icono />
-            {p.texto}
-            {p.href === "/app/fichaje" && (contadores?.pendientes ?? 0) > 0 ? <span className="solo-lector">, {contadores?.pendientes} pendientes de envío</span> : null}
-            {p.href === "/app/solicitudes" && pendientesSolicitud > 0 ? <span className="solo-lector">, {pendientesSolicitud} pendientes de envío</span> : null}
+            <span className="pestana-icono"><Icono id={d.icono} />{insignias[d.href] ? <span className="insignia-num" aria-hidden="true">{insignias[d.href]}</span> : null}</span>
+            {d.texto}
+            {insignias[d.href] ? <span className="solo-lector">, {insignias[d.href]} pendientes de envío</span> : null}
           </EnlaceApp>
         ))}
+        <button type="button" className="pestana" aria-haspopup="dialog" aria-expanded={mas} aria-current={enMas ? "page" : undefined} aria-label={nombreMas} data-testid="abrir-mas" onClick={() => setMasRuta(ruta)}>
+          <span className="punto" aria-hidden="true" />
+          <span className="pestana-icono"><Icono id="mas" />{insigniaMas ? <span className="insignia-num" aria-hidden="true">{insigniaMas}</span> : null}</span>
+          Más
+        </button>
       </nav>
+      {mas ? <HojaMas grupos={grupos} ruta={ruta} insignias={insignias} onCerrar={cerrarMas} /> : null}
     </div>
   );
 }

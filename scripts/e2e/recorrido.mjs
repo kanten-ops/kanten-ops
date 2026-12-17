@@ -19,6 +19,7 @@ import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { TOTP_ADMIN_A, totp } from "./totp.mjs";
+import { cuentaMas, cuentaMenu, irMas, irMenu } from "./menu.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -139,7 +140,7 @@ try {
   await foto(admin, "03_consola_planificacion_vacia");
 
   // Puestos
-  await admin.getByRole("link", { name: "Puestos" }).click();
+  await irMenu(admin, "Puestos");
   await admin.getByRole("button", { name: "Nuevo puesto" }).click();
   await admin.getByLabel("Nombre").fill("Recepción");
   await admin.getByLabel("Color").fill("#2455b8");
@@ -156,7 +157,7 @@ try {
   await foto(admin, "04_puestos");
 
   // Personas: alta de una persona nueva
-  await admin.getByRole("link", { name: "Personas" }).click();
+  await irMenu(admin, "Personas");
   await admin.getByRole("button", { name: "Nueva persona" }).click();
   await admin.getByLabel("Nombre").fill("Irene Lozano (ejemplo)");
   await admin.getByRole("button", { name: "Guardar" }).click();
@@ -165,7 +166,7 @@ try {
   await foto(admin, "05_personas");
 
   // Equipos: Mañanas con Ana y Luis; Tardes con otras dos
-  await admin.getByRole("link", { name: "Equipos" }).click();
+  await irMenu(admin, "Equipos");
   await admin.getByRole("button", { name: "Nuevo equipo" }).click();
   await admin.getByLabel("Nombre").fill("Mañanas");
   await admin.getByLabel("Ana Ruiz (ejemplo)").check();
@@ -183,12 +184,12 @@ try {
   await foto(admin, "06_equipos");
 
   // Sedes y zonas
-  await admin.getByRole("link", { name: "Sedes y zonas" }).click();
+  await irMenu(admin, "Sedes y zonas");
   await admin.getByTestId("lista-sedes").waitFor();
   await foto(admin, "07_sedes");
 
   // Planificación de la semana
-  await admin.getByRole("link", { name: "Planificación" }).click();
+  await irMenu(admin, "Planificación");
   await admin.getByTestId("rango-semana").waitFor();
   const refAna = ref("t-ana"), refLuis = ref("t-luis"), refMarta = ref("t-marta");
   await crearTurno(admin, refAna, hoy, { puesto: "Recepción", ini: "08:00", fin: "16:00", nota: "Abrir la puerta principal" });
@@ -262,19 +263,19 @@ try {
   await b.getByTestId("nombre-empresa").waitFor();
   ok((await b.getByTestId("nombre-empresa").innerText()) === "Otra Empresa Simulada", "Aislamiento: el administrador de B ve su empresa");
   ok((await b.getByTestId("turno").count()) === 0, "Aislamiento: B no ve ningún turno de A");
-  await b.getByRole("link", { name: "Puestos" }).click();
+  await irMenu(b, "Puestos");
   await b.getByText("Todavía no hay puestos.").waitFor();
   ok(true, "Aislamiento: B no ve los puestos de A");
-  await b.getByRole("link", { name: "Personas" }).click();
+  await irMenu(b, "Personas");
   await b.getByRole("cell", { name: /Persona de la otra empresa/ }).waitFor();
   ok((await b.locator("[data-testid=tabla-personas] tbody tr").count()) === 1, "Aislamiento: B solo ve a su propia persona");
   await foto(b, "12_otra_empresa_aislada");
 
   // ---- Integración: B no tiene contratados la base de conocimiento propia ni el asistente ----
-  await b.getByRole("link", { name: "Planificación" }).click();
-  ok((await b.getByRole("link", { name: "Asistente" }).count()) === 0, "Módulos: sin asistente_ia contratado, el menú de la consola no ofrece el asistente");
-  ok((await b.getByRole("link", { name: "Correo de avisos" }).count()) === 0, "Módulos: ni el correo de avisos");
-  ok((await b.getByRole("link", { name: "Conocimiento" }).count()) === 1 && (await b.getByRole("link", { name: "Facturación" }).count()) === 1, "Menú: Conocimiento (la biblioteca es de todos) y Facturación (administrador) están en el menú de B");
+  await irMenu(b, "Planificación");
+  ok((await cuentaMenu(b, "Asistente")) === 0, "Módulos: sin asistente_ia contratado, el menú de la consola no ofrece el asistente");
+  ok((await cuentaMenu(b, "Correo de avisos")) === 0, "Módulos: ni el correo de avisos");
+  ok((await cuentaMenu(b, "Conocimiento")) === 1 && (await cuentaMenu(b, "Facturación")) === 1, "Menú: Conocimiento (la biblioteca es de todos) y Facturación (administrador) están en el menú de B");
   await b.goto(`${BASE}/consola/asistente`);
   await b.getByTestId("modulo-no-contratado").waitFor();
   ok((await b.getByTestId("chat-asistente").count()) === 0, "Módulos: si B abre /consola/asistente por la dirección, ve «no está contratado» y no hay chat");
@@ -376,7 +377,7 @@ try {
   ok((await movil.getByTestId("lista-solicitudes").innerText()).includes("Vacaciones"), "Solicitudes: la solicitud de vacaciones queda en espera");
   await foto(movil, "25_app_solicitudes", true);
 
-  await movil.getByRole("link", { name: "Cuenta" }).click();
+  await irMas(movil, "Cuenta");
   await movil.getByTestId("cuenta-correo").getByText("ana@piloto.test").waitFor();
   await foto(movil, "26_app_cuenta", true);
   await movil.getByTestId("cerrar-sesion").click();
@@ -401,14 +402,14 @@ try {
   ok((await sup.getByTestId("rol-actual").innerText()) === "Supervisor", "Enrutado: el supervisor entra en la consola sin segundo factor");
   await sup.getByTestId("turno").first().waitFor();
   ok((await sup.getByRole("button", { name: "Publicar semana" }).count()) === 1, "Supervisor: puede planificar y publicar en su sede");
-  await sup.getByRole("link", { name: "Solicitudes" }).click();
+  await irMenu(sup, "Solicitudes");
   await sup.getByTestId("tabla-pendientes").waitFor();
   await foto(sup, "13_solicitudes_supervisor");
   await sup.getByRole("button", { name: "Aprobar" }).click();
   await sup.getByText("No hay solicitudes pendientes.").waitFor();
   ok(sql(`select count(*) from l4.ausencia_estado where estado = 'aprobada' and tenant_id = ${PILOTO}`) === "1", "Solicitudes: el supervisor aprueba y queda registrado");
   ok(sql("select (l4.verificar_ausencias(id) ->> 'ok') from core.tenant where nombre = 'Empresa Piloto Simulada'") === "true", "Ausencias: la cadena de apuntes verifica entera");
-  await sup.getByRole("link", { name: "Sedes y zonas" }).click();
+  await irMenu(sup, "Sedes y zonas");
   ok((await sup.getByRole("button", { name: "Nueva sede" }).count()) === 0, "Supervisor: no puede crear sedes");
 
   // =========================================================================================
@@ -422,9 +423,9 @@ try {
   await entrar(k, "admin@piloto.test", true);
   await k.waitForURL("**/consola/planificacion");
   for (const nombre of ["Conocimiento", "Asistente", "Correo de avisos", "Facturación"]) {
-    ok((await k.getByRole("link", { name: nombre }).count()) === 1, `Menú de la consola (administradora con módulos): incluye «${nombre}»`);
+    ok((await cuentaMenu(k, nombre)) === 1, `Menú de la consola (administradora con módulos): incluye «${nombre}»`);
   }
-  await k.getByRole("link", { name: "Conocimiento" }).click();
+  await irMenu(k, "Conocimiento");
   await k.getByTestId("admin-conocimiento").waitFor();
   await k.getByRole("button", { name: /Nuevo/ }).waitFor();
   ok(true, "Conocimiento: con el módulo contratado, la administradora puede crear contenido propio");
@@ -438,7 +439,7 @@ try {
   ok(true, "Conocimiento: abre el procedimiento con sus pasos y su fuente");
   await foto(k, "31_consola_procedimiento");
 
-  await k.getByRole("link", { name: "Asistente", exact: true }).click();
+  await irMenu(k, "Asistente", { exact: true });
   await k.getByTestId("chat-asistente").waitFor();
   await k.getByLabel(/Pregunta|pregunta/).first().fill("¿Cómo limpio un suelo mojado?");
   await k.getByRole("button", { name: "Preguntar" }).click();
@@ -447,16 +448,16 @@ try {
   ok((await k.getByTestId("mensajes-chat").locator("a, button").count()) > 0, "Asistente: la respuesta lleva una cita de procedimiento");
   ok(sql("select count(*) from asistente.registro r join core.tenant t on t.id = r.tenant_id where t.nombre = 'Empresa Piloto Simulada' and r.estado = 'respondida' and r.modelo like 'doble%'") === "1", "Asistente: la pregunta y la respuesta quedan en el registro de la empresa");
   await foto(k, "32_consola_asistente");
-  await k.getByRole("link", { name: "Correo de avisos" }).click();
+  await irMenu(k, "Correo de avisos");
   await k.getByRole("heading", { level: 1 }).first().waitFor();
   await foto(k, "33_consola_correo_avisos");
 
   // Facturación dentro del marco de la consola, con Stripe simulado.
-  await k.getByRole("link", { name: "Facturación" }).click();
+  await irMenu(k, "Facturación");
   await k.waitForURL("**/facturacion");
   await k.getByTestId("nombre-empresa").waitFor();
   await k.getByLabel("Centros de trabajo").waitFor();
-  ok((await k.getByRole("link", { name: "Planificación" }).count()) === 1 && (await k.getByTestId("nombre-empresa").innerText()) === "Empresa Piloto Simulada", "Facturación: usa el marco de la consola (menú lateral y cabecera con la empresa)");
+  ok((await cuentaMenu(k, "Planificación")) === 1 && (await k.getByTestId("nombre-empresa").innerText()) === "Empresa Piloto Simulada", "Facturación: usa el marco de la consola (menú lateral y cabecera con la empresa)");
   ok((await k.getByRole("link", { name: "Facturación" }).getAttribute("aria-current")) === "page", "Facturación: el menú la marca como la página actual");
   await k.getByLabel("Centros de trabajo").fill("3");
   await k.getByLabel(/Asistente de IA/).check();
@@ -491,12 +492,11 @@ try {
   await entrar(m2, "luis@piloto.test");
   await m2.waitForURL("**/app");
   await m2.getByTestId("saludo").waitFor();
-  const nav = m2.getByRole("navigation", { name: "Principal" });
-  for (const nombre of ["Manuales", "Asistente"]) ok((await nav.getByRole("link", { name: nombre }).count()) === 1, `App del trabajador: la barra inferior incluye «${nombre}»`);
+  for (const nombre of ["Manuales", "Asistente"]) ok((await cuentaMas(m2, nombre)) === 1, `App del trabajador: «Más» ofrece «${nombre}»`);
   const desborda = await m2.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1 || [...document.querySelectorAll(".pestana")].some((e) => e.scrollWidth > e.clientWidth + 1));
   ok(!desborda, "App del trabajador: con siete pestañas, ninguna se corta ni hay desbordamiento horizontal a 390 px");
   await foto(m2, "41_app_inicio_siete_pestanas");
-  await nav.getByRole("link", { name: "Manuales" }).click();
+  await irMas(m2, "Manuales");
   await m2.getByTestId("buscador-conocimiento").waitFor();
   await m2.getByLabel(/Buscar/).fill("escalera");
   await m2.getByTestId("resultados-conocimiento").waitFor();
@@ -505,7 +505,7 @@ try {
   await m2.getByTestId("resultados-conocimiento").locator("a").first().click();
   await m2.getByRole("heading", { level: 1 }).first().waitFor();
   await foto(m2, "43_app_procedimiento", true);
-  await nav.getByRole("link", { name: "Asistente" }).click();
+  await irMas(m2, "Asistente");
   await m2.getByTestId("chat-asistente").waitFor();
   await m2.getByRole("button", { name: "¿Cuántos días de vacaciones me quedan?" }).click();
   await m2.getByText(/saldo de vacaciones es 22 días/).waitFor({ timeout: 30_000 });
@@ -520,8 +520,7 @@ try {
   await entrar(m3, "operario@otra.test");
   await m3.waitForURL("**/app");
   await m3.getByTestId("saludo").waitFor();
-  const nav3 = m3.getByRole("navigation", { name: "Principal" });
-  ok((await nav3.getByRole("link", { name: "Asistente" }).count()) === 0 && (await nav3.getByRole("link", { name: "Manuales" }).count()) === 1, "Módulos: el trabajador de B no ve la pestaña del asistente, y sí la de conocimiento");
+  ok((await cuentaMas(m3, "Asistente")) === 0 && (await cuentaMas(m3, "Manuales")) === 1, "Módulos: el trabajador de B no ve la pestaña del asistente, y sí la de conocimiento");
   await m3.goto(`${BASE}/app/asistente`);
   await m3.getByTestId("modulo-no-contratado").waitFor();
   ok((await m3.getByTestId("chat-asistente").count()) === 0, "Módulos: ni abriendo la dirección a mano hay chat");
@@ -534,7 +533,7 @@ try {
   paginaActual = au;
   await entrar(au, "admin@aurora.test", true);
   await au.waitForURL("**/consola/planificacion");
-  await au.getByRole("link", { name: "Conocimiento" }).click();
+  await irMenu(au, "Conocimiento");
   await au.getByLabel(/Buscar/).fill("quirófanos");
   await au.getByTestId("resultados-conocimiento").getByText(/Protocolo de limpieza de quirófanos de Aurora/).waitFor();
   ok(true, "Conocimiento: Aurora ve su procedimiento propio junto a la biblioteca");
@@ -577,7 +576,7 @@ try {
     ok((await pd.getByTestId("turno").count()) > 0, "Demostración: la rejilla de la semana muestra turnos publicados");
     ok((await pd.getByTestId("estado-semana").innerText()).includes("Publicado"), "Demostración: la semana está publicada");
     await foto(pd, `${n++}_demo_${d.correo.split("@")[1].split(".")[0]}_planificacion`);
-    await pd.getByRole("link", { name: "Personas" }).click();
+    await irMenu(pd, "Personas");
     await pd.getByTestId("tabla-personas").waitFor();
     await foto(pd, `${n++}_demo_${d.correo.split("@")[1].split(".")[0]}_personas`);
     await ctxD.close();

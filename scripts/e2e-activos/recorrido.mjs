@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { TOTP_ADMIN_A, totp } from "../e2e/totp.mjs";
 import { escribirXlsx } from "../../src/lib/xlsx.ts";
 import { escribirY4m } from "../e2e-fichaje/qr-y4m.mjs";
+import { cuentaMenu } from "../e2e/menu.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -84,7 +85,7 @@ async function parteActivos() {
   await admin.goto(`${BASE}/consola/activos`);
   await admin.getByTestId("consola-activos").waitFor();
   ok(await admin.getByText("Control de activos").first().isVisible(), "la consola de activos abre con el módulo contratado");
-  ok(await admin.getByRole("link", { name: "Activos y almacén" }).isVisible(), "el menú de la consola enseña Activos y almacén");
+  ok((await cuentaMenu(admin, "Activos y almacén")) === 1, "el menú de la consola enseña Activos y almacén");
   await foto(admin, "a01_consola_activos_vacia");
 
   await admin.getByRole("button", { name: "Nuevo elemento" }).click();
