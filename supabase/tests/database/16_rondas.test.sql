@@ -270,6 +270,27 @@ select is((api.ron_leer_punto(tests.id('d-1'), tests.id('ro-5'), null, 'qr_fijo'
 reset role;
 select is((select dispositivo_vinculado from ron.lectura where id = tests.id('d-1')), true, 'queda marcada como vinculada');
 select is((select count(*) from ron.alerta where clave = 'lectura:' || tests.id('d-1') || ':dispositivo'), 0::bigint, 'sin alerta de dispositivo');
+select is((select count(*) from ron.alerta where ronda_id = tests.id('ro-5') and tipo = 'dispositivo_no_vinculado'), 0::bigint, 'ni por ronda');
+
+-- La alerta de dispositivo no vinculado se agrupa por ronda (D-RON-22): otra lectura de la misma ronda no suma alerta ni aviso.
+select is((select count(*) from ron.alerta where ronda_id = tests.id('ro-4') and tipo = 'dispositivo_no_vinculado'), 1::bigint, 'una alerta de dispositivo en la ronda');
+select tests.guardar('avisos0', (select count(*)::text from avisos.cola where tenant_id = tests.id('tenant-a')));
+select is(ron.alertar(tests.id('tenant-a'), (select sede_id from ron.ronda where id = tests.id('ro-4')), tests.id('ro-4'), null, null, 'dispositivo_no_vinculado', 'alerta',
+  'lectura:' || tests.id('g-otra') || ':dispositivo', '{}', 'Otra lectura desde un dispositivo no vinculado'), null::bigint, 'otra lectura sin dispositivo vinculado en la misma ronda no crea otra alerta');
+select is((select count(*) from ron.alerta where ronda_id = tests.id('ro-4') and tipo = 'dispositivo_no_vinculado'), 1::bigint, 'sigue habiendo una');
+select is((select count(*)::text from avisos.cola where tenant_id = tests.id('tenant-a')), tests.v('avisos0'), 'y no se encola otro aviso');
+select isnt(ron.alertar(tests.id('tenant-a'), (select sede_id from ron.ronda where id = tests.id('ro-5')), tests.id('ro-5'), null, null, 'dispositivo_no_vinculado', 'alerta',
+  'lectura:' || tests.id('g-otra2') || ':dispositivo', '{}', 'Dispositivo no vinculado en otra ronda'), null::bigint, 'otra ronda sí tiene su propia alerta');
+
+-- Tarea pg_cron: cada 5 minutos, quitando antes la de cada minuto. Se imita el esquema cron para ver qué se pide.
+select is(ron.programar_mantenimiento(), 'sin_pg_cron', 'sin pg_cron no se programa nada');
+create schema cron;
+create table cron.llamadas (n serial, f text, a text[]);
+create function cron.unschedule(p text) returns boolean language sql as $$ insert into cron.llamadas (f, a) values ('unschedule', array[p]); select true $$;
+create function cron.schedule(p_nombre text, p_horario text, p_orden text) returns bigint language sql as $$ insert into cron.llamadas (f, a) values ('schedule', array[p_nombre, p_horario, p_orden]); select 1::bigint $$;
+select is(ron.programar_mantenimiento(), 'programada', 'con pg_cron se programa');
+select is((select string_agg(f, ',' order by n) from cron.llamadas), 'unschedule,schedule', 'primero quita la tarea anterior y después la programa');
+select is((select a from cron.llamadas where f = 'schedule'), array['ron-mantenimiento', '*/5 * * * *', 'select ron.mantenimiento()'], 'cada 5 minutos');
 
 -- QR revocado y QR dinámico ya usado.
 select tests.actuar('supervisor', 'a');

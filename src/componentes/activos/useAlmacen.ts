@@ -6,7 +6,7 @@ import { useMemo } from "react";
 import { aErrorApi, llamar } from "@/lib/api";
 import { configuracionSupabase, type ClienteKanten } from "@/lib/supabase";
 import { useSesionLista } from "@/lib/sesion";
-import { leerObjeto, prepararArgumentos, type ArchivoLeido, type ContextoAlmacen, type MetaArchivo } from "@/activos/almacen";
+import { leerObjeto, prepararArgumentosDe, type ArchivoLeido, type ContextoAlmacen, type MetaArchivo } from "@/activos/almacen";
 
 export function contextoAlmacen(cliente: ClienteKanten, tenantId: string): ContextoAlmacen | null {
   const cfg = configuracionSupabase();
@@ -35,7 +35,7 @@ export function useAlmacen(): Almacen {
     const ctx = contextoAlmacen(cliente, perfil.tenant.id);
     return {
       ctx,
-      llamar: async <T,>(fn: string, args: Record<string, unknown>) => llamar<T>(cliente, fn, await prepararArgumentos(ctx, args)),
+      llamar: async <T,>(fn: string, args: Record<string, unknown>) => llamar<T>(cliente, fn, await prepararArgumentosDe(ctx, fn, args)),
       leer: async (id: string) => {
         try {
           const meta = await llamar<MetaArchivo | null>(cliente, "act_archivo_meta", { p_id: id });
