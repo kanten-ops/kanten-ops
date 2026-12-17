@@ -155,7 +155,7 @@ Licencias leídas de los archivos LICENSE de los clones (`/home/user/ref` y `/ho
 
 | Proyecto | Licencia | Qué se hizo | Dónde |
 |---|---|---|---|
-| `exceljs/exceljs` 4.4.0 | MIT (Guyon Roche) | Adoptar como dependencia para escribir el Excel. Su dependencia `unzipper` (lector por flujos, que no se usa) se sustituye por `vendor/unzipper-stub` porque arrastraba `buffers`, sin licencia declarada, y el comprobador de licencias del repositorio lo rechaza | `src/nomina/exportar.ts` |
+| `exceljs/exceljs` 4.4.0 | MIT (Guyon Roche) | Retirado: nómina y rejilla comparten ahora un único Excel propio, sin dependencias (D-REJ-12). | `src/lib/xlsx.ts` |
 | `bpampuch/pdfmake` 0.3.16 | MIT | Adoptar como dependencia para el PDF de la hoja de horas, con carga diferida | `src/nomina/hoja-pdf.ts` |
 | `szimek/signature_pad` 5.1.9 | MIT | Adoptar como dependencia para la firma manuscrita; se leyó `src/signature_pad.ts` (eventos `endStroke`, `toDataURL`, `fromData`) para conservar el trazo al girar el móvil | `src/componentes/nomina/LienzoFirma.tsx` |
 | `bbalet/jorani` | MIT | Adaptar el modelo, sin código: `Dayoffs_model.php` (festivo de día, mañana o tarde, medio día = 0,5) pasa a `nomina.festivo`; `Overtime_model.php` (horas extra solicitadas, aceptadas o rechazadas) inspira la decisión pagar o recuperar de `nomina.compensacion`; `Entitleddays_model.php` (días con derecho por contrato o persona) confirma el modelo de saldo, que Kanten ya tenía en `l4` | `supabase/migrations/20261225000100_nomina_y_firma.sql` |
@@ -181,3 +181,4 @@ Licencias leídas de los archivos LICENSE de los clones en `/home/user/ref/` el 
 | `horilla-opensource/horilla` | LGPL-2.1 | Solo estudiado (plantillas de turno, rotación, contadores): reimplementado sin copiar | n/a |
 | `ever-co/gauzy` | AGPL-3.0 | Solo estudiado (partes de horas y planificación): reimplementado sin copiar | n/a |
 | `solidtime-io/solidtime` | AGPL-3.0 | Solo estudiado (partes y proyectos): reimplementado sin copiar | n/a |
+| `namespace-ee/react-calendar-timeline` | MIT (Marius Andra, Namespace OÜ) | Estudiado y reescrito, sin copiar código: `calculateXPositionForTime`/`calculateTimeForXPosition` (tiempo y píxeles), `collision` y `groupStack` (carriles), `iterateTimes` (escala) y `calculateInteractionNewTimes` (ajuste al arrastrar). No se adopta por exigir moment, interactjs y React anterior a 19 (D-REJ-20). | `src/planificacion/linea-tiempo.ts`, `src/componentes/planificacion/LineaTiempo.tsx` |

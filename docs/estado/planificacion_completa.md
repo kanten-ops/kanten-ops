@@ -25,6 +25,15 @@ Recorridos de navegador (Chromium, `deviceScaleFactor` 2): `scripts/e2e/rejilla/
 - El cierre de periodo es por sede y rango; no sustituye al cierre mensual de nómina del bloque NOMINA-FIRMA (ver D-REJ-8).
 - La vista de línea de tiempo al estilo de `react-calendar-timeline` no se construyó: se mantiene la rejilla por persona y día.
 
-## Siguientes pasos (lo que Skello anuncia hoy y no cabía)
+## Segunda ronda: lo que estaba como siguiente paso, construido
 
-Previsión de actividad por franja (a partir de histórico), sugerencias automáticas de reemplazo cuando alguien falla, alertas de Estatuto de los Trabajadores y convenio colectivo (jornada máxima, descansos, festivos trabajados), partes en PDF firmables (pdfmake, bloque NOMINA-FIRMA), cola sin red para tareas y comentarios, y notificaciones al publicar.
+Previsión de actividad (D-REJ-15), sugerencias de reemplazo (D-REJ-16), alertas de Estatuto y convenio configurables (D-REJ-14), línea de tiempo (D-REJ-20), avisos al publicar en la cola (D-REJ-18), cola sin red de tareas, comentarios y archivos (D-REJ-19), anualización repartida (D-REJ-17), cierre de nómina que envuelve al de horas (D-REJ-13) y un único Excel (D-REJ-12). Recorridos en navegador: `scripts/e2e/rejilla/recorrido-1` a `recorrido-4` (59 comprobaciones).
+
+## Límites que quedan
+
+- La política de Storage del cubo `adjuntos-turno` y la subida real no se han ejecutado contra Supabase de verdad, solo contra un servidor simulado.
+- Los avisos se encolan; ningún correo sale de este bloque.
+- La previsión es una media, no un modelo estadístico: con menos de tres semanas de histórico lo dice (confianza baja).
+- Los avisos de Estatuto y convenio son orientativos y no certifican cumplimiento legal; no se han contrastado con ningún convenio concreto.
+- Pendiente: partes en PDF firmables (ya en el bloque NOMINA-FIRMA) y el contraste del reparto anual con un convenio real.
+- La línea de tiempo no cubre arrastrar un turno entre días distintos en la vista semanal con precisión de minuto fuera de los pasos de 15 minutos, ni lleva la fila de necesidades.

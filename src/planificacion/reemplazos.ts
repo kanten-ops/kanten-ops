@@ -109,7 +109,7 @@ export function sugerirReemplazos(datos: DatosSolver, celdaId: string, o: { max?
     const antes = evaluarPersona(base, info.p, false);
     const despues = evaluarPersona([...base, nuevo].sort((a, b) => a.inicio - b.inicio), info.p, true);
     const razones: Razon[] = [];
-    let durasNuevas = Math.max(0, despues.duras - antes.duras);
+    const durasNuevas = Math.max(0, despues.duras - antes.duras);
     for (const h of despues.hallazgos) {
       if (h.tipo === "dura" && (h.claves.includes(celdaId) || h.claves.length === 0)) razones.push({ tipo: "bloquea", texto: `${TEXTO_BLOQUEO[h.restriccion] ?? h.restriccion}: ${h.detalle}` });
     }

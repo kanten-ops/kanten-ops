@@ -13,6 +13,13 @@ export const CLAVE = "Prueba-2026!";
 const PSQL = "/usr/lib/postgresql/16/bin/psql";
 mkdirSync(SALIDA, { recursive: true });
 export const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "localhost", "-p", "55432", "-U", "postgres", "-d", process.env.E2E_DB ?? "rej_app", "-c", c], { encoding: "utf8" }).trim();
+/** Espera (hasta 30 s) a que la consulta devuelva el valor esperado: la cola de la app envía en segundo plano. */
+export async function esperarSql(consulta, esperado, ms = 30000) {
+  const fin = Date.now() + ms;
+  let v = sql(consulta);
+  while (v !== esperado && Date.now() < fin) { await new Promise((r) => setTimeout(r, 400)); v = sql(consulta); }
+  return v;
+}
 export const resultados = [];
 export function ok(cond, texto) {
   resultados.push({ cond: Boolean(cond), texto });

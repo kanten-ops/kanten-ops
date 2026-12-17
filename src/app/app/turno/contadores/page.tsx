@@ -60,11 +60,17 @@ export default function MisHoras() {
               <>
                 <p className="suave">{c.anual.anualizado ? "Jornada anualizada: las horas se reparten por el año." : "Horas anuales según tu contrato."}</p>
                 <dl style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 4, margin: 0 }}>
+                  <dt>Te tocaba hasta hoy</dt><dd style={{ margin: 0, textAlign: "right" }}>{h(c.anual.objetivo_a_fecha_min)}</dd>
                   <dt>Trabajadas hasta hoy</dt><dd style={{ margin: 0, textAlign: "right" }}><strong>{h(c.anual.trabajado_min)}</strong></dd>
+                  {(c.anual.ausencia_hasta_hoy_min ?? 0) > 0 ? <><dt>Ausencias hasta hoy</dt><dd style={{ margin: 0, textAlign: "right" }}>{h(c.anual.ausencia_hasta_hoy_min)}</dd></> : null}
+                  <dt>Desfase hasta hoy</dt><dd style={{ margin: 0, textAlign: "right" }} data-testid="desfase-hoy"><strong>{signo(c.anual.desfase_min)}</strong></dd>
                   <dt>Previstas hasta fin de año</dt><dd style={{ margin: 0, textAlign: "right" }}>{h(c.anual.planificado_resto_min)}</dd>
+                  <dt>Todavía sin planificar</dt><dd style={{ margin: 0, textAlign: "right" }} data-testid="por-planificar">{h(c.anual.por_planificar_min)}</dd>
                   <dt>Objetivo del año</dt><dd style={{ margin: 0, textAlign: "right" }}>{h(c.anual.objetivo_min)}</dd>
-                  <dt>Desfase previsto</dt><dd style={{ margin: 0, textAlign: "right" }}><strong>{signo(c.anual.desfase_min)}</strong></dd>
                 </dl>
+                {c.anual.semanas_sin_planificar ? (
+                  <p className="suave pequeno">Quedan {c.anual.semanas_sin_planificar} semanas sin planificar{c.anual.por_planificar_semana_min ? `: para llegar al objetivo serían unas ${h(c.anual.por_planificar_semana_min)} por semana` : ""}.</p>
+                ) : null}
               </>
             )}
           </section>

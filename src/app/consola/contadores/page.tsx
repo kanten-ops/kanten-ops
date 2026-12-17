@@ -9,7 +9,7 @@ import { useDatosConsola } from "@/lib/datos-consola";
 import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { diaMes, fechaLocal, formatearDuracion, lunesDe, rangoSemana, sumarDias } from "@/lib/tiempo";
-import type { ApunteBolsa, ContadorSede, Contrato } from "@/planificacion/tipos";
+import type { ApunteBolsa, ContadorSede, Contrato, RepartoAnual } from "@/planificacion/tipos";
 
 const DIAS = ["L", "M", "X", "J", "V", "S", "D"];
 const horas = (min: number | null | undefined) => (min === null || min === undefined ? "—" : formatearDuracion(Math.abs(min)));
@@ -22,7 +22,7 @@ export default function Contadores() {
   const [filas, setFilas] = useState<ContadorSede[] | null>(null);
   const [error, setError] = useState("");
   const [aviso, setAviso] = useState("");
-  const [edit, setEdit] = useState<{ tipo: "contrato" | "bolsa"; ref: string } | null>(null);
+  const [edit, setEdit] = useState<{ tipo: "contrato" | "bolsa" | "reparto"; ref: string } | null>(null);
   const moduloActivo = perfil.modulos.includes("cuadrantes");
   const puede = moduloActivo && puedeGestionar;
 
@@ -82,10 +82,10 @@ export default function Contadores() {
                   <td className={css.puntos}>{f.semana.terminada || f.semana.fichado_min > 0 ? horas(f.semana.fichado_min) : "—"}</td>
                   <td>{f.semana.ausencia_min ? horas(f.semana.ausencia_min) : "—"}</td>
                   <td>{f.semana.objetivo_min === null ? "—" : <span className={`insignia ${tono(ref) === "ok" ? "" : tono(ref)}`}>{conSigno(ref)}</span>}</td>
-                  <td className="pequeno">{f.anual.objetivo_min === null ? "—" : <>Con lo planificado: {horas(f.anual.proyeccion_min)} de {horas(f.anual.objetivo_min)} <span className={`insignia ${tono(f.anual.desfase_min ?? null) === "ok" ? "" : tono(f.anual.desfase_min ?? null)}`}>{conSigno(f.anual.desfase_min)}</span></>}</td>
+                  <td className="pequeno" data-testid="celda-anual">{f.anual.objetivo_min === null ? "—" : <>Hasta hoy <span className={`insignia ${tono(f.anual.desfase_min ?? null) === "ok" ? "" : tono(f.anual.desfase_min ?? null)}`}>{conSigno(f.anual.desfase_min)}</span><br />Año: {horas(f.anual.proyeccion_min)} de {horas(f.anual.objetivo_min)}{f.anual.por_planificar_min ? <><br /><span className="suave">Sin planificar: {horas(f.anual.por_planificar_min)}</span></> : null}</>}</td>
                   <td className={css.puntos} style={{ whiteSpace: "nowrap" }}><strong>{conSigno(f.bolsa_min)}</strong></td>
                   <td className="fila-envuelta">
-                    {puede ? <><button className="btn btn-s" onClick={() => setEdit({ tipo: "contrato", ref: f.worker_ref })}>Contrato</button><button className="btn btn-s" onClick={() => setEdit({ tipo: "bolsa", ref: f.worker_ref })}>Bolsa</button></> : <button className="btn btn-s" onClick={() => setEdit({ tipo: "bolsa", ref: f.worker_ref })}>Bolsa</button>}
+                    {puede ? <><button className="btn btn-s" onClick={() => setEdit({ tipo: "contrato", ref: f.worker_ref })}>Contrato</button><button className="btn btn-s" onClick={() => setEdit({ tipo: "bolsa", ref: f.worker_ref })}>Bolsa</button><button className="btn btn-s" onClick={() => setEdit({ tipo: "reparto", ref: f.worker_ref })}>Reparto anual</button></> : <><button className="btn btn-s" onClick={() => setEdit({ tipo: "bolsa", ref: f.worker_ref })}>Bolsa</button><button className="btn btn-s" onClick={() => setEdit({ tipo: "reparto", ref: f.worker_ref })}>Reparto anual</button></>}
                   </td>
                 </tr>
               );
@@ -94,6 +94,7 @@ export default function Contadores() {
         </table>
       )}
       {edit?.tipo === "contrato" && editada ? <FormContrato fila={editada} nombre={nombre(editada)} onCerrar={() => setEdit(null)} onHecho={async (t) => { setAviso(t); setEdit(null); await cargar(); }} /> : null}
+      {edit?.tipo === "reparto" && editada ? <DialogoReparto fila={editada} nombre={nombre(editada)} onCerrar={() => setEdit(null)} /> : null}
       {edit?.tipo === "bolsa" && editada ? <DialogoBolsa fila={editada} nombre={nombre(editada)} puede={puede} onCerrar={() => setEdit(null)} onHecho={async (t) => { setAviso(t); setEdit(null); await cargar(); }} /> : null}
     </>
   );
@@ -203,6 +204,42 @@ function DialogoBolsa({ fila, nombre, puede, onCerrar, onHecho }: { fila: Contad
         <ul className={css.lista}>{contratos.map((c) => <li key={c.id} className={css.item}><strong>{c.horas_semana} h/sem</strong><span className="suave">desde el {diaMes(c.vigente_desde)}{c.anualizado ? " · anualizado" : ""}{c.motivo ? ` · ${c.motivo}` : ""}</span></li>)}</ul>
       )}
       <div className="modal-pie"><button className="btn" onClick={onCerrar}>Cerrar</button></div>
+    </Dialogo>
+  );
+}
+
+/** Reparto semana a semana del objetivo anual: lo que tocaba, lo planificado y lo fichado. Las semanas futuras reparten lo que falta. */
+function DialogoReparto({ fila, nombre, onCerrar }: { fila: ContadorSede; nombre: string; onCerrar: () => void }) {
+  const { cliente } = useSesionLista();
+  const [r, setR] = useState<RepartoAnual | null>(null);
+  const [error, setError] = useState("");
+  const cargar = useCallback(async () => {
+    try { setR(await llamar<RepartoAnual>(cliente, "reparto_anual", { p_worker_ref: fila.worker_ref })); } catch (e) { setError((e as Error).message); }
+  }, [cliente, fila.worker_ref]);
+  useCargaDiferida(cargar);
+  return (
+    <Dialogo titulo={`Reparto anual de ${nombre}`} onCerrar={onCerrar} ancho>
+      {error ? <Aviso tipo="error">{error}</Aviso> : null}
+      {!r && !error ? <p role="status" className="suave">Cargando…</p> : null}
+      {r ? (
+        <>
+          <p className="suave">Objetivo del año: {horas(r.objetivo_anual_min)}. Las semanas pasadas se miden con lo trabajado y las futuras reparten lo que falta por planificar entre las semanas que quedan, según el contrato.</p>
+          <div style={{ maxHeight: "50vh", overflow: "auto" }}>
+            <table className="tabla" data-testid="tabla-reparto">
+              <thead><tr><th>Semana</th><th>Objetivo</th><th>Planificado</th><th>Fichado</th><th>Ausencia</th></tr></thead>
+              <tbody>
+                {r.semanas.map((s) => (
+                  <tr key={s.lunes} style={s.tipo === "actual" ? { background: "var(--acento-suave)" } : undefined}>
+                    <td>{rangoSemana(s.lunes)}{s.tipo === "actual" ? <> <span className="insignia">esta semana</span></> : null}</td>
+                    <td>{horas(s.objetivo_min)}</td><td>{horas(s.planificado_min)}</td><td>{s.tipo === "futura" ? "—" : horas(s.fichado_min)}</td><td>{s.ausencia_min ? horas(s.ausencia_min) : "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : null}
+      <div className="modal-pie"><div className="espacio" /><button type="button" className="btn" onClick={onCerrar}>Cerrar</button></div>
     </Dialogo>
   );
 }

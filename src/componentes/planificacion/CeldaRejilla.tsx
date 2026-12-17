@@ -1,12 +1,15 @@
 "use client";
 
 import { useDraggable, useDroppable } from "@dnd-kit/core";
-import { IcoMas, IcoNota } from "../Iconos";
+import { IcoAviso, IcoMas, IcoNota } from "../Iconos";
 import { CATEGORIA_AUSENCIA } from "@/lib/textos-planificacion";
 import { horaLocal } from "@/lib/tiempo";
+import { textoAlertas } from "@/planificacion/alertas";
+import type { AlertaLegal } from "@/planificacion/tipos";
 import type { AusenciaRejilla, Celda, Puesto } from "@/lib/tipos";
+import css from "./planificacion.module.css";
 
-export interface ExtraCelda { proyecto: string | null; tareas: number }
+export interface ExtraCelda { proyecto: string | null; tareas: number; alertas?: AlertaLegal[] }
 
 interface TurnoProps {
   celda: Celda;
@@ -28,14 +31,15 @@ export function TurnoChip({ celda, extra, tz, puesto, nombrePersona, editable, o
       type="button"
       {...attributes}
       {...listeners}
-      className={`turno ${celda.estado}${isDragging ? " arrastrando" : ""}`}
+      className={`turno ${celda.estado}${isDragging ? " arrastrando" : ""}${extra?.alertas?.length ? ` ${css.turnoAlerta}` : ""}`}
       style={{ borderLeftColor: puesto?.color ?? "var(--tinta-3)" }}
       onClick={() => onAbrir(celda)}
-      aria-label={`Turno ${horario}, ${puesto?.nombre ?? "sin puesto"}, ${nombrePersona}, ${estado}`}
+      title={extra?.alertas?.length ? textoAlertas(extra.alertas) : undefined}
+      aria-label={`Turno ${horario}, ${puesto?.nombre ?? "sin puesto"}, ${nombrePersona}, ${estado}${extra?.alertas?.length ? `, con ${extra.alertas.length} aviso(s) de descanso o jornada` : ""}`}
       aria-roledescription="turno que se puede arrastrar"
       data-testid="turno"
     >
-      <span className="hora">{horario}</span>
+      <span className="hora">{horario}{extra?.alertas?.length ? <span className={css.chipAlerta} data-testid="alerta-turno"> <IcoAviso width={13} height={13} aria-hidden="true" />{extra.alertas.length}</span> : null}</span>
       <span className="suave">{puesto?.nombre ?? "Sin puesto"}{celda.nota ? <> <IcoNota aria-label="Con nota" /></> : null}</span>
       {extra && (extra.proyecto || extra.tareas > 0) ? (
         <span className="pequeno suave" data-testid="extras-turno">{extra.proyecto ?? ""}{extra.proyecto && extra.tareas > 0 ? " · " : ""}{extra.tareas > 0 ? `${extra.tareas} tarea${extra.tareas === 1 ? "" : "s"}` : ""}</span>
