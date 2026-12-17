@@ -1,7 +1,7 @@
 {
-  "aviso": "Precios de ejemplo de la maqueta, sin compromiso",
+  "aviso": "Precios por trabajador activo y mes",
   "moneda": "€",
-  "iva": "Todos los precios son sin IVA (IVA no incluido): el IVA se calcula aparte",
+  "iva": "Todos los precios son sin IVA: el IVA se calcula aparte",
   "mercado": "España y Europa, en euros",
   "planes": [
     {
@@ -62,32 +62,74 @@
       ]
     }
   ],
-  "minimoMes": { "esencial": 15, "profesional": 29, "completo": 29 },
+  "minimoMes": {
+    "esencial": 15,
+    "profesional": 29,
+    "completo": 29
+  },
   "modalidades": [
     { "id": "mensual", "nombre": "Mensual", "texto": "Autogestionada y sin instalación. Contrato mínimo de 6 meses en Esencial y Profesional y de 12 meses en Completo.", "mesesCubiertos": 1, "mesesPagados": 1, "planes": ["esencial", "profesional", "completo"], "permanenciaMeses": { "esencial": 6, "profesional": 6, "completo": 12 } },
     { "id": "anual", "nombre": "Anual prepagada", "texto": "Pagas 10 meses por 12, en una sola factura al año.", "mesesCubiertos": 12, "mesesPagados": 10, "planes": ["esencial", "profesional", "completo"], "permanenciaMeses": { "esencial": 0, "profesional": 0, "completo": 0 } },
     { "id": "trienal", "nombre": "Trienal prepagada", "texto": "25 % de descuento sobre doce meses por tres años, en un único pago.", "mesesCubiertos": 36, "mesesPagados": 27, "planes": ["esencial", "profesional", "completo"], "permanenciaMeses": { "esencial": 0, "profesional": 0, "completo": 0 } }
   ],
   "instalacion": [
-    { "id": "autoservicio", "nombre": "Autoservicio", "texto": "Alta en línea, importación por Excel y guías.", "precio": 0 },
-    { "id": "guiada", "nombre": "Guiada", "texto": "Configuración de sedes y turnos, carga de la plantilla y una hora de formación a distancia. Hasta 20 trabajadores; 2 € por cada trabajador adicional.", "precio": 149, "trabajadoresIncluidos": 20, "trabajadorExtra": 2 },
-    { "id": "completa", "nombre": "Completa", "texto": "Todo lo de la guiada, con importación de historial, tres sesiones de formación y revisión a los 30 días. Hasta 50 trabajadores.", "precio": 399, "trabajadoresIncluidos": 50 },
-    { "id": "presencial", "nombre": "Presencial", "texto": "Visita en el centro, a presupuesto." }
+    {
+      "id": "autoservicio",
+      "nombre": "Autoservicio",
+      "texto": "Alta en línea, importación por Excel y guías.",
+      "precio": 0
+    },
+    {
+      "id": "guiada",
+      "nombre": "Guiada",
+      "texto": "Configuración de sedes y turnos, carga de la plantilla y una hora de formación a distancia. Hasta 20 trabajadores; 2 € por cada trabajador adicional.",
+      "precio": 149,
+      "trabajadoresIncluidos": 20,
+      "trabajadorExtra": 2
+    },
+    {
+      "id": "completa",
+      "nombre": "Completa",
+      "texto": "Todo lo de la guiada, con importación de historial, tres sesiones de formación y revisión a los 30 días. Hasta 50 trabajadores.",
+      "precio": 399,
+      "trabajadoresIncluidos": 50
+    },
+    {
+      "id": "presencial",
+      "nombre": "Presencial",
+      "texto": "Visita en el centro, a presupuesto."
+    }
   ],
   "complementos": [
-    { "id": "api_webhooks", "nombre": "API con claves y webhooks", "precioMes": 19, "provisional": true },
-    { "id": "conector_gestoria", "nombre": "Conector y exportaciones a gestoría con perfiles editables", "precioMes": 9, "provisional": true },
-    { "id": "firma_avanzada", "nombre": "Firma electrónica avanzada de documentos", "precioMes": 9, "provisional": true }
+    {
+      "id": "api_webhooks",
+      "nombre": "API con claves y webhooks",
+      "precioMes": 19,
+      "provisional": true
+    },
+    {
+      "id": "conector_gestoria",
+      "nombre": "Conector y exportaciones a gestoría con perfiles editables",
+      "precioMes": 9,
+      "provisional": true
+    },
+    {
+      "id": "firma_avanzada",
+      "nombre": "Firma electrónica avanzada de documentos",
+      "precioMes": 9,
+      "provisional": true
+    }
   ],
   "aMedida": [
-    "Nivel de garantía crítico, con terminal o nodo en el centro",
-    "Seguridad y emergencias, solo tras su puerta de activación legal"
+    "Terminal o nodo fijo en el centro, para entornos críticos",
+    "Servicios de seguridad y emergencias, tras una revisión legal previa"
   ],
   "hardware": "Placas NFC, tarjetas y terminales se presupuestan aparte. El móvil personal no es obligatorio: se ofrece siempre una alternativa.",
   "ejemplo": {
-    "titulo": "Ejemplo ficticio",
+    "titulo": "Ejemplo",
     "trabajadores": 60,
     "plan": "profesional",
     "modalidad": "mensual"
-  }
+  },
+  "pie": "Los complementos son orientativos: su precio puede cambiar antes de la contratación."
 }

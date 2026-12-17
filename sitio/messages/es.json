@@ -1,24 +1,23 @@
 {
   "meta": {
-    "descripcionSitio": "{marca}: {descriptor}. Producto en construcción con programa de pilotos para empresas de servicios de campo.",
+    "descripcionSitio": "Fichaje con QR, GPS, foto o PIN, cuadrantes, ausencias, nómina, rondas, activos y partes de visita para empresas de servicios de campo. Gratis hasta 5 trabajadores.",
     "idioma": "es_ES",
     "imagenAlt": "Logotipo de {marca} sobre fondo oscuro"
   },
   "comun": {
     "saltar": "Saltar al contenido",
-    "estadoCorto": "Prototipo privado. Producto en construcción: buscamos las primeras empresas piloto.",
-    "estadoEnlace": "Ver el programa",
-    "cta": "Únete al programa piloto",
-    "ctaSecundaria": "Ver cómo funciona",
-    "maqueta": "Maqueta ilustrativa",
+    "cta": "Pedir una demo",
+    "ctaSecundaria": "Ver precios",
+    "acceder": "Acceder",
+    "accederHref": "https://app.kantenops.com",
+    "maqueta": "Maqueta interactiva",
     "datosFicticios": "Datos ficticios",
-    "nombreProvisional": "Nombre provisional",
+    "capturaReal": "Captura de la aplicación con datos ficticios",
     "abrirMenu": "Abrir menú",
     "cerrarMenu": "Cerrar menú",
     "menuPrincipal": "Menú principal",
     "inicio": "Inicio",
     "migas": "Estás en",
-    "leerMas": "Leer más",
     "volverArriba": "Volver arriba"
   },
   "nav": {
@@ -27,62 +26,57 @@
       "items": [
         {
           "titulo": "Visión general",
-          "desc": "Seis líneas que se activan por cliente",
+          "desc": "Once módulos, un solo registro",
           "href": "producto"
         },
         {
-          "titulo": "Cómo funciona",
-          "desc": "De fichar al paquete que verifica un tercero",
-          "href": "como-funciona"
+          "titulo": "Fichaje",
+          "desc": "QR, GPS, foto, PIN y llave del teléfono",
+          "href": "producto#fichaje"
         },
         {
-          "titulo": "Seguridad y privacidad",
-          "desc": "Principios y límites declarados",
-          "href": "seguridad-privacidad"
+          "titulo": "Cuadrantes y ausencias",
+          "desc": "Planificar, publicar y calcular saldos",
+          "href": "producto#cuadrantes"
         },
         {
-          "titulo": "Presencia y jornada",
-          "desc": "L1, el fichaje de un toque",
-          "href": "producto#l1"
+          "titulo": "Nómina y gestoría",
+          "desc": "Variables, hojas firmadas y exportación",
+          "href": "producto#nomina"
         },
         {
-          "titulo": "Rondas y órdenes",
-          "desc": "L2 y L3 para el trabajo en sede",
-          "href": "producto#l2"
+          "titulo": "Rondas y activos",
+          "desc": "Puntos de control, inventario y préstamos",
+          "href": "producto#rondas"
         },
         {
-          "titulo": "Turnos y visitantes",
-          "desc": "L4 y L5 para planificar y recibir",
-          "href": "producto#l4"
+          "titulo": "Partes de visita",
+          "desc": "Informe al cliente con fotos y firma",
+          "href": "producto#partes"
         }
       ]
     },
     "sectores": {
-      "titulo": "Soluciones por sector",
+      "titulo": "Sectores",
       "items": [
         {
           "titulo": "Limpieza",
-          "desc": "Varios centros, muchos turnos",
+          "desc": "Varios centros y muchos turnos",
           "href": "sectores#limpieza"
         },
         {
-          "titulo": "Mantenimiento técnico",
-          "desc": "Órdenes, revisiones y partes",
+          "titulo": "Mantenimiento",
+          "desc": "Visitas, revisiones y partes",
           "href": "sectores#mantenimiento"
         },
         {
-          "titulo": "Seguridad y rondas",
-          "desc": "Puntos de control con NFC",
-          "href": "sectores#seguridad"
-        },
-        {
-          "titulo": "Instalaciones y facility",
-          "desc": "Varios servicios en una sede",
-          "href": "sectores#instalaciones"
+          "titulo": "Vigilancia",
+          "desc": "Rondas con puntos de control",
+          "href": "sectores#vigilancia"
         },
         {
           "titulo": "Servicios profesionales",
-          "desc": "Visitas y horas por cliente",
+          "desc": "Horas y visitas por cliente",
           "href": "sectores#profesionales"
         }
       ]
@@ -91,19 +85,24 @@
       "titulo": "Recursos",
       "items": [
         {
+          "titulo": "Comparativa de precios",
+          "desc": "Listas públicas, con fuente y fecha",
+          "href": "comparativa"
+        },
+        {
+          "titulo": "Seguridad y privacidad",
+          "desc": "Qué hace el producto con los datos",
+          "href": "seguridad-privacidad"
+        },
+        {
           "titulo": "Preguntas frecuentes",
-          "desc": "Respuestas directas, con límites",
+          "desc": "Respuestas directas",
           "href": "preguntas-frecuentes"
         },
         {
           "titulo": "Glosario",
           "desc": "Las palabras del campo y del producto",
           "href": "recursos"
-        },
-        {
-          "titulo": "Programa de pilotos",
-          "desc": "Qué se prueba y qué se pide",
-          "href": "pilotos"
         }
       ]
     },
@@ -113,7 +112,7 @@
     }
   },
   "pie": {
-    "resumen": "{descriptor}. Diseñado para empresas que trabajan fuera de la oficina.",
+    "resumen": "{descriptor}. Hecho para empresas que trabajan fuera de la oficina.",
     "columnas": [
       {
         "titulo": "Producto",
@@ -123,16 +122,16 @@
             "href": "producto"
           },
           {
-            "texto": "Cómo funciona",
-            "href": "como-funciona"
+            "texto": "Precios",
+            "href": "precios"
+          },
+          {
+            "texto": "Comparativa de precios",
+            "href": "comparativa"
           },
           {
             "texto": "Seguridad y privacidad",
             "href": "seguridad-privacidad"
-          },
-          {
-            "texto": "Precios",
-            "href": "precios"
           }
         ]
       },
@@ -144,12 +143,12 @@
             "href": "sectores#limpieza"
           },
           {
-            "texto": "Mantenimiento técnico",
+            "texto": "Mantenimiento",
             "href": "sectores#mantenimiento"
           },
           {
-            "texto": "Seguridad y rondas",
-            "href": "sectores#seguridad"
+            "texto": "Vigilancia",
+            "href": "sectores#vigilancia"
           },
           {
             "texto": "Servicios profesionales",
@@ -158,11 +157,11 @@
         ]
       },
       {
-        "titulo": "Recursos",
+        "titulo": "Ayuda",
         "enlaces": [
           {
-            "texto": "Programa de pilotos",
-            "href": "pilotos"
+            "texto": "Pedir una demo",
+            "href": "demo"
           },
           {
             "texto": "Preguntas frecuentes",
@@ -175,7 +174,7 @@
         ]
       },
       {
-        "titulo": "Legal (borrador)",
+        "titulo": "Legal",
         "enlaces": [
           {
             "texto": "Aviso legal",
@@ -186,61 +185,129 @@
             "href": "legal/privacidad"
           },
           {
-            "texto": "Cookies",
-            "href": "legal/cookies"
+            "texto": "Términos del servicio",
+            "href": "legal/terminos"
           },
           {
-            "texto": "Condiciones del piloto",
-            "href": "legal/condiciones-piloto"
+            "texto": "Cookies",
+            "href": "legal/cookies"
           }
         ]
       }
     ],
-    "aviso": "Prototipo privado sin indexar. El nombre {nombre} es provisional y no está registrado como marca. Las maquetas usan datos ficticios. El cumplimiento laboral y de protección de datos es responsabilidad de la empresa cliente.",
-    "revision": "Última revisión del contenido: 29 de noviembre de 2026."
+    "aviso": "Las pantallas de este sitio son capturas de la aplicación con datos ficticios. El cumplimiento laboral y de protección de datos de cada empresa sigue siendo responsabilidad de esa empresa.",
+    "copia": "© 2026 {titular}",
+    "revision": "Última revisión del contenido: 17 de diciembre de 2026."
   },
   "inicio": {
     "titulo": "Inicio",
-    "descripcion": "Fichaje de un toque que funciona sin cobertura y deja un registro que un tercero puede comprobar. Producto en construcción con programa de pilotos.",
-    "heroTitulo": "La prueba de que el trabajo se hizo",
-    "heroTexto": "Un toque para fichar, con o sin cobertura, y un registro que la empresa, su cliente y el propio trabajador pueden revisar.",
-    "estadoTitulo": "Estado del proyecto",
-    "estadoTexto": "El producto está en construcción. Lo que describe este sitio es lo diseñado, no un servicio en funcionamiento, y todavía no hay empresas que lo usen. Buscamos las primeras empresas para un programa de pilotos.",
-    "lineasTitulo": "Activa solo lo que tu operación necesita",
-    "lineasTexto": "Cada línea se enciende o se apaga por cliente. Todas escriben en el mismo registro de evidencia, de modo que una ronda, una orden o un turno quedan ligados a quién estuvo, dónde y cuándo.",
-    "paraQuienTitulo": "Tres personas, tres preguntas",
-    "paraQuien": [
+    "descripcion": "Fichaje con QR, GPS, foto o PIN, cuadrantes, ausencias, nómina, rondas, activos y partes de visita con informe al cliente. Gratis hasta 5 trabajadores.",
+    "heroTitulo": "Control horario y partes de trabajo para quien trabaja fuera de la oficina",
+    "heroTexto": "Tus equipos fichan con un toque, con o sin cobertura. Tú ves quién está en cada centro, planificas la semana, cierras la nómina y mandas al cliente un informe de cada visita. Gratis hasta 5 trabajadores.",
+    "heroAlt": "Cuadrante semanal de la consola con turnos por persona y por puesto",
+    "heroMovilAlt": "Pantalla de fichaje en el móvil con el botón de fichar entrada",
+    "hechos": [
       {
-        "titulo": "La empresa de servicios",
-        "pregunta": "¿Cómo demuestro a mi cliente que el servicio se prestó?",
-        "respuesta": "Con informes por centro que dicen qué respaldo tiene cada registro y por qué."
+        "valor": "0",
+        "unidad": "€",
+        "texto": "hasta 5 trabajadores y 1 centro, sin tarjeta"
       },
       {
-        "titulo": "Su cliente final",
-        "pregunta": "¿Puedo comprobarlo sin fiarme solo de un papel?",
-        "respuesta": "Con un paquete de evidencia que se verifica fuera del sistema que lo generó."
+        "valor": "1,49",
+        "unidad": "€",
+        "texto": "por trabajador y mes en el plan Esencial, sin IVA",
+        "decimales": 2
       },
       {
-        "titulo": "El asesor o la asesora",
-        "pregunta": "¿Promete algo que no puede cumplir?",
-        "respuesta": "Los límites están escritos y el cumplimiento sigue siendo de la empresa cliente."
+        "valor": "6",
+        "unidad": "",
+        "texto": "formas de fichar: app, QR, PIN, llave del teléfono, placa NFC y tarjeta"
+      },
+      {
+        "valor": "10",
+        "unidad": "meses",
+        "texto": "es lo que pagas por un año con la modalidad anual"
       }
     ],
-    "limitesTitulo": "Lo que {nombre} no hace",
-    "limitesTexto": "Preferimos decirlo antes de que nadie lo pregunte.",
-    "limites": [
-      "No impide que un compañero fiche por otro ni que alguien preste su móvil. Lo dificulta y lo señala para revisión.",
-      "No hace seguimiento continuo de la posición. Solo la registra al fichar, y se puede fichar sin ella.",
-      "No usa biometría propia por defecto ni guarda plantillas biométricas.",
-      "No puntúa ni ordena a las personas. Ninguna decisión sobre un trabajador es automática.",
-      "No sustituye a tu asesoría ni certifica el cumplimiento de ninguna norma.",
-      "No garantiza que un tribunal o la Inspección acepten el registro como prueba."
+    "recorridoTitulo": "Un recorrido por la aplicación",
+    "recorridoTexto": "Son capturas reales de la consola y del móvil, con una empresa de limpieza ficticia. Pulsa una pestaña o deja que avance sola.",
+    "recorridoAria": "Pantallas de la aplicación",
+    "recorridoVer": "Ver este módulo",
+    "recorridoPausa": "Pausar el recorrido automático",
+    "recorridoSeguir": "Reanudar el recorrido automático",
+    "recorrido": [
+      {
+        "id": "fichaje",
+        "pestana": "Fichaje",
+        "titulo": "Fichar con un toque, con la prueba que cada empresa decide",
+        "texto": "Cada sede elige qué métodos acepta, si pide foto o firma y si debe estar dentro de su zona. El trabajador recibe un recibo con código al fichar.",
+        "imagen": "fichaje-politica",
+        "alt": "Pantalla de política de fichaje: métodos aceptados, foto, firma, rotación del código QR y PIN"
+      },
+      {
+        "id": "cuadrantes",
+        "pestana": "Cuadrantes",
+        "titulo": "La semana de todos en una sola rejilla",
+        "texto": "Turnos por persona y puesto, huecos por cubrir y reglas de descanso. Al publicar, cada trabajador ve su turno en el móvil.",
+        "imagen": "cuadrante",
+        "alt": "Cuadrante semanal con turnos de limpieza por persona"
+      },
+      {
+        "id": "ausencias",
+        "pestana": "Ausencias",
+        "titulo": "Saldos de vacaciones y permisos al día",
+        "texto": "Cada persona tiene su saldo, con lo acreditado, lo tomado y lo planificado. Las solicitudes se aprueban desde la consola.",
+        "imagen": "ausencias",
+        "alt": "Pantalla de ausencias con el saldo de vacaciones de cada persona"
+      },
+      {
+        "id": "nomina",
+        "pestana": "Nómina",
+        "titulo": "Las variables del mes, listas para tu gestoría",
+        "texto": "Horas ordinarias, extra, nocturnas y festivas por persona, con el perfil de exportación que tu gestoría prefiera.",
+        "imagen": "nomina-variables",
+        "alt": "Variables de nómina por persona y exportación a la gestoría"
+      },
+      {
+        "id": "rondas",
+        "pestana": "Rondas",
+        "titulo": "Informes de ronda que el cliente puede comprobar",
+        "texto": "Cada lectura de un punto de control queda en el libro. El informe lleva una huella y un enlace de solo lectura.",
+        "imagen": "rondas-informe",
+        "alt": "Informe de una ronda de vigilancia con cumplimiento, lecturas y verificación de la huella"
+      },
+      {
+        "id": "activos",
+        "pestana": "Activos",
+        "titulo": "Inventario, préstamos y partes de avería",
+        "texto": "Cada herramienta tiene su código QR. Se anota quién la lleva, quién la devuelve y qué se rompió.",
+        "imagen": "activos-inventario",
+        "alt": "Inventario de herramientas y maquinaria con estado y ubicación"
+      },
+      {
+        "id": "partes",
+        "pestana": "Visitas",
+        "titulo": "La agenda de visitas por cliente e inmueble",
+        "texto": "Programación recurrente, ruta del día en el móvil y un informe final con fotos, tareas y firma del cliente.",
+        "imagen": "visitas-agenda",
+        "alt": "Agenda de visitas programadas por inmueble, servicio y técnico"
+      },
+      {
+        "id": "rentabilidad",
+        "pestana": "Rentabilidad",
+        "titulo": "Cuánto cuesta y cuánto factura cada cliente",
+        "texto": "Las horas fichadas se imputan a cada servicio. Con el coste por hora y lo facturado, ves el margen.",
+        "imagen": "rentabilidad",
+        "alt": "Informe de rentabilidad por cliente con horas, coste de personal, ingreso y margen"
+      }
     ],
-    "pilotoTitulo": "Buscamos las primeras empresas piloto",
-    "pilotoTexto": "Empresas de servicios de campo con varios centros, empezando por limpieza. Probaremos juntos el fichaje de un toque, con datos ficticios hasta que el sistema esté probado.",
-    "pilotoCta": "Ver el programa de pilotos",
+    "sectoresTitulo": "Pensado para servicios de campo",
+    "sectoresTexto": "Empresas con equipos repartidos en varios centros, clientes que piden pruebas y turnos que cambian cada semana.",
+    "sectoresVer": "Ver el sector",
+    "sinRedTitulo": "Fichar sin cobertura también funciona",
+    "sinRedTexto": "En un sótano, un garaje o una nave no siempre hay señal. El fichaje se guarda cifrado en el móvil, con su recibo, y se envía solo cuando vuelve la conexión. Prueba la maqueta: ficha una entrada y activa «Simular sin red».",
     "maqueta": {
-      "rotulo": "Maqueta ilustrativa con datos ficticios",
+      "rotulo": "Maqueta interactiva con datos ficticios",
       "saludo": "Hola, Lucía (trabajadora ficticia)",
       "sede": "Centro de ejemplo, vestíbulo norte",
       "conRed": "Con red",
@@ -262,43 +329,40 @@
       "anuncioEntrada": "Entrada fichada a las",
       "anuncioSalida": "Salida fichada a las"
     },
-    "familiaTitulo": "Tres capas que trabajan juntas",
-    "familiaTexto": "{marca} se compone de capas que trabajan juntas. Cada empresa activa solo las líneas y los módulos que necesita, y apaga el resto.",
-    "familia": [
+    "sinRedDemoTitulo": "Una ronda en un sótano sin señal",
+    "verOtraVez": "Ver otra vez",
+    "sinRedNota": "Sin red, la app dice «guardado, pendiente de envío». No dice «validado» hasta que el servidor lo comprueba.",
+    "sinRedMovil": "En el móvil",
+    "sinRedServidor": "En el servidor",
+    "sinRedCorte": "Sin señal desde las 10:15",
+    "sinRedVuelta": "Señal recuperada a las 10:22",
+    "sinRedPendiente": "pendiente de envío",
+    "sinRedEnviado": "enviado 10:22",
+    "sinRedRecibido": "recibido 10:22",
+    "sinRedRotulo": "Ilustración con datos ficticios",
+    "sinRedPuntos": [
       {
-        "nombre": "Flow",
-        "rol": "Núcleo de operación",
-        "texto": "Fichajes, órdenes de servicio, recursos, asignación de tareas y descarga de manuales y PDF para trabajar sin red."
+        "punto": "Punto 3",
+        "lugar": "Sótano −1",
+        "hora": "10:15",
+        "recibo": "K7-4Q2"
       },
       {
-        "nombre": "Pulse",
-        "rol": "Monitorización",
-        "texto": "Panel del día, geocercas que solo miran al fichar, alertas, rutas del día y estado de los terminales."
+        "punto": "Punto 4",
+        "lugar": "Sala de bombas",
+        "hora": "10:18",
+        "recibo": "M2-8XD"
       },
       {
-        "nombre": "Veritas",
-        "rol": "Seguridad y auditoría",
-        "texto": "Registro de solo añadir con huellas encadenadas, claves ligadas a cada dispositivo y actas de servicio firmadas."
+        "punto": "Punto 5",
+        "lugar": "Garaje",
+        "hora": "10:21",
+        "recibo": "T9-3LH"
       }
     ],
-    "modulosTitulo": "Módulos que cada cliente enciende o apaga",
-    "modulos": [
-      "Placa NFC y credenciales físicas",
-      "Asistente sobre manuales locales",
-      "Registro de visitantes y accesos",
-      "Cuadrantes y ausencias",
-      "Pases temporales de 1 a 24 horas"
-    ],
-    "metodosTitulo": "Métodos de presencia intercambiables",
-    "metodos": [
-      "Código QR",
-      "Placa NFC",
-      "Tarjeta con terminal",
-      "Llave de acceso",
-      "Corroboración externa"
-    ],
-    "cadenaTitulo": "Cada evento lleva la huella del anterior",
-    "cadenaTexto": "Si alguien cambiara un evento antiguo, todas las huellas posteriores dejarían de coincidir y el verificador independiente lo vería.",
+    "sinRedResumen": "Tres lecturas enviadas, ninguna duplicada",
+    "cadenaTitulo": "Un registro que no se reescribe sin que se note",
+    "cadenaTexto": "Cada evento guarda la huella del anterior, calculada en el servidor con SHA-256. Si alguien cambiara un evento antiguo, las huellas posteriores dejarían de coincidir. Pulsa el botón y míralo.",
     "cadenaRotulo": "Ilustración con datos ficticios",
     "cadenaEventos": [
       {
@@ -322,159 +386,14 @@
         "lugar": "Vestíbulo norte"
       }
     ],
-    "sinRedTitulo": "En el sótano no hay señal y la ronda sigue",
-    "sinRedTexto": "Cada lectura queda cifrada en el teléfono con su recibo. Cuando vuelve la conexión se envía sola, con reintentos que no duplican nada.",
-    "sinRedRotulo": "Ilustración con datos ficticios",
-    "cifrasTitulo": "Cifras del propio proyecto, no de clientes",
-    "cifrasTexto": "Son resultados de las pruebas internas del repositorio. No miden clientes, porque todavía no hay empresas que lo usen.",
-    "cifras": [
-      {
-        "valor": "1.123",
-        "etiqueta": "comprobaciones automáticas de la base de datos"
-      },
-      {
-        "valor": "66 de 66",
-        "etiqueta": "alteraciones de prueba detectadas en la subetapa de flujos"
-      },
-      {
-        "valor": "0",
-        "etiqueta": "cookies y herramientas de analítica en este sitio"
-      },
-      {
-        "valor": "0",
-        "etiqueta": "peticiones a dominios de terceros al cargar una página"
-      }
-    ],
-    "diaAria": "Un turno de ejemplo, hora a hora",
-    "diaNota": "Esta página sigue un turno de ejemplo, de las 08:02 a las 16:03. Todos los datos son ficticios.",
-    "hitos": {
-      "entrada": "Entrada",
-      "ronda": "Ronda",
-      "cuadrante": "Cuadrante",
-      "salida": "Salida"
-    },
-    "heroNotas": [
-      {
-        "titulo": "Sin cobertura",
-        "texto": "El fichaje se guarda en el teléfono y se envía al recuperar la conexión."
-      },
-      {
-        "titulo": "Posición",
-        "texto": "Solo se toma en el instante de fichar. No hay seguimiento continuo."
-      },
-      {
-        "titulo": "Registro propio",
-        "texto": "Cada persona ve y descarga sus propios fichajes."
-      }
-    ],
-    "panelAlt": "Panel del supervisor con la cobertura por sede, las entradas sin salida, la garantía por zona y la cola de revisión de eventos.",
-    "panelPie": "Panel del supervisor de presencia. Maqueta de diseño con datos sintéticos.",
-    "verOtraVez": "Ver otra vez",
-    "sinRedNota": "Sin red, la app dice «guardado, pendiente de envío». Nunca dice «validado» antes de que el servidor lo compruebe.",
-    "sinRedMovil": "En el móvil",
-    "sinRedServidor": "En el servidor",
-    "sinRedCorte": "Sin señal desde las 10:15",
-    "sinRedVuelta": "Señal recuperada a las 10:22",
-    "sinRedPendiente": "pendiente de envío",
-    "sinRedEnviado": "enviado 10:22",
-    "sinRedRecibido": "recibido 10:22",
-    "sinRedPuntos": [
-      {
-        "punto": "Punto 3",
-        "lugar": "Sótano −1",
-        "hora": "10:15",
-        "recibo": "K7-4Q2"
-      },
-      {
-        "punto": "Punto 4",
-        "lugar": "Sala de bombas",
-        "hora": "10:18",
-        "recibo": "M2-8XD"
-      },
-      {
-        "punto": "Punto 5",
-        "lugar": "Garaje",
-        "hora": "10:21",
-        "recibo": "T9-3LH"
-      }
-    ],
-    "sinRedResumen": "3 lecturas, 3 recibos, ningún duplicado",
-    "cuadranteTitulo": "Un hueco el jueves, cubierto a mediodía",
-    "cuadranteTexto": "La supervisora mueve un turno del viernes, donde sobra una persona, al jueves. La cobertura de la sede se recalcula y las reglas de descanso avisan si el cambio las roza.",
-    "cuadranteNota": "Los avisos son orientativos. No certifican el cumplimiento de la ley ni del convenio, y la decisión es de la empresa.",
-    "cuadranteRotulo": "Ilustración con datos ficticios",
-    "cuadranteSede": "Sede A, semana de ejemplo",
-    "cuadranteDias": [
-      "Lun",
-      "Mar",
-      "Mié",
-      "Jue",
-      "Vie"
-    ],
-    "cuadranteFilas": [
-      {
-        "nombre": "Trab. 003",
-        "turnos": [
-          "M",
-          "M",
-          "M",
-          "M",
-          "M"
-        ]
-      },
-      {
-        "nombre": "Trab. 007",
-        "turnos": [
-          "T",
-          "T",
-          "T",
-          "T",
-          "T"
-        ]
-      },
-      {
-        "nombre": "Trab. 012",
-        "turnos": [
-          "T",
-          "T",
-          "",
-          "",
-          "T"
-        ]
-      },
-      {
-        "nombre": "Trab. 019",
-        "turnos": [
-          "",
-          "M",
-          "T",
-          "",
-          "T"
-        ]
-      }
-    ],
-    "cuadranteTurnos": {
-      "M": "Mañana",
-      "T": "Tarde"
-    },
-    "cuadranteCobertura": "Cobertura de tarde",
-    "cuadranteAntes": [
-      "2/2",
-      "2/2",
-      "2/2",
-      "1/2",
-      "3/2"
-    ],
-    "cuadranteDespues": [
-      "2/2",
-      "2/2",
-      "2/2",
-      "2/2",
-      "2/2"
-    ],
-    "cuadranteHueco": "Hueco: falta 1 persona el jueves por la tarde",
-    "cuadranteCubierto": "Jueves cubierto. Descanso entre jornadas de 16 h, sin avisos",
-    "cuadranteMovido": "Trab. 019 pasa de la tarde del viernes a la del jueves",
+    "seguridadVer": "Cómo funciona la seguridad",
+    "preciosTitulo": "Precios por trabajador activo",
+    "preciosTexto": "Pagas por las personas que tienes de alta. Los precios son por mes y sin IVA.",
+    "preciosVer": "Ver todos los precios y la calculadora",
+    "porTrabajador": "por trabajador y mes",
+    "gratis": "Gratis",
+    "ctaTitulo": "Mira cómo quedaría con tu empresa",
+    "ctaTexto": "Cuéntanos cuántas personas y centros tienes. Te enseñamos la aplicación con datos de ejemplo y te decimos qué plan encaja.",
     "cadenaHoraAlterada": "10:45",
     "cadenaColumnas": {
       "hora": "Hora",
@@ -488,461 +407,581 @@
     "cadenaMal": "La ronda tiene otra huella y la incidencia ya no encaja con ella. Para ocultarlo habría que reescribir todos los eventos posteriores, y la copia del verificador seguiría sin coincidir.",
     "cadenaCambio": "cambió",
     "cadenaNoEncaja": "no encaja",
-    "cadenaNota": "Demostración con huellas SHA-256 calculadas al compilar esta página y recortadas a 8 caracteres. En el producto las calcula el servidor.",
-    "lineasApagada": "Desactivada por defecto"
+    "cadenaNota": "Demostración con huellas SHA-256 calculadas al compilar esta página y recortadas a 8 caracteres. En el producto las calcula el servidor."
   },
-  "lineas": [
-    {
-      "id": "l1",
-      "codigo": "L1",
-      "titulo": "Presencia y jornada",
-      "corto": "Fichaje de un toque con app, placa NFC o código, pausas y horas listas para la nómina.",
-      "detalle": "Entrada, pausa y salida con un botón grande que cambia de estado. Recibo con código corto en cada fichaje, estado de sincronización visible y aviso explícito de que no hay rastreo al cerrar el turno. Las horas, ausencias y pluses se exportan a tu sistema de nómina.",
-      "modulos": [
-        "Fichaje con app, placa NFC o código QR",
-        "Recibo del fichaje con código",
-        "Correcciones con motivo y aprobación",
-        "Exportación de horas a la nómina"
-      ],
-      "ejemplo": "Una limpiadora entra en un centro sin cobertura, ficha con la placa del vestíbulo y el móvil envía el evento al salir a la calle."
-    },
-    {
-      "id": "l2",
-      "codigo": "L2",
-      "titulo": "Rondas y puntos de control",
-      "corto": "Recorridos con puntos NFC, incidencias con foto y alarma si un servicio no empieza.",
-      "detalle": "Cada punto de control se lee con el móvil o la PDA. La ronda guarda orden, hora y nivel de garantía de cada lectura, y una no conformidad puede abrir una acción correctiva.",
-      "modulos": [
-        "Puntos de control NFC",
-        "Incidencias con foto y nota",
-        "Alarma de servicio no iniciado",
-        "No conformidad con acción correctiva"
-      ],
-      "ejemplo": "Un vigilante recorre doce puntos de un polígono y el responsable ve qué puntos faltan sin llamar a nadie."
-    },
-    {
-      "id": "l3",
-      "codigo": "L3",
-      "titulo": "Órdenes y mantenimiento",
-      "corto": "Órdenes de trabajo con pasos, manuales sin red, actas firmadas y horas por orden.",
-      "detalle": "El técnico recibe la orden con su lista de pasos y el manual descargado en el dispositivo. Cierra con firma del cliente y las horas quedan imputadas a la orden para exportarlas.",
-      "modulos": [
-        "Órdenes con lista de pasos",
-        "Manuales disponibles sin red",
-        "Actas con firma del técnico y del cliente",
-        "Caducidad de documentos con aviso"
-      ],
-      "ejemplo": "Una técnica revisa una caldera en un sótano, consulta el manual sin cobertura y cierra el acta con la firma del encargado."
-    },
-    {
-      "id": "l4",
-      "codigo": "L4",
-      "titulo": "Turnos y cuadrantes",
-      "corto": "Cuadrantes con reglas de descanso como datos, ausencias, vacaciones y suplencias.",
-      "detalle": "Una configuración estándar de turnos y descansos que el administrador ajusta por empresa y por centro. Los avisos de convenio son orientativos y no certifican cumplimiento.",
-      "modulos": [
-        "Cuadrantes por centro",
-        "Ausencias y vacaciones",
-        "Disponibilidad declarada por el trabajador",
-        "Pases temporales para suplencias de 1 a 24 horas"
-      ],
-      "ejemplo": "Falta una persona a las seis de la mañana y la encargada emite un pase temporal de ocho horas para la suplente."
-    },
-    {
-      "id": "l5",
-      "codigo": "L5",
-      "titulo": "Visitantes y accesos",
-      "corto": "Registro de visitas con código QR, pases y lista de quién está en el centro.",
-      "detalle": "La visita recibe un código, se registra en recepción o con su propio móvil desde la web ligera y aparece en la lista de presentes del centro.",
-      "modulos": [
-        "Invitación con código QR",
-        "Registro desde la web sin instalar nada",
-        "Lista de presentes por centro",
-        "Pases con caducidad"
-      ],
-      "ejemplo": "Un proveedor llega a una nave, escanea el código de la puerta y la recepcionista ve su entrada sin papel."
-    },
-    {
-      "id": "l6",
-      "codigo": "L6",
-      "titulo": "Seguridad y emergencias",
-      "corto": "Desactivada por defecto. No es una central de alarmas ni llama al 112.",
-      "detalle": "Está diseñada para el trabajador que va solo y para listas de evacuación, pero no entra en los pilotos y solo se activará tras su revisión legal y de seguridad.",
-      "modulos": [
-        "Desactivada por defecto",
-        "Fuera del programa de pilotos",
-        "Puerta de activación con revisión legal"
-      ],
-      "ejemplo": "Nota informativa: no se ofrece todavía."
-    }
-  ],
   "producto": {
     "titulo": "Producto",
-    "descripcion": "Las seis líneas de {marca}, los módulos que incluye cada una, la app nativa como canal principal y el hardware opcional.",
+    "descripcion": "Los módulos de la aplicación: fichaje, cuadrantes, ausencias, nómina, rondas, activos, partes de visita, pausas, rentabilidad, asistente y trabajo sin red.",
     "etiqueta": "Producto",
-    "h1": "Un registro de evidencia y seis líneas que se encienden por cliente",
-    "intro": "{marca} se organiza en líneas que tu empresa activa según su operación. Todas comparten la misma base: quién estuvo, dónde, cuándo y con qué respaldo. El primer piloto se centra en L1, presencia y jornada.",
-    "estadoLinea": "Diseñada, en construcción",
-    "estadoL6": "Desactivada por defecto",
-    "modulosTitulo": "Incluye",
-    "ejemploTitulo": "Ejemplo de campo",
-    "canalesEtiqueta": "Canales",
-    "canalesTitulo": "La app es el canal principal. La web ligera, para lo puntual",
-    "canales": [
+    "h1": "Once módulos que escriben en el mismo registro",
+    "intro": "Cada módulo se activa según tu plan. Todos comparten personas, centros y un único libro de eventos, de modo que un fichaje, una ronda o una visita quedan ligados a quién estuvo, dónde y cuándo.",
+    "indice": "Módulos",
+    "enPlan": "Incluido desde el plan",
+    "movilEtiqueta": "En el móvil",
+    "consolaEtiqueta": "En la consola",
+    "ctaTitulo": "¿Qué módulos necesita tu empresa?",
+    "ctaTexto": "Dinos cómo trabajáis y te recomendamos el plan más barato que lo cubre.",
+    "modulos": [
       {
-        "titulo": "App nativa para todo el equipo",
-        "texto": "Una sola app para iPhone, Android, tabletas y PDAs rugerizadas en modo quiosco. Es la que aporta claves en el propio hardware, NFC completo y funcionamiento sin red."
+        "id": "fichaje",
+        "titulo": "Fichaje",
+        "plan": "Esencial",
+        "texto": "El trabajador ficha desde la sesión de la app, escaneando el QR de la sede, con la llave del teléfono, con un PIN en una tableta compartida o con una placa NFC. Cada sede decide qué acepta y qué prueba pide.",
+        "puntos": [
+          "QR de la sede que cambia cada pocos minutos, para que una foto del código no sirva.",
+          "Foto y firma manuscrita opcionales, con la conservación que configures.",
+          "La posición se toma solo al fichar. El servidor responde «dentro», «fuera» o «desconocida» y se descarta la coordenada exacta.",
+          "Recibo con código en el móvil en cuanto se guarda el fichaje.",
+          "Para quien no tiene móvil personal, quiosco con PIN en una tableta."
+        ],
+        "imagen": "fichaje-politica",
+        "alt": "Política de fichaje de una sede con métodos aceptados, foto, firma y rotación del código QR",
+        "movil": "m-fichaje",
+        "movilAlt": "Pantalla de fichaje del móvil con los métodos disponibles"
       },
       {
-        "titulo": "Web ligera cuando hace falta",
-        "texto": "Para el primer acceso sin instalar nada, la visita que escanea un código, el portal en un ordenador de oficina y el verificador público del paquete de evidencia."
+        "id": "cuadrantes",
+        "titulo": "Cuadrantes",
+        "plan": "Profesional",
+        "texto": "Una rejilla semanal por centro, con un turno para cada persona y puesto. Detecta huecos, avisa cuando no se respeta el descanso y publica la semana con una versión y una huella.",
+        "puntos": [
+          "Plantillas de semana y rotaciones, y copia de una semana a otra.",
+          "Necesidades de personal por franja y propuesta de cuadrante.",
+          "Contadores de horas por persona, con bolsa de horas y anualización.",
+          "Ofertas e intercambios de turno entre compañeros, con aprobación."
+        ],
+        "imagen": "cuadrante",
+        "alt": "Cuadrante semanal con turnos por persona y puesto",
+        "movil": "m-turnos",
+        "movilAlt": "Planificación semanal en el móvil de una trabajadora"
       },
       {
-        "titulo": "Hardware opcional",
-        "texto": "Placas NFC para la pared, tarjetas y terminales fijos. Ningún aparato es obligatorio y el móvil personal nunca es la única vía: siempre hay una alternativa."
+        "id": "ausencias",
+        "titulo": "Ausencias y saldos",
+        "plan": "Profesional",
+        "texto": "Vacaciones, permisos y bajas con su saldo. El trabajador pide desde el móvil y quien supervisa aprueba o rechaza.",
+        "puntos": [
+          "Tipos de permiso propios, con devengo y festivos de cada centro.",
+          "Saldo de cada persona con lo acreditado, lo tomado y lo planificado.",
+          "El saldo se ve también en la pantalla de inicio del trabajador."
+        ],
+        "imagen": "ausencias",
+        "alt": "Saldos de vacaciones por persona",
+        "movil": "m-solicitudes",
+        "movilAlt": "Pantalla de solicitudes del trabajador en el móvil"
+      },
+      {
+        "id": "nomina",
+        "titulo": "Nómina y gestoría",
+        "plan": "Profesional",
+        "texto": "Cierras el mes desde la consola: la aplicación avisa de días pendientes y fichas incompletas, y prepara las variables de cada persona. La nómina legal la sigue haciendo tu gestoría o tu programa de nómina.",
+        "puntos": [
+          "Horas ordinarias, extra, nocturnas y festivas, días trabajados y ausencias por tipo.",
+          "Exportación a Excel o CSV con perfiles que ajustas por empresa: columnas, códigos de concepto y separador.",
+          "Hojas de horas en PDF que el trabajador firma con el dedo en el móvil, con seguimiento y firma en bloque.",
+          "Cálculo de finiquito parcial y envío de documentos a cada persona."
+        ],
+        "imagen": "nomina-variables",
+        "alt": "Variables de nómina por persona con exportación",
+        "movil": "m-hoja-firma",
+        "movilAlt": "Firma manuscrita de una hoja de horas en el móvil"
+      },
+      {
+        "id": "rondas",
+        "titulo": "Rondas de vigilancia",
+        "plan": "Completo",
+        "texto": "Defines puntos de control con QR impreso, placa NFC o lectura manual con foto, las rutas y su programación. El vigilante recorre la ronda con el móvil y cada lectura queda registrada.",
+        "puntos": [
+          "Seguimiento en vivo de rondas, con alertas de puntos no leídos.",
+          "Incidencias con foto y urgencia, que llegan al supervisor.",
+          "Informes en PDF y Excel con la huella del libro y un enlace de solo lectura para el cliente final, que puedes revocar."
+        ],
+        "imagen": "rondas-informe",
+        "alt": "Informe de ronda con cumplimiento, lecturas y verificación",
+        "movil": "m-ronda-firma",
+        "movilAlt": "Lectura de un punto de control en el móvil con firma"
+      },
+      {
+        "id": "activos",
+        "titulo": "Control de activos",
+        "plan": "Completo",
+        "texto": "Inventario de herramientas, maquinaria y consumibles con código QR. Se registra quién se lleva cada cosa, quién la devuelve y qué parte de avería se abre.",
+        "puntos": [
+          "Importación y exportación del inventario en Excel.",
+          "Préstamos con firma de quien entrega y de quien recibe, y aviso de préstamos vencidos.",
+          "Partes de avería con foto, urgencia e historial de cada elemento.",
+          "Almacén en el móvil con escáner de códigos."
+        ],
+        "imagen": "activos-inventario",
+        "alt": "Inventario de activos con estado y ubicación",
+        "movil": null,
+        "movilAlt": ""
+      },
+      {
+        "id": "partes",
+        "titulo": "Partes de visita",
+        "plan": "Completo",
+        "texto": "Para servicios que visitan inmuebles de clientes: piscinas, jardines, comunidades, mantenimiento. La visita se programa, el técnico la hace con una lista de tareas y el cliente recibe el informe.",
+        "puntos": [
+          "Clientes e inmuebles, servicios con lista de tareas y programación recurrente.",
+          "Ruta del día en el móvil, con llegada comprobada por posición.",
+          "Fotos de antes y después, lecturas y mediciones, incidencias y firma del cliente.",
+          "Informe con enlace público y PDF, con la huella del libro para verificarlo."
+        ],
+        "imagen": "visitas-agenda",
+        "alt": "Agenda de visitas por inmueble, servicio y técnico",
+        "movil": "m-visita-ruta",
+        "movilAlt": "Ruta del día de un técnico en el móvil"
+      },
+      {
+        "id": "pausas",
+        "titulo": "Pausas e incidencias",
+        "plan": "Esencial",
+        "texto": "El trabajador pausa y reanuda desde el fichaje, con un motivo. La consola reúne cada día lo que requiere atención y calcula las horas netas.",
+        "puntos": [
+          "Máximo de pausa, si es pagada y descanso mínimo, configurables.",
+          "Avisos de pausa excedida, fichaje fuera de zona, entrada no fichada y duplicados.",
+          "Justificar o resolver cada incidencia, con constancia de quién y cuándo."
+        ],
+        "imagen": "incidencias",
+        "alt": "Incidencias del día agrupadas por sede",
+        "movil": "m-pausa",
+        "movilAlt": "Botón de pausa en el fichaje del móvil"
+      },
+      {
+        "id": "rentabilidad",
+        "titulo": "Rentabilidad por cliente",
+        "plan": "Completo",
+        "texto": "Las horas fichadas y los turnos publicados se imputan a clientes y servicios. Con el coste por hora y lo facturado, la aplicación calcula el margen y avisa de desviaciones.",
+        "puntos": [
+          "Informe por cliente, servicio, sede y mes, con detalle por persona.",
+          "Aviso de horas sin imputar a ningún servicio.",
+          "Exportación a Excel y PDF. Tú decides quién puede ver los márgenes."
+        ],
+        "imagen": "rentabilidad",
+        "alt": "Rentabilidad por cliente con coste, ingreso y margen",
+        "movil": null,
+        "movilAlt": ""
+      },
+      {
+        "id": "asistente",
+        "titulo": "Base de conocimiento y asistente",
+        "plan": "Esencial",
+        "texto": "Tu empresa sube sus procedimientos y la aplicación incluye una biblioteca de procedimientos de limpieza, mantenimiento y seguridad. El asistente responde con ellos y cita siempre la fuente.",
+        "puntos": [
+          "Procedimientos que se asignan a una sede, un puesto o una tarea.",
+          "Lo descargado se lee sin conexión en el móvil.",
+          "El asistente avisa de que puede equivocarse y no cambia nada por su cuenta.",
+          "La búsqueda externa del asistente es opcional y está en el plan Completo, con un límite diario."
+        ],
+        "imagen": "asistente",
+        "alt": "Asistente respondiendo con fuentes a una pregunta sobre limpiar un suelo mojado",
+        "movil": null,
+        "movilAlt": ""
+      },
+      {
+        "id": "sin-red",
+        "titulo": "Trabajo sin red",
+        "plan": "Esencial",
+        "texto": "La aplicación está pensada para sitios con poca señal. Lo que fichas y lo que pides se guarda cifrado en el móvil y se envía al volver la conexión, sin duplicados.",
+        "puntos": [
+          "Aviso claro de que no hay conexión y de lo que queda pendiente.",
+          "Envío con reintentos que no repiten registros.",
+          "Los manuales descargados y la planificación se pueden consultar sin red."
+        ],
+        "imagen": null,
+        "alt": "",
+        "movil": "m-sin-red",
+        "movilAlt": "Pantalla de inicio con el aviso de falta de conexión"
       }
     ],
-    "opcionalesEtiqueta": "Módulos opcionales",
-    "opcionalesTitulo": "Funciones de monitorización: apagadas por defecto y con compuertas",
-    "opcionalesTexto": "Algunas empresas piden funciones que afectan más a las personas. Se construyen como módulos aparte, apagados por defecto, que tu empresa solo puede activar tras cumplir unas compuertas de cumplimiento. Si se ofrecen o no se decidirá con revisión legal.",
-    "opcionales": [
-      "Verificación biométrica en el propio teléfono: {nombre} no recibe ni guarda plantillas.",
-      "Pulso de ánimo voluntario, declarado por cada persona y mostrado solo de forma agregada.",
-      "Registro de tiempo por tarea dentro de la propia app, visible para el trabajador."
-    ],
-    "compuertasTitulo": "Compuertas antes de activar un módulo",
-    "compuertas": [
-      "Aviso previo al trabajador en lenguaje llano",
-      "Constancia de información o consulta a la representación",
-      "Evaluación de impacto marcada como hecha",
-      "Supervisión humana de cualquier salida que afecte a una persona",
-      "Derecho del trabajador a ver lo que se calcula de él"
-    ],
-    "capasTitulo": "Tres capas debajo de todo",
-    "capas": [
-      {
-        "nombre": "Flow",
-        "texto": "Fichajes, órdenes, recursos y descarga de manuales para trabajar sin red."
-      },
-      {
-        "nombre": "Pulse",
-        "texto": "Panel del día, geocercas solo al fichar, alertas y estado de los terminales."
-      },
-      {
-        "nombre": "Veritas",
-        "texto": "Registro de solo añadir, claves por dispositivo y actas de servicio firmadas."
-      }
-    ],
-    "figuraPie": "Maqueta de diseño con datos sintéticos. No es una captura de un servicio en funcionamiento.",
-    "figuras": {
-      "l1": "Panel del supervisor de presencia: cobertura por sede, entradas sin salida, garantía por zona y cola de revisión.",
-      "l1movil": "Tres pantallas del móvil del operario: fichar con la placa con red, fichar sin red y el registro propio.",
-      "l2": "Panel de rondas: estado de cada ronda del turno, línea de tiempo de los puntos y alertas con su motivo.",
-      "l3": "Panel de órdenes y mantenimiento con el estado de cada orden.",
-      "l4": "Panel de turnos: cobertura de huecos por sede y turno, cruce del plan con los fichajes y avisos de cuadrante.",
-      "l5": "Panel de visitantes y accesos con la lista de quién está en el centro.",
-      "l6": "Panel de la línea de seguridad y emergencias, desactivada por defecto."
-    },
-    "movilTitulo": "El móvil del operario"
-  },
-  "comoFunciona": {
-    "titulo": "Cómo funciona",
-    "descripcion": "El recorrido de la evidencia: fichar, guardar sin red, enviar, registro íntegro, paquete y verificador independiente. Niveles de garantía explicados en llano.",
-    "etiqueta": "Cómo funciona",
-    "h1": "De un toque en la pared a una evidencia que cualquiera puede comprobar",
-    "intro": "Cada fichaje recorre seis pasos. En ninguno hace falta confiar en la palabra de una sola parte.",
-    "flujo": [
-      {
-        "titulo": "Fichar",
-        "texto": "Toque en la app, lectura de una placa NFC o código del centro. El dispositivo está registrado con una clave propia."
-      },
-      {
-        "titulo": "Guardar sin red",
-        "texto": "El evento se guarda cifrado en el dispositivo con un recibo y un código corto que la persona puede consultar."
-      },
-      {
-        "titulo": "Enviar",
-        "texto": "Al volver la conexión se envía solo, con reintentos que no duplican nada. La hora válida la pone el servidor."
-      },
-      {
-        "titulo": "Registro íntegro",
-        "texto": "El servidor encadena cada evento con el anterior mediante una huella. Si alguien cambiara un dato después, se notaría."
-      },
-      {
-        "titulo": "Paquete de evidencia",
-        "texto": "La empresa exporta los eventos de un periodo con sus huellas y el nivel de garantía de cada uno."
-      },
-      {
-        "titulo": "Verificador independiente",
-        "texto": "Un tercero comprueba el paquete con un verificador abierto, sin acceso a {nombre} ni a la cuenta de la empresa."
-      }
-    ],
-    "nivelesEtiqueta": "Niveles de garantía",
-    "nivelesTitulo": "Cada registro dice cuánto respaldo tiene y por qué",
-    "nivelesTexto": "Un nivel alto no declara la verdad de un hecho: dice con qué factores se obtuvo. La empresa elige el nivel por zona.",
-    "niveles": [
-      {
-        "nombre": "Esencial",
-        "resumen": "Para la mayoría de centros",
-        "texto": "La app registrada en el móvil y un código o la posición en el instante de fichar. Sin hardware ni coste extra.",
-        "cubre": "Quién fichó y desde qué dispositivo registrado.",
-        "deja": "No impide que alguien preste su móvil."
-      },
-      {
-        "nombre": "Reforzado",
-        "resumen": "Cuando el cliente exige más",
-        "texto": "Se añade una placa NFC en el centro que firma cada toque. Hay que estar delante de la placa para fichar.",
-        "cubre": "Que el dispositivo estuvo junto a la placa del centro.",
-        "deja": "No impide que un compañero fiche con el móvil de otro."
-      },
-      {
-        "nombre": "Crítico",
-        "resumen": "Para servicios con máxima exigencia",
-        "texto": "Terminal fijo o nodo en el centro con reloj fiable y claves en hardware, además de la placa.",
-        "cubre": "Lugar, hora y aparato con varios factores independientes.",
-        "deja": "La colusión entre personas sigue siendo posible."
-      }
-    ],
-    "sinRedTitulo": "Qué pasa sin red",
-    "sinRed": [
-      {
-        "situacion": "Sótano sin cobertura",
-        "que": "Se ficha igual. El evento queda guardado y cifrado en el dispositivo."
-      },
-      {
-        "situacion": "La red vuelve",
-        "que": "Se envía solo. El recibo pasa de «guardado» a «enviado» con la hora."
-      },
-      {
-        "situacion": "El móvil se apaga antes de enviar",
-        "que": "El evento sigue en el dispositivo y se envía al encenderlo."
-      },
-      {
-        "situacion": "Un dispositivo se pierde",
-        "que": "La empresa lo revoca: el servidor rechaza sus envíos y se borran los datos de la app al reconectar."
-      }
-    ],
-    "panelTitulo": "Lo que ve el supervisor",
-    "panelTexto": "Una cola de revisión con lo que necesita atención, no una vigilancia de cada minuto.",
-    "cubre": "Cubre",
-    "deja": "Deja abierto",
-    "colSituacion": "Situación",
-    "colQue": "Qué ocurre"
-  },
-  "seguridad": {
-    "titulo": "Seguridad y privacidad",
-    "descripcion": "Principios de {marca}: no puntúa a personas, posición solo al fichar, el trabajador ve y se lleva su registro, sin biometría propia, datos en la UE y límites declarados.",
-    "etiqueta": "Seguridad y privacidad",
-    "h1": "Diseñado para proteger la evidencia sin vigilar a las personas",
-    "intro": "Estos principios forman parte del diseño. Algunos ningún interruptor los puede apagar.",
-    "principios": [
-      {
-        "titulo": "No puntúa a personas",
-        "texto": "Por defecto, {nombre} no puntúa ni ordena a trabajadores, y ninguna decisión sobre una persona es automática."
-      },
-      {
-        "titulo": "Posición solo al fichar",
-        "texto": "Sin seguimiento continuo. La posición se toma en el instante del fichaje, y se puede fichar sin ella."
-      },
-      {
-        "titulo": "El trabajador ve su registro",
-        "texto": "Cada persona consulta sus fichajes y descarga su copia cuando quiere, sin pedir permiso a nadie."
-      },
-      {
-        "titulo": "Sin biometría propia",
-        "texto": "{nombre} no captura ni guarda datos biométricos. El desbloqueo del teléfono se queda en el teléfono."
-      },
-      {
-        "titulo": "Datos en la Unión Europea",
-        "texto": "El servicio se diseña para alojar los datos en servidores de la UE, con los datos de cada cliente separados en la base de datos."
-      },
-      {
-        "titulo": "La evidencia no se reescribe",
-        "texto": "Ninguna función automática altera un evento registrado. Las correcciones se añaden con motivo y autor."
-      }
-    ],
-    "tecnicoTitulo": "Cómo se protege",
-    "tecnico": [
-      {
-        "titulo": "Separación por cliente",
-        "texto": "Cada fila de datos pertenece a un cliente y la base de datos impone la separación en cada consulta."
-      },
-      {
-        "titulo": "Dispositivos registrados",
-        "texto": "Cada terminal tiene su propia clave. Las peticiones de un dispositivo no registrado o revocado se rechazan."
-      },
-      {
-        "titulo": "Revocación inmediata",
-        "texto": "Un administrador puede revocar un dispositivo al momento. En un móvil personal solo se borran los datos de la app."
-      },
-      {
-        "titulo": "Documentos con huella",
-        "texto": "Los manuales se guardan cifrados y su huella se anota para detectar cualquier alteración."
-      }
-    ],
-    "responsabilidadTitulo": "Quién responde de qué",
-    "responsabilidad": "La empresa cliente es la responsable del tratamiento de los datos de su plantilla y {nombre} actúa como encargado. La empresa informa a sus trabajadores y a su representación, y ofrece una alternativa real al móvil personal. El cumplimiento es responsabilidad de la empresa cliente.",
-    "noPuedeTitulo": "Lo que {nombre} no puede garantizar",
-    "noPuede": [
-      "Todavía no hay auditoría externa ni prueba de intrusión. Se harán antes de tratar datos reales, y no se anunciarán hasta tenerlas.",
-      "No se puede impedir del todo el préstamo voluntario del móvil ni la colusión entre personas.",
-      "La aceptación del registro ante un tribunal o la Inspección no depende de {nombre}.",
-      "Los avisos de convenio y de descanso son orientativos."
-    ]
+    "tituloMeta": "Módulos de fichaje, cuadrantes, nómina y rondas"
   },
   "sectores": {
-    "titulo": "Soluciones por sector",
-    "descripcion": "Cómo encaja {marca} en limpieza, mantenimiento, seguridad, instalaciones y servicios profesionales. Hipótesis de uso pendientes de validar con pilotos.",
+    "titulo": "Sectores",
+    "descripcion": "Cómo usan {marca} las empresas de limpieza, mantenimiento, vigilancia y servicios profesionales: fichaje, cuadrantes, rondas, partes y horas por cliente.",
     "etiqueta": "Sectores",
-    "h1": "Pensado para quien trabaja en el centro del cliente",
-    "intro": "La limpieza con varios centros es el primer caso que queremos validar, no el límite del producto. Estos son casos de uso diseñados, que el programa de pilotos debe confirmar.",
-    "aviso": "Hipótesis de uso: ninguna empresa de estos sectores ha validado todavía el producto.",
+    "h1": "Cuatro oficios, la misma necesidad de demostrar el trabajo",
+    "intro": "Los módulos se combinan según el servicio. Esto es lo que suele hacer cada sector con la aplicación.",
+    "aviso": "Son descripciones de uso. Todavía no publicamos casos de clientes.",
+    "modulosEtiqueta": "Módulos que más usa",
     "lista": [
       {
         "id": "limpieza",
         "titulo": "Limpieza",
-        "dolor": "Muchos centros, turnos de madrugada, plantilla que rota y clientes que piden pruebas del servicio.",
-        "como": [
-          "Fichaje con placa NFC en cada centro",
-          "Suplencias con pase temporal",
-          "Informe mensual por centro para el cliente"
+        "imagen": "sector-limpieza",
+        "alt": "Ilustración de un equipo de limpieza en el vestíbulo de un edificio",
+        "texto": "Un contrato de limpieza suele repartir muchas personas en pocos turnos y muchos centros. El problema diario es saber quién entró, quién falta y cubrir el hueco antes de que lo note el cliente.",
+        "puntos": [
+          "Fichaje por QR en cada centro, con foto si el cliente la pide.",
+          "Cuadrante semanal con huecos visibles y turnos que se ofrecen a los compañeros.",
+          "Listas de tareas con foto obligatoria para las zonas que el cliente revisa.",
+          "Horas por centro frente a lo facturado."
         ],
-        "lineas": "L1, L4"
+        "modulos": [
+          "Fichaje",
+          "Cuadrantes",
+          "Ausencias",
+          "Rentabilidad"
+        ],
+        "corto": "Muchas personas, pocos turnos y varios centros: saber quién entró y cubrir el hueco a tiempo."
       },
       {
         "id": "mantenimiento",
-        "titulo": "Mantenimiento técnico",
-        "dolor": "Revisiones periódicas en sótanos y cuartos técnicos sin cobertura, con actas que hay que firmar.",
-        "como": [
-          "Órdenes con lista de pasos",
-          "Manuales descargados en el dispositivo",
-          "Actas con firma y horas por orden"
+        "titulo": "Mantenimiento",
+        "imagen": "sector-mantenimiento",
+        "alt": "Ilustración de un técnico revisando una sala de bombas de piscina con una tableta",
+        "texto": "Piscinas, jardines, ascensores o instalaciones: el técnico visita inmuebles de otros. Lo que paga el servicio es el parte, con lo que se hizo y lo que se encontró.",
+        "puntos": [
+          "Agenda de visitas recurrentes por inmueble y servicio.",
+          "Parte con tareas, fotos de antes y después, mediciones y firma del cliente.",
+          "Informe al cliente por enlace o PDF, sin que el técnico redacte nada.",
+          "Inventario de herramientas y partes de avería."
         ],
-        "lineas": "L1, L3"
+        "modulos": [
+          "Partes de visita",
+          "Activos",
+          "Fichaje",
+          "Rentabilidad"
+        ],
+        "corto": "Visitas a inmuebles de clientes, con un parte de lo que se hizo y lo que se encontró."
       },
       {
-        "id": "seguridad",
-        "titulo": "Seguridad y rondas",
-        "dolor": "Recorridos nocturnos con puntos de control que hoy se registran en papel o en aparatos cerrados.",
-        "como": [
-          "Puntos de control NFC",
-          "Alarma si una ronda no empieza",
-          "Incidencias con foto y nota"
+        "id": "vigilancia",
+        "titulo": "Vigilancia",
+        "imagen": "sector-vigilancia",
+        "alt": "Ilustración de un vigilante leyendo con el móvil una placa de control en un pasillo",
+        "texto": "El vigilante recorre puntos de control en un orden y un tiempo, a veces sin cobertura. Quien contrata el servicio quiere un informe de cada ronda.",
+        "puntos": [
+          "Puntos de control con QR impreso, placa NFC o lectura manual con foto.",
+          "Rondas programadas por turno y seguimiento en vivo.",
+          "Incidencias con foto y urgencia en el momento.",
+          "Informe de ronda con huella y enlace de solo lectura para el cliente."
         ],
-        "lineas": "L1, L2"
-      },
-      {
-        "id": "instalaciones",
-        "titulo": "Instalaciones y facility",
-        "dolor": "Varios servicios y subcontratas en una misma sede, con visitas y accesos que controlar.",
-        "como": [
-          "Visitas con código QR",
-          "Lista de presentes por centro",
-          "Órdenes por servicio y proveedor"
+        "modulos": [
+          "Rondas",
+          "Fichaje",
+          "Pausas e incidencias",
+          "Trabajo sin red"
         ],
-        "lineas": "L1, L3, L5"
+        "corto": "Rondas por puntos de control, a veces sin cobertura, con informe para quien contrata."
       },
       {
         "id": "profesionales",
         "titulo": "Servicios profesionales",
-        "dolor": "Visitas a clientes y horas que se facturan por proyecto, con partes que llegan tarde.",
-        "como": [
-          "Fichaje en la sede del cliente",
-          "Horas por orden o proyecto",
-          "Exportación para facturar y para la nómina"
+        "imagen": "sector-profesionales",
+        "alt": "Ilustración de una consultora firmando un parte de visita en una tableta con un cliente",
+        "texto": "Despachos y consultoras que facturan por horas o por visita necesitan saber a qué cliente se dedicó cada hora y cuánto cuesta atenderlo.",
+        "puntos": [
+          "Fichaje en la oficina del cliente o a distancia, con la política que decidas.",
+          "Horas imputadas a cada cliente y servicio.",
+          "Coste por hora, tarifa y margen por cliente.",
+          "Visitas con firma del cliente cuando el servicio es presencial."
         ],
-        "lineas": "L1, L3"
+        "modulos": [
+          "Rentabilidad",
+          "Partes de visita",
+          "Nómina",
+          "Ausencias"
+        ],
+        "corto": "Horas por cliente y visitas con firma, para saber cuánto cuesta atender a cada uno."
       }
     ],
-    "comoTitulo": "Cómo ayudaría",
-    "ctaTitulo": "¿Tu caso no aparece?",
-    "ctaTexto": "Cuéntanoslo en el formulario de pilotos. El vocabulario del producto es neutro (sede, zona, trabajador, evento) para que encaje en otros sectores."
+    "ctaTitulo": "¿Tu sector no aparece?",
+    "ctaTexto": "Si tu equipo trabaja fuera de una oficina fija, cuéntanos cómo y vemos si encaja.",
+    "tituloMeta": "Control horario para limpieza y vigilancia"
   },
   "precios": {
     "titulo": "Precios",
-    "descripcion": "Precios orientativos de la maqueta: plan Gratis y tres planes de pago por trabajador activo y mes, tres modalidades, instalación opcional y complementos. Todo sin IVA.",
+    "descripcion": "Gratis hasta 5 trabajadores. Esencial desde 1,49 € por trabajador y mes, Profesional 3,20 € y Completo 5,20 €, sin IVA. Calculadora incluida.",
     "etiqueta": "Precios",
-    "h1": "Pagas por los trabajadores que fichan, no por cada centro",
-    "intro": "Hay un plan Gratis para equipos de hasta cinco personas y tres planes de pago. Cada uno cobra un precio por trabajador activo y mes, con una facturación mínima por empresa. Los precios son sin IVA.",
-    "porTrabajador": "por trabajador activo y mes",
-    "gratisTitulo": "Siempre gratis",
+    "h1": "Pagas por trabajador activo, desde cero euros",
+    "intro": "Un trabajador activo es una persona dada de alta que no está de baja. Los precios son por mes y sin IVA. No hay cuota por centro ni por módulo dentro de cada plan.",
+    "porTrabajador": "por trabajador y mes",
+    "gratisTitulo": "para siempre",
     "incluye": "Incluye",
-    "minimo": "Facturación mínima: {minimo} al mes por empresa.",
-    "planesTitulo": "Elige tu plan",
+    "minimo": "Facturación mínima: {minimo} al mes.",
+    "planesTitulo": "Elige el plan",
     "gratisPrecio": "0 €",
-    "modalidadesTitulo": "Modalidades de contratación",
-    "modalidadesTexto": "Los precios por trabajador de los planes son mensuales. Las modalidades prepagadas descuentan sobre ese precio.",
-    "pagas": "Pagas {pagados} de {cubiertos} meses",
-    "instalacionTitulo": "Instalación (cobro único, opcional)",
-    "instalacionTexto": "No hay instalación obligatoria. Elige el acompañamiento que necesites, solo con las modalidades anual y trienal.",
+    "modalidadesTitulo": "Cómo pagas",
+    "modalidadesTexto": "La modalidad mensual tiene permanencia. Las prepagadas ahorran dinero y permiten contratar la instalación.",
+    "pagas": "pagas {pagados} de {cubiertos} meses",
+    "permanencia": "Permanencia de {meses} meses en {plan}.",
+    "instalacionTitulo": "Instalación",
+    "instalacionTexto": "El alta en autoservicio no cuesta nada. La instalación guiada y la completa se contratan con la modalidad anual o trienal.",
     "gratisInstalacion": "Gratis",
     "aPresupuesto": "A presupuesto",
-    "complementosTitulo": "Complementos opcionales",
-    "complementosTexto": "Se contratan por empresa y mes, con cualquier plan de pago. Importes provisionales.",
+    "complementosTitulo": "Complementos",
+    "complementosTexto": "Se suman por empresa y mes. Son precios orientativos que pueden cambiar antes de contratarlos.",
     "porEmpresa": "por empresa y mes",
     "aMedidaTitulo": "A medida",
-    "hardwareTitulo": "Hardware aparte",
-    "calculadoraTitulo": "Calcula un ejemplo",
-    "calculadoraTexto": "Mueve las cifras para ver cómo cambia el precio. Es una simulación en tu navegador: no se envía nada.",
+    "hardwareTitulo": "Hardware",
+    "calculadoraTitulo": "Calcula tu cuota",
+    "calculadoraTexto": "Elige plan, modalidad y número de trabajadores. El cálculo aplica la facturación mínima y la instalación.",
     "plan": "Plan",
     "modalidad": "Modalidad",
     "trabajadores": "Trabajadores activos",
     "complementos": "Complementos",
     "instalacion": "Instalación",
-    "totalPeriodo": "Total {periodo}",
+    "totalPeriodo": "Total {periodo}, sin IVA",
     "periodos": {
       "mensual": "al mes",
-      "anual": "al año, en una factura",
-      "trienal": "por tres años, en un pago"
+      "anual": "al año",
+      "trienal": "por los tres años"
     },
     "porMes": "Equivale a",
-    "porTrabajadorCalc": "Equivale a",
+    "porTrabajadorCalc": "Son",
     "porTrabajadorSufijo": "por trabajador y mes",
     "unico": "Instalación, pago único:",
     "ajuste": "Incluye {importe} para llegar a la facturación mínima.",
     "permanencia": "Contrato mínimo de {meses} meses.",
-    "ejemploTexto": "Una empresa de limpieza con {trabajadores} trabajadores en el plan {plan}, pagado mes a mes, pagaría {total} al mes, unos {porTrabajador} por trabajador.",
+    "ejemploTexto": "Una empresa con {trabajadores} trabajadores en el plan {plan} con modalidad mensual paga {total} al mes, es decir, {porTrabajador} por trabajador.",
     "notas": [
-      "Son precios de ejemplo para la maqueta y pueden cambiar por completo.",
-      "Los precios no incluyen IVA: se calcula aparte.",
-      "El plan Gratis se limita a 5 trabajadores activos y 1 centro; pasar a un plan de pago es un cambio en Facturación, sin perder datos.",
-      "Las condiciones del programa de pilotos se acuerdan por escrito con cada empresa."
-    ]
+      "El plan Gratis admite hasta 5 trabajadores activos y 1 centro, con las funciones del plan Esencial y las fotos de fichaje conservadas 90 días.",
+      "Si superas el límite del plan Gratis no se pierde nada: pasas a un plan de pago para dar de alta a más personas.",
+      "Los precios no incluyen IVA, que se calcula aparte.",
+      "Los complementos y la instalación guiada o completa pueden cambiar antes de contratarse."
+    ],
+    "comparativaTitulo": "¿Cómo se compara?",
+    "comparativaTexto": "Hemos reunido las listas de precios que otros programas publican en su web, con la fuente y la fecha de consulta.",
+    "comparativaVer": "Ver la comparativa",
+    "tituloMeta": "Precios por trabajador, gratis hasta 5"
   },
-  "pilotos": {
-    "titulo": "Programa de pilotos",
-    "descripcion": "Qué es el programa de pilotos de {marca}, a quién buscamos, qué probaremos, qué pedimos y qué no prometemos.",
-    "etiqueta": "Programa de pilotos",
-    "h1": "Construyamos juntos la versión que tu equipo usará de verdad",
-    "intro": "Una prueba con pocas empresas antes de ofrecer el servicio de forma general. Solo con datos ficticios hasta que el sistema esté construido, probado y garantizado.",
-    "bloques": [
+  "comparativa": {
+    "titulo": "Comparativa de precios",
+    "descripcion": "Precios públicos de otros programas de control horario, con la fuente y la fecha de consulta, frente a los planes de {marca}.",
+    "etiqueta": "Comparativa",
+    "h1": "Lo que cuestan otros programas, según sus propias webs",
+    "intro": "Solo usamos listas de precios que cada proveedor publica abiertamente. No incluimos presupuestos privados ni programas que piden contactar con ventas para saber el precio.",
+    "consultado": "Consultado el",
+    "fuente": "Fuente",
+    "producto": "Programa",
+    "plan": "Plan",
+    "precio": "Precio publicado",
+    "nota": "Observaciones",
+    "kantenFila": "{marca}",
+    "kantenPlanes": "Gratis, Esencial, Profesional y Completo",
+    "kantenNota": "Gratis hasta 5 trabajadores y 1 centro. Facturación mínima de 15 € (Esencial) y 29 € (Profesional y Completo).",
+    "cautelasTitulo": "Cómo leer esta tabla",
+    "cautelas": [
+      "Los planes no son equivalentes. Cada programa incluye funciones distintas en cada nivel, y esta tabla compara precios, no funciones.",
+      "Los precios cambian. Cada fila indica el día en que se consultó la página y enlaza a ella para que lo compruebes.",
+      "Un precio «desde» es el del plan más barato. El plan que necesite tu empresa puede costar más.",
+      "Algunos programas aplican un importe mínimo mensual, que se indica cuando la página lo publica."
+    ],
+    "filas": [
       {
-        "titulo": "A quién buscamos",
-        "texto": "Empresas de servicios de campo con varios centros, empezando por limpieza. Orientativamente, de diez a cuarenta centros."
+        "producto": "Kronjop",
+        "plan": "Essential",
+        "precio": "Desde 2,40 € por empleado y mes, más IVA",
+        "nota": "Sin permanencia según su web. Los planes Professional, Advanced y Enterprise se piden por formulario de contacto, sin precio publicado.",
+        "fuente": "https://kronjop.com/es/precios/",
+        "fecha": "17 de diciembre de 2026"
       },
       {
-        "titulo": "Qué probaremos",
-        "texto": "L1 presencia y jornada con la app y placas NFC. Para quien use iPhone explicaremos qué nivel de garantía alcanza cada vía."
+        "producto": "Sesame HR",
+        "plan": "Essential",
+        "precio": "4,75 € por empleado y mes, sin IVA",
+        "nota": "Importe mínimo de 71,25 € al mes.",
+        "fuente": "https://www.sesamehr.es/precios/",
+        "fecha": "17 de diciembre de 2026"
       },
       {
-        "titulo": "Qué te pediremos",
-        "texto": "Una persona responsable, tiempo para conversar y revisar resultados, información previa a la plantilla y una alternativa sin coste al móvil personal."
+        "producto": "Sesame HR",
+        "plan": "Connect",
+        "precio": "5,50 € por empleado y mes, sin IVA",
+        "nota": "Importe mínimo de 82,50 € al mes.",
+        "fuente": "https://www.sesamehr.es/precios/",
+        "fecha": "17 de diciembre de 2026"
       },
       {
-        "titulo": "Qué no prometemos",
-        "texto": "Que el producto esté terminado, que el registro se acepte como prueba ante un tribunal o que nadie pueda fichar de forma indebida."
+        "producto": "Sesame HR",
+        "plan": "Growth",
+        "precio": "6,25 € por empleado y mes, sin IVA",
+        "nota": "Importe mínimo de 93,75 € al mes.",
+        "fuente": "https://www.sesamehr.es/precios/",
+        "fecha": "17 de diciembre de 2026"
+      },
+      {
+        "producto": "Sesame HR",
+        "plan": "Scale",
+        "precio": "8,00 € por empleado y mes, sin IVA",
+        "nota": "Importe mínimo de 120 € al mes. Incluye módulos de talento y desempeño que {marca} no ofrece.",
+        "fuente": "https://www.sesamehr.es/precios/",
+        "fecha": "17 de diciembre de 2026"
+      },
+      {
+        "producto": "Jibble",
+        "plan": "Gratis",
+        "precio": "Gratis, con usuarios ilimitados según su web",
+        "nota": "No hemos incluido sus planes de pago porque no pudimos leerlos con claridad en su página.",
+        "fuente": "https://www.jibble.io/pricing",
+        "fecha": "17 de diciembre de 2026"
       }
     ],
-    "procesoTitulo": "Cómo es el proceso",
-    "proceso": [
-      "Contacto",
-      "Conversación para ver si encaja",
-      "Acuerdo de piloto por escrito",
-      "Instalación",
-      "Medición y revisión conjunta"
+    "ejemploTitulo": "Un ejemplo con 25 trabajadores",
+    "ejemploTexto": "Con 25 trabajadores activos, {marca} cuesta 37,25 € al mes en Esencial, 80 € en Profesional y 130 € en Completo, sin IVA. Con la modalidad anual pagas diez meses de cada doce.",
+    "ctaTitulo": "¿Quieres que lo calculemos con tu plantilla?",
+    "ctaTexto": "Te enviamos una propuesta con el plan, la modalidad y la instalación que mejor encajan.",
+    "kantenPrecio": "0 €, 1,49 €, 3,20 € y 5,20 € por trabajador y mes, sin IVA",
+    "tituloMeta": "Comparativa de precios de control horario"
+  },
+  "seguridad": {
+    "titulo": "Seguridad y privacidad",
+    "descripcion": "Qué hace {marca} para proteger los datos: registro con cadena SHA-256 calculada en el servidor, aislamiento por empresa, dispositivos registrados y datos en la UE",
+    "etiqueta": "Seguridad y privacidad",
+    "h1": "Lo que hace el producto con tus datos, explicado sin adornos",
+    "intro": "Aquí describimos medidas que la aplicación aplica hoy. No presumimos de certificaciones que no tenemos.",
+    "medidasTitulo": "Medidas del producto",
+    "principios": [
+      {
+        "icono": "registro",
+        "titulo": "Libro con cadena de huellas",
+        "texto": "Cada evento de campo guarda el hash SHA-256 del anterior. El hash lo calcula el servidor, no el móvil. La tabla es de solo inserción: no se modifica ni se borra, y si alguien tocara un evento antiguo, las huellas posteriores dejarían de coincidir."
+      },
+      {
+        "icono": "edificio",
+        "titulo": "Una empresa no ve a otra",
+        "texto": "Todos los datos llevan la empresa a la que pertenecen y la base de datos aplica el aislamiento fila a fila. La empresa se lee de la sesión firmada en el servidor, no de lo que envía el navegador."
+      },
+      {
+        "icono": "toque",
+        "titulo": "Dispositivos registrados",
+        "texto": "Un móvil nuevo se vincula a la cuenta y puede quedar pendiente de aprobación. El administrador puede exigir dispositivo vinculado y revocar un móvil, y el servidor deja de aceptar sus peticiones."
+      },
+      {
+        "icono": "escudo",
+        "titulo": "Segundo factor para administrar",
+        "texto": "Los administradores entran con un segundo factor: la llave del teléfono o el código de una aplicación de autenticación. Las acciones sensibles piden volver a identificarse."
+      },
+      {
+        "icono": "info",
+        "titulo": "Posición solo al fichar",
+        "texto": "La aplicación toma la posición en el instante de fichar y no hace seguimiento continuo. El servidor guarda si estabas dentro, fuera o si no se pudo saber. Se puede fichar sin posición si la sede no la exige."
+      },
+      {
+        "icono": "paquete",
+        "titulo": "Datos en la Unión Europea",
+        "texto": "Los datos de las empresas de España y Europa se alojan en centros de datos de la Unión Europea."
+      }
     ],
-    "formTitulo": "Solicita una conversación",
-    "formTexto": "Los campos marcados con asterisco son obligatorios. No escribas datos personales de tus trabajadores.",
+    "limitesTitulo": "Lo que no hace",
+    "limitesTexto": "Para que no te lleves una idea equivocada.",
+    "limites": [
+      "No impide que un compañero fiche por otro ni que alguien preste su móvil. Lo dificulta con el QR cambiante, la foto y la llave del teléfono, y lo señala para revisión.",
+      "No guarda plantillas biométricas. La huella o el rostro los verifica el propio teléfono.",
+      "No puntúa ni ordena a las personas, y ninguna decisión sobre un trabajador es automática.",
+      "No sustituye a tu asesoría ni certifica el cumplimiento de ninguna norma. La empresa cliente sigue siendo responsable de sus obligaciones laborales y de protección de datos.",
+      "No garantiza que un tribunal o la Inspección acepten un registro como prueba."
+    ],
+    "responsabilidadTitulo": "Quién responde de qué",
+    "responsabilidad": "La empresa cliente decide qué datos de sus trabajadores se tratan y para qué, y es la responsable de ese tratamiento. {marca} presta la herramienta y trata los datos siguiendo sus instrucciones. Los detalles están en los términos del servicio y en la política de privacidad.",
+    "enlaces": {
+      "privacidad": "Política de privacidad",
+      "terminos": "Términos del servicio"
+    },
+    "ctaTitulo": "¿Tienes preguntas de seguridad?",
+    "ctaTexto": "Pídenos una demo y las vemos con quien en tu empresa lleve la protección de datos.",
+    "tituloMeta": "Seguridad y privacidad de los datos"
+  },
+  "faq": {
+    "titulo": "Preguntas frecuentes",
+    "descripcion": "Respuestas sobre el plan gratuito, el fichaje, la nómina, el trabajo sin red, la seguridad y la contratación de {marca}.",
+    "etiqueta": "Ayuda",
+    "h1": "Preguntas frecuentes",
+    "intro": "Si no encuentras lo que buscas, pídenos una demo y lo vemos juntos.",
+    "lista": [
+      {
+        "p": "¿El plan gratuito tiene límite de tiempo?",
+        "r": "No. El plan Gratis admite hasta 5 trabajadores activos y 1 centro, con las funciones del plan Esencial, sin tarjeta y sin fecha de caducidad. Las fotos de fichaje se conservan 90 días."
+      },
+      {
+        "p": "¿Qué pasa si paso de 5 trabajadores?",
+        "r": "No se pierde nada. La aplicación te avisa de que superas el límite y para dar de alta a más personas tienes que pasar a un plan de pago."
+      },
+      {
+        "p": "¿Qué cuenta como trabajador activo?",
+        "r": "Cada persona dada de alta que no está de baja. La aplicación los cuenta en tu base de datos y puedes darlos de baja cuando una persona deja la empresa."
+      },
+      {
+        "p": "¿Cuánto cuesta en total?",
+        "r": "Depende del plan, la modalidad y el número de personas. Esencial cuesta 1,49 € por trabajador y mes, Profesional 3,20 € y Completo 5,20 €, sin IVA, con una facturación mínima de 15 € o 29 € al mes. La calculadora de la página de precios te da la cifra exacta."
+      },
+      {
+        "p": "¿Hay permanencia?",
+        "r": "En la modalidad mensual sí: 6 meses en Esencial y Profesional y 12 meses en Completo. La modalidad anual se paga por adelantado, diez meses por doce, y la trienal con un 25 % de descuento sobre doce meses."
+      },
+      {
+        "p": "¿Cuánto cuesta la instalación?",
+        "r": "El alta en autoservicio es gratis. La instalación guiada cuesta 149 € para hasta 20 trabajadores, más 2 € por cada uno adicional, y la completa 399 € para hasta 50. Se contratan con la modalidad anual o trienal."
+      },
+      {
+        "p": "¿Mis trabajadores necesitan un móvil personal?",
+        "r": "No. Para quien no tiene móvil o no quiere usar el suyo, hay quioscos con PIN en una tableta compartida y placas NFC. La empresa decide qué métodos acepta cada sede."
+      },
+      {
+        "p": "¿Qué pasa si no hay cobertura?",
+        "r": "El fichaje se guarda cifrado en el móvil con su recibo y se envía al recuperar la conexión, con reintentos que no duplican nada. Mientras tanto la app dice «pendiente de envío»."
+      },
+      {
+        "p": "¿Hacéis seguimiento de la ubicación?",
+        "r": "No. La posición se toma solo en el instante de fichar y, si la sede lo permite, se puede fichar sin ella. No hay seguimiento continuo."
+      },
+      {
+        "p": "¿Usáis reconocimiento facial o huella?",
+        "r": "La aplicación no guarda plantillas biométricas. Si se usa la llave del teléfono, la huella o el rostro los verifica el propio teléfono y la aplicación solo recibe el resultado. La foto de fichaje es opcional y la configura la empresa."
+      },
+      {
+        "p": "¿Calcula la nómina?",
+        "r": "No sustituye a tu gestoría ni a tu programa de nómina. Prepara las variables del mes de cada persona, las exporta en el formato que configures y permite calcular un finiquito parcial. La nómina legal la sigue haciendo quien la hace hoy."
+      },
+      {
+        "p": "¿Puedo exportar mis datos?",
+        "r": "Sí. Los informes de horas, nómina, rondas, activos y rentabilidad se exportan a Excel o CSV, y los de ronda y visita también a PDF."
+      },
+      {
+        "p": "¿Dónde se guardan los datos?",
+        "r": "En centros de datos de la Unión Europea. Cada empresa solo ve sus propios datos."
+      },
+      {
+        "p": "¿Tenéis certificaciones de seguridad?",
+        "r": "Todavía no. Explicamos en la página de seguridad lo que hace la aplicación y lo que no, para que lo valore quien lleve la protección de datos en tu empresa."
+      },
+      {
+        "p": "¿En qué idiomas está?",
+        "r": "La aplicación y este sitio están en español."
+      }
+    ],
+    "tituloMeta": "Preguntas frecuentes sobre el plan gratis"
+  },
+  "demo": {
+    "titulo": "Pedir una demo",
+    "descripcion": "Pide una demo de {marca}: cuéntanos cuántas personas y centros tienes y te enseñamos la aplicación con datos de ejemplo y el precio para tu plantilla.",
+    "etiqueta": "Demo",
+    "h1": "Pide una demo",
+    "intro": "Cuéntanos cuántas personas y centros tienes. Te enseñamos la aplicación con datos de ejemplo y te decimos qué plan encaja. Responde una persona.",
+    "bloques": [
+      {
+        "titulo": "Qué verás",
+        "texto": "El fichaje en el móvil, la consola con tu tipo de servicio y el precio exacto para tu plantilla."
+      },
+      {
+        "titulo": "Cuánto dura",
+        "texto": "Lo acordamos contigo: la duración y el horario se ajustan a lo que necesites ver."
+      },
+      {
+        "titulo": "Qué no hace falta",
+        "texto": "Tarjeta, instalación ni compromiso. Puedes empezar con el plan Gratis sin hablar con nadie."
+      }
+    ],
+    "procesoTitulo": "Cómo funciona esta solicitud",
+    "proceso": [
+      "Rellenas el formulario. Se comprueba en tu navegador y no se envía nada por internet.",
+      "Se abre tu programa de correo con el mensaje ya redactado.",
+      "Lo envías tú desde tu dirección y te respondemos lo antes posible."
+    ],
+    "formTitulo": "Tus datos",
+    "formTexto": "Los campos con asterisco son obligatorios.",
     "campos": {
       "nombre": "Nombre y apellidos",
       "correo": "Correo profesional",
@@ -950,267 +989,150 @@
       "sector": "Sector",
       "sectorOpciones": [
         "Limpieza",
-        "Mantenimiento técnico",
-        "Seguridad y rondas",
-        "Instalaciones y facility",
+        "Mantenimiento",
+        "Vigilancia",
         "Servicios profesionales",
         "Otro"
       ],
-      "centros": "Número de centros",
+      "centros": "Número de trabajadores",
       "centrosOpciones": [
-        "1 a 4",
-        "5 a 9",
-        "10 a 40",
-        "Más de 40"
+        "Hasta 5",
+        "De 6 a 25",
+        "De 26 a 100",
+        "Más de 100"
       ],
-      "mensaje": "Cuéntanos tu caso (opcional)",
-      "origen": "¿Cómo conociste esta página? (opcional)",
-      "privacidad": "He leído la información de privacidad (borrador) y acepto que se usen estos datos solo para responder a mi solicitud.",
-      "enviar": "Enviar solicitud",
-      "seleccionar": "Selecciona una opción",
+      "mensaje": "¿Algo que quieras contarnos? (opcional)",
+      "origen": "¿Cómo nos has conocido? (opcional)",
+      "privacidad": "He leído la política de privacidad y acepto que uséis estos datos para responder a mi solicitud.",
+      "enviar": "Preparar mi solicitud",
+      "seleccionar": "Elige una opción",
       "obligatorio": "obligatorio"
     },
     "errores": {
-      "resumen": "Revisa estos campos:",
+      "resumen": "Revisa estos campos antes de continuar:",
       "nombre": "Escribe tu nombre.",
-      "correo": "Escribe un correo con el formato nombre@empresa.es.",
-      "correoPersonal": "Usa un correo profesional, no uno de un servicio gratuito.",
+      "correo": "Escribe un correo con formato válido.",
+      "correoPersonal": "Usa un correo profesional de tu empresa, no uno personal.",
       "empresa": "Escribe el nombre de tu empresa.",
       "sector": "Elige un sector.",
-      "centros": "Elige cuántos centros tenéis.",
-      "mensaje": "El mensaje no puede pasar de 1000 caracteres.",
-      "privacidad": "Marca la casilla de privacidad para continuar."
+      "centros": "Elige el número de trabajadores.",
+      "mensaje": "El mensaje es demasiado largo. Máximo 1000 caracteres.",
+      "privacidad": "Marca la casilla para continuar."
     },
-    "privacidadCapa": "Primera capa de información: usaríamos tus datos solo para responder a tu solicitud. Responsable: [denominación social pendiente de constitución]. Plazo de conservación: [por definir]. Más información en la política de privacidad (borrador).",
-    "exitoTitulo": "Formulario validado. En esta maqueta no se envía nada",
-    "exitoTexto": "Los datos no han salido de tu navegador: no hay servidor, ni cookies, ni servicios de terceros. En la versión publicada, responderá una persona y no se enviarán mensajes automáticos.",
-    "otraVez": "Rellenar de nuevo",
-    "textoEnlacePrivacidad": "Leer la política de privacidad (borrador)",
+    "privacidadCapa": "Información básica: usamos estos datos solo para responder a tu solicitud. El responsable es el titular que figura en el aviso legal. Más información en la política de privacidad.",
+    "exitoTitulo": "Solicitud preparada",
+    "exitoTexto": "Revisa el mensaje y envíalo desde tu correo. Responderá una persona y no se enviarán mensajes automáticos.",
+    "otraVez": "Rellenar otra solicitud",
+    "textoEnlacePrivacidad": "política de privacidad",
     "correo": {
-      "enviar": "Preparar el correo",
-      "asunto": "Solicitud de programa piloto: {empresa}",
+      "asunto": "Solicitud de demo de {empresa}",
       "lineas": {
         "nombre": "Nombre",
         "correo": "Correo",
         "empresa": "Empresa",
         "sector": "Sector",
-        "centros": "Número de centros",
+        "centros": "Trabajadores",
         "mensaje": "Mensaje",
-        "origen": "Cómo conoció la página"
+        "origen": "Origen"
       },
-      "cierre": "Enviado desde el formulario del programa de pilotos. No incluyo datos personales de trabajadores.",
-      "pendienteTitulo": "Canal de contacto pendiente de configurar",
-      "pendienteTexto": "Todavía no hay una dirección de correo configurada para recibir solicitudes, así que este formulario no se puede usar. Vuelve más tarde.",
-      "avisoPrivacidad": "Al preparar el correo se abre tu programa de correo con el mensaje ya redactado. Solo se envía si tú lo envías, desde tu propia dirección. Este sitio no guarda nada: ni los datos del formulario, ni cookies.",
-      "listoTitulo": "Hemos preparado el correo",
-      "listoTexto": "Debería haberse abierto tu programa de correo con el mensaje redactado. Revísalo y envíalo desde tu dirección. Si no se ha abierto, usa el enlace de abajo o copia el texto y escribe a la dirección indicada.",
-      "abrirCorreo": "Abrir el correo de nuevo",
+      "cierre": "Solicitud preparada desde el sitio web.",
+      "enviar": "Abrir mi correo",
+      "pendienteTitulo": "El correo de contacto todavía no está disponible",
+      "pendienteTexto": "Estamos terminando de configurarlo. Vuelve en unos días y podrás pedir la demo desde esta página.",
+      "avisoPrivacidad": "Si no se abre tu programa de correo, copia el mensaje y envíalo a la dirección indicada.",
+      "listoTitulo": "Tu solicitud está lista para enviar",
+      "listoTexto": "Se ha abierto tu programa de correo con el mensaje redactado. Si no se abrió, usa el botón o copia el texto.",
+      "abrirCorreo": "Abrir mi correo",
       "direccion": "Dirección de contacto",
       "textoMensaje": "Texto del mensaje",
-      "volver": "Volver al formulario"
-    }
-  },
-  "faq": {
-    "titulo": "Preguntas frecuentes",
-    "descripcion": "Respuestas directas sobre {marca}: estado del producto, red, ubicación, biometría, iPhone, precios, datos y pilotos.",
-    "etiqueta": "Recursos",
-    "h1": "Preguntas frecuentes",
-    "intro": "Si tu pregunta no está aquí, escríbela en el formulario de pilotos.",
-    "lista": [
-      {
-        "p": "¿Ya puedo contratar {marca}?",
-        "r": "Todavía no. El producto está en construcción y buscamos las primeras empresas para un programa de pilotos. No hay clientes que lo usen hoy."
-      },
-      {
-        "p": "¿Funciona sin cobertura?",
-        "r": "Está diseñado para eso. El fichaje se guarda cifrado en el dispositivo con su recibo y se envía al recuperar la red, sin duplicados."
-      },
-      {
-        "p": "¿Sabe la empresa dónde estoy todo el día?",
-        "r": "No. La posición solo se registra en el instante de fichar, si la empresa la activa, y se puede fichar sin ella. No hay seguimiento continuo."
-      },
-      {
-        "p": "¿Usa huella o reconocimiento facial?",
-        "r": "No por defecto. {nombre} no captura ni guarda datos biométricos. Existe un módulo opcional, apagado por defecto, que usa el desbloqueo del propio teléfono sin que {nombre} reciba nada."
-      },
-      {
-        "p": "¿Tengo que usar mi móvil personal?",
-        "r": "No debería ser la única vía. La empresa debe ofrecer una alternativa real, como una tarjeta con terminal o un dispositivo del centro."
-      },
-      {
-        "p": "¿Qué diferencia hay entre iPhone y Android?",
-        "r": "La app nativa funciona en los dos. Algunas lecturas de placa y la atestación del dispositivo dependen de cada sistema, y te explicaremos el nivel de garantía de cada caso."
-      },
-      {
-        "p": "¿Cumple la normativa de registro de jornada?",
-        "r": "{nombre} es una herramienta. El cumplimiento laboral y de protección de datos es responsabilidad de la empresa cliente, que puede apoyarse en el registro y en su asesoría."
-      },
-      {
-        "p": "¿Quién puede ver mis fichajes?",
-        "r": "Tú, siempre, con tu copia descargable. En tu empresa, quien tenga permiso según su rol. Nadie de otra empresa."
-      },
-      {
-        "p": "¿Usa inteligencia artificial?",
-        "r": "No se vende como función. Si algún día se usa por dentro, ninguna decisión sobre trabajadores será automática y ninguna salida alterará la evidencia."
-      },
-      {
-        "p": "¿Cuánto costará?",
-        "r": "La página de precios muestra cifras orientativas de ejemplo: un plan Gratis y tres planes de pago por trabajador activo y mes, sin IVA, con el hardware aparte. No son una oferta."
-      },
-      {
-        "p": "¿Qué pasa con los datos si dejamos el servicio?",
-        "r": "La empresa podrá exportar sus registros y paquetes de evidencia. Los plazos de conservación y borrado se fijarán con revisión legal."
-      }
-    ]
+      "volver": "Cambiar los datos"
+    },
+    "tituloMeta": "Pide una demo de control horario y partes"
   },
   "recursos": {
     "titulo": "Glosario",
-    "descripcion": "Glosario mínimo de {marca}: las palabras del campo, del producto y de la evidencia.",
-    "etiqueta": "Recursos",
+    "descripcion": "Glosario de {marca}: fichaje, geocerca, libro de eventos, huella SHA-256, ronda, parte de visita, bolsa de horas y variables de nómina explicados en pocas líneas.",
+    "etiqueta": "Ayuda",
     "h1": "Glosario",
-    "intro": "Las palabras que usamos, explicadas sin jerga.",
+    "intro": "Las palabras que usamos en la aplicación y en este sitio.",
     "terminos": [
       {
-        "t": "Centro de trabajo",
-        "d": "Cada lugar donde se presta un servicio. El plan Gratis admite un centro; los planes de pago no limitan los centros."
-      },
-      {
-        "t": "Cuadrante",
-        "d": "Planificación de turnos de un periodo, por persona y centro."
-      },
-      {
-        "t": "Evento",
-        "d": "Cualquier hecho registrado: un fichaje, la lectura de un punto de control, el cierre de una orden."
-      },
-      {
         "t": "Fichaje",
-        "d": "Registro de entrada, pausa o salida de una persona."
+        "d": "El registro de que una persona empieza o termina su jornada. En {marca} lleva la hora, el método, el resultado de la posición y un recibo con código."
       },
       {
-        "t": "Huella",
-        "d": "Resumen matemático de un dato. Si el dato cambia, la huella cambia, y por eso sirve para detectar alteraciones."
+        "t": "Trabajador activo",
+        "d": "Persona dada de alta en la empresa que no está de baja. Es la unidad por la que se cobra."
       },
       {
-        "t": "Nivel de garantía",
-        "d": "Cuánto respaldo tiene un registro y con qué factores se obtuvo: esencial, reforzado o crítico."
+        "t": "Sede o centro",
+        "d": "Cada lugar donde trabaja un equipo, con su zona, sus turnos y su política de fichaje."
       },
       {
-        "t": "Paquete de evidencia",
-        "d": "Exportación de los eventos de un periodo con sus huellas, que un tercero puede comprobar."
+        "t": "Geocerca",
+        "d": "La zona de una sede. Al fichar, el servidor responde si la posición estaba dentro, fuera o no se pudo determinar."
       },
       {
-        "t": "Pase temporal",
-        "d": "Acceso de 1 a 24 horas para una suplencia urgente, emitido por un administrador del cliente."
+        "t": "Llave del teléfono",
+        "d": "Un método de acceso que usa la huella, el rostro o el código de bloqueo del propio móvil. La aplicación no recibe ni guarda la biometría."
       },
       {
-        "t": "Placa NFC",
-        "d": "Etiqueta que se pega en la pared del centro y firma cada lectura del móvil."
+        "t": "Libro de eventos",
+        "d": "Tabla de solo inserción donde queda cada fichaje, ronda o visita. No se modifica ni se borra."
       },
       {
-        "t": "Recibo del fichaje",
-        "d": "Comprobante con hora y código corto que queda en el móvil de la persona."
-      },
-      {
-        "t": "Registro íntegro",
-        "d": "Registro en el que no consta ninguna alteración posterior, porque cada evento se encadena con el anterior."
+        "t": "Hash o huella SHA-256",
+        "d": "Una cadena calculada a partir de los datos de un evento y de la huella del anterior. Si cambia un dato, la huella cambia."
       },
       {
         "t": "Ronda",
-        "d": "Recorrido por puntos de control en un orden y horario previstos."
+        "d": "Recorrido de un vigilante por puntos de control en un orden y un tiempo previstos."
       },
       {
-        "t": "Verificador independiente",
-        "d": "Programa abierto que comprueba un paquete de evidencia sin acceso al sistema que lo generó."
+        "t": "Punto de control",
+        "d": "Lugar de una ronda identificado con un QR impreso, una placa NFC o una lectura manual con foto."
+      },
+      {
+        "t": "Parte de visita",
+        "d": "Informe de una visita a un inmueble con tareas, fotos, mediciones, incidencias y firma del cliente."
+      },
+      {
+        "t": "Bolsa de horas",
+        "d": "Horas que una persona acumula por encima o por debajo de su contrato y se compensan después."
+      },
+      {
+        "t": "Variables de nómina",
+        "d": "Datos del mes de cada persona que la gestoría necesita para hacer la nómina: horas, extras, festivos, ausencias."
+      },
+      {
+        "t": "Perfil de exportación",
+        "d": "Configuración de columnas, códigos de concepto y separador para entregar las variables en el formato que pide cada gestoría."
       }
     ],
-    "masTitulo": "Sigue leyendo"
+    "masTitulo": "¿Falta alguna palabra?",
+    "masTexto": "Escríbenos y la añadimos."
   },
   "legal": {
-    "borrador": "BORRADOR SIN VALIDEZ. Texto provisional pendiente de revisión por un abogado. Los datos entre corchetes no existen todavía.",
+    "etiqueta": "Legal",
+    "version": "Versión 1.0, 17 de diciembre de 2026",
+    "pendienteDato": "",
     "paginas": {
       "aviso-legal": {
         "titulo": "Aviso legal",
-        "descripcion": "Borrador del aviso legal del prototipo.",
-        "secciones": [
-          {
-            "h": "Titular del sitio",
-            "p": "Denominación social: [pendiente de constitución]. Domicilio: [pendiente]. NIF: [pendiente]. Datos de inscripción en el Registro Mercantil: [pendiente]. Correo de contacto: [pendiente]."
-          },
-          {
-            "h": "Objeto",
-            "p": "Este sitio es un prototipo privado que describe un producto en construcción. No ofrece la contratación en línea de ningún servicio."
-          },
-          {
-            "h": "Nombre y marca",
-            "p": "El nombre {nombre} es provisional y no está registrado como marca. Puede cambiar tras la búsqueda de anterioridades."
-          },
-          {
-            "h": "Contenido",
-            "p": "Las maquetas usan datos ficticios. Los precios mostrados son ejemplos sin compromiso. Nada de lo publicado constituye asesoramiento legal."
-          }
-        ]
+        "descripcion": "Aviso legal del sitio web de {marca}: titular del sitio, objeto, contenido y precios, propiedad intelectual, comparativa de precios y responsabilidad."
       },
       "privacidad": {
         "titulo": "Política de privacidad",
-        "descripcion": "Borrador de la política de privacidad del prototipo.",
-        "secciones": [
-          {
-            "h": "Qué datos recoge este prototipo",
-            "p": "Ninguno. El formulario de pilotos valida los campos en tu navegador y no envía nada a ningún servidor."
-          },
-          {
-            "h": "Cuando el formulario funcione",
-            "p": "Se recogerían nombre, correo profesional, empresa, sector, número de centros y un mensaje opcional, solo para responder a la solicitud. Responsable: [pendiente]. Base jurídica, plazo de conservación y encargados: [pendiente de revisión legal]."
-          },
-          {
-            "h": "Derechos",
-            "p": "Podrás ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad en la dirección que se indique: [pendiente]."
-          }
-        ]
+        "descripcion": "Política de privacidad del sitio web de {marca}: qué datos trata, para qué, cuánto tiempo los conserva, a quién se comunican y cómo ejercer tus derechos."
+      },
+      "terminos": {
+        "titulo": "Términos del servicio",
+        "descripcion": "Términos del servicio de {marca}: qué es el servicio, quién responde de qué, planes y pagos, datos de la empresa cliente, disponibilidad y terminación."
       },
       "cookies": {
-        "titulo": "Política de cookies",
-        "descripcion": "Borrador de la política de cookies del prototipo.",
-        "secciones": [
-          {
-            "h": "Este sitio no usa cookies",
-            "p": "El prototipo no instala cookies ni guarda nada en tu dispositivo, no usa analítica de visitantes y no carga recursos de otros dominios. Por eso no muestra banner de consentimiento."
-          },
-          {
-            "h": "Si esto cambia",
-            "p": "Si en el futuro se añadiera algún almacenamiento no exento, se pediría consentimiento previo con opciones para aceptar y rechazar en la primera capa."
-          }
-        ]
-      },
-      "condiciones-piloto": {
-        "titulo": "Condiciones del programa piloto",
-        "descripcion": "Borrador de las condiciones del programa piloto.",
-        "secciones": [
-          {
-            "h": "Qué es el piloto",
-            "p": "Una prueba con pocas empresas de un producto en construcción. Las condiciones exactas se firman en un acuerdo escrito con cada empresa."
-          },
-          {
-            "h": "Duración y condiciones económicas",
-            "p": "[Por definir en el acuerdo de piloto]."
-          },
-          {
-            "h": "Datos",
-            "p": "Hasta que el sistema esté construido, probado y garantizado, el piloto usa datos ficticios. Si después se tratan datos reales, la empresa será responsable del tratamiento y {nombre} encargado, con su contrato de encargo."
-          },
-          {
-            "h": "Trabajadores",
-            "p": "La empresa informará previamente a su plantilla y a su representación, y ofrecerá una alternativa sin coste al móvil personal."
-          },
-          {
-            "h": "Sin garantías",
-            "p": "Las funciones están en construcción y pueden cambiar. No se garantiza la aceptación del registro como prueba ante terceros."
-          }
-        ]
+        "titulo": "Cookies",
+        "descripcion": "Política de cookies de {marca}: este sitio no instala cookies ni usa herramientas de analítica o seguimiento, y no carga recursos de otros dominios."
       }
-    },
-    "etiqueta": "Legal",
-    "sufijoBorrador": "(borrador)",
-    "avisoPendiente": "AVISO LEGAL PENDIENTE: los datos del prestador de este sitio (denominación social, domicilio, NIF y datos del Registro Mercantil) todavía no están publicados."
+    }
   }
 }

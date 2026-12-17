@@ -2,10 +2,11 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "../globals.css";
 import Cabecera, { type DatosCabecera } from "../../componentes/Cabecera";
-import { BarraEstado, Pie } from "../../componentes/Bloques";
+import { Pie } from "../../componentes/Bloques";
 import Movimiento from "../../componentes/Movimiento";
 import { idiomas, marca, mensajes } from "../../lib/i18n";
 import { PUBLICO } from "../../lib/modo";
+import { datosEntidad } from "../../lib/entidad";
 import { baseMetadatos } from "../../lib/seo";
 import { urlSitioPublico } from "../../lib/modo";
 
@@ -46,9 +47,9 @@ export const viewport: Viewport = {
 };
 
 const ICONOS: Record<string, DatosCabecera["grupos"][number]["iconos"]> = {
-  producto: ["paquete", "ruta", "escudo", "toque", "registro", "calendario"],
-  sectores: ["escoba", "llaveInglesa", "escudo", "edificio", "maletin"],
-  recursos: ["info", "registro", "equipo"],
+  producto: ["paquete", "toque", "calendario", "registro", "ruta", "maletin"],
+  sectores: ["escoba", "llaveInglesa", "escudo", "maletin"],
+  recursos: ["registro", "escudo", "info", "equipo"],
 };
 
 export default async function LayoutIdioma({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
@@ -56,14 +57,15 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
   const m = mensajes(locale);
   const datos: DatosCabecera = {
     idioma: locale,
-    marca: { nombre: marca.nombre, sufijo: marca.sufijo, provisional: marca.provisional },
+    marca: { nombre: marca.nombre, sufijo: marca.sufijo },
     textos: {
       abrirMenu: m.comun.abrirMenu,
       cerrarMenu: m.comun.cerrarMenu,
       menuPrincipal: m.comun.menuPrincipal,
       cta: m.comun.cta,
       inicio: m.comun.inicio,
-      nombreProvisional: m.comun.nombreProvisional,
+      acceder: m.comun.acceder,
+      accederHref: m.comun.accederHref,
     },
     grupos: [
       { id: "producto", titulo: m.nav.producto.titulo, items: m.nav.producto.items, iconos: ICONOS.producto ?? [], columnas: true },
@@ -72,10 +74,17 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
     ],
     precios: m.nav.precios,
   };
-  // Datos estructurados mínimos, solo en modo público: el sitio, su idioma y su descripción. No se
-  // declara ninguna organización, dirección ni valoración porque todavía no hay datos del prestador.
+  // Datos estructurados solo en modo público: el sitio y la organización con lo que se sabe (nombre,
+  // dirección web y logotipo). No se declaran dirección, teléfono, valoraciones ni redes sociales que no existen.
+  const base = PUBLICO ? urlSitioPublico() : "";
   const datosEstructurados = PUBLICO
-    ? JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: marca.completo, url: `${urlSitioPublico()}/${locale}/`, inLanguage: locale, description: m.meta.descripcionSitio })
+    ? JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "@id": `${base}/#organizacion`, name: marca.completo, legalName: datosEntidad.razonSocial || undefined, url: `${base}/`, logo: `${base}/apple-touch-icon.png` },
+          { "@type": "WebSite", "@id": `${base}/#sitio`, name: marca.completo, url: `${base}/${locale}/`, inLanguage: locale, description: m.meta.descripcionSitio, publisher: { "@id": `${base}/#organizacion` } },
+        ],
+      })
     : null;
   return (
     <html lang={locale}>
@@ -84,7 +93,6 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
         <a className="saltar" href="#contenido">
           {m.comun.saltar}
         </a>
-        <BarraEstado idioma={locale} />
         <Movimiento />
         <Cabecera datos={datos} />
         <main id="contenido" tabIndex={-1}>

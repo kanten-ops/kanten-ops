@@ -63,7 +63,7 @@ export function Icono({ nombre, ...props }: { nombre: NombreIcono } & SVGProps<S
   );
 }
 
-// Símbolo provisional de la marca, tomado de docs/presentacion/identidad/assets/svg/simbolo.svg.
+// Símbolo de la marca, tomado de docs/presentacion/identidad/assets/svg/simbolo.svg.
 export function Simbolo(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" {...props}>

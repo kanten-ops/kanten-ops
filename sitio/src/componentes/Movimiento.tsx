@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 // Activa el movimiento de la página sin tocar el contenido. Hace tres cosas, todas opcionales:
@@ -11,6 +12,7 @@ const REVELADOS = ".hito-cabeza, .cabeza-seccion, .captura, .titulo-suelto";
 const UNA_VEZ = "[data-una-vez]";
 
 export default function Movimiento() {
+  const ruta = usePathname();
   useEffect(() => {
     const raiz = document.documentElement;
     const cabecera = document.querySelector<HTMLElement>(".cabecera");
@@ -19,6 +21,21 @@ export default function Movimiento() {
     };
     alDesplazar();
     window.addEventListener("scroll", alDesplazar, { passive: true });
+
+    // Las capturas de escritorio se desplazan de lado en pantallas estrechas: si el marco desplaza, se
+    // puede enfocar con el teclado y se nombra como grupo.
+    const marcarDesplazables = () => {
+      document.querySelectorAll<HTMLElement>(".captura-escritorio picture").forEach((p) => {
+        const desplaza = p.scrollWidth > p.clientWidth + 1;
+        if (desplaza) {
+          p.tabIndex = 0;
+        } else {
+          p.removeAttribute("tabindex");
+        }
+      });
+    };
+    marcarDesplazables();
+    window.addEventListener("resize", marcarDesplazables);
 
     const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let io: IntersectionObserver | undefined;
@@ -45,9 +62,10 @@ export default function Movimiento() {
 
     return () => {
       window.removeEventListener("scroll", alDesplazar);
+      window.removeEventListener("resize", marcarDesplazables);
       io?.disconnect();
       delete raiz.dataset.mov;
     };
-  }, []);
+  }, [ruta]);
   return null;
 }

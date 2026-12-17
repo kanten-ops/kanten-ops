@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Calculadora from "../../../componentes/Calculadora";
-import { CabezaPagina, LlamadaPiloto } from "../../../componentes/Bloques";
+import Link from "../../../componentes/Enlace";
+import { CabezaPagina, LlamadaDemo } from "../../../componentes/Bloques";
+import { JsonLd, base, preciosLd } from "../../../componentes/DatosEstructurados";
 import { Icono } from "../../../componentes/Iconos";
-import { mensajes } from "../../../lib/i18n";
+import { marca, mensajes, ruta } from "../../../lib/i18n";
 import { metaPagina } from "../../../lib/seo";
 import { calcular, euros, precios } from "../../../lib/precios";
 
@@ -11,7 +13,7 @@ type P = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale } = await params;
   const m = mensajes(locale);
-  return metaPagina(locale, "precios", { title: m.precios.titulo, description: m.precios.descripcion });
+  return metaPagina(locale, "precios", { title: m.precios.tituloMeta, description: m.precios.descripcion });
 }
 
 export default async function Precios({ params }: P) {
@@ -32,10 +34,11 @@ export default async function Precios({ params }: P) {
     <>
       <CabezaPagina idioma={locale} etiqueta={t.etiqueta} titulo={t.h1} intro={t.intro} migas={[{ texto: t.titulo }]} />
 
+      <JsonLd datos={preciosLd(marca.completo, `${base()}${ruta(locale, "precios")}`, d.planes.map((p) => ({ nombre: p.nombre, precio: p.precioTrabajadorMes })))} />
       <section className="seccion" aria-labelledby="planes">
         <div className="contenedor">
           <p className="aviso-precios" role="note">
-            <Icono nombre="aviso" />
+            <Icono nombre="info" />
             {d.aviso}. {d.iva}.
           </p>
           <div className="cabeza-seccion">
@@ -184,7 +187,19 @@ export default async function Precios({ params }: P) {
         </div>
       </section>
 
-      <LlamadaPiloto idioma={locale} />
+      <section className="seccion" aria-labelledby="comparativa">
+        <div className="contenedor">
+          <div className="cabeza-seccion">
+            <h2 id="comparativa">{t.comparativaTitulo}</h2>
+            <p>{t.comparativaTexto}</p>
+          </div>
+          <Link className="enlace-flecha" href={ruta(locale, "comparativa")}>
+            {t.comparativaVer}
+          </Link>
+        </div>
+      </section>
+
+      <LlamadaDemo idioma={locale} />
     </>
   );
 }

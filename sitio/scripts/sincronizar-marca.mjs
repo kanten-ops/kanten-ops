@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Lee la identidad provisional de la marca desde docs/ y genera los archivos que usa el sitio.
-// El nombre «Kanten» es provisional (búsqueda de marca del 1-12-2026): ningún texto del sitio
-// lo escribe a mano. Cambiar de nombre es cambiar marca.config.json y volver a compilar.
+// Lee la identidad de la marca desde docs/ y genera los archivos que usa el sitio.
+// El nombre «Kanten Ops» está confirmado por el propietario. Ningún texto del sitio lo escribe a mano:
+// cambiarlo es cambiar marca.config.json y volver a compilar.
 //
 // Genera:
 //   src/generado/marca.json   nombre, sufijo, descriptor y capas
@@ -23,7 +23,6 @@ const marca = {
   completo: `${config.nombre} ${config.sufijo}`.trim(),
   descriptor: config.descriptor,
   capas: config.capas,
-  provisional: tokens.nombre_provisional === true || /provisional/i.test(config.version ?? ""),
   version: config.version,
   fuente: "docs/presentacion/identidad/assets/build/marca.config.json",
 };
@@ -111,4 +110,4 @@ mkdirSync(join(SITIO, "public", "fuentes"), { recursive: true });
 for (const [origen, destino] of fuentes) {
   copyFileSync(join(SITIO, "node_modules", origen), join(SITIO, "public", "fuentes", destino));
 }
-console.log(`Marca sincronizada: «${marca.completo}»${marca.provisional ? " (provisional)" : ""}. Tokens y fuentes generados.`);
+console.log(`Marca sincronizada: «${marca.completo}», versión ${marca.version}. Tokens y fuentes generados.`);

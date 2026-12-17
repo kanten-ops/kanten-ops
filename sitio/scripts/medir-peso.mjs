@@ -35,15 +35,15 @@ for (const p of PAGINAS) {
   if (total / 1024 > PRESUPUESTO_KB) fallo = true;
   console.log(`${p.padEnd(32)} ${kb(gzHtml).padStart(8)} ${kb(gzRec).padStart(10)} ${kb(total).padStart(9)} ${kb(bruto).padStart(8)}`);
 }
-// Informativo, fuera del presupuesto: imágenes de producto que cada página referencia. Solo la primera
-// se carga con prioridad; las demás llegan en diferido al acercarse. Se cuenta la variante AVIF.
+// Informativo, fuera del presupuesto: imágenes que cada página referencia (variante AVIF del ancho
+// menor, que es la que se pide en móvil). Solo la primera lleva prioridad; el resto es carga diferida.
 for (const p of PAGINAS) {
   const html = readFileSync(join(OUT, p, "index.html"), "utf8");
-  const nombres = [...new Set([...html.matchAll(/\/img\/producto\/([a-z-]+)-960\.webp/g)].map((m) => m[1]))];
+  const nombres = [...new Set([...html.matchAll(/\/img\/([a-z0-9-]+)-(\d+)\.webp/g)].map((m) => `${m[1]}-${m[2]}`))];
   if (!nombres.length) continue;
-  const peso = (n, ancho) => readFileSync(join(OUT, "img", "producto", `${n}-${ancho}.avif`)).length;
-  const prioritaria = /fetchPriority="high"|fetchpriority="high"/.test(html) ? nombres[0] : null;
-  console.log(`Imágenes de ${p}: ${nombres.length}; con prioridad ${prioritaria ? `${kb(peso(prioritaria, 960))} KB a 960 px o ${kb(peso(prioritaria, 1920))} KB a 1920 px` : "ninguna"}; todas a 960 px ${kb(nombres.reduce((s, n) => s + peso(n, 960), 0))} KB.`);
+  const peso = nombres.reduce((s, n) => s + (existsSync(join(OUT, "img", `${n}.avif`)) ? readFileSync(join(OUT, "img", `${n}.avif`)).length : 0), 0);
+  const eager = (html.match(/loading="eager"/g) ?? []).length;
+  console.log(`Imágenes de ${p}: ${nombres.length}, ${eager} con carga inmediata; ${kb(peso)} KB en AVIF al ancho menor si se cargaran todas.`);
 }
 console.log(`Tipografías (WOFF2, se cargan una vez y se reutilizan): ${kb(fuentes)} KB.`);
 if (fallo) {
