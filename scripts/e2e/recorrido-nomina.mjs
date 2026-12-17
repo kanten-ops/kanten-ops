@@ -13,6 +13,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { TOTP_ADMIN_A, totp } from "./totp.mjs";
+import { cuentaMenu, irMas, irMenu } from "./menu.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -85,10 +86,10 @@ try {
   admin.on("pageerror", (e) => console.log("  [error de página admin]", e.message));
   await entrar(admin, "admin@piloto.test", true);
   await admin.waitForURL("**/consola/planificacion");
-  await admin.getByRole("link", { name: "Nómina", exact: true }).waitFor();
+  await admin.locator('nav[aria-label="Principal"] a', { hasText: "Nómina" }).first().waitFor({ state: "attached" });
   ok(true, "Menú: la administradora ve Nómina y Hojas de horas (módulos contratados)");
-  ok(await admin.getByRole("link", { name: "Hojas de horas" }).isVisible(), "Menú: aparece Hojas de horas");
-  await admin.getByRole("link", { name: "Nómina", exact: true }).click();
+  ok((await cuentaMenu(admin, "Hojas de horas")) === 1, "Menú: aparece Hojas de horas");
+  await irMenu(admin, "Nómina", { exact: true });
   await admin.getByRole("heading", { name: "Nómina", exact: true }).waitFor();
   await admin.getByText("Todavía no hay periodos").waitFor();
   await foto(admin, "01_nomina_sin_periodos");
@@ -205,7 +206,7 @@ try {
   ok(sql("select conceptos->2->>'codigo' from nomina.perfil_export where plantilla_origen = 'a3innuva'") === "105", "Perfiles: el código de concepto editado se guarda");
 
   // Reabrir y volver a cerrar: versión 2.
-  await admin.getByRole("link", { name: "Nómina", exact: true }).click();
+  await irMenu(admin, "Nómina", { exact: true });
   await admin.getByRole("button", { name: "Reabrir" }).click();
   await admin.getByLabel(/Motivo/).fill("Se corrige el fichaje de Luis del día 6");
   await admin.getByRole("dialog").getByRole("button", { name: "Reabrir periodo" }).click();
@@ -220,7 +221,7 @@ try {
   // =========================================================================================
   // 2. Hojas de horas: la empresa crea y envía
   // =========================================================================================
-  await admin.getByRole("link", { name: "Hojas de horas" }).click();
+  await irMenu(admin, "Hojas de horas");
   await admin.getByRole("heading", { name: "Hojas de horas" }).waitFor();
   await admin.getByText("No hay hojas con este filtro.").waitFor();
   async function tanda({ periodicidad, ancla, modo, personas, correos = {}, mensaje = "" }) {
@@ -265,7 +266,7 @@ try {
   ana.on("pageerror", (e) => console.log("  [error de página Ana]", e.message));
   await entrar(ana, "ana@piloto.test");
   await ana.waitForURL("**/app");
-  await ana.getByRole("link", { name: "Hojas" }).click();
+  await irMas(ana, "Hojas");
   await ana.getByTestId("lista-pendientes").waitFor();
   const pendientes = await ana.getByTestId("tarjeta-hoja").count();
   ok(pendientes === 3, `Móvil: Ana ve sus tres hojas pendientes (${pendientes})`);
@@ -320,7 +321,7 @@ try {
   paginaActual = luis;
   await entrar(luis, "luis@piloto.test");
   await luis.waitForURL("**/app");
-  await luis.getByRole("link", { name: "Hojas" }).click();
+  await irMas(luis, "Hojas");
   await luis.getByTestId("tarjeta-hoja").first().getByRole("button", { name: "Revisar y firmar" }).click();
   await luis.getByRole("button", { name: /Hay un error/ }).click();
   await luis.getByLabel("¿Qué no es correcto?").fill("El viernes 6 salí a las 17:00 y no consta");
@@ -362,7 +363,7 @@ try {
   paginaActual = sup;
   await entrar(sup, "supervisor@piloto.test");
   await sup.waitForURL("**/consola/planificacion");
-  await sup.getByRole("link", { name: "Nómina", exact: true }).click();
+  await irMenu(sup, "Nómina", { exact: true });
   await sup.getByTestId("detalle-periodo").waitFor();
   ok((await sup.getByRole("button", { name: "Cerrar periodo" }).count()) === 0 && (await sup.getByTestId("panel-exportar").count()) === 0, "Supervisor: lee el informe de su sede, sin cerrar ni exportar");
   await foto(sup, "20_supervisor_nomina");
@@ -372,7 +373,7 @@ try {
   paginaActual = otra;
   await entrar(otra, "supervisor@otra.test");
   await otra.waitForURL("**/consola/planificacion");
-  ok((await otra.getByRole("link", { name: "Nómina", exact: true }).count()) === 0 && (await otra.getByRole("link", { name: "Hojas de horas" }).count()) === 0, "Otra empresa: sin los módulos, no hay entradas de menú");
+  ok((await cuentaMenu(otra, "Nómina", { exact: true })) === 0 && (await cuentaMenu(otra, "Hojas de horas")) === 0, "Otra empresa: sin los módulos, no hay entradas de menú");
   await otra.goto(`${BASE}/consola/nomina`);
   await otra.getByTestId("modulo-no-contratado").waitFor();
   ok(true, "Otra empresa: /consola/nomina dice que el módulo no está contratado");
