@@ -652,3 +652,41 @@ Se ampliaron, por petición aprobada del propietario, los servidores de bancos d
 
 **D-PAU-23. Alcance de la prueba y vacíos conocidos** (17-12-2026) [V]. Probado con pgTAP, pruebas unitarias y un recorrido en Chromium con móvil de 390 px y consola de escritorio. No se probó móvil físico, cámara ni GPS reales, pg_cron real ni el envío de correo. Los comentarios de la persona sobre una incidencia exigen red.
 
+
+## Bloque PRECIOS: precio por trabajador activo y mes (17-12-2026)
+
+**D-PRE-1. Un único archivo de datos para planes, modalidades, instalación, complementos y listas por mercado** [V]. `supabase/functions/_shared/cobro/datos_cobro.json` lo leen el catálogo de cobro, el guion de Stripe, las pantallas y el generador de la semilla SQL (`scripts/cobro-semilla.mjs`). La migración `20270105000100` contiene la semilla entre marcas y una prueba comprueba que coincide con el JSON. Una lista de precios vigente es de solo lectura en la base de datos: un precio nuevo es una versión nueva (borrador, vigente, retirada).
+
+**D-PRE-2. Mercados con lista de precios propia** [V]. `cobro.mercado` guarda país o región, moneda, tratamiento del impuesto, entidad vendedora, alias de su cuenta de cobro y estado. Solo «España y Europa» (EUR, IVA excluido) tiene lista. Colombia (COP), México (MXN) y Estados Unidos (USD) existen sin precios y con la entidad vendedora sin fijar, a la espera del estudio del propietario; un pedido en ellos se rechaza con «Su región todavía no tiene tarifas». Las claves de Stripe se buscan por alias (`STRIPE_SECRET_KEY_<ALIAS>`, `STRIPE_WEBHOOK_SECRET_<ALIAS>`), de modo que cada entidad usa su propia cuenta; el webhook de una entidad distinta de la principal usa `?cuenta=<alias>`. La lista de países de «España y Europa» (España y la zona euro) es un dato provisional.
+
+**D-PRE-3. Cantidad de la suscripción igual a los trabajadores activos de la base de datos** [V]. Un trabajador activo es `core.trabajador` con estado `activo`; los pases temporales no cuentan. El navegador no envía la cantidad: la función de borde la cuenta. Con una suscripción periódica la cantidad se sincroniza con Stripe (`POST /sincronizar`), con prorrateo.
+
+**D-PRE-4. Sincronización que falla suavemente** [V]. Las altas y bajas dejan una marca en `cobro.cola_asientos` (disparador). `/sincronizar` (administrador) y `/sincronizar-pendientes` (planificador, con `KANTEN_COBRO_CRON_SECRET`) responden 200 con `sincronizado: false` y un motivo si no hay Stripe configurado, no hay suscripción, es un prepago o Stripe falla. La pantalla de facturación la lanza al abrirse si hay asientos pendientes.
+
+**D-PRE-5. Planes y equivalencia con módulos como datos** [V]. `cobro.plan` y `cobro.plan_modulo` (con herencia: Gratis equivale a Esencial, Profesional hereda de Esencial, Completo de Profesional). Un módulo «encendido» lo enciende el cobro al aplicar el plan; uno «disponible» es un derecho que no se enciende solo: el acceso reforzado (`dispositivo_registrado_obligatorio`) es de clase política, endurece una regla del cliente y lo decide la plataforma. El cobro solo apaga los módulos que él encendió; lo que la plataforma dio por contrato no se toca.
+
+**D-PRE-6. Límites del plan Gratis impuestos en la base de datos** [V con pgTAP]. Disparadores sobre `core.trabajador` y `core.sede` rechazan el sexto trabajador activo y el segundo centro con un mensaje que ofrece pasar a un plan de pago. Las altas simultáneas se serializan con un bloqueo de la fila del plan. Bajar a Gratis con más de lo permitido no expulsa a nadie: solo impide nuevas altas. Un cliente sin fila de plan no tiene límites (datos de pruebas y de plataforma).
+
+**D-PRE-7. Altas nuevas nacen en Gratis** [V]. Un disparador diferido sobre `plataforma.alta` asigna el plan Gratis al cerrar la transacción, cuando `alta_cliente` ya dio los módulos que pidió la plataforma. No se redefine `alta_cliente`.
+
+**D-PRE-8. Modalidades** [V]. Mensual (suscripción mensual, permanencia de 6 meses, sin instalación, solo Esencial y Profesional), anual (suscripción anual, 10 meses por 12, una factura al año) y trienal (27 meses por 36, equivalente al 25 % de descuento). Los complementos y el mínimo de facturación aplican el mismo factor. La instalación solo se ofrece con anual y trienal.
+
+**D-PRE-9. Trienal como pago único, no como suscripción** [V la limitación, NV el comportamiento real]. Stripe no admite un intervalo de facturación superior a un año, de modo que la modalidad trienal se cobra con un Checkout de pago único con factura. Al confirmarse el pago, el webhook crea un contrato prepagado leyendo plan, modalidad y trabajadores de la sesión que registró nuestra función de borde, nunca de metadatos del evento. El contrato cubre el número de trabajadores pagado (tope impuesto por la base de datos), no sincroniza asientos y caduca a los 36 meses (`cobro.caducar_prepagos`), con vuelta a Gratis. Ampliarlo se hace a mano.
+
+**D-PRE-10. Mínimo de facturación sobre todo lo recurrente** [V]. 15 € al mes en Esencial y 29 € en Profesional y Completo, multiplicados por el factor de la modalidad. Cuentan los trabajadores y los complementos; la instalación no. El ajuste es una línea de un céntimo por unidad.
+
+**D-PRE-11. Instalación** [V salvo el tope]. Autoservicio gratis; guiada 149 € hasta 20 trabajadores y 2 € por cada adicional; completa 399 € hasta 50 trabajadores (por encima, a presupuesto: el encargo no fija una tarifa adicional y no se inventa); presencial a presupuesto, sin precio.
+
+**D-PRE-12. Complementos con módulos propios** [V]. API con claves y webhooks (19 €), conector y exportaciones a gestoría (9 €) y firma electrónica avanzada (9 €) son importes provisionales, marcados como tales en los datos y en la pantalla. Abren tres módulos nuevos del catálogo (`api_webhooks`, `conector_gestoria`, `firma_avanzada`) que todavía no tienen funciones detrás: son las puertas que abrirán.
+
+**D-PRE-13. Cambio de plan, cancelación y permanencia** [V en pruebas con Stripe simulado]. `/cambiar` sustituye las líneas de la suscripción con prorrateo; el plan y los módulos cambian cuando llega el evento firmado, no antes. Durante la permanencia solo se sube de plan o se añaden complementos. `/cancelar` termina la suscripción al final del periodo o de la permanencia. El portal de Stripe se configura sin cancelación (`portal_v2`) para no saltarse la permanencia.
+
+**D-PRE-14. Búsqueda externa del asistente solo en Completo** [V]. Un disparador sobre `ia_externa.config` rechaza el paso a «activa» en planes que no la incluyen; quien ya la tenía no la pierde por tocar otros ajustes. El límite diario sigue siendo el de la configuración.
+
+**D-PRE-15. Retención de fotos del plan Gratis (90 días)** [V]. `cobro.purgar_fotos_por_plan` usa las mismas tablas y la misma cola de borrado que `fich.purgar_fotos_vencidas`, sin modificar esta última, y se programa a diario si hay pg_cron.
+
+**D-PRE-16. Migración de empresas existentes** [V con `scripts/db-test-precios.sh`]. Cada empresa recibe el plan más bajo que cubre los módulos que tenía activos (Completo si usa la búsqueda externa), con un mínimo de Esencial, y no se enciende ni se apaga ningún módulo. Las que no tenían suscripción quedan con fuente `migracion`, sin límites, hasta que la plataforma las regularice. Las suscripciones del modelo anterior conservan su estado con el plan equivalente; sus eventos de Stripe con precios por centro se registran y se ignoran. Las sesiones de Checkout viejas abiertas pasan a expiradas.
+
+**D-PRE-17. Sitio** [V]. `sitio/src/datos/precios.json` y la página de precios se reescriben con las cifras nuevas, sin cifras por centro y diciendo «sin IVA». La prueba del catálogo compara cada cifra del sitio con `datos_cobro.json`.
+
+**D-PRE-18. Qué no se probó** (ver `docs/estado/precios.md`): Stripe real (el bloque no usó Stripe), un webhook firmado por Stripe real, el comportamiento de `billing_cycle_anchor` al cambiar de mensual a anual, la factura de Checkout en modo pago, la ejecución de las funciones de borde en Deno y la llamada del planificador.

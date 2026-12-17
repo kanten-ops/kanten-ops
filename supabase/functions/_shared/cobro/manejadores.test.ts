@@ -1,9 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { abrirPortal, crearCheckout, estadoCobro, recibirWebhook, type Dependencias } from './manejadores.ts';
+import {
+  abrirPortal, cambiarSuscripcion, cancelarSuscripcion, crearCheckout, estadoCobro, recibirWebhook, sincronizarAsientos, sincronizarPendientes,
+  type Dependencias,
+} from './manejadores.ts';
 import { firmarCuerpo } from './firma_webhook.ts';
-import { BASE, MODULOS, AJUSTE_MINIMO } from './catalogo.ts';
-import type { DbCobro } from './db.ts';
+import { claveAjuste, claveAsiento, claveComplemento, todasLasLineas } from './catalogo.ts';
+import type { ContextoAdmin, DbCobro, DatosSesion } from './db.ts';
 
 const SECRETO_WH = 'whsec_prueba_no_real';
 const TENANT = '11111111-1111-4111-8111-111111111111';
@@ -11,10 +14,23 @@ const ADMIN = '22222222-2222-4222-8222-222222222222';
 
 interface Llamada { metodo: string; ruta: string; cuerpo: URLSearchParams; cab: Record<string, string> }
 
-function montar(op: { ctx?: Record<string, unknown> | null; usuario?: { id: string; mfa: boolean } | null; secretos?: Record<string, string | undefined>; preciosFaltan?: string[]; livemode?: boolean } = {}) {
+const ctxBase = (o: Partial<ContextoAdmin> = {}): ContextoAdmin => ({
+  tenant_id: TENANT, nombre: 'Empresa SL', pais: 'ES', cliente: null, suscripcion_estado: null, mercado: 'es_europa', plan: 'gratis', modalidad: null,
+  trabajadores_activos: 7, centros: 1, tope_trabajadores: 5, max_centros: 1, suscripcion: null, ...o,
+});
+const susBase = (o: Record<string, unknown> = {}) => ({
+  referencia: 'sub_ABC', origen: 'suscripcion' as const, estado: 'active', plan: 'profesional', modalidad: 'mensual', trabajadores: 7, complementos: [] as string[],
+  asientos_item_id: 'si_ASIENTOS', permanencia_hasta: null, periodo_fin: '2027-02-01T00:00:00Z', cancelar_al_final: false, ...o,
+});
+
+function montar(op: {
+  ctx?: ContextoAdmin | null; usuario?: { id: string; mfa: boolean } | null; secretos?: Record<string, string | undefined>;
+  preciosFaltan?: string[]; livemode?: boolean; items?: { id: string; quantity: number; price: { lookup_key: string } }[]; ahora?: number;
+} = {}) {
   const llamadas: Llamada[] = [];
   const dbLlamadas: string[] = [];
-  const claves = [BASE, ...Object.values(MODULOS), AJUSTE_MINIMO].map((l) => l.lookup_key);
+  const sesiones: DatosSesion[] = [];
+  const claves = todasLasLineas().map((l) => l.lookup_key);
   const fetchFn = (async (url: string, init: RequestInit) => {
     const u = new URL(url);
     const cuerpo = new URLSearchParams(init.body as string ?? u.search);
@@ -25,99 +41,203 @@ function montar(op: { ctx?: Record<string, unknown> | null; usuario?: { id: stri
     if (u.pathname === '/v1/customers') j = { id: 'cus_NUEVO', livemode: lv };
     if (u.pathname === '/v1/checkout/sessions') j = { id: 'cs_test_1', url: 'https://checkout.stripe.com/c/pay/cs_test_1', livemode: lv };
     if (u.pathname === '/v1/billing_portal/sessions') j = { id: 'bps_1', url: 'https://billing.stripe.com/p/session/x', livemode: lv };
+    if (u.pathname.startsWith('/v1/subscriptions/')) j = { id: 'sub_ABC', livemode: lv, items: { data: op.items ?? [] } };
     return new Response(JSON.stringify(j), { status: 200 });
   }) as typeof fetch;
+  const ctx = op.ctx === undefined ? ctxBase() : op.ctx;
   const db: DbCobro = {
-    contexto: async () => (op.ctx === undefined ? { tenant_id: TENANT, nombre: 'Empresa SL', cliente: null, suscripcion_estado: null } : op.ctx) as never,
+    contexto: async () => ctx,
+    contextoTenant: async () => ctx,
     asegurarCliente: async (_t, c) => { dbLlamadas.push(`cliente:${c}`); return c; },
-    registrarSesion: async (_t, _u, s, _p, centros, modulos, total) => { dbLlamadas.push(`sesion:${s}:${centros}:${modulos.join('+')}:${total}`); },
-    estado: async () => (op.ctx === null ? null : { tenant_id: TENANT, suscripcion: null }),
+    registrarSesion: async (s) => { sesiones.push(s); dbLlamadas.push(`sesion:${s.sesion}:${s.plan}:${s.modalidad}:${s.trabajadores}:${s.totalRecurrente}:${s.totalUnico}`); },
+    estado: async () => (ctx === null ? null : { tenant_id: TENANT, mercado: 'es_europa', suscripcion: null }),
     aplicarEvento: async (e) => { dbLlamadas.push(`evento:${e.id}`); return { resultado: 'aplicado' }; },
+    pendientes: async () => { dbLlamadas.push('pendientes'); return [TENANT]; },
+    asientosHechos: async (_t, ok, err) => { dbLlamadas.push(`hechos:${ok}${err ? ':' + err : ''}`); },
   };
   const d: Dependencias = {
     usuario: async (t) => (t === null ? null : op.usuario === undefined ? { id: ADMIN, mfa: true } : op.usuario),
     db,
-    secretos: op.secretos ?? { STRIPE_SECRET_KEY: 'sk_test_abc', STRIPE_WEBHOOK_SECRET: SECRETO_WH, KANTEN_APP_URL: 'https://app.ejemplo.test/' },
+    secretos: op.secretos ?? { STRIPE_SECRET_KEY: 'sk_test_abc', STRIPE_WEBHOOK_SECRET: SECRETO_WH, KANTEN_APP_URL: 'https://app.ejemplo.test/', KANTEN_COBRO_CRON_SECRET: 'cron-secreto-de-prueba' },
     fetchFn,
+    ahora: op.ahora === undefined ? undefined : () => op.ahora!,
   };
-  return { d, llamadas, dbLlamadas };
+  return { d, llamadas, dbLlamadas, sesiones };
 }
 
-test('Checkout: crea el cliente, resuelve los precios por clave y abre la sesión con el pedido calculado', async () => {
+const sesionStripe = (l: Llamada[]) => l.find((x) => x.ruta === '/v1/checkout/sessions')!;
+
+test('Checkout mensual: cuenta los trabajadores en la base, crea el cliente y abre la sesión con el pedido calculado', async () => {
   const { d, llamadas, dbLlamadas } = montar();
-  const res = await crearCheckout('tok', { plan: 'base', centros: 3, modulos: ['cuadrantes', 'ausencias'] }, d);
+  // El navegador intenta imponer 1 trabajador: se ignora, cuentan los de la base de datos (7).
+  const res = await crearCheckout('tok', { plan: 'profesional', modalidad: 'mensual', trabajadores: 1, complementos: ['api_webhooks'] }, d);
   assert.equal(res.status, 200);
   assert.equal(res.cuerpo.url, 'https://checkout.stripe.com/c/pay/cs_test_1');
-  const s = llamadas.find((l) => l.ruta === '/v1/checkout/sessions')!;
+  const s = sesionStripe(llamadas);
   assert.equal(s.cuerpo.get('mode'), 'subscription');
   assert.equal(s.cuerpo.get('customer'), 'cus_NUEVO');
   assert.equal(s.cuerpo.get('client_reference_id'), TENANT);
-  assert.equal(s.cuerpo.get('line_items[0][price]'), `price_${BASE.lookup_key}`);
-  assert.equal(s.cuerpo.get('line_items[0][quantity]'), '3');
-  assert.equal(s.cuerpo.get('line_items[1][price]'), `price_${MODULOS.ausencias!.lookup_key}`);
-  assert.equal(s.cuerpo.get('line_items[2][price]'), `price_${MODULOS.cuadrantes!.lookup_key}`);
+  assert.equal(s.cuerpo.get('line_items[0][price]'), `price_${claveAsiento('profesional', 'mensual')}`);
+  assert.equal(s.cuerpo.get('line_items[0][quantity]'), '7');
+  assert.equal(s.cuerpo.get('line_items[1][price]'), `price_${claveComplemento('api_webhooks', 'mensual')}`);
+  assert.equal(s.cuerpo.get('line_items[1][quantity]'), '1');
   assert.equal(s.cuerpo.get('success_url'), 'https://app.ejemplo.test/facturacion/resultado?session_id={CHECKOUT_SESSION_ID}');
   assert.equal(s.cuerpo.get('subscription_data[metadata][tenant_id]'), TENANT);
-  assert.equal(s.cuerpo.get('subscription_data[metadata][modulos]'), 'ausencias,cuadrantes');
+  assert.equal(s.cuerpo.get('subscription_data[metadata][trabajadores]'), '7');
+  assert.equal(s.cuerpo.get('invoice_creation[enabled]'), null);
   assert.match(s.cab['Idempotency-Key']!, /^kanten-checkout-/);
-  assert.deepEqual(dbLlamadas, ['cliente:cus_NUEVO', 'sesion:cs_test_1:3:ausencias+cuadrantes:5100']);
-  assert.equal((res.cuerpo.pedido as { total_centimos: number }).total_centimos, 5100);
+  assert.deepEqual(dbLlamadas, ['cliente:cus_NUEVO', `sesion:cs_test_1:profesional:mensual:7:${7 * 320 + 1900}:0`]);
+  assert.equal((res.cuerpo.pedido as { total_recurrente_centimos: number }).total_recurrente_centimos, 7 * 320 + 1900);
+});
+
+test('Checkout anual con instalación guiada: una sola factura con el cobro único en la primera', async () => {
+  const { d, llamadas, sesiones } = montar({ ctx: ctxBase({ trabajadores_activos: 25 }) });
+  const res = await crearCheckout('tok', { plan: 'completo', modalidad: 'anual', instalacion: 'guiada' }, d);
+  assert.equal(res.status, 200);
+  const s = sesionStripe(llamadas);
+  assert.equal(s.cuerpo.get('line_items[0][quantity]'), '25');
+  assert.equal(s.cuerpo.get('line_items[1][price]'), 'price_kanten_instalacion_guiada_base');
+  assert.equal(s.cuerpo.get('line_items[2][price]'), 'price_kanten_instalacion_guiada_trabajador_extra');
+  assert.equal(s.cuerpo.get('line_items[2][quantity]'), '5');
+  assert.equal(sesiones[0]!.instalacion, 'guiada');
+  assert.equal(sesiones[0]!.totalUnico, 14900 + 5 * 200);
+  assert.equal(sesiones[0]!.totalRecurrente, 25 * 5200);
+});
+
+test('Checkout trienal: pago único con factura, no suscripción', async () => {
+  const { d, llamadas, sesiones } = montar();
+  const res = await crearCheckout('tok', { plan: 'profesional', modalidad: 'trienal' }, d);
+  assert.equal(res.status, 200);
+  const s = sesionStripe(llamadas);
+  assert.equal(s.cuerpo.get('mode'), 'payment');
+  assert.equal(s.cuerpo.get('invoice_creation[enabled]'), 'true');
+  assert.equal(s.cuerpo.get('subscription_data[metadata][tenant_id]'), null);
+  assert.equal(sesiones[0]!.modo, 'payment');
+  assert.equal(sesiones[0]!.totalRecurrente, 2900 * 27); // 7 × 3,20 € × 27 = 604,80 €: por debajo del mínimo trienal (29 € × 27)
 });
 
 test('Checkout: con pedido pequeño añade la línea de ajuste a la mínima', async () => {
-  const { d, llamadas } = montar();
-  await crearCheckout('tok', { centros: 1, modulos: [] }, d);
-  const s = llamadas.find((l) => l.ruta === '/v1/checkout/sessions')!;
-  assert.equal(s.cuerpo.get('line_items[1][quantity]'), '4000');
-  assert.equal(s.cuerpo.get('line_items[1][price]'), `price_${AJUSTE_MINIMO.lookup_key}`);
+  const { d, llamadas } = montar({ ctx: ctxBase({ trabajadores_activos: 2 }) });
+  await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, d);
+  const s = sesionStripe(llamadas);
+  assert.equal(s.cuerpo.get('line_items[1][quantity]'), String(1500 - 2 * 149));
+  assert.equal(s.cuerpo.get('line_items[1][price]'), `price_${claveAjuste('mensual')}`);
 });
 
 test('Checkout: reutiliza el cliente de Stripe que ya tiene la empresa', async () => {
-  const { d, llamadas } = montar({ ctx: { tenant_id: TENANT, nombre: 'Empresa SL', cliente: 'cus_YA', suscripcion_estado: null } });
-  await crearCheckout('tok', { centros: 2, modulos: [] }, d);
+  const { d, llamadas } = montar({ ctx: ctxBase({ cliente: 'cus_YA' }) });
+  await crearCheckout('tok', { plan: 'esencial', modalidad: 'anual' }, d);
   assert.equal(llamadas.some((l) => l.ruta === '/v1/customers'), false);
-  assert.equal(llamadas.find((l) => l.ruta === '/v1/checkout/sessions')!.cuerpo.get('customer'), 'cus_YA');
+  assert.equal(sesionStripe(llamadas).cuerpo.get('customer'), 'cus_YA');
 });
 
 test('Checkout: sin sesión, sin segundo factor y sin ser administrador', async () => {
   assert.equal((await crearCheckout(null, {}, montar().d)).status, 401);
-  assert.equal((await crearCheckout('tok', { centros: 1 }, montar({ usuario: { id: ADMIN, mfa: false } }).d)).cuerpo.error, 'mfa_requerida');
-  assert.equal((await crearCheckout('tok', { centros: 1 }, montar({ ctx: null }).d)).cuerpo.error, 'no_es_administrador');
+  assert.equal((await crearCheckout('tok', { plan: 'esencial' }, montar({ usuario: { id: ADMIN, mfa: false } }).d)).cuerpo.error, 'mfa_requerida');
+  assert.equal((await crearCheckout('tok', { plan: 'esencial' }, montar({ ctx: null }).d)).cuerpo.error, 'no_es_administrador');
 });
 
-test('Checkout: pedido no válido, suscripción ya vigente y catálogo sin crear', async () => {
-  assert.equal((await crearCheckout('tok', { centros: 0 }, montar().d)).status, 422);
-  assert.equal((await crearCheckout('tok', { centros: 1, modulos: ['inventado'] }, montar().d)).cuerpo.error, 'pedido_no_valido');
-  const ya = await crearCheckout('tok', { centros: 1 }, montar({ ctx: { tenant_id: TENANT, nombre: 'E', cliente: 'cus_1', suscripcion_estado: 'active' } }).d);
+test('Checkout: pedido no válido, suscripción ya vigente, catálogo sin crear y mercado sin tarifas', async () => {
+  const m = montar();
+  assert.equal((await crearCheckout('tok', { plan: 'esencial', modalidad: 'semanal' }, m.d)).status, 422);
+  assert.equal((await crearCheckout('tok', { plan: 'gratis', modalidad: 'mensual' }, m.d)).cuerpo.error, 'pedido_no_valido');
+  assert.equal((await crearCheckout('tok', { plan: 'completo', modalidad: 'mensual' }, m.d)).cuerpo.error, 'pedido_no_valido');
+  assert.equal((await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual', instalacion: 'guiada' }, m.d)).cuerpo.error, 'pedido_no_valido');
+  const ya = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, montar({ ctx: ctxBase({ cliente: 'cus_1', suscripcion_estado: 'active', suscripcion: susBase() }) }).d);
   assert.equal(ya.status, 409);
-  const sin = await crearCheckout('tok', { centros: 1 }, montar({ preciosFaltan: [BASE.lookup_key] }).d);
+  const sin = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, montar({ preciosFaltan: [claveAsiento('esencial', 'mensual')] }).d);
   assert.equal(sin.cuerpo.error, 'catalogo_no_creado');
+  const col = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, montar({ ctx: ctxBase({ mercado: 'colombia', pais: 'CO' }) }).d);
+  assert.equal(col.cuerpo.error, 'mercado_sin_tarifas');
 });
 
 test('«Cobro sin configurar» cuando faltan la clave o la dirección, sin llamar a Stripe', async () => {
   const a = montar({ secretos: { STRIPE_WEBHOOK_SECRET: SECRETO_WH, KANTEN_APP_URL: 'https://x.test' } });
-  const r1 = await crearCheckout('tok', { centros: 1 }, a.d);
+  const r1 = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, a.d);
   assert.equal(r1.status, 503);
   assert.equal(r1.cuerpo.error, 'cobro_sin_configurar');
   assert.match(String(r1.cuerpo.mensaje), /Cobro sin configurar/);
   assert.equal(a.llamadas.length, 0);
   const b = montar({ secretos: { STRIPE_SECRET_KEY: 'sk_test_abc' } });
-  assert.equal((await crearCheckout('tok', { centros: 1 }, b.d)).cuerpo.error, 'cobro_sin_configurar');
+  assert.equal((await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, b.d)).cuerpo.error, 'cobro_sin_configurar');
   assert.equal((await abrirPortal('tok', b.d)).cuerpo.error, 'cobro_sin_configurar');
   assert.equal((await recibirWebhook('{}', 'x', b.d)).cuerpo.error, 'cobro_sin_configurar');
 });
 
 test('una clave de producción se rechaza y Stripe con livemode true detiene la operación', async () => {
-  const r1 = await crearCheckout('tok', { centros: 1 }, montar({ secretos: { STRIPE_SECRET_KEY: 'sk_live_xyz', KANTEN_APP_URL: 'https://x.test' } }).d);
+  const r1 = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, montar({ secretos: { STRIPE_SECRET_KEY: 'sk_live_xyz', KANTEN_APP_URL: 'https://x.test' } }).d);
   assert.equal(r1.status, 503);
   assert.match(String(r1.cuerpo.mensaje), /solo trabaja en modo de prueba/);
-  const r2 = await crearCheckout('tok', { centros: 1 }, montar({ livemode: true }).d);
+  const r2 = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, montar({ livemode: true }).d);
   assert.equal(r2.cuerpo.error, 'stripe');
   assert.match(String(r2.cuerpo.mensaje), /livemode/);
 });
 
+test('cada entidad vendedora usa su propia cuenta de cobro: el alias del mercado elige los secretos', async () => {
+  // Un mercado cuya cuenta no es la principal pide STRIPE_SECRET_KEY_<ALIAS>; sin ella no cobra, aunque exista la principal.
+  const r = await recibirWebhook('{}', 'x', montar().d, 'colombia');
+  assert.equal(r.cuerpo.error, 'cobro_sin_configurar');
+  assert.match(String(r.cuerpo.mensaje), /STRIPE_WEBHOOK_SECRET/);
+});
+
+test('Cambiar de plan: reutiliza la línea de trabajadores si no cambia, sustituye las que cambian y prorratea', async () => {
+  const items = [
+    { id: 'si_ASIENTOS', quantity: 7, price: { lookup_key: claveAsiento('profesional', 'mensual') } },
+    { id: 'si_AJ', quantity: 3, price: { lookup_key: claveAjuste('mensual') } },
+  ];
+  const ctx = ctxBase({ cliente: 'cus_1', plan: 'profesional', suscripcion_estado: 'active', suscripcion: susBase() });
+  const m = montar({ ctx, items });
+  const res = await cambiarSuscripcion('tok', { plan: 'completo', modalidad: 'anual', complementos: ['api_webhooks'] }, m.d);
+  assert.equal(res.status, 200);
+  const p = m.llamadas.find((l) => l.ruta === '/v1/subscriptions/sub_ABC' && l.metodo === 'POST')!;
+  assert.equal(p.cuerpo.get('proration_behavior'), 'create_prorations');
+  assert.equal(p.cuerpo.get('billing_cycle_anchor'), 'now', 'al pasar de mes a año se reinicia el ciclo');
+  assert.equal(p.cuerpo.get('items[0][price]'), `price_${claveAsiento('completo', 'anual')}`);
+  assert.equal(p.cuerpo.get('items[0][quantity]'), '7');
+  assert.equal(p.cuerpo.get('items[1][price]'), `price_${claveComplemento('api_webhooks', 'anual')}`);
+  assert.equal(p.cuerpo.get('items[2][id]'), 'si_ASIENTOS');
+  assert.equal(p.cuerpo.get('items[2][deleted]'), 'true');
+  assert.equal(p.cuerpo.get('items[3][id]'), 'si_AJ');
+  assert.equal(m.dbLlamadas.some((x) => x.startsWith('evento:') || x.startsWith('sesion:')), false, 'el plan lo cambia el webhook, no esta ruta');
+});
+
+test('Cambiar de plan: la permanencia impide bajar de plan o quitar complementos, y un prepago no se cambia', async () => {
+  const futuro = new Date(Date.now() + 90 * 86400000).toISOString();
+  const ctx = ctxBase({ plan: 'profesional', suscripcion_estado: 'active', suscripcion: susBase({ permanencia_hasta: futuro, complementos: ['api_webhooks'] }) });
+  const m = montar({ ctx });
+  const baja = await cambiarSuscripcion('tok', { plan: 'esencial', modalidad: 'mensual', complementos: ['api_webhooks'] }, m.d);
+  assert.equal(baja.cuerpo.error, 'permanencia');
+  const quita = await cambiarSuscripcion('tok', { plan: 'profesional', modalidad: 'mensual', complementos: [] }, m.d);
+  assert.equal(quita.cuerpo.error, 'permanencia');
+  assert.equal(m.llamadas.filter((l) => l.metodo === 'POST').length, 0);
+  const sube = await cambiarSuscripcion('tok', { plan: 'profesional', modalidad: 'anual', complementos: ['api_webhooks', 'firma_avanzada'] }, montar({ ctx, items: [{ id: 'si_A', quantity: 7, price: { lookup_key: claveAsiento('profesional', 'mensual') } }] }).d);
+  assert.equal(sube.status, 200);
+  const pre = ctxBase({ suscripcion_estado: 'active', suscripcion: susBase({ origen: 'prepago', referencia: 'cs_test_X' }) });
+  assert.equal((await cambiarSuscripcion('tok', { plan: 'completo', modalidad: 'anual' }, montar({ ctx: pre }).d)).cuerpo.error, 'cambio_no_disponible');
+  assert.equal((await cambiarSuscripcion('tok', { plan: 'completo', modalidad: 'anual' }, montar().d)).cuerpo.error, 'sin_suscripcion');
+  assert.equal((await cambiarSuscripcion('tok', { plan: 'completo', modalidad: 'trienal' }, montar({ ctx: ctxBase({ suscripcion_estado: 'active', suscripcion: susBase() }) }).d)).cuerpo.error, 'cambio_no_disponible');
+});
+
+test('Cancelar: al final del periodo o, si hay permanencia, al terminar esta; y reanudar', async () => {
+  const sin = montar({ ctx: ctxBase({ suscripcion_estado: 'active', suscripcion: susBase() }) });
+  const r1 = await cancelarSuscripcion('tok', {}, sin.d);
+  assert.equal(r1.status, 200);
+  assert.equal(sin.llamadas.find((l) => l.metodo === 'POST')!.cuerpo.get('cancel_at_period_end'), 'true');
+  const hasta = new Date(Date.now() + 120 * 86400000);
+  const con = montar({ ctx: ctxBase({ suscripcion_estado: 'active', suscripcion: susBase({ permanencia_hasta: hasta.toISOString() }) }) });
+  const r2 = await cancelarSuscripcion('tok', {}, con.d);
+  assert.equal(r2.cuerpo.por_permanencia, true);
+  assert.equal(con.llamadas.find((l) => l.metodo === 'POST')!.cuerpo.get('cancel_at'), String(Math.floor(hasta.getTime() / 1000)));
+  const re = montar({ ctx: ctxBase({ suscripcion_estado: 'active', suscripcion: susBase({ cancelar_al_final: true }) }) });
+  await cancelarSuscripcion('tok', { reanudar: true }, re.d);
+  const q = re.llamadas.find((l) => l.metodo === 'POST')!;
+  assert.equal(q.cuerpo.get('cancel_at_period_end'), 'false');
+  assert.equal(q.cuerpo.get('cancel_at'), '');
+  assert.equal((await cancelarSuscripcion('tok', {}, montar().d)).cuerpo.error, 'sin_suscripcion');
+});
+
 test('Portal: abre la sesión del cliente de Stripe de la empresa y vuelve a /facturacion', async () => {
-  const m = montar({ ctx: { tenant_id: TENANT, nombre: 'E', cliente: 'cus_YA', suscripcion_estado: 'active' } });
+  const m = montar({ ctx: ctxBase({ cliente: 'cus_YA', suscripcion_estado: 'active' }) });
   const res = await abrirPortal('tok', m.d);
   assert.equal(res.status, 200);
   const p = m.llamadas.find((l) => l.ruta === '/v1/billing_portal/sessions')!;
@@ -128,11 +248,91 @@ test('Portal: abre la sesión del cliente de Stripe de la empresa y vuelve a /fa
 });
 
 test('Estado: un administrador lo ve; quien no lo es, no', async () => {
-  assert.equal((await estadoCobro('tok', montar().d)).status, 200);
+  const ok = await estadoCobro('tok', montar().d);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.cuerpo.cobro_configurado, true);
   assert.equal((await estadoCobro('tok', montar({ ctx: null }).d)).status, 403);
   assert.equal((await estadoCobro(null, montar().d)).status, 401);
+  const sinSecretos = await estadoCobro('tok', montar({ secretos: {} }).d);
+  assert.equal(sinSecretos.cuerpo.cobro_configurado, false);
 });
 
+// ---- Sincronización de asientos --------------------------------------------------------------
+const susCtx = (o: Record<string, unknown> = {}, ctx: Partial<ContextoAdmin> = {}) =>
+  ctxBase({ cliente: 'cus_1', plan: 'profesional', suscripcion_estado: 'active', suscripcion: susBase(o), ...ctx });
+
+test('Sincronizar: sube la cantidad de trabajadores y el ajuste a la mínima en Stripe, con prorrateo', async () => {
+  const items = [
+    { id: 'si_ASIENTOS', quantity: 5, price: { lookup_key: claveAsiento('profesional', 'mensual') } },
+    { id: 'si_AJ', quantity: 1300, price: { lookup_key: claveAjuste('mensual') } },
+  ];
+  const m = montar({ ctx: susCtx({ plan: 'profesional' }, { trabajadores_activos: 7 }), items });
+  const res = await sincronizarAsientos('tok', m.d);
+  assert.equal(res.status, 200);
+  assert.equal(res.cuerpo.sincronizado, true);
+  assert.equal(res.cuerpo.antes, 5);
+  const p = m.llamadas.find((l) => l.metodo === 'POST')!;
+  assert.equal(p.cuerpo.get('items[0][id]'), 'si_ASIENTOS');
+  assert.equal(p.cuerpo.get('items[0][quantity]'), '7');
+  // 7 × 3,20 € = 22,40 € → faltan 6,60 € para los 29 €.
+  assert.equal(p.cuerpo.get('items[1][quantity]'), '660');
+  assert.equal(p.cuerpo.get('proration_behavior'), 'create_prorations');
+  assert.ok(m.dbLlamadas.includes('hechos:true'));
+});
+
+test('Sincronizar: quita el ajuste cuando ya no hace falta y no llama a Stripe si todo está igual', async () => {
+  const items = [
+    { id: 'si_ASIENTOS', quantity: 5, price: { lookup_key: claveAsiento('profesional', 'mensual') } },
+    { id: 'si_AJ', quantity: 1300, price: { lookup_key: claveAjuste('mensual') } },
+  ];
+  const m = montar({ ctx: susCtx({}, { trabajadores_activos: 30 }), items });
+  await sincronizarAsientos('tok', m.d);
+  const p = m.llamadas.find((l) => l.metodo === 'POST')!;
+  assert.equal(p.cuerpo.get('items[0][quantity]'), '30');
+  assert.equal(p.cuerpo.get('items[1][deleted]'), 'true');
+  const igual = montar({ ctx: susCtx({}, { trabajadores_activos: 30 }), items: [{ id: 'si_A', quantity: 30, price: { lookup_key: claveAsiento('profesional', 'mensual') } }] });
+  const r = await sincronizarAsientos('tok', igual.d);
+  assert.equal(r.cuerpo.sincronizado, true);
+  assert.equal(igual.llamadas.filter((l) => l.metodo === 'POST').length, 0);
+});
+
+test('Sincronizar FALLA SUAVEMENTE: sin Stripe, sin suscripción, con prepago o con un error de Stripe devuelve 200 y un motivo', async () => {
+  const sinStripe = await sincronizarAsientos('tok', montar({ ctx: susCtx(), secretos: {} }).d);
+  assert.equal(sinStripe.status, 200);
+  assert.deepEqual({ s: sinStripe.cuerpo.sincronizado, m: sinStripe.cuerpo.motivo }, { s: false, m: 'cobro_sin_configurar' });
+  const gratis = await sincronizarAsientos('tok', montar().d);
+  assert.deepEqual({ s: gratis.cuerpo.sincronizado, m: gratis.cuerpo.motivo, st: gratis.status }, { s: false, m: 'sin_suscripcion', st: 200 });
+  const pre = await sincronizarAsientos('tok', montar({ ctx: susCtx({ origen: 'prepago', referencia: 'cs_test_1' }) }).d);
+  assert.equal(pre.cuerpo.motivo, 'prepago');
+  const roto = montar({ ctx: susCtx() });
+  roto.d.fetchFn = (async () => { throw new Error('red caída'); }) as unknown as typeof fetch;
+  const r = await sincronizarAsientos('tok', roto.d);
+  assert.deepEqual({ st: r.status, s: r.cuerpo.sincronizado, m: r.cuerpo.motivo }, { st: 200, s: false, m: 'stripe' });
+  assert.ok(roto.dbLlamadas.some((x) => x.startsWith('hechos:false')), 'el fallo se anota en la cola');
+  // Aun así exige ser administrador.
+  assert.equal((await sincronizarAsientos(null, montar().d)).status, 401);
+  assert.equal((await sincronizarAsientos('tok', montar({ ctx: null }).d)).status, 403);
+});
+
+test('Sincronizar pendientes (planificador): exige su secreto y recorre la cola', async () => {
+  const items = [{ id: 'si_A', quantity: 3, price: { lookup_key: claveAsiento('profesional', 'mensual') } }];
+  const m = montar({ ctx: susCtx({}, { trabajadores_activos: 9 }), items });
+  assert.equal((await sincronizarPendientes(null, m.d)).status, 401);
+  assert.equal((await sincronizarPendientes('otro-secreto-distinto!!', m.d)).status, 401);
+  assert.equal((await sincronizarPendientes('x', m.d)).status, 401);
+  const ok = await sincronizarPendientes('cron-secreto-de-prueba', m.d);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.cuerpo.procesadas, 1);
+  assert.equal(m.llamadas.find((l) => l.metodo === 'POST')!.cuerpo.get('items[0][quantity]'), '9');
+  const sinSecreto = montar({ secretos: { STRIPE_SECRET_KEY: 'sk_test_abc' } });
+  assert.equal((await sincronizarPendientes('x', sinSecreto.d)).status, 503);
+  // Una empresa sin suscripción periódica se da por hecha para no repetirla.
+  const gratis = montar();
+  await sincronizarPendientes('cron-secreto-de-prueba', gratis.d);
+  assert.ok(gratis.dbLlamadas.includes('hechos:true'));
+});
+
+// ---- Webhook ---------------------------------------------------------------------------------
 test('Webhook: firma válida aplica el evento; firma mala o cuerpo alterado no llega a la base', async () => {
   const cuerpo = JSON.stringify({ id: 'evt_1', type: 'customer.subscription.updated', created: 5, livemode: false, data: { object: { id: 'sub_1', status: 'active', customer: 'cus_1', items: { data: [] } } } });
   const t = Math.floor(Date.now() / 1000);
@@ -157,7 +357,7 @@ test('Webhook: un evento de producción se rechaza y un fallo de la base pide re
   m.d.db.aplicarEvento = async () => { throw new Error('conexión caída'); };
   const r2 = await recibirWebhook(prueba, await firmarCuerpo(prueba, SECRETO_WH, t), m.d);
   assert.equal(r2.status, 500);
-  m.d.db.aplicarEvento = async () => { throw Object.assign(new Error('Módulos fuera del catálogo: x'), { code: '22023' }); };
+  m.d.db.aplicarEvento = async () => { throw Object.assign(new Error('Plan de la suscripción no válido: x'), { code: '22023' }); };
   assert.equal((await recibirWebhook(prueba, await firmarCuerpo(prueba, SECRETO_WH, t), m.d)).status, 400);
   const mala = '{no es json';
   assert.equal((await recibirWebhook(mala, await firmarCuerpo(mala, SECRETO_WH, t), m.d)).cuerpo.error, 'evento_no_valido');

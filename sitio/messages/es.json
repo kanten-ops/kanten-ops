@@ -860,29 +860,52 @@
   },
   "precios": {
     "titulo": "Precios",
-    "descripcion": "Precios orientativos de la maqueta: base por centro de trabajo más módulos, hardware aparte y un ejemplo por trabajador.",
+    "descripcion": "Precios orientativos de la maqueta: plan Gratis y tres planes de pago por trabajador activo y mes, tres modalidades, instalación opcional y complementos. Todo sin IVA.",
     "etiqueta": "Precios",
-    "h1": "Pagas por centro de trabajo, no por cada persona que rota",
-    "intro": "En servicios de campo la plantilla cambia cada mes, pero los centros no. Por eso el modelo previsto cobra una base por centro y suma los módulos que actives.",
-    "porCentro": "por centro y mes",
+    "h1": "Pagas por los trabajadores que fichan, no por cada centro",
+    "intro": "Hay un plan Gratis para equipos de hasta cinco personas y tres planes de pago. Cada uno cobra un precio por trabajador activo y mes, con una facturación mínima por empresa. Los precios son sin IVA.",
+    "porTrabajador": "por trabajador activo y mes",
+    "gratisTitulo": "Siempre gratis",
     "incluye": "Incluye",
-    "modulosTitulo": "Módulos por centro",
+    "minimo": "Facturación mínima: {minimo} al mes por empresa.",
+    "planesTitulo": "Elige tu plan",
+    "gratisPrecio": "0 €",
+    "modalidadesTitulo": "Modalidades de contratación",
+    "modalidadesTexto": "Los precios por trabajador de los planes son mensuales. Las modalidades prepagadas descuentan sobre ese precio.",
+    "pagas": "Pagas {pagados} de {cubiertos} meses",
+    "instalacionTitulo": "Instalación (cobro único, opcional)",
+    "instalacionTexto": "No hay instalación obligatoria. Elige el acompañamiento que necesites, solo con las modalidades anual y trienal.",
+    "gratisInstalacion": "Gratis",
+    "aPresupuesto": "A presupuesto",
+    "complementosTitulo": "Complementos opcionales",
+    "complementosTexto": "Se contratan por empresa y mes, con cualquier plan de pago. Importes provisionales.",
+    "porEmpresa": "por empresa y mes",
     "aMedidaTitulo": "A medida",
     "hardwareTitulo": "Hardware aparte",
-    "minimo": "Facturación mínima de ejemplo: {minimo} al mes por empresa.",
     "calculadoraTitulo": "Calcula un ejemplo",
     "calculadoraTexto": "Mueve las cifras para ver cómo cambia el precio. Es una simulación en tu navegador: no se envía nada.",
-    "centros": "Centros de trabajo",
+    "plan": "Plan",
+    "modalidad": "Modalidad",
     "trabajadores": "Trabajadores activos",
-    "modulos": "Módulos",
-    "totalMes": "Total al mes",
-    "porTrabajador": "Equivale a",
+    "complementos": "Complementos",
+    "instalacion": "Instalación",
+    "totalPeriodo": "Total {periodo}",
+    "periodos": {
+      "mensual": "al mes",
+      "anual": "al año, en una factura",
+      "trienal": "por tres años, en un pago"
+    },
+    "porMes": "Equivale a",
+    "porTrabajadorCalc": "Equivale a",
     "porTrabajadorSufijo": "por trabajador y mes",
-    "ejemploTexto": "Una empresa de limpieza con {centros} centros y {trabajadores} trabajadores que usa la base y turnos pagaría {total} al mes, unos {porTrabajador} por trabajador.",
+    "unico": "Instalación, pago único:",
+    "ajuste": "Incluye {importe} para llegar a la facturación mínima.",
+    "ejemploTexto": "Una empresa de limpieza con {trabajadores} trabajadores en el plan {plan}, pagado mes a mes, pagaría {total} al mes, unos {porTrabajador} por trabajador.",
     "notas": [
       "Son precios de ejemplo para la maqueta y pueden cambiar por completo.",
-      "Las condiciones del programa de pilotos se acuerdan por escrito con cada empresa.",
-      "No hay permanencia ni cupones con cuenta atrás."
+      "Los precios no incluyen IVA: se calcula aparte.",
+      "El plan Gratis se limita a 5 trabajadores activos y 1 centro; pasar a un plan de pago es un cambio en Facturación, sin perder datos.",
+      "Las condiciones del programa de pilotos se acuerdan por escrito con cada empresa."
     ]
   },
   "pilotos": {
@@ -1031,7 +1054,7 @@
       },
       {
         "p": "¿Cuánto costará?",
-        "r": "La página de precios muestra cifras orientativas de ejemplo: una base por centro de trabajo más módulos, con el hardware aparte. No son una oferta."
+        "r": "La página de precios muestra cifras orientativas de ejemplo: un plan Gratis y tres planes de pago por trabajador activo y mes, sin IVA, con el hardware aparte. No son una oferta."
       },
       {
         "p": "¿Qué pasa con los datos si dejamos el servicio?",
@@ -1048,7 +1071,7 @@
     "terminos": [
       {
         "t": "Centro de trabajo",
-        "d": "Cada lugar donde se presta un servicio. El precio de ejemplo se calcula por centro."
+        "d": "Cada lugar donde se presta un servicio. El plan Gratis admite un centro; los planes de pago no limitan los centros."
       },
       {
         "t": "Cuadrante",

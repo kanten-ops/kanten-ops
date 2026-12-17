@@ -38,7 +38,7 @@ import { responder as responderAsistente } from "../../../supabase/functions/_sh
 import { abrirPortal, crearCheckout, estadoCobro, recibirWebhook } from "../../../supabase/functions/_shared/cobro/manejadores.ts";
 import { crearDbCobro } from "../../../supabase/functions/_shared/cobro/db.ts";
 import { firmarCuerpo } from "../../../supabase/functions/_shared/cobro/firma_webhook.ts";
-import { MODULOS, BASE, AJUSTE_MINIMO } from "../../../supabase/functions/_shared/cobro/catalogo.ts";
+import { todasLasLineas } from "../../../supabase/functions/_shared/cobro/catalogo.ts";
 
 const DB = process.env.E2E_DB ?? "app_kanten";
 const PG_PUERTO = process.env.E2E_PG_PORT ?? "55432";
@@ -408,7 +408,7 @@ const consultaCobro = async (texto, params) => {
 };
 const dbCobro = crearDbCobro(consultaCobro);
 const stripeSesiones = new Map();
-const todosLosPrecios = [BASE, ...Object.values(MODULOS), AJUSTE_MINIMO];
+const todosLosPrecios = todasLasLineas();
 const registroLlamadasStripe = [];
 function formulario(texto) {
   const o = {};
