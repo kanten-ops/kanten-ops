@@ -42,6 +42,12 @@ export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
   { href: "/consola/fichaje", texto: "Métodos de fichaje", icono: "reloj", grupo: "Operaciones", atajo: "f", palabras: "qr nfc passkey presencia terminales" },
   { href: "/consola/visitas", texto: "Visitas", icono: "calendario", grupo: "Operaciones", modulo: "visitas", palabras: "visitantes accesos partes" },
   { href: "/consola/clientes", texto: "Clientes e inmuebles", icono: "personas", grupo: "Operaciones", modulo: "visitas", palabras: "inmuebles comunidades" },
+  { href: "/consola/rondas", texto: "Rondas: seguimiento", icono: "candado", grupo: "Operaciones", atajo: "r", modulo: "rondas", palabras: "vigilancia vigilante ronda puntos de control alertas retrasadas guard tour en vivo" },
+  { href: "/consola/rondas/puntos", texto: "Rondas: puntos y etiquetas", icono: "puesto", grupo: "Operaciones", modulo: "rondas", palabras: "puntos de control placas nfc qr etiquetas imprimir geocerca checkpoint" },
+  { href: "/consola/rondas/rutas", texto: "Rondas: rutas", icono: "sede", grupo: "Operaciones", modulo: "rondas", palabras: "recorrido secuencia orden tiempos vigilancia" },
+  { href: "/consola/rondas/calendario", texto: "Rondas: calendario", icono: "calendario", grupo: "Operaciones", modulo: "rondas", palabras: "programación frecuencia horas turnos generar" },
+  { href: "/consola/rondas/incidencias", texto: "Rondas: incidencias", icono: "nota", grupo: "Operaciones", modulo: "rondas", palabras: "avisos urgencia foto anomalía intruso" },
+  { href: "/consola/rondas/informes", texto: "Rondas: informes", icono: "libro", grupo: "Operaciones", modulo: "rondas", palabras: "informe pdf excel cumplimiento enlace cliente huella" },
   { href: "/consola/activos", texto: "Activos y almacén", icono: "puesto", grupo: "Operaciones", modulo: "activos", palabras: "inventario herramientas material stock" },
   { href: "/consola/nomina", texto: "Nómina", icono: "nomina", grupo: "Documentos y nómina", atajo: "n", modulo: "cierre_nomina", roles: GESTORES, palabras: "variables cierre mensual gestoría" },
   { href: "/consola/nomina/finiquitos", texto: "Finiquitos", icono: "nomina", grupo: "Documentos y nómina", modulo: "cierre_nomina", roles: GESTORES, palabras: "liquidación baja" },
@@ -127,6 +133,7 @@ export const GRUPOS_MAS_APP: readonly { grupo: string; destinos: readonly Destin
   { grupo: "Operaciones", destinos: [
     { href: "/app/visitas", texto: "Visitas", icono: "sede", modulo: "visitas" },
     { href: "/app/activos", texto: "Almacén", icono: "puesto", modulo: "activos" },
+    { href: "/app/rondas", texto: "Rondas", icono: "candado", modulo: "rondas" },
   ] },
   { grupo: "Mi cuenta", destinos: [{ href: "/app/cuenta", texto: "Cuenta", icono: "usuario" }] },
 ];

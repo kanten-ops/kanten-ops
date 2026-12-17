@@ -9,6 +9,7 @@ import { crearAlmacenIndexedDb } from "@/plataforma/almacen-indexeddb";
 import { crearBloqueoNavegador } from "@/plataforma/bloqueo";
 import { crearClaveWebCrypto } from "@/plataforma/clave-webcrypto";
 import { aErrorApi, llamar } from "@/lib/api";
+import { llamarFuncion } from "@/rondas/api";
 import { useConRed } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { prepararArgumentos } from "@/activos/almacen";
@@ -82,7 +83,8 @@ export function ProveedorBandeja({ children }: { children: ReactNode }) {
       do {
         repetir.current = false;
         const almacen = contextoAlmacen(cliente, perfil.tenant.id);
-        const r = await bandeja.sincronizar(async (fn, args) => llamar(cliente, fn, await prepararArgumentos(almacen, args)), clasificar);
+        // «edge:nombre» es una función de borde (la lectura de placas NFC de las rondas); el resto, una función del esquema api.
+        const r = await bandeja.sincronizar(async (fn, args) => (fn.startsWith("edge:") ? llamarFuncion(cliente, fn.slice(5), args) : llamar(cliente, fn, await prepararArgumentos(almacen, args))), clasificar);
         setUltimoError(r.detenidoPor);
         if (r.enviadas + r.apartadas > 0) setVersion((v) => v + 1);
         if (r.detenidoPor) break;
