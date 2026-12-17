@@ -28,6 +28,8 @@ export default defineConfig([
     "supabase/functions/asistente/**",
     // Punto de entrada de la función de borde de la llave del teléfono (Deno). Su lógica está en _shared/passkey.ts.
     "supabase/functions/fichaje-passkey/**",
+    // Punto de entrada de la función de borde del archivo público de visitas (Deno). Su lógica está en _shared/archivo_publico.ts.
+    "supabase/functions/publico-visita-archivo/**",
     "next-env.d.ts",
     "public/sw.js",
     "public/maplibre-gl-worker.mjs",

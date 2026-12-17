@@ -8,6 +8,7 @@ import Dialogo from "@/componentes/ui/Dialogo";
 import { useApp } from "@/lib/app-trabajador";
 import { useSesionLista } from "@/lib/sesion";
 import { fechaCorta, fechaHora } from "@/activos/formato";
+import { ROTULO_RESERVA } from "@/activos/tipos";
 import { FormAlta, type Ejecutar } from "./Formularios";
 import EscanerQr from "./EscanerQr";
 import { useBandeja } from "./ProveedorBandeja";
@@ -29,6 +30,7 @@ export default function AppActivos() {
 
   if (!perfil.modulos.includes("activos")) return <Aviso tipo="info">El almacén no está contratado en tu empresa.</Aviso>;
   const mios = d.prestamos.filter((p) => p.mio && p.estado === "abierto");
+  const misReservas = d.reservas.filter((r) => r.estado === "reservada");
   const abrir = (codigo: string) => { setEscaneando(false); router.push(`/app/activos/ver?c=${encodeURIComponent(codigo)}`); };
 
   return (
@@ -47,6 +49,18 @@ export default function AppActivos() {
             <Link key={p.id} href={`/app/activos/ver?c=${p.codigo}`} className={`${estilos.item} ${estilos.itemLink}`} data-alerta={p.vencido ? "1" : "0"}>
               <div><strong>{p.cantidad} × {p.activo}</strong><div className="suave">{p.destino ?? "Sin destino"} · {p.prevista ? `devolver el ${fechaCorta(p.prevista)}` : "sin fecha de devolución"}</div>
                 {p.vencido ? <span className="insignia error">Vencido hace {p.dias_retraso} día(s): devuélvelo</span> : null}</div>
+            </Link>
+          ))}
+        </section>
+      ) : null}
+
+      {misReservas.length > 0 ? (
+        <section className="pila-s" aria-labelledby="h-res" data-testid="mis-reservas">
+          <h2 id="h-res" style={{ margin: 0 }}>Mis reservas</h2>
+          {misReservas.map((r) => (
+            <Link key={r.id} href={`/app/activos/ver?c=${r.codigo}`} className={`${estilos.item} ${estilos.itemLink}`}>
+              <div><strong>{r.cantidad} × {r.activo}</strong><div className="suave">{fechaHora(r.desde)} a {fechaHora(r.hasta)}{r.destino ? ` · ${r.destino}` : ""}</div></div>
+              <span className="insignia neutra">{ROTULO_RESERVA[r.estado_efectivo]}</span>
             </Link>
           ))}
         </section>

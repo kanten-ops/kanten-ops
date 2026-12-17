@@ -22,7 +22,7 @@ const ESTADOS_LLEGADA = ["bueno", "regular", "averia"] as const;
 const hoy = () => new Date().toISOString().slice(0, 10);
 const sumarDias = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
 
-function useEnvio(ejecutar: () => Promise<void>, alTerminar: () => void) {
+export function useEnvio(ejecutar: () => Promise<void>, alTerminar: () => void) {
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
   async function enviar(e: FormEvent) {
@@ -35,7 +35,7 @@ function useEnvio(ejecutar: () => Promise<void>, alTerminar: () => void) {
 }
 
 /** Dos firmas (entrega y recibe) con el nombre de cada firmante. */
-function Firmas({ rotuloEntrega, rotuloRecibe, refEntrega, refRecibe, nombres, obligatorias = true }: {
+export function Firmas({ rotuloEntrega, rotuloRecibe, refEntrega, refRecibe, nombres, obligatorias = true }: {
   rotuloEntrega: string; rotuloRecibe: string; obligatorias?: boolean;
   refEntrega: React.RefObject<ManejadorFirma | null>; refRecibe: React.RefObject<ManejadorFirma | null>;
   nombres: { entrega: [string, (v: string) => void]; recibe: [string, (v: string) => void] };
@@ -50,7 +50,7 @@ function Firmas({ rotuloEntrega, rotuloRecibe, refEntrega, refRecibe, nombres, o
     </fieldset>
   );
 }
-function useFirmas(nombreInicial = "") {
+export function useFirmas(nombreInicial = "") {
   const entrega = useRef<ManejadorFirma>(null);
   const recibe = useRef<ManejadorFirma>(null);
   const [nE, setNE] = useState("");
@@ -63,7 +63,7 @@ function useFirmas(nombreInicial = "") {
   };
   return { refs: { entrega, recibe }, nombres: { entrega: [nE, setNE] as [string, (v: string) => void], recibe: [nR, setNR] as [string, (v: string) => void] }, sacar };
 }
-const Pie = ({ error, enviando, onCerrar, texto }: { error: string; enviando: boolean; onCerrar: () => void; texto: string }) => (
+export const Pie = ({ error, enviando, onCerrar, texto }: { error: string; enviando: boolean; onCerrar: () => void; texto: string }) => (
   <>
     {error ? <Aviso tipo="error">{error}</Aviso> : null}
     <div className="modal-pie">
@@ -72,7 +72,7 @@ const Pie = ({ error, enviando, onCerrar, texto }: { error: string; enviando: bo
     </div>
   </>
 );
-const Campo = ({ id, titulo, children }: { id: string; titulo: string; children: ReactNode }) => <div className="campo"><label htmlFor={id}>{titulo}</label>{children}</div>;
+export const Campo = ({ id, titulo, children }: { id: string; titulo: string; children: ReactNode }) => <div className="campo"><label htmlFor={id}>{titulo}</label>{children}</div>;
 
 // ---- Alta (hoja 2: entrada de herramienta o equipo) -------------------------------------------------
 

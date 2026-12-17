@@ -1,6 +1,6 @@
 # Estado: control de activos y parte de visita
 
-Rama `bloque/activos`. Fecha: 17-12-2026. Decisiones `D-ACT-1` a `D-ACT-11` en `docs/REGISTRO_DE_DECISIONES.md`.
+Rama `bloque/activos`. Fecha: 17-12-2026. Decisiones `D-ACT-1` a `D-ACT-17` en `docs/REGISTRO_DE_DECISIONES.md`.
 
 ## Hecho y comprobado
 
@@ -18,6 +18,16 @@ Módulo B, parte de visita (módulo `visitas`):
 - Al cerrar: informe con la marca de la empresa, página pública `/v/?t=` de solo lectura con enlace no adivinable, PDF, huella anclada en el libro y verificación al abrir (detecta alteración). Enlace regenerable.
 - Ruta del día ordenada por cercanía (vecino más cercano y 2-opt) o por hora. Portal del cliente final `/v/?p=` con el historial.
 
+## Segunda entrega (17-12-2026): huecos cerrados
+
+- Limitación de frecuencia de los enlaces públicos (D-ACT-12), con pgTAP y comprobación por HTTP real (429 tras 20 fallos; otra dirección no se ve afectada).
+- Fotos y firmas en Storage con política por empresa, solo inserción y huella comprobada al leer (D-ACT-13, D-ACT-14); función pública que sirve los bytes y rechaza lo alterado (422).
+- Importación de las hojas «Movimientos y Préstamos» y «Seguimiento Mensual» (D-ACT-15), con el mes de la hoja.
+- Reservas de activos con comprobación de solapes, entrega con firmas y devolución (D-ACT-16), en la consola, la ficha y el móvil.
+- Escaneo del QR con la cámara en vivo ejercitado de extremo a extremo con una cámara falsa (vídeo Y4M con el QR) y jsQR; el recorrido destapó un fallo real (el lector se reiniciaba cada vez que el padre se pintaba) y está corregido.
+- Llegada: geocerca decidida por el servidor, llave del teléfono como prueba (autenticador virtual de Chromium), garantía en el informe y regla de empresa; análisis de riesgo de lo que no cabe en D-ACT-17.
+- Pestaña «Marca y reglas» en Visitas (marca, logotipo, firmas, fotos, posición y llave de llegada), que faltaba.
+
 ## Verificación ejecutada (salida real)
 
 - pgTAP: `scripts/db-test.sh` (clúster temporal), Files=10, Tests=1978, Result: PASS. La prueba `12_activos_y_visitas.test.sql` aporta 145 aserciones, con aislamiento entre dos empresas y la prueba de que el enlace público solo expone ese informe.
@@ -28,12 +38,11 @@ Módulo B, parte de visita (módulo `visitas`):
 
 ## Límites conocidos y no probado
 
-- No probado contra un proyecto Supabase real ni en un móvil físico; solo Postgres local, PostgREST y Chromium con emulación móvil.
-- El escaneo de cámara en vivo no está cubierto por el recorrido (solo la entrada manual del código); `camera=(self)` en `next.config.ts`.
-- La llegada no es un evento firmado por un dispositivo (D-ACT-6).
-- La importación de Excel lee solo la hoja «Inventario».
-- Las reservas de Shelf.nu no se han construido.
-- Sin limitación de frecuencia sobre los tokens públicos.
-- Fotos y firmas en filas de base de datos (D-ACT-3).
-- La ruta sin red cubre unos 9 días de caché local.
+- No probado contra un proyecto Supabase real ni en un móvil físico: solo Postgres local, PostgREST y Storage y funciones de borde imitados (la política del cubo y la lógica de las funciones son las reales), Chromium con emulación móvil, cámara falsa y autenticador virtual.
+- La función de borde `publico-visita-archivo` no se ha ejecutado en Deno (su lógica sí está probada).
+- La llegada sin red es «declarada» (D-ACT-17): no hay evento firmado por dispositivo sin red.
+- La limitación de frecuencia depende de la cabecera de dirección del borde de la plataforma (D-ACT-12).
+- La huella de cada archivo la declara quien lo sube; la comprueban quienes lo leen, no el servidor al subirlo (D-ACT-13).
+- Los movimientos importados son historia sin firmas (D-ACT-15); las no coincidencias se omiten con su motivo.
+- Las reservas consideran los préstamos abiertos hasta el final del día de su fecha prevista, y los sin fecha, para siempre.
 - Las coordenadas del trabajador son opcionales por empresa.

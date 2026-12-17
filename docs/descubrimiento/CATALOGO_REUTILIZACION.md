@@ -147,3 +147,5 @@ Licencia leída del archivo LICENSE de cada copia en `/home/user/ref/`.
 Piezas propias: lector y escritor de XLSX (`src/activos/xlsx.ts`, con `DecompressionStream`), bandeja de salida
 cifrada y sin red (`src/activos/bandeja.ts`), cadena de movimientos por elemento y huella del informe anclada en el
 libro, página pública de solo lectura.
+
+Segunda entrega (17-12-2026): sin código copiado nuevo. Las reservas (D-ACT-16) se reimplementan a partir de lo estudiado en Shelf.nu (AGPL-3.0: estados de reserva, y que el préstamo respete las reservas ajenas); la lógica de solapes por máximo simultáneo es propia. El lector de cámara sigue siendo jsQR (Apache-2.0) y el vídeo falso de pruebas usa `qrcode-generator` (MIT, ya del proyecto) por el generador del bloque de fichaje. La llave del teléfono reutiliza `@simplewebauthn` (MIT) y la tabla de pruebas del bloque de fichaje.

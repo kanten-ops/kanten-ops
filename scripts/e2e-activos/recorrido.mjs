@@ -8,10 +8,12 @@
 //   Parte 2 (visitas): clientes, inmueble, servicio, programación, ruta, visita completa sin red con fotos y firma,
 //   informe público abierto sin sesión, PDF, portal del cliente y detección de alteración.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, statSync } from "node:fs";
+import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { TOTP_ADMIN_A, totp } from "../e2e/totp.mjs";
+import { escribirXlsx } from "../../src/activos/xlsx.ts";
+import { escribirY4m } from "../e2e-fichaje/qr-y4m.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -64,6 +66,7 @@ const dentroDelModal = (page) => page.locator('[role="dialog"]');
 try {
   if (PARTE === "todo" || PARTE === "activos") await parteActivos();
   if (PARTE === "todo" || PARTE === "visitas") await parteVisitas();
+  if (PARTE === "todo" || PARTE === "segunda") await parteSegunda();
 } catch (e) {
   fallos++;
   console.log(`FALLA excepción: ${e.stack?.split("\n").slice(0, 6).join(" | ")}`);
@@ -117,7 +120,7 @@ async function parteActivos() {
   await admin.getByTestId("resumen-importacion").waitFor();
   ok((await admin.getByTestId("resumen-importacion").innerText()).includes("10 filas leídas"), "el Excel en el formato de la hoja se lee: 10 filas");
   await foto(admin, "a03_importar_excel_comprobacion", true);
-  await admin.getByRole("button", { name: /Importar 10 elementos/ }).click();
+  await admin.getByRole("button", { name: "Importar todo" }).click();
   await admin.getByText("Importados 10 elementos.").waitFor();
   ok(sql("select count(*) from act.activo") === "11", "la importación crea los 10 elementos (11 en total)");
   ok(sql("select count(*) from act.categoria") === "6", "y las categorías del Excel (6 con Maquinaria)");
@@ -488,4 +491,334 @@ async function parteVisitas() {
   await b.getByText(/No encuentro esa visita/).waitFor();
   ok(true, "ni abriendo el identificador de una visita ajena");
   await ctxB.close(); await ctxPM.close(); await ctxP.close(); await ctxM.close(); await ctx.close();
+}
+
+// =====================================================================================================
+// Segunda entrega: hojas de movimientos y seguimiento, reservas, escaneo con cámara en vivo, llegada con la llave del
+// teléfono, marca y reglas, Storage con su política y la limitación de frecuencia del enlace público.
+async function parteSegunda() {
+  const API = "http://localhost:54700";
+  const KEY = readFileSync(join(SALIDA, "servidor.log"), "utf8").match(/CLAVE_ANONIMA=(\S+)/)[1];
+  const local = (horas) => new Date(Date.now() + horas * 3_600_000).toLocaleString("sv-SE", { timeZone: "Europe/Madrid" }).slice(0, 16).replace(" ", "T");
+
+  // ---- 1. Libro de Excel con las tres hojas ----
+  const rutaXlsx = join(FIX, "libro_tres_hojas.xlsx");
+  writeFileSync(rutaXlsx, escribirXlsx([
+    { nombre: "Inventario", filas: [["INVENTARIO DE HERRAMIENTAS"], ["#", "CATEGORÍA", "DESCRIPCIÓN DEL ELEMENTO", "MARCA / MODELO", "ESTADO", "CANT.", "UBICACIÓN", "RESP. ENTREGA", "OBSERVACIONES"],
+      [1, "Energía", "Generador portátil", "Marca Ejemplo", "Bueno", 3, "Almacén", "Responsable Ejemplo", ""], [2, "Herramienta manual", "Taladro percutor", "Marca Ejemplo", "Bueno", 1, "Banco de trabajo", "Responsable Ejemplo", ""]] },
+    { nombre: "Movimientos y Préstamos", filas: [["REGISTRO DE MOVIMIENTOS"], ["Anotar cada movimiento"], [],
+      ["FECHA", "TIPO DE MOVIMIENTO", "HERRAMIENTA / EQUIPO", "CANT.", "QUIÉN LO LLEVA / DEVUELVE", "AUTORIZADO POR", "FECHA DEVOLUCIÓN", "ESTADO AL DEVOLVER", "OBSERVACIONES / MOTIVO"],
+      ["10/03/2025", "Alta / Inventario inicial", "Generador portátil", 3, "", "Responsable Ejemplo", "", "", "Alta del inventario"],
+      ["12/03/2025", "Préstamo", "Taladro percutor", 1, "Persona Ejemplo", "Responsable Ejemplo", "15/03/2025", "", ""],
+      ["14/03/2025", "Devolución", "Taladro percutor", 1, "Persona Ejemplo", "", "", "Regular", "Mandril con holgura"],
+      ["16/03/2025", "Préstamo", "Generador portátil", 1, "Otra Persona Ejemplo", "Responsable Ejemplo", "30/12/2026", "", "Obra de la calle Prueba"],
+      ["17/03/2025", "Avería / Incidencia", "Taladro percutor", 1, "", "", "", "Malo", "No arranca"],
+      ["18/03/2025", "Baile", "Taladro percutor", 1, "", "", "", "", ""],
+      ["19/03/2025", "Préstamo", "Elemento que no existe", 1, "Persona Ejemplo", "", "", "", ""],
+      ["——", "——", "——", "——", "——", "——", "——", "——", "——"]] },
+    { nombre: "Seguimiento Mensual", filas: [["SEGUIMIENTO MENSUAL"], ["Rellenar una vez al mes"], ["Mes / Año:", null, null, null, "marzo / 2025"],
+      ["HERRAMIENTA / EQUIPO", "ESTADO INICIO MES", "ESTADO FIN MES", "CAMBIO DETECTADO", "REQUIERE ACCIÓN", "ACCIÓN SOLICITADA", "ATENDIDO (Sí/No)", "OBSERVACIONES"],
+      ["Taladro percutor", "Bueno", "Regular", "Bueno → Regular", "Sí", "Cambiar el mandril", "No", "Holgura"], ["Generador portátil", "——", "——", "——", "——", "——", "——", "——"]] },
+  ]));
+  const ctx = await ctxEscritorio();
+  const admin = await ctx.newPage();
+  await entrar(admin, "admin@piloto.test", true);
+  await admin.goto(`${BASE}/consola/activos`);
+  await admin.getByTestId("consola-activos").waitFor();
+  await admin.getByRole("tab", { name: "Importar y exportar" }).click();
+  await admin.getByLabel("Archivo de Excel (.xlsx)").setInputFiles(rutaXlsx);
+  await admin.getByTestId("resumen-importacion").waitFor();
+  await admin.getByTestId("resumen-movimientos").waitFor();
+  ok((await admin.getByTestId("resumen-movimientos").innerText()).includes("7 movimientos leídos"), "el libro trae la hoja de movimientos: 7 filas leídas (la fila de relleno no cuenta)");
+  ok((await admin.getByTestId("resumen-seguimiento").innerText()).includes("1 fila con algo"), "y la de seguimiento con la fila que dice algo");
+  ok((await admin.getByLabel(/Mes del seguimiento/).inputValue()) === "2025-03", "el mes del seguimiento sale de la hoja («marzo / 2025»)");
+  await foto(admin, "s01_importar_tres_hojas", true);
+  await admin.getByRole("button", { name: "Importar todo" }).click();
+  await admin.getByText("Importados 2 elementos.").waitFor();
+  await admin.getByText(/Importados 5 movimientos \(2 préstamos, 1 incidencias\)/).waitFor();
+  await admin.getByText(/Importadas 1 fila de seguimiento de 03 \/ 2025/).waitFor();
+  ok((await admin.getByTestId("omitidas").innerText()).includes("2 filas no se importaron"), "las dos filas que no casan se informan con su motivo");
+  ok((await admin.getByTestId("omitidas").innerText()).includes("Tipo de movimiento no reconocido") && (await admin.getByTestId("omitidas").innerText()).includes("no está en el inventario"), "tipo desconocido y elemento ausente");
+  await foto(admin, "s02_importacion_hecha", true);
+  ok(sql("select count(*) from act.movimiento where origen = 'importacion'") === "5", "cinco movimientos importados, marcados como tales");
+  ok(sql("select count(*) from act.movimiento where origen = 'importacion' and firma_entrega_id is null and firma_recibe_id is null and auditoria_seq is not null") === "5", "sin firmas inventadas y todos anclados en el libro");
+  ok(sql("select count(*) from act.prestamo where estado = 'abierto' and nombre_externo = 'Otra Persona Ejemplo'") === "1", "el préstamo sin devolver queda abierto");
+  ok(sql("select count(*) from act.prestamo where estado = 'devuelto' and estado_devolucion = 'regular' and nombre_externo = 'Persona Ejemplo'") === "1", "el devuelto se cierra con el estado de la hoja");
+  ok(sql("select cantidad || '/' || estado from act.activo where nombre = 'Generador portátil'") === "3.00/bueno", "la historia no cambia las existencias");
+  ok(sql("select count(*) from act.seguimiento_nota where mes = '2025-03-01' and requiere_accion and accion = 'Cambiar el mandril'") === "1", "el seguimiento de marzo de 2025 queda guardado");
+  const codGen = sql("select codigo from act.activo where nombre = 'Generador portátil'");
+  const codTal = sql("select codigo from act.activo where nombre = 'Taladro percutor'");
+  await admin.goto(`${BASE}/consola/activos/ver?c=${codTal}`);
+  await admin.getByTestId("detalle-activo").waitFor();
+  await admin.getByRole("button", { name: "Verificar cadena del libro" }).click();
+  await admin.getByText(/Cadena íntegra/).waitFor();
+  ok(true, "la cadena del taladro, con sus movimientos importados, se verifica");
+
+  // ---- 2. Reservas ----
+  const ctxM = await ctxMovil();
+  const ana = await ctxM.newPage();
+  await entrar(ana, "ana@piloto.test");
+  await ana.goto(`${BASE}/app/activos/ver?c=${codGen}`);
+  await ana.getByTestId("detalle-activo").waitFor();
+  await ana.getByTestId("boton-reservar").click();
+  await ana.getByTestId("form-reserva").waitFor();
+  await ana.locator("#rs-cant").fill("1");
+  await ana.locator("#rs-dest").fill("Obra de la calle Prueba");
+  await foto(ana, "s03_reservar_movil");
+  await dentroDelModal(ana).getByRole("button", { name: "Reservar", exact: true }).click();
+  await ana.getByText("Reserva registrada.").waitFor();
+  for (let i = 0; i < 30 && sql("select count(*) from act.reserva") === "0"; i++) await esperar(500);
+  ok(sql("select count(*) from act.reserva where estado = 'reservada' and cantidad = 1 and worker_ref = (select worker_ref from core.trabajador where id = md5('kanten-e2e:t-ana')::uuid)") === "1", "Ana reserva desde el móvil una unidad del generador, a su nombre");
+  await ana.getByTestId("lista-reservas").waitFor({ timeout: 15000 }).catch(() => {});
+  await foto(ana, "s04_ficha_con_reserva_movil", true);
+
+  await admin.goto(`${BASE}/consola/activos`);
+  await admin.getByTestId("consola-activos").waitFor();
+  await admin.getByRole("tab", { name: "Reservas" }).click();
+  await admin.getByTestId("panel-reservas").waitFor();
+  await admin.getByTestId("nueva-reserva").click();
+  let m = dentroDelModal(admin);
+  await m.locator("#rs-act").selectOption({ label: `${codGen} · Generador portátil` });
+  await m.locator("#rs-cant").fill("2");
+  await m.locator("#rs-quien").selectOption("externo");
+  await m.locator("#rs-ext").fill("Cliente de la obra");
+  await m.getByRole("button", { name: "Reservar", exact: true }).click();
+  await m.getByText(/No hay suficientes unidades libres en ese periodo \(quedan 1\)/).waitFor();
+  ok(true, "dos unidades más en el mismo periodo no caben (3 en total, 1 prestada y 1 reservada): la base lo rechaza con las que quedan");
+  await foto(admin, "s05_conflicto_de_reserva");
+  await m.locator("#rs-cant").fill("1");
+  await m.getByRole("button", { name: "Reservar", exact: true }).click();
+  await admin.getByText("Reserva registrada.").waitFor();
+  ok(sql("select count(*) from act.reserva where estado = 'reservada'") === "2", "con una sola unidad sí cabe");
+  // Un préstamo no se come lo reservado.
+  await admin.goto(`${BASE}/consola/activos/ver?c=${codGen}`);
+  await admin.getByTestId("detalle-activo").waitFor();
+  await admin.getByRole("button", { name: "Salida o préstamo" }).click();
+  m = dentroDelModal(admin);
+  await m.locator("#sa-cant").fill("1");
+  await m.locator("#sa-quien").selectOption("externo");
+  await m.locator("#sa-ext").fill("Alguien sin reserva");
+  await m.locator("#sa-prev").fill(new Date(Date.now() + 4 * 86_400_000).toISOString().slice(0, 10));
+  await firmar(admin, 0); await firmar(admin, 1);
+  await m.getByRole("button", { name: "Registrar salida" }).click();
+  await m.getByText(/reservadas para otras personas en ese periodo/).waitFor();
+  ok(true, "un préstamo que llegaría hasta después de las reservas choca con ellas y se rechaza");
+  await m.getByRole("button", { name: "Cancelar" }).click();
+  // Entrega de una reserva: empieza dentro de una hora.
+  await admin.goto(`${BASE}/consola/activos`);
+  await admin.getByRole("tab", { name: "Reservas" }).click();
+  await admin.getByTestId("nueva-reserva").click();
+  m = dentroDelModal(admin);
+  await m.locator("#rs-act").selectOption({ label: `${codGen} · Generador portátil` });
+  await m.locator("#rs-cant").fill("1");
+  await m.locator("#rs-desde").fill(local(1));
+  await m.locator("#rs-hasta").fill(local(3));
+  await m.locator("#rs-quien").selectOption("externo");
+  await m.locator("#rs-ext").fill("Cliente de la entrega");
+  await m.getByRole("button", { name: "Reservar", exact: true }).click();
+  await admin.getByText("Reserva registrada.").waitFor();
+  await admin.getByTestId("reserva").filter({ hasText: "Cliente de la entrega" }).getByRole("button", { name: "Entregar" }).click();
+  await admin.getByTestId("form-entregar-reserva").waitFor();
+  await firmar(admin, 0); await firmar(admin, 1);
+  await foto(admin, "s06_entregar_reserva");
+  await dentroDelModal(admin).getByRole("button", { name: "Entregar", exact: true }).click();
+  await admin.getByText(/Reserva entregada: queda un préstamo abierto/).waitFor();
+  ok(sql("select count(*) from act.reserva r join act.prestamo p on p.reserva_id = r.id where r.estado = 'en_curso' and p.estado = 'abierto' and p.nombre_externo = 'Cliente de la entrega'") === "1", "entregar lo reservado crea el préstamo ligado a la reserva");
+  await admin.goto(`${BASE}/consola/activos/ver?c=${codGen}`);
+  await admin.getByTestId("detalle-activo").waitFor();
+  await admin.getByTestId("estado-reserva").first().waitFor();
+  await admin.locator("[data-alerta]").filter({ hasText: "Cliente de la entrega" }).filter({ has: admin.getByRole("button", { name: "Devolver" }) }).getByRole("button", { name: "Devolver" }).click();
+  await firmar(admin, 0); await firmar(admin, 1);
+  await dentroDelModal(admin).getByRole("button", { name: "Registrar devolución" }).click();
+  await admin.getByText("Devolución registrada.").waitFor();
+  for (let i = 0; i < 20 && sql("select count(*) from act.reserva where estado = 'completada'") === "0"; i++) await esperar(300);
+  ok(sql("select count(*) from act.reserva where estado = 'completada'") === "1", "al devolver, la reserva se completa");
+  // Ana cancela la suya desde el móvil.
+  await ana.goto(`${BASE}/app/activos/ver?c=${codGen}`);
+  await ana.getByTestId("lista-reservas").waitFor();
+  await ana.getByTestId("reserva").getByRole("button", { name: "Cancelar" }).first().click();
+  await ana.getByLabel("Motivo (opcional)").fill("Ya no hace falta");
+  await dentroDelModal(ana).getByRole("button", { name: "Cancelar la reserva" }).click();
+  for (let i = 0; i < 30 && sql("select count(*) from act.reserva where estado = 'cancelada'") === "0"; i++) await esperar(500);
+  ok(sql("select count(*) from act.reserva where estado = 'cancelada' and motivo_cancelacion = 'Ya no hace falta'") === "1", "Ana cancela su reserva desde el móvil, con su motivo");
+  await admin.goto(`${BASE}/consola/activos/ver?c=${codGen}`);
+  await admin.getByTestId("detalle-activo").waitFor();
+  await admin.getByRole("button", { name: "Verificar cadena del libro" }).click();
+  await admin.getByText(/Cadena íntegra/).waitFor();
+  ok(sql(`select count(*) from act.movimiento m join act.activo a on a.id = m.activo_id where a.codigo = '${codGen}' and m.tipo in ('reserva', 'cancelacion_reserva')`) === "4", "reservas y cancelación quedan en la cadena (3 reservas y 1 cancelación) y la cadena se verifica");
+  await foto(admin, "s07_ficha_cadena_con_reservas", true);
+
+  // ---- 3. Escaneo con la cámara en vivo ----
+  const y4m = join(SALIDA, "etiqueta_qr.y4m");
+  escribirY4m(y4m, `/app/activos/ver?c=${codGen}`);
+  const navCam = await chromium.launch({ args: ["--no-sandbox", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${y4m}`] });
+  const ctxCam = await navCam.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "es-ES", permissions: ["camera"] });
+  const cam = await ctxCam.newPage();
+  await entrar(cam, "ana@piloto.test");
+  await cam.goto(`${BASE}/app/activos`);
+  await cam.getByTestId("boton-escanear").click();
+  await cam.getByTestId("escaner").waitFor();
+  ok((await cam.getByTestId("error-camara").count()) === 0, "la cámara falsa se abre sin errores y se ve el vídeo");
+  await cam.waitForURL(/\/app\/activos\/ver\?c=AC-/, { timeout: 30000 });
+  await cam.getByTestId("detalle-activo").waitFor();
+  ok(cam.url().includes(`c=${codGen}`) && (await cam.getByRole("heading", { name: "Generador portátil" }).isVisible()), "el lector detecta el QR del vídeo con jsQR y abre la ficha del generador");
+  await foto(cam, "s08_ficha_tras_escanear_en_vivo");
+  await ctxCam.close(); await navCam.close();
+
+  // ---- 4. Marca, llegada con la llave del teléfono y reglas ----
+  await admin.goto(`${BASE}/consola/visitas`);
+  await admin.getByTestId("consola-visitas").waitFor();
+  await admin.getByRole("tab", { name: "Marca y reglas" }).click();
+  await admin.getByTestId("ajustes-visitas").waitFor();
+  await admin.getByLabel("Nombre en el informe", { exact: true }).fill("Servicios Ejemplo");
+  await admin.getByLabel("Teléfono", { exact: true }).fill("600 000 000");
+  await admin.getByLabel("Logotipo", { exact: true }).setInputFiles(join(FIX, "antes.jpg"));
+  await esperar(600);
+  await foto(admin, "s09_ajustes_marca_y_reglas", true);
+  await admin.getByRole("button", { name: "Guardar ajustes" }).click();
+  await admin.getByText("Ajustes guardados.").waitFor();
+  ok(sql("select marca_nombre || '|' || (marca_logo_id is not null) from act.ajuste") === "Servicios Ejemplo|true", "la marca y el logotipo se guardan (el logotipo, en Storage)");
+  ok(sql("select almacen from act.archivo where id = (select marca_logo_id from act.ajuste)") === "storage", "el logotipo está en Storage");
+  await admin.getByRole("tab", { name: "Servicios y listas de tareas" }).click();
+  await admin.getByRole("button", { name: "Nuevo servicio" }).click();
+  m = dentroDelModal(admin);
+  await m.getByLabel("Nombre del servicio").fill("Revisión rápida");
+  await m.getByLabel("Lista de tareas (una por línea)").fill("Revisar el cuadro eléctrico");
+  await m.getByLabel("Fotos de antes (mínimo)").fill("0");
+  await m.getByLabel("Fotos de después (mínimo)").fill("0");
+  await m.getByRole("button", { name: "Guardar" }).click();
+  await admin.getByTestId("tarjeta-servicio").filter({ hasText: "Revisión rápida" }).waitFor();
+  for (let n = 0; n < 2; n++) {
+    await admin.getByRole("button", { name: "Visita puntual" }).click();
+    m = dentroDelModal(admin);
+    await m.locator("#vp-srv").selectOption({ label: "Revisión rápida" });
+    await m.getByLabel("Técnico").selectOption({ label: "Ana Ruiz (ejemplo)" });
+    await m.getByRole("button", { name: "Programar", exact: true }).click();
+    await m.waitFor({ state: "detached" });
+  }
+  const visitas = sql("select v.id from act.visita v join act.servicio s on s.id = v.servicio_id where s.nombre = 'Revisión rápida' order by v.creada_en").split("\n");
+  ok(visitas.length === 2, "dos visitas de hoy con el servicio nuevo asignadas a Ana");
+
+  const ctxL = await ctxMovil();
+  const llave = await ctxL.newPage();
+  const cdp = await ctxL.newCDPSession(llave);
+  await cdp.send("WebAuthn.enable");
+  await cdp.send("WebAuthn.addVirtualAuthenticator", { options: { protocol: "ctap2", transport: "internal", hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } });
+  await entrar(llave, "ana@piloto.test");
+  await llave.goto(`${BASE}/app/visitas/ejecutar?id=${visitas[0]}`);
+  await llave.getByTestId("ejecutar-visita").waitFor();
+  await llave.getByTestId("activar-llave").waitFor();
+  await foto(llave, "s10_activar_llave_antes_de_llegar");
+  await llave.getByTestId("boton-activar-llave").click();
+  await llave.getByTestId("activar-llave").waitFor({ state: "detached", timeout: 20000 });
+  ok(sql("select count(*) from fich.passkey where revocada_en is null") === "1", "Ana activa la llave del teléfono (autenticador virtual): solo se guarda la clave pública");
+  await llave.getByTestId("boton-llegada").click();
+  await llave.getByText(/Llegada a las/).waitFor();
+  ok((await llave.getByText(/Llegada a las/).innerText()).includes("firmada con la llave del teléfono"), "la llegada se firma con la llave y el móvil lo dice");
+  for (let i = 0; i < 40 && sql(`select llegada_garantia is null from act.visita where id = '${visitas[0]}'`) === "t"; i++) await esperar(500);
+  ok(sql(`select llegada_garantia || '|' || geocerca_origen || '|' || geocerca || '|' || (llegada_prueba_id is not null) from act.visita where id = '${visitas[0]}'`) === "5|servidor|dentro|true", "el servidor guarda garantía 5: llave con verificación de usuario y posición dentro, evaluada por él");
+  ok(sql(`select evento_id::text from fich.passkey_prueba where id = (select llegada_prueba_id from act.visita where id = '${visitas[0]}')`) === visitas[0], "y marca la prueba como usada, para que el fichaje no la reutilice");
+  await llave.locator('input[type="checkbox"]').first().check();
+  await foto(llave, "s11_visita_con_llave_en_curso", true);
+  await llave.getByTestId("boton-cerrar").click();
+  await llave.getByTestId("enlace-informe").waitFor({ timeout: 25000 });
+  const tokenL = sql(`select e.token from act.enlace_informe e join act.informe i on i.id = e.informe_id where i.visita_id = '${visitas[0]}' and e.revocado_en is null`);
+  const ctxP = await ctxEscritorio();
+  const pub = await ctxP.newPage();
+  await pub.goto(`${BASE}/v/?t=${tokenL}`);
+  await pub.getByTestId("informe-visita").waitFor();
+  await pub.getByTestId("texto-llegada").waitFor();
+  ok((await pub.getByTestId("texto-llegada").innerText()).includes("con la llave del teléfono, dentro del inmueble (garantía 5 de 5)"), "el informe público dice cómo se comprobó la llegada");
+  ok((await pub.getByTestId("informe-empresa").innerText()) === "Servicios Ejemplo", "con la marca de la empresa");
+  await pub.locator("header img").first().waitFor({ timeout: 15000 });
+  ok(true, "y su logotipo, servido desde Storage por la función pública");
+  ok((await pub.getByTestId("verificacion").innerText()).includes("Integridad del documento"), "con la integridad verificada");
+  await foto(pub, "s12_informe_publico_con_llave", true);
+
+  // Reglas: la empresa exige la llave; sin red no se puede llegar.
+  await admin.goto(`${BASE}/consola/visitas`);
+  await admin.getByRole("tab", { name: "Marca y reglas" }).click();
+  await admin.getByTestId("exigir-llave").check();
+  await admin.getByRole("button", { name: "Guardar ajustes" }).click();
+  await admin.getByText("Ajustes guardados.").waitFor();
+  ok(sql("select llegada_exige_llave from act.ajuste") === "t", "el administrador exige la llave para llegar");
+  await llave.goto(`${BASE}/app/visitas/ejecutar?id=${visitas[1]}`);
+  await llave.getByTestId("ejecutar-visita").waitFor();
+  await llave.getByTestId("boton-llegada").waitFor();
+  await esperar(800);
+  await ctxL.setOffline(true);
+  await llave.getByTestId("boton-llegada").click();
+  await llave.getByText(/exige la llave del teléfono/).waitFor();
+  ok(sql(`select estado from act.visita where id = '${visitas[1]}'`) === "programada", "sin red y con la regla activa, la llegada se rechaza en el móvil");
+  await foto(llave, "s13_llave_obligatoria_sin_red");
+  await ctxL.setOffline(false);
+  await llave.evaluate(() => window.dispatchEvent(new Event("online")));
+  await esperar(1200);
+  await llave.getByTestId("boton-llegada").click();
+  await llave.getByText(/Llegada a las/).waitFor({ timeout: 20000 });
+  for (let i = 0; i < 40 && sql(`select llegada_garantia is null from act.visita where id = '${visitas[1]}'`) === "t"; i++) await esperar(500);
+  ok(sql(`select llegada_garantia from act.visita where id = '${visitas[1]}'`) === "5", "con red y con la llave, la llegada se acepta (garantía 5)");
+  await admin.getByTestId("exigir-llave").uncheck();
+  await admin.getByRole("button", { name: "Guardar ajustes" }).click();
+  await admin.getByText("Ajustes guardados.").waitFor();
+
+  // ---- 5. Storage: política por empresa y archivos alterados ----
+  const rq = await require("playwright").request.newContext();
+  const login = async (correo) => (await (await rq.post(`${API}/auth/v1/token?grant_type=password`, { headers: { apikey: KEY, "content-type": "application/json" }, data: { email: correo, password: CLAVE } })).json()).access_token;
+  const tokenB = await login("supervisor@otra.test");
+  const rutaA = sql("select ruta from act.archivo where almacen = 'storage' order by creado_en limit 1");
+  ok((await rq.get(`${API}/storage/v1/object/authenticated/act-archivos/${rutaA}`, { headers: { apikey: KEY, authorization: `Bearer ${tokenB}` } })).status() === 403, "otra empresa no descarga un archivo del cubo (403 por la política)");
+  ok([401, 403].includes((await rq.get(`${API}/storage/v1/object/authenticated/act-archivos/${rutaA}`, { headers: { apikey: KEY, authorization: `Bearer ${KEY}` } })).status()), "sin sesión tampoco");
+  const tenantA = rutaA.split("/")[0];
+  ok((await rq.post(`${API}/storage/v1/object/act-archivos/${tenantA}/${"1".repeat(8)}-1111-4111-8111-${"1".repeat(12)}.jpg`, { headers: { apikey: KEY, authorization: `Bearer ${tokenB}`, "content-type": "image/jpeg" }, data: Buffer.from([0xff, 0xd8, 0xff, 1]) })).status() === 403, "otra empresa no sube a la carpeta de esta");
+  ok((await rq.delete(`${API}/storage/v1/object/act-archivos/${rutaA}`, { headers: { apikey: KEY, authorization: `Bearer ${await login("admin@piloto.test")}` } })).status() === 403, "ni siquiera esta empresa borra: el cubo es de solo inserción");
+  // Archivo alterado: la huella de la fila ya no coincide con los bytes del cubo.
+  const huellaReal = async (id) => {
+    const { createHash } = await import("node:crypto");
+    const ruta = sql(`select ruta from act.archivo where id = '${id}'`);
+    const r = await rq.get(`${API}/storage/v1/object/authenticated/act-archivos/${ruta}`, { headers: { apikey: KEY, authorization: `Bearer ${await login("admin@piloto.test")}` } });
+    return createHash("sha256").update(await r.body()).digest("hex");
+  };
+  const ponerHuella = (id, hex) => sql(`alter table act.archivo disable trigger user; update act.archivo set huella = ${hex ? `decode('${hex}', 'hex')` : "sha256('otra cosa'::bytea)"} where id = '${id}'; alter table act.archivo enable trigger user;`);
+  const fotoInc = sql("select foto_id from act.incidencia where foto_id is not null limit 1");
+  const codInc = sql("select a.codigo from act.incidencia i join act.activo a on a.id = i.activo_id where i.foto_id is not null limit 1");
+  const realInc = await huellaReal(fotoInc);
+  ok(sql(`select encode(huella, 'hex') from act.archivo where id = '${fotoInc}'`) === realInc, "la huella guardada en la fila coincide con los bytes del cubo (la sube el cliente y la comprueba quien la lee)");
+  ponerHuella(fotoInc, null);
+  await admin.goto(`${BASE}/consola/activos/ver?c=${codInc}`);
+  await admin.getByTestId("detalle-activo").waitFor();
+  await admin.getByTestId("archivo-alterado").waitFor({ timeout: 15000 });
+  ok(true, "la consola avisa de que una foto no coincide con su huella (archivo alterado) en vez de enseñarla");
+  await foto(admin, "s14_archivo_alterado", true);
+  ponerHuella(fotoInc, realInc);
+  const tokenFoto = sql("select e.token from act.enlace_informe e join act.informe i on i.id = e.informe_id where e.revocado_en is null and i.contenido -> 'fotos' -> 0 is not null limit 1");
+  const fotoPub = sql("select (i.contenido -> 'fotos' -> 0 ->> 'archivo') from act.informe i join act.enlace_informe e on e.informe_id = i.id where e.revocado_en is null and i.contenido -> 'fotos' -> 0 is not null limit 1");
+  const respOk = await rq.get(`${API}/functions/v1/publico-visita-archivo?t=${tokenFoto}&a=${fotoPub}`, { headers: { "x-real-ip": "198.51.100.61" } });
+  ok(respOk.status() === 200 && respOk.headers()["content-type"] === "image/jpeg", "la función pública sirve la foto del informe con su tipo");
+  const realPub = await huellaReal(fotoPub);
+  ponerHuella(fotoPub, null);
+  const respMal = await rq.get(`${API}/functions/v1/publico-visita-archivo?t=${tokenFoto}&a=${fotoPub}`, { headers: { "x-real-ip": "198.51.100.62" } });
+  ok(respMal.status() === 422, "si los bytes no coinciden con la huella, la función pública no los sirve (422)");
+  ponerHuella(fotoPub, realPub);
+  const respOtra = await rq.get(`${API}/functions/v1/publico-visita-archivo?t=${tokenFoto}&a=${fotoInc}`, { headers: { "x-real-ip": "198.51.100.63" } });
+  ok(respOtra.status() === 404, "un archivo que no es del informe no se sirve con ese enlace (404)");
+
+  // ---- 6. Limitación de frecuencia del enlace público ----
+  const cab = (ip) => ({ apikey: KEY, authorization: `Bearer ${KEY}`, "content-profile": "pub_visitas", "content-type": "application/json", "x-real-ip": ip });
+  const IP = "198.51.100.50";
+  let nulos = 0;
+  for (let i = 0; i < 20; i++) { const r = await rq.post(`${API}/rest/v1/rpc/informe`, { headers: cab(IP), data: { p_token: "x".repeat(30) } }); if (r.status() === 200 && (await r.text()) === "null") nulos++; }
+  ok(nulos === 20, "veinte intentos con enlaces inventados devuelven nulo, sin dar pistas");
+  const r21 = await rq.post(`${API}/rest/v1/rpc/informe`, { headers: cab(IP), data: { p_token: "y".repeat(30) } });
+  ok(r21.status() === 429 && (await r21.text()).includes("PT429"), "el siguiente recibe 429");
+  const tokenBueno = sql("select token from act.enlace_informe where revocado_en is null limit 1");
+  ok((await rq.post(`${API}/rest/v1/rpc/informe`, { headers: cab(IP), data: { p_token: tokenBueno } })).status() === 429, "y desde esa dirección ni el enlace verdadero abre");
+  ok((await rq.get(`${API}/functions/v1/publico-visita-archivo?t=${tokenBueno}&a=${fotoPub}`, { headers: { "x-real-ip": IP } })).status() === 429, "ni la función de archivos");
+  ok((await rq.post(`${API}/rest/v1/rpc/informe`, { headers: cab("198.51.100.51"), data: { p_token: tokenBueno } })).status() === 200, "otra dirección no se ve afectada");
+  await pub.reload();
+  await pub.getByTestId("informe-visita").waitFor();
+  ok(true, "y el informe público sigue abriendo en el navegador de siempre");
+  ok(Number(sql(`select count(*) from act.intento_publico where cliente = '${IP}' and fallido`)) === 20, "los intentos fallidos quedan anotados por dirección");
+
+  await ctxL.close(); await ctxP.close(); await ctxM.close(); await ctx.close();
 }
