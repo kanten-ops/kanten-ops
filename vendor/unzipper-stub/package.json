@@ -1,0 +1,8 @@
+{
+  "name": "unzipper",
+  "version": "0.10.14",
+  "description": "Sustituto mínimo de unzipper para exceljs en Kanten Ops: exceljs solo lo usa en el lector por flujos, que Kanten no usa (solo escribe Excel). Evita arrastrar binary, buffers (sin licencia declarada) y chainsaw.",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true
+}

@@ -3,7 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoChat, IcoInicio, IcoLibro, IcoReloj, IcoSinRed, IcoSolicitud, IcoUsuario } from "@/componentes/Iconos";
+import { IcoCalendario, IcoChat, IcoFirma, IcoInicio, IcoLibro, IcoReloj, IcoSinRed, IcoSolicitud, IcoUsuario } from "@/componentes/Iconos";
 import { ProveedorApp, useApp } from "@/lib/app-trabajador";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
 import { useSesion } from "@/lib/sesion";
@@ -26,6 +26,7 @@ const PESTANAS = [
   { href: "/app/planificacion", texto: "Turnos", Icono: IcoCalendario },
   { href: "/app/fichaje", texto: "Fichaje", Icono: IcoReloj },
   { href: "/app/solicitudes", texto: "Solicitudes", Icono: IcoSolicitud },
+  { href: "/app/hojas", texto: "Hojas", Icono: IcoFirma },
   { href: "/app/conocimiento", texto: "Manuales", Icono: IcoLibro },
   { href: "/app/asistente", texto: "Asistente", Icono: IcoChat },
   { href: "/app/cuenta", texto: "Cuenta", Icono: IcoUsuario },
@@ -37,7 +38,9 @@ function Cascaron({ children }: { children: ReactNode }) {
   const { estado } = useSesion();
   // El asistente es un módulo: sin él contratado, la pestaña no existe.
   const conAsistente = estado.fase === "lista" && estado.perfil.modulos.includes("asistente_ia");
-  const pestanas = PESTANAS.filter((p) => p.href !== "/app/asistente" || conAsistente);
+  // Las hojas de horas son un módulo: sin él contratado, la pestaña no existe.
+  const conHojas = estado.fase === "lista" && estado.perfil.modulos.includes("firma_hojas");
+  const pestanas = PESTANAS.filter((p) => (p.href !== "/app/asistente" || conAsistente) && (p.href !== "/app/hojas" || conHojas));
   return (
     <div className="movil">
       {!conRed ? (

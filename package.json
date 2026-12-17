@@ -46,5 +46,8 @@
     "fake-indexeddb": "6.2.8",
     "license-report": "6.8.6",
     "typescript": "5.9.3"
-  }
+  },
+  "workspaces": [
+    "vendor/unzipper-stub"
+  ]
 }

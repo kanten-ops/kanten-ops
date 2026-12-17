@@ -28,5 +28,11 @@
     "licencia": "CC-BY-3.0",
     "motivo": "Lista de excepciones SPDX que usan las herramientas de licencias. Solo desarrollo.",
     "alcance": "desarrollo"
+  },
+  {
+    "paquete": "pako",
+    "licencia": "(MIT AND Zlib)",
+    "motivo": "Dependencia de jszip, que a su vez usa exceljs (MIT) para generar el Excel de nómina. MIT y Zlib son licencias permisivas sin copyleft; el aviso de copyright se conserva en AVISOS_DE_TERCEROS.md.",
+    "alcance": "navegador, solo al exportar"
   }
 ]
