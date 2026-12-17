@@ -31,9 +31,9 @@ create table ia_externa.config (
   modelo_pequeno text check (modelo_pequeno is null or length(btrim(modelo_pequeno)) between 1 and 100),
   -- Solo para un servicio compatible con la API de OpenAI (propio o alojado en la UE). La función de borde
   -- exige https y rechaza redes internas; aquí solo se acota la forma.
-  base_url text check (base_url is null or base_url ~ '^https?://[^[:space:]]{3,300}$'),
+  base_url text check (base_url is null or (base_url ~ '^https?://[^[:space:]]+$' and length(base_url) <= 300)),
   -- Buscador abierto compatible con SearXNG (JSON) para dar fuentes a un modelo sin búsqueda propia.
-  busqueda_url text check (busqueda_url is null or busqueda_url ~ '^https?://[^[:space:]]{3,300}$'),
+  busqueda_url text check (busqueda_url is null or (busqueda_url ~ '^https?://[^[:space:]]+$' and length(busqueda_url) <= 300)),
   sector text check (sector is null or sector in ('limpieza', 'mantenimiento', 'seguridad', 'piscinas', 'fincas', 'oficinas')),
   riesgo_desactivadas text[] not null default '{}'
     check (cardinality(riesgo_desactivadas) <= 20),
@@ -486,20 +486,22 @@ begin
 end
 $$;
 
-create function api.ia_externa_anotar(p jsonb) returns boolean
+create function api.ia_externa_anotar(p jsonb) returns uuid
 language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_tenant uuid := (p ->> 'tenant_id')::uuid;
+  v_id uuid;
 begin
   perform app.exigir_modulo_en(v_tenant, 'asistente_ia');
   if (p ->> 'accion') not in ('cache', 'riesgo', 'sin_configurar', 'limite') then
     raise exception 'Acción no válida' using errcode = '22023';
   end if;
-  insert into ia_externa.uso (tenant_id, user_id, accion, estado, categoria, proveedor, modelo)
+  insert into ia_externa.uso (tenant_id, user_id, accion, estado, categoria, proveedor, modelo, clave_cache)
   values (v_tenant, (p ->> 'user_id')::uuid, p ->> 'accion', 'anotada', left(nullif(p ->> 'categoria', ''), 120),
-          left(nullif(p ->> 'proveedor', ''), 40), left(nullif(p ->> 'modelo', ''), 100));
-  return true;
+          left(nullif(p ->> 'proveedor', ''), 40), left(nullif(p ->> 'modelo', ''), 100), nullif(p ->> 'clave_cache', ''))
+  returning id into v_id;
+  return v_id;
 end
 $$;
 
@@ -544,7 +546,7 @@ declare
 begin
   perform app.exigir_modulo_en(v_tenant, 'asistente_ia');
   update ia_externa.uso set valoracion = v_util
-   where id = (p ->> 'uso_id')::uuid and tenant_id = v_tenant and user_id = (p ->> 'user_id')::uuid and accion = 'externa'
+   where id = (p ->> 'uso_id')::uuid and tenant_id = v_tenant and user_id = (p ->> 'user_id')::uuid and accion in ('externa', 'cache')
    returning clave_cache into v_clave;
   if not found then return false; end if;
   if v_util is false and v_clave is not null then

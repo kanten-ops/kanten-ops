@@ -22,5 +22,5 @@
     "paths": { "@/*": ["./src/*"] }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
-  "exclude": ["node_modules", "sitio", "public/sw.js", "out-app", "android", "ios", "supabase/functions/dispositivos", "supabase/functions/alta-invitacion", "supabase/functions/asistente", "supabase/functions/cobro", "supabase/functions/cobro-webhook", "supabase/functions/fichaje-passkey", "supabase/functions/fichaje-foto", "supabase/functions/publico-visita-archivo", "scripts/e2e-fichaje/deno-lanzador.ts", "supabase/functions/asistente-externo", "supabase/functions/_shared/ia_externa_proveedores.ts", "supabase/functions/_shared/ia_externa_proveedores.deno_test.ts"]
+  "exclude": ["node_modules", "sitio", "public/sw.js", "out-app", "android", "ios", "supabase/functions/dispositivos", "supabase/functions/alta-invitacion", "supabase/functions/asistente", "supabase/functions/cobro", "supabase/functions/cobro-webhook", "supabase/functions/fichaje-passkey", "supabase/functions/fichaje-foto", "supabase/functions/publico-visita-archivo", "scripts/e2e-fichaje/deno-lanzador.ts", "scripts/e2e-ia/deno-lanzador.ts", "supabase/functions/asistente-externo", "supabase/functions/_shared/ia_externa_proveedores.ts", "supabase/functions/_shared/ia_externa_proveedores.deno_test.ts"]
 }

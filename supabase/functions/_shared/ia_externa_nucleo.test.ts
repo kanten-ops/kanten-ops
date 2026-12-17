@@ -41,7 +41,7 @@ function mundo(o: {
     proveedor: async () => (o.sinProveedor ? null : prov),
     reservar: async () => (o.reserva && o.reserva !== 'ok' ? { ok: false, motivo: o.reserva, restantes_hoy: 0 } : { ok: true, id: 'uso-1', restantes_hoy: 1 }),
     cerrar: async (_id, c) => { m.cierres.push(c); },
-    anotar: async (a) => { m.anotaciones.push(a); },
+    anotar: async (a) => { m.anotaciones.push(a); return `uso-${m.anotaciones.length}`; },
     restantesHoy: async () => 2,
   };
   return m;
@@ -130,7 +130,7 @@ test('caché: la segunda pregunta repetida no llama al proveedor ni gasta cuota'
   const a = await consultar(m.p, preg(Q, 'buscar_fuera'));
   const b = await consultar(m.p, preg('aspersor pequeño: ¿cómo cambio la cabeza del jardín?', 'buscar_fuera'));
   assert.ok(a.estado === 'externa' && !a.desde_cache);
-  assert.ok(b.estado === 'externa' && b.desde_cache);
+  assert.ok(b.estado === 'externa' && b.desde_cache && b.uso_id === 'uso-1', 'el acierto de caché se puede valorar');
   assert.equal(m.llamadasProveedor.length, 1);
   assert.equal(m.cierres.length, 1);
   assert.ok(m.anotaciones.some((x) => x.accion === 'cache'));

@@ -121,7 +121,7 @@ function puertos(u: Usuario, token: string): { p: Puertos; claves: () => (string
       return (x.ok ? { ok: true, id: x.id as string, restantes_hoy: x.restantes_hoy } : { ok: false, motivo: x.motivo === 'dia_empresa' || x.motivo === 'mes' ? x.motivo : 'dia_usuario', restantes_hoy: 0 }) as ResultadoReserva;
     },
     cerrar: async (id, c) => { await rpc('ia_externa_cerrar', { p: { tenant_id: u.tenant_id, id, estado: c.estado, categoria: c.categoria ?? null, tokens_entrada: c.tokens_entrada ?? null, tokens_salida: c.tokens_salida ?? null } }); },
-    anotar: async (a) => { await rpc('ia_externa_anotar', { p: { tenant_id: u.tenant_id, user_id: u.id, accion: a.accion, categoria: a.categoria ?? null, proveedor: a.proveedor ?? null, modelo: a.modelo ?? null } }); },
+    anotar: (a) => rpc<string | null>('ia_externa_anotar', { p: { tenant_id: u.tenant_id, user_id: u.id, accion: a.accion, categoria: a.categoria ?? null, clave_cache: a.clave_cache ?? null, proveedor: a.proveedor ?? null, modelo: a.modelo ?? null } }),
     restantesHoy: () => rpc<number>('ia_externa_restantes', { p_tenant: u.tenant_id, p_user: u.id }),
   };
   return { p, claves: () => [claveUsada] };

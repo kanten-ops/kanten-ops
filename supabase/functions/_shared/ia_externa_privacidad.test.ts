@@ -62,6 +62,7 @@ test('palabras clave y clave de caché no dependen del orden, los acentos ni la 
   assert.deepEqual(palabrasClave('¿Cómo cambio la BOQUILLA del aspersor?'), ['cambio', 'boquilla', 'aspersor']);
   assert.equal(await claveCache('cambiar boquilla aspersor'), await claveCache('Aspersor: ¡boquilla cambiar!'));
   assert.notEqual(await claveCache('cambiar boquilla aspersor'), await claveCache('limpiar boquilla aspersor'));
+  assert.equal(await claveCache('cambiar boquilla aspersor'), await claveCache('[persona] [teléfono] cambiar boquilla aspersor'), 'las marcas no cuentan');
 });
 
 test('direcciones del servicio propio: solo https y nada interno', () => {

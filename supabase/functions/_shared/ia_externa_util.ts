@@ -29,7 +29,7 @@ export async function sha256Hex(texto: string): Promise<string> {
 
 /** Clave de caché: las palabras clave ordenadas de la pregunta ya sin datos personales. */
 export async function claveCache(preguntaLimpia: string): Promise<string> {
-  const k = palabrasClave(preguntaLimpia).sort();
+  const k = palabrasClave(preguntaLimpia.replace(/\[[^\]]*\]/g, ' ')).sort();
   return sha256Hex(`kanten-ia-externa-cache-v1|${k.join(' ')}`);
 }
 

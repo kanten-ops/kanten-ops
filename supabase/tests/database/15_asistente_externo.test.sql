@@ -85,6 +85,15 @@ select is(api.ia_externa_estado() ->> 'advertencia', 'Texto de la empresa A con 
 select is((api.ia_externa_estado() ->> 'restantes_hoy')::int, 2, 'le quedan dos consultas hoy');
 select ok(not (api.ia_externa_estado() ? 'proveedor') and not (api.ia_externa_estado() ? 'limite_dia_empresa'), 'el estado no revela proveedor ni límites de la empresa');
 
+select tests.actuar('admin_tenant', 'a');
+-- Direcciones del servicio propio: la forma se acota en la base (la función de borde exige además https y rechaza redes internas).
+select is((api.ia_externa_guardar_config('{"proveedor": "openai_compatible", "base_url": "https://llm.ejemplo.eu/v1", "busqueda_url": "https://buscar.ejemplo.eu"}'::jsonb)) ->> 'base_url',
+  'https://llm.ejemplo.eu/v1', 'se guarda la dirección de un servicio propio');
+select throws_ok($$select api.ia_externa_guardar_config('{"base_url": "ftp://x.example"}'::jsonb)$$, '23514', null, 'la dirección debe ser http(s)');
+select throws_ok($$select api.ia_externa_guardar_config('{"base_url": "https://a.example/con espacio"}'::jsonb)$$, '23514', null, 'sin espacios en la dirección');
+select throws_ok($$select api.ia_externa_guardar_config(jsonb_build_object('base_url', 'https://a.example/' || repeat('x', 300)))$$, '23514', null, 'dirección demasiado larga');
+select is((api.ia_externa_guardar_config('{"proveedor": "gemini", "base_url": ""}'::jsonb)) ->> 'proveedor', 'gemini', 'se puede volver a Gemini y vaciar la dirección');
+
 -- 3. Aislamiento con la empresa B
 select tests.actuar('admin_tenant', 'b');
 select is((select count(*)::int from api.ia_externa_config), 0, 'B no ve la configuración de A');
@@ -153,15 +162,21 @@ select is(api.ia_externa_valorar(jsonb_build_object('tenant_id', tests.id('tenan
 select is(api.ia_externa_cache_leer(tests.id('tenant-a'), repeat('a', 64)) is null, true, 'la valoración negativa saca la respuesta de la caché');
 
 -- 8. Anotaciones y consumo
-select is(api.ia_externa_anotar(jsonb_build_object('tenant_id', tests.id('tenant-a'), 'user_id', tests.id('user-operario-a'), 'accion', 'riesgo', 'categoria', 'gas')), true, 'se anota un bloqueo');
-select is(api.ia_externa_anotar(jsonb_build_object('tenant_id', tests.id('tenant-a'), 'user_id', tests.id('user-operario-a'), 'accion', 'cache')), true, 'y un acierto de caché');
+select isnt(api.ia_externa_anotar(jsonb_build_object('tenant_id', tests.id('tenant-a'), 'user_id', tests.id('user-operario-a'), 'accion', 'riesgo', 'categoria', 'gas')), null, 'se anota un bloqueo');
+reset role;
+insert into tests.k select 'cache1', api.ia_externa_anotar(jsonb_build_object('tenant_id', tests.id('tenant-a'), 'user_id', tests.id('user-operario-a'), 'accion', 'cache', 'clave_cache', repeat('c', 64)))::text;
+set local role service_role;
+select isnt(tests.kv('cache1'), null, 'y un acierto de caché, que devuelve su identificador');
+select is(api.ia_externa_cache_escribir(jsonb_build_object('tenant_id', tests.id('tenant-a'), 'clave', repeat('c', 64), 'respuesta', '{"resumen":"z"}'::jsonb, 'dias', 3)), true, 'se guarda otra respuesta');
+select is(api.ia_externa_valorar(jsonb_build_object('tenant_id', tests.id('tenant-a'), 'user_id', tests.id('user-operario-a'), 'uso_id', tests.kv('cache1'), 'util', false)), true, 'también se valora un acierto de caché');
+select is(api.ia_externa_cache_leer(tests.id('tenant-a'), repeat('c', 64)) is null, true, 'y esa valoración la saca de la caché');
 select throws_ok($$select api.ia_externa_anotar(jsonb_build_object('tenant_id', tests.id('tenant-a'), 'user_id', tests.id('user-operario-a'), 'accion', 'otra'))$$, '22023', null, 'acción desconocida');
 select tests.actuar('admin_tenant', 'a');
 select is((api.ia_externa_consumo() ->> 'bloqueadas_riesgo')::int, 1, 'el consumo cuenta el bloqueo');
 select is((api.ia_externa_consumo() ->> 'cache')::int, 1, 'y la caché');
 select cmp_ok((api.ia_externa_consumo() ->> 'consultas')::int, '>=', 3, 'y las consultas hechas del mes');
 select is((api.ia_externa_consumo() ->> 'tokens_entrada')::int, 100, 'y los tokens estimados');
-select is((api.ia_externa_consumo() ->> 'no_utiles')::int, 1, 'y las valoraciones');
+select is((api.ia_externa_consumo() ->> 'no_utiles')::int, 2, 'y las valoraciones');
 select is((api.ia_externa_consumo() ->> 'tope_mes')::int, 4, 'con el tope del administrador');
 select is(api.ia_externa_consumo() ->> 'pregunta', null, 'no hay texto de preguntas en el consumo');
 select is((select count(*)::int from ia_externa.uso where tenant_id = tests.id('tenant-b')), 0, 'A no ve uso de B');

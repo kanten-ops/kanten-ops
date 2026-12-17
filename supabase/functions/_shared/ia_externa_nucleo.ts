@@ -87,6 +87,7 @@ export interface CierreUso {
 export interface AnotacionUso {
   accion: 'cache' | 'riesgo' | 'sin_configurar' | 'limite';
   categoria?: string | null;
+  clave_cache?: string | null;
   proveedor?: string | null;
   modelo?: string | null;
 }
@@ -99,7 +100,8 @@ export interface Puertos {
   proveedor(cfg: ConfigIA): Promise<ProveedorIA | null>;
   reservar(p: { clave_cache: string; proveedor: string; modelo: string }): Promise<ResultadoReserva>;
   cerrar(id: string, c: CierreUso): Promise<void>;
-  anotar(a: AnotacionUso): Promise<void>;
+  /** Devuelve el identificador de la fila de uso, para poder valorar una respuesta servida desde la caché. */
+  anotar(a: AnotacionUso): Promise<string | null>;
   restantesHoy(): Promise<number>;
 }
 
@@ -241,9 +243,9 @@ export async function consultar(p: Puertos, e: Entrada): Promise<Salida> {
   if (cfg.cache_dias > 0) {
     const guardada = await p.cacheLeer(clave).catch(() => null);
     if (guardada) {
-      await p.anotar({ accion: 'cache', proveedor: guardada.proveedor, modelo: guardada.modelo }).catch(() => undefined);
+      const usoId = await p.anotar({ accion: 'cache', clave_cache: clave, proveedor: guardada.proveedor, modelo: guardada.modelo }).catch(() => null);
       return { estado: 'externa', respuesta: guardada, advertencia, desde_cache: true, base_parcial: base.parcial,
-        restantes_hoy: await p.restantesHoy().catch(() => 0), uso_id: null };
+        restantes_hoy: await p.restantesHoy().catch(() => 0), uso_id: usoId };
     }
   }
 

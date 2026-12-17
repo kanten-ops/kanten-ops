@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import ModuloNoContratado from "../ui/ModuloNoContratado";
 import { useConRed } from "../../lib/efectos";
@@ -12,13 +12,15 @@ import AdminConocimiento from "./AdminConocimiento";
 import BuscadorConocimiento from "./BuscadorConocimiento";
 import VisorProcedimiento from "./VisorProcedimiento";
 import { useContextoConocimiento } from "./servicio-cliente";
+import { puertosExterno } from "../asistente/puertos-externo";
 
 /** Búsqueda de la persona: sirve igual en la app del trabajador y en la consola. */
 export function PaginaBuscar({ base }: { base: string }) {
   const { perfil, cliente } = useSesionLista();
   const conRed = useConRed();
   const { servicio, biblioteca } = useContextoConocimiento(cliente, perfil.tenant.id);
-  return <BuscadorConocimiento servicio={servicio} biblioteca={biblioteca} conRed={conRed} base={base} />;
+  const externo = useMemo(() => (perfil.modulos.includes("asistente_ia") ? puertosExterno(cliente) : undefined), [cliente, perfil.modulos]);
+  return <BuscadorConocimiento servicio={servicio} biblioteca={biblioteca} conRed={conRed} base={base} externo={externo} />;
 }
 
 function Ver({ base, puedeAdaptar }: { base: string; puedeAdaptar: boolean }) {

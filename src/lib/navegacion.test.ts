@@ -8,20 +8,20 @@ const hrefs = (l: { href: string }[]) => l.map((e) => e.href);
 test("el administrador con todos los módulos ve las 23 entradas y ninguna se pierde respecto al menú anterior", () => {
   const v = entradasConsola({ rol: "admin_tenant", modulos: TODOS });
   assert.equal(v.length, ENTRADAS_CONSOLA.length);
-  const antes = ["planificacion", "solicitudes", "fichaje", "plantillas", "contadores", "ausencias", "informes", "conocimiento", "asistente", "asistente/correo", "visitas", "clientes", "activos", "nomina", "nomina/finiquitos", "hojas", "documentos", "sedes", "personas", "equipos", "puestos", "altas"].map((x) => `/consola/${x}`);
+  const antes = ["planificacion", "solicitudes", "fichaje", "plantillas", "contadores", "ausencias", "informes", "conocimiento", "asistente", "asistente/correo", "asistente/externo", "visitas", "clientes", "activos", "nomina", "nomina/finiquitos", "hojas", "documentos", "sedes", "personas", "equipos", "puestos", "altas"].map((x) => `/consola/${x}`);
   for (const h of [...antes, "/facturacion"]) assert.ok(hrefs(v).includes(h), `falta ${h}`);
 });
 
 test("con solo los básicos no aparecen módulos ni lo exclusivo del administrador", () => {
   const v = hrefs(entradasConsola({ rol: "dispatcher", modulos: ["cuadrantes"] }));
-  for (const h of ["/consola/visitas", "/consola/activos", "/consola/nomina", "/consola/hojas", "/consola/asistente", "/facturacion", "/consola/asistente/correo"]) assert.ok(!v.includes(h), `sobra ${h}`);
+  for (const h of ["/consola/visitas", "/consola/activos", "/consola/nomina", "/consola/hojas", "/consola/asistente", "/facturacion", "/consola/asistente/correo", "/consola/asistente/externo"]) assert.ok(!v.includes(h), `sobra ${h}`);
   for (const h of ["/consola/planificacion", "/consola/personas", "/consola/conocimiento", "/consola/sedes"]) assert.ok(v.includes(h), `falta ${h}`);
 });
 
 test("el supervisor ve nómina y hojas pero no el correo de avisos ni la facturación; el dispatcher no ve nómina", () => {
   const s = hrefs(entradasConsola({ rol: "supervisor", modulos: TODOS }));
   assert.ok(s.includes("/consola/nomina") && s.includes("/consola/hojas"));
-  assert.ok(!s.includes("/consola/asistente/correo") && !s.includes("/facturacion"));
+  assert.ok(!s.includes("/consola/asistente/correo") && !s.includes("/consola/asistente/externo") && !s.includes("/facturacion"));
   assert.ok(!hrefs(entradasConsola({ rol: "dispatcher", modulos: TODOS })).includes("/consola/nomina"));
 });
 
@@ -48,6 +48,7 @@ test("la entrada activa es la de la ruta más larga", () => {
   assert.equal(entradaActiva("/consola/nomina/finiquitos", e)?.href, "/consola/nomina/finiquitos");
   assert.equal(entradaActiva("/consola/nomina/cierre/2026-11", e)?.href, "/consola/nomina");
   assert.equal(entradaActiva("/consola/asistente/correo", e)?.href, "/consola/asistente/correo");
+  assert.equal(entradaActiva("/consola/asistente/externo", e)?.href, "/consola/asistente/externo");
   assert.equal(entradaActiva("/facturacion/planes", e)?.href, "/facturacion");
   assert.equal(entradaActiva("/otra", e), null);
 });
@@ -85,4 +86,11 @@ test("el menú sale entero con pocas entradas y plegado con muchas", () => {
   assert.equal(abiertoPorDefecto(entradasConsola({ rol: "admin_tenant", modulos: ["cuadrantes"] })), true);
   assert.equal(abiertoPorDefecto(entradasConsola({ rol: "dispatcher", modulos: [] })), true);
   assert.equal(abiertoPorDefecto(entradasConsola({ rol: "admin_tenant", modulos: TODOS })), false);
+});
+
+test("«Asistente externo» solo existe para el administrador con el módulo asistente_ia, en su grupo", () => {
+  const e = (rol: "admin_tenant" | "supervisor", modulos: string[]) => entradasConsola({ rol, modulos }).find((x) => x.href === "/consola/asistente/externo");
+  assert.equal(e("admin_tenant", TODOS)?.grupo, "Conocimiento y asistente");
+  assert.equal(e("admin_tenant", ["cuadrantes"]), undefined);
+  assert.equal(e("supervisor", TODOS), undefined);
 });
