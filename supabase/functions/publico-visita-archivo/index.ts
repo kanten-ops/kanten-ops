@@ -10,15 +10,14 @@
 // consulta pub_visitas.archivo_info y descarga del cubo act-archivos; no sale de aquí).
 
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
-import { ipDe, servirArchivo } from '../_shared/archivo_publico.ts';
+import { CORS as cors, ipDe, preflight, servirArchivo } from '../_shared/archivo_publico.ts';
 
 const url = Deno.env.get('SUPABASE_URL') ?? '';
 const claveServicio = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const servicio = createClient(url, claveServicio, { auth: { persistSession: false } });
-const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET, OPTIONS' };
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  if (req.method === 'OPTIONS') { const p = preflight(); return new Response(null, { status: p.estado, headers: p.cabeceras }); }
   if (req.method !== 'GET') return new Response('{"error":"Método no admitido"}', { status: 405, headers: cors });
   const ip = ipDe(req.headers);
   const r = await servirArchivo({

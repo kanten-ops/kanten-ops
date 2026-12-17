@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { describe, it } from 'node:test';
-import { ipDe, servirArchivo, type DepsArchivoPublico } from './archivo_publico.ts';
+import { CORS, ipDe, preflight, servirArchivo, type DepsArchivoPublico } from './archivo_publico.ts';
 
 const TOKEN = 'abcdefghijklmnopqrstuvwxyz012345';
 const ID = '11111111-1111-4111-8111-111111111111';
@@ -68,6 +68,32 @@ describe('archivo público por enlace', () => {
   });
   it('un fallo de la base es 502 y no se confunde con «no existe»', async () => {
     assert.equal((await servirArchivo(deps(null, { error: { message: 'caída' } }), q({ t: TOKEN, a: ID }), null)).estado, 502);
+  });
+  it('si la llamada con la cabecera de IP falla, se repite sin ella y sirve el archivo', async () => {
+    const llamadas: (string | null)[] = [];
+    const d: DepsArchivoPublico = {
+      rpc: async (_n, _a, ip) => { llamadas.push(ip); return ip ? { datos: null, error: { code: 'XX000', message: 'cabecera rechazada' } } : { datos: { almacen: 'storage', mime: 'image/jpeg', ruta: 'e/a.jpg', huella }, error: null }; },
+      descargar: async () => bytes,
+    };
+    const r = await servirArchivo(d, q({ t: TOKEN, a: ID }), '198.51.100.1');
+    assert.equal(r.estado, 200);
+    assert.deepEqual(llamadas, ['198.51.100.1', null]);
+  });
+  it('sin cabecera de IP no falla ni repite, y la limitación de frecuencia no se repite', async () => {
+    const d = deps({ almacen: 'storage', mime: 'image/jpeg', ruta: 'e/a.jpg', huella });
+    assert.equal((await servirArchivo(d, q({ t: TOKEN, a: ID }), null)).estado, 200);
+    assert.equal(d.llamadas.length, 1);
+    const l = deps(null, { error: { code: 'PT429', message: 'x' } });
+    assert.equal((await servirArchivo(l, q({ t: TOKEN, a: ID }), '1.1.1.1')).estado, 429);
+    assert.equal(l.llamadas.length, 1);
+  });
+  it('CORS admite authorization, apikey, x-client-info y content-type, y el preflight responde 204', () => {
+    const h = CORS['access-control-allow-headers'].split(',').map((x) => x.trim());
+    for (const n of ['authorization', 'apikey', 'x-client-info', 'content-type']) assert.ok(h.includes(n), n);
+    const p = preflight();
+    assert.equal(p.estado, 204);
+    assert.equal(p.cabeceras['access-control-allow-origin'], '*');
+    assert.match(p.cabeceras['access-control-allow-methods']!, /OPTIONS/);
   });
   it('la dirección sale de cf-connecting-ip, x-real-ip o la última de x-forwarded-for', () => {
     const c = (o: Record<string, string>) => ({ get: (n: string) => o[n] ?? null });
