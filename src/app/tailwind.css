@@ -113,3 +113,12 @@
   --radius-xl: calc(var(--radius) + 4px);
   --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
+
+/* Sin preflight, los botones y campos de shadcn/ui heredarían el aspecto del navegador. Se restablece solo lo que ellos llevan
+   (todos tienen el atributo data-slot), sin tocar ningún elemento de las pantallas antiguas. */
+[data-slot] { border: 0 solid; }
+button[data-slot] { background: transparent; color: inherit; font: inherit; cursor: pointer; }
+button[data-slot]:disabled { cursor: not-allowed; }
+input[data-slot], textarea[data-slot], select[data-slot] { background: transparent; color: inherit; font: inherit; }
+[data-slot="table"] { border-collapse: collapse; border: 0; background: transparent; }
+[data-slot="table"] th, [data-slot="table"] td { border: 0; background: transparent; padding: 0; }
