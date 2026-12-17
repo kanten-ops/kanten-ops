@@ -39,7 +39,7 @@ end $$;
 
 grant execute on function demo.id(text), demo.actuar(text, uuid, text, uuid[]), demo.actuar_plataforma() to authenticated;
 
-insert into auth.users (id, email) values (demo.id('u-plataforma'), 'plataforma@kanten-demo.test');
+insert into auth.users (id, email) values (demo.id('u-plataforma'), 'plataforma@kanten-demo.test') on conflict (id) do nothing;
 insert into core.rol_usuario (user_id, tenant_id, rol) values (demo.id('u-plataforma'), null, 'superadmin');
 
 create function demo.nombre(i int) returns text language sql immutable as $$
@@ -85,7 +85,7 @@ declare
   v_aprobar uuid;
 begin
   -- 1. La cuenta del administrador y el alta por la plataforma (con los módulos que el cliente contrata ya).
-  insert into auth.users (id, email) values (demo.id(v_slug || '-admin'), 'admin@' || v_slug || '.test');
+  insert into auth.users (id, email) values (demo.id(v_slug || '-admin'), 'admin@' || v_slug || '.test') on conflict (id) do nothing;
   perform demo.actuar_plataforma();
   v_alta := plataforma.alta_cliente(c ->> 'nombre', demo.id(v_slug || '-admin'), 'v1-demo', 'demo-' || v_slug,
               array(select jsonb_array_elements_text(c -> 'modulos')), 'ES');
@@ -117,7 +117,7 @@ begin
       if v_ops < 2 and v_k = 1 then
         v_ops := v_ops + 1;
         reset role;
-        insert into auth.users (id, email) values (demo.id(v_slug || '-op' || v_ops), 'operario' || v_ops || '@' || v_slug || '.test');
+        insert into auth.users (id, email) values (demo.id(v_slug || '-op' || v_ops), 'operario' || v_ops || '@' || v_slug || '.test') on conflict (id) do nothing;
         insert into core.rol_usuario (user_id, tenant_id, rol, sedes) values (demo.id(v_slug || '-op' || v_ops), v_tenant, 'operario', array[v_sede_id]);
         update core.trabajador set user_id = demo.id(v_slug || '-op' || v_ops) where id = (v_w ->> 'id')::uuid;
         perform demo.actuar(v_slug || '-admin', v_tenant, 'admin_tenant');
@@ -131,11 +131,11 @@ begin
   v_sup := 0;
   for v_k in 1 .. least(array_length(v_sedes, 1), coalesce((c ->> 'supervisores')::int, 1)) loop
     v_sup := v_sup + 1;
-    insert into auth.users (id, email) values (demo.id(v_slug || '-sup' || v_sup), 'supervisor' || case when v_sup = 1 then '' else v_sup::text end || '@' || v_slug || '.test');
+    insert into auth.users (id, email) values (demo.id(v_slug || '-sup' || v_sup), 'supervisor' || case when v_sup = 1 then '' else v_sup::text end || '@' || v_slug || '.test') on conflict (id) do nothing;
     insert into core.rol_usuario (user_id, tenant_id, rol, sedes) values (demo.id(v_slug || '-sup' || v_sup), v_tenant, 'supervisor', array[v_sedes[v_k]]);
   end loop;
   if (c ->> 'dispatcher')::boolean then
-    insert into auth.users (id, email) values (demo.id(v_slug || '-disp'), 'dispatcher@' || v_slug || '.test');
+    insert into auth.users (id, email) values (demo.id(v_slug || '-disp'), 'dispatcher@' || v_slug || '.test') on conflict (id) do nothing;
     insert into core.rol_usuario (user_id, tenant_id, rol) values (demo.id(v_slug || '-disp'), v_tenant, 'dispatcher');
   end if;
 
@@ -287,18 +287,22 @@ reset role;
 select demo.fichajes(t.id) from core.tenant t where t.nombre like '%(ficticia)';
 
 -- Vigilancia Faro exige dispositivo registrado: lo enciende la plataforma, con su rastro de auditoría.
-select id as faro from core.tenant where nombre = 'Vigilancia Faro (ficticia)' \gset
-begin;
-select demo.actuar_plataforma();
-select plataforma.activar_modulo(:'faro', 'dispositivo_registrado_obligatorio', 'demo-faro-politica');
-commit;
+do $$
+declare v_faro uuid := (select id from core.tenant where nombre = 'Vigilancia Faro (ficticia)');
+begin
+  perform demo.actuar_plataforma();
+  perform plataforma.activar_modulo(v_faro, 'dispositivo_registrado_obligatorio', 'demo-faro-politica');
+  reset role;
+end $$;
 
 -- La base de conocimiento propia de Aurora: un procedimiento propio, asignado a una tarea.
-begin;
-select demo.actuar('aurora-admin', (select id from core.tenant where nombre = 'Aurora Limpiezas (ficticia)'), 'admin_tenant');
-select api.kb_asignar(
-  api.kb_guardar('{"slug":"aurora-protocolo-quirofanos","titulo":"Protocolo de limpieza de quirófanos de Aurora","resumen":"Pasos propios de Aurora (ficticia) para limpiar un quirófano entre intervenciones.","sectores":["limpieza"],"oficios":["limpieza hospitalaria"],"tareas":["limpieza de quirófano"],"estado":"publicado","pasos":["Retira el material usado con guantes.","Desinfecta superficies de arriba abajo.","Limpia el suelo desde el fondo hacia la puerta.","Registra la limpieza en el parte."]}'::jsonb),
-  'tarea', null, null, 'limpieza de quirófano', true);
-commit;
+do $$
+begin
+  perform demo.actuar('aurora-admin', (select id from core.tenant where nombre = 'Aurora Limpiezas (ficticia)'), 'admin_tenant');
+  perform api.kb_asignar(
+    api.kb_guardar('{"slug":"aurora-protocolo-quirofanos","titulo":"Protocolo de limpieza de quirófanos de Aurora","resumen":"Pasos propios de Aurora (ficticia) para limpiar un quirófano entre intervenciones.","sectores":["limpieza"],"oficios":["limpieza hospitalaria"],"tareas":["limpieza de quirófano"],"estado":"publicado","pasos":["Retira el material usado con guantes.","Desinfecta superficies de arriba abajo.","Limpia el suelo desde el fondo hacia la puerta.","Registra la limpieza en el parte."]}'::jsonb),
+    'tarea', null, null, 'limpieza de quirófano', true);
+  reset role;
+end $$;
 
 drop schema demo cascade;
