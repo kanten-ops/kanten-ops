@@ -4,7 +4,7 @@
 // Se monta con TanStack Table 8 (MIT) sobre el componente Table de shadcn/ui (MIT). Cada pantalla solo declara sus columnas.
 // Un ejemplo vivo está en /consola/galeria. La exportación usa las funciones que ya tiene la aplicación (CSV con protección
 // de fórmulas y Excel con el motor propio de src/lib/xlsx.ts), así que no añade dependencias.
-import { useMemo, useState, type ReactNode } from "react";
+import { Fragment, useMemo, useState, type ReactNode } from "react";
 import {
   flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, useReactTable,
   type ColumnDef, type FilterFn, type RowData, type SortingState, type VisibilityState,
@@ -59,6 +59,10 @@ export interface PropsTablaDatos<T> {
   /** Botones propios a la derecha de la barra de herramientas. */
   acciones?: ReactNode;
   alPulsarFila?: (fila: T) => void;
+  /** Detalle desplegable bajo una fila: devuelve el contenido si esa fila está abierta (lo decide la pantalla) o null. Ocupa todas las columnas. */
+  detalle?: (fila: T) => ReactNode | null;
+  testIdFila?: string;
+  testIdDetalle?: string;
   /** Descripción para lectores de pantalla. */
   etiqueta: string;
   testId?: string;
@@ -73,7 +77,7 @@ const encabezado = <T,>(c: { columnDef: ColumnDef<T, unknown>; id: string }): st
 
 export default function TablaDatos<T>({
   columnas, datos, idFila, nombreArchivo = "tabla", sinExportar, marcaBusqueda = "Buscar…", sinBusqueda, tamanoPagina = 10, opcionesPagina = [10, 25, 50],
-  ordenInicial = [], columnasOcultas = [], cargando, vacio, acciones, alPulsarFila, etiqueta, testId = "tabla-datos", className,
+  ordenInicial = [], columnasOcultas = [], cargando, vacio, acciones, alPulsarFila, detalle, testIdFila, testIdDetalle, etiqueta, testId = "tabla-datos", className,
 }: PropsTablaDatos<T>) {
   const [orden, setOrden] = useState<SortingState>(ordenInicial);
   const [filtro, setFiltro] = useState("");
@@ -200,13 +204,19 @@ export default function TablaDatos<T>({
                   {vacio ?? (filtro ? "Ninguna fila coincide con la búsqueda." : "No hay datos que mostrar.")}
                 </TableCell>
               </TableRow>
-            ) : filas.map((f) => (
-              <TableRow key={f.id} onClick={alPulsarFila ? () => alPulsarFila(f.original) : undefined} className={cn(alPulsarFila && "cursor-pointer")} data-testid={`${testId}-fila`}>
-                {f.getVisibleCells().map((c) => (
-                  <TableCell key={c.id} className={cn(c.column.columnDef.meta?.numerica && "text-right tabular-nums")}>{flexRender(c.column.columnDef.cell, c.getContext())}</TableCell>
-                ))}
-              </TableRow>
-            ))}
+            ) : filas.map((f) => {
+              const extra = detalle ? detalle(f.original) : null;
+              return (
+                <Fragment key={f.id}>
+                  <TableRow onClick={alPulsarFila ? () => alPulsarFila(f.original) : undefined} className={cn(alPulsarFila && "cursor-pointer")} data-testid={testIdFila ?? `${testId}-fila`}>
+                    {f.getVisibleCells().map((c) => (
+                      <TableCell key={c.id} className={cn(c.column.columnDef.meta?.numerica && "text-right tabular-nums")}>{flexRender(c.column.columnDef.cell, c.getContext())}</TableCell>
+                    ))}
+                  </TableRow>
+                  {extra ? <TableRow className="bg-muted/30 hover:bg-muted/30" data-testid={testIdDetalle ?? `${testId}-detalle`}><TableCell colSpan={nColumnas}>{extra}</TableCell></TableRow> : null}
+                </Fragment>
+              );
+            })}
           </TableBody>
         </Table>
       </div>

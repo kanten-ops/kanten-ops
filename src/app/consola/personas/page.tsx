@@ -1,10 +1,20 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { IcoMas } from "@/componentes/Iconos";
+// Lista de personas. Migrada a la base nueva (shadcn/ui y TablaDatos): orden, búsqueda sin tildes, paginación, columnas visibles y
+// exportación llegan con la tabla reutilizable; la pantalla solo declara sus columnas y sus diálogos.
+import { useMemo, useState, type FormEvent } from "react";
+import type { ColumnDef } from "@tanstack/react-table";
+import { PlusIcon } from "lucide-react";
 import RolesCuenta from "@/componentes/altas/RolesCuenta";
-import Aviso from "@/componentes/ui/Aviso";
-import Dialogo from "@/componentes/ui/Dialogo";
+import Alerta from "@/componentes/ui/Alerta";
+import TablaDatos from "@/componentes/ui/TablaDatos";
+import { Badge } from "@/componentes/ui/shadcn/badge";
+import { Button } from "@/componentes/ui/shadcn/button";
+import { Checkbox } from "@/componentes/ui/shadcn/checkbox";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/componentes/ui/shadcn/dialog";
+import { Input } from "@/componentes/ui/shadcn/input";
+import { Label } from "@/componentes/ui/shadcn/label";
+import { NativeSelect, NativeSelectOption } from "@/componentes/ui/shadcn/native-select";
 import { llamar } from "@/lib/api";
 import { useDatosConsola } from "@/lib/datos-consola";
 import { useSesionLista } from "@/lib/sesion";
@@ -17,37 +27,39 @@ export default function Personas() {
   const [roles, setRoles] = useState<Trabajador | null>(null);
   const [verTodas, setVerTodas] = useState(false);
   const sede = sedes.find((s) => s.id === sedeId);
-  const lista = trabajadores.filter((t) => (verTodas || t.sede_id === sedeId));
+  const lista = useMemo(() => trabajadores.filter((t) => (verTodas || t.sede_id === sedeId)), [trabajadores, verTodas, sedeId]);
   const sedeNombre = (id: string) => sedes.find((s) => s.id === id)?.nombre ?? "—";
   const equiposDe = (id: string) => miembros.filter((m) => m.trabajador_id === id).map((m) => equipos.find((e) => e.id === m.equipo_id)?.nombre).filter(Boolean).join(", ");
 
+  const columnas: ColumnDef<Trabajador>[] = [
+    { id: "nombre", accessorFn: (t) => t.nombre ?? `Ficha ${t.worker_ref.slice(0, 6)}`, header: "Nombre", meta: { etiqueta: "Nombre" }, cell: ({ getValue }) => <strong>{String(getValue())}</strong> },
+    { id: "sede", accessorFn: (t) => sedeNombre(t.sede_id), header: "Sede" },
+    { id: "equipos", accessorFn: (t) => equiposDe(t.id), header: "Equipos", cell: ({ getValue }) => (getValue() ? String(getValue()) : <span className="text-muted-foreground">—</span>) },
+    { id: "estado", accessorFn: (t) => (t.estado === "activo" ? "Activa" : t.estado === "baja" ? "De baja" : "Temporal"), header: "Estado",
+      cell: ({ getValue }) => <Badge variant={getValue() === "Activa" ? "secondary" : "outline"}>{String(getValue())}</Badge> },
+    { id: "cuenta", accessorFn: (t) => (t.con_cuenta ? "Con cuenta" : "Sin cuenta"), header: "Cuenta",
+      cell: ({ getValue }) => <Badge variant={getValue() === "Con cuenta" ? "secondary" : "outline"}>{String(getValue())}</Badge> },
+    ...(esAdmin ? [{ id: "acciones", header: () => <span className="sr-only">Acciones</span>, enableSorting: false, enableHiding: false, meta: { sinExportar: true },
+      cell: ({ row }: { row: { original: Trabajador } }) => (
+        <div className="flex flex-wrap gap-1.5">
+          <Button variant="outline" size="sm" onClick={() => setEdicion(row.original)}>Editar</Button>
+          {row.original.con_cuenta ? <Button variant="outline" size="sm" data-testid="roles-persona" onClick={() => setRoles(row.original)}>Roles</Button> : null}
+        </div>) } satisfies ColumnDef<Trabajador>] : []),
+  ];
+
   return (
     <>
-      <div className="cabecera-pagina">
-        <h1>Personas</h1>
-        {sede ? <span className="insignia neutra">{verTodas ? "Todas las sedes" : sede.nombre}</span> : null}
-        <div className="espacio" />
-        {sedes.length > 1 ? <label className="fila"><input type="checkbox" checked={verTodas} onChange={(e) => setVerTodas(e.target.checked)} /> Todas las sedes</label> : null}
-        {esAdmin ? <button className="btn btn-primario" onClick={() => setEdicion("nuevo")}><IcoMas width={16} height={16} /> Nueva persona</button> : null}
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-[22px] font-bold">Personas</h1>
+        {sede ? <Badge variant="outline">{verTodas ? "Todas las sedes" : sede.nombre}</Badge> : null}
+        <div className="flex-1" />
+        {sedes.length > 1 ? <div className="flex items-center gap-2"><Checkbox id="todas-sedes" checked={verTodas} onCheckedChange={(v) => setVerTodas(v === true)} /><Label htmlFor="todas-sedes">Todas las sedes</Label></div> : null}
+        {esAdmin ? <Button onClick={() => setEdicion("nuevo")}><PlusIcon /> Nueva persona</Button> : null}
       </div>
-      {perfil.rol === "dispatcher" ? <Aviso tipo="info">El dispatcher no ve los nombres: solo un código de cada ficha.</Aviso> : null}
-      {perfil.rol === "admin_tenant" && !perfil.mfa ? <Aviso tipo="info">Sin segundo factor no se muestran los nombres ni se puede editar.</Aviso> : null}
-      {cargando ? <p role="status" className="suave">Cargando…</p> : lista.length === 0 ? <div className="vacio">No hay personas en esta vista.</div> : (
-        <table className="tabla" data-testid="tabla-personas">
-          <thead><tr><th>Nombre</th><th>Sede</th><th>Equipos</th><th>Estado</th><th>Cuenta</th>{esAdmin ? <th><span className="solo-lector">Acciones</span></th> : null}</tr></thead>
-          <tbody>
-            {lista.map((t) => (
-              <tr key={t.id}>
-                <td><strong>{t.nombre ?? `Ficha ${t.worker_ref.slice(0, 6)}`}</strong></td>
-                <td>{sedeNombre(t.sede_id)}</td>
-                <td>{equiposDe(t.id) || <span className="suave">—</span>}</td>
-                <td>{t.estado === "activo" ? <span className="insignia">Activa</span> : t.estado === "baja" ? <span className="insignia neutra">De baja</span> : <span className="insignia info">Temporal</span>}</td>
-                <td>{t.con_cuenta ? <span className="insignia">Con cuenta</span> : <span className="insignia neutra">Sin cuenta</span>}</td>
-                {esAdmin ? <td className="fila-envuelta"><button className="btn btn-s" onClick={() => setEdicion(t)}>Editar</button>{t.con_cuenta ? <button className="btn btn-s" data-testid="roles-persona" onClick={() => setRoles(t)}>Roles</button> : null}</td> : null}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      {perfil.rol === "dispatcher" ? <Alerta tipo="info">El dispatcher no ve los nombres: solo un código de cada ficha.</Alerta> : null}
+      {perfil.rol === "admin_tenant" && !perfil.mfa ? <Alerta tipo="info">Sin segundo factor no se muestran los nombres ni se puede editar.</Alerta> : null}
+      {cargando ? <p role="status" className="text-muted-foreground">Cargando…</p> : lista.length === 0 ? <div className="rounded-xl border border-dashed bg-card p-7 text-center text-muted-foreground">No hay personas en esta vista.</div> : (
+        <TablaDatos<Trabajador> columnas={columnas} datos={lista} idFila={(t) => t.id} etiqueta="Personas" nombreArchivo="personas" testId="tabla-personas" marcaBusqueda="Buscar persona…" tamanoPagina={25} opcionesPagina={[25, 50, 100]} ordenInicial={[]} />
       )}
       {roles ? <RolesCuenta persona={roles} onCerrar={() => setRoles(null)} /> : null}
       {edicion ? <FormularioPersona persona={edicion === "nuevo" ? null : edicion} sedeInicial={sedeId} onCerrar={() => setEdicion(null)} onGuardado={async () => { setEdicion(null); await recargar(); }} cliente={cliente} /> : null}
@@ -78,27 +90,30 @@ function FormularioPersona({ persona, sedeInicial, onCerrar, onGuardado, cliente
   }
 
   return (
-    <Dialogo titulo={persona ? "Editar persona" : "Nueva persona"} onCerrar={onCerrar}>
-      <form className="pila" onSubmit={guardar}>
-        <div className="campo"><label htmlFor="pe-nombre">Nombre</label><input id="pe-nombre" required maxLength={120} value={nombre} onChange={(e) => setNombre(e.target.value)} /></div>
-        <div className="campo">
-          <label htmlFor="pe-sede">Sede</label>
-          <select id="pe-sede" value={sede} onChange={(e) => setSede(e.target.value)}>{sedes.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}</select>
-        </div>
-        {persona ? (
-          <div className="campo">
-            <label htmlFor="pe-estado">Estado</label>
-            <select id="pe-estado" value={estado} onChange={(e) => setEstado(e.target.value)} disabled={persona.estado === "temporal"}>
-              <option value="activo">Activa</option><option value="baja">De baja</option>
-            </select>
+    <Dialog open onOpenChange={(a) => { if (!a) onCerrar(); }}>
+      <DialogContent>
+        <DialogHeader><DialogTitle>{persona ? "Editar persona" : "Nueva persona"}</DialogTitle><DialogDescription>El nombre se guarda cifrado.</DialogDescription></DialogHeader>
+        <form className="flex flex-col gap-4" onSubmit={guardar}>
+          <div className="flex flex-col gap-1.5"><Label htmlFor="pe-nombre">Nombre</Label><Input id="pe-nombre" required maxLength={120} value={nombre} onChange={(e) => setNombre(e.target.value)} className="min-h-0" /></div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="pe-sede">Sede</Label>
+            <NativeSelect id="pe-sede" value={sede} onChange={(e) => setSede(e.target.value)}>{sedes.map((s) => <NativeSelectOption key={s.id} value={s.id}>{s.nombre}</NativeSelectOption>)}</NativeSelect>
           </div>
-        ) : <p className="ayuda">La cuenta de acceso se enlaza después, con el alta por código o la invitación. El nombre se guarda cifrado.</p>}
-        {error ? <Aviso tipo="error">{error}</Aviso> : null}
-        <div className="modal-pie">
-          <button type="button" className="btn" onClick={onCerrar} disabled={guardando}>Cancelar</button>
-          <button type="submit" className="btn btn-primario" disabled={guardando}>Guardar</button>
-        </div>
-      </form>
-    </Dialogo>
+          {persona ? (
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="pe-estado">Estado</Label>
+              <NativeSelect id="pe-estado" value={estado} onChange={(e) => setEstado(e.target.value)} disabled={persona.estado === "temporal"}>
+                <NativeSelectOption value="activo">Activa</NativeSelectOption><NativeSelectOption value="baja">De baja</NativeSelectOption>
+              </NativeSelect>
+            </div>
+          ) : <p className="text-[12.5px] text-muted-foreground">La cuenta de acceso se enlaza después, con el alta por código o la invitación.</p>}
+          {error ? <Alerta tipo="error">{error}</Alerta> : null}
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="outline" onClick={onCerrar} disabled={guardando}>Cancelar</Button>
+            <Button type="submit" disabled={guardando}>Guardar</Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }

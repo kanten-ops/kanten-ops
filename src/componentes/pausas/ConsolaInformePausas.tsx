@@ -2,8 +2,14 @@
 
 // Informe de horas netas, pausas y balance por persona y periodo, con descarga a Excel (motor propio) y CSV.
 import { useCallback, useMemo, useState } from "react";
-import Aviso from "@/componentes/ui/Aviso";
-import { estilos } from "@/componentes/activos/comun";
+import type { ColumnDef } from "@tanstack/react-table";
+import Alerta from "@/componentes/ui/Alerta";
+import Cifra from "@/componentes/ui/Cifra";
+import TablaDatos from "@/componentes/ui/TablaDatos";
+import { Button } from "@/componentes/ui/shadcn/button";
+import { Input } from "@/componentes/ui/shadcn/input";
+import { Label } from "@/componentes/ui/shadcn/label";
+import { NativeSelect, NativeSelectOption } from "@/componentes/ui/shadcn/native-select";
 import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { fechaLocal, sumarDias } from "@/lib/tiempo";
@@ -12,6 +18,7 @@ import { informePausas } from "@/pausas/api";
 import { aXlsxPausas, csvPausas, nombreArchivoPausas } from "@/pausas/exportar";
 import { ROTULO_MOTIVO } from "@/pausas/textos";
 import type { InformePausas, InformePersona } from "@/pausas/tipos";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/componentes/ui/shadcn/table";
 import { MarcoPausas, usePermisosPausas } from "./comun";
 
 const h = (min: number) => `${(min / 60).toFixed(2).replace(".", ",")} h`;
@@ -38,53 +45,55 @@ export default function ConsolaInformePausas() {
   const csv = () => { if (inf) descargar(nombreArchivoPausas(inf, meta.sede, "csv"), "text/csv;charset=utf-8", csvPausas(inf, meta).resumen); };
   const t = inf?.totales;
 
+  const columnas: ColumnDef<InformePersona>[] = [
+    { id: "persona", accessorFn: (x) => x.nombre ?? "Persona", header: "Persona", meta: { etiqueta: "Persona" },
+      cell: ({ row }) => <Button variant="outline" size="sm" aria-expanded={abierta === row.original.worker_ref} onClick={() => setAbierta(abierta === row.original.worker_ref ? null : row.original.worker_ref)}>{row.original.nombre ?? "Persona"}</Button> },
+    { id: "sede", accessorFn: (x) => nombreSede(x.sede_id), header: "Sede" },
+    { accessorKey: "brutas_min", header: "Brutas", meta: { numerica: true, exportar: (x) => Math.round(x.brutas_min) / 60 }, cell: ({ row }) => h(row.original.brutas_min) },
+    { accessorKey: "pausa_pagada_min", header: "Pausas pagadas", meta: { numerica: true }, cell: ({ row }) => h(row.original.pausa_pagada_min) },
+    { accessorKey: "pausa_no_pagada_min", header: "Pausas no pagadas", meta: { numerica: true }, cell: ({ row }) => h(row.original.pausa_no_pagada_min) },
+    { accessorKey: "netas_min", header: "Netas", meta: { numerica: true }, cell: ({ row }) => <strong>{h(row.original.netas_min)}</strong> },
+    { accessorKey: "planificadas_min", header: "Planificadas", meta: { numerica: true }, cell: ({ row }) => h(row.original.planificadas_min) },
+    { accessorKey: "balance_min", header: "Balance", meta: { numerica: true }, cell: ({ row }) => hs(row.original.balance_min) },
+    { accessorKey: "incidencias_abiertas", header: "Incid.", meta: { numerica: true } },
+  ];
+
   return (
     <MarcoPausas activa="/consola/pausas" titulo="Horas netas y pausas" testid="consola-informe-pausas"
-      acciones={<div className="fila" style={{ gap: 8 }}><button className="btn" disabled={!inf} onClick={xlsx} data-testid="descargar-xlsx">Descargar Excel</button><button className="btn btn-s" disabled={!inf} onClick={csv} data-testid="descargar-csv">CSV</button></div>}>
-      {error ? <Aviso tipo="error">{error}</Aviso> : null}
-      <div className={estilos.filtros}>
-        <div className="campo"><label htmlFor="ip-d">Desde</label><input id="ip-d" type="date" value={desde} onChange={(e) => e.target.value && setDesde(e.target.value)} /></div>
-        <div className="campo"><label htmlFor="ip-h">Hasta</label><input id="ip-h" type="date" value={hasta} onChange={(e) => e.target.value && setHasta(e.target.value)} /></div>
-        <div className="campo"><label htmlFor="ip-s">Sede</label><select id="ip-s" value={sede} onChange={(e) => setSede(e.target.value)}><option value="">Toda la empresa</option>{p.sedes.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}</select></div>
+      acciones={<div className="flex gap-2"><Button disabled={!inf} onClick={xlsx} data-testid="descargar-xlsx">Descargar Excel</Button><Button variant="outline" size="sm" disabled={!inf} onClick={csv} data-testid="descargar-csv">CSV</Button></div>}>
+      {error ? <Alerta tipo="error">{error}</Alerta> : null}
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="flex flex-col gap-1.5"><Label htmlFor="ip-d">Desde</Label><Input id="ip-d" type="date" value={desde} onChange={(e) => e.target.value && setDesde(e.target.value)} className="min-h-0 w-auto" /></div>
+        <div className="flex flex-col gap-1.5"><Label htmlFor="ip-h">Hasta</Label><Input id="ip-h" type="date" value={hasta} onChange={(e) => e.target.value && setHasta(e.target.value)} className="min-h-0 w-auto" /></div>
+        <div className="flex flex-col gap-1.5"><Label htmlFor="ip-s">Sede</Label>
+          <NativeSelect id="ip-s" value={sede} onChange={(e) => setSede(e.target.value)}><NativeSelectOption value="">Toda la empresa</NativeSelectOption>{p.sedes.map((s) => <NativeSelectOption key={s.id} value={s.id}>{s.nombre}</NativeSelectOption>)}</NativeSelect></div>
       </div>
-      {inf?.truncado ? <Aviso tipo="aviso">El informe llega a las 400 personas y no muestra el resto. Filtra por sede para verlas.</Aviso> : null}
+      {inf?.truncado ? <Alerta tipo="aviso">El informe llega a las 400 personas y no muestra el resto. Filtra por sede para verlas.</Alerta> : null}
       {t ? (
-        <div className={estilos.cifras} data-testid="totales-pausas">
-          <div className={estilos.cifra}><strong>{h(t.brutas_min)}</strong><span>horas brutas</span></div>
-          <div className={estilos.cifra}><strong>{h(t.pausa_no_pagada_min)}</strong><span>pausas no pagadas</span></div>
-          <div className={estilos.cifra}><strong data-testid="total-netas">{h(t.netas_min)}</strong><span>horas netas</span></div>
-          <div className={estilos.cifra}><strong>{h(t.planificadas_min)}</strong><span>planificadas</span></div>
-          <div className={estilos.cifra}><strong>{hs(t.balance_min)}</strong><span>balance</span></div>
+        <div className="flex flex-wrap gap-3" data-testid="totales-pausas">
+          <Cifra valor={h(t.brutas_min)} texto="horas brutas" />
+          <Cifra valor={h(t.pausa_no_pagada_min)} texto="pausas no pagadas" />
+          <Cifra valor={h(t.netas_min)} texto="horas netas" testIdValor="total-netas" />
+          <Cifra valor={h(t.planificadas_min)} texto="planificadas" />
+          <Cifra valor={hs(t.balance_min)} texto="balance" />
         </div>) : null}
-      {inf === null ? <p role="status" className="suave">Cargando…</p> : inf.personas.length === 0 ? <div className="vacio">No hay jornadas en este periodo.</div> : (
-        <div style={{ overflowX: "auto" }}>
-          <table className="tabla" data-testid="tabla-pausas">
-            <thead><tr><th>Persona</th><th>Sede</th><th>Brutas</th><th>Pausas pagadas</th><th>Pausas no pagadas</th><th>Netas</th><th>Planificadas</th><th>Balance</th><th>Incid.</th></tr></thead>
-            <tbody>
-              {inf.personas.map((x) => <Fila key={x.worker_ref} x={x} sede={nombreSede(x.sede_id)} abierta={abierta === x.worker_ref} onAlternar={() => setAbierta(abierta === x.worker_ref ? null : x.worker_ref)} />)}
-            </tbody>
-          </table>
-        </div>)}
-      <p className="suave" style={{ fontSize: 13 }}>Horas netas = horas brutas de las jornadas válidas menos las pausas no pagadas. Balance = horas netas menos planificadas. La nómina no usa estos números hasta que se conecte.</p>
+      {inf === null ? <p role="status" className="text-muted-foreground">Cargando…</p> : inf.personas.length === 0 ? <div className="rounded-xl border border-dashed bg-card p-7 text-center text-muted-foreground">No hay jornadas en este periodo.</div> : (
+        <TablaDatos<InformePersona> columnas={columnas} datos={inf.personas} idFila={(x) => x.worker_ref} etiqueta="Horas netas y pausas por persona" nombreArchivo="horas-netas-pausas-tabla"
+          sinExportar testId="tabla-pausas" testIdFila="fila-persona" testIdDetalle="detalle-persona" marcaBusqueda="Buscar persona…" tamanoPagina={25} opcionesPagina={[25, 50, 100]}
+          detalle={(x) => (abierta === x.worker_ref ? <Detalle x={x} /> : null)} />)}
+      <p className="text-[13px] text-muted-foreground">Horas netas = horas brutas de las jornadas válidas menos las pausas no pagadas. Balance = horas netas menos planificadas. La nómina no usa estos números hasta que se conecte.</p>
     </MarcoPausas>
   );
 }
 
-function Fila({ x, sede, abierta, onAlternar }: { x: InformePersona; sede: string; abierta: boolean; onAlternar: () => void }) {
+function Detalle({ x }: { x: InformePersona }) {
   return (
-    <>
-      <tr data-testid="fila-persona">
-        <td><button className="btn btn-s" aria-expanded={abierta} onClick={onAlternar}>{x.nombre ?? "Persona"}</button></td>
-        <td>{sede}</td><td>{h(x.brutas_min)}</td><td>{h(x.pausa_pagada_min)}</td><td>{h(x.pausa_no_pagada_min)}</td><td><strong>{h(x.netas_min)}</strong></td><td>{h(x.planificadas_min)}</td><td>{hs(x.balance_min)}</td><td>{x.incidencias_abiertas}</td>
-      </tr>
-      {abierta ? (
-        <tr data-testid="detalle-persona"><td colSpan={9}>
-          <div className="suave" style={{ fontSize: 13, marginBottom: 6 }}>
-            {Object.entries(x.por_motivo).map(([m, v]) => `${ROTULO_MOTIVO[m as keyof typeof ROTULO_MOTIVO] ?? m}: ${v.n} (${v.minutos} min)`).join(" · ") || "Sin pausas"}
-          </div>
-          <table className="tabla"><thead><tr><th>Día</th><th>Brutas</th><th>Pausas pagadas</th><th>Pausas no pagadas</th><th>Netas</th><th>Pausas</th></tr></thead>
-            <tbody>{x.dias.map((d) => <tr key={d.fecha}><td>{d.fecha}</td><td>{h(d.brutas_min)}</td><td>{h(d.pausa_pagada_min)}</td><td>{h(d.pausa_no_pagada_min)}</td><td>{h(d.netas_min)}</td><td>{d.pausas}</td></tr>)}</tbody></table>
-        </td></tr>) : null}
-    </>
+    <div className="flex flex-col gap-2">
+      <div className="text-[13px] text-muted-foreground">{Object.entries(x.por_motivo).map(([m, v]) => `${ROTULO_MOTIVO[m as keyof typeof ROTULO_MOTIVO] ?? m}: ${v.n} (${v.minutos} min)`).join(" · ") || "Sin pausas"}</div>
+      <Table aria-label={`Detalle por día de ${x.nombre ?? "la persona"}`}>
+        <TableHeader><TableRow><TableHead>Día</TableHead><TableHead>Brutas</TableHead><TableHead>Pausas pagadas</TableHead><TableHead>Pausas no pagadas</TableHead><TableHead>Netas</TableHead><TableHead>Pausas</TableHead></TableRow></TableHeader>
+        <TableBody>{x.dias.map((d) => <TableRow key={d.fecha}><TableCell>{d.fecha}</TableCell><TableCell>{h(d.brutas_min)}</TableCell><TableCell>{h(d.pausa_pagada_min)}</TableCell><TableCell>{h(d.pausa_no_pagada_min)}</TableCell><TableCell>{h(d.netas_min)}</TableCell><TableCell>{d.pausas}</TableCell></TableRow>)}</TableBody>
+      </Table>
+    </div>
   );
 }

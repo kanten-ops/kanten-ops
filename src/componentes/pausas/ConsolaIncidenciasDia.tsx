@@ -3,9 +3,17 @@
 // Panel «Incidencias del día»: lo que el servidor calculó para cada sede (o para toda la empresa). Quien gestiona justifica o
 // resuelve con un comentario; eso crea un movimiento aparte y no toca el libro de fichajes.
 import { useCallback, useMemo, useState } from "react";
-import Aviso from "@/componentes/ui/Aviso";
-import Dialogo from "@/componentes/ui/Dialogo";
-import { estilos } from "@/componentes/activos/comun";
+import Alerta from "@/componentes/ui/Alerta";
+import Cifra from "@/componentes/ui/Cifra";
+import { Badge } from "@/componentes/ui/shadcn/badge";
+import { Button } from "@/componentes/ui/shadcn/button";
+import { Card } from "@/componentes/ui/shadcn/card";
+import { Checkbox } from "@/componentes/ui/shadcn/checkbox";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/componentes/ui/shadcn/dialog";
+import { Input } from "@/componentes/ui/shadcn/input";
+import { Label } from "@/componentes/ui/shadcn/label";
+import { NativeSelect, NativeSelectOption } from "@/componentes/ui/shadcn/native-select";
+import { Textarea } from "@/componentes/ui/shadcn/textarea";
 import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { fechaLocal, horaLocal, sumarDias } from "@/lib/tiempo";
@@ -59,52 +67,54 @@ export default function ConsolaIncidenciasDia() {
 
   return (
     <MarcoPausas activa="/consola/incidencias" titulo="Incidencias del día" testid="consola-incidencias-dia"
-      acciones={<button className="btn btn-s" onClick={() => void recargar()} data-testid="recalcular">Recalcular</button>}>
-      {error ? <Aviso tipo="error">{error}</Aviso> : null}
-      <div className={estilos.filtros}>
-        <div className="campo"><label htmlFor="pi-dia">Día</label>
-          <div className="fila" style={{ gap: 6 }}>
-            <button className="btn btn-s" aria-label="Día anterior" onClick={() => setDia(sumarDias(dia, -1))}>‹</button>
-            <input id="pi-dia" type="date" value={dia} onChange={(e) => e.target.value && setDia(e.target.value)} />
-            <button className="btn btn-s" aria-label="Día siguiente" onClick={() => setDia(sumarDias(dia, 1))}>›</button>
+      acciones={<Button variant="outline" size="sm" onClick={() => void recargar()} data-testid="recalcular">Recalcular</Button>}>
+      {error ? <Alerta tipo="error">{error}</Alerta> : null}
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="flex flex-col gap-1.5"><Label htmlFor="pi-dia">Día</Label>
+          <div className="flex items-center gap-1.5">
+            <Button variant="outline" size="icon-sm" aria-label="Día anterior" onClick={() => setDia(sumarDias(dia, -1))}>‹</Button>
+            <Input id="pi-dia" type="date" value={dia} onChange={(e) => e.target.value && setDia(e.target.value)} className="min-h-0 w-auto" />
+            <Button variant="outline" size="icon-sm" aria-label="Día siguiente" onClick={() => setDia(sumarDias(dia, 1))}>›</Button>
           </div></div>
-        <div className="campo"><label htmlFor="pi-sede">Sede</label><select id="pi-sede" value={sede} onChange={(e) => setSede(e.target.value)}><option value="">Toda la empresa</option>{p.sedes.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}</select></div>
-        <div className="campo"><label htmlFor="pi-tipo">Tipo</label><select id="pi-tipo" value={tipo} onChange={(e) => setTipo(e.target.value as "" | TipoIncidencia)}><option value="">Todos</option>{TIPOS_INCIDENCIA.map((t) => <option key={t} value={t}>{ROTULO_TIPO_CORTO[t]}</option>)}</select></div>
-        <div className="campo"><label htmlFor="pi-est">Estado</label><select id="pi-est" value={estado} onChange={(e) => setEstado(e.target.value)}><option value="">Todos</option><option value="abierta">Abiertas</option><option value="justificada">Justificadas</option><option value="resuelta">Resueltas</option></select></div>
+        <div className="flex flex-col gap-1.5"><Label htmlFor="pi-sede">Sede</Label><NativeSelect id="pi-sede" value={sede} onChange={(e) => setSede(e.target.value)}><NativeSelectOption value="">Toda la empresa</NativeSelectOption>{p.sedes.map((s) => <NativeSelectOption key={s.id} value={s.id}>{s.nombre}</NativeSelectOption>)}</NativeSelect></div>
+        <div className="flex flex-col gap-1.5"><Label htmlFor="pi-tipo">Tipo</Label><NativeSelect id="pi-tipo" value={tipo} onChange={(e) => setTipo(e.target.value as "" | TipoIncidencia)}><NativeSelectOption value="">Todos</NativeSelectOption>{TIPOS_INCIDENCIA.map((t) => <NativeSelectOption key={t} value={t}>{ROTULO_TIPO_CORTO[t]}</NativeSelectOption>)}</NativeSelect></div>
+        <div className="flex flex-col gap-1.5"><Label htmlFor="pi-est">Estado</Label><NativeSelect id="pi-est" value={estado} onChange={(e) => setEstado(e.target.value)}><NativeSelectOption value="">Todos</NativeSelectOption><NativeSelectOption value="abierta">Abiertas</NativeSelectOption><NativeSelectOption value="justificada">Justificadas</NativeSelectOption><NativeSelectOption value="resuelta">Resueltas</NativeSelectOption></NativeSelect></div>
       </div>
 
-      <div className={estilos.cifras} data-testid="resumen-incidencias">
-        <div className={estilos.cifra} data-alerta={resumen.abiertas > 0 ? "1" : "0"}><strong data-testid="total-abiertas">{resumen.abiertas}</strong><span>abiertas de {resumen.total}</span></div>
-        {resumen.porTipo.map(([t, n]) => <div key={t} className={estilos.cifra}><strong>{n}</strong><span>{ROTULO_TIPO_CORTO[t]}</span></div>)}
+      <div className="flex flex-wrap gap-3" data-testid="resumen-incidencias">
+        <Cifra valor={resumen.abiertas} texto={`abiertas de ${resumen.total}`} alerta={resumen.abiertas > 0} testIdValor="total-abiertas" />
+        {resumen.porTipo.map(([t, n]) => <Cifra key={t} valor={n} texto={ROTULO_TIPO_CORTO[t]} />)}
       </div>
 
       {p.puedeGestionar && marcables.length > 0 ? (
-        <div className="fila" style={{ gap: 8 }}>
-          <button className="btn btn-s" onClick={() => setMarcadas(new Set(marcables.map((x) => x.id)))}>Marcar las abiertas</button>
-          <button className="btn btn-s" disabled={marcadas.size === 0} onClick={() => setLote(true)} data-testid="resolver-lote">Resolver o justificar {marcadas.size || ""} marcadas</button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" size="sm" onClick={() => setMarcadas(new Set(marcables.map((x) => x.id)))}>Marcar las abiertas</Button>
+          <Button variant="outline" size="sm" disabled={marcadas.size === 0} onClick={() => setLote(true)} data-testid="resolver-lote">Resolver o justificar {marcadas.size || ""} marcadas</Button>
         </div>
       ) : null}
 
-      {filas === null ? <p role="status" className="suave">Cargando…</p> : lista.length === 0 ? <div className="vacio" data-testid="sin-incidencias">No hay incidencias con estos filtros.</div> : grupos.map(([sid, items]) => (
-        <section key={sid} className="pila" aria-label={nombreSede(sid || null)} data-testid="grupo-sede">
-          <h2 style={{ fontSize: 17, margin: "8px 0 0" }}>{nombreSede(sid || null)} <span className="suave" style={{ fontWeight: 400 }}>({items.length})</span></h2>
-          <ul className="lista-recibos" style={{ listStyle: "none", padding: 0 }}>
+      {filas === null ? <p role="status" className="text-muted-foreground">Cargando…</p> : lista.length === 0 ? <div className="rounded-xl border border-dashed bg-card p-7 text-center text-muted-foreground" data-testid="sin-incidencias">No hay incidencias con estos filtros.</div> : grupos.map(([sid, items]) => (
+        <section key={sid} className="flex flex-col gap-2" aria-label={nombreSede(sid || null)} data-testid="grupo-sede">
+          <h2 className="mt-2 text-[17px] font-bold">{nombreSede(sid || null)} <span className="font-normal text-muted-foreground">({items.length})</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {items.map((x) => (
-              <li key={x.id} className={estilos.item} data-alerta={x.estado === "abierta" ? "1" : "0"} data-testid="incidencia-dia" data-tipo={x.tipo} data-estado={x.estado}>
-                <div className="fila" style={{ gap: 10, alignItems: "flex-start" }}>
-                  {p.puedeGestionar && x.estado === "abierta" ? <input type="checkbox" aria-label={`Marcar ${ROTULO_TIPO_CORTO[x.tipo]} de ${nombres[x.worker_ref] ?? "la persona"}`} checked={marcadas.has(x.id)} onChange={() => alternar(x.id)} style={{ width: 22, height: 22 }} /> : null}
-                  <div>
-                    <strong>{ROTULO_TIPO[x.tipo]}</strong> <span className={`insignia ${x.estado === "abierta" ? "error" : "neutra"}`}>{ROTULO_ESTADO[x.estado]}</span>
-                    <div>{nombres[x.worker_ref] ?? "Persona"} · {detalleIncidencia(x.tipo, x.detalle, hora)}</div>
-                    <div className="suave" style={{ fontSize: 13 }}>
-                      Detectada a las {hora(x.detectada_en)}
-                      {x.aviso_trabajador_en ? ` · avisada a la persona a las ${hora(x.aviso_trabajador_en)}` : ""}
-                      {x.aviso_responsable_en ? ` · avisado el responsable a las ${hora(x.aviso_responsable_en)}` : ""}
+              <li key={x.id} data-testid="incidencia-dia" data-tipo={x.tipo} data-estado={x.estado}>
+                <Card className={`flex-row items-start justify-between gap-3 px-4 py-3 ${x.estado === "abierta" ? "border-destructive/50" : ""}`} data-alerta={x.estado === "abierta" ? "1" : "0"}>
+                  <div className="flex items-start gap-3">
+                    {p.puedeGestionar && x.estado === "abierta" ? <Checkbox className="mt-1 size-5" aria-label={`Marcar ${ROTULO_TIPO_CORTO[x.tipo]} de ${nombres[x.worker_ref] ?? "la persona"}`} checked={marcadas.has(x.id)} onCheckedChange={() => alternar(x.id)} /> : null}
+                    <div className="flex flex-col gap-0.5">
+                      <div className="flex flex-wrap items-center gap-2"><strong>{ROTULO_TIPO[x.tipo]}</strong> <Badge variant={x.estado === "abierta" ? "destructive" : "outline"}>{ROTULO_ESTADO[x.estado]}</Badge></div>
+                      <div>{nombres[x.worker_ref] ?? "Persona"} · {detalleIncidencia(x.tipo, x.detalle, hora)}</div>
+                      <div className="text-[13px] text-muted-foreground">
+                        Detectada a las {hora(x.detectada_en)}
+                        {x.aviso_trabajador_en ? ` · avisada a la persona a las ${hora(x.aviso_trabajador_en)}` : ""}
+                        {x.aviso_responsable_en ? ` · avisado el responsable a las ${hora(x.aviso_responsable_en)}` : ""}
+                      </div>
+                      {x.ultimo_comentario ? <div className="text-[13px] text-muted-foreground">«{x.ultimo_comentario}» ({ROTULO_ORIGEN[x.ultimo_origen ?? ""] ?? ""})</div> : null}
                     </div>
-                    {x.ultimo_comentario ? <div className="suave" style={{ fontSize: 13 }}>«{x.ultimo_comentario}» ({ROTULO_ORIGEN[x.ultimo_origen ?? ""] ?? ""})</div> : null}
                   </div>
-                </div>
-                <button className="btn btn-s" onClick={() => setGestion(x)} data-testid="abrir-incidencia">{p.puedeGestionar && x.estado === "abierta" ? "Gestionar" : "Ver"}</button>
+                  <Button variant="outline" size="sm" onClick={() => setGestion(x)} data-testid="abrir-incidencia">{p.puedeGestionar && x.estado === "abierta" ? "Gestionar" : "Ver"}</Button>
+                </Card>
               </li>))}
           </ul>
         </section>))}
@@ -130,25 +140,27 @@ function Gestionar({ i, nombre, puede, hora, onCerrar, onHecho }: { i: Incidenci
   }
   const cierra = i.estado === "abierta";
   return (
-    <Dialogo titulo={`${ROTULO_TIPO[i.tipo]}: ${nombre}`} onCerrar={onCerrar} ancho>
-      <p>{detalleIncidencia(i.tipo, i.detalle, hora)}</p>
-      <p className="suave">La justificación o la resolución se guardan como un registro aparte. El libro de fichajes no cambia.</p>
-      {error ? <Aviso tipo="error">{error}</Aviso> : null}
-      <h3 style={{ fontSize: 15 }}>Historial</h3>
-      {mov === null ? <p className="suave">Cargando…</p> : mov.length === 0 ? <p className="suave">Sin movimientos todavía.</p> : (
-        <ul style={{ paddingLeft: 18 }} data-testid="historial-incidencia">{mov.map((m) => <li key={m.id}><strong>{ROTULO_MOVIMIENTO[m.estado]}</strong> · {ROTULO_ORIGEN[m.origen]} · {hora(m.en)}{m.comentario ? `: ${m.comentario}` : ""}</li>)}</ul>)}
-      {avisos.length > 0 ? <p className="suave" style={{ fontSize: 13 }}>Avisos: {avisos.map((a) => `${a.nivel === "trabajador" ? "persona" : "responsable"} a las ${hora(a.creado_en)}${a.correos > 0 ? ` (${a.correos} correo en cola)` : ""}`).join(" · ")}</p> : null}
-      {puede ? (
-        <>
-          <div className="campo"><label htmlFor="pi-com">Comentario</label><textarea id="pi-com" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} data-testid="comentario-gestion" /></div>
-          <div className="fila" style={{ gap: 8, flexWrap: "wrap" }}>
-            {cierra ? <><button className="btn btn-primario" disabled={guardando || texto.trim().length < 3} onClick={() => void decidir("justificada")} data-testid="justificar">Justificar</button>
-              <button className="btn" disabled={guardando || texto.trim().length < 3} onClick={() => void decidir("resuelta")} data-testid="resolver">Resolver</button></> :
-              <button className="btn" disabled={guardando || texto.trim().length < 3} onClick={() => void decidir("reabierta")} data-testid="reabrir">Reabrir</button>}
-            <button className="btn btn-s" onClick={onCerrar}>Cerrar</button>
-          </div>
-        </>) : <button className="btn btn-s" onClick={onCerrar}>Cerrar</button>}
-    </Dialogo>
+    <Dialog open onOpenChange={(a) => { if (!a) onCerrar(); }}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader><DialogTitle>{`${ROTULO_TIPO[i.tipo]}: ${nombre}`}</DialogTitle><DialogDescription>{detalleIncidencia(i.tipo, i.detalle, hora)}</DialogDescription></DialogHeader>
+        <p className="text-sm text-muted-foreground">La justificación o la resolución se guardan como un registro aparte. El libro de fichajes no cambia.</p>
+        {error ? <Alerta tipo="error">{error}</Alerta> : null}
+        <h3 className="text-[15px] font-bold">Historial</h3>
+        {mov === null ? <p className="text-muted-foreground">Cargando…</p> : mov.length === 0 ? <p className="text-muted-foreground">Sin movimientos todavía.</p> : (
+          <ul className="m-0 list-disc pl-5 text-sm" data-testid="historial-incidencia">{mov.map((m) => <li key={m.id}><strong>{ROTULO_MOVIMIENTO[m.estado]}</strong> · {ROTULO_ORIGEN[m.origen]} · {hora(m.en)}{m.comentario ? `: ${m.comentario}` : ""}</li>)}</ul>)}
+        {avisos.length > 0 ? <p className="text-[13px] text-muted-foreground">Avisos: {avisos.map((a) => `${a.nivel === "trabajador" ? "persona" : "responsable"} a las ${hora(a.creado_en)}${a.correos > 0 ? ` (${a.correos} correo en cola)` : ""}`).join(" · ")}</p> : null}
+        {puede ? (
+          <>
+            <div className="flex flex-col gap-1.5"><Label htmlFor="pi-com">Comentario</Label><Textarea id="pi-com" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} data-testid="comentario-gestion" /></div>
+            <div className="flex flex-wrap gap-2">
+              {cierra ? <><Button disabled={guardando || texto.trim().length < 3} onClick={() => void decidir("justificada")} data-testid="justificar">Justificar</Button>
+                <Button variant="outline" disabled={guardando || texto.trim().length < 3} onClick={() => void decidir("resuelta")} data-testid="resolver">Resolver</Button></> :
+                <Button variant="outline" disabled={guardando || texto.trim().length < 3} onClick={() => void decidir("reabierta")} data-testid="reabrir">Reabrir</Button>}
+              <Button variant="ghost" size="sm" onClick={onCerrar}>Cerrar</Button>
+            </div>
+          </>) : <Button variant="outline" size="sm" className="self-start" onClick={onCerrar}>Cerrar</Button>}
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -162,14 +174,17 @@ function GestionarLote({ ids, onCerrar, onHecho }: { ids: string[]; onCerrar: ()
     try { await decidirVarias(cliente, ids, e, texto); await onHecho(); } catch (er) { setError((er as Error).message); setGuardando(false); }
   }
   return (
-    <Dialogo titulo={`${ids.length} incidencias marcadas`} onCerrar={onCerrar}>
-      {error ? <Aviso tipo="error">{error}</Aviso> : null}
-      <div className="campo"><label htmlFor="pl-com">Comentario para todas</label><textarea id="pl-com" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} data-testid="comentario-lote" /></div>
-      <div className="fila" style={{ gap: 8 }}>
-        <button className="btn btn-primario" disabled={guardando || texto.trim().length < 3} onClick={() => void decidir("justificada")} data-testid="lote-justificar">Justificar todas</button>
-        <button className="btn" disabled={guardando || texto.trim().length < 3} onClick={() => void decidir("resuelta")} data-testid="lote-resolver">Resolver todas</button>
-        <button className="btn btn-s" onClick={onCerrar}>Cancelar</button>
-      </div>
-    </Dialogo>
+    <Dialog open onOpenChange={(a) => { if (!a) onCerrar(); }}>
+      <DialogContent>
+        <DialogHeader><DialogTitle>{`${ids.length} incidencias marcadas`}</DialogTitle><DialogDescription>El comentario se guarda en cada una.</DialogDescription></DialogHeader>
+        {error ? <Alerta tipo="error">{error}</Alerta> : null}
+        <div className="flex flex-col gap-1.5"><Label htmlFor="pl-com">Comentario para todas</Label><Textarea id="pl-com" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} data-testid="comentario-lote" /></div>
+        <div className="flex flex-wrap gap-2">
+          <Button disabled={guardando || texto.trim().length < 3} onClick={() => void decidir("justificada")} data-testid="lote-justificar">Justificar todas</Button>
+          <Button variant="outline" disabled={guardando || texto.trim().length < 3} onClick={() => void decidir("resuelta")} data-testid="lote-resolver">Resolver todas</Button>
+          <Button variant="ghost" size="sm" onClick={onCerrar}>Cancelar</Button>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
