@@ -90,12 +90,14 @@
         "Fichaje: QR, GPS, foto, PIN y llave del teléfono",
         "Registro íntegro de la jornada",
         "Informes y acceso del equipo",
+        "Pausas en el fichaje e incidencias del día",
         "Base de conocimiento propia y asistente básico"
       ],
       "modulos": [
         { "modulo": "metodos_fichaje", "modo": "encendido" },
         { "modulo": "base_conocimiento", "modo": "encendido" },
-        { "modulo": "asistente_ia", "modo": "encendido" }
+        { "modulo": "asistente_ia", "modo": "encendido" },
+        { "modulo": "pausas", "modo": "encendido" }
       ]
     },
     {

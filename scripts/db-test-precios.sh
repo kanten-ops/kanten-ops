@@ -103,7 +103,7 @@ insert into plataforma.alta (tenant_id, referencia) values (md5('nueva')::uuid, 
 commit;
 SQL
 esperar "una alta nueva nace en Gratis al cerrar la transacción" "$(q "select plan || '/' || fuente from cobro.plan_tenant where tenant_id = md5('nueva')::uuid")" "gratis/gratis"
-esperar "con los módulos de Esencial" "$(q "select string_agg(modulo, ',' order by modulo) from core.modulo_tenant where tenant_id = md5('nueva')::uuid and activo")" "asistente_ia,base_conocimiento,metodos_fichaje"
+esperar "con los módulos de Esencial" "$(q "select string_agg(modulo, ',' order by modulo) from core.modulo_tenant where tenant_id = md5('nueva')::uuid and activo")" "asistente_ia,base_conocimiento,metodos_fichaje,pausas"
 "${P[@]}" -c "insert into core.trabajador (tenant_id) select md5('nueva')::uuid from generate_series(1, 5)" >/dev/null
 if "${P[@]}" -c "insert into core.trabajador (tenant_id) values (md5('nueva')::uuid)" >/dev/null 2>&1; then fallo "el sexto trabajador de una alta nueva debía rechazarse"; else echo "ok - el sexto trabajador de una alta nueva se rechaza en la base de datos"; fi
 

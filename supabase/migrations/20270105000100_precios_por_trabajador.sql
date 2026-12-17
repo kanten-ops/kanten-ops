@@ -205,6 +205,7 @@ insert into cobro.plan_modulo (plan, modulo, modo) values
   ('esencial', 'metodos_fichaje', 'encendido'),
   ('esencial', 'base_conocimiento', 'encendido'),
   ('esencial', 'asistente_ia', 'encendido'),
+  ('esencial', 'pausas', 'encendido'),
   ('profesional', 'ausencias', 'encendido'),
   ('profesional', 'cuadrantes', 'encendido'),
   ('profesional', 'ofertas_turno', 'encendido'),

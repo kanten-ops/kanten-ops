@@ -73,7 +73,7 @@ select is((select importe_centimos from cobro.precio where version = 1 and refer
 -- ---------------------------------------------------------------------------------------------
 -- 2. Equivalencia plan a módulos
 -- ---------------------------------------------------------------------------------------------
-select is(cobro.modulos_plan('esencial', 'encendido'), '{asistente_ia,base_conocimiento,metodos_fichaje}'::text[], 'Esencial: fichaje, base de conocimiento y asistente') ;
+select is(cobro.modulos_plan('esencial', 'encendido'), '{asistente_ia,base_conocimiento,metodos_fichaje,pausas}'::text[], 'Esencial: fichaje, pausas, base de conocimiento y asistente') ;
 select is(cobro.modulos_plan('gratis'), cobro.modulos_plan('esencial'), 'Gratis tiene las funciones de Esencial');
 select is(cobro.modulos_plan('profesional', 'encendido') @> cobro.modulos_plan('esencial', 'encendido'), true, 'Profesional incluye todo lo de Esencial');
 select is(cobro.modulos_plan('completo') @> cobro.modulos_plan('profesional'), true, 'Completo incluye todo lo de Profesional');
@@ -143,7 +143,7 @@ set constraints all immediate;
 select is((select plan || '/' || fuente from cobro.plan_tenant where tenant_id = tests.id('tenant-f')), 'gratis/gratis', 'una alta nueva nace en Gratis');
 select is(app.modulo_activo_en(tests.id('tenant-f'), 'metodos_fichaje') and app.modulo_activo_en(tests.id('tenant-f'), 'asistente_ia'), true, 'con los módulos de Esencial');
 select is(app.modulo_activo_en(tests.id('tenant-f'), 'rondas'), true, 'sin quitar el módulo que pidió la plataforma');
-select is((select modulos_aplicados from cobro.plan_tenant where tenant_id = tests.id('tenant-f')), '{asistente_ia,metodos_fichaje}'::text[],
+select is((select modulos_aplicados from cobro.plan_tenant where tenant_id = tests.id('tenant-f')), '{asistente_ia,metodos_fichaje,pausas}'::text[],
   'el cobro solo se anota los que encendió él (no el que ya estaba)');
 select is(app.modulo_activo_en(tests.id('tenant-f'), 'ausencias'), false, 'y no tiene los de pago');
 
