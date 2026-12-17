@@ -38,6 +38,7 @@ const PESTANAS = [
 const PESTANAS_MODULO = [
   { href: "/app/visitas", texto: "Visitas", Icono: IcoSede, modulo: "visitas" },
   { href: "/app/activos", texto: "Almacén", Icono: IcoPuesto, modulo: "activos" },
+  { href: "/app/documentos", texto: "Documentos", Icono: IcoLibro, modulo: "documentos_empleado" },
 ] as const;
 
 function Cascaron({ children }: { children: ReactNode }) {

@@ -5,7 +5,7 @@
 begin;
 
 insert into core.modulo_tenant (tenant_id, modulo, activo)
-select md5('kanten-e2e:tenant-a')::uuid, m, true from unnest(array['cierre_nomina', 'firma_hojas']) m
+select md5('kanten-e2e:tenant-a')::uuid, m, true from unnest(array['cierre_nomina', 'firma_hojas', 'documentos_empleado']) m
 on conflict (tenant_id, modulo) do update set activo = true;
 
 create function pg_temp.fich(p_t text, p_w text, p_tipo text, p_hora timestamptz) returns void language plpgsql as $$

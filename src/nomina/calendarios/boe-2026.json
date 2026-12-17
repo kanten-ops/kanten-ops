@@ -1,0 +1,1728 @@
+{
+  "anio": 2026,
+  "fuente": {
+    "id": "BOE-A-2025-21667",
+    "titulo": "Resolución de 17 de octubre de 2025, de la Dirección General de Trabajo, por la que se publica la relación de fiestas laborales para el año 2026.",
+    "publicado": "2025-10-28",
+    "actualizado": "2025-12-20",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667",
+    "organismo": "Agencia Estatal Boletín Oficial del Estado",
+    "condiciones": "https://www.boe.es/informacion/aviso_legal/index.php",
+    "cita": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado (https://www.boe.es).",
+    "adaptacion": "Las filas y columnas de la tabla del anexo se reordenaron por comunidad autónoma; las fechas y denominaciones son las del original."
+  },
+  "codigos": {
+    "*": "Fiesta nacional no sustituible",
+    "**": "Fiesta nacional sin sustitución por la comunidad",
+    "***": "Fiesta de la comunidad autónoma"
+  },
+  "notas": [
+    "1. En la Comunidad Autónoma de Canarias, el Decreto 61/2025, de 28 de abril, por el que se determina el calendario de fiestas laborales de la Comunidad Autónoma de Canarias para el año 2026 (BOC de 5 de mayo de 2025) dispone que: «En las islas de El Hierro, Fuerteventura, Gran Canaria, La Gomera, La Palma, Lanzarote, La Graciosa y Tenerife, las fiestas laborales serán, además, las siguientes: en El Hierro: el 24 de septiembre, festividad de Nuestra Señora de los Reyes; en Fuerteventura: el 18 de septiembre, festividad de Nuestra Señora de la Peña; en Gran Canaria: el 8 de septiembre, festividad de Nuestra Señora del Pino; en La Gomera: el 5 de octubre, festividad de Nuestra Señora de Guadalupe; en La Palma: el 5 de agosto, festividad de Nuestra Señora de Las Nieves; en Lanzarote y La Graciosa: el 15 de septiembre, festividad de Nuestra Señora de los Volcanes; en Tenerife: el 2 de febrero, festividad de la Virgen de la Candelaria».",
+    "2. En la Comunidad Autónoma de Cataluña, la Orden EMT/66/2025, de 30 de abril, por la que se establece el calendario oficial de fiestas laborales en Cataluña para el año 2026 (DOGC de 6 de mayo de 2025) dispone que: «En el territorio de Arán, la fiesta del día 26 de diciembre (Sant Esteve) queda sustituida por la de 17 de junio (Fiesta de Arán), miércoles»."
+  ],
+  "comunidades": [
+    {
+      "codigo": "ES-AN",
+      "nombre": "Andalucía",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-02-28",
+          "nombre": "Día de Andalucía",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-11-02",
+          "nombre": "Día siguiente a Todos los Santos",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-07",
+          "nombre": "Lunes siguiente al Día de la Constitución Española",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-AR",
+      "nombre": "Aragón",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-23",
+          "nombre": "San Jorge/Día de Aragón",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-11-02",
+          "nombre": "Día siguiente a Todos los Santos",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-07",
+          "nombre": "Lunes siguiente al Día de la Constitución Española",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-AS",
+      "nombre": "Asturias",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-09-08",
+          "nombre": "Día de Asturias",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-11-02",
+          "nombre": "Día siguiente a Todos los Santos",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-07",
+          "nombre": "Lunes siguiente al Día de la Constitución Española",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-IB",
+      "nombre": "Illes Balears",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-03-02",
+          "nombre": "Lunes siguiente al Día de les Illes Balears",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-06",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-26",
+          "nombre": "San Esteban",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CN",
+      "nombre": "Canarias",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-30",
+          "nombre": "Día de Canarias",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-11-02",
+          "nombre": "Día siguiente a Todos los Santos",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CB",
+      "nombre": "Cantabria",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-07-28",
+          "nombre": "Día de las Instituciones de Cantabria",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-09-15",
+          "nombre": "La Bien Aparecida",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-07",
+          "nombre": "Lunes siguiente al Día de la Constitución Española",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CM",
+      "nombre": "Castilla-La Mancha",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-06",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-06-04",
+          "nombre": "Corpus Christi",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-11-02",
+          "nombre": "Día siguiente a Todos los Santos",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CL",
+      "nombre": "Castilla y León",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-23",
+          "nombre": "Fiesta de Castilla y León",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-11-02",
+          "nombre": "Día siguiente a Todos los Santos",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-07",
+          "nombre": "Lunes siguiente al Día de la Constitución Española",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CT",
+      "nombre": "Cataluña",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-06",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-06-24",
+          "nombre": "San Juan",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-09-11",
+          "nombre": "Fiesta Nacional de Cataluña",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-26",
+          "nombre": "San Esteban",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-EX",
+      "nombre": "Extremadura",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-09-08",
+          "nombre": "Día de Extremadura",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-11-02",
+          "nombre": "Día siguiente a Todos los Santos",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-07",
+          "nombre": "Lunes siguiente al Día de la Constitución Española",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-GA",
+      "nombre": "Galicia",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-03-19",
+          "nombre": "San José",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-06-24",
+          "nombre": "San Juan",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-07-25",
+          "nombre": "Santiago Apóstol/Día Nacional de Galicia",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-MD",
+      "nombre": "Comunidad de Madrid",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-02",
+          "nombre": "Fiesta de la Comunidad de Madrid",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-11-02",
+          "nombre": "Día siguiente a Todos los Santos",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-07",
+          "nombre": "Lunes siguiente al Día de la Constitución Española",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-MC",
+      "nombre": "Región de Murcia",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-03-19",
+          "nombre": "San José",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-06-09",
+          "nombre": "Día de la Región de Murcia",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-07",
+          "nombre": "Lunes siguiente al Día de la Constitución Española",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-NC",
+      "nombre": "Comunidad Foral de Navarra",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-03-19",
+          "nombre": "San José",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-06",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-11-02",
+          "nombre": "Día siguiente a Todos los Santos",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-PV",
+      "nombre": "País Vasco",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-03-19",
+          "nombre": "San José",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-06",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-07-25",
+          "nombre": "Santiago Apóstol/Día Nacional de Galicia",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-RI",
+      "nombre": "La Rioja",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-06",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-06-09",
+          "nombre": "Día de la Rioja",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-07",
+          "nombre": "Lunes siguiente al Día de la Constitución Española",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-VC",
+      "nombre": "Comunitat Valenciana",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-03-19",
+          "nombre": "San José",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-06",
+          "nombre": "Lunes de Pascua",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-06-24",
+          "nombre": "San Juan",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-09",
+          "nombre": "Día de la Comunitat Valenciana",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-CE",
+      "nombre": "Ciudad de Ceuta",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-27",
+          "nombre": "Fiesta Sacrificio-Eidul Adha",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-05",
+          "nombre": "Nuestra Señora de África",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-09-02",
+          "nombre": "Día de Ceuta",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    },
+    {
+      "codigo": "ES-ML",
+      "nombre": "Ciudad de Melilla",
+      "festivos": [
+        {
+          "fecha": "2026-01-01",
+          "nombre": "Año Nuevo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-01-06",
+          "nombre": "Epifanía del Señor",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-03-20",
+          "nombre": "Fiesta del Eid Fitr",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-04-02",
+          "nombre": "Jueves Santo",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-04-03",
+          "nombre": "Viernes Santo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-01",
+          "nombre": "Fiesta del Trabajo",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-05-27",
+          "nombre": "Fiesta Sacrificio-Aid al Adha",
+          "codigo": "***",
+          "tipo": "comunidad",
+          "ambito": "autonomico"
+        },
+        {
+          "fecha": "2026-08-15",
+          "nombre": "Asunción de la Virgen",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Fiesta Nacional de España",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-07",
+          "nombre": "Lunes siguiente al Día de la Constitución Española",
+          "codigo": "**",
+          "tipo": "nacional_sin_sustitucion",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-08",
+          "nombre": "Inmaculada Concepción",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        },
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Natividad del Señor",
+          "codigo": "*",
+          "tipo": "nacional_no_sustituible",
+          "ambito": "nacional"
+        }
+      ]
+    }
+  ]
+}

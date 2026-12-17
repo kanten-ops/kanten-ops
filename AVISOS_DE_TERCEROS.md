@@ -39,6 +39,10 @@ Kanten Ops usa las siguientes obras de terceros bajo licencias permisivas. Se co
 | pako 1.0.11 (vía jszip, vía exceljs) | MIT AND Zlib | Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn; zlib Copyright (C) 1995-2013 Jean-loup Gailly y Mark Adler | Dependencia transitiva de exceljs. |
 | bbalet/jorani (`legacy/application/models/Dayoffs_model.php`, `Overtime_model.php`, `Entitleddays_model.php`) | MIT | Copyright (c) 2012-2026, Benjamin BALET | Solo se adaptó el modelo de datos de festivos (día completo, mañana o tarde, por contrato) a `nomina.festivo` y la idea de aceptar o rechazar horas extra a `nomina.compensacion`. No se copió código PHP. |
 
+| jszip 3.10.1 (`Stuk/jszip`) | MIT (doble licencia MIT o GPL-3.0; se elige MIT) | Copyright (c) 2009-2016 Stuart Knightley, David Duponchel, Franz Buchinger, António Afonso | Dependencia directa (ya llegaba por exceljs): abre los .docx y .odt de un contrato subido para extraer su texto (`src/nomina/extraer-texto.ts`). |
+| pdfjs-dist 4.10.38 (`mozilla/pdf.js`) | Apache-2.0 | Copyright (c) Mozilla Foundation y colaboradores de PDF.js | Dependencia: extrae el texto de un contrato en PDF con capa de texto (`src/nomina/extraer-texto.ts`), con carga diferida. Su opcional `@napi-rs/canvas` no se usa. |
+| Relación de fiestas laborales (BOE-A-2025-21667 y BOE-A-2026-21254) | Reutilización de la información del BOE, licencia tipo de la Agencia Estatal BOE de 27-06-2024 (https://www.boe.es/informacion/aviso_legal/) | «Basado en datos de la Agencia Estatal Boletín Oficial del Estado» | Datos, no código: las fechas y nombres de las fiestas por comunidad (`src/nomina/calendarios/boe-2026.json`, `boe-2027.json`), reordenados por comunidad con `scripts/calendario/generar-calendario-boe.mjs`. Se cita la fuente y la fecha de actualización, no se altera el sentido y se avisa de la adaptación. |
+
 `unzipper` (dependencia de exceljs) se sustituye por un paquete propio mínimo, `vendor/unzipper-stub`, porque solo lo usa el lector por flujos que Kanten no usa y arrastraba `buffers`, un paquete sin licencia declarada.
 
 ## Estudiadas y no copiadas
