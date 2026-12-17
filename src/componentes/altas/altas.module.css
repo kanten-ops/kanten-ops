@@ -1,0 +1,38 @@
+/* Estilos del bloque de altas. Usan las variables de globals.css. */
+.pasos { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.paso { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--linea); background: #fff; font-size: 13.5px; font-weight: 600; color: var(--tinta-2); }
+.paso[aria-current="step"] { border-color: var(--acento); background: var(--acento-suave); color: var(--acento-fuerte); }
+.paso[data-hecho="true"] { color: var(--acento-fuerte); }
+.num { width: 22px; height: 22px; border-radius: 50%; background: var(--tinta-3); color: #fff; display: grid; place-items: center; font-size: 12px; }
+.paso[aria-current="step"] .num, .paso[data-hecho="true"] .num { background: var(--acento); }
+.zona { border: 2px dashed var(--linea); border-radius: var(--radio); background: #fff; padding: 28px 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.zona[data-activa="true"] { border-color: var(--acento); background: var(--acento-suave); }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.cifra { background: #fff; border: 1.5px solid var(--linea); border-radius: var(--radio); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.cifra strong { font-size: 26px; line-height: 1.1; }
+.cifra[data-tipo="ok"] { border-color: var(--acento); }
+.cifra[data-tipo="aviso"] { border-color: var(--aviso); }
+.cifra[data-tipo="error"] { border-color: var(--peligro); }
+.envoltorio { overflow-x: auto; border-radius: var(--radio); }
+.tablaMapeo td, .tablaMapeo th { vertical-align: top; }
+.muestra { color: var(--tinta-2); font-size: 13px; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pestanas { display: flex; gap: 8px; flex-wrap: wrap; }
+.celdaMotivo { font-size: 13px; color: var(--tinta-2); max-width: 340px; }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; align-items: start; }
+.marca { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.marca input { margin-top: 3px; }
+.barra { height: 10px; background: var(--linea); border-radius: 999px; overflow: hidden; }
+.barra > span { display: block; height: 100%; background: var(--acento); }
+
+/* Hoja de invitaciones imprimible */
+.hoja { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.ficha { border: 1.5px solid var(--tinta); border-radius: 10px; padding: 14px; background: #fff; display: flex; flex-direction: column; gap: 8px; break-inside: avoid; }
+.ficha svg { width: 150px; height: 150px; align-self: center; }
+.codigo { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; text-align: center; }
+.enlace { font-size: 11.5px; overflow-wrap: anywhere; color: var(--tinta-2); }
+.codigoGrande { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-align: center; padding: 10px; background: var(--fondo); border-radius: 10px; }
+.lienzo { max-width: 460px; margin: 0 auto; }
+@media print { .noImprimir { display: none !important; } }
+@media (max-width: 640px) {
+  .muestra { max-width: 160px; }
+}

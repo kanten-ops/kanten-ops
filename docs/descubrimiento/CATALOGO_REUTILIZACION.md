@@ -114,3 +114,17 @@ Studio Admin (`arhamkhnz/next-shadcn-admin-dashboard`), MIT leída en su LICENSE
 | `@supabase/supabase-js` 2.120.1 | MIT | Adoptar como cliente del navegador, solo con URL y clave anónima |
 | PostgREST 12.2.8 | MIT | Solo para pruebas locales de extremo a extremo; no entra en el producto |
 | Rejilla semanal, hora local de sede, geocerca, cola con vínculo de turno | Propios | Construir (el catálogo ya decía que no existe componente de calendario de turnos) |
+
+## Altas de trabajadores y funcionamiento sin red (D-ALTA-01, 17-12-2026)
+
+| Pieza | Licencia (leída del archivo LICENSE) | Decisión y dónde se usa |
+|---|---|---|
+| PapaParse 5.5.3 | MIT, Copyright (c) 2015 Matthew Holt | Adoptada como dependencia: lectura de CSV (`src/altas/lector.ts`) y generación del informe de rechazadas con `escapeFormulae` (`src/altas/informe.ts`) |
+| ExcelJS 4.4.0 | MIT, Copyright (c) 2014-2019 Guyon Roche | Adoptada como dependencia: leer .xlsx y generar el informe en Excel (`src/altas/lector.ts`, `informe.ts`), cargada bajo demanda |
+| qrcode-generator 2.0.4 | MIT, Kazuhiko Arase (campo `license` de su `package.json`) | Adoptada como dependencia: QR de las invitaciones en SVG (`src/altas/qr.ts`) |
+| SheetJS (`SheetJS/sheetjs`) 0.18.12 | Apache-2.0, Copyright (C) 2012-present SheetJS LLC | Estudiada y no elegida: el paquete de npm quedó en 0.18.5 y las versiones nuevas no están en npm |
+| RxDB (`pubkey/rxdb`) | Apache-2.0, Copyright 2016-2026 Daniel Meyer and contributors | Estudiado el protocolo de réplica (`src/replication-protocol/upstream.ts`, `conflicts.ts`, `checkpoint.ts`) y adaptado el modelo, sin copiar código, a `src/sinred/mutaciones.ts` |
+| Electric (`electric-sql/electric`) | Apache-2.0 | Estudiado el modelo de formas con versión y reconsulta completa (`packages/typescript-client/src/shape-stream-state.ts`) y adaptado a `src/sinred/instantanea.ts`, sin copiar código |
+| Gauzy (`ever-co/gauzy`) | AGPL-3.0 | Solo estudiado (importación y alta de empleados); código no copiado |
+| Horilla (`horilla-opensource/horilla`) | LGPL-2.1 | Solo estudiado (`employee/views.py` `work_info_import`, `employee/methods/methods.py` `process_employee_records`); código no copiado |
+| solidtime (`solidtime-io/solidtime`) | AGPL-3.0 | Solo estudiado (`app/Service/InvitationService.php`, `Import/`); código no copiado |

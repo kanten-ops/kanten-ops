@@ -29,3 +29,8 @@ port = 54323
 # Cobro con Stripe: el webhook se autentica con la firma de Stripe, no con un JWT de usuario.
 [functions.cobro-webhook]
 verify_jwt = false
+
+# Alta por código de invitación y recuperación de acceso: el punto de entrada es público (la
+# autenticación es el código); la clave de servicio la lee la función de su entorno.
+[functions.alta-invitacion]
+verify_jwt = false

@@ -1,37 +1,35 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { useMemo } from "react";
+import EnlaceApp from "@/componentes/app/EnlaceApp";
 import { IcoOk, IcoAviso } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";
 import TarjetaTurno from "@/componentes/app/TarjetaTurno";
-import { llamar } from "@/lib/api";
 import { useApp } from "@/lib/app-trabajador";
 import { useSesionLista } from "@/lib/sesion";
+import { horaCorta } from "@/lib/formato-sinred";
 import { diaLargo, diaMes, fechaLocal, horaLocal } from "@/lib/tiempo";
 
 export default function Inicio() {
-  const { cliente, perfil } = useSesionLista();
-  const { ficha, sede, turnos, errorTurnos, dentro, contadores, recibos, conRed } = useApp();
+  const { perfil } = useSesionLista();
+  const { ficha, sede, turnos, errorTurnos, dentro, contadores, recibos, conRed, saldos, actualizadoEn, desdeCopia, mutaciones } = useApp();
   const tz = sede?.zona_horaria ?? "Europe/Madrid";
-  const [saldo, setSaldo] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (!ficha) return;
-    llamar<number>(cliente, "saldo_ausencia", { p_worker_ref: ficha.worker_ref, p_categoria: "vacaciones" }).then(setSaldo).catch(() => setSaldo(null));
-  }, [cliente, ficha]);
+  const saldo = saldos?.find((x) => x.categoria === "vacaciones")?.saldo ?? null;
 
   const hoy = fechaLocal(new Date().toISOString(), tz);
   const deHoy = useMemo(() => (turnos ?? []).filter((t) => fechaLocal(t.inicio, tz) === hoy), [turnos, tz, hoy]);
   const proximos = useMemo(() => (turnos ?? []).filter((t) => fechaLocal(t.inicio, tz) > hoy).slice(0, 3), [turnos, tz, hoy]);
   const entradaReciente = recibos.find((r) => r.event_type === "entrada" && r.estado !== "rechazado");
   const pendientes = contadores?.pendientes ?? 0;
+  const solicitudesPendientes = mutaciones.filter((m) => m.estado === "pendiente" || m.estado === "enviando").length;
+  const solicitudesRechazadas = mutaciones.filter((m) => m.estado === "rechazada").length;
 
   return (
     <>
       <div>
         <h1 data-testid="saludo">Hola, {ficha?.nombre?.split(" ")[0] ?? "bienvenida"}</h1>
         <p className="suave">{sede?.nombre ?? "—"} · {perfil.tenant.nombre}</p>
+        {actualizadoEn ? <p className="suave pequeno" data-testid="actualizado-en">{desdeCopia ? "Datos guardados en el móvil" : "Actualizado"} {horaCorta(actualizadoEn)}</p> : null}
       </div>
 
       {dentro ? (
@@ -44,7 +42,7 @@ export default function Inicio() {
         {errorTurnos ? <Aviso tipo="aviso">No se pudo actualizar tu planificación ({errorTurnos}). {conRed ? "" : "Sin conexión."}</Aviso> : null}
         {turnos !== null && deHoy.length === 0 ? <div className="vacio" data-testid="sin-turno-hoy">Hoy no tienes turno planificado.</div> : null}
         {deHoy.map((t) => <TarjetaTurno key={t.turno_ref} turno={t} tz={tz} />)}
-        <Link href="/app/fichaje" className="btn btn-primario" style={{ minHeight: 56, fontSize: 17 }}>{dentro ? "Fichar la salida" : "Fichar la entrada"}</Link>
+        <EnlaceApp href="/app/fichaje" className="btn btn-primario" style={{ minHeight: 56, fontSize: 17 }}>{dentro ? "Fichar la salida" : "Fichar la entrada"}</EnlaceApp>
       </section>
 
       {pendientes > 0 ? (
@@ -52,6 +50,13 @@ export default function Inicio() {
       ) : (
         <div className="alerta" data-testid="todo-enviado"><IcoOk /><div>Todo enviado</div></div>
       )}
+
+      {solicitudesPendientes > 0 ? (
+        <div className="alerta aviso" data-testid="solicitudes-pendientes-envio"><IcoAviso /><div><strong>{solicitudesPendientes} {solicitudesPendientes === 1 ? "solicitud pendiente" : "solicitudes pendientes"} de envío</strong><br /><span className="pequeno">Se envían solas cuando hay conexión.</span></div></div>
+      ) : null}
+      {solicitudesRechazadas > 0 ? (
+        <div className="alerta error" role="alert"><IcoAviso /><div><strong>{solicitudesRechazadas} {solicitudesRechazadas === 1 ? "solicitud no se envió" : "solicitudes no se enviaron"}</strong><br /><EnlaceApp href="/app/solicitudes">Ver por qué</EnlaceApp></div></div>
+      ) : null}
 
       <section className="tarjeta" aria-labelledby="h-saldo">
         <h2 id="h-saldo">Vacaciones</h2>
@@ -63,7 +68,7 @@ export default function Inicio() {
         <section aria-labelledby="h-prox" className="pila">
           <h2 id="h-prox">Próximos turnos</h2>
           {proximos.map((t) => <TarjetaTurno key={t.turno_ref} turno={t} tz={tz} conDia />)}
-          <Link href="/app/planificacion" className="btn">Ver toda mi planificación</Link>
+          <EnlaceApp href="/app/planificacion" className="btn">Ver toda mi planificación</EnlaceApp>
         </section>
       ) : null}
     </>

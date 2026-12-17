@@ -28,5 +28,11 @@
     "licencia": "CC-BY-3.0",
     "motivo": "Lista de excepciones SPDX que usan las herramientas de licencias. Solo desarrollo.",
     "alcance": "desarrollo"
+  },
+  {
+    "paquete": "pako",
+    "licencia": "(MIT AND Zlib)",
+    "motivo": "Dependencia de jszip, que usa ExcelJS para leer y escribir .xlsx. Las dos licencias son permisivas (MIT y Zlib, esta última admitida en el criterio D-045); solo falta que la lista automática reconozca la expresión compuesta.",
+    "alcance": "navegador (página de importación, carga bajo demanda)"
   }
 ]

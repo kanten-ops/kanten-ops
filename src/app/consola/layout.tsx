@@ -3,7 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoCandado, IcoAviso, IcoEquipo, IcoPersonas, IcoPuesto, IcoSalir, IcoSede, IcoSolicitud } from "@/componentes/Iconos";
+import { IcoCalendario, IcoCandado, IcoAviso, IcoEquipo, IcoMas, IcoPersonas, IcoPuesto, IcoSalir, IcoSede, IcoSolicitud } from "@/componentes/Iconos";
+import CambiarRol from "@/componentes/altas/CambiarRol";
 import { llamar } from "@/lib/api";
 import { ProveedorDatosConsola, useDatosConsola } from "@/lib/datos-consola";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
@@ -35,6 +36,7 @@ const ENLACES = [
 const GESTION = [
   { href: "/consola/sedes", texto: "Sedes y zonas", Icono: IcoSede },
   { href: "/consola/personas", texto: "Personas", Icono: IcoPersonas },
+  { href: "/consola/altas", texto: "Altas", Icono: IcoMas },
   { href: "/consola/equipos", texto: "Equipos", Icono: IcoEquipo },
   { href: "/consola/puestos", texto: "Puestos", Icono: IcoPuesto },
 ] as const;
@@ -53,7 +55,7 @@ function Cascaron({ children }: { children: ReactNode }) {
   }, [cliente, libro]);
 
   const enlace = (e: { href: string; texto: string; Icono: typeof IcoSede }) => (
-    <Link key={e.href} href={e.href} className="enlace-lateral" aria-current={ruta === e.href ? "page" : undefined}>
+    <Link key={e.href} href={e.href} className="enlace-lateral" aria-current={ruta === e.href || (e.href === "/consola/altas" && ruta.startsWith("/consola/altas")) ? "page" : undefined}>
       <e.Icono /> {e.texto}
     </Link>
   );
@@ -74,6 +76,7 @@ function Cascaron({ children }: { children: ReactNode }) {
         ) : null}
         {libro === "ok" ? <span className="insignia" title="La cadena del libro de eventos se ha comprobado entera"><IcoCandado width={14} height={14} /> Libro íntegro</span> : null}
         {libro === "fallo" ? <span className="insignia error"><IcoAviso width={14} height={14} /> Libro con discrepancias</span> : null}
+        <CambiarRol id="cambiar-rol-consola" />
         <span className="insignia neutra" data-testid="rol-actual">{ETIQUETA_ROL[perfil.rol]}</span>
         {perfil.trabajadores.length > 0 ? <Link className="btn btn-s" href="/app">Mi app</Link> : null}
         <button className="btn btn-s" onClick={() => void cerrarSesion()}><IcoSalir width={16} height={16} /> Salir</button>
