@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoCandado, IcoAviso, IcoChat, IcoCorreo, IcoEquipo, IcoFirma, IcoLibro, IcoNomina, IcoPersonas, IcoPuesto, IcoReloj, IcoSalir, IcoSede, IcoSolicitud, IcoTarjeta } from "@/componentes/Iconos";
+import { IcoCalendario, IcoCandado, IcoAviso, IcoChat, IcoCorreo, IcoEquipo, IcoFirma, IcoLibro, IcoNomina, IcoNota, IcoPersonas, IcoPuesto, IcoReloj, IcoSalir, IcoSede, IcoSolicitud, IcoTarjeta } from "@/componentes/Iconos";
 import { llamar } from "@/lib/api";
 import { ProveedorDatosConsola, useDatosConsola } from "@/lib/datos-consola";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
@@ -33,6 +33,10 @@ const ENLACES: Enlace[] = [
   { href: "/consola/planificacion", texto: "Planificación", Icono: IcoCalendario },
   { href: "/consola/solicitudes", texto: "Solicitudes", Icono: IcoSolicitud },
   { href: "/consola/fichaje", texto: "Métodos de fichaje", Icono: IcoReloj },
+  { href: "/consola/plantillas", texto: "Plantillas y rotaciones", Icono: IcoNota },
+  { href: "/consola/contadores", texto: "Contadores de horas", Icono: IcoReloj },
+  { href: "/consola/ausencias", texto: "Ausencias y saldos", Icono: IcoPersonas },
+  { href: "/consola/informes", texto: "Informe y cierre", Icono: IcoCandado },
   { href: "/consola/conocimiento", texto: "Conocimiento", Icono: IcoLibro },
 ];
 // Solo con el módulo contratado: sin él, la entrada no existe en el menú (la base también lo rechaza).

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { IcoFlechaDer, IcoFlechaIzq } from "@/componentes/Iconos";
 import TarjetaTurno from "@/componentes/app/TarjetaTurno";
 import Aviso from "@/componentes/ui/Aviso";
@@ -24,6 +25,12 @@ export default function PlanificacionApp() {
         <strong className="espacio" style={{ textAlign: "center" }} data-testid="rango-semana-app">{rangoSemana(desde)}</strong>
         <button className="btn btn-icono" aria-label="Semana siguiente" onClick={() => setDesde(sumarDias(desde, 7))}><IcoFlechaDer /></button>
       </div>
+      <nav className="fila-envuelta" aria-label="Más de mi planificación">
+        <Link className="btn btn-s" href="/app/turno/abiertos">Turnos abiertos</Link>
+        <Link className="btn btn-s" href="/app/intercambios">Intercambios</Link>
+        <Link className="btn btn-s" href="/app/turno/contadores">Mis horas y saldos</Link>
+        <Link className="btn btn-s" href="/app/turno/ausencias">Pedir ausencia</Link>
+      </nav>
       {errorTurnos ? <Aviso tipo="aviso">No se pudo actualizar: {errorTurnos}</Aviso> : null}
       {turnos === null && !errorTurnos ? <p role="status" className="suave">Cargando…</p> : null}
       {porDia.map(({ dia, turnos: ts }) => (

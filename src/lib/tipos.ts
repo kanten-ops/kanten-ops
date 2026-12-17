@@ -123,6 +123,12 @@ export interface MiTurno {
   entrada: string | null;
   salida: string | null;
   cruce: Cruce;
+  /** Turno completo (planificación completa): proyecto, tareas, comentarios y archivos. Ausentes en bases antiguas. */
+  proyecto?: string | null;
+  tareas_total?: number;
+  tareas_hechas?: number;
+  comentarios?: number;
+  adjuntos?: number;
 }
 
 export interface Ausencia {
