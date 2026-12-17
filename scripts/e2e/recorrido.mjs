@@ -30,7 +30,7 @@ const CLAVE = "Prueba-2026!";
 const PSQL = "/usr/lib/postgresql/16/bin/psql";
 mkdirSync(SALIDA, { recursive: true });
 
-const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "localhost", "-p", "55432", "-U", "postgres", "-d", "app_kanten", "-c", c], { encoding: "utf8" }).trim();
+const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "localhost", "-p", process.env.E2E_PG_PORT ?? "55432", "-U", "postgres", "-d", process.env.E2E_DB ?? "app_kanten", "-c", c], { encoding: "utf8" }).trim();
 const resultados = [];
 function ok(cond, texto) {
   resultados.push({ cond: Boolean(cond), texto });
@@ -77,7 +77,7 @@ async function crearTurno(page, clave, fecha, { puesto, ini, fin, nota }) {
 }
 
 
-const SERVIDOR = "http://127.0.0.1:54321";
+const SERVIDOR = process.env.E2E_SERVIDOR ?? "http://127.0.0.1:54321";
 // El token de acceso que guarda la sesión de Supabase en el navegador.
 const tokenDe = (page) => page.evaluate(() => {
   const k = Object.keys(localStorage).find((x) => x.startsWith("sb-") && x.endsWith("-auth-token"));

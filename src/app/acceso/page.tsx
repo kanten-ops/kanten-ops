@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Aviso from "@/componentes/ui/Aviso";
+import EnlacePruebasMovil from "@/componentes/EnlacePruebasMovil";
 import { canjearCodigo, presentarDispositivo, registrarLlaveAcceso, soportaLlave, usarLlaveAcceso } from "@/acceso/cliente-acceso";
 import { codigoGuardado, pedirComoNuevo } from "@/acceso/flujo";
 import type { MiAcceso } from "@/acceso/tipos";
@@ -60,6 +61,7 @@ export default function Acceso() {
         {estado.fase === "segundo_factor" && cliente && estado.paso === "factor" ? (
           <SegundoFactor cliente={cliente} acceso={estado.acceso} onListo={() => void recargar()} onSalir={() => void cerrarSesion()} />
         ) : null}
+        <EnlacePruebasMovil />
       </div>
     </main>
   );

@@ -4,7 +4,7 @@
 // cola de eventos), biblioteca incluida en la app y, si hay sesión, el cliente de Supabase.
 // El cierre de sesión (lib/sesion.tsx) llama a BibliotecaLocal.olvidarPropios con un contexto de aquí.
 import { useMemo } from "react";
-import { crearAlmacenIndexedDb } from "../../plataforma/almacen-indexeddb.ts";
+import { crearAlmacenLocal } from "../../plataforma/seleccion.ts";
 import { BibliotecaLocal, descargarBibliotecaIncluida } from "../../conocimiento/almacen-local.ts";
 import { apiConocimiento } from "../../conocimiento/api-supabase.ts";
 import { ServicioConocimiento, type ApiConocimiento } from "../../conocimiento/servicio.ts";
@@ -13,7 +13,7 @@ import type { ProveedorAlmacen } from "../../plataforma/tipos.ts";
 
 let almacenUnico: ProveedorAlmacen | null = null;
 function almacen(): ProveedorAlmacen {
-  almacenUnico ??= crearAlmacenIndexedDb({ nombre: "kanten-conocimiento" });
+  almacenUnico ??= crearAlmacenLocal({ nombre: "kanten-conocimiento" });
   return almacenUnico;
 }
 

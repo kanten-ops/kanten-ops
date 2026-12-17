@@ -40,5 +40,23 @@
     "licencia": "MPL-2.0",
     "motivo": "Compilador de CSS que Tailwind 4 usa al compilar (dependencia de @tailwindcss/node). Se usa sin modificar y no se envía al navegador. La MPL-2.0 es copyleft de archivo: solo obliga a publicar cambios hechos a los propios archivos de lightningcss, que Kanten no toca. Aviso en AVISOS_DE_TERCEROS.md.",
     "alcance": "compilación"
+  },
+  {
+    "paquete": "@capgo/capacitor-nfc",
+    "licencia": "MPL-2.0",
+    "motivo": "Plugin de Capacitor para lectura de placas NFC. D-066: la MPL-2.0 se admite como la LGPL, solo como dependencia SIN modificar (copyleft por archivo: obliga a publicar cambios a los archivos del propio plugin, no al código de la app que lo usa). Si hiciera falta tocar el plugin se reimplementa. Se anota en AVISOS_DE_TERCEROS.md y en el catálogo de reutilización.",
+    "alcance": "aplicación nativa"
+  },
+  {
+    "paquete": "@capgo/capacitor-app-attest",
+    "licencia": "MPL-2.0",
+    "motivo": "Plugin de Capacitor para atestación del aparato (inerte tras interruptor). D-066: la MPL-2.0 se admite como la LGPL, solo como dependencia SIN modificar (copyleft por archivo: obliga a publicar cambios a los archivos del propio plugin, no al código de la app que lo usa). Si hiciera falta tocar el plugin se reimplementa. Se anota en AVISOS_DE_TERCEROS.md y en el catálogo de reutilización.",
+    "alcance": "aplicación nativa"
+  },
+  {
+    "paquete": "@capgo/capacitor-android-kiosk",
+    "licencia": "MPL-2.0",
+    "motivo": "Plugin de Capacitor para modo kiosco de Android (inerte tras interruptor). D-066: la MPL-2.0 se admite como la LGPL, solo como dependencia SIN modificar (copyleft por archivo: obliga a publicar cambios a los archivos del propio plugin, no al código de la app que lo usa). Si hiciera falta tocar el plugin se reimplementa. Se anota en AVISOS_DE_TERCEROS.md y en el catálogo de reutilización.",
+    "alcance": "aplicación nativa"
   }
 ]

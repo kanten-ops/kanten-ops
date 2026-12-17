@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Capacidades de pago de Apple (D-065). Con un Apple ID gratuito Xcode no las admite: ver docs/GUIA_APP_EN_TU_MOVIL.md,
+	     donde se explica cómo usar App.gratis.entitlements, que va vacío. -->
+	<!-- Lectura de placas NFC (sesión NDEF y de etiqueta). -->
+	<key>com.apple.developer.nfc.readersession.formats</key>
+	<array>
+		<string>NDEF</string>
+		<string>TAG</string>
+	</array>
+	<!-- Atestación del dispositivo (App Attest). «development» al probar; Xcode lo cambia a «production» al archivar para TestFlight o tienda. -->
+	<key>com.apple.developer.devicecheck.appattest-environment</key>
+	<string>development</string>
+	<!-- Notificaciones remotas. Inertes hasta que haya clave de APNs: el interruptor «notificacionesPush» está apagado. -->
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>

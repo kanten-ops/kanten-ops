@@ -10,6 +10,17 @@ const config: CapacitorConfig = {
   appName: "Kanten Dev",
   // Salida de `npm run build:app` (next.config.ts, distDir de la exportación estática).
   webDir: "out-app",
+  plugins: {
+    // Base local cifrada con SQLCipher; la frase la genera la app y la custodia el sistema (src/plataforma/almacen-sqlite-nativo.ts).
+    CapacitorSQLite: {
+      iosDatabaseLocation: "Library/CapacitorDatabase",
+      iosIsEncryption: true,
+      iosKeychainPrefix: "kantendev",
+      iosBiometric: { biometricAuth: false },
+      androidIsEncryption: true,
+      androidBiometric: { biometricAuth: false },
+    },
+  },
 };
 
 export default config;

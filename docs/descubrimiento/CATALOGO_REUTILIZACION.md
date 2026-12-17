@@ -102,6 +102,18 @@ Permisivas de uso libre: MIT, ISC, BSD de 2 y 3 cláusulas, Apache-2.0, PostgreS
 
 Capacitor 8 (MIT): adaptar como contenedor. Plugins de NFC, App Attest y kiosco de Capgo (MPL-2.0): admitidos como dependencia sin modificar, igual que la LGPL. Descartados: Flutter, nativo puro, Tauri, el plugin de NFC de Capawesome (sponsorware) y flutter_blue_plus (licencia propia). Reserva: React Native con Expo. Detalle y licencias leídas en `T_apps_nativas.md`.
 
+**Paso 3 de las apps nativas (17-12-2026), plugins instalados con la licencia leída de su LICENSE [V]:**
+
+| Función | Paquete y versión | Licencia | Decisión |
+|---|---|---|---|
+| Base cifrada de la cola nativa | `@capacitor-community/sqlite` 8.1.1 | MIT (SQLCipher BSD) | Adoptado, detrás de `AlmacenSqlite` (`src/plataforma/almacen-sqlite-nativo.ts`) |
+| Ubicación puntual | `@capacitor/geolocation` 8.2.6 | MIT | Adoptado (`src/plataforma/ubicacion.ts`) |
+| Avisos locales y remotos | `@capacitor/local-notifications` 8.3.1, `@capacitor/push-notifications` 8.1.3 | MIT | Adoptados; los remotos, inertes hasta tener Firebase y APNs |
+| Lectura NFC | `@capgo/capacitor-nfc` 8.3.12 | MPL-2.0 | Admitido sin modificar (D-066), anotado en AVISOS_DE_TERCEROS.md |
+| Atestación | `@capgo/capacitor-app-attest` 8.2.21 | MPL-2.0 | Admitido sin modificar, inerte tras interruptor |
+| Kiosco Android | `@capgo/capacitor-android-kiosk` 8.3.5 | MPL-2.0 | Admitido sin modificar, inerte tras interruptor |
+| Lector de QR | `html5-qrcode` (ya adoptado, Apache-2.0) | Apache-2.0 | Se mantiene dentro del WebView: Capacitor concede la cámara al WebView (Android pide CAMERA; iPhone, NSCameraUsageDescription). Sin plugin de escáner nuevo |
+
 ## Consola de administración del cliente (D-074, 07-12-2026)
 
 Studio Admin (`arhamkhnz/next-shadcn-admin-dashboard`), MIT leída en su LICENSE el 7-12-2026: adaptar el armazón (menú, cabecera, tablas, tema) tras revisar activos y dependencias, y sin su autenticación ni sus pantallas de demostración. Shadcn UI Kit edición gratuita (`bundui/shadcn-ui-kit`), MIT leída el 7-12-2026: reserva, sin comprar la edición de pago. Shadboard, Tailwind Admin, Horizon AI, shadcnspace.com y las plantillas de Vercel: sin licencia leída, no se incorporan. shadcn.io Pro (389, 789 y 1589 dólares al año): no se compra. Detalle en `W_consola_administracion_goodbarber_y_shadcn.md`.

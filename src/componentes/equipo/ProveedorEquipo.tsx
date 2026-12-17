@@ -7,9 +7,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { Bandeja, type OperacionApartada } from "@/activos/bandeja";
-import { crearAlmacenIndexedDb } from "@/plataforma/almacen-indexeddb";
+import { crearAlmacenLocal, crearClaveLocal } from "@/plataforma/seleccion";
 import { crearBloqueoNavegador } from "@/plataforma/bloqueo";
-import { crearClaveWebCrypto } from "@/plataforma/clave-webcrypto";
 import { aErrorApi, llamar } from "@/lib/api";
 import { useConRed } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
@@ -63,7 +62,7 @@ export function ProveedorEquipo({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!activo) return;
     let vivo = true;
-    const b = Bandeja.abrir({ almacen: crearAlmacenIndexedDb({ nombre: `kanten-equipo-${usuario}` }), clave: crearClaveWebCrypto(), bloqueo: crearBloqueoNavegador(), nombre: `equipo-${usuario}` });
+    const b = Bandeja.abrir({ almacen: crearAlmacenLocal({ nombre: `kanten-equipo-${usuario}` }), clave: crearClaveLocal(), bloqueo: crearBloqueoNavegador(), nombre: `equipo-${usuario}` });
     const refrescar = async () => {
       const p = await b.pendientes();
       if (!vivo) return;

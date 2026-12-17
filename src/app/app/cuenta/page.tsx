@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import CambiarRol from "@/componentes/altas/CambiarRol";
 import Aviso from "@/componentes/ui/Aviso";
+import EnlacePruebasMovil from "@/componentes/EnlacePruebasMovil";
 import { useApp } from "@/lib/app-trabajador";
 import { useSesionLista } from "@/lib/sesion";
 
@@ -29,6 +30,7 @@ export default function Cuenta() {
   return (
     <>
       <h1>Cuenta</h1>
+      <EnlacePruebasMovil />
       <section className="tarjeta pila" aria-labelledby="h-yo">
         <h2 id="h-yo">{ficha?.nombre ?? "Mi cuenta"}</h2>
         <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "auto 1fr", gap: "6px 14px" }}>

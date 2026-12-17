@@ -61,6 +61,8 @@ function configuracionContenedor() {
     // La optimización de imágenes necesita servidor.
     images: { unoptimized: true },
     trailingSlash: true,
+    // Lo lee el código de cliente para activar los ajustes propios del contenedor (rescate de ruta, plugins).
+    env: { NEXT_PUBLIC_KANTEN_APP: "1" },
   };
   return withNextIntl(nextConfig);
 }

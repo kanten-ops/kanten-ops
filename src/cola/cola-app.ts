@@ -4,9 +4,8 @@
 //
 // Datos ficticios: el dispositivo y el trabajador son identificadores aleatorios de prueba creados
 // en este teléfono. No hay identidad real de dispositivo hasta la 1.3.
-import { crearAlmacenIndexedDb } from "../plataforma/almacen-indexeddb.ts";
+import { crearAlmacenLocal, crearClaveLocal } from "../plataforma/seleccion.ts";
 import { crearBloqueoNavegador } from "../plataforma/bloqueo.ts";
-import { crearClaveWebCrypto } from "../plataforma/clave-webcrypto.ts";
 import type { ProveedorAlmacen } from "../plataforma/tipos.ts";
 import { ColaEventos } from "./cola-eventos.ts";
 import { uuidV4 } from "./identificadores.ts";
@@ -45,12 +44,12 @@ let unica: Promise<ColaApp> | undefined;
 /** Abre la cola una sola vez por carga de la app. Solo en el cliente. */
 export function abrirColaApp(): Promise<ColaApp> {
   unica ??= (async () => {
-    const almacen = crearAlmacenIndexedDb({ nombre: "kanten-cola" });
+    const almacen = crearAlmacenLocal({ nombre: "kanten-cola" });
     const prueba = await leerPrueba(almacen);
     let actual = transporteDe(prueba.servidor);
     const cola = await ColaEventos.abrir({
       almacen,
-      clave: crearClaveWebCrypto(),
+      clave: crearClaveLocal(),
       bloqueo: crearBloqueoNavegador(),
       deviceId: prueba.deviceId,
       transporte: { enviar: (lote) => actual.enviar(lote) },
