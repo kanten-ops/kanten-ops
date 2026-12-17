@@ -9,7 +9,7 @@ import { useSearchParams } from "next/navigation";
 import Aviso from "@/componentes/ui/Aviso";
 import { useSesionLista } from "@/lib/sesion";
 import { ErrorCobro, obtenerEstado, type EstadoCobro } from "../api-facturacion";
-import { estadoLegible, nombreModulo, T } from "../textos";
+import { estadoLegible, nombreModalidad, nombreModulo, nombrePlan, T } from "../textos";
 
 const INTERVALO_MS = 2000;
 const INTENTOS_MAX = 30;
@@ -65,7 +65,9 @@ function Resultado() {
           <Aviso tipo="ok">{T.activada}</Aviso>
           <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "max-content 1fr", gap: "6px 16px" }}>
             <dt className="suave">{T.estado}</dt><dd style={{ margin: 0 }} data-testid="estado">{estadoLegible(s.estado).texto}</dd>
-            <dt className="suave">{T.centrosContratados}</dt><dd style={{ margin: 0 }} data-testid="centros">{s.centros}</dd>
+            <dt className="suave">Plan</dt><dd style={{ margin: 0 }} data-testid="plan">{nombrePlan(s.plan)}</dd>
+            <dt className="suave">{T.modalidad}</dt><dd style={{ margin: 0 }} data-testid="modalidad">{nombreModalidad(s.modalidad)}</dd>
+            <dt className="suave">{T.trabajadoresActivos}</dt><dd style={{ margin: 0 }} data-testid="trabajadores">{s.trabajadores ?? estado!.trabajadores_activos}</dd>
             <dt className="suave">{T.modulosContratados}</dt>
             <dd style={{ margin: 0 }} data-testid="modulos">{s.modulos.length > 0 ? s.modulos.map(nombreModulo).join(", ") : T.ninguno}</dd>
           </dl>

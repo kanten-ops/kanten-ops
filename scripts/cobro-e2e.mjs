@@ -7,6 +7,10 @@
 //    cobro-webhook (supabase/functions/_shared/cobro/manejadores.ts) detrás de un servidor HTTP
 //    local con las mismas rutas. Lo único que no es el código de despliegue es el envoltorio Deno y
 //    la verificación del token de Supabase Auth, que aquí se sustituye por tokens de prueba.
+//  ESTADO: adaptado al modelo por trabajador y plan SIN HABERSE EJECUTADO contra Stripe (en el entorno de construcción no hay
+//  clave de prueba: el bloque PRECIOS no usa Stripe). Hay que correrlo una vez con la clave de prueba del propietario después
+//  de ejecutar scripts/stripe-catalogo.mjs. Las comprobaciones de base de datos y de manejadores sí se prueban con node --test
+//  y pgTAP.
 //  - Stripe: la API real de pruebas (crear sesión de Checkout, cliente, suscripción, portal).
 //    Una sesión de Checkout no se puede pagar sin navegador, así que la suscripción real se crea
 //    por API con la tarjeta de prueba tok_visa, con los mismos precios del pedido.
@@ -22,10 +26,10 @@ import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { crearDbCobro } from '../supabase/functions/_shared/cobro/db.ts';
-import { abrirPortal, crearCheckout, estadoCobro, recibirWebhook } from '../supabase/functions/_shared/cobro/manejadores.ts';
+import { abrirPortal, cambiarSuscripcion, crearCheckout, estadoCobro, recibirWebhook, sincronizarAsientos } from '../supabase/functions/_shared/cobro/manejadores.ts';
 import { firmarCuerpo } from '../supabase/functions/_shared/cobro/firma_webhook.ts';
 import { crearClienteStripe } from '../supabase/functions/_shared/cobro/stripe.ts';
-import { BASE, MODULOS } from '../supabase/functions/_shared/cobro/catalogo.ts';
+import { claveAjuste, claveAsiento, claveComplemento, modulosEncendidos } from '../supabase/functions/_shared/cobro/catalogo.ts';
 
 const exec = promisify(execFile);
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -78,7 +82,8 @@ await q(`
   insert into core.tenant (id, nombre) values ('${TENANT}', 'Empresa de ensayo E2E');
   insert into auth.users (id, email) values ('${ADMIN}', 'admin-e2e@prueba.invalid'), ('${OPERARIO}', 'operario-e2e@prueba.invalid');
   insert into core.rol_usuario (user_id, tenant_id, rol) values ('${ADMIN}', '${TENANT}', 'admin_tenant'), ('${OPERARIO}', '${TENANT}', 'operario');
-  insert into core.modulo_tenant (tenant_id, modulo, activo) values ('${TENANT}', 'pases_temporales', true);`);
+  insert into core.modulo_tenant (tenant_id, modulo, activo) values ('${TENANT}', 'pases_temporales', true);
+  insert into core.trabajador (tenant_id) select '${TENANT}' from generate_series(1, 4);`);
 const modActivos = async () => (await q(`select coalesce(string_agg(modulo, ',' order by modulo), '') from core.modulo_tenant where tenant_id = '${TENANT}' and activo`));
 
 // ---- Servidor local con las rutas de las funciones -----------------------------------------------
@@ -96,6 +101,8 @@ function servidor(secretos) {
     if (req.url.startsWith('/cobro-webhook')) r = req.method === 'POST' ? await recibirWebhook(cuerpo, req.headers['stripe-signature'] ?? null, dep) : { status: 405, cuerpo: {} };
     else if (ruta === 'checkout') r = await crearCheckout(t, cuerpo ? JSON.parse(cuerpo) : null, dep);
     else if (ruta === 'portal') r = await abrirPortal(t, dep);
+    else if (ruta === 'sincronizar') r = await sincronizarAsientos(t, dep);
+    else if (ruta === 'cambiar') r = await cambiarSuscripcion(t, cuerpo ? JSON.parse(cuerpo) : null, dep);
     else if (ruta === 'estado') r = await estadoCobro(t, dep);
     else r = { status: 404, cuerpo: { error: 'ruta_desconocida' } };
     res.writeHead(r.status, { 'Content-Type': 'application/json' }).end(JSON.stringify(r.cuerpo));
@@ -116,56 +123,59 @@ const del = async (ruta) => (await fetch(`https://api.stripe.com${ruta}`, { meth
 let customer, subId;
 try {
   // 1. Sin configurar -------------------------------------------------------------------------------
-  let r = await http(URL_S, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: { centros: 2, modulos: [] } });
+  let r = await http(URL_S, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: { plan: 'esencial', modalidad: 'mensual' } });
   ok(r.status === 503 && r.j.error === 'cobro_sin_configurar' && /Cobro sin configurar/.test(r.j.mensaje), 'sin secretos, el checkout contesta 503 «Cobro sin configurar»', JSON.stringify(r));
   r = await http(URL_S, 'POST', '/cobro-webhook', { cuerpo: '{}' });
   ok(r.status === 503 && r.j.error === 'cobro_sin_configurar', 'sin secreto de webhook, el receptor contesta 503 «Cobro sin configurar»', JSON.stringify(r));
 
   // 2. Permisos del Checkout ----------------------------------------------------------------------
-  r = await http(URL_C, 'POST', '/cobro/checkout', { cuerpo: { centros: 1 } });
+  r = await http(URL_C, 'POST', '/cobro/checkout', { cuerpo: { plan: 'esencial' } });
   ok(r.status === 401, 'sin token: 401');
-  r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN-SIN-MFA', cuerpo: { centros: 1 } });
+  r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN-SIN-MFA', cuerpo: { plan: 'esencial' } });
   ok(r.status === 403 && r.j.error === 'mfa_requerida', 'administrador sin segundo factor: 403');
-  r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-OPERARIO', cuerpo: { centros: 1 } });
+  r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-OPERARIO', cuerpo: { plan: 'esencial' } });
   ok(r.status === 403 && r.j.error === 'no_es_administrador', 'un operario no puede contratar: 403');
-  r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: { centros: 2, modulos: ['inventado'] } });
-  ok(r.status === 422, 'un módulo que no existe: 422');
+  r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: { plan: 'esencial', modalidad: 'mensual', complementos: ['inventado'] } });
+  ok(r.status === 422, 'un complemento que no existe: 422');
 
   // 3. Checkout real en Stripe (modo de prueba) ----------------------------------------------------
-  const pedido = { plan: 'base', centros: 3, modulos: ['cuadrantes', 'ausencias'] };
+  // La empresa tiene 4 trabajadores activos en la base: el navegador no los envía y la función los cuenta.
+  const pedido = { plan: 'profesional', modalidad: 'mensual', complementos: ['api_webhooks'], trabajadores: 99 };
+  const total = 4 * 320 + 1900;
   r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: pedido });
   ok(r.status === 200 && /^https:\/\/checkout\.stripe\.com\//.test(r.j.url), 'se crea una sesión de Checkout real en Stripe', JSON.stringify(r));
   const sesionId = r.j.session_id;
-  ok(r.j.pedido?.total_centimos === 5100, `el total calculado es 51,00 € al mes (${r.j.pedido?.total_centimos} céntimos)`);
+  ok(r.j.pedido?.total_recurrente_centimos === total, `el total calculado es ${total / 100} € al mes (${r.j.pedido?.total_recurrente_centimos} céntimos)`);
   const ses = await stripe.get(`/v1/checkout/sessions/${sesionId}`, { expand: ['line_items'] });
   ok(ses.livemode === false && ses.mode === 'subscription' && ses.status === 'open', 'la sesión es de modo de prueba, de suscripción y está abierta');
   ok(ses.client_reference_id === TENANT && ses.metadata?.tenant_id === TENANT, 'lleva la empresa en client_reference_id y en los metadatos');
   const lineas = ses.line_items.data.map((l) => `${l.price.lookup_key}x${l.quantity}`).sort();
-  const esperadas = [BASE, MODULOS.ausencias, MODULOS.cuadrantes].map((l) => `${l.lookup_key}x3`).sort();
-  ok(JSON.stringify(lineas) === JSON.stringify(esperadas), 'las líneas son la base y cada módulo, por 3 centros', lineas.join(' '));
-  ok(ses.amount_total === 5100 + 0 && ses.currency === 'eur', `Stripe calcula el mismo total: ${ses.amount_total} ${ses.currency}`);
+  const esperadas = [`${claveAsiento('profesional', 'mensual')}x4`, `${claveComplemento('api_webhooks', 'mensual')}x1`].sort();
+  ok(JSON.stringify(lineas) === JSON.stringify(esperadas), 'las líneas son los 4 trabajadores de la base y el complemento', lineas.join(' '));
+  ok(ses.amount_total === total && ses.currency === 'eur', `Stripe calcula el mismo total: ${ses.amount_total} ${ses.currency}`);
   ok(ses.success_url?.includes('/facturacion/resultado?session_id='), 'vuelve a /facturacion/resultado');
   customer = ses.customer;
   ok(/^cus_/.test(customer ?? ''), `se creó el cliente de Stripe de la empresa (${customer})`);
   ok((await q(`select stripe_customer_id from cobro.cliente_stripe where tenant_id = '${TENANT}'`)) === customer, 'y la base lo guardó');
-  ok((await q(`select estado || '/' || centros || '/' || total_mensual_centimos from cobro.sesion_checkout where stripe_session_id = '${sesionId}'`)) === 'abierta/3/5100', 'la sesión queda registrada como abierta');
-  r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: { centros: 1, modulos: [] } });
-  ok(r.status === 200 && (await stripe.get(`/v1/checkout/sessions/${r.j.session_id}`, { expand: ['line_items'] })).line_items.data.some((l) => l.price.lookup_key === 'kanten_ajuste_minimo_centimo' && l.quantity === 4000), 'un pedido de un centro añade la línea de ajuste hasta la mínima de 49 €');
+  ok((await q(`select estado || '/' || trabajadores || '/' || total_mensual_centimos from cobro.sesion_checkout where stripe_session_id = '${sesionId}'`)) === `abierta/4/${total}`, 'la sesión queda registrada como abierta');
+  r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: { plan: 'esencial', modalidad: 'mensual' } });
+  ok(r.status === 200 && (await stripe.get(`/v1/checkout/sessions/${r.j.session_id}`, { expand: ['line_items'] })).line_items.data.some((l) => l.price.lookup_key === claveAjuste('mensual') && l.quantity === 1500 - 4 * 149), 'un pedido pequeño añade la línea de ajuste hasta la mínima de 15 €');
   ok((await q(`select count(*) from cobro.cliente_stripe where tenant_id = '${TENANT}'`)) === '1', 'y no se duplica el cliente de Stripe');
 
   // 4. Suscripción real (tarjeta de prueba) y webhook firmado ---------------------------------------
-  const precios = await stripe.get('/v1/prices', { lookup_keys: [BASE.lookup_key, MODULOS.cuadrantes.lookup_key, MODULOS.ausencias.lookup_key], limit: 10 });
+  const precios = await stripe.get('/v1/prices', { lookup_keys: [claveAsiento('profesional', 'mensual'), claveComplemento('api_webhooks', 'mensual'), claveAsiento('esencial', 'mensual'), claveAjuste('mensual')], limit: 10 });
   const porClave = Object.fromEntries(precios.data.map((p) => [p.lookup_key, p.id]));
   // Tarjeta de prueba de Stripe (token tok_visa): no se mueve dinero real.
   const pm = await stripe.post('/v1/payment_methods', { type: 'card', card: { token: 'tok_visa' } });
   await stripe.post(`/v1/payment_methods/${pm.id}/attach`, { customer });
   const sub = await stripe.post('/v1/subscriptions', {
     customer, default_payment_method: pm.id,
-    items: [BASE, MODULOS.cuadrantes, MODULOS.ausencias].map((l) => ({ price: porClave[l.lookup_key], quantity: 3 })),
+    items: [{ price: porClave[claveAsiento('profesional', 'mensual')], quantity: 4 }, { price: porClave[claveComplemento('api_webhooks', 'mensual')], quantity: 1 }],
     metadata: { tenant_id: TENANT },
   }, `e2e-${randomUUID()}`);
   subId = sub.id;
   ok(sub.livemode === false && sub.status === 'active', `Stripe crea la suscripción real de prueba ${subId} (${sub.status})`);
+  const modulosPlan = (plan, c = []) => [...new Set([...modulosEncendidos(plan, c), 'pases_temporales'])].sort().join(',');
 
   let reloj = Math.floor(Date.now() / 1000);
   const evento = (tipo, objeto, extra = {}) => ({ id: `evt_e2e_${randomBytes(8).toString('hex')}`, object: 'event', type: tipo, created: ++reloj, livemode: false, data: { object: objeto }, ...extra });
@@ -191,9 +201,9 @@ try {
   // Firma buena: se aplica.
   r = await enviar(evCreado);
   ok(r.status === 200 && r.j.resultado === 'aplicado', 'el evento firmado se aplica', JSON.stringify(r));
-  ok((await modActivos()) === 'ausencias,cuadrantes,pases_temporales', 'la empresa queda con sus módulos activos (más el del contrato)', await modActivos());
-  ok((await q(`select estado || '/' || centros || '/' || array_to_string(modulos, ',') || '/' || total_mensual_centimos from cobro.suscripcion where tenant_id = '${TENANT}'`)) === 'active/3/ausencias,cuadrantes/5100', 'la suscripción local: active, 3 centros, sus módulos y 51,00 €');
-  ok((await q(`select app.modulo_activo_en('${TENANT}', 'cuadrantes') and app.modulo_activo_en('${TENANT}', 'ausencias') and not app.modulo_activo_en('${TENANT}', 'placas_nfc')`)) === 't', 'app.modulo_activo_en lo confirma');
+  ok((await modActivos()) === modulosPlan('profesional', ['api_webhooks']), 'la empresa queda con los módulos de Profesional y del complemento (más el del contrato)', await modActivos());
+  ok((await q(`select estado || '/' || trabajadores || '/' || plan || '/' || modalidad || '/' || total_mensual_centimos from cobro.suscripcion where tenant_id = '${TENANT}'`)) === `active/4/profesional/mensual/${total}`, 'la suscripción local: active, 4 trabajadores, plan y modalidad');
+  ok((await q(`select app.modulo_activo_en('${TENANT}', 'cuadrantes') and app.modulo_activo_en('${TENANT}', 'ausencias') and app.modulo_activo_en('${TENANT}', 'api_webhooks') and not app.modulo_activo_en('${TENANT}', 'placas_nfc')`)) === 't', 'app.modulo_activo_en lo confirma');
   const huella = async () => q(`select md5(coalesce((select row(s.*)::text from cobro.suscripcion s where tenant_id = '${TENANT}'), '') || (select string_agg(modulo || activo::text, ',' order by modulo) from core.modulo_tenant where tenant_id = '${TENANT}') || (select count(*) from ledger.auditoria_admin where tenant_id = '${TENANT}')::text)`);
   const h1 = await huella();
   const nAud1 = await q(`select count(*) from ledger.auditoria_admin where tenant_id = '${TENANT}' and accion like 'cobro.%'`);
@@ -219,7 +229,7 @@ try {
   r = await enviar(evento('checkout.session.completed', ses));
   ok(r.j.resultado === 'sesion_actualizada' && (await q(`select estado from cobro.sesion_checkout where stripe_session_id = '${sesionId}'`)) === 'completada', 'checkout.session.completed marca la sesión como completada');
   r = await http(URL_C, 'GET', '/cobro/estado', { token: 'TOKEN-ADMIN' });
-  ok(r.status === 200 && r.j.suscripcion?.estado === 'active' && r.j.suscripcion.centros === 3 && r.j.modulos_activos.includes('cuadrantes') && r.j.cobro_configurado === true, 'GET /estado devuelve lo que pintará la pantalla de resultado', JSON.stringify(r.j));
+  ok(r.status === 200 && r.j.suscripcion?.estado === 'active' && r.j.suscripcion.trabajadores === 4 && r.j.plan === 'profesional' && r.j.modulos_activos.includes('cuadrantes') && r.j.cobro_configurado === true, 'GET /estado devuelve lo que pintará la pantalla de resultado', JSON.stringify(r.j));
   r = await http(URL_C, 'GET', '/cobro/estado', { token: 'TOKEN-OPERARIO' });
   ok(r.status === 403, 'un operario no ve el estado de cobro');
 
@@ -229,17 +239,25 @@ try {
   r = await http(URL_C, 'POST', '/cobro/portal', { token: 'TOKEN-ADMIN', cuerpo: {} });
   ok(r.status === 200 && /^https:\/\/billing\.stripe\.com\//.test(r.j.url), 'el portal de cliente se abre con una sesión real de Stripe', JSON.stringify(r));
 
-  // 5. Cambios: se quita un módulo en Stripe y el evento lo apaga ------------------------------------
+  // 5. Asientos y cambio de plan ----------------------------------------------------------------------
+  await q(`insert into core.trabajador (tenant_id) select '${TENANT}' from generate_series(1, 3)`);
+  ok((await q(`select pendiente from cobro.cola_asientos where tenant_id = '${TENANT}'`)) === 't', 'dar de alta a tres trabajadores deja los asientos pendientes');
+  r = await http(URL_C, 'POST', '/cobro/sincronizar', { token: 'TOKEN-ADMIN', cuerpo: {} });
+  ok(r.status === 200 && r.j.sincronizado === true && r.j.trabajadores === 7, 'sincronizar sube a 7 trabajadores en la suscripción real de Stripe', JSON.stringify(r));
   const sub2 = await stripe.get(`/v1/subscriptions/${subId}`);
-  const itemAus = sub2.items.data.find((i) => i.price.lookup_key === MODULOS.ausencias.lookup_key);
-  await del(`/v1/subscription_items/${itemAus.id}`);
+  ok(sub2.items.data.find((i) => i.price.lookup_key === claveAsiento('profesional', 'mensual')).quantity === 7, 'Stripe tiene 7 asientos');
+  ok((await q(`select pendiente from cobro.cola_asientos where tenant_id = '${TENANT}'`)) === 'f', 'y la cola queda al día');
+  r = await http(URL_C, 'POST', '/cobro/cambiar', { token: 'TOKEN-ADMIN', cuerpo: { plan: 'esencial', modalidad: 'mensual', complementos: [] } });
+  ok(r.status === 409 && r.j.error === 'permanencia', 'en los primeros 6 meses no se baja de plan ni se quitan complementos', JSON.stringify(r));
+  r = await http(URL_C, 'POST', '/cobro/cambiar', { token: 'TOKEN-ADMIN', cuerpo: { plan: 'completo', modalidad: 'anual', complementos: ['api_webhooks'] } });
+  ok(r.status === 200, 'subir a Completo anual es posible y Stripe lo acepta', JSON.stringify(r));
   const sub3 = await stripe.get(`/v1/subscriptions/${subId}`);
   const evUpd = evento('customer.subscription.updated', sub3);
   r = await enviar(evUpd);
-  ok(r.j.resultado === 'aplicado' && (await modActivos()) === 'cuadrantes,pases_temporales', 'quitar «ausencias» en Stripe apaga ese módulo y deja cuadrantes y el del contrato', await modActivos());
+  ok(r.j.resultado === 'aplicado' && (await modActivos()) === modulosPlan('completo', ['api_webhooks']), 'el evento de Stripe aplica el plan Completo y enciende sus módulos', await modActivos());
   // Orden: un evento anterior llega tarde.
   r = await enviar({ ...evento('customer.subscription.updated', sub), created: evUpd.created - 100, id: `evt_e2e_${randomBytes(8).toString('hex')}` });
-  ok(r.j.resultado === 'obsoleto' && (await modActivos()) === 'cuadrantes,pases_temporales', 'un evento más viejo que el último aplicado se descarta (obsoleto)');
+  ok(r.j.resultado === 'obsoleto' && (await modActivos()) === modulosPlan('completo', ['api_webhooks']), 'un evento más viejo que el último aplicado se descarta (obsoleto)');
   // Producción: se rechaza.
   r = await enviar(evento('customer.subscription.updated', sub3, { livemode: true }));
   ok(r.status === 400 && r.j.error === 'solo_modo_de_prueba', 'un evento con livemode true se rechaza');
@@ -249,14 +267,14 @@ try {
   const sub4 = await stripe.get(`/v1/subscriptions/${subId}`);
   ok(sub4.status === 'canceled', 'Stripe cancela la suscripción de prueba');
   r = await enviar(evento('customer.subscription.deleted', sub4));
-  ok(r.j.resultado === 'aplicado' && (await modActivos()) === 'pases_temporales', 'customer.subscription.deleted apaga los módulos del cobro y respeta el del contrato', await modActivos());
+  ok(r.j.resultado === 'aplicado' && (await modActivos()) === modulosPlan('gratis'), 'customer.subscription.deleted devuelve la empresa a Gratis, apaga los módulos de pago y respeta el del contrato', await modActivos());
   ok((await q(`select estado from cobro.suscripcion where tenant_id = '${TENANT}'`)) === 'canceled', 'la suscripción local queda cancelada');
   ok((await q(`select (ledger.verificar_auditoria('${TENANT}')) ->> 'ok'`)) === 'true', 'la cadena de auditoría sigue verificando');
   r = await http(URL_C, 'GET', '/cobro/estado', { token: 'TOKEN-ADMIN' });
   ok(r.j.suscripcion?.estado === 'canceled', 'el estado muestra la cancelación');
-  r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: { centros: 1, modulos: [] } });
+  r = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: { plan: 'esencial', modalidad: 'mensual' } });
   ok(r.status === 200, 'tras cancelar se puede volver a contratar (la misma petición repetida devuelve la misma sesión, sin error)', JSON.stringify(r));
-  const r2 = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: { centros: 1, modulos: [] } });
+  const r2 = await http(URL_C, 'POST', '/cobro/checkout', { token: 'TOKEN-ADMIN', cuerpo: { plan: 'esencial', modalidad: 'mensual' } });
   ok(r2.status === 200 && r2.j.session_id === r.j.session_id, 'pulsar «Contratar» dos veces seguidas devuelve la misma sesión de Checkout');
   subId = null;
 } finally {

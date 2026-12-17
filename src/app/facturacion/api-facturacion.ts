@@ -3,23 +3,53 @@
 // proveedor de sesión de la aplicación (src/lib/sesion.tsx).
 import type { ClienteKanten } from "@/lib/supabase";
 
+export interface SuscripcionEstado {
+  estado: string;
+  plan: string;
+  modalidad: string;
+  origen: "suscripcion" | "prepago";
+  trabajadores: number | null;
+  complementos: string[];
+  modulos: string[];
+  total_mensual_centimos: number;
+  moneda: string;
+  periodo_inicio: string | null;
+  periodo_fin: string | null;
+  cancelar_al_final: boolean;
+  permanencia_hasta: string | null;
+}
+
 export interface EstadoCobro {
   tenant_id: string;
-  suscripcion: {
-    estado: string;
-    plan: string;
-    centros: number;
-    modulos: string[];
-    total_mensual_centimos: number;
-    moneda: string;
-    periodo_inicio: string | null;
-    periodo_fin: string | null;
-    cancelar_al_final: boolean;
-  } | null;
+  mercado: string;
+  plan: string;
+  plan_fuente: string | null;
+  modalidad: string | null;
+  /** Trabajadores activos y centros, contados en la base de datos. */
+  trabajadores_activos: number;
+  centros: number;
+  tope_trabajadores: number | null;
+  max_centros: number | null;
+  suscripcion: SuscripcionEstado | null;
   tiene_cliente: boolean;
-  ultima_sesion: { estado: string; centros: number; modulos: string[]; total_mensual_centimos: number; creada_en: string } | null;
+  ultima_sesion: { estado: string; plan: string; modalidad: string; trabajadores: number | null; instalacion: string | null; complementos: string[]; total_mensual_centimos: number; total_unico_centimos: number; creada_en: string } | null;
+  asientos_pendientes: boolean;
   modulos_activos: string[];
   cobro_configurado: boolean;
+}
+
+export interface PeticionContratar {
+  plan: string;
+  modalidad: string;
+  instalacion?: string;
+  complementos: string[];
+}
+
+export interface ResultadoSincronizacion {
+  sincronizado: boolean;
+  motivo?: string;
+  trabajadores?: number;
+  mensaje?: string;
 }
 
 export class ErrorCobro extends Error {
@@ -57,6 +87,19 @@ async function pedir<T>(cliente: ClienteKanten, ruta: string, metodo: "GET" | "P
 }
 
 export const obtenerEstado = (c: ClienteKanten) => pedir<EstadoCobro>(c, "estado", "GET");
-export const abrirCheckout = (c: ClienteKanten, pedido: { plan: "base"; centros: number; modulos: string[] }) =>
+/** Los trabajadores no se envían: los cuenta el servidor en la base de datos. */
+export const abrirCheckout = (c: ClienteKanten, pedido: PeticionContratar) =>
   pedir<{ url: string; session_id: string }>(c, "checkout", "POST", pedido);
+export const cambiarPlan = (c: ClienteKanten, pedido: Omit<PeticionContratar, "instalacion">) =>
+  pedir<{ ok: boolean; aviso?: string }>(c, "cambiar", "POST", pedido);
+export const cancelarSuscripcion = (c: ClienteKanten, reanudar = false) =>
+  pedir<{ ok: boolean; fin?: string | null; por_permanencia?: boolean; aviso?: string }>(c, "cancelar", "POST", { reanudar });
 export const abrirPortal = (c: ClienteKanten) => pedir<{ url: string }>(c, "portal", "POST", {});
+/** Deja los asientos de la suscripción al día. Falla suavemente: nunca lanza por falta de Stripe o de suscripción. */
+export async function sincronizarAsientosSuave(c: ClienteKanten): Promise<ResultadoSincronizacion> {
+  try {
+    return await pedir<ResultadoSincronizacion>(c, "sincronizar", "POST", {});
+  } catch {
+    return { sincronizado: false, motivo: "no_disponible" };
+  }
+}

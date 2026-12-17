@@ -39,7 +39,7 @@ do $$ declare i int; k int; begin
 SQL
 CAB="$("${P[@]}" -d origen -At -c "select (ledger.publicar_cabecera(md5('t0')::uuid, 'copia-externa') - 'tenant_id')::text")"
 ORIGEN_OK="$("${P[@]}" -d origen -At -c "select ledger.verificar_cadena(md5('t0')::uuid) ->> 'ultimo_hash'")"
-"$BIN/pg_dump" -h "$WORK" -p "$PORT" -U postgres -Fc -n app -n core -n secure -n ledger -n altas -d origen -f "$WORK/copia.dump"
+"$BIN/pg_dump" -h "$WORK" -p "$PORT" -U postgres -Fc -n app -n core -n secure -n ledger -n altas -n cobro -d origen -f "$WORK/copia.dump"
 "$BIN/pg_restore" -h "$WORK" -p "$PORT" -U postgres --no-owner --disable-triggers -d copia "$WORK/copia.dump" 2>"$WORK/rest.err" || true
 grep -i -E 'error' "$WORK/rest.err" | grep -v -E 'already exists|schema "public"' && fallo "la restauración dio errores" || true
 

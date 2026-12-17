@@ -7,26 +7,46 @@
 // Las versiones de las dependencias son una propuesta [NV] que hay que fijar al desplegar.
 //
 // Rutas (todas con el token del usuario en Authorization: Bearer):
-//   POST /checkout   {plan, centros, modulos[]}  ->  {url, session_id, pedido}
+//   POST /checkout   {plan, modalidad, instalacion?, complementos[]}  ->  {url, session_id, pedido}
+//                    (los trabajadores los cuenta la base de datos, no el navegador)
+//   POST /cambiar    {plan, modalidad, complementos[]}  cambia una suscripción vigente (el plan lo aplica el webhook)
+//   POST /cancelar   {reanudar?}  cancela al final del periodo, respetando la permanencia, o la reanuda
+//   POST /sincronizar                            ->  deja los asientos de Stripe al día con los trabajadores activos
+//                                                    (falla suavemente: 200 con sincronizado:false y su motivo)
+//   POST /sincronizar-pendientes                 ->  para el planificador; cabecera x-kanten-cron con KANTEN_COBRO_CRON_SECRET
 //   POST /portal                                 ->  {url}
 //   GET  /estado                                 ->  estado de cobro de la empresa
 //
 // Secretos de la función (fuera del repositorio): KANTEN_COBRO_DB_URL (rol kanten_cobro),
 // STRIPE_SECRET_KEY (clave de prueba), STRIPE_WEBHOOK_SECRET, KANTEN_APP_URL (origen público
-// de la aplicación) y, si se quiere, STRIPE_PORTAL_CONFIG. SUPABASE_URL y SUPABASE_ANON_KEY
+// de la aplicación), KANTEN_COBRO_CRON_SECRET (planificador) y, si se quiere, STRIPE_PORTAL_CONFIG. Cada
+// entidad vendedora adicional usa STRIPE_SECRET_KEY_<ALIAS> y STRIPE_WEBHOOK_SECRET_<ALIAS>. SUPABASE_URL y SUPABASE_ANON_KEY
 // los pone Supabase. Sin los de Stripe la función contesta 503 «Cobro sin configurar».
 
 import postgres from 'npm:postgres@3.4.5';
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import { crearDbCobro } from '../_shared/cobro/db.ts';
-import { abrirPortal, crearCheckout, estadoCobro, type Dependencias, type Usuario } from '../_shared/cobro/manejadores.ts';
+import { DATOS } from '../_shared/cobro/catalogo.ts';
+import {
+  abrirPortal, cambiarSuscripcion, cancelarSuscripcion, crearCheckout, estadoCobro, sincronizarAsientos, sincronizarPendientes,
+  type Dependencias, type Secretos, type Usuario,
+} from '../_shared/cobro/manejadores.ts';
 
-const secretos = {
+const secretos: Secretos = {
   STRIPE_SECRET_KEY: Deno.env.get('STRIPE_SECRET_KEY'),
   STRIPE_WEBHOOK_SECRET: Deno.env.get('STRIPE_WEBHOOK_SECRET'),
   KANTEN_APP_URL: Deno.env.get('KANTEN_APP_URL'),
   STRIPE_PORTAL_CONFIG: Deno.env.get('STRIPE_PORTAL_CONFIG'),
+  KANTEN_COBRO_CRON_SECRET: Deno.env.get('KANTEN_COBRO_CRON_SECRET'),
 };
+// Una cuenta de cobro por entidad vendedora (alias de cobro.mercado.cuenta_cobro).
+for (const m of DATOS.mercados) {
+  if (m.cuenta_cobro === 'principal') continue;
+  for (const base of ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET']) {
+    const nombre = `${base}_${m.cuenta_cobro.toUpperCase()}`;
+    secretos[nombre] = Deno.env.get(nombre);
+  }
+}
 const sql = postgres(Deno.env.get('KANTEN_COBRO_DB_URL') ?? '', { prepare: false, max: 3 });
 const auth = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '');
 
@@ -53,7 +73,7 @@ const dep: Dependencias = {
 const origen = (secretos.KANTEN_APP_URL ?? '').replace(/\/+$/, '');
 const cors = {
   'Access-Control-Allow-Origin': origen || 'null',
-  'Access-Control-Allow-Headers': 'authorization, content-type',
+  'Access-Control-Allow-Headers': 'authorization, content-type, x-kanten-cron',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Vary': 'Origin',
 };
@@ -69,6 +89,22 @@ Deno.serve(async (req) => {
     if (ruta === 'checkout' && req.method === 'POST') {
       const cuerpo = await req.json().catch(() => null);
       const r = await crearCheckout(token, cuerpo, dep);
+      return json(r.status, r.cuerpo);
+    }
+    if (ruta === 'cambiar' && req.method === 'POST') {
+      const r = await cambiarSuscripcion(token, await req.json().catch(() => null), dep);
+      return json(r.status, r.cuerpo);
+    }
+    if (ruta === 'cancelar' && req.method === 'POST') {
+      const r = await cancelarSuscripcion(token, await req.json().catch(() => null), dep);
+      return json(r.status, r.cuerpo);
+    }
+    if (ruta === 'sincronizar' && req.method === 'POST') {
+      const r = await sincronizarAsientos(token, dep);
+      return json(r.status, r.cuerpo);
+    }
+    if (ruta === 'sincronizar-pendientes' && req.method === 'POST') {
+      const r = await sincronizarPendientes(req.headers.get('x-kanten-cron'), dep);
       return json(r.status, r.cuerpo);
     }
     if (ruta === 'portal' && req.method === 'POST') {

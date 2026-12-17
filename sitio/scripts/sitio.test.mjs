@@ -50,11 +50,33 @@ test("el detector de términos vigilados encuentra lo prohibido y no da falsos p
   assert.deepEqual(buscar("<p>No certifica el cumplimiento; certificaciones previstas</p>"), []);
 });
 
-test("precios de ejemplo: el ejemplo de 12 centros y 60 trabajadores", async () => {
+test("precios de ejemplo: tres planes por trabajador, mínimos, modalidades, instalación y complementos", async () => {
   const datos = JSON.parse(readFileSync(join(SITIO, "src/datos/precios.json"), "utf8"));
   assert.match(datos.aviso, /Precios de ejemplo de la maqueta, sin compromiso/);
-  const porCentro = datos.base.precioCentroMes + datos.modulos.filter((m) => datos.ejemplo.modulos.includes(m.id)).reduce((s, m) => s + m.precioCentroMes, 0);
-  assert.equal(porCentro * datos.ejemplo.centros, 168);
+  assert.match(datos.iva, /sin IVA/);
+  assert.deepEqual(datos.planes.map((p) => p.id), ["gratis", "esencial", "profesional", "completo"]);
+  assert.deepEqual(datos.planes.map((p) => p.precioTrabajadorMes), [0, 1.49, 3.2, 5.2]);
+  assert.deepEqual(datos.minimoMes, { esencial: 15, profesional: 29, completo: 29 });
+  assert.equal(datos.planes[0].trabajadoresMax, 5);
+  assert.equal(datos.planes[0].centrosMax, 1);
+  assert.equal(datos.modalidades.find((m) => m.id === "anual").mesesPagados, 10);
+  assert.equal(datos.modalidades.find((m) => m.id === "trienal").mesesPagados, 27);
+  assert.deepEqual(datos.complementos.map((c) => c.precioMes), [19, 9, 9]);
+  assert.ok(!("base" in datos) && !("modulos" in datos), "no quedan las cifras antiguas por centro");
+  const { calcular } = await import("../src/lib/calculo.ts");
+  // 60 trabajadores en Profesional mensual: 60 × 3,20 = 192 €; anual: 10 meses por 12; trienal: 27 por 36.
+  assert.equal(calcular(datos, "profesional", "mensual", 60, []).total, 192);
+  assert.equal(calcular(datos, "profesional", "anual", 60, []).total, 1920);
+  assert.equal(calcular(datos, "profesional", "anual", 60, []).porMes, 160);
+  assert.equal(Math.round(calcular(datos, "completo", "trienal", 10, []).total * 100), 10 * 520 * 27);
+  // Mínimos: 3 trabajadores en Esencial pagan 15 €; en Profesional y Completo, 29 €.
+  assert.equal(calcular(datos, "esencial", "mensual", 3, []).total, 15);
+  assert.equal(calcular(datos, "profesional", "mensual", 1, []).total, 29);
+  assert.equal(calcular(datos, "completo", "anual", 1, []).total, 290);
+  // Complementos e instalación.
+  assert.equal(calcular(datos, "esencial", "mensual", 20, ["api_webhooks", "firma_avanzada"]).total, 20 * 1.49 + 19 + 9);
+  assert.equal(calcular(datos, "profesional", "anual", 35, [], "guiada").instalacion, 149 + 15 * 2);
+  assert.equal(calcular(datos, "profesional", "mensual", 35, [], "guiada").instalacion, 0, "la mensual no incluye instalación");
 });
 
 test("ningún texto ni componente escribe a mano el nombre provisional", () => {

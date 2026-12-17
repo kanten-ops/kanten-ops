@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "nota": "ÚNICO archivo de datos de planes, modalidades, paquetes de instalación, complementos y listas de precios por mercado. Lo leen el catálogo de cobro (catalogo.ts), el guion de Stripe (scripts/stripe-catalogo.mjs), las pantallas de facturación y el generador de la semilla de la base de datos (scripts/cobro-semilla.mjs). Para cambiar un precio se edita aquí y se regenera la semilla; una prueba comprueba que la migración 20270105000100 la contiene tal cual. Importes en céntimos de la moneda del mercado, sin impuestos.",
+  "decision": "Decisión del propietario del 2026-12-17: precio por trabajador activo y mes en tres planes, mercado España y Europa en euros, sin IVA (el IVA se calcula aparte).",
+  "mercados": [
+    {
+      "id": "es_europa",
+      "nombre": "España y Europa",
+      "region": "Europa",
+      "paises": ["ES", "AT", "BE", "BG", "CY", "DE", "EE", "FI", "FR", "GR", "HR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK"],
+      "por_defecto": true,
+      "moneda": "eur",
+      "impuesto": { "nombre": "IVA", "tratamiento": "excluido", "nota": "Los importes van sin IVA; el IVA se calcula aparte según el país y el tipo de cliente." },
+      "entidad_vendedora": "Entidad vendedora de España y Europa (por definir)",
+      "cuenta_cobro": "principal",
+      "estado": "activo"
+    },
+    {
+      "id": "colombia",
+      "nombre": "Colombia",
+      "region": "Latinoamérica",
+      "paises": ["CO"],
+      "por_defecto": false,
+      "moneda": "cop",
+      "impuesto": { "nombre": "IVA", "tratamiento": "por_definir", "nota": "Pendiente del estudio de mercado y de la sociedad vendedora." },
+      "entidad_vendedora": null,
+      "cuenta_cobro": "colombia",
+      "estado": "sin_precios"
+    },
+    {
+      "id": "mexico",
+      "nombre": "México",
+      "region": "Latinoamérica",
+      "paises": ["MX"],
+      "por_defecto": false,
+      "moneda": "mxn",
+      "impuesto": { "nombre": "IVA", "tratamiento": "por_definir", "nota": "Pendiente del estudio de mercado y de la sociedad vendedora." },
+      "entidad_vendedora": null,
+      "cuenta_cobro": "mexico",
+      "estado": "sin_precios"
+    },
+    {
+      "id": "estados_unidos",
+      "nombre": "Estados Unidos",
+      "region": "América del Norte",
+      "paises": ["US"],
+      "por_defecto": false,
+      "moneda": "usd",
+      "impuesto": { "nombre": "Sales tax", "tratamiento": "por_definir", "nota": "Pendiente del estudio de mercado y de la sociedad vendedora." },
+      "entidad_vendedora": null,
+      "cuenta_cobro": "estados_unidos",
+      "estado": "sin_precios"
+    }
+  ],
+  "planes": [
+    {
+      "id": "gratis",
+      "nombre": "Gratis",
+      "orden": 0,
+      "de_pago": false,
+      "equivale_a": "esencial",
+      "hereda": null,
+      "max_trabajadores": 5,
+      "max_centros": 1,
+      "busqueda_externa": false,
+      "fotos_dias": 90,
+      "resumen": "Para probar con un equipo pequeño, sin tarjeta.",
+      "incluye": [
+        "Hasta 5 trabajadores activos y 1 centro",
+        "Las funciones del plan Esencial",
+        "Fotos de fichaje conservadas 90 días",
+        "Asistente básico sobre la base de conocimiento propia, sin búsqueda externa",
+        "Sin suscripción ni tarjeta"
+      ],
+      "modulos": []
+    },
+    {
+      "id": "esencial",
+      "nombre": "Esencial",
+      "orden": 1,
+      "de_pago": true,
+      "equivale_a": null,
+      "hereda": null,
+      "max_trabajadores": null,
+      "max_centros": null,
+      "busqueda_externa": false,
+      "fotos_dias": null,
+      "resumen": "El fichaje y el registro de la jornada.",
+      "incluye": [
+        "Fichaje: QR, GPS, foto, PIN y llave del teléfono",
+        "Registro íntegro de la jornada",
+        "Informes y acceso del equipo",
+        "Base de conocimiento propia y asistente básico"
+      ],
+      "modulos": [
+        { "modulo": "metodos_fichaje", "modo": "encendido" },
+        { "modulo": "base_conocimiento", "modo": "encendido" },
+        { "modulo": "asistente_ia", "modo": "encendido" }
+      ]
+    },
+    {
+      "id": "profesional",
+      "nombre": "Profesional",
+      "orden": 2,
+      "de_pago": true,
+      "equivale_a": null,
+      "hereda": "esencial",
+      "max_trabajadores": null,
+      "max_centros": null,
+      "busqueda_externa": false,
+      "fotos_dias": null,
+      "resumen": "Planificación, ausencias y nómina.",
+      "incluye": [
+        "Todo lo de Esencial",
+        "Ausencias y saldos",
+        "Cuadrantes y plantillas",
+        "Ofertas e intercambios de turno",
+        "Nómina: cierre mensual, hojas firmables, documentos y exportación a la gestoría",
+        "Equipo: tareas, avisos y chat"
+      ],
+      "modulos": [
+        { "modulo": "ausencias", "modo": "encendido" },
+        { "modulo": "cuadrantes", "modo": "encendido" },
+        { "modulo": "ofertas_turno", "modo": "encendido" },
+        { "modulo": "cierre_nomina", "modo": "encendido" },
+        { "modulo": "firma_hojas", "modo": "encendido" },
+        { "modulo": "documentos_empleado", "modo": "encendido" },
+        { "modulo": "equipo", "modo": "encendido" }
+      ]
+    },
+    {
+      "id": "completo",
+      "nombre": "Completo",
+      "orden": 3,
+      "de_pago": true,
+      "equivale_a": null,
+      "hereda": "profesional",
+      "max_trabajadores": null,
+      "max_centros": null,
+      "busqueda_externa": true,
+      "fotos_dias": null,
+      "resumen": "Operaciones de campo y control reforzado.",
+      "incluye": [
+        "Todo lo de Profesional",
+        "Rondas de vigilancia",
+        "Control de activos",
+        "Partes de visita con informe al cliente",
+        "Rentabilidad por cliente",
+        "Placas NFC, acceso reforzado y pases temporales",
+        "Búsqueda externa del asistente, con límite diario"
+      ],
+      "modulos": [
+        { "modulo": "rondas", "modo": "encendido" },
+        { "modulo": "activos", "modo": "encendido" },
+        { "modulo": "visitas", "modo": "encendido" },
+        { "modulo": "rentabilidad", "modo": "encendido" },
+        { "modulo": "placas_nfc", "modo": "encendido" },
+        { "modulo": "pases_temporales", "modo": "encendido" },
+        { "modulo": "dispositivo_registrado_obligatorio", "modo": "disponible" }
+      ]
+    }
+  ],
+  "modalidades": [
+    {
+      "id": "mensual",
+      "nombre": "Mensual",
+      "descripcion": "Autogestionada, sin instalación y con contrato mínimo de 6 meses. Solo para Esencial y Profesional.",
+      "pago": "suscripcion",
+      "intervalo": "month",
+      "meses_cubiertos": 1,
+      "meses_pagados": 1,
+      "descuento_pct": 0,
+      "permanencia_meses": 6,
+      "planes": ["esencial", "profesional"],
+      "instalacion": false,
+      "factura": "Una factura cada mes."
+    },
+    {
+      "id": "anual",
+      "nombre": "Anual prepagada",
+      "descripcion": "Se pagan 10 meses por 12, en una sola factura al año.",
+      "pago": "suscripcion",
+      "intervalo": "year",
+      "meses_cubiertos": 12,
+      "meses_pagados": 10,
+      "descuento_pct": null,
+      "permanencia_meses": 0,
+      "planes": ["esencial", "profesional", "completo"],
+      "instalacion": true,
+      "factura": "Una sola factura al año."
+    },
+    {
+      "id": "trienal",
+      "nombre": "Trienal prepagada",
+      "descripcion": "25 % de descuento sobre doce meses por tres años, en un único pago. Cubre el número de trabajadores contratado.",
+      "pago": "prepago",
+      "intervalo": null,
+      "meses_cubiertos": 36,
+      "meses_pagados": 27,
+      "descuento_pct": 25,
+      "permanencia_meses": 0,
+      "planes": ["esencial", "profesional", "completo"],
+      "instalacion": true,
+      "factura": "Una sola factura por los tres años."
+    }
+  ],
+  "instalacion": [
+    {
+      "id": "autoservicio",
+      "nombre": "Autoservicio",
+      "descripcion": "Alta en línea, importación por Excel y guías.",
+      "incluye": ["Alta en línea", "Importación de la plantilla por Excel", "Guías de uso"],
+      "trabajadores_incluidos": null,
+      "maximo_trabajadores": null,
+      "a_presupuesto": false
+    },
+    {
+      "id": "guiada",
+      "nombre": "Guiada",
+      "descripcion": "Configuración de sedes y turnos, carga de la plantilla y una hora de formación a distancia.",
+      "incluye": ["Configuración de sedes y turnos", "Carga de la plantilla", "Una hora de formación a distancia"],
+      "trabajadores_incluidos": 20,
+      "maximo_trabajadores": null,
+      "a_presupuesto": false
+    },
+    {
+      "id": "completa",
+      "nombre": "Completa",
+      "descripcion": "Todo lo de la guiada, con importación de historial, tres sesiones de formación y revisión a los 30 días.",
+      "incluye": ["Todo lo de la instalación guiada", "Importación de historial", "Tres sesiones de formación", "Revisión a los 30 días"],
+      "trabajadores_incluidos": 50,
+      "maximo_trabajadores": 50,
+      "a_presupuesto": false
+    },
+    {
+      "id": "presencial",
+      "nombre": "Presencial",
+      "descripcion": "Visita en el centro, a presupuesto.",
+      "incluye": ["Visita en el centro", "Alcance acordado por escrito"],
+      "trabajadores_incluidos": null,
+      "maximo_trabajadores": null,
+      "a_presupuesto": true
+    }
+  ],
+  "complementos": [
+    {
+      "id": "api_webhooks",
+      "nombre": "API con claves y webhooks",
+      "descripcion": "Claves de acceso a la API y avisos por webhook a los sistemas de la empresa.",
+      "modulos": [{ "modulo": "api_webhooks", "modo": "encendido" }]
+    },
+    {
+      "id": "conector_gestoria",
+      "nombre": "Conector y exportaciones a gestoría",
+      "descripcion": "Perfiles de exportación editables para el programa de la gestoría.",
+      "modulos": [{ "modulo": "conector_gestoria", "modo": "encendido" }]
+    },
+    {
+      "id": "firma_avanzada",
+      "nombre": "Firma electrónica avanzada de documentos",
+      "descripcion": "Firma avanzada de documentos de la empresa, con orden de firmantes y sello de tiempo.",
+      "modulos": [{ "modulo": "firma_avanzada", "modo": "encendido" }]
+    }
+  ],
+  "listas": [
+    {
+      "mercado": "es_europa",
+      "version": 1,
+      "vigente_desde": "2027-01-05",
+      "estado": "vigente",
+      "fuente": "Decisión del propietario del 2026-12-17; los complementos son importes provisionales.",
+      "trabajador_mes": { "esencial": 149, "profesional": 320, "completo": 520 },
+      "minimo_mes": { "esencial": 1500, "profesional": 2900, "completo": 2900 },
+      "complemento_mes": {
+        "api_webhooks": { "centimos": 1900, "fuente": "provisional" },
+        "conector_gestoria": { "centimos": 900, "fuente": "provisional" },
+        "firma_avanzada": { "centimos": 900, "fuente": "provisional" }
+      },
+      "instalacion": {
+        "guiada": { "base": 14900, "trabajador_extra": 200 },
+        "completa": { "base": 39900, "trabajador_extra": null }
+      }
+    }
+  ]
+}

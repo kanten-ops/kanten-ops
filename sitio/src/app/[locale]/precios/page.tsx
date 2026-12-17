@@ -19,73 +19,126 @@ export default async function Precios({ params }: P) {
   const m = mensajes(locale);
   const t = m.precios;
   const d = precios;
-  const ej = calcular(d, d.ejemplo.centros, d.ejemplo.trabajadores, d.ejemplo.modulos);
+  const planEj = d.planes.find((p) => p.id === d.ejemplo.plan)!;
+  const ej = calcular(d, d.ejemplo.plan, d.ejemplo.modalidad, d.ejemplo.trabajadores, []);
   const ejemplo = t.ejemploTexto
-    .replace("{centros}", String(d.ejemplo.centros))
     .replace("{trabajadores}", String(d.ejemplo.trabajadores))
-    .replace("{total}", euros(ej.total))
+    .replace("{plan}", planEj.nombre)
+    .replace("{total}", euros(ej.total, 2))
     .replace("{porTrabajador}", euros(ej.porTrabajador, 2));
+  const minimo = (id: string) => (d.minimoMes as Record<string, number>)[id];
 
   return (
     <>
       <CabezaPagina idioma={locale} etiqueta={t.etiqueta} titulo={t.h1} intro={t.intro} migas={[{ texto: t.titulo }]} />
 
-      <section className="seccion" aria-label={t.titulo}>
+      <section className="seccion" aria-labelledby="planes">
         <div className="contenedor">
           <p className="aviso-precios" role="note">
             <Icono nombre="aviso" />
             {d.aviso}. {d.iva}.
           </p>
+          <div className="cabeza-seccion">
+            <h2 id="planes">{t.planesTitulo}</h2>
+          </div>
+          <div className="rejilla r4" style={{ alignItems: "start" }}>
+            {d.planes.map((p) => (
+              <div className="precio-base" key={p.id}>
+                <h3 style={{ fontSize: "1.4rem", margin: 0 }}>{p.nombre}</h3>
+                <p style={{ margin: 0, color: "var(--texto-2)" }}>{p.resumen}</p>
+                <p className="precio-cifra" style={{ margin: 0, fontSize: "clamp(2.4rem, 1.6rem + 2vw, 3.4rem)" }}>
+                  {p.precioTrabajadorMes === 0 ? t.gratisPrecio : euros(p.precioTrabajadorMes, 2)}
+                  <small>{p.precioTrabajadorMes === 0 ? t.gratisTitulo : t.porTrabajador}</small>
+                </p>
+                <h4 className="subtitulo-lista" style={{ margin: 0 }}>
+                  {t.incluye}
+                </h4>
+                <ul className="lista-check">
+                  {p.incluye.map((x) => (
+                    <li key={x}>
+                      <Icono nombre="check" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+                {minimo(p.id) ? <p style={{ margin: 0, color: "var(--texto-2)", fontSize: "0.9rem" }}>{t.minimo.replace("{minimo}", euros(minimo(p.id)!))}</p> : null}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="seccion seccion-alterna" aria-labelledby="modalidades">
+        <div className="contenedor">
           <div className="dos-col" style={{ alignItems: "start" }}>
-            <div className="precio-base">
-              <h2 style={{ fontSize: "1.4rem", margin: 0 }}>{d.base.nombre}</h2>
-              <p className="precio-cifra" style={{ margin: 0 }}>
-                {euros(d.base.precioCentroMes)}
-                <small>{t.porCentro}</small>
-              </p>
-              <h3 className="subtitulo-lista" style={{ margin: 0 }}>
-                {t.incluye}
-              </h3>
-              <ul className="lista-check">
-                {d.base.incluye.map((x) => (
-                  <li key={x}>
-                    <Icono nombre="check" />
-                    {x}
+            <div>
+              <h2 id="modalidades" style={{ fontSize: "1.4rem" }}>
+                {t.modalidadesTitulo}
+              </h2>
+              <p style={{ color: "var(--texto-2)" }}>{t.modalidadesTexto}</p>
+              <ul className="lista-modulos">
+                {d.modalidades.map((x) => (
+                  <li key={x.id}>
+                    <span>
+                      <strong>{x.nombre}.</strong> {x.texto}
+                    </span>
+                    {x.mesesCubiertos > 1 ? <b>{t.pagas.replace("{pagados}", String(x.mesesPagados)).replace("{cubiertos}", String(x.mesesCubiertos))}</b> : null}
                   </li>
                 ))}
               </ul>
-              <p style={{ margin: 0, color: "var(--texto-2)", fontSize: "0.9rem" }}>{t.minimo.replace("{minimo}", euros(d.minimoMes))}</p>
             </div>
-            <div style={{ display: "grid", gap: 24 }}>
-              <div>
-                <h2 style={{ fontSize: "1.4rem" }}>{t.modulosTitulo}</h2>
-                <ul className="lista-modulos">
-                  {d.modulos.map((x) => (
-                    <li key={x.id}>
-                      <span>{x.nombre}</span>
-                      <b>
-                        +{euros(x.precioCentroMes)} <span style={{ fontFamily: "var(--fuente-cuerpo)", fontWeight: 400, color: "var(--texto-2)", fontSize: "0.85rem" }}>{t.porCentro}</span>
-                      </b>
+            <div>
+              <h2 style={{ fontSize: "1.4rem" }}>{t.instalacionTitulo}</h2>
+              <p style={{ color: "var(--texto-2)" }}>{t.instalacionTexto}</p>
+              <ul className="lista-modulos">
+                {d.instalacion.map((x) => (
+                  <li key={x.id}>
+                    <span>
+                      <strong>{x.nombre}.</strong> {x.texto}
+                    </span>
+                    <b>{"precio" in x ? (x.precio === 0 ? t.gratisInstalacion : euros(x.precio as number)) : t.aPresupuesto}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="seccion" aria-labelledby="complementos">
+        <div className="contenedor">
+          <div className="dos-col" style={{ alignItems: "start" }}>
+            <div>
+              <h2 id="complementos" style={{ fontSize: "1.4rem" }}>
+                {t.complementosTitulo}
+              </h2>
+              <p style={{ color: "var(--texto-2)" }}>{t.complementosTexto}</p>
+              <ul className="lista-modulos">
+                {d.complementos.map((x) => (
+                  <li key={x.id}>
+                    <span>{x.nombre}</span>
+                    <b>
+                      +{euros(x.precioMes)} <span style={{ fontFamily: "var(--fuente-cuerpo)", fontWeight: 400, color: "var(--texto-2)", fontSize: "0.85rem" }}>{t.porEmpresa}</span>
+                    </b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rejilla r2">
+              <div className="caja-nota">
+                <h3>{t.aMedidaTitulo}</h3>
+                <ul className="lista-check">
+                  {d.aMedida.map((x) => (
+                    <li key={x}>
+                      <Icono nombre="info" />
+                      {x}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rejilla r2">
-                <div className="caja-nota">
-                  <h3>{t.aMedidaTitulo}</h3>
-                  <ul className="lista-check">
-                    {d.aMedida.map((x) => (
-                      <li key={x}>
-                        <Icono nombre="info" />
-                        {x}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="caja-nota">
-                  <h3>{t.hardwareTitulo}</h3>
-                  <p style={{ margin: 0, color: "var(--texto-2)" }}>{d.hardware}</p>
-                </div>
+              <div className="caja-nota">
+                <h3>{t.hardwareTitulo}</h3>
+                <p style={{ margin: 0, color: "var(--texto-2)" }}>{d.hardware}</p>
               </div>
             </div>
           </div>
@@ -101,12 +154,18 @@ export default async function Precios({ params }: P) {
           <Calculadora
             datos={d}
             t={{
-              centros: t.centros,
+              plan: t.plan,
+              modalidad: t.modalidad,
               trabajadores: t.trabajadores,
-              modulos: t.modulos,
-              totalMes: t.totalMes,
-              porTrabajador: t.porTrabajador,
+              complementos: t.complementos,
+              instalacion: t.instalacion,
+              totalPeriodo: t.totalPeriodo,
+              porMes: t.porMes,
+              porTrabajador: t.porTrabajadorCalc,
               porTrabajadorSufijo: t.porTrabajadorSufijo,
+              unico: t.unico,
+              ajuste: t.ajuste,
+              periodos: t.periodos,
               aviso: d.aviso,
             }}
           />

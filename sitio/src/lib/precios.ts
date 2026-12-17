@@ -1,14 +1,10 @@
 import datos from "../datos/precios.json";
+export { calcular, modalidadDe, type ResultadoPrecio } from "./calculo";
 
 // Precios de ejemplo de la maqueta, sin compromiso. Se cambian editando src/datos/precios.json.
+// Las cifras coinciden con las del catálogo de cobro de la aplicación (una prueba lo comprueba).
 export type DatosPrecios = typeof datos;
 export const precios: DatosPrecios = datos;
-
-export function calcular(d: DatosPrecios, centros: number, trabajadores: number, modulos: string[]) {
-  const porCentro = d.base.precioCentroMes + d.modulos.filter((m) => modulos.includes(m.id)).reduce((s, m) => s + m.precioCentroMes, 0);
-  const total = Math.max(d.minimoMes, porCentro * Math.max(1, centros));
-  return { porCentro, total, porTrabajador: total / Math.max(1, trabajadores) };
-}
 
 export function euros(n: number, decimales = 0) {
   return new Intl.NumberFormat("es-ES", {

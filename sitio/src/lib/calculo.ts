@@ -1,0 +1,54 @@
+// Cálculo de precios de ejemplo, sin importar el JSON de datos: así lo ejecutan igual Next y las pruebas de Node.
+export interface DatosCalculo {
+  planes: { id: string; precioTrabajadorMes: number }[];
+  minimoMes: Record<string, number>;
+  modalidades: { id: string; nombre: string; mesesCubiertos: number; mesesPagados: number; planes: string[] }[];
+  complementos: { id: string; precioMes: number }[];
+  instalacion: { id: string; precio?: number; trabajadoresIncluidos?: number; trabajadorExtra?: number }[];
+}
+
+
+export type ResultadoPrecio = {
+  /** Total recurrente de un periodo de facturación (un mes, un año o tres años), con la facturación mínima. */
+  total: number;
+  /** Lo que se suma para llegar a la facturación mínima. */
+  ajuste: number;
+  /** Equivalente por mes del total recurrente. */
+  porMes: number;
+  /** Equivalente por trabajador y mes. */
+  porTrabajador: number;
+  /** Cobro único de la instalación. */
+  instalacion: number;
+  mesesPeriodo: number;
+};
+
+export function modalidadDe(d: DatosCalculo, id: string): DatosCalculo["modalidades"][number] {
+  return d.modalidades.find((m) => m.id === id) ?? d.modalidades[0]!;
+}
+
+export function calcular(d: DatosCalculo, planId: string, modalidadId: string, trabajadores: number, complementos: string[], instalacionId = "autoservicio"): ResultadoPrecio {
+  const plan = d.planes.find((p) => p.id === planId && p.id !== "gratis") ?? d.planes[1]!;
+  const mod = modalidadDe(d, modalidadId);
+  const n = Math.max(1, Math.round(trabajadores));
+  const f = mod.mesesPagados;
+  const asientos = plan.precioTrabajadorMes * 100 * f * n;
+  const compl = d.complementos.filter((c) => complementos.includes(c.id)).reduce((s, c) => s + c.precioMes * 100 * f, 0);
+  const minimo = d.minimoMes[plan.id]! * 100 * f;
+  const subtotal = asientos + compl;
+  const total = Math.max(minimo, subtotal);
+  const inst = d.instalacion.find((i) => i.id === instalacionId) ;
+  let instalacion = 0;
+  if (inst?.precio && mod.id !== "mensual") {
+    const extra = inst.trabajadoresIncluidos && inst.trabajadorExtra ? Math.max(0, n - inst.trabajadoresIncluidos) * inst.trabajadorExtra : 0;
+    instalacion = inst.precio + extra;
+  }
+  return {
+    total: total / 100,
+    ajuste: (total - subtotal) / 100,
+    porMes: total / 100 / mod.mesesCubiertos,
+    porTrabajador: total / 100 / mod.mesesCubiertos / n,
+    instalacion,
+    mesesPeriodo: mod.mesesCubiertos,
+  };
+}
+

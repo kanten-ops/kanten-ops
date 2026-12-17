@@ -25,7 +25,7 @@ export class CobroSinConfigurar extends Error {
   }
 }
 
-type Valor = string | number | boolean | null | undefined | Valor[] | { [k: string]: Valor };
+export type Valor = string | number | boolean | null | undefined | Valor[] | { [k: string]: Valor };
 
 /** Codifica un objeto anidado como Stripe espera: a[b][0][c]=valor. Ignora nulos e indefinidos. */
 export function aFormulario(obj: Record<string, Valor>, prefijo = '', salida: [string, string][] = []): [string, string][] {
