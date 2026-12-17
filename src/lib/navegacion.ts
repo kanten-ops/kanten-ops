@@ -24,9 +24,10 @@ export interface EntradaMenu {
   roles?: readonly Rol[];
 }
 
-export const GRUPOS_CONSOLA = ["Planificación", "Personas", "Operaciones", "Documentos y nómina", "Conocimiento y asistente", "Ajustes"] as const;
+export const GRUPOS_CONSOLA = ["Planificación", "Personas", "Operaciones", "Equipo y comunicación", "Documentos y nómina", "Conocimiento y asistente", "Ajustes"] as const;
 
 const GESTORES: readonly Rol[] = ["admin_tenant", "supervisor"];
+const ASIGNADORES: readonly Rol[] = ["admin_tenant", "supervisor", "dispatcher"];
 
 export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
   { href: "/consola/planificacion", texto: "Planificación", icono: "calendario", grupo: "Planificación", atajo: "p", palabras: "cuadrante turnos rejilla horario semana" },
@@ -43,6 +44,12 @@ export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
   { href: "/consola/visitas", texto: "Visitas", icono: "calendario", grupo: "Operaciones", modulo: "visitas", palabras: "visitantes accesos partes" },
   { href: "/consola/clientes", texto: "Clientes e inmuebles", icono: "personas", grupo: "Operaciones", modulo: "visitas", palabras: "inmuebles comunidades" },
   { href: "/consola/activos", texto: "Activos y almacén", icono: "puesto", grupo: "Operaciones", modulo: "activos", palabras: "inventario herramientas material stock" },
+  { href: "/consola/equipo/tareas", texto: "Tareas", icono: "nota", grupo: "Equipo y comunicación", atajo: "t", modulo: "equipo", roles: ASIGNADORES, palabras: "asignar listas comprobación pendientes checklist fotos" },
+  { href: "/consola/equipo/misiones", texto: "Misiones", icono: "puesto", grupo: "Equipo y comunicación", atajo: "m", modulo: "equipo", roles: ASIGNADORES, palabras: "proyectos avance seguimiento cliente tareas" },
+  { href: "/consola/equipo/plantillas", texto: "Plantillas de tareas", icono: "nota", grupo: "Equipo y comunicación", modulo: "equipo", roles: ASIGNADORES, palabras: "listas sector repetición series limpieza piscinas jardinería" },
+  { href: "/consola/equipo/tablon", texto: "Tablón de avisos", icono: "correo", grupo: "Equipo y comunicación", atajo: "b", modulo: "equipo", roles: GESTORES, palabras: "comunicados avisos acuse lectura anuncios" },
+  { href: "/consola/equipo/canales", texto: "Canales y moderación", icono: "chat", grupo: "Equipo y comunicación", atajo: "o", modulo: "equipo", roles: GESTORES, palabras: "chat mensajes moderar retención exportar directos" },
+  { href: "/consola/equipo/formularios", texto: "Formularios", icono: "libro", grupo: "Equipo y comunicación", atajo: "r", modulo: "equipo", roles: ASIGNADORES, palabras: "inspección incidencia checklist respuestas exportar" },
   { href: "/consola/nomina", texto: "Nómina", icono: "nomina", grupo: "Documentos y nómina", atajo: "n", modulo: "cierre_nomina", roles: GESTORES, palabras: "variables cierre mensual gestoría" },
   { href: "/consola/nomina/finiquitos", texto: "Finiquitos", icono: "nomina", grupo: "Documentos y nómina", modulo: "cierre_nomina", roles: GESTORES, palabras: "liquidación baja" },
   { href: "/consola/hojas", texto: "Hojas de horas", icono: "firma", grupo: "Documentos y nómina", atajo: "h", modulo: "firma_hojas", roles: GESTORES, palabras: "firma firmar pdf" },
@@ -116,6 +123,12 @@ export const DESTINOS_FIJOS_APP: readonly DestinoApp[] = [
   { href: "/app/solicitudes", texto: "Solicitudes", icono: "solicitud" },
 ];
 export const GRUPOS_MAS_APP: readonly { grupo: string; destinos: readonly DestinoApp[] }[] = [
+  { grupo: "Equipo", destinos: [
+    { href: "/app/tareas", texto: "Tareas", icono: "nota", modulo: "equipo" },
+    { href: "/app/tablon", texto: "Tablón", icono: "correo", modulo: "equipo" },
+    { href: "/app/chat", texto: "Chat", icono: "chat", modulo: "equipo" },
+    { href: "/app/formularios", texto: "Formularios", icono: "libro", modulo: "equipo" },
+  ] },
   { grupo: "Documentos", destinos: [
     { href: "/app/hojas", texto: "Hojas", icono: "firma", modulo: "firma_hojas" },
     { href: "/app/documentos", texto: "Documentos", icono: "libro", modulo: "documentos_empleado" },

@@ -78,3 +78,11 @@ RxDB (Apache-2.0) y Electric (Apache-2.0) sirvieron de modelo para la copia loca
 - **Vercel AI SDK** (`ai` 7.0.186, `@ai-sdk/google` 4.0.129, `@ai-sdk/anthropic` 4.0.112, `@ai-sdk/openai-compatible` 3.0.97), licencia Apache-2.0, Copyright 2023 Vercel, Inc. https://github.com/vercel/ai. Dependencias de la función de borde `asistente-externo` (importadas con `npm:` bajo Deno, no incluidas en la aplicación web). Adoptadas sin modificar; de su repositorio se tomaron como forma de prueba las respuestas de ejemplo de `packages/anthropic/src/__fixtures__/anthropic-web-search-tool.1.json` (estructura de los bloques `server_tool_use`, `web_search_tool_result` y `citations`), reescritas con datos ficticios en `scripts/e2e-ia/proveedor-simulado.mjs`.
 - **Perplexica** (MIT), Copyright (c) 2026 ItzCrazyKns. https://github.com/ItzCrazyKns/Perplexica. Solo se estudió el patrón de clasificador pequeño, recuperación y redacción con citas numeradas (`src/lib/prompts/search/classifier.ts` y `writer.ts`); los textos y el código están escritos de nuevo en español, sin copia.
 - **SearXNG** (AGPL-3.0): no se incorpora código. La función de borde puede llamar por HTTP a una instancia que la empresa indique, como a cualquier servicio externo.
+
+
+## Equipo: tareas, tablón, chat y formularios (bloque EQUIPO)
+
+- **Kanboard** (MIT), Copyright (c) Frédéric Guillot. https://github.com/kanboard/kanboard. Se adaptó a SQL la lógica de repetición de tareas al completar; no se copió código. Permiso MIT: se concede permiso, sin cargo, para usar, copiar, modificar y distribuir el software, siempre que se incluya el aviso de copyright y este permiso.
+- **Zulip** (Apache-2.0). https://github.com/zulip/zulip. Solo se estudiaron y reescribieron el patrón de petición idempotente, las marcas de lectura y la clave de conversación directa; no se copió código.
+- **Rocket.Chat** (MIT fuera de los directorios `ee/`), Copyright (c) 2015-2022 Rocket.Chat Technologies Corp. Solo se estudiaron la retención por sala y la moderación; no se copió código.
+- **Vikunja** (AGPL-3.0), **Planka** (PLANKA Community License 1.1), **Focalboard** y **Mattermost** (AGPL y licencia comercial): no se incorpora código; solo se estudiaron.

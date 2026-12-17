@@ -5,6 +5,7 @@ import EnlaceApp from "@/componentes/app/EnlaceApp";
 import { IcoOk, IcoAviso } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";
 import TarjetaTurno from "@/componentes/app/TarjetaTurno";
+import { TareasHoy } from "@/componentes/equipo/AppTareas";
 import { useApp } from "@/lib/app-trabajador";
 import { useSesionLista } from "@/lib/sesion";
 import { horaCorta } from "@/lib/formato-sinred";
@@ -44,6 +45,8 @@ export default function Inicio() {
         {deHoy.map((t) => <TarjetaTurno key={t.turno_ref} turno={t} tz={tz} />)}
         <EnlaceApp href="/app/fichaje" className="btn btn-primario" style={{ minHeight: 56, fontSize: 17 }}>{dentro ? "Fichar la salida" : "Fichar la entrada"}</EnlaceApp>
       </section>
+
+      <TareasHoy />
 
       {pendientes > 0 ? (
         <div className="alerta aviso" data-testid="pendientes-envio"><IcoAviso /><div><strong>{pendientes} {pendientes === 1 ? "fichaje pendiente" : "fichajes pendientes"} de envío</strong><br /><span className="pequeno">Se envían solos cuando hay conexión.</span></div></div>

@@ -223,3 +223,18 @@ Documentación del fabricante leída el 17-12-2026 (ninguna publica el diseño d
 | `ItzCrazyKns/Perplexica` | MIT, Copyright (c) 2026 ItzCrazyKns | Estudiado y reescrito, sin copiar código ni texto: clasificador pequeño, recuperación y redacción con citas [n] solo de fuentes existentes | `_shared/ia_externa_proveedores.ts` (instrucciones y recuperación con SearXNG), `_shared/ia_externa_riesgo.ts` (clasificador) |
 | SearXNG | AGPL-3.0 | Solo se llama por HTTP si la empresa lo indica; no se incorpora código | `_shared/ia_externa_proveedores.ts` |
 | Gemini de pago (Búsqueda de Google), Claude (búsqueda web), DeepSeek | Términos de servicio | Se admiten los dos primeros con clave de pago de la empresa; DeepSeek no se incluye (datos en China, investigaciones europeas). Investigación del coordinador, no repetida | D-IA-3 |
+
+
+### Equipo: tareas, tablón, chat y formularios (D-EQ-1 a D-EQ-21, 17-12-2026)
+
+Licencias leídas en los archivos LICENSE de `/home/user/ref/` el 17-12-2026.
+
+| Proyecto o fuente | Licencia | Qué se hizo | Dónde |
+|---|---|---|---|
+| `kanboard/kanboard` | MIT, Copyright (c) Frédéric Guillot | Adaptado a SQL, sin copiar texto: repetición de tareas al completar (factor, unidad, base vencimiento o acción, estado pendiente o procesada, acotado a fin de mes) | `equipo.siguiente_vencimiento`, `equipo.repetir_tarea` en `20270101000100_equipo.sql` |
+| `zulip/zulip` | Apache-2.0 | Estudiado y reescrito: petición idempotente, marcas de lectura por mensaje, clave canónica de conversación directa (`huddle_hash`), menciones | funciones `api.equipo_enviar_mensaje`, `api.equipo_marcar_leido`, `api.equipo_directo` |
+| `RocketChat/Rocket.Chat` | MIT fuera de `ee/` y de `apps/meteor/ee/` | Estudiado: retención por sala que sustituye a la global, moderación con registro, estados del mensaje | `equipo.ajuste`, `equipo.purgar_canal`, `api.equipo_moderar` |
+| `go-vikunja/vikunja` | AGPL-3.0 | Solo estudiado, sin copiar: tareas con repetición, prioridades, asignados y vistas | diseño de `equipo.tarea` |
+| `plankanban/planka` | PLANKA Community License 1.1 | Solo estudiado, sin copiar: tarjetas con listas de comprobación y actividad | diseño de `equipo.tarea_item` y `equipo.tarea_evento` |
+| `mattermost/focalboard` y `mattermost/mattermost` | AGPL y licencia comercial con algunos directorios Apache-2.0 | Solo estudiados, sin copiar: identificador de publicación pendiente, estado de entrega | diseño de la cola del móvil |
+| Documentación de Supabase Realtime (canales privados, difusión, presencia) | Documentación pública | Consultada: políticas sobre `realtime.messages`, `realtime.send` | `equipo.instalar_politicas_realtime`, `src/componentes/equipo/ProveedorEquipo.tsx` |

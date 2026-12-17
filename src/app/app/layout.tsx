@@ -8,6 +8,8 @@ import HojaMas from "@/componentes/navegacion/HojaMas";
 import { Icono } from "@/componentes/navegacion/iconos";
 import AvisoBandeja from "@/componentes/activos/AvisoBandeja";
 import { ProveedorBandeja } from "@/componentes/activos/ProveedorBandeja";
+import { ProveedorEquipo, useEquipoOpcional } from "@/componentes/equipo/ProveedorEquipo";
+import { insigniaEquipo } from "@/equipo/logica";
 import { ProveedorApp, useApp } from "@/lib/app-trabajador";
 import { horaCorta } from "@/lib/formato-sinred";
 import { DESTINOS_FIJOS_APP, destinoActivoApp, enMasApp, masApp } from "@/lib/navegacion";
@@ -25,7 +27,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   if (estado.fase !== "lista" || !puedeEntrar("app", estado.perfil.rol, estado.perfil.trabajadores.length > 0)) {
     return <div className="movil"><main className="movil-cuerpo"><p role="status" className="suave">{estado.fase === "error" ? estado.mensaje : "Cargando…"}</p></main></div>;
   }
-  return <ProveedorApp><ProveedorBandeja><Cascaron>{children}</Cascaron></ProveedorBandeja></ProveedorApp>;
+  return <ProveedorApp><ProveedorBandeja><ProveedorEquipo><Cascaron>{children}</Cascaron></ProveedorEquipo></ProveedorBandeja></ProveedorApp>;
 }
 
 function Cascaron({ children }: { children: ReactNode }) {
@@ -53,10 +55,16 @@ function Cascaron({ children }: { children: ReactNode }) {
   const grupos = masApp(perfil.modulos);
   const activo = destinoActivoApp(ruta);
   const enMas = enMasApp(ruta, perfil.modulos);
-  const insignias: Record<string, number> = { "/app/fichaje": pendientesFichaje, "/app/solicitudes": pendientesSolicitud, "/app/hojas": porFirmar };
+  const eq = useEquipoOpcional();
+  const rs = eq?.activo ? eq.resumen : null;
+  const insignias: Record<string, number> = {
+    "/app/fichaje": pendientesFichaje, "/app/solicitudes": pendientesSolicitud, "/app/hojas": porFirmar,
+    "/app/tareas": rs?.tareas ?? 0, "/app/tablon": rs?.avisos_sin_leer ?? 0, "/app/chat": rs?.chat ?? 0,
+  };
   // Todo lo que no cabe en las cuatro pestañas fijas se anuncia en «Más»: las hojas por firmar.
-  const insigniaMas = porFirmar;
-  const nombreMas = `Más${insigniaMas ? `, ${insigniaMas} hoja${insigniaMas === 1 ? "" : "s"} por firmar` : ""}`;
+  const delEquipo = rs ? insigniaEquipo(rs) : 0;
+  const insigniaMas = porFirmar + delEquipo;
+  const nombreMas = `Más${porFirmar ? `, ${porFirmar} hoja${porFirmar === 1 ? "" : "s"} por firmar` : ""}${delEquipo ? `, ${delEquipo} novedades de equipo` : ""}`;
   return (
     <div className="movil">
       {!conRed ? (

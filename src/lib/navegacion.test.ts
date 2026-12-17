@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { abiertoPorDefecto, agrupar, atajoDe, buscar, destinoActivoApp, ENTRADAS_CONSOLA, entradaActiva, entradasConsola, enMasApp, GRUPOS_CONSOLA, masApp, normalizar } from "./navegacion.ts";
 
-const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes"];
+const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes", "equipo"];
 const hrefs = (l: { href: string }[]) => l.map((e) => e.href);
 
-test("el administrador con todos los módulos ve las 23 entradas y ninguna se pierde respecto al menú anterior", () => {
+test("el administrador con todos los módulos ve todas las entradas y ninguna se pierde respecto al menú anterior", () => {
   const v = entradasConsola({ rol: "admin_tenant", modulos: TODOS });
   assert.equal(v.length, ENTRADAS_CONSOLA.length);
   const antes = ["planificacion", "solicitudes", "fichaje", "plantillas", "contadores", "ausencias", "informes", "conocimiento", "asistente", "asistente/correo", "asistente/externo", "visitas", "clientes", "activos", "nomina", "nomina/finiquitos", "hojas", "documentos", "sedes", "personas", "equipos", "puestos", "altas"].map((x) => `/consola/${x}`);
@@ -62,10 +62,10 @@ test("los atajos son únicos y llevan a su entrada", () => {
 
 test("la app tiene cuatro destinos fijos y todo lo demás cuelga de «Más», filtrado por módulo", () => {
   const todo = masApp(TODOS).flatMap((g) => g.destinos.map((d) => d.href)).sort();
-  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/conocimiento", "/app/cuenta", "/app/documentos", "/app/hojas", "/app/visitas"]);
+  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/chat", "/app/conocimiento", "/app/cuenta", "/app/documentos", "/app/formularios", "/app/hojas", "/app/tablon", "/app/tareas", "/app/visitas"]);
   const basico = masApp([]).flatMap((g) => g.destinos.map((d) => d.href)).sort();
   assert.deepEqual(basico, ["/app/conocimiento", "/app/cuenta"]);
-  assert.ok(!masApp([]).some((g) => g.grupo === "Documentos" || g.grupo === "Operaciones"));
+  assert.ok(!masApp([]).some((g) => g.grupo === "Documentos" || g.grupo === "Operaciones" || g.grupo === "Equipo"));
 });
 
 test("los destinos activos de la app", () => {
@@ -93,4 +93,28 @@ test("«Asistente externo» solo existe para el administrador con el módulo asi
   assert.equal(e("admin_tenant", TODOS)?.grupo, "Conocimiento y asistente");
   assert.equal(e("admin_tenant", ["cuadrantes"]), undefined);
   assert.equal(e("supervisor", TODOS), undefined);
+});
+
+test("equipo: tareas, misiones, tablón, canales, formularios y plantillas solo con el módulo y según el rol", () => {
+  const rutas = ["tareas", "misiones", "plantillas", "tablon", "canales", "formularios"].map((x) => `/consola/equipo/${x}`);
+  const adm = hrefs(entradasConsola({ rol: "admin_tenant", modulos: TODOS }));
+  for (const r of rutas) assert.ok(adm.includes(r), `falta ${r}`);
+  const sin = hrefs(entradasConsola({ rol: "admin_tenant", modulos: ["cuadrantes"] }));
+  for (const r of rutas) assert.ok(!sin.includes(r), `sobra ${r} sin el módulo`);
+  const disp = hrefs(entradasConsola({ rol: "dispatcher", modulos: TODOS }));
+  assert.ok(disp.includes("/consola/equipo/tareas") && disp.includes("/consola/equipo/formularios"));
+  assert.ok(!disp.includes("/consola/equipo/tablon") && !disp.includes("/consola/equipo/canales"));
+  const grupo = agrupar(entradasConsola({ rol: "admin_tenant", modulos: TODOS })).find((g) => g.grupo === "Equipo y comunicación");
+  assert.equal(grupo?.entradas.length, 6);
+  assert.equal(entradaActiva("/consola/equipo/tareas/ver", entradasConsola({ rol: "admin_tenant", modulos: TODOS }))?.href, "/consola/equipo/tareas");
+  assert.equal(entradaActiva("/consola/equipos", entradasConsola({ rol: "admin_tenant", modulos: TODOS }))?.href, "/consola/equipos");
+  assert.ok(hrefs(buscar(entradasConsola({ rol: "admin_tenant", modulos: TODOS }), "chat")).includes("/consola/equipo/canales"));
+});
+
+test("en la app, tareas, tablón, chat y formularios cuelgan de «Más» con el módulo equipo", () => {
+  const g = masApp(["equipo"]).find((x) => x.grupo === "Equipo");
+  assert.deepEqual(g?.destinos.map((d) => d.href), ["/app/tareas", "/app/tablon", "/app/chat", "/app/formularios"]);
+  assert.equal(enMasApp("/app/chat", ["equipo"]), true);
+  assert.equal(enMasApp("/app/chat", []), false);
+  assert.equal(destinoActivoApp("/app/tareas"), null);
 });
