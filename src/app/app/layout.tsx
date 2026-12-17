@@ -3,10 +3,12 @@
 import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoChat, IcoInicio, IcoLibro, IcoReloj, IcoSinRed, IcoSolicitud, IcoUsuario } from "@/componentes/Iconos";
+import { IcoCalendario, IcoChat, IcoInicio, IcoLibro, IcoPuesto, IcoReloj, IcoSede, IcoSinRed, IcoSolicitud, IcoUsuario } from "@/componentes/Iconos";
+import AvisoBandeja from "@/componentes/activos/AvisoBandeja";
+import { ProveedorBandeja } from "@/componentes/activos/ProveedorBandeja";
 import { ProveedorApp, useApp } from "@/lib/app-trabajador";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
-import { useSesion } from "@/lib/sesion";
+import { useSesion, useSesionLista } from "@/lib/sesion";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   const { estado } = useSesion();
@@ -18,7 +20,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   if (estado.fase !== "lista" || !puedeEntrar("app", estado.perfil.rol, estado.perfil.trabajadores.length > 0)) {
     return <div className="movil"><main className="movil-cuerpo"><p role="status" className="suave">{estado.fase === "error" ? estado.mensaje : "Cargando…"}</p></main></div>;
   }
-  return <ProveedorApp><Cascaron>{children}</Cascaron></ProveedorApp>;
+  return <ProveedorApp><ProveedorBandeja><Cascaron>{children}</Cascaron></ProveedorBandeja></ProveedorApp>;
 }
 
 const PESTANAS = [
@@ -30,14 +32,24 @@ const PESTANAS = [
   { href: "/app/asistente", texto: "Asistente", Icono: IcoChat },
   { href: "/app/cuenta", texto: "Cuenta", Icono: IcoUsuario },
 ] as const;
+// Módulos opcionales: aparecen solo si la empresa los tiene contratados.
+const PESTANAS_MODULO = [
+  { href: "/app/visitas", texto: "Visitas", Icono: IcoSede, modulo: "visitas" },
+  { href: "/app/activos", texto: "Almacén", Icono: IcoPuesto, modulo: "activos" },
+] as const;
 
 function Cascaron({ children }: { children: ReactNode }) {
   const ruta = usePathname();
   const { conRed, contadores } = useApp();
-  const { estado } = useSesion();
+  const { perfil } = useSesionLista();
   // El asistente es un módulo: sin él contratado, la pestaña no existe.
-  const conAsistente = estado.fase === "lista" && estado.perfil.modulos.includes("asistente_ia");
-  const pestanas = PESTANAS.filter((p) => p.href !== "/app/asistente" || conAsistente);
+  const base = PESTANAS.filter((p) => p.href !== "/app/asistente" || perfil.modulos.includes("asistente_ia"));
+  // Visitas y Almacén también son módulos: van antes de «Cuenta», que queda siempre la última.
+  const pestanas = [
+    ...base.filter((p) => p.href !== "/app/cuenta"),
+    ...PESTANAS_MODULO.filter((m) => perfil.modulos.includes(m.modulo)),
+    ...base.filter((p) => p.href === "/app/cuenta"),
+  ];
   return (
     <div className="movil">
       {!conRed ? (
@@ -45,6 +57,7 @@ function Cascaron({ children }: { children: ReactNode }) {
           <IcoSinRed /> <span>Sin conexión. Lo que ficho se guarda en el móvil y se envía al volver.</span>
         </div>
       ) : null}
+      <AvisoBandeja />
       <main className="movil-cuerpo">{children}</main>
       <nav className={`movil-pestanas${pestanas.length > 6 ? " densa" : ""}`} aria-label="Principal" style={{ gridTemplateColumns: `repeat(${pestanas.length}, 1fr)` }}>
         {pestanas.map((p) => (

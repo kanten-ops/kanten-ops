@@ -40,6 +40,12 @@ const ASISTENTE: Enlace[] = [
   { href: "/consola/asistente", texto: "Asistente", Icono: IcoChat },
   { href: "/consola/asistente/correo", texto: "Correo de avisos", Icono: IcoCorreo },
 ];
+// Visitas y almacén: solo con el módulo contratado.
+const MODULOS = [
+  { href: "/consola/visitas", texto: "Visitas", Icono: IcoCalendario, modulo: "visitas" },
+  { href: "/consola/clientes", texto: "Clientes e inmuebles", Icono: IcoPersonas, modulo: "visitas" },
+  { href: "/consola/activos", texto: "Activos y almacén", Icono: IcoPuesto, modulo: "activos" },
+] as const;
 const FACTURACION: Enlace = { href: "/facturacion", texto: "Facturación", Icono: IcoTarjeta };
 const GESTION = [
   { href: "/consola/sedes", texto: "Sedes y zonas", Icono: IcoSede },
@@ -89,6 +95,7 @@ function Cascaron({ children }: { children: ReactNode }) {
       </header>
       <nav className="consola-lateral" aria-label="Principal">
         {ENLACES.map(enlace)}
+        {MODULOS.filter((m) => perfil.modulos.includes(m.modulo)).map(enlace)}
         {perfil.modulos.includes("asistente_ia") ? ASISTENTE.filter((e) => e.href !== "/consola/asistente/correo" || perfil.rol === "admin_tenant").map(enlace) : null}
         <div className="grupo">Gestión</div>
         {GESTION.map(enlace)}
