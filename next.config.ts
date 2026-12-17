@@ -35,7 +35,13 @@ function configuracionPwa() {
     swSrc: "src/app/sw.ts",
     swDest: "public/sw.js",
     disable: process.env.NODE_ENV === "development",
-    additionalPrecacheEntries: [{ url: "/~offline", revision: randomUUID() }],
+    // Por defecto Serwist recarga la página al volver la red: la app ya sincroniza sola al volver y una
+    // recarga perdería lo que la persona estuviera escribiendo.
+    reloadOnOnline: false,
+    // Las pantallas de la app del trabajador se guardan al instalar el service worker: así se abre la
+    // app sin red aunque la persona solo las haya visitado navegando dentro de la propia app.
+    additionalPrecacheEntries: ["/~offline", "/acceso", "/app", "/app/planificacion", "/app/fichaje", "/app/solicitudes", "/app/cuenta"]
+      .map((url) => ({ url, revision: randomUUID() })),
   });
   const nextConfig: NextConfig = {
     ...comun,

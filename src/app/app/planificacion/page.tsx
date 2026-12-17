@@ -6,10 +6,11 @@ import { IcoFlechaDer, IcoFlechaIzq } from "@/componentes/Iconos";
 import TarjetaTurno from "@/componentes/app/TarjetaTurno";
 import Aviso from "@/componentes/ui/Aviso";
 import { useApp } from "@/lib/app-trabajador";
+import { horaCorta } from "@/lib/formato-sinred";
 import { diaLargo, diaMes, fechaLocal, lunesDe, rangoSemana, sumarDias } from "@/lib/tiempo";
 
 export default function PlanificacionApp() {
-  const { sede, turnos, errorTurnos } = useApp();
+  const { sede, turnos, errorTurnos, actualizadoEn, desdeCopia, conRed } = useApp();
   const tz = sede?.zona_horaria ?? "Europe/Madrid";
   const hoy = fechaLocal(new Date().toISOString(), tz);
   const [desde, setDesde] = useState(() => lunesDe(hoy));
@@ -31,7 +32,8 @@ export default function PlanificacionApp() {
         <Link className="btn btn-s" href="/app/turno/contadores">Mis horas y saldos</Link>
         <Link className="btn btn-s" href="/app/turno/ausencias">Pedir ausencia</Link>
       </nav>
-      {errorTurnos ? <Aviso tipo="aviso">No se pudo actualizar: {errorTurnos}</Aviso> : null}
+      {actualizadoEn ? <p className={desdeCopia ? "alerta aviso" : "suave pequeno"} data-testid="actualizado-planificacion">{desdeCopia ? `${conRed ? "No se pudo actualizar" : "Sin conexión"}: ves la planificación guardada en el móvil ${horaCorta(actualizadoEn)}.` : `Actualizado ${horaCorta(actualizadoEn)}.`}</p> : null}
+      {errorTurnos && !actualizadoEn ? <Aviso tipo="aviso">No se pudo cargar tu planificación: {errorTurnos}</Aviso> : null}
       {turnos === null && !errorTurnos ? <p role="status" className="suave">Cargando…</p> : null}
       {porDia.map(({ dia, turnos: ts }) => (
         <section key={dia} aria-label={`${diaLargo(dia)} ${diaMes(dia)}`}>

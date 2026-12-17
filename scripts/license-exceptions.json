@@ -33,6 +33,6 @@
     "paquete": "pako",
     "licencia": "(MIT AND Zlib)",
     "motivo": "Dependencia de jszip, que a su vez usa exceljs (MIT) para generar el Excel de nómina. MIT y Zlib son licencias permisivas sin copyleft; el aviso de copyright se conserva en AVISOS_DE_TERCEROS.md.",
-    "alcance": "navegador, solo al exportar"
+    "alcance": "navegador: al exportar a Excel y al importar altas (carga bajo demanda)"
   }
 ]

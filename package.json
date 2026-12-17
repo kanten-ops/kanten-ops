@@ -32,6 +32,7 @@
     "@turf/distance": "^7.5.1",
     "@turf/helpers": "^7.5.1",
     "@turf/point-to-line-distance": "^7.5.1",
+    "@types/papaparse": "^5.5.3",
     "dexie": "4.4.7",
     "exceljs": "^4.4.0",
     "html5-qrcode": "^2.3.9",
@@ -39,6 +40,7 @@
     "maplibre-gl": "^6.22.0",
     "next": "16.4.6",
     "next-intl": "4.16.1",
+    "papaparse": "^5.5.3",
     "pdfmake": "^0.3.16",
     "qrcode-generator": "^2.0.4",
     "react": "19.3.1",
@@ -60,7 +62,7 @@
     "license-report": "6.8.6",
     "typescript": "5.9.3"
   },
-  "workspaces": [
-    "vendor/unzipper-stub"
-  ]
+  "overrides": {
+    "unzipper": "0.12.3"
+  }
 }

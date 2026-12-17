@@ -7,6 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { aErrorApi, llamar } from "./api.ts";
 import { useCargaDiferida } from "./efectos.ts";
 import { exigeSegundoFactor } from "./rutas.ts";
+import { guardarPerfil, leerPerfilCacheado, olvidarPerfil } from "../sinred/perfil-cache.ts";
 import { clienteSupabase, configuracionSupabase, type ClienteKanten } from "./supabase.ts";
 import type { Perfil } from "./tipos.ts";
 
@@ -21,6 +22,8 @@ export type FaseSesion =
 
 interface ValorSesion {
   estado: FaseSesion;
+  /** Verdadero si el perfil sale de la copia local porque no hay red: se refresca solo al volver. */
+  perfilCacheado: boolean;
   cliente: ClienteKanten | null;
   cerrarSesion: () => Promise<void>;
   recargar: () => Promise<void>;
@@ -36,23 +39,59 @@ async function olvidarContenidoPropio(): Promise<void> {
   }
 }
 
-const Contexto = createContext<ValorSesion>({ estado: { fase: "cargando" }, cliente: null, cerrarSesion: async () => {}, recargar: async () => {} });
+
+const Contexto = createContext<ValorSesion>({ estado: { fase: "cargando" }, perfilCacheado: false, cliente: null, cerrarSesion: async () => {}, recargar: async () => {} });
 
 export function ProveedorSesion({ children }: { children: ReactNode }) {
   const cliente = useMemo(() => (configuracionSupabase() ? clienteSupabase() : null), []);
   const [estado, setEstado] = useState<FaseSesion>(() => (configuracionSupabase() ? { fase: "cargando" } : { fase: "sin_configurar" }));
+  const [perfilCacheado, setPerfilCacheado] = useState(false);
   const cargando = useRef(false);
 
   const cargar = useCallback(async () => {
     if (!cliente || cargando.current) return;
     cargando.current = true;
+    // Sin red (o con el servidor sin responder), una persona con sesión previa sigue entrando con la
+    // copia local de su perfil: ver la planificación y fichar no dependen de la red.
+    const desdeCopia = async (): Promise<boolean> => {
+      try {
+        const c = await leerPerfilCacheado(cliente);
+        if (!c) return false;
+        setPerfilCacheado(true);
+        setEstado({ fase: "lista", perfil: c.perfil });
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const sinRed = () => typeof navigator !== "undefined" && !navigator.onLine;
     try {
-      const { data } = await cliente.auth.getSession();
+      // Con el token caducado, getSession intenta renovarlo con reintentos de varios minutos: sin red
+      // no se espera a eso. Se entra directo con la copia local y la renovación sigue sola al volver.
+      if (sinRed() && (await desdeCopia())) return;
+      const sesionOTiempo = await Promise.race([
+        cliente.auth.getSession(),
+        new Promise<null>((r) => setTimeout(() => r(null), 8000)),
+      ]);
+      if (sesionOTiempo === null && (await desdeCopia())) return;
+      const { data, error: errorSesion } = sesionOTiempo ?? { data: { session: null }, error: null };
       if (!data.session) {
+        const retryable = errorSesion && (errorSesion.name === "AuthRetryableFetchError" || /fetch|network/i.test(errorSesion.message));
+        if ((sinRed() || retryable) && (await desdeCopia())) return;
+        setPerfilCacheado(false);
         setEstado({ fase: "sin_sesion" });
         return;
       }
-      const perfil = await llamar<Perfil>(cliente, "mi_perfil");
+      let perfil: Perfil;
+      try {
+        perfil = await llamar<Perfil>(cliente, "mi_perfil");
+      } catch (e) {
+        const err = aErrorApi(e);
+        if ((err.sinRed || sinRed()) && (await desdeCopia())) return;
+        throw e;
+      }
+      setPerfilCacheado(false);
+      void guardarPerfil(cliente, perfil).catch(() => {});
       if (exigeSegundoFactor(perfil.rol)) {
         const { data: aal } = await cliente.auth.mfa.getAuthenticatorAssuranceLevel();
         if (aal?.currentLevel !== "aal2") {
@@ -71,6 +110,13 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
   }, [cliente]);
 
   useCargaDiferida(cargar);
+  // Al volver la red, el perfil de la copia local se sustituye por el del servidor.
+  useEffect(() => {
+    if (!perfilCacheado) return;
+    const arriba = () => setTimeout(() => void cargar(), 0);
+    window.addEventListener("online", arriba);
+    return () => window.removeEventListener("online", arriba);
+  }, [perfilCacheado, cargar]);
   useEffect(() => {
     if (!cliente) return;
     const { data } = cliente.auth.onAuthStateChange((evento) => {
@@ -82,12 +128,16 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
   }, [cliente, cargar]);
 
   const cerrarSesion = useCallback(async () => {
-    if (cliente) await cliente.auth.signOut();
+    if (cliente) {
+      await olvidarPerfil(cliente).catch(() => {});
+      await cliente.auth.signOut();
+    }
     await olvidarContenidoPropio();
+    setPerfilCacheado(false);
     setEstado({ fase: "sin_sesion" });
   }, [cliente]);
 
-  const valor = useMemo(() => ({ estado, cliente, cerrarSesion, recargar: cargar }), [estado, cliente, cerrarSesion, cargar]);
+  const valor = useMemo(() => ({ estado, perfilCacheado, cliente, cerrarSesion, recargar: cargar }), [estado, perfilCacheado, cliente, cerrarSesion, cargar]);
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }
 

@@ -1,8 +1,9 @@
 // Exportación de las variables de nómina a CSV y Excel según un perfil editable por empresa. La lógica
-// es pura (tabla de celdas) para poder probarla sin navegador; el Excel se genera con exceljs (MIT,
+// es pura (tabla de celdas) para poder probarla sin navegador; el Excel se genera con exceljs (MIT, paquete de navegador,
 // exceljs/exceljs) y se carga solo cuando se pide. Ningún formato de un programa de nómina concreto
 // está «cableado»: lo que cambia entre a3innuva, A3Nom, Sage o ContaSol son las columnas, los códigos
 // de concepto y el separador del perfil, que la empresa edita.
+import { cargarExcelJS } from "../altas/exceljs.ts";
 import type { Concepto, FormatoCantidad, InformeNomina, LineaInforme, PerfilExport } from "./tipos.ts";
 
 export type Celda = string | number | null;
@@ -132,7 +133,7 @@ export function aCsv(t: Tabla, perfil: Pick<PerfilExport, "separador" | "decimal
 
 /** Excel con una hoja. Los números son números (no texto), con dos decimales cuando hace falta. */
 export async function aXlsx(t: Tabla, perfil: Pick<PerfilExport, "con_cabecera">, titulo: string): Promise<Uint8Array> {
-  const ExcelJS = (await import("exceljs")).default;
+  const ExcelJS = await cargarExcelJS();
   const libro = new ExcelJS.Workbook();
   libro.creator = "Kanten Ops";
   const hoja = libro.addWorksheet(titulo.replace(/[\\/?*[\]:]/g, " ").slice(0, 31) || "Nómina");

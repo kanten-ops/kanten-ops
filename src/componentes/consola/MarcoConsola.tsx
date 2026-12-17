@@ -3,7 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoCandado, IcoAviso, IcoChat, IcoCorreo, IcoEquipo, IcoFirma, IcoLibro, IcoNomina, IcoNota, IcoPersonas, IcoPuesto, IcoReloj, IcoSalir, IcoSede, IcoSolicitud, IcoTarjeta } from "@/componentes/Iconos";
+import { IcoCalendario, IcoCandado, IcoAviso, IcoChat, IcoCorreo, IcoEquipo, IcoFirma, IcoLibro, IcoMas, IcoNomina, IcoNota, IcoPersonas, IcoPuesto, IcoReloj, IcoSalir, IcoSede, IcoSolicitud, IcoTarjeta } from "@/componentes/Iconos";
+import CambiarRol from "@/componentes/altas/CambiarRol";
 import { llamar } from "@/lib/api";
 import { ProveedorDatosConsola, useDatosConsola } from "@/lib/datos-consola";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
@@ -61,6 +62,7 @@ const GESTION = [
   { href: "/consola/personas", texto: "Personas", Icono: IcoPersonas },
   { href: "/consola/equipos", texto: "Equipos", Icono: IcoEquipo },
   { href: "/consola/puestos", texto: "Puestos", Icono: IcoPuesto },
+  { href: "/consola/altas", texto: "Altas", Icono: IcoMas },
 ] as const;
 
 function Cascaron({ children }: { children: ReactNode }) {
@@ -77,7 +79,7 @@ function Cascaron({ children }: { children: ReactNode }) {
   }, [cliente, libro]);
 
   const enlace = (e: Enlace) => (
-    <Link key={e.href} href={e.href} className="enlace-lateral" aria-current={ruta === e.href || (e.href === "/facturacion" && ruta.startsWith("/facturacion/")) || (e.href === "/consola/nomina" && ruta.startsWith("/consola/nomina/")) ? "page" : undefined}>
+    <Link key={e.href} href={e.href} className="enlace-lateral" aria-current={ruta === e.href || (e.href === "/consola/altas" && ruta.startsWith("/consola/altas")) || (e.href === "/facturacion" && ruta.startsWith("/facturacion/")) || (e.href === "/consola/nomina" && ruta.startsWith("/consola/nomina/")) ? "page" : undefined}>
       <e.Icono /> {e.texto}
     </Link>
   );
@@ -99,6 +101,7 @@ function Cascaron({ children }: { children: ReactNode }) {
         {libro === "ok" ? <span className="insignia" title="La cadena del libro de eventos se ha comprobado entera"><IcoCandado width={14} height={14} /> Libro íntegro</span> : null}
         {libro === "fallo" ? <span className="insignia error"><IcoAviso width={14} height={14} /> Libro con discrepancias</span> : null}
         <span className="insignia neutra" data-testid="rol-actual">{ETIQUETA_ROL[perfil.rol]}</span>
+        <CambiarRol id="cambiar-rol-consola" />
         {perfil.trabajadores.length > 0 ? <Link className="btn btn-s" href="/app">Mi app</Link> : null}
         <button className="btn btn-s" onClick={() => void cerrarSesion()}><IcoSalir width={16} height={16} /> Salir</button>
       </header>

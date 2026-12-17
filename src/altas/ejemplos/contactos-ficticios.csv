@@ -1,0 +1,161 @@
+﻿Nombre,Apellido,Email 1,Email 2,Teléfono 1,Teléfono 2,Teléfono 3,Fecha de nacimiento,Dirección 1 - Calle,Dirección 1 - Ciudad,Dirección 1 - Estado/Región,Dirección 1 - Código postal,Dirección 1 - País,Dirección 2 - Ciudad,Dirección 2 - Estado/Región,Dirección 2 - País,Dirección 3 - Ciudad,Dirección 3 - Estado/Región,Dirección 3 - País,Compañía,Puesto,Etiquetas,Creado a las (UTC+0),Estado de suscriptor por email,Estado de suscriptor por SMS,Última actividad,Fecha de la última actividad (UTC+0),Fuente
+Alba,,contacto001@prueba.invalid,,'+593 99 000 0855,,,,,,,,Ecuador,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Irene,Muestra,contacto002@prueba.invalid,,,,,,,,,,,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto003@prueba.invalid,,'+34 600-000-981,,,,,,,,España,,,,,,,,Manta,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Javier,Inventada,contacto004@prueba.invalid,,,,,,,,,,España,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Elena,Simulado,contacto005@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Sara,Ejemplo Dos,contacto006@prueba.invalid,,,,,,,,,,España,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Noelia,Modelo,contacto007@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto008@prueba.invalid,,'+593 99 000 0293,,,,,,,,Venezuela,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Diego,De Prueba,contacto009@prueba.invalid,,'+34 600-000-678,,,,,,,,Venezuela,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Hugo,Imaginario,contacto010@prueba.invalid,,,,,,,,,,España,,,,,,,,Jardinería,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Irene,Ficticio Uno,contacto004@prueba.invalid,,0990000995,,,,,,,,Venezuela,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Álvaro,Ejemplo Dos,CONTACTO005@PRUEBA.INVALID,,'+34 600-000-980,,,,,,,,,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Lucía,Ficticio Uno,contacto013@prueba.invalid,,,,,,,,,,España,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto014@prueba.invalid,,'+593 99 000 0676,,,,,,,,Ecuador,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Alba,Ficticio Uno,contacto015@prueba.invalid,,'+34 600-000-845,,,,,,,,España,,,,,,,,Valencia,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Rubén,Sin Existir,contacto016@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Irene,Ficticio Uno,contacto017@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto018@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto019@prueba.invalid,alterno19@prueba.invalid,,,,,,,,,España,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto020@prueba.invalid,alterno20@prueba.invalid,,,,,,,,,Ecuador,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,correo-sin-arroba.prueba.invalid,,,,,,,,,,,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Mario,Ejemplo Dos,contacto022@prueba.invalid,,llamar por la tarde,,,,,,,,Venezuela,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Zoë,"O'Brien ""El Ficticio""",contacto023@prueba.invalid,,,,,,,,,,España,,,,,,,,Valencia,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto024@prueba.invalid,,'+593 99 000 0723,,,,,,,,,,,,,,,,Seguridad,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Marta,Ficticio Uno,contacto025@prueba.invalid,,0990000229,,,,,,,,,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto026@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Sara,Simulado,contacto027@prueba.invalid,,0990000704,,,,,,,,España,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Alba,Modelo,contacto028@prueba.invalid,,0990000182,,,,,,,,,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Óscar,Imaginario,contacto029@prueba.invalid,,'+34 600-000-730,,,,,,,,España,,,,,,,,Mendoza,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Iván,Ficticio Uno,contacto030@prueba.invalid,,,,,,,,,,España,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto031@prueba.invalid,,'+593 99 000 0931,,,,,,,,España,,,,,,,,Mantenimiento,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Pablo,Falso Tres,contacto032@prueba.invalid,,0990000371,'+58 412 000 6158,,,,,,,España,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Lucía,Modelo,contacto033@prueba.invalid,,,,,,,,,,,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto034@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,Jardinería,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto035@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,Jardinería,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto036@prueba.invalid,,,,,,,,,,España,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Javier,Inventada,contacto037@prueba.invalid,,'+34 600-000-956,,,,,,,,España,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Diego,Inventada,contacto038@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,Mendoza,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Mario,Modelo,contacto039@prueba.invalid,,'+34 600-000-581,,,,,,,,Ecuador,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto040@prueba.invalid,,,,,,,,,,,,,,,,,,Jardinería,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto041@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,Seguridad,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Tomás,Sin Existir,contacto042@prueba.invalid,,'+593 99 000 0411,,,,,,,,México,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto043@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto044@prueba.invalid,,,,,,,,,,México,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Hugo,De Prueba,contacto045@prueba.invalid,,'+34 600-000-294,,,,,,,,Venezuela,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto046@prueba.invalid,,,,,,,,,,España,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto047@prueba.invalid,,,,,,,,,,España,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Noelia,De Prueba,contacto048@prueba.invalid,alterno48@prueba.invalid,,,,,,,,,Venezuela,,,,,,,,Limpieza,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto049@prueba.invalid,,'+593 99 000 0861,,,,,,,,México,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Irene,Inventada,contacto050@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,Mantenimiento,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto051@prueba.invalid,,'+593 99 000 0899,,,,,,,,Ecuador,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Lucía,Modelo,contacto052@prueba.invalid,,,,,,,,,,,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Hugo,Modelo,contacto053@prueba.invalid,,0990000236,,,,,,,,México,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Carmen,De Prueba,contacto054@prueba.invalid,,'+34 600-000-839,,,,,,,,,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Paula,Muestra,contacto055@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Javier,,contacto056@prueba.invalid,,'+593 99 000 0233,,,,,,,,España,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Inés,Ejemplo Dos,contacto057@prueba.invalid,,,'+58 412 000 9668,,,,,,,Ecuador,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Irene,De Prueba,contacto058@prueba.invalid,,0990000854,,,,,,,,Venezuela,,,,,,,,Guayaquil,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto059@prueba.invalid,,'+34 600-000-616,'+58 412 000 1159,,,,,,,Ecuador,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Alba,Falso Tres,contacto060@prueba.invalid,,,,,,,,,,México,,,,,,,,Jardinería,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Pablo,Simulado,contacto061@prueba.invalid,,'+593 99 000 0797,,,,,,,,Venezuela,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto062@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Paula,Muestra,contacto063@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto064@prueba.invalid,,,'+58 412 000 6294,,,,,,,Venezuela,,,,,,,,Mantenimiento,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto065@prueba.invalid,,'+593 99 000 0777,,,,,,,,,,,,,,,,Mendoza,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto066@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto067@prueba.invalid,,0990000293,,,,,,,,España,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Hugo,Simulado,contacto068@prueba.invalid,,'+34 600-000-628,,,,,,,,España,,,,,,,,Mendoza,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto069@prueba.invalid,,,,,,,,,,España,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Óscar,Modelo,contacto070@prueba.invalid,,,,,,,,,,,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto071@prueba.invalid,,,,,,,,,,España,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto072@prueba.invalid,alterno72@prueba.invalid,,,,,,,,,España,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto073@prueba.invalid,,,,,,,,,,,,,,,,,,Jardinería,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Óscar,Ficticio Uno,contacto074@prueba.invalid,,0990000758,,,,,,,,Venezuela,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Pablo,Ficticio Uno,contacto075@prueba.invalid,,0990000913,'+58 412 000 9520,,,,,,,Ecuador,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Iván,Ficticio Uno,contacto076@prueba.invalid,,0990000315,,,,,,,,,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto077@prueba.invalid,,,,,,,,,,México,,,,,,,,Manta,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Óscar,Sin Existir,contacto078@prueba.invalid,,'+593 99 000 0355,,,,,,,,Ecuador,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Irene,Muestra,contacto079@prueba.invalid,,,,,,,,,,México,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Javier,Imaginario,contacto080@prueba.invalid,,0990000806,,,,,,,,Ecuador,,,,,,,,Guayaquil,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto081@prueba.invalid,,'+593 99 000 0325,,,,,,,,Venezuela,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto082@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,Seguridad,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Irene,,contacto083@prueba.invalid,,'+593 99 000 0228,,,,,,,,Venezuela,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Mario,Falso Tres,contacto084@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto085@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,Mantenimiento,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Diego,Simulado,contacto086@prueba.invalid,,,,,,,,,,España,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Mario,,contacto087@prueba.invalid,,,,,,,,,,,,,,,,,,Manta,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Inés,Falso Tres,contacto088@prueba.invalid,,'+593 99 000 0266,,,,,,,,México,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto089@prueba.invalid,,'+34 600-000-358,,,,,,,,Ecuador,,,,,,,,Mantenimiento,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Inés,Simulado,contacto090@prueba.invalid,,,,,,,,,,España,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto091@prueba.invalid,,'+34 600-000-996,'+58 412 000 1295,,,,,,,España,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Carmen,Muestra,contacto092@prueba.invalid,,,,,,,,,,España,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto093@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,Mendoza,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto094@prueba.invalid,,'+34 600-000-019,,,,,,,,España,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Iván,Imaginario,contacto095@prueba.invalid,,0990000314,,,,,,,,México,,,,,,,,Mantenimiento,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Elena,De Prueba,contacto096@prueba.invalid,,0990000101,,,,,,,,Venezuela,,,,,,,,Guayaquil,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto097@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Tomás,Falso Tres,contacto098@prueba.invalid,,'+593 99 000 0656,,,,,,,,España,,,,,,,,Seguridad,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto099@prueba.invalid,,'+34 600-000-483,,,,,,,,México,,,,,,,,Limpieza,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto100@prueba.invalid,,'+34 600-000-972,,,,,,,,España,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto101@prueba.invalid,,'+593 99 000 0027,,,,,,,,Venezuela,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto102@prueba.invalid,,,'+58 412 000 0200,,,,,,,España,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto103@prueba.invalid,,,,,,,,,,España,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto104@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto105@prueba.invalid,,0990000316,,,,,,,,México,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Álvaro,Imaginario,contacto106@prueba.invalid,,0990000753,,,,,,,,,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Alba,Inventada,contacto107@prueba.invalid,,'+34 600-000-170,,,,,,,,,,,,,,,,Jardinería,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto108@prueba.invalid,,,,,,,,,,España,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Irene,Ficticio Uno,contacto109@prueba.invalid,,,,,,,,,,México,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto110@prueba.invalid,,0990000386,,,,,,,,Venezuela,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Marta,Muestra,contacto111@prueba.invalid,,,,,,,,,,,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto112@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Lucía,,contacto113@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,Mantenimiento,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Javier,Ejemplo Dos,contacto114@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto115@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Hugo,Modelo,contacto116@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Carmen,Ejemplo Dos,contacto117@prueba.invalid,,,,,,,,,,España,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto118@prueba.invalid,,,,,,,,,,,,,,,,,,Mantenimiento,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Lucía,Sin Existir,contacto119@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,Mantenimiento,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Javier,De Prueba,contacto120@prueba.invalid,,'+34 600-000-107,,,,,,,,Venezuela,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto121@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto122@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,Jardinería,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto123@prueba.invalid,,'+34 600-000-665,'+58 412 000 5956,,,,,,,España,,,,,,,,Manta,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Diego,Muestra,contacto124@prueba.invalid,,,,,,,,,,México,,,,,,,,Manta,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Alba,Imaginario,contacto125@prueba.invalid,,0990000476,,,,,,,,Venezuela,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Lucía,Ejemplo Dos,contacto126@prueba.invalid,,'+593 99 000 0834,,,,,,,,Venezuela,,,,,,,,Guayaquil,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Paula,Imaginario,contacto127@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,Limpieza,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Hugo,Muestra,contacto128@prueba.invalid,,'+593 99 000 0202,,,,,,,,México,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto129@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Hugo,Ficticio Uno,contacto130@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto131@prueba.invalid,,0990000208,,,,,,,,México,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Marta,Falso Tres,contacto132@prueba.invalid,alterno132@prueba.invalid,,,,,,,,,Ecuador,,,,,,,,Valencia,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Hugo,Falso Tres,contacto133@prueba.invalid,,,,,,,,,,,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto134@prueba.invalid,,'+34 600-000-677,,,,,,,,Venezuela,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Lucía,Sin Existir,contacto135@prueba.invalid,,0990000642,,,,,,,,Ecuador,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto136@prueba.invalid,,'+34 600-000-280,,,,,,,,,,,,,,,,Guayaquil,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Rubén,Ficticio Uno,contacto137@prueba.invalid,,0990000483,,,,,,,,México,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto138@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,Manta,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto139@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto140@prueba.invalid,,,,,,,,,,España,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto141@prueba.invalid,,'+593 99 000 0239,,,,,,,,,,,,,,,,Guayaquil,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto142@prueba.invalid,,'+593 99 000 0054,,,,,,,,Ecuador,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Tomás,Imaginario,contacto143@prueba.invalid,,'+34 600-000-344,,,,,,,,,,,,,,,,Mantenimiento,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Inés,Sin Existir,contacto144@prueba.invalid,,,,,,,,,,,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Iván,Ejemplo Dos,contacto145@prueba.invalid,,'+34 600-000-996,,,,,,,,España,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto146@prueba.invalid,,0990000899,,,,,,,,España,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Álvaro,De Prueba,contacto147@prueba.invalid,,0990000480,,,,,,,,,,,,,,,,Mantenimiento,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+,,contacto148@prueba.invalid,,,,,,,,,,España,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto149@prueba.invalid,,,,,,,,,,,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Paula,Muestra,contacto150@prueba.invalid,,'+34 600-000-136,,,,,,,,Ecuador,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Miembros del sitio
+Pablo,Simulado,contacto151@prueba.invalid,,,,,,,,,,Venezuela,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto152@prueba.invalid,,'+34 600-000-457,,,,,,,,,,,,,,,,Guayaquil,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto153@prueba.invalid,,'+34 600-000-000,,,,,,,,Venezuela,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+,,contacto154@prueba.invalid,,'+593 99 000 0303,,,,,,,,Ecuador,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+,,contacto155@prueba.invalid,,0990000314,,,,,,,,México,,,,,,,,Mendoza,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+Carmen,Inventada,contacto156@prueba.invalid,,'+34 600-000-279,,,,,,,,España,,,,,,,,Mendoza,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto157@prueba.invalid,,'+593 99 000 0483,,,,,,,,Venezuela,,,,,,,,,Formulario de donación;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Importar contacto
+,,contacto158@prueba.invalid,,'+34 600-000-620,,,,,,,,España,,,,,,,,,Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual
+Diego,Inventada,contacto159@prueba.invalid,,'+34 600-000-628,,,,,,,,Venezuela,,,,,,,,,Miembros de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Envío de formulario
+Diego,Modelo,contacto160@prueba.invalid,,,,,,,,,,Ecuador,,,,,,,,,Formulario de registro;Curso de ejemplo;contacts.csv,2021-02-14 20:17,Suscrito,,Formulario enviado,2021-02-14 20:17,Creación manual

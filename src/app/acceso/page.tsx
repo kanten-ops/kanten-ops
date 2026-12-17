@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Aviso from "@/componentes/ui/Aviso";
 import { aErrorApi } from "@/lib/api";
@@ -82,6 +83,8 @@ function FormularioEntrada({ cliente }: { cliente: NonNullable<ReturnType<typeof
       </div>
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
       <button className="btn btn-primario" type="submit" disabled={enviando}>{enviando ? "Entrando…" : "Entrar"}</button>
+      <Link className="btn btn-s" href="/acceso/invitacion">Tengo un código de invitación</Link>
+      <Link className="btn btn-s" href="/acceso/invitacion/recuperar">He perdido mi acceso</Link>
     </form>
   );
 }

@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import Link from "next/link";
+import EnlaceApp from "@/componentes/app/EnlaceApp";
 import { usePathname, useRouter } from "next/navigation";
 import { IcoCalendario, IcoChat, IcoFirma, IcoInicio, IcoLibro, IcoPuesto, IcoReloj, IcoSede, IcoSinRed, IcoSolicitud, IcoUsuario } from "@/componentes/Iconos";
 import AvisoBandeja from "@/componentes/activos/AvisoBandeja";
 import { ProveedorBandeja } from "@/componentes/activos/ProveedorBandeja";
 import { ProveedorApp, useApp } from "@/lib/app-trabajador";
+import { horaCorta } from "@/lib/formato-sinred";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
 import { useSesion, useSesionLista } from "@/lib/sesion";
 
@@ -41,7 +42,8 @@ const PESTANAS_MODULO = [
 
 function Cascaron({ children }: { children: ReactNode }) {
   const ruta = usePathname();
-  const { conRed, contadores } = useApp();
+  const { conRed, contadores, mutaciones, actualizadoEn } = useApp();
+  const pendientesSolicitud = mutaciones.filter((m) => m.estado === "pendiente" || m.estado === "enviando").length;
   const { perfil } = useSesionLista();
   // El asistente es un módulo: sin él contratado, la pestaña no existe.
   // Asistente y hojas de horas son módulos: sin ellos contratados, la pestaña no existe.
@@ -56,19 +58,20 @@ function Cascaron({ children }: { children: ReactNode }) {
     <div className="movil">
       {!conRed ? (
         <div className="alerta aviso" role="status" style={{ borderRadius: 0, justifyContent: "center" }} data-testid="aviso-sin-red">
-          <IcoSinRed /> <span>Sin conexión. Lo que ficho se guarda en el móvil y se envía al volver.</span>
+          <IcoSinRed /> <span>Sin conexión. Lo que ficho y lo que pido se guarda en el móvil y se envía al volver.{actualizadoEn ? ` Datos de ${horaCorta(actualizadoEn)}.` : ""}</span>
         </div>
       ) : null}
       <AvisoBandeja />
       <main className="movil-cuerpo">{children}</main>
       <nav className={`movil-pestanas${pestanas.length > 6 ? " densa" : ""}`} aria-label="Principal" style={{ gridTemplateColumns: `repeat(${pestanas.length}, 1fr)` }}>
         {pestanas.map((p) => (
-          <Link key={p.href} href={p.href} className="pestana" aria-current={ruta === p.href || (p.href !== "/app" && ruta.startsWith(`${p.href}/`)) ? "page" : undefined}>
+          <EnlaceApp key={p.href} href={p.href} className="pestana" aria-current={ruta === p.href || (p.href !== "/app" && ruta.startsWith(`${p.href}/`)) ? "page" : undefined}>
             <span className="punto" aria-hidden="true" />
             <p.Icono />
             {p.texto}
             {p.href === "/app/fichaje" && (contadores?.pendientes ?? 0) > 0 ? <span className="solo-lector">, {contadores?.pendientes} pendientes de envío</span> : null}
-          </Link>
+            {p.href === "/app/solicitudes" && pendientesSolicitud > 0 ? <span className="solo-lector">, {pendientesSolicitud} pendientes de envío</span> : null}
+          </EnlaceApp>
         ))}
       </nav>
     </div>

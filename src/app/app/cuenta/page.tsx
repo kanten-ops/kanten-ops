@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import CambiarRol from "@/componentes/altas/CambiarRol";
 import Aviso from "@/componentes/ui/Aviso";
 import { useApp } from "@/lib/app-trabajador";
 import { useSesionLista } from "@/lib/sesion";
@@ -35,6 +36,7 @@ export default function Cuenta() {
           <dt className="suave">Sede</dt><dd style={{ margin: 0 }}>{sede?.nombre ?? "—"}</dd>
           <dt className="suave">Perfil</dt><dd style={{ margin: 0 }}>{ROL[perfil.rol]}</dd>
         </dl>
+        <CambiarRol id="cambiar-rol-app" />
       </section>
       <section className="tarjeta pila" aria-labelledby="h-movil">
         <h2 id="h-movil">Mi móvil</h2>

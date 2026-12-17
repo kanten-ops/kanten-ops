@@ -8,7 +8,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { abrirColaFichaje, type ColaFichaje } from "../cola/cola-sesion";
 import type { Contadores } from "../cola/cola-eventos";
 import type { Recibo } from "../cola/recibo";
-import { llamar } from "./api";
+import { abrirSinRed, type SinRed } from "../sinred/almacenes";
+import { TIPOS } from "../sinred/instantanea";
+import type { ArgsSolicitarAusencia, Mutacion } from "../sinred/mutaciones";
+import { leer, llamar } from "./api";
 import { useAhora, useCargaDiferida, useConRed } from "./efectos";
 import { evaluarGeocerca, type Posicion, type ResultadoGeocerca } from "./geocerca";
 import { configFichaje } from "../fichaje/api-fichaje";
@@ -18,7 +21,9 @@ import type { ConfigFichaje, MetodoFichaje } from "../fichaje/tipos";
 import type { EvidenciaLocal } from "../cola/cola-sesion";
 import { useSesionLista } from "./sesion";
 import { configuracionSupabase } from "./supabase";
-import type { MiTurno, SedePerfil, Tramo, TrabajadorPerfil } from "./tipos";
+import type { Ausencia, MiTurno, SedePerfil, Tramo, TrabajadorPerfil } from "./tipos";
+
+export interface SaldoAusencia { categoria: string; saldo: number }
 
 export interface ResultadoFichaje {
   recibo: Recibo;
@@ -52,6 +57,18 @@ interface ValorApp {
   colaLista: boolean;
   /** Hora actual en milisegundos (se refresca cada 30 s). */
   ahora: number;
+  /** Saldos de ausencias de la política de la empresa (de la copia local si no hay red). */
+  saldos: SaldoAusencia[] | null;
+  /** Solicitudes de ausencia que el servidor ya conoce (de la copia local si no hay red). */
+  ausencias: Ausencia[] | null;
+  /** Hora (ms) de la última lectura correcta del servidor, o null si nunca la hubo en este teléfono. */
+  actualizadoEn: number | null;
+  /** Verdadero si lo que se ve viene de la copia local y no se pudo confirmar con el servidor. */
+  desdeCopia: boolean;
+  /** Escrituras guardadas en el teléfono: pendientes, enviadas hace poco o rechazadas con su explicación. */
+  mutaciones: Mutacion[];
+  solicitarAusencia: (args: ArgsSolicitarAusencia) => Promise<Mutacion>;
+  descartarMutacion: (id: string) => Promise<void>;
   recargar: () => Promise<void>;
   sincronizar: (forzar?: boolean) => Promise<void>;
   fichar: (tipo: "entrada" | "salida", turnoRef: string | null, opciones?: OpcionesFichaje) => Promise<ResultadoFichaje>;
@@ -79,6 +96,13 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
   const [turnos, setTurnos] = useState<MiTurno[] | null>(null);
   const [errorTurnos, setErrorTurnos] = useState<string | null>(null);
   const [tramos, setTramos] = useState<Tramo[]>([]);
+  const [saldos, setSaldos] = useState<SaldoAusencia[] | null>(null);
+  const [ausencias, setAusencias] = useState<Ausencia[] | null>(null);
+  const [actualizadoEn, setActualizadoEn] = useState<number | null>(null);
+  const [desdeCopia, setDesdeCopia] = useState(false);
+  const [sinred, setSinred] = useState<SinRed | null>(null);
+  const [mutaciones, setMutaciones] = useState<Mutacion[]>([]);
+  const leidoDeRed = useRef(false);
   const [cola, setCola] = useState<ColaFichaje | null>(null);
   const [config, setConfig] = useState<ConfigFichaje | null>(() => {
     try { const g = typeof localStorage === "undefined" ? null : localStorage.getItem(`kanten-config-fichaje-${perfil.usuario}`); return g ? (JSON.parse(g) as ConfigFichaje) : null; } catch { return null; }
@@ -105,17 +129,34 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
     if (!ficha) return;
     try {
       const ahora = Date.now();
-      const [t, j] = await Promise.all([
+      const [t, j, sal, aus] = await Promise.all([
         llamar<MiTurno[]>(cliente, "mis_turnos", { p_desde: new Date(ahora - 3 * 86_400_000).toISOString(), p_hasta: new Date(ahora + 45 * 86_400_000).toISOString() }),
         llamar<Tramo[]>(cliente, "mi_jornada", { p_worker_ref: ficha.worker_ref, p_desde: new Date(ahora - 36 * 3_600_000).toISOString(), p_hasta: new Date(ahora + 3_600_000).toISOString() }),
+        // Saldos y solicitudes no impiden ver la planificación si una de las dos lecturas falla.
+        llamar<SaldoAusencia[]>(cliente, "mis_saldos").catch(() => null),
+        leer<Ausencia>(cliente.from("ausencias").select("*").eq("worker_ref", ficha.worker_ref).order("creada_en", { ascending: false })).catch(() => null),
       ]);
+      leidoDeRed.current = true;
       setTurnos(t);
       setTramos(j);
+      if (sal) setSaldos(sal);
+      if (aus) setAusencias(aus);
       setErrorTurnos(null);
+      setDesdeCopia(false);
+      setActualizadoEn(Date.now());
+      if (sinred) {
+        await Promise.all([
+          sinred.instantaneas.guardar(TIPOS.turnos, t),
+          sinred.instantaneas.guardar(TIPOS.jornada, j),
+          ...(sal ? [sinred.instantaneas.guardar(TIPOS.saldos, sal)] : []),
+          ...(aus ? [sinred.instantaneas.guardar(TIPOS.ausencias, aus)] : []),
+        ]).catch(() => {});
+      }
     } catch (e) {
       setErrorTurnos((e as Error).message);
+      setDesdeCopia(true);
     }
-  }, [cliente, ficha]);
+  }, [cliente, ficha, sinred]);
 
   const refrescarCola = useCallback(async (c: ColaFichaje) => {
     setContadores(await c.cola.contadores());
@@ -142,6 +183,62 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
     return () => { vivo = false; quitar(); };
   }, [cliente, ficha, perfil.usuario, refrescarCola]);
 
+  // Copia local: se abre al montar y, antes de que conteste la red, enseña lo último que se supo.
+  useEffect(() => {
+    let vivo = true;
+    abrirSinRed(perfil.usuario, cliente).then(async (s) => {
+      if (!vivo) return;
+      setSinred(s);
+      const [t, j, sal, aus] = await Promise.all([
+        s.instantaneas.leer<MiTurno[]>(TIPOS.turnos), s.instantaneas.leer<Tramo[]>(TIPOS.jornada),
+        s.instantaneas.leer<SaldoAusencia[]>(TIPOS.saldos), s.instantaneas.leer<Ausencia[]>(TIPOS.ausencias),
+      ]);
+      if (!vivo || leidoDeRed.current) return;
+      if (t) { setTurnos(t.datos); setActualizadoEn(t.actualizadoEn); setDesdeCopia(true); }
+      if (j) setTramos(j.datos);
+      if (sal) setSaldos(sal.datos);
+      if (aus) setAusencias(aus.datos);
+    }).catch(() => {});
+    return () => { vivo = false; };
+  }, [cliente, perfil.usuario]);
+
+  const refrescarMutaciones = useCallback(async (s: SinRed) => setMutaciones(await s.mutaciones.listar()), []);
+  useEffect(() => {
+    if (!sinred) return;
+    const quitar = sinred.mutaciones.suscribir(() => void refrescarMutaciones(sinred));
+    const t = setTimeout(() => void refrescarMutaciones(sinred), 0);
+    return () => { clearTimeout(t); quitar(); };
+  }, [sinred, refrescarMutaciones]);
+
+  const sincronizarMutaciones = useCallback(async (forzar = false) => {
+    if (!sinred) return;
+    try {
+      const r = await sinred.mutaciones.sincronizar({ forzar });
+      await refrescarMutaciones(sinred);
+      if (r.enviadas > 0) await recargar();
+    } catch {
+      // se reintenta solo
+    }
+  }, [sinred, recargar, refrescarMutaciones]);
+
+  const solicitarAusencia = useCallback(async (args: ArgsSolicitarAusencia): Promise<Mutacion> => {
+    if (!sinred) throw new Error("El almacenamiento del teléfono todavía no está listo.");
+    const m = await sinred.mutaciones.encolar("solicitar_ausencia", args);
+    // Con red se envía ya y se devuelve el resultado; sin red queda guardada en el teléfono.
+    if (navigator.onLine) {
+      for (let i = 0; i < 2; i++) {
+        await sincronizarMutaciones(true);
+        const ahora = (await sinred.mutaciones.listar()).find((x) => x.id === m.id);
+        if (ahora && ahora.estado !== "pendiente" && ahora.estado !== "enviando") return ahora;
+      }
+    }
+    return (await sinred.mutaciones.listar()).find((x) => x.id === m.id) ?? m;
+  }, [sinred, sincronizarMutaciones]);
+
+  const descartarMutacion = useCallback(async (id: string) => {
+    await sinred?.mutaciones.descartar(id);
+  }, [sinred]);
+
   const sincronizar = useCallback(async (forzar = false) => {
     if (!cola || fichando.current || sincronizando.current) return;
     sincronizando.current = true;
@@ -159,10 +256,16 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
   useCargaDiferida(recargar);
   // Al volver la red se envía lo pendiente y se refresca la planificación.
   useEffect(() => {
-    const arriba = () => { void sincronizar(true); void recargar(); };
+    const arriba = () => { void sincronizar(true); void sincronizarMutaciones(true); void recargar(); };
     window.addEventListener("online", arriba);
     return () => window.removeEventListener("online", arriba);
-  }, [sincronizar, recargar]);
+  }, [sincronizar, sincronizarMutaciones, recargar]);
+  useCargaDiferida(useCallback(() => sincronizarMutaciones(true), [sincronizarMutaciones]));
+  useEffect(() => {
+    if (!sinred) return;
+    const reloj = window.setInterval(() => void sincronizarMutaciones(false), 10_000);
+    return () => window.clearInterval(reloj);
+  }, [sinred, sincronizarMutaciones]);
   useCargaDiferida(useCallback(() => sincronizar(true), [sincronizar]));
   useEffect(() => {
     if (!cola) return;
@@ -225,7 +328,8 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
 
   const valor = useMemo<ValorApp>(() => ({
     config, nuevoEventId, ficha, sede, turnos, errorTurnos, dentro, turnoActivo, conRed, ahora, contadores, recibos, colaLista: cola !== null, recargar, sincronizar, fichar, medirUbicacion,
-  }), [config, nuevoEventId, ficha, sede, turnos, errorTurnos, dentro, turnoActivo, conRed, ahora, contadores, recibos, cola, recargar, sincronizar, fichar, medirUbicacion]);
+    saldos, ausencias, actualizadoEn, desdeCopia, mutaciones, solicitarAusencia, descartarMutacion,
+  }), [config, nuevoEventId, ficha, sede, turnos, errorTurnos, dentro, turnoActivo, conRed, ahora, contadores, recibos, cola, recargar, sincronizar, fichar, medirUbicacion, saldos, ausencias, actualizadoEn, desdeCopia, mutaciones, solicitarAusencia, descartarMutacion]);
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }
 
