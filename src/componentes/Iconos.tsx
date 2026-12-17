@@ -34,3 +34,6 @@ export const IcoLibro = (p: P) => <Base {...p}><path d="M4 5.5A2.5 2.5 0 0 1 6.5
 export const IcoChat = (p: P) => <Base {...p}><path d="M4 5h16v11H10l-5 4v-4H4z" /><path d="M8 9.5h8M8 12.5h5" /></Base>;
 export const IcoTarjeta = (p: P) => <Base {...p}><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h4" /></Base>;
 export const IcoCorreo = (p: P) => <Base {...p}><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></Base>;
+export const IcoNomina = (p: P) => <Base {...p}><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="2.8" /><path d="M6.5 9.5v.1M17.5 14.5v.1" /></Base>;
+export const IcoFirma = (p: P) => <Base {...p}><path d="M4 20h16M5 16.5 15.5 6a2.1 2.1 0 0 1 3 3L8 19.5l-4 .5z" /></Base>;
+export const IcoDescarga = (p: P) => <Base {...p}><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14" /></Base>;

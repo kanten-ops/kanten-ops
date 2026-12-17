@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoCandado, IcoAviso, IcoChat, IcoCorreo, IcoEquipo, IcoLibro, IcoPersonas, IcoPuesto, IcoReloj, IcoSalir, IcoSede, IcoSolicitud, IcoTarjeta } from "@/componentes/Iconos";
+import { IcoCalendario, IcoCandado, IcoAviso, IcoChat, IcoCorreo, IcoEquipo, IcoFirma, IcoLibro, IcoNomina, IcoPersonas, IcoPuesto, IcoReloj, IcoSalir, IcoSede, IcoSolicitud, IcoTarjeta } from "@/componentes/Iconos";
 import { llamar } from "@/lib/api";
 import { ProveedorDatosConsola, useDatosConsola } from "@/lib/datos-consola";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
@@ -46,6 +46,11 @@ const MODULOS = [
   { href: "/consola/clientes", texto: "Clientes e inmuebles", Icono: IcoPersonas, modulo: "visitas" },
   { href: "/consola/activos", texto: "Activos y almacén", Icono: IcoPuesto, modulo: "activos" },
 ] as const;
+// Nómina y hojas de horas: solo con el módulo contratado y para quien administra o supervisa.
+const NOMINA: Enlace[] = [
+  { href: "/consola/nomina", texto: "Nómina", Icono: IcoNomina },
+  { href: "/consola/hojas", texto: "Hojas de horas", Icono: IcoFirma },
+];
 const FACTURACION: Enlace = { href: "/facturacion", texto: "Facturación", Icono: IcoTarjeta };
 const GESTION = [
   { href: "/consola/sedes", texto: "Sedes y zonas", Icono: IcoSede },
@@ -68,7 +73,7 @@ function Cascaron({ children }: { children: ReactNode }) {
   }, [cliente, libro]);
 
   const enlace = (e: Enlace) => (
-    <Link key={e.href} href={e.href} className="enlace-lateral" aria-current={ruta === e.href || (e.href === "/facturacion" && ruta.startsWith("/facturacion/")) ? "page" : undefined}>
+    <Link key={e.href} href={e.href} className="enlace-lateral" aria-current={ruta === e.href || (e.href === "/facturacion" && ruta.startsWith("/facturacion/")) || (e.href === "/consola/nomina" && ruta.startsWith("/consola/nomina/")) ? "page" : undefined}>
       <e.Icono /> {e.texto}
     </Link>
   );
@@ -96,6 +101,7 @@ function Cascaron({ children }: { children: ReactNode }) {
       <nav className="consola-lateral" aria-label="Principal">
         {ENLACES.map(enlace)}
         {MODULOS.filter((m) => perfil.modulos.includes(m.modulo)).map(enlace)}
+        {(perfil.rol === "admin_tenant" || perfil.rol === "supervisor") ? NOMINA.filter((e) => perfil.modulos.includes(e.href === "/consola/nomina" ? "cierre_nomina" : "firma_hojas")).map(enlace) : null}
         {perfil.modulos.includes("asistente_ia") ? ASISTENTE.filter((e) => e.href !== "/consola/asistente/correo" || perfil.rol === "admin_tenant").map(enlace) : null}
         <div className="grupo">Gestión</div>
         {GESTION.map(enlace)}

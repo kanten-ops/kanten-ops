@@ -147,3 +147,20 @@ Licencia leída del archivo LICENSE de cada copia en `/home/user/ref/`.
 Piezas propias: lector y escritor de XLSX (`src/activos/xlsx.ts`, con `DecompressionStream`), bandeja de salida
 cifrada y sin red (`src/activos/bandeja.ts`), cadena de movimientos por elemento y huella del informe anclada en el
 libro, página pública de solo lectura.
+## Nómina, firma de hojas de horas y exportación a la gestoría (D-NOM-1, 17-12-2026)
+
+Licencias leídas de los archivos LICENSE de los clones (`/home/user/ref` y `/home/user/ref2`) el 17-12-2026.
+
+| Proyecto | Licencia | Qué se hizo | Dónde |
+|---|---|---|---|
+| `exceljs/exceljs` 4.4.0 | MIT (Guyon Roche) | Adoptar como dependencia para escribir el Excel. Su dependencia `unzipper` (lector por flujos, que no se usa) se sustituye por `vendor/unzipper-stub` porque arrastraba `buffers`, sin licencia declarada, y el comprobador de licencias del repositorio lo rechaza | `src/nomina/exportar.ts` |
+| `bpampuch/pdfmake` 0.3.16 | MIT | Adoptar como dependencia para el PDF de la hoja de horas, con carga diferida | `src/nomina/hoja-pdf.ts` |
+| `szimek/signature_pad` 5.1.9 | MIT | Adoptar como dependencia para la firma manuscrita; se leyó `src/signature_pad.ts` (eventos `endStroke`, `toDataURL`, `fromData`) para conservar el trazo al girar el móvil | `src/componentes/nomina/LienzoFirma.tsx` |
+| `bbalet/jorani` | MIT | Adaptar el modelo, sin código: `Dayoffs_model.php` (festivo de día, mañana o tarde, medio día = 0,5) pasa a `nomina.festivo`; `Overtime_model.php` (horas extra solicitadas, aceptadas o rechazadas) inspira la decisión pagar o recuperar de `nomina.compensacion`; `Entitleddays_model.php` (días con derecho por contrato o persona) confirma el modelo de saldo, que Kanten ya tenía en `l4` | `supabase/migrations/20261225000100_nomina_y_firma.sql` |
+| `vbuch/node-signpdf` | MIT | Estudiado (`packages/signpdf/src/signpdf.js`: marcador `ByteRange` y `Contents` rellenados después de calcular el resumen). Firma PAdES con certificado: no se adopta, porque exige un certificado de la empresa que Kanten no custodia. El sello de las hojas es una entrada de la cadena SHA-256 de auditoría del cliente | `nomina.hoja_firma` |
+| `MatthiasValvekens/pyHanko` | MIT | Estudiado (`pkgs/pyhanko/src/pyhanko/sign/timestamps/api.py`: solicitud RFC 3161 con resumen y nonce). Un sello de tiempo de una autoridad externa queda como mejora: el libro de Kanten ya ancla la hora, y la cabecera externa de `ledger` puede publicarse en una autoridad cuando exista contrato | pendiente |
+| `documenso/documenso` | AGPL-3.0 | Solo estudiado: `packages/lib/constants/envelope-reminder.ts` (primer recordatorio tras N días, repetición cada M días, tope de ventana de 30 días y de número de recordatorios, por destinatario). Kanten reimplementa el esquema propio: cada N días hasta M veces, configurable por cliente | `nomina.recordatorio` |
+| `docusealco/docuseal`, `LibreSign/libresign`, `opensignlabs/opensign` | AGPL-3.0 | Solo estudiados (estados del firmante, envío, reenvío). No se copia nada | |
+| `frappe/hrms` | GPL-3.0 | Solo estudiado (`compensatory_leave_request`: horas extra que generan permiso compensatorio). No se copia nada | |
+
+Formatos de importación de a3innuva Nómina, A3Nom, Sage Nóminas y ContaSol: NV. Las fuentes encontradas son artículos de terceros, no la documentación del fabricante. Kanten no los inventa: los deja como perfiles de exportación editables y marcados «sin verificar». Falta contrastar con la documentación de cada fabricante o con la gestoría cliente: columnas y orden, códigos de concepto, separador y decimal, codificación, formato de fecha y si la importación pide una fila por concepto.

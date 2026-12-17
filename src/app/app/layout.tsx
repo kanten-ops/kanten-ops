@@ -3,7 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoChat, IcoInicio, IcoLibro, IcoPuesto, IcoReloj, IcoSede, IcoSinRed, IcoSolicitud, IcoUsuario } from "@/componentes/Iconos";
+import { IcoCalendario, IcoChat, IcoFirma, IcoInicio, IcoLibro, IcoPuesto, IcoReloj, IcoSede, IcoSinRed, IcoSolicitud, IcoUsuario } from "@/componentes/Iconos";
 import AvisoBandeja from "@/componentes/activos/AvisoBandeja";
 import { ProveedorBandeja } from "@/componentes/activos/ProveedorBandeja";
 import { ProveedorApp, useApp } from "@/lib/app-trabajador";
@@ -28,6 +28,7 @@ const PESTANAS = [
   { href: "/app/planificacion", texto: "Turnos", Icono: IcoCalendario },
   { href: "/app/fichaje", texto: "Fichaje", Icono: IcoReloj },
   { href: "/app/solicitudes", texto: "Solicitudes", Icono: IcoSolicitud },
+  { href: "/app/hojas", texto: "Hojas", Icono: IcoFirma },
   { href: "/app/conocimiento", texto: "Manuales", Icono: IcoLibro },
   { href: "/app/asistente", texto: "Asistente", Icono: IcoChat },
   { href: "/app/cuenta", texto: "Cuenta", Icono: IcoUsuario },
@@ -43,7 +44,8 @@ function Cascaron({ children }: { children: ReactNode }) {
   const { conRed, contadores } = useApp();
   const { perfil } = useSesionLista();
   // El asistente es un módulo: sin él contratado, la pestaña no existe.
-  const base = PESTANAS.filter((p) => p.href !== "/app/asistente" || perfil.modulos.includes("asistente_ia"));
+  // Asistente y hojas de horas son módulos: sin ellos contratados, la pestaña no existe.
+  const base = PESTANAS.filter((p) => (p.href !== "/app/asistente" || perfil.modulos.includes("asistente_ia")) && (p.href !== "/app/hojas" || perfil.modulos.includes("firma_hojas")));
   // Visitas y Almacén también son módulos: van antes de «Cuenta», que queda siempre la última.
   const pestanas = [
     ...base.filter((p) => p.href !== "/app/cuenta"),
