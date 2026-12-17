@@ -46,6 +46,31 @@ export interface SemanaContador {
 export interface AnualContador {
   anio: number; anualizado?: boolean; objetivo_min: number | null; trabajado_min?: number; ausencia_hasta_hoy_min?: number;
   planificado_resto_min?: number; ausencia_futura_min?: number; proyeccion_min?: number; desfase_min?: number; hasta?: string;
+  // Anualización repartida por semanas (migración 20261226): el desfase compara con lo que tocaba trabajar hasta hoy.
+  objetivo_a_fecha_min?: number; desfase_proyectado_min?: number; por_planificar_min?: number;
+  semanas_sin_planificar?: number; por_planificar_semana_min?: number | null;
+}
+export interface SemanaReparto extends SemanaContador { tipo: "pasada" | "actual" | "futura" }
+export interface RepartoAnual { anio: number; objetivo_anual_min: number | null; semanas: SemanaReparto[] }
+
+export type ReglaLegal = "solape" | "descanso_entre_jornadas" | "jornada_maxima" | "semana_maxima" | "descanso_semanal" | "trabajo_nocturno";
+export interface AlertaLegal {
+  worker_ref: string; turno_ref: string | null; regla: ReglaLegal; texto: string; valor_min: number; limite_min: number; dia: string; nombre?: string | null;
+}
+export interface ReglasLaborales {
+  personalizadas: boolean; descanso_entre_min: number | null; jornada_max_min: number | null; semana_max_min: number | null;
+  descanso_semanal_min: number | null; noche_inicio: string; noche_fin: string; noche_max_min: number | null;
+}
+export interface FranjaPrevista { inicio: string; fin: string; personas: number; minimo: number; maximo: number; semanas: number }
+export interface DiaPrevisto { fecha: string; dia_semana: number; festivo: boolean; franjas: FranjaPrevista[] }
+export interface PrevisionActividad {
+  fuente: "fichajes" | "planificado" | "ninguna"; semanas_usadas: number; paso_min: number; confianza: "alta" | "media" | "baja" | "ninguna";
+  metodo?: string; dias: DiaPrevisto[];
+}
+export interface EstadoCierre {
+  horas: { periodo_id: string | null; estado: string };
+  nomina: { id: string; etiqueta: string; desde: string; hasta: string; estado: string; cubre_todo: boolean }[];
+  bloqueado: boolean;
 }
 export interface Contadores {
   worker_ref: string;
@@ -90,7 +115,7 @@ export interface Intercambio {
 }
 export interface NecesidadFila {
   id: string; sede_id: string; dia_semana: number | null; fecha: string | null; hora_inicio: string; hora_fin: string; puesto_id: string | null;
-  personas: number; vigente_desde: string | null; vigente_hasta: string | null;
+  personas: number; vigente_desde: string | null; vigente_hasta: string | null; origen?: "manual" | "prevision";
 }
 
 export interface PersonaInforme {

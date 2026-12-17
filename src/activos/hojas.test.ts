@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fechaIso, leerLibro, leerLibroDeArchivo, leerMovimientos, leerSeguimiento, mesDeTexto } from "./inventario.ts";
-import { escribirXlsx, type Celda } from "./xlsx.ts";
+import { escribirXlsx, type Celda } from "../lib/xlsx.ts";
 
 const mov: Celda[][] = [
   ["REGISTRO DE MOVIMIENTOS — PRÉSTAMOS, DEVOLUCIONES, BAJAS Y COMPRAS"], ["Rellenar cada movimiento"], [],

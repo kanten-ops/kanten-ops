@@ -3,7 +3,7 @@
 // comentarios y archivo adjunto, turnos abiertos que se piden, contadores y saldos, ausencias del catálogo (horas y
 // repetición) e intercambios con aprobación. Necesita haber pasado los recorridos 1 y 2.
 import { writeFileSync } from "node:fs";
-import { BASE, SALIDA, chromium, contexto, entrar, foto, hoyMadrid, lunesDe, ok, resultados, sql, sumar } from "./comun.mjs";
+import { BASE, SALIDA, chromium, contexto, entrar, esperarSql, foto, hoyMadrid, lunesDe, ok, resultados, sql, sumar } from "./comun.mjs";
 
 const nav = await chromium.launch({ args: ["--no-sandbox"] });
 const l1 = sumar(lunesDe(hoyMadrid()), 7);
@@ -51,15 +51,41 @@ try {
   await casillas.nth(0).check();
   await casillas.nth(1).check();
   await pg.getByText("(2 de 4)").waitFor();
-  ok(sql(`select count(*) from horario.turno_tarea_estado where tenant_id = ${T} and hecha`) === "2", "Turno: la trabajadora marca dos tareas y quedan registradas");
+  ok(await esperarSql(`select count(*) from horario.turno_tarea_estado where tenant_id = ${T} and hecha`, "2") === "2", "Turno: la trabajadora marca dos tareas y quedan registradas");
   await pg.getByLabel("Escribir un comentario").fill("Seto de la entrada podado; falta la leña (ejemplo).");
   await pg.getByRole("button", { name: "Enviar comentario" }).click();
   await pg.getByTestId("lista-comentarios").waitFor();
+  await esperarSql(`select count(*) from horario.turno_comentario where tenant_id = ${T}`, "1");
   writeFileSync(`${SALIDA}/parte_de_trabajo.txt`, "Parte de ejemplo del turno\n");
   await pg.locator("#adj").setInputFiles(`${SALIDA}/parte_de_trabajo.txt`);
   await pg.getByTestId("lista-adjuntos").waitFor({ timeout: 20000 });
+  await esperarSql(`select count(*) from horario.turno_adjunto where tenant_id = ${T}`, "1");
   ok(sql(`select count(*) from horario.turno_adjunto where tenant_id = ${T}`) === "1" && sql(`select count(*) from horario.turno_comentario where tenant_id = ${T}`) === "1", "Turno: comentario y archivo adjunto guardados");
   await foto(pg, "62_turno_tareas_comentario_adjunto", true);
+
+  // ---- Sin cobertura: las acciones quedan en la cola cifrada del teléfono y se envían solas al volver la red ----
+  await ctxN.setOffline(true);
+  await casillas.nth(2).check();
+  await pg.getByTestId("tarea-pendiente").first().waitFor();
+  await pg.getByLabel("Escribir un comentario").fill("Comentario escrito sin cobertura (ejemplo).");
+  await pg.getByRole("button", { name: "Enviar comentario" }).click();
+  await pg.getByTestId("comentario-pendiente").waitFor();
+  writeFileSync(`${SALIDA}/foto_sin_red.txt`, "Archivo hecho sin cobertura\n");
+  await pg.locator("#adj").setInputFiles(`${SALIDA}/foto_sin_red.txt`);
+  await pg.getByTestId("adjunto-pendiente").waitFor();
+  await pg.waitForTimeout(1500);
+  const estadoEnvio = await pg.getByTestId("estado-envio").innerText();
+  ok(/Sin conexión/.test(estadoEnvio) && /3 cambios pendientes/.test(estadoEnvio), `Sin red: la pantalla avisa de 3 cambios pendientes (${estadoEnvio.trim()})`);
+  ok(sql(`select count(*) from horario.turno_tarea_estado where tenant_id = ${T} and hecha`) === "2" && sql(`select count(*) from horario.turno_comentario where tenant_id = ${T}`) === "1" && sql(`select count(*) from horario.turno_adjunto where tenant_id = ${T}`) === "1",
+    "Sin red: el servidor no ha recibido nada todavía");
+  await foto(pg, "62b_turno_sin_red", true);
+  await ctxN.setOffline(false);
+  ok(await esperarSql(`select count(*) from horario.turno_tarea_estado where tenant_id = ${T} and hecha`, "3") === "3"
+    && await esperarSql(`select count(*) from horario.turno_comentario where tenant_id = ${T}`, "2") === "2"
+    && await esperarSql(`select count(*) from horario.turno_adjunto where tenant_id = ${T}`, "2") === "2", "Con red de nuevo: la marca, el comentario y el archivo llegan solos y sin duplicarse");
+  await pg.getByTestId("estado-envio").waitFor({ state: "detached", timeout: 30000 });
+  ok((await pg.getByTestId("lista-comentarios").innerText()).includes("sin cobertura") && (await pg.getByTestId("lista-adjuntos").innerText()).includes("foto_sin_red"), "Con red de nuevo: lo pendiente pasa a verse como enviado");
+  await foto(pg, "62c_turno_tras_reconectar", true);
 
   // ---- Turnos abiertos ----
   await pg.goto(`${BASE}/app/turno/abiertos`);

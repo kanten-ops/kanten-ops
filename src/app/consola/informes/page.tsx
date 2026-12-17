@@ -10,7 +10,7 @@ import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { diaMes, fechaLocal, formatearDuracion, lunesDe, sumarDias } from "@/lib/tiempo";
 import { aCsv, aXlsx, descargar, nombreArchivo, tablasInforme } from "@/planificacion/exportar";
-import type { ComprobacionPeriodo, Informe, PeriodoFila } from "@/planificacion/tipos";
+import type { ComprobacionPeriodo, EstadoCierre, Informe, PeriodoFila } from "@/planificacion/tipos";
 
 const h = (min: number | null | undefined) => (min === null || min === undefined ? "—" : formatearDuracion(Math.abs(min)));
 const signo = (min: number | null | undefined) => (min === null || min === undefined ? "—" : `${min > 0 ? "+" : min < 0 ? "−" : ""}${formatearDuracion(Math.abs(min))}`);
@@ -24,6 +24,7 @@ export default function Informes() {
   const [inf, setInf] = useState<Informe | null>(null);
   const [comp, setComp] = useState<ComprobacionPeriodo | null>(null);
   const [periodos, setPeriodos] = useState<PeriodoFila[]>([]);
+  const [cierre, setCierre] = useState<EstadoCierre | null>(null);
   const [error, setError] = useState("");
   const [aviso, setAviso] = useState("");
   const [ocupado, setOcupado] = useState(false);
@@ -39,11 +40,12 @@ export default function Informes() {
     if (!sedeId) return;
     setOcupado(true); setError(""); setAviso("");
     try {
-      const [i, c] = await Promise.all([
+      const [i, c, ec] = await Promise.all([
         llamar<Informe>(cliente, "informe_periodo", { p_sede: sedeId, p_desde: desde, p_hasta: hasta }),
         llamar<ComprobacionPeriodo>(cliente, "comprobar_periodo", { p_sede: sedeId, p_desde: desde, p_hasta: hasta }),
+        llamar<EstadoCierre>(cliente, "estado_cierre", { p_sede: sedeId, p_desde: desde, p_hasta: hasta }),
       ]);
-      setInf(i); setComp(c);
+      setInf(i); setComp(c); setCierre(ec);
       await cargarPeriodos();
     } catch (e) { setError((e as Error).message); }
     setOcupado(false);
@@ -80,10 +82,11 @@ export default function Informes() {
 
   return (
     <>
-      <div className="cabecera-pagina"><h1>Informe del periodo y cierre</h1></div>
+      <div className="cabecera-pagina"><h1>Informe de horas y cierre de la sede</h1></div>
       {!moduloActivo ? <Aviso tipo="info">El módulo de cuadrantes no está contratado.</Aviso> : null}
       {aviso ? <Aviso tipo="ok" rol="status">{aviso}</Aviso> : null}
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
+      <p className="suave">Este cierre es el de las horas de la sede, previo a la nómina: se cierra antes de calcularla y bloquea los turnos de esas fechas. La nómina tiene además su propio periodo cerrado, que prevalece: si una nómina cubre esas fechas, el bloqueo viene de ella.</p>
       <section className={css.panel} aria-label="Periodo">
         <div className="fila-envuelta" style={{ alignItems: "flex-end" }}>
           <div className="campo"><label htmlFor="in-d">Desde</label><input id="in-d" type="date" value={desde} onChange={(e) => setDesde(e.target.value)} /></div>
@@ -97,6 +100,9 @@ export default function Informes() {
 
       {inf ? (
         <>
+          {cierre?.nomina.some((n) => n.estado === "cerrado") ? (
+            <Aviso tipo="info"><span data-testid="aviso-nomina-cerrada">{cierre.nomina.filter((n) => n.estado === "cerrado").map((n) => `La nómina «${n.etiqueta}» (${diaMes(n.desde)} – ${diaMes(n.hasta)}) está cerrada${n.cubre_todo ? "" : " y cubre parte de estas fechas"}: no se pueden cambiar turnos ni ausencias en esos días.`).join(" ")}</span></Aviso>
+          ) : null}
           <div className="fila-envuelta" style={{ margin: "12px 0" }}>
             <span className={`insignia ${inf.estado === "cerrado" ? "ok" : inf.estado === "reabierto" ? "aviso" : "neutra"}`} data-testid="estado-periodo">Periodo {inf.estado}</span>
             {inf.cierre?.hash ? <span className="suave pequeno" title={inf.cierre.hash}>Huella {inf.cierre.hash.slice(0, 16)}…{inf.cierre.forzado ? " · cerrado con avisos" : ""}</span> : null}

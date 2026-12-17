@@ -15,7 +15,7 @@ Rama `bloque/nomina`. Decisiones D-NOM-1 a D-NOM-17 en `docs/REGISTRO_DE_DECISIO
 - Fiestas locales (las publica cada comunidad) y las insulares de Canarias y de Arán: a mano.
 - Los precios de los dos módulos son provisionales.
 - Los porcentajes de recargo y las tolerancias parten de cero: cada empresa pone los de su convenio. Los avisos no certifican cumplimiento legal.
-- `buffers` (sin licencia) se evita con `vendor/unzipper-stub`; `npm run prueba:npm-ci` lo comprueba con un `npm ci` limpio (lenta, fuera de `npm test`).
+- El Excel ya no usa exceljs: lo escribe el módulo común `src/lib/xlsx.ts` (D-REJ-12), sin `buffers` ni `unzipper`.
 
 ## Segunda entrega (17-12-2026)
 - Migración `20261226000100_nomina_ampliaciones.sql`, pruebas `14_nomina_ampliaciones.test.sql` (237 comprobaciones) y recorrido `scripts/e2e/recorrido-nomina-ampliaciones.mjs` (51 comprobaciones): planificador, calendario oficial por comunidad, nóminas en bloque, plantillas desde contratos, firma en orden, justificante, finiquito parcial y verificación de perfiles.

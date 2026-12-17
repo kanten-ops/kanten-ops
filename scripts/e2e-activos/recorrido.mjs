@@ -12,7 +12,7 @@ import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { TOTP_ADMIN_A, totp } from "../e2e/totp.mjs";
-import { escribirXlsx } from "../../src/activos/xlsx.ts";
+import { escribirXlsx } from "../../src/lib/xlsx.ts";
 import { escribirY4m } from "../e2e-fichaje/qr-y4m.mjs";
 
 const require = createRequire(import.meta.url);

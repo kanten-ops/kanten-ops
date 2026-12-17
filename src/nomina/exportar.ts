@@ -1,9 +1,8 @@
 // Exportación de las variables de nómina a CSV y Excel según un perfil editable por empresa. La lógica
-// es pura (tabla de celdas) para poder probarla sin navegador; el Excel se genera con exceljs (MIT, paquete de navegador,
-// exceljs/exceljs) y se carga solo cuando se pide. Ningún formato de un programa de nómina concreto
+// es pura (tabla de celdas) para poder probarla sin navegador; el Excel se genera con el escritor común `src/lib/xlsx.ts`. Ningún formato de un programa de nómina concreto
 // está «cableado»: lo que cambia entre a3innuva, A3Nom, Sage o ContaSol son las columnas, los códigos
 // de concepto y el separador del perfil, que la empresa edita.
-import { cargarExcelJS } from "../altas/exceljs.ts";
+import { escribirXlsx, type FormatoColumna } from "../lib/xlsx.ts";
 import type { Concepto, FormatoCantidad, InformeNomina, LineaInforme, PerfilExport } from "./tipos.ts";
 
 export type Celda = string | number | null;
@@ -133,27 +132,11 @@ export function aCsv(t: Tabla, perfil: Pick<PerfilExport, "separador" | "decimal
 
 /** Excel con una hoja. Los números son números (no texto), con dos decimales cuando hace falta. */
 export async function aXlsx(t: Tabla, perfil: Pick<PerfilExport, "con_cabecera">, titulo: string): Promise<Uint8Array> {
-  const ExcelJS = await cargarExcelJS();
-  const libro = new ExcelJS.Workbook();
-  libro.creator = "Kanten Ops";
-  const hoja = libro.addWorksheet(titulo.replace(/[\\/?*[\]:]/g, " ").slice(0, 31) || "Nómina");
-  if (perfil.con_cabecera) {
-    const cab = hoja.addRow(t.cabecera);
-    cab.font = { bold: true };
-    cab.alignment = { vertical: "middle" };
-    hoja.views = [{ state: "frozen", ySplit: 1 }];
-  }
-  for (const f of t.filas) hoja.addRow(f);
-  t.formatos.forEach((fm, i) => {
-    const col = hoja.getColumn(i + 1);
-    if (fm === "horas_decimal" || fm === "numero") col.numFmt = "0.00";
-    else if (fm === "minutos") col.numFmt = "0";
-    const anchoCab = (t.cabecera[i] ?? "").length;
-    const anchoMax = t.filas.reduce((m, f) => Math.max(m, String(f[i] ?? "").length), anchoCab);
-    col.width = Math.min(48, Math.max(10, anchoMax + 2));
-  });
-  const buf = await libro.xlsx.writeBuffer();
-  return new Uint8Array(buf as ArrayBuffer);
+  const anchos = t.cabecera.map((h, i) => Math.min(48, Math.max(10, t.filas.reduce((m, f) => Math.max(m, String(f[i] ?? "").length), h.length) + 2)));
+  const formatos = t.formatos.map((fm): FormatoColumna => (fm === "horas_decimal" || fm === "numero" ? "decimal2" : fm === "minutos" ? "entero" : "general"));
+  const filas = perfil.con_cabecera ? [t.cabecera, ...t.filas] : t.filas;
+  const nombre = titulo.replace(/[\\/?*[\]:]/g, " ").slice(0, 31) || "Nómina";
+  return escribirXlsx([{ nombre, filas, anchos, formatos, ...(perfil.con_cabecera ? { cabeceras: [1], congelar: 1 } : {}) }]);
 }
 
 export async function sha256Hex(bytes: Uint8Array | string): Promise<string> {

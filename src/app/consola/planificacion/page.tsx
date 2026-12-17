@@ -4,6 +4,10 @@ import { useCallback, useMemo, useState } from "react";
 import { DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { CeldaRejilla, type ExtraCelda } from "@/componentes/planificacion/CeldaRejilla";
 import DialogoCopiarSemana from "@/componentes/planificacion/DialogoCopiarSemana";
+import DialogoHuecos from "@/componentes/planificacion/DialogoHuecos";
+import DialogoPrevision from "@/componentes/planificacion/DialogoPrevision";
+import DialogoReglas from "@/componentes/planificacion/DialogoReglas";
+import LineaTiempo, { type FilaLinea, type Movimiento } from "@/componentes/planificacion/LineaTiempo";
 import DialogoNecesidades from "@/componentes/planificacion/DialogoNecesidades";
 import DialogoPlantillas from "@/componentes/planificacion/DialogoPlantillas";
 import DialogoPropuesta from "@/componentes/planificacion/DialogoPropuesta";
@@ -11,7 +15,7 @@ import DialogoPublicar from "@/componentes/planificacion/DialogoPublicar";
 import DialogoTurno, { type ValoresTurno } from "@/componentes/planificacion/DialogoTurno";
 import PanelPendientes from "@/componentes/planificacion/PanelPendientes";
 import css from "@/componentes/planificacion/planificacion.module.css";
-import { IcoCandado, IcoFlechaDer, IcoFlechaIzq } from "@/componentes/Iconos";
+import { IcoAviso, IcoCandado, IcoFlechaDer, IcoFlechaIzq } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";
 import { leer, llamar } from "@/lib/api";
 import { useDatosConsola } from "@/lib/datos-consola";
@@ -21,7 +25,12 @@ import { useSesionLista } from "@/lib/sesion";
 import { diaCorto, diaMes, fechaLocal, formatearDuracion, horaLocal, lunesDe, moverADia, rangoSemana, sumarDias } from "@/lib/tiempo";
 import type { Celda, CuadranteFila, Rejilla } from "@/lib/tipos";
 import { calcularCobertura, resumenPorDia } from "@/planificacion/cobertura";
-import type { CeldaExtra, CeldaTarea, NecesidadFila, PlantillaSemana, PlantillaTurno, Proyecto } from "@/planificacion/tipos";
+import { alertasDistintas, alertasPorTurno, ETIQUETA_REGLA } from "@/planificacion/alertas";
+import type { AlertaLegal, CeldaExtra, CeldaTarea, NecesidadFila, PlantillaSemana, PlantillaTurno, Proyecto } from "@/planificacion/tipos";
+
+interface AvisosCola { encolados: number; sin_correo: number; desactivado: boolean }
+const textoAvisos = (a?: AvisosCola): string => !a || a.desactivado ? "" :
+  ` ${a.encolados} aviso${a.encolados === 1 ? "" : "s"} en la cola${a.sin_correo > 0 ? `, ${a.sin_correo} persona${a.sin_correo === 1 ? "" : "s"} sin correo` : ""}.`;
 
 interface EdicionTurno { celda: Celda | null; clave: string; fecha: string }
 
@@ -39,7 +48,10 @@ export default function Planificacion() {
   const [edicion, setEdicion] = useState<EdicionTurno | null>(null);
   const [publicando, setPublicando] = useState(false);
   const [filtros, setFiltros] = useState({ equipoId: "", puestoId: "", texto: "" });
-  const [dialogo, setDialogo] = useState<"copiar" | "plantillas" | "necesidades" | "propuesta" | null>(null);
+  const [dialogo, setDialogo] = useState<"copiar" | "plantillas" | "necesidades" | "propuesta" | "huecos" | "prevision" | "reglas" | null>(null);
+  const [vista, setVista] = useState<"rejilla" | "linea">("rejilla");
+  const [alertas, setAlertas] = useState<AlertaLegal[]>([]);
+  const [verAlertas, setVerAlertas] = useState(true);
   const [proyectos, setProyectos] = useState<Proyecto[]>([]);
   const [plantillasTurno, setPlantillasTurno] = useState<PlantillaTurno[]>([]);
   const [plantillasSemana, setPlantillasSemana] = useState<PlantillaSemana[]>([]);
@@ -61,6 +73,12 @@ export default function Planificacion() {
       const id = filas[0]?.id;
       const r = id ? await llamar<Rejilla>(cliente, "rejilla", { p_cuadrante: id }) : null;
       setRejilla(r);
+      // Avisos de Estatuto y de convenio del borrador; si falla (p. ej. sin permiso) la rejilla sigue funcionando.
+      let al: AlertaLegal[] = [];
+      if (r && datos.puedeGestionar && perfil.modulos.includes("cuadrantes")) {
+        try { al = await llamar<AlertaLegal[]>(cliente, "alertas_cuadrante", { p_sede: datos.sedeId, p_lunes: desde }); } catch { al = []; }
+      }
+      setAlertas(al);
       const [pr, pt, ps, nc, ex, ta] = await Promise.all([
         leer<Proyecto>(cliente.from("proyectos").select("*").order("nombre")),
         leer<PlantillaTurno>(cliente.from("plantillas_turno").select("*").order("nombre")),
@@ -76,7 +94,8 @@ export default function Planificacion() {
       for (const e of ex) proy[e.celda_id] = e.proyecto_id;
       setTareasCelda(tareas);
       setProyectoCelda(proy);
-      setExtrasCelda(Object.fromEntries((r?.celdas ?? []).map((c) => [c.id, { proyecto: pr.find((x) => x.id === proy[c.id])?.nombre ?? null, tareas: tareas[c.id]?.length ?? 0 }])));
+      const porTurno = alertasPorTurno(al);
+      setExtrasCelda(Object.fromEntries((r?.celdas ?? []).map((c) => [c.id, { proyecto: pr.find((x) => x.id === proy[c.id])?.nombre ?? null, tareas: tareas[c.id]?.length ?? 0, alertas: porTurno[c.id] }])));
       setVersion((v) => v + 1);
       setError("");
     } catch (e) {
@@ -84,7 +103,7 @@ export default function Planificacion() {
     } finally {
       setCargando(false);
     }
-  }, [cliente, datos.sedeId, desde]);
+  }, [cliente, datos.sedeId, datos.puedeGestionar, perfil.modulos, desde]);
 
   useCargaDiferida(cargar);
 
@@ -129,10 +148,10 @@ export default function Planificacion() {
   async function publicar(dias: string[] | null) {
     if (!rejilla) return;
     const r = dias
-      ? await llamar<{ numero: number; hash: string; sin_publicar_fuera: number }>(cliente, "publicar_dias", { p_cuadrante: rejilla.cuadrante.id, p_dias: dias })
-      : await llamar<{ numero: number; hash: string }>(cliente, "publicar", { p_cuadrante: rejilla.cuadrante.id });
+      ? await llamar<{ numero: number; hash: string; sin_publicar_fuera: number; avisos_cola?: AvisosCola }>(cliente, "publicar_dias", { p_cuadrante: rejilla.cuadrante.id, p_dias: dias })
+      : await llamar<{ numero: number; hash: string; avisos_cola?: AvisosCola }>(cliente, "publicar", { p_cuadrante: rejilla.cuadrante.id });
     setPublicando(false);
-    setAviso(`${dias ? `${dias.length} ${dias.length === 1 ? "día publicado" : "días publicados"}` : "Semana publicada"}: versión ${r.numero}, huella ${r.hash.slice(0, 12)}…`);
+    setAviso(`${dias ? `${dias.length} ${dias.length === 1 ? "día publicado" : "días publicados"}` : "Semana publicada"}: versión ${r.numero}, huella ${r.hash.slice(0, 12)}…${textoAvisos(r.avisos_cola)}`);
     await cargar();
   }
 
@@ -164,6 +183,19 @@ export default function Planificacion() {
       setError(`No se pudo mover el turno: ${(x as Error).message}`);
     }
   }
+
+  async function moverDesdeLinea(m: Movimiento) {
+    const workerRef = m.claveDestino === SIN_ASIGNAR ? null : m.claveDestino;
+    await llamar(cliente, "editar_turno", { p_celda: m.celda.id, p_worker_ref: workerRef, p_inicio: m.inicio, p_fin: m.fin, p_puesto: m.celda.puesto_id, p_descanso_min: m.celda.descanso_min, p_nota: m.celda.nota });
+    setError("");
+    await cargar();
+  }
+
+  const comprobarTurno = useCallback(
+    (v: { workerRef: string; inicio: string; fin: string; descansoMin: number; excluir: string | null }) =>
+      llamar<AlertaLegal[]>(cliente, "alertas_turno", { p_sede: datos.sedeId, p_worker_ref: v.workerRef, p_inicio: v.inicio, p_fin: v.fin, p_descanso_min: v.descansoMin, p_excluir: v.excluir }),
+    [cliente, datos.sedeId],
+  );
 
   if (datos.cargando) return <p role="status" className="suave">Cargando…</p>;
   if (!sede) return <Aviso tipo="info">Todavía no hay ninguna sede. {datos.esAdmin ? "Crea una en «Sedes y zonas»." : "Pide a un administrador que cree una."}</Aviso>;
@@ -199,8 +231,11 @@ export default function Planificacion() {
             <button className="btn" onClick={() => setDialogo("copiar")}>Copiar semana</button>
             <button className="btn" onClick={() => setDialogo("plantillas")}>Plantillas</button>
             <button className="btn" onClick={() => setDialogo("propuesta")} disabled={!rejilla && necesidadesSede.length === 0}>Proponer cuadrante</button>
+            <button className="btn" onClick={() => setDialogo("huecos")} disabled={!rejilla} data-testid="abrir-huecos">Huecos por cubrir</button>
+            <button className="btn" onClick={() => setDialogo("prevision")}>Previsión</button>
           </>
         ) : null}
+        {datos.puedeGestionar && moduloActivo ? <button className="btn" onClick={() => setDialogo("reglas")}>Reglas de descanso</button> : null}
         <button className="btn" onClick={() => setDialogo("necesidades")}>Necesidades</button>
         {puedeEditar ? (
           <button className="btn btn-primario" onClick={() => setPublicando(true)} disabled={!rejilla || (!rejilla.sin_publicar && rejilla.version !== null) || celdasTotal === 0 && rejilla.retirados === 0}>
@@ -216,6 +251,34 @@ export default function Planificacion() {
       {rejilla && rejilla.avisos.length > 0 ? (
         <Aviso tipo="aviso">El borrador tiene {rejilla.avisos.reduce((n, a) => n + a.infracciones.length, 0)} aviso(s) de descanso. Se detallan al publicar.</Aviso>
       ) : null}
+
+      {alertas.length > 0 ? (
+        <section className={css.alertas} aria-label="Avisos de Estatuto y de convenio" data-testid="panel-alertas">
+          <div className={css.alertasCab}>
+            <IcoAviso width={18} height={18} aria-hidden="true" />
+            <strong>{alertasDistintas(alertas).length} aviso{alertasDistintas(alertas).length === 1 ? "" : "s"} de Estatuto y de convenio en el borrador</strong>
+            <span className="pequeno suave">Orientativos: no impiden guardar ni publicar.</span>
+            <div className="espacio" />
+            <button type="button" className="btn btn-s" aria-expanded={verAlertas} onClick={() => setVerAlertas(!verAlertas)}>{verAlertas ? "Ocultar" : "Ver"}</button>
+          </div>
+          {verAlertas ? (
+            <ul className={css.alertasLista}>
+              {alertasDistintas(alertas).map((a, i) => (
+                <li key={`${a.worker_ref}-${a.regla}-${a.turno_ref ?? a.dia}-${i}`} data-testid="alerta">
+                  <span className={css.alertasMarca}>{ETIQUETA_REGLA[a.regla]}</span>
+                  <strong>{a.nombre ?? nombreDe(a.worker_ref)}</strong>
+                  <span>{a.texto}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
+
+      <div className="pestanas" role="group" aria-label="Vista de la planificación">
+        <button type="button" className={`btn btn-s${vista === "rejilla" ? " btn-primario" : ""}`} aria-pressed={vista === "rejilla"} onClick={() => setVista("rejilla")}>Rejilla</button>
+        <button type="button" className={`btn btn-s${vista === "linea" ? " btn-primario" : ""}`} aria-pressed={vista === "linea"} onClick={() => setVista("linea")} data-testid="vista-linea">Línea de tiempo</button>
+      </div>
 
       <div className="filtros">
         <div className="campo">
@@ -239,6 +302,17 @@ export default function Planificacion() {
         {montaje.ocultos > 0 ? <span className="pequeno suave" role="status">{montaje.ocultos} turno(s) fuera de la vista por el filtro</span> : null}
       </div>
 
+      {vista === "linea" ? (
+        <LineaTiempo desde={desde} tz={tz} puestos={datos.puestos} extras={extrasCelda} alertas={alertasPorTurno(alertas)} editable={puedeEditar}
+          filas={[montaje.sinAsignar, ...montaje.filas].map((f): FilaLinea => ({
+            clave: f.clave, nombre: nombreDe(f.clave === SIN_ASIGNAR ? null : f.clave), sin: f.clave === SIN_ASIGNAR,
+            celdas: Object.values(f.celdas).flat(), ausencias: [...new Map(Object.values(f.ausencias).flat().map((a) => [a.id, a])).values()],
+            detalle: f.clave === SIN_ASIGNAR ? "Turnos sin persona" : `${formatearDuracion(f.minutos)} esta semana`,
+          }))}
+          onAbrir={(c, clave) => setEdicion({ celda: c, clave, fecha: fechaLocal(c.inicio, tz) })}
+          onNuevo={(clave, fecha) => setEdicion({ celda: null, clave, fecha })}
+          onMover={moverDesdeLinea} />
+      ) : (
       <DndContext sensors={sensores} onDragEnd={(e) => void alSoltar(e)}>
         <div className="rejilla-marco" aria-busy={cargando}>
           <div className="rejilla" role="grid" aria-label={`Planificación de ${sede.nombre}, semana ${rangoSemana(desde)}`}>
@@ -284,6 +358,7 @@ export default function Planificacion() {
           </div>
         </div>
       </DndContext>
+      )}
       {montaje.filas.length === 0 ? <div className="vacio">No hay personas en esta sede{filtros.equipoId || filtros.texto || filtros.puestoId ? " con ese filtro" : ""}.</div> : null}
 
       {edicion ? (
@@ -297,6 +372,7 @@ export default function Planificacion() {
           proyectos={proyectos}
           plantillas={plantillasTurno}
           extras={{ proyectoId: edicion.celda ? (proyectoCelda[edicion.celda.id] ?? null) : null, tareas: edicion.celda ? (tareasCelda[edicion.celda.id] ?? []) : [] }}
+          comprobar={datos.puedeGestionar && moduloActivo ? comprobarTurno : undefined}
           onGuardar={guardarTurno}
           onBorrar={edicion.celda ? borrarTurno : null}
           onCerrar={() => setEdicion(null)}
@@ -307,6 +383,9 @@ export default function Planificacion() {
       {dialogo === "plantillas" && datos.sedeId ? <DialogoPlantillas sedeId={datos.sedeId} desde={desde} cuadranteId={rejilla?.cuadrante.id ?? null} plantillas={plantillasSemana} trabajadores={trabajadoresSede} onHecho={tras} onCerrar={() => setDialogo(null)} /> : null}
       {dialogo === "necesidades" && datos.sedeId ? <DialogoNecesidades sedeId={datos.sedeId} necesidades={necesidades} puestos={datos.puestos} editable={puedeEditar} onCambio={cargar} onCerrar={() => setDialogo(null)} /> : null}
       {dialogo === "propuesta" && datos.sedeId ? <DialogoPropuestaEnvoltorio asegurar={asegurarCuadrante} tz={tz} puestos={datos.puestos} onHecho={tras} onCerrar={() => setDialogo(null)} /> : null}
+      {dialogo === "huecos" && rejilla ? <DialogoHuecos cuadranteId={rejilla.cuadrante.id} puestos={datos.puestos} onHecho={tras} onCerrar={() => setDialogo(null)} /> : null}
+      {dialogo === "prevision" && datos.sedeId ? <DialogoPrevision sedeId={datos.sedeId} lunes={desde} editable={puedeEditar} onHecho={async (t) => { setDialogo(null); await tras(t); }} onCerrar={() => setDialogo(null)} /> : null}
+      {dialogo === "reglas" ? <DialogoReglas editable={perfil.rol === "admin_tenant" && perfil.mfa} onCambio={cargar} onCerrar={() => setDialogo(null)} /> : null}
       {datos.sedeId ? <PanelPendientes sedeId={datos.sedeId} puedeDecidir={puedeEditar} onCambio={cargar} version={version} /> : null}
     </>
   );
