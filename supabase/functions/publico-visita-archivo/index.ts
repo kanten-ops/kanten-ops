@@ -6,15 +6,15 @@
 // Deno ni proyecto de Supabase. Se despliega con verify_jwt desactivado porque es pública por diseño; el control
 // es el enlace de 144 bits, la limitación de frecuencia de la base y la huella.
 //
-// Secretos de la función (fuera del repositorio): SUPABASE_URL, SUPABASE_ANON_KEY y SUPABASE_SERVICE_ROLE_KEY (la
-// clave de servicio solo descarga del cubo act-archivos y no sale de aquí).
+// Secretos de la función (fuera del repositorio): SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY (la clave de servicio
+// consulta pub_visitas.archivo_info y descarga del cubo act-archivos; no sale de aquí).
 
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import { ipDe, servirArchivo } from '../_shared/archivo_publico.ts';
 
 const url = Deno.env.get('SUPABASE_URL') ?? '';
-const anon = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
-const servicio = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '', { auth: { persistSession: false } });
+const claveServicio = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+const servicio = createClient(url, claveServicio, { auth: { persistSession: false } });
 const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET, OPTIONS' };
 
 Deno.serve(async (req) => {
@@ -23,7 +23,8 @@ Deno.serve(async (req) => {
   const ip = ipDe(req.headers);
   const r = await servirArchivo({
     rpc: async (nombre, args, direccion) => {
-      const c = createClient(url, anon, { db: { schema: 'pub_visitas' }, auth: { persistSession: false }, global: { headers: direccion ? { 'cf-connecting-ip': direccion } : {} } });
+      // Las dos funciones que dan la ruta interna del cubo solo las ejecuta la clave de servicio; la dirección del visitante va en la cabecera para que la base la limite.
+      const c = createClient(url, claveServicio, { db: { schema: 'pub_visitas' }, auth: { persistSession: false }, global: { headers: direccion ? { 'cf-connecting-ip': direccion } : {} } });
       const { data, error } = await c.rpc(nombre, args);
       return { datos: data, error: error ? { code: error.code, message: error.message } : null };
     },

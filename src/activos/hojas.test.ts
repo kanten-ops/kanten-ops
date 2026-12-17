@@ -81,3 +81,19 @@ describe("hojas de movimientos y seguimiento", () => {
     assert.equal(l.seguimiento?.mes, "2025-03-01");
   });
 });
+
+describe("reimportar lo que Kanten exportó", () => {
+  it("la exportación trae el código y la lectura lo recoge, para reconocer lo que ya existe", async () => {
+    const { inventarioAXlsx, leerInventarioDeArchivo } = await import("./inventario.ts");
+    const activo = (codigo: string, nombre: string) => ({ id: codigo, sede_id: "s", categoria_id: null, categoria: "Herramienta manual", ubicacion_id: null, ubicacion: "Banco", codigo, nombre, marca: "Marca", modelo: null, num_serie: null,
+      cantidad: 2, unidad: "ud", cantidad_minima: null, estado: "bueno", observaciones: null, archivado_en: null, fuera: 0, disponible: 2, prestamos_vencidos: 0, stock_bajo: false }) as never;
+    const bytes = inventarioAXlsx({ empresa: "Empresa Ejemplo", sede: "Sede", fecha: new Date("2026-12-17T10:00:00Z"), activos: [activo("AC-000007", "Martillo de uña"), activo("AC-000008", "Sierra")], movimientos: [], seguimiento: [], mes: "12 / 2026" });
+    const l = await leerInventarioDeArchivo(bytes);
+    assert.deepEqual(l.filas.map((f) => f.codigo), ["AC-000007", "AC-000008"]);
+    assert.deepEqual(l.filas.map((f) => f.descripcion), ["Martillo de uña", "Sierra"]);
+  });
+  it("sin columna de código la fila queda sin código (se reconoce por el nombre)", () => {
+    const l = leerLibro([{ nombre: "Inventario", filas: inv }]);
+    assert.equal(l.inventario?.filas[0]?.codigo, "");
+  });
+});

@@ -4,6 +4,9 @@
 begin;
 select no_plan();
 \ir fixtures/activos.sql
+grant usage on schema tests to service_role;
+grant select on tests.k to service_role;
+grant execute on all functions in schema tests to service_role;
 
 -- Storage imitado (en Supabase ya existe): tablas mínimas y las políticas del cubo.
 create schema storage;
@@ -93,10 +96,15 @@ select is((select png is null and bytes = 300 from act.firma where id = tests.id
 select tests.actuar('admin_tenant', 'a');
 select is((api.act_verificar_informe(tests.id('v-1')) ->> 'integro')::boolean, true, 'el informe con archivos de Storage se verifica íntegro');
 select tests.anonimo();
-select is((pub_visitas.archivo_info(tests.v('token'), tests.id('arch-a')) ->> 'almacen'), 'storage', 'el enlace da los datos de una foto del informe');
+select is(pub_visitas.archivo(tests.v('token'), tests.id('arch-a')), null, 'anónimo no recibe bytes de un archivo de Storage (el cubo es privado)');
+select throws_ok($$select pub_visitas.archivo_info(tests.v('token'), tests.id('arch-a'))$$, '42501', null, 'y no ejecuta la función que da la ruta interna');
+select throws_ok($$select pub_visitas.archivo_portal_info(tests.v('portal'), tests.id('arch-a'))$$, '42501', null, 'ni la del logotipo del portal');
+select is((select count(*) from jsonb_array_elements(pub_visitas.informe(tests.v('token')) -> 'fotos') f where f ? 'latitud' or f ? 'longitud'), 0::bigint, 'el informe público no lleva coordenadas de las fotos');
+reset role;
+set local role service_role;
+select is((pub_visitas.archivo_info(tests.v('token'), tests.id('arch-a')) ->> 'almacen'), 'storage', 'la función de borde (clave de servicio) recibe los datos de una foto del informe');
 select is((pub_visitas.archivo_info(tests.v('token'), tests.id('arch-a')) ->> 'huella'), tests.sha('antes'), 'con su huella');
-select is(pub_visitas.archivo(tests.v('token'), tests.id('arch-a')), null, 'pero no bytes (el cubo es privado)');
-select is((pub_visitas.archivo_info(tests.v('token'), tests.id('firma-s')) ->> 'mime'), 'image/png', 'ni se le niega la firma del informe');
+select is((pub_visitas.archivo_info(tests.v('token'), tests.id('firma-s')) ->> 'mime'), 'image/png', 'y la firma del informe');
 select is(pub_visitas.archivo_info(tests.v('token'), tests.id('x1')), null, 'un archivo que no es de ese informe no se da');
 reset role;
 -- Alterar una huella después de cerrar se detecta.
@@ -118,7 +126,7 @@ select set_config('request.headers', '{"x-real-ip": "198.51.100.7"}', true);
 select is((select count(*) from generate_series(1, 20) g where pub_visitas.informe(repeat('a', 30)) is null), 20::bigint, 'veinte intentos fallidos con enlaces inventados devuelven nulo');
 select throws_ok($$select pub_visitas.informe(repeat('b', 30))$$, 'PT429', 'Demasiados intentos. Espera unos minutos.', 'el siguiente se limita con 429');
 select throws_ok($$select pub_visitas.informe(tests.v('token'))$$, 'PT429', null, 'y desde esa dirección tampoco abre el enlace verdadero');
-select throws_ok($$select pub_visitas.archivo_info(tests.v('token'), tests.id('arch-a'))$$, 'PT429', null, 'ni los archivos');
+select throws_ok($$select pub_visitas.archivo(tests.v('token'), tests.id('arch-a'))$$, 'PT429', null, 'ni los archivos');
 select throws_ok($$select pub_visitas.portal(tests.v('portal'))$$, 'PT429', null, 'ni el portal');
 select set_config('request.headers', '{"x-real-ip": "198.51.100.8"}', true);
 select is((pub_visitas.informe(tests.v('token')) ->> 'cliente'), 'Casa Ejemplo', 'otra dirección no se ve afectada');
@@ -355,6 +363,47 @@ select is((select llegada_garantia from api.act_visitas where id = tests.id('v-g
 -- Aislamiento.
 select tests.actuar('admin_tenant', 'b');
 select is((select count(*) from api.act_visitas where llegada_garantia is not null), 0::bigint, 'B no ve garantías de A');
+
+-- ===========================================================================================
+-- 8. Importación idempotente
+-- ===========================================================================================
+select tests.actuar('admin_tenant', 'a');
+select tests.guardar('n_act0', (select count(*) from act.activo where tenant_id = tests.id('tenant-a'))::text);
+select tests.guardar('imp', api.act_importar(tests.id('sede-a1'), jsonb_build_array(
+  jsonb_build_object('descripcion', 'Martillo de uña', 'estado', 'Bueno', 'cantidad', '2'),
+  jsonb_build_object('descripcion', 'MARTILLO DE UNA', 'estado', 'Bueno'),
+  jsonb_build_object('descripcion', 'Cinta métrica', 'estado', 'Bueno'),
+  jsonb_build_object('descripcion', 'Sierra circular', 'estado', 'Bueno', 'cantidad', '1', 'categoria', 'Corte', 'ubicacion', 'Taller'),
+  jsonb_build_object('descripcion', 'Sierra circular', 'estado', 'Regular', 'cantidad', '1')), false)::text);
+select is((tests.v('imp')::jsonb ->> 'validas')::int, 2, 'la primera importación crea lo nuevo: dos sierras (dos filas del archivo son dos elementos)');
+select is((tests.v('imp')::jsonb ->> 'existentes')::int, 3, 'y detecta tres que ya existían (martillo dos veces, escrito de otra forma, y la cinta)');
+select ok((tests.v('imp')::jsonb -> 'omitidas')::text like '%Ya existe en el inventario de la sede (%', 'con su motivo y su código');
+select ok((tests.v('imp')::jsonb -> 'omitidas')::text like '%varios elementos con ese nombre%', 'el nombre de la cinta (hay dos) se omite por ambiguo');
+select is((select count(*) from act.activo where tenant_id = tests.id('tenant-a'))::text, (tests.v('n_act0')::int + 2)::text, 'solo se crearon dos elementos') ;
+select tests.guardar('n_act1', (select count(*) from act.activo where tenant_id = tests.id('tenant-a'))::text);
+select tests.guardar('imp2', api.act_importar(tests.id('sede-a1'), jsonb_build_array(
+  jsonb_build_object('descripcion', 'Martillo de uña', 'estado', 'Bueno', 'cantidad', '2'),
+  jsonb_build_object('descripcion', 'MARTILLO DE UNA', 'estado', 'Bueno'),
+  jsonb_build_object('descripcion', 'Cinta métrica', 'estado', 'Bueno'),
+  jsonb_build_object('descripcion', 'Sierra circular', 'estado', 'Bueno', 'cantidad', '1', 'categoria', 'Corte', 'ubicacion', 'Taller'),
+  jsonb_build_object('descripcion', 'Sierra circular', 'estado', 'Regular', 'cantidad', '1')), false)::text);
+select is((tests.v('imp2')::jsonb ->> 'validas')::int, 0, 'importar el mismo archivo otra vez no crea nada');
+select is((tests.v('imp2')::jsonb ->> 'existentes')::int, 5, 'las cinco filas figuran como ya existentes');
+select is((select count(*) from act.activo where tenant_id = tests.id('tenant-a'))::text, tests.v('n_act1'), 'y el inventario queda igual');
+select is((api.act_importar(tests.id('sede-a1'), jsonb_build_array(jsonb_build_object('descripcion', 'Otro nombre distinto', 'codigo', tests.v('mart'), 'estado', 'Bueno')), true) ->> 'existentes')::int, 1, 'un código conocido en el archivo identifica el elemento aunque el nombre cambie');
+select is((api.act_importar(tests.id('sede-a1'), jsonb_build_array(jsonb_build_object('descripcion', 'Elemento de otra sede', 'estado', 'Bueno')), true) ->> 'validas')::int, 1, 'la simulación cuenta lo nuevo');
+-- Actualizar lo existente.
+select is((api.act_importar(tests.id('sede-a1'), jsonb_build_array(jsonb_build_object('descripcion', 'Martillo de uña', 'estado', 'Regular', 'cantidad', '5', 'marca', 'Marca Nueva', 'ubicacion', 'Taller')), true, true) ->> 'actualizadas')::int, 1, 'simular una actualización la cuenta');
+select is((select cantidad from act.activo where id = tests.id('a-mart')), 2.00::numeric, 'sin escribir nada') ;
+select tests.guardar('n_mov', (select count(*) from act.movimiento where activo_id = tests.id('a-mart'))::text);
+select is((api.act_importar(tests.id('sede-a1'), jsonb_build_array(jsonb_build_object('descripcion', 'Martillo de uña', 'estado', 'Regular', 'cantidad', '5', 'marca', 'Marca Nueva', 'ubicacion', 'Taller')), false, true) ->> 'actualizadas')::int, 1, 'con p_actualizar se actualiza lo existente');
+select is((select cantidad || '/' || estado || '/' || marca from act.activo where id = tests.id('a-mart')), '5.00/regular/Marca Nueva', 'cantidad, estado y marca cambian');
+select is((select count(*) from act.movimiento where activo_id = tests.id('a-mart'))::text, (tests.v('n_mov')::int + 1)::text, 'y deja un movimiento de ajuste en la cadena');
+select is((select tipo || '|' || nota from act.movimiento where activo_id = tests.id('a-mart') order by n desc limit 1), 'ajuste|Actualizado desde Excel: cantidad 2 a 5; estado bueno a regular; ubicación', 'con lo que cambió');
+select is((api.act_verificar_activo(tests.id('a-mart')) ->> 'ok')::boolean, true, 'la cadena del martillo se verifica');
+select is((select count(*) from act.activo where tenant_id = tests.id('tenant-a'))::text, (tests.v('n_act1')::int)::text, 'actualizar no crea elementos');
+select tests.actuar('operario', 'a');
+select throws_ok($$select api.act_importar(tests.id('sede-a1'), '[{"descripcion":"x","estado":"Bueno"}]'::jsonb, false, true)$$, '42501', null, 'un operario no importa ni actualiza');
 
 select * from finish();
 rollback;

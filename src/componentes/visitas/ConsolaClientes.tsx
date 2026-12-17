@@ -113,9 +113,11 @@ function FormCliente({ c, onCerrar, onHecho }: { c: ClienteFinal | null; onCerra
 function FormInmueble({ inm, c, onCerrar, onHecho }: { inm: Inmueble | null; c: ClienteFinal; onCerrar: () => void; onHecho: () => Promise<void> }) {
   const { cliente } = useSesionLista();
   const { sedes, sedeId } = useDatosConsola();
-  const [f, setF] = useState({ nombre: inm?.nombre ?? "", direccion: inm?.direccion ?? "", lat: inm?.latitud?.toString() ?? "", lon: inm?.longitud?.toString() ?? "", radio: String(inm?.radio_m ?? 150), sede: inm?.sede_id ?? sedeId ?? sedes[0]?.id ?? "", notas: inm?.notas ?? "" });
+  const [f, setF] = useState({ nombre: inm?.nombre ?? "", direccion: inm?.direccion ?? "", lat: inm?.latitud?.toString() ?? "", lon: inm?.longitud?.toString() ?? "", radio: String(inm?.radio_m ?? 150), sede: inm?.sede_id ?? "", notas: inm?.notas ?? "" });
   const [error, setError] = useState("");
   const [guardando, setGuardando] = useState(false);
+  // Por defecto, la sede activa de la consola (la que se ve en la cabecera); si todavía no hay, la primera. Siempre un valor real, nunca vacío.
+  const sedeElegida = f.sede || sedeId || sedes[0]?.id || "";
   async function aquí() {
     const p = await obtenerPosicion(8000, 0);
     if (p) setF((x) => ({ ...x, lat: p.latitud.toFixed(6), lon: p.longitud.toFixed(6) })); else setError("No se pudo obtener la ubicación de este equipo.");
@@ -123,7 +125,7 @@ function FormInmueble({ inm, c, onCerrar, onHecho }: { inm: Inmueble | null; c: 
   async function guardar(e: FormEvent) {
     e.preventDefault(); setGuardando(true); setError("");
     try {
-      await llamar(cliente, "act_guardar_inmueble", { p_id: inm?.id ?? uuidV4(), p_cliente: c.id, p_sede: f.sede, p_nombre: f.nombre, p_direccion: f.direccion || null,
+      await llamar(cliente, "act_guardar_inmueble", { p_id: inm?.id ?? uuidV4(), p_cliente: c.id, p_sede: sedeElegida, p_nombre: f.nombre, p_direccion: f.direccion || null,
         p_latitud: f.lat ? Number(f.lat) : null, p_longitud: f.lon ? Number(f.lon) : null, p_radio: Number(f.radio), p_notas: f.notas || null, p_activo: true });
       await onHecho();
     } catch (x) { setError((x as Error).message); setGuardando(false); }
@@ -134,7 +136,7 @@ function FormInmueble({ inm, c, onCerrar, onHecho }: { inm: Inmueble | null; c: 
         <div className="campo"><label htmlFor="i-nombre">Nombre del inmueble</label><input id="i-nombre" required maxLength={120} value={f.nombre} onChange={(e) => setF({ ...f, nombre: e.target.value })} /></div>
         <div className="campo"><label htmlFor="i-dir">Dirección</label><input id="i-dir" maxLength={200} value={f.direccion} onChange={(e) => setF({ ...f, direccion: e.target.value })} /></div>
         <div className="cuadricula-2">
-          <div className="campo"><label htmlFor="i-sede">Sede que lo atiende</label><select id="i-sede" value={f.sede} onChange={(e) => setF({ ...f, sede: e.target.value })}>{sedes.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}</select></div>
+          <div className="campo"><label htmlFor="i-sede">Sede que lo atiende (sus técnicos son los de esa sede)</label><select id="i-sede" required value={sedeElegida} onChange={(e) => setF({ ...f, sede: e.target.value })}>{sedes.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}</select></div>
           <div className="campo"><label htmlFor="i-radio">Radio de llegada (m)</label><input id="i-radio" type="number" min={20} max={5000} value={f.radio} onChange={(e) => setF({ ...f, radio: e.target.value })} /></div>
           <div className="campo"><label htmlFor="i-lat">Latitud</label><input id="i-lat" inputMode="decimal" value={f.lat} onChange={(e) => setF({ ...f, lat: e.target.value })} /></div>
           <div className="campo"><label htmlFor="i-lon">Longitud</label><input id="i-lon" inputMode="decimal" value={f.lon} onChange={(e) => setF({ ...f, lon: e.target.value })} /></div>

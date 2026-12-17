@@ -81,3 +81,38 @@ test("la copia local de lectura se guarda cifrada y se recupera", async () => {
   assert.deepEqual((await b.leerCache<{ visitas: { cliente: string }[] }>("ruta-2026-12-17"))?.valor.visitas[0]?.cliente, "Casa Ejemplo");
   assert.equal(await b.leerCache("no-existe"), null);
 });
+
+test("lo que se encola mientras se envía otra operación sale en la misma pasada, en orden", async () => {
+  const { b } = nueva();
+  await b.encolar({ ambito: "i", fn: "act_incidencia", args: { n: 1 }, etiqueta: "Parte" }, 1000);
+  const enviadas: string[] = [];
+  let primera = true;
+  const r = await b.sincronizar(async (fn) => {
+    enviadas.push(fn);
+    // El trabajador manda otra cosa mientras la primera se sube (foto a Storage, ida y vuelta al servidor).
+    if (primera) { primera = false; await b.encolar({ ambito: "i", fn: "act_acusar_incidencia", args: { n: 2 }, etiqueta: "Acuse" }, 2000); await new Promise((ok) => setTimeout(ok, 20)); }
+  }, clasificar);
+  assert.deepEqual(enviadas, ["act_incidencia", "act_acusar_incidencia"]);
+  assert.deepEqual(r, { enviadas: 2, apartadas: 0, pendientes: 0, detenidoPor: null });
+});
+
+test("dos sincronizaciones a la vez no envían una operación dos veces ni se saltan ninguna", async () => {
+  const { b } = nueva();
+  for (let i = 0; i < 4; i++) await b.encolar({ ambito: "v", fn: `f${i}`, args: { i }, etiqueta: "x" }, 1000 + i);
+  const vistas: string[] = [];
+  const ej = async (fn: string) => { await new Promise((ok) => setTimeout(ok, 5)); vistas.push(fn); };
+  const [a, c] = await Promise.all([b.sincronizar(ej, clasificar), b.sincronizar(ej, clasificar)]);
+  assert.deepEqual(vistas, ["f0", "f1", "f2", "f3"]);
+  assert.equal(a.enviadas + c.enviadas, 4);
+});
+
+test("un rechazo definitivo aparta la operación y las siguientes, encoladas durante el envío, siguen saliendo", async () => {
+  const { b } = nueva();
+  await b.encolar({ ambito: "i", fn: "mala", args: {}, etiqueta: "x" }, 1000);
+  const r = await b.sincronizar(async (fn) => {
+    if (fn === "mala") { await b.encolar({ ambito: "i", fn: "buena", args: {}, etiqueta: "y" }, 2000); throw new Error("Permiso denegado"); }
+  }, clasificar);
+  assert.equal(r.apartadas, 1);
+  assert.equal(r.enviadas, 1);
+  assert.equal((await b.apartadas())[0]?.fn, "mala");
+});

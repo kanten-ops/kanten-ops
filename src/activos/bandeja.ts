@@ -127,17 +127,23 @@ export class Bandeja {
       let enviadas = 0;
       let apartadas = 0;
       let detenidoPor: string | null = null;
-      for (const op of await this.pendientes()) {
-        try {
-          await ejecutar(op.fn, op.args);
-          await this.almacen.borrar(PEND, op.id);
-          enviadas++;
-        } catch (e) {
-          const c = clasificar(e);
-          if (c.sinRed || c.sesion) { detenidoPor = c.mensaje; break; }
-          const apartada: OperacionApartada = { ...op, intentos: op.intentos + 1, motivo: c.mensaje };
-          await this.almacen.aplicar([{ tipo: "borrar", coleccion: PEND, id: op.id }, { tipo: "poner", coleccion: APART, id: op.id, valor: { ...(await this.sellar(op.id, apartada)), k: op.id } }]);
-          apartadas++;
+      // Se repite hasta que no quede nada: lo que se encola mientras se envía (otra foto, otro parte) entra en la misma
+      // pasada en lugar de esperar al siguiente aviso (antes podía quedarse hasta 15 s sin enviar).
+      fuera: for (;;) {
+        const lote = await this.pendientes();
+        if (lote.length === 0) break;
+        for (const op of lote) {
+          try {
+            await ejecutar(op.fn, op.args);
+            await this.almacen.borrar(PEND, op.id);
+            enviadas++;
+          } catch (e) {
+            const c = clasificar(e);
+            if (c.sinRed || c.sesion) { detenidoPor = c.mensaje; break fuera; }
+            const apartada: OperacionApartada = { ...op, intentos: op.intentos + 1, motivo: c.mensaje };
+            await this.almacen.aplicar([{ tipo: "borrar", coleccion: PEND, id: op.id }, { tipo: "poner", coleccion: APART, id: op.id, valor: { ...(await this.sellar(op.id, apartada)), k: op.id } }]);
+            apartadas++;
+          }
         }
       }
       const { pendientes } = await this.contar();
