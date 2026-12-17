@@ -24,11 +24,12 @@ select is(
     join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'secure'),
   0::bigint, 'secure no tiene políticas: ningún rol de la API llega a sus tablas');
 
--- Toda tabla de core lleva tenant_id, salvo tenant.
+-- Toda tabla de core lleva tenant_id, salvo tenant y las tablas de plataforma declaradas.
 select is(
   (select coalesce(string_agg(c.relname, ', '), '')
      from pg_class c join pg_namespace n on n.oid = c.relnamespace
     where n.nspname in ('core', 'secure') and c.relkind in ('r', 'p') and c.relname <> 'tenant'
+      and not (n.nspname = 'core' and c.relname = any (tests.tablas_plataforma()))
       and not exists (select 1 from pg_attribute a where a.attrelid = c.oid
                        and a.attname = 'tenant_id' and not a.attisdropped)),
   '', 'toda tabla de negocio lleva tenant_id');
@@ -37,7 +38,8 @@ select is(
 select is(
   (select coalesce(string_agg(c.relname, ', '), '')
      from pg_class c join pg_namespace n on n.oid = c.relnamespace
-    where n.nspname = 'core' and c.relkind in ('r', 'p') and c.relname <> all (tests.tablas())),
+    where n.nspname = 'core' and c.relkind in ('r', 'p')
+      and c.relname <> all (tests.tablas() || tests.tablas_plataforma())),
   '', 'toda tabla de core está en la matriz de aislamiento (tests.tablas)');
 
 -- Funciones SECURITY DEFINER: ruta de búsqueda fija.

@@ -61,6 +61,8 @@ insert into core.zona (id, tenant_id, sede_id, nombre) values ('${ZONA}', '${T}'
 insert into auth.users (id, email) values ('${ADMIN}', 'admin@e2e.invalid'), ('${OPER}', 'operario@e2e.invalid');
 insert into core.rol_usuario (user_id, tenant_id, rol, sedes) values ('${ADMIN}', '${T}', 'admin_tenant', '{}'), ('${OPER}', '${T}', 'operario', '{${SEDE}}');
 insert into core.trabajador (id, tenant_id, user_id, sede_id) values ('${TRAB}', '${T}', '${OPER}', '${SEDE}');
+-- La provisión de placas es un módulo contratado (core.modulo_catalogo, D-081 y D-082).
+insert into core.modulo_tenant (tenant_id, modulo, activo) values ('${T}', 'placas_nfc', true);
 `);
 const workerRef = psql(`select 'R:' || worker_ref from core.trabajador where id = '${TRAB}'`)[0] as string;
 

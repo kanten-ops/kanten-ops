@@ -20,6 +20,13 @@ language sql immutable as $$
 $$;
 grant execute on function tests.tablas() to anon, authenticated;
 
+-- Tablas de core que son de plataforma: no llevan tenant_id ni datos de ningún cliente, de modo
+-- que no entran en la matriz de aislamiento. Cada una tiene sus propias pruebas de solo lectura
+-- (core.modulo_catalogo en 06_modulos_y_alta_cliente.test.sql).
+create function tests.tablas_plataforma() returns text[]
+language sql immutable as $$ select array['modulo_catalogo'] $$;
+grant execute on function tests.tablas_plataforma() to anon, authenticated;
+
 -- Simula la petición de un usuario con su claim ya firmado por el servidor.
 -- p_rol: operario, supervisor, dispatcher, admin_tenant o superadmin. p_t: 'a' o 'b'.
 create function tests.actuar(p_rol text, p_t text, p_aal text default 'aal2', p_exp bigint default null)
@@ -100,9 +107,13 @@ insert into core.trabajador_pii (trabajador_id, tenant_id, nombre_cifrado) value
   (tests.id('tr-a2'), tests.id('tenant-a'), '\x0304'),
   (tests.id('tr-b1'), tests.id('tenant-b'), '\x0506');
 
-insert into core.modulo_tenant (tenant_id, modulo, activo) values
-  (tests.id('tenant-a'), 'turnos', true),
-  (tests.id('tenant-b'), 'turnos', false);
+-- Los dos clientes tienen los módulos funcionales del catálogo que las pruebas ejercitan
+-- (core.modulo_catalogo, D-081). dispositivo_registrado_obligatorio no se activa aquí: la prueba
+-- que lo necesita lo enciende y lo apaga ella misma.
+insert into core.modulo_tenant (tenant_id, modulo, activo)
+select tests.id('tenant-' || t), m, true
+  from unnest(array['a', 'b']) t,
+       unnest(array['cuadrantes', 'ofertas_turno', 'ausencias', 'pases_temporales', 'placas_nfc']) m;
 
 insert into core.aceptacion_tos (tenant_id, version, aceptada_por) values
   (tests.id('tenant-a'), 'v1', tests.id('user-admin_tenant-a')),

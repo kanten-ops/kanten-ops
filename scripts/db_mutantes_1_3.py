@@ -93,6 +93,11 @@ def main():
             for f in (REPO / "supabase/migrations").glob("*.sql"):
                 shutil.copy(f, tmp)
             (Path(tmp) / MIG).write_text(origen.replace(a, b), encoding="utf-8")
+            # Una migración posterior que redefine la función (D-082 copia las funciones con puerta) lleva el
+            # mismo texto: el mutante se aplica también ahí, o la copia posterior lo taparía.
+            for f in sorted(Path(tmp).glob("*.sql")):
+                if f.name > MIG and a in f.read_text(encoding="utf-8"):
+                    f.write_text(f.read_text(encoding="utf-8").replace(a, b), encoding="utf-8")
             Path(tmp).chmod(0o755)
             for f in Path(tmp).iterdir():
                 f.chmod(0o644)
