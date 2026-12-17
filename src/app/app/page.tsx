@@ -6,6 +6,7 @@ import { IcoOk, IcoAviso } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";
 import TarjetaTurno from "@/componentes/app/TarjetaTurno";
 import { TareasHoy } from "@/componentes/equipo/AppTareas";
+import TarjetaRondasHoy from "@/componentes/rondas/TarjetaRondasHoy";
 import { useApp } from "@/lib/app-trabajador";
 import { useSesionLista } from "@/lib/sesion";
 import { horaCorta } from "@/lib/formato-sinred";
@@ -47,6 +48,7 @@ export default function Inicio() {
       </section>
 
       <TareasHoy />
+      <TarjetaRondasHoy />
 
       {pendientes > 0 ? (
         <div className="alerta aviso" data-testid="pendientes-envio"><IcoAviso /><div><strong>{pendientes} {pendientes === 1 ? "fichaje pendiente" : "fichajes pendientes"} de envío</strong><br /><span className="pequeno">Se envían solos cuando hay conexión.</span></div></div>

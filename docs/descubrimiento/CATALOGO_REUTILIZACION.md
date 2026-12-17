@@ -248,3 +248,19 @@ Licencias leídas en los archivos LICENSE de `/home/user/ref/` el 17-12-2026.
 | `plankanban/planka` | PLANKA Community License 1.1 | Solo estudiado, sin copiar: tarjetas con listas de comprobación y actividad | diseño de `equipo.tarea_item` y `equipo.tarea_evento` |
 | `mattermost/focalboard` y `mattermost/mattermost` | AGPL y licencia comercial con algunos directorios Apache-2.0 | Solo estudiados, sin copiar: identificador de publicación pendiente, estado de entrega | diseño de la cola del móvil |
 | Documentación de Supabase Realtime (canales privados, difusión, presencia) | Documentación pública | Consultada: políticas sobre `realtime.messages`, `realtime.send` | `equipo.instalar_politicas_realtime`, `src/componentes/equipo/ProveedorEquipo.tsx` |
+
+## Rondas de vigilancia (D-RON-1 a D-RON-20, 17-12-2026)
+
+No existe un proyecto abierto sólido de rondas de vigilancia con placa NFC firmada, orden, informes verificables y varias empresas: es un hueco, de modo que se construye. No se copió código de ningún proyecto; todo se reimplementó. Licencias leídas del archivo LICENSE.
+
+| Proyecto | Licencia | Decisión | Qué se tomó |
+|---|---|---|---|
+| `danaikointa-maker/Smart-Guard-Tour` | GPL-3.0 | Estudiado, no incorporado | Ideas de producto: puntos con foto y marcas de calidad, SOS, incidencias, panel agregado público, lectura NFC con QR de respaldo |
+| `Koh-01/K-Guard` (Flutter) | sin licencia | Estudiado, no incorporado | Reglas de orden entre puntos y categorías de incidencia |
+| `hugginssd/Monitoring-App` | sin licencia | Estudiado, no incorporado | Estructura básica de ronda y punto |
+| `jkbrzt/rrule` (rrule.js) | BSD-3-Clause | Estudiado | Semántica de recurrencia (días, intervalos, franjas) para `ron.generar_programacion`; no se usó la biblioteca |
+| `traccar/traccar` | Apache-2.0 | Estudiado | Idea de geocerca con radio y evaluación en el servidor; se reutiliza `fich.evaluar_geocerca` ya existente |
+| `GoogleChrome/samples` (web-nfc) | Apache-2.0 | Estudiado, reescrito | Uso de `NDEFReader.scan` y del evento `reading` en `src/rondas/nfc.ts` |
+| `nfc-developer/sdm-backend` | MIT | Ya adoptado por el bloque de placas | Verificación SDM existente (`dispositivos.verificar_sdm`), sin cambios |
+| `signature_pad`, `jsqr`, `qrcode-generator`, `pdfmake` | MIT, Apache-2.0 o similar (ya en el repositorio) | Reutilizados como dependencia | Firma táctil, lectura de QR con la cámara, QR de etiquetas y PDF de informes y etiquetas |
+| Reutilizado del repositorio | propio | Adaptado | Bandeja cifrada de `ProveedorBandeja`, `fich.evaluar_geocerca`, patrón `pub_visitas`, motor `src/lib/xlsx.ts`, `ledger.ingerir` y `registrar_auditoria` |

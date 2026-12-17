@@ -39,6 +39,7 @@ export default defineConfig([
     "scripts/e2e-ia/deno-lanzador.ts",
     // Punto de entrada de la función de borde del archivo público de visitas (Deno). Su lógica está en _shared/archivo_publico.ts.
     "supabase/functions/publico-visita-archivo/**",
+    "supabase/functions/ronda-lectura/**",
     "next-env.d.ts",
     "public/sw.js",
     "public/maplibre-gl-worker.mjs",

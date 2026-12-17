@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { abiertoPorDefecto, agrupar, atajoDe, buscar, destinoActivoApp, ENTRADAS_CONSOLA, entradaActiva, entradasConsola, enMasApp, GRUPOS_CONSOLA, masApp, normalizar } from "./navegacion.ts";
 
-const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes", "equipo"];
+const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes", "equipo", "rondas"];
 const hrefs = (l: { href: string }[]) => l.map((e) => e.href);
 
 test("el administrador con todos los módulos ve todas las entradas y ninguna se pierde respecto al menú anterior", () => {
@@ -14,7 +14,7 @@ test("el administrador con todos los módulos ve todas las entradas y ninguna se
 
 test("con solo los básicos no aparecen módulos ni lo exclusivo del administrador", () => {
   const v = hrefs(entradasConsola({ rol: "dispatcher", modulos: ["cuadrantes"] }));
-  for (const h of ["/consola/visitas", "/consola/activos", "/consola/nomina", "/consola/hojas", "/consola/asistente", "/facturacion", "/consola/asistente/correo", "/consola/asistente/externo"]) assert.ok(!v.includes(h), `sobra ${h}`);
+  for (const h of ["/consola/visitas", "/consola/activos", "/consola/nomina", "/consola/hojas", "/consola/asistente", "/facturacion", "/consola/asistente/correo", "/consola/asistente/externo", "/consola/rondas", "/consola/rondas/informes"]) assert.ok(!v.includes(h), `sobra ${h}`);
   for (const h of ["/consola/planificacion", "/consola/personas", "/consola/conocimiento", "/consola/sedes"]) assert.ok(v.includes(h), `falta ${h}`);
 });
 
@@ -62,7 +62,7 @@ test("los atajos son únicos y llevan a su entrada", () => {
 
 test("la app tiene cuatro destinos fijos y todo lo demás cuelga de «Más», filtrado por módulo", () => {
   const todo = masApp(TODOS).flatMap((g) => g.destinos.map((d) => d.href)).sort();
-  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/chat", "/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos", "/app/documentos", "/app/formularios", "/app/hojas", "/app/tablon", "/app/tareas", "/app/visitas"]);
+  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/chat", "/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos", "/app/documentos", "/app/formularios", "/app/hojas", "/app/rondas", "/app/tablon", "/app/tareas", "/app/visitas"]);
   const basico = masApp([]).flatMap((g) => g.destinos.map((d) => d.href)).sort();
   assert.deepEqual(basico, ["/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos"]);
   assert.ok(!masApp([]).some((g) => g.grupo === "Documentos" || g.grupo === "Operaciones" || g.grupo === "Equipo"));
@@ -126,4 +126,26 @@ test("en la app, tareas, tablón, chat y formularios cuelgan de «Más» con el 
   assert.equal(enMasApp("/app/chat", ["equipo"]), true);
   assert.equal(enMasApp("/app/chat", []), false);
   assert.equal(destinoActivoApp("/app/tareas"), null);
+});
+
+test("las rondas aparecen solo con el módulo contratado, en Operaciones, y cada pantalla activa su entrada", () => {
+  const sin = hrefs(entradasConsola({ rol: "admin_tenant", modulos: ["visitas"] }));
+  assert.ok(!sin.some((h) => h.startsWith("/consola/rondas")));
+  const con = entradasConsola({ rol: "supervisor", modulos: ["rondas"] });
+  const rondas = con.filter((e) => e.href.startsWith("/consola/rondas"));
+  assert.deepEqual(hrefs(rondas), ["/consola/rondas", "/consola/rondas/puntos", "/consola/rondas/rutas", "/consola/rondas/calendario", "/consola/rondas/incidencias", "/consola/rondas/informes"]);
+  assert.ok(rondas.every((e) => e.grupo === "Operaciones" && e.modulo === "rondas"));
+  assert.equal(entradaActiva("/consola/rondas/pantalla", con)?.href, "/consola/rondas");
+  assert.equal(entradaActiva("/consola/rondas/informes", con)?.href, "/consola/rondas/informes");
+  assert.ok(hrefs(buscar(con, "vigilancia")).includes("/consola/rondas"));
+  assert.ok(hrefs(buscar(con, "placas nfc")).includes("/consola/rondas/puntos"));
+  assert.equal(atajoDe(con, "r")?.href, "/consola/rondas");
+});
+
+test("la app del trabajador cuelga las rondas de «Más», dentro de Operaciones y solo con el módulo", () => {
+  assert.ok(!masApp(["visitas"]).flatMap((g) => g.destinos.map((d) => d.href)).includes("/app/rondas"));
+  const g = masApp(["rondas"]).find((x) => x.grupo === "Operaciones");
+  assert.deepEqual(g?.destinos.map((d) => d.href), ["/app/rondas"]);
+  assert.equal(enMasApp("/app/rondas/ejecutar", ["rondas"]), true);
+  assert.equal(enMasApp("/app/rondas", []), false);
 });

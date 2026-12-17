@@ -7,7 +7,7 @@ port = 54321
 # Solo se expone el esquema api (D-091): vistas de lectura, funciones de escritura y envoltorios de
 # las funciones de ledger, l1 y l4. Ningún otro esquema es alcanzable por la API pública, de modo que
 # una función nueva en un esquema de línea no pasa a ser pública sin pasar por api.
-schemas = ["api", "pub_visitas", "graphql_public"]
+schemas = ["api", "pub_visitas", "pub_rondas", "graphql_public"]
 
 [db]
 port = 54322
