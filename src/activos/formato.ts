@@ -20,3 +20,11 @@ export function fechaHora(iso: string | null | undefined, zona = ZONA): string {
 /** Huella corta para leer en voz alta: 4 + 4 caracteres, como en el informe de referencia. */
 export const huellaCorta = (h: string): string => `${h.slice(0, 4)}-${h.slice(4, 8)}`;
 export const duracionTexto = (min: number | null): string => (min === null ? "" : min < 1 ? "menos de 1 min" : min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`);
+
+/** Cómo se comprobó la llegada, en una frase para el informe. Los informes anteriores (sin garantía) conservan su redacción. */
+export function textoLlegada(i: { geocerca: string | null; llegada_garantia?: number | null; llegada_origen?: string | null; llegada_con_llave?: boolean }): string {
+  const donde = i.geocerca === "dentro" ? "dentro del inmueble" : i.geocerca === "fuera" ? "fuera de la zona del inmueble" : "sin ubicación comprobada";
+  if (i.llegada_garantia === null || i.llegada_garantia === undefined) return i.geocerca === "dentro" ? "llegada comprobada dentro del inmueble" : i.geocerca === "fuera" ? "llegada fuera de la zona del inmueble" : "llegada sin ubicación comprobada";
+  const como = i.llegada_con_llave ? "con la llave del teléfono" : i.llegada_origen === "servidor" ? "con la posición evaluada en el servidor" : "declarada por el teléfono";
+  return `llegada ${como}, ${donde} (garantía ${i.llegada_garantia} de 5)`;
+}

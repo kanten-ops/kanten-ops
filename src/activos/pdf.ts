@@ -2,7 +2,7 @@
 // almacén (entrada, salida o préstamo, incidencia y la hoja combinada), inventario y etiquetas QR.
 // Las funciones doc* son puras (devuelven la definición del documento) y se prueban en Node; generarPdf
 // carga pdfmake solo en el navegador, cuando hace falta, para no engordar el paquete inicial.
-import { duracionTexto, fechaCorta, fechaHora, fechaLarga, hora, huellaCorta } from "./formato.ts";
+import { duracionTexto, fechaCorta, fechaHora, fechaLarga, hora, huellaCorta, textoLlegada } from "./formato.ts";
 import { textoQr } from "./qr.ts";
 import { ROTULO_ESTADO, ROTULO_INCIDENCIA, type ActivoFila, type InformePublico, type TipoIncidencia } from "./tipos.ts";
 
@@ -109,7 +109,7 @@ export function docInforme(i: InformePublico, o: OpcionesInforme): DefPdf {
   const v = i.verificacion;
   const lineaVer = (ok: boolean, t: string): Nodo => ({ columns: [{ svg: ok ? SVG_OK("#0F7B55") : SVG_NO("#B45309"), width: 12 }, { text: t, fontSize: 10, margin: [8, 0, 0, 0] }], margin: [0, 0, 0, 9] });
   contenido.push({ text: "", pageBreak: "before" }, etiqueta("Verificación"), separador([0, 0, 0, 12]),
-    lineaVer(i.llegada !== null, i.duracion_min !== null ? `En obra ${duracionTexto(i.duracion_min)} · ${i.geocerca === "dentro" ? "llegada comprobada dentro del inmueble" : i.geocerca === "fuera" ? "llegada fuera de la zona del inmueble" : "llegada sin ubicación comprobada"}` : "Sin llegada registrada"),
+    lineaVer(i.llegada !== null, i.duracion_min !== null ? `En obra ${duracionTexto(i.duracion_min)} · ${textoLlegada(i)}` : "Sin llegada registrada"),
     lineaVer(dentro, dentro ? "Fotos con marca de ubicación dentro del inmueble" : "Fotos sin comprobación de ubicación completa"),
     lineaVer(v.integro, v.integro ? `Integridad del documento · ${huellaCorta(v.hash)}` : `Documento alterado: no coincide con el libro (${v.motivos.join(", ")})`),
     { columns: [{ stack: [

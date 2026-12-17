@@ -1,202 +1,132 @@
 #!/usr/bin/env node
-// Servidor local de pruebas que imita la forma de un proyecto de Supabase, para recorrer la app en
-// un navegador sin Docker ni proyecto alojado. NO es Supabase ni sustituye su verificación:
-//
-//   /rest/v1/*  PostgREST real (binario oficial) contra la base local app_kanten.
-//   /auth/v1/*  Imitación mínima de GoTrue: contraseña, renovación, cierre de sesión y segundo factor
-//               TOTP. Firma los tokens con un secreto de prueba y les añade los claims que emite el hook
-//               real de la base (app.custom_access_token_hook), como haría Supabase Auth.
-//
-// Solo para el equipo de desarrollo, con datos sintéticos. El secreto, las contraseñas y las claves de
-// este archivo no protegen nada y no deben usarse fuera de una máquina de pruebas.
-//
-// Uso: node scripts/e2e/servidor-simulado.mjs   (variables: E2E_DB, E2E_PG_PORT, E2E_PUERTO, E2E_POSTGREST)
-import { createHmac, randomBytes, randomUUID } from "node:crypto";
+// Servidor local del recorrido de activos y visitas. Arranca el servidor simulado compartido
+// (scripts/e2e/servidor-simulado.mjs: Auth imitado y PostgREST real, con los esquemas api y pub_visitas) en puertos
+// internos y pone delante un proxy que añade lo que ese servidor no tiene y este bloque necesita:
+//   /storage/v1/*                        Storage imitado: el cubo act-archivos, con la política REAL de la base
+//                                        (act.ruta_ok) aplicada con el token de la persona. Solo inserción.
+//   /functions/v1/publico-visita-archivo  la lógica real de la función de borde (supabase/functions/_shared/
+//                                        archivo_publico.ts): comprueba el enlace con la clave anónima y sirve los bytes.
+//   /functions/v1/fichaje-passkey        la lógica real de la llave del teléfono (supabase/functions/_shared/passkey.ts)
+//                                        con @simplewebauthn/server, sin Deno.
+// Añade x-real-ip (la dirección del socket) si la petición no la trae, como haría el borde de Supabase, para que la
+// limitación de frecuencia de la base tenga a quién contar.
+// NO es Supabase. Solo para pruebas con datos sintéticos; el secreto y las claves no protegen nada.
+import { createHmac } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
 import { createServer, request as httpRequest } from "node:http";
-import { writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { TOTP_ADMIN_A, totpValido } from "../e2e/totp.mjs";
+import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse } from "@simplewebauthn/server";
+import { manejar } from "../../supabase/functions/_shared/passkey.ts";
+import { ipDe, servirArchivo } from "../../supabase/functions/_shared/archivo_publico.ts";
 
 const DB = process.env.E2E_DB ?? "act_kanten";
-const PG_PUERTO = process.env.E2E_PG_PORT ?? "55432";
+const PG = process.env.E2E_PG_PORT ?? "55432";
 const PUERTO = Number(process.env.E2E_PUERTO ?? 54700);
-const PUERTO_REST = Number(process.env.E2E_PUERTO_REST ?? 54701);
+const INTERNO = PUERTO + 10;
 const PSQL = process.env.E2E_PSQL ?? "/usr/lib/postgresql/16/bin/psql";
-const POSTGREST = process.env.E2E_POSTGREST ?? "postgrest";
-export const SECRETO_JWT = "secreto-de-prueba-local-no-usar-fuera-de-esta-maquina-0123456789abcdef";
-const CONTRASENA = "Prueba-2026!";
-
+const SECRETO = "secreto-de-prueba-local-no-usar-fuera-de-esta-maquina-0123456789abcdef";
+const ORIGEN = process.env.E2E_ORIGEN_APP ?? "http://localhost:3500";
 const b64u = (b) => Buffer.from(b).toString("base64url");
-function firmar(carga) {
-  const cuerpo = `${b64u(JSON.stringify({ alg: "HS256", typ: "JWT" }))}.${b64u(JSON.stringify(carga))}`;
-  return `${cuerpo}.${createHmac("sha256", SECRETO_JWT).update(cuerpo).digest("base64url")}`;
-}
 const ahora = () => Math.floor(Date.now() / 1000);
+const firmar = (c) => { const x = `${b64u(JSON.stringify({ alg: "HS256", typ: "JWT" }))}.${b64u(JSON.stringify(c))}`; return `${x}.${createHmac("sha256", SECRETO).update(x).digest("base64url")}`; };
+const CLAVE_ANONIMA = firmar({ iss: "supabase-local-simulado", role: "anon", iat: ahora(), exp: ahora() + 10 * 365 * 86400 });
+const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, apikey, content-type, x-client-info, x-supabase-api-version, x-upsert, prefer, accept-profile, content-profile, range, accept, x-real-ip", "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS", "access-control-expose-headers": "content-range, content-profile, retry-after" };
+const json = (res, st, c, extra = {}) => { res.writeHead(st, { ...CORS, "content-type": "application/json", ...extra }); res.end(JSON.stringify(c)); };
 
-export function claveAnonima() {
-  return firmar({ iss: "supabase-local-simulado", role: "anon", iat: ahora(), exp: ahora() + 10 * 365 * 86400 });
-}
-
-function sql(consulta) {
-  return execFileSync(PSQL, ["-X", "-A", "-t", "-h", "localhost", "-p", PG_PUERTO, "-U", "postgres", "-d", DB, "-c", consulta], { encoding: "utf8" }).trim();
-}
-
-// ---- Cuentas (las filas de auth.users salen de la base; la contraseña y el factor, de aquí) ----
-const usuarios = new Map(); // email -> {id, email, factores: [{id, tipo, estado, secreto}]}
-function cargarUsuarios() {
-  for (const fila of sql("select id || '|' || email from auth.users").split("\n").filter(Boolean)) {
-    const [id, email] = fila.split("|");
-    usuarios.set(email, { id, email, factores: [] });
-  }
-  const admin = usuarios.get("admin@piloto.test");
-  if (admin) admin.factores.push({ id: randomUUID(), tipo: "totp", estado: "verified", secreto: TOTP_ADMIN_A });
-}
-const porId = (id) => [...usuarios.values()].find((u) => u.id === id);
-
-const refrescos = new Map(); // refresh_token -> {id, aal}
-const retos = new Map(); // challenge_id -> factor_id
-
-function objetoUsuario(u) {
-  return {
-    id: u.id, aud: "authenticated", role: "authenticated", email: u.email, email_confirmed_at: "2026-01-01T00:00:00Z",
-    app_metadata: { provider: "email", providers: ["email"] }, user_metadata: {}, created_at: "2026-01-01T00:00:00Z",
-    factors: u.factores.map((f) => ({ id: f.id, factor_type: f.tipo, status: f.estado, friendly_name: "Aplicación", created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z" })),
-  };
-}
-
-function emitirSesion(u, aal) {
-  const t = ahora();
-  const sesion = randomUUID();
-  const base = {
-    iss: "supabase-local-simulado/auth/v1", aud: "authenticated", sub: u.id, email: u.email, role: "authenticated",
-    aal, amr: aal === "aal2" ? [{ method: "password", timestamp: t }, { method: "totp", timestamp: t }] : [{ method: "password", timestamp: t }],
-    session_id: sesion, iat: t, exp: t + Number(process.env.E2E_CADUCIDAD_S ?? 3600),
-    app_metadata: { provider: "email" }, user_metadata: {},
-  };
-  // Como Supabase Auth: el hook de la base añade tenant, rol y sedes del usuario.
-  const evento = JSON.stringify({ user_id: u.id, claims: base }).replace(/'/g, "''");
-  const claims = JSON.parse(sql(`select (app.custom_access_token_hook('${evento}'::jsonb)) -> 'claims'`));
-  const refresco = randomBytes(12).toString("hex");
-  refrescos.set(refresco, { id: u.id, aal });
-  return { access_token: firmar(claims), token_type: "bearer", expires_in: base.exp - t, expires_at: base.exp, refresh_token: refresco, user: objetoUsuario(u) };
-}
-
-const CORS = {
-  "access-control-allow-origin": "*",
-  "access-control-allow-headers": "authorization, apikey, content-type, x-client-info, x-supabase-api-version, prefer, accept-profile, content-profile, range, accept",
-  "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
-  "access-control-expose-headers": "content-range, content-profile, retry-after",
-};
-function responder(res, estado, cuerpo) {
-  res.writeHead(estado, { ...CORS, "content-type": "application/json" });
-  res.end(cuerpo === undefined ? "" : JSON.stringify(cuerpo));
-}
-async function leerJson(req) {
-  const trozos = [];
-  for await (const t of req) trozos.push(t);
-  try { return JSON.parse(Buffer.concat(trozos).toString() || "{}"); } catch { return {}; }
-}
-function usuarioDelToken(req) {
+function claims(req) {
   const t = (req.headers.authorization ?? "").replace(/^Bearer /i, "");
+  const [h, c, f] = t.split(".");
   try {
-    const [cab, carga, firma] = t.split(".");
-    if (createHmac("sha256", SECRETO_JWT).update(`${cab}.${carga}`).digest("base64url") !== firma) return null;
-    const c = JSON.parse(Buffer.from(carga, "base64url").toString());
-    if (c.exp < ahora()) return null;
-    return { usuario: porId(c.sub), claims: c };
+    if (createHmac("sha256", SECRETO).update(`${h}.${c}`).digest("base64url") !== f) return null;
+    const x = JSON.parse(Buffer.from(c, "base64url").toString());
+    return x.exp < ahora() ? null : x;
   } catch { return null; }
 }
+const sql = (q, cl) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "localhost", "-p", PG, "-U", "postgres", "-d", DB, "-v", "ON_ERROR_STOP=1", "-c",
+  cl ? `begin; set local role authenticated; select set_config('request.jwt.claims', '${JSON.stringify(cl).replace(/'/g, "''")}', true); ${q}; commit` : q], { encoding: "utf8" }).trim();
+const lit = (t) => t.replace(/'/g, "''");
 
-async function auth(req, res, url) {
-  const ruta = url.pathname.replace(/^\/auth\/v1/, "");
-  if (ruta === "/token" && req.method === "POST") {
-    const tipo = url.searchParams.get("grant_type");
-    const cuerpo = await leerJson(req);
-    if (tipo === "password") {
-      const u = usuarios.get(String(cuerpo.email ?? "").toLowerCase());
-      if (!u || cuerpo.password !== CONTRASENA) return responder(res, 400, { code: 400, error_code: "invalid_credentials", msg: "Invalid login credentials" });
-      return responder(res, 200, emitirSesion(u, "aal1"));
-    }
-    if (tipo === "refresh_token") {
-      const r = refrescos.get(cuerpo.refresh_token);
-      if (!r) return responder(res, 400, { code: 400, error_code: "refresh_token_not_found", msg: "Invalid Refresh Token" });
-      refrescos.delete(cuerpo.refresh_token);
-      return responder(res, 200, emitirSesion(porId(r.id), r.aal));
-    }
+// ---- Storage imitado ---------------------------------------------------------------------------
+const objetos = new Map();
+async function cuerpo(req) { const t = []; for await (const x of req) t.push(x); return Buffer.concat(t); }
+async function storage(req, res, url) {
+  const m = url.pathname.match(/^\/storage\/v1\/object\/(?:authenticated\/)?act-archivos\/(.+)$/);
+  const cl = claims(req);
+  if (!m || !cl) return json(res, 401, { message: "No autorizado" });
+  const nombre = decodeURIComponent(m[1]);
+  const lee = req.method === "GET";
+  const permitido = sql(`select 'RESULTADO:' || act.ruta_ok('${lit(nombre)}', ${lee ? "false" : "true"})`, cl).includes("RESULTADO:true");
+  if (!permitido) return json(res, 403, { message: "new row violates row-level security policy", statusCode: "403" });
+  if (req.method === "POST" || req.method === "PUT") {
+    if (objetos.has(nombre)) return json(res, 409, { message: "The resource already exists", error: "Duplicate" });
+    const b = await cuerpo(req);
+    objetos.set(nombre, b);
+    sql(`insert into storage.objects (bucket_id, name, owner, metadata) values ('act-archivos', '${lit(nombre)}', '${cl.sub}', '{"size": ${b.length}}')`);
+    return json(res, 200, { Key: `act-archivos/${nombre}` });
   }
-  if (ruta === "/user" && req.method === "GET") {
-    const s = usuarioDelToken(req);
-    return s?.usuario ? responder(res, 200, objetoUsuario(s.usuario)) : responder(res, 401, { code: 401, error_code: "bad_jwt", msg: "invalid JWT" });
+  if (lee) {
+    const b = objetos.get(nombre);
+    if (!b) return json(res, 404, { message: "Object not found" });
+    res.writeHead(200, { ...CORS, "content-type": "application/octet-stream", "content-length": b.length });
+    return res.end(b);
   }
-  if (ruta === "/logout" && req.method === "POST") {
-    res.writeHead(204, CORS);
-    return res.end();
-  }
-  const s = usuarioDelToken(req);
-  if (ruta === "/factors" && req.method === "POST") {
-    if (!s?.usuario) return responder(res, 401, { code: 401, msg: "invalid JWT" });
-    const secreto = randomBytes(20).toString("hex").slice(0, 32).toUpperCase().replace(/[01889]/g, "A");
-    const f = { id: randomUUID(), tipo: "totp", estado: "unverified", secreto };
-    s.usuario.factores = s.usuario.factores.filter((x) => x.estado === "verified");
-    s.usuario.factores.push(f);
-    const uri = `otpauth://totp/Kanten%20Ops:${encodeURIComponent(s.usuario.email)}?secret=${secreto}&issuer=Kanten%20Ops`;
-    return responder(res, 200, { id: f.id, type: "totp", friendly_name: "Aplicación", totp: { qr_code: `data:image/svg+xml;utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23fff'/><text x='8' y='84' font-size='11'>QR simulado</text></svg>`, secret: secreto, uri } });
-  }
-  const m = ruta.match(/^\/factors\/([^/]+)\/(challenge|verify)$/);
-  if (m && req.method === "POST") {
-    if (!s?.usuario) return responder(res, 401, { code: 401, msg: "invalid JWT" });
-    const f = s.usuario.factores.find((x) => x.id === m[1]);
-    if (!f) return responder(res, 404, { code: 404, msg: "Factor not found" });
-    const cuerpo = await leerJson(req);
-    if (m[2] === "challenge") {
-      const id = randomUUID();
-      retos.set(id, f.id);
-      return responder(res, 200, { id, type: "totp", expires_at: ahora() + 300 });
-    }
-    if (retos.get(cuerpo.challenge_id) !== f.id || !totpValido(f.secreto, String(cuerpo.code ?? ""))) {
-      return responder(res, 400, { code: 400, error_code: "mfa_verification_failed", msg: "Invalid TOTP code entered" });
-    }
-    f.estado = "verified";
-    return responder(res, 200, emitirSesion(s.usuario, "aal2"));
-  }
-  return responder(res, 404, { code: 404, msg: `Ruta no simulada: ${req.method} ${ruta}` });
+  // No hay política de borrado ni de cambio: el cubo es de solo inserción.
+  return json(res, 403, { message: "new row violates row-level security policy", statusCode: "403" });
 }
 
-function proxy(req, res, url) {
-  const destino = httpRequest({ host: "127.0.0.1", port: PUERTO_REST, path: url.pathname.replace(/^\/rest\/v1/, "") + url.search, method: req.method, headers: { ...req.headers, host: `127.0.0.1:${PUERTO_REST}` } }, (r) => {
-    res.writeHead(r.statusCode ?? 502, { ...r.headers, ...CORS });
-    r.pipe(res);
-  });
-  destino.on("error", (e) => responder(res, 502, { message: `PostgREST no responde: ${e.message}` }));
-  req.pipe(destino);
+// ---- Funciones de borde ------------------------------------------------------------------------
+const rpcServicio = async (nombre, args) => {
+  const r = await fetch(`http://127.0.0.1:${INTERNO}/rest/v1/rpc/${nombre}`, {
+    method: "POST", headers: { "content-type": "application/json", "content-profile": "api", authorization: `Bearer ${firmar({ role: "service_role", iat: ahora(), exp: ahora() + 600 })}` }, body: JSON.stringify(args) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(j?.message ?? `rpc ${nombre}: ${r.status}`);
+  return j;
+};
+async function funcionPasskey(req, res) {
+  const cl = claims(req);
+  if (!cl?.sub) return json(res, 401, { error: "Sesión no válida" });
+  const r = await manejar({
+    rpc: rpcServicio, generarRegistro: generateRegistrationOptions, verificarRegistro: verifyRegistrationResponse,
+    generarAutenticacion: generateAuthenticationOptions, verificarAutenticacion: verifyAuthenticationResponse,
+    rpID: "localhost", rpName: "Kanten Ops", origenes: [ORIGEN],
+  }, cl.sub, JSON.parse((await cuerpo(req)).toString() || "{}"));
+  json(res, r.estado, r.cuerpo);
+}
+async function funcionArchivoPublico(req, res, url) {
+  const r = await servirArchivo({
+    // Con la clave anónima y la dirección del visitante, como la función real.
+    rpc: async (nombre, args, ip) => {
+      const x = await fetch(`http://127.0.0.1:${INTERNO}/rest/v1/rpc/${nombre}`, {
+        method: "POST", headers: { "content-type": "application/json", "content-profile": "pub_visitas", authorization: `Bearer ${CLAVE_ANONIMA}`, ...(ip ? { "cf-connecting-ip": ip } : {}) }, body: JSON.stringify(args) });
+      const j = await x.json().catch(() => null);
+      return x.ok ? { datos: j, error: null } : { datos: null, error: { code: j?.code, message: j?.message ?? `HTTP ${x.status}` } };
+    },
+    // Con la «clave de servicio»: lee el cubo sin política.
+    descargar: async (ruta) => { const b = objetos.get(ruta); return b ? new Uint8Array(b) : null; },
+  }, url.searchParams, ipDe({ get: (n) => req.headers[n] ?? null }) ?? req.socket.remoteAddress ?? null);
+  res.writeHead(r.estado, { ...CORS, ...r.cabeceras });
+  res.end(typeof r.cuerpo === "string" ? r.cuerpo : Buffer.from(r.cuerpo));
 }
 
-cargarUsuarios();
-const conf = join(tmpdir(), `postgrest-${DB}.conf`);
-writeFileSync(conf, [
-  `db-uri = "postgres://authenticator@localhost:${PG_PUERTO}/${DB}"`, `db-schemas = "api,pub_visitas"`, `db-anon-role = "anon"`,
-  `jwt-secret = "${SECRETO_JWT}"`, `server-port = ${PUERTO_REST}`, `server-host = "127.0.0.1"`, `db-pool = 8`, `log-level = "warn"`,
-].join("\n"));
-const rest = spawn(POSTGREST, [conf], { stdio: "inherit" });
-rest.on("exit", (c) => { console.error(`PostgREST terminó (${c})`); process.exit(1); });
-process.on("SIGTERM", () => { rest.kill(); process.exit(0); });
-process.on("SIGINT", () => { rest.kill(); process.exit(0); });
+// ---- Arranque ----------------------------------------------------------------------------------
+const hijo = spawn("node", ["scripts/e2e/servidor-simulado.mjs"], { stdio: "inherit", env: { ...process.env, E2E_DB: DB, E2E_PG_PORT: PG, E2E_PUERTO: String(INTERNO), E2E_PUERTO_REST: String(INTERNO + 1), E2E_DB_SCHEMAS: "api,pub_visitas", E2E_APP: ORIGEN } });
+hijo.on("exit", (c) => { console.error(`Servidor simulado terminó (${c})`); process.exit(1); });
+for (const s of ["SIGTERM", "SIGINT"]) process.on(s, () => { hijo.kill(); process.exit(0); });
 
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PUERTO}`);
   if (req.method === "OPTIONS") { res.writeHead(204, CORS); return res.end(); }
   try {
-    if (url.pathname.startsWith("/auth/v1/")) return await auth(req, res, url);
-    if (url.pathname.startsWith("/rest/v1/")) return proxy(req, res, url);
-    if (url.pathname === "/salud") return responder(res, 200, { ok: true });
-    responder(res, 404, { message: "No simulado" });
-  } catch (e) {
-    responder(res, 500, { message: String(e) });
-  }
+    if (url.pathname === "/salud") return json(res, 200, { ok: true });
+    if (url.pathname.startsWith("/storage/v1/")) return await storage(req, res, url);
+    if (url.pathname === "/functions/v1/fichaje-passkey") return await funcionPasskey(req, res);
+    if (url.pathname === "/functions/v1/publico-visita-archivo") return await funcionArchivoPublico(req, res, url);
+    const cab = { ...req.headers, host: `127.0.0.1:${INTERNO}` };
+    if (!cab["x-real-ip"]) cab["x-real-ip"] = req.socket.remoteAddress ?? "127.0.0.1";
+    const destino = httpRequest({ host: "127.0.0.1", port: INTERNO, path: url.pathname + url.search, method: req.method, headers: cab }, (r) => { res.writeHead(r.statusCode ?? 502, r.headers); r.pipe(res); });
+    destino.on("error", (e) => json(res, 502, { message: String(e) }));
+    req.pipe(destino);
+  } catch (e) { json(res, 500, { message: String(e) }); }
 }).listen(PUERTO, "127.0.0.1", () => {
-  console.log(`Servidor simulado en http://127.0.0.1:${PUERTO}`);
-  console.log(`CLAVE_ANONIMA=${claveAnonima()}`);
-  console.log(`TOTP_ADMIN=${TOTP_ADMIN_A}`);
+  console.log(`Proxy de activos y visitas en http://127.0.0.1:${PUERTO}`);
+  console.log(`CLAVE_ANONIMA=${CLAVE_ANONIMA}`);
 });

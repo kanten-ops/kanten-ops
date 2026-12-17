@@ -3,3 +3,6 @@
 create function pg_temp.id(p text) returns uuid language sql immutable as $$ select md5('kanten-e2e:' || p)::uuid $$;
 insert into core.modulo_tenant (tenant_id, modulo, activo)
 select pg_temp.id('tenant-' || t), m, true from unnest(array['a', 'b']) t, unnest(array['activos', 'visitas']) m;
+-- La llave del teléfono vive en el módulo de métodos de fichaje: se enciende para poder registrar y usar la llave.
+insert into core.modulo_tenant (tenant_id, modulo, activo)
+select pg_temp.id('tenant-' || t), 'metodos_fichaje', true from unnest(array['a', 'b']) t on conflict do nothing;

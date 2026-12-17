@@ -30,7 +30,7 @@ export const ROTULO_DEVOLUCION: Record<EstadoDevolucion, string> = {
 
 export const ROTULO_MOVIMIENTO: Record<string, string> = {
   alta: "Alta", entrada: "Entrada", salida: "Salida o préstamo", devolucion: "Devolución", traslado: "Traslado", estado: "Cambio de estado",
-  incidencia: "Parte de incidencia", acuse: "Acuse del parte", resolucion: "Resolución del parte", ajuste: "Ajuste", baja: "Baja", importacion: "Importación",
+  incidencia: "Parte de incidencia", acuse: "Acuse del parte", resolucion: "Resolución del parte", ajuste: "Ajuste", baja: "Baja", importacion: "Importación", reserva: "Reserva", cancelacion_reserva: "Reserva cancelada",
 };
 
 export interface FirmaEnvio { png: string; nombre: string }
@@ -71,12 +71,20 @@ export interface FilaSeguimiento {
 }
 export interface AjusteEmpresa {
   exigir_firmas: boolean; guardar_posicion: boolean; exigir_fotos_visita: boolean; mostrar_tecnico: boolean; marca_nombre: string | null;
-  marca_color: string; marca_telefono: string | null; marca_web: string | null; marca_logo_id: string | null;
+  marca_color: string; marca_telefono: string | null; marca_web: string | null; marca_logo_id: string | null; llegada_exige_llave: boolean;
 }
 export const AJUSTE_POR_DEFECTO: AjusteEmpresa = {
   exigir_firmas: true, guardar_posicion: false, exigir_fotos_visita: true, mostrar_tecnico: true, marca_nombre: null, marca_color: "#0B7A6F",
-  marca_telefono: null, marca_web: null, marca_logo_id: null,
+  marca_telefono: null, marca_web: null, marca_logo_id: null, llegada_exige_llave: false,
 };
+
+export type EstadoReserva = "reservada" | "en_curso" | "completada" | "cancelada" | "no_presentada";
+export interface ReservaFila {
+  id: string; activo_id: string; codigo: string; activo: string; sede_id: string; cantidad: number; desde: string; hasta: string; worker_ref: string | null;
+  nombre: string | null; nombre_externo: string | null; destino: string | null; nota: string | null; estado: "reservada" | "en_curso" | "completada" | "cancelada";
+  estado_efectivo: EstadoReserva; prestamo_id: string | null; creada_en: string; cancelada_en: string | null; motivo_cancelacion: string | null;
+}
+export const ROTULO_RESERVA: Record<EstadoReserva, string> = { reservada: "Reservada", en_curso: "Entregada", completada: "Completada", cancelada: "Cancelada", no_presentada: "No recogida" };
 
 // Visitas ---------------------------------------------------------------------------------------
 
@@ -92,7 +100,7 @@ export type EstadoVisita = "programada" | "en_curso" | "cerrada" | "cancelada";
 export interface VisitaFila {
   id: string; programacion_id: string | null; inmueble_id: string; inmueble: string; cliente_id: string; cliente: string; servicio_id: string; servicio: string;
   sede_id: string; worker_ref: string | null; nombre: string | null; fecha: string; hora: string | null; estado: EstadoVisita; llegada_en: string | null;
-  geocerca: "dentro" | "fuera" | "desconocida" | null; salida_en: string | null; cerrada_en: string | null; fotos: number; incidencias: number;
+  geocerca: "dentro" | "fuera" | "desconocida" | null; salida_en: string | null; cerrada_en: string | null; fotos: number; incidencias: number; llegada_garantia?: number | null; geocerca_origen?: "servidor" | "cliente" | null;
   tareas_hechas: number; tareas_total: number; token: string | null;
 }
 export interface TareaVisita { id: string; texto: string; hecha: boolean; hecha_en?: string | null }
@@ -112,6 +120,8 @@ export interface InformePublico {
   empresa: { nombre: string; color: string; telefono: string | null; web: string | null; logo: string | null };
   cliente: string; inmueble: { nombre: string; direccion: string | null }; servicio: string; zona_horaria: string;
   fecha: string; llegada: string | null; salida: string | null; geocerca: string | null; duracion_min: number | null; tecnico: string | null;
+  /** Cómo se comprobó la llegada (1 a 5): 1 declarada por el teléfono, 2 posición evaluada en el servidor, 3 a 5 con la llave del teléfono. Null en informes anteriores. */
+  llegada_garantia?: number | null; llegada_origen?: "servidor" | "cliente" | null; llegada_con_llave?: boolean;
   tareas: { texto: string; hecha: boolean }[];
   mediciones: { etiqueta: string; unidad: string; valor: number; min: number | null; max: number | null }[];
   fotos: { archivo: string; momento: "antes" | "despues" | "incidencia"; hora: string; geocerca: string | null; latitud: number | null; longitud: number | null; leyenda: string | null }[];

@@ -194,3 +194,5 @@ Licencias leídas de los archivos LICENSE de los clones en `/home/user/ref/` el 
 | Gauzy (`ever-co/gauzy`) | AGPL-3.0 | Solo estudiado (importación y alta de empleados); código no copiado |
 | Horilla (`horilla-opensource/horilla`) | LGPL-2.1 | Solo estudiado (`employee/views.py` `work_info_import`, `employee/methods/methods.py` `process_employee_records`); código no copiado |
 | solidtime (`solidtime-io/solidtime`) | AGPL-3.0 | Solo estudiado (`app/Service/InvitationService.php`, `Import/`); código no copiado |
+
+Segunda entrega (17-12-2026): sin código copiado nuevo. Las reservas (D-ACT-16) se reimplementan a partir de lo estudiado en Shelf.nu (AGPL-3.0: estados de reserva, y que el préstamo respete las reservas ajenas); la lógica de solapes por máximo simultáneo es propia. El lector de cámara sigue siendo jsQR (Apache-2.0) y el vídeo falso de pruebas usa `qrcode-generator` (MIT, ya del proyecto) por el generador del bloque de fichaje. La llave del teléfono reutiliza `@simplewebauthn` (MIT) y la tabla de pruebas del bloque de fichaje.

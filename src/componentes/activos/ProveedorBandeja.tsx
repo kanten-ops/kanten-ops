@@ -11,6 +11,8 @@ import { crearClaveWebCrypto } from "@/plataforma/clave-webcrypto";
 import { aErrorApi, llamar } from "@/lib/api";
 import { useConRed } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
+import { prepararArgumentos } from "@/activos/almacen";
+import { contextoAlmacen } from "./useAlmacen";
 
 interface Valor {
   conRed: boolean;
@@ -73,14 +75,15 @@ export function ProveedorBandeja({ children }: { children: ReactNode }) {
     sincronizando.current = true;
     setEnviando(true);
     try {
-      const r = await bandeja.sincronizar((fn, args) => llamar(cliente, fn, args), clasificar);
+      const almacen = contextoAlmacen(cliente, perfil.tenant.id);
+      const r = await bandeja.sincronizar(async (fn, args) => llamar(cliente, fn, await prepararArgumentos(almacen, args)), clasificar);
       setUltimoError(r.detenidoPor);
       if (r.enviadas + r.apartadas > 0) setVersion((v) => v + 1);
     } finally {
       sincronizando.current = false;
       setEnviando(false);
     }
-  }, [bandeja, cliente]);
+  }, [bandeja, cliente, perfil.tenant.id]);
 
   const encolar = useCallback<Valor["encolar"]>(async (o) => {
     if (!bandeja) throw new Error("La bandeja de envío todavía no está lista.");

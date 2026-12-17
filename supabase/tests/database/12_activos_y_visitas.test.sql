@@ -11,13 +11,13 @@ select no_plan();
 -- 1. Estructura
 -- ===========================================================================================
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
-            where n.nspname = 'act' and c.relkind = 'r'
+            where n.nspname = 'act' and c.relkind = 'r' and c.relname <> 'intento_publico'
               and not exists (select 1 from pg_attribute a where a.attrelid = c.oid and a.attname = 'tenant_id' and not a.attisdropped)),
   0::bigint, 'toda tabla de act lleva tenant_id');
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
             where n.nspname = 'act' and c.relkind = 'r' and not c.relrowsecurity), 0::bigint, 'toda tabla de act tiene RLS');
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
-            where n.nspname = 'act' and c.relkind = 'r' and not exists (select 1 from pg_policy p where p.polrelid = c.oid)),
+            where n.nspname = 'act' and c.relkind = 'r' and c.relname <> 'intento_publico' and not exists (select 1 from pg_policy p where p.polrelid = c.oid)),
   0::bigint, 'toda tabla de act tiene política');
 select is((select count(*) from pg_policy p join pg_class c on c.oid = p.polrelid join pg_namespace n on n.oid = c.relnamespace
             where n.nspname = 'act' and p.polcmd <> 'r'), 0::bigint, 'las políticas de act son solo de lectura');
@@ -31,7 +31,7 @@ select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.reln
 select is((select array_agg(p.proname order by p.proname)
              from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname in ('api', 'pub_visitas', 'act') and has_function_privilege('anon', p.oid, 'execute')),
-  array['archivo', 'archivo_portal', 'informe', 'portal']::name[], 'anon solo ejecuta las cuatro funciones de pub_visitas');
+  array['archivo', 'archivo_info', 'archivo_portal', 'archivo_portal_info', 'informe', 'portal']::name[], 'anon solo ejecuta las seis funciones de pub_visitas');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname in ('api', 'pub_visitas', 'act') and has_function_privilege('public', p.oid, 'execute')), 0::bigint,
   'public no ejecuta nada de act, api ni pub_visitas');

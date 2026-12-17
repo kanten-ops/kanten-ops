@@ -11,7 +11,7 @@ import Aviso from "@/componentes/ui/Aviso";
 import FirmaTactil, { type ManejadorFirma } from "@/componentes/activos/FirmaTactil";
 import { useBandeja } from "@/componentes/activos/ProveedorBandeja";
 import { estilos } from "@/componentes/activos/comun";
-import { leer } from "@/lib/api";
+import { leer, llamar } from "@/lib/api";
 import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { comprimirFoto } from "@/activos/imagen";
@@ -19,6 +19,7 @@ import { hora } from "@/activos/formato";
 import { uuidV4 } from "@/cola/identificadores";
 import { AJUSTE_POR_DEFECTO, type AjusteEmpresa, type MiVisita } from "@/activos/tipos";
 import { medirContraInmueble } from "@/visitas/posicion";
+import { registrarPasskey, soportaPasskey, usarPasskey } from "@/fichaje/passkey";
 import { agregarFoto, agregarIncidencia, descartarFoto, desdeServidor, fueraDeRango, llegar, marcarTarea, ponerMedicion, requisitos, type FotoLocal, type VisitaLocal } from "@/visitas/local";
 
 const CLAVE = (id: string) => `visita-${id}`;
@@ -38,6 +39,8 @@ function Ejecutar() {
   const [hayFirma, setHayFirma] = useState(false);
   const firma = useRef<ManejadorFirma>(null);
   const [fotoGrande, setFotoGrande] = useState<string | null>(null);
+  const [llaves, setLlaves] = useState<number | null>(null);
+  const [conLlave, setConLlave] = useState(false);
   const { lista, leerCache, guardarCache, pendientes, encolar, version } = bandeja;
 
   const persistir = useCallback((n: VisitaLocal) => { setV(n); void guardarCache(CLAVE(n.id), n); }, [guardarCache]);
@@ -70,14 +73,45 @@ function Ejecutar() {
   const req = useMemo(() => (v ? requisitos(v, { exigirFotos: ajuste.exigir_fotos_visita, hayFirma }) : null), [v, ajuste, hayFirma]);
   const ops = useMemo(() => (v ? (fn: string, args: Record<string, unknown>, etiqueta: string) => encolar({ ambito: v.id, fn, args, etiqueta }) : null), [v, encolar]);
 
+  // Llaves del teléfono dadas de alta (solo se pregunta con red): si hay alguna, la llegada se firma con ella.
+  useCargaDiferida(useCallback(async () => {
+    if (!soportaPasskey()) return;
+    try {
+      const mis = await llamar<{ revocada_en: string | null }[]>(cliente, "mis_passkeys");
+      setLlaves(mis.filter((k) => !k.revocada_en).length);
+    } catch { /* sin red o sin el módulo de fichaje: no se ofrece */ }
+  }, [cliente]));
+
+  async function activarLlave() {
+    setOcupado("llave"); setError(null);
+    try {
+      const { data } = await cliente.auth.getSession();
+      if (!data.session) throw new Error("La sesión ha caducado.");
+      await registrarPasskey(data.session.access_token, "Mi teléfono");
+      setLlaves((n) => (n ?? 0) + 1);
+    } catch (e) { setError((e as Error).message); } finally { setOcupado(null); }
+  }
+
   async function pulsarLlegada() {
     if (!v || !ops) return;
     setOcupado("llegada"); setError(null);
     try {
       const m = await medirContraInmueble(v.inmueble);
       const ahora = new Date().toISOString();
+      // La llave del teléfono necesita red (el reto lo da el servidor). Sin red, o sin llave, la llegada queda «declarada».
+      let prueba: string | null = null;
+      if (bandeja.conRed && soportaPasskey() && (llaves ?? 0) > 0) {
+        try {
+          const { data } = await cliente.auth.getSession();
+          if (data.session) prueba = (await usarPasskey(data.session.access_token)).prueba_id;
+        } catch (e) { if (ajuste.llegada_exige_llave) throw new Error(`Esta empresa exige la llave del teléfono para registrar la llegada. ${(e as Error).message}`); }
+      }
+      if (!prueba && ajuste.llegada_exige_llave) throw new Error("Esta empresa exige la llave del teléfono para registrar la llegada: actívala con conexión y vuelve a intentarlo.");
+      setConLlave(prueba !== null);
       persistir(llegar(v, ahora, m.geocerca));
-      await ops("act_visita_llegar", { p_visita: v.id, p_declarada: ahora, p_geocerca: m.geocerca, p_precision: m.posicion?.precisionM ?? null, p_lat: ajuste.guardar_posicion ? m.posicion?.latitud ?? null : null, p_lon: ajuste.guardar_posicion ? m.posicion?.longitud ?? null : null }, `Llegada a ${v.inmueble.nombre}`);
+      // La posición viaja solo en esta llamada: el servidor decide dentro o fuera y la descarta (solo la guarda si la empresa lo activó).
+      await ops("act_visita_llegar", { p_visita: v.id, p_declarada: ahora, p_geocerca: m.geocerca, p_precision: m.posicion?.precisionM ?? null,
+        p_lat: m.posicion?.latitud ?? null, p_lon: m.posicion?.longitud ?? null, p_prueba: prueba }, `Llegada a ${v.inmueble.nombre}`);
     } catch (e) { setError((e as Error).message); } finally { setOcupado(null); }
   }
   async function ponerFoto(momento: Momento, file: File | undefined) {
@@ -154,12 +188,18 @@ function Ejecutar() {
       {!bandeja.conRed ? <Aviso tipo="aviso">Sin conexión: puedes completar toda la visita. Se enviará sola al volver la red.</Aviso> : null}
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
 
+      {v.estado === "programada" && bandeja.conRed && soportaPasskey() && llaves === 0 ? (
+        <div className="tarjeta pila-s" data-testid="activar-llave">
+          <span className="suave">Refuerza la llegada con la huella o el rostro de este teléfono. La huella no sale del móvil: el informe solo anota que la llave la firmó.</span>
+          <button className="btn" onClick={() => void activarLlave()} disabled={ocupado === "llave"} data-testid="boton-activar-llave">{ocupado === "llave" ? "Activando…" : "Activar la llave de este teléfono"}</button>
+        </div>
+      ) : null}
       {v.estado === "programada" ? (
         <button className="boton-fichar" onClick={() => void pulsarLlegada()} disabled={ocupado === "llegada"} data-testid="boton-llegada">
           {ocupado === "llegada" ? "Comprobando ubicación…" : "Llegué"}<small>Se anota la hora y si estás en el inmueble</small>
         </button>
       ) : (
-        <div className="alerta ok" role="status"><div>Llegada a las {hora(v.llegada)} · {v.geocerca === "dentro" ? "en el inmueble" : v.geocerca === "fuera" ? "fuera de la zona del inmueble" : "ubicación no comprobada"}{v.geocerca === "fuera" ? ". Queda anotado en el informe." : ""}</div></div>
+        <div className="alerta ok" role="status"><div>Llegada a las {hora(v.llegada)} · {v.geocerca === "dentro" ? "en el inmueble" : v.geocerca === "fuera" ? "fuera de la zona del inmueble" : "ubicación no comprobada"}{v.geocerca === "fuera" ? ". Queda anotado en el informe." : ""}{conLlave ? " · firmada con la llave del teléfono" : ""}</div></div>
       )}
 
       {enCurso || cerrada ? (

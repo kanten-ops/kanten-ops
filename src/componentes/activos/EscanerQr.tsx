@@ -15,6 +15,9 @@ export default function EscanerQr({ alLeer, alCancelar }: { alLeer: (codigo: str
   const video = useRef<HTMLVideoElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [manual, setManual] = useState("");
+  // El lector no debe reiniciarse (ni volver a pedir la cámara) cada vez que el padre se pinta de nuevo.
+  const alLeerRef = useRef(alLeer);
+  useEffect(() => { alLeerRef.current = alLeer; });
 
   useEffect(() => {
     let vivo = true;
@@ -43,14 +46,14 @@ export default function EscanerQr({ alLeer, alCancelar }: { alLeer: (codigo: str
             texto = jsqr(ctx.getImageData(0, 0, lienzo.width, lienzo.height).data, lienzo.width, lienzo.height)?.data ?? null;
           }
           const codigo = texto ? codigoDeQr(texto) : null;
-          if (codigo && vivo) { vivo = false; alLeer(codigo); }
+          if (codigo && vivo) { vivo = false; alLeerRef.current(codigo); }
         }, 250);
       } catch (e) {
         if (vivo) setError((e as Error).name === "NotAllowedError" ? "La cámara no está permitida. Teclea el código de la etiqueta." : "No se pudo abrir la cámara. Teclea el código de la etiqueta.");
       }
     })();
     return () => { vivo = false; window.clearInterval(reloj); flujo?.getTracks().forEach((t) => t.stop()); };
-  }, [alLeer]);
+  }, []);
 
   return (
     <div className="pila" data-testid="escaner">

@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Aviso from "@/componentes/ui/Aviso";
 import Dialogo from "@/componentes/ui/Dialogo";
+import AjustesVisitas from "./AjustesVisitas";
 import { IcoMas } from "@/componentes/Iconos";
 import { clasePestana, estilos } from "@/componentes/activos/comun";
 import { leer, llamar } from "@/lib/api";
@@ -14,7 +15,7 @@ import { uuidV4 } from "@/cola/identificadores";
 import { fechaCorta } from "@/activos/formato";
 import type { Inmueble, Programacion, Servicio, VisitaFila } from "@/activos/tipos";
 
-type Pestana = "agenda" | "programacion" | "servicios";
+type Pestana = "agenda" | "programacion" | "servicios" | "ajustes";
 const DIAS = ["L", "M", "X", "J", "V", "S", "D"];
 const ETIQ: Record<string, string> = { programada: "Programada", en_curso: "En curso", cerrada: "Cerrada", cancelada: "Cancelada" };
 const hoy = () => new Date().toISOString().slice(0, 10);
@@ -71,7 +72,7 @@ export default function ConsolaVisitas() {
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
       {aviso ? <Aviso tipo="ok" rol="status">{aviso}</Aviso> : null}
       <div className={clasePestana} role="tablist">
-        {([["agenda", "Agenda"], ["programacion", "Programación recurrente"], ["servicios", "Servicios y listas de tareas"]] as const).map(([k, t]) => <button key={k} role="tab" aria-selected={pestana === k} onClick={() => setPestana(k)}>{t}</button>)}
+        {([["agenda", "Agenda"], ["programacion", "Programación recurrente"], ["servicios", "Servicios y listas de tareas"], ["ajustes", "Marca y reglas"]] as const).map(([k, t]) => <button key={k} role="tab" aria-selected={pestana === k} onClick={() => setPestana(k)}>{t}</button>)}
       </div>
 
       {pestana === "agenda" ? (
@@ -96,6 +97,8 @@ export default function ConsolaVisitas() {
           )}
         </>
       ) : null}
+
+      {pestana === "ajustes" ? <AjustesVisitas puedeEditar={perfil.rol === "admin_tenant" && perfil.mfa} /> : null}
 
       {pestana === "programacion" ? (
         <>
