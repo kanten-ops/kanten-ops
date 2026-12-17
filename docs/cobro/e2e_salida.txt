@@ -1,0 +1,52 @@
+ok - sin secretos, el checkout contesta 503 «Cobro sin configurar»
+ok - sin secreto de webhook, el receptor contesta 503 «Cobro sin configurar»
+ok - sin token: 401
+ok - administrador sin segundo factor: 403
+ok - un operario no puede contratar: 403
+ok - un módulo que no existe: 422
+ok - se crea una sesión de Checkout real en Stripe
+ok - el total calculado es 51,00 € al mes (5100 céntimos)
+ok - la sesión es de modo de prueba, de suscripción y está abierta
+ok - lleva la empresa en client_reference_id y en los metadatos
+ok - las líneas son la base y cada módulo, por 3 centros
+ok - Stripe calcula el mismo total: 5100 eur
+ok - vuelve a /facturacion/resultado
+ok - se creó el cliente de Stripe de la empresa (cus_Vp7tszbHjionUQ)
+ok - y la base lo guardó
+ok - la sesión queda registrada como abierta
+ok - un pedido de un centro añade la línea de ajuste hasta la mínima de 49 €
+ok - y no se duplica el cliente de Stripe
+ok - Stripe crea la suscripción real de prueba sub_1UnTdqL1rdC8mdBJxjKwzPcE (active)
+ok - un evento con firma de otro secreto se rechaza (400)
+ok - un cuerpo alterado después de firmar se rechaza (400)
+ok - una firma de hace una hora se rechaza (repetición tardía)
+ok - sin cabecera de firma se rechaza (400)
+ok - ninguno de esos intentos dejó rastro
+ok - y los módulos siguen como estaban
+ok - el evento firmado se aplica
+ok - la empresa queda con sus módulos activos (más el del contrato)
+ok - la suscripción local: active, 3 centros, sus módulos y 51,00 €
+ok - app.modulo_activo_en lo confirma
+ok - repetir el mismo evento contesta «duplicado»
+ok - y no cambia nada: ni suscripción, ni módulos, ni auditoría
+ok - un evento nuevo con el mismo estado se acepta
+ok - tres entregas simultáneas del mismo evento: una se aplica y dos son duplicado
+ok - hay rastro de auditoría de cobro (5 anotaciones: módulos y suscripción)
+ok - la cadena de auditoría de la empresa verifica
+ok - checkout.session.completed marca la sesión como completada
+ok - GET /estado devuelve lo que pintará la pantalla de resultado
+ok - un operario no ve el estado de cobro
+ok - con una suscripción vigente no se abre otro Checkout (409)
+ok - el portal de cliente se abre con una sesión real de Stripe
+ok - quitar «ausencias» en Stripe apaga ese módulo y deja cuadrantes y el del contrato
+ok - un evento más viejo que el último aplicado se descarta (obsoleto)
+ok - un evento con livemode true se rechaza
+ok - Stripe cancela la suscripción de prueba
+ok - customer.subscription.deleted apaga los módulos del cobro y respeta el del contrato
+ok - la suscripción local queda cancelada
+ok - la cadena de auditoría sigue verificando
+ok - el estado muestra la cancelación
+ok - tras cancelar se puede volver a contratar (la misma petición repetida devuelve la misma sesión, sin error)
+ok - pulsar «Contratar» dos veces seguidas devuelve la misma sesión de Checkout
+
+Cobro E2E: todas las comprobaciones pasan.

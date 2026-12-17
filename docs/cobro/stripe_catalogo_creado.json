@@ -1,0 +1,77 @@
+{
+  "modo": "prueba",
+  "moneda": "eur",
+  "productos": {
+    "kanten_base_centro": "kanten_base_centro",
+    "kanten_mod_cuadrantes": "kanten_mod_cuadrantes",
+    "kanten_mod_ofertas_turno": "kanten_mod_ofertas_turno",
+    "kanten_mod_ausencias": "kanten_mod_ausencias",
+    "kanten_mod_pases_temporales": "kanten_mod_pases_temporales",
+    "kanten_mod_placas_nfc": "kanten_mod_placas_nfc",
+    "kanten_mod_dispositivo_registrado_obligatorio": "kanten_mod_dispositivo_registrado_obligatorio",
+    "kanten_ajuste_minimo": "kanten_ajuste_minimo"
+  },
+  "precios": {
+    "kanten_base_centro_mensual": {
+      "id": "price_1UnTNuL1rdC8mdBJBmeLBQZg",
+      "producto": "kanten_base_centro",
+      "centimos": 900,
+      "moneda": "eur",
+      "fuente": "sitio"
+    },
+    "kanten_mod_cuadrantes_centro_mensual": {
+      "id": "price_1UnTNuL1rdC8mdBJDWunZTbB",
+      "producto": "kanten_mod_cuadrantes",
+      "centimos": 500,
+      "moneda": "eur",
+      "fuente": "sitio"
+    },
+    "kanten_mod_ofertas_turno_centro_mensual": {
+      "id": "price_1UnTNvL1rdC8mdBJRQDbXh9m",
+      "producto": "kanten_mod_ofertas_turno",
+      "centimos": 200,
+      "moneda": "eur",
+      "fuente": "provisional"
+    },
+    "kanten_mod_ausencias_centro_mensual": {
+      "id": "price_1UnTNwL1rdC8mdBJexczX3Zx",
+      "producto": "kanten_mod_ausencias",
+      "centimos": 300,
+      "moneda": "eur",
+      "fuente": "provisional"
+    },
+    "kanten_mod_pases_temporales_centro_mensual": {
+      "id": "price_1UnTNxL1rdC8mdBJpm0KVi0R",
+      "producto": "kanten_mod_pases_temporales",
+      "centimos": 300,
+      "moneda": "eur",
+      "fuente": "provisional"
+    },
+    "kanten_mod_placas_nfc_centro_mensual": {
+      "id": "price_1UnTNxL1rdC8mdBJaM2oJCmM",
+      "producto": "kanten_mod_placas_nfc",
+      "centimos": 400,
+      "moneda": "eur",
+      "fuente": "provisional"
+    },
+    "kanten_mod_dispositivo_registrado_obligatorio_centro_mensual": {
+      "id": "price_1UnTNyL1rdC8mdBJM4zhdb3H",
+      "producto": "kanten_mod_dispositivo_registrado_obligatorio",
+      "centimos": 600,
+      "moneda": "eur",
+      "fuente": "sitio_equivalencia"
+    },
+    "kanten_ajuste_minimo_centimo": {
+      "id": "price_1UnTNzL1rdC8mdBJDHolqt5y",
+      "producto": "kanten_ajuste_minimo",
+      "centimos": 1,
+      "moneda": "eur",
+      "fuente": "sitio"
+    }
+  },
+  "portal": {
+    "id": "bpc_1UnTNzL1rdC8mdBJfJaFSHvx",
+    "es_predeterminada": true
+  },
+  "acciones": []
+}
