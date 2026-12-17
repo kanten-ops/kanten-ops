@@ -1,4 +1,4 @@
-// Lectura de archivos de altas: CSV (PapaParse, MIT) y Excel .xlsx (ExcelJS, MIT). Los dos devuelven
+// Lectura de archivos de altas: CSV (PapaParse, MIT) y Excel .xlsx (lector propio de src/lib/xlsx.ts, el único motor de Excel de la app). Los dos devuelven
 // la misma tabla de texto: una fila de cabeceras y las filas de datos. Nada se sube a ningún sitio:
 // el archivo se lee en el navegador de quien administra.
 //
@@ -7,7 +7,7 @@
 // cabecera, codificación Windows-1252 de Excel en español y celdas de Excel con fechas, fórmulas,
 // hipervínculos o texto con formato.
 import Papa from "papaparse";
-import { cargarExcelJS } from "./exceljs.ts";
+import { leerXlsx as leerLibroXlsx, type Celda } from "../lib/xlsx.ts";
 import { limpiar } from "./normalizar.ts";
 
 export const MAX_FILAS = 5000;
@@ -79,53 +79,37 @@ export function leerCsv(bytes: Uint8Array): TablaLeida {
   return { formato: "csv", cabeceras, filas, hojas: [], hoja: null, avisos };
 }
 
-type Valor = unknown;
-
-/** Texto de una celda de Excel, tal como la vería la persona. */
-export function celdaATexto(v: Valor): string {
+/** Texto de una celda de Excel, tal como la vería la persona (las fechas ya llegan como texto ISO). */
+export function celdaATexto(v: Celda | undefined): string {
   if (v === null || v === undefined) return "";
   if (typeof v === "string") return v;
   if (typeof v === "number") return Number.isInteger(v) ? v.toFixed(0) : String(v);
-  if (typeof v === "boolean") return v ? "Sí" : "No";
-  if (v instanceof Date) return Number.isNaN(v.getTime()) ? "" : v.toISOString().slice(0, 10);
-  if (typeof v === "object") {
-    const o = v as Record<string, unknown>;
-    if (Array.isArray(o.richText)) return (o.richText as { text?: string }[]).map((t) => t.text ?? "").join("");
-    if ("text" in o && o.text !== undefined) return celdaATexto(o.text); // hipervínculo
-    if ("result" in o) return celdaATexto(o.result); // fórmula
-    if ("error" in o) return "";
-  }
-  return String(v);
+  return v ? "Sí" : "No";
 }
 
 export async function leerXlsx(bytes: Uint8Array, hojaPedida?: string): Promise<TablaLeida> {
-  const ExcelJS = await cargarExcelJS();
-  const libro = new ExcelJS.Workbook();
+  let libro;
   try {
-    await libro.xlsx.load(bytes as unknown as ArrayBuffer);
-  } catch {
-    throw new ErrorLectura("No se pudo abrir el archivo de Excel. Comprueba que no esté protegido con contraseña ni dañado.");
+    libro = await leerLibroXlsx(bytes, { fechas: true, rellenarCombinadas: true });
+  } catch (e) {
+    throw new ErrorLectura(`${(e as Error).message} Comprueba que no esté protegido con contraseña ni dañado, o guárdalo de nuevo como .xlsx o CSV.`);
   }
-  const hojas = libro.worksheets.map((h) => h.name);
-  const hoja = (hojaPedida ? libro.getWorksheet(hojaPedida) : undefined) ?? libro.worksheets.find((h) => h.rowCount > 0);
+  const hojas = libro.filter((h) => !h.oculta).map((h) => h.nombre);
+  const tieneDatos = (h: { filas: Celda[][] }) => h.filas.some((f) => f.some((c) => celdaATexto(c).trim() !== ""));
+  const hoja = (hojaPedida ? libro.find((h) => h.nombre === hojaPedida) : undefined) ?? libro.find((h) => !h.oculta && tieneDatos(h));
   if (!hoja) throw new ErrorLectura("El libro de Excel no tiene ninguna hoja con datos.");
-  const matriz: string[][] = [];
-  const ancho = hoja.columnCount;
-  hoja.eachRow({ includeEmpty: false }, (fila) => {
-    const f: string[] = [];
-    for (let c = 1; c <= ancho; c++) f.push(celdaATexto(fila.getCell(c).value));
-    matriz.push(f);
-  });
+  const ancho = Math.max(0, ...hoja.filas.map((f) => f.length));
+  const matriz = hoja.filas.map((f) => Array.from({ length: ancho }, (_, c) => celdaATexto(f[c])));
   const limpia = sinFilasVacias(matriz);
   if (limpia.length === 0) throw new ErrorLectura("La hoja está vacía.");
   const avisos: string[] = [];
-  if (hojas.length > 1) avisos.push(`El libro tiene ${hojas.length} hojas; se leyó «${hoja.name}».`);
+  if (hojas.length > 1) avisos.push(`El libro tiene ${hojas.length} hojas; se leyó «${hoja.nombre}».`);
   const cabeceras = limpia[0]!.map((c) => limpiar(c));
   const filas = limpia.slice(1);
   igualarAncho(cabeceras, filas, avisos);
   if (filas.length === 0) throw new ErrorLectura("La hoja solo tiene la cabecera, sin filas de datos.");
   if (filas.length > MAX_FILAS) throw new ErrorLectura(`La hoja tiene ${filas.length} filas y el máximo por importación es ${MAX_FILAS}. Divídela en partes.`);
-  return { formato: "xlsx", cabeceras, filas, hojas, hoja: hoja.name, avisos };
+  return { formato: "xlsx", cabeceras, filas, hojas, hoja: hoja.nombre, avisos };
 }
 
 /** Lee CSV o xlsx por su contenido (no por la extensión, que Excel y los exportadores falsean). */

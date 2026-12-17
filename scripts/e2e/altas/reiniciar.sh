@@ -11,6 +11,6 @@ pkill -f servidor-altas.mjs 2>/dev/null || true
 pkill -f "postgrest-$E2E_DB.conf" 2>/dev/null || true
 sleep 1
 "$REPO/scripts/e2e/altas/preparar.sh" | tail -1
-(nohup node "$REPO/scripts/e2e/altas/servidor-altas.mjs" > "${E2E_LOG:-/tmp/servidor-altas.log}" 2>&1 &)
+(setsid nohup node "$REPO/scripts/e2e/altas/servidor-altas.mjs" > "${E2E_LOG:-/tmp/servidor-altas.log}" 2>&1 &)
 for _ in $(seq 1 40); do curl -sf "localhost:$E2E_PUERTO/salud" >/dev/null && break; sleep 0.5; done
 echo "Servidor simulado listo en $E2E_PUERTO."

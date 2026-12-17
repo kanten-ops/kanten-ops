@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import Papa from "papaparse";
@@ -101,12 +100,11 @@ test("Excel: lee el .xlsx equivalente y da la misma tabla que el CSV", async () 
   assert.deepEqual(x.filas[22], c.filas[22]);
 });
 
-test("Excel: celdas con fecha, número, fórmula, hipervínculo y texto con formato", () => {
+test("Excel: número, texto, lógico y vacío pasan a texto; fechas, fórmulas, hipervínculos y texto con formato los resuelve el lector", () => {
   assert.equal(celdaATexto(600111222), "600111222");
-  assert.equal(celdaATexto(new Date("2026-03-05T00:00:00Z")), "2026-03-05");
-  assert.equal(celdaATexto({ formula: "A1", result: "ok" }), "ok");
-  assert.equal(celdaATexto({ text: "ana@x.es", hyperlink: "mailto:ana@x.es" }), "ana@x.es");
-  assert.equal(celdaATexto({ richText: [{ text: "An" }, { text: "a" }] }), "Ana");
+  assert.equal(celdaATexto(1.5), "1.5");
+  assert.equal(celdaATexto(true), "Sí");
+  assert.equal(celdaATexto("ana@x.es"), "ana@x.es");
   assert.equal(celdaATexto(null), "");
 });
 
@@ -257,11 +255,4 @@ test("validar con reparto: sin destino se omite, el mismo correo en dos empresas
   assert.deepEqual([...g.keys()].sort(), ["e1", "e2"]);
   const env = filasParaEnviar(r);
   assert.deepEqual(env.map((f) => (f as { sede_id?: string }).sede_id), ["s1", "s2"]);
-});
-
-test("el paquete de navegador de exceljs solo contiene código con licencia permisiva (auditoría reproducible sin red)", () => {
-  const salida = execFileSync(process.execPath, ["scripts/auditar-exceljs.mjs"], { encoding: "utf8", env: { ...process.env, PATH: "/nonexistent" } });
-  assert.match(salida, /0 sin licencia permisiva verificada/);
-  assert.ok(!/FALLA/.test(salida));
-  assert.match(salida, /68 paquetes ajenos/);
 });

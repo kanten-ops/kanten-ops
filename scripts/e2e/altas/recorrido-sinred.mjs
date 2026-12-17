@@ -42,7 +42,7 @@ try {
   await page.getByTestId("tarjeta-turno").first().waitFor();
   await page.getByTestId("actualizado-en").filter({ hasText: "Actualizado" }).waitFor();
   await foto(page, "B01_con_red_inicio");
-  await page.getByRole("link", { name: /Planificación/ }).first().click();
+  await page.getByRole("link", { name: /^Turnos/ }).first().click();
   await page.getByTestId("rango-semana-app").waitFor();
   await page.getByRole("link", { name: /Solicitudes/ }).first().click();
   await page.getByRole("heading", { name: "Solicitudes" }).waitFor();
@@ -88,7 +88,7 @@ try {
   ok((await page.getByTestId("actualizado-en").innerText()).includes("Datos guardados en el móvil"), "el inicio dice que son datos guardados en el móvil y desde cuándo");
   ok((await page.getByTestId("saldo-vacaciones").innerText()).includes("22"), "el saldo de vacaciones se ve sin red (22 días)");
   await foto(page, "B02_sin_red_inicio_reabierta");
-  await page.getByRole("link", { name: /Planificación/ }).first().click();
+  await page.getByRole("link", { name: /^Turnos/ }).first().click();
   await page.getByTestId("actualizado-planificacion").waitFor();
   ok((await page.getByTestId("actualizado-planificacion").innerText()).includes("Sin conexión"), "la planificación avisa de que ves la copia guardada");
   ok((await page.getByTestId("tarjeta-turno").count()) >= 1 && (await page.getByText("Limpieza de oficinas").count()) >= 1, "y enseña los turnos publicados");
