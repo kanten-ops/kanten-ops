@@ -3,8 +3,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { IcoToque } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";
+import CamaraFoto from "@/componentes/fichaje/CamaraFoto";
+import EscanerQr from "@/componentes/fichaje/EscanerQr";
+import { canjearQr, misPasskeys } from "@/fichaje/api-fichaje";
+import type { FotoCapturada } from "@/fichaje/captura";
+import { fotoRequerida } from "@/fichaje/evidencia";
+import { registrarPasskey, soportaPasskey, usarPasskey } from "@/fichaje/passkey";
+import { TEXTO_METODO, TEXTO_MOTIVO, type MetodoFichaje } from "@/fichaje/tipos";
+import { useSesionLista } from "@/lib/sesion";
 import { textoRecibo, type Recibo } from "@/cola/recibo";
-import { useApp, type ResultadoFichaje } from "@/lib/app-trabajador";
+import { useApp, type OpcionesFichaje, type ResultadoFichaje } from "@/lib/app-trabajador";
 import type { ResultadoGeocerca } from "@/lib/geocerca";
 import { fechaLocal, horaLocal } from "@/lib/tiempo";
 import { TEXTO_CRUCE } from "@/lib/textos-app";
@@ -12,7 +20,8 @@ import { TEXTO_CRUCE } from "@/lib/textos-app";
 const SIN_TURNO = "sin-turno";
 
 export default function Fichaje() {
-  const { sede, turnos, dentro, turnoActivo, recibos, contadores, colaLista, conRed, ahora, fichar, medirUbicacion } = useApp();
+  const { sede, config, nuevoEventId, turnos, dentro, turnoActivo, recibos, contadores, colaLista, conRed, ahora, fichar, medirUbicacion } = useApp();
+  const { cliente } = useSesionLista();
   const tz = sede?.zona_horaria ?? "Europe/Madrid";
   const hoy = fechaLocal(new Date().toISOString(), tz);
   const deHoy = useMemo(() => (turnos ?? []).filter((t) => fechaLocal(t.inicio, tz) === hoy), [turnos, tz, hoy]);
@@ -21,6 +30,14 @@ export default function Fichaje() {
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [ultimo, setUltimo] = useState<ResultadoFichaje | null>(null);
+  const metodos = useMemo(() => (config?.metodos ?? ["sesion_app"]).filter((m): m is MetodoFichaje => ["sesion_app", "qr_dinamico", "passkey"].includes(m)), [config]);
+  const [metodoElegido, setMetodoElegido] = useState<MetodoFichaje | null>(null);
+  const metodo: MetodoFichaje = metodoElegido && metodos.includes(metodoElegido) ? metodoElegido : (metodos[0] ?? "sesion_app");
+  const [escaneando, setEscaneando] = useState(false);
+  const [pendiente, setPendiente] = useState<{ opciones: OpcionesFichaje; eventId: string } | null>(null);
+  const [llaves, setLlaves] = useState<number | null>(null);
+  const [reforzar, setReforzar] = useState(false);
+  const [nota, setNota] = useState("");
   const usaUbicacion = sede !== null && sede.geocerca_modo !== "off" && sede.latitud !== null;
 
   // Turno de partida: al salir, el de la entrada; al entrar, el que está en marcha o el más cercano.
@@ -42,11 +59,83 @@ export default function Fichaje() {
     return () => { vivo = false; };
   }, [usaUbicacion, medirUbicacion]);
 
-  async function pulsar() {
+  useEffect(() => {
+    if (!config?.metodos.includes("passkey") || !conRed) return;
+    let vivo = true;
+    misPasskeys(cliente).then((l) => vivo && setLlaves(l.filter((x) => !x.revocada_en).length)).catch(() => {});
+    return () => { vivo = false; };
+  }, [config, cliente, conRed]);
+
+  const tokenSesion = async () => (await cliente.auth.getSession()).data.session?.access_token ?? "";
+
+  // Último paso común: si toca foto, se pide antes de guardar el fichaje; si no, se ficha ya.
+  async function finalizar(opciones: OpcionesFichaje, foto?: FotoCapturada | "omitir" | null) {
+    const eventId = opciones.eventId ?? nuevoEventId();
+    if (!eventId) throw new Error("La cola de fichajes todavía no está lista.");
+    if (foto !== "omitir" && !foto && config && config.foto_pct > 0 && (await fotoRequerida(eventId, config.foto_pct))) {
+      setPendiente({ opciones: { ...opciones, eventId }, eventId });
+      return;
+    }
+    setPendiente(null);
+    setUltimo(await fichar(dentro ? "salida" : "entrada", seleccion === SIN_TURNO ? null : seleccion, { ...opciones, eventId, foto: foto && foto !== "omitir" ? { base64: foto.base64, sha256: foto.sha256, bytes: foto.bytes } : null }));
+  }
+
+  async function conLlaveDeRefuerzo(base: OpcionesFichaje): Promise<OpcionesFichaje> {
+    if (!reforzar || base.passkeyPrueba) return base;
+    const p = await usarPasskey(await tokenSesion());
+    return { ...base, passkeyPrueba: { id: p.prueba_id, verificacionUsuario: p.verificacion_usuario } };
+  }
+
+  async function pulsar(extra?: OpcionesFichaje) {
+    setEnviando(true);
+    setError("");
+    setNota("");
+    try {
+      await finalizar(await conLlaveDeRefuerzo(extra ?? { metodo: "sesion_app" }));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  async function alLeerQr(texto: string) {
+    setEscaneando(false);
     setEnviando(true);
     setError("");
     try {
-      setUltimo(await fichar(dentro ? "salida" : "entrada", seleccion === SIN_TURNO ? null : seleccion));
+      if (!conRed) throw new Error("El QR de la sede se comprueba en el servidor: necesitas conexión un momento para escanearlo.");
+      const c = await canjearQr(cliente, texto);
+      if (c.estado !== "canjeado") throw new Error(TEXTO_MOTIVO[c.motivo ?? ""] ?? "El código no es válido.");
+      await finalizar(await conLlaveDeRefuerzo({ metodo: "qr_dinamico", qrCanje: c.canje_id }));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  async function conLlave() {
+    setEnviando(true);
+    setError("");
+    try {
+      if (!conRed) throw new Error("La llave del teléfono se comprueba en el servidor: necesitas conexión un momento.");
+      const p = await usarPasskey(await tokenSesion());
+      await finalizar({ metodo: "passkey", passkeyPrueba: { id: p.prueba_id, verificacionUsuario: p.verificacion_usuario } });
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  async function altaLlave() {
+    setEnviando(true);
+    setError("");
+    try {
+      await registrarPasskey(await tokenSesion(), "Mi teléfono");
+      setLlaves((n) => (n ?? 0) + 1);
+      setNota("Llave dada de alta. La huella o el rostro de tu teléfono la desbloquean y no salen de él.");
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -84,11 +173,63 @@ export default function Fichaje() {
         ) : null}
       </section>
 
-      <button className={`boton-fichar${dentro ? " salida" : ""}`} onClick={() => void pulsar()} disabled={enviando || !colaLista || bloqueada} data-testid="boton-fichar">
-        <IcoToque />
-        {dentro ? "Fichar salida" : "Fichar entrada"}
-        <small>{enviando ? "Guardando…" : "Un toque. Se guarda en el móvil."}</small>
-      </button>
+      {metodos.length > 1 ? (
+        <section className="tarjeta pila-s" aria-labelledby="h-metodo">
+          <h2 id="h-metodo">¿Cómo fichas?</h2>
+          <div role="radiogroup" aria-labelledby="h-metodo" className="fila-envuelta">
+            {metodos.map((m) => (
+              <label key={m} className="fila" style={{ padding: "8px 12px", border: `1.5px solid ${metodo === m ? "var(--acento)" : "var(--linea)"}`, borderRadius: 10, background: metodo === m ? "var(--acento-suave)" : "#fff" }}>
+                <input type="radio" name="metodo" checked={metodo === m} onChange={() => { setMetodoElegido(m); setEscaneando(false); }} data-testid={`metodo-${m}`} />
+                {TEXTO_METODO[m]}
+              </label>
+            ))}
+          </div>
+          {llaves !== null && llaves > 0 && metodo !== "passkey" && config?.metodos.includes("passkey") ? (
+            <label className="fila"><input type="checkbox" checked={reforzar} onChange={(e) => setReforzar(e.target.checked)} data-testid="reforzar-llave" /> Reforzar con la llave del teléfono</label>
+          ) : null}
+        </section>
+      ) : null}
+
+      {escaneando ? (
+        <section className="tarjeta pila" aria-label="Escanear el QR de la sede">
+          <h2>Apunta al QR de la tableta de la sede</h2>
+          <EscanerQr onLeido={(x) => void alLeerQr(x)} onError={(m) => { setEscaneando(false); setError(m); }} />
+          <button className="btn" onClick={() => setEscaneando(false)}>Cancelar</button>
+        </section>
+      ) : pendiente ? (
+        <>
+          <CamaraFoto titulo="Foto del fichaje" onCancelar={() => { setPendiente(null); setEnviando(false); }} onError={setError}
+            onFoto={(f) => { setEnviando(true); finalizar(pendiente.opciones, f).catch((e) => setError((e as Error).message)).finally(() => setEnviando(false)); }} />
+          {config && !config.foto_exigir ? <button className="btn" data-testid="sin-foto" onClick={() => { setEnviando(true); const o = pendiente.opciones; finalizar(o, "omitir").catch((e) => setError((e as Error).message)).finally(() => setEnviando(false)); }}>Fichar sin foto</button> : null}
+        </>
+      ) : metodo === "qr_dinamico" ? (
+        <button className={`boton-fichar${dentro ? " salida" : ""}`} onClick={() => setEscaneando(true)} disabled={enviando || !colaLista || bloqueada} data-testid="boton-escanear">
+          <IcoToque />
+          {dentro ? "Escanear QR para fichar salida" : "Escanear QR para fichar entrada"}
+          <small>Se comprueba en el servidor con conexión un momento.</small>
+        </button>
+      ) : metodo === "passkey" ? (
+        (llaves ?? 0) > 0 ? (
+          <button className={`boton-fichar${dentro ? " salida" : ""}`} onClick={() => void conLlave()} disabled={enviando || !colaLista || bloqueada} data-testid="boton-llave">
+            <IcoToque />
+            {dentro ? "Fichar salida con la llave" : "Fichar entrada con la llave"}
+            <small>Te pedirá la huella o el rostro de este teléfono.</small>
+          </button>
+        ) : (
+          <section className="tarjeta pila">
+            <h2>Aún no tienes llave en este teléfono</h2>
+            <p className="suave">La llave usa la huella o el rostro de tu teléfono. Kanten no recibe ese dato: solo una firma que prueba que eres tú.</p>
+            <button className="btn btn-primario" onClick={() => void altaLlave()} disabled={enviando || !soportaPasskey()} data-testid="alta-llave">Dar de alta mi llave</button>
+          </section>
+        )
+      ) : (
+        <button className={`boton-fichar${dentro ? " salida" : ""}`} onClick={() => void pulsar()} disabled={enviando || !colaLista || bloqueada} data-testid="boton-fichar">
+          <IcoToque />
+          {dentro ? "Fichar salida" : "Fichar entrada"}
+          <small>{enviando ? "Guardando…" : "Un toque. Se guarda en el móvil."}</small>
+        </button>
+      )}
+      {nota ? <Aviso tipo="info">{nota}</Aviso> : null}
       {bloqueada ? <Aviso tipo="aviso">Esta sede exige estar dentro de su zona para fichar.</Aviso> : null}
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
 
@@ -98,6 +239,9 @@ export default function Fichaje() {
             <strong>{ultimo.recibo.event_type === "entrada" ? "Entrada" : "Salida"} registrada</strong><br />
             <span data-testid="recibo-texto">{recibos.find((r) => r.event_id === ultimo.recibo.event_id) ? textoRecibo(recibos.find((r) => r.event_id === ultimo.recibo.event_id)!) : textoRecibo(ultimo.recibo)}</span>
             <br /><span className="pequeno">Código <strong>{ultimo.recibo.codigo}</strong>{ultimo.geocerca ? ` · ubicación: ${ultimo.geocerca}` : ""}</span>
+            {recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.estado === "rechazado" ? (
+              <><br /><strong data-testid="motivo-rechazo">{TEXTO_MOTIVO[recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.motivo ?? ""] ?? recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.motivo}</strong></>
+            ) : null}
           </div>
         </div>
       ) : null}

@@ -114,3 +114,17 @@ Studio Admin (`arhamkhnz/next-shadcn-admin-dashboard`), MIT leída en su LICENSE
 | `@supabase/supabase-js` 2.120.1 | MIT | Adoptar como cliente del navegador, solo con URL y clave anónima |
 | PostgREST 12.2.8 | MIT | Solo para pruebas locales de extremo a extremo; no entra en el producto |
 | Rejilla semanal, hora local de sede, geocerca, cola con vínculo de turno | Propios | Construir (el catálogo ya decía que no existe componente de calendario de turnos) |
+
+## Métodos de fichaje (D-FICH, 17-12-2026)
+
+| Proyecto | Licencia (leída del LICENSE) | Uso | Dónde |
+|---|---|---|---|
+| mebjas/html5-qrcode | Apache-2.0 | Adoptado como dependencia: lector de QR con la cámara | `src/componentes/fichaje/EscanerQr.tsx` |
+| Turfjs/turf | MIT | Adoptado (`@turf/boolean-point-in-polygon`, `distance`, `point-to-line-distance`, `helpers`) en el cliente; algoritmos portados a PL/pgSQL y contrastados | `src/fichaje/geometria.ts`, `fich.en_anillo`, `fich.dist_borde_m`, `fich.dist_m`, `scripts/fichaje-geometria.test.mjs` |
+| MasterKale/SimpleWebAuthn | MIT | Adoptado (`@simplewebauthn/server` y `browser`): registro y uso de llaves; estudiados sus flujos de reto | `supabase/functions/_shared/passkey.ts`, `src/fichaje/passkey.ts` |
+| nfc-developer/sdm-backend | MIT | Solo contraste ya usado (SDM de placas); sin cambios en este bloque | |
+| JamesLMilner/terra-draw (+ adaptador MapLibre) | MIT | Adoptado: dibujo y edición del polígono | `src/componentes/fichaje/Mapa.tsx` |
+| maplibre/maplibre-gl-js | BSD-3-Clause | Adoptado: mapa | idem y `public/maplibre-gl-worker.mjs` |
+| kazuhikoarase/qrcode-generator | MIT | Adoptado: dibujar el QR de la tableta | `src/fichaje/qr-imagen.ts` |
+| ever-co/gauzy | AGPL-3.0 | Solo estudiado (flujo de fichaje y quiosco del seguimiento de tiempo): no se copió código | |
+| horilla-opensource/horilla | LGPL-2.1 | Solo estudiado (módulos `attendance`, `geofencing`, `facedetection`, `biometric`): no se copió código | |

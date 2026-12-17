@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { IcoCalendario, IcoCandado, IcoAviso, IcoChat, IcoCorreo, IcoEquipo, IcoLibro, IcoPersonas, IcoPuesto, IcoSalir, IcoSede, IcoSolicitud, IcoTarjeta } from "@/componentes/Iconos";
+import { IcoCalendario, IcoCandado, IcoAviso, IcoChat, IcoCorreo, IcoEquipo, IcoLibro, IcoPersonas, IcoPuesto, IcoReloj, IcoSalir, IcoSede, IcoSolicitud, IcoTarjeta } from "@/componentes/Iconos";
 import { llamar } from "@/lib/api";
 import { ProveedorDatosConsola, useDatosConsola } from "@/lib/datos-consola";
 import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
@@ -32,6 +32,7 @@ type Enlace = { href: string; texto: string; Icono: typeof IcoSede };
 const ENLACES: Enlace[] = [
   { href: "/consola/planificacion", texto: "Planificación", Icono: IcoCalendario },
   { href: "/consola/solicitudes", texto: "Solicitudes", Icono: IcoSolicitud },
+  { href: "/consola/fichaje", texto: "Métodos de fichaje", Icono: IcoReloj },
   { href: "/consola/conocimiento", texto: "Conocimiento", Icono: IcoLibro },
 ];
 // Solo con el módulo contratado: sin él, la entrada no existe en el menú (la base también lo rechaza).

@@ -114,8 +114,8 @@ select is((select count(*) from pg_policy p where p.polrelid = 'core.modulo_cata
   'y ninguna política de escritura');
 select is((select string_agg(modulo || ':' || clase, ',' order by modulo) from core.modulo_catalogo),
   'asistente_ia:funcional,ausencias:funcional,base_conocimiento:funcional,cuadrantes:funcional,'
-  || 'dispositivo_registrado_obligatorio:politica,ofertas_turno:funcional,pases_temporales:funcional,placas_nfc:funcional',
-  'el catálogo lista los ocho módulos que el código entiende');
+  || 'dispositivo_registrado_obligatorio:politica,metodos_fichaje:funcional,ofertas_turno:funcional,pases_temporales:funcional,placas_nfc:funcional',
+  'el catálogo lista los nueve módulos que el código entiende');
 select is((select coalesce(string_agg(grantee || ':' || privilege_type, ',' order by grantee, privilege_type), '')
              from information_schema.role_table_grants
             where table_schema = 'core' and table_name = 'modulo_catalogo' and grantee <> 'postgres'),
@@ -141,15 +141,15 @@ select throws_ok($$delete from core.modulo_catalogo where modulo = 'cuadrantes'$
 
 -- Todas las sesiones leen la misma lista; nadie la escribe por la API.
 select tests.actuar('operario', 'a');
-select is((select count(*) from core.modulo_catalogo), 8::bigint, 'el operario de A lee el catálogo');
+select is((select count(*) from core.modulo_catalogo), 9::bigint, 'el operario de A lee el catálogo');
 select tests.actuar('admin_tenant', 'b');
-select is((select count(*) from core.modulo_catalogo), 8::bigint, 'el administrador de B lee el mismo catálogo');
+select is((select count(*) from core.modulo_catalogo), 9::bigint, 'el administrador de B lee el mismo catálogo');
 select throws_ok($$insert into core.modulo_catalogo (modulo, nombre, descripcion, clase) values ('propio', 'x', 'x', 'funcional')$$,
   '42501', null, 'un administrador de cliente no añade módulos al catálogo');
 select throws_ok($$update core.modulo_catalogo set clase = 'politica'$$, '42501', null, 'ni los cambia');
 select throws_ok($$delete from core.modulo_catalogo$$, '42501', null, 'ni los borra');
 select tests.actuar('superadmin', 'a');
-select is((select count(*) from core.modulo_catalogo), 8::bigint, 'el superadministrador lee el catálogo');
+select is((select count(*) from core.modulo_catalogo), 9::bigint, 'el superadministrador lee el catálogo');
 select throws_ok($$insert into core.modulo_catalogo (modulo, nombre, descripcion, clase) values ('propio', 'x', 'x', 'funcional')$$,
   '42501', null, 'y tampoco lo escribe por la API: el catálogo cambia con una migración');
 select tests.anonimo();
