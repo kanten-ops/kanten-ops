@@ -233,3 +233,18 @@ Documentación del fabricante leída el 17-12-2026 (ninguna publica el diseño d
 | `MasterKale/SimpleWebAuthn` | MIT | Adoptado (ya era dependencia): `@simplewebauthn/server` en la función `acceso` y `@simplewebauthn/browser` en el cliente para registrar y comprobar la llave con verificación de usuario obligatoria. | `supabase/functions/_shared/acceso.ts`, `src/acceso/cliente-acceso.ts` |
 | `hectorm/otpauth` (clon en `/home/user/ref/otpauth`, bfac4ef) | MIT | Adoptado como dependencia de desarrollo para generar y verificar TOTP en el simulador y el recorrido. No se usa en producción (lo hace Supabase Auth). | `scripts/e2e-acceso/servidor.mjs`, `scripts/e2e-acceso/recorrido.mjs` |
 | Alta de dispositivo con código de un solo uso de 1.3 | propio | Reutilizado: `dispositivos.codigo_alta` y `dispositivos.borde_canjear_alta` emiten y canjean el código de un gestor. | `api.emitir_codigo_dispositivo`, `api.acceso_canjear_codigo` |
+
+
+### Equipo: tareas, tablón, chat y formularios (D-EQ-1 a D-EQ-21, 17-12-2026)
+
+Licencias leídas en los archivos LICENSE de `/home/user/ref/` el 17-12-2026.
+
+| Proyecto o fuente | Licencia | Qué se hizo | Dónde |
+|---|---|---|---|
+| `kanboard/kanboard` | MIT, Copyright (c) Frédéric Guillot | Adaptado a SQL, sin copiar texto: repetición de tareas al completar (factor, unidad, base vencimiento o acción, estado pendiente o procesada, acotado a fin de mes) | `equipo.siguiente_vencimiento`, `equipo.repetir_tarea` en `20270101000100_equipo.sql` |
+| `zulip/zulip` | Apache-2.0 | Estudiado y reescrito: petición idempotente, marcas de lectura por mensaje, clave canónica de conversación directa (`huddle_hash`), menciones | funciones `api.equipo_enviar_mensaje`, `api.equipo_marcar_leido`, `api.equipo_directo` |
+| `RocketChat/Rocket.Chat` | MIT fuera de `ee/` y de `apps/meteor/ee/` | Estudiado: retención por sala que sustituye a la global, moderación con registro, estados del mensaje | `equipo.ajuste`, `equipo.purgar_canal`, `api.equipo_moderar` |
+| `go-vikunja/vikunja` | AGPL-3.0 | Solo estudiado, sin copiar: tareas con repetición, prioridades, asignados y vistas | diseño de `equipo.tarea` |
+| `plankanban/planka` | PLANKA Community License 1.1 | Solo estudiado, sin copiar: tarjetas con listas de comprobación y actividad | diseño de `equipo.tarea_item` y `equipo.tarea_evento` |
+| `mattermost/focalboard` y `mattermost/mattermost` | AGPL y licencia comercial con algunos directorios Apache-2.0 | Solo estudiados, sin copiar: identificador de publicación pendiente, estado de entrega | diseño de la cola del móvil |
+| Documentación de Supabase Realtime (canales privados, difusión, presencia) | Documentación pública | Consultada: políticas sobre `realtime.messages`, `realtime.send` | `equipo.instalar_politicas_realtime`, `src/componentes/equipo/ProveedorEquipo.tsx` |

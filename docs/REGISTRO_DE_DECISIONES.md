@@ -476,3 +476,49 @@ Se ampliaron, por petición aprobada del propietario, los servidores de bancos d
 **D-ACC-11. Funciones de borde sobre el rol de servicio** (17-12-2026) [V en Node; NV en Deno]. La función `acceso` usa solo las funciones `api.acceso_*`, que ejecuta únicamente `service_role`; no hace falta la conexión directa del rol `kanten_borde`. Su lógica (`_shared/acceso.ts`) se prueba con node --test y en el recorrido; no se ha ejecutado en Deno ni desplegado.
 
 **D-ACC-12. TOTP: Supabase Auth; otpauth solo en el simulador y las pruebas** (17-12-2026) [V]. El TOTP de producción lo emite y verifica Supabase Auth. `otpauth` (MIT, devDependency) verifica los códigos en el servidor simulado y genera los del recorrido de navegador.
+
+**D-EQ-1. Módulo `equipo`, clase funcional, precio provisional** (17-12-2026) [V con pgTAP]. Un solo módulo de catálogo (`core.modulo_catalogo`, 14,00 EUR al mes marcado `precio_provisional`) cubre tareas y misiones, tablón, chat y formularios. Las lecturas no exigen el módulo (D-082) y las escrituras llaman a `app.exigir_modulo('equipo')`. La prueba 06 comprueba que existen los módulos conocidos, no el total.
+
+**D-EQ-2. Escrituras solo por funciones `api.equipo_*`; lecturas por vistas con `security_invoker`** (17-12-2026) [V]. Ninguna tabla del esquema `equipo` tiene INSERT, UPDATE ni DELETE concedido al cliente. Cada función es `SECURITY DEFINER`, fija `search_path`, deduce el inquilino de `l1.sesion()` y nunca acepta uno del cliente. Treinta tablas con `tenant_id`, RLS y política de lectura; la prueba cruzada con dos empresas está en `16_equipo.test.sql`.
+
+**D-EQ-3. Idempotencia por identificador del cliente** (17-12-2026) [V]. Toda entidad o evento nace con un UUID creado en el móvil; el servidor usa `on conflict do nothing`, comprueba que el registro existente es del mismo inquilino y autor y devuelve `repetido: true`. Es el mismo patrón que `IdempotentRequest` de Zulip y `PendingPostId` de Mattermost, reescrito. Un mensaje enviado sin red llega una sola vez aunque se reintente.
+
+**D-EQ-4. Estado de la tarea por persona y estado derivado** (17-12-2026) [V]. `tarea_asignado` guarda el estado de cada persona y `equipo.recalcular_tarea` deriva el de la tarea según el modo `cada_uno` o `cualquiera`. Las asignaciones a puesto, equipo, sede o todos se expanden a una instantánea de personas al crear o reasignar; un puesto se resuelve por competencia o por turnos publicados en 14 días (`l4.turnos_vigentes`).
+
+**D-EQ-5. Evidencia obligatoria exigida en el servidor** (17-12-2026) [V]. Foto, nota y firma obligatorias, por tarea o por punto de lista, se comprueban en `api.equipo_tarea_completar`, no solo en la pantalla. Las imágenes se guardan como `bytea` en `equipo.archivo` (máximo 900 kB, PDF 1,5 MB, tipo decidido por los primeros bytes) con huella SHA-256; el paso a Storage queda para cuando haya almacén. Las columnas binarias no se conceden por vista.
+
+**D-EQ-6. Repetición: al completar y por calendario** (17-12-2026) [V]. La repetición al completar (factor, unidad, base «vencimiento» o «acción», día de mes acotado a fin de mes) se adapta de `Kanboard` (MIT) a SQL. La repetición por calendario son series (`equipo.serie`) que `api.equipo_generar_series` materializa como tareas, al estilo de `act.generar_programacion`, y que `pg_cron` ejecuta si existe.
+
+**D-EQ-7. Plantillas estándar por sector son ejemplos editables** (17-12-2026) [V]. Catorce plantillas (limpieza, piscinas, jardinería, mantenimiento, hostelería, comercio, almacén y otras) se importan y se editan. No son una evaluación de riesgos ni un cumplimiento legal; la advertencia se muestra en la pantalla.
+
+**D-EQ-8. Misiones reutilizan `horario.proyecto`** (17-12-2026) [V]. Una misión puede apuntar a un proyecto existente; el avance se calcula en `equipo.avance_mision` a partir de las tareas. Cada tarea puede enlazar un turno (`turno_ref`) y una visita (`visita_id`), comprobando que son del mismo inquilino.
+
+**D-EQ-9. Tablón: destinatarios congelados y cola de correo sin envío** (17-12-2026) [V]. Al publicar se guarda la lista de destinatarios con sus marcas de lectura y acuse. Si el aviso lo pide, se encola un correo en `avisos.cola` (plantillas `aviso_tablon` y `aviso_recordatorio`) sin enviar nada: cada empresa configura su servidor en `avisos.config_correo` más adelante.
+
+**D-EQ-10. Chat: número de orden por canal y marca de lectura monótona** (17-12-2026) [V]. Cada canal lleva `ultimo_n`; cada miembro, `leido_hasta_n` que solo avanza. Los no leídos y las menciones salen de esa resta. Es la idea de las marcas de lectura de Zulip, reescrita.
+
+**D-EQ-11. Mensajes directos con clave canónica** (17-12-2026) [V]. Un directo es un canal con clave `menor:mayor` de los dos usuarios (idea de `huddle_hash` de Zulip), de modo que no se duplican aunque ambas personas lo abran a la vez.
+
+**D-EQ-12. Canales automáticos por sede, equipo y proyecto, con sincronización de miembros** (17-12-2026) [V]. Los canales de sede, equipo o proyecto reflejan su pertenencia (`equipo.sincronizar_canal`); los personalizados se gestionan a mano.
+
+**D-EQ-13. Moderación por tombstone, nunca borrado silencioso** (17-12-2026) [V]. Ocultar o borrar deja el mensaje con su estado y el texto retirado; todo queda en `equipo.moderacion`. El administrador modera canales y, solo si la empresa lo activa, directos (`admin_modera_directos`); el supervisor modera lo suyo si `supervisor_modera`. Se puede silenciar a una persona en un canal.
+
+**D-EQ-14. Retención configurable con ajuste por canal** (17-12-2026) [V]. Días por defecto para canales y para directos, con sustitución por canal (idea de Rocket.Chat, MIT, reescrita) y opción de no purgar fijados. `equipo.purgar_canal` borra adjuntos y mensajes y deja un registro con solo recuentos.
+
+**D-EQ-15. Exportación auditable sin contenido en el registro** (17-12-2026) [V]. `api.equipo_exportar_canal` exige un motivo, devuelve el contenido al administrador y guarda en `equipo.exportacion` y en el ledger solo el recuento y la huella SHA-256 del texto exportado. Ningún mensaje se escribe en registros ni en la auditoría.
+
+**D-EQ-16. Tiempo real con difusión de identificadores y canales privados** (17-12-2026) [V la política con pgTAP; NV contra Supabase alojado]. Las difusiones (`realtime.send`) llevan solo identificadores; el cliente pide el contenido por la función autorizada. Los temas son `equipo:canal:<id>` y `equipo:usuario:<id>`, con políticas sobre `realtime.messages` que usan `equipo.topico_permitido`, que respeta canales de solo lectura. Si `realtime` no existe, las escrituras funcionan igual.
+
+**D-EQ-17. Cola sin red del móvil: se reutiliza `Bandeja`** (17-12-2026) [V en navegador con un simulador]. La clase genérica `src/activos/bandeja.ts` (IndexedDB propia `kanten-equipo-<usuario>`, clave WebCrypto, reintentos) se reutiliza con un ejecutor propio que no transforma los argumentos, para que los archivos viajen en línea. Las operaciones pendientes se superponen a la vista (`superponerOperaciones`, `mensajesConPendientes`).
+
+**D-EQ-18. Formularios versionados con validación en el servidor** (17-12-2026) [V]. Los campos (texto, nota, número, sí/no, opción, múltiple, fecha, foto, firma, aprobado) forman una versión inmutable; cada respuesta guarda la versión con la que se rellenó y se valida en `equipo.validar_respuesta`. Las respuestas se consultan y se exportan con `src/lib/xlsx.ts`, sin añadir otro motor.
+
+**D-EQ-19. Visibilidad de supervisor por sede** (17-12-2026) [V]. Un supervisor ve y verifica lo de sus sedes; el administrador, todo. Las personas con rol operario solo ven lo asignado a ellas, los avisos que les llegan y los canales de los que son miembros.
+
+**D-EQ-20. Los menús, solo en `navegacion.ts`** (17-12-2026) [V]. Grupo «Equipo y comunicación» en la consola con seis entradas y grupo «Equipo» en «Más» de la app, con insignias de pendientes y no leídos en el diseño de la app. No se tocó `MarcoConsola`.
+
+**D-EQ-21. Código abierto: qué se copió** (17-12-2026) [V]. No se copió código literal de ningún proyecto. Kanboard (MIT) y Zulip (Apache-2.0) se adaptaron como ideas; Rocket.Chat (MIT salvo `ee/`) se estudió; Vikunja (AGPL-3.0), Planka (PLANKA Community License 1.1), Focalboard y Mattermost (AGPL y licencia comercial) solo se estudiaron y no se incorpora nada. Detalle en el catálogo de reutilización y en los avisos de terceros.
+
+**D-EQ-22. Un directo avisa por el tema personal de la otra persona** (17-12-2026) [V con pgTAP y en navegador]. El recorrido en navegador mostró que el primer mensaje de un directo no llegaba a quien aún no lo tenía en su lista, porque no estaba suscrita a su tema de canal. `api.equipo_enviar_mensaje` envía además un aviso de solo identificadores a `equipo:usuario:<id>` de la otra persona, que recarga su lista de canales.
+
+**D-EQ-23. Recorrido con Realtime imitado** (17-12-2026) [V; NV contra Supabase Realtime alojado]. `scripts/e2e-equipo/` incluye un servidor Phoenix mínimo (unión, latido, difusión, presencia) que autoriza cada tema con la función real `equipo.topico_permitido` y reenvía lo que `realtime.send` deja en `realtime.messages`. Demuestra la lógica del cliente y de las políticas, no el comportamiento del servicio alojado.

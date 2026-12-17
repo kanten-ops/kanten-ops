@@ -84,3 +84,11 @@ RxDB (Apache-2.0) y Electric (Apache-2.0) sirvieron de modelo para la copia loca
 - **otpauth** (MIT), Copyright © Héctor Molinero Fernández. https://github.com/hectorm/otpauth. Dependencia de desarrollo: el servidor simulado y el recorrido de navegador generan y verifican códigos TOTP con ella.
 - **SimpleWebAuthn** (MIT), Copyright (c) 2020 Matthew Miller. Ya incorporado por el bloque de fichaje; la función de borde `acceso` y `src/acceso/cliente-acceso.ts` lo usan para la llave del teléfono como segundo factor.
 - Keycloak (Apache-2.0) y Ory Kratos (Apache-2.0) se estudiaron para el diseño de niveles de autenticación, política por rol y reautenticación; no se copió código.
+
+
+## Equipo: tareas, tablón, chat y formularios (bloque EQUIPO)
+
+- **Kanboard** (MIT), Copyright (c) Frédéric Guillot. https://github.com/kanboard/kanboard. Se adaptó a SQL la lógica de repetición de tareas al completar; no se copió código. Permiso MIT: se concede permiso, sin cargo, para usar, copiar, modificar y distribuir el software, siempre que se incluya el aviso de copyright y este permiso.
+- **Zulip** (Apache-2.0). https://github.com/zulip/zulip. Solo se estudiaron y reescribieron el patrón de petición idempotente, las marcas de lectura y la clave de conversación directa; no se copió código.
+- **Rocket.Chat** (MIT fuera de los directorios `ee/`), Copyright (c) 2015-2022 Rocket.Chat Technologies Corp. Solo se estudiaron la retención por sala y la moderación; no se copió código.
+- **Vikunja** (AGPL-3.0), **Planka** (PLANKA Community License 1.1), **Focalboard** y **Mattermost** (AGPL y licencia comercial): no se incorpora código; solo se estudiaron.
