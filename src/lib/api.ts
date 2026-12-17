@@ -25,6 +25,8 @@ export function aErrorApi(e: unknown): ErrorApi {
   if (/failed to fetch|networkerror|load failed|fetch failed/i.test(mensaje)) {
     return new ErrorApi("Sin conexión con el servidor", null, null, true);
   }
+  if (x.code === "KA001") return new ErrorApi("Esta operación pide confirmar de nuevo con tu segundo factor.", x.code, x.details ?? null);
+  if (x.code === "KA002") return new ErrorApi(mensaje, x.code, x.details ?? null);
   if (x.code === "42501" && x.details === "modulo_no_contratado") {
     return new ErrorApi("Esta función no está contratada. La plataforma la activa para tu empresa.", x.code, x.details);
   }
@@ -34,16 +36,30 @@ export function aErrorApi(e: unknown): ErrorApi {
   return new ErrorApi(mensaje, x.code ?? null, x.details ?? null);
 }
 
+// Autenticación escalonada (D-ACC-5): una operación sensible puede pedir un segundo factor reciente (KA001). La
+// sesión registra aquí quién lo pide a la persona; si lo confirma, la llamada se repite una vez.
+type Reautenticador = (operacion: string) => Promise<boolean>;
+let reautenticador: Reautenticador | null = null;
+let alNivelInsuficiente: (() => void) | null = null;
+export function registrarReautenticador(f: Reautenticador | null): void { reautenticador = f; }
+/** KA002: la sesión ya no cumple lo que su perfil exige (revocación, cambio de política); la sesión vuelve a la pantalla de acceso. */
+export function registrarNivelInsuficiente(f: (() => void) | null): void { alNivelInsuficiente = f; }
+
 /** Ejecuta una función del esquema api. */
 export async function llamar<T>(c: ClienteKanten, nombre: string, args: Record<string, unknown> = {}): Promise<T> {
-  let r;
-  try {
-    r = await c.rpc(nombre, args);
-  } catch (e) {
-    throw aErrorApi(e);
+  for (let intento = 0; ; intento++) {
+    let r;
+    try {
+      r = await c.rpc(nombre, args);
+    } catch (e) {
+      throw aErrorApi(e);
+    }
+    if (!r.error) return r.data as T;
+    const err = aErrorApi(r.error);
+    if (err.codigo === "KA001" && intento === 0 && reautenticador && (await reautenticador(err.detalle ?? ""))) continue;
+    if (err.codigo === "KA002") alNivelInsuficiente?.();
+    throw err;
   }
-  if (r.error) throw aErrorApi(r.error);
-  return r.data as T;
 }
 
 /** Lee una vista del esquema api. */

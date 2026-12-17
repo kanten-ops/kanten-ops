@@ -78,3 +78,9 @@ RxDB (Apache-2.0) y Electric (Apache-2.0) sirvieron de modelo para la copia loca
 - **Vercel AI SDK** (`ai` 7.0.186, `@ai-sdk/google` 4.0.129, `@ai-sdk/anthropic` 4.0.112, `@ai-sdk/openai-compatible` 3.0.97), licencia Apache-2.0, Copyright 2023 Vercel, Inc. https://github.com/vercel/ai. Dependencias de la función de borde `asistente-externo` (importadas con `npm:` bajo Deno, no incluidas en la aplicación web). Adoptadas sin modificar; de su repositorio se tomaron como forma de prueba las respuestas de ejemplo de `packages/anthropic/src/__fixtures__/anthropic-web-search-tool.1.json` (estructura de los bloques `server_tool_use`, `web_search_tool_result` y `citations`), reescritas con datos ficticios en `scripts/e2e-ia/proveedor-simulado.mjs`.
 - **Perplexica** (MIT), Copyright (c) 2026 ItzCrazyKns. https://github.com/ItzCrazyKns/Perplexica. Solo se estudió el patrón de clasificador pequeño, recuperación y redacción con citas numeradas (`src/lib/prompts/search/classifier.ts` y `writer.ts`); los textos y el código están escritos de nuevo en español, sin copia.
 - **SearXNG** (AGPL-3.0): no se incorpora código. La función de borde puede llamar por HTTP a una instancia que la empresa indique, como a cualquier servicio externo.
+
+## Acceso y dispositivos (bloque acceso)
+
+- **otpauth** (MIT), Copyright © Héctor Molinero Fernández. https://github.com/hectorm/otpauth. Dependencia de desarrollo: el servidor simulado y el recorrido de navegador generan y verifican códigos TOTP con ella.
+- **SimpleWebAuthn** (MIT), Copyright (c) 2020 Matthew Miller. Ya incorporado por el bloque de fichaje; la función de borde `acceso` y `src/acceso/cliente-acceso.ts` lo usan para la llave del teléfono como segundo factor.
+- Keycloak (Apache-2.0) y Ory Kratos (Apache-2.0) se estudiaron para el diseño de niveles de autenticación, política por rol y reautenticación; no se copió código.
