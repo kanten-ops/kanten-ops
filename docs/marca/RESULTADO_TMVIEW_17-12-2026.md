@@ -29,3 +29,23 @@ Ninguna fila protege KANTEN ni KANTEN OPS en las clases de software (9 y 42) par
 1. En TMview, repetir la búsqueda con KANTAN y con KANTAR, y con KANTEN OPS en las clases 9, 35 y 42, marcando las oficinas ES, EU, CO, MX, CL y PE si están disponibles. Exportar cada informe.
 2. Mirar el registro colombiano de la SIC con KANTEN, KANTAN y KANTAR.
 3. Con esos tres resultados decidir: mantener Kanten Ops, adoptar una variante más distintiva o buscar una coexistencia. Hasta entonces no se publica en tiendas ni se paga ninguna solicitud.
+
+## Segunda búsqueda: KANTAN (17-12-2026, 23:30)
+
+El propietario guardó la búsqueda de KANTAN en TMview como marcador y pasó el enlace. A diferencia de los enlaces de la primera ronda, este se pudo leer con un extractor externo. Salen 822 resultados (35 en trámite y 787 registrados) y solo se leyeron las 30 filas de la primera página, de modo que la lectura es parcial. Faltan las filas siguientes y el filtro por clases y oficinas.
+
+| Marca | Oficina | Presentada | Clases | Estado | Titular | Lectura |
+|---|---|---|---|---|---|---|
+| KANTAN, M3719027 | España (OEPM) | 16-05-2018 | 9, incluye «computer software» | Registrada | Proyectos y Consultoría de Innovación Tecnológica, S.L. | **El hallazgo más importante.** Misma palabra salvo una vocal, en software, en España |
+| KANTAN, UK00003457873 | Reino Unido | 14-01-2020 | 9, 37 y 42 | Registrada | Kantan Ltd. | Clases de software y servicios técnicos, pero en el Reino Unido |
+| KANTAN, registro chino | China | 05-09-2022 | 42 | Registrada | Clover Mfg. Co. | Clase 42, fuera de los mercados objetivo |
+| Kantan Planner | Francia | 03-04-2024 | 16, 39 y 41 | Registrada | persona física | Papelería, transporte y formación, no software |
+| Resto de la página | Japón, India, Brasil, México, Corea, Vietnam, China | varias | alimentación, hostelería, cosmética, muebles, construcción | varias | varios | Sin relación con software |
+
+Lo que no se puede afirmar. No se comprobó que el titular de la marca española sea el mismo grupo que Kantan Software (ESG Innova), aunque la dirección de Kantan Software en España está en Córdoba y el sector coincide [NV]. No aparece ninguna marca de la Unión Europea KANTAN en software en la primera página, ni ninguna de Colombia, México, Chile o Perú en esas clases, pero esas oficinas pueden figurar entre las filas no leídas.
+
+## Lectura conjunta
+
+La marca KANTAN registrada en España para software (clase 9) desde 2018 es un riesgo real para KANTEN OPS en el mercado donde más se va a vender. Solo una oficina de marcas decide si existe confusión, y en España una marca posterior puede ser objeto de oposición por el titular anterior. Las opciones son mantener el nombre y asumir ese riesgo, elegir un nombre más distintivo antes de publicar en tiendas y de pagar ninguna solicitud, o buscar un acuerdo de coexistencia con el titular. Cambiar de nombre hoy cuesta poco y después de publicar cuesta mucho.
+
+Siguiente paso técnico: el propietario puede crear el marcador de una búsqueda filtrada por clases 9, 35 y 42 y por las oficinas de España, la Unión Europea, Colombia, México, Chile y Perú, y pasar el enlace. También sirve para evaluar nombres candidatos nuevos antes de elegir.
