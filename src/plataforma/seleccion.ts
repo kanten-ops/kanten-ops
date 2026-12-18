@@ -58,5 +58,5 @@ let almacenClaves: ProveedorAlmacen | undefined;
 export function crearClaveLocal(opciones: OpcionesClaveWebCrypto = {}): ProveedorClave {
   if (!usaSqliteNativo()) return crearClaveWebCrypto(opciones);
   almacenClaves ??= crearAlmacenLocal({ nombre: "claves" });
-  return crearClaveEnAlmacen(almacenClaves, `${opciones.nombre ?? "kanten-claves"}:${opciones.idClave ?? "cola-v1"}`);
+  return crearClaveEnAlmacen(almacenClaves, `${opciones.nombre ?? "ops-claves"}:${opciones.idClave ?? "cola-v1"}`);
 }

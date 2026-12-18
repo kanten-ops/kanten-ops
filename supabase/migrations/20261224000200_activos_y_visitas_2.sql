@@ -464,7 +464,7 @@ begin
    where x.tenant_id = m.tenant_id and x.activo_id = m.activo_id order by x.n desc limit 1;
   if v_n is null then
     v_n := 0;
-    v_prev := sha256(convert_to('KANTEN-ACTIVO-V1-GENESIS', 'UTF8') || '\x00'::bytea
+    v_prev := sha256(convert_to('OPS-ACTIVO-V1-GENESIS', 'UTF8') || '\x00'::bytea
                      || ledger.uuid_bytes(m.tenant_id) || ledger.uuid_bytes(m.activo_id));
   end if;
   m.n := v_n + 1;

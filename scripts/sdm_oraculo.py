@@ -4,7 +4,7 @@
 Implementación propia, escrita desde la descripción de AN12196 (SDM/SUN), AN10922 (diversificación
 de claves AES-128) y RFC 4493 (AES-CMAC). Usa solo la librería `cryptography` (Apache-2.0 o BSD-3),
 que trae su propio CMAC y su propio AES, distintos de `pgcrypto` y de WebCrypto: por eso sirve de
-contraste independiente de las implementaciones de Kanten en SQL y en TypeScript.
+contraste independiente de las implementaciones de OpskrOn en SQL y en TypeScript.
 
 No se distribuye con el producto y no contiene ninguna clave real. Las claves son las de los
 ejemplos públicos (claves a cero de AN12196, clave de ejemplo de AN10922) o se generan con una
@@ -105,16 +105,16 @@ def sdm_cifrar_picc(k_meta: bytes, uid: bytes, contador: int, relleno: bytes) ->
 
 
 # ---------------------------------------------------------------------------
-# Derivación de claves de Kanten (versión kanten-sdm-v1)
+# Derivación de claves de OpskrOn (versión ops-sdm-v1)
 # ---------------------------------------------------------------------------
 # Clave maestra AES-128 por cliente y versión. Nunca sale del servidor ni se guarda en claro.
-#   K_meta            = AN10922(K_maestra, 'KANTEN-SDM-META1')            (ranura 1 de la placa)
-#   K_placa(uid,e,n)  = AN10922(K_maestra, UID || época (4, BE) || n || 'KANTEN-SDM')
+#   K_meta            = AN10922(K_maestra, 'OPS-SDM-META1')            (ranura 1 de la placa)
+#   K_placa(uid,e,n)  = AN10922(K_maestra, UID || época (4, BE) || n || 'OPS-SDM')
 #                       para n = 0, 2, 3, 4 (la 2 es la de MAC del fichero, SDMFileRead)
 # La clave de metadatos no depende del UID porque hay que descifrar PICCData antes de conocerlo.
 
-M_META = b"KANTEN-SDM-META1"
-SUFIJO_PLACA = b"KANTEN-SDM"
+M_META = b"OPS-SDM-META1"
+SUFIJO_PLACA = b"OPS-SDM"
 
 
 def k_meta(maestra: bytes) -> bytes:
@@ -127,7 +127,7 @@ def k_placa(maestra: bytes, uid: bytes, epoca: int, n: int) -> bytes:
     return an10922_aes128(maestra, uid + epoca.to_bytes(4, "big") + bytes([n]) + SUFIJO_PLACA)
 
 
-def mensaje_kanten(maestra: bytes, uid: bytes, epoca: int, contador: int, relleno: bytes):
+def mensaje_ops(maestra: bytes, uid: bytes, epoca: int, contador: int, relleno: bytes):
     picc = sdm_cifrar_picc(k_meta(maestra), uid, contador, relleno)
     mac = sdm_mac(k_placa(maestra, uid, epoca, 2), uid, contador.to_bytes(3, "little"))
     return picc, mac
@@ -193,7 +193,7 @@ def escenario():
 
     def add(nombre, t, placa, epoca, ctr):
         relleno = bytes(rnd.randrange(256) for _ in range(5))
-        picc, mac = mensaje_kanten(MAESTRA[t], bytes.fromhex(UIDS[placa]), epoca, ctr, relleno)
+        picc, mac = mensaje_ops(MAESTRA[t], bytes.fromhex(UIDS[placa]), epoca, ctr, relleno)
         filas.append({"nombre": nombre, "tenant": t, "placa": placa, "uid": UIDS[placa], "epoca": epoca,
                       "contador": ctr, "picc": H(picc), "mac": H(mac)})
 
@@ -232,7 +232,7 @@ def diferencial(n=200):
         epoca = rnd.randrange(1, 1 << 31)
         ctr = rnd.randrange(0, 1 << 24)
         relleno = bytes(rnd.randrange(256) for _ in range(5))
-        picc, mac = mensaje_kanten(maestra, uid, epoca, ctr, relleno)
+        picc, mac = mensaje_ops(maestra, uid, epoca, ctr, relleno)
         out.append({"maestra": H(maestra), "uid": H(uid), "epoca": epoca, "contador": ctr,
                     "k_meta": H(k_meta(maestra)), "k_file": H(k_placa(maestra, uid, epoca, 2)),
                     "picc": H(picc), "mac": H(mac)})
@@ -259,13 +259,13 @@ def comprobar_publicos():
 def construir():
     comprobar_publicos()
     datos = {
-        "version": "kanten-sdm-v1",
+        "version": "ops-sdm-v1",
         "procedencia": {
             "rfc4493": "RFC 4493 sección 4",
             "an10922": "AN10922 p.7-8, valor esperado NV frente al PDF",
             "an12196": "AN12196 p.11-16 vía FUENTES_NXP.md y D-039",
             "sdm_backend": "github.com/nfc-developer/sdm-backend tests/test_libsdm.py, MIT, Copyright (c) 2019 Michał Leszczyński",
-            "kanten": "generados por este oráculo con claves ficticias y semilla fija",
+            "ops": "generados por este oráculo con claves ficticias y semilla fija",
         },
         "rfc4493": {"k": RFC4493_K, "casos": [{"m": m, "t": t} for m, t in RFC4493]},
         "an10922": AN10922,

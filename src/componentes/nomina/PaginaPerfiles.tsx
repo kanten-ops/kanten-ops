@@ -1,7 +1,7 @@
 "use client";
 
 // Perfiles de exportación a la gestoría: columnas, códigos de concepto, separador y decimal editables
-// por empresa. Los perfiles de a3innuva, A3Nom, Sage y ContaSol son plantillas sin verificar: Kanten
+// por empresa. Los perfiles de a3innuva, A3Nom, Sage y ContaSol son plantillas sin verificar: OpskrOn
 // no conoce todavía su formato de importación real y no lo inventa.
 import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";

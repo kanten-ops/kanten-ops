@@ -92,7 +92,7 @@ select tests.entrar('admin_tenant', 'a', 's-ad1', 'aal2', 30);
 select is((api.guardar_acceso_ajustes('{"vinculacion": "avisar", "limite_supervisor": 3}') -> 'ajustes' ->> 'vinculacion'), 'avisar', 'con el segundo factor de hace 30 s, sí');
 select throws_ok($$select api.guardar_acceso_ajustes('{"inventado": 1}')$$, '22023', null, 'un ajuste desconocido se rechaza');
 select throws_ok($$select api.guardar_acceso_ajustes('{"limite_operario": 0}')$$, '23514', null, 'el límite de dispositivos tiene mínimo 1');
-select throws_ok($$select api.guardar_acceso_ajustes('{"reauth_minutos": 60}')$$, '23514', null, 'la ventana de reautenticación tiene tope: el suelo de Kanten');
+select throws_ok($$select api.guardar_acceso_ajustes('{"reauth_minutos": 60}')$$, '23514', null, 'la ventana de reautenticación tiene tope: el suelo de OpskrOn');
 select throws_ok($$select api.guardar_acceso_ajustes('{"vinculacion": "exigir"}')$$, '22023', null, 'no se puede exigir la vinculación desde una sesión sin dispositivo: el administrador no se deja fuera');
 select tests.entrar('supervisor', 'a', 's-su1', 'aal2', 30);
 select throws_ok($$select api.acceso_config()$$, '42501', null, 'el supervisor no ve ni cambia la política');

@@ -1,7 +1,7 @@
 // Llamadas de las pantallas de facturación a la función de borde «cobro». El único punto de
 // contacto con la sesión de la persona es obtenerToken: aquí se lee de la sesión de Supabase del
 // proveedor de sesión de la aplicación (src/lib/sesion.tsx).
-import type { ClienteKanten } from "@/lib/supabase";
+import type { ClienteOps } from "@/lib/supabase";
 
 export interface SuscripcionEstado {
   estado: string;
@@ -75,7 +75,7 @@ function base(): string {
   return `${url.replace(/\/+$/, "")}/functions/v1/cobro`;
 }
 
-async function pedir<T>(cliente: ClienteKanten, ruta: string, metodo: "GET" | "POST", cuerpo?: unknown): Promise<T> {
+async function pedir<T>(cliente: ClienteOps, ruta: string, metodo: "GET" | "POST", cuerpo?: unknown): Promise<T> {
   const { data } = await cliente.auth.getSession();
   const token = data.session?.access_token;
   if (!token) throw new ErrorCobro("sin_sesion", "Inicia sesión.");
@@ -94,17 +94,17 @@ async function pedir<T>(cliente: ClienteKanten, ruta: string, metodo: "GET" | "P
   return j as T;
 }
 
-export const obtenerEstado = (c: ClienteKanten) => pedir<EstadoCobro>(c, "estado", "GET");
+export const obtenerEstado = (c: ClienteOps) => pedir<EstadoCobro>(c, "estado", "GET");
 /** Los trabajadores no se envían: los cuenta el servidor en la base de datos. */
-export const abrirCheckout = (c: ClienteKanten, pedido: PeticionContratar) =>
+export const abrirCheckout = (c: ClienteOps, pedido: PeticionContratar) =>
   pedir<{ url: string; session_id: string }>(c, "checkout", "POST", pedido);
-export const cambiarPlan = (c: ClienteKanten, pedido: Omit<PeticionContratar, "instalacion">) =>
+export const cambiarPlan = (c: ClienteOps, pedido: Omit<PeticionContratar, "instalacion">) =>
   pedir<{ ok: boolean; aviso?: string }>(c, "cambiar", "POST", pedido);
-export const cancelarSuscripcion = (c: ClienteKanten, reanudar = false) =>
+export const cancelarSuscripcion = (c: ClienteOps, reanudar = false) =>
   pedir<{ ok: boolean; fin?: string | null; por_permanencia?: boolean; aviso?: string }>(c, "cancelar", "POST", { reanudar });
-export const abrirPortal = (c: ClienteKanten) => pedir<{ url: string }>(c, "portal", "POST", {});
+export const abrirPortal = (c: ClienteOps) => pedir<{ url: string }>(c, "portal", "POST", {});
 /** Deja los asientos de la suscripción al día. Falla suavemente: nunca lanza por falta de Stripe o de suscripción. */
-export async function sincronizarAsientosSuave(c: ClienteKanten): Promise<ResultadoSincronizacion> {
+export async function sincronizarAsientosSuave(c: ClienteOps): Promise<ResultadoSincronizacion> {
   try {
     return await pedir<ResultadoSincronizacion>(c, "sincronizar", "POST", {});
   } catch {

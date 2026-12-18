@@ -1,4 +1,4 @@
-// Componente de shadcn/ui (MIT, Copyright (c) 2023 shadcn), copiado y adaptado a Kanten Ops. Ver AVISOS_DE_TERCEROS.md.
+// Componente de shadcn/ui (MIT, Copyright (c) 2023 shadcn), copiado y adaptado a OpskrOn. Ver AVISOS_DE_TERCEROS.md.
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import {

@@ -26,7 +26,7 @@ const ok = (cond, texto) => { resultados.push(Boolean(cond)); console.log(`${con
 const foto = (page, n, completa = false) => page.screenshot({ path: join(SALIDA, `${n}.png`), fullPage: completa });
 const registro = async () => (await (await fetch(`${MOCK}/_registro`)).json());
 const llamadasModelo = async () => (await registro()).filter((r) => r.proveedor !== "searxng");
-const idu = (p) => sql(`select md5('kanten-e2e:${p}')::uuid`);
+const idu = (p) => sql(`select md5('ops-e2e:${p}')::uuid`);
 
 async function entrar(page, correo, mfa = false) {
   await page.goto(`${BASE}/acceso`);
@@ -85,7 +85,7 @@ try {
   await admin.locator("#ie-pp-0").fill("soldar, soldador");
   await admin.getByRole("button", { name: "Guardar configuración" }).click();
   await admin.getByText("Configuración guardada.").waitFor();
-  ok(sql("select proveedor || '|' || limite_dia_usuario || '|' || cache_dias from ia_externa.config where tenant_id = md5('kanten-e2e:tenant-a')::uuid") === "gemini|3|7", "La configuración queda guardada en la base de la empresa A");
+  ok(sql("select proveedor || '|' || limite_dia_usuario || '|' || cache_dias from ia_externa.config where tenant_id = md5('ops-e2e:tenant-a')::uuid") === "gemini|3|7", "La configuración queda guardada en la base de la empresa A");
   await foto(admin, "02_admin_config", true);
 
   // 2. Trabajador sin clave configurada
@@ -111,7 +111,7 @@ try {
   const html = await admin.content();
   ok(!html.includes(CLAVE_A) && !(await admin.locator("input").evaluateAll((l) => l.map((i) => i.value).join("|"))).includes(CLAVE_A), "La clave no aparece en la página tras recargar");
   ok(!respuestasAdmin.some((t) => t.includes(CLAVE_A)), "Ninguna respuesta del servidor al administrador contiene la clave");
-  ok(sql("select count(*) from ia_externa.clave where cifrada like '%gem-ficticia%' or cifrada = 'gem-ficticia-empresa-A'") === "0" && sql("select clave_configurada from ia_externa.config where tenant_id = md5('kanten-e2e:tenant-a')::uuid") === "t", "En la base solo hay texto cifrado y la marca «configurada»");
+  ok(sql("select count(*) from ia_externa.clave where cifrada like '%gem-ficticia%' or cifrada = 'gem-ficticia-empresa-A'") === "0" && sql("select clave_configurada from ia_externa.config where tenant_id = md5('ops-e2e:tenant-a')::uuid") === "t", "En la base solo hay texto cifrado y la marca «configurada»");
   await admin.getByRole("button", { name: "Probar conexión" }).click();
   await admin.getByText("La conexión funciona.").waitFor();
   await foto(admin, "04_admin_clave");
@@ -166,7 +166,7 @@ try {
   // 7. Avisar al responsable: tema sin datos personales
   await ana.getByRole("button", { name: "Avisar a mi responsable para añadirlo a la base" }).click();
   await ana.getByText(/Avisado\./).waitFor();
-  const tema = sql("select tema from ia_externa.sugerencia where tenant_id = md5('kanten-e2e:tenant-a')::uuid");
+  const tema = sql("select tema from ia_externa.sugerencia where tenant_id = md5('ops-e2e:tenant-a')::uuid");
   ok(/aspersor/.test(tema) && !/Luc|Pardo|600123456|Olivar/.test(tema), "La sugerencia para el administrador no lleva datos personales");
 
   // 8. Tareas de riesgo
@@ -226,7 +226,7 @@ try {
   // 12. Consumo del administrador y sugerencias
   await admin.goto(`${BASE}/consola/asistente/externo`);
   await admin.getByTestId("consumo-externo").waitFor();
-  const hechas = sql("select count(*) from ia_externa.uso where accion = 'externa' and estado = 'hecha' and tenant_id = md5('kanten-e2e:tenant-a')::uuid");
+  const hechas = sql("select count(*) from ia_externa.uso where accion = 'externa' and estado = 'hecha' and tenant_id = md5('ops-e2e:tenant-a')::uuid");
   ok((await admin.getByTestId("consumo-externo").innerText()).includes(`${hechas} de 50`), `El contador del administrador coincide con la base (${hechas} de 50)`);
   ok((await admin.getByTestId("sugerencias-externas").innerText()).includes("aspersor"), "El administrador ve el tema pedido, sin nombre");
   await foto(admin, "13_admin_consumo", true);
@@ -236,8 +236,8 @@ try {
   // 13. Aislamiento: la empresa B tiene su propia configuración y clave y no ve nada de A
   const llavero = crearLlavero({ kek: "a1".repeat(32), version: "1" });
   const cif = await cifrarClave(llavero, idu("tenant-b"), "oai-ficticia-empresa-B");
-  sql(`insert into ia_externa.config (tenant_id, externa_activa, proveedor, modelo_grande, modelo_pequeno, base_url, limite_dia_usuario, limite_dia_empresa, tope_mes, cache_dias) values (md5('kanten-e2e:tenant-b')::uuid, true, 'openai_compatible', 'modelo-b', 'modelo-b-pequeno', '${MOCK}/v1', 5, 20, 100, 7)`);
-  sql(`select api.ia_externa_clave_guardar(jsonb_build_object('tenant_id', md5('kanten-e2e:tenant-b')::uuid, 'cifrada', '${cif.cifrada}', 'kek_version', ${cif.kek_version}))`);
+  sql(`insert into ia_externa.config (tenant_id, externa_activa, proveedor, modelo_grande, modelo_pequeno, base_url, limite_dia_usuario, limite_dia_empresa, tope_mes, cache_dias) values (md5('ops-e2e:tenant-b')::uuid, true, 'openai_compatible', 'modelo-b', 'modelo-b-pequeno', '${MOCK}/v1', 5, 20, 100, 7)`);
+  sql(`select api.ia_externa_clave_guardar(jsonb_build_object('tenant_id', md5('ops-e2e:tenant-b')::uuid, 'cifrada', '${cif.cifrada}', 'kek_version', ${cif.kek_version}))`);
   const ctxB = await nav.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: "es-ES", isMobile: true, hasTouch: true });
   const b = await ctxB.newPage();
   await entrar(b, "operario@otra.test");
@@ -250,9 +250,9 @@ try {
   ok(!(await b.getByText("Respuesta guardada de una consulta igual").count()), "La caché de A no se sirve a B aunque la pregunta sea igual");
   ok(await b.getByText(/no trae fuentes que se puedan comprobar/).isVisible(), "Un servicio sin buscador responde y avisa de que no hay fuentes comprobables");
   await foto(b, "14_trab_b_aislamiento", true);
-  ok(sql("select count(*) from ia_externa.uso where tenant_id = md5('kanten-e2e:tenant-b')::uuid and accion = 'externa'") === "1" && sql("select count(*) from ia_externa.sugerencia where tenant_id = md5('kanten-e2e:tenant-b')::uuid") === "0", "Cada empresa tiene su propio uso y sus propias sugerencias");
-  const claimsB = JSON.stringify({ sub: idu("u-admin-b"), role: "authenticated", aal: "aal2", kanten_tenant_id: idu("tenant-b"), kanten_rol: "admin_tenant" });
-  const vistoPorB = sql(`begin; set local role authenticated; select set_config('request.jwt.claims', '${claimsB}', true); select (select count(*) from api.ia_externa_config where tenant_id = md5('kanten-e2e:tenant-a')::uuid) || '|' || (select count(*) from api.ia_externa_sugerencias where tenant_id = md5('kanten-e2e:tenant-a')::uuid); commit`).split("\n").find((l) => /^\d+\|\d+$/.test(l));
+  ok(sql("select count(*) from ia_externa.uso where tenant_id = md5('ops-e2e:tenant-b')::uuid and accion = 'externa'") === "1" && sql("select count(*) from ia_externa.sugerencia where tenant_id = md5('ops-e2e:tenant-b')::uuid") === "0", "Cada empresa tiene su propio uso y sus propias sugerencias");
+  const claimsB = JSON.stringify({ sub: idu("u-admin-b"), role: "authenticated", aal: "aal2", ops_tenant_id: idu("tenant-b"), ops_rol: "admin_tenant" });
+  const vistoPorB = sql(`begin; set local role authenticated; select set_config('request.jwt.claims', '${claimsB}', true); select (select count(*) from api.ia_externa_config where tenant_id = md5('ops-e2e:tenant-a')::uuid) || '|' || (select count(*) from api.ia_externa_sugerencias where tenant_id = md5('ops-e2e:tenant-a')::uuid); commit`).split("\n").find((l) => /^\d+\|\d+$/.test(l));
   ok(vistoPorB === "0|0", "El administrador de B no ve la configuración ni las sugerencias de A");
 } catch (e) {
   fallo = e;

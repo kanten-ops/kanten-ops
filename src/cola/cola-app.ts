@@ -34,7 +34,7 @@ function transporteDe(url: string): TransporteEventos {
 async function leerPrueba(almacen: ProveedorAlmacen): Promise<Prueba> {
   const guardada = await almacen.obtener<Prueba>(META, "prueba");
   if (guardada) return guardada;
-  const nueva: Prueba = { deviceId: uuidV4(), workerRef: uuidV4(), servidor: process.env.NEXT_PUBLIC_KANTEN_INGESTA_URL ?? "" };
+  const nueva: Prueba = { deviceId: uuidV4(), workerRef: uuidV4(), servidor: process.env.NEXT_PUBLIC_OPS_INGESTA_URL ?? "" };
   await almacen.poner(META, "prueba", nueva);
   return nueva;
 }
@@ -44,7 +44,7 @@ let unica: Promise<ColaApp> | undefined;
 /** Abre la cola una sola vez por carga de la app. Solo en el cliente. */
 export function abrirColaApp(): Promise<ColaApp> {
   unica ??= (async () => {
-    const almacen = crearAlmacenLocal({ nombre: "kanten-cola" });
+    const almacen = crearAlmacenLocal({ nombre: "ops-cola" });
     const prueba = await leerPrueba(almacen);
     let actual = transporteDe(prueba.servidor);
     const cola = await ColaEventos.abrir({

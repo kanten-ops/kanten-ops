@@ -110,7 +110,7 @@ select is((select count(*) from core.trabajador_pii), 0::bigint, 'con claim cadu
 -- Un identificador de cliente que no es un UUID válido se trata como ausente.
 select tests.actuar('admin_tenant', 'a');
 select set_config('request.jwt.claims',
-  (auth.jwt() || '{"kanten_tenant_id": "no-es-un-uuid"}'::jsonb)::text, true);
+  (auth.jwt() || '{"ops_tenant_id": "no-es-un-uuid"}'::jsonb)::text, true);
 select is(app.current_tenant_id(), null::uuid, 'un tenant_id mal formado no se acepta');
 
 -- Alcance dentro del propio cliente.

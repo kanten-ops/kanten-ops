@@ -7,7 +7,7 @@ import { BASE, SALIDA, chromium, contexto, entrar, esperarSql, foto, hoyMadrid, 
 
 const nav = await chromium.launch({ args: ["--no-sandbox"] });
 const l1 = sumar(lunesDe(hoyMadrid()), 7);
-const T = "md5('kanten-e2e:tenant-a')::uuid";
+const T = "md5('ops-e2e:tenant-a')::uuid";
 let fallo = null;
 let pg = null;
 try {

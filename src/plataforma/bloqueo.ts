@@ -32,6 +32,6 @@ export function crearBloqueoNavegador(): Bloqueo {
   const gestor = (globalThis as { navigator?: { locks?: GestorBloqueos } }).navigator?.locks;
   if (!gestor) return local;
   return {
-    ejecutar: (nombre, fn) => local.ejecutar(nombre, () => gestor.request(`kanten:${nombre}`, fn)),
+    ejecutar: (nombre, fn) => local.ejecutar(nombre, () => gestor.request(`ops:${nombre}`, fn)),
   };
 }

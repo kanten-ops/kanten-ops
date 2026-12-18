@@ -17,7 +17,7 @@ const int8 = (n) => {
 };
 
 export const genesis = (tenant) =>
-  sha256(Buffer.from('KANTEN-LEDGER-V1-GENESIS'), Buffer.from([0]), uuidBytes(tenant));
+  sha256(Buffer.from('OPS-LEDGER-V1-GENESIS'), Buffer.from([0]), uuidBytes(tenant));
 
 // Microsegundos desde la época a partir de una cadena ISO con zona. Se evita Date, que solo
 // llega a milisegundos, y se trabaja con la parte fraccionaria como texto.
@@ -38,13 +38,13 @@ const campo = (t) => {
 };
 const campoBytes = (b) => (b == null ? int8(-1) : Buffer.concat([int8(b.length), b]));
 
-// hash = SHA-256( 'KANTEN-LEDGER-V1' 00 tenant seq prev micros registrado_por estado_trabajador
+// hash = SHA-256( 'OPS-LEDGER-V1' 00 tenant seq prev micros registrado_por estado_trabajador
 //                 estado_cadena firma firma_alg firma_verificada longitud(contenido) contenido ).
 export const hashEvento = ({ tenant, seq, prev, recibido, registradoPor = null, trabajadorEstado,
   estadoCadena, firma = null, firmaAlg = null, firmaVerificada = false, contenido }) => {
   const c = Buffer.from(contenido, 'utf8');
   return sha256(
-    Buffer.from('KANTEN-LEDGER-V1'), Buffer.from([0]),
+    Buffer.from('OPS-LEDGER-V1'), Buffer.from([0]),
     uuidBytes(tenant), int8(seq), prev, int8(micros(recibido)),
     optUuid(registradoPor), campo(trabajadorEstado), campo(estadoCadena),
     campoBytes(firma), campo(firmaAlg), Buffer.from([firmaVerificada ? 1 : 0]),

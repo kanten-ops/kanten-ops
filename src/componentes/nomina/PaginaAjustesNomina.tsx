@@ -2,7 +2,7 @@
 
 // Ajustes de nómina: jornada, recargos, tolerancias y descuento, compensación de horas extra, gestoría
 // y firma, festivos, recargos a medida, fichas de nómina, pluses y bolsa de horas. Todo es configurable
-// por empresa: Kanten no impone ninguna política.
+// por empresa: OpskrOn no impone ninguna política.
 import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";
 import Aviso from "@/componentes/ui/Aviso";
@@ -119,7 +119,7 @@ function FormConfig({ cfg, onGuardado, onError }: { cfg: ConfigNomina; onGuardad
             ))}
           </div></fieldset>
       </Seccion>
-      <Seccion id="gestoria" titulo="Gestoría y firma de hojas" ayuda="Kanten no conecta ningún servidor de correo: los avisos quedan en la cola de tu empresa. Los destinatarios son campos abiertos.">
+      <Seccion id="gestoria" titulo="Gestoría y firma de hojas" ayuda="OpskrOn no conecta ningún servidor de correo: los avisos quedan en la cola de tu empresa. Los destinatarios son campos abiertos.">
         <div className="campo"><label htmlFor="c-gd">Destinatario por defecto del envío a la gestoría</label>
           <input id="c-gd" type="email" value={c.gestoria_destinatario ?? ""} onChange={(e) => set("gestoria_destinatario", e.target.value)} placeholder="correo-de-la-gestoria@ejemplo.es" /></div>
         <div className="campo"><label htmlFor="c-ga">Asunto</label><input id="c-ga" maxLength={200} value={c.gestoria_asunto} onChange={(e) => set("gestoria_asunto", e.target.value)} /></div>

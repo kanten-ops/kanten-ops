@@ -7,7 +7,7 @@ grant usage on schema tests to anon, authenticated;
 alter default privileges for role postgres in schema tests grant execute on functions to public;
 
 create function tests.id(p text) returns uuid
-language sql immutable as $$ select md5('kanten-ron:' || p)::uuid $$;
+language sql immutable as $$ select md5('ops-ron:' || p)::uuid $$;
 
 -- Simula la petición de un usuario con el claim ya firmado por el servidor.
 create function tests.actuar(p_rol text, p_t text, p_aal text default 'aal2')
@@ -19,9 +19,9 @@ begin
   perform set_config('request.jwt.claims', jsonb_build_object(
     'sub', v_user, 'role', 'authenticated', 'aal', p_aal,
     'exp', extract(epoch from now())::bigint + 3600,
-    'kanten_tenant_id', tests.id('tenant-' || p_t),
-    'kanten_rol', p_rol,
-    'kanten_sedes', case when p_rol in ('operario', 'supervisor')
+    'ops_tenant_id', tests.id('tenant-' || p_t),
+    'ops_rol', p_rol,
+    'ops_sedes', case when p_rol in ('operario', 'supervisor')
                          then jsonb_build_array(tests.id('sede-' || p_t || '1')) else '[]'::jsonb end)::text, true);
   set local role authenticated;
 end $$;
@@ -32,8 +32,8 @@ begin
   reset role;
   perform set_config('request.jwt.claims', jsonb_build_object(
     'sub', tests.id('user-operario2-a'), 'role', 'authenticated', 'aal', 'aal1',
-    'exp', extract(epoch from now())::bigint + 3600, 'kanten_tenant_id', tests.id('tenant-a'), 'kanten_rol', 'operario',
-    'kanten_sedes', jsonb_build_array(tests.id('sede-a1')))::text, true);
+    'exp', extract(epoch from now())::bigint + 3600, 'ops_tenant_id', tests.id('tenant-a'), 'ops_rol', 'operario',
+    'ops_sedes', jsonb_build_array(tests.id('sede-a1')))::text, true);
   set local role authenticated;
 end $$;
 
@@ -121,7 +121,7 @@ create function tests.guardar(p_n text, p_v text) returns void language sql secu
 create function tests.n_auditoria(p_t text, p_accion text) returns bigint language sql stable security definer as $$
   select count(*) from ledger.auditoria_admin where tenant_id = tests.id('tenant-' || p_t) and accion = p_accion $$;
 
--- Lectura de una placa NFC por la vía del servicio de confianza (rol kanten_borde, con la clave de envoltura en la sesión).
+-- Lectura de una placa NFC por la vía del servicio de confianza (rol ops_borde, con la clave de envoltura en la sesión).
 create function tests.nfc(p_user text, p_id uuid, p_ronda uuid, p_punto uuid, p_msg text, p_decl timestamptz default null,
                           p_lat double precision default null, p_lon double precision default null, p_foto jsonb default null) returns jsonb
 language plpgsql as $$
@@ -130,15 +130,15 @@ declare
   v_user uuid := tests.id('user-' || p_user);
 begin
   reset role;
-  perform set_config('kanten.kek_sdm', repeat('00', 32), true);
-  set local role kanten_borde;
+  perform set_config('ops.kek_sdm', repeat('00', 32), true);
+  set local role ops_borde;
   r := ron.borde_leer_punto(v_user, true, p_id, p_ronda, p_punto, (select picc || ':' || mac from vec_msg where nombre = p_msg), coalesce(p_decl, now()),
                             p_lat, p_lon, 10, 'Sin novedad', null, p_foto, null, null);
   reset role;
   return r;
 end $$;
 grant execute on function tests.nfc(text, uuid, uuid, uuid, text, timestamptz, double precision, double precision, jsonb) to public;
-grant usage on schema tests to kanten_borde;
+grant usage on schema tests to ops_borde;
 
 -- Clave pública con el formato SPKI de P-256.
 create function tests.spki(p int) returns bytea language sql immutable as $$

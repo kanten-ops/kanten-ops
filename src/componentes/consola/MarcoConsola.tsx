@@ -63,7 +63,7 @@ function Cascaron({ children }: { children: ReactNode }) {
         <button ref={boton} type="button" className="btn btn-s btn-icono boton-menu" aria-label="Menú" aria-expanded={cajon} aria-controls="menu-principal" onClick={() => setCajon(!cajon)}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
-        <div className="marca"><span className="marca-logo" aria-hidden="true">K</span><span>Kanten Ops</span></div>
+        <div className="marca"><span className="marca-logo" aria-hidden="true">K</span><span>OpskrOn</span></div>
         <span className="suave" data-testid="nombre-empresa">{perfil.tenant.nombre}</span>
         <div className="espacio" />
         {sedes.length > 1 ? (

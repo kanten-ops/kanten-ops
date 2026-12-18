@@ -9,10 +9,10 @@
 --     una sola transacción. Los vectores salen de un oráculo independiente (scripts/sdm_oraculo.py).
 --  2. La clave maestra de placas de cada cliente nunca se guarda en claro: se guarda envuelta
 --     (AES-256-CBC más HMAC-SHA256) con una clave de envoltura que la base no guarda y que solo
---     recibe, por transacción, el servicio de confianza (parámetro de sesión kanten.kek_sdm).
+--     recibe, por transacción, el servicio de confianza (parámetro de sesión ops.kek_sdm).
 --  3. La firma ECDSA P-256 del dispositivo la verifica la función de borde con WebCrypto (la base no
 --     tiene ECDSA). Por eso las funciones que marcan una firma como verificada solo las ejecuta el
---     rol kanten_borde, cuya credencial forma parte de la base de confianza y revisa el revisor.
+--     rol ops_borde, cuya credencial forma parte de la base de confianza y revisa el revisor.
 --  4. Todas las tablas del esquema dispositivos llevan tenant_id, RLS y políticas solo de lectura.
 --     Toda escritura pasa por funciones con search_path fijo. Las acciones de ciclo de vida van a
 --     la cadena de auditoría inmutable (ledger.registrar_auditoria) con el actor seudonimizado.
@@ -26,18 +26,18 @@ create extension if not exists pgcrypto with schema extensions;
 
 do $$
 begin
-  if not exists (select 1 from pg_roles where rolname = 'kanten_borde') then
+  if not exists (select 1 from pg_roles where rolname = 'ops_borde') then
     -- Sin login en la migración. En cada entorno se le da credencial fuera del repositorio.
-    create role kanten_borde nologin noinherit;
+    create role ops_borde nologin noinherit;
   end if;
 end $$;
 
 create schema dispositivos;
 revoke all on schema dispositivos from public;
-grant usage on schema dispositivos to authenticated, kanten_borde;
+grant usage on schema dispositivos to authenticated, ops_borde;
 
 -- ---------------------------------------------------------------------------
--- Criptografía de la placa (kanten-sdm-v1). Internas: ningún rol de la API las ejecuta.
+-- Criptografía de la placa (ops-sdm-v1). Internas: ningún rol de la API las ejecuta.
 -- ---------------------------------------------------------------------------
 
 create function dispositivos.ceros(p_n int) returns bytea
@@ -188,11 +188,11 @@ begin
 end
 $$;
 
--- Claves de Kanten. Metadatos (ranura 1): una por cliente y versión de maestra, porque PICCData se
+-- Claves de OpskrOn. Metadatos (ranura 1): una por cliente y versión de maestra, porque PICCData se
 -- descifra antes de conocer el UID. Resto de ranuras: por UID, época y número de clave.
 create function dispositivos.k_meta(p_maestra bytea) returns bytea
 language sql immutable strict set search_path = pg_catalog, pg_temp
-as $$ select dispositivos.an10922(p_maestra, convert_to('KANTEN-SDM-META1', 'UTF8')) $$;
+as $$ select dispositivos.an10922(p_maestra, convert_to('OPS-SDM-META1', 'UTF8')) $$;
 
 create function dispositivos.k_placa(p_maestra bytea, p_uid bytea, p_epoca int, p_n int) returns bytea
 language plpgsql immutable strict set search_path = pg_catalog, pg_temp
@@ -205,7 +205,7 @@ begin
     return dispositivos.k_meta(p_maestra);
   end if;
   return dispositivos.an10922(p_maestra, p_uid || int4send(p_epoca) || set_byte('\x00'::bytea, 0, p_n)
-                                         || convert_to('KANTEN-SDM', 'UTF8'));
+                                         || convert_to('OPS-SDM', 'UTF8'));
 end
 $$;
 
@@ -231,13 +231,13 @@ create table secure.clave_maestra_sdm (
 alter table secure.clave_maestra_sdm enable row level security;
 revoke all on secure.clave_maestra_sdm from public, anon, authenticated, service_role;
 
--- La clave de envoltura llega por transacción en kanten.kek_sdm (64 hexadecimales). La fija el
+-- La clave de envoltura llega por transacción en ops.kek_sdm (64 hexadecimales). La fija el
 -- servicio de confianza con set_config(..., true) antes de llamar. La base no la guarda.
 create function dispositivos.kek() returns bytea
 language plpgsql stable set search_path = pg_catalog, pg_temp
 as $$
 declare
-  v text := current_setting('kanten.kek_sdm', true);
+  v text := current_setting('ops.kek_sdm', true);
 begin
   if v is null or v !~ '^[0-9a-f]{64}$' then
     raise exception 'La clave de envoltura no está disponible en esta sesión' using errcode = '28000';
@@ -778,12 +778,12 @@ end
 $$;
 
 -- ---------------------------------------------------------------------------
--- Funciones para la función de borde (rol kanten_borde)
+-- Funciones para la función de borde (rol ops_borde)
 -- ---------------------------------------------------------------------------
 -- La función de borde verifica el token del usuario con Supabase Auth y la firma ECDSA del
 -- dispositivo con WebCrypto, y solo entonces llama aquí pasando el usuario ya verificado, la huella
 -- de la clave con la que verificó y, si hace falta derivar claves de placa, la clave de envoltura
--- en kanten.kek_sdm. La base confía en ese rol para el indicador de firma verificada.
+-- en ops.kek_sdm. La base confía en ese rol para el indicador de firma verificada.
 
 create function dispositivos.borde_clave(p_dispositivo uuid)
 returns table (tenant_id uuid, clave_publica bytea, estado text)
@@ -1515,21 +1515,21 @@ $$;
 -- Permisos y RLS
 -- ---------------------------------------------------------------------------
 
-revoke all on all tables in schema dispositivos from public, anon, authenticated, service_role, kanten_borde;
-revoke all on all functions in schema dispositivos from public, anon, authenticated, service_role, kanten_borde;
+revoke all on all tables in schema dispositivos from public, anon, authenticated, service_role, ops_borde;
+revoke all on all functions in schema dispositivos from public, anon, authenticated, service_role, ops_borde;
 
 grant execute on function dispositivos.emitir_codigo_alta(text, uuid, uuid) to authenticated;
 grant execute on function dispositivos.revocar_dispositivo(uuid, text, text) to authenticated;
 grant execute on function dispositivos.cambiar_estado_placa(uuid, text) to authenticated;
 grant execute on function dispositivos.revisar_retenido(uuid, text) to authenticated;
 
-grant execute on function dispositivos.borde_clave(uuid) to kanten_borde;
-grant execute on function dispositivos.borde_canjear_alta(text, bytea, uuid) to kanten_borde;
-grant execute on function dispositivos.borde_estado(uuid, bytea, text) to kanten_borde;
-grant execute on function dispositivos.borde_confirmar_borrado(uuid, bytea, text) to kanten_borde;
-grant execute on function dispositivos.borde_ingerir(uuid, uuid, bytea, text, bytea) to kanten_borde;
-grant execute on function dispositivos.borde_provision_claves(uuid, boolean, bytea, uuid, uuid, text) to kanten_borde;
-grant execute on function dispositivos.borde_provision_confirmar(uuid, boolean, uuid, text) to kanten_borde;
+grant execute on function dispositivos.borde_clave(uuid) to ops_borde;
+grant execute on function dispositivos.borde_canjear_alta(text, bytea, uuid) to ops_borde;
+grant execute on function dispositivos.borde_estado(uuid, bytea, text) to ops_borde;
+grant execute on function dispositivos.borde_confirmar_borrado(uuid, bytea, text) to ops_borde;
+grant execute on function dispositivos.borde_ingerir(uuid, uuid, bytea, text, bytea) to ops_borde;
+grant execute on function dispositivos.borde_provision_claves(uuid, boolean, bytea, uuid, uuid, text) to ops_borde;
+grant execute on function dispositivos.borde_provision_confirmar(uuid, boolean, uuid, text) to ops_borde;
 
 -- Lectura con RLS. Sin escritura directa: todo cambio pasa por las funciones de arriba.
 grant select (id, tenant_id, tipo, sede_id, usuario_id, huella, alg, attestation_level, estado, alta_en, revocado_en,

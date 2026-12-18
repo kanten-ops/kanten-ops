@@ -91,7 +91,7 @@ try {
   await a.getByRole("button", { name: "Registrar corrección" }).click();
   await a.getByTestId("tabla-correcciones").waitFor();
   ok(Number(sql("select count(*) from horas.correccion where motivo like 'Trabajo en la clínica%'")) === 2, "la corrección guardó dos filas (resta y suma) y no tocó el libro");
-  ok(Number(sql("select count(*) from ledger.evento where tenant_id = md5('kanten-e2e:tenant-a')::uuid and event_type like 'correccion.%'")) === 0, "el libro inalterable no recibió ninguna corrección");
+  ok(Number(sql("select count(*) from ledger.evento where tenant_id = md5('ops-e2e:tenant-a')::uuid and event_type like 'correccion.%'")) === 0, "el libro inalterable no recibió ninguna corrección");
   await foto(a, "c03_correccion_registrada", true);
   await a.getByRole("button", { name: "Deshacer" }).first().click();
   await a.locator("#rv-motivo").fill("Era del otro cliente, lo deshago");
@@ -131,7 +131,7 @@ try {
   await cs.close();
 
   // ---------------- El administrador concede el margen al supervisor (no el coste por persona)
-  sql(`update horas.ajuste set roles_ver_margen = '{admin_tenant,supervisor}' where tenant_id = md5('kanten-e2e:tenant-a')::uuid`);
+  sql(`update horas.ajuste set roles_ver_margen = '{admin_tenant,supervisor}' where tenant_id = md5('ops-e2e:tenant-a')::uuid`);
   const c2 = await contexto(br);
   const s2 = await c2.newPage(); s2.setDefaultTimeout(T);
   await entrar(s2, "supervisor@piloto.test");

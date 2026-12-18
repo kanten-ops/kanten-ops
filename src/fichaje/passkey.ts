@@ -1,5 +1,5 @@
 // Llave del teléfono (WebAuthn) con @simplewebauthn/browser (MIT). La huella o el rostro desbloquean
-// la llave DENTRO del teléfono: a Kanten solo llega la firma de un reto y la clave pública. Las
+// la llave DENTRO del teléfono: a OpskrOn solo llega la firma de un reto y la clave pública. Las
 // verificaciones las hace la función de borde fichaje-passkey (supabase/functions/fichaje-passkey).
 import { startAuthentication, startRegistration, browserSupportsWebAuthn } from "@simplewebauthn/browser";
 import { configuracionSupabase } from "../lib/supabase.ts";

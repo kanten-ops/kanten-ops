@@ -1,4 +1,4 @@
-# CLAUDE.md: Memoria persistente de Kanten Ops
+# CLAUDE.md: Memoria persistente de OpskrOn
 
 Este archivo resume las reglas del proyecto para cualquier agente que trabaje en el repositorio. Si una instrucción puntual lo contradice, se pregunta antes de actuar.
 
@@ -6,14 +6,14 @@ Estado de las fuentes: sintetizado a partir del Blueprint Maestro v1.4, el docum
 
 ## 1. Producto y alcance
 
-Kanten Ops es un SaaS B2B modular (Agile ERP para operaciones de campo) dirigido a Facility Services, Mantenimiento Técnico, Control de Activos y Servicios Profesionales. Queda excluida la paquetería masiva y la logística de última milla. La propuesta de valor se apoya en trazabilidad inmutable, resiliencia offline nativa, despliegue modular por niveles y seguridad criptográfica.
+OpskrOn es un SaaS B2B modular (Agile ERP para operaciones de campo) dirigido a Facility Services, Mantenimiento Técnico, Control de Activos y Servicios Profesionales. Queda excluida la paquetería masiva y la logística de última milla. La propuesta de valor se apoya en trazabilidad inmutable, resiliencia offline nativa, despliegue modular por niveles y seguridad criptográfica.
 
 ## 2. Arquitectura de marca y capas
 
-* **Kanten Ops**: nombre corporativo y ecosistema.
-* **Kanten Flow** (Core): órdenes de servicio, fichajes, recursos, asignación de tareas y sincronización offline de manuales y PDFs.
-* **Kanten Pulse** (Monitorización): dashboard en vivo, geocercas (la posición se toma solo en el instante del fichaje, sin seguimiento continuo), alertas, rutas entendidas como la lista de sedes y tareas planificadas del día, y estado de terminales.
-* **Kanten Veritas** (Seguridad y Auditoría): ledger inmutable SHA-256, autenticación HMAC ligada a hardware y actas de servicio firmadas.
+* **OpskrOn**: nombre corporativo y ecosistema.
+* **OpskrOn Flow** (Core): órdenes de servicio, fichajes, recursos, asignación de tareas y sincronización offline de manuales y PDFs.
+* **OpskrOn Pulse** (Monitorización): dashboard en vivo, geocercas (la posición se toma solo en el instante del fichaje, sin seguimiento continuo), alertas, rutas entendidas como la lista de sedes y tareas planificadas del día, y estado de terminales.
+* **OpskrOn Veritas** (Seguridad y Auditoría): ledger inmutable SHA-256, autenticación HMAC ligada a hardware y actas de servicio firmadas.
 
 Los módulos adicionales se activan por feature flag por tenant: NFC y credenciales físicas, Asistente IA sobre manuales locales, Check-in de accesos y visitantes.
 
@@ -42,7 +42,7 @@ Los módulos adicionales se activan por feature flag por tenant: NFC y credencia
 
 * Pases de 1 a 24 horas para suplencias urgentes, emitidos por un administrador del cliente.
 * Se registra de forma inmutable quién autorizó cada pase.
-* Los Términos de Servicio establecen que Kanten Ops es un proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal de contrataciones y suplencias recae en la empresa cliente. La aceptación de los ToS se registra por tenant.
+* Los Términos de Servicio establecen que OpskrOn es un proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal de contrataciones y suplencias recae en la empresa cliente. La aceptación de los ToS se registra por tenant.
 
 ## 7. Modelos de captura y niveles de operación
 
@@ -78,12 +78,12 @@ Español, párrafos cohesionados, voz activa, sin retórica inflada ni guiones p
 
 ## 11. Decisiones de producto confirmadas
 
-* **Cuadrantes de turnos**: entran en el alcance como módulo de Kanten Flow, activable por feature flag. El administrador del tenant decide si lo usa. Kanten ofrece una configuración estándar (tipos de turno y reglas de descanso por defecto, versionadas) y el administrador puede modificarla o solicitar mejoras. Los avisos de convenio son orientativos y no certifican cumplimiento legal.
+* **Cuadrantes de turnos**: entran en el alcance como módulo de OpskrOn Flow, activable por feature flag. El administrador del tenant decide si lo usa. OpskrOn ofrece una configuración estándar (tipos de turno y reglas de descanso por defecto, versionadas) y el administrador puede modificarla o solicitar mejoras. Los avisos de convenio son orientativos y no certifican cumplimiento legal.
 * **Configuración en tres niveles**: estándar de plataforma, ajustes del tenant y ajustes por centro. Las reglas se guardan como datos versionados, no como código.
 * **Voz**: se usa para leer en voz alta descripciones, pasos y valores al operario. Queda descartada la clonación de voces. El dictado de notas a texto entra como peldaño V1 de la nota de diseño de la capa de IA (etapa E2), con confirmación de la persona, borrado del audio tras transcribir y servidor propio en la UE. No se identifica a nadie por la voz ni se infieren estados. Las órdenes de voz abiertas quedan para más adelante, sujetas a las puertas de la nota.
-* **Capa de IA** (decidido por el propietario el 24 de noviembre de 2026, según `docs/NOTA_DISENO_CAPA_IA.md`): Kanten no vende IA, la usa como motor interno de sus productos y servicios. Política de «IA que no evalúa personas»: ninguna decisión automatizada sobre trabajadores y ninguna salida de IA altera la evidencia. Los datos de los pilotos se recogen con consentimiento, retención definida y cláusula de uso para mejora, revisada por un abogado antes del primer piloto. No se entrena con datos de clientes en el arranque.
+* **Capa de IA** (decidido por el propietario el 24 de noviembre de 2026, según `docs/NOTA_DISENO_CAPA_IA.md`): OpskrOn no vende IA, la usa como motor interno de sus productos y servicios. Política de «IA que no evalúa personas»: ninguna decisión automatizada sobre trabajadores y ninguna salida de IA altera la evidencia. Los datos de los pilotos se recogen con consentimiento, retención definida y cláusula de uso para mejora, revisada por un abogado antes del primer piloto. No se entrena con datos de clientes en el arranque.
 
-* **Producto genérico y configurable**: Kanten Ops no se limita a un sector. La limpieza es el primer caso de validación, no el alcance. El operador del tenant configura su política de presencia (métodos aceptados, nivel mínimo de garantía, reglas de turno y de emparejamiento) partiendo de plantillas estándar de Kanten que puede modificar. Los métodos de presencia (QR, placa NFC, tarjeta con terminal, passkey, corroboraciones externas) se implementan como módulos intercambiables detrás de una interfaz común, y el vocabulario del esquema es neutro (sede, zona, trabajador, evento), sin términos de un solo sector.
+* **Producto genérico y configurable**: OpskrOn no se limita a un sector. La limpieza es el primer caso de validación, no el alcance. El operador del tenant configura su política de presencia (métodos aceptados, nivel mínimo de garantía, reglas de turno y de emparejamiento) partiendo de plantillas estándar de OpskrOn que puede modificar. Los métodos de presencia (QR, placa NFC, tarjeta con terminal, passkey, corroboraciones externas) se implementan como módulos intercambiables detrás de una interfaz común, y el vocabulario del esquema es neutro (sede, zona, trabajador, evento), sin términos de un solo sector.
 
 ## 12. Decisiones abiertas
 

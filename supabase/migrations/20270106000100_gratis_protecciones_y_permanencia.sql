@@ -1068,11 +1068,11 @@ create policy plan_historial_leer on cobro.plan_historial for select to authenti
 create policy uso_tenant_leer on cobro.uso_tenant for select to authenticated
   using (app.en_mi_tenant(tenant_id) and app.current_rol() = 'admin_tenant');
 
-revoke all on all functions in schema cobro from public, anon, authenticated, service_role, kanten_cobro;
+revoke all on all functions in schema cobro from public, anon, authenticated, service_role, ops_cobro;
 grant execute on function cobro.borde_contexto(uuid), cobro.borde_contexto_tenant(uuid), cobro.borde_asegurar_cliente(uuid, text),
   cobro.borde_registrar_sesion(uuid, uuid, text, text, text, integer, text, text[], text, integer, integer, text),
   cobro.borde_estado(uuid), cobro.borde_pendientes(integer), cobro.borde_asientos_hechos(uuid, boolean, text), cobro.aplicar_evento(jsonb)
-  to kanten_cobro;
+  to ops_cobro;
 revoke all on function plataforma.fijar_identificador_fiscal(uuid, text, text) from public, anon, authenticated, service_role;
 -- Sin permiso para authenticated: solo la llama la función de api, que ya comprobó al superadministrador.
 revoke all on function api.plataforma_alta_empresa(text, uuid, text, text, text, text[], text), api.plataforma_gratis_panel(),

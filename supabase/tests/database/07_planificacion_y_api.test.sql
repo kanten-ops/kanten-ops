@@ -155,7 +155,7 @@ select is((select descanso_min from l4.turno_asignado where turno_ref = tests.u(
 select is((select worker_ref from l4.turno_asignado where turno_ref = tests.u('t2') and numero = 1) is null, true, 'el turno sin asignar se publica sin persona');
 -- El hash se recalcula fuera de la función con la misma fórmula y coincide con el guardado.
 select is((select v.hash from l4.cuadrante_version v where v.cuadrante_id = tests.u('cuad') and v.numero = 1),
-  (select sha256(convert_to('KANTEN-CUADRANTE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(v.tenant_id)
+  (select sha256(convert_to('OPS-CUADRANTE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(v.tenant_id)
       || ledger.uuid_bytes(v.cuadrante_id) || int4send(v.numero) || v.prev_hash || ledger.micros(v.publicada_en)
       || ledger.opt_uuid(v.publicada_por) || ledger.campo(v.origen)
       || ledger.campo((select string_agg(

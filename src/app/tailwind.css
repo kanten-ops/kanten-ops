@@ -1,4 +1,4 @@
-/* Base visual nueva de Kanten Ops: Tailwind 4 SIN preflight, para que las pantallas existentes no cambien de aspecto.
+/* Base visual nueva de OpskrOn: Tailwind 4 SIN preflight, para que las pantallas existentes no cambien de aspecto.
    - Solo se importan el tema y las utilidades de Tailwind. El «preflight» (la hoja de restablecimiento que borra bordes,
      márgenes y tipografías) no se carga: las pantallas actuales dependen de los estilos de globals.css tal como están.
    - Las utilidades llevan «important» porque globals.css no usa capas y, sin esto, sus reglas de elemento (input, select,
@@ -18,7 +18,7 @@
 /* Tema oscuro: se activa con la clase «dark» en <html> (ver src/lib/tema.tsx). */
 @custom-variant dark (&:is(.dark *));
 
-/* Variables de shadcn/ui apoyadas en la paleta que ya tiene Kanten (globals.css). Así los componentes nuevos y los
+/* Variables de shadcn/ui apoyadas en la paleta que ya tiene OpskrOn (globals.css). Así los componentes nuevos y los
    antiguos comparten colores y un cambio de marca se hace en un único sitio. */
 :root {
   --background: var(--fondo);

@@ -8,7 +8,7 @@ select no_plan();
 \ir fixtures/cobro.sql
 
 -- Ayudas -----------------------------------------------------------------------------------------
-grant usage on schema tests to kanten_cobro;
+grant usage on schema tests to ops_cobro;
 create table tests.cb (n text primary key, v text);
 grant select, insert, update on tests.cb to public;
 
@@ -26,7 +26,7 @@ create function tests.cb_evento(p jsonb) returns jsonb language plpgsql as $$
 declare r jsonb;
 begin
   reset role;
-  set local role kanten_cobro;
+  set local role ops_cobro;
   select cobro.aplicar_evento(p) into r;
   reset role;
   return r;
@@ -113,8 +113,8 @@ reset role;
 select is((select estado from cobro.suscripcion where tenant_id = tests.id('tenant-a')), 'active', 'la suscripción de A sigue intacta');
 
 -- El rol de borde solo ejecuta funciones: no lee ni escribe tablas.
-set local role kanten_cobro;
-select alike(tests.cb_intento($$select * from cobro.suscripcion$$), '42501:%', 'kanten_cobro no lee la tabla de suscripciones');
+set local role ops_cobro;
+select alike(tests.cb_intento($$select * from cobro.suscripcion$$), '42501:%', 'ops_cobro no lee la tabla de suscripciones');
 select alike(tests.cb_intento($$update cobro.suscripcion set estado = 'canceled'$$), '42501:%', 'ni la escribe');
 select alike(tests.cb_intento($$select * from core.modulo_tenant$$), '42501:%', 'ni lee los módulos');
 select alike(tests.cb_intento($$select cobro.fijar_modulo_por_cobro(gen_random_uuid(), 'cuadrantes', true, 'x')$$), '42501:%', 'ni llama a la función interna de módulos');
@@ -124,7 +124,7 @@ reset role;
 -- ---------------------------------------------------------------------------------------------
 -- 3. Funciones de borde de Checkout
 -- ---------------------------------------------------------------------------------------------
-set local role kanten_cobro;
+set local role ops_cobro;
 select is((cobro.borde_contexto(tests.id('user-admin_tenant-c'))) ->> 'tenant_id', tests.id('tenant-c')::text, 'el contexto del administrador de C es C');
 select is((cobro.borde_contexto(tests.id('user-admin_tenant-c'))) ->> 'plan', 'gratis', 'con plan Gratis');
 select is((cobro.borde_contexto(tests.id('user-admin_tenant-c'))) ->> 'tope_trabajadores', '5', 'y tope de 5 trabajadores');

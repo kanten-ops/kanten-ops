@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reinicia el entorno de recorrido de activos y visitas: servidor simulado (54700, que lleva su PostgREST en 54701),
-# base act_kanten y app (3500). Solo para los procesos que este mismo script arrancó (archivos de pid en $LOG):
+# base act_ops y app (3500). Solo para los procesos que este mismo script arrancó (archivos de pid en $LOG):
 # nunca mata procesos por nombre, porque otros agentes comparten la máquina.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

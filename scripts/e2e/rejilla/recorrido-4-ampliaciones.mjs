@@ -9,7 +9,7 @@ const ctx = await contexto(nav);
 const p = await ctx.newPage();
 p.on("pageerror", (e) => console.log("  [error de página]", e.message));
 p.setDefaultTimeout(30000);
-const T = "md5('kanten-e2e:tenant-a')::uuid";
+const T = "md5('ops-e2e:tenant-a')::uuid";
 const w0 = lunesDe(hoyMadrid());
 const w5 = sumar(w0, 35); // cinco semanas después de la actual: queda libre tras los recorridos anteriores
 const anaRef = ref("t-ana");
@@ -141,7 +141,7 @@ try {
 
   // ---- Cierre de nómina: bloquea los turnos y lo dice el informe ----
   const ini = sumar(w0, -28), fin = sumar(w0, -1);
-  sql(`insert into nomina.periodo (tenant_id, desde, hasta, etiqueta, estado, creado_por) values (${T}, '${ini}', '${fin}', 'Nómina de ejemplo', 'cerrado', md5('kanten-e2e:u-admin-a')::uuid)`);
+  sql(`insert into nomina.periodo (tenant_id, desde, hasta, etiqueta, estado, creado_por) values (${T}, '${ini}', '${fin}', 'Nómina de ejemplo', 'cerrado', md5('ops-e2e:u-admin-a')::uuid)`);
   await p.goto(`${BASE}/consola/informes`);
   await p.getByRole("heading", { name: "Informe de horas y cierre de la sede" }).waitFor();
   await p.getByRole("button", { name: "Generar informe" }).click();

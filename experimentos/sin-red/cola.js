@@ -4,7 +4,7 @@
 // servidor responde «duplicado» por el event_id (el libro de la 1.2 hace lo mismo).
 import Dexie from './vendor/dexie.mjs';
 
-export function abrir(nombre = 'kanten-cola') {
+export function abrir(nombre = 'ops-cola') {
   const db = new Dexie(nombre);
   db.version(1).stores({ eventos: 'event_id, estado, creado_en', claves: 'id' });
   return db;

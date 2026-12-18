@@ -82,7 +82,7 @@ describe("hojas de movimientos y seguimiento", () => {
   });
 });
 
-describe("reimportar lo que Kanten exportó", () => {
+describe("reimportar lo que OpskrOn exportó", () => {
   it("la exportación trae el código y la lectura lo recoge, para reconocer lo que ya existe", async () => {
     const { inventarioAXlsx, leerInventarioDeArchivo } = await import("./inventario.ts");
     const activo = (codigo: string, nombre: string) => ({ id: codigo, sede_id: "s", categoria_id: null, categoria: "Herramienta manual", ubicacion_id: null, ubicacion: "Banco", codigo, nombre, marca: "Marca", modelo: null, num_serie: null,

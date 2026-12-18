@@ -27,7 +27,7 @@ export interface Respuesta { status: number; cuerpo: Record<string, unknown> }
 
 const ALFABETO = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
 const RE_CORREO = /^[a-z0-9._%+'-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/;
-const COMUNES = new Set(['password12', 'contrasena1', '1234567890', 'qwertyuiop', '0123456789', 'kantenops12']);
+const COMUNES = new Set(['password12', 'contrasena1', '1234567890', 'qwertyuiop', '0123456789', 'opskron12']);
 
 export function normalizarCodigo(t: unknown): string {
   return String(t ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');

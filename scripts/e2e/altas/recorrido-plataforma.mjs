@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Recorrido de navegador de la importación de la PLATAFORMA: la persona que administra Kanten (con segundo
+// Recorrido de navegador de la importación de la PLATAFORMA: la persona que administra OpskrOn (con segundo
 // factor) sube el archivo de 28 columnas y reparte las filas entre varias empresas y sedes, por grupos
 // según una columna. Comprueba contra la base que cada empresa recibe solo lo suyo, que la importación de
 // cada empresa queda en su propia auditoría con origen «plataforma», que lo repetido no se duplica y que un

@@ -12,7 +12,7 @@ seccion() { # $1 título, $2 archivo, $3 lenguaje
 }
 {
 cat <<'CABECERA'
-# Paquete de revisión del libro de eventos inmutable (Kanten Ops, subetapa 1.2)
+# Paquete de revisión del libro de eventos inmutable (OpskrOn, subetapa 1.2)
 
 Fecha de generación: ver el commit que contiene este archivo. Este documento reúne en un solo archivo lo que hace falta para revisar el diseño, sin acceso al repositorio. **Es confidencial.**
 
@@ -20,7 +20,7 @@ Fecha de generación: ver el commit que contiene este archivo. Este documento re
 
 Eres un revisor técnico de seguridad y de bases de datos. Si eres un modelo de IA, dilo en tu informe: el propietario del proyecto necesita saber que esta revisión no es la de una persona técnica, y la tuya no la sustituye.
 
-**Contexto.** Kanten Ops es un SaaS multi-tenant para operaciones de campo. Esta pieza es el libro de eventos inmutable: una cadena SHA-256 por cliente, calculada siempre en el servidor, en PostgreSQL sobre Supabase, que registra fichajes y otros eventos y no se puede modificar sin que se note. Es lo más caro de rehacer cuando ya hay datos, porque el contrato del evento y la fórmula del hash quedan fijados por los eventos ya escritos. Todo lo probado se hizo con datos inventados sobre una imitación de Supabase, no sobre un proyecto real.
+**Contexto.** OpskrOn es un SaaS multi-tenant para operaciones de campo. Esta pieza es el libro de eventos inmutable: una cadena SHA-256 por cliente, calculada siempre en el servidor, en PostgreSQL sobre Supabase, que registra fichajes y otros eventos y no se puede modificar sin que se note. Es lo más caro de rehacer cuando ya hay datos, porque el contrato del evento y la fórmula del hash quedan fijados por los eventos ya escritos. Todo lo probado se hizo con datos inventados sobre una imitación de Supabase, no sobre un proyecto real.
 
 **Tu trabajo.** Intenta romperlo, no confirmarlo. No me digas que está bien salvo que hayas buscado activamente cómo fallaría y puedas decir qué intentaste. Busca en concreto:
 

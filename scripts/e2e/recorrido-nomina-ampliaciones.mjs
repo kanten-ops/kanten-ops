@@ -80,7 +80,7 @@ try {
   await admin.getByTestId("tabla-comunidades").waitFor();
   await admin.getByLabel("Comunidad de Sede Centro").selectOption({ label: "Comunidad de Madrid" });
   await admin.getByText("Comunidad de Sede Centro guardada.").waitFor();
-  ok(sql("select comunidad from nomina.config_sede where sede_id = md5('kanten-e2e:sede-centro')::uuid") === "ES-MD", "Calendario: la comunidad de la sede queda guardada");
+  ok(sql("select comunidad from nomina.config_sede where sede_id = md5('ops-e2e:sede-centro')::uuid") === "ES-MD", "Calendario: la comunidad de la sede queda guardada");
   await admin.locator("#cal-a").selectOption("2026");
   await admin.locator("#cal-c").selectOption("ES-MD");
   await admin.getByTestId("tabla-calendario").waitFor();
@@ -89,9 +89,9 @@ try {
   await foto(admin, "01_ajustes_calendario", false);
   await admin.getByRole("button", { name: "Cargar el calendario de 2026" }).click();
   await admin.getByText(/festivos nuevos, .* respetados por estar puestos a mano/).waitFor();
-  ok(Number(sql("select count(*) from nomina.festivo where fuente = 'BOE-A-2025-21667' and sede_id = md5('kanten-e2e:sede-centro')::uuid")) >= 10, "Calendario: los festivos de Madrid de 2026 quedan en la sede, con su fuente");
+  ok(Number(sql("select count(*) from nomina.festivo where fuente = 'BOE-A-2025-21667' and sede_id = md5('ops-e2e:sede-centro')::uuid")) >= 10, "Calendario: los festivos de Madrid de 2026 quedan en la sede, con su fuente");
   ok(sql("select count(*) from nomina.festivo where fecha = '2026-11-09' and fuente is null") === "1", "Calendario: el festivo local puesto a mano no se pisa");
-  ok(sql("select count(*) from nomina.festivo where fuente is not null and sede_id = md5('kanten-e2e:sede-norte')::uuid") === "0", "Calendario: la otra sede no recibe nada");
+  ok(sql("select count(*) from nomina.festivo where fuente is not null and sede_id = md5('ops-e2e:sede-norte')::uuid") === "0", "Calendario: la otra sede no recibe nada");
   ok(sql("select count(*) from ledger.auditoria_admin where accion = 'nomina.calendario.importar'") === "1", "Calendario: la carga queda en la cadena de auditoría");
   await admin.locator("#planificador").scrollIntoViewIfNeeded();
   await admin.getByTestId("estado-planificador").waitFor();
@@ -154,7 +154,7 @@ try {
   await admin.getByRole("button", { name: "Generar y publicar 2" }).click();
   await admin.getByText(/2 documentos generados y publicados desde «contrato-tipo» \(versión 1\)/).waitFor({ timeout: 60000 });
   ok(sql("select count(*) from nomina.documento where tipo = 'contrato' and estado = 'pendiente_firma' and plantilla_version = 1") === "2", "Contratos: dos contratos generados con la versión de la plantilla, pendientes de firma");
-  ok(sql("select string_agg(orden || rol, ',' order by orden) from nomina.documento_firmante f join nomina.documento d on d.id = f.documento_id where d.tipo = 'contrato' and d.worker_ref = (select worker_ref from core.trabajador where id = md5('kanten-e2e:t-ana')::uuid)") === "1trabajador,2empresa", "Contratos: firman primero la persona y después la empresa");
+  ok(sql("select string_agg(orden || rol, ',' order by orden) from nomina.documento_firmante f join nomina.documento d on d.id = f.documento_id where d.tipo = 'contrato' and d.worker_ref = (select worker_ref from core.trabajador where id = md5('ops-e2e:t-ana')::uuid)") === "1trabajador,2empresa", "Contratos: firman primero la persona y después la empresa");
   ok(sql("select count(*) from nomina.documento where tipo = 'contrato' and substring(contenido from 1 for 5) = '\\x255044462d'") === "2", "Contratos: cada uno es un PDF generado en el navegador");
   await admin.getByRole("tab", { name: "Documentos" }).click();
   await admin.getByTestId("tabla-documentos").waitFor();
@@ -164,7 +164,7 @@ try {
     const k = Object.keys(localStorage).find((x) => x.startsWith("sb-") && x.endsWith("-auth-token"));
     return k ? JSON.parse(localStorage.getItem(k)).access_token : null;
   });
-  const idAna = sql("select d.id from nomina.documento d join core.trabajador t on t.worker_ref = d.worker_ref where d.tipo = 'contrato' and t.id = md5('kanten-e2e:t-ana')::uuid");
+  const idAna = sql("select d.id from nomina.documento d join core.trabajador t on t.worker_ref = d.worker_ref where d.tipo = 'contrato' and t.id = md5('ops-e2e:t-ana')::uuid");
   const intento = await fetch("http://127.0.0.1:54800/rest/v1/rpc/documento_firmar", { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify({ p_ids: [idAna], p_firma_png: PNG }) });
   const cuerpo = await intento.json();
   ok(intento.status === 200 && cuerpo[0]?.estado === "omitida" && cuerpo[0]?.motivo === "turno", `Orden: por la API, la empresa que firma antes de la persona recibe «turno» (${JSON.stringify(cuerpo)})`);
@@ -188,8 +188,8 @@ try {
   await ana.getByTestId("tarjeta-documento").filter({ hasText: "Nómina de noviembre 2026" }).getByRole("button", { name: "Ver" }).click();
   await ana.getByRole("button", { name: "Descargar el PDF" }).waitFor();
   const nom = await descargaDe(ana, () => ana.getByRole("button", { name: "Descargar el PDF" }).click());
-  ok(nom.bytes.subarray(0, 5).toString() === "%PDF-" && sha(nom.bytes) === sql("select encode(huella, 'hex') from nomina.documento where tipo = 'nomina' and worker_ref = (select worker_ref from core.trabajador where id = md5('kanten-e2e:t-ana')::uuid)"), "Móvil: Ana descarga su nómina y es el mismo archivo que subió la empresa (misma huella)");
-  ok(await esperar(() => sql("select visto_en is not null from nomina.documento where tipo = 'nomina' and worker_ref = (select worker_ref from core.trabajador where id = md5('kanten-e2e:t-ana')::uuid)") === "t"), "Móvil: queda el acuse de lectura de la nómina");
+  ok(nom.bytes.subarray(0, 5).toString() === "%PDF-" && sha(nom.bytes) === sql("select encode(huella, 'hex') from nomina.documento where tipo = 'nomina' and worker_ref = (select worker_ref from core.trabajador where id = md5('ops-e2e:t-ana')::uuid)"), "Móvil: Ana descarga su nómina y es el mismo archivo que subió la empresa (misma huella)");
+  ok(await esperar(() => sql("select visto_en is not null from nomina.documento where tipo = 'nomina' and worker_ref = (select worker_ref from core.trabajador where id = md5('ops-e2e:t-ana')::uuid)") === "t"), "Móvil: queda el acuse de lectura de la nómina");
   ok(sql("select count(*) from nomina.documento where tipo = 'nomina' and visto_en is null") === "1", "Móvil: la nómina de Luis sigue sin abrir");
   await ana.getByRole("button", { name: "Volver" }).click();
   // El contrato.
@@ -250,7 +250,7 @@ try {
   await luis.getByLabel("¿Qué no es correcto?").fill("El salario no es el que acordamos");
   await luis.getByRole("button", { name: "Rechazar el documento" }).click();
   await luis.getByText("Documento rechazado. Tu empresa verá tu motivo.").waitFor();
-  ok(sql("select d.estado from nomina.documento d join core.trabajador t on t.worker_ref = d.worker_ref where d.tipo = 'contrato' and t.id = md5('kanten-e2e:t-luis')::uuid") === "rechazado", "Rechazo: el contrato de Luis queda rechazado con su motivo");
+  ok(sql("select d.estado from nomina.documento d join core.trabajador t on t.worker_ref = d.worker_ref where d.tipo = 'contrato' and t.id = md5('ops-e2e:t-luis')::uuid") === "rechazado", "Rechazo: el contrato de Luis queda rechazado con su motivo");
   paginaActual = admin;
   await admin.reload();
   await admin.getByTestId("tabla-documentos").waitFor();
@@ -280,7 +280,7 @@ try {
   await admin.getByRole("button", { name: "Cerrar el finiquito" }).click();
   await admin.getByText(/Finiquito cerrado y sellado \(apunte n\.º \d+\)\. Neto con importe: 350,25/).waitFor();
   ok(sql("select count(*) from nomina.finiquito where total_a_favor_eur = 350.25") === "1", "Finiquito: queda cerrado con su importe");
-  ok(sql("select (ledger.verificar_auditoria(md5('kanten-e2e:tenant-a')::uuid)->>'ok')") === "true", "Libro: la cadena de auditoría sigue íntegra");
+  ok(sql("select (ledger.verificar_auditoria(md5('ops-e2e:tenant-a')::uuid)->>'ok')") === "true", "Libro: la cadena de auditoría sigue íntegra");
   await admin.getByTestId("tabla-finiquitos").waitFor();
   await foto(admin, "13_finiquito_cerrado", true);
   const pdf = await descargaDe(admin, () => admin.getByRole("button", { name: "PDF" }).click());

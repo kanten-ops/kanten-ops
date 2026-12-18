@@ -4,11 +4,11 @@
 // los archivos (de la base o del cubo) comprobando su huella.
 import { useMemo } from "react";
 import { aErrorApi, llamar } from "@/lib/api";
-import { configuracionSupabase, type ClienteKanten } from "@/lib/supabase";
+import { configuracionSupabase, type ClienteOps } from "@/lib/supabase";
 import { useSesionLista } from "@/lib/sesion";
 import { leerObjeto, prepararArgumentosDe, type ArchivoLeido, type ContextoAlmacen, type MetaArchivo } from "@/activos/almacen";
 
-export function contextoAlmacen(cliente: ClienteKanten, tenantId: string): ContextoAlmacen | null {
+export function contextoAlmacen(cliente: ClienteOps, tenantId: string): ContextoAlmacen | null {
   const cfg = configuracionSupabase();
   if (!cfg) return null;
   return {

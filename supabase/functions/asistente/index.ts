@@ -57,8 +57,8 @@ async function usuarioDelToken(token: string | null): Promise<Usuario | null> {
   const { data, error } = await auth.auth.getUser(token);
   if (error || !data.user) return null;
   const c = cargaDelToken(token);
-  const tenant = c.kanten_tenant_id;
-  const rol = c.kanten_rol;
+  const tenant = c.ops_tenant_id;
+  const rol = c.ops_rol;
   if (typeof tenant !== 'string' || typeof rol !== 'string' || !ROLES.includes(rol as Rol)) return null;
   return { id: data.user.id, tenant_id: tenant, rol: rol as Rol };
 }

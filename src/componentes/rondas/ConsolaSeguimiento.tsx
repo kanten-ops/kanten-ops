@@ -208,7 +208,7 @@ function Ajustes({ onCerrar, onHecho }: { onCerrar: () => void; onHecho: () => v
   return (
     <Dialogo titulo="Reglas y marca de las rondas" onCerrar={onCerrar} ancho>
       <form className="pila" onSubmit={guardar} data-testid="form-ajustes-rondas">
-        <p className="suave" style={{ margin: 0 }}>Cada regla es de tu empresa: Kanten ofrece valores por defecto y tú decides cuánto exigir.</p>
+        <p className="suave" style={{ margin: 0 }}>Cada regla es de tu empresa: OpskrOn ofrece valores por defecto y tú decides cuánto exigir.</p>
         <div className="cuadricula-2">
           <div className="campo"><label htmlFor="aj-geo">Comprobar la zona del punto</label><select id="aj-geo" value={f.geocerca_modo} onChange={(e) => setF({ ...f, geocerca_modo: e.target.value as AjusteRondas["geocerca_modo"] })}><option value="off">No comprobar</option><option value="avisar">Avisar si está fuera</option><option value="exigir">Rechazar si está fuera</option></select></div>
           <div className="campo"><label htmlFor="aj-prec">Precisión máxima de la posición (m)</label><input id="aj-prec" type="number" min={10} max={1000} value={f.precision_max_m} onChange={n("precision_max_m")} /></div>

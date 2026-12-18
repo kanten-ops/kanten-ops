@@ -33,7 +33,7 @@ async function abrirAlmacenPlugin(ruta: string): Promise<ProveedorAlmacen> {
 }
 
 const conCarpeta = async (fn: (dir: string) => Promise<void>) => {
-  const dir = mkdtempSync(join(tmpdir(), "kanten-nativa-"));
+  const dir = mkdtempSync(join(tmpdir(), "ops-nativa-"));
   try { await fn(dir); } finally { rmSync(dir, { recursive: true, force: true }); }
 };
 
@@ -94,7 +94,7 @@ test("nativa: cierre con el envío en vuelo, al reabrir no se pierde ni se dupli
 test("nativa: 60 ciclos de caída y recuperación con escrituras interrumpidas, cero pérdidas y cero duplicados", async () => {
   await conCarpeta(async (dir) => {
     const almacen = conFallos(await abrirAlmacenPlugin(join(dir, "ciclos.db")));
-    const semilla = Number(process.env.KANTEN_SEMILLA ?? 2026);
+    const semilla = Number(process.env.OPS_SEMILLA ?? 2026);
     const b = await crearBanco({ almacen, clave: crearClaveEnAlmacen(almacen, "cola-v1"), semilla, tamLote: 6 });
     const azar = crearAzar(semilla + 77);
     let cola = b.cola;

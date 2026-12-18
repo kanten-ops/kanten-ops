@@ -162,7 +162,7 @@ test("vercel.json despliega el modo público y coincide con vercel.publico.json,
   for (const c of [desplegado, pub]) {
     assert.ok(!claves(c).includes("X-Robots-Tag"));
     assert.ok(!JSON.stringify(c).includes("noindex"));
-    assert.match(c.buildCommand, /KANTEN_PUBLICO=1/);
+    assert.match(c.buildCommand, /OPS_PUBLICO=1/);
   }
   assert.deepEqual(desplegado, pub);
 });
@@ -188,13 +188,13 @@ test("los idiomas del sitemap coinciden con los de src/lib/i18n.ts", () => {
   assert.deepEqual(declarados, IDIOMAS);
 });
 
-test("dirección del sitio: la de KANTEN_URL_SITIO, la de Vercel o ninguna, igual en los dos módulos", () => {
+test("dirección del sitio: la de OPS_URL_SITIO, la de Vercel o ninguna, igual en los dos módulos", () => {
   for (const f of [leerUrlSitio, leerUrlSitioTs]) {
-    assert.equal(f({ KANTEN_URL_SITIO: "https://dominio.es/" }), "https://dominio.es");
+    assert.equal(f({ OPS_URL_SITIO: "https://dominio.es/" }), "https://dominio.es");
     assert.equal(f({ VERCEL_PROJECT_PRODUCTION_URL: "proyecto.vercel.app" }), "https://proyecto.vercel.app");
-    assert.equal(f({ KANTEN_URL_SITIO: "https://a.es", VERCEL_PROJECT_PRODUCTION_URL: "b.vercel.app" }), "https://a.es");
+    assert.equal(f({ OPS_URL_SITIO: "https://a.es", VERCEL_PROJECT_PRODUCTION_URL: "b.vercel.app" }), "https://a.es");
     assert.equal(f({}), null);
-    assert.equal(f({ KANTEN_URL_SITIO: "javascript:alert(1)" }), null);
+    assert.equal(f({ OPS_URL_SITIO: "javascript:alert(1)" }), null);
   }
 });
 
@@ -205,7 +205,7 @@ test("contacto: sin valor por defecto y solo con formato de correo", () => {
   assert.equal(leerContacto("a@b.es?bcc=otro@x.es"), null);
   assert.equal(leerContacto("pilotos@prueba.invalid"), "pilotos@prueba.invalid");
   for (const f of ["src/lib/modo.ts", "scripts/salida.mjs", "scripts/e2e.mjs", "package.json", "next.config.ts"]) {
-    assert.doesNotMatch(readFileSync(join(SITIO, f), "utf8"), /KANTEN_CONTACTO\s*[=:]\s*["']?[\w.+-]+@/, `${f} no debe llevar un correo por defecto`);
+    assert.doesNotMatch(readFileSync(join(SITIO, f), "utf8"), /OPS_CONTACTO\s*[=:]\s*["']?[\w.+-]+@/, `${f} no debe llevar un correo por defecto`);
   }
 });
 

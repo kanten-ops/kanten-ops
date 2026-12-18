@@ -30,7 +30,7 @@ try {
   await foto(p, "31_contrato_dialogo");
   await p.getByRole("button", { name: "Guardar contrato" }).click();
   await p.getByText(/Contrato de Ana Ruiz.*guardado/).waitFor();
-  ok(sql("select count(*) from horario.contrato_horas where worker_ref = (select worker_ref from core.trabajador where id = md5('kanten-e2e:t-ana')::uuid)") === "2", "Contrato: el cambio añade una versión con fecha de efecto (queda el historial)");
+  ok(sql("select count(*) from horario.contrato_horas where worker_ref = (select worker_ref from core.trabajador where id = md5('ops-e2e:t-ana')::uuid)") === "2", "Contrato: el cambio añade una versión con fecha de efecto (queda el historial)");
   await p.getByRole("button", { name: "Cerrar semana" }).click();
   await p.getByText(/cerrada/).waitFor();
   await foto(p, "32_contadores_semana_cerrada");

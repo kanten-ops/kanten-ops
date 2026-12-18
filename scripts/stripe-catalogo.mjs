@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Crea (o reconcilia) en Stripe, en MODO DE PRUEBA, los productos y precios por trabajador del catálogo de
-// cobro de Kanten Ops: lo que define supabase/functions/_shared/cobro/datos_cobro.json para el mercado
+// cobro de OpskrOn: lo que define supabase/functions/_shared/cobro/datos_cobro.json para el mercado
 // elegido (por defecto «es_europa»). Es idempotente:
 //  - cada producto tiene un identificador fijo, de modo que repetir el guion no duplica nada;
 //  - cada precio se busca por su lookup_key; si existe con el mismo importe, moneda, producto, periodicidad
@@ -10,7 +10,7 @@
 // Hay precios periódicos (mensual: mes; anual: año) y de cobro único (la modalidad trienal, que Stripe no
 // puede facturar cada tres años, y los paquetes de instalación).
 // También deja una configuración del portal de cliente (v2: facturas, método de pago y datos del cliente;
-// SIN cancelación, que pasa por Kanten para respetar la permanencia), buscándola por metadata.kanten_config.
+// SIN cancelación, que pasa por OpskrOn para respetar la permanencia), buscándola por metadata.ops_config.
 //
 // Clave: STRIPE_SECRET_KEY (de la cuenta de cobro del mercado). Se niega a ejecutarse con una clave de
 // producción y se detiene si cualquier respuesta trae livemode: true. STRIPE_API_URL permite apuntar a un
@@ -64,7 +64,7 @@ const resultado = { modo: 'prueba', mercado: MERCADO, moneda, productos: {}, pre
 for (const p of productosDelCatalogo(MERCADO)) {
   let r = await api('GET', `/v1/products/${p.id}`);
   if (r.status === 404) {
-    r = await api('POST', '/v1/products', { id: p.id, name: p.nombre, description: p.descripcion, metadata: { kanten_mercado: MERCADO } });
+    r = await api('POST', '/v1/products', { id: p.id, name: p.nombre, description: p.descripcion, metadata: { ops_mercado: MERCADO } });
     resultado.acciones.push(`producto creado ${p.id}`);
   } else if (r.json.name !== p.nombre || r.json.description !== p.descripcion || r.json.active === false) {
     r = await api('POST', `/v1/products/${p.id}`, { name: p.nombre, description: p.descripcion, active: true });
@@ -86,8 +86,8 @@ for (const l of lineas) {
       product: l.producto, currency: moneda, unit_amount: l.centimos, nickname: l.nombre,
       ...(l.intervalo ? { recurring: { interval: l.intervalo } } : {}), tax_behavior: tax,
       lookup_key: l.lookup_key, transfer_lookup_key: 'true',
-      metadata: { kanten_fuente_precio: l.fuente, kanten_tipo: l.tipo },
-    }, `kanten-precio-${l.lookup_key}-${l.centimos}-${l.intervalo ?? 'unico'}-${tax}`);
+      metadata: { ops_fuente_precio: l.fuente, ops_tipo: l.tipo },
+    }, `ops-precio-${l.lookup_key}-${l.centimos}-${l.intervalo ?? 'unico'}-${tax}`);
     if (nuevo.status !== 200) throw new Error(`Precio ${l.lookup_key}: ${JSON.stringify(nuevo.json.error ?? nuevo.json)}`);
     precio = nuevo.json;
     resultado.acciones.push(`${vigente ? 'precio reemplazado' : 'precio creado'} ${l.lookup_key} -> ${precio.id}`);
@@ -96,21 +96,21 @@ for (const l of lineas) {
   resultado.precios[l.lookup_key] = { id: precio.id, producto: l.producto, centimos: precio.unit_amount, moneda: precio.currency, intervalo: l.intervalo, fuente: l.fuente };
 }
 
-// Portal de cliente: facturas, método de pago y datos. La cancelación pasa por Kanten (permanencia).
+// Portal de cliente: facturas, método de pago y datos. La cancelación pasa por OpskrOn (permanencia).
 const configs = await api('GET', '/v1/billing_portal/configurations', { limit: 100 });
-let cfg = (configs.json.data ?? []).find((c) => c.metadata?.kanten_config === 'portal_v2' && c.active);
+let cfg = (configs.json.data ?? []).find((c) => c.metadata?.ops_config === 'portal_v2' && c.active);
 if (!cfg) {
   const c = await api('POST', '/v1/billing_portal/configurations', {
-    name: 'Kanten Ops: portal de cliente',
-    metadata: { kanten_config: 'portal_v2' },
-    business_profile: { headline: 'Kanten Ops: facturación' },
+    name: 'OpskrOn: portal de cliente',
+    metadata: { ops_config: 'portal_v2' },
+    business_profile: { headline: 'OpskrOn: facturación' },
     features: {
       invoice_history: { enabled: true },
       payment_method_update: { enabled: true },
       customer_update: { enabled: true, allowed_updates: ['email', 'address', 'name', 'tax_id'] },
       subscription_cancel: { enabled: false },
     },
-  }, 'kanten-portal-config-v2');
+  }, 'ops-portal-config-v2');
   if (c.status !== 200) throw new Error(`Portal: ${JSON.stringify(c.json.error ?? c.json)}`);
   cfg = c.json;
   resultado.acciones.push(`configuración de portal creada ${cfg.id}`);

@@ -3,7 +3,7 @@
 // Documentos por persona (portal del empleado) y plantillas creadas desde contratos subidos. La empresa
 // sube nóminas en bloque (se emparejan con cada persona por su código de empleado), publica un documento
 // con firma en orden entre varias personas, convierte un contrato en plantilla con marcadores y genera un
-// contrato por persona. Kanten no envía correo: los avisos quedan en la cola de la empresa.
+// contrato por persona. OpskrOn no envía correo: los avisos quedan en la cola de la empresa.
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 import { IcoDescarga, IcoMas } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";

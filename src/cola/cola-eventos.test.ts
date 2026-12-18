@@ -325,8 +325,8 @@ test("los oyentes se enteran de cada cambio y un oyente roto no bloquea", async 
 
 test("200 ciclos de caída y recuperación: cero pérdidas, cero duplicados y cadena íntegra", async () => {
   const almacen = conFallos(crearAlmacenMemoria());
-  // KANTEN_SEMILLA permite repetir la prueba con otras semillas sin tocar el código.
-  const semilla = Number(process.env.KANTEN_SEMILLA ?? 2026);
+  // OPS_SEMILLA permite repetir la prueba con otras semillas sin tocar el código.
+  const semilla = Number(process.env.OPS_SEMILLA ?? 2026);
   const b = await crearBanco({ almacen, semilla, tamLote: 6 });
   const azar = crearAzar(semilla + 2216);
   let cola = b.cola;

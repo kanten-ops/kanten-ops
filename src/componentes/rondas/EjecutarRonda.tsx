@@ -30,7 +30,7 @@ const CLAVE = (id: string) => `ronda-${id}`;
 interface Detectada { metodo: MetodoPunto; texto: string | null; punto: string | null }
 
 function dispositivoVinculado(): string | null {
-  try { const v = localStorage.getItem("kanten.dispositivo"); return v && /^[0-9a-f-]{36}$/.test(v) ? v : null; } catch { return null; }
+  try { const v = localStorage.getItem("ops.dispositivo"); return v && /^[0-9a-f-]{36}$/.test(v) ? v : null; } catch { return null; }
 }
 
 function Ejecutar() {

@@ -8,7 +8,7 @@ select no_plan();
 \ir fixtures/rondas.sql
 \ir fixtures/vectores_sdm.sql
 
-select set_config('kanten.kek_sdm', repeat('00', 32), true);
+select set_config('ops.kek_sdm', repeat('00', 32), true);
 select dispositivos.importar_maestra(tests.id('tenant-a'), 1, (select clave from vec_maestra where tenant = 'a'));
 select dispositivos.importar_maestra(tests.id('tenant-b'), 1, (select clave from vec_maestra where tenant = 'b'));
 insert into dispositivos.placa (id, tenant_id, uid, sede_id, version_maestra, estado, estado_tras_provision) values
@@ -50,7 +50,7 @@ select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.reln
             where n.nspname = 'api' and c.relname like 'ron\_%' and c.relkind = 'v' and coalesce(c.reloptions @> array['security_invoker=true'], false) is not true), 0::bigint,
   'toda vista ron_ es security_invoker');
 select is((select array_agg(p.proname order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-            where n.nspname = 'ron' and has_function_privilege('kanten_borde', p.oid, 'execute') and p.proname = 'borde_leer_punto'), array['borde_leer_punto']::name[],
+            where n.nspname = 'ron' and has_function_privilege('ops_borde', p.oid, 'execute') and p.proname = 'borde_leer_punto'), array['borde_leer_punto']::name[],
   'el servicio de confianza ejecuta la lectura de placa');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname = 'ron' and p.proname = 'borde_leer_punto' and has_function_privilege('authenticated', p.oid, 'execute')), 0::bigint,

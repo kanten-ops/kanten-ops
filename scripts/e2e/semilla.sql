@@ -3,7 +3,7 @@
 -- Dos clientes: «Empresa Piloto Simulada» (A) y «Otra Empresa Simulada» (B), para comprobar que
 -- B no ve nada de A. Contraseña de todas las cuentas de prueba: Prueba-2026!
 
-create function pg_temp.id(p text) returns uuid language sql immutable as $$ select md5('kanten-e2e:' || p)::uuid $$;
+create function pg_temp.id(p text) returns uuid language sql immutable as $$ select md5('ops-e2e:' || p)::uuid $$;
 
 insert into core.tenant (id, nombre) values (pg_temp.id('tenant-a'), 'Empresa Piloto Simulada'),
                                            (pg_temp.id('tenant-b'), 'Otra Empresa Simulada');

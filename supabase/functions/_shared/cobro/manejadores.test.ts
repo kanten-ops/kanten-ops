@@ -69,7 +69,7 @@ function montar(op: {
   const d: Dependencias = {
     usuario: async (t) => (t === null ? null : op.usuario === undefined ? { id: ADMIN, mfa: true } : op.usuario),
     db,
-    secretos: op.secretos ?? { STRIPE_SECRET_KEY: 'sk_test_abc', STRIPE_WEBHOOK_SECRET: SECRETO_WH, KANTEN_APP_URL: 'https://app.ejemplo.test/', KANTEN_COBRO_CRON_SECRET: 'cron-secreto-de-prueba' },
+    secretos: op.secretos ?? { STRIPE_SECRET_KEY: 'sk_test_abc', STRIPE_WEBHOOK_SECRET: SECRETO_WH, OPS_APP_URL: 'https://app.ejemplo.test/', OPS_COBRO_CRON_SECRET: 'cron-secreto-de-prueba' },
     fetchFn,
     ahora: op.ahora === undefined ? undefined : () => op.ahora!,
   };
@@ -78,12 +78,12 @@ function montar(op: {
 
 const sesionStripe = (l: Llamada[]) => l.find((x) => x.ruta === '/v1/checkout/sessions')!;
 
-test('Checkout del plan Completo en mensual: precio kanten_completo_trabajador_mensual y permanencia de 12 meses', async () => {
+test('Checkout del plan Completo en mensual: precio ops_completo_trabajador_mensual y permanencia de 12 meses', async () => {
   const { d, llamadas, dbLlamadas } = montar();
   const res = await crearCheckout('tok', { plan: 'completo', modalidad: 'mensual' }, d);
   assert.equal(res.status, 200);
   const s = sesionStripe(llamadas);
-  assert.equal(s.cuerpo.get('line_items[0][price]'), 'price_kanten_completo_trabajador_mensual');
+  assert.equal(s.cuerpo.get('line_items[0][price]'), 'price_ops_completo_trabajador_mensual');
   assert.equal(s.cuerpo.get('line_items[0][quantity]'), '7');
   assert.equal((res.cuerpo.pedido as { permanencia_meses: number }).permanencia_meses, 12);
   assert.deepEqual(dbLlamadas, ['cliente:cus_NUEVO', `sesion:cs_test_1:completo:mensual:7:${7 * 520}:0`]);
@@ -107,7 +107,7 @@ test('Checkout mensual: cuenta los trabajadores en la base, crea el cliente y ab
   assert.equal(s.cuerpo.get('subscription_data[metadata][tenant_id]'), TENANT);
   assert.equal(s.cuerpo.get('subscription_data[metadata][trabajadores]'), '7');
   assert.equal(s.cuerpo.get('invoice_creation[enabled]'), null);
-  assert.match(s.cab['Idempotency-Key']!, /^kanten-checkout-/);
+  assert.match(s.cab['Idempotency-Key']!, /^ops-checkout-/);
   assert.deepEqual(dbLlamadas, ['cliente:cus_NUEVO', `sesion:cs_test_1:profesional:mensual:7:${7 * 320 + 1900}:0`]);
   assert.equal((res.cuerpo.pedido as { total_recurrente_centimos: number }).total_recurrente_centimos, 7 * 320 + 1900);
 });
@@ -129,7 +129,7 @@ test('Checkout anual con instalación completa: no está bonificada y se cobra a
   const { d, llamadas, sesiones } = montar({ ctx: ctxBase({ trabajadores_activos: 25 }) });
   const res = await crearCheckout('tok', { plan: 'completo', modalidad: 'anual', instalacion: 'completa' }, d);
   assert.equal(res.status, 200);
-  assert.equal(sesionStripe(llamadas).cuerpo.get('line_items[1][price]'), 'price_kanten_instalacion_completa_base');
+  assert.equal(sesionStripe(llamadas).cuerpo.get('line_items[1][price]'), 'price_ops_instalacion_completa_base');
   assert.equal(sesiones[0]!.totalUnico, 39900);
 });
 
@@ -180,7 +180,7 @@ test('Checkout: pedido no válido, suscripción ya vigente, catálogo sin crear 
 });
 
 test('«Cobro sin configurar» cuando faltan la clave o la dirección, sin llamar a Stripe', async () => {
-  const a = montar({ secretos: { STRIPE_WEBHOOK_SECRET: SECRETO_WH, KANTEN_APP_URL: 'https://x.test' } });
+  const a = montar({ secretos: { STRIPE_WEBHOOK_SECRET: SECRETO_WH, OPS_APP_URL: 'https://x.test' } });
   const r1 = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, a.d);
   assert.equal(r1.status, 503);
   assert.equal(r1.cuerpo.error, 'cobro_sin_configurar');
@@ -193,7 +193,7 @@ test('«Cobro sin configurar» cuando faltan la clave o la dirección, sin llama
 });
 
 test('una clave de producción se rechaza y Stripe con livemode true detiene la operación', async () => {
-  const r1 = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, montar({ secretos: { STRIPE_SECRET_KEY: 'sk_live_xyz', KANTEN_APP_URL: 'https://x.test' } }).d);
+  const r1 = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, montar({ secretos: { STRIPE_SECRET_KEY: 'sk_live_xyz', OPS_APP_URL: 'https://x.test' } }).d);
   assert.equal(r1.status, 503);
   assert.match(String(r1.cuerpo.mensaje), /solo trabaja en modo de prueba/);
   const r2 = await crearCheckout('tok', { plan: 'esencial', modalidad: 'mensual' }, montar({ livemode: true }).d);

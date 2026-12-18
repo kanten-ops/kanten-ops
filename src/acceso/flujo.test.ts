@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { comprobarAcceso } from "./flujo.ts";
-import type { ClienteKanten } from "../lib/supabase.ts";
+import type { ClienteOps } from "../lib/supabase.ts";
 
 // Cliente falso: solo responde a rpc("mi_acceso").
-function cliente(acceso: unknown): ClienteKanten {
+function cliente(acceso: unknown): ClienteOps {
   return {
     rpc: async (nombre: string) => (nombre === "mi_acceso" ? { data: acceso, error: null } : { data: null, error: { message: "no existe", code: "PGRST202" } }),
     auth: { getSession: async () => ({ data: { session: { access_token: "t" } } }) },
-  } as unknown as ClienteKanten;
+  } as unknown as ClienteOps;
 }
 
 test("un usuario de plataforma sin empresa (mi_acceso devuelve solo sin_rol) sigue sin acceso que gestionar", async () => {

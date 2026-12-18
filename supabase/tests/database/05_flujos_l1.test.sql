@@ -25,8 +25,8 @@ begin
   reset role;
   perform set_config('request.jwt.claims', jsonb_build_object(
     'sub', tests.id('user-' || p_user), 'role', 'authenticated', 'aal', p_aal,
-    'exp', extract(epoch from now())::bigint + 3600, 'kanten_tenant_id', tests.id('tenant-' || p_t), 'kanten_rol', p_rol,
-    'kanten_sedes', jsonb_build_array(tests.id('sede-' || p_t || '1')))::text, true);
+    'exp', extract(epoch from now())::bigint + 3600, 'ops_tenant_id', tests.id('tenant-' || p_t), 'ops_rol', p_rol,
+    'ops_sedes', jsonb_build_array(tests.id('sede-' || p_t || '1')))::text, true);
   set local role authenticated;
 end $$;
 
@@ -88,13 +88,13 @@ select is(
     where n.nspname in ('l1', 'l4') and p.polcmd <> 'r'), 0::bigint, 'las políticas de l1 y l4 son solo de lectura');
 select is(
   (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace,
-          unnest(array['anon', 'authenticated', 'service_role', 'kanten_borde']) r,
+          unnest(array['anon', 'authenticated', 'service_role', 'ops_borde']) r,
           unnest(array['insert', 'update', 'delete', 'truncate']) p
     where n.nspname in ('l1', 'l4') and c.relkind in ('r', 'p') and has_table_privilege(r, c.oid, p)),
   0::bigint, 'ningún rol de la API escribe directamente en l1 ni en l4');
 select is(
   (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace,
-          unnest(array['anon', 'service_role', 'kanten_borde']) r
+          unnest(array['anon', 'service_role', 'ops_borde']) r
     where n.nspname in ('l1', 'l4') and c.relkind in ('r', 'p') and has_table_privilege(r, c.oid, 'select')),
   0::bigint, 'anon, service_role y el rol de borde no leen l1 ni l4');
 select is((select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
@@ -108,7 +108,7 @@ select is((select string_agg(p.proname, ',' order by p.proname) from pg_proc p j
   'la API ejecuta exactamente catorce funciones de l4');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname in ('l1', 'l4') and (has_function_privilege('anon', p.oid, 'execute')
-                  or has_function_privilege('service_role', p.oid, 'execute') or has_function_privilege('kanten_borde', p.oid, 'execute'))),
+                  or has_function_privilege('service_role', p.oid, 'execute') or has_function_privilege('ops_borde', p.oid, 'execute'))),
   0::bigint, 'anon, service_role y el rol de borde no ejecutan ninguna función de l1 ni de l4');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname in ('l1', 'l4') and p.prokind = 'f'
@@ -163,7 +163,7 @@ select ok((l1.publicar_politica('{"valores": {"retencion_evento_anios": 3}}')) -
 select ok((l1.publicar_politica('{"valores": {"biometria": "si"}}')) -> 'errores' ? 'biometria: tipo',
   'L1-F-21 (D-FICH-01): la biometría del teléfono es una opción del cliente, pero con el tipo equivocado se rechaza');
 select ok((l1.publicar_politica('{"valores": {"metodos_permitidos": ["nfc_sdm", "biometria"]}}')) -> 'errores' ? 'metodos_permitidos: valor_no_permitido',
-  'L1-F-33 (D-FICH-01): un método que Kanten no implementa se rechaza');
+  'L1-F-33 (D-FICH-01): un método que OpskrOn no implementa se rechaza');
 select ok((l1.publicar_politica('{"valores": {"posicion_continua": true}}')) -> 'errores' ? 'posicion_continua: fijo_en_plataforma',
   'L1-S-31: activar la posición continua se rechaza');
 select ok((l1.publicar_politica('{"valores": {"categorias_salida": ["personal", "cita_medica"]}}')) -> 'errores' ? 'categorias_salida: valor_prohibido',
@@ -729,7 +729,7 @@ select is((select worker_ref from l4.celda_borrador where id = tests.v('t_z')::u
 select is(tests.n_auditoria('a', 'cuadrante.intercambio'), 1::bigint, 'el intercambio queda en la auditoría');
 select is((select count(*) from l4.cuadrante_version v where v.prev_hash <> coalesce(
             (select w.hash from l4.cuadrante_version w where w.cuadrante_id = v.cuadrante_id and w.numero = v.numero - 1),
-            sha256(convert_to('KANTEN-CUADRANTE-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(v.tenant_id)
+            sha256(convert_to('OPS-CUADRANTE-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(v.tenant_id)
                    || ledger.uuid_bytes(v.cuadrante_id)))), 0::bigint, 'las cuatro versiones forman una cadena sin huecos');
 
 -- ===========================================================================================
@@ -960,12 +960,12 @@ insert into core.trabajador (id, tenant_id, sede_id) values (tests.id('tr-pre'),
 select tests.fichar('a', 'tr-pre', 'entrada', now() - interval '20 hours', 'pre_in');
 select tests.actuar('supervisor', 'a');
 select is((tests.forjar('salida_automatica', 'tr-pre', tests.ev('pre_in'), now() - interval '7 hours', 'p1',
-  md5('kanten-cierre:' || tests.ev('pre_in')::text)::uuid)) ->> 'estado', 'creado', 'A1: alguien se adelanta con el identificador previsible del cierre');
+  md5('ops-cierre:' || tests.ev('pre_in')::text)::uuid)) ->> 'estado', 'creado', 'A1: alguien se adelanta con el identificador previsible del cierre');
 select tests.como('operario2-a', 'operario', 'a');
 insert into tests.k values ('c_pre', l1.proponer_correccion(tests.wr('tr-a3'), 'anadir_entrada', null,
   tests.t0() - interval '5 days' + interval '8 hours', 'olvido')::text);
 select is((tests.forjar('correccion.anadir_entrada', 'tr-a3', null, tests.t0() - interval '5 days' + interval '8 hours', 'p2',
-  md5('kanten-correccion:' || (tests.v('c_pre')::jsonb ->> 'id'))::uuid)) ->> 'estado', 'creado',
+  md5('ops-correccion:' || (tests.v('c_pre')::jsonb ->> 'id'))::uuid)) ->> 'estado', 'creado',
   'A1: y con el de la corrección que acaba de proponer');
 reset role;
 select is((l1.revisar_jornadas(tests.id('tenant-a'), now())) ->> 'cierres', '1', 'A1: la revisión cierra igualmente la jornada abierta');

@@ -1,4 +1,4 @@
-// Piezas que todavía no existen en Kanten Ops y que aparecen en las capturas de Bizneo y Kronjop (ESTUDIO_CAPTURAS_COMPETENCIA.md, referencias por la hora
+// Piezas que todavía no existen en OpskrOn y que aparecen en las capturas de Bizneo y Kronjop (ESTUDIO_CAPTURAS_COMPETENCIA.md, referencias por la hora
 // de la captura) o que la interfaz nueva necesita. «Con qué se haría» dice qué librería permisiva o qué piezas existentes se montarían. Texto propio.
 export interface PiezaFalta { nombre: string; paraQue: string; fuente: string; conQue: string }
 
@@ -13,7 +13,7 @@ export const PIEZAS_FALTAN: readonly PiezaFalta[] = [
   { nombre: "Organigrama", paraQue: "Ver personas, departamentos y obras con su responsable y detectar a quien no tiene.", fuente: "Bizneo 18.00.17 y 18.00.24; Kronjop 18.09.32; brecha 17", conQue: "Sin pieza hecha. Se montaría con Card y Avatar sobre un árbol; librería de diagramas por decidir." },
   { nombre: "Mapa de calor", paraQue: "Ver por día y hora dónde se concentran retrasos o ausencias.", fuente: "Bizneo 18.01.18", conQue: "Rejilla propia con la paleta de gráficos; Recharts no trae mapa de calor." },
   { nombre: "Constructor de informes y gráficos", paraQue: "Que cada empresa elija campos y cree su propio informe o indicador.", fuente: "Bizneo 18.01.04, 18.01.10 y 18.01.16; brecha 20", conQue: "TablaDatos y los gráficos ya existen; falta la pantalla de elegir campos y guardar el informe." },
-  { nombre: "Consulta en lenguaje natural que devuelve un gráfico", paraQue: "Preguntar «¿cuántas horas extra hubo en marzo?» y ver la respuesta como gráfico.", fuente: "Bizneo 18.01.04", conQue: "Asistente propio de Kanten más los gráficos; sujeto a la política de IA que no evalúa personas." },
+  { nombre: "Consulta en lenguaje natural que devuelve un gráfico", paraQue: "Preguntar «¿cuántas horas extra hubo en marzo?» y ver la respuesta como gráfico.", fuente: "Bizneo 18.01.04", conQue: "Asistente propio de OpskrOn más los gráficos; sujeto a la política de IA que no evalúa personas." },
   { nombre: "Línea de tiempo e historial de cambios", paraQue: "Mostrar quién cambió qué y cuándo en una ficha, un turno o un documento.", fuente: "Bizneo 17.59.59 y 18.01.37; Kronjop 18.03.10", conQue: "Item y Separator sobre los registros inalterables del libro." },
   { nombre: "Pasos numerados (stepper)", paraQue: "Explicar un flujo en cuatro verbos (solicita, revisa, aprueba, actualiza) y como estado vacío de cada pantalla.", fuente: "Kronjop 18.04.10 y 18.05.46", conQue: "Sin pieza hecha. Se monta con Badge y Separator." },
   { nombre: "Selector de método por puesto", paraQue: "Pestañas que dicen para quién sirve cada método de fichaje y qué exigen.", fuente: "Kronjop 18.02.54 a 18.07.24", conQue: "Tabs y Card ya existen; falta la pantalla en Métodos de fichaje." },

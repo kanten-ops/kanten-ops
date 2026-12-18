@@ -3,7 +3,7 @@
 // @simplewebauthn/server (MIT, Matthew Miller) para generar y verificar; aquí solo se conecta con
 // las funciones passkey_* del esquema api, que ejecuta únicamente el rol de servicio.
 //
-// Qué recibe Kanten: el reto firmado, la clave pública y el contador. La huella o el rostro que
+// Qué recibe OpskrOn: el reto firmado, la clave pública y el contador. La huella o el rostro que
 // desbloquean la llave no salen nunca del teléfono; solo llega el bit «verificación de usuario».
 
 export interface Deps {

@@ -5,7 +5,7 @@
 import { chromium, contexto, entrar, foto, ok, resultados, sql } from "./comun.mjs";
 import { cuentaMas, cuentaMenu, irMas } from "../menu.mjs";
 
-const T = "md5('kanten-e2e:tenant-a')::uuid";
+const T = "md5('ops-e2e:tenant-a')::uuid";
 const EXTRA = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia"];
 const fijarModulos = (activos) => {
   sql(`delete from core.modulo_tenant where tenant_id = ${T} and modulo in (${EXTRA.map((m) => `'${m}'`).join(",")})`);

@@ -14,7 +14,7 @@ async function conServidor(opciones, cuerpo) {
   const { server, stats, vistos } = crearServidor(opciones);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'kanten-1-4-'));
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'ops-1-4-'));
   try { await cuerpo({ base, stats, vistos, dir }); } finally {
     server.closeAllConnections?.(); await new Promise((r) => server.close(r)); await rm(dir, { recursive: true, force: true });
   }

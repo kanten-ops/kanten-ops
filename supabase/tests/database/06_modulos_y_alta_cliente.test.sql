@@ -14,7 +14,7 @@ select no_plan();
 -- ---------------------------------------------------------------------------------------------
 create table tests.k (n text primary key, v text);
 grant select, insert, update on tests.k to public;
-grant usage on schema tests to kanten_borde;
+grant usage on schema tests to ops_borde;
 
 create function tests.v(p text) returns text language sql stable security definer as $$ select v from tests.k where n = p $$;
 create function tests.t0() returns timestamptz language sql stable as $$ select date_trunc('day', now()) $$;
@@ -46,13 +46,13 @@ end $$;
 create function tests.puerta(p_sql text) returns boolean language sql as $$
   select tests.intento(p_sql) like '42501: Módulo no contratado: %' $$;
 
--- Como la función de borde: rol kanten_borde, sin claims de usuario.
+-- Como la función de borde: rol ops_borde, sin claims de usuario.
 create function tests.borde(p_sql text) returns text language plpgsql as $$
 declare r text;
 begin
   reset role;
   perform set_config('request.jwt.claims', '', true);
-  set local role kanten_borde;
+  set local role ops_borde;
   r := tests.intento(p_sql);
   reset role;
   return r;
@@ -254,12 +254,12 @@ select tests.actuar('superadmin', 'a', 'aal2', extract(epoch from now())::bigint
 select throws_ok(tests.alta_sql(), '42501', null, 'ni con el token caducado');
 select tests.sin_sesion();
 select throws_ok(tests.alta_sql(), '42501', null, 'ni una sesión sin claims');
-select tests.con_claims(tests.id('user-huerfano'), '{"kanten_rol": "superadmin"}');
+select tests.con_claims(tests.id('user-huerfano'), '{"ops_rol": "superadmin"}');
 select throws_ok(tests.alta_sql(), '42501', 'Solo un superadministrador de plataforma con segundo factor',
   'un claim de superadministrador sin fila en la tabla de roles no basta');
-select tests.con_claims(tests.id('user-admin_tenant-a'), '{"kanten_rol": "superadmin"}');
+select tests.con_claims(tests.id('user-admin_tenant-a'), '{"ops_rol": "superadmin"}');
 select throws_ok(tests.alta_sql(), '42501', null, 'ni el de un administrador de cliente que se declara superadministrador');
-select tests.con_claims(tests.id('user-superadmin'), jsonb_build_object('kanten_rol', 'superadmin', 'kanten_tenant_id', tests.id('tenant-a')));
+select tests.con_claims(tests.id('user-superadmin'), jsonb_build_object('ops_rol', 'superadmin', 'ops_tenant_id', tests.id('tenant-a')));
 select throws_ok(tests.alta_sql(), '42501', null, 'ni un superadministrador con un cliente en el claim');
 select tests.con_claims(tests.id('user-superadmin'), '{}');
 select throws_ok(tests.alta_sql(), '42501', 'Solo un superadministrador de plataforma con segundo factor',
@@ -411,7 +411,7 @@ select throws_ok(format($$select plataforma.activar_modulo(%L, 'cuadrantes', 'TI
 select tests.actuar('superadmin', 'a', 'aal1');
 select throws_ok(format($$select plataforma.desactivar_modulo(%L, 'cuadrantes', 'TICKET-1')$$, tests.id('tenant-a')),
   '42501', null, 'ni el superadministrador sin segundo factor');
-select tests.con_claims(tests.id('user-huerfano'), '{"kanten_rol": "superadmin"}');
+select tests.con_claims(tests.id('user-huerfano'), '{"ops_rol": "superadmin"}');
 select throws_ok(format($$select plataforma.desactivar_modulo(%L, 'cuadrantes', 'TICKET-1')$$, tests.id('tenant-a')),
   '42501', null, 'ni un claim de superadministrador sin fila de rol');
 select tests.anonimo();
@@ -499,7 +499,7 @@ insert into tests.k values ('p1', l1.emitir_pase(tests.id('sede-a1'), 8, 'suplen
 select is(tests.v('p1')::jsonb ->> 'estado', 'emitido', 'y emite un pase');
 reset role;
 -- Placas: una provisionada por la vía del borde y otra puesta en reserva para la prueba.
-select set_config('kanten.kek_sdm', repeat('00', 32), true);
+select set_config('ops.kek_sdm', repeat('00', 32), true);
 insert into tests.k values ('prov', tests.borde(format($$insert into tests.k values ('prov_r',
   dispositivos.borde_provision_claves(%L, true, '\x04c10000000001', %L)::text)$$, tests.id('user-admin_tenant-a'), tests.id('sede-a1'))));
 select is(tests.v('prov'), 'ok', 'el borde provisiona una placa de A con el módulo encendido');
@@ -547,8 +547,8 @@ begin
     return tests.borde(l.sql);
   end if;
   if l.rol = 'operario2' then
-    perform tests.con_claims(tests.id('user-operario2-a'), jsonb_build_object('kanten_tenant_id', tests.id('tenant-a'),
-      'kanten_rol', 'operario', 'kanten_sedes', jsonb_build_array(tests.id('sede-a1'))));
+    perform tests.con_claims(tests.id('user-operario2-a'), jsonb_build_object('ops_tenant_id', tests.id('tenant-a'),
+      'ops_rol', 'operario', 'ops_sedes', jsonb_build_array(tests.id('sede-a1'))));
   else
     perform tests.actuar(l.rol, p_t);
   end if;
@@ -676,7 +676,7 @@ select throws_ok($$insert into plataforma.alta (tenant_id, referencia) values (a
 reset role;
 insert into auth.users (id, email) values (tests.id('user-operario-nuevo'), 'operario-nuevo@prueba.invalid');
 insert into core.rol_usuario (user_id, tenant_id, rol) values (tests.id('user-operario-nuevo'), tests.nuevo(), 'operario');
-select tests.con_claims(tests.id('user-operario-nuevo'), jsonb_build_object('kanten_tenant_id', tests.nuevo(), 'kanten_rol', 'operario'));
+select tests.con_claims(tests.id('user-operario-nuevo'), jsonb_build_object('ops_tenant_id', tests.nuevo(), 'ops_rol', 'operario'));
 select is((select count(*) from plataforma.alta), 0::bigint, 'un operario del cliente nuevo no lee la referencia de su contrato');
 select tests.actuar('admin_tenant', 'a');
 select is((select count(*) from plataforma.alta), 0::bigint, 'A no ve el alta de ningún otro cliente');
@@ -728,8 +728,8 @@ select is(tests.n_aud(tests.id('tenant-b'), 'plataforma.desactivar_modulo') + te
 
 -- Aprobar una oferta publica una versión del cuadrante: exige los dos módulos (D-087).
 insert into tests.k select 'o2', id::text from l4.oferta where tenant_id = tests.id('tenant-a') and turno_ref = tests.v('turno2')::uuid;
-select tests.con_claims(tests.id('user-operario2-a'), jsonb_build_object('kanten_tenant_id', tests.id('tenant-a'),
-  'kanten_rol', 'operario', 'kanten_sedes', jsonb_build_array(tests.id('sede-a1'))));
+select tests.con_claims(tests.id('user-operario2-a'), jsonb_build_object('ops_tenant_id', tests.id('tenant-a'),
+  'ops_rol', 'operario', 'ops_sedes', jsonb_build_array(tests.id('sede-a1'))));
 select is((l4.aceptar_oferta(tests.v('o2')::uuid)) ->> 'estado', 'aceptada', 'otra persona acepta la segunda oferta');
 select tests.actuar('superadmin', 'a');
 select is((plataforma.desactivar_modulo(tests.id('tenant-a'), 'cuadrantes', 'PRUEBA-OFERTAS')) ->> 'estado', 'desactivado',
@@ -744,8 +744,8 @@ select is(tests.puerta(format($$select l4.decidir_oferta(%L, 'rechazada')$$, tes
 reset role;
 select is((select count(*) from l4.cuadrante_version where tenant_id = tests.id('tenant-a')), tests.v('versiones')::bigint,
   'y no se creó ninguna versión del cuadrante');
-select tests.con_claims(tests.id('user-operario-a'), jsonb_build_object('kanten_tenant_id', tests.id('tenant-a'),
-  'kanten_rol', 'operario', 'kanten_sedes', jsonb_build_array(tests.id('sede-a1'))));
+select tests.con_claims(tests.id('user-operario-a'), jsonb_build_object('ops_tenant_id', tests.id('tenant-a'),
+  'ops_rol', 'operario', 'ops_sedes', jsonb_build_array(tests.id('sede-a1'))));
 select is(tests.puerta(format($$select l4.ofrecer_turno(%L, 'cesion')$$, tests.v('turno1'))), false,
   'ofrecer no publica nada y sigue abierto con solo ofertas_turno');
 select tests.actuar('superadmin', 'a');

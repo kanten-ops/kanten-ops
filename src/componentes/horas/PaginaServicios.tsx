@@ -216,7 +216,7 @@ function FormFacturado({ s, moneda, onCerrar, onHecho }: { s: Servicio; moneda: 
   return (
     <Dialogo titulo={`Facturado de ${s.nombre}`} onCerrar={onCerrar}>
       <form className="pila" onSubmit={(e) => void guardar(e)}>
-        <p className="suave">Importe que has facturado a este cliente por el servicio en un mes. Sirve para comparar el coste de personal con las ventas; Kanten no lo verifica.</p>
+        <p className="suave">Importe que has facturado a este cliente por el servicio en un mes. Sirve para comparar el coste de personal con las ventas; OpskrOn no lo verifica.</p>
         <div className="cuadricula-2">
           <div className="campo"><label htmlFor="hf-mes">Mes</label><input id="hf-mes" type="month" required value={f.mes} onChange={(e) => setF({ ...f, mes: e.target.value })} /></div>
           <div className="campo"><label htmlFor="hf-importe">Importe facturado ({moneda})</label><input id="hf-importe" type="number" min={0} step="0.01" value={f.importe} onChange={(e) => setF({ ...f, importe: e.target.value })} /></div>

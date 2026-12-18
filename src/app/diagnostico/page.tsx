@@ -3,9 +3,9 @@ import EstadoRed from "@/componentes/EstadoRed";
 import PanelCola from "@/componentes/PanelCola";
 import PanelPruebasMovil from "@/componentes/PanelPruebasMovil";
 
-// KANTEN_BUILD=app compila la exportación estática que empaqueta Capacitor (paso 1 de la nota
-// T_apps_nativas): «Kanten», el estado de la red y, desde el paso 2, la cola sin red de prueba. Se lee al compilar, no en el dispositivo.
-const esContenedor = process.env.KANTEN_BUILD === "app";
+// OPS_BUILD=app compila la exportación estática que empaqueta Capacitor (paso 1 de la nota
+// T_apps_nativas): «OpskrOn», el estado de la red y, desde el paso 2, la cola sin red de prueba. Se lee al compilar, no en el dispositivo.
+const esContenedor = process.env.OPS_BUILD === "app";
 
 export default async function HomePage() {
   if (esContenedor) {

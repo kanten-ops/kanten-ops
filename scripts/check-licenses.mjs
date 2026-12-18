@@ -106,7 +106,7 @@ function cargarInventario() {
   if (i !== -1 && process.argv[i + 1]) {
     return JSON.parse(readFileSync(process.argv[i + 1], "utf8"));
   }
-  const dir = mkdtempSync(join(tmpdir(), "kanten-licencias-"));
+  const dir = mkdtempSync(join(tmpdir(), "ops-licencias-"));
   const salida = join(dir, "inventario.json");
   try {
     execFileSync(

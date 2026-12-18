@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Recorrido de extremo a extremo en navegador real (Chromium con Playwright) de pausas e incidencias del día, contra la app de Next
-// (3910), el servidor simulado (54910) y la base pau_kanten del PostgreSQL propio (55220) que levanta scripts/e2e-pausas/entorno.sh.
+// (3910), el servidor simulado (54910) y la base pau_ops del PostgreSQL propio (55220) que levanta scripts/e2e-pausas/entorno.sh.
 // Datos sintéticos. Una línea PASA o FALLA por comprobación y capturas a deviceScaleFactor 2 en el directorio de salida.
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
@@ -15,7 +15,7 @@ const SALIDA = process.env.E2E_CAPTURAS ?? "/tmp/claude-0/s/079110742797/scratch
 const CLAVE = "Prueba-2026!";
 const PSQL = "/usr/lib/postgresql/16/bin/psql";
 mkdirSync(SALIDA, { recursive: true });
-const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "127.0.0.1", "-p", process.env.E2E_PG_PORT ?? "55220", "-U", "postgres", "-d", process.env.E2E_DB ?? "pau_kanten", "-c", c], { encoding: "utf8" }).trim();
+const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "127.0.0.1", "-p", process.env.E2E_PG_PORT ?? "55220", "-U", "postgres", "-d", process.env.E2E_DB ?? "pau_ops", "-c", c], { encoding: "utf8" }).trim();
 let fallos = 0;
 const ok = (cond, texto) => { if (!cond) fallos++; console.log(`${cond ? "PASA " : "FALLA"} ${texto}`); };
 const foto = (page, nombre, completa = false) => page.screenshot({ path: join(SALIDA, `${nombre}.png`), fullPage: completa });

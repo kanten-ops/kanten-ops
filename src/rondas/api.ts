@@ -2,11 +2,11 @@
 // función de borde «ronda-lectura» (clave de envoltura de las placas), y el cliente de la superficie pública.
 import { createClient } from "@supabase/supabase-js";
 import { ErrorApi } from "../lib/api.ts";
-import { configuracionSupabase, type ClienteKanten } from "../lib/supabase.ts";
+import { configuracionSupabase, type ClienteOps } from "../lib/supabase.ts";
 import type { InformePublico } from "./tipos.ts";
 
 /** Llama a una función de borde con la sesión de la persona. Sin red lanza un error «sin conexión» y la bandeja la reintenta. */
-export async function llamarFuncion<T>(cliente: ClienteKanten, nombre: string, cuerpo: Record<string, unknown>): Promise<T> {
+export async function llamarFuncion<T>(cliente: ClienteOps, nombre: string, cuerpo: Record<string, unknown>): Promise<T> {
   const c = configuracionSupabase();
   if (!c) throw new ErrorApi("La aplicación no está configurada.");
   const { data } = await cliente.auth.getSession();

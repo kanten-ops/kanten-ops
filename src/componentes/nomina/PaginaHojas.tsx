@@ -2,7 +2,7 @@
 
 // Hojas de horas firmables, vistas por la empresa: crear tandas por semana o mes, enviar, seguir el
 // estado de cada una (borrador, enviada, vista, firmada, rechazada, anulada), recordatorios, PDF y
-// verificación del sello. Kanten no envía correo: los avisos van a la cola de la empresa.
+// verificación del sello. OpskrOn no envía correo: los avisos van a la cola de la empresa.
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 import { IcoDescarga, IcoMas } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";
@@ -196,7 +196,7 @@ function DialogoTanda({ onCerrar, onHecho }: { onCerrar: () => void; onHecho: (m
               })}
             </tbody></table>
           </div>
-          <span className="ayuda">El correo es opcional: sin él, la hoja y sus recordatorios se ven en la app de la persona. Con él, los avisos quedan en la cola de avisos de tu empresa (Kanten no envía nada).</span>
+          <span className="ayuda">El correo es opcional: sin él, la hoja y sus recordatorios se ven en la app de la persona. Con él, los avisos quedan en la cola de avisos de tu empresa (OpskrOn no envía nada).</span>
         </fieldset>
         <div className="campo"><label htmlFor="ta-m">Mensaje para la persona (opcional)</label><input id="ta-m" maxLength={1000} value={mensaje} onChange={(e) => setMensaje(e.target.value)} /></div>
         <label className="fila"><input type="checkbox" checked={enviar} onChange={(e) => setEnviar(e.target.checked)} /> Enviar ahora (si no, quedan en borrador)</label>

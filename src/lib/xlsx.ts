@@ -1,4 +1,4 @@
-// ÚNICO lector y escritor de hojas de cálculo .xlsx de Kanten Ops (inventario, nómina e informe de horas). Lector y escritor mínimo de hojas de cálculo .xlsx (Office Open XML) sin dependencias: un ZIP con partes
+// ÚNICO lector y escritor de hojas de cálculo .xlsx de OpskrOn (inventario, nómina e informe de horas). Lector y escritor mínimo de hojas de cálculo .xlsx (Office Open XML) sin dependencias: un ZIP con partes
 // XML. La lectura descomprime con DecompressionStream (navegador y Node 18 o posterior), de modo que el
 // inventario se importa sin red y sin añadir una librería de cientos de kilobytes a la app. La escritura
 // guarda las partes sin comprimir (método 0), que Excel, LibreOffice y Google Hojas abren sin problema.

@@ -1,25 +1,25 @@
 {
-  "_nota": "Fuentes de la biblioteca de plataforma. La licencia se leyó en la propia web del organismo el 2026-12-17 (fecha_consulta). El texto de cada procedimiento es un resumen redactado por Kanten en español, no el texto oficial.",
+  "_nota": "Fuentes de la biblioteca de plataforma. La licencia se leyó en la propia web del organismo el 2026-12-17 (fecha_consulta). El texto de cada procedimiento es un resumen redactado por OpskrOn en español, no el texto oficial.",
   "licencias": {
     "insst": {
       "organismo": "Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), España",
       "licencia": "Reutilización autorizada, comercial y no comercial, con cita de la fuente, sin desnaturalizar el sentido y sin sugerir respaldo del INSST (aviso legal del INSST)",
       "licencia_url": "https://www.insst.es/informacion-general/aviso-legal",
-      "atribucion": "Origen de los datos: Instituto Nacional de Seguridad y Salud en el Trabajo. Resumen y adaptación de Kanten; el INSST no respalda este resumen.",
-      "nota": "Las NTP más antiguas añaden en su pie «Se autoriza su reproducción sin ánimo de lucro citando la fuente». Kanten no reproduce el texto, solo lo resume; un abogado debe confirmar la compatibilidad antes del piloto. Las NTP son guías de buenas prácticas y su fecha de edición puede dejarlas desfasadas."
+      "atribucion": "Origen de los datos: Instituto Nacional de Seguridad y Salud en el Trabajo. Resumen y adaptación de OpskrOn; el INSST no respalda este resumen.",
+      "nota": "Las NTP más antiguas añaden en su pie «Se autoriza su reproducción sin ánimo de lucro citando la fuente». OpskrOn no reproduce el texto, solo lo resume; un abogado debe confirmar la compatibilidad antes del piloto. Las NTP son guías de buenas prácticas y su fecha de edición puede dejarlas desfasadas."
     },
     "hse": {
       "organismo": "Health and Safety Executive (HSE), Reino Unido",
       "licencia": "Open Government Licence v3.0 (material de la Corona reutilizable gratis en cualquier formato, excepto logotipos e imágenes de terceros)",
       "licencia_url": "https://www.hse.gov.uk/help/copyright.htm",
-      "atribucion": "Contains public sector information published by the Health and Safety Executive and licensed under the Open Government Licence. Resumen en español redactado por Kanten; HSE no lo ha revisado ni lo respalda.",
+      "atribucion": "Contains public sector information published by the Health and Safety Executive and licensed under the Open Government Licence. Resumen en español redactado por OpskrOn; HSE no lo ha revisado ni lo respalda.",
       "nota": "El logotipo del HSE y algunas imágenes o multimedia de terceros no se reutilizan. La normativa citada por el HSE es británica."
     },
     "osha": {
       "organismo": "Occupational Safety and Health Administration (OSHA), Departamento de Trabajo de EE. UU.",
       "licencia": "Obra del gobierno federal de EE. UU.: dominio público en general, sin implicar respaldo; algunas imágenes o textos de terceros pueden estar protegidos (página de derechos de autor del Departamento de Trabajo)",
       "licencia_url": "https://www.dol.gov/general/aboutdol/copyright",
-      "atribucion": "Fuente: OSHA (U.S. Department of Labor). Resumen en español redactado por Kanten; OSHA no lo respalda.",
+      "atribucion": "Fuente: OSHA (U.S. Department of Labor). Resumen en español redactado por OpskrOn; OSHA no lo respalda.",
       "nota": "La licencia se leyó en la página de derechos de autor del Departamento de Trabajo, que no nombra a OSHA de forma expresa. La normativa citada es de EE. UU."
     }
   },

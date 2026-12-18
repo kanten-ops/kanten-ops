@@ -448,7 +448,7 @@ $$;
 create function l1.id_cierre(p_tenant uuid, p_entrada uuid) returns uuid
 language sql stable security definer set search_path = pg_catalog, pg_temp
 as $$
-  select substr(encode(sha256(x.sal || convert_to('kanten-cierre:' || p_entrada::text, 'UTF8')), 'hex'), 1, 32)::uuid
+  select substr(encode(sha256(x.sal || convert_to('ops-cierre:' || p_entrada::text, 'UTF8')), 'hex'), 1, 32)::uuid
     from secure.sal_eventos_servidor x where x.tenant_id = p_tenant
 $$;
 
@@ -860,7 +860,7 @@ create function l1.num(p_pol jsonb, p_k text) returns numeric
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$ select (p_pol -> 'valores' ->> p_k)::numeric $$;
 
--- Plantilla de plataforma: interna, la publica Kanten con un guion auditado (recorte 6 del plan).
+-- Plantilla de plataforma: interna, la publica OpskrOn con un guion auditado (recorte 6 del plan).
 -- Revisar un suelo con evidencia (D-059) es publicar otra versión, que se impone desde su fecha.
 -- M7 (D-073): las versiones entran en orden. Una versión nueva no tiene vigencia pasada ni anterior
 -- a la de otra versión de la misma plantilla; la única excepción es la semilla de esta migración,
@@ -895,7 +895,7 @@ begin
   if cardinality(e) > 0 then
     raise exception 'Plantilla no válida: %', array_to_string(e[1:5], '; ') using errcode = '22023';
   end if;
-  perform pg_advisory_xact_lock(hashtextextended('kanten-plantilla:' || p_plantilla, 0));
+  perform pg_advisory_xact_lock(hashtextextended('ops-plantilla:' || p_plantilla, 0));
   if exists (select 1 from l1.politica_version v where v.nivel = 'plataforma') then
     if p_valid_from is null or p_valid_from < now() then
       raise exception 'Una plantilla nueva no tiene vigencia pasada' using errcode = '22023';
@@ -1409,7 +1409,7 @@ begin
       v_avisos := v_avisos || jsonb_build_object('aviso', 'ausencia_choca_turno', 'turno_ref', t.turno_ref,
                                                  'inicio', t.inicio, 'fin', t.fin);
       perform l1.alertar(p_tenant, t.sede_id, a.worker_ref, 'ausencia_choca_turno',
-                         md5('kanten-choque:' || a.id::text || ':' || t.turno_ref::text)::uuid,
+                         md5('ops-choque:' || a.id::text || ':' || t.turno_ref::text)::uuid,
                          jsonb_build_object('ausencia_id', a.id, 'turno_ref', t.turno_ref));
     end if;
   end loop;
@@ -1906,7 +1906,7 @@ begin
    where v.tenant_id = p_tenant and v.cuadrante_id = p_cuadrante order by v.numero desc limit 1;
   if v_num is null then
     v_num := 0;
-    v_prev := sha256(convert_to('KANTEN-CUADRANTE-V1-GENESIS', 'UTF8') || '\x00'::bytea
+    v_prev := sha256(convert_to('OPS-CUADRANTE-V1-GENESIS', 'UTF8') || '\x00'::bytea
                      || ledger.uuid_bytes(p_tenant) || ledger.uuid_bytes(p_cuadrante));
   end if;
   v_num := v_num + 1;
@@ -1914,7 +1914,7 @@ begin
                     encode(ledger.micros((x ->> 'inicio')::timestamptz), 'hex'), encode(ledger.micros((x ->> 'fin')::timestamptz), 'hex')),
                     ';' order by x ->> 'turno_ref'), '')
     into v_cont from jsonb_array_elements(p_turnos) x;
-  v_hash := sha256(convert_to('KANTEN-CUADRANTE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)
+  v_hash := sha256(convert_to('OPS-CUADRANTE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)
     || ledger.uuid_bytes(p_cuadrante) || int4send(v_num) || v_prev || ledger.micros(v_t) || ledger.opt_uuid(p_actor)
     || ledger.campo(p_origen) || ledger.campo(v_cont));
   insert into l4.cuadrante_version (tenant_id, cuadrante_id, numero, origen, publicada_por, publicada_en, n_turnos, prev_hash, hash)

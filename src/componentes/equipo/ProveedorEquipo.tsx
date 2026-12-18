@@ -62,7 +62,7 @@ export function ProveedorEquipo({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!activo) return;
     let vivo = true;
-    const b = Bandeja.abrir({ almacen: crearAlmacenLocal({ nombre: `kanten-equipo-${usuario}` }), clave: crearClaveLocal(), bloqueo: crearBloqueoNavegador(), nombre: `equipo-${usuario}` });
+    const b = Bandeja.abrir({ almacen: crearAlmacenLocal({ nombre: `ops-equipo-${usuario}` }), clave: crearClaveLocal(), bloqueo: crearBloqueoNavegador(), nombre: `equipo-${usuario}` });
     const refrescar = async () => {
       const p = await b.pendientes();
       if (!vivo) return;

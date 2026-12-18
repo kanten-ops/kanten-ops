@@ -35,7 +35,7 @@ export function crearLlavero(env: { kek?: string; version?: string; anteriores?:
 
 const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
 const deB64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-const aad = (tenant: string) => new TextEncoder().encode(`kanten-ia-externa-clave-v1|${tenant}`);
+const aad = (tenant: string) => new TextEncoder().encode(`ops-ia-externa-clave-v1|${tenant}`);
 
 async function importar(clave: Uint8Array, usos: KeyUsage[]): Promise<CryptoKey> {
   return crypto.subtle.importKey('raw', clave as BufferSource, 'AES-GCM', false, usos);

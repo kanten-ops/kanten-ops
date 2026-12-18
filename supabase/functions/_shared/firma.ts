@@ -7,7 +7,7 @@
 // resume en hash_dispositivo, sin reserializar. La firma es la de WebCrypto: r || s, 64 bytes.
 //
 // La verificación se hace aquí, en la función de borde, porque la base no tiene ECDSA. Si verifica,
-// la función llama a dispositivos.borde_ingerir como rol kanten_borde con la huella de la clave
+// la función llama a dispositivos.borde_ingerir como rol ops_borde con la huella de la clave
 // usada, y la base marca la firma como verificada dentro del hash del evento. La base vuelve a
 // comprobar que el dispositivo existe, que sigue activo y que la huella es la suya, de modo que una
 // revocación tiene efecto en la petición siguiente aunque esta función tenga la clave en memoria.

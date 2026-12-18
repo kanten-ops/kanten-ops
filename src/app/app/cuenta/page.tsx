@@ -22,7 +22,7 @@ export default function Cuenta() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(copia, null, 2)], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "mi-copia-kanten.json";
+    a.download = "mi-copia-ops.json";
     a.click();
     URL.revokeObjectURL(url);
   }

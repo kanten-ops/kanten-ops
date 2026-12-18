@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Servidor local del recorrido de rondas. Arranca el servidor simulado compartido (scripts/e2e/servidor-simulado.mjs: Auth imitado y
 // PostgREST real, con los esquemas api y pub_rondas) en puertos internos y pone delante un proxy que añade la función de borde
-// «ronda-lectura»: la MISMA lógica de supabase/functions/_shared/ronda_lectura.ts, con la base real llamada como el rol kanten_borde y
+// «ronda-lectura»: la MISMA lógica de supabase/functions/_shared/ronda_lectura.ts, con la base real llamada como el rol ops_borde y
 // la clave de envoltura en la transacción (lo que hace supabase/functions/ronda-lectura/index.ts bajo Deno). Añade x-real-ip como el
 // borde de Supabase para que la limitación de frecuencia tenga a quién contar.
 // NO es Supabase. Solo para pruebas con datos sintéticos; el secreto y las claves no protegen nada.
@@ -10,7 +10,7 @@ import { spawn } from "node:child_process";
 import { createServer, request as httpRequest } from "node:http";
 import { leerPunto, respuestaDeError } from "../../supabase/functions/_shared/ronda_lectura.ts";
 
-const DB = process.env.E2E_DB ?? "ron_kanten";
+const DB = process.env.E2E_DB ?? "ron_ops";
 const PG = process.env.E2E_PG_PORT ?? "55100";
 const PUERTO = Number(process.env.E2E_PUERTO ?? 54900);
 const INTERNO = PUERTO + 10;
@@ -51,8 +51,8 @@ const dep = {
   usuario: async (token) => { const c = token ? claims({ headers: { authorization: `Bearer ${token}` } }) : null; return c?.sub ? { id: c.sub, mfa: c.aal === "aal2" } : null; },
   leer: async (u, l) => {
     const salida = await psql(`begin;
-set local role kanten_borde;
-select set_config('kanten.kek_sdm', ${lit(KEK)}, true) is null;
+set local role ops_borde;
+select set_config('ops.kek_sdm', ${lit(KEK)}, true) is null;
 select 'R:' || ron.borde_leer_punto(${lit(u.id)}::uuid, ${u.mfa}, ${lit(l.id)}::uuid, ${lit(l.ronda)}::uuid, ${lit(l.punto)}::uuid, ${lit(l.sdm)}, ${lit(l.declarada)}::timestamptz,
   ${l.lat === null ? "null" : l.lat}::float8, ${l.lon === null ? "null" : l.lon}::float8, ${l.precision === null ? "null" : Math.round(l.precision)}::int, ${lit(l.nota)},
   ${lit(JSON.stringify(l.respuestas))}::jsonb, ${l.foto ? lit(JSON.stringify(l.foto)) : "null"}::jsonb, ${l.firma ? lit(JSON.stringify(l.firma)) : "null"}::jsonb, ${lit(l.dispositivo)}::uuid)::text;

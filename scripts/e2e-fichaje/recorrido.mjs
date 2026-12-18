@@ -50,8 +50,8 @@ async function entrar(page, correo, mfa = false) {
     await page.getByRole("button", { name: "Verificar" }).click();
   }
 }
-const ultimo = (nombre) => sql(`select e.metodo_declarado || '|' || v.metodo || '|' || v.g_verificado || '|' || coalesce(v.geocerca, '-') || '|' || e.event_type from ledger.evento e join fich.verificacion v on v.tenant_id = e.tenant_id and v.event_id = e.event_id join core.trabajador w on w.worker_ref = e.worker_ref and w.tenant_id = e.tenant_id where w.id = md5('kanten-e2e:t-${nombre}')::uuid order by e.seq desc limit 1`);
-const cuenta = (nombre) => Number(sql(`select count(*) from ledger.evento e join core.trabajador w on w.worker_ref = e.worker_ref and w.tenant_id = e.tenant_id where w.id = md5('kanten-e2e:t-${nombre}')::uuid`));
+const ultimo = (nombre) => sql(`select e.metodo_declarado || '|' || v.metodo || '|' || v.g_verificado || '|' || coalesce(v.geocerca, '-') || '|' || e.event_type from ledger.evento e join fich.verificacion v on v.tenant_id = e.tenant_id and v.event_id = e.event_id join core.trabajador w on w.worker_ref = e.worker_ref and w.tenant_id = e.tenant_id where w.id = md5('ops-e2e:t-${nombre}')::uuid order by e.seq desc limit 1`);
+const cuenta = (nombre) => Number(sql(`select count(*) from ledger.evento e join core.trabajador w on w.worker_ref = e.worker_ref and w.tenant_id = e.tenant_id where w.id = md5('ops-e2e:t-${nombre}')::uuid`));
 
 const nav = await chromium.launch({ args: BANDERAS });
 let fallo = null;
@@ -100,7 +100,7 @@ try {
   await foto(admin, "02_geocerca_mapa_escritorio");
   await admin.getByTestId("guardar-geocerca").click();
   await admin.getByText(/Geocerca guardada/).waitFor();
-  ok(Number(sql("select count(*) from fich.geocerca_sede where tipo = 'poligono'")) === 1 && sql("select geocerca_modo from core.sede where id = md5('kanten-e2e:sede-centro')::uuid") === "exigir", "Geocerca: queda guardada como polígono versionado y la sede exige estar dentro");
+  ok(Number(sql("select count(*) from fich.geocerca_sede where tipo = 'poligono'")) === 1 && sql("select geocerca_modo from core.sede where id = md5('ops-e2e:sede-centro')::uuid") === "exigir", "Geocerca: queda guardada como polígono versionado y la sede exige estar dentro");
 
   // PIN de dos personas sin cuenta (las usa la tableta).
   await admin.getByTestId("pestana-pin").click();
@@ -222,10 +222,10 @@ try {
   await foto(ana, "10b_movil_firma");
   await ana.getByTestId("recibo-ultimo").waitFor();
   await esperar(2000);
-  const fotoFila = sql("select f.sha256 || '|' || f.motivo || '|' || f.bytes from fich.foto f join core.trabajador w on w.worker_ref = f.worker_ref where w.id = md5('kanten-e2e:t-ana')::uuid order by f.creada_en desc limit 1");
+  const fotoFila = sql("select f.sha256 || '|' || f.motivo || '|' || f.bytes from fich.foto f join core.trabajador w on w.worker_ref = f.worker_ref where w.id = md5('ops-e2e:t-ana')::uuid order by f.creada_en desc limit 1");
   ok(/^[0-9a-f]{64}\|sistematica\|\d+$/.test(fotoFila), `Foto: queda guardada como evidencia con su huella SHA-256 (${fotoFila.slice(0, 20)}…)`);
 
-  const firmaAna = sql("select f.sha256 || '|' || f.bytes from fich.firma f join core.trabajador w on w.worker_ref = f.worker_ref where w.id = md5('kanten-e2e:t-ana')::uuid order by f.creada_en desc limit 1");
+  const firmaAna = sql("select f.sha256 || '|' || f.bytes from fich.firma f join core.trabajador w on w.worker_ref = f.worker_ref where w.id = md5('ops-e2e:t-ana')::uuid order by f.creada_en desc limit 1");
   ok(/^[0-9a-f]{64}\|\d+$/.test(firmaAna), `Firma: la firma manuscrita queda guardada con su huella y ligada al evento (${firmaAna.slice(0, 16)}…)`);
   ok(sql("select count(*) from fich.foto f join fich.foto_subida u on u.tenant_id = f.tenant_id and u.ruta = f.ruta and u.sha256 = f.sha256") === sql("select count(*) from fich.foto"), "Huella: toda foto guardada tiene su huella verificada por el servidor con los bytes");
   // Un cliente no puede subir a Storage por su cuenta ni declarar una huella falsa.
@@ -304,7 +304,7 @@ try {
   await foto(tab, "15_quiosco_resultado");
   ok(/Entrada registrada/.test(await tab.getByTestId("quiosco-resultado").innerText()), "Quiosco: Marta ficha su entrada con su PIN y una foto");
   ok(ultimo("marta") === "pin_kiosco|pin_kiosco|1|-|entrada", `Quiosco: el evento llega al libro con método pin_kiosco y grado 1 (${ultimo("marta")})`);
-  ok(Number(sql("select count(*) from fich.foto f join core.trabajador w on w.worker_ref = f.worker_ref where w.id = md5('kanten-e2e:t-marta')::uuid and f.motivo = 'tableta'")) === 1, "Quiosco: la foto de la tableta queda ligada al fichaje");
+  ok(Number(sql("select count(*) from fich.foto f join core.trabajador w on w.worker_ref = f.worker_ref where w.id = md5('ops-e2e:t-marta')::uuid and f.motivo = 'tableta'")) === 1, "Quiosco: la foto de la tableta queda ligada al fichaje");
 
   await esperar(5200);
   await tab.getByTestId("lista-personas").waitFor();

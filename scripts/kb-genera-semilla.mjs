@@ -48,8 +48,8 @@ export function cargar() {
         const il = fuentes.medios.ilustracion[m.ref];
         if (!il) throw new Error(`ilustración desconocida ${m.ref}`);
         return { tipo: "imagen", url: il.archivo, titulo: il.titulo,
-          autor: "Kanten (ilustración generada con IA)",
-          licencia: "Ilustración generada con Magnific por encargo de Kanten; no es una fotografía real",
+          autor: "OpskrOn (ilustración generada con IA)",
+          licencia: "Ilustración generada con Magnific por encargo de OpskrOn; no es una fotografía real",
           licencia_url: null, pagina_fuente: null, generada: true,
           herramienta: "Magnific, images_generate (modo auto, 4:3)",
           creditos_generacion: CREDITOS_ILUSTRACION, orden: i };
@@ -72,7 +72,7 @@ export function sql(lista) {
   const o = [
     "-- Siembra de la biblioteca de plataforma. Generada por scripts/kb-genera-semilla.mjs; no se edita a mano.",
     "-- Se carga con el rol de servicio (sin RLS). Es idempotente: repetirla actualiza el contenido.",
-    "-- Cada resumen está redactado por Kanten en español a partir de una fuente pública; no es el texto oficial.",
+    "-- Cada resumen está redactado por OpskrOn en español a partir de una fuente pública; no es el texto oficial.",
     "-- Debe ejecutarse dentro de una transacción (psql --single-transaction o un bloque begin/commit del llamador).",
   ];
   for (const p of lista) {

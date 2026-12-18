@@ -75,7 +75,7 @@ export interface OpcionesClaveWebCrypto {
  * se puede descifrar (y tampoco existe). Es el riesgo que la nota del paso 2 deja escrito.
  */
 export function crearClaveWebCrypto(opciones: OpcionesClaveWebCrypto = {}): ProveedorClave {
-  const db = new BaseClaves(opciones.nombre ?? "kanten-claves", opciones);
+  const db = new BaseClaves(opciones.nombre ?? "ops-claves", opciones);
   const id = opciones.idClave ?? "cola-v1";
   let k: Promise<CryptoKey> | undefined;
   const obtener = async () => {

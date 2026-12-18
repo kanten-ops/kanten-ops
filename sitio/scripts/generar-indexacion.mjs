@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Tras exportar en modo público (KANTEN_PUBLICO=1) escribe en la exportación:
+// Tras exportar en modo público (OPS_PUBLICO=1) escribe en la exportación:
 //   robots.txt   permite indexar y apunta al sitemap
 //   sitemap.xml  las 13 páginas con sus alternativas de idioma (hreflang) y x-default
 //   index.html   la página de redirección de la raíz, sin noindex
 // En el prototipo privado (predeterminado) no hace nada: public/robots.txt y public/index.html,
-// que prohíben indexar, se quedan como están. Las direcciones absolutas salen de KANTEN_URL_SITIO
+// que prohíben indexar, se quedan como están. Las direcciones absolutas salen de OPS_URL_SITIO
 // (o de VERCEL_PROJECT_PRODUCTION_URL); sin ellas el modo público no compila.
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,7 +13,7 @@ import { CAMINOS, IDIOMAS } from "./paginas.mjs";
 import { OUT, PUBLICO, SITIO } from "./salida.mjs";
 
 export function leerUrlSitio(env) {
-  const bruto = (env.KANTEN_URL_SITIO ?? "").trim() || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL.trim()}` : "");
+  const bruto = (env.OPS_URL_SITIO ?? "").trim() || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL.trim()}` : "");
   if (!bruto) return null;
   try {
     const u = new URL(bruto);
@@ -28,7 +28,7 @@ const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const ruta = (idioma, camino) => (camino ? `/${idioma}/${camino}` : `/${idioma}`).replace(/\/?$/, "/");
 
 export function generarRobots(base) {
-  return `# Kanten Ops: se permite indexar todo el sitio.\nUser-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`;
+  return `# OpskrOn: se permite indexar todo el sitio.\nUser-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`;
 }
 
 export function generarSitemap(base, caminos = CAMINOS, idiomas = IDIOMAS) {
@@ -70,7 +70,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   } else {
     const base = leerUrlSitio(process.env);
     if (!base) {
-      console.error("Modo público sin dirección del sitio: define KANTEN_URL_SITIO (por ejemplo https://tu-dominio.es).");
+      console.error("Modo público sin dirección del sitio: define OPS_URL_SITIO (por ejemplo https://tu-dominio.es).");
       process.exit(1);
     }
     const marca = JSON.parse(readFileSync(join(SITIO, "src", "generado", "marca.json"), "utf8"));

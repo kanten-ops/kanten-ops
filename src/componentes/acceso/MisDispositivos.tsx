@@ -91,7 +91,7 @@ export default function MisDispositivos() {
 
       <section className="tarjeta pila" aria-labelledby="h-llave" data-testid="mis-llaves">
         <h2 id="h-llave">Llave del teléfono</h2>
-        <p className="suave">La huella o el rostro desbloquean la llave dentro del teléfono. Kanten solo recibe la firma de un reto: nunca tu huella ni tu cara.</p>
+        <p className="suave">La huella o el rostro desbloquean la llave dentro del teléfono. OpskrOn solo recibe la firma de un reto: nunca tu huella ni tu cara.</p>
         {llavesActivas.length === 0 ? <p>No tienes ninguna llave dada de alta.</p> : (
           <ul className="pila-s" style={{ margin: 0, paddingLeft: 18 }}>{llavesActivas.map((l) => (
             <li key={l.id}>{l.nombre} · alta {fechaHora(l.creada_en)}{l.ultimo_uso ? ` · usada ${fechaHora(l.ultimo_uso)}` : ""} <button className="btn btn-s btn-peligro" disabled={ocupado} onClick={() => void hacer(() => revocarLlave(cliente, l.id), "Llave revocada.")}>Revocar</button></li>))}</ul>

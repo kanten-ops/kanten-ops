@@ -22,11 +22,11 @@ export interface Secretos {
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
   /** Origen público de la aplicación, sin barra final: a él vuelve Stripe tras el Checkout y el portal. */
-  KANTEN_APP_URL?: string;
+  OPS_APP_URL?: string;
   /** Configuración del portal de cliente (bpc_...), opcional: sin ella Stripe usa la predeterminada. */
   STRIPE_PORTAL_CONFIG?: string;
   /** Secreto del planificador que llama a /sincronizar-pendientes (sin él, la ruta responde 503). */
-  KANTEN_COBRO_CRON_SECRET?: string;
+  OPS_COBRO_CRON_SECRET?: string;
   /**
    * Cada entidad vendedora tiene su cuenta de cobro. La principal usa STRIPE_SECRET_KEY y
    * STRIPE_WEBHOOK_SECRET; las demás, STRIPE_SECRET_KEY_<ALIAS> y STRIPE_WEBHOOK_SECRET_<ALIAS>
@@ -103,7 +103,7 @@ function preparar(ctx: ContextoAdmin, d: Dependencias): { fallo: Respuesta } | {
   }
   const cuenta = cuentaDe(ctx.mercado);
   if (!claveStripeDe(d, cuenta)) return { fallo: SIN_CONFIGURAR('la clave secreta de Stripe de su entidad vendedora (STRIPE_SECRET_KEY)') };
-  if (!d.secretos.KANTEN_APP_URL) return { fallo: SIN_CONFIGURAR('la dirección pública de la aplicación (KANTEN_APP_URL)') };
+  if (!d.secretos.OPS_APP_URL) return { fallo: SIN_CONFIGURAR('la dirección pública de la aplicación (OPS_APP_URL)') };
   return { cuenta };
 }
 
@@ -164,12 +164,12 @@ export async function crearCheckout(token: string | null, cuerpo: unknown, d: De
     let customer = ctx.cliente;
     if (!customer) {
       const c = await stripe.post('/v1/customers', {
-        name: ctx.nombre, metadata: { kanten_tenant_id: ctx.tenant_id },
-      }, `kanten-cliente-${ctx.tenant_id}`);
+        name: ctx.nombre, metadata: { ops_tenant_id: ctx.tenant_id },
+      }, `ops-cliente-${ctx.tenant_id}`);
       customer = await d.db.asegurarCliente(ctx.tenant_id, c.id);
     }
 
-    const base = d.secretos.KANTEN_APP_URL!.replace(/\/+$/, '');
+    const base = d.secretos.OPS_APP_URL!.replace(/\/+$/, '');
     const meta = {
       tenant_id: ctx.tenant_id, plan: pedido.plan, modalidad: pedido.modalidad, trabajadores: pedido.trabajadores,
       instalacion: pedido.instalacion ?? '', complementos: pedido.complementos.join(','),
@@ -192,7 +192,7 @@ export async function crearCheckout(token: string | null, cuerpo: unknown, d: De
       customer_update: { name: 'auto', address: 'auto' },
       metadata: meta,
       ...(prepago ? { invoice_creation: { enabled: true, invoice_data: { metadata: meta } } } : { subscription_data: { metadata: meta } }),
-    }, `kanten-checkout-${ctx.tenant_id}-${await huella(JSON.stringify([pedido.plan, pedido.modalidad, pedido.trabajadores, pedido.instalacion, pedido.complementos]))}-${ventana}`);
+    }, `ops-checkout-${ctx.tenant_id}-${await huella(JSON.stringify([pedido.plan, pedido.modalidad, pedido.trabajadores, pedido.instalacion, pedido.complementos]))}-${ventana}`);
 
     await d.db.registrarSesion({
       tenant: ctx.tenant_id, usuario: u.id, sesion: sesion.id, plan: pedido.plan, modalidad: pedido.modalidad, trabajadores: pedido.trabajadores,
@@ -263,7 +263,7 @@ export async function cambiarSuscripcion(token: string | null, cuerpo: unknown, 
       items, proration_behavior: 'create_prorations', // billing_cycle_anchor es un objeto con type en la API vigente (type=now reinicia el ciclo al cambiar de intervalo).
       ...(cambiaIntervalo ? { billing_cycle_anchor: { type: 'now' } } : {}),
       metadata: { tenant_id: ctx.tenant_id, plan: nuevo.plan, modalidad: nuevo.modalidad, complementos: nuevo.complementos.join(',') },
-    }, `kanten-cambio-${ctx.tenant_id}-${await huella(JSON.stringify([nuevo.plan, nuevo.modalidad, nuevo.complementos, nuevo.trabajadores, sus.referencia]))}-${Math.floor(ahora / 1000 / 600)}`);
+    }, `ops-cambio-${ctx.tenant_id}-${await huella(JSON.stringify([nuevo.plan, nuevo.modalidad, nuevo.complementos, nuevo.trabajadores, sus.referencia]))}-${Math.floor(ahora / 1000 / 600)}`);
     // El plan y los módulos cambian cuando llega el evento firmado de Stripe, no antes.
     return r(200, { ok: true, pedido: nuevo, aviso: 'El cambio se aplica en cuanto Stripe confirme la suscripción.' });
   } catch (e) {
@@ -324,12 +324,12 @@ export async function abrirPortal(token: string | null, d: Dependencias): Promis
     const { ctx } = a as Extract<ResultadoAdmin, { u: Usuario }>;
     const cuenta = cuentaDe(ctx.mercado);
     if (!claveStripeDe(d, cuenta)) return SIN_CONFIGURAR('la clave secreta de Stripe (STRIPE_SECRET_KEY)');
-    if (!d.secretos.KANTEN_APP_URL) return SIN_CONFIGURAR('la dirección pública de la aplicación (KANTEN_APP_URL)');
+    if (!d.secretos.OPS_APP_URL) return SIN_CONFIGURAR('la dirección pública de la aplicación (OPS_APP_URL)');
     if (!ctx.cliente) return r(404, { error: 'sin_cliente', mensaje: 'La empresa todavía no tiene nada contratado.' });
     const stripe = stripeDe(d, cuenta);
     const p = await stripe.post('/v1/billing_portal/sessions', {
       customer: ctx.cliente,
-      return_url: `${d.secretos.KANTEN_APP_URL.replace(/\/+$/, '')}/facturacion`,
+      return_url: `${d.secretos.OPS_APP_URL.replace(/\/+$/, '')}/facturacion`,
       configuration: d.secretos.STRIPE_PORTAL_CONFIG,
       locale: 'es',
     });
@@ -398,7 +398,7 @@ export async function sincronizarEmpresa(ctx: ContextoAdmin, d: Dependencias): P
         items.push({ price: pr.ids.get(claveAjuste(sus.modalidad))!, quantity: unidades });
       }
       await stripe.post(`/v1/subscriptions/${sus.referencia}`, { items, proration_behavior: 'create_prorations' },
-        `kanten-asientos-${sus.referencia}-${n}-${unidades}-${Math.floor((d.ahora?.() ?? Date.now()) / 1000 / 60)}`);
+        `ops-asientos-${sus.referencia}-${n}-${unidades}-${Math.floor((d.ahora?.() ?? Date.now()) / 1000 / 60)}`);
     }
     await d.db.asientosHechos(ctx.tenant_id, true);
     return { sincronizado: true, motivo: igual ? 'sin_cambio' : undefined, trabajadores: n, antes: asiento.quantity ?? null };
@@ -419,8 +419,8 @@ export async function sincronizarAsientos(token: string | null, d: Dependencias)
 
 /** Ruta del planificador: recorre la cola de asientos pendientes. Se autentica con un secreto compartido. */
 export async function sincronizarPendientes(secretoRecibido: string | null, d: Dependencias): Promise<Respuesta> {
-  const esperado = d.secretos.KANTEN_COBRO_CRON_SECRET;
-  if (!esperado) return SIN_CONFIGURAR('el secreto del planificador (KANTEN_COBRO_CRON_SECRET)');
+  const esperado = d.secretos.OPS_COBRO_CRON_SECRET;
+  if (!esperado) return SIN_CONFIGURAR('el secreto del planificador (OPS_COBRO_CRON_SECRET)');
   if (!secretoRecibido || secretoRecibido.length !== esperado.length) return r(401, { error: 'no_autorizado' });
   let dif = 0;
   for (let i = 0; i < esperado.length; i++) dif |= esperado.charCodeAt(i) ^ secretoRecibido.charCodeAt(i);

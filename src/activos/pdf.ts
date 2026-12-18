@@ -120,9 +120,9 @@ export function docInforme(i: InformePublico, o: OpcionesInforme): DefPdf {
     ] }, { qr: o.urlVerificacion, fit: 90, width: 90, alignment: "right" }], columnGap: 20, margin: [0, 6, 0, 0] });
   return {
     pageSize: "A4", pageMargins: [40, 40, 40, 55],
-    info: { title: `Informe de visita – ${i.inmueble.nombre}`, author: i.empresa.nombre, creator: "Kanten Ops", producer: "pdfmake", creationDate: new Date(i.generado_en) },
+    info: { title: `Informe de visita – ${i.inmueble.nombre}`, author: i.empresa.nombre, creator: "OpskrOn", producer: "pdfmake", creationDate: new Date(i.generado_en) },
     defaultStyle: { font: "Roboto", fontSize: 10, color: TINTA },
-    footer: (pagina: number, total: number) => ({ columns: [{ text: `Generado por Kanten Ops · ${fechaCorta(i.generado_en, z)}`, fontSize: 7.5, color: GRIS }, { text: `Página ${pagina} / ${total}`, fontSize: 7.5, color: GRIS, alignment: "right" }], margin: [40, 18, 40, 0] }),
+    footer: (pagina: number, total: number) => ({ columns: [{ text: `Generado por OpskrOn · ${fechaCorta(i.generado_en, z)}`, fontSize: 7.5, color: GRIS }, { text: `Página ${pagina} / ${total}`, fontSize: 7.5, color: GRIS, alignment: "right" }], margin: [40, 18, 40, 0] }),
     content: contenido,
   };
 }
@@ -150,7 +150,7 @@ const firma = (t: string, imagen?: string): Nodo => ({
 });
 const titulo = (t: string, sub: string): Nodo => ({ stack: [{ text: t, fontSize: 15, bold: true, color: "#0B4F48" }, { text: sub, fontSize: 8.5, color: GRIS, margin: [0, 2, 0, 10] }] });
 const base = (titulo_: string, cont: Nodo[], pie: string, huella?: string): DefPdf => ({
-  pageSize: "A4", pageMargins: [40, 40, 40, 50], info: { title: titulo_, creator: "Kanten Ops", producer: "pdfmake" },
+  pageSize: "A4", pageMargins: [40, 40, 40, 50], info: { title: titulo_, creator: "OpskrOn", producer: "pdfmake" },
   defaultStyle: { font: "Roboto", fontSize: 10, color: TINTA }, content: cont,
   footer: { columns: [{ text: pie, fontSize: 7.5, color: GRIS }, { text: huella ? `Huella ${huellaCorta(huella)}` : "", fontSize: 7.5, color: GRIS, alignment: "right" }], margin: [40, 16, 40, 0] },
 });
@@ -237,7 +237,7 @@ export function docHojaCombinada(d: DatosHoja): DefPdf {
 export function docInventario(o: { empresa: string; sede: string; fecha: Date; activos: ActivoFila[] }): DefPdf {
   const f = fechaCorta(o.fecha.toISOString());
   return {
-    pageSize: "A4", pageOrientation: "landscape", pageMargins: [30, 34, 30, 40], info: { title: `Inventario ${o.sede}`, creator: "Kanten Ops", producer: "pdfmake" },
+    pageSize: "A4", pageOrientation: "landscape", pageMargins: [30, 34, 30, 40], info: { title: `Inventario ${o.sede}`, creator: "OpskrOn", producer: "pdfmake" },
     defaultStyle: { font: "Roboto", fontSize: 8.5, color: TINTA },
     footer: (p: number, t: number) => ({ columns: [{ text: `${o.empresa} · ${o.sede} · ${f}`, fontSize: 7.5, color: GRIS }, { text: `Página ${p} / ${t}`, fontSize: 7.5, color: GRIS, alignment: "right" }], margin: [30, 14, 30, 0] }),
     content: [
@@ -259,5 +259,5 @@ export function docEtiquetas(activos: Pick<ActivoFila, "codigo" | "nombre" | "ub
   } : { text: "" };
   const filas: Nodo[] = [];
   for (let k = 0; k < activos.length; k += 2) filas.push({ columns: [celda(activos[k]), celda(activos[k + 1])], columnGap: 10, margin: [0, 0, 0, 8], unbreakable: true });
-  return { pageSize: "A4", pageMargins: [36, 36, 36, 36], info: { title: "Etiquetas QR", creator: "Kanten Ops", producer: "pdfmake" }, defaultStyle: { font: "Roboto" }, content: filas };
+  return { pageSize: "A4", pageMargins: [36, 36, 36, 36], info: { title: "Etiquetas QR", creator: "OpskrOn", producer: "pdfmake" }, defaultStyle: { font: "Roboto" }, content: filas };
 }

@@ -58,7 +58,7 @@ export default function Galeria() {
       })}
       <section id="faltan" className="flex flex-col gap-3" data-testid="piezas-faltan">
         <h2 className="text-lg font-bold">Piezas que aún no existen</h2>
-        <p className="text-sm text-muted-foreground">Salen de comparar las capturas de Bizneo y Kronjop con lo que Kanten Ops tiene hoy. Cuando una se construya pasa a la lista de arriba.</p>
+        <p className="text-sm text-muted-foreground">Salen de comparar las capturas de Bizneo y Kronjop con lo que OpskrOn tiene hoy. Cuando una se construya pasa a la lista de arriba.</p>
         <ol className="m-0 flex list-none flex-col gap-2 p-0">
           {PIEZAS_FALTAN.map((f, i) => (
             <li key={f.nombre} className="rounded-xl border bg-card p-3 text-sm" data-testid="pieza-falta">

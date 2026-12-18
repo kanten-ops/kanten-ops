@@ -1,4 +1,4 @@
-// Catálogo de cobro de Kanten Ops: lógica sobre el ÚNICO archivo de datos datos_cobro.json.
+// Catálogo de cobro de OpskrOn: lógica sobre el ÚNICO archivo de datos datos_cobro.json.
 //
 // Modelo (decisión del propietario, 2026-12-17): precio por TRABAJADOR ACTIVO y mes en tres planes
 // de pago (Esencial, Profesional, Completo) más el plan Gratis, con tres modalidades (mensual,
@@ -116,11 +116,11 @@ export function planMinimoParaModulos(modulos: string[]): string | null {
 // ---------------------------------------------------------------------------------------------
 // Claves de búsqueda de Stripe
 // ---------------------------------------------------------------------------------------------
-export const claveAsiento = (planId: string, mod: string) => `kanten_${planId}_trabajador_${mod}`;
-export const claveComplemento = (id: string, mod: string) => `kanten_compl_${id}_${mod}`;
-export const claveAjuste = (mod: string) => `kanten_ajuste_minimo_${mod}`;
-export const claveInstalacionBase = (paquete: string) => `kanten_instalacion_${paquete}_base`;
-export const claveInstalacionExtra = (paquete: string) => `kanten_instalacion_${paquete}_trabajador_extra`;
+export const claveAsiento = (planId: string, mod: string) => `ops_${planId}_trabajador_${mod}`;
+export const claveComplemento = (id: string, mod: string) => `ops_compl_${id}_${mod}`;
+export const claveAjuste = (mod: string) => `ops_ajuste_minimo_${mod}`;
+export const claveInstalacionBase = (paquete: string) => `ops_instalacion_${paquete}_base`;
+export const claveInstalacionExtra = (paquete: string) => `ops_instalacion_${paquete}_trabajador_extra`;
 
 export type ClaveInterpretada =
   | { tipo: 'asiento'; plan: string; modalidad: string }
@@ -142,7 +142,7 @@ export function interpretarClave(clave: string | null | undefined): ClaveInterpr
 }
 
 /** Claves del modelo anterior (base por centro más módulos): ya no se venden, pero pueden llegar en eventos viejos. */
-export const esClaveAntigua = (clave: string | null | undefined) => !!clave && /^kanten_(base_centro|mod_)/.test(clave) || clave === 'kanten_ajuste_minimo_centimo';
+export const esClaveAntigua = (clave: string | null | undefined) => !!clave && /^ops_(base_centro|mod_)/.test(clave) || clave === 'ops_ajuste_minimo_centimo';
 
 // ---------------------------------------------------------------------------------------------
 // Líneas que existen en Stripe (las crea scripts/stripe-catalogo.mjs)
@@ -177,13 +177,13 @@ export function todasLasLineas(mercadoId: string = MERCADO_POR_DEFECTO): LineaCa
       const base = lista.trabajador_mes[p];
       if (base === undefined) continue;
       out.push({
-        lookup_key: claveAsiento(p, m.id), producto: `kanten_plan_${p}`, nombre: `Kanten Ops ${plan(p)!.nombre}: trabajador activo`,
+        lookup_key: claveAsiento(p, m.id), producto: `ops_plan_${p}`, nombre: `OpskrOn ${plan(p)!.nombre}: trabajador activo`,
         descripcion: `Plan ${plan(p)!.nombre}. Una unidad es un trabajador activo (${m.nombre.toLowerCase()}).`,
         centimos: base * factor(m), intervalo: m.intervalo, fuente: 'propietario', tipo: 'asiento',
       });
     }
     out.push({
-      lookup_key: claveAjuste(m.id), producto: 'kanten_ajuste_minimo', nombre: 'Ajuste a la facturación mínima',
+      lookup_key: claveAjuste(m.id), producto: 'ops_ajuste_minimo', nombre: 'Ajuste a la facturación mínima',
       descripcion: 'Completa hasta la facturación mínima por empresa. Una unidad es un céntimo.',
       centimos: 1, intervalo: m.intervalo, fuente: 'propietario', tipo: 'ajuste',
     });
@@ -191,7 +191,7 @@ export function todasLasLineas(mercadoId: string = MERCADO_POR_DEFECTO): LineaCa
       const precio = lista.complemento_mes[c.id];
       if (!precio) continue;
       out.push({
-        lookup_key: claveComplemento(c.id, m.id), producto: `kanten_compl_${c.id}`, nombre: `Complemento: ${c.nombre}`,
+        lookup_key: claveComplemento(c.id, m.id), producto: `ops_compl_${c.id}`, nombre: `Complemento: ${c.nombre}`,
         descripcion: `${c.descripcion} Por empresa (${m.nombre.toLowerCase()}).`,
         centimos: precio.centimos * factor(m), intervalo: m.intervalo,
         fuente: precio.fuente === 'provisional' ? 'provisional' : 'propietario', tipo: 'complemento',
@@ -202,12 +202,12 @@ export function todasLasLineas(mercadoId: string = MERCADO_POR_DEFECTO): LineaCa
     const precio = lista.instalacion[i.id];
     if (!precio) continue;
     out.push({
-      lookup_key: claveInstalacionBase(i.id), producto: `kanten_instalacion_${i.id}`, nombre: `Instalación ${i.nombre.toLowerCase()}`,
+      lookup_key: claveInstalacionBase(i.id), producto: `ops_instalacion_${i.id}`, nombre: `Instalación ${i.nombre.toLowerCase()}`,
       descripcion: i.descripcion, centimos: precio.base, intervalo: null, fuente: 'propietario', tipo: 'instalacion',
     });
     if (precio.trabajador_extra) {
       out.push({
-        lookup_key: claveInstalacionExtra(i.id), producto: `kanten_instalacion_${i.id}`, nombre: `Instalación ${i.nombre.toLowerCase()}: trabajador adicional`,
+        lookup_key: claveInstalacionExtra(i.id), producto: `ops_instalacion_${i.id}`, nombre: `Instalación ${i.nombre.toLowerCase()}: trabajador adicional`,
         descripcion: `Por cada trabajador por encima de ${i.trabajadores_incluidos}.`, centimos: precio.trabajador_extra, intervalo: null,
         fuente: 'propietario', tipo: 'instalacion',
       });
@@ -225,15 +225,15 @@ export function productosDelCatalogo(mercadoId: string = MERCADO_POR_DEFECTO): P
     if (out.has(l.producto)) continue;
     const k = interpretarClave(l.lookup_key)!;
     if (k.tipo === 'asiento') {
-      out.set(l.producto, { id: l.producto, nombre: `Kanten Ops: plan ${plan(k.plan)!.nombre}`, descripcion: `${plan(k.plan)!.resumen} Se cobra por trabajador activo.` });
+      out.set(l.producto, { id: l.producto, nombre: `OpskrOn: plan ${plan(k.plan)!.nombre}`, descripcion: `${plan(k.plan)!.resumen} Se cobra por trabajador activo.` });
     } else if (k.tipo === 'complemento') {
       const c = complemento(k.complemento)!;
-      out.set(l.producto, { id: l.producto, nombre: `Kanten Ops, complemento: ${c.nombre}`, descripcion: c.descripcion });
+      out.set(l.producto, { id: l.producto, nombre: `OpskrOn, complemento: ${c.nombre}`, descripcion: c.descripcion });
     } else if (k.tipo === 'instalacion') {
       const i = paqueteInstalacion(k.paquete)!;
-      out.set(l.producto, { id: l.producto, nombre: `Kanten Ops: instalación ${i.nombre.toLowerCase()}`, descripcion: i.descripcion });
+      out.set(l.producto, { id: l.producto, nombre: `OpskrOn: instalación ${i.nombre.toLowerCase()}`, descripcion: i.descripcion });
     } else {
-      out.set(l.producto, { id: l.producto, nombre: 'Kanten Ops: ajuste a la facturación mínima', descripcion: 'Completa hasta la facturación mínima por empresa. Una unidad es un céntimo.' });
+      out.set(l.producto, { id: l.producto, nombre: 'OpskrOn: ajuste a la facturación mínima', descripcion: 'Completa hasta la facturación mínima por empresa. Una unidad es un céntimo.' });
     }
   }
   return [...out.values()];

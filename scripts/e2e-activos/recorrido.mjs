@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Recorrido de extremo a extremo en navegador real (Chromium con Playwright) de los módulos de activos y
-// visitas, contra la app de Next (puerto 3500), el servidor simulado (54700) y la base act_kanten
+// visitas, contra la app de Next (puerto 3500), el servidor simulado (54700) y la base act_ops
 // (scripts/e2e-activos/preparar.sh). Datos sintéticos. Una línea PASA o FALLA por comprobación y capturas
 // a deviceScaleFactor 2 en el directorio de salida.
 //   Parte 1 (activos): alta con firmas, importación de Excel, escaneo, préstamo, devolución, parte de avería con foto
@@ -27,7 +27,7 @@ const PSQL = "/usr/lib/postgresql/16/bin/psql";
 const PARTE = process.argv[2] ?? "todo";
 mkdirSync(SALIDA, { recursive: true });
 
-const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "localhost", "-p", "55432", "-U", "postgres", "-d", "act_kanten", "-c", c], { encoding: "utf8" }).trim();
+const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "localhost", "-p", "55432", "-U", "postgres", "-d", "act_ops", "-c", c], { encoding: "utf8" }).trim();
 let fallos = 0;
 function ok(cond, texto) { if (!cond) fallos++; console.log(`${cond ? "PASA " : "FALLA"} ${texto}`); }
 const foto = (page, nombre, completa = false) => page.screenshot({ path: join(SALIDA, `${nombre}.png`), fullPage: completa });
@@ -369,7 +369,7 @@ async function parteVisitas() {
   ok(Number(sql("select count(*) from act.visita")) >= 55, "la programación semanal crea las visitas de los próximos 60 días");
   // Otra visita de hoy, más lejos, para comprobar el orden por cercanía.
   sql(`do $$ declare c uuid := gen_random_uuid(); i uuid := gen_random_uuid(); v uuid := gen_random_uuid(); s uuid; w uuid; sede uuid; t uuid;
-    begin select id, tenant_id into s, t from act.servicio limit 1; select worker_ref into w from core.trabajador where id = md5('kanten-e2e:t-ana')::uuid; sede := md5('kanten-e2e:sede-centro')::uuid;
+    begin select id, tenant_id into s, t from act.servicio limit 1; select worker_ref into w from core.trabajador where id = md5('ops-e2e:t-ana')::uuid; sede := md5('ops-e2e:sede-centro')::uuid;
     insert into act.cliente_final (id, tenant_id, nombre) values (c, t, 'Comunidad Lejana');
     insert into act.inmueble (id, tenant_id, cliente_id, sede_id, nombre, direccion, latitud, longitud, radio_m) values (i, t, c, sede, 'Comunidad Lejana', 'Avenida Lejos 3', 37.45, -5.90, 150);
     perform act.crear_visita(t, v, null, i, s, w, current_date, '08:00'); end $$;`);
@@ -601,7 +601,7 @@ async function parteSegunda() {
   await dentroDelModal(ana).getByRole("button", { name: "Reservar", exact: true }).click();
   await ana.getByText("Reserva registrada.").waitFor();
   for (let i = 0; i < 30 && sql("select count(*) from act.reserva") === "0"; i++) await esperar(500);
-  ok(sql("select count(*) from act.reserva where estado = 'reservada' and cantidad = 1 and worker_ref = (select worker_ref from core.trabajador where id = md5('kanten-e2e:t-ana')::uuid)") === "1", "Ana reserva desde el móvil una unidad del generador, a su nombre");
+  ok(sql("select count(*) from act.reserva where estado = 'reservada' and cantidad = 1 and worker_ref = (select worker_ref from core.trabajador where id = md5('ops-e2e:t-ana')::uuid)") === "1", "Ana reserva desde el móvil una unidad del generador, a su nombre");
   await ana.getByTestId("lista-reservas").waitFor({ timeout: 15000 }).catch(() => {});
   await foto(ana, "s04_ficha_con_reserva_movil", true);
 

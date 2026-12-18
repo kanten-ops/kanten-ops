@@ -684,7 +684,7 @@ alter table cobro.suscripcion add constraint suscripcion_plan_check check (plan 
 alter table cobro.sesion_checkout add constraint sesion_checkout_plan_check check (plan in ('esencial', 'profesional', 'completo'));
 
 -- ---------------------------------------------------------------------------------------------
--- 10. Funciones de la función de borde (rol kanten_cobro), redefinidas para el modelo nuevo
+-- 10. Funciones de la función de borde (rol ops_cobro), redefinidas para el modelo nuevo
 -- ---------------------------------------------------------------------------------------------
 drop function cobro.borde_registrar_sesion(uuid, uuid, text, text, integer, text[], integer);
 drop function cobro.borde_contexto(uuid);
@@ -1056,12 +1056,12 @@ begin
 end $$;
 
 -- Ninguna función de cobro la llama la API; solo el rol de las funciones de borde.
-revoke all on all functions in schema cobro from public, anon, authenticated, service_role, kanten_cobro;
-grant execute on function cobro.borde_contexto(uuid) to kanten_cobro;
-grant execute on function cobro.borde_contexto_tenant(uuid) to kanten_cobro;
-grant execute on function cobro.borde_asegurar_cliente(uuid, text) to kanten_cobro;
-grant execute on function cobro.borde_registrar_sesion(uuid, uuid, text, text, text, integer, text, text[], text, integer, integer, text) to kanten_cobro;
-grant execute on function cobro.borde_estado(uuid) to kanten_cobro;
-grant execute on function cobro.borde_pendientes(integer) to kanten_cobro;
-grant execute on function cobro.borde_asientos_hechos(uuid, boolean, text) to kanten_cobro;
-grant execute on function cobro.aplicar_evento(jsonb) to kanten_cobro;
+revoke all on all functions in schema cobro from public, anon, authenticated, service_role, ops_cobro;
+grant execute on function cobro.borde_contexto(uuid) to ops_cobro;
+grant execute on function cobro.borde_contexto_tenant(uuid) to ops_cobro;
+grant execute on function cobro.borde_asegurar_cliente(uuid, text) to ops_cobro;
+grant execute on function cobro.borde_registrar_sesion(uuid, uuid, text, text, text, integer, text, text[], text, integer, integer, text) to ops_cobro;
+grant execute on function cobro.borde_estado(uuid) to ops_cobro;
+grant execute on function cobro.borde_pendientes(integer) to ops_cobro;
+grant execute on function cobro.borde_asientos_hechos(uuid, boolean, text) to ops_cobro;
+grant execute on function cobro.aplicar_evento(jsonb) to ops_cobro;

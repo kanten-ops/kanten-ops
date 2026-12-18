@@ -2,7 +2,7 @@
 // Servidor local de pruebas que imita la forma de un proyecto de Supabase, para recorrer la app en
 // un navegador sin Docker ni proyecto alojado. NO es Supabase ni sustituye su verificación:
 //
-//   /rest/v1/*  PostgREST real (binario oficial) contra la base local app_kanten.
+//   /rest/v1/*  PostgREST real (binario oficial) contra la base local app_ops.
 //   /auth/v1/*  Imitación mínima de GoTrue: contraseña, renovación, cierre de sesión y segundo factor
 //               TOTP. Firma los tokens con un secreto de prueba y les añade los claims que emite el hook
 //               real de la base (app.custom_access_token_hook), como haría Supabase Auth.
@@ -31,7 +31,7 @@ import { crearDbCobro } from "../../supabase/functions/_shared/cobro/db.ts";
 import { firmarCuerpo } from "../../supabase/functions/_shared/cobro/firma_webhook.ts";
 import { todasLasLineas } from "../../supabase/functions/_shared/cobro/catalogo.ts";
 
-const DB = process.env.E2E_DB ?? "app_kanten";
+const DB = process.env.E2E_DB ?? "app_ops";
 const PG_PUERTO = process.env.E2E_PG_PORT ?? "55432";
 const PUERTO = Number(process.env.E2E_PUERTO ?? 54321);
 const PUERTO_REST = Number(process.env.E2E_PUERTO_REST ?? 54331);
@@ -65,7 +65,7 @@ function cargarUsuarios() {
   // Los administradores de las empresas del recorrido y de la demostración tienen el mismo factor de prueba. El de
   // «Otra Empresa Simulada» no: da de alta el suyo en el recorrido.
   for (const u of usuarios.values()) {
-    if (/^admin@(piloto|aurora|talleres|faro|brujula)\.test$/.test(u.email) || u.email === "plataforma@kanten-demo.test") u.factores.push({ id: randomUUID(), tipo: "totp", estado: "verified", secreto: TOTP_ADMIN_A });
+    if (/^admin@(piloto|aurora|talleres|faro|brujula)\.test$/.test(u.email) || u.email === "plataforma@ops-demo.test") u.factores.push({ id: randomUUID(), tipo: "totp", estado: "verified", secreto: TOTP_ADMIN_A });
   }
 }
 const porId = (id) => [...usuarios.values()].find((u) => u.id === id);
@@ -156,7 +156,7 @@ async function auth(req, res, url) {
     const f = { id: randomUUID(), tipo: "totp", estado: "unverified", secreto };
     s.usuario.factores = s.usuario.factores.filter((x) => x.estado === "verified");
     s.usuario.factores.push(f);
-    const uri = `otpauth://totp/Kanten%20Ops:${encodeURIComponent(s.usuario.email)}?secret=${secreto}&issuer=Kanten%20Ops`;
+    const uri = `otpauth://totp/OpskrOn%20Ops:${encodeURIComponent(s.usuario.email)}?secret=${secreto}&issuer=OpskrOn%20Ops`;
     return responder(res, 200, { id: f.id, type: "totp", friendly_name: "Aplicación", totp: { qr_code: `data:image/svg+xml;utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23fff'/><text x='8' y='84' font-size='11'>QR simulado</text></svg>`, secret: secreto, uri } });
   }
   const m = ruta.match(/^\/factors\/([^/]+)\/(challenge|verify)$/);
@@ -251,7 +251,7 @@ async function asistente(req, res) {
   const token = (req.headers.authorization ?? "").replace(/^Bearer /i, "");
   const s = usuarioDelToken(req);
   const c = s?.claims;
-  if (!c?.kanten_tenant_id || !c?.kanten_rol) return responder(res, 401, { ok: false, error: "no_autenticado", mensaje: "Inicia sesión para usar el asistente." });
+  if (!c?.ops_tenant_id || !c?.ops_rol) return responder(res, 401, { ok: false, error: "no_autenticado", mensaje: "Inicia sesión para usar el asistente." });
   const entrada = await leerJson(req);
   const servicio = tokenServicio();
   const dep = {
@@ -262,7 +262,7 @@ async function asistente(req, res) {
     },
     moduloActivo: async () => ((await rpc("mi_perfil", {}, token)).modulos ?? []).includes("asistente_ia"),
   };
-  const salida = await responderAsistente(dep, { id: c.sub, tenant_id: c.kanten_tenant_id, rol: c.kanten_rol }, entrada);
+  const salida = await responderAsistente(dep, { id: c.sub, tenant_id: c.ops_tenant_id, rol: c.ops_rol }, entrada);
   responder(res, salida.estado, salida.cuerpo);
 }
 
@@ -271,7 +271,7 @@ const SECRETO_WEBHOOK = "whsec_simulado_solo_para_esta_maquina";
 const consultaCobro = async (texto, params) => {
   const lit = (v) => (v === null ? "null" : typeof v === "number" ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
   const q = `select to_jsonb(t.r) from (${texto.replace(/\$(\d+)/g, (_m, n) => lit(params[Number(n) - 1]))}) t`;
-  const out = execFileSync(PSQL, ["-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1", "-h", "localhost", "-p", PG_PUERTO, "-U", "postgres", "-d", DB, "-c", `begin; set local role kanten_cobro; ${q}; commit;`], { encoding: "utf8" }).trim();
+  const out = execFileSync(PSQL, ["-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1", "-h", "localhost", "-p", PG_PUERTO, "-U", "postgres", "-d", DB, "-c", `begin; set local role ops_cobro; ${q}; commit;`], { encoding: "utf8" }).trim();
   return [{ r: out === "" ? null : JSON.parse(out.split("\n").filter((l) => l.trim() !== "" && l !== "BEGIN" && l !== "SET" && l !== "COMMIT").at(-1) ?? "null") }];
 };
 const dbCobro = crearDbCobro(consultaCobro);
@@ -283,7 +283,7 @@ function formulario(texto) {
   for (const [k, v] of new URLSearchParams(texto)) o[k] = v;
   return o;
 }
-// Un Stripe de pega: responde solo lo que el cobro de Kanten le pide.
+// Un Stripe de pega: responde solo lo que el cobro de OpskrOn le pide.
 const fetchStripeSimulado = async (url, init = {}) => {
   const u = new URL(url);
   const cuerpo = init.body ? formulario(String(init.body)) : {};
@@ -304,7 +304,7 @@ const fetchStripeSimulado = async (url, init = {}) => {
   if (u.pathname === "/v1/billing_portal/sessions") return json(200, { id: "bps_sim", url: `${cuerpo.return_url}?desde_portal=1` });
   return json(404, { error: { type: "invalid_request_error", message: `Ruta no simulada ${u.pathname}` } });
 };
-const secretosCobro = { STRIPE_SECRET_KEY: "sk_test_simulado0000000000", STRIPE_WEBHOOK_SECRET: SECRETO_WEBHOOK, KANTEN_APP_URL: APP };
+const secretosCobro = { STRIPE_SECRET_KEY: "sk_test_simulado0000000000", STRIPE_WEBHOOK_SECRET: SECRETO_WEBHOOK, OPS_APP_URL: APP };
 const depCobro = () => ({
   usuario: async (t) => {
     try {

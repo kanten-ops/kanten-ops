@@ -489,9 +489,9 @@ html[data-mov] [data-rev][data-visible="1"] { opacity: 1; transform: none; }
 /* Comparativa */
 .tabla-comparativa { min-width: 720px; }
 .tabla-comparativa td, .tabla-comparativa th { padding-right: 20px; }
-.tabla-comparativa .kanten td, .tabla-comparativa .kanten th { background: var(--ok-fondo); color: var(--ok-texto); }
+.tabla-comparativa .nuestra td, .tabla-comparativa .nuestra th { background: var(--ok-fondo); color: var(--ok-texto); }
 .tabla-comparativa a { word-break: break-all; }
-.tabla-comparativa .kanten a { color: inherit; font-weight: 600; }
+.tabla-comparativa .nuestra a { color: inherit; font-weight: 600; }
 
 /* Textos legales y demo */
 .datos-titular { margin: 12px 0 0; display: grid; border-top: 1px solid var(--borde); }

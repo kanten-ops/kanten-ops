@@ -2,7 +2,7 @@
 
 // Finiquito parcial: el tramo de la última nómina que ningún periodo cerrado ha recogido, los saldos de
 // vacaciones y de bolsa de horas, y los conceptos a favor y a cargo de la persona, con los que añada la
-// administración. Al cerrarlo se congela con su huella y su sello. Kanten no calcula importes ni impuestos:
+// administración. Al cerrarlo se congela con su huella y su sello. OpskrOn no calcula importes ni impuestos:
 // los conceptos sin importe los valora la gestoría.
 import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";

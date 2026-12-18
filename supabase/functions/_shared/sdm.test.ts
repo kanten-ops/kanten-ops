@@ -46,7 +46,7 @@ test('AN12196 y sdm-backend: descifrado de PICCData y MAC', async () => {
   assert.equal(hex(await sdmMac(deHex(pl.k_file), deHex(pl.uid), ctr)), pl.mac);
 });
 
-test('derivación de Kanten igual a la del oráculo', async () => {
+test('derivación de OpskrOn igual a la del oráculo', async () => {
   for (const [t, m] of Object.entries(V.maestras)) assert.equal(hex(await kMeta(deHex(m))), V.k_meta[t]);
   for (const c of V.claves_derivadas) {
     assert.equal(hex(await kPlaca(deHex(V.maestras[c.tenant] as string), deHex(c.uid), c.epoca, c.n)), c.clave);

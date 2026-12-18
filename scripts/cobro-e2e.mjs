@@ -2,7 +2,7 @@
 // Prueba de punta a punta del cobro con Stripe en MODO DE PRUEBA.
 //
 //  - Base: una PostgreSQL real (localhost:55432 por defecto) con las migraciones del repositorio y
-//    una empresa sintética. Las llamadas de la función de borde van con el rol kanten_cobro.
+//    una empresa sintética. Las llamadas de la función de borde van con el rol ops_cobro.
 //  - Funciones de borde: se ejecutan los MISMOS manejadores que usan supabase/functions/cobro y
 //    cobro-webhook (supabase/functions/_shared/cobro/manejadores.ts) detrás de un servidor HTTP
 //    local con las mismas rutas. Lo único que no es el código de despliegue es el envoltorio Deno y
@@ -63,7 +63,7 @@ async function psql(db, sql, { rol } = {}) {
 const lit = (v) => (v === null ? 'null' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
 const consulta = (db) => async (texto, params) => {
   const sql = `select to_jsonb(t.r) from (${texto.replace(/\$(\d+)/g, (_m, n) => lit(params[Number(n) - 1]))}) t`;
-  const salida = await psql(db, sql, { rol: 'kanten_cobro' });
+  const salida = await psql(db, sql, { rol: 'ops_cobro' });
   return [{ r: salida === '' ? null : JSON.parse(salida) }];
 };
 const q = (sql) => psql(BD, sql);
@@ -109,7 +109,7 @@ function servidor(secretos) {
   });
 }
 const escuchar = (s) => new Promise((ok) => s.listen(0, '127.0.0.1', () => ok(s.address().port)));
-const pConf = servidor({ STRIPE_SECRET_KEY: CLAVE_STRIPE, STRIPE_WEBHOOK_SECRET: SECRETO_WH, KANTEN_APP_URL: 'http://localhost:3000' });
+const pConf = servidor({ STRIPE_SECRET_KEY: CLAVE_STRIPE, STRIPE_WEBHOOK_SECRET: SECRETO_WH, OPS_APP_URL: 'http://localhost:3000' });
 const pSin = servidor({});
 const URL_C = `http://127.0.0.1:${await escuchar(pConf)}`;
 const URL_S = `http://127.0.0.1:${await escuchar(pSin)}`;

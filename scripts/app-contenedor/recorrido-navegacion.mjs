@@ -2,7 +2,7 @@
 // Recorrido del contenedor (out-app) servido como lo sirve Capacitor (servidor-capacitor.mjs), con un trabajador ficticio
 // y el servidor simulado de scripts/e2e. Comprueba: acceso, navegación por enlaces sin pedir HTML al servidor, recarga y
 // navegación completa a una ruta profunda (el servidor devuelve la raíz y la app debe volver a esa ruta) y llamadas a Supabase.
-// Uso: construir antes con KANTEN_SUPABASE_URL=<simulado> KANTEN_SUPABASE_ANON_KEY=<clave simulada> npm run build:app
+// Uso: construir antes con OPS_SUPABASE_URL=<simulado> OPS_SUPABASE_ANON_KEY=<clave simulada> npm run build:app
 import { existsSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";

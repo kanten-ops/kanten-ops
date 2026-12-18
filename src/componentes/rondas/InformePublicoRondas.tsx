@@ -64,7 +64,7 @@ function Informe({ token }: { token: string }) {
               {i.foto && fotos[i.foto] ? <img src={fotos[i.foto]} alt="Foto de la incidencia" className={estilos.fotoMini} /> : null}
               <div><span className="insignia error">{ROTULO_URGENCIA[i.urgencia]}</span> {ROTULO_INCIDENCIA[i.tipo]}: {i.descripcion}<div className="suave" style={{ fontSize: 12 }}>{fechaHora(i.declarada_en)}</div></div></div>))}
         </section>))}
-      <p className="suave" style={{ fontSize: 12, marginTop: 24 }}>Generado por Kanten Ops el {fechaHora(inf.generado_en)}. Cada lectura queda en un libro cuyo encadenamiento no se puede reescribir sin que se note.</p>
+      <p className="suave" style={{ fontSize: 12, marginTop: 24 }}>Generado por OpskrOn el {fechaHora(inf.generado_en)}. Cada lectura queda en un libro cuyo encadenamiento no se puede reescribir sin que se note.</p>
     </article>
   );
 }
@@ -72,7 +72,7 @@ function Informe({ token }: { token: string }) {
 function Contenido() {
   const t = useSearchParams().get("t") ?? "";
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(t)) return <div className="vacio" data-testid="informe-no-existe"><h1>Este enlace no abre ningún informe</h1></div>;
-  return <main className={estilos.publico}><Informe token={t} /><p className="suave" style={{ textAlign: "center", marginTop: 18, fontSize: 12 }}>Generado con Kanten Ops</p></main>;
+  return <main className={estilos.publico}><Informe token={t} /><p className="suave" style={{ textAlign: "center", marginTop: 18, fontSize: 12 }}>Generado con OpskrOn</p></main>;
 }
 
 export default function InformePublicoRondas() {

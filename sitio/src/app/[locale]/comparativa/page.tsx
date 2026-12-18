@@ -37,11 +37,11 @@ export default async function Comparativa({ params }: P) {
                 </tr>
               </thead>
               <tbody>
-                <tr className="kanten">
-                  <th scope="row">{t.kantenFila}</th>
-                  <td>{t.kantenPlanes}</td>
-                  <td>{t.kantenPrecio}</td>
-                  <td>{t.kantenNota}</td>
+                <tr className="nuestra">
+                  <th scope="row">{t.opsFila}</th>
+                  <td>{t.opsPlanes}</td>
+                  <td>{t.opsPrecio}</td>
+                  <td>{t.opsNota}</td>
                   <td>
                     <Link href={ruta(locale, "precios")}>{m.nav.precios.titulo}</Link>
                   </td>

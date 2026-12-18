@@ -255,7 +255,7 @@ begin
       raise exception 'Categoría de riesgo no válida: id en minúsculas, nombre y entre 1 y 60 palabras' using errcode = '22023';
     end if;
     if (e ->> 'id') in ('electricidad', 'gas', 'altura', 'quimicos', 'atrapamiento', 'confinados', 'primeros_auxilios', 'general') then
-      raise exception 'Ese identificador está reservado a las categorías de Kanten' using errcode = '22023';
+      raise exception 'Ese identificador está reservado a las categorías de OpskrOn' using errcode = '22023';
     end if;
     for w in select jsonb_array_elements_text(e -> 'palabras') loop
       if length(btrim(w)) not between 3 and 60 then

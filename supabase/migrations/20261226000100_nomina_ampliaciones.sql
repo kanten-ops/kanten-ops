@@ -557,8 +557,8 @@ begin
   if to_regnamespace('cron') is null or to_regprocedure('cron.schedule(text,text,text)') is null then
     return jsonb_build_object('estado', 'sin_pg_cron');
   end if;
-  execute format('select cron.schedule(%L, %L, %L)', 'kanten-nomina-tareas', p_cada, 'select nomina.ejecutar_tareas()') into v_id;
-  return jsonb_build_object('estado', 'programado', 'trabajo', 'kanten-nomina-tareas', 'cada', p_cada, 'id', v_id);
+  execute format('select cron.schedule(%L, %L, %L)', 'ops-nomina-tareas', p_cada, 'select nomina.ejecutar_tareas()') into v_id;
+  return jsonb_build_object('estado', 'programado', 'trabajo', 'ops-nomina-tareas', 'cada', p_cada, 'id', v_id);
 end
 $$;
 
@@ -587,7 +587,7 @@ begin
   perform l1.exigir_admin_mfa(s);
   if v_cron then
     execute 'select jsonb_build_object(''nombre'', jobname, ''cada'', schedule, ''activo'', active) from cron.job where jobname = $1'
-      into v_trabajo using 'kanten-nomina-tareas';
+      into v_trabajo using 'ops-nomina-tareas';
   end if;
   return jsonb_build_object(
     'pg_cron', v_cron,
@@ -1569,7 +1569,7 @@ begin
   end if;
   insert into nomina.perfil_export (tenant_id, nombre, plantilla_origen, filas, columnas_fijas, conceptos, verificado, notas, verificacion) values
     (p_tenant, 'Genérico por empleado', 'generico', 'por_empleado', v_fijas, v_conc, true,
-     'Una fila por empleado y una columna por variable. Formato propio de Kanten: no depende de ningún programa de nómina.', '{}'),
+     'Una fila por empleado y una columna por variable. Formato propio de OpskrOn: no depende de ningún programa de nómina.', '{}'),
     (p_tenant, 'Genérico por concepto', 'generico', 'por_concepto', v_fijas, v_conc, true,
      'Una fila por empleado y concepto, con el código de concepto y la cantidad. Rellena los códigos si la gestoría los pide.', '{}'),
     (p_tenant, 'a3innuva Nómina', 'a3innuva', 'por_concepto', v_fijas, v_conc, false, v_nota, nomina.verificacion_fabricante('a3innuva')),

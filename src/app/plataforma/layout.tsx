@@ -1,6 +1,6 @@
 "use client";
 
-// Zona de la plataforma: la persona que administra Kanten, con segundo factor. No pertenece a ninguna
+// Zona de la plataforma: la persona que administra OpskrOn, con segundo factor. No pertenece a ninguna
 // empresa; aquí solo hay lo que hace en nombre de las empresas a las que da servicio.
 import { useEffect, type ReactNode } from "react";
 import Link from "next/link";

@@ -170,8 +170,8 @@ test("códigos: formato, lectura de enlaces y contraseñas", () => {
   assert.equal(codigoValido("K7QM-4TXP-9HRA"), true);
   assert.equal(codigoValido("K7QM-4TXP-9HR0"), false, "el cero no está en el alfabeto");
   assert.equal(codigoValido("K7QM-4TXP"), false);
-  const enlace = enlaceInvitacion("https://app.kanten.test/", "K7QM-4TXP-9HRA");
-  assert.equal(enlace, "https://app.kanten.test/acceso/invitacion?c=K7QM-4TXP-9HRA");
+  const enlace = enlaceInvitacion("https://app.ops.test/", "K7QM-4TXP-9HRA");
+  assert.equal(enlace, "https://app.ops.test/acceso/invitacion?c=K7QM-4TXP-9HRA");
   assert.equal(codigoDeEntrada(enlace), "K7QM-4TXP-9HRA");
   assert.equal(codigoDeEntrada("k7qm 4txp 9hra"), "K7QM-4TXP-9HRA");
   assert.equal(problemaDeClave("corta", "a@b.es"), "clave_corta");
@@ -181,7 +181,7 @@ test("códigos: formato, lectura de enlaces y contraseñas", () => {
 });
 
 test("QR: SVG con título accesible y solo marcas válidas", () => {
-  const svg = qrSvg("https://app.kanten.test/acceso/invitacion?c=K7QM-4TXP-9HRA", { titulo: "QR de invitación" });
+  const svg = qrSvg("https://app.ops.test/acceso/invitacion?c=K7QM-4TXP-9HRA", { titulo: "QR de invitación" });
   assert.match(svg, /^<svg [^>]*viewBox="0 0 \d+ \d+"/);
   assert.match(svg, /aria-label="QR de invitación"/);
   assert.ok(svg.length > 500 && !svg.includes("undefined"));

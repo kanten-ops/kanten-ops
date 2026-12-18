@@ -1,7 +1,7 @@
 // Qué falta para que esta sesión cumpla lo que la empresa exige: vincular el dispositivo, esperar su aprobación o
 // completar el segundo factor. La sesión lo consulta al arrancar y tras cada paso. Con la vinculación apagada no
 // hace nada. Sin red no bloquea: el servidor lo exige cuando se sincroniza.
-import type { ClienteKanten } from "../lib/supabase.ts";
+import type { ClienteOps } from "../lib/supabase.ts";
 import { aErrorApi } from "../lib/api.ts";
 import { miAcceso } from "./api-acceso.ts";
 import { olvidarPar, presentarDispositivo } from "./cliente-acceso.ts";
@@ -12,7 +12,7 @@ export type ResultadoAcceso =
   | { tipo: "seguir"; acceso: MiAcceso | null }
   | { tipo: "incompleto"; paso: PasoAcceso; acceso: MiAcceso | null; solicitud?: { id: string; caduca_en: string; codigo: string | null }; mensaje?: string };
 
-const clave = (id: string) => `kanten-sol-codigo-${id}`;
+const clave = (id: string) => `ops-sol-codigo-${id}`;
 /** El código corto se enseña una sola vez; se guarda en este móvil mientras la solicitud siga pendiente. */
 export function codigoGuardado(solicitud: string): string | null {
   try { return localStorage.getItem(clave(solicitud)); } catch { return null; }
@@ -21,7 +21,7 @@ function guardarCodigo(solicitud: string, codigo: string) {
   try { localStorage.setItem(clave(solicitud), codigo); } catch { /* sin almacenamiento */ }
 }
 
-export async function comprobarAcceso(cliente: ClienteKanten, usuario: string, regenerar = false): Promise<ResultadoAcceso> {
+export async function comprobarAcceso(cliente: ClienteOps, usuario: string, regenerar = false): Promise<ResultadoAcceso> {
   let a = await miAcceso(cliente);
   // Un usuario de plataforma (o cualquiera sin empresa) recibe {estado: "sin_rol"} sin factores ni modo: no hay acceso que gestionar.
   if (a.estado === "sin_rol" || !a.factores) return { tipo: "seguir", acceso: null };

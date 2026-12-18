@@ -34,7 +34,7 @@ const navegador = await chromium.launch();
 try {
   for (const [nombre, vista] of [["escritorio", { width: 1280, height: 900 }], ["movil", { width: 390, height: 844 }]]) {
     const ctx = await navegador.newContext({ viewport: vista, deviceScaleFactor: 1, locale: "es-ES", timezoneId: "Europe/Madrid", reducedMotion: "reduce", colorScheme: tema === "oscuro" ? "dark" : "light" });
-    await ctx.addInitScript((t) => { try { localStorage.setItem("kanten.tema", t); } catch { /* sin almacenamiento */ } }, tema);
+    await ctx.addInitScript((t) => { try { localStorage.setItem("ops.tema", t); } catch { /* sin almacenamiento */ } }, tema);
     const p = await ctx.newPage();
     p.on("pageerror", (e) => console.log("  [error de página]", e.message));
     await entrar(p, "admin@piloto.test", true);

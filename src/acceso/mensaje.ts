@@ -3,7 +3,7 @@
 const UTF8 = new TextEncoder();
 
 export function mensajeVinculo(sessionId: string, instante: string, nonce: string, spki: Uint8Array): Uint8Array {
-  const cab = UTF8.encode(`KANTEN-ACCESO-V1\n${sessionId}\n${instante}\n${nonce}\n`);
+  const cab = UTF8.encode(`OPS-ACCESO-V1\n${sessionId}\n${instante}\n${nonce}\n`);
   const out = new Uint8Array(cab.length + spki.length);
   out.set(cab);
   out.set(spki, cab.length);

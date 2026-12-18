@@ -14,7 +14,7 @@ import { useCargaDiferida } from "./efectos.ts";
 import { exigeSegundoFactor } from "./rutas.ts";
 import { rolDelToken } from "./rol-token.ts";
 import { guardarPerfil, leerPerfilCacheado, olvidarPerfil } from "../sinred/perfil-cache.ts";
-import { clienteSupabase, configuracionSupabase, type ClienteKanten } from "./supabase.ts";
+import { clienteSupabase, configuracionSupabase, type ClienteOps } from "./supabase.ts";
 import type { Perfil } from "./tipos.ts";
 
 export type FaseSesion =
@@ -36,7 +36,7 @@ interface ValorSesion {
   /** Estado de acceso (nivel, factores, dispositivo, solicitud pendiente); null si la empresa no usa la vinculación. */
   acceso: MiAcceso | null;
   refrescarAcceso: () => Promise<void>;
-  cliente: ClienteKanten | null;
+  cliente: ClienteOps | null;
   cerrarSesion: () => Promise<void>;
   recargar: () => Promise<void>;
 }
@@ -53,7 +53,7 @@ async function olvidarContenidoPropio(): Promise<void> {
 
 
 /** Perfil del superadministrador. Sin segundo factor la base lo rechaza: entonces se devuelve uno mínimo para pedírselo. */
-async function perfilDePlataforma(cliente: ClienteKanten, usuario: string): Promise<Perfil> {
+async function perfilDePlataforma(cliente: ClienteOps, usuario: string): Promise<Perfil> {
   const base = { usuario, rol: "superadmin" as const, tenant: { id: "", nombre: "Plataforma" }, sedes: [], trabajadores: [], modulos: [] };
   try {
     const p = await llamar<{ usuario: string }>(cliente, "plataforma_perfil");

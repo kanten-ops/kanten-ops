@@ -1,4 +1,4 @@
-# Integración continua de Kanten Ops: pruebas rápidas del nivel A (plan de la fase 1, sección 5.1).
+# Integración continua de OpskrOn: pruebas rápidas del nivel A (plan de la fase 1, sección 5.1).
 # Corren los bloques A1 a A4 y A6 (aislamiento entre clientes en la base de datos, desde 1.1).
 # El bloque A5 se añade cuando exista el verificador de placas (1.3). El libro (A7) corre dentro de A6.
 #

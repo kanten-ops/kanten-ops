@@ -49,8 +49,8 @@ async function usuarioDelToken(token: string | null): Promise<Usuario | null> {
   const { data, error } = await auth.auth.getUser(token);
   if (error || !data.user) return null;
   const c = cargaDelToken(token);
-  if (typeof c.kanten_tenant_id !== 'string' || typeof c.kanten_rol !== 'string' || !ROLES.includes(c.kanten_rol)) return null;
-  return { id: data.user.id, tenant_id: c.kanten_tenant_id, rol: c.kanten_rol };
+  if (typeof c.ops_tenant_id !== 'string' || typeof c.ops_rol !== 'string' || !ROLES.includes(c.ops_rol)) return null;
+  return { id: data.user.id, tenant_id: c.ops_tenant_id, rol: c.ops_rol };
 }
 
 const clienteServicio = () => createClient(URL_API, SERVICIO, { auth: { persistSession: false } });

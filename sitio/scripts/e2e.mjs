@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Prueba de extremo a extremo del sitio exportado, con Playwright (instalado en el entorno, no es
-// dependencia del sitio). Corre en los dos modos según KANTEN_PUBLICO (y KANTEN_CONTACTO en el público):
-//   KANTEN_PUBLICO sin definir   modo privado: el mismo sitio, con noindex y robots.txt que prohíbe indexar.
-//   KANTEN_PUBLICO=1             modo público: sin noindex, robots.txt y sitemap.xml, metadatos Open Graph.
-//   En ambos, el formulario de demo abre un mailto (con KANTEN_CONTACTO) o avisa de que el correo
+// dependencia del sitio). Corre en los dos modos según OPS_PUBLICO (y OPS_CONTACTO en el público):
+//   OPS_PUBLICO sin definir   modo privado: el mismo sitio, con noindex y robots.txt que prohíbe indexar.
+//   OPS_PUBLICO=1             modo público: sin noindex, robots.txt y sitemap.xml, metadatos Open Graph.
+//   En ambos, el formulario de demo abre un mailto (con OPS_CONTACTO) o avisa de que el correo
 //   todavía no está disponible (sin él).
 // Comprueba en ambos:
 //   1. Ninguna petición sale a un dominio que no sea el propio.
@@ -39,7 +39,7 @@ const CAPTURAS =
 const SIN_CAPTURAS = process.env.SIN_CAPTURAS === "1";
 mkdirSync(CAPTURAS, { recursive: true });
 const MODO = PUBLICO ? `público (${CONTACTO ? "con contacto" : "sin contacto"})` : "modo privado (noindex)";
-const URL_PRUEBA = (process.env.KANTEN_URL_SITIO ?? "").replace(/\/+$/, "") || "https://prueba.invalid";
+const URL_PRUEBA = (process.env.OPS_URL_SITIO ?? "").replace(/\/+$/, "") || "https://prueba.invalid";
 const EXTERNOS_PERMITIDOS = new Set(["app.kantenops.com", "kronjop.com", "www.sesamehr.es", "www.jibble.io"]); // acceso a la app y fuentes de la comparativa
 const marcaCompleta = JSON.parse(readFileSync(new URL("../src/generado/marca.json", import.meta.url), "utf8")).completo;
 if (!existsSync(OUT)) {
@@ -269,7 +269,7 @@ try {
   const antes = pf.url();
   const BOTON = "Abrir mi correo";
   if (!CONTACTO) {
-    // Sin KANTEN_CONTACTO: aviso visible, botón desactivado y ningún mailto en la página.
+    // Sin OPS_CONTACTO: aviso visible, botón desactivado y ningún mailto en la página.
     const aviso = pf.locator('[data-prueba="contacto-pendiente"]');
     if (!(await aviso.isVisible()) || !(await aviso.innerText()).includes("El correo de contacto todavía no está disponible")) fallo("falta el aviso de contacto no disponible");
     if (!(await pf.getByRole("button", { name: BOTON }).isDisabled())) fallo("el botón no está desactivado sin canal de contacto");

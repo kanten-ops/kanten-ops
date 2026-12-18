@@ -3,7 +3,7 @@
 // node --test con dependencias simuladas. Usa @simplewebauthn/server (MIT) para generar y verificar y
 // las primitivas ECDSA de firma.ts (Web Crypto) para la prueba de posesión de la clave del dispositivo.
 //
-// Qué recibe Kanten: la clave pública del dispositivo (SPKI), una firma suya sobre la sesión y un
+// Qué recibe OpskrOn: la clave pública del dispositivo (SPKI), una firma suya sobre la sesión y un
 // instante, y de la llave del teléfono solo el reto firmado, la clave pública y el bit de verificación
 // de usuario. Nada biométrico, ninguna posición, ninguna dirección IP.
 //
@@ -40,7 +40,7 @@ const rechazo = (estado: number, motivo: string): Respuesta => ({ estado, cuerpo
 
 /** Mensaje que firma el dispositivo para presentarse en una sesión. El prefijo distingue esta firma de las de eventos y de alta. */
 export function mensajeVinculo(sessionId: string, instante: string, nonce: string, spki: Uint8Array): Uint8Array {
-  const cab = UTF8.encode(`KANTEN-ACCESO-V1\n${sessionId}\n${instante}\n${nonce}\n`);
+  const cab = UTF8.encode(`OPS-ACCESO-V1\n${sessionId}\n${instante}\n${nonce}\n`);
   const out = new Uint8Array(cab.length + spki.length);
   out.set(cab);
   out.set(spki, cab.length);
@@ -105,7 +105,7 @@ export async function manejar(dep: Deps, token: string | null, ruta: string, cue
       case '/llave/registro_opciones': {
         const c = (await dep.rpc('acceso_llave_contexto', { p_usuario: u.id, p_tipo: 'registro', p_session: u.sessionId, p_aal2: u.aal2 === true })) as Contexto;
         const opciones = await dep.generarRegistro({
-          rpName: dep.rpName, rpID: dep.rpID, userName: `cuenta-${c.usuario_ref.slice(0, 8)}`, userDisplayName: 'Cuenta de Kanten Ops',
+          rpName: dep.rpName, rpID: dep.rpID, userName: `cuenta-${c.usuario_ref.slice(0, 8)}`, userDisplayName: 'Cuenta de OpskrOn',
           userID: UTF8.encode(c.usuario_ref), challenge: c.challenge, attestationType: 'none',
           excludeCredentials: c.credenciales.map((x) => ({ id: x.id, transports: x.transportes })),
           // Siempre con huella o rostro del teléfono: sin verificación de usuario la llave no cuenta como segundo factor.

@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "check-licenses.mjs");
 
 function comprobar(componentes) {
-  const dir = mkdtempSync(join(tmpdir(), "kanten-test-"));
+  const dir = mkdtempSync(join(tmpdir(), "ops-test-"));
   const ruta = join(dir, "inventario.json");
   writeFileSync(ruta, JSON.stringify({ components: componentes }));
   try {

@@ -18,7 +18,7 @@ import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthe
 import { manejar } from "../../supabase/functions/_shared/passkey.ts";
 import { ipDe, servirArchivo } from "../../supabase/functions/_shared/archivo_publico.ts";
 
-const DB = process.env.E2E_DB ?? "act_kanten";
+const DB = process.env.E2E_DB ?? "act_ops";
 const PG = process.env.E2E_PG_PORT ?? "55432";
 const PUERTO = Number(process.env.E2E_PUERTO ?? 54700);
 const INTERNO = PUERTO + 10;
@@ -87,7 +87,7 @@ async function funcionPasskey(req, res) {
   const r = await manejar({
     rpc: rpcServicio, generarRegistro: generateRegistrationOptions, verificarRegistro: verifyRegistrationResponse,
     generarAutenticacion: generateAuthenticationOptions, verificarAutenticacion: verifyAuthenticationResponse,
-    rpID: "localhost", rpName: "Kanten Ops", origenes: [ORIGEN],
+    rpID: "localhost", rpName: "OpskrOn", origenes: [ORIGEN],
   }, cl.sub, JSON.parse((await cuerpo(req)).toString() || "{}"));
   json(res, r.estado, r.cuerpo);
 }

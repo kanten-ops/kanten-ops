@@ -133,7 +133,7 @@ function DispositivoNuevo({ cliente, solicitud, onListo, onSalir }: { cliente: N
     try {
       const { token, usuario } = await tokenYUsuario(cliente);
       const r = await presentarDispositivo(token, usuario, true);
-      if (r.estado === "pendiente" && r.codigo) { setCodigo(r.codigo); try { localStorage.setItem(`kanten-sol-codigo-${r.solicitud_id}`, r.codigo); } catch { /* sin almacenamiento */ } }
+      if (r.estado === "pendiente" && r.codigo) { setCodigo(r.codigo); try { localStorage.setItem(`ops-sol-codigo-${r.solicitud_id}`, r.codigo); } catch { /* sin almacenamiento */ } }
     } catch (e) { setError((e as Error).message); } finally { setOcupado(false); }
   }
   async function conCodigoDeGestor(e: FormEvent) {

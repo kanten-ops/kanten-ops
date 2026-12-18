@@ -62,7 +62,7 @@ create table kb.procedimiento (
   atribucion text,
   nota_licencia text,
   fecha_consulta date,
-  -- Verdadero si el texto es un resumen redactado por Kanten y no el texto oficial.
+  -- Verdadero si el texto es un resumen redactado por OpskrOn y no el texto oficial.
   resumen_propio boolean not null default true,
   basado_en uuid references kb.procedimiento (id) on delete set null,
   busqueda tsvector,
@@ -412,7 +412,7 @@ as $$
 begin
   -- La única excepción es la purga por vencimiento de la retención, que abre la puerta
   -- asistente.purgar_vencidos y solo para borrar filas ya vencidas.
-  if tg_op = 'DELETE' and current_setting('kanten.purga_asistente', true) = 'on'
+  if tg_op = 'DELETE' and current_setting('ops.purga_asistente', true) = 'on'
      and old.conservar_hasta < current_date then
     return old;
   end if;
@@ -431,10 +431,10 @@ as $$
 declare
   n int;
 begin
-  perform set_config('kanten.purga_asistente', 'on', true);
+  perform set_config('ops.purga_asistente', 'on', true);
   delete from asistente.registro where conservar_hasta < current_date;
   get diagnostics n = row_count;
-  perform set_config('kanten.purga_asistente', 'off', true);
+  perform set_config('ops.purga_asistente', 'off', true);
   return n;
 end
 $$;
@@ -488,7 +488,7 @@ $$;
 -- Correo y avisos por empresa
 -- ===========================================================================================
 
--- Datos del servidor o proveedor de correo de la propia empresa. Kanten no conecta ningún
+-- Datos del servidor o proveedor de correo de la propia empresa. OpskrOn no conecta ningún
 -- servidor. La contraseña no se guarda aquí: solo el nombre de un secreto.
 create table avisos.config_correo (
   tenant_id uuid primary key references core.tenant (id) on delete restrict,

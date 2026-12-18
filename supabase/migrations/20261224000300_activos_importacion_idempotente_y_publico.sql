@@ -12,7 +12,7 @@
 drop function api.act_importar(uuid, jsonb, boolean);
 
 -- Filas: categoría, descripción, marca, estado, cantidad, ubicación, responsable, observaciones y, si el Excel las trae
--- (la exportación de Kanten las incluye), código. Lo que ya existe en la sede (mismo código, o mismo nombre sin tildes
+-- (la exportación de OpskrOn las incluye), código. Lo que ya existe en la sede (mismo código, o mismo nombre sin tildes
 -- ni mayúsculas) no se vuelve a crear: se omite con su motivo o, con p_actualizar, se actualiza. Un nombre que sirve a
 -- varios elementos existentes es ambiguo y se omite. Dos filas del archivo con el mismo nombre son dos elementos (las
 -- escribió así quien lo hizo): solo se compara con lo que había antes de importar.

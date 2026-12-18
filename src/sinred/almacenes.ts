@@ -2,7 +2,7 @@
 // la clave WebCrypto no exportable que ya usa la cola de fichajes.
 import { crearAlmacenLocal, crearClaveLocal } from "../plataforma/seleccion.ts";
 import type { ProveedorAlmacen, ProveedorClave } from "../plataforma/tipos.ts";
-import type { ClienteKanten } from "../lib/supabase.ts";
+import type { ClienteOps } from "../lib/supabase.ts";
 import { crearEnviador } from "./envio.ts";
 import { AlmacenInstantaneas } from "./instantanea.ts";
 import { ColaMutaciones } from "./mutaciones.ts";
@@ -12,7 +12,7 @@ export interface SinRed {
   mutaciones: ColaMutaciones;
 }
 
-const CLAVE_ULTIMO = "kanten.sinred.ultimo-usuario";
+const CLAVE_ULTIMO = "ops.sinred.ultimo-usuario";
 const abiertos = new Map<string, Promise<SinRed>>();
 let claveUnica: ProveedorClave | undefined;
 
@@ -24,11 +24,11 @@ export function recordarUsuario(usuario: string | null): void {
   try { if (usuario) localStorage.setItem(CLAVE_ULTIMO, usuario); else localStorage.removeItem(CLAVE_ULTIMO); } catch { /* sin almacenamiento */ }
 }
 
-export function abrirSinRed(usuario: string, cliente: Pick<ClienteKanten, "rpc">, almacen?: ProveedorAlmacen, clave?: ProveedorClave): Promise<SinRed> {
+export function abrirSinRed(usuario: string, cliente: Pick<ClienteOps, "rpc">, almacen?: ProveedorAlmacen, clave?: ProveedorClave): Promise<SinRed> {
   let p = abiertos.get(usuario);
   if (!p) {
     p = (async () => {
-      const a = almacen ?? crearAlmacenLocal({ nombre: `kanten-sinred-${usuario}` });
+      const a = almacen ?? crearAlmacenLocal({ nombre: `ops-sinred-${usuario}` });
       const k = clave ?? (claveUnica ??= crearClaveLocal());
       return { instantaneas: new AlmacenInstantaneas(a, k), mutaciones: await ColaMutaciones.abrir({ almacen: a, clave: k, enviador: crearEnviador(cliente) }) };
     })().catch((e) => { abiertos.delete(usuario); throw e; });

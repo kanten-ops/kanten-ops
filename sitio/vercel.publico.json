@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm install",
-  "buildCommand": "KANTEN_PUBLICO=1 KANTEN_CONTACTO=contacto@kantenops.com KANTEN_URL_SITIO=https://kantenops.com KANTEN_DESPLIEGUE=vercel npm run build",
+  "buildCommand": "OPS_PUBLICO=1 OPS_CONTACTO=contacto@kantenops.com OPS_URL_SITIO=https://kantenops.com OPS_DESPLIEGUE=vercel npm run build",
   "outputDirectory": "out",
   "cleanUrls": false,
   "trailingSlash": true,

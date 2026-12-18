@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { soportaLlave, usarLlaveAcceso } from "@/acceso/cliente-acceso";
 import Aviso from "@/componentes/ui/Aviso";
 import Dialogo from "@/componentes/ui/Dialogo";
-import type { ClienteKanten } from "@/lib/supabase";
+import type { ClienteOps } from "@/lib/supabase";
 
 const TEXTO: Record<string, string> = {
   cerrar_nomina: "cerrar o reabrir la nómina y los periodos de horas",
@@ -19,7 +19,7 @@ const TEXTO: Record<string, string> = {
  * Autenticación escalonada: antes de una operación sensible se pide el segundo factor otra vez, aunque el perfil
  * no lo exija para entrar. Prefiere la llave del teléfono si la hay; el código de la aplicación es la alternativa.
  */
-export default function DialogoReautenticar({ cliente, operacion, llaveRegistrada, onFin }: { cliente: ClienteKanten; operacion: string; llaveRegistrada: boolean; onFin: (ok: boolean) => void }) {
+export default function DialogoReautenticar({ cliente, operacion, llaveRegistrada, onFin }: { cliente: ClienteOps; operacion: string; llaveRegistrada: boolean; onFin: (ok: boolean) => void }) {
   const [codigo, setCodigo] = useState("");
   const [error, setError] = useState("");
   const [ocupado, setOcupado] = useState(false);

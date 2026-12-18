@@ -95,10 +95,10 @@ begin
   return v;
 end $$;
 select is(nomina.programar_tareas() ->> 'estado', 'programado', 'con pg_cron, programa la tarea');
-select is((select command from cron.job where jobname = 'kanten-nomina-tareas'), 'select nomina.ejecutar_tareas()', 'la orden programada es el planificador de nómina');
-select is((select schedule from cron.job where jobname = 'kanten-nomina-tareas'), '*/15 * * * *', 'cada quince minutos por defecto');
+select is((select command from cron.job where jobname = 'ops-nomina-tareas'), 'select nomina.ejecutar_tareas()', 'la orden programada es el planificador de nómina');
+select is((select schedule from cron.job where jobname = 'ops-nomina-tareas'), '*/15 * * * *', 'cada quince minutos por defecto');
 select is(nomina.programar_tareas('0 * * * *') ->> 'cada', '0 * * * *', 'se puede cambiar la frecuencia');
-select is((select count(*) from cron.job where jobname = 'kanten-nomina-tareas'), 1::bigint, 'reprogramar no duplica el trabajo');
+select is((select count(*) from cron.job where jobname = 'ops-nomina-tareas'), 1::bigint, 'reprogramar no duplica el trabajo');
 select tests.actuar('admin_tenant', 'a');
 select is((api.nomina_planificador() ->> 'programado')::boolean, true, 'el administrador ve que está programado');
 select is((api.nomina_planificador() ->> 'pg_cron')::boolean, true, 'y que pg_cron existe');

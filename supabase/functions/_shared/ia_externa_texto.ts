@@ -1,7 +1,7 @@
 // Textos y constantes del asistente externo que comparten la función de borde, las pruebas y la interfaz.
 // Sin dependencias: lo importan Deno, Node y Next.
 //
-// BORRADOR SIN REVISIÓN JURÍDICA (D-IA-9). Kanten propone esta plantilla de advertencia; la empresa la edita
+// BORRADOR SIN REVISIÓN JURÍDICA (D-IA-9). OpskrOn propone esta plantilla de advertencia; la empresa la edita
 // desde la consola y es la empresa quien responde de su texto final. Un abogado debe revisarla antes de la
 // salida al público (CLAUDE.md, sección 9). La función de borde nunca devuelve una respuesta externa sin
 // advertencia: si la empresa la vacía, rige esta plantilla.
@@ -9,10 +9,10 @@
 export const PLANTILLA_ADVERTENCIA =
   'Información de consulta externa: no procede de la base de tu empresa. Puede ser inexacta o no aplicarse a tu equipo, ' +
   'tu instalación o tu país. Contrástala con la realidad y verifícala con un técnico o con tu responsable antes de actuar. ' +
-  'La responsabilidad de aplicarla es de quien la aplica; ni Kanten ni el proveedor del servicio de IA responden de ella. ' +
+  'La responsabilidad de aplicarla es de quien la aplica; ni OpskrOn ni el proveedor del servicio de IA responden de ella. ' +
   'Si hay riesgo para las personas, no sigas: avisa a tu responsable o llama al 112.';
 
-export const ETIQUETA_BORRADOR_ADVERTENCIA = 'Borrador de Kanten sin revisión jurídica. La empresa decide su texto final.';
+export const ETIQUETA_BORRADOR_ADVERTENCIA = 'Borrador de OpskrOn sin revisión jurídica. La empresa decide su texto final.';
 
 export const MAX_ADVERTENCIA = 4000;
 

@@ -1,7 +1,7 @@
 // Datos del panel: qué se pide a la API según el rol y los módulos, y los cálculos puros que luego pintan los widgets.
 // Todo sale de funciones y vistas de api que ya existían, salvo api.panel_resumen (migración 20270112000100).
 import { leer, llamar } from "../lib/api.ts";
-import type { ClienteKanten } from "../lib/supabase.ts";
+import type { ClienteOps } from "../lib/supabase.ts";
 import type { Ausencia, MiTurno, Rol } from "../lib/tipos.ts";
 import { sumarDias } from "../lib/tiempo.ts";
 import type { PersonaDispositivos } from "../acceso/tipos.ts";
@@ -33,7 +33,7 @@ export interface FiltrosPanel { sede: string | null; periodo: Periodo; hoy: stri
 export const datosVacios = (): DatosPanel => ({ resumen: null, ausencias: null, incidencias: null, alertas: null, terminales: null, pausas: null, rondas: null, turnos: null });
 
 /** Pide solo lo que el rol y los módulos contratados permiten. Cada petición falla por separado: un widget roto no tumba el panel. */
-export async function cargarPanel(c: ClienteKanten, f: FiltrosPanel): Promise<{ datos: DatosPanel; errores: ErroresPanel }> {
+export async function cargarPanel(c: ClienteOps, f: FiltrosPanel): Promise<{ datos: DatosPanel; errores: ErroresPanel }> {
   const datos = datosVacios();
   const errores: ErroresPanel = {};
   const gestion = f.rol !== "operario";

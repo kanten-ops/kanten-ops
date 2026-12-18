@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Lee la identidad de la marca desde docs/ y genera los archivos que usa el sitio.
-// El nombre «Kanten Ops» está confirmado por el propietario. Ningún texto del sitio lo escribe a mano:
+// El nombre «OpskrOn» está confirmado por el propietario. Ningún texto del sitio lo escribe a mano:
 // cambiarlo es cambiar marca.config.json y volver a compilar.
 //
 // Genera:

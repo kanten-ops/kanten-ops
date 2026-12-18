@@ -13,16 +13,17 @@
 //   POST /cancelar   {reanudar?}  cancela al final del periodo, respetando la permanencia, o la reanuda
 //   POST /sincronizar                            ->  deja los asientos de Stripe al día con los trabajadores activos
 //                                                    (falla suavemente: 200 con sincronizado:false y su motivo)
-//   POST /sincronizar-pendientes                 ->  para el planificador; cabecera x-kanten-cron con KANTEN_COBRO_CRON_SECRET
+//   POST /sincronizar-pendientes                 ->  para el planificador; cabecera x-ops-cron con OPS_COBRO_CRON_SECRET
 //   POST /portal                                 ->  {url}
 //   GET  /estado                                 ->  estado de cobro de la empresa
 //
-// Secretos de la función (fuera del repositorio): KANTEN_COBRO_DB_URL (rol kanten_cobro),
-// STRIPE_SECRET_KEY (clave de prueba), STRIPE_WEBHOOK_SECRET, KANTEN_APP_URL (origen público
-// de la aplicación), KANTEN_COBRO_CRON_SECRET (planificador) y, si se quiere, STRIPE_PORTAL_CONFIG. Cada
+// Secretos de la función (fuera del repositorio): OPS_COBRO_DB_URL (rol ops_cobro),
+// STRIPE_SECRET_KEY (clave de prueba), STRIPE_WEBHOOK_SECRET, OPS_APP_URL (origen público
+// de la aplicación), OPS_COBRO_CRON_SECRET (planificador) y, si se quiere, STRIPE_PORTAL_CONFIG. Cada
 // entidad vendedora adicional usa STRIPE_SECRET_KEY_<ALIAS> y STRIPE_WEBHOOK_SECRET_<ALIAS>. SUPABASE_URL y SUPABASE_ANON_KEY
 // los pone Supabase. Sin los de Stripe la función contesta 503 «Cobro sin configurar».
 
+import { entorno } from '../_shared/entorno.ts';
 import postgres from 'npm:postgres@3.4.5';
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import { crearDbCobro } from '../_shared/cobro/db.ts';
@@ -35,10 +36,10 @@ import {
 const secretos: Secretos = {
   STRIPE_SECRET_KEY: Deno.env.get('STRIPE_SECRET_KEY'),
   STRIPE_WEBHOOK_SECRET: Deno.env.get('STRIPE_WEBHOOK_SECRET'),
-  KANTEN_APP_URL: Deno.env.get('KANTEN_APP_URL'),
+  OPS_APP_URL: entorno('OPS_APP_URL'),
   STRIPE_PORTAL_CONFIG: Deno.env.get('STRIPE_PORTAL_CONFIG'),
   STRIPE_API_VERSION: Deno.env.get('STRIPE_API_VERSION'), // opcional: fija la cabecera Stripe-Version (por defecto, la de la cuenta)
-  KANTEN_COBRO_CRON_SECRET: Deno.env.get('KANTEN_COBRO_CRON_SECRET'),
+  OPS_COBRO_CRON_SECRET: entorno('OPS_COBRO_CRON_SECRET'),
 };
 // Una cuenta de cobro por entidad vendedora (alias de cobro.mercado.cuenta_cobro).
 for (const m of DATOS.mercados) {
@@ -48,7 +49,7 @@ for (const m of DATOS.mercados) {
     secretos[nombre] = Deno.env.get(nombre);
   }
 }
-const sql = postgres(Deno.env.get('KANTEN_COBRO_DB_URL') ?? '', { prepare: false, max: 3 });
+const sql = postgres(entorno('OPS_COBRO_DB_URL') ?? '', { prepare: false, max: 3 });
 const auth = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '');
 
 function base64aTexto(s: string): string {
@@ -71,10 +72,10 @@ const dep: Dependencias = {
   secretos,
 };
 
-const origen = (secretos.KANTEN_APP_URL ?? '').replace(/\/+$/, '');
+const origen = (secretos.OPS_APP_URL ?? '').replace(/\/+$/, '');
 const cors = {
   'Access-Control-Allow-Origin': origen || 'null',
-  'Access-Control-Allow-Headers': 'authorization, content-type, x-kanten-cron',
+  'Access-Control-Allow-Headers': 'authorization, content-type, x-ops-cron',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Vary': 'Origin',
 };
@@ -105,7 +106,7 @@ Deno.serve(async (req) => {
       return json(r.status, r.cuerpo);
     }
     if (ruta === 'sincronizar-pendientes' && req.method === 'POST') {
-      const r = await sincronizarPendientes(req.headers.get('x-kanten-cron'), dep);
+      const r = await sincronizarPendientes(req.headers.get('x-ops-cron'), dep);
       return json(r.status, r.cuerpo);
     }
     if (ruta === 'portal' && req.method === 'POST') {

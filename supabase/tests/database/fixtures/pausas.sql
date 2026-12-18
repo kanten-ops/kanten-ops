@@ -6,7 +6,7 @@ grant usage on schema tests to anon, authenticated;
 alter default privileges for role postgres in schema tests grant execute on functions to public;
 
 create function tests.id(p text) returns uuid
-language sql immutable as $$ select md5('kanten-pausas:' || p)::uuid $$;
+language sql immutable as $$ select md5('ops-pausas:' || p)::uuid $$;
 
 -- Simula la petición de un usuario con el claim ya firmado por el servidor.
 create function tests.actuar(p_rol text, p_t text, p_aal text default 'aal2')
@@ -18,9 +18,9 @@ begin
   perform set_config('request.jwt.claims', jsonb_build_object(
     'sub', v_user, 'role', 'authenticated', 'aal', p_aal,
     'exp', extract(epoch from now())::bigint + 3600,
-    'kanten_tenant_id', tests.id('tenant-' || p_t),
-    'kanten_rol', p_rol,
-    'kanten_sedes', case when p_rol in ('operario', 'supervisor')
+    'ops_tenant_id', tests.id('tenant-' || p_t),
+    'ops_rol', p_rol,
+    'ops_sedes', case when p_rol in ('operario', 'supervisor')
                          then jsonb_build_array(tests.id('sede-' || p_t || '1')) else '[]'::jsonb end)::text, true);
   set local role authenticated;
 end $$;
@@ -31,8 +31,8 @@ begin
   reset role;
   perform set_config('request.jwt.claims', jsonb_build_object(
     'sub', tests.id('user-operario2-a'), 'role', 'authenticated', 'aal', 'aal1',
-    'exp', extract(epoch from now())::bigint + 3600, 'kanten_tenant_id', tests.id('tenant-a'), 'kanten_rol', 'operario',
-    'kanten_sedes', jsonb_build_array(tests.id('sede-a1')))::text, true);
+    'exp', extract(epoch from now())::bigint + 3600, 'ops_tenant_id', tests.id('tenant-a'), 'ops_rol', 'operario',
+    'ops_sedes', jsonb_build_array(tests.id('sede-a1')))::text, true);
   set local role authenticated;
 end $$;
 
@@ -106,8 +106,8 @@ begin
   reset role;
   perform set_config('request.jwt.claims', jsonb_build_object(
     'sub', tests.id('user-supervisor2-a'), 'role', 'authenticated', 'aal', 'aal2',
-    'exp', extract(epoch from now())::bigint + 3600, 'kanten_tenant_id', tests.id('tenant-a'), 'kanten_rol', 'supervisor',
-    'kanten_sedes', jsonb_build_array(tests.id('sede-a2')))::text, true);
+    'exp', extract(epoch from now())::bigint + 3600, 'ops_tenant_id', tests.id('tenant-a'), 'ops_rol', 'supervisor',
+    'ops_sedes', jsonb_build_array(tests.id('sede-a2')))::text, true);
   set local role authenticated;
 end $$;
 

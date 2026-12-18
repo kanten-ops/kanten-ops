@@ -1,6 +1,6 @@
 // Lectura de una placa NFC de un punto de ronda por la vía firmada. La lógica de validación y de respuesta vive aquí, sin
 // dependencias de Deno, para probarla con node --test; el archivo supabase/functions/ronda-lectura/index.ts solo conecta
-// la verificación del token y la llamada a la base (ron.borde_leer_punto, con el rol kanten_borde y la clave de envoltura).
+// la verificación del token y la llamada a la base (ron.borde_leer_punto, con el rol ops_borde y la clave de envoltura).
 // Un mensaje de placa solo se verifica con la clave de envoltura de las maestras, que no sale del servicio de confianza.
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;

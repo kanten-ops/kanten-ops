@@ -32,7 +32,7 @@ const vacio: Datos = {
   sedeId: null, fijarSede: () => {}, recargar: async () => {}, esAdmin: false, puedeGestionar: false,
 };
 const Contexto = createContext<Datos>(vacio);
-const CLAVE_SEDE = "kanten.sede-activa";
+const CLAVE_SEDE = "ops.sede-activa";
 
 export function ProveedorDatosConsola({ children }: { children: ReactNode }) {
   const { perfil, cliente } = useSesionLista();

@@ -13,7 +13,7 @@ create function tests.horap(p_dia int, p_h text) returns timestamptz language sq
   select ((select lunes from pasada) + p_dia + p_h::time) at time zone 'Europe/Madrid' $$;
 
 create function tests.hash_ok(p_cuad uuid, p_num int) returns boolean language sql stable security definer as $$
-  select v.hash = (select sha256(convert_to('KANTEN-CUADRANTE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(v.tenant_id)
+  select v.hash = (select sha256(convert_to('OPS-CUADRANTE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(v.tenant_id)
       || ledger.uuid_bytes(v.cuadrante_id) || int4send(v.numero) || v.prev_hash || ledger.micros(v.publicada_en)
       || ledger.opt_uuid(v.publicada_por) || ledger.campo(v.origen)
       || ledger.campo(coalesce((select string_agg(

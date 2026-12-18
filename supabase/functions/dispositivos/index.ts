@@ -4,18 +4,19 @@
 // de Supabase. Toda la lógica que decide está en ../_shared/firma.ts y ../_shared/provision.ts,
 // probada con node --test, y en las funciones dispositivos.borde_* de la base, probadas con pgTAP y
 // con scripts/db-test-dispositivos-e2e.sh. Este archivo solo conecta piezas: verificar el token con
-// Supabase Auth, abrir una transacción con el rol kanten_borde, fijar en ella la clave de envoltura
+// Supabase Auth, abrir una transacción con el rol ops_borde, fijar en ella la clave de envoltura
 // y llamar a la función de la base que toca. Las versiones de las dependencias son una propuesta
 // [NV] que hay que fijar al desplegar.
 //
 // Secretos (fuera del repositorio, en los secretos de la función):
-//   KANTEN_BORDE_DB_URL  conexión directa a Postgres con el rol kanten_borde (con LOGIN y
+//   OPS_BORDE_DB_URL  conexión directa a Postgres con el rol ops_borde (con LOGIN y
 //                        contraseña dados en el entorno, nunca en una migración)
-//   KANTEN_KEK_SDM       clave de envoltura de las maestras de placas, 64 hexadecimales
+//   OPS_KEK_SDM       clave de envoltura de las maestras de placas, 64 hexadecimales
 //   SUPABASE_URL, SUPABASE_ANON_KEY  para verificar el token del usuario
 //
 // Rutas (POST, JSON): /alta, /evento, /estado, /borrado, /provision/claves, /provision/confirmar
 
+import { entorno } from '../_shared/entorno.ts';
 import postgres from 'npm:postgres@3.4.5';
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import {
@@ -23,8 +24,8 @@ import {
 } from '../_shared/firma.ts';
 import { deHex } from '../_shared/sdm.ts';
 
-const sql = postgres(Deno.env.get('KANTEN_BORDE_DB_URL') ?? '', { prepare: false, max: 5 });
-const KEK = Deno.env.get('KANTEN_KEK_SDM') ?? '';
+const sql = postgres(entorno('OPS_BORDE_DB_URL') ?? '', { prepare: false, max: 5 });
+const KEK = entorno('OPS_KEK_SDM') ?? '';
 const auth = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '');
 
 async function usuarioDelToken(token: string | null): Promise<Usuario | null> {
@@ -39,7 +40,7 @@ async function usuarioDelToken(token: string | null): Promise<Usuario | null> {
 // Cada llamada a la base va en su transacción, con la clave de envoltura solo dentro de ella.
 function tx<T>(f: (t: postgres.TransactionSql) => Promise<T>): Promise<T> {
   return sql.begin(async (t) => {
-    if (/^[0-9a-f]{64}$/.test(KEK)) await t`select set_config('kanten.kek_sdm', ${KEK}, true)`;
+    if (/^[0-9a-f]{64}$/.test(KEK)) await t`select set_config('ops.kek_sdm', ${KEK}, true)`;
     return f(t);
   }) as Promise<T>;
 }

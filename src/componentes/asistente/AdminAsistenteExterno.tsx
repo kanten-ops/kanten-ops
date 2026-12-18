@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState, type FormEvent } from "react";
 import Aviso from "../ui/Aviso";
 import { aErrorApi, leer, llamar } from "../../lib/api";
 import { useCargaDiferida } from "../../lib/efectos";
-import type { ClienteKanten } from "../../lib/supabase";
+import type { ClienteOps } from "../../lib/supabase";
 import { llamarExterno } from "../../ia-externa/cliente";
 import { ETIQUETA_BORRADOR_ADVERTENCIA, MODELOS_PROPUESTOS, NOMBRE_PROVEEDOR, PLANTILLA_ADVERTENCIA, TX } from "../../ia-externa/textos";
 import { CATEGORIAS_DEFECTO } from "../../../supabase/functions/_shared/ia_externa_riesgo";
@@ -35,7 +35,7 @@ const VACIA: FilaConfig = {
 };
 const fecha = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
 
-export default function AdminAsistenteExterno({ cliente, esAdmin }: { cliente: ClienteKanten; esAdmin: boolean }) {
+export default function AdminAsistenteExterno({ cliente, esAdmin }: { cliente: ClienteOps; esAdmin: boolean }) {
   const [c, setC] = useState<FilaConfig>(VACIA);
   const [propias, setPropias] = useState<PropiaEditable[]>([]);
   const [terminos, setTerminos] = useState("");

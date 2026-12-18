@@ -57,7 +57,7 @@ select tests.actuar('admin_tenant', 'a');
 select throws_ok($$select api.ia_externa_guardar_config('{"externa_activa": true}'::jsonb)$$, '23514', null, 'no se activa la búsqueda sin proveedor');
 select throws_ok($$select api.ia_externa_guardar_config('{"proveedor": "deepseek"}'::jsonb)$$, '23514', null, 'proveedor fuera de la lista');
 select throws_ok($$select api.ia_externa_guardar_config('{"riesgo_personalizadas": [{"id": "gas", "nombre": "Gas", "palabras": ["propano"]}]}'::jsonb)$$, '22023', null,
-  'una categoría propia no usa un id de Kanten');
+  'una categoría propia no usa un id de OpskrOn');
 select throws_ok($$select api.ia_externa_guardar_config('{"riesgo_personalizadas": [{"id": "ok", "nombre": "Ok", "palabras": []}]}'::jsonb)$$, '22023', null, 'sin palabras no vale');
 select throws_ok($$select api.ia_externa_guardar_config('{"limite_dia_usuario": -1}'::jsonb)$$, '23514', null, 'límite negativo');
 select throws_ok($$select api.ia_externa_guardar_config('{"sector": "minería"}'::jsonb)$$, '23514', null, 'sector desconocido');

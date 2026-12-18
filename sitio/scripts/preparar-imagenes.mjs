@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 const SITIO = fileURLToPath(new URL("..", import.meta.url));
 const SRC = process.env.SRC ?? "/tmp/claude-0/s/079110742797/scratchpad";
 const require = createRequire(import.meta.url);
-const sharp = (() => { for (const b of [SITIO, "/home/user/kanten-code/node_modules"]) { try { return require(require.resolve("sharp", { paths: [b] })); } catch {} } throw new Error("sharp no está instalado"); })();
+const sharp = (() => { for (const b of [SITIO, "/home/user/ops-code/node_modules"]) { try { return require(require.resolve("sharp", { paths: [b] })); } catch {} } throw new Error("sharp no está instalado"); })();
 
 // [id, archivo origen, tipo, recorte css [x, y, ancho, alto] (o null), escala del origen]
 const E = (id, f, c) => [id, f, "escritorio", c];

@@ -6,7 +6,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BIN=/usr/lib/postgresql/16/bin
 DIR="${E2E_DIR:-/tmp/ui-e2e}"
-export E2E_DB=ui_kanten E2E_APP=http://localhost:57213 E2E_PG_PORT=57210 E2E_PUERTO=57211 E2E_PUERTO_REST=57212 E2E_ORIGEN_APP=http://localhost:57213
+export E2E_DB=ui_ops E2E_APP=http://localhost:57213 E2E_PG_PORT=57210 E2E_PUERTO=57211 E2E_PUERTO_REST=57212 E2E_ORIGEN_APP=http://localhost:57213
 export E2E_POSTGREST="${E2E_POSTGREST:-/tmp/claude-0/s/079110742797/scratchpad/pgrst/postgrest}"
 mkdir -p "$DIR"; chmod 755 "$DIR"
 parar_pid() { if [ -f "$1" ]; then kill -- -"$(cat "$1")" 2>/dev/null || kill "$(cat "$1")" 2>/dev/null || true; rm -f "$1"; fi; }

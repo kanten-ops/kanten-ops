@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Contraste diferencial de los vectores de Kanten con sdm-backend (MIT, primer contraste de la
+"""Contraste diferencial de los vectores de OpskrOn con sdm-backend (MIT, primer contraste de la
 puerta de la 1.3 según D-039).
 
 sdm-backend NO se incorpora al repositorio: se descarga aparte, se ejecuta como programa de
 desarrollo y solo se usan sus funciones de descifrado y MAC (no su derivación de claves, que es
-HMAC propia y no AN10922). Kanten aporta las claves de metadatos y de fichero ya derivadas.
+HMAC propia y no AN10922). OpskrOn aporta las claves de metadatos y de fichero ya derivadas.
 
 Uso (con una copia de https://github.com/nfc-developer/sdm-backend y pycryptodome instalado):
   python3 scripts/sdm_contraste_sdm_backend.py RUTA_A_SDM_BACKEND

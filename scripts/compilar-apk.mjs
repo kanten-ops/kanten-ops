@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Compila la app de Android de principio a fin y deja el APK de depuración en out-apk/kanten-dev-debug.apk:
-//   1. npm run build:app            (la web que va dentro; lee KANTEN_SUPABASE_URL y KANTEN_SUPABASE_ANON_KEY o .env.app.local)
+// Compila la app de Android de principio a fin y deja el APK de depuración en out-apk/ops-dev-debug.apk:
+//   1. npm run build:app            (la web que va dentro; lee OPS_SUPABASE_URL y OPS_SUPABASE_ANON_KEY o .env.app.local)
 //   2. cap sync android             (copia la web y los plugins al proyecto)
 //   3. gradlew assembleDebug        (compila con el SDK de Android)
 // Funciona en macOS, Linux y Windows. Busca el SDK en ANDROID_HOME o en la ruta habitual de Android Studio, y el Java de
@@ -45,7 +45,7 @@ ejecutar(esWin ? "gradlew.bat" : "./gradlew", ["assembleDebug"], join(raiz, "and
 const apk = join(raiz, "android", "app", "build", "outputs", "apk", "debug", "app-debug.apk");
 if (!existsSync(apk)) { console.error("Gradle terminó sin dejar el APK donde se espera."); process.exit(1); }
 mkdirSync(join(raiz, "out-apk"), { recursive: true });
-const destino = join(raiz, "out-apk", "kanten-dev-debug.apk");
+const destino = join(raiz, "out-apk", "ops-dev-debug.apk");
 copyFileSync(apk, destino);
 const sha = createHash("sha256").update(readFileSync(destino)).digest("hex");
 console.log(`\nAPK listo: ${destino}\nTamaño: ${(statSync(destino).size / 1048576).toFixed(1)} MB\nSHA-256: ${sha}`);

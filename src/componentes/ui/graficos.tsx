@@ -1,6 +1,6 @@
 "use client";
 
-// Envoltorios de gráficos de Kanten: barras, líneas, áreas y anillo. Se apoyan en el componente chart de shadcn/ui (MIT),
+// Envoltorios de gráficos de OpskrOn: barras, líneas, áreas y anillo. Se apoyan en el componente chart de shadcn/ui (MIT),
 // que a su vez usa Recharts (MIT). Los colores salen de las variables --chart-1 a --chart-5 de src/app/tailwind.css, que tienen
 // valor propio en el tema claro y en el oscuro, así que ningún gráfico necesita saber en qué tema está.
 // Cada gráfico lleva una descripción para lectores de pantalla y, bajo la gráfica, la misma información como tabla

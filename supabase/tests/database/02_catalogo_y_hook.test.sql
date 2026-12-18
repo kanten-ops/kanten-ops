@@ -70,40 +70,40 @@ select is(
   (app.custom_access_token_hook(jsonb_build_object(
      'user_id', tests.id('user-operario-a'),
      'claims', jsonb_build_object('sub', tests.id('user-operario-a'))))
-   -> 'claims' ->> 'kanten_tenant_id')::uuid,
+   -> 'claims' ->> 'ops_tenant_id')::uuid,
   tests.id('tenant-a'), 'el hook emite el tenant del usuario');
 select is(
   app.custom_access_token_hook(jsonb_build_object(
-     'user_id', tests.id('user-supervisor-a'), 'claims', '{}'::jsonb)) -> 'claims' ->> 'kanten_rol',
+     'user_id', tests.id('user-supervisor-a'), 'claims', '{}'::jsonb)) -> 'claims' ->> 'ops_rol',
   'supervisor', 'el hook emite el rol del usuario');
 select is(
   app.custom_access_token_hook(jsonb_build_object(
-     'user_id', tests.id('user-supervisor-a'), 'claims', '{}'::jsonb)) -> 'claims' -> 'kanten_sedes',
+     'user_id', tests.id('user-supervisor-a'), 'claims', '{}'::jsonb)) -> 'claims' -> 'ops_sedes',
   jsonb_build_array(tests.id('sede-a1')), 'el hook emite el ámbito del usuario');
 select is(
   app.custom_access_token_hook(jsonb_build_object(
      'user_id', tests.id('user-operario-a'),
-     'claims', jsonb_build_object('kanten_tenant_id', tests.id('tenant-b'), 'kanten_rol', 'superadmin'))
-  ) -> 'claims' ->> 'kanten_tenant_id',
+     'claims', jsonb_build_object('ops_tenant_id', tests.id('tenant-b'), 'ops_rol', 'superadmin'))
+  ) -> 'claims' ->> 'ops_tenant_id',
   tests.id('tenant-a')::text, 'el hook pisa un tenant forjado que llegue en la petición');
 select is(
   app.custom_access_token_hook(jsonb_build_object(
      'user_id', tests.id('user-operario-a'),
-     'claims', jsonb_build_object('kanten_rol', 'superadmin'))) -> 'claims' ->> 'kanten_rol',
+     'claims', jsonb_build_object('ops_rol', 'superadmin'))) -> 'claims' ->> 'ops_rol',
   'operario', 'el hook pisa un rol forjado que llegue en la petición');
 select ok(
   not (app.custom_access_token_hook(jsonb_build_object(
      'user_id', tests.id('user-huerfano'),
-     'claims', jsonb_build_object('kanten_tenant_id', tests.id('tenant-b'), 'kanten_rol', 'admin_tenant'))
-  ) -> 'claims' ? 'kanten_tenant_id'),
+     'claims', jsonb_build_object('ops_tenant_id', tests.id('tenant-b'), 'ops_rol', 'admin_tenant'))
+  ) -> 'claims' ? 'ops_tenant_id'),
   'un usuario sin rol asignado no recibe tenant aunque venga forjado');
 select is(
   app.custom_access_token_hook(jsonb_build_object(
-     'user_id', tests.id('user-superadmin'), 'claims', '{}'::jsonb)) -> 'claims' ->> 'kanten_rol',
+     'user_id', tests.id('user-superadmin'), 'claims', '{}'::jsonb)) -> 'claims' ->> 'ops_rol',
   'superadmin', 'el hook emite el rol de superadministrador');
 select ok(
   not (app.custom_access_token_hook(jsonb_build_object(
-     'user_id', tests.id('user-superadmin'), 'claims', '{}'::jsonb)) -> 'claims' ->> 'kanten_tenant_id') is not null,
+     'user_id', tests.id('user-superadmin'), 'claims', '{}'::jsonb)) -> 'claims' ->> 'ops_tenant_id') is not null,
   'el superadministrador no recibe tenant');
 
 -- Solo Supabase Auth ejecuta el hook.

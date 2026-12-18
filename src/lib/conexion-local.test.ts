@@ -16,7 +16,7 @@ test("conexión guardada: rechaza claves secretas, de otro rol y direcciones mal
   assert.match(guardarConexion("http://x.supabase.co", jwt("anon"), m) ?? "", /https/);
   assert.match(guardarConexion("https://x.supabase.co/rest/v1", jwt("anon"), m) ?? "", /https/);
   assert.match(guardarConexion("https://x.supabase.co", "", m) ?? "", /clave/);
-  assert.equal(m.getItem("kanten:conexion"), null);
+  assert.equal(m.getItem("ops:conexion"), null);
 });
 
 test("conexión guardada: acepta la clave anon y la publishable, y solo se lee dentro del contenedor", () => {
@@ -24,10 +24,10 @@ test("conexión guardada: acepta la clave anon y la publishable, y solo se lee d
   assert.equal(guardarConexion("https://x.supabase.co/", jwt("anon"), m), null);
   assert.equal(guardarConexion("https://x.supabase.co", "sb_publishable_abc", m), null);
   assert.deepEqual(leerConexionGuardada(m), {}, "fuera del contenedor se ignora");
-  process.env.NEXT_PUBLIC_KANTEN_APP = "1";
+  process.env.NEXT_PUBLIC_OPS_APP = "1";
   try {
     assert.deepEqual(leerConexionGuardada(m), { url: "https://x.supabase.co", claveAnonima: "sb_publishable_abc" });
   } finally {
-    delete process.env.NEXT_PUBLIC_KANTEN_APP;
+    delete process.env.NEXT_PUBLIC_OPS_APP;
   }
 });

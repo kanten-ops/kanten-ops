@@ -2,7 +2,7 @@
 // Servidor local de pruebas que imita la forma de un proyecto de Supabase, para recorrer la app en
 // un navegador sin Docker ni proyecto alojado. NO es Supabase ni sustituye su verificación:
 //
-//   /rest/v1/*  PostgREST real (binario oficial) contra la base local app_kanten.
+//   /rest/v1/*  PostgREST real (binario oficial) contra la base local app_ops.
 //   /auth/v1/*  Imitación mínima de GoTrue: contraseña, renovación, cierre de sesión y segundo factor
 //               TOTP. Firma los tokens con un secreto de prueba y les añade los claims que emite el hook
 //               real de la base (app.custom_access_token_hook), como haría Supabase Auth.
@@ -143,7 +143,7 @@ async function auth(req, res, url) {
     const f = { id: randomUUID(), tipo: "totp", estado: "unverified", secreto };
     s.usuario.factores = s.usuario.factores.filter((x) => x.estado === "verified");
     s.usuario.factores.push(f);
-    const uri = `otpauth://totp/Kanten%20Ops:${encodeURIComponent(s.usuario.email)}?secret=${secreto}&issuer=Kanten%20Ops`;
+    const uri = `otpauth://totp/OpskrOn%20Ops:${encodeURIComponent(s.usuario.email)}?secret=${secreto}&issuer=OpskrOn%20Ops`;
     return responder(res, 200, { id: f.id, type: "totp", friendly_name: "Aplicación", totp: { qr_code: `data:image/svg+xml;utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23fff'/><text x='8' y='84' font-size='11'>QR simulado</text></svg>`, secret: secreto, uri } });
   }
   const m = ruta.match(/^\/factors\/([^/]+)\/(challenge|verify)$/);

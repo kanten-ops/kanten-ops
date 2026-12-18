@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Prueba el modo público de principio a fin, en dos variantes de compilación:
-//   1. con contacto (KANTEN_CONTACTO de prueba): el formulario abre un mailto: con asunto y cuerpo.
+//   1. con contacto (OPS_CONTACTO de prueba): el formulario abre un mailto: con asunto y cuerpo.
 //   2. sin contacto: el formulario muestra «Canal de contacto pendiente de configurar» y el botón queda desactivado.
-// En cada una compila con KANTEN_PUBLICO=1 (a node_modules/.cache/sitio-estatico-publico) y pasa los
+// En cada una compila con OPS_PUBLICO=1 (a node_modules/.cache/sitio-estatico-publico) y pasa los
 // términos vigilados, el peso por página y la prueba de extremo a extremo. No toca la exportación del
 // prototipo privado. Las direcciones de prueba terminan en .invalid (reservado, no existe) y no son reales.
 // Uso: npm run test:publico   (necesita Playwright con Chromium, igual que npm run test:e2e)
@@ -10,12 +10,12 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const SITIO = fileURLToPath(new URL("..", import.meta.url));
-const BASE = { ...process.env, KANTEN_PUBLICO: "1", KANTEN_URL_SITIO: process.env.KANTEN_URL_SITIO ?? "https://prueba.invalid" };
-delete BASE.KANTEN_DESPLIEGUE;
-delete BASE.KANTEN_CONTACTO;
+const BASE = { ...process.env, OPS_PUBLICO: "1", OPS_URL_SITIO: process.env.OPS_URL_SITIO ?? "https://prueba.invalid" };
+delete BASE.OPS_DESPLIEGUE;
+delete BASE.OPS_CONTACTO;
 
 const variantes = [
-  { nombre: "público con contacto", env: { ...BASE, KANTEN_CONTACTO: "pilotos@prueba.invalid" } },
+  { nombre: "público con contacto", env: { ...BASE, OPS_CONTACTO: "pilotos@prueba.invalid" } },
   { nombre: "público sin contacto", env: BASE },
 ];
 const pasos = [

@@ -283,7 +283,7 @@ select throws_ok(format($$select api.nomina_registrar_envio(%L, %L, 'csv', null,
     (select id from api.nomina_perfiles limit 1)), '22023', null, 'una huella mal formada se rechaza');
 reset role;
 select is((select count(*) from avisos.cola where plantilla = 'nomina_gestoria' and tenant_id = tests.id('tenant-a')), 1::bigint, 'avisos.cola recibió el aviso a la gestoría');
-select is((select estado from avisos.cola where plantilla = 'nomina_gestoria'), 'en_cola', 'y sigue en cola: Kanten no envía correo');
+select is((select estado from avisos.cola where plantilla = 'nomina_gestoria'), 'en_cola', 'y sigue en cola: OpskrOn no envía correo');
 
 -- ===========================================================================================
 -- 8. Hojas de horas: creación, envío, vista, firma, sello y bloqueo

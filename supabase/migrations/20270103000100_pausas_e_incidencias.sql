@@ -448,7 +448,7 @@ begin
 end
 $$;
 
--- Plantilla de plataforma: interna, la publica Kanten con un guion auditado. Una versión nueva no tiene vigencia pasada ni anterior
+-- Plantilla de plataforma: interna, la publica OpskrOn con un guion auditado. Una versión nueva no tiene vigencia pasada ni anterior
 -- a la de la versión anterior; la única excepción es la semilla de esta migración.
 create function pausas.publicar_plataforma(p_valores jsonb, p_valid_from timestamptz) returns jsonb
 language plpgsql security definer set search_path = pg_catalog, pg_temp
@@ -462,7 +462,7 @@ begin
   if cardinality(e) > 0 then
     raise exception 'Configuración no válida: %', array_to_string(e[1:5], '; ') using errcode = '22023';
   end if;
-  perform pg_advisory_xact_lock(hashtextextended('kanten-pausas-plataforma', 0));
+  perform pg_advisory_xact_lock(hashtextextended('ops-pausas-plataforma', 0));
   if exists (select 1 from pausas.config_version v where v.nivel = 'plataforma') then
     if p_valid_from is null or p_valid_from < now() then
       raise exception 'Una configuración nueva no tiene vigencia pasada' using errcode = '22023';
@@ -500,7 +500,7 @@ select pausas.publicar_plataforma($j${
   "destinatarios_responsable": "",
   "avisos_convenio": [
     {"codigo": "et_34_4", "marca": "R",
-     "texto": "Orientativo: el Estatuto de los Trabajadores (art. 34.4) pide un descanso de al menos 15 minutos cuando la jornada continuada pasa de 6 horas. Tu convenio puede mejorarlo. Kanten Ops no certifica el cumplimiento legal."},
+     "texto": "Orientativo: el Estatuto de los Trabajadores (art. 34.4) pide un descanso de al menos 15 minutos cuando la jornada continuada pasa de 6 horas. Tu convenio puede mejorarlo. OpskrOn no certifica el cumplimiento legal."},
     {"codigo": "convenio_propio", "marca": "NV",
      "texto": "Orientativo: revisa en tu convenio colectivo si el tiempo de bocadillo o de descanso cuenta como trabajo efectivo y si las pausas deben ser pagadas."}
   ],
@@ -1136,7 +1136,7 @@ begin
   end if;
   -- creado_por es el propio cliente: el aviso lo genera el sistema, no una persona. Solo se encola; no se envía nada.
   insert into avisos.cola (tenant_id, creado_por, destinatario, asunto, cuerpo, plantilla)
-  values (p_tenant, p_tenant, v_email, 'Kanten Ops: incidencia de fichaje',
+  values (p_tenant, p_tenant, v_email, 'OpskrOn: incidencia de fichaje',
           pausas.texto_tipo(p_tipo, 'trabajador') || E'\n\nAbre la app, en Fichaje, para comentarla. Si no se resuelve, se avisará a tu responsable.',
           'pausas_aviso_trabajador');
   return 1;
@@ -1158,7 +1158,7 @@ begin
     v_d := btrim(v_d);
     if v_d ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$' then
       insert into avisos.cola (tenant_id, creado_por, destinatario, asunto, cuerpo, plantilla)
-      values (p_tenant, p_tenant, v_d, left('Kanten Ops: incidencia sin resolver en ' || v_sede, 200),
+      values (p_tenant, p_tenant, v_d, left('OpskrOn: incidencia sin resolver en ' || v_sede, 200),
               pausas.texto_tipo(p_tipo, 'responsable') || E'\nSede: ' || v_sede || E'\nDía: ' || p_dia::text
               || E'\n\nResuélvela o justifícala en Incidencias del día, en la consola.', 'pausas_escalado');
       n := n + 1;
@@ -1513,7 +1513,7 @@ begin
   if v_desde < clock_timestamp() - interval '1 minute' then
     raise exception 'Una configuración nueva no tiene vigencia pasada' using errcode = '22023';
   end if;
-  perform pg_advisory_xact_lock(hashtextextended('kanten-pausas:' || s.tenant::text || ':' || coalesce(p_sede::text, ''), 0));
+  perform pg_advisory_xact_lock(hashtextextended('ops-pausas:' || s.tenant::text || ':' || coalesce(p_sede::text, ''), 0));
   select coalesce(max(v.version), 0) + 1, max(v.valid_from) into v_version, v_ultima from pausas.config_version v
    where v.nivel = v_nivel and v.tenant_id = s.tenant and v.sede_id is not distinct from p_sede;
   if v_ultima is not null and v_desde < v_ultima then

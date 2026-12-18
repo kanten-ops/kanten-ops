@@ -38,7 +38,7 @@ async function banco(opciones, cuerpo) {
   const app = servirApp();
   const urlIngesta = await escuchar(ingesta.server);
   const urlApp = await escuchar(app);
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'kanten-paso2-'));
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'ops-paso2-'));
   const abrir = async () => { const c = await lanzar(dir); contextos.push(c); return c; };
   try { await cuerpo({ urlIngesta, urlApp, abrir, stats: ingesta.stats }); } finally {
     for (const c of contextos) await c.close().catch(() => {});
@@ -73,7 +73,7 @@ test('la app guarda 50 eventos sin red, los conserva al recargar y al cerrar, y 
 
     // Lo guardado no está en claro en IndexedDB.
     const crudo = await page.evaluate(() => new Promise((ok, mal) => {
-      const r = indexedDB.open('kanten-cola');
+      const r = indexedDB.open('ops-cola');
       r.onerror = () => mal(r.error);
       r.onsuccess = () => { const q = r.result.transaction('documentos').objectStore('documentos').getAll(); q.onsuccess = () => ok(JSON.stringify(q.result.filter((d) => d.coleccion === 'cola_eventos'))); };
     }));

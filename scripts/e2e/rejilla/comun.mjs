@@ -29,7 +29,7 @@ export const foto = (page, nombre, completa = false) => page.screenshot({ path: 
 export const hoyMadrid = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
 export const sumar = (f, n) => { const d = new Date(`${f}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 export const lunesDe = (f) => { const d = new Date(`${f}T00:00:00Z`); const w = (d.getUTCDay() + 6) % 7; return sumar(f, -w); };
-export const ref = (id) => sql(`select worker_ref from core.trabajador where id = md5('kanten-e2e:${id}')::uuid`);
+export const ref = (id) => sql(`select worker_ref from core.trabajador where id = md5('ops-e2e:${id}')::uuid`);
 export async function entrar(page, correo, conSegundoFactor = false) {
   await page.goto(`${BASE}/acceso`);
   await page.getByLabel("Correo electrónico").fill(correo);

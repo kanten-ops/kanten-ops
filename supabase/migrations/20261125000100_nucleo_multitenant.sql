@@ -46,8 +46,8 @@ create function app.current_tenant_id() returns uuid
 language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select case
-    when (app.claims() ->> 'kanten_tenant_id') ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-      then (app.claims() ->> 'kanten_tenant_id')::uuid
+    when (app.claims() ->> 'ops_tenant_id') ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+      then (app.claims() ->> 'ops_tenant_id')::uuid
     else null
   end
 $$;
@@ -56,8 +56,8 @@ create function app.current_rol() returns core.rol
 language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select case
-    when (app.claims() ->> 'kanten_rol') in ('operario', 'supervisor', 'dispatcher', 'admin_tenant', 'superadmin')
-      then (app.claims() ->> 'kanten_rol')::core.rol
+    when (app.claims() ->> 'ops_rol') in ('operario', 'supervisor', 'dispatcher', 'admin_tenant', 'superadmin')
+      then (app.claims() ->> 'ops_rol')::core.rol
     else null
   end
 $$;
@@ -69,8 +69,8 @@ as $$
   select coalesce(
     (select array_agg(e::uuid)
        from jsonb_array_elements_text(
-              case when jsonb_typeof(app.claims() -> 'kanten_sedes') = 'array'
-                   then app.claims() -> 'kanten_sedes' else '[]'::jsonb end) as e
+              case when jsonb_typeof(app.claims() -> 'ops_sedes') = 'array'
+                   then app.claims() -> 'ops_sedes' else '[]'::jsonb end) as e
       where e ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'),
     '{}'::uuid[])
 $$;
@@ -259,15 +259,15 @@ declare
   v record;
   claims jsonb := coalesce(event -> 'claims', '{}'::jsonb);
 begin
-  claims := claims - 'kanten_tenant_id' - 'kanten_rol' - 'kanten_sedes';
+  claims := claims - 'ops_tenant_id' - 'ops_rol' - 'ops_sedes';
   select ru.tenant_id, ru.rol, ru.sedes into v
     from core.rol_usuario ru
    where ru.user_id = (event ->> 'user_id')::uuid;
   if found then
     claims := claims || jsonb_build_object(
-      'kanten_tenant_id', v.tenant_id,
-      'kanten_rol', v.rol,
-      'kanten_sedes', to_jsonb(v.sedes));
+      'ops_tenant_id', v.tenant_id,
+      'ops_rol', v.rol,
+      'ops_sedes', to_jsonb(v.sedes));
   end if;
   return jsonb_set(event, '{claims}', claims);
 end

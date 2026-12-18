@@ -18,12 +18,12 @@ create function tests.pp_evento(p jsonb) returns jsonb language plpgsql as $$
 declare r jsonb;
 begin
   reset role;
-  set local role kanten_cobro;
+  set local role ops_cobro;
   select cobro.aplicar_evento(p) into r;
   reset role;
   return r;
 end $$;
-grant usage on schema tests to kanten_cobro;
+grant usage on schema tests to ops_cobro;
 
 -- ---------------------------------------------------------------------------------------------
 -- 1. Datos: mercados, planes, precios y modalidades
@@ -161,12 +161,12 @@ select is((select count(*) from cobro.cola_asientos where tenant_id = tests.id('
 insert into core.trabajador (id, tenant_id, sede_id) values (tests.id('tr-nuevo-a'), tests.id('tenant-a'), tests.id('sede-a1'));
 select is((select pendiente from cobro.cola_asientos where tenant_id = tests.id('tenant-a')), true, 'dar de alta a un trabajador marca los asientos de A como pendientes');
 select is((select count(*) from cobro.cola_asientos where tenant_id = tests.id('tenant-b')), 1::bigint, 'B ya tenía pendientes por sus altas de arriba');
-set local role kanten_cobro;
+set local role ops_cobro;
 select is(cobro.borde_pendientes(10) @> to_jsonb(tests.id('tenant-a')::text), true, 'el planificador ve a A pendiente');
 select lives_ok(format($$select cobro.borde_asientos_hechos(%L, false, 'Stripe no respondió')$$, tests.id('tenant-a')), 'un fallo se anota');
 reset role;
 select is((select intentos || '/' || pendiente from cobro.cola_asientos where tenant_id = tests.id('tenant-a')), '1/true', 'y sigue pendiente con un intento');
-set local role kanten_cobro;
+set local role ops_cobro;
 select lives_ok(format($$select cobro.borde_asientos_hechos(%L, true)$$, tests.id('tenant-a')), 'sincronizar bien la marca hecha');
 reset role;
 select is((select pendiente || '/' || intentos from cobro.cola_asientos where tenant_id = tests.id('tenant-a')), 'false/0', 'sincronizar bien la deja al día');
@@ -176,7 +176,7 @@ select is((select pendiente from cobro.cola_asientos where tenant_id = tests.id(
 -- ---------------------------------------------------------------------------------------------
 -- 6. Prepago trienal: un pago único con tope de trabajadores y fin de contrato
 -- ---------------------------------------------------------------------------------------------
-set local role kanten_cobro;
+set local role ops_cobro;
 select lives_ok($$select cobro.borde_registrar_sesion(tests.id('tenant-c'), tests.id('user-admin_tenant-c'), 'cs_test_TRIENAL1', 'profesional', 'trienal', 3, 'completa', '{firma_avanzada}', 'payment', 180000, 39900, 'es_europa')$$, 'registra la sesión de pago único');
 reset role;
 select is((tests.pp_evento(jsonb_build_object('id', 'evt_T0', 'tipo', 'checkout.session.completed', 'creado', 1800000000, 'livemode', false, 'customer', 'cus_PRUEBACCC',
@@ -185,7 +185,7 @@ select is((select count(*) from cobro.suscripcion where tenant_id = tests.id('te
 select is((tests.pp_evento(jsonb_build_object('id', 'evt_T1', 'tipo', 'checkout.session.async_payment_succeeded', 'creado', extract(epoch from now())::bigint, 'livemode', false, 'customer', 'cus_PRUEBACCC',
   'sesion', jsonb_build_object('id', 'cs_test_TRIENAL1', 'modo', 'payment', 'pagada', true)))) ->> 'resultado', 'aplicado', 'el pago confirmado crea el contrato prepagado');
 select is((select origen || '/' || plan || '/' || modalidad || '/' || trabajadores || '/' || estado from cobro.suscripcion where tenant_id = tests.id('tenant-c')),
-  'prepago/profesional/trienal/3/active', 'con plan, modalidad y trabajadores de la sesión registrada por Kanten');
+  'prepago/profesional/trienal/3/active', 'con plan, modalidad y trabajadores de la sesión registrada por OpskrOn');
 select is((select periodo_fin between now() + interval '35 months 25 days' and now() + interval '36 months 1 day' from cobro.suscripcion where tenant_id = tests.id('tenant-c')), true, 'cubre 36 meses');
 select is(app.modulo_activo_en(tests.id('tenant-c'), 'cuadrantes') and app.modulo_activo_en(tests.id('tenant-c'), 'firma_avanzada'), true, 'enciende los módulos del plan y del complemento');
 select is((select trabajadores_max from cobro.plan_tenant where tenant_id = tests.id('tenant-c')), 3, 'el tope de trabajadores es el pagado');
@@ -196,7 +196,7 @@ select alike(tests.pp_intento(format($$insert into core.trabajador (tenant_id, s
 select is((select count(*) from cobro.cola_asientos where tenant_id = tests.id('tenant-c')), 0::bigint, 'un prepago no sincroniza asientos con Stripe');
 -- Una sesión de pago sin registrar no da nada.
 select is((tests.pp_evento(jsonb_build_object('id', 'evt_T2', 'tipo', 'checkout.session.completed', 'creado', 1800000100, 'livemode', false, 'customer', 'cus_PRUEBACCC',
-  'sesion', jsonb_build_object('id', 'cs_test_INVENTADA', 'modo', 'payment', 'pagada', true)))) ->> 'resultado', 'sesion_desconocida', 'un pago de una sesión que Kanten no registró no crea contrato');
+  'sesion', jsonb_build_object('id', 'cs_test_INVENTADA', 'modo', 'payment', 'pagada', true)))) ->> 'resultado', 'sesion_desconocida', 'un pago de una sesión que OpskrOn no registró no crea contrato');
 -- Fin del contrato.
 update cobro.suscripcion set periodo_fin = now() - interval '1 day' where tenant_id = tests.id('tenant-c');
 select is(cobro.caducar_prepagos(), 1, 'un prepago vencido se cierra');

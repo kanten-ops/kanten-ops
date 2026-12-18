@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reinicia el entorno de navegador: para el servidor simulado, recrea la base app_kanten con la
+# Reinicia el entorno de navegador: para el servidor simulado, recrea la base app_ops con la
 # empresa simulada y vuelve a arrancar el servidor. Necesita el binario de PostgREST en el PATH.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

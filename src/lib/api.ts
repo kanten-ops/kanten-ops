@@ -1,7 +1,7 @@
 // Llamadas a la API con errores en castellano. Las funciones de la base ya devuelven sus mensajes
 // en castellano; aquí solo se unifican la forma del error y los casos de red y de sesión.
 
-import type { ClienteKanten } from "./supabase.ts";
+import type { ClienteOps } from "./supabase.ts";
 
 export class ErrorApi extends Error {
   readonly codigo: string | null;
@@ -46,7 +46,7 @@ export function registrarReautenticador(f: Reautenticador | null): void { reaute
 export function registrarNivelInsuficiente(f: (() => void) | null): void { alNivelInsuficiente = f; }
 
 /** Ejecuta una función del esquema api. */
-export async function llamar<T>(c: ClienteKanten, nombre: string, args: Record<string, unknown> = {}): Promise<T> {
+export async function llamar<T>(c: ClienteOps, nombre: string, args: Record<string, unknown> = {}): Promise<T> {
   for (let intento = 0; ; intento++) {
     let r;
     try {

@@ -10,7 +10,7 @@ export type Idioma = (typeof idiomas)[number];
 export const idiomaPorDefecto: Idioma = "es";
 
 export type Mensajes = typeof es;
-// En modo público (KANTEN_PUBLICO=1) se superpone messages/<id>.publico.json: solo los textos que
+// En modo público (OPS_PUBLICO=1) se superpone messages/<id>.publico.json: solo los textos que
 // cambian respecto al prototipo privado. Los objetos se funden y las listas se sustituyen enteras.
 type Superposicion = { [k: string]: unknown };
 function fundir<T>(base: T, sobre: unknown): T {

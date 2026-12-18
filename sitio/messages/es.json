@@ -877,9 +877,9 @@
     "plan": "Plan",
     "precio": "Precio publicado",
     "nota": "Observaciones",
-    "kantenFila": "{marca}",
-    "kantenPlanes": "Gratis, Esencial, Profesional y Completo",
-    "kantenNota": "Gratis hasta 5 trabajadores y 1 centro. Facturación mínima de 15 € (Esencial) y 29 € (Profesional y Completo).",
+    "opsFila": "{marca}",
+    "opsPlanes": "Gratis, Esencial, Profesional y Completo",
+    "opsNota": "Gratis hasta 5 trabajadores y 1 centro. Facturación mínima de 15 € (Esencial) y 29 € (Profesional y Completo).",
     "cautelasTitulo": "Cómo leer esta tabla",
     "cautelas": [
       "Los planes no son equivalentes. Cada programa incluye funciones distintas en cada nivel, y esta tabla compara precios, no funciones.",
@@ -941,7 +941,7 @@
     "ejemploTexto": "Con 25 trabajadores activos, {marca} cuesta 37,25 € al mes en Esencial, 80 € en Profesional y 130 € en Completo, sin IVA. Con la modalidad anual pagas diez meses de cada doce.",
     "ctaTitulo": "¿Quieres que lo calculemos con tu plantilla?",
     "ctaTexto": "Te enviamos una propuesta con el plan, la modalidad y la instalación que mejor encajan.",
-    "kantenPrecio": "0 €, 1,49 €, 3,20 € y 5,20 € por trabajador y mes, sin IVA",
+    "opsPrecio": "0 €, 1,49 €, 3,20 € y 5,20 € por trabajador y mes, sin IVA",
     "tituloMeta": "Comparativa de precios de control horario"
   },
   "seguridad": {

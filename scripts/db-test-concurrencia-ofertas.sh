@@ -9,7 +9,7 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN="${PG_BIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
-WORK="$(mktemp -d /tmp/kanten-conc.XXXXXX)"; PORT="${DB_TEST_PORT:-54333}"
+WORK="$(mktemp -d /tmp/ops-conc.XXXXXX)"; PORT="${DB_TEST_PORT:-54333}"
 if [ "$(id -u)" -eq 0 ]; then chown postgres:postgres "$WORK"; chmod 755 "$WORK"; AS=(su postgres -s /bin/bash -c); else AS=(bash -c); fi
 run_pg() { "${AS[@]}" "$1"; }
 cleanup() { run_pg "'$BIN/pg_ctl' -D '$WORK/data' -m immediate stop >/dev/null 2>&1 || true"; rm -rf "$WORK"; }
@@ -31,8 +31,8 @@ create function tests.cuenta(p_user text, p_rol text) returns void language plpg
 begin
   reset role;
   perform set_config('request.jwt.claims', jsonb_build_object('sub', tests.id('user-' || p_user), 'role', 'authenticated',
-    'aal', 'aal2', 'exp', extract(epoch from now())::bigint + 3600, 'kanten_tenant_id', tests.id('tenant-a'),
-    'kanten_rol', p_rol, 'kanten_sedes', jsonb_build_array(tests.id('sede-a1')))::text, true);
+    'aal', 'aal2', 'exp', extract(epoch from now())::bigint + 3600, 'ops_tenant_id', tests.id('tenant-a'),
+    'ops_rol', p_rol, 'ops_sedes', jsonb_build_array(tests.id('sede-a1')))::text, true);
   set local role authenticated;
 end $$;
 insert into auth.users (id, email) values (tests.id('user-operario2-a'), 'operario2-a@prueba.invalid');

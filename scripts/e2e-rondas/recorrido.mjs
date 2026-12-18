@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Recorrido de extremo a extremo en navegador real (Chromium con Playwright) del módulo de rondas, contra la app de Next (3900), el
-// servidor simulado (54900) y la base ron_kanten del PostgreSQL propio (55100) que levanta scripts/e2e-rondas/entorno.sh. Datos
+// servidor simulado (54900) y la base ron_ops del PostgreSQL propio (55100) que levanta scripts/e2e-rondas/entorno.sh. Datos
 // sintéticos. Una línea PASA o FALLA por comprobación y capturas a deviceScaleFactor 2 en el directorio de salida.
 // El navegador del trabajador lleva una cámara falsa (vídeo con el QR de un punto) y un NDEFReader falso que entrega mensajes de placa
 // reales (los genera supabase/functions/_shared/sdm.ts con la clave maestra ficticia de la semilla); el servidor los verifica de verdad.
@@ -30,7 +30,7 @@ for (const f of ["antes.jpg", "incidencia.jpg"]) {
   if (!existsSync(join(FIX, f)) && existsSync(origen)) copyFileSync(origen, join(FIX, f));
 }
 
-const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "127.0.0.1", "-p", "55100", "-U", "postgres", "-d", "ron_kanten", "-c", c], { encoding: "utf8" }).trim();
+const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "127.0.0.1", "-p", "55100", "-U", "postgres", "-d", "ron_ops", "-c", c], { encoding: "utf8" }).trim();
 let fallos = 0;
 function ok(cond, texto) { if (!cond) fallos++; console.log(`${cond ? "PASA " : "FALLA"} ${texto}`); }
 const foto = (page, nombre, completa = false) => page.screenshot({ path: join(SALIDA, `${nombre}.png`), fullPage: completa });
@@ -66,7 +66,7 @@ async function urlPlaca(uidHex, contador) {
   const relleno = new Uint8Array(5).map((_, i) => (contador * 7 + i * 13) & 0xff);
   const m = await mensajeDePlaca(await kMeta(MAESTRA), await kPlaca(MAESTRA, uid, 1, 2), uid, contador, relleno);
   const [e, mac] = m.split(":");
-  return `https://placa.kanten.invalid/t?e=${e}&m=${mac}`;
+  return `https://placa.ops.invalid/t?e=${e}&m=${mac}`;
 }
 
 const NFC_FALSO = () => {

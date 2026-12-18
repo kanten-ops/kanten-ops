@@ -1,5 +1,5 @@
 // Modelo del planificador de cuadrantes. Reimplementa en TypeScript las restricciones del ejemplo de turnos de empleados
-// de Timefold (TimefoldAI/timefold-quickstarts, Apache-2.0), adaptadas a Kanten: competencia de puesto, solapamiento,
+// de Timefold (TimefoldAI/timefold-quickstarts, Apache-2.0), adaptadas a OpskrOn: competencia de puesto, solapamiento,
 // descanso entre jornadas, pausa y jornada máxima del día, indisponibilidad (ausencias), más las blandas de horas de
 // contrato, preferencias de día, días consecutivos y equilibrio de carga. No hay código Java en este repositorio.
 import type { NecesidadFila } from "../tipos.ts";

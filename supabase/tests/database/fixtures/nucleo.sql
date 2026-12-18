@@ -8,7 +8,7 @@ alter default privileges for role postgres in schema tests grant execute on func
 
 -- Identificadores deterministas para poder referirse a las filas por nombre.
 create function tests.id(p text) returns uuid
-language sql immutable as $$ select md5('kanten-prueba:' || p)::uuid $$;
+language sql immutable as $$ select md5('ops-prueba:' || p)::uuid $$;
 grant execute on function tests.id(text) to anon, authenticated;
 
 -- Tablas de negocio con tenant_id, y la tabla tenant, que se identifica por id.
@@ -42,13 +42,13 @@ begin
     'exp', coalesce(p_exp, extract(epoch from now())::bigint + 3600));
   if p_rol <> 'superadmin' then
     v_claims := v_claims || jsonb_build_object(
-      'kanten_tenant_id', tests.id('tenant-' || p_t),
-      'kanten_rol', p_rol,
-      'kanten_sedes', case when p_rol in ('operario', 'supervisor')
+      'ops_tenant_id', tests.id('tenant-' || p_t),
+      'ops_rol', p_rol,
+      'ops_sedes', case when p_rol in ('operario', 'supervisor')
                            then jsonb_build_array(tests.id('sede-' || p_t || '1'))
                            else '[]'::jsonb end);
   else
-    v_claims := v_claims || jsonb_build_object('kanten_rol', 'superadmin');
+    v_claims := v_claims || jsonb_build_object('ops_rol', 'superadmin');
   end if;
   perform set_config('request.jwt.claims', v_claims::text, true);
   set local role authenticated;

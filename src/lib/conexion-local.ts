@@ -4,7 +4,7 @@
 // acceso a nada: lo protege la sesión de cada persona y la RLS de la base.
 import { esContenedor } from "../plataforma/contenedor.ts";
 
-const CLAVE = "kanten:conexion";
+const CLAVE = "ops:conexion";
 // La de servicio (rol «service» + «_role») y las nuevas secretas. El texto se parte para que la vigilancia de supabase.test.ts no se confunda con esta defensa.
 const CLAVE_PROHIBIDA = new RegExp(`${"service"}_role|sb_secret_`, "i");
 

@@ -70,7 +70,7 @@ export default function PanelPruebasMovil() {
   async function probarAlmacen() {
     poner("almacen", "Probando…");
     try {
-      const a = crearAlmacenLocal({ nombre: "kanten-prueba-movil" });
+      const a = crearAlmacenLocal({ nombre: "ops-prueba-movil" });
       const marca = `prueba-${Date.now()}`;
       await a.aplicar([{ tipo: "poner", coleccion: "prueba", id: "1", valor: { marca }, indice: "p" }]);
       const leido = await a.obtener<{ marca: string }>("prueba", "1");
@@ -108,7 +108,7 @@ export default function PanelPruebasMovil() {
   }
 
   async function probarAviso() {
-    const r = await notificarLocal({ titulo: "Kanten Dev", cuerpo: "Prueba de aviso: si lo lees, las notificaciones locales funcionan.", enSegundos: 5 });
+    const r = await notificarLocal({ titulo: "OpskrOn Dev", cuerpo: "Prueba de aviso: si lo lees, las notificaciones locales funcionan.", enSegundos: 5 });
     poner("aviso", r === "programada" ? "Programado. Sal de la app o bloquea la pantalla: debería llegar en unos 5 segundos." : r === "sin_permiso" ? "No diste permiso para notificaciones. Se cambia en los ajustes del teléfono." : "No disponible aquí (solo funciona dentro de la app instalada).");
   }
 
@@ -157,7 +157,7 @@ export default function PanelPruebasMovil() {
         <Resultado id="almacen" texto={res.almacen ?? ""} />
       </Prueba>
 
-      <Prueba id="ubicacion" titulo="Ubicación" texto="Pide tu posición una sola vez, ahora. Kanten nunca te sigue por el mapa.">
+      <Prueba id="ubicacion" titulo="Ubicación" texto="Pide tu posición una sola vez, ahora. OpskrOn nunca te sigue por el mapa.">
         <button className="btn" onClick={() => void probarUbicacion()}>Probar ubicación</button>
         <Resultado id="ubicacion" texto={res.ubicacion ?? ""} />
       </Prueba>

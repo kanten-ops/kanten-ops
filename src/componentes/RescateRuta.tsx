@@ -6,9 +6,9 @@
 import { esContenedor } from "../plataforma/contenedor.ts";
 
 const GUION =
-  '(function(){try{var p=location.pathname;if(p!=="/"&&p!=="/index.html"){sessionStorage.setItem("kanten:destino",p+location.search+location.hash);history.replaceState(null,"","/");}}catch(e){}})();';
+  '(function(){try{var p=location.pathname;if(p!=="/"&&p!=="/index.html"){sessionStorage.setItem("ops:destino",p+location.search+location.hash);history.replaceState(null,"","/");}}catch(e){}})();';
 
-export const CLAVE_DESTINO = "kanten:destino";
+export const CLAVE_DESTINO = "ops:destino";
 
 export function GuionRescateRuta() {
   if (!esContenedor()) return null;

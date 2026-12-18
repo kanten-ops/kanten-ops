@@ -8,7 +8,7 @@ export interface EstadoExterno {
   externa_activa: boolean;
   automatica: boolean;
   configurada: boolean;
-  /** Texto propio de la empresa; si es nulo, rige la plantilla de Kanten. */
+  /** Texto propio de la empresa; si es nulo, rige la plantilla de OpskrOn. */
   advertencia: string | null;
   restantes_hoy: number;
 }

@@ -131,7 +131,7 @@ try {
   await admin.locator("#c-tr").fill("7");
   await admin.getByRole("button", { name: "Guardar ajustes" }).click();
   await admin.getByText("Ajustes guardados.").waitFor();
-  ok(sql("select tolerancia_retraso_min from nomina.config where tenant_id = md5('kanten-e2e:tenant-a')::uuid") === "7", "Ajustes: la tolerancia de retraso se guarda (7 min)");
+  ok(sql("select tolerancia_retraso_min from nomina.config where tenant_id = md5('ops-e2e:tenant-a')::uuid") === "7", "Ajustes: la tolerancia de retraso se guarda (7 min)");
   await admin.locator("#c-tr").fill("5");
   await admin.getByRole("button", { name: "Guardar ajustes" }).click();
   await admin.getByText("Ajustes guardados.").waitFor();
@@ -328,7 +328,7 @@ try {
   await foto(luis, "18_movil_rechazo");
   await luis.getByRole("button", { name: "Rechazar la hoja" }).click();
   await luis.getByText("Hoja rechazada. Tu empresa verá tu motivo.").waitFor();
-  ok(sql("select h.estado from nomina.hoja h join core.trabajador t on t.worker_ref = h.worker_ref where t.id = md5('kanten-e2e:t-luis')::uuid") === "rechazada", "Rechazo: la hoja de Luis queda rechazada con su motivo");
+  ok(sql("select h.estado from nomina.hoja h join core.trabajador t on t.worker_ref = h.worker_ref where t.id = md5('ops-e2e:t-luis')::uuid") === "rechazada", "Rechazo: la hoja de Luis queda rechazada con su motivo");
 
   // =========================================================================================
   // 4. La empresa sigue, verifica y procesa recordatorios
@@ -353,7 +353,7 @@ try {
   await admin.getByTestId("tabla-hojas").waitFor();
   await foto(admin, "19_hojas_seguimiento", true);
   ok((await admin.getByText(/recordatorios 1\/3/).count()) === 1, "Seguimiento: la hoja pendiente muestra «recordatorios 1/3»");
-  ok(sql("select (ledger.verificar_auditoria(md5('kanten-e2e:tenant-a')::uuid)->>'ok')") === "true", "Libro: la cadena de auditoría de la empresa sigue íntegra tras cierres, reaperturas y firmas");
+  ok(sql("select (ledger.verificar_auditoria(md5('ops-e2e:tenant-a')::uuid)->>'ok')") === "true", "Libro: la cadena de auditoría de la empresa sigue íntegra tras cierres, reaperturas y firmas");
 
   // =========================================================================================
   // 5. Supervisor de A: lee, no cierra ni exporta. Otra empresa: nada

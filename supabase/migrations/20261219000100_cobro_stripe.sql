@@ -33,13 +33,13 @@ revoke all on schema cobro from public;
 
 do $$
 begin
-  if not exists (select 1 from pg_roles where rolname = 'kanten_cobro') then
-    -- La credencial de LOGIN se da en el entorno, nunca en una migración (como kanten_borde).
-    create role kanten_cobro nologin noinherit;
+  if not exists (select 1 from pg_roles where rolname = 'ops_cobro') then
+    -- La credencial de LOGIN se da en el entorno, nunca en una migración (como ops_borde).
+    create role ops_cobro nologin noinherit;
   end if;
 end $$;
 
-grant usage on schema cobro to authenticated, kanten_cobro;
+grant usage on schema cobro to authenticated, ops_cobro;
 -- Las funciones de plataforma y del libro que usa cobro son internas: el rol de borde no las llama.
 
 -- ---------------------------------------------------------------------------
@@ -172,7 +172,7 @@ end
 $$;
 
 -- ---------------------------------------------------------------------------
--- Funciones de la función de borde (rol kanten_cobro)
+-- Funciones de la función de borde (rol ops_cobro)
 -- ---------------------------------------------------------------------------
 
 -- El administrador de cliente que pide cobrar, confirmado contra core.rol_usuario (no contra un
@@ -190,7 +190,7 @@ as $$
    where r.user_id = p_usuario and r.rol = 'admin_tenant'
 $$;
 
--- Guarda el cliente de Stripe de un cliente de Kanten y devuelve el que quedó: si dos peticiones
+-- Guarda el cliente de Stripe de un cliente de OpskrOn y devuelve el que quedó: si dos peticiones
 -- lo crean a la vez gana la primera. Un identificador de Stripe no pasa de un cliente a otro.
 create function cobro.borde_asegurar_cliente(p_tenant uuid, p_customer text) returns text
 language plpgsql security definer set search_path = pg_catalog, pg_temp
@@ -404,9 +404,9 @@ end
 $$;
 
 -- Permisos: ninguna función de cobro la llama la API; solo el rol de las funciones de borde.
-revoke all on all functions in schema cobro from public, anon, authenticated, service_role, kanten_cobro;
-grant execute on function cobro.borde_contexto(uuid) to kanten_cobro;
-grant execute on function cobro.borde_asegurar_cliente(uuid, text) to kanten_cobro;
-grant execute on function cobro.borde_registrar_sesion(uuid, uuid, text, text, integer, text[], integer) to kanten_cobro;
-grant execute on function cobro.borde_estado(uuid) to kanten_cobro;
-grant execute on function cobro.aplicar_evento(jsonb) to kanten_cobro;
+revoke all on all functions in schema cobro from public, anon, authenticated, service_role, ops_cobro;
+grant execute on function cobro.borde_contexto(uuid) to ops_cobro;
+grant execute on function cobro.borde_asegurar_cliente(uuid, text) to ops_cobro;
+grant execute on function cobro.borde_registrar_sesion(uuid, uuid, text, text, integer, text[], integer) to ops_cobro;
+grant execute on function cobro.borde_estado(uuid) to ops_cobro;
+grant execute on function cobro.aplicar_evento(jsonb) to ops_cobro;

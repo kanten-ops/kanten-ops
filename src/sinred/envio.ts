@@ -2,7 +2,7 @@
 // sesión caducada o del servidor es pasajero (se reintenta con la misma clave, sin duplicar); una
 // regla del negocio o un permiso es definitivo y se explica a la persona.
 import { aErrorApi, type ErrorApi } from "../lib/api.ts";
-import type { ClienteKanten } from "../lib/supabase.ts";
+import type { ClienteOps } from "../lib/supabase.ts";
 import { explicarError, explicarMotivo } from "./explicaciones.ts";
 import type { ArgsAceptarOferta, ArgsOfrecerTurno, ArgsSolicitarAusencia, Enviador, Mutacion, ResultadoEnvio } from "./mutaciones.ts";
 
@@ -49,7 +49,7 @@ function llamadaDe(m: Mutacion): { funcion: string; args: Record<string, unknown
   }
 }
 
-export function crearEnviador(cliente: Pick<ClienteKanten, "rpc">): Enviador {
+export function crearEnviador(cliente: Pick<ClienteOps, "rpc">): Enviador {
   return async (m: Mutacion): Promise<ResultadoEnvio> => {
     const l = llamadaDe(m);
     if (!l) return { tipo: "rechazo", motivo: "tipo_desconocido", explicacion: "Esta app no sabe enviar ese tipo de solicitud." };

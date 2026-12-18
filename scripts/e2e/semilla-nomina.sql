@@ -5,15 +5,15 @@
 begin;
 
 insert into core.modulo_tenant (tenant_id, modulo, activo)
-select md5('kanten-e2e:tenant-a')::uuid, m, true from unnest(array['cierre_nomina', 'firma_hojas', 'documentos_empleado']) m
+select md5('ops-e2e:tenant-a')::uuid, m, true from unnest(array['cierre_nomina', 'firma_hojas', 'documentos_empleado']) m
 on conflict (tenant_id, modulo) do update set activo = true;
 
 create function pg_temp.fich(p_t text, p_w text, p_tipo text, p_hora timestamptz) returns void language plpgsql as $$
 declare r jsonb;
 begin
-  r := ledger.ingerir(md5('kanten-e2e:' || p_t)::uuid, jsonb_build_object('event_id', gen_random_uuid(), 'origen', 'aparato',
+  r := ledger.ingerir(md5('ops-e2e:' || p_t)::uuid, jsonb_build_object('event_id', gen_random_uuid(), 'origen', 'aparato',
          'device_id', gen_random_uuid(), 'device_seq', 1, 'device_prev_hash', repeat('0', 64),
-         'worker_ref', (select worker_ref from core.trabajador where id = md5('kanten-e2e:' || p_w)::uuid),
+         'worker_ref', (select worker_ref from core.trabajador where id = md5('ops-e2e:' || p_w)::uuid),
          'event_type', p_tipo, 'schema_version', 1,
          't_wall', to_char(p_hora at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'), 't_mono', 1000,
          'boot_id', gen_random_uuid(), 'declared_time_quality', 'anclada', 'declared_metodo', 'qr_dinamico',
@@ -40,9 +40,9 @@ select pg_temp.dia('t-marta', d, '07:00', '15:00') from unnest(array['2026-11-02
 select pg_temp.dia('t-pablo', '2026-11-03', '16:00', '22:00');
 
 -- Administradora de A con segundo factor: ajustes, turnos, ausencia y plus.
-select set_config('request.jwt.claims', jsonb_build_object('sub', md5('kanten-e2e:u-admin-a')::uuid, 'role', 'authenticated', 'aal', 'aal2',
-  'exp', extract(epoch from now())::bigint + 3600, 'kanten_tenant_id', md5('kanten-e2e:tenant-a')::uuid, 'kanten_rol', 'admin_tenant',
-  'kanten_sedes', '[]'::jsonb)::text, true);
+select set_config('request.jwt.claims', jsonb_build_object('sub', md5('ops-e2e:u-admin-a')::uuid, 'role', 'authenticated', 'aal', 'aal2',
+  'exp', extract(epoch from now())::bigint + 3600, 'ops_tenant_id', md5('ops-e2e:tenant-a')::uuid, 'ops_rol', 'admin_tenant',
+  'ops_sedes', '[]'::jsonb)::text, true);
 set local role authenticated;
 
 select api.nomina_guardar_config('{"tolerancia_retraso_min": 5, "descuento_retraso": "proporcional", "descuento_redondeo_min": 5,
@@ -52,21 +52,21 @@ select api.nomina_guardar_festivo(null, null, '2026-11-09', 'Festivo local de ej
 select api.nomina_guardar_regla('{"nombre": "Plus de domingo", "codigo": "domingo", "dias_semana": [7], "porcentaje": 30}');
 select api.nomina_guardar_ficha(worker_ref, c, 'CC-' || c, 'horas', null)
   from (values ('t-ana', 'E-001'), ('t-luis', 'E-002'), ('t-marta', 'E-003'), ('t-pablo', 'E-004')) v(t, c)
-  join core.trabajador w on w.id = md5('kanten-e2e:' || v.t)::uuid;
+  join core.trabajador w on w.id = md5('ops-e2e:' || v.t)::uuid;
 select api.nomina_guardar_plus(w.worker_ref, 'plus_transporte', 'Transporte del mes', 45.50, 'importe', '2026-11-15')
-  from core.trabajador w where w.id = md5('kanten-e2e:t-ana')::uuid;
+  from core.trabajador w where w.id = md5('ops-e2e:t-ana')::uuid;
 
-select api.asegurar_cuadrante(md5('kanten-e2e:sede-centro')::uuid, '2026-11-02', '2026-11-15');
-create temp table cu as select id from api.cuadrantes where desde = '2026-11-02' and sede_id = md5('kanten-e2e:sede-centro')::uuid;
+select api.asegurar_cuadrante(md5('ops-e2e:sede-centro')::uuid, '2026-11-02', '2026-11-15');
+create temp table cu as select id from api.cuadrantes where desde = '2026-11-02' and sede_id = md5('ops-e2e:sede-centro')::uuid;
 grant select on cu to public;
-select api.poner_turno((select id from cu), (select worker_ref from core.trabajador where id = md5('kanten-e2e:t-ana')::uuid),
+select api.poner_turno((select id from cu), (select worker_ref from core.trabajador where id = md5('ops-e2e:t-ana')::uuid),
   ((d || ' 08:00')::timestamp at time zone 'Europe/Madrid'), ((d || ' 16:00')::timestamp at time zone 'Europe/Madrid'))
   from unnest(array['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-10', '2026-11-11', '2026-11-12', '2026-11-13']) d;
-select api.poner_turno((select id from cu), (select worker_ref from core.trabajador where id = md5('kanten-e2e:t-luis')::uuid),
+select api.poner_turno((select id from cu), (select worker_ref from core.trabajador where id = md5('ops-e2e:t-luis')::uuid),
   ((d || ' 09:00')::timestamp at time zone 'Europe/Madrid'), ((d || ' 17:00')::timestamp at time zone 'Europe/Madrid'))
   from unnest(array['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-09', '2026-11-10']) d;
 select api.publicar((select id from cu));
-select api.solicitar_ausencia((select worker_ref from core.trabajador where id = md5('kanten-e2e:t-luis')::uuid), 'registrada', 'baja', '2026-11-16', '2026-11-17');
+select api.solicitar_ausencia((select worker_ref from core.trabajador where id = md5('ops-e2e:t-luis')::uuid), 'registrada', 'baja', '2026-11-16', '2026-11-17');
 select api.nomina_asegurar_perfiles();
 
 commit;

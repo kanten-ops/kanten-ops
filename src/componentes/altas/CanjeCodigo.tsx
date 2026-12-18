@@ -15,7 +15,7 @@ function Marca() {
   return (
     <div className="marca">
       <span className="marca-logo" aria-hidden="true">K</span>
-      <span>Kanten Ops</span>
+      <span>OpskrOn</span>
     </div>
   );
 }

@@ -1075,7 +1075,7 @@ revoke all on function nomina.cfg(uuid), nomina.ventana_min(timestamptz, timesta
 
 -- Crea, solo la primera vez, los perfiles de partida del cliente: dos genéricos que funcionan sin saber
 -- nada del programa de la gestoría y cuatro perfiles de programas de nómina que se dejan como
--- plantillas editables y sin verificar: Kanten no conoce todavía el formato de importación real de
+-- plantillas editables y sin verificar: OpskrOn no conoce todavía el formato de importación real de
 -- a3innuva, A3Nom, Sage ni ContaSol (las fuentes encontradas son artículos de terceros, no la
 -- documentación del fabricante) y no lo inventa.
 create function nomina.asegurar_perfiles(p_tenant uuid) returns void
@@ -1107,7 +1107,7 @@ begin
   end if;
   insert into nomina.perfil_export (tenant_id, nombre, plantilla_origen, filas, columnas_fijas, conceptos, verificado, notas) values
     (p_tenant, 'Genérico por empleado', 'generico', 'por_empleado', v_fijas, v_conc, true,
-     'Una fila por empleado y una columna por variable. Formato propio de Kanten: no depende de ningún programa de nómina.'),
+     'Una fila por empleado y una columna por variable. Formato propio de OpskrOn: no depende de ningún programa de nómina.'),
     (p_tenant, 'Genérico por concepto', 'generico', 'por_concepto', v_fijas, v_conc, true,
      'Una fila por empleado y concepto, con el código de concepto y la cantidad. Rellena los códigos si la gestoría los pide.'),
     (p_tenant, 'a3innuva Nómina', 'a3innuva', 'por_concepto', v_fijas, v_conc, false, v_nota),

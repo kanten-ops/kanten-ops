@@ -38,7 +38,7 @@ as $$ select int8send((extract(epoch from p) * 1000000)::bigint) $$;
 -- Cabecera de una cadena vacía: distinta para cada tenant.
 create function ledger.genesis(p_tenant uuid) returns bytea
 language sql immutable strict set search_path = pg_catalog, pg_temp
-as $$ select sha256(convert_to('KANTEN-LEDGER-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)) $$;
+as $$ select sha256(convert_to('OPS-LEDGER-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)) $$;
 
 -- Codificaciones de ancho fijo o con longitud, sin ambigüedad entre campos. Un valor nulo se
 -- distingue siempre de cualquier otro, incluido el identificador nulo.
@@ -56,7 +56,7 @@ create function ledger.campo_bytes(p bytea) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$ select int8send(case when p is null then -1 else octet_length(p) end) || coalesce(p, ''::bytea) $$;
 
--- hash = SHA-256( 'KANTEN-LEDGER-V1' 00 tenant seq prev t_recibido_en_microsegundos
+-- hash = SHA-256( 'OPS-LEDGER-V1' 00 tenant seq prev t_recibido_en_microsegundos
 --                 registrado_por estado_trabajador estado_cadena_dispositivo firma firma_alg
 --                 firma_verificada longitud(contenido) contenido ).
 -- El identificador del evento, el dispositivo y todo lo que declara el cliente viajan dentro de
@@ -69,7 +69,7 @@ create function ledger.hash_evento(
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
   select sha256(
-    convert_to('KANTEN-LEDGER-V1', 'UTF8') || '\x00'::bytea
+    convert_to('OPS-LEDGER-V1', 'UTF8') || '\x00'::bytea
     || ledger.uuid_bytes(p_tenant) || int8send(p_seq) || p_prev || ledger.micros(p_recibido)
     || ledger.opt_uuid(p_registrado_por) || ledger.campo(p_trabajador_estado) || ledger.campo(p_estado_cadena)
     || ledger.campo_bytes(p_firma) || ledger.campo(p_firma_alg)

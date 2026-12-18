@@ -36,7 +36,7 @@ export function adaptarConexionPlugin(db: ConexionPlugin, cerrar: () => Promise<
 const fraseAleatoria = (): string => Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, "0")).join("");
 
 /** Nombre de base válido para el plugin: minúsculas, números y guion bajo. El plugin añade «SQLite.db». */
-export const nombreBaseSqlite = (nombre: string): string => `kanten_${nombre.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`.slice(0, 60);
+export const nombreBaseSqlite = (nombre: string): string => `ops_${nombre.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`.slice(0, 60);
 
 export async function abrirConexionNativa(nombre: string): Promise<ConexionSql> {
   const { CapacitorSQLite, SQLiteConnection } = await import("@capacitor-community/sqlite");

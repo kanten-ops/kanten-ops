@@ -11,7 +11,7 @@
 --     (nfc_sdm, qr_dinamico, qr_fijo o manual_foto) y su grado de garantía, y en ron.lectura con una huella propia. La posición
 --     se usa para decidir dentro o fuera y se descarta: no se guarda ninguna coordenada de quien hace la ronda.
 --  3. La lectura de la placa NFC se verifica con la verificación SDM de la migración 20261201000100 (dispositivos.verificar_sdm),
---     que solo puede ejecutar el servicio de confianza (rol kanten_borde con la clave de envoltura en la sesión). Por eso la
+--     que solo puede ejecutar el servicio de confianza (rol ops_borde con la clave de envoltura en la sesión). Por eso la
 --     lectura NFC entra por ron.borde_leer_punto, llamada desde la función de borde ronda-lectura, y no por PostgREST.
 --  4. Una ronda programada es una instancia con una copia (definicion) de la ruta tal como era al generarla: cambiar la ruta
 --     no altera lo ya programado ni lo ya ejecutado. Una ronda cerrada no cambia; solo una cerrada por vencimiento se reabre
@@ -28,7 +28,7 @@ insert into core.modulo_catalogo (modulo, nombre, descripcion, clase) values
 
 create schema ron;
 revoke all on schema ron from public, anon;
-grant usage on schema ron to authenticated, kanten_borde;
+grant usage on schema ron to authenticated, ops_borde;
 create schema pub_rondas;
 revoke all on schema pub_rondas from public;
 grant usage on schema pub_rondas to anon, authenticated;
@@ -704,7 +704,7 @@ begin
   on conflict (tenant_id, clave) do nothing
   returning id into v_id;
   if v_id is not null then
-    v_n := ron.encolar_avisos(p_tenant, 'Kanten Ops, rondas: ' || p_texto, p_texto || E'\n\nAbre el seguimiento de rondas de la consola para verla y gestionarla.');
+    v_n := ron.encolar_avisos(p_tenant, 'OpskrOn, rondas: ' || p_texto, p_texto || E'\n\nAbre el seguimiento de rondas de la consola para verla y gestionarla.');
     update ron.alerta set avisos = v_n where id = v_id;
   end if;
   return v_id;
@@ -1846,7 +1846,7 @@ begin
                           p_dispositivo, null);
 end $$;
 
--- Lectura de la placa NFC. Solo la ejecuta el servicio de confianza (rol kanten_borde, con la clave de envoltura de las placas en la
+-- Lectura de la placa NFC. Solo la ejecuta el servicio de confianza (rol ops_borde, con la clave de envoltura de las placas en la
 -- sesión), que ya ha verificado el token de la persona. Verifica el mensaje SDM y llama al mismo núcleo que las demás lecturas.
 create function ron.borde_leer_punto(p_usuario uuid, p_mfa boolean, p_id uuid, p_ronda uuid, p_punto uuid, p_sdm text, p_declarada timestamptz,
   p_lat double precision, p_lon double precision, p_precision int, p_nota text, p_respuestas jsonb, p_foto jsonb, p_firma jsonb, p_dispositivo uuid)
@@ -2505,7 +2505,7 @@ end $$;
 
 grant execute on function ron.ve_sede(uuid, uuid), ron.es_gestor(), ron.mis_worker_refs(), ron.nombre_ref(uuid, uuid) to authenticated;
 grant execute on function ron.borde_leer_punto(uuid, boolean, uuid, uuid, uuid, text, timestamptz, double precision, double precision, int, text, jsonb, jsonb, jsonb, uuid)
-  to kanten_borde;
+  to ops_borde;
 grant execute on function
   api.ron_guardar_ajuste(text, int, text, int, boolean, boolean, int, int, int, int, text, text, text, boolean, boolean),
   api.ron_guardar_punto(uuid, uuid, text, uuid, text, int, numeric, numeric, int, text, jsonb, boolean, boolean, boolean, int, boolean, boolean),

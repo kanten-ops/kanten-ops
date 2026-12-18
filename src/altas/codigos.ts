@@ -38,7 +38,7 @@ export function enlaceRecuperacion(origen: string, codigo: string): string {
   return `${origen.replace(/\/+$/, "")}/acceso/invitacion/recuperar?c=${encodeURIComponent(formatearCodigo(codigo))}`;
 }
 
-const COMUNES = new Set(["password12", "contrasena1", "1234567890", "qwertyuiop", "0123456789", "kantenops12"]);
+const COMUNES = new Set(["password12", "contrasena1", "1234567890", "qwertyuiop", "0123456789", "opskron12"]);
 
 /** Reglas de contraseña del alta por código (la función de borde las repite en el servidor). */
 export function problemaDeClave(clave: string, correo: string): string | null {

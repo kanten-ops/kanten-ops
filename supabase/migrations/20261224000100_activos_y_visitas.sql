@@ -655,7 +655,7 @@ create function act.hash_movimiento(m act.movimiento, p_fe bytea, p_fr bytea) re
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
   select sha256(
-    convert_to('KANTEN-ACTIVO-V1', 'UTF8') || '\x00'::bytea
+    convert_to('OPS-ACTIVO-V1', 'UTF8') || '\x00'::bytea
     || ledger.uuid_bytes(m.tenant_id) || ledger.uuid_bytes(m.activo_id) || ledger.uuid_bytes(m.id)
     || int4send(m.n) || ledger.campo_bytes(m.prev_hash) || ledger.micros(m.fecha)
     || ledger.campo(m.tipo) || ledger.campo(m.cantidad::text) || ledger.campo(m.estado_antes) || ledger.campo(m.estado_despues)
@@ -681,7 +681,7 @@ begin
    where x.tenant_id = m.tenant_id and x.activo_id = m.activo_id order by x.n desc limit 1;
   if v_n is null then
     v_n := 0;
-    v_prev := sha256(convert_to('KANTEN-ACTIVO-V1-GENESIS', 'UTF8') || '\x00'::bytea
+    v_prev := sha256(convert_to('OPS-ACTIVO-V1-GENESIS', 'UTF8') || '\x00'::bytea
                      || ledger.uuid_bytes(m.tenant_id) || ledger.uuid_bytes(m.activo_id));
   end if;
   m.n := v_n + 1;
@@ -1401,7 +1401,7 @@ declare
 begin
   select * into a from act.activo x where x.tenant_id = s.tenant and x.id = p_activo;
   if not found or not act.ve_sede(a.tenant_id, a.sede_id) then raise exception 'El elemento no existe en el cliente' using errcode = '42501'; end if;
-  v_prev := sha256(convert_to('KANTEN-ACTIVO-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(a.tenant_id) || ledger.uuid_bytes(a.id));
+  v_prev := sha256(convert_to('OPS-ACTIVO-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(a.tenant_id) || ledger.uuid_bytes(a.id));
   for m in select * from act.movimiento x where x.tenant_id = s.tenant and x.activo_id = p_activo order by x.n loop
     v_n := v_n + 1;
     if m.n <> v_n or m.prev_hash <> v_prev then

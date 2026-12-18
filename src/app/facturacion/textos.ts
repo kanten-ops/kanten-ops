@@ -106,7 +106,7 @@ export const nombreComplemento = (id: string) => complemento(id)?.nombre ?? id;
 
 /** «OpskrOn: base por centro de trabajo» pasa a «Base por centro de trabajo». */
 export function nombreLinea(concepto: string): string {
-  const n = concepto.replace(/^(Kanten Ops|OpskrOn):\s*/, "");
+  const n = concepto.replace(/^(OpskrOn|OpskrOn):\s*/, "");
   return n.charAt(0).toUpperCase() + n.slice(1);
 }
 

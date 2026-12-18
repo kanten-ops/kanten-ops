@@ -15,7 +15,7 @@ create function tests.plataforma(p_aal text default 'aal2') returns void languag
 begin
   reset role;
   perform set_config('request.jwt.claims', jsonb_build_object('sub', tests.id('user-plataforma'), 'role', 'authenticated', 'aal', p_aal,
-    'exp', extract(epoch from now())::bigint + 3600, 'kanten_rol', 'superadmin')::text, true);
+    'exp', extract(epoch from now())::bigint + 3600, 'ops_rol', 'superadmin')::text, true);
   set local role authenticated;
 end $$;
 

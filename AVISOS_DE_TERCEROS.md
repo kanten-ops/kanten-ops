@@ -1,6 +1,6 @@
 # Avisos de terceros
 
-Componentes de código abierto que Kanten Ops incorpora, con su licencia y aviso de copyright. Cada entrada se
+Componentes de código abierto que OpskrOn incorpora, con su licencia y aviso de copyright. Cada entrada se
 añade al incorporarse el componente (`docs/descubrimiento/CATALOGO_REUTILIZACION.md` explica la decisión).
 
 ## Métodos de fichaje (bloque fichaje)
@@ -13,7 +13,7 @@ añade al incorporarse el componente (`docs/descubrimiento/CATALOGO_REUTILIZACIO
 - **qrcode-generator** (MIT), Copyright (c) 2009 Kazuhiko Arase. https://github.com/kazuhikoarase/qrcode-generator
 - **signature_pad** (MIT), Copyright (c) 2018 Szymon Nowak. https://github.com/szimek/signature_pad
 - Datos de teselas de **OpenStreetMap** (ODbL), © OpenStreetMap contributors, mostrados en el mapa.
-Código y paquetes de terceros que entran en Kanten Ops, con su licencia y su aviso de copyright. Cada bloque de
+Código y paquetes de terceros que entran en OpskrOn, con su licencia y su aviso de copyright. Cada bloque de
 trabajo añade su sección.
 
 ## Activos y partes de visita (D-ACT-*)
@@ -27,11 +27,11 @@ trabajo añade su sección.
 
 Proyectos estudiados y reimplementados sin copiar código (licencia AGPL o equivalente): Shelf.nu, Snipe-IT,
 Fleetbase y Gauzy. Ver `docs/descubrimiento/CATALOGO_REUTILIZACION.md`.
-Kanten Ops usa las siguientes obras de terceros bajo licencias permisivas. Se conservan aquí sus avisos de copyright, como exigen esas licencias. El texto completo de cada licencia está en el archivo LICENSE del paquete (en `node_modules/<paquete>/LICENSE`) y en el inventario `sbom.cdx.json` que genera `npm run sbom`.
+OpskrOn usa las siguientes obras de terceros bajo licencias permisivas. Se conservan aquí sus avisos de copyright, como exigen esas licencias. El texto completo de cada licencia está en el archivo LICENSE del paquete (en `node_modules/<paquete>/LICENSE`) y en el inventario `sbom.cdx.json` que genera `npm run sbom`.
 
 ## Bloque de nómina y firma (17-12-2026)
 
-| Obra | Licencia | Aviso de copyright | Uso en Kanten |
+| Obra | Licencia | Aviso de copyright | Uso en OpskrOn |
 |---|---|---|---|
 | pdfmake 0.3.16 (`bpampuch/pdfmake`) | MIT | Copyright (c) 2014-2015 bpampuch, 2016-2026 liborm85 | Dependencia: genera el PDF de la hoja de horas en el navegador (`src/nomina/hoja-pdf.ts`). Incluye las fuentes Roboto en su sistema de archivos virtual (Apache-2.0 según su distribución; licencia de las fuentes sin verificar en este repositorio). |
 | signature_pad 5.1.9 (`szimek/signature_pad`) | MIT | Copyright (c) 2018 Szymon Nowak | Dependencia: captura de la firma manuscrita (`src/componentes/nomina/LienzoFirma.tsx`). |
@@ -41,7 +41,7 @@ Kanten Ops usa las siguientes obras de terceros bajo licencias permisivas. Se co
 | pdfjs-dist 4.10.38 (`mozilla/pdf.js`) | Apache-2.0 | Copyright (c) Mozilla Foundation y colaboradores de PDF.js | Dependencia: extrae el texto de un contrato en PDF con capa de texto (`src/nomina/extraer-texto.ts`), con carga diferida. Su opcional `@napi-rs/canvas` no se usa. |
 | Relación de fiestas laborales (BOE-A-2025-21667 y BOE-A-2026-21254) | Reutilización de la información del BOE, licencia tipo de la Agencia Estatal BOE de 27-06-2024 (https://www.boe.es/informacion/aviso_legal/) | «Basado en datos de la Agencia Estatal Boletín Oficial del Estado» | Datos, no código: las fechas y nombres de las fiestas por comunidad (`src/nomina/calendarios/boe-2026.json`, `boe-2027.json`), reordenados por comunidad con `scripts/calendario/generar-calendario-boe.mjs`. Se cita la fuente y la fecha de actualización, no se altera el sentido y se avisa de la adaptación. |
 
-`unzipper` (dependencia de exceljs) se sustituye por un paquete propio mínimo, `vendor/unzipper-stub`, porque solo lo usa el lector por flujos que Kanten no usa y arrastraba `buffers`, un paquete sin licencia declarada.
+`unzipper` (dependencia de exceljs) se sustituye por un paquete propio mínimo, `vendor/unzipper-stub`, porque solo lo usa el lector por flujos que OpskrOn no usa y arrastraba `buffers`, un paquete sin licencia declarada.
 El Excel (inventario, nómina e informe de horas) lo escribe y lee un único módulo propio sin dependencias, `src/lib/xlsx.ts` (D-REJ-12).
 
 ## Estudiadas y no copiadas
@@ -55,7 +55,7 @@ El Excel (inventario, nómina e informe de horas) lo escribe y lee un único mó
 - **Jorani** (MIT), Copyright (c) Benjamin BALET. https://github.com/jorani/jorani. De su gestión de ausencias se tomó el modelo (tipos, derechos con arrastre, media jornada, festivos); está escrito de nuevo en SQL, sin código copiado.
 - **@dnd-kit/core** (MIT), Copyright (c) 2021 Claudéric Demers. https://github.com/clauderic/dnd-kit. Dependencia ya existente que sigue usándose para arrastrar turnos.
 - **PapaParse** (MIT), Copyright (c) 2015 Matthew Holt. Solo se estudió su regla para proteger fórmulas en CSV; reescrita.
-Kanten Ops usa las piezas de software libre de abajo. Cada aviso conserva el titular que figura en el archivo LICENSE del proyecto. El inventario completo y automático está en `sbom.cdx.json` (`npm run sbom`) y la comprobación de licencias en `npm run licenses`.
+OpskrOn usa las piezas de software libre de abajo. Cada aviso conserva el titular que figura en el archivo LICENSE del proyecto. El inventario completo y automático está en `sbom.cdx.json` (`npm run sbom`) y la comprobación de licencias en `npm run licenses`.
 
 ## Bloque de altas y funcionamiento sin red
 
@@ -109,7 +109,7 @@ RxDB (Apache-2.0) y Electric (Apache-2.0) sirvieron de modelo para la copia loca
 
 Licencias leídas de los archivos LICENSE de cada paquete en `node_modules` y del clon de shadcn/ui en `/home/user/ref/shadcn-ui` el 17-12-2026.
 
-| Obra | Licencia | Aviso de copyright | Uso en Kanten |
+| Obra | Licencia | Aviso de copyright | Uso en OpskrOn |
 |---|---|---|---|
 | shadcn/ui (`shadcn-ui/ui`, registro `new-york-v4`) | MIT | Copyright (c) 2023 shadcn | Los componentes de `src/componentes/ui/shadcn/` son copias del repositorio de shadcn/ui, con tres cambios: la importación de `cn` apunta a `src/lib/utils.ts`, las importaciones entre componentes son relativas y cada archivo lleva una línea de atribución. `src/lib/utils.ts` repite su ayudante `cn`. |
 | Tailwind CSS 4.3.5 y `@tailwindcss/postcss` | MIT | Copyright (c) Tailwind Labs, Inc. | Dependencia. Se carga solo el tema y las utilidades, sin la hoja de restablecimiento (`src/app/tailwind.css`). |
@@ -131,5 +131,5 @@ Todas las licencias se leyeron del archivo LICENSE de cada paquete instalado (ve
 - **Capacitor** `@capacitor/core`, `android`, `ios` y `cli` 8.6.3 (MIT), Copyright Ionic y colaboradores. Contenedor de la app.
 - **@capacitor-community/sqlite** 8.1.1 (MIT), Copyright (c) 2020-2024 Quéau Jean Pierre. Base local de la app nativa; trae **SQLCipher** (BSD, Zetetic) y, en iPhone, **ZIPFoundation** (MIT). Aviso del propio plugin: SQLCipher puede exigir una autoclasificación anual de exportación de cifrado en EE. UU. al publicar; se anota para el momento de la publicación (D-065).
 - **@capacitor/geolocation** 8.2.6, **@capacitor/local-notifications** 8.3.1 y **@capacitor/push-notifications** 8.1.3 (MIT), Copyright Ionic.
-- **@capgo/capacitor-nfc** 8.3.12, **@capgo/capacitor-app-attest** 8.2.21 y **@capgo/capacitor-android-kiosk** 8.3.5 (**MPL-2.0**, Mozilla Public License 2.0), de Capgo. Se usan **sin modificar**, como dependencias de npm (D-066: la MPL-2.0 se trata como la LGPL de D-045). Obligación de la MPL-2.0: los archivos del propio plugin siguen bajo la MPL-2.0 y su código fuente está en https://github.com/Cap-go; el código de Kanten que los usa no queda sujeto a ella. Si algún día hubiera que cambiar un archivo del plugin, ese cambio se publicaría o se reimplementaría el plugin.
+- **@capgo/capacitor-nfc** 8.3.12, **@capgo/capacitor-app-attest** 8.2.21 y **@capgo/capacitor-android-kiosk** 8.3.5 (**MPL-2.0**, Mozilla Public License 2.0), de Capgo. Se usan **sin modificar**, como dependencias de npm (D-066: la MPL-2.0 se trata como la LGPL de D-045). Obligación de la MPL-2.0: los archivos del propio plugin siguen bajo la MPL-2.0 y su código fuente está en https://github.com/Cap-go; el código de OpskrOn que los usa no queda sujeto a ella. Si algún día hubiera que cambiar un archivo del plugin, ese cambio se publicaría o se reimplementaría el plugin.
 - **html5-qrcode** (Apache-2.0), ya listado: sigue siendo el lector de QR dentro del WebView. No se instaló el plugin de escáner de OutSystems ni el de ML Kit: no hacía falta y las condiciones de ML Kit de Google no se han leído.

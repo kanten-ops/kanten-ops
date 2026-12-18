@@ -73,7 +73,7 @@ test("SQL: lo guardado sobrevive a cerrar y reabrir el archivo", async () => {
   const { mkdtempSync, rmSync } = await import("node:fs");
   const { join } = await import("node:path");
   const { tmpdir } = await import("node:os");
-  const dir = mkdtempSync(join(tmpdir(), "kanten-sql-"));
+  const dir = mkdtempSync(join(tmpdir(), "ops-sql-"));
   try {
     const ruta = join(dir, "cola.db");
     const a = await crearAlmacenSql(conexionNodeSqlite(ruta));

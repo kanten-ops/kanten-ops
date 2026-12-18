@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Base local act_kanten del recorrido de activos y visitas: esquema completo (todas las migraciones) más la
+# Base local act_ops del recorrido de activos y visitas: esquema completo (todas las migraciones) más la
 # empresa simulada de scripts/e2e/semilla.sql y los módulos activos y visitas. Solo toca esa base.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BIN="${PG_BIN:-/usr/lib/postgresql/16/bin}"
-DB="${E2E_DB:-act_kanten}"
+DB="${E2E_DB:-act_ops}"
 PSQL=("$BIN/psql" -X -q -v ON_ERROR_STOP=1 -h localhost -p "${E2E_PG_PORT:-55432}" -U postgres)
 "${PSQL[@]}" -d postgres -c "drop database if exists $DB" -c "create database $DB"
 "${PSQL[@]}" -d "$DB" -f "$REPO/supabase/tests/support/supabase_stub.sql" >/dev/null

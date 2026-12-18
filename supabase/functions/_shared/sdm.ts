@@ -1,5 +1,5 @@
 // Verificador SDM/SUN de NTAG 424 DNA (AN12196), CMAC (RFC 4493) y diversificación AES-128
-// (AN10922) sobre WebCrypto, sin dependencias. Es la segunda implementación de Kanten, junto a la
+// (AN10922) sobre WebCrypto, sin dependencias. Es la segunda implementación de OpskrOn, junto a la
 // de PL/pgSQL (supabase/migrations/20261201000100_dispositivos.sql), y se prueba con los mismos
 // vectores (supabase/tests/vectors/sdm_v1.json). La autoritativa es la de la base, porque decide el
 // contador en la misma transacción que escribe el libro; esta sirve a la herramienta de provisión
@@ -130,9 +130,9 @@ export async function descifrarPicc(kMeta: Uint8Array, picc: Uint8Array): Promis
   return { etiqueta: p[0] as number, uid: p.slice(1, 8), ctrLe, contador: (ctrLe[0] as number) | ((ctrLe[1] as number) << 8) | ((ctrLe[2] as number) << 16) };
 }
 
-// Derivación de Kanten (kanten-sdm-v1), idéntica a dispositivos.k_meta y dispositivos.k_placa.
-const M_META = new TextEncoder().encode('KANTEN-SDM-META1');
-const SUFIJO = new TextEncoder().encode('KANTEN-SDM');
+// Derivación de OpskrOn (ops-sdm-v1), idéntica a dispositivos.k_meta y dispositivos.k_placa.
+const M_META = new TextEncoder().encode('OPS-SDM-META1');
+const SUFIJO = new TextEncoder().encode('OPS-SDM');
 
 export function kMeta(maestra: Uint8Array): Promise<Uint8Array> {
   return an10922(maestra, M_META);

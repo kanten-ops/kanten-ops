@@ -5,12 +5,13 @@
 // ejecutado en Deno: el entorno de construcción no tiene Deno ni proyecto de Supabase.
 //
 // Secretos de la función (fuera del repositorio): SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
-// (la clave de servicio no sale de aquí), KANTEN_RP_ID (dominio de la app) y KANTEN_ORIGINS (orígenes permitidos,
+// (la clave de servicio no sale de aquí), OPS_RP_ID (dominio de la app) y OPS_ORIGINS (orígenes permitidos,
 // separados por comas).
 //
 // Rutas (POST, JSON, con el token del usuario): /vincular, /canjear, /llave/registro_opciones,
 // /llave/registro_verificar, /llave/autenticacion_opciones, /llave/autenticacion_verificar
 
+import { entorno } from '../_shared/entorno.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse } from 'npm:@simplewebauthn/server@14.2.1';
 import { manejar } from '../_shared/acceso.ts';
@@ -45,9 +46,9 @@ Deno.serve(async (req) => {
     generarAutenticacion: generateAuthenticationOptions as never,
     verificarAutenticacion: verifyAuthenticationResponse as never,
     ahora: () => new Date(),
-    rpID: Deno.env.get('KANTEN_RP_ID') ?? 'localhost',
-    rpName: 'Kanten Ops',
-    origenes: (Deno.env.get('KANTEN_ORIGINS') ?? '').split(',').map((s) => s.trim()).filter(Boolean),
+    rpID: entorno('OPS_RP_ID') ?? 'localhost',
+    rpName: 'OpskrOn',
+    origenes: (entorno('OPS_ORIGINS') ?? '').split(',').map((s) => s.trim()).filter(Boolean),
   }, (req.headers.get('authorization') ?? '').replace(/^Bearer /i, '') || null, ruta, cuerpo);
   return new Response(JSON.stringify(r.cuerpo), { status: r.estado, headers: { ...cors, 'content-type': 'application/json' } });
 });

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Crea la base local app_kanten con el esquema del producto y la empresa simulada del recorrido de
+# Crea la base local app_ops con el esquema del producto y la empresa simulada del recorrido de
 # navegador. Usa el PostgreSQL local (localhost:55432, usuario postgres). No toca ninguna otra base.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BIN="${PG_BIN:-/usr/lib/postgresql/16/bin}"
-DB="${E2E_DB:-app_kanten}"
+DB="${E2E_DB:-app_ops}"
 PSQL=("$BIN/psql" -X -q -v ON_ERROR_STOP=1 -h localhost -p "${E2E_PG_PORT:-55432}" -U postgres)
 "${PSQL[@]}" -d postgres -c "drop database if exists $DB" -c "create database $DB"
 "${PSQL[@]}" -d "$DB" -f "$REPO/supabase/tests/support/supabase_stub.sql" >/dev/null

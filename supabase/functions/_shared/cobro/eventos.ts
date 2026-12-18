@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- los objetos de Stripe son JSON sin tipar: se leen campo a campo y se validan */
 // Traduce un evento de Stripe (ya verificado) al formato de cobro.aplicar_evento. Es lógica pura:
 // no consulta Stripe ni la base. Lo que decide el estado de la suscripción es el objeto de
-// suscripción del evento; el cliente de Kanten NO sale de los metadatos, sino del cliente de
+// suscripción del evento; el cliente de OpskrOn NO sale de los metadatos, sino del cliente de
 // Stripe, que la base conoce desde que se abrió el Checkout.
 import { esClaveAntigua, interpretarClave } from './catalogo.ts';
 

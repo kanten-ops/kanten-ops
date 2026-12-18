@@ -35,7 +35,7 @@ begin
   on conflict (tenant_id, clave) do nothing
   returning id into v_id;
   if v_id is not null then
-    v_n := ron.encolar_avisos(p_tenant, 'Kanten Ops, rondas: ' || p_texto, p_texto || E'\n\nAbre el seguimiento de rondas de la consola para verla y gestionarla.');
+    v_n := ron.encolar_avisos(p_tenant, 'OpskrOn, rondas: ' || p_texto, p_texto || E'\n\nAbre el seguimiento de rondas de la consola para verla y gestionarla.');
     update ron.alerta set avisos = v_n where id = v_id;
   end if;
   return v_id;

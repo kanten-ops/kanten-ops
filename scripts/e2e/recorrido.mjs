@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Recorrido de extremo a extremo en un navegador real (Chromium con Playwright) contra la app de
-// Next, el servidor simulado y la base local app_kanten (scripts/e2e/preparar.sh y
+// Next, el servidor simulado y la base local app_ops (scripts/e2e/preparar.sh y
 // scripts/e2e/servidor-simulado.mjs deben estar en marcha). Hace lo que hará una empresa:
 //   1. la administradora entra con segundo factor, crea puestos y un equipo, planifica la semana de
 //      una sede con una rejilla (crear, mover arrastrando, borrar, filtrar), ve el aviso de descanso
@@ -30,7 +30,7 @@ const CLAVE = "Prueba-2026!";
 const PSQL = "/usr/lib/postgresql/16/bin/psql";
 mkdirSync(SALIDA, { recursive: true });
 
-const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "localhost", "-p", process.env.E2E_PG_PORT ?? "55432", "-U", "postgres", "-d", process.env.E2E_DB ?? "app_kanten", "-c", c], { encoding: "utf8" }).trim();
+const sql = (c) => execFileSync(PSQL, ["-X", "-A", "-t", "-h", "localhost", "-p", process.env.E2E_PG_PORT ?? "55432", "-U", "postgres", "-d", process.env.E2E_DB ?? "app_ops", "-c", c], { encoding: "utf8" }).trim();
 const resultados = [];
 function ok(cond, texto) {
   resultados.push({ cond: Boolean(cond), texto });
@@ -41,7 +41,7 @@ const foto = (page, nombre, completa = false) => page.screenshot({ path: join(SA
 const PILOTO = "(select id from core.tenant where nombre = 'Empresa Piloto Simulada')";
 const hoyMadrid = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
 const sumar = (f, n) => { const d = new Date(`${f}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const ref = (id) => sql(`select worker_ref from core.trabajador where id = md5('kanten-e2e:${id}')::uuid`);
+const ref = (id) => sql(`select worker_ref from core.trabajador where id = md5('ops-e2e:${id}')::uuid`);
 
 async function entrar(page, correo, conSegundoFactor = false) {
   await page.goto(`${BASE}/acceso`);
@@ -85,7 +85,7 @@ const tokenDe = (page) => page.evaluate(() => {
 });
 // Filas de contenido propio de empresa guardadas en IndexedDB del dispositivo (-1 si la base no existe).
 const propiosLocales = (page) => page.evaluate(() => new Promise((resolve) => {
-  const abrir = indexedDB.open("kanten-conocimiento");
+  const abrir = indexedDB.open("ops-conocimiento");
   abrir.onerror = () => resolve(-1);
   abrir.onsuccess = () => {
     const db = abrir.result;

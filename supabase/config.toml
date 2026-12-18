@@ -1,5 +1,5 @@
-# Configuración de Supabase local de Kanten Ops (solo pruebas en el Mac, con datos sintéticos).
-project_id = "kanten-ops"
+# Configuración de Supabase local de OpskrOn (solo pruebas en el Mac, con datos sintéticos).
+project_id = "opskron"
 
 [api]
 enabled = true

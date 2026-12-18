@@ -102,7 +102,7 @@ export function Planificador() {
     } catch (x) { setError((x as Error).message); setOk(""); }
   }
   return (
-    <Seccion id="planificador" titulo="Planificador del servidor" ayuda="Los recordatorios de firma vencen solos: el servidor ejecuta nomina.ejecutar_tareas() cada quince minutos con pg_cron. Pasan a la cola de avisos de tu empresa; Kanten no envía correo.">
+    <Seccion id="planificador" titulo="Planificador del servidor" ayuda="Los recordatorios de firma vencen solos: el servidor ejecuta nomina.ejecutar_tareas() cada quince minutos con pg_cron. Pasan a la cola de avisos de tu empresa; OpskrOn no envía correo.">
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
       {ok ? <Aviso tipo="ok">{ok}</Aviso> : null}
       {e ? (

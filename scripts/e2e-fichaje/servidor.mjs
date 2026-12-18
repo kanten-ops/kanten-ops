@@ -95,7 +95,7 @@ async function funcionPasskey(req, res) {
   const r = await manejar({
     rpc: rpcServicio, generarRegistro: generateRegistrationOptions, verificarRegistro: verifyRegistrationResponse,
     generarAutenticacion: generateAuthenticationOptions, verificarAutenticacion: verifyAuthenticationResponse,
-    rpID: "localhost", rpName: "Kanten Ops", origenes: [ORIGEN],
+    rpID: "localhost", rpName: "OpskrOn", origenes: [ORIGEN],
   }, cl.sub, JSON.parse((await cuerpo(req)).toString() || "{}"));
   json(res, r.estado, r.cuerpo);
 }
@@ -134,7 +134,7 @@ if (DENO) {
     const h = spawn(DENO, ["run", "--config", "scripts/e2e-fichaje/deno.json", "--allow-net", "--allow-env", "--allow-read", "scripts/e2e-fichaje/deno-lanzador.ts", nombre], {
       stdio: "inherit",
       env: { ...entorno, NO_PROXY: "127.0.0.1,localhost", PUERTO_FUNCION: String(puerto), SUPABASE_URL: `http://127.0.0.1:${PUERTO}`, SUPABASE_ANON_KEY: anon,
-        SUPABASE_SERVICE_ROLE_KEY: servicio, KANTEN_PURGA_SECRETO: SECRETO_PURGA, KANTEN_RP_ID: "localhost", KANTEN_ORIGINS: ORIGEN },
+        SUPABASE_SERVICE_ROLE_KEY: servicio, OPS_PURGA_SECRETO: SECRETO_PURGA, OPS_RP_ID: "localhost", OPS_ORIGINS: ORIGEN },
     });
     h.on("exit", (c) => { console.error(`Deno ${nombre} terminó (${c})`); process.exit(1); });
     hijosDeno.push(h);

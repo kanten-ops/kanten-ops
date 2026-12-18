@@ -68,9 +68,9 @@ try {
     const dbs = (await indexedDB.databases()).map((d) => d.name);
     return dbs;
   });
-  ok(almacenado.some((n) => n && n.startsWith("kanten-sinred-")), "la copia de la planificación vive en el almacén cifrado de la cuenta");
+  ok(almacenado.some((n) => n && n.startsWith("ops-sinred-")), "la copia de la planificación vive en el almacén cifrado de la cuenta");
   const claro = await page.evaluate(async () => {
-    const nombre = (await indexedDB.databases()).map((d) => d.name).find((n) => n && n.startsWith("kanten-sinred-"));
+    const nombre = (await indexedDB.databases()).map((d) => d.name).find((n) => n && n.startsWith("ops-sinred-"));
     const db = await new Promise((res, rej) => { const r = indexedDB.open(nombre); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
     const filas = await new Promise((res) => { const t = db.transaction("documentos", "readonly").objectStore("documentos").getAll(); t.onsuccess = () => res(t.result); });
     db.close();
@@ -181,7 +181,7 @@ try {
   await page.getByTestId("cerrar-sesion").click();
   await page.waitForURL("**/acceso");
   const restos = await page.evaluate(async () => {
-    const nombre = (await indexedDB.databases()).map((d) => d.name).find((n) => n && n.startsWith("kanten-sinred-"));
+    const nombre = (await indexedDB.databases()).map((d) => d.name).find((n) => n && n.startsWith("ops-sinred-"));
     const db = await new Promise((res, rej) => { const r = indexedDB.open(nombre); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
     const filas = await new Promise((res) => { const t = db.transaction("documentos", "readonly").objectStore("documentos").getAll(); t.onsuccess = () => res(t.result); });
     db.close();

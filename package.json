@@ -1,8 +1,8 @@
 {
-  "name": "kanten-ops-web",
+  "name": "opskron-web",
   "version": "0.0.0",
   "private": true,
-  "description": "Kanten Ops: PWA de operaciones de campo (esqueleto de la subetapa 1.0)",
+  "description": "OpskrOn: PWA de operaciones de campo (esqueleto de la subetapa 1.0)",
   "engines": {
     "node": ">=22"
   },

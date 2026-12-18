@@ -7,7 +7,7 @@ import Aviso from "../ui/Aviso";
 import Dialogo from "../ui/Dialogo";
 import { aErrorApi } from "../../lib/api";
 import { useCargaDiferida } from "../../lib/efectos";
-import type { ClienteKanten } from "../../lib/supabase";
+import type { ClienteOps } from "../../lib/supabase";
 import type { Sede } from "../../lib/tipos";
 import {
   adminConocimiento, slugDe, textoALista, validarBorrador,
@@ -20,7 +20,7 @@ import estilos from "./conocimiento.module.css";
 const VACIO: BorradorProcedimiento = { slug: "", titulo: "", resumen: "", sectores: [], oficios: [], tareas: [], estado: "borrador", pasos: [], avisos: [], materiales: [] };
 
 interface Props {
-  cliente: ClienteKanten;
+  cliente: ClienteOps;
   esAdmin: boolean;
   sedes: Sede[];
   /** Ruta base del visor: /consola/conocimiento. */
@@ -176,7 +176,7 @@ function Editor({ inicial, nuevo, alCerrar, alGuardar }: { inicial: BorradorProc
   );
 }
 
-function Asignar({ fila, sedes, cliente, alCerrar }: { fila: FilaPropia; sedes: Sede[]; cliente: ClienteKanten; alCerrar: () => void }) {
+function Asignar({ fila, sedes, cliente, alCerrar }: { fila: FilaPropia; sedes: Sede[]; cliente: ClienteOps; alCerrar: () => void }) {
   const api = adminConocimiento(cliente);
   const [lista, setLista] = useState<Asignacion[]>([]);
   const [destino, setDestino] = useState<Asignacion["destino"]>("todos");

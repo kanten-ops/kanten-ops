@@ -1,4 +1,4 @@
-// Correo y avisos. Kanten no conecta ningún servidor de correo: cada empresa guarda los datos de su
+// Correo y avisos. OpskrOn no conecta ningún servidor de correo: cada empresa guarda los datos de su
 // propio servidor o proveedor (api.guardar_correo) y los avisos solo se ENCOLAN (api.encolar_aviso).
 // El envío real vive detrás de la interfaz EnvioCorreo: cuando una empresa lo pida se escribe otra
 // implementación (por ejemplo, un proveedor de correo transaccional o su SMTP) que lea la cola con la

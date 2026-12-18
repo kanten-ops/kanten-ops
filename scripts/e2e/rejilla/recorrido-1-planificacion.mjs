@@ -46,7 +46,7 @@ try {
   await p.locator("[data-testid=tabla-semanas] tbody tr").nth(1).waitFor();
   ok((await p.locator("[data-testid=tabla-semanas] tbody tr").count()) === 2, "Plantillas de semana: dos plantillas con cinco turnos cada una");
   await foto(p, "12_plantillas_semana");
-  ok(sql("select count(*) from horario.plantilla_semana_turno where tenant_id = md5('kanten-e2e:tenant-a')::uuid") === "10", "Plantillas de semana: los 10 turnos quedan guardados");
+  ok(sql("select count(*) from horario.plantilla_semana_turno where tenant_id = md5('ops-e2e:tenant-a')::uuid") === "10", "Plantillas de semana: los 10 turnos quedan guardados");
 
   // ---- Rotación ----
   await p.getByRole("tab", { name: "Rotaciones" }).click();
@@ -72,8 +72,8 @@ try {
   await foto(p, "15_rotacion_vista_previa");
   await p.getByRole("button", { name: "Generar turnos" }).click();
   await p.getByText(/Rotación generada: 20 turnos/).waitFor();
-  ok(sql("select count(*) from l4.celda_borrador where tenant_id = md5('kanten-e2e:tenant-a')::uuid") === "20", "Rotación: genera 20 turnos en el borrador (2 personas x 5 días x 2 semanas)");
-  ok(sql("select count(*) from l4.cuadrante_version where tenant_id = md5('kanten-e2e:tenant-a')::uuid") === "0", "Rotación: no publica nada por sí sola");
+  ok(sql("select count(*) from l4.celda_borrador where tenant_id = md5('ops-e2e:tenant-a')::uuid") === "20", "Rotación: genera 20 turnos en el borrador (2 personas x 5 días x 2 semanas)");
+  ok(sql("select count(*) from l4.cuadrante_version where tenant_id = md5('ops-e2e:tenant-a')::uuid") === "0", "Rotación: no publica nada por sí sola");
 
   // ---- Rejilla de la semana generada, con necesidades ----
   await p.goto(`${BASE}/consola/planificacion`);
@@ -96,7 +96,7 @@ try {
   await foto(p, "17_rejilla_con_necesidades");
 
   // ---- Copiar semana: de la semana generada a la siguiente ----
-  const borr = () => Number(sql("select count(*) from l4.celda_borrador where tenant_id = md5('kanten-e2e:tenant-a')::uuid"));
+  const borr = () => Number(sql("select count(*) from l4.celda_borrador where tenant_id = md5('ops-e2e:tenant-a')::uuid"));
   await p.getByRole("button", { name: "Semana siguiente" }).click();
   await p.getByRole("button", { name: "Semana siguiente" }).click();
   await p.getByRole("button", { name: "Copiar semana" }).click();
@@ -125,7 +125,7 @@ try {
   await p.getByRole("button", { name: /Aceptar/ }).click();
   await p.getByRole("dialog").waitFor({ state: "detached" });
   ok(borr() > antes, "Propuesta: aceptarla escribe los turnos en el borrador");
-  ok(sql("select count(*) from l4.cuadrante_version where tenant_id = md5('kanten-e2e:tenant-a')::uuid") === "0", "Propuesta: nunca se publica sola");
+  ok(sql("select count(*) from l4.cuadrante_version where tenant_id = md5('ops-e2e:tenant-a')::uuid") === "0", "Propuesta: nunca se publica sola");
   await foto(p, "21_propuesta_aceptada");
 
   // ---- Publicación completa de la primera semana (la verá el trabajador) ----
@@ -134,7 +134,7 @@ try {
   await p.getByRole("button", { name: "Publicar semana" }).click();
   await pub().click();
   await p.getByRole("dialog").waitFor({ state: "detached" });
-  ok(sql("select count(*) from l4.turno_asignado where tenant_id = md5('kanten-e2e:tenant-a')::uuid") === "10", "Publicación: la primera semana publica sus 10 turnos");
+  ok(sql("select count(*) from l4.turno_asignado where tenant_id = md5('ops-e2e:tenant-a')::uuid") === "10", "Publicación: la primera semana publica sus 10 turnos");
   await foto(p, "22_semana_publicada");
 
   // ---- Publicación parcial por días en la segunda semana: solo lunes a miércoles ----
@@ -145,7 +145,7 @@ try {
   await p.getByRole("dialog").locator("label", { hasText: /vie/i }).locator("input").uncheck();
   await pub().click();
   await p.getByRole("dialog").waitFor({ state: "detached" });
-  ok(sql("select count(*) from l4.turno_asignado where tenant_id = md5('kanten-e2e:tenant-a')::uuid") === "16", "Publicación parcial: la segunda semana publica solo lunes a miércoles (6 turnos más)");
+  ok(sql("select count(*) from l4.turno_asignado where tenant_id = md5('ops-e2e:tenant-a')::uuid") === "16", "Publicación parcial: la segunda semana publica solo lunes a miércoles (6 turnos más)");
   await foto(p, "24_publicada_parcial");
   fallo = null;
 } catch (e) {

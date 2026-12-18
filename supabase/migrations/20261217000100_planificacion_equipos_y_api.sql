@@ -277,7 +277,7 @@ begin
    where v.tenant_id = p_tenant and v.cuadrante_id = p_cuadrante order by v.numero desc limit 1;
   if v_num is null then
     v_num := 0;
-    v_prev := sha256(convert_to('KANTEN-CUADRANTE-V1-GENESIS', 'UTF8') || '\x00'::bytea
+    v_prev := sha256(convert_to('OPS-CUADRANTE-V1-GENESIS', 'UTF8') || '\x00'::bytea
                      || ledger.uuid_bytes(p_tenant) || ledger.uuid_bytes(p_cuadrante));
   end if;
   v_ant := v_num;
@@ -307,7 +307,7 @@ begin
                    else '' end,
            ';' order by x ->> 'turno_ref'), '')
     into v_cont from jsonb_array_elements(v_norm) x;
-  v_hash := sha256(convert_to('KANTEN-CUADRANTE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)
+  v_hash := sha256(convert_to('OPS-CUADRANTE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)
     || ledger.uuid_bytes(p_cuadrante) || int4send(v_num) || v_prev || ledger.micros(v_t) || ledger.opt_uuid(p_actor)
     || ledger.campo(p_origen) || ledger.campo(v_cont));
   insert into l4.cuadrante_version (tenant_id, cuadrante_id, numero, origen, publicada_por, publicada_en, n_turnos, prev_hash, hash)

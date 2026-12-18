@@ -1,9 +1,9 @@
-# Reglas propias de análisis estático de Kanten Ops.
+# Reglas propias de análisis estático de OpskrOn.
 # Son propias a propósito: las reglas del registro público de Semgrep tienen una licencia
 # distinta a la del motor y el plan de la fase 1 pide revisarla antes de usarlas.
 # Se amplían con cada subetapa, cuando existe el código que protegen.
 rules:
-  - id: kanten-sin-eval
+  - id: ops-sin-eval
     languages: [typescript, javascript]
     severity: ERROR
     message: >-
@@ -13,7 +13,7 @@ rules:
       - pattern: eval(...)
       - pattern: new Function(...)
 
-  - id: kanten-sin-html-sin-filtrar
+  - id: ops-sin-html-sin-filtrar
     languages: [typescript, javascript]
     severity: ERROR
     message: >-
@@ -24,7 +24,7 @@ rules:
       - pattern: document.write(...)
       - pattern: <$EL dangerouslySetInnerHTML={...} />
 
-  - id: kanten-clave-de-servicio-en-codigo
+  - id: ops-clave-de-servicio-en-codigo
     languages: [generic]
     severity: ERROR
     message: >-

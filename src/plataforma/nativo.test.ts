@@ -27,14 +27,14 @@ test("capacidades: la lista de la compilación enciende y apaga, y la anulación
   assert.deepEqual(leerLista("kiosco, -nfc, inventada"), { kiosco: true, nfc: false });
   assert.equal(capacidadActiva("kiosco", { lista: "kiosco", fuente: null }), true);
   assert.equal(capacidadActiva("nfc", { lista: "-nfc", fuente: null }), false);
-  const fuente = { getItem: (k: string) => (k === "kanten:capacidad:nfc" ? "1" : k === "kanten:capacidad:kiosco" ? "0" : null) };
+  const fuente = { getItem: (k: string) => (k === "ops:capacidad:nfc" ? "1" : k === "ops:capacidad:kiosco" ? "0" : null) };
   assert.equal(capacidadActiva("nfc", { lista: "-nfc", fuente }), true);
   assert.equal(capacidadActiva("kiosco", { lista: "kiosco", fuente }), false);
   assert.equal(capacidadActiva("kiosco", { fuente: { getItem: () => { throw new Error("sin almacenamiento"); } } }), false);
 });
 
 test("NDEF: URI con prefijo, URI absoluta y texto; lo demás se ignora", () => {
-  const url = "kanten.example/p?e=0123456789abcdef0123456789abcdef&m=0123456789abcdef";
+  const url = "ops.example/p?e=0123456789abcdef0123456789abcdef&m=0123456789abcdef";
   assert.equal(textoDeRegistroNdef({ tnf: 1, type: bytes("U"), payload: [4, ...bytes(url)] }), `https://${url}`);
   assert.equal(textoDeRegistroNdef({ tnf: 1, type: bytes("U"), payload: [0, ...bytes("https://x.test/a")] }), "https://x.test/a");
   assert.equal(textoDeRegistroNdef({ tnf: 3, type: bytes("https://y.test/b"), payload: [] }), "https://y.test/b");
@@ -95,7 +95,7 @@ test("adaptador del plugin: escribe sin transacción propia y agrupa las operaci
 });
 
 test("nombre de base: solo minúsculas, números y guion bajo, y de largo acotado", () => {
-  assert.equal(nombreBaseSqlite("kanten-cola-3F2A"), "kanten_kanten_cola_3f2a");
+  assert.equal(nombreBaseSqlite("ops-cola-3F2A"), "ops_ops_cola_3f2a");
   assert.match(nombreBaseSqlite("Ñandú con/espacios".repeat(8)), /^[a-z0-9_]{1,60}$/);
 });
 

@@ -8,7 +8,7 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN="${PG_BIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
-WORK="$(mktemp -d /tmp/kanten-rest.XXXXXX)"; PORT="${DB_TEST_PORT:-54332}"
+WORK="$(mktemp -d /tmp/ops-rest.XXXXXX)"; PORT="${DB_TEST_PORT:-54332}"
 if [ "$(id -u)" -eq 0 ]; then chown postgres:postgres "$WORK"; chmod 755 "$WORK"; AS=(su postgres -s /bin/bash -c); else AS=(bash -c); fi
 run_pg() { "${AS[@]}" "$1"; }
 cleanup() { run_pg "'$BIN/pg_ctl' -D '$WORK/data' -m immediate stop >/dev/null 2>&1 || true"; rm -rf "$WORK"; }

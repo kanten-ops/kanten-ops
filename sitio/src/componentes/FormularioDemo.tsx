@@ -2,7 +2,7 @@
 
 // Formulario de solicitud de demo. Valida en el navegador y no tiene action ni hace peticiones de red.
 //   modo "maqueta" (prototipo privado): no envía nada.
-//   modo "correo" (modo público): con un contacto configurado (KANTEN_CONTACTO) abre el programa de
+//   modo "correo" (modo público): con un contacto configurado (OPS_CONTACTO) abre el programa de
 //   correo del visitante con un mailto: ya redactado; sin contacto muestra un aviso y el botón queda
 //   desactivado. En ningún modo se guarda nada en el sitio ni en el dispositivo.
 import { useRef, useState, type FormEvent } from "react";

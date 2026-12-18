@@ -1,13 +1,13 @@
 // Ejecutor real de la cola de operaciones del turno: habla con la API (esquema api) y con Storage.
 // Cada llamada lleva el identificador de cliente de la operación, que la base usa para no duplicar.
 import { aErrorApi, ErrorApi, llamar } from "../lib/api.ts";
-import type { ClienteKanten } from "../lib/supabase.ts";
+import type { ClienteOps } from "../lib/supabase.ts";
 import type { EjecutorTurno } from "./cola-operaciones.ts";
 
 /** Storage contesta «ya existe» si el archivo se subió en un intento anterior cuya respuesta se perdió: eso cuenta como subido. */
 export const esYaSubido = (mensaje: string): boolean => /already exists|duplicate|resource already|409/i.test(mensaje);
 
-export function crearEjecutorTurno(cliente: ClienteKanten): EjecutorTurno {
+export function crearEjecutorTurno(cliente: ClienteOps): EjecutorTurno {
   return {
     async marcarTarea(id, tarea, hecha) {
       await llamar(cliente, "marcar_tarea", { p_tarea: tarea, p_hecha: hecha, p_id_cliente: id });

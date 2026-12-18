@@ -9,7 +9,7 @@ interface Fila { id: string; privada: CryptoKey; spki: Uint8Array; creada: numbe
 class BaseDispositivo extends Dexie {
   claves!: Table<Fila, string>;
   constructor() {
-    super("kanten-dispositivo");
+    super("ops-dispositivo");
     this.version(1).stores({ claves: "id" });
   }
 }

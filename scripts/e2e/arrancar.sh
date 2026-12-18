@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Levanta todo el entorno de demostración local, reproducible y desde cero:
-#   1. recrea la base app_kanten (migraciones + biblioteca + semillas de recorrido y demostración),
+#   1. recrea la base app_ops (migraciones + biblioteca + semillas de recorrido y demostración),
 #   2. arranca el servidor simulado (auth, PostgREST, asistente con doble del modelo, cobro con Stripe simulado),
 #   3. arranca Next en desarrollo en el puerto 3100 apuntando a ese servidor.
 # Necesita PostgreSQL en localhost:55432 y el binario de PostgREST (E2E_POSTGREST, por defecto «postgrest» en el PATH).

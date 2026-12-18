@@ -1,4 +1,4 @@
-// Lectura de registros NDEF tal como los entrega el plugin de NFC (bytes como lista de números). Solo lo que Kanten
+// Lectura de registros NDEF tal como los entrega el plugin de NFC (bytes como lista de números). Solo lo que OpskrOn
 // necesita: URI («U», la que escribe la herramienta de provisión de la placa NTAG 424 DNA con SDM) y texto («T»).
 // Referencias: especificaciones NFC Forum NDEF, RTD-URI y RTD-Text (tabla de prefijos de URI; no se copió código).
 
@@ -16,7 +16,7 @@ export interface RegistroNdefPlano { tnf: number; type: number[]; id?: number[];
 
 const aTexto = (bytes: readonly number[], codificacion = "utf-8"): string => new TextDecoder(codificacion).decode(Uint8Array.from(bytes));
 
-/** Texto del registro (la URL completa o el contenido del texto); cadena vacía si el tipo no es de los que Kanten lee. */
+/** Texto del registro (la URL completa o el contenido del texto); cadena vacía si el tipo no es de los que OpskrOn lee. */
 export function textoDeRegistroNdef(r: RegistroNdefPlano): string {
   if (r.tnf === TNF_URI_ABSOLUTO) return aTexto(r.type);
   if (r.tnf !== TNF_BIEN_CONOCIDO || r.payload.length === 0) return "";

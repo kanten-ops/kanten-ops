@@ -1,7 +1,7 @@
 "use client";
 
 import { llamar } from "../../lib/api";
-import { configuracionSupabase, type ClienteKanten } from "../../lib/supabase";
+import { configuracionSupabase, type ClienteOps } from "../../lib/supabase";
 import { consultarExterna, llamarExterno, type DependenciasExterno, type EstadoExterno, type SalidaExterna } from "../../ia-externa/cliente";
 
 export interface PuertosExterno {
@@ -11,12 +11,12 @@ export interface PuertosExterno {
   sugerir: (pregunta: string) => Promise<{ ok: boolean; mensaje?: string }>;
 }
 
-export function dependenciasExterno(cliente: ClienteKanten): DependenciasExterno {
+export function dependenciasExterno(cliente: ClienteOps): DependenciasExterno {
   const cfg = configuracionSupabase();
   return { url: cfg?.url ?? "", anon: cfg?.claveAnonima, token: async () => (await cliente.auth.getSession()).data.session?.access_token ?? null };
 }
 
-export function puertosExterno(cliente: ClienteKanten): PuertosExterno {
+export function puertosExterno(cliente: ClienteOps): PuertosExterno {
   const d = dependenciasExterno(cliente);
   return {
     estado: async () => { try { return await llamar<EstadoExterno>(cliente, "ia_externa_estado"); } catch { return null; } },

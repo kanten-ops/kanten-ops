@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Proveedor de IA SIMULADO para las pruebas del asistente externo. Imita, sin llamar a nadie, las tres API que
-// usa Kanten: Gemini (generateContent con Búsqueda de Google), Anthropic (messages con búsqueda web) y una
+// usa OpskrOn: Gemini (generateContent con Búsqueda de Google), Anthropic (messages con búsqueda web) y una
 // compatible con OpenAI (chat/completions), más un buscador compatible con SearXNG. Comprueba la clave de cada
 // llamada (así se prueba que llega la clave de la empresa correcta) y guarda lo que recibe para que las pruebas
 // puedan afirmar que NINGÚN dato personal salió. Solo datos ficticios; las claves de aquí no protegen nada.

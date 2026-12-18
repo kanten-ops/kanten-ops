@@ -4,8 +4,9 @@
 //   calcula el SHA-256, lo registra en la base y guarda el objeto en el cubo fichaje-fotos.
 // POST ?accion=purgar con la cabecera x-purga-secreto (la llama la tarea programada de Supabase Cron):
 //   borra de Storage las fotos vencidas que fich.purgar_fotos_vencidas puso en cola.
-// Secretos: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, KANTEN_PURGA_SECRETO.
+// Secretos: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, OPS_PURGA_SECRETO.
 
+import { entorno } from '../_shared/entorno.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import { purgar, subirEvidencia, type DepsFoto } from '../_shared/foto.ts';
 
@@ -28,7 +29,7 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return responder({ estado: 405, cuerpo: { error: 'Método no admitido' } });
   const u = new URL(req.url);
   if (u.searchParams.get('accion') === 'purgar') {
-    const secreto = Deno.env.get('KANTEN_PURGA_SECRETO') ?? '';
+    const secreto = entorno('OPS_PURGA_SECRETO') ?? '';
     if (!secreto || req.headers.get('x-purga-secreto') !== secreto) return responder({ estado: 401, cuerpo: { error: 'No autorizado' } });
     return responder(await purgar(deps));
   }

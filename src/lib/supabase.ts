@@ -13,9 +13,9 @@ function crear(url: string, claveAnonima: string) {
   });
 }
 
-export type ClienteKanten = ReturnType<typeof crear>;
+export type ClienteOps = ReturnType<typeof crear>;
 
-let unico: ClienteKanten | undefined;
+let unico: ClienteOps | undefined;
 
 export function configuracionSupabase(): { url: string; claveAnonima: string } | null {
   // En la app nativa, lo fijado al compilar manda; lo que falte puede completarlo la persona en «Pruebas del móvil».
@@ -25,7 +25,7 @@ export function configuracionSupabase(): { url: string; claveAnonima: string } |
   return url && claveAnonima ? { url, claveAnonima } : null;
 }
 
-export function clienteSupabase(): ClienteKanten {
+export function clienteSupabase(): ClienteOps {
   if (unico) return unico;
   const c = configuracionSupabase();
   if (!c) throw new Error("Falta NEXT_PUBLIC_SUPABASE_URL o NEXT_PUBLIC_SUPABASE_ANON_KEY");

@@ -21,7 +21,7 @@ const ahora = Math.floor(Date.now() / 1000);
 const USER = '22222222-2222-4222-8222-222222222222';
 const token = `${b64u({ alg: 'HS256', typ: 'JWT' })}.${b64u({ sub: USER, role: 'authenticated', aal: 'aal2', aud: 'authenticated', exp: ahora + 86400 })}.${'A'.repeat(43)}`;
 const sesion = { access_token: token, refresh_token: 'r', token_type: 'bearer', expires_in: 86400, expires_at: ahora + 86400, user: { id: USER, aud: 'authenticated', email: 'admin@prueba.invalid', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() } };
-const tokenPlataforma = `${b64u({ alg: 'HS256', typ: 'JWT' })}.${b64u({ sub: USER, role: 'authenticated', aal: 'aal2', aud: 'authenticated', kanten_rol: 'superadmin', exp: ahora + 86400 })}.${'A'.repeat(43)}`;
+const tokenPlataforma = `${b64u({ alg: 'HS256', typ: 'JWT' })}.${b64u({ sub: USER, role: 'authenticated', aal: 'aal2', aud: 'authenticated', ops_rol: 'superadmin', exp: ahora + 86400 })}.${'A'.repeat(43)}`;
 const sesionPlataforma = { ...sesion, access_token: tokenPlataforma };
 const perfil = (rol) => ({ usuario: USER, rol, mfa: true, tenant: { id: '11111111-1111-4111-8111-111111111111', nombre: 'Empresa de ensayo' }, sedes: [], trabajadores: [], modulos: [] });
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };

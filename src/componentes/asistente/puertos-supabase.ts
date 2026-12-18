@@ -1,12 +1,12 @@
 "use client";
 
 import { llamar } from "../../lib/api";
-import { configuracionSupabase, type ClienteKanten } from "../../lib/supabase";
+import { configuracionSupabase, type ClienteOps } from "../../lib/supabase";
 import { preguntar } from "../../asistente/cliente-asistente";
 import type { PuertosChat } from "./ChatAsistente";
 
 /** Puertos del chat sobre la sesión de Supabase: la función de borde con el JWT y api.asistente_decidir. */
-export function puertosSupabase(cliente: ClienteKanten): PuertosChat {
+export function puertosSupabase(cliente: ClienteOps): PuertosChat {
   const cfg = configuracionSupabase();
   return {
     preguntar: (p) => preguntar({

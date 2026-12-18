@@ -2,7 +2,7 @@
 // Todo va por el esquema api: vistas kb_* y funciones kb_* (migración 20261218). Nada de aquí lleva
 // el tenant_id: lo pone la base a partir del claim del usuario.
 import { leer, llamar } from "../lib/api.ts";
-import type { ClienteKanten } from "../lib/supabase.ts";
+import type { ClienteOps } from "../lib/supabase.ts";
 import type { ApiConocimiento } from "./servicio.ts";
 import type { Aviso, Medio, Procedimiento, Resultado } from "./tipos.ts";
 
@@ -16,7 +16,7 @@ function aResultado(f: Record<string, unknown>): Resultado {
   };
 }
 
-export function apiConocimiento(c: ClienteKanten): ApiConocimiento {
+export function apiConocimiento(c: ClienteOps): ApiConocimiento {
   return {
     async buscar(consulta, sector) {
       const filas = await llamar<Record<string, unknown>[]>(c, "kb_buscar", { p_q: consulta || null, p_sector: sector, p_limite: 40 });
@@ -76,7 +76,7 @@ export interface Asignacion {
   obligatorio: boolean;
 }
 
-export function adminConocimiento(c: ClienteKanten) {
+export function adminConocimiento(c: ClienteOps) {
   return {
     async propios(): Promise<FilaPropia[]> {
       return leer<FilaPropia>(c.from("kb_procedimientos").select("id,slug,titulo,estado,origen,version,sectores").not("tenant_id", "is", null).order("titulo"));

@@ -91,16 +91,16 @@ test('claves de búsqueda y productos son únicos, estables e interpretables', (
   const l = todasLasLineas();
   assert.equal(new Set(l.map((x) => x.lookup_key)).size, l.length);
   for (const x of l) {
-    assert.match(x.lookup_key, /^kanten_[a-z_]+$/);
-    assert.match(x.producto, /^kanten_[a-z_]+$/);
+    assert.match(x.lookup_key, /^ops_[a-z_]+$/);
+    assert.match(x.producto, /^ops_[a-z_]+$/);
     assert.ok(interpretarClave(x.lookup_key), x.lookup_key);
   }
   assert.deepEqual(interpretarClave(claveAsiento('profesional', 'anual')), { tipo: 'asiento', plan: 'profesional', modalidad: 'anual' });
   assert.deepEqual(interpretarClave(claveAjuste('trienal')), { tipo: 'ajuste', modalidad: 'trienal' });
-  assert.equal(interpretarClave('kanten_base_centro_mensual'), null);
+  assert.equal(interpretarClave('ops_base_centro_mensual'), null);
   assert.equal(interpretarClave(undefined), null);
   // Completo también se ofrece en mensual (permanencia de 12 meses); trienal no es periódico.
-  assert.ok(l.some((x) => x.lookup_key === 'kanten_completo_trabajador_mensual'));
+  assert.ok(l.some((x) => x.lookup_key === 'ops_completo_trabajador_mensual'));
   assert.ok(l.some((x) => x.lookup_key === claveAsiento('completo', 'mensual')));
   assert.equal(l.find((x) => x.lookup_key === claveAsiento('esencial', 'trienal'))!.intervalo, null);
   assert.equal(l.find((x) => x.lookup_key === claveAsiento('esencial', 'anual'))!.intervalo, 'year');

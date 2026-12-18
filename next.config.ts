@@ -5,10 +5,10 @@ import type { NextConfig } from "next";
 
 // Dos modos de compilación con el mismo código:
 //   - PWA (por defecto): servidor de Next, service worker de Serwist y cabeceras de seguridad.
-//   - Contenedor (KANTEN_BUILD=app): exportación estática que Capacitor empaqueta en la app
+//   - Contenedor (OPS_BUILD=app): exportación estática que Capacitor empaqueta en la app
 //     de iPhone y Android. No hay servidor, así que no hay cabeceras ni service worker; la
 //     seguridad del contenedor la da la configuración nativa (nota T_apps_nativas, sección 9).
-const esContenedor = process.env.KANTEN_BUILD === "app";
+const esContenedor = process.env.OPS_BUILD === "app";
 
 // Idioma único por ahora: castellano. Sin rutas por idioma.
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
@@ -62,7 +62,7 @@ function configuracionContenedor() {
     images: { unoptimized: true },
     trailingSlash: true,
     // Lo lee el código de cliente para activar los ajustes propios del contenedor (rescate de ruta, plugins).
-    env: { NEXT_PUBLIC_KANTEN_APP: "1" },
+    env: { NEXT_PUBLIC_OPS_APP: "1" },
   };
   return withNextIntl(nextConfig);
 }

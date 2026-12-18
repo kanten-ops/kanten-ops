@@ -13,7 +13,7 @@
 create schema demo;
 grant usage on schema demo to authenticated, anon;
 
-create function demo.id(p text) returns uuid language sql immutable as $$ select md5('kanten-demo:' || p)::uuid $$;
+create function demo.id(p text) returns uuid language sql immutable as $$ select md5('ops-demo:' || p)::uuid $$;
 
 -- Simula la petición de una cuenta con su claim firmado por el servidor.
 create function demo.actuar(p_user text, p_tenant uuid, p_rol text, p_sedes uuid[] default '{}') returns void
@@ -23,7 +23,7 @@ begin
   perform set_config('request.jwt.claims', jsonb_build_object(
     'sub', demo.id(p_user), 'role', 'authenticated', 'aal', 'aal2',
     'exp', extract(epoch from now())::bigint + 3600,
-    'kanten_tenant_id', p_tenant, 'kanten_rol', p_rol, 'kanten_sedes', to_jsonb(p_sedes))::text, true);
+    'ops_tenant_id', p_tenant, 'ops_rol', p_rol, 'ops_sedes', to_jsonb(p_sedes))::text, true);
   set local role authenticated;
 end $$;
 
@@ -33,13 +33,13 @@ begin
   reset role;
   perform set_config('request.jwt.claims', jsonb_build_object(
     'sub', demo.id('u-plataforma'), 'role', 'authenticated', 'aal', 'aal2',
-    'exp', extract(epoch from now())::bigint + 3600, 'kanten_rol', 'superadmin')::text, true);
+    'exp', extract(epoch from now())::bigint + 3600, 'ops_rol', 'superadmin')::text, true);
   set local role authenticated;
 end $$;
 
 grant execute on function demo.id(text), demo.actuar(text, uuid, text, uuid[]), demo.actuar_plataforma() to authenticated;
 
-insert into auth.users (id, email) values (demo.id('u-plataforma'), 'plataforma@kanten-demo.test') on conflict (id) do nothing;
+insert into auth.users (id, email) values (demo.id('u-plataforma'), 'plataforma@ops-demo.test') on conflict (id) do nothing;
 insert into core.rol_usuario (user_id, tenant_id, rol) values (demo.id('u-plataforma'), null, 'superadmin');
 
 create function demo.nombre(i int) returns text language sql immutable as $$

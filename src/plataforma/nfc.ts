@@ -31,7 +31,7 @@ async function escucharNativo(alTextos: (t: string[]) => void, alError: (m: stri
   }
   const lectura = await CapacitorNfc.addListener("nfcEvent", (e) => {
     const textos = (e.tag.ndefMessage ?? []).map(textoDeRegistroNdef).filter((t) => t !== "");
-    if (textos.length === 0) return alError("La placa no trae un mensaje que Kanten entienda.");
+    if (textos.length === 0) return alError("La placa no trae un mensaje que OpskrOn entienda.");
     alTextos(textos);
   });
   const fin = await CapacitorNfc.addListener("nfcSessionEnd", (e) => {
@@ -50,7 +50,7 @@ async function escucharWeb(alTextos: (t: string[]) => void, alError: (m: string)
   const parar = new AbortController();
   lector.addEventListener("reading", (e) => {
     const textos = (e as EventoWeb).message.records.map((r) => (r.data ? new TextDecoder(r.encoding || "utf-8").decode(r.data) : "")).filter((t) => t !== "");
-    if (textos.length === 0) return alError("La placa no trae un mensaje que Kanten entienda.");
+    if (textos.length === 0) return alError("La placa no trae un mensaje que OpskrOn entienda.");
     alTextos(textos);
   });
   lector.addEventListener("readingerror", () => alError("No se pudo leer la placa. Acércala más y espera un segundo."));

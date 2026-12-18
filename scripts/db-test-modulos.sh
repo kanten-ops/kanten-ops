@@ -13,7 +13,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN="${PG_BIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
 MIG="${DB_TEST_MIGRACIONES:-$REPO/supabase/migrations}"
 MODULOS="20261216000100_modulos_y_alta_cliente.sql"
-WORK="$(mktemp -d /tmp/kanten-mod.XXXXXX)"; PORT="${DB_TEST_PORT:-54334}"
+WORK="$(mktemp -d /tmp/ops-mod.XXXXXX)"; PORT="${DB_TEST_PORT:-54334}"
 if [ "$(id -u)" -eq 0 ]; then chown postgres:postgres "$WORK"; chmod 755 "$WORK"; AS=(su postgres -s /bin/bash -c); else AS=(bash -c); fi
 run_pg() { "${AS[@]}" "$1"; }
 cleanup() { run_pg "'$BIN/pg_ctl' -D '$WORK/data' -m immediate stop >/dev/null 2>&1 || true"; rm -rf "$WORK"; }
@@ -132,7 +132,7 @@ esperar "B, que tenía los pases sin declarar y sin usar, los tiene cerrados" "$
 create function tests.sa() returns void language plpgsql as $$
 begin
   perform set_config('request.jwt.claims', jsonb_build_object('sub', tests.id('user-superadmin'), 'role', 'authenticated',
-    'aal', 'aal2', 'exp', extract(epoch from now())::bigint + 3600, 'kanten_rol', 'superadmin')::text, false);
+    'aal', 'aal2', 'exp', extract(epoch from now())::bigint + 3600, 'ops_rol', 'superadmin')::text, false);
 end $$;
 insert into auth.users (id, email) select tests.id('user-n' || i), 'n' || i || '@prueba.invalid' from generate_series(1, 4) i;
 SQL

@@ -18,7 +18,7 @@ export default function TarjetaPlanes() {
 
   useEffect(() => {
     try {
-      if (window.sessionStorage.getItem("kanten-tarjeta-planes") === "1") {
+      if (window.sessionStorage.getItem("ops-tarjeta-planes") === "1") {
         // Lectura única del almacén del navegador al montar.
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setOculta(true);
@@ -40,7 +40,7 @@ export default function TarjetaPlanes() {
       <div className="fila-envuelta">
         <h2 id="t-planes" style={{ fontSize: 16, margin: 0 }}>Funciones que tu plan no incluye</h2>
         <span className="espacio" />
-        <button className="btn btn-s" onClick={() => { try { window.sessionStorage.setItem("kanten-tarjeta-planes", "1"); } catch { /* ignorar */ } setOculta(true); }}>Ocultar</button>
+        <button className="btn btn-s" onClick={() => { try { window.sessionStorage.setItem("ops-tarjeta-planes", "1"); } catch { /* ignorar */ } setOculta(true); }}>Ocultar</button>
       </div>
       <div className="cuadricula-2">
         {bloqueados.map((p) => (

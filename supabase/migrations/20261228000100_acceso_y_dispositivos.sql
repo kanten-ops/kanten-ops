@@ -8,7 +8,7 @@
 --     o PIN desde un dispositivo no vinculado; ventana de reautenticación. Es capacidad base: no hay
 --     módulo de pago ni puerta de módulo.
 --  2. Niveles: 1 sesión del dispositivo vinculado; 2 sesión más llave del teléfono (o TOTP como
---     alternativa); 3 sesión más TOTP; 4 llave más TOTP. El suelo de Kanten (el administrador del
+--     alternativa); 3 sesión más TOTP; 4 llave más TOTP. El suelo de OpskrOn (el administrador del
 --     cliente y la plataforma siempre con segundo factor) no se puede bajar y la llave del teléfono
 --     cuenta como segundo factor en toda la base (app.tiene_mfa).
 --  3. Vinculación: la clave del dispositivo (ECDSA P-256, privada no exportable) se presenta en cada
@@ -398,18 +398,18 @@ declare
   v record;
   claims jsonb := coalesce(event -> 'claims', '{}'::jsonb);
 begin
-  claims := claims - 'kanten_tenant_id' - 'kanten_rol' - 'kanten_sedes' - 'kanten_acceso_pendiente';
+  claims := claims - 'ops_tenant_id' - 'ops_rol' - 'ops_sedes' - 'ops_acceso_pendiente';
   select ru.tenant_id, ru.rol, ru.sedes into v
     from core.rol_usuario ru
    where ru.user_id = (event ->> 'user_id')::uuid;
   if found then
     if v.rol <> 'superadmin' and not acceso.sesion_cumple((event ->> 'user_id')::uuid, claims) then
-      claims := claims || jsonb_build_object('kanten_acceso_pendiente', true);
+      claims := claims || jsonb_build_object('ops_acceso_pendiente', true);
     else
       claims := claims || jsonb_build_object(
-        'kanten_tenant_id', v.tenant_id,
-        'kanten_rol', v.rol,
-        'kanten_sedes', to_jsonb(v.sedes));
+        'ops_tenant_id', v.tenant_id,
+        'ops_rol', v.rol,
+        'ops_sedes', to_jsonb(v.sedes));
     end if;
   end if;
   return jsonb_set(event, '{claims}', claims);
@@ -494,7 +494,7 @@ $$;
 
 create function acceso.hash_codigo_corto(p_solicitud uuid, p_codigo text) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
-as $$ select sha256(convert_to('KANTEN-ACCESO-V1' || chr(10) || p_solicitud::text || chr(10) || upper(regexp_replace(coalesce(p_codigo, ''), '[-[:space:]]', '', 'g')), 'UTF8')) $$;
+as $$ select sha256(convert_to('OPS-ACCESO-V1' || chr(10) || p_solicitud::text || chr(10) || upper(regexp_replace(coalesce(p_codigo, ''), '[-[:space:]]', '', 'g')), 'UTF8')) $$;
 
 -- Revoca (por sustitución, por la persona o por un gestor). Idempotente.
 create function acceso.revocar_interno(p_dispositivo uuid, p_motivo text, p_modo text, p_actor uuid, p_tipo_senal text,

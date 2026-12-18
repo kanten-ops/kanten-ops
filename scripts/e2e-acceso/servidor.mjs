@@ -140,7 +140,7 @@ async function auth(req, res, url) {
     const f = { id: randomUUID(), tipo: "totp", estado: "unverified", secreto };
     s.usuario.factores = s.usuario.factores.filter((x) => x.estado === "verified");
     s.usuario.factores.push(f);
-    const uri = `otpauth://totp/Kanten%20Ops:${encodeURIComponent(s.usuario.email)}?secret=${secreto}&issuer=Kanten%20Ops`;
+    const uri = `otpauth://totp/OpskrOn%20Ops:${encodeURIComponent(s.usuario.email)}?secret=${secreto}&issuer=OpskrOn%20Ops`;
     return responder(res, 200, { id: f.id, type: "totp", friendly_name: "Aplicación", totp: { qr_code: `data:image/svg+xml;utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23fff'/><text x='8' y='84' font-size='11'>QR simulado</text></svg>`, secret: secreto, uri } });
   }
   const m = ruta.match(/^\/factors\/([^/]+)\/(challenge|verify)$/);
@@ -189,7 +189,7 @@ const depAcceso = {
   },
   generarRegistro: generateRegistrationOptions, verificarRegistro: verifyRegistrationResponse,
   generarAutenticacion: generateAuthenticationOptions, verificarAutenticacion: verifyAuthenticationResponse,
-  ahora: () => new Date(), rpID: "localhost", rpName: "Kanten Ops", origenes: [APP],
+  ahora: () => new Date(), rpID: "localhost", rpName: "OpskrOn", origenes: [APP],
 };
 
 cargarRest();

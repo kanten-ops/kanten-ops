@@ -6,7 +6,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 export type Tema = "claro" | "oscuro";
-export const CLAVE_TEMA = "kanten.tema";
+export const CLAVE_TEMA = "ops.tema";
 /** Se ejecuta en la cabecera, antes de pintar. Ante cualquier fallo del almacenamiento se queda el tema claro. */
 export const GUION_TEMA = `try{if(localStorage.getItem("${CLAVE_TEMA}")==="oscuro")document.documentElement.classList.add("dark")}catch(e){}`;
 

@@ -101,10 +101,10 @@ MUTANTES = [
     ("A1 corrección propuesta sobre un reservado ignorado",
      "       or not l1.evento_cuenta(s.tenant, p_event_ref, v_orig.event_type, v_orig.origen, v_orig.corrige_event_id, p_worker_ref) then",
      "       then"),
-    ("A1 identificador del corrector previsible", "    v_ev := gen_random_uuid();", "    v_ev := md5('kanten-correccion:' || c.id::text)::uuid;"),
+    ("A1 identificador del corrector previsible", "    v_ev := gen_random_uuid();", "    v_ev := md5('ops-correccion:' || c.id::text)::uuid;"),
     ("A1 identificador del cierre sin sal",
      "    from secure.sal_eventos_servidor x where x.tenant_id = p_tenant\n$$;",
-     "    from secure.sal_eventos_servidor x where x.tenant_id = p_tenant and false\n  union all select md5('kanten-cierre:' || p_entrada::text)::uuid\n$$;"),
+     "    from secure.sal_eventos_servidor x where x.tenant_id = p_tenant and false\n  union all select md5('ops-cierre:' || p_entrada::text)::uuid\n$$;"),
     # M1: temporales
     ("M1 temporal creado o devuelto a temporal por la API",
      "    if v_a_temporal then\n      raise exception 'Un trabajador temporal solo nace de un pase",

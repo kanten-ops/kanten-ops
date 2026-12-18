@@ -18,7 +18,7 @@ function deps(sobre: Partial<Deps> = {}) {
     verificarRegistro: async () => ({ verified: true, registrationInfo: { credential: { id: "c9", publicKey: new Uint8Array([1, 2, 3]), counter: 0, transports: ["internal"] } } }),
     generarAutenticacion: async (o) => ({ challenge: "x", ...o }),
     verificarAutenticacion: async () => ({ verified: true, authenticationInfo: { newCounter: 4, userVerified: true } }),
-    rpID: "localhost", rpName: "Kanten", origenes: ["http://localhost:3200"], ...sobre,
+    rpID: "localhost", rpName: "OpskrOn", origenes: ["http://localhost:3200"], ...sobre,
   };
   return { d, llamadas };
 }

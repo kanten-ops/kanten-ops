@@ -4,14 +4,14 @@ import { useCallback, useState, type FormEvent } from "react";
 import Aviso from "../ui/Aviso";
 import { aErrorApi, leer, llamar } from "../../lib/api";
 import { useCargaDiferida } from "../../lib/efectos";
-import type { ClienteKanten } from "../../lib/supabase";
+import type { ClienteOps } from "../../lib/supabase";
 import { CONFIG_VACIA, validarConfigCorreo, type ConfigCorreo } from "../../avisos/envio-correo";
 import { T } from "../../conocimiento/textos";
 import estilos from "../conocimiento/conocimiento.module.css";
 
 interface FilaCola { id: string; destinatario: string; asunto: string; estado: string; creado_en: string }
 
-export default function ConfigCorreoForm({ cliente, esAdmin }: { cliente: ClienteKanten; esAdmin: boolean }) {
+export default function ConfigCorreoForm({ cliente, esAdmin }: { cliente: ClienteOps; esAdmin: boolean }) {
   const [c, setC] = useState<ConfigCorreo>(CONFIG_VACIA);
   const [cola, setCola] = useState<FilaCola[]>([]);
   const [errores, setErrores] = useState<string[]>([]);

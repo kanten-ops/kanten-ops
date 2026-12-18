@@ -7,10 +7,10 @@ select no_plan();
 \ir fixtures/nucleo.sql
 \ir fixtures/vectores_sdm.sql
 
-grant usage on schema tests to kanten_borde;
+grant usage on schema tests to ops_borde;
 -- Clave de envoltura ficticia (ceros) solo para esta transacción. En producción la fija la función
 -- de borde con su secreto y la base no la guarda.
-select set_config('kanten.kek_sdm', repeat('00', 32), true);
+select set_config('ops.kek_sdm', repeat('00', 32), true);
 select dispositivos.importar_maestra(tests.id('tenant-a'), 1, (select clave from vec_maestra where tenant = 'a'));
 select dispositivos.importar_maestra(tests.id('tenant-b'), 1, (select clave from vec_maestra where tenant = 'b'));
 
@@ -42,12 +42,12 @@ create function tests.spki(p int) returns bytea language sql immutable as $$
   select '\x3059301306072a8648ce3d020106082a8648ce3d03010703420004'::bytea
          || sha256(convert_to('x' || p, 'UTF8')) || sha256(convert_to('y' || p, 'UTF8')) $$;
 
--- Lo que hace la función de borde tras verificar el token y la firma: llamar como kanten_borde.
+-- Lo que hace la función de borde tras verificar el token y la firma: llamar como ops_borde.
 create function tests.canjear(p_codigo text, p_spki bytea, p_user uuid) returns jsonb language plpgsql as $$
 declare r jsonb;
 begin
   reset role;
-  set local role kanten_borde;
+  set local role ops_borde;
   r := dispositivos.borde_canjear_alta(p_codigo, p_spki, p_user);
   reset role;
   return r;
@@ -92,7 +92,7 @@ declare r jsonb; v_h bytea;
 begin
   reset role;
   select huella into v_h from dispositivos.dispositivo where id = p_dev;
-  set local role kanten_borde;
+  set local role ops_borde;
   r := dispositivos.borde_ingerir(tests.u(p_user), p_dev, coalesce(p_huella, v_h, sha256('\x00'::bytea)), p_cont,
          sha256(convert_to(p_cont, 'UTF8')) || sha256(convert_to('s' || p_cont, 'UTF8')));
   reset role;
@@ -104,7 +104,7 @@ create function tests.prov(p_user text, p_uid bytea, p_sede uuid default null, p
 declare r jsonb;
 begin
   reset role;
-  set local role kanten_borde;
+  set local role ops_borde;
   r := dispositivos.borde_provision_claves(tests.u(p_user), p_mfa, p_uid, p_sede, p_zona, p_final);
   reset role;
   return r;
@@ -114,7 +114,7 @@ create function tests.conf(p_user text, p_placa uuid, p_msg text) returns jsonb 
 declare r jsonb;
 begin
   reset role;
-  set local role kanten_borde;
+  set local role ops_borde;
   r := dispositivos.borde_provision_confirmar(tests.u(p_user), true, p_placa,
          (select picc || ':' || mac from vec_msg where nombre = p_msg));
   reset role;
@@ -143,13 +143,13 @@ select is(
   'las políticas de dispositivos son solo de lectura');
 select is(
   (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace,
-          unnest(array['anon', 'authenticated', 'service_role', 'kanten_borde']) r,
+          unnest(array['anon', 'authenticated', 'service_role', 'ops_borde']) r,
           unnest(array['insert', 'update', 'delete', 'truncate']) p
     where n.nspname in ('dispositivos', 'secure') and c.relkind in ('r', 'p') and has_table_privilege(r, c.oid, p)),
   0::bigint, 'ningún rol de la API ni el de borde escribe directamente en dispositivos ni en secure');
 select is(
   (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace,
-          unnest(array['anon', 'authenticated', 'service_role', 'kanten_borde']) r
+          unnest(array['anon', 'authenticated', 'service_role', 'ops_borde']) r
     where n.nspname = 'secure' and c.relkind in ('r', 'p') and has_table_privilege(r, c.oid, 'select')),
   0::bigint, 'nadie de la API lee secure (claves maestras envueltas incluidas)');
 select is(
@@ -159,7 +159,7 @@ select is(
   'la API ejecuta exactamente cuatro funciones de dispositivos');
 select is(
   (select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where n.nspname = 'dispositivos' and has_function_privilege('kanten_borde', p.oid, 'execute')),
+    where n.nspname = 'dispositivos' and has_function_privilege('ops_borde', p.oid, 'execute')),
   'borde_canjear_alta,borde_clave,borde_confirmar_borrado,borde_estado,borde_ingerir,borde_provision_claves,borde_provision_confirmar',
   'el rol de borde ejecuta exactamente sus siete funciones');
 select is(
@@ -169,7 +169,7 @@ select is(
   0::bigint, 'anon y service_role no ejecutan ninguna función de dispositivos ni de ledger');
 select is(
   (select coalesce(string_agg(p.proname, ', '), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where n.nspname = 'dispositivos' and has_function_privilege('kanten_borde', p.oid, 'execute')
+    where n.nspname = 'dispositivos' and has_function_privilege('ops_borde', p.oid, 'execute')
       and has_function_privilege('authenticated', p.oid, 'execute')), '',
   'ninguna función es a la vez de la API y del borde');
 select is(
@@ -218,7 +218,7 @@ select is((select dispositivos.sdm_mac(v.k_file, v.uid, substr(dispositivos.aes_
              from vec_sdm v where nombre = 'an12196_sun1'), '\x94eed9ee65337086'::bytea, 'AN12196: MAC 94EED9EE65337086');
 select is((select dispositivos.sdm_mac(k_file, uid, set_byte(set_byte(set_byte('\x000000'::bytea, 0, contador & 255), 1, (contador >> 8) & 255), 2, contador >> 16), '')
              from vec_sdm_plano), (select mac from vec_sdm_plano), 'SDM con UID y contador en claro (sdm-backend)');
-select is((select count(*) from vec_maestra where dispositivos.k_meta(clave) <> k_meta), 0::bigint, 'clave de metadatos de Kanten igual al oráculo');
+select is((select count(*) from vec_maestra where dispositivos.k_meta(clave) <> k_meta), 0::bigint, 'clave de metadatos de OpskrOn igual al oráculo');
 select is((select count(*) from vec_clave v join vec_maestra m on m.tenant = v.tenant
             where dispositivos.k_placa(m.clave, v.uid, v.epoca, v.n) <> v.clave), 0::bigint,
   'las quince claves por UID, época y ranura coinciden con el oráculo');
@@ -248,18 +248,18 @@ select is((select count(*) from secure.clave_maestra_sdm s join vec_maestra m on
 select is(dispositivos.maestra(tests.id('tenant-a'), 1), (select clave from vec_maestra where tenant = 'a'),
   'con la clave de envoltura correcta se recupera la maestra');
 savepoint s_kek;
-select set_config('kanten.kek_sdm', repeat('11', 32), true);
+select set_config('ops.kek_sdm', repeat('11', 32), true);
 select throws_ok($$select dispositivos.maestra(tests.id('tenant-a'), 1)$$, '28000', null,
   'con otra clave de envoltura la etiqueta no coincide y no se descifra');
-select set_config('kanten.kek_sdm', '', true);
+select set_config('ops.kek_sdm', '', true);
 select throws_ok($$select dispositivos.maestra(tests.id('tenant-a'), 1)$$, '28000', null,
   'sin clave de envoltura en la sesión no hay maestra');
 rollback to savepoint s_kek;
 select is(tests.estado('authenticated', $$select dispositivos.maestra(tests.id('tenant-a'), 1)$$), '42501',
   'la API no puede pedir la maestra');
-select is(tests.estado('kanten_borde', $$select dispositivos.maestra(tests.id('tenant-a'), 1)$$), '42501',
+select is(tests.estado('ops_borde', $$select dispositivos.maestra(tests.id('tenant-a'), 1)$$), '42501',
   'ni el rol de borde fuera de sus funciones');
-select is(tests.estado('kanten_borde', $$select dispositivos.k_placa('\x00000000000000000000000000000000', '\x04a10000000001', 1, 2)$$), '42501',
+select is(tests.estado('ops_borde', $$select dispositivos.k_placa('\x00000000000000000000000000000000', '\x04a10000000001', 1, 2)$$), '42501',
   'ni puede derivar claves directamente');
 
 -- ===========================================================================================
@@ -477,13 +477,13 @@ create function tests.estado_dev(p uuid) returns jsonb language plpgsql as $$
 declare r jsonb; v_h bytea;
 begin
   reset role; select huella into v_h from dispositivos.dispositivo where id = p;
-  set local role kanten_borde; r := dispositivos.borde_estado(p, v_h, replace(gen_random_uuid()::text, '-', '')); reset role; return r;
+  set local role ops_borde; r := dispositivos.borde_estado(p, v_h, replace(gen_random_uuid()::text, '-', '')); reset role; return r;
 end $$;
 create function tests.confirmar_borrado(p uuid) returns jsonb language plpgsql as $$
 declare r jsonb; v_h bytea;
 begin
   reset role; select huella into v_h from dispositivos.dispositivo where id = p;
-  set local role kanten_borde; r := dispositivos.borde_confirmar_borrado(p, v_h, replace(gen_random_uuid()::text, '-', '')); reset role; return r;
+  set local role ops_borde; r := dispositivos.borde_confirmar_borrado(p, v_h, replace(gen_random_uuid()::text, '-', '')); reset role; return r;
 end $$;
 select is(tests.estado_dev(tests.d('dev_op_a')) - 'x', '{"orden": "borrar_datos_app", "estado": "revocado", "alcance": "solo_datos_de_la_aplicacion"}'::jsonb,
   'al reconectar recibe la orden; en un móvil personal solo alcanza a los datos de la aplicación (D-054)');
@@ -499,7 +499,7 @@ select throws_ok(format($$update dispositivos.dispositivo set estado = 'activo',
   '42501', null, 'un dispositivo revocado no se reactiva ni como propietario');
 select is((select count(*) from ledger.auditoria_admin where tenant_id = tests.id('tenant-a') and accion in ('revocar_dispositivo', 'borrado_confirmado')), 2::bigint,
   'la revocación y la confirmación del borrado quedan en la auditoría inmutable');
--- Soporte de plataforma con sesión abierta: el derecho propio de Kanten a revocar.
+-- Soporte de plataforma con sesión abierta: el derecho propio de OpskrOn a revocar.
 insert into core.sesion_soporte (tenant_id, agente, ticket, motivo, consentimiento_por, fin)
   values (tests.id('tenant-b'), tests.u('superadmin'), 'T-130', 'Pérdida de un dispositivo de la simulación', tests.u('admin_tenant-b'), now() + interval '1 hour');
 select tests.actuar('superadmin', 'b');
@@ -531,7 +531,7 @@ reset role;
 insert into auth.users (id, email) values (tests.u('admin2-a'), 'admin2-a@prueba.invalid');
 insert into core.rol_usuario (user_id, tenant_id, rol) values (tests.u('admin2-a'), tests.id('tenant-a'), 'admin_tenant');
 select set_config('request.jwt.claims', jsonb_build_object('sub', tests.u('admin2-a'), 'role', 'authenticated', 'aal', 'aal2',
-  'exp', extract(epoch from now())::bigint + 600, 'kanten_tenant_id', tests.id('tenant-a'), 'kanten_rol', 'admin_tenant', 'kanten_sedes', '[]'::jsonb)::text, true);
+  'exp', extract(epoch from now())::bigint + 600, 'ops_tenant_id', tests.id('tenant-a'), 'ops_rol', 'admin_tenant', 'ops_sedes', '[]'::jsonb)::text, true);
 set local role authenticated;
 select is((dispositivos.revisar_retenido((select id from dispositivos.evento_retenido where event_id = md5('ev13:h1')::uuid), 'admitir')) ->> 'estado',
   'admitido', 'otro administrador lo admite');
@@ -546,13 +546,13 @@ rollback to savepoint s25;
 -- ===========================================================================================
 -- 7. Placas: provisión, estados, épocas y contadores
 -- ===========================================================================================
-select is(tests.estado('kanten_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000001')$$, tests.u('operario-a'))), '42501',
+select is(tests.estado('ops_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000001')$$, tests.u('operario-a'))), '42501',
   'solo un administrador provisiona placas');
-select is(tests.estado('kanten_borde', format($$select dispositivos.borde_provision_claves(%L, false, '\x04a10000000001')$$, tests.u('admin_tenant-a'))), '42501',
+select is(tests.estado('ops_borde', format($$select dispositivos.borde_provision_claves(%L, false, '\x04a10000000001')$$, tests.u('admin_tenant-a'))), '42501',
   'y con segundo factor');
 select is(tests.estado('authenticated', $$select tests.actuar('admin_tenant','a'); select dispositivos.borde_provision_claves(auth.uid(), true, '\x04a10000000001')$$), '42501',
   'la API no pide claves de placa: solo la herramienta a través del borde');
-select is(tests.estado('kanten_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a1')$$, tests.u('admin_tenant-a'))), '22023',
+select is(tests.estado('ops_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a1')$$, tests.u('admin_tenant-a'))), '22023',
   'el UID tiene 7 bytes');
 
 insert into tests.k values ('prov_a1', tests.prov('admin_tenant-a', '\x04a10000000001', tests.id('sede-a1'), tests.id('zona-a1'))::text);
@@ -579,7 +579,7 @@ select is((select v::jsonb -> 'claves' from tests.k where n = 'prov_a4'), (tests
   'y devuelve las mismas claves');
 insert into tests.k values ('prov_b1', tests.prov('admin_tenant-b', '\x04b10000000001', tests.id('sede-b1'))::text);
 select is((tests.conf('admin_tenant-b', tests.pl('b1'), 'b1_e1_c1')) ->> 'estado', 'activa', 'el cliente B provisiona su placa con su propia maestra');
-select is(tests.estado('kanten_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000001')$$, tests.u('admin_tenant-b'))), '42501',
+select is(tests.estado('ops_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000001')$$, tests.u('admin_tenant-b'))), '42501',
   'un cliente no puede provisionar el UID de una placa de otro');
 select tests.actuar('admin_tenant', 'a');
 select is((dispositivos.cambiar_estado_placa(tests.pl('a3'), 'revocada')) ->> 'estado', 'revocada', 'el administrador revoca una placa');
@@ -693,11 +693,11 @@ select is((tests.bi('operario-a', tests.d('dev_kiosco_a'), tests.evp('u3', 'a1',
 select tests.actuar('admin_tenant', 'a');
 select dispositivos.cambiar_estado_placa(tests.pl('a3'), 'retirada');
 reset role;
-set local role kanten_borde;
+set local role ops_borde;
 select throws_ok(format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000003')$$, tests.u('admin_tenant-a')), '42501',
   'Ese UID no se puede provisionar', 'L1-F-29: el UID de una placa revocada y retirada no se vuelve a provisionar');
 reset role;
-select is(tests.estado('kanten_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000003')$$, tests.u('admin_tenant-b'))), '42501',
+select is(tests.estado('ops_borde', format($$select dispositivos.borde_provision_claves(%L, true, '\x04a10000000003')$$, tests.u('admin_tenant-b'))), '42501',
   'ni en otro cliente');
 select throws_ok(format($$update dispositivos.placa set estado = 'activa' where id = %L$$, tests.pl('a3')), '42501', null,
   'ni como propietario se reactiva una placa retirada');
@@ -707,7 +707,7 @@ select throws_ok($$delete from dispositivos.lectura_placa$$, '42501', null, 'ni 
 select throws_ok($$truncate dispositivos.lectura_placa$$, '42501', null, 'ni se vacían');
 -- Sin clave de envoltura, la placa no se puede verificar y no se registra nada.
 savepoint s_sin_kek;
-select set_config('kanten.kek_sdm', '', true);
+select set_config('ops.kek_sdm', '', true);
 select throws_ok(format($$select tests.bi('operario-a', %L, tests.evp('v1', 'a1', %L, 26, 'a1_e2_c3'))$$, tests.d('dev_kiosco_a'), tests.d('dev_kiosco_a')),
   '28000', null, 'sin la clave de envoltura en la sesión, un mensaje de placa no se verifica');
 rollback to savepoint s_sin_kek;
@@ -830,7 +830,7 @@ create function tests.estado_n(p uuid, p_nonce text, p_borrar boolean default fa
 declare r jsonb; v_h bytea;
 begin
   reset role; select huella into v_h from dispositivos.dispositivo where id = p;
-  set local role kanten_borde;
+  set local role ops_borde;
   if p_borrar then r := dispositivos.borde_confirmar_borrado(p, v_h, p_nonce);
   else r := dispositivos.borde_estado(p, v_h, p_nonce); end if;
   reset role; return r;

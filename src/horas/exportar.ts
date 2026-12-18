@@ -118,12 +118,12 @@ export function docRentabilidad(inf: InformeHoras, o: OpcionesPdfRentabilidad): 
         ...inf.trabajadores.map((x) => [td(nom.get(x.servicio_id) ?? "Sin imputar"), td(x.nombre ?? `Ficha ${x.worker_ref.slice(0, 6)}`), td(horasTxt(x.horas), "right"), td(dinero(x.coste, m), "right")])] as never },
         layout: { hLineColor: () => LINEA, vLineWidth: () => 0, hLineWidth: () => 0.5 } });
   }
-  contenido.push({ text: "Las horas salen de los fichajes del libro inalterable y de los turnos publicados, con las correcciones documentadas de la empresa. Los importes son los que la empresa cargó (coste por hora, tarifas y facturado); Kanten no los verifica.", fontSize: 7.5, color: GRIS, margin: [0, 14, 0, 0] });
+  contenido.push({ text: "Las horas salen de los fichajes del libro inalterable y de los turnos publicados, con las correcciones documentadas de la empresa. Los importes son los que la empresa cargó (coste por hora, tarifas y facturado); OpskrOn no los verifica.", fontSize: 7.5, color: GRIS, margin: [0, 14, 0, 0] });
   return {
     pageSize: "A4", pageMargins: [40, 40, 40, 55],
-    info: { title: "Rentabilidad por cliente", author: o.empresa, creator: "Kanten Ops", producer: "pdfmake", creationDate: o.generado },
+    info: { title: "Rentabilidad por cliente", author: o.empresa, creator: "OpskrOn", producer: "pdfmake", creationDate: o.generado },
     defaultStyle: { font: "Roboto", fontSize: 10, color: TINTA },
-    footer: (pagina: number, total: number) => ({ columns: [{ text: `Generado por Kanten Ops · ${o.generado.toISOString().slice(0, 10)}`, fontSize: 7.5, color: GRIS }, { text: `Página ${pagina} / ${total}`, fontSize: 7.5, color: GRIS, alignment: "right" }], margin: [40, 18, 40, 0] }),
+    footer: (pagina: number, total: number) => ({ columns: [{ text: `Generado por OpskrOn · ${o.generado.toISOString().slice(0, 10)}`, fontSize: 7.5, color: GRIS }, { text: `Página ${pagina} / ${total}`, fontSize: 7.5, color: GRIS, alignment: "right" }], margin: [40, 18, 40, 0] }),
     content: contenido,
   };
 }

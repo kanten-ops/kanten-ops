@@ -131,13 +131,13 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
   const leidoDeRed = useRef(false);
   const [cola, setCola] = useState<ColaFichaje | null>(null);
   const [config, setConfig] = useState<ConfigFichaje | null>(() => {
-    try { const g = typeof localStorage === "undefined" ? null : localStorage.getItem(`kanten-config-fichaje-${perfil.usuario}`); return g ? (JSON.parse(g) as ConfigFichaje) : null; } catch { return null; }
+    try { const g = typeof localStorage === "undefined" ? null : localStorage.getItem(`ops-config-fichaje-${perfil.usuario}`); return g ? (JSON.parse(g) as ConfigFichaje) : null; } catch { return null; }
   });
   const [contadores, setContadores] = useState<Contadores | null>(null);
   const [recibos, setRecibos] = useState<Recibo[]>([]);
   // Pausas: lo último que dijo el servidor se guarda en el móvil para funcionar sin red (como la configuración de fichaje).
   const activoPausas = perfil.modulos.includes("pausas");
-  const claveP = `kanten-pausas-${perfil.usuario}`;
+  const claveP = `ops-pausas-${perfil.usuario}`;
   const leerLocal = <T,>(clave: string): T | null => { try { const g = typeof localStorage === "undefined" ? null : localStorage.getItem(clave); return g ? (JSON.parse(g) as T) : null; } catch { return null; } };
   const guardarLocal = (clave: string, valor: unknown) => { try { localStorage.setItem(clave, JSON.stringify(valor)); } catch { /* sin almacenamiento */ } };
   const [pausasCopia, setPausasCopia] = useState<{ estado: EstadoServidor | null; config: ConfigApp | null; en: number } | null>(() => leerLocal(claveP));
@@ -153,7 +153,7 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
   // La configuración de métodos se guarda en el móvil: sin red se ficha con la última conocida.
   useEffect(() => {
     if (!ficha) return;
-    const clave = `kanten-config-fichaje-${perfil.usuario}`;
+    const clave = `ops-config-fichaje-${perfil.usuario}`;
     let vivo = true;
     configFichaje(cliente).then((c) => { if (!vivo) return; setConfig(c); try { localStorage.setItem(clave, JSON.stringify(c)); } catch { /* sin almacenamiento */ } }).catch(() => {});
     return () => { vivo = false; };

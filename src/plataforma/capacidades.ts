@@ -1,8 +1,8 @@
 // Interruptores de las capacidades nativas (D-066). Cada capacidad tiene su adaptador de plataforma con respaldo web y
 // se puede apagar sin recompilar el resto. Reglas, de mayor a menor prioridad:
-//   1. Una anulación guardada en el aparato (localStorage, clave «kanten:capacidad:<nombre>» = «1» o «0»), pensada
+//   1. Una anulación guardada en el aparato (localStorage, clave «ops:capacidad:<nombre>» = «1» o «0»), pensada
 //      para las pruebas del propietario desde la pantalla «Pruebas del móvil».
-//   2. La lista de la compilación, NEXT_PUBLIC_KANTEN_CAPACIDADES, de nombres separados por comas: «nfc» la enciende
+//   2. La lista de la compilación, NEXT_PUBLIC_OPS_CAPACIDADES, de nombres separados por comas: «nfc» la enciende
 //      y «-nfc» la apaga. La fija quien compila.
 //   3. El valor por defecto de abajo.
 // Las que dependen de configuración que aún no existe (Firebase y APNs, servidor de atestación, aprovisionamiento del
@@ -22,7 +22,7 @@ export const CAPACIDADES_POR_DEFECTO: Readonly<Record<Capacidad, boolean>> = {
 
 export const NOMBRES_CAPACIDAD: readonly Capacidad[] = Object.keys(CAPACIDADES_POR_DEFECTO) as Capacidad[];
 
-const PREFIJO_ANULACION = "kanten:capacidad:";
+const PREFIJO_ANULACION = "ops:capacidad:";
 
 /** Interpreta la lista de la compilación. Devuelve solo lo que la lista nombra. */
 export function leerLista(lista: string | undefined): Partial<Record<Capacidad, boolean>> {
@@ -52,7 +52,7 @@ function anulacion(nombre: Capacidad, fuente?: FuenteAnulaciones | null): boolea
 export function capacidadActiva(nombre: Capacidad, opciones: { lista?: string; fuente?: FuenteAnulaciones | null } = {}): boolean {
   const a = anulacion(nombre, opciones.fuente);
   if (a !== undefined) return a;
-  const l = leerLista(opciones.lista ?? process.env.NEXT_PUBLIC_KANTEN_CAPACIDADES)[nombre];
+  const l = leerLista(opciones.lista ?? process.env.NEXT_PUBLIC_OPS_CAPACIDADES)[nombre];
   return l ?? CAPACIDADES_POR_DEFECTO[nombre];
 }
 

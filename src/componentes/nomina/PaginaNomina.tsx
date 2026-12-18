@@ -333,7 +333,7 @@ function DialogoEnvio({ perfil, inf, destinoInicial, periodoId, onCerrar, onHech
   return (
     <Dialogo titulo="Enviar a la gestoría" onCerrar={onCerrar}>
       <form className="pila" onSubmit={preparar}>
-        <p className="suave">Kanten no envía correo: genera el archivo con el perfil «{perfil.nombre}», lo descarga, anota su huella y, si indicas destinatario, deja el aviso en la cola de avisos de tu empresa.</p>
+        <p className="suave">OpskrOn no envía correo: genera el archivo con el perfil «{perfil.nombre}», lo descarga, anota su huella y, si indicas destinatario, deja el aviso en la cola de avisos de tu empresa.</p>
         <div className="campo"><label htmlFor="en-dest">Destinatario (campo abierto, opcional)</label>
           <input id="en-dest" type="email" value={destino} onChange={(e) => setDestino(e.target.value)} placeholder="correo-de-la-gestoria@ejemplo.es" />
           <span className="ayuda">Puedes fijar uno por defecto en Ajustes, apartado «Gestoría».</span></div>

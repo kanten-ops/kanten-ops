@@ -1,8 +1,8 @@
 {
-  "name": "kanten-sitio-prototipo",
+  "name": "opskron-sitio-prototipo",
   "version": "0.1.0",
   "private": true,
-  "description": "Sitio web de venta (etapa E1 de docs/PLAN_SITIO_WEB.md). Exportación estática. Por defecto prototipo privado (noindex, sin envíos ni terceros); con KANTEN_PUBLICO=1, modo público.",
+  "description": "Sitio web de venta (etapa E1 de docs/PLAN_SITIO_WEB.md). Exportación estática. Por defecto prototipo privado (noindex, sin envíos ni terceros); con OPS_PUBLICO=1, modo público.",
   "engines": {
     "node": ">=22"
   },
@@ -23,9 +23,9 @@
     "test:unit": "node --test \"scripts/*.test.mjs\"",
     "test:e2e": "node scripts/e2e.mjs",
     "test": "npm run test:unit && npm run test:terminos && npm run test:peso && npm run test:e2e",
-    "build:publico": "KANTEN_PUBLICO=1 KANTEN_DESPLIEGUE=vercel npm run build",
-    "build:publico-prueba": "KANTEN_PUBLICO=1 KANTEN_URL_SITIO=${KANTEN_URL_SITIO:-https://prueba.invalid} npm run build",
-    "serve:publico": "KANTEN_PUBLICO=1 node scripts/servir.mjs",
+    "build:publico": "OPS_PUBLICO=1 OPS_DESPLIEGUE=vercel npm run build",
+    "build:publico-prueba": "OPS_PUBLICO=1 OPS_URL_SITIO=${OPS_URL_SITIO:-https://prueba.invalid} npm run build",
+    "serve:publico": "OPS_PUBLICO=1 node scripts/servir.mjs",
     "test:publico": "node scripts/probar-publico.mjs",
     "test:todo": "npm test && npm run test:publico"
   },

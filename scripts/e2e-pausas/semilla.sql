@@ -2,7 +2,7 @@
 -- El módulo se enciende para las dos empresas (B comprueba el aislamiento). Cuadrante publicado por sede y tres turnos relativos a
 -- este instante: Ana empieza hace 20 minutos (fichará a tiempo), Luis hace 2 horas y Elena (sede Norte) hace 100 minutos, y ninguno
 -- de los dos ha fichado, de modo que el panel tiene dos «no fichó la entrada a tiempo» en dos sedes.
-create function pg_temp.id(p text) returns uuid language sql immutable as $$ select md5('kanten-e2e:' || p)::uuid $$;
+create function pg_temp.id(p text) returns uuid language sql immutable as $$ select md5('ops-e2e:' || p)::uuid $$;
 insert into core.modulo_tenant (tenant_id, modulo, activo)
 select pg_temp.id('tenant-' || t), 'pausas', true from unnest(array['a', 'b']) t on conflict do nothing;
 

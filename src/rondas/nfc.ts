@@ -30,6 +30,6 @@ export async function escucharNfc(alLeer: (sdm: string) => void, alError: (mensa
   return escucharPlacas((textos) => {
     const sdm = textos.map(sdmDeTexto).find((x) => x !== null);
     if (sdm) alLeer(sdm);
-    else alError("La placa no trae un mensaje firmado de Kanten.");
+    else alError("La placa no trae un mensaje firmado de OpskrOn.");
   }, alError);
 }

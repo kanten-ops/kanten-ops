@@ -6,7 +6,7 @@ import { ROTULO_ESTADO, type ActivoFila, type FilaSeguimiento, type MovimientoFi
 
 export interface FilaImportada {
   categoria: string; descripcion: string; marca: string; estado: string; cantidad: string; ubicacion: string; responsable: string; observaciones: string;
-  /** Código AC-000123 si el Excel lo trae (lo escribe la exportación de Kanten): sirve para reconocer lo que ya existe. */
+  /** Código AC-000123 si el Excel lo trae (lo escribe la exportación de OpskrOn): sirve para reconocer lo que ya existe. */
   codigo: string;
 }
 export interface ResultadoLectura { hoja: string; filas: FilaImportada[]; avisos: string[] }

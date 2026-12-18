@@ -71,7 +71,7 @@ export function abrirColaFichaje(o: OpcionesColaFichaje): Promise<ColaFichaje> {
 }
 
 async function montar(o: OpcionesColaFichaje): Promise<ColaFichaje> {
-  const almacen: ProveedorAlmacen = crearAlmacenLocal({ nombre: `kanten-cola-${o.usuario}` });
+  const almacen: ProveedorAlmacen = crearAlmacenLocal({ nombre: `ops-cola-${o.usuario}` });
   let deviceId = await almacen.obtener<string>(META, "device_id");
   if (!deviceId) {
     deviceId = uuidV4();

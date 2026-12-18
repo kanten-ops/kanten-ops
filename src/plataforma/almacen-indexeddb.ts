@@ -40,7 +40,7 @@ function aJson(valor: unknown): unknown {
 }
 
 export function crearAlmacenIndexedDb(opciones: OpcionesAlmacenIndexedDb = {}): ProveedorAlmacen {
-  const db = new BaseDocumentos(opciones.nombre ?? "kanten-almacen", opciones);
+  const db = new BaseDocumentos(opciones.nombre ?? "ops-almacen", opciones);
   const t = db.documentos;
 
   const consulta = (coleccion: string, o: OpcionesListar) => {

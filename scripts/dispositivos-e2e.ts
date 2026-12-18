@@ -1,7 +1,7 @@
 // Prueba de extremo a extremo de la subetapa 1.3 sin hardware y sin red: dispositivo con clave
 // WebCrypto no exportable, lógica real de la función de borde (supabase/functions/_shared/firma.ts),
 // herramienta de provisión con una placa simulada (provision.ts) y la base real con las migraciones,
-// llamada como el rol kanten_borde. Lo lanza scripts/db-test-dispositivos-e2e.sh, que levanta un
+// llamada como el rol ops_borde. Lo lanza scripts/db-test-dispositivos-e2e.sh, que levanta un
 // PostgreSQL temporal. Todo es sintético: un cliente, una sede y dos cuentas inventadas.
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -26,18 +26,18 @@ const TRAB = '7a7a7a7a-0000-4000-8000-0000000000c1';
 
 // Un error de la base lleva su SQLSTATE en `code`, como los de postgres.js en la función de borde.
 function psql(script: string, vars: Record<string, string> = {}): string[] {
-  const args = ['-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose', '-h', process.env.PGHOST ?? '', '-p', process.env.PGPORT ?? '', '-U', 'postgres', '-d', 'kanten_test'];
+  const args = ['-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose', '-h', process.env.PGHOST ?? '', '-p', process.env.PGPORT ?? '', '-U', 'postgres', '-d', 'ops_test'];
   for (const [k, v] of Object.entries(vars)) args.push('-v', `${k}=${v}`);
   const r = spawnSync(process.env.PSQL ?? 'psql', args, { input: script, encoding: 'utf8' });
   if (r.status !== 0) throw Object.assign(new Error(r.stderr), { code: /ERROR:\s+([0-9A-Z]{5}):/.exec(r.stderr)?.[1] });
   return r.stdout.split('\n').filter((l) => l.startsWith('R:')).map((l) => l.slice(2));
 }
 
-// Llamada como la haría la función de borde: rol kanten_borde y clave de envoltura en la transacción.
+// Llamada como la haría la función de borde: rol ops_borde y clave de envoltura en la transacción.
 function borde(llamada: string, vars: Record<string, string>): unknown {
   const r = psql(`begin;
-set local role kanten_borde;
-select set_config('kanten.kek_sdm', :'kek', true) is null;
+set local role ops_borde;
+select set_config('ops.kek_sdm', :'kek', true) is null;
 select 'R:' || (${llamada})::text;
 commit;`, { kek: KEK, ...vars });
   return JSON.parse(r[0] ?? 'null');
@@ -45,7 +45,7 @@ commit;`, { kek: KEK, ...vars });
 
 function comoUsuario(user: string, rol: string, llamada: string, vars: Record<string, string> = {}): unknown {
   const claims = JSON.stringify({ sub: user, role: 'authenticated', aal: 'aal2', exp: Math.floor(Date.now() / 1000) + 600,
-    kanten_tenant_id: T, kanten_rol: rol, kanten_sedes: [SEDE] });
+    ops_tenant_id: T, ops_rol: rol, ops_sedes: [SEDE] });
   const r = psql(`begin;
 select set_config('request.jwt.claims', :'claims', true) is null;
 set local role authenticated;

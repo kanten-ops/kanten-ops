@@ -54,7 +54,7 @@ export function ProveedorBandeja({ children }: { children: ReactNode }) {
   useEffect(() => {
     let vivo = true;
     const b = Bandeja.abrir({
-      almacen: crearAlmacenLocal({ nombre: `kanten-bandeja-${perfil.usuario}` }),
+      almacen: crearAlmacenLocal({ nombre: `ops-bandeja-${perfil.usuario}` }),
       clave: crearClaveLocal(),
       bloqueo: crearBloqueoNavegador(),
       nombre: perfil.usuario,

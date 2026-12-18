@@ -1,13 +1,13 @@
 // Llamadas a la API de equipo. Cada función es una sola llamada al esquema api; las que escribe la persona desde el móvil llevan el
 // identificador que genera el teléfono (idempotencia) y también se pueden poner en la cola sin red (ver ProveedorEquipo).
 import { llamar, leer } from "../lib/api.ts";
-import type { ClienteKanten } from "../lib/supabase.ts";
+import type { ClienteOps } from "../lib/supabase.ts";
 import type * as T from "./tipos.ts";
 
-type C = Pick<ClienteKanten, "rpc" | "from">;
-const rpc = <R>(c: C, fn: string, args: Record<string, unknown> = {}) => llamar<R>(c as ClienteKanten, fn, args);
+type C = Pick<ClienteOps, "rpc" | "from">;
+const rpc = <R>(c: C, fn: string, args: Record<string, unknown> = {}) => llamar<R>(c as ClienteOps, fn, args);
 const vista = <R>(c: C, nombre: string, orden?: string) => {
-  const q = (c as ClienteKanten).from(nombre).select("*");
+  const q = (c as ClienteOps).from(nombre).select("*");
   return leer<R>(orden ? q.order(orden) : q);
 };
 

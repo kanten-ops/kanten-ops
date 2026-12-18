@@ -36,7 +36,7 @@ test('la línea de ajuste a la mínima cuenta en el total pero no en los trabaja
   assert.equal(e.suscripcion!.total_centimos, 1500);
 });
 
-test('ignora precios que no son de Kanten y acepta el cliente como objeto y el periodo antiguo', () => {
+test('ignora precios que no son de OpskrOn y acepta el cliente como objeto y el periodo antiguo', () => {
   const e = traducirEvento(sub([item('otra_cosa', 100, 7, false), item(claveAsiento('esencial', 'mensual'), 149, 2, false)],
     { customer: { id: 'cus_obj' }, current_period_start: 1, current_period_end: 2, cancel_at_period_end: true }));
   assert.equal(e.customer, 'cus_obj');
@@ -46,7 +46,7 @@ test('ignora precios que no son de Kanten y acepta el cliente como objeto y el p
 });
 
 test('una suscripción del modelo anterior se marca como antigua y sin plan', () => {
-  const e = traducirEvento(sub([item('kanten_base_centro_mensual', 900, 3), item('kanten_mod_ausencias_centro_mensual', 300, 3)]));
+  const e = traducirEvento(sub([item('ops_base_centro_mensual', 900, 3), item('ops_mod_ausencias_centro_mensual', 300, 3)]));
   assert.equal(e.suscripcion!.antigua, true);
   assert.equal(e.suscripcion!.plan, null);
   // Una suscripción sin ninguna línea conocida no es antigua: la base la rechaza por no tener plan.

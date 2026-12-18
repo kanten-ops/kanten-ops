@@ -11,7 +11,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN="${PG_BIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
 MIG="${DB_TEST_MIGRACIONES:-$REPO/supabase/migrations}"
 PRECIOS="20270105000100_precios_por_trabajador.sql"
-WORK="$(mktemp -d /tmp/kanten-pre.XXXXXX)"; PORT="${DB_TEST_PORT:-54336}"
+WORK="$(mktemp -d /tmp/ops-pre.XXXXXX)"; PORT="${DB_TEST_PORT:-54336}"
 if [ "$(id -u)" -eq 0 ]; then chown postgres:postgres "$WORK"; chmod 755 "$WORK"; AS=(su postgres -s /bin/bash -c); else AS=(bash -c); fi
 run_pg() { "${AS[@]}" "$1"; }
 cleanup() { run_pg "'$BIN/pg_ctl' -D '$WORK/data' -m immediate stop >/dev/null 2>&1 || true"; rm -rf "$WORK"; }

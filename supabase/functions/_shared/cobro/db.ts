@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- los objetos de Stripe son JSON sin tipar: se leen campo a campo y se validan */
 // Puerto de base de datos de las funciones de cobro. Cada operación es UNA llamada a una función
 // del esquema cobro (migración 20261219000100), de modo que cada una es una transacción. La
-// conexión usa el rol kanten_cobro, que solo puede ejecutar esas funciones. Los parámetros viajan
+// conexión usa el rol ops_cobro, que solo puede ejecutar esas funciones. Los parámetros viajan
 // como texto, número o JSON: no hay arrays nativos, para que sirva igual con postgres.js, pg o psql.
 import type { EventoAplicable } from './eventos.ts';
 

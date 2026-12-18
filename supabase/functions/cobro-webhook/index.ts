@@ -8,17 +8,18 @@
 // (supabase/config.toml: [functions.cobro-webhook] verify_jwt = false). Lee el cuerpo EXACTO
 // como texto, antes de interpretarlo, porque la firma cubre esos bytes.
 //
-// Secretos: KANTEN_COBRO_DB_URL (rol kanten_cobro) y STRIPE_WEBHOOK_SECRET (whsec_...). Una entidad vendedora
+// Secretos: OPS_COBRO_DB_URL (rol ops_cobro) y STRIPE_WEBHOOK_SECRET (whsec_...). Una entidad vendedora
 // distinta de la principal registra su endpoint con ?cuenta=<alias> y su secreto STRIPE_WEBHOOK_SECRET_<ALIAS>. Sin el
 // segundo contesta 503 «Cobro sin configurar». Responde 200 solo cuando el evento quedó
 // registrado y aplicado (o ya lo estaba); si falla algo reintentable, 500 y Stripe reintenta.
 
+import { entorno } from '../_shared/entorno.ts';
 import postgres from 'npm:postgres@3.4.5';
 import { crearDbCobro } from '../_shared/cobro/db.ts';
 import { DATOS } from '../_shared/cobro/catalogo.ts';
 import { recibirWebhook, type Dependencias, type Secretos } from '../_shared/cobro/manejadores.ts';
 
-const sql = postgres(Deno.env.get('KANTEN_COBRO_DB_URL') ?? '', { prepare: false, max: 3 });
+const sql = postgres(entorno('OPS_COBRO_DB_URL') ?? '', { prepare: false, max: 3 });
 
 const dep: Dependencias = {
   usuario: async () => null, // el webhook no tiene usuario

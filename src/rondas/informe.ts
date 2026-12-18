@@ -100,9 +100,9 @@ export function docInformeRondas(c: ContenidoInforme, o: OpcionesPdf): DefPdf {
   if (o.urlVerificacion) contenido.push({ qr: o.urlVerificacion, fit: 90, margin: [0, 10, 0, 0] }, { text: o.urlVerificacion, fontSize: 8, color });
   return {
     pageSize: "A4", pageMargins: [40, 40, 40, 55],
-    info: { title: o.titulo, author: c.empresa.nombre, creator: "Kanten Ops", producer: "pdfmake", creationDate: new Date(c.generado_en) },
+    info: { title: o.titulo, author: c.empresa.nombre, creator: "OpskrOn", producer: "pdfmake", creationDate: new Date(c.generado_en) },
     defaultStyle: { font: "Roboto", fontSize: 10, color: TINTA },
-    footer: (pagina: number, total: number) => ({ columns: [{ text: `Generado por Kanten Ops · ${fechaCorta(c.generado_en)}`, fontSize: 7.5, color: GRIS }, { text: `Página ${pagina} / ${total}`, fontSize: 7.5, color: GRIS, alignment: "right" }], margin: [40, 18, 40, 0] }),
+    footer: (pagina: number, total: number) => ({ columns: [{ text: `Generado por OpskrOn · ${fechaCorta(c.generado_en)}`, fontSize: 7.5, color: GRIS }, { text: `Página ${pagina} / ${total}`, fontSize: 7.5, color: GRIS, alignment: "right" }], margin: [40, 18, 40, 0] }),
     content: contenido,
   };
 }
@@ -115,5 +115,5 @@ export function docEtiquetasPuntos(puntos: { codigo: string; nombre: string; qr:
   } : { text: "" };
   const filas: Nodo[] = [];
   for (let k = 0; k < puntos.length; k += 2) filas.push({ columns: [celda(puntos[k]), celda(puntos[k + 1])], columnGap: 12, margin: [0, 0, 0, 10], unbreakable: true });
-  return { pageSize: "A4", pageMargins: [36, 36, 36, 36], info: { title: "Etiquetas de puntos de ronda", creator: "Kanten Ops", producer: "pdfmake" }, defaultStyle: { font: "Roboto" }, content: filas };
+  return { pageSize: "A4", pageMargins: [36, 36, 36, 36], info: { title: "Etiquetas de puntos de ronda", creator: "OpskrOn", producer: "pdfmake" }, defaultStyle: { font: "Roboto" }, content: filas };
 }

@@ -1,7 +1,7 @@
 // Llamadas del bloque de altas: funciones del esquema api (administrador) y función de borde pública
 // alta-invitacion (canje de códigos, sin sesión). La clave de servicio vive solo en esa función.
 import { llamar, ErrorApi } from "../lib/api.ts";
-import type { ClienteKanten } from "../lib/supabase.ts";
+import type { ClienteOps } from "../lib/supabase.ts";
 import type { ResultadoFila } from "./validar.ts";
 import { filasParaEnviar, agruparPorEmpresa } from "./validar.ts";
 
@@ -33,7 +33,7 @@ type Existe = { correo: boolean; telefono: boolean; nombre: boolean };
 /** Quién importa: el administrador de su empresa (api.*) o la plataforma en nombre de otra empresa (api.plataforma_*). */
 export type Actor = "admin" | "plataforma";
 
-async function comprobarGrupo(c: ClienteKanten, actor: Actor, empresa: string, rs: readonly ResultadoFila[]): Promise<{ fila: number; correo: boolean; telefono: boolean; nombre: boolean }[]> {
+async function comprobarGrupo(c: ClienteOps, actor: Actor, empresa: string, rs: readonly ResultadoFila[]): Promise<{ fila: number; correo: boolean; telefono: boolean; nombre: boolean }[]> {
   const filas = rs.filter((r) => r.estado !== "rechazada" && r.estado !== "omitida").map((r) => ({
     fila: r.fila, correo: r.datos.correo, telefonos: r.datos.telefonos, nombre_completo: `${r.datos.nombre} ${r.datos.apellido}`.trim(),
   }));
@@ -43,7 +43,7 @@ async function comprobarGrupo(c: ClienteKanten, actor: Actor, empresa: string, r
     : llamar(c, "altas_comprobar", { p_filas: filas });
 }
 
-export async function comprobarExistentes(c: ClienteKanten, resultados: readonly ResultadoFila[], actor: Actor = "admin"): Promise<Map<number, Existe>> {
+export async function comprobarExistentes(c: ClienteOps, resultados: readonly ResultadoFila[], actor: Actor = "admin"): Promise<Map<number, Existe>> {
   const out = new Map<number, Existe>();
   // Una comprobación por empresa de destino: lo existente se mira dentro de cada empresa.
   for (const [empresa, grupo] of agruparPorEmpresa(resultados)) {
@@ -64,7 +64,7 @@ export interface ResultadoReparto {
  * el resultado dice cuál falló (no hay transacción entre empresas distintas).
  */
 export async function importarReparto(
-  c: ClienteKanten,
+  c: ClienteOps,
   p: { clave: string; archivo: string; sha256: string | null; resultados: readonly ResultadoFila[]; opciones: OpcionesImportacion; actor: Actor },
 ): Promise<ResultadoReparto[]> {
   const out: ResultadoReparto[] = [];
@@ -94,12 +94,12 @@ export async function claveDerivada(clave: string, empresa: string): Promise<str
 export interface EmpresaDestino { id: string; nombre: string; sedes: { id: string; nombre: string }[] }
 
 /** Empresas y sedes a las que la persona puede repartir: las de la plataforma, o solo la propia. */
-export async function empresasDestino(c: ClienteKanten, actor: Actor): Promise<EmpresaDestino[]> {
+export async function empresasDestino(c: ClienteOps, actor: Actor): Promise<EmpresaDestino[]> {
   if (actor === "plataforma") return llamar<EmpresaDestino[]>(c, "plataforma_empresas", {});
   return [];
 }
 
-export function importar(c: ClienteKanten, p: { clave: string; archivo: string; sha256: string | null; resultados: readonly ResultadoFila[]; opciones: OpcionesImportacion }) {
+export function importar(c: ClienteOps, p: { clave: string; archivo: string; sha256: string | null; resultados: readonly ResultadoFila[]; opciones: OpcionesImportacion }) {
   return llamar<ResultadoImportacion>(c, "importar_trabajadores", {
     p_clave: p.clave, p_archivo: p.archivo, p_sha256: p.sha256, p_filas: filasParaEnviar(p.resultados), p_opciones: p.opciones,
   });
@@ -107,11 +107,11 @@ export function importar(c: ClienteKanten, p: { clave: string; archivo: string; 
 
 export interface InvitacionCreada { trabajador_id: string; codigo?: string; caduca_en?: string; error?: string }
 
-export async function crearInvitaciones(c: ClienteKanten, trabajadores: string[], dias: number, rol: string): Promise<{ lote: string; invitaciones: InvitacionCreada[] }> {
+export async function crearInvitaciones(c: ClienteOps, trabajadores: string[], dias: number, rol: string): Promise<{ lote: string; invitaciones: InvitacionCreada[] }> {
   return llamar(c, "crear_invitaciones", { p_trabajadores: trabajadores, p_dias: dias, p_rol: rol });
 }
 
-export const crearRecuperacion = (c: ClienteKanten, trabajador: string, horas: number) =>
+export const crearRecuperacion = (c: ClienteOps, trabajador: string, horas: number) =>
   llamar<{ trabajador_id: string; codigo: string; caduca_en: string }>(c, "crear_recuperacion", { p_trabajador: trabajador, p_horas: horas });
 
 export interface FilaInvitacion { id: string; trabajador_id: string; sede_id: string; rol: string; pista: string; lote: string; creada_en: string; caduca_en: string; usada_en: string | null; revocada_en: string | null; estado: "pendiente" | "usada" | "caducada" | "revocada" }

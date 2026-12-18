@@ -15,7 +15,7 @@ const config: CapacitorConfig = {
     CapacitorSQLite: {
       iosDatabaseLocation: "Library/CapacitorDatabase",
       iosIsEncryption: true,
-      iosKeychainPrefix: "kantendev",
+      iosKeychainPrefix: "opsdev",
       iosBiometric: { biometricAuth: false },
       androidIsEncryption: true,
       androidBiometric: { biometricAuth: false },

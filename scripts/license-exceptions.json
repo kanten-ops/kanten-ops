@@ -38,7 +38,7 @@
   {
     "paquete": "lightningcss*",
     "licencia": "MPL-2.0",
-    "motivo": "Compilador de CSS que Tailwind 4 usa al compilar (dependencia de @tailwindcss/node). Se usa sin modificar y no se envía al navegador. La MPL-2.0 es copyleft de archivo: solo obliga a publicar cambios hechos a los propios archivos de lightningcss, que Kanten no toca. Aviso en AVISOS_DE_TERCEROS.md.",
+    "motivo": "Compilador de CSS que Tailwind 4 usa al compilar (dependencia de @tailwindcss/node). Se usa sin modificar y no se envía al navegador. La MPL-2.0 es copyleft de archivo: solo obliga a publicar cambios hechos a los propios archivos de lightningcss, que OpskrOn no toca. Aviso en AVISOS_DE_TERCEROS.md.",
     "alcance": "compilación"
   },
   {

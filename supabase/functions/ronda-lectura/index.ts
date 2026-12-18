@@ -3,19 +3,20 @@
 // ESTADO: escrita y revisada, NO EJECUTADA bajo Deno (en el entorno de construcción no hay Deno ni proyecto de Supabase). La lógica
 // está en ../_shared/ronda_lectura.ts, probada con node --test, y en ron.borde_leer_punto, probada con pgTAP; el recorrido de
 // navegador usa el mismo código detrás de un servidor local. Este archivo solo conecta: verificar el token con Supabase Auth, abrir
-// una transacción con el rol kanten_borde, fijar en ella la clave de envoltura de las placas y llamar a la base.
+// una transacción con el rol ops_borde, fijar en ella la clave de envoltura de las placas y llamar a la base.
 //
-// Secretos (fuera del repositorio): KANTEN_BORDE_DB_URL, KANTEN_KEK_SDM, SUPABASE_URL, SUPABASE_ANON_KEY (los mismos que la
+// Secretos (fuera del repositorio): OPS_BORDE_DB_URL, OPS_KEK_SDM, SUPABASE_URL, SUPABASE_ANON_KEY (los mismos que la
 // función «dispositivos»).
 // Ruta: POST /ronda-lectura con {id, ronda, punto?, sdm, declarada?, lat?, lon?, precision?, nota?, respuestas?, foto?, firma?, dispositivo?}
 
+import { entorno } from '../_shared/entorno.ts';
 import postgres from 'npm:postgres@3.4.5';
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import { leerPunto, respuestaDeError, type Dependencias, type Usuario } from '../_shared/ronda_lectura.ts';
 import { base64aBytes } from '../_shared/firma.ts';
 
-const sql = postgres(Deno.env.get('KANTEN_BORDE_DB_URL') ?? '', { prepare: false, max: 5 });
-const KEK = Deno.env.get('KANTEN_KEK_SDM') ?? '';
+const sql = postgres(entorno('OPS_BORDE_DB_URL') ?? '', { prepare: false, max: 5 });
+const KEK = entorno('OPS_KEK_SDM') ?? '';
 const auth = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '');
 
 async function usuarioDelToken(token: string | null): Promise<Usuario | null> {
@@ -30,7 +31,7 @@ const dep: Dependencias = {
   usuario: usuarioDelToken,
   leer: async (u, l) => {
     const r = await sql.begin(async (t) => {
-      if (/^[0-9a-f]{64}$/.test(KEK)) await t`select set_config('kanten.kek_sdm', ${KEK}, true)`;
+      if (/^[0-9a-f]{64}$/.test(KEK)) await t`select set_config('ops.kek_sdm', ${KEK}, true)`;
       return t`select ron.borde_leer_punto(${u.id}::uuid, ${u.mfa}, ${l.id}::uuid, ${l.ronda}::uuid, ${l.punto}::uuid, ${l.sdm}, ${l.declarada}::timestamptz,
         ${l.lat}::float8, ${l.lon}::float8, ${l.precision}::int, ${l.nota}, ${sql.json(l.respuestas as never)}, ${l.foto ? sql.json(l.foto as never) : null}::jsonb,
         ${l.firma ? sql.json(l.firma as never) : null}::jsonb, ${l.dispositivo}::uuid) r`;

@@ -22,7 +22,7 @@ export function ok(cond, texto) {
   console.log(`${cond ? "PASA " : "FALLA"} ${texto}`);
 }
 export const foto = (page, nombre, completa = false) => page.screenshot({ path: join(SALIDA, `${nombre}.png`), fullPage: completa });
-export const id = (p) => sql(`select md5('kanten-e2e:${p}')::uuid`);
+export const id = (p) => sql(`select md5('ops-e2e:${p}')::uuid`);
 
 export async function entrar(page, correo, { mfa = false, clave = CLAVE } = {}) {
   await page.goto(`${BASE}/acceso`);

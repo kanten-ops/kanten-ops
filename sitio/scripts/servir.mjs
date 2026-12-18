@@ -7,7 +7,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { OUT as RAIZ, PUBLICO } from "./salida.mjs";
 
-// Con KANTEN_PUBLICO=1 sirve la exportación pública y no añade X-Robots-Tag, como haría vercel.publico.json.
+// Con OPS_PUBLICO=1 sirve la exportación pública y no añade X-Robots-Tag, como haría vercel.publico.json.
 export { RAIZ };
 const TIPOS = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",

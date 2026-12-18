@@ -21,7 +21,7 @@ import { configuracionSupabase } from "@/lib/supabase";
 // el servidor comprueba el PIN al recibirlo (D-FICH-06). Un PIN malo se rechaza entonces, no entra
 // en el libro y suma al contador de intentos de esa persona.
 type Paso = "elegir" | "tipo" | "pin" | "foto" | "firma" | "resultado";
-const CLAVE_ULTIMO = "kanten-quiosco-ultimo";
+const CLAVE_ULTIMO = "ops-quiosco-ultimo";
 
 export default function Quiosco() {
   const { perfil, cliente } = useSesionLista();
@@ -44,7 +44,7 @@ export default function Quiosco() {
   // Plantilla de la sede: la última descargada se guarda en la tableta para seguir sin red.
   const cargarPlantilla = useCallback(async () => {
     if (!sedeId) return;
-    const clave = `kanten-quiosco-plantilla-${sedeId}`;
+    const clave = `ops-quiosco-plantilla-${sedeId}`;
     try { const g = localStorage.getItem(clave); if (g) setPlantilla(JSON.parse(g) as PlantillaQuiosco); } catch { /* sin almacenamiento */ }
     if (!conRed) return;
     try {

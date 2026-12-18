@@ -22,7 +22,7 @@ export default function MenuConsola({ entradas, ruta, abierto, onNavegar }: { en
   const buscador = useRef<HTMLInputElement>(null);
   const grupos = useMemo(() => agrupar(entradas), [entradas]);
   // Cada modo recuerda lo suyo: en el entero, los grupos plegados; en el plegado, los desplegados.
-  const clave = abiertoPorDefecto(entradas) ? "kanten.menu.plegados" : "kanten.menu.desplegados";
+  const clave = abiertoPorDefecto(entradas) ? "ops.menu.plegados" : "ops.menu.desplegados";
   const activa = entradaActiva(ruta, entradas);
   const resultados = useMemo(() => (texto.trim() ? buscar(entradas, texto) : null), [entradas, texto]);
 

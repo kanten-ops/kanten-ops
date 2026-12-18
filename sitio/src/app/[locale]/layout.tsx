@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: `${marca.completo}: ${marca.descriptor}`, template: `%s · ${marca.completo}` },
     description: m.meta.descripcionSitio,
     metadataBase: baseMetadatos(),
-    // Prototipo privado (predeterminado): nada se indexa. En modo público (KANTEN_PUBLICO=1) no se emite
+    // Prototipo privado (predeterminado): nada se indexa. En modo público (OPS_PUBLICO=1) no se emite
     // ninguna etiqueta robots y el sitio queda indexable, como ordenó el propietario (D-068).
     robots: PUBLICO ? undefined : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
     icons: {
