@@ -22,7 +22,7 @@ export function crearLegal(e: EntidadLegal): Record<string, Seccion[]> {
   const correoPriv = e.correoPrivacidad || e.correoContacto;
   return {
   "aviso-legal": [
-    { h: "Titular del sitio", p: [`Este sitio web, kantenops.com, es de ${titular}, que ofrece la aplicación ${e.nombreComercial}.`], datos: datosTitular(e) },
+    { h: "Titular del sitio", p: [`Este sitio web, opskron.com, es de ${titular}, que ofrece la aplicación ${e.nombreComercial}.`], datos: datosTitular(e) },
     { h: "Objeto", p: ["El sitio presenta la aplicación, sus planes y sus precios, y permite solicitar una demo. La contratación y el uso de la aplicación se rigen por los términos del servicio."] },
     { h: "Contenido y precios", p: ["Las pantallas que se muestran son capturas de la aplicación con datos ficticios. Los precios publicados son por trabajador activo y mes, sin IVA, y los complementos son orientativos hasta su contratación. Lo publicado es informativo y no constituye asesoramiento laboral, fiscal ni jurídico."] },
     { h: "Propiedad intelectual", p: [`El nombre ${e.nombreComercial}, su logotipo, los textos, las ilustraciones y las capturas pertenecen a ${titular} o se usan con permiso. No se pueden reproducir ni distribuir con fines comerciales sin autorización por escrito.`, "Los nombres de otros programas que aparecen en la comparativa de precios pertenecen a sus titulares y se citan solo para informar."] },

@@ -40,7 +40,7 @@ const SIN_CAPTURAS = process.env.SIN_CAPTURAS === "1";
 mkdirSync(CAPTURAS, { recursive: true });
 const MODO = PUBLICO ? `público (${CONTACTO ? "con contacto" : "sin contacto"})` : "modo privado (noindex)";
 const URL_PRUEBA = (process.env.OPS_URL_SITIO ?? "").replace(/\/+$/, "") || "https://prueba.invalid";
-const EXTERNOS_PERMITIDOS = new Set(["app.kantenops.com", "kronjop.com", "www.sesamehr.es", "www.jibble.io"]); // acceso a la app y fuentes de la comparativa
+const EXTERNOS_PERMITIDOS = new Set(["app.opskron.com", "kronjop.com", "www.sesamehr.es", "www.jibble.io"]); // acceso a la app y fuentes de la comparativa
 const marcaCompleta = JSON.parse(readFileSync(new URL("../src/generado/marca.json", import.meta.url), "utf8")).completo;
 if (!existsSync(OUT)) {
   console.error(`No hay exportación en ${OUT}. Compila antes en este modo.`);
