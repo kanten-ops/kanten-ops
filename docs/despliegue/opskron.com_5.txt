@@ -1,0 +1,8 @@
+$ORIGIN OPSKRON.COM.
+$TTL 3600
+OPSKRON.COM.        IN  NS  NS1.BLUEHOST.COM.
+OPSKRON.COM.        IN  NS  NS2.BLUEHOST.COM.
+OPSKRON.COM.        IN  A  216.150.1.1
+OPSKRON.COM.        IN  A  216.150.16.1
+APP                 IN  CNAME  8be9b64b3ab1e232.vercel-dns-016.com.
+WWW                 IN  CNAME  37672e88ab770331.vercel-dns-016.com.
