@@ -435,6 +435,90 @@
         "plan": "Plan Completo",
         "texto": "Rondas, activos y partes de visita que dejan constancia ante quien contrata el servicio."
       }
+    ],
+    "configuradorTitulo": "Marca lo que necesitas y mira qué plan te toca",
+    "configuradorTexto": "Cada módulo pertenece a un plan. Al marcar uno, el plan sube solo si hace falta, y el precio sale de la misma tabla que la página de precios.",
+    "configurador": {
+      "casoTitulo": "Empieza por tu caso",
+      "modulosTitulo": "Módulos que usará tu equipo",
+      "trabajadores": "Trabajadores activos",
+      "resultado": "Plan que te corresponde",
+      "gratis": "Gratis",
+      "gratisTexto": "Hasta 5 trabajadores y 1 centro, sin tarjeta.",
+      "porTrabajador": "por trabajador y mes, sin IVA",
+      "totalMes": "Total con pago mensual",
+      "minimo": "Incluye la facturación mínima de {minimo} al mes.",
+      "incluye": "Incluye",
+      "exige": "Lo exigen:",
+      "nota": "Los casos son un punto de partida y se pueden cambiar. El precio es el de la modalidad mensual; la anual y la trienal salen más baratas en la página de precios.",
+      "verPrecios": "Ver todos los precios",
+      "probar": "Probar con datos de ejemplo",
+      "vacio": "Marca al menos un módulo para ver el plan."
+    },
+    "ajustes": [
+      {
+        "id": "limpieza",
+        "titulo": "Limpieza por centros",
+        "texto": "Fichaje, descansos, cuadrantes, ausencias y cierre de nómina.",
+        "modulos": [
+          "fichaje",
+          "pausas",
+          "cuadrantes",
+          "ausencias",
+          "nomina"
+        ]
+      },
+      {
+        "id": "vigilancia",
+        "titulo": "Vigilancia y rondas",
+        "texto": "Fichaje sin cobertura y rondas por puntos de control.",
+        "modulos": [
+          "fichaje",
+          "sin-red",
+          "rondas"
+        ]
+      },
+      {
+        "id": "mantenimiento",
+        "titulo": "Mantenimiento de inmuebles",
+        "texto": "Visitas con parte, activos y fichaje en el sitio.",
+        "modulos": [
+          "fichaje",
+          "sin-red",
+          "partes",
+          "activos"
+        ]
+      },
+      {
+        "id": "hosteleria",
+        "titulo": "Hostelería con turnos",
+        "texto": "Fichaje en el centro, cuadrantes y ausencias.",
+        "modulos": [
+          "fichaje",
+          "cuadrantes",
+          "ausencias",
+          "nomina"
+        ]
+      },
+      {
+        "id": "profesionales",
+        "titulo": "Servicios profesionales",
+        "texto": "Horas por cliente, visitas con firma y rentabilidad.",
+        "modulos": [
+          "fichaje",
+          "partes",
+          "rentabilidad"
+        ]
+      },
+      {
+        "id": "solo",
+        "titulo": "Solo registro de jornada",
+        "texto": "Lo mínimo para cumplir y tener la prueba.",
+        "modulos": [
+          "fichaje",
+          "sin-red"
+        ]
+      }
     ]
   },
   "producto": {

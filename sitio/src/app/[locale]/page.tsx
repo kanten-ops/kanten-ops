@@ -9,12 +9,13 @@ import Recorrido from "../../componentes/Recorrido";
 import Contador from "../../componentes/Contador";
 import CadenaDemo from "../../componentes/CadenaDemo";
 import Repetir from "../../componentes/Repetir";
+import Configurador from "../../componentes/ConfiguradorCarga";
 import { LlamadaDemo } from "../../componentes/Bloques";
 import { Icono } from "../../componentes/Iconos";
 import { alterar, encadenar } from "../../lib/cadena";
 import { marca, mensajes, ruta } from "../../lib/i18n";
 import { metaPagina } from "../../lib/seo";
-import { euros, precios } from "../../lib/precios";
+import { precios } from "../../lib/precios";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -206,26 +207,17 @@ export default async function Inicio({ params }: P) {
       <section className="seccion" aria-labelledby="precios">
         <div className="contenedor">
           <div className="cabeza-seccion partida">
-            <h2 id="precios">{i.preciosTitulo}</h2>
-            <p>{i.preciosTexto}</p>
+            <h2 id="precios">{i.configuradorTitulo}</h2>
+            <p>{i.configuradorTexto}</p>
           </div>
-          <div className="rejilla r4 precios-resumen">
-            {precios.planes.map((p) => (
-              <div className="precio-base" key={p.id}>
-                <h3 style={{ margin: 0 }}>{p.nombre}</h3>
-                <p className="precio-cifra" style={{ margin: 0, fontSize: "clamp(2.2rem, 1.6rem + 1.6vw, 3rem)" }}>
-                  {p.precioTrabajadorMes === 0 ? "0 €" : euros(p.precioTrabajadorMes, 2)}
-                  <small>{p.precioTrabajadorMes === 0 ? `hasta ${"trabajadoresMax" in p ? p.trabajadoresMax : ""} trabajadores` : i.porTrabajador}</small>
-                </p>
-                <p style={{ margin: 0, color: "var(--texto-2)" }}>{p.resumen}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-5">
-            <Link className="enlace-flecha" href={ruta(locale, "precios")}>
-              {i.preciosVer}
-            </Link>
-          </p>
+          <Configurador
+            planes={precios.planes.map((p) => ({ id: p.id, nombre: p.nombre, precioTrabajadorMes: p.precioTrabajadorMes, minimoMes: (precios.minimoMes as Record<string, number>)[p.id] ?? 0, incluye: p.incluye, ...("trabajadoresMax" in p ? { trabajadoresMax: p.trabajadoresMax } : {}) }))}
+            modulos={m.producto.modulos.map((x) => ({ id: x.id, titulo: x.titulo, plan: x.plan }))}
+            ajustes={i.ajustes}
+            t={i.configurador}
+            hrefPrecios={ruta(locale, "precios")}
+            hrefDemo={ruta(locale, "demo")}
+          />
         </div>
       </section>
 

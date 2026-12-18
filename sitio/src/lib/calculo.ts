@@ -57,3 +57,7 @@ export function calcular(d: DatosCalculo, planId: string, modalidadId: string, t
   };
 }
 
+
+/** Total de un mes con pago mensual y sin complementos: la misma cuenta que `calcular` para ese caso, sin cargar todos los datos. Una prueba comprueba que coinciden. */
+export const totalMensual = (p: { precioTrabajadorMes: number; minimoMes: number }, n: number) =>
+  Math.max(p.minimoMes * 100, Math.round(p.precioTrabajadorMes * 100) * Math.max(1, Math.round(n))) / 100;

@@ -243,3 +243,15 @@ test("contraste AA del texto sobre la banda de aviso (aviso de contacto pendient
     }
   }
 });
+
+test("el configurador del inicio calcula igual que calcular() con pago mensual", async () => {
+  const datos = JSON.parse(readFileSync(new URL("../src/datos/precios.json", import.meta.url), "utf8"));
+  const { calcular, totalMensual } = await import("../src/lib/calculo.ts");
+  for (const p of datos.planes.filter((x) => x.id !== "gratis")) {
+    for (let n = 1; n <= 200; n++) {
+      const a = calcular(datos, p.id, "mensual", n, []).total;
+      const b = totalMensual({ precioTrabajadorMes: p.precioTrabajadorMes, minimoMes: datos.minimoMes[p.id] }, n);
+      assert.equal(b, a, `${p.id} con ${n} trabajadores`);
+    }
+  }
+});
