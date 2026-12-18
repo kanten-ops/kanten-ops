@@ -3,7 +3,8 @@
 import Link from "./Enlace";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Icono, Simbolo, type NombreIcono } from "./Iconos";
+import { Icono, type NombreIcono } from "./Iconos";
+import { LogoTipo } from "./Logotipo";
 
 type Item = { titulo: string; desc: string; href: string };
 type Grupo = { id: string; titulo: string; items: Item[]; iconos: NombreIcono[]; columnas?: boolean };
@@ -24,10 +25,7 @@ function enlace(idioma: string, href: string) {
 export function Logo({ idioma, marca, inicio }: { idioma: string; marca: DatosCabecera["marca"]; inicio: string }) {
   return (
     <Link href={`/${idioma}/`} className="logo" aria-label={`${marca.nombre} ${marca.sufijo}, ${inicio}`}>
-      <Simbolo />
-      <span>
-        {marca.nombre} <span className="sufijo">{marca.sufijo}</span>
-      </span>
+      <LogoTipo titulo={`${marca.nombre} ${marca.sufijo}`.trim()} />
     </Link>
   );
 }

@@ -104,6 +104,17 @@ writeFileSync(
   JSON.stringify({ claro: variablesClaro, oscuro: variablesOscuro, minimos: tokens.contraste_minimos }, null, 2) + "\n",
 );
 
+// Logotipo del propietario: las formas se escriben una vez en un sprite SVG que las páginas referencian con <use>.
+const logo = JSON.parse(readFileSync(join(IDENTIDAD, "build", "logo_propietario.json"), "utf8"));
+const sy = logo.simbolo.y, sw = logo.simbolo.w, sh = logo.simbolo.h, tx1 = logo.texto.x1;
+const marcas = `<path fill="#459A0F" d="${logo.plate}"/><path fill="#FFFFFF" d="${logo.slash}"/><path fill="#EDFE00" d="${logo.dot}"/>`;
+mkdirSync(join(SITIO, "public", "marca"), { recursive: true });
+writeFileSync(
+  join(SITIO, "public", "marca", "logotipo.svg"),
+  `<svg xmlns="http://www.w3.org/2000/svg"><symbol id="simbolo" viewBox="0 ${sy} ${sw} ${sh}">${marcas}</symbol>` +
+    `<symbol id="logotipo" viewBox="0 ${sy} ${tx1} ${sh}">${marcas}<path fill="currentColor" d="${logo.texto.d}"/></symbol></svg>\n`,
+);
+
 const fuentes = [
   ["@fontsource/inter/files/inter-latin-400-normal.woff2", "inter-400.woff2"],
   ["@fontsource/inter/files/inter-latin-600-normal.woff2", "inter-600.woff2"],

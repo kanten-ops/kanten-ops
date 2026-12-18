@@ -43,25 +43,57 @@ def text_path(text, fpath, cap_h, x, y, tracking=-0.005):
         prev = ch
     return ' '.join(d), cx - x - tracking * fs
 
+# Geometría del logotipo del propietario (OpskrOn_logotipos_propietario.svg): placa, trazo y punto tal como
+# los dibujó, sin retocar su forma, y el texto «Opskron» (Inter Tight 700 para la O y 500 para el resto)
+# convertido a trazos. Aquí solo se cambian los colores. Ver logo_propietario.json.
+G = json.load(open(os.path.join(HERE, 'logo_propietario.json'), encoding='utf-8'))
+SY = G['simbolo']['y']; SS = G['simbolo']['w']
+TX0 = G['texto']['x0']; TX1 = G['texto']['x1']; TY0 = G['texto']['y0']; TY1 = G['texto']['y1']
+
+def _dot_color(plate, mark, dot_color):
+    """Sobre placa verde con marca blanca el punto es lima, como en el logotipo del propietario."""
+    if dot_color:
+        return dot_color
+    if mark and mark.upper() == '#FFFFFF' and plate.upper() in (C['green'].upper(), C['teal'].upper(), C['green2'].upper()):
+        return C['lime'] if plate.upper() != C['green2'].upper() else mark
+    return mark
+
+def _placa(plate):
+    # En los usos antiguos la placa se pedía con el color de texto de la marca; la placa del logotipo es el verde de relleno.
+    return C['green'] if plate.upper() == C['teal'].upper() else plate
+
 def symbol_inner(plate, mark, simple=False, mask_id='m', dot_color=None):
-    """Símbolo en lienzo 64x64. plate/mark son colores. mark=None -> marcas recortadas (monocromo).
-    dot_color pinta el punto con otro color (el lima del logotipo nuevo); si falta, usa el de la marca."""
-    r = 14
-    dot = '<circle cx="17.5" cy="36.5" r="%s"%s/>' % ('7.4' if simple else '6.6', (' fill="%s" stroke="none"' % dot_color) if dot_color and mark else '')
-    sw = 10 if simple else 9
-    stroke = '<path d="M28.5 45.5 L47.5 19.5" fill="none" stroke-width="%d" stroke-linecap="round"/>' % sw
+    """Símbolo en lienzo 64x64 con la forma del propietario. mark=None -> trazo y punto recortados (monocromo)."""
+    k = 64 / SS
+    T = 'scale(%s) translate(0 %s)' % (fmt(k), fmt(-SY))
+    plate = _placa(plate)
     if mark is None:
-        return ('<mask id="%s"><rect width="64" height="64" fill="#fff"/><g fill="#000" stroke="#000">%s%s</g></mask>'
-                '<rect width="64" height="64" rx="%d" fill="%s" mask="url(#%s)"/>') % (mask_id, dot, stroke, r, plate, mask_id)
-    return ('<rect width="64" height="64" rx="%d" fill="%s"/><g fill="%s" stroke="%s">%s%s</g>'
-            % (r, plate, mark, mark, dot, stroke))
+        return ('<mask id="%s" maskUnits="userSpaceOnUse" x="0" y="%s" width="%s" height="%s"><rect x="0" y="%s" width="%s" height="%s" fill="#fff"/>'
+                '<path d="%s" fill="#000"/><path d="%s" fill="#000"/></mask>'
+                '<g transform="%s"><path fill="%s" d="%s" mask="url(#%s)"/></g>') % (
+            mask_id, fmt(SY), fmt(SS), fmt(SS), fmt(SY), fmt(SS), fmt(SS), G['slash'], G['dot'], T, plate, G['plate'], mask_id)
+    return ('<g transform="%s"><path fill="%s" d="%s"/><path fill="%s" d="%s"/><path fill="%s" d="%s"/></g>'
+            % (T, plate, G['plate'], mark, G['slash'], _dot_color(plate, mark, dot_color), G['dot']))
 
 def wordmark(color_a, color_b, cap_h, x, y):
-    n, s = CFG['nombre'], CFG['sufijo']
-    d1, w1 = text_path(n, CFG['fuente_wordmark_negrita'], cap_h, x, y)
-    sp = cap_h * 0.38
-    d2, w2 = text_path(s, CFG['fuente_wordmark_media'], cap_h, x + w1 + sp, y)
-    return ('<path fill="%s" d="%s"/><path fill="%s" d="%s"/>' % (color_a, d1, color_b, d2)), w1 + sp + w2
+    raise NotImplementedError('El texto del logotipo es el del propietario: usa lockup_h o lockup_v.')
+
+def lockup_h(plate, mark, wa, wb, mid='m', dot=None):
+    """Logotipo horizontal: la misma proporción del propietario, con el símbolo a 64 de alto."""
+    k = 64 / SS
+    texto = '<g transform="scale(%s) translate(0 %s)"><path fill="%s" d="%s"/></g>' % (fmt(k), fmt(-SY), wa, G['texto']['d'])
+    return TX1 * k, 64, symbol_inner(plate, mark, mask_id=mid, dot_color=dot) + texto
+
+def lockup_v(plate, mark, wa, wb, mid='m', dot=None):
+    """Logotipo vertical: el símbolo centrado sobre el texto, con los mismos elementos."""
+    kv = 0.30
+    tw = (TX1 - TX0) * kv; th = (TY1 - TY0) * kv
+    S = 88; gap = 16
+    W = max(tw, S)
+    sym = '<g transform="translate(%s 0) scale(%s)">%s</g>' % (fmt((W - S) / 2), fmt(S / 64), symbol_inner(plate, mark, mask_id=mid, dot_color=dot))
+    texto = '<g transform="translate(%s %s) scale(%s)"><path fill="%s" d="%s"/></g>' % (
+        fmt((W - tw) / 2 - TX0 * kv), fmt(S + gap - TY0 * kv), fmt(kv), wa, G['texto']['d'])
+    return W, S + gap + th, sym + texto
 
 def svg(w, h, inner, title, extra=''):
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %s %s" width="%s" height="%s" role="img" aria-label="%s"%s>'
@@ -69,21 +101,6 @@ def svg(w, h, inner, title, extra=''):
 
 def fmt(v):
     return ('%.2f' % v).rstrip('0').rstrip('.')
-
-def lockup_h(plate, mark, wa, wb, mid='m', dot=None):
-    cap = 29
-    wm, ww = wordmark(wa, wb, cap, 64 + 17, 32 + cap / 2)
-    W = 64 + 17 + ww
-    return W, 64, symbol_inner(plate, mark, mask_id=mid, dot_color=dot) + wm
-
-def lockup_v(plate, mark, wa, wb, mid='m', dot=None):
-    S = 1.25; cap = 21
-    # medir ancho
-    _, ww = wordmark(wa, wb, cap, 0, 0)
-    W = max(64 * S, ww)
-    wm, _ = wordmark(wa, wb, cap, (W - ww) / 2, 64 * S + 18 + cap)
-    sym = '<g transform="translate(%s 0) scale(%s)">%s</g>' % (fmt((W - 64 * S) / 2), S, symbol_inner(plate, mark, mask_id=mid, dot_color=dot))
-    return W, 64 * S + 18 + cap * 1.32, sym + wm
 
 def full_name():
     return CFG['nombre'] + ' ' + CFG['sufijo']

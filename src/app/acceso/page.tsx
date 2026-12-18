@@ -11,12 +11,12 @@ import type { MiAcceso } from "@/acceso/tipos";
 import { aErrorApi } from "@/lib/api";
 import { destinoPorRol } from "@/lib/rutas";
 import { useSesion } from "@/lib/sesion";
+import { LogoTipo } from "@/componentes/marca/Logo";
 
 function Marca() {
   return (
     <div className="marca">
-      <span className="marca-logo" aria-hidden="true">K</span>
-      <span>OpskrOn</span>
+      <LogoTipo />
     </div>
   );
 }

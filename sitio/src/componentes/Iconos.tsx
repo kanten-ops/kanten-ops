@@ -63,15 +63,4 @@ export function Icono({ nombre, ...props }: { nombre: NombreIcono } & SVGProps<S
   );
 }
 
-// Símbolo de la marca, tomado de docs/presentacion/identidad/assets/svg/simbolo.svg.
-export function Simbolo(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" {...props}>
-      <rect width="64" height="64" rx="14" fill="#459A0F" />
-      <circle cx="17.5" cy="36.5" r="6.6" fill="#EDFE00" />
-      <g fill="#FFFFFF" stroke="#FFFFFF">
-        <path d="M28.5 45.5 L47.5 19.5" fill="none" strokeWidth="9" strokeLinecap="round" />
-      </g>
-    </svg>
-  );
-}
+export { Simbolo } from "./Logotipo";

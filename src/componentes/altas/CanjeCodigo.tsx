@@ -10,12 +10,12 @@ import { ERRORES_CODIGO } from "@/altas/textos";
 import { aErrorApi } from "@/lib/api";
 import { configuracionSupabase } from "@/lib/supabase";
 import { useSesion } from "@/lib/sesion";
+import { LogoTipo } from "@/componentes/marca/Logo";
 
 function Marca() {
   return (
     <div className="marca">
-      <span className="marca-logo" aria-hidden="true">K</span>
-      <span>OpskrOn</span>
+      <LogoTipo />
     </div>
   );
 }

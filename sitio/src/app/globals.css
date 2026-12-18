@@ -154,7 +154,7 @@ table { font-variant-numeric: tabular-nums; }
 }
 .cabecera-fila { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: var(--esp-4); }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--h-texto, var(--tinta)); font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.03em; }
-.logo svg { width: 34px; height: 34px; flex: none; }
+.logo svg { height: 36px; width: auto; aspect-ratio: 671.452 / 147.4034; flex: none; }
 .logo .sufijo { font-weight: 500; }
 .logo > span { white-space: nowrap; }
 .nav-escritorio { display: none; }
