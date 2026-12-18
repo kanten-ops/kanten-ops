@@ -229,8 +229,8 @@
         "texto": "es lo que pagas por un año con la modalidad anual"
       }
     ],
-    "recorridoTitulo": "Un recorrido por la aplicación",
-    "recorridoTexto": "Son capturas reales de la consola y del móvil, con una empresa de limpieza ficticia. Pulsa una pestaña o deja que avance sola.",
+    "recorridoTitulo": "Tres bloques sobre un mismo registro",
+    "recorridoTexto": "Cada bloque se suma al anterior y coincide con un plan. Son capturas reales de la consola y del móvil, con una empresa de limpieza ficticia. Pulsa una pestaña o deja que avance sola.",
     "recorridoAria": "Pantallas de la aplicación",
     "recorridoVer": "Ver este módulo",
     "recorridoPausa": "Pausar el recorrido automático",
@@ -242,7 +242,8 @@
         "titulo": "Fichar con un toque, con la prueba que cada empresa decide",
         "texto": "Cada sede elige qué métodos acepta, si pide foto o firma y si debe estar dentro de su zona. El trabajador recibe un recibo con código al fichar.",
         "imagen": "fichaje-politica",
-        "alt": "Pantalla de política de fichaje: métodos aceptados, foto, firma, rotación del código QR y PIN"
+        "alt": "Pantalla de política de fichaje: métodos aceptados, foto, firma, rotación del código QR y PIN",
+        "familia": "presencia"
       },
       {
         "id": "cuadrantes",
@@ -250,7 +251,8 @@
         "titulo": "La semana de todos en una sola rejilla",
         "texto": "Turnos por persona y puesto, huecos por cubrir y reglas de descanso. Al publicar, cada trabajador ve su turno en el móvil.",
         "imagen": "cuadrante",
-        "alt": "Cuadrante semanal con turnos de limpieza por persona"
+        "alt": "Cuadrante semanal con turnos de limpieza por persona",
+        "familia": "planificacion"
       },
       {
         "id": "ausencias",
@@ -258,7 +260,8 @@
         "titulo": "Saldos de vacaciones y permisos al día",
         "texto": "Cada persona tiene su saldo, con lo acreditado, lo tomado y lo planificado. Las solicitudes se aprueban desde la consola.",
         "imagen": "ausencias",
-        "alt": "Pantalla de ausencias con el saldo de vacaciones de cada persona"
+        "alt": "Pantalla de ausencias con el saldo de vacaciones de cada persona",
+        "familia": "planificacion"
       },
       {
         "id": "nomina",
@@ -266,7 +269,8 @@
         "titulo": "Las variables del mes, listas para tu gestoría",
         "texto": "Horas ordinarias, extra, nocturnas y festivas por persona, con el perfil de exportación que tu gestoría prefiera.",
         "imagen": "nomina-variables",
-        "alt": "Variables de nómina por persona y exportación a la gestoría"
+        "alt": "Variables de nómina por persona y exportación a la gestoría",
+        "familia": "planificacion"
       },
       {
         "id": "rondas",
@@ -274,7 +278,8 @@
         "titulo": "Informes de ronda que el cliente puede comprobar",
         "texto": "Cada lectura de un punto de control queda en el libro. El informe lleva una huella y un enlace de solo lectura.",
         "imagen": "rondas-informe",
-        "alt": "Informe de una ronda de vigilancia con cumplimiento, lecturas y verificación de la huella"
+        "alt": "Informe de una ronda de vigilancia con cumplimiento, lecturas y verificación de la huella",
+        "familia": "campo"
       },
       {
         "id": "activos",
@@ -282,7 +287,8 @@
         "titulo": "Inventario, préstamos y partes de avería",
         "texto": "Cada herramienta tiene su código QR. Se anota quién la lleva, quién la devuelve y qué se rompió.",
         "imagen": "activos-inventario",
-        "alt": "Inventario de herramientas y maquinaria con estado y ubicación"
+        "alt": "Inventario de herramientas y maquinaria con estado y ubicación",
+        "familia": "campo"
       },
       {
         "id": "partes",
@@ -290,7 +296,8 @@
         "titulo": "La agenda de visitas por cliente e inmueble",
         "texto": "Programación recurrente, ruta del día en el móvil y un informe final con fotos, tareas y firma del cliente.",
         "imagen": "visitas-agenda",
-        "alt": "Agenda de visitas programadas por inmueble, servicio y técnico"
+        "alt": "Agenda de visitas programadas por inmueble, servicio y técnico",
+        "familia": "campo"
       },
       {
         "id": "rentabilidad",
@@ -298,7 +305,8 @@
         "titulo": "Cuánto cuesta y cuánto factura cada cliente",
         "texto": "Las horas fichadas se imputan a cada servicio. Con el coste por hora y lo facturado, ves el margen.",
         "imagen": "rentabilidad",
-        "alt": "Informe de rentabilidad por cliente con horas, coste de personal, ingreso y margen"
+        "alt": "Informe de rentabilidad por cliente con horas, coste de personal, ingreso y margen",
+        "familia": "campo"
       }
     ],
     "sectoresTitulo": "Pensado para servicios de campo",
@@ -407,7 +415,27 @@
     "cadenaMal": "La ronda tiene otra huella y la incidencia ya no encaja con ella. Para ocultarlo habría que reescribir todos los eventos posteriores, y la copia del verificador seguiría sin coincidir.",
     "cadenaCambio": "cambió",
     "cadenaNoEncaja": "no encaja",
-    "cadenaNota": "Demostración con huellas SHA-256 calculadas al compilar esta página y recortadas a 8 caracteres. En el producto las calcula el servidor."
+    "cadenaNota": "Demostración con huellas SHA-256 calculadas al compilar esta página y recortadas a 8 caracteres. En el producto las calcula el servidor.",
+    "familias": [
+      {
+        "id": "presencia",
+        "titulo": "Presencia y jornada",
+        "plan": "Plan Esencial",
+        "texto": "El registro de entrada y salida con la prueba que cada sede decide, también sin red."
+      },
+      {
+        "id": "planificacion",
+        "titulo": "Planificación y cobertura",
+        "plan": "Desde el plan Profesional",
+        "texto": "Cuadrantes, ausencias y cierre de nómina sobre el mismo registro."
+      },
+      {
+        "id": "campo",
+        "titulo": "Campo y prueba al cliente",
+        "plan": "Plan Completo",
+        "texto": "Rondas, activos y partes de visita que dejan constancia ante quien contrata el servicio."
+      }
+    ]
   },
   "producto": {
     "titulo": "Producto",
@@ -706,7 +734,7 @@
     "modalidadesTitulo": "Cómo pagas",
     "modalidadesTexto": "La modalidad mensual tiene permanencia y no incluye instalación. Las prepagadas ahorran dinero y llevan la instalación incluida.",
     "pagas": "pagas {pagados} de {cubiertos} meses",
-    "permanencia": "Permanencia de {meses} meses en {plan}.",
+    "permanencia": "Contrato mínimo de {meses} meses.",
     "instalacionTitulo": "Instalación",
     "instalacionTexto": "El alta en autoservicio no cuesta nada. Con el pago anual la instalación guiada va incluida, y con el pago trienal van incluidas la guiada y la completa. Con la modalidad mensual no hay instalación de pago.",
     "incluidaEn": "Incluida con el pago {modalidades}.",
@@ -741,7 +769,6 @@
     "porTrabajadorSufijo": "por trabajador y mes",
     "unico": "Instalación, pago único:",
     "ajuste": "Incluye {importe} para llegar a la facturación mínima.",
-    "permanencia": "Contrato mínimo de {meses} meses.",
     "ejemploTexto": "Una empresa con {trabajadores} trabajadores en el plan {plan} con modalidad mensual paga {total} al mes, es decir, {porTrabajador} por trabajador.",
     "notas": [
       "El plan Gratis admite hasta 5 trabajadores activos y 1 centro, con las funciones del plan Esencial y las fotos de fichaje conservadas 90 días.",

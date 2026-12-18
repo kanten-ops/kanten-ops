@@ -79,7 +79,7 @@ export default async function Inicio({ params }: P) {
             <h2 id="recorrido">{i.recorridoTitulo}</h2>
             <p>{i.recorridoTexto}</p>
           </div>
-          <Recorrido pasos={i.recorrido} t={{ aria: i.recorridoAria, ver: i.recorridoVer, pausa: i.recorridoPausa, seguir: i.recorridoSeguir }} href={ruta(locale, "producto")} />
+          <Recorrido pasos={i.recorrido} familias={i.familias} t={{ aria: i.recorridoAria, ver: i.recorridoVer, pausa: i.recorridoPausa, seguir: i.recorridoSeguir }} href={ruta(locale, "producto")} />
         </div>
       </section>
 

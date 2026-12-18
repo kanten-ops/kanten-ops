@@ -3,13 +3,14 @@ import Link from "./Enlace";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Captura from "./Captura";
 
-export type PasoRecorrido = { id: string; pestana: string; titulo: string; texto: string; imagen: string; alt: string };
+export type PasoRecorrido = { id: string; pestana: string; titulo: string; texto: string; imagen: string; alt: string; familia?: string };
+export type FamiliaRecorrido = { id: string; titulo: string; plan: string; texto: string };
 export type TextosRecorrido = { aria: string; ver: string; pausa: string; seguir: string };
 
 // Recorrido de pantallas del producto: pestañas con teclado (flechas, inicio y fin) y avance
 // automático cada 6 s mientras la sección está a la vista. Se detiene al usar el ratón, el foco o una
 // pestaña, y no arranca con movimiento reducido. Sin JavaScript se ve la primera pantalla y los enlaces.
-export default function Recorrido({ pasos, t, href }: { pasos: PasoRecorrido[]; t: TextosRecorrido; href: string }) {
+export default function Recorrido({ pasos, t, href, familias }: { pasos: PasoRecorrido[]; t: TextosRecorrido; href: string; familias?: FamiliaRecorrido[] }) {
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(false);
   const [pausado, setPausado] = useState(false);
@@ -52,20 +53,34 @@ export default function Recorrido({ pasos, t, href }: { pasos: PasoRecorrido[]; 
   return (
     <div className="recorrido" ref={raiz} onMouseEnter={() => setPausado(true)} onFocus={() => setPausado(true)}>
       <div className="recorrido-pestanas" role="tablist" aria-label={t.aria} onKeyDown={tecla}>
-        {pasos.map((p, n) => (
-          <button
-            key={p.id}
-            id={`rec-p-${n}`}
-            role="tab"
-            type="button"
-            aria-selected={n === i}
-            aria-controls="rec-panel"
-            tabIndex={n === i ? 0 : -1}
-            className="recorrido-pestana"
-            onClick={() => elegir(n)}
-          >
-            {p.pestana}
-          </button>
+        {(familias && familias.length ? familias : [{ id: "todo", titulo: "", plan: "", texto: "" }]).map((f) => (
+          <div key={f.id} role="presentation" className="recorrido-familia">
+            {f.titulo ? (
+              <p className="recorrido-familia-cabeza" role="presentation">
+                <strong>{f.titulo}</strong> <span>{f.plan}</span>
+              </p>
+            ) : null}
+            {f.texto ? <p className="recorrido-familia-texto" role="presentation">{f.texto}</p> : null}
+            <div role="presentation" className="recorrido-grupo">
+              {pasos.map((p, n) =>
+                !f.titulo || p.familia === f.id ? (
+                  <button
+                    key={p.id}
+                    id={`rec-p-${n}`}
+                    role="tab"
+                    type="button"
+                    aria-selected={n === i}
+                    aria-controls="rec-panel"
+                    tabIndex={n === i ? 0 : -1}
+                    className="recorrido-pestana"
+                    onClick={() => elegir(n)}
+                  >
+                    {p.pestana}
+                  </button>
+                ) : null,
+              )}
+            </div>
+          </div>
         ))}
         {auto ? (
           <button type="button" className="boton-texto recorrido-pausa" onClick={() => setPausado((p) => !p)}>
