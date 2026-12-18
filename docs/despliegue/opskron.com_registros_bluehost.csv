@@ -1,0 +1,5 @@
+Tipo,Host,Valor,TTL,Para qué sirve
+A,@,216.150.1.1,3600,Sitio público (raíz)
+A,@,216.150.16.1,3600,Sitio público (raíz, segunda IP)
+CNAME,www,37672e88ab770331.vercel-dns-016.com.,3600,www redirige a opskron.com
+CNAME,app,8be9b64b3ab1e232.vercel-dns-016.com.,3600,Aplicación

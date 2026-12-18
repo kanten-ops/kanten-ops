@@ -1,0 +1,18 @@
+; Zona DNS de opskron.com para apuntar el dominio a Vercel (equipo VisualizaStudio).
+; Valores leídos de Vercel el 18-12-2026 con get_domain_config (V).
+; NO incluye los registros de correo (MX, SPF, DKIM): Bluehost los crea al activar el correo
+; y no se inventan aquí. Si ya existen en la zona, déjelos como están.
+; Antes de añadir estos registros, borre en Bluehost el registro A de la raíz (@) y el
+; CNAME de www que Bluehost crea por defecto, porque chocan con los de Vercel.
+$ORIGIN opskron.com.
+$TTL 3600
+
+; Sitio público (proyecto kanten-ops). Vercel recomienda estas dos IP para la raíz.
+@     3600 IN A      216.150.1.1
+@     3600 IN A      216.150.16.1
+
+; www redirige a opskron.com (308), configurado en Vercel.
+www   3600 IN CNAME  37672e88ab770331.vercel-dns-016.com.
+
+; Aplicación (proyecto kanten-ops-app).
+app   3600 IN CNAME  8be9b64b3ab1e232.vercel-dns-016.com.
