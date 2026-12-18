@@ -8,7 +8,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 58,
-  "prompt": "Photorealistic photograph of a weatherproof grey NFC plate in a robust enclosure mounted on a post beside a staff gate of a building, overcast daylight, a hand holding a smartphone toward it, shallow depth of field, no readable text, no face"
+  "prompt": "Photorealistic photograph of a weatherproof grey NFC plate in a robust enclosure mounted on a post beside a staff gate of a building, overcast daylight, a hand holding a smartphone toward it, shallow depth of field, no readable text, no face",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-small-nfc-tag-KLpEqrNkqp.webp",
@@ -19,7 +20,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 55,
-  "prompt": "Photorealistic close-up photograph of a small NFC tag inside a clear tamper-resistant cover screwed to a painted wall, tiny security screws visible, a cleaning trolley blurred in the background, shallow depth of field, no readable text, no people"
+  "prompt": "Photorealistic close-up photograph of a small NFC tag inside a clear tamper-resistant cover screwed to a painted wall, tiny security screws visible, a cleaning trolley blurred in the background, shallow depth of field, no readable text, no people",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-round-white-nfc-tag-mounted-nVsiAWGYQD.webp",
@@ -30,7 +32,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 36,
-  "prompt": "Photorealistic close-up photograph of a round white NFC tag mounted on a thin plastic spacer on a grey metal cabinet door, a smartphone approaching it from the side, shallow depth of field, industrial interior, no readable text, no face"
+  "prompt": "Photorealistic close-up photograph of a round white NFC tag mounted on a thin plastic spacer on a grey metal cabinet door, a smartphone approaching it from the side, shallow depth of field, industrial interior, no readable text, no face",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-photorealistic-top-down-flat-lay-xSBHkLXjfW.webp",
@@ -41,7 +44,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 64,
-  "prompt": "Photorealistic top-down flat lay on a light grey workbench of an NFC installation kit: a USB card reader with cable, several round white NFC discs and small square NFC tags, double-sided adhesive foam pads, alcohol cleaning wipes, a tape measure, a small screwdriver, tamper-evident clear covers and a laptop edge, even soft light, no readable text"
+  "prompt": "Photorealistic top-down flat lay on a light grey workbench of an NFC installation kit: a USB card reader with cable, several round white NFC discs and small square NFC tags, double-sided adhesive foam pads, alcohol cleaning wipes, a tape measure, a small screwdriver, tamper-evident clear covers and a laptop edge, even soft light, no readable text",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-technician-s-hands-in-work-gloves-pressing-rgXFKj7xtc.webp",
@@ -52,7 +56,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 43,
-  "prompt": "Photorealistic photograph of a technician's hands in work gloves pressing a small round white NFC plate onto a painted office wall at shoulder height, a tape measure hooked on their belt, natural light, shallow depth of field, face not visible, no readable text"
+  "prompt": "Photorealistic photograph of a technician's hands in work gloves pressing a small round white NFC plate onto a painted office wall at shoulder height, a tape measure hooked on their belt, natural light, shallow depth of field, face not visible, no readable text",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-technician-in-work-clothes-holding-a-tablet-Lw8bWYjswO.webp",
@@ -63,7 +68,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 70,
-  "prompt": "Photorealistic photograph of a technician in work clothes holding a tablet next to a rooftop air handling unit with a small NFC tag on its panel, tools on the unit, overcast daylight, shallow depth of field, face not visible, no readable text"
+  "prompt": "Photorealistic photograph of a technician in work clothes holding a tablet next to a rooftop air handling unit with a small NFC tag on its panel, tools on the unit, overcast daylight, shallow depth of field, face not visible, no readable text",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-long-office-corridor-WDgRHFscXe.webp",
@@ -74,7 +80,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 47,
-  "prompt": "Photorealistic photograph of a long office corridor with small square NFC tags mounted on the wall at hand height at regular intervals, a smartphone held next to one of the tags, soft daylight, shallow depth of field, no readable text, no face"
+  "prompt": "Photorealistic photograph of a long office corridor with small square NFC tags mounted on the wall at hand height at regular intervals, a smartphone held next to one of the tags, soft daylight, shallow depth of field, no readable text, no face",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-wall-mounted-android-time-79fjpcRJAL.webp",
@@ -85,7 +92,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 57,
-  "prompt": "Photorealistic photograph of a wall-mounted Android time and attendance terminal with a small touchscreen, a numeric keypad and an NFC reader area at a building entrance, a hand holding a white plastic access card toward the reader, shallow depth of field, no text, no face"
+  "prompt": "Photorealistic photograph of a wall-mounted Android time and attendance terminal with a small touchscreen, a numeric keypad and an NFC reader area at a building entrance, a hand holding a white plastic access card toward the reader, shallow depth of field, no text, no face",
+  "uso": "retenida: hardware no confirmado en la oferta"
  },
  {
   "archivo": "foto-hand-in-a-work-sleeve-holding-gOmkTGDSXO.webp",
@@ -96,7 +104,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 64,
-  "prompt": "Photorealistic close-up photograph of a hand in a work sleeve holding a modern smartphone against a small round white NFC plate mounted on a painted wall beside an office door, natural light, shallow depth of field, no text, no face"
+  "prompt": "Photorealistic close-up photograph of a hand in a work sleeve holding a modern smartphone against a small round white NFC plate mounted on a painted wall beside an office door, natural light, shallow depth of field, no text, no face",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "ilus-sales-dossier-cover-illustration-kseux8d16B.webp",
@@ -107,7 +116,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 87,
-  "prompt": "Sales dossier cover illustration, isometric flat vector at 30 degrees with soft shadows, light grey pale background, no nature, no people, no text. In the foreground a modern smartphone, a flat round NFC disc on a small wall plate and a ruggedized Android handheld in a black rubber bumper with a scanner window on top, no card slot, no paper receipt, no keypad. Behind them a cluster of varied buildings (office, clinic, school, warehouse, hotel) connected by thin glowing lines to a central secure server cube with a shield. Empty space on the left for a title. Palette teal, navy and grey."
+  "prompt": "Sales dossier cover illustration, isometric flat vector at 30 degrees with soft shadows, light grey pale background, no nature, no people, no text. In the foreground a modern smartphone, a flat round NFC disc on a small wall plate and a ruggedized Android handheld in a black rubber bumper with a scanner window on top, no card slot, no paper receipt, no keypad. Behind them a cluster of varied buildings (office, clinic, school, warehouse, hotel) connected by thin glowing lines to a central secure server cube with a shield. Empty space on the left for a title. Palette teal, navy and grey.",
+  "uso": "dossier comercial en PDF; en el sitio solo si queda muy profesional"
  },
  {
   "archivo": "ilus-sales-dossier-cover-illustration-p8ynMp1ehw.webp",
@@ -118,7 +128,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 79,
-  "prompt": "Sales dossier cover illustration, isometric flat vector at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. In the foreground a smartphone, a flat round NFC disc on a small plate and a ruggedized handheld terminal, behind them a cluster of varied buildings (office, clinic, school, warehouse, hotel) connected by thin glowing lines to a central secure server cube with a shield, empty space on the left for a title. Palette teal, navy and grey."
+  "prompt": "Sales dossier cover illustration, isometric flat vector at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. In the foreground a smartphone, a flat round NFC disc on a small plate and a ruggedized handheld terminal, behind them a cluster of varied buildings (office, clinic, school, warehouse, hotel) connected by thin glowing lines to a central secure server cube with a shield, empty space on the left for a title. Palette teal, navy and grey.",
+  "uso": "dossier comercial en PDF; en el sitio solo si queda muy profesional"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-DoOzVTnpcl.webp",
@@ -129,7 +140,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 55,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A rooftop air handling unit with a small flat square NFC tag on its panel, a tablet beside it whose screen is a plain flat light teal rectangle, a floating checklist card with ticks, a wrench lying on the panel. Palette teal, navy and grey."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A rooftop air handling unit with a small flat square NFC tag on its panel, a tablet beside it whose screen is a plain flat light teal rectangle, a floating checklist card with ticks, a wrench lying on the panel. Palette teal, navy and grey.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-1lduKF2r4r.webp",
@@ -140,7 +152,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 38,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A straight office corridor with four small flat square NFC tags on the wall at hand height, a smartphone floating next to the second tag, a dotted route line on the floor connecting the four tags, no map pins, the phone screen is a plain flat light teal rectangle. Palette teal, navy and grey."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A straight office corridor with four small flat square NFC tags on the wall at hand height, a smartphone floating next to the second tag, a dotted route line on the floor connecting the four tags, no map pins, the phone screen is a plain flat light teal rectangle. Palette teal, navy and grey.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-MBJGTGMDCm.webp",
@@ -151,7 +164,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 29,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A wall-mounted time and attendance terminal with a small 4 inch screen, a numeric keypad below it and an NFC card reader area marked by a flat rounded square, a plastic personal card approaching the reader, no camera, no silhouette icons, the screen is a plain flat light teal rectangle. Palette teal, navy and grey."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A wall-mounted time and attendance terminal with a small 4 inch screen, a numeric keypad below it and an NFC card reader area marked by a flat rounded square, a plastic personal card approaching the reader, no camera, no silhouette icons, the screen is a plain flat light teal rectangle. Palette teal, navy and grey.",
+  "uso": "retenida: hardware no confirmado en la oferta"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-kseE5ff16B.webp",
@@ -162,7 +176,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 32,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A flat round NFC disc about 40 mm mounted on a small wall plate at shoulder height beside a glass office door, a modern smartphone held one centimeter from the disc by no visible hand, two thin arcs between them, the phone screen is a plain flat light teal rectangle with no content. Palette teal, navy and grey."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A flat round NFC disc about 40 mm mounted on a small wall plate at shoulder height beside a glass office door, a modern smartphone held one centimeter from the disc by no visible hand, two thin arcs between them, the phone screen is a plain flat light teal rectangle with no content. Palette teal, navy and grey.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-patrol-route-a-floor-plan-of-a-building-Xm9cDxjBfo.webp",
@@ -173,7 +188,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 157,
-  "prompt": "Isometric illustration of a patrol route: a floor plan of a building with a dotted path passing through five numbered-free checkpoint pins, small NFC tags on walls, sober, minimal, no people, no text"
+  "prompt": "Isometric illustration of a patrol route: a floor plan of a building with a dotted path passing through five numbered-free checkpoint pins, small NFC tags on walls, sober, minimal, no people, no text",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-technical-illustration-of-a-round-nfc--YMliAveWeC.webp",
@@ -184,7 +200,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 69,
-  "prompt": "Isometric technical illustration of a round NFC plate mounted on a wall beside the glass entrance of a small office building, a smartphone floating next to it with thin concentric waves, sober, minimal, no people, no text"
+  "prompt": "Isometric technical illustration of a round NFC plate mounted on a wall beside the glass entrance of a small office building, a smartphone floating next to it with thin concentric waves, sober, minimal, no people, no text",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-technical-isometric-illustration-of-a-small-roun-DoOzcEfpcl.webp",
@@ -195,7 +212,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 65,
-  "prompt": "Technical isometric illustration of a small round NFC plate mounted on a wall at the entrance of an office building, a smartphone tapping it, thin concentric radio waves, clean vector style, teal and deep navy palette on a pale background, no text, no logos"
+  "prompt": "Technical isometric illustration of a small round NFC plate mounted on a wall at the entrance of an office building, a smartphone tapping it, thin concentric radio waves, clean vector style, teal and deep navy palette on a pale background, no text, no logos",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-fHzouV7CDY.webp",
@@ -206,7 +224,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 57,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, light grey pale background, no floating decorative shapes, no nature, no people, no text, no letters. A tablet on a desk stand whose screen is a plain flat light teal rectangle standing on a desk, and on the wall behind it a large weekly roster board with a grid of colored shift blocks in teal, navy and grey, two blocks being swapped by curved arrows, a small round rest-time gauge beside the board. Palette teal, navy and grey with one orange accent."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, light grey pale background, no floating decorative shapes, no nature, no people, no text, no letters. A tablet on a desk stand whose screen is a plain flat light teal rectangle standing on a desk, and on the wall behind it a large weekly roster board with a grid of colored shift blocks in teal, navy and grey, two blocks being swapped by curved arrows, a small round rest-time gauge beside the board. Palette teal, navy and grey with one orange accent.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-TdwAD4iVNR.webp",
@@ -217,7 +236,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 31,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, light grey pale background, no floating decorative shapes, no nature, no people, no text. A reception counter with a front panel and a worktop, a tablet on a stand on the counter, a printed visitor badge on a lanyard lying beside it, a smartphone leaning against the counter whose screen is a plain flat light teal rectangle, and next to the counter a simple access gate with two plain posts and a swing arm, no camera, no sensors, no person icons. Palette teal, navy and grey."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, light grey pale background, no floating decorative shapes, no nature, no people, no text. A reception counter with a front panel and a worktop, a tablet on a stand on the counter, a printed visitor badge on a lanyard lying beside it, a smartphone leaning against the counter whose screen is a plain flat light teal rectangle, and next to the counter a simple access gate with two plain posts and a swing arm, no camera, no sensors, no person icons. Palette teal, navy and grey.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-Cqn8QVbEEy.webp",
@@ -228,7 +248,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 37,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, light grey pale background, no nature, no people, no text. A modern smartphone with a crossed-out signal icon whose screen is a plain flat light teal rectangle, a stack of three locked event cards above it, a dotted path leading to a separate cloud shape and next to it a separate server rack on the ground. No cone, no warning symbols, no decorations. Palette teal, navy and grey with one small orange accent on the signal icon only."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, light grey pale background, no nature, no people, no text. A modern smartphone with a crossed-out signal icon whose screen is a plain flat light teal rectangle, a stack of three locked event cards above it, a dotted path leading to a separate cloud shape and next to it a separate server rack on the ground. No cone, no warning symbols, no decorations. Palette teal, navy and grey with one small orange accent on the signal icon only.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-Cqnoaf4EEy.webp",
@@ -239,7 +260,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 69,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A small grey local anchor device, a compact box with two antennas and a status light, mounted on the wall of a technical room beside a network switch, a smartphone nearby connecting to it with two thin dotted arcs, the phone screen is a plain flat light teal rectangle. Palette teal, navy and grey."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A small grey local anchor device, a compact box with two antennas and a status light, mounted on the wall of a technical room beside a network switch, a smartphone nearby connecting to it with two thin dotted arcs, the phone screen is a plain flat light teal rectangle. Palette teal, navy and grey.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-6Abw99jiJO.webp",
@@ -250,7 +272,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 37,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text, no letters. A tablet on a desk stand whose screen is a plain flat light teal rectangle, next to a floating weekly roster board with a grid of colored shift blocks, two blocks being swapped by curved arrows. Palette teal, navy and grey with one orange accent."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text, no letters. A tablet on a desk stand whose screen is a plain flat light teal rectangle, next to a floating weekly roster board with a grid of colored shift blocks, two blocks being swapped by curved arrows. Palette teal, navy and grey with one orange accent.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-VX7A0WyMMU.webp",
@@ -261,7 +284,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 34,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A ruggedized handheld terminal PDA in a black rubber bumper with a 5 inch touchscreen, a barcode scanner window at the top and a physical button on the side, standing upright on a small base, the screen is a plain flat light teal rectangle with a blank signature box. Palette teal, navy and grey."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A ruggedized handheld terminal PDA in a black rubber bumper with a 5 inch touchscreen, a barcode scanner window at the top and a physical button on the side, standing upright on a small base, the screen is a plain flat light teal rectangle with a blank signature box. Palette teal, navy and grey.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-UPv1gLpwny.webp",
@@ -272,7 +296,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 30,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A smartphone with a crossed-out signal icon whose screen is a plain flat light teal rectangle, a stack of three locked event cards above it, a dotted path leading to a separate cloud shape and next to it a separate server rack on the ground, clear empty space around. Palette teal, navy and grey with one orange accent."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A smartphone with a crossed-out signal icon whose screen is a plain flat light teal rectangle, a stack of three locked event cards above it, a dotted path leading to a separate cloud shape and next to it a separate server rack on the ground, clear empty space around. Palette teal, navy and grey with one orange accent.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-flat-vector-illustration-at-30-degrees-UPv1gjDwny.webp",
@@ -283,7 +308,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 39,
-  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A reception desk with a tablet on a stand, a smartphone showing a plain flat light teal rectangle screen, a printed visitor badge card on a lanyard, a simple access gate with plain posts and no sensors, no camera anywhere, no person icons. Palette teal, navy and grey."
+  "prompt": "Isometric flat vector illustration at 30 degrees with soft shadows, plain pale background, no nature, no people, no text. A reception desk with a tablet on a stand, a smartphone showing a plain flat light teal rectangle screen, a printed visitor badge card on a lanyard, a simple access gate with plain posts and no sensors, no camera anywhere, no person icons. Palette teal, navy and grey.",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-visitor-and-access-control-a-reception-desk-fHzBm4kCDY.webp",
@@ -294,7 +320,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 79,
-  "prompt": "Isometric illustration of visitor and access control: a reception desk with a tablet, a gate with a turnstile, a visitor badge card and a QR pass on a phone, sober, minimal, no people, no text"
+  "prompt": "Isometric illustration of visitor and access control: a reception desk with a tablet, a gate with a turnstile, a visitor badge card and a QR pass on a phone, sober, minimal, no people, no text",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-shift-roster-a-weekly-grid-board-EbY8v9quuO.webp",
@@ -305,7 +332,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 90,
-  "prompt": "Isometric illustration of a shift roster: a weekly grid board with colored blocks for shifts, a few blocks being swapped by arrows, a small rest-time gauge, sober, minimal, no people, no text, no letters"
+  "prompt": "Isometric illustration of a shift roster: a weekly grid board with colored blocks for shifts, a few blocks being swapped by arrows, a small rest-time gauge, sober, minimal, no people, no text, no letters",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-maintenance-work-orders-a-machine-Lw8q1YhswO.webp",
@@ -316,7 +344,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 114,
-  "prompt": "Isometric illustration of maintenance work orders: a machine with a wrench icon, a floating checklist card with ticks, a small asset tag and a tablet, sober, minimal, no people, no text"
+  "prompt": "Isometric illustration of maintenance work orders: a machine with a wrench icon, a floating checklist card with ticks, a small asset tag and a tablet, sober, minimal, no people, no text",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-illustration-for-time-and-attendance-gOmKjYlSXO.webp",
@@ -327,7 +356,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 89,
-  "prompt": "Isometric illustration for time and attendance: an entrance door with a clock on the wall and a small tablet kiosk, a timeline strip on the floor with in and out markers, sober, minimal, no people, no text"
+  "prompt": "Isometric illustration for time and attendance: an entrance door with a clock on the wall and a small tablet kiosk, a timeline strip on the floor with in and out markers, sober, minimal, no people, no text",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-sales-dossier-cover-illustration-an-isometric-cl-KLpCH6Dkqp.webp",
@@ -338,7 +368,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 93,
-  "prompt": "Sales dossier cover illustration: an isometric cluster of varied buildings (office, clinic, school, warehouse, hotel) connected by thin glowing lines to a central secure server cube with a shield, wide composition with empty space on the left for a title, sober, minimal, no people, no text"
+  "prompt": "Sales dossier cover illustration: an isometric cluster of varied buildings (office, clinic, school, warehouse, hotel) connected by thin glowing lines to a central secure server cube with a shield, wide composition with empty space on the left for a title, sober, minimal, no people, no text",
+  "uso": "dossier comercial en PDF; en el sitio solo si queda muy profesional"
  },
  {
   "archivo": "ilus-isometric-technical-illustration-of-offline-firs-kseEq6n16B.webp",
@@ -349,7 +380,8 @@
   "ancho": 1600,
   "alto": 900,
   "kb": 97,
-  "prompt": "Isometric technical illustration of offline-first sync: a smartphone with a crossed-out signal icon holding a stack of locked event cards, a dotted path leading to a cloud with a server rack, sober, minimal, no people, no text"
+  "prompt": "Isometric technical illustration of offline-first sync: a smartphone with a crossed-out signal icon holding a stack of locked event cards, a dotted path leading to a cloud with a server rack, sober, minimal, no people, no text",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "ilus-isometric-stylized-city-map-cpSRGad0eP.webp",
@@ -360,7 +392,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 183,
-  "prompt": "Isometric stylized city map with eight small buildings each surrounded by a dashed circular geofence, a river and a road grid, location pins above the buildings, clean technical vector illustration, teal and navy palette on a pale background, no text, no logos"
+  "prompt": "Isometric stylized city map with eight small buildings each surrounded by a dashed circular geofence, a river and a road grid, location pins above the buildings, clean technical vector illustration, teal and navy palette on a pale background, no text, no logos",
+  "uso": "manuales, directrices internas y fichas técnicas (no en el sitio público por defecto)"
  },
  {
   "archivo": "foto-modern-office-reception-desk-with-a-tablet-Syh1VVQUb8.webp",
@@ -371,7 +404,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 67,
-  "prompt": "Photorealistic photograph of a modern office reception desk with a tablet on a stand, a visitor badge on a lanyard lying on the counter and a simple access gate in the background, bright lobby light, shallow depth of field, no readable text, no faces"
+  "prompt": "Photorealistic photograph of a modern office reception desk with a tablet on a stand, a visitor badge on a lanyard lying on the counter and a simple access gate in the background, bright lobby light, shallow depth of field, no readable text, no faces",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-manager-s-desk-with-a-tablet-vQAXJJUa47.webp",
@@ -382,7 +416,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 70,
-  "prompt": "Photorealistic photograph of a manager's desk with a tablet on a stand showing a weekly colored shift roster grid, a coffee cup and a notebook, window light, shallow depth of field, screen content not readable, no faces"
+  "prompt": "Photorealistic photograph of a manager's desk with a tablet on a stand showing a weekly colored shift roster grid, a coffee cup and a notebook, window light, shallow depth of field, screen content not readable, no faces",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-worker-s-hand-holding-a-smartphone-JNCLep2Oq4.webp",
@@ -393,7 +428,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 70,
-  "prompt": "Photorealistic photograph of a worker's hand holding a smartphone in a dim basement corridor with concrete walls, the phone screen glowing and showing a weak signal icon, shallow depth of field, no readable text, no face"
+  "prompt": "Photorealistic photograph of a worker's hand holding a smartphone in a dim basement corridor with concrete walls, the phone screen glowing and showing a weak signal icon, shallow depth of field, no readable text, no face",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-photorealistic-wide-architectural-photograph-at--N2qwIoF6D9.webp",
@@ -404,7 +440,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 140,
-  "prompt": "Photorealistic wide architectural photograph at dusk of a modern office building next to a school and a small clinic along a quiet street, warm lit windows, a few parked vehicles, clean composition with empty sky on the left for a title, no text, no people in focus"
+  "prompt": "Photorealistic wide architectural photograph at dusk of a modern office building next to a school and a small clinic along a quiet street, warm lit windows, a few parked vehicles, clean composition with empty sky on the left for a title, no text, no people in focus",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-ruggedized-android-handheld-terminal-Syh1VYuUb8.webp",
@@ -415,7 +452,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 76,
-  "prompt": "Photorealistic photograph of a ruggedized Android handheld terminal with a black rubber bumper and a scanner window at the top, held in a gloved hand scanning a barcode label on an industrial corridor wall, shallow depth of field, no readable text, no face"
+  "prompt": "Photorealistic photograph of a ruggedized Android handheld terminal with a black rubber bumper and a scanner window at the top, held in a gloved hand scanning a barcode label on an industrial corridor wall, shallow depth of field, no readable text, no face",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-photorealistic-documentary-photograph-from-behin-aFGBOSSfSh.webp",
@@ -426,7 +464,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 74,
-  "prompt": "Photorealistic documentary photograph from behind of a supervisor in a high-visibility vest holding a smartphone toward a group of cleaning staff in uniform standing at a building entrance at early morning, faces not visible, soft natural light, shallow depth of field, no text"
+  "prompt": "Photorealistic documentary photograph from behind of a supervisor in a high-visibility vest holding a smartphone toward a group of cleaning staff in uniform standing at a building entrance at early morning, faces not visible, soft natural light, shallow depth of field, no text",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-wall-mounted-security-alarm-keypad-If3DSxotvE.webp",
@@ -437,7 +476,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 42,
-  "prompt": "Photorealistic close-up photograph of a wall-mounted security alarm keypad with illuminated keys and a small display, a hand pressing a key, a smart key cabinet blurred behind it, shallow depth of field, no readable text, no face"
+  "prompt": "Photorealistic close-up photograph of a wall-mounted security alarm keypad with illuminated keys and a small display, a hand pressing a key, a smart key cabinet blurred behind it, shallow depth of field, no readable text, no face",
+  "uso": "retenida: hardware no confirmado en la oferta"
  },
  {
   "archivo": "foto-small-grey-local-network-anchor-device-lJtK0GBgv9.webp",
@@ -448,7 +488,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 47,
-  "prompt": "Photorealistic photograph of a small grey local network anchor device with two antennas mounted on a wall of a technical room beside a network switch with patch cables and a power socket, a metal rack blurred in the background, cool neutral light, no text, no people"
+  "prompt": "Photorealistic photograph of a small grey local network anchor device with two antennas mounted on a wall of a technical room beside a network switch with patch cables and a power socket, a metal rack blurred in the background, cool neutral light, no text, no people",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-tablet-on-a-desk-w4axDYO7EI.webp",
@@ -459,7 +500,8 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 71,
-  "prompt": "Photorealistic photograph of a tablet on a desk stand at a small clinic reception counter showing a large QR code on its screen, soft interior light, shallow depth of field, a waiting room blurred behind, no text, no faces"
+  "prompt": "Photorealistic photograph of a tablet on a desk stand at a small clinic reception counter showing a large QR code on its screen, soft interior light, shallow depth of field, a waiting room blurred behind, no text, no faces",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  },
  {
   "archivo": "foto-photorealistic-documentary-photograph-of-a-print-Syh1VGmUb8.webp",
@@ -470,6 +512,7 @@
   "ancho": 1600,
   "alto": 905,
   "kb": 40,
-  "prompt": "Photorealistic documentary photograph of a printed QR code on a white A4 sheet taped with four strips of tape to a painted office corridor wall next to a door, natural daylight, a cleaning trolley softly blurred in the background, shallow depth of field, no text, no faces"
+  "prompt": "Photorealistic documentary photograph of a printed QR code on a white A4 sheet taped with four strips of tape to a painted office corridor wall next to a door, natural daylight, a cleaning trolley softly blurred in the background, shallow depth of field, no text, no faces",
+  "uso": "sitio público (candidata, con etiqueta de imagen generada); base para vídeo"
  }
 ]
