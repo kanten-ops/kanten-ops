@@ -7,7 +7,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 // cambiar tras publicar. No publicar nada con este valor.
 const config: CapacitorConfig = {
   appId: "com.kantenops.dev",
-  appName: "Kanten Dev",
+  appName: "OpskrOn Dev",
   // Salida de `npm run build:app` (next.config.ts, distDir de la exportación estática).
   webDir: "out-app",
   plugins: {
