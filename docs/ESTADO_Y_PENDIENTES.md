@@ -272,7 +272,7 @@ Esta sección es el mensaje de arranque para quien continúe. Lo que sigue manda
 
 ## Estado al 18-12-2026 (sesión del cambio de nombre a OpskrOn)
 
-**Nombre.** El producto se llama **OpskrOn** (D-MARCA-1). La sociedad sigue siendo Kanten Ops Colombia SAS. Todo el texto visible del sitio y de la app dice OpskrOn; los identificadores internos (`KANTEN_*`, esquemas, `com.kantenops.dev`) y los nombres de producto de Stripe siguen con el nombre anterior a propósito.
+**Nombre.** El producto se llama **OpskrOn** (D-MARCA-1). Todo el texto visible del sitio y de la app dice OpskrOn; los identificadores internos (`KANTEN_*`, esquemas, `com.kantenops.dev`) y los nombres de producto de Stripe siguen con el nombre anterior a propósito.
 
 **Hecho y verificado [V].** Sitio con nombre nuevo (typecheck, build, términos, peso y extremo a extremo en verde). App con nombre nuevo (tipado y 592 de 593 pruebas, 1 omitida). Dominio `opskron.com` comprado por el propietario en Bluehost; añadidos `opskron.com`, `www` (308) y `app` a los proyectos de Vercel; registros DNS en `docs/despliegue/` (el propietario debe crearlos en Bluehost). APK de depuración «OpskrOn Dev» compilado (19,9 MB, sin instalar en teléfono, sin comprobar funcionamiento). 43 imágenes de Magnific en `sitio/public/img/magnific/` con manifiesto y criterio D-MARCA-2 (fotografía realista y capturas en el sitio público, isométricas para manuales, también animables si se ven profesionales). Dos clips de prueba de vídeo revisados. Inicio del sitio con las 8 pestañas agrupadas en tres bloques que coinciden con los planes Esencial, Profesional y Completo.
 
@@ -282,4 +282,4 @@ Esta sección es el mensaje de arranque para quien continúe. Lo que sigue manda
 
 **No verificado.** Que el APK funcione en un dispositivo; que la licencia de Magnific cubra uso comercial en la web; el estado actual del Supabase alojado (la herramienta no tiene permiso); cualquier dato de competidores salvo lo leído en este repositorio.
 
-**Sede legal (D-MARCA-3, idea provisional del propietario, 18-12-2026).** Kanten Ops Colombia SAS queda como empresa independiente en Colombia. Quién cobra a Europa lo fija un abogado o asesor fiscal; hasta entonces no se cambian los textos legales ni se activa el cobro real. Pendiente: hoja de hechos para el asesor.
+**Titular legal (D-MARCA-3, corregida 18-12-2026).** «Kanten Ops Colombia SAS» no existe: era una idea. Todo pertenece a OpskrOn, y la razón social de `entidad.json` queda vacía. Falta el titular real (persona física o sociedad) para los textos legales y para facturar; lo decide el propietario con su asesor. Mientras tanto no se activa el cobro real.
