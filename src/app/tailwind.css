@@ -41,7 +41,7 @@
   --ring: var(--info);
   --radius: 0.625rem;
   /* Colores de las gráficas: distinguibles entre sí y con el fondo, en claro y en oscuro. */
-  --chart-1: #0b7a6f;
+  --chart-1: #459a0f;
   --chart-2: #2455b8;
   --chart-3: #9a5b00;
   --chart-4: #b23f0c;

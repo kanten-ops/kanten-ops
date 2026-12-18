@@ -18,7 +18,7 @@ export default function LienzoFirma({ control, onCambio, alto = 180 }: { control
   useEffect(() => {
     const el = canvas.current;
     if (!el) return;
-    const p = new SignaturePad(el, { penColor: "#12262b", minWidth: 0.8, maxWidth: 2.6, backgroundColor: "rgba(255,255,255,0)" });
+    const p = new SignaturePad(el, { penColor: "#1d1d1b", minWidth: 0.8, maxWidth: 2.6, backgroundColor: "rgba(255,255,255,0)" });
     pad.current = p;
     const ajustar = () => {
       const ratio = Math.max(window.devicePixelRatio || 1, 1);

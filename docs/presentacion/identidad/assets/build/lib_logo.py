@@ -7,8 +7,13 @@ from fontTools.pens.transformPen import TransformPen
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, 'marca.config.json'), encoding='utf-8'))
 
-C = dict(ink='#12262B', teal='#0B7A6F', accent='#B23F0C', blue='#2455B8', amber='#9A5B00',
-         gray='#44595E', border='#CBD8D9', bg1='#EAF0F0', bg2='#F6F9F9', white='#FFFFFF')
+# Paleta OpskrOn (propuesta aprobada el 18-12-2026). «teal» conserva su nombre de rol (color de marca para
+# texto y enlaces) y ahora vale el verde oscuro que pasa 4,5:1 sobre blanco; el verde de relleno y el lima
+# son colores nuevos. Contrastes medidos: verde 459A0F sobre blanco 3,57 (solo relleno), 2F6B08 sobre blanco
+# 6,5, lima sobre tinta 15,1, lima sobre blanco 1,12 (solo sobre fondo oscuro).
+C = dict(ink='#1D1D1B', teal='#2F6B08', accent='#B23F0C', blue='#2455B8', amber='#9A5B00',
+         gray='#4A5043', border='#D5D9CE', bg1='#ECEEE8', bg2='#F6F7F4', white='#FFFFFF',
+         green='#459A0F', green2='#56A647', lime='#EDFE00')
 
 _fonts = {}
 def font(path):
@@ -38,10 +43,11 @@ def text_path(text, fpath, cap_h, x, y, tracking=-0.005):
         prev = ch
     return ' '.join(d), cx - x - tracking * fs
 
-def symbol_inner(plate, mark, simple=False, mask_id='m'):
-    """Símbolo en lienzo 64x64. plate/mark son colores. mark=None -> marcas recortadas (monocromo)."""
+def symbol_inner(plate, mark, simple=False, mask_id='m', dot_color=None):
+    """Símbolo en lienzo 64x64. plate/mark son colores. mark=None -> marcas recortadas (monocromo).
+    dot_color pinta el punto con otro color (el lima del logotipo nuevo); si falta, usa el de la marca."""
     r = 14
-    dot = '<circle cx="17.5" cy="36.5" r="%s"/>' % ('7.4' if simple else '6.6')
+    dot = '<circle cx="17.5" cy="36.5" r="%s"%s/>' % ('7.4' if simple else '6.6', (' fill="%s" stroke="none"' % dot_color) if dot_color and mark else '')
     sw = 10 if simple else 9
     stroke = '<path d="M28.5 45.5 L47.5 19.5" fill="none" stroke-width="%d" stroke-linecap="round"/>' % sw
     if mark is None:
@@ -64,19 +70,19 @@ def svg(w, h, inner, title, extra=''):
 def fmt(v):
     return ('%.2f' % v).rstrip('0').rstrip('.')
 
-def lockup_h(plate, mark, wa, wb, mid='m'):
+def lockup_h(plate, mark, wa, wb, mid='m', dot=None):
     cap = 29
     wm, ww = wordmark(wa, wb, cap, 64 + 17, 32 + cap / 2)
     W = 64 + 17 + ww
-    return W, 64, symbol_inner(plate, mark, mask_id=mid) + wm
+    return W, 64, symbol_inner(plate, mark, mask_id=mid, dot_color=dot) + wm
 
-def lockup_v(plate, mark, wa, wb, mid='m'):
+def lockup_v(plate, mark, wa, wb, mid='m', dot=None):
     S = 1.25; cap = 21
     # medir ancho
     _, ww = wordmark(wa, wb, cap, 0, 0)
     W = max(64 * S, ww)
     wm, _ = wordmark(wa, wb, cap, (W - ww) / 2, 64 * S + 18 + cap)
-    sym = '<g transform="translate(%s 0) scale(%s)">%s</g>' % (fmt((W - 64 * S) / 2), S, symbol_inner(plate, mark, mask_id=mid))
+    sym = '<g transform="translate(%s 0) scale(%s)">%s</g>' % (fmt((W - 64 * S) / 2), S, symbol_inner(plate, mark, mask_id=mid, dot_color=dot))
     return W, 64 * S + 18 + cap * 1.32, sym + wm
 
 def full_name():

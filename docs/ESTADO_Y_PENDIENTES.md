@@ -303,3 +303,11 @@ Esta sección es el mensaje de arranque para quien continúe. Lo que sigue manda
 * El repositorio `kanten-ops/kanten-ops` y la carpeta de trabajo conservan el nombre antiguo; se renombran en GitHub, en Settings del repositorio (GitHub redirige el nombre viejo).
 * Crear el buzón `contacto@opskron.com` en cPanel y copiar SPF y DKIM de «Email Deliverability» al DNS; la web ya publica esa dirección.
 * Paleta y logotipo nuevos: falta su revisión de `docs/diseno/paleta_opskron_propuesta.html` antes de aplicarlos.
+
+### Paleta, logotipo y cabecera nuevos aplicados en el código (18-12-2026)
+
+**Hecho y comprobado.** Sitio y app usan la paleta nueva (D-MARCA-4): tokens, botones, bandas oscuras, estados, iconos (favicon, icono de la app, maskable, toque de Apple), imagen social y logotipos de `entrega/`. La cabecera del sitio es de cristal oscuro semitransparente al desplazarse, con desplegables de ancho completo. Comprobaciones: tipado del sitio y de la app, 16 pruebas unitarias del sitio, términos vigilados, peso (todas las páginas bajo 200 KB), extremo a extremo en modo privado y modo público, y 592 de 593 pruebas de la app (1 omitida). **No se ha publicado en producción**; la vista previa de la rama lo muestra y falta la orden del propietario.
+
+**Sin resolver.**
+* Las capturas de la app que muestra el sitio (cuadrante, móvil, ausencias y el resto, unas 46) siguen siendo imágenes antiguas: dicen «Kanten Ops» y usan el verde azulado. Hay que recapturarlas con la app nueva y el nombre nuevo. En este entorno no se pudo: `scripts/e2e/arrancar.sh` necesita el binario de PostgREST y GitHub devuelve 403 desde la nube. Salidas: ejecutarlo en una máquina con PostgREST, o crear el inquilino de demostración en el proyecto `opskron-ensayo` y capturar desde ahí.
+* El manual de identidad (HTML y PDF), sus plantillas y los recursos nativos de la app (iconos de Android e iOS, pantalla de arranque) conservan la paleta anterior hasta regenerarlos; el APK necesita recompilarse.

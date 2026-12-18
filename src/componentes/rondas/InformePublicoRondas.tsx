@@ -33,7 +33,7 @@ function Informe({ token }: { token: string }) {
   if (inf === "no") return <div className="vacio" data-testid="informe-no-existe"><h1>Este enlace no abre ningún informe</h1><p>Puede estar mal copiado o haber dejado de valer. Pide un enlace nuevo a quien te lo envió.</p></div>;
   const c = inf.contenido;
   const r = c.resumen;
-  const color = c.empresa.color || "#0B7A6F";
+  const color = c.empresa.color || "#2F6B08";
   return (
     <article className={estilos.publicoHoja} data-testid="informe-publico-rondas">
       <header className={estilos.publicoMarca}>

@@ -93,7 +93,7 @@ export function docRentabilidad(inf: InformeHoras, o: OpcionesPdfRentabilidad): 
       { table: { headerRows: 1, widths: din ? ["*", 42, 42, 40, 52, 52, 52, 36] : ["*", 60, 60, 60], body: [cabecera, ...cuerpo] as never }, layout: { hLineColor: () => LINEA, vLineWidth: () => 0, hLineWidth: () => 0.5 } }];
   };
   const contenido: Nodo[] = [
-    { columns: [{ text: o.empresa, bold: true, fontSize: 13, width: "*" }, { text: "Rentabilidad por cliente", fontSize: 9, bold: true, color: "#0B7A6F", alignment: "right", width: "auto" }] },
+    { columns: [{ text: o.empresa, bold: true, fontSize: 13, width: "*" }, { text: "Rentabilidad por cliente", fontSize: 9, bold: true, color: "#2F6B08", alignment: "right", width: "auto" }] },
     sep,
     { text: "Horas y rentabilidad por cliente", fontSize: 19, bold: true },
     { text: `Del ${inf.periodo.desde} al ${inf.periodo.hasta}${o.filtros ? `  ·  ${o.filtros}` : ""}`, fontSize: 9, color: GRIS, margin: [0, 3, 0, 0] },

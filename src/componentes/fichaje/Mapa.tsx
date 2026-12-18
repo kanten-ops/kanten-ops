@@ -56,10 +56,10 @@ export default function Mapa({ centro, anillo, modo, puntos, onCambio }: Props) 
       const d = new TerraDraw({
         adapter: new TerraDrawMapLibreGLAdapter({ map: m }),
         modes: [
-          new TerraDrawPolygonMode({ styles: { fillColor: "#0b7a6f", fillOpacity: 0.25, outlineColor: "#0b7a6f", outlineWidth: 3 } }),
+          new TerraDrawPolygonMode({ styles: { fillColor: "#459a0f", fillOpacity: 0.25, outlineColor: "#459a0f", outlineWidth: 3 } }),
           new TerraDrawSelectMode({
             flags: { polygon: { feature: { draggable: true, coordinates: { midpoints: true, draggable: true, deletable: true } } } },
-            styles: { selectedPolygonColor: "#0b7a6f", selectedPolygonFillOpacity: 0.25, selectedPolygonOutlineColor: "#0b7a6f", selectedPolygonOutlineWidth: 3 },
+            styles: { selectedPolygonColor: "#459a0f", selectedPolygonFillOpacity: 0.25, selectedPolygonOutlineColor: "#459a0f", selectedPolygonOutlineWidth: 3 },
           }),
         ],
       });

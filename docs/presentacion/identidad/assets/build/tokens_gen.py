@@ -23,9 +23,9 @@ def lighten_until(color, bg, target, toward='#FFFFFF'):
 
 # Modo oscuro: superficies derivadas de la tinta; colores de marca aclarados lo mínimo para llegar a 4,5:1 sobre la superficie.
 D = {}
-D['bg'] = '#0C1A1E'; D['surface'] = C['ink']; D['surface2'] = '#1A3237'
-D['text'] = C['bg1']; D['border'] = '#34545A'
-D['text2'] = lighten_until(C['gray'], D['surface'], 7.0, '#EAF0F0')
+D['bg'] = '#121211'; D['surface'] = C['ink']; D['surface2'] = '#2A2B27'
+D['text'] = C['bg1']; D['border'] = '#4A4D44'
+D['text2'] = lighten_until(C['gray'], D['surface'], 7.0, '#ECEEE8')
 for k in ('teal', 'accent', 'blue', 'amber'):
     D[k] = lighten_until(C[k], D['surface2'], 4.5)
 
@@ -37,9 +37,9 @@ def pairs_light():
         ('Gris', C['gray'], 'Blanco', C['white'], 'Texto secundario'),
         ('Gris', C['gray'], 'Fondo suave', C['bg1'], 'Texto secundario sobre fondo suave'),
         ('Gris', C['gray'], 'Fondo claro', C['bg2'], 'Texto secundario sobre fondo claro'),
-        ('Verde azulado', C['teal'], 'Blanco', C['white'], 'Enlaces, títulos de marca, estado correcto'),
-        ('Verde azulado', C['teal'], 'Fondo suave', C['bg1'], 'Texto de marca sobre fondo suave'),
-        ('Blanco', C['white'], 'Verde azulado', C['teal'], 'Texto sobre botón o símbolo'),
+        ('Verde', C['teal'], 'Blanco', C['white'], 'Enlaces, títulos de marca, estado correcto'),
+        ('Verde', C['teal'], 'Fondo suave', C['bg1'], 'Texto de marca sobre fondo suave'),
+        ('Blanco', C['white'], 'Verde', C['teal'], 'Texto sobre botón o símbolo'),
         ('Acento', C['accent'], 'Blanco', C['white'], 'Atención, alertas, acción destacada'),
         ('Acento', C['accent'], 'Fondo suave', C['bg1'], 'Alerta sobre fondo suave'),
         ('Blanco', C['white'], 'Acento', C['accent'], 'Texto sobre botón de acento'),
@@ -50,7 +50,7 @@ def pairs_light():
         ('Ámbar', C['amber'], 'Fondo suave', C['bg1'], 'Aviso sobre fondo suave'),
         ('Blanco', C['white'], 'Tinta', C['ink'], 'Texto inverso'),
         ('Fondo suave', C['bg1'], 'Tinta', C['ink'], 'Texto inverso sobre tinta'),
-        ('Verde azulado', C['teal'], 'Fondo claro', C['bg2'], 'Símbolo inverso sobre fondo claro'),
+        ('Verde', C['teal'], 'Fondo claro', C['bg2'], 'Símbolo inverso sobre fondo claro'),
         ('Borde', C['border'], 'Blanco', C['white'], 'Solo decoración, nunca un campo de formulario'),
         ('Gris', C['gray'], 'Blanco', C['white'], 'Borde de campo de formulario (componente, 3:1)'),
     ]
@@ -60,8 +60,8 @@ def pairs_dark():
         ('Texto', D['text'], 'Superficie', D['surface'], 'Texto principal'),
         ('Texto', D['text'], 'Fondo', D['bg'], 'Texto principal sobre fondo'),
         ('Texto secundario', D['text2'], 'Superficie', D['surface'], 'Texto secundario'),
-        ('Verde azulado', D['teal'], 'Superficie', D['surface'], 'Enlaces y estado correcto'),
-        ('Verde azulado', D['teal'], 'Superficie elevada', D['surface2'], 'Sobre tarjetas'),
+        ('Verde', D['teal'], 'Superficie', D['surface'], 'Enlaces y estado correcto'),
+        ('Verde', D['teal'], 'Superficie elevada', D['surface2'], 'Sobre tarjetas'),
         ('Acento', D['accent'], 'Superficie', D['surface'], 'Alertas'),
         ('Azul', D['blue'], 'Superficie', D['surface'], 'Información y foco'),
         ('Ámbar', D['amber'], 'Superficie', D['surface'], 'Avisos'),
@@ -85,9 +85,9 @@ def tokens_json():
         'nombre_provisional': True,
         'marca': {'nombre': CFG['nombre'], 'sufijo': CFG['sufijo']},
         'color': {
-            'claro': {'tinta': C['ink'], 'verdeAzulado': C['teal'], 'acento': C['accent'], 'azul': C['blue'], 'ambar': C['amber'],
+            'claro': {'verde': C['green'], 'verde2': C['green2'], 'lima': C['lime'], 'tinta': C['ink'], 'verdeAzulado': C['teal'], 'acento': C['accent'], 'azul': C['blue'], 'ambar': C['amber'],
                       'gris': C['gray'], 'borde': C['border'], 'fondoSuave': C['bg1'], 'fondoClaro': C['bg2'], 'blanco': C['white']},
-            'oscuro': {'fondo': D['bg'], 'superficie': D['surface'], 'superficieElevada': D['surface2'], 'texto': D['text'],
+            'oscuro': {'verde': C['green2'], 'lima': C['lime'], 'fondo': D['bg'], 'superficie': D['surface'], 'superficieElevada': D['surface2'], 'texto': D['text'],
                        'textoSecundario': D['text2'], 'borde': D['border'], 'verdeAzulado': D['teal'], 'acento': D['accent'],
                        'azul': D['blue'], 'ambar': D['amber']},
         },

@@ -53,7 +53,7 @@ export function definicionJustificante(d: DocumentoCompleto): Record<string, unk
     info: { title: `Justificante de firmas: ${d.titulo}`, author: d.empresa, subject: "Justificante de firmas" },
     pageSize: "A4", pageMargins: [40, 48, 40, 56], defaultStyle: { font: "Roboto", fontSize: 10 },
     content: [
-      { columns: [{ text: "Justificante de firmas", fontSize: 18, bold: true }, { text: d.estado === "firmado" ? "FIRMADO POR TODAS LAS PARTES" : d.estado.toUpperCase(), alignment: "right", bold: true, color: d.estado === "firmado" ? "#0b7a6f" : "#8a4b00" }] },
+      { columns: [{ text: "Justificante de firmas", fontSize: 18, bold: true }, { text: d.estado === "firmado" ? "FIRMADO POR TODAS LAS PARTES" : d.estado.toUpperCase(), alignment: "right", bold: true, color: d.estado === "firmado" ? "#2f6b08" : "#8a4b00" }] },
       { text: d.empresa, margin: [0, 2, 0, 10], color: "#444444" },
       { table: { widths: [110, "*"], body: [
         ["Documento", d.titulo], ["Archivo", d.archivo_nombre], ["Tipo", d.tipo], ["Persona", d.nombre_persona ?? "—"],

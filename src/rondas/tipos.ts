@@ -18,7 +18,7 @@ export interface AjusteRondas {
 }
 export const AJUSTE_POR_DEFECTO: AjusteRondas = {
   tenant_id: "", geocerca_modo: "avisar", precision_max_m: 100, exigir_dispositivo: "off", grado_minimo: 0, rechazar_fuera_de_orden: false, permitir_alternativa_manual: true,
-  tolerancia_inicio_min: 10, tolerancia_fin_min: 15, ventana_sin_red_h: 12, qr_dinamico_ventana_s: 120, destinatarios: null, marca_nombre: null, marca_color: "#0B7A6F",
+  tolerancia_inicio_min: 10, tolerancia_fin_min: 15, ventana_sin_red_h: 12, qr_dinamico_ventana_s: 120, destinatarios: null, marca_nombre: null, marca_color: "#2F6B08",
   nombres_en_enlace: false, fotos_en_enlace: true,
 };
 

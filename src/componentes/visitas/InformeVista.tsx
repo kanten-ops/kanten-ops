@@ -18,7 +18,7 @@ export default function InformeVista({ informe, token, cargarArchivo, urlPublica
   const [imagenes, setImagenes] = useState<Record<string, string>>({});
   const [pdf, setPdf] = useState<"" | "generando" | "error">("");
   const z = informe.zona_horaria;
-  const color = informe.empresa.color || "#0B7A6F";
+  const color = informe.empresa.color || "#2F6B08";
   const ids = [...informe.fotos.map((f) => f.archivo), ...informe.incidencias.map((i) => i.foto), informe.firma_cliente?.archivo ?? null, informe.empresa.logo].filter((x): x is string => !!x);
 
   useEffect(() => {

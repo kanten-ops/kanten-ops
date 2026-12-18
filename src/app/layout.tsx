@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   // Color provisional. Se sustituye por el de la identidad de marca cuando se aplique.
-  themeColor: "#0b7a6f",
+  themeColor: "#1d1d1b",
   width: "device-width",
   initialScale: 1,
 };

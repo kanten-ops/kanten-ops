@@ -33,7 +33,7 @@ export interface OpcionesInforme { urlVerificacion: string; imagenes: Record<str
 
 export function docInforme(i: InformePublico, o: OpcionesInforme): DefPdf {
   const z = i.zona_horaria;
-  const color = i.empresa.color || "#0B7A6F";
+  const color = i.empresa.color || "#2F6B08";
   const contacto = [i.empresa.telefono, i.empresa.web].filter(Boolean).join("  |  ");
   const logo: Nodo = o.logo ? { image: o.logo, fit: [38, 38], width: 38 } : { svg: SVG_MARCA(color, i.empresa.nombre), width: 38 };
   const dentro = i.fotos.length > 0 && i.fotos.every((f) => f.geocerca === "dentro");

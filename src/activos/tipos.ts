@@ -74,7 +74,7 @@ export interface AjusteEmpresa {
   marca_color: string; marca_telefono: string | null; marca_web: string | null; marca_logo_id: string | null; llegada_exige_llave: boolean;
 }
 export const AJUSTE_POR_DEFECTO: AjusteEmpresa = {
-  exigir_firmas: true, guardar_posicion: false, exigir_fotos_visita: true, mostrar_tecnico: true, marca_nombre: null, marca_color: "#0B7A6F",
+  exigir_firmas: true, guardar_posicion: false, exigir_fotos_visita: true, mostrar_tecnico: true, marca_nombre: null, marca_color: "#2F6B08",
   marca_telefono: null, marca_web: null, marca_logo_id: null, llegada_exige_llave: false,
 };
 

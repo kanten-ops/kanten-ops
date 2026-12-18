@@ -76,7 +76,7 @@ export function definicionHoja(h: HojaCompleta): Record<string, unknown> {
     content: [
       { columns: [
         { text: "Hoja de horas", fontSize: 18, bold: true },
-        { text: etiquetaEstado(h), alignment: "right", bold: true, color: h.estado === "firmada" ? "#0b7a6f" : "#8a4b00" },
+        { text: etiquetaEstado(h), alignment: "right", bold: true, color: h.estado === "firmada" ? "#2f6b08" : "#8a4b00" },
       ] },
       { text: c.empresa, margin: [0, 2, 0, 10], color: "#444444" },
       { table: { widths: [90, "*"], body: [

@@ -30,10 +30,10 @@ const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:"Inter";font-weight:400;src:url("${fuentes}/inter-400.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-weight:600;src:url("${fuentes}/inter-600.woff2") format("woff2")}
 html,body{margin:0}
-body{width:1200px;height:630px;background:#0C1A1E;color:#EAF0F0;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box;gap:44px;}
+body{width:1200px;height:630px;background:#1D1D1B;color:#ECEEE8;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box;gap:44px;}
 svg{width:640px;height:auto;display:block}
 p{margin:0}.d{font-size:44px;line-height:1.25;font-weight:600;max-width:900px}
-.e{font-size:30px;color:#7FD0C6;font-weight:400}
+.e{font-size:30px;color:#EDFE00;font-weight:400}
 </style><body>${logo.replace(/ width="[^"]+" height="[^"]+"/, "")}<p class="d">Fichaje, cuadrantes, nómina y partes de visita</p><p class="e">Control horario y partes de trabajo para equipos de campo · Gratis hasta 5 trabajadores</p></body>`;
 
 const dir = mkdtempSync(join(tmpdir(), "og-"));

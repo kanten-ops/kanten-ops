@@ -55,7 +55,7 @@ export interface OpcionesPdf { titulo: string; hash: string; verificacion: Verif
 
 export function docInformeRondas(c: ContenidoInforme, o: OpcionesPdf): DefPdf {
   const r = c.resumen;
-  const color = c.empresa.color || "#0B7A6F";
+  const color = c.empresa.color || "#2F6B08";
   const etq = (t: string): Nodo => ({ text: t.toUpperCase(), fontSize: 7.5, bold: true, color: GRIS, characterSpacing: 1.2, margin: [0, 0, 0, 3] });
   const sep = (m: [number, number, number, number] = [0, 6, 0, 6]): Nodo => ({ canvas: [{ type: "line", x1: 0, y1: 0, x2: 515, y2: 0, lineWidth: 0.7, lineColor: LINEA }], margin: m });
   const cifra = (t: string, v: string | number | null, ancho: number | string = "*"): Nodo => ({ stack: [etq(t), { text: v === null ? "—" : String(v), fontSize: 15, bold: true }], width: ancho });

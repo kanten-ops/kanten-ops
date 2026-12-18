@@ -46,7 +46,7 @@ export default function Puestos() {
 
 function FormularioPuesto({ puesto, onCerrar, onGuardado, cliente }: { puesto: Puesto | null; onCerrar: () => void; onGuardado: () => Promise<void>; cliente: ReturnType<typeof useSesionLista>["cliente"] }) {
   const [nombre, setNombre] = useState(puesto?.nombre ?? "");
-  const [color, setColor] = useState(puesto?.color ?? "#0B7A6F");
+  const [color, setColor] = useState(puesto?.color ?? "#2F6B08");
   const [descanso, setDescanso] = useState(String(puesto?.descanso_min ?? 0));
   const [activo, setActivo] = useState(puesto?.activo ?? true);
   const [error, setError] = useState("");

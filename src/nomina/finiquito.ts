@@ -40,7 +40,7 @@ export function definicionFiniquito(f: FiniquitoCompleto): Record<string, unknow
     info: { title: `Finiquito parcial ${s.trabajador.nombre ?? ""}`, author: f.empresa, subject: "Finiquito parcial" },
     pageSize: "A4", pageMargins: [40, 48, 40, 56], defaultStyle: { font: "Roboto", fontSize: 10 },
     content: [
-      { columns: [{ text: "Finiquito parcial", fontSize: 18, bold: true }, { text: f.anulado ? "ANULADO" : "CERRADO", alignment: "right", bold: true, color: f.anulado ? "#a02020" : "#0b7a6f" }] },
+      { columns: [{ text: "Finiquito parcial", fontSize: 18, bold: true }, { text: f.anulado ? "ANULADO" : "CERRADO", alignment: "right", bold: true, color: f.anulado ? "#a02020" : "#2f6b08" }] },
       { text: f.empresa, margin: [0, 2, 0, 10], color: "#444444" },
       { table: { widths: [120, "*"], body: [
         ["Persona", s.trabajador.nombre ?? "—"], ["Código de empleado", s.trabajador.codigo_empleado ?? "—"], ["Sede", s.trabajador.sede ?? "—"],

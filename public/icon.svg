@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="OpskrOn">
-  <rect width="512" height="512" rx="96" fill="#0b3d4a"/>
-  <path d="M168 128v256M168 256l144-128M168 256l144 128" fill="none" stroke="#ffffff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Favicon de OpskrOn "><title>Favicon de OpskrOn </title><rect width="64" height="64" rx="14" fill="#459A0F"/><g fill="#FFFFFF" stroke="#FFFFFF"><circle cx="17.5" cy="36.5" r="7.4" fill="#EDFE00" stroke="none"/><path d="M28.5 45.5 L47.5 19.5" fill="none" stroke-width="10" stroke-linecap="round"/></g></svg>

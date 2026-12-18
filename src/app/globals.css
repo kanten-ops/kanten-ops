@@ -1,16 +1,18 @@
 /* Estilo de las pantallas reales (consola y app del trabajador). Sigue las maquetas de
-   docs/diseno_paneles/maquetas: tinta oscura, verde azulado como acento, tarjetas con borde fino,
+   docs/diseno_paneles/maquetas: tinta oscura, verde de marca como acento, tarjetas con borde fino,
    etiquetas redondeadas y estados con icono y texto (nunca solo color). */
 :root {
-  --tinta: #12262b;
-  --tinta-2: #44595e;
-  --tinta-3: #6b7c80;
-  --linea: #cbd8d9;
-  --fondo: #f4f8f8;
+  --tinta: #1d1d1b;
+  --tinta-2: #4a5043;
+  --tinta-3: #666c5c;
+  --linea: #d5d9ce;
+  --fondo: #f6f7f4;
   --superficie: #ffffff;
-  --acento: #0b7a6f;
-  --acento-suave: #d5eae7;
-  --acento-fuerte: #075a52;
+  --acento: #2f6b08;
+  --verde: #459a0f;
+  --lima: #edfe00;
+  --acento-suave: #e3f0d8;
+  --acento-fuerte: #214d06;
   --info: #2455b8;
   --info-suave: #dde5f5;
   --aviso: #9a5b00;
@@ -18,7 +20,7 @@
   --peligro: #b23f0c;
   --peligro-suave: #f6ddd2;
   --radio: 12px;
-  --sombra: 0 1px 2px rgba(18, 38, 43, 0.06);
+  --sombra: 0 1px 2px rgba(29, 29, 27, 0.06);
   color-scheme: light;
 }
 
@@ -104,7 +106,7 @@ input:disabled, select:disabled { background: var(--fondo); }
 .muestra-color { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.25); vertical-align: -2px; margin-right: 6px; }
 
 /* Diálogo */
-.modal-fondo { position: fixed; inset: 0; background: rgba(18, 38, 43, 0.5); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal-fondo { position: fixed; inset: 0; background: rgba(29, 29, 27, 0.5); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
 .modal { background: var(--superficie); border-radius: 16px; width: 100%; max-width: 520px; max-height: calc(100vh - 32px); overflow: auto; padding: 22px; border: 2px solid var(--tinta); display: flex; flex-direction: column; gap: 14px; }
 .modal.ancho { max-width: 680px; }
 .modal-pie { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
@@ -185,7 +187,7 @@ button.pestana { background: transparent; border: 0; font-family: inherit; curso
 .pestana-icono { position: relative; display: inline-flex; }
 .insignia-num { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--peligro); color: #fff; font-size: 11px; font-weight: 800; line-height: 1; }
 .pestana-icono .insignia-num { position: absolute; top: -6px; right: -12px; }
-.hoja-fondo { position: fixed; inset: 0; z-index: 50; background: rgba(18, 38, 43, 0.45); display: flex; align-items: flex-end; justify-content: center; }
+.hoja-fondo { position: fixed; inset: 0; z-index: 50; background: rgba(29, 29, 27, 0.45); display: flex; align-items: flex-end; justify-content: center; }
 .hoja-mas { background: var(--superficie); width: 100%; max-width: 520px; max-height: 82vh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
 .hoja-asa { align-self: center; width: 44px; height: 5px; border-radius: 3px; background: var(--linea); margin-bottom: 4px; }
 .hoja-grupo { margin: 6px 0 4px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tinta-3); }
@@ -215,7 +217,7 @@ button.pestana { background: transparent; border: 0; font-family: inherit; curso
   .boton-menu { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
   .consola-lateral { position: fixed; top: 0; bottom: 0; left: 0; width: min(320px, 86vw); max-height: none; height: 100dvh; z-index: 60; transform: translateX(-102%); visibility: hidden; transition: none; box-shadow: 6px 0 24px rgba(0, 0, 0, 0.22); padding-top: 64px; }
   .consola-lateral.abierto { transform: none; visibility: visible; }
-  .consola-fondo { display: block; position: fixed; inset: 0; background: rgba(18, 38, 43, 0.45); z-index: 55; }
+  .consola-fondo { display: block; position: fixed; inset: 0; background: rgba(29, 29, 27, 0.45); z-index: 55; }
   .cuadricula-2 { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) {

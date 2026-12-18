@@ -38,7 +38,7 @@ function Portal({ token }: { token: string }) {
   }, [token]);
   if (p === null) return <p role="status" className="suave">Abriendo…</p>;
   if (p === "no") return <div className="vacio"><h1>Este enlace no abre ningún historial</h1></div>;
-  const color = p.empresa.color || "#0B7A6F";
+  const color = p.empresa.color || "#2F6B08";
   const realizadas = p.visitas.filter((v) => v.estado === "cerrada");
   const proximas = p.visitas.filter((v) => v.estado === "programada").reverse();
   return (

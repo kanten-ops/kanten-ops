@@ -38,6 +38,24 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
   const [abierto, setAbierto] = useState<string | null>(null);
   const [movil, setMovil] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const cierre = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Con ratón el desplegable se abre al pasar por encima y se cierra al salir de la cabecera con una espera corta.
+  // Con pantalla táctil o teclado manda el botón.
+  const cancelarCierre = () => {
+    if (cierre.current) clearTimeout(cierre.current);
+    cierre.current = null;
+  };
+  const alEntrar = (id: string) => {
+    if (typeof window === "undefined" || !window.matchMedia("(hover: hover)").matches) return;
+    cancelarCierre();
+    setAbierto(id);
+  };
+  const alSalir = () => {
+    if (typeof window === "undefined" || !window.matchMedia("(hover: hover)").matches) return;
+    cancelarCierre();
+    cierre.current = setTimeout(() => setAbierto(null), 160);
+  };
 
   // Cierra los desplegables al elegir un enlace, con Escape o con un clic fuera.
   useEffect(() => {
@@ -64,7 +82,7 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
   const actual = (href: string) => pathname === enlace(idioma, href).split("#")[0];
 
   return (
-    <header className="cabecera">
+    <header className="cabecera" data-abierto={abierto || movil ? "1" : "0"} onMouseLeave={alSalir} onMouseEnter={cancelarCierre}>
       <div className="contenedor cabecera-fila">
         <Logo idioma={idioma} marca={marca} inicio={textos.inicio} />
 
@@ -73,6 +91,7 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
             <div
               className="nav-item"
               key={g.id}
+              onMouseEnter={() => alEntrar(g.id)}
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setAbierto((a) => (a === g.id ? null : a));
               }}
@@ -88,7 +107,11 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
                 {g.titulo}
                 <Icono nombre="chevron" />
               </button>
-              <div id={`panel-${g.id}`} className={`desplegable${g.columnas ? " dos-columnas" : ""}`} hidden={abierto !== g.id}>
+              <div id={`panel-${g.id}`} className="desplegable" hidden={abierto !== g.id}>
+                <p className="desp-titulo" aria-hidden="true">
+                  {g.titulo}
+                </p>
+                <div className="desp-rejilla">
                 {g.items.map((it, i) => (
                   <Link key={it.href} href={enlace(idioma, it.href)} onClick={() => setAbierto(null)} aria-current={actual(it.href) && !it.href.includes("#") ? "page" : undefined}>
                     <span className="icono-caja">
@@ -100,6 +123,7 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
                     </span>
                   </Link>
                 ))}
+                </div>
               </div>
             </div>
           ))}
