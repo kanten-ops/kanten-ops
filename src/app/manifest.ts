@@ -5,8 +5,8 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kanten Ops",
-    short_name: "Kanten",
+    name: "Opskron",
+    short_name: "Opskron",
     description: "Operaciones de campo con evidencia que se puede comprobar, también sin conexión.",
     lang: "es",
     start_url: "/",

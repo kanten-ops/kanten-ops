@@ -7,7 +7,7 @@ export const T = {
   intro: "Pagas por trabajador activo y mes, en el plan que elijas. Los precios son de ejemplo y no incluyen IVA.",
   tuPlan: "Tu plan",
   trabajadoresActivos: "Trabajadores activos",
-  trabajadoresAyuda: "Los cuenta Kanten en tu base de datos: quien está de alta y no de baja.",
+  trabajadoresAyuda: "Los cuenta Opskron en tu base de datos: quien está de alta y no de baja.",
   centros: "Centros",
   de: "de",
   modalidad: "Modalidad",
@@ -104,9 +104,9 @@ export const nombrePlan = (id: string | null | undefined) => (id ? plan(id)?.nom
 export const nombreModalidad = (id: string | null | undefined) => (id ? modalidad(id)?.nombre ?? id : "—");
 export const nombreComplemento = (id: string) => complemento(id)?.nombre ?? id;
 
-/** «Kanten Ops: base por centro de trabajo» pasa a «Base por centro de trabajo». */
+/** «Opskron: base por centro de trabajo» pasa a «Base por centro de trabajo». */
 export function nombreLinea(concepto: string): string {
-  const n = concepto.replace(/^Kanten Ops:\s*/, "");
+  const n = concepto.replace(/^(Kanten Ops|Opskron):\s*/, "");
   return n.charAt(0).toUpperCase() + n.slice(1);
 }
 

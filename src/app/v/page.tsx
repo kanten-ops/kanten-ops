@@ -71,7 +71,7 @@ function Contenido() {
   return (
     <main className={estilos.publico}>
       {t ? <Informe token={t} /> : p ? <Portal token={p} /> : <div className="vacio"><h1>Falta el enlace</h1><p>Abre el enlace completo que te enviaron para ver el informe de la visita.</p></div>}
-      <p className="suave" style={{ textAlign: "center", marginTop: 18, fontSize: 12 }}>Generado con Kanten Ops</p>
+      <p className="suave" style={{ textAlign: "center", marginTop: 18, fontSize: 12 }}>Generado con Opskron</p>
     </main>
   );
 }

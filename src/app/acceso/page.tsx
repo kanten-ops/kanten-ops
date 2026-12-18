@@ -16,7 +16,7 @@ function Marca() {
   return (
     <div className="marca">
       <span className="marca-logo" aria-hidden="true">K</span>
-      <span>Kanten Ops</span>
+      <span>Opskron</span>
     </div>
   );
 }
@@ -153,7 +153,7 @@ function DispositivoNuevo({ cliente, solicitud, onListo, onSalir }: { cliente: N
       <h1 id="t-nuevo">Este dispositivo es nuevo</h1>
       <p>Por seguridad, cada cuenta vive en un número limitado de móviles. Pide aprobación y entrarás en cuanto la den.</p>
       <ol className="pila-s" style={{ paddingLeft: 20, margin: 0 }}>
-        <li>En tu móvil de siempre, abre Kanten Ops. Verás un aviso de este dispositivo nuevo.</li>
+        <li>En tu móvil de siempre, abre Opskron. Verás un aviso de este dispositivo nuevo.</li>
         <li>Escribe allí este código:</li>
       </ol>
       <p style={{ fontSize: 34, letterSpacing: 6, textAlign: "center", margin: "4px 0" }} data-testid="codigo-dispositivo" aria-label="Código para aprobar este dispositivo">
@@ -228,7 +228,7 @@ function SegundoFactor({ cliente, acceso, onListo, onSalir }: { cliente: NonNull
   useEffect(() => {
     if (tieneTotp !== false || !necesitaTotp) return;
     let vivo = true;
-    cliente.auth.mfa.enroll({ factorType: "totp", issuer: "Kanten Ops" }).then(({ data, error: err }) => {
+    cliente.auth.mfa.enroll({ factorType: "totp", issuer: "Opskron" }).then(({ data, error: err }) => {
       if (!vivo) return;
       if (err || !data) setError("No se pudo preparar el segundo factor. Inténtalo de nuevo.");
       else setAlta({ id: data.id, qr: data.totp.qr_code, secreto: data.totp.secret });

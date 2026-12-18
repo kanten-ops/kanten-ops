@@ -1,7 +1,7 @@
 {
-  "nombre": "Kanten",
-  "sufijo": "Ops",
-  "completo": "Kanten Ops",
+  "nombre": "Opskron",
+  "sufijo": "",
+  "completo": "Opskron",
   "descriptor": "Evidencia verificable de presencia y trabajo de campo",
   "capas": [
     "Flow",

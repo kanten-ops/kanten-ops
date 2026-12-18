@@ -1,7 +1,7 @@
 {
-  "nombre": "Kanten",
-  "sufijo": "Ops",
-  "prefijo_archivos": "Kanten",
+  "nombre": "Opskron",
+  "sufijo": "",
+  "prefijo_archivos": "Opskron",
   "descriptor": "Evidencia verificable de presencia y trabajo de campo",
   "capas": [
     "Flow",

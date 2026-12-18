@@ -254,7 +254,7 @@ export default function Fichaje() {
         ) : (
           <section className="tarjeta pila">
             <h2>Aún no tienes llave en este teléfono</h2>
-            <p className="suave">La llave usa la huella o el rostro de tu teléfono. Kanten no recibe ese dato: solo una firma que prueba que eres tú.</p>
+            <p className="suave">La llave usa la huella o el rostro de tu teléfono. Opskron no recibe ese dato: solo una firma que prueba que eres tú.</p>
             <button className="btn btn-primario" onClick={() => void altaLlave()} disabled={enviando || !soportaPasskey()} data-testid="alta-llave">Dar de alta mi llave</button>
           </section>
         )
