@@ -12,11 +12,11 @@ Vocabulario neutro. Todos los registros de negocio llevan `tenant_id`. Los nombr
 
 | Entidad | Qué guarda | Relaciones y notas |
 |---|---|---|
-| Tenant | Empresa cliente de Kanten | Raíz del aislamiento |
+| Tenant | Empresa cliente de OpskrOn | Raíz del aislamiento |
 | Sede y zona | Lugar físico y su subdivisión | Zona pertenece a sede. Huso IANA y país en la sede |
 | Trabajador | Persona que recorre rondas | Alta por el administrador. Sin dato biométrico |
 | Dispositivo | Móvil o PDA registrado con su clave pública | Revocable. Tipo de clave y atestación si existe |
-| Etiqueta | UID, tipo (entrada, salida, punto), estado (reserva, activa, revocada, retirada), época de clave, lote, precinto | Sin claves en el esquema de negocio. Las claves viven en el sistema de claves de Kanten |
+| Etiqueta | UID, tipo (entrada, salida, punto), estado (reserva, activa, revocada, retirada), época de clave, lote, precinto | Sin claves en el esquema de negocio. Las claves viven en el sistema de claves de OpskrOn |
 | Asignación de etiqueta | Historial de qué etiqueta estuvo en qué punto, con fechas y autor | Una etiqueta activa por punto. Nunca se reutiliza el UID de una retirada |
 | Punto de control | Código, nombre, zona, ubicación en texto y en croquis, activo L3 opcional, nivel mínimo de garantía, sensibilidad | Versionado |
 | Ruta | Lista ordenada de puntos con reglas | Versionada. Cada versión es inmutable |
@@ -62,7 +62,7 @@ Se aplica la propuesta del plan: una cadena firmada por dispositivo, que ordena 
 
 ### 3.3 Verificación del punto
 
-Para cada `punto_visitado`, el servidor ejecuta en este orden. Primero comprueba el dispositivo: registrado, no revocado, tenant coincidente, firma válida sobre el payload. Después la etiqueta: UID conocido, activa, del tenant del dispositivo, asignada al punto que declara el evento. Después el mensaje: en modo de datos cifrados descifra con la clave de metadatos y comprueba etiqueta y longitud, calcula la clave de sesión y el CMAC, trunca el MAC a los bytes de índice impar y lo compara, y interpreta el contador con el orden de bytes correcto **[V, informe G de la auditoría, filas R29, R33, R48]**. Después el contador: rechaza un contador ya aceptado para esa etiqueta, acepta uno mayor que el máximo y trata uno menor no visto según la regla C-O-15 del modelo C **[NV, regla propuesta y aún abierta]**. Por último, el tiempo: calcula la hora estimada y la calidad, y evalúa la geocerca. NXP indica que un verificador debe rechazar contadores ya vistos o recibidos fuera de orden **[V, hoja NT4H2421Gx p.34 según el informe G]**. La excepción de aceptar un contador menor no visto es una decisión deliberada de Kanten, con controles compensatorios, y en L2 pesa más que en L1 porque varios operarios pueden leer el mismo punto sin red. Lo que NXP deja claro es que el contador prueba que la etiqueta generó el mensaje y no la frescura. El MAC es simétrico y no una firma digital: quien tiene la clave puede producirlo **[V, informe G fila R49]**. La clave de metadatos común a un lote o tenant, necesaria en modo cifrado, exige una custodia especial **[V, informe G sección 4]**.
+Para cada `punto_visitado`, el servidor ejecuta en este orden. Primero comprueba el dispositivo: registrado, no revocado, tenant coincidente, firma válida sobre el payload. Después la etiqueta: UID conocido, activa, del tenant del dispositivo, asignada al punto que declara el evento. Después el mensaje: en modo de datos cifrados descifra con la clave de metadatos y comprueba etiqueta y longitud, calcula la clave de sesión y el CMAC, trunca el MAC a los bytes de índice impar y lo compara, y interpreta el contador con el orden de bytes correcto **[V, informe G de la auditoría, filas R29, R33, R48]**. Después el contador: rechaza un contador ya aceptado para esa etiqueta, acepta uno mayor que el máximo y trata uno menor no visto según la regla C-O-15 del modelo C **[NV, regla propuesta y aún abierta]**. Por último, el tiempo: calcula la hora estimada y la calidad, y evalúa la geocerca. NXP indica que un verificador debe rechazar contadores ya vistos o recibidos fuera de orden **[V, hoja NT4H2421Gx p.34 según el informe G]**. La excepción de aceptar un contador menor no visto es una decisión deliberada de OpskrOn, con controles compensatorios, y en L2 pesa más que en L1 porque varios operarios pueden leer el mismo punto sin red. Lo que NXP deja claro es que el contador prueba que la etiqueta generó el mensaje y no la frescura. El MAC es simétrico y no una firma digital: quien tiene la clave puede producirlo **[V, informe G fila R49]**. La clave de metadatos común a un lote o tenant, necesaria en modo cifrado, exige una custodia especial **[V, informe G sección 4]**.
 
 ## 4. Aislamiento por tenant con RLS
 
@@ -85,7 +85,7 @@ Estas pruebas se reflejan en el plan L2-S (documento 05).
 
 **Dispositivo.** Cada móvil o PDA se registra con su clave pública y es revocable. La revocación ordena el borrado local y rechaza eventos posteriores. Los anteriores siguen la regla C-O-19 del modelo C: retenidos si la hora estaba anclada, en cuarentena si no **[NV]**. En una ronda interrumpida por revocación, los puntos visitados se conservan y el dispatcher la reasigna.
 
-**Etiqueta.** Una etiqueta se provisiona solo con la herramienta propia de Kanten y su lector, con clave diversificada por UID según AN10922 como recomendación y no como requisito de NXP **[V, informe G fila R30]**. El estado de la etiqueta y su asignación a un punto son eventos. Retirar una etiqueta la revoca en el servidor antes de colocar la sustitución. Una lectura posterior de una etiqueta revocada genera A9 con la marca de posible clonado o instalación errónea, como pide el paquete del modelo C. No se activa el límite de lecturas del contador en producción, porque cualquiera puede leer la etiqueta y agotarlo, lo que sería una denegación de servicio **[V, informe G sección 4]**. En una etiqueta agotada o reprovisionada, el servidor guarda una época de clave, porque un contador que vuelve a 1 no es una repetición si hubo reprovisión **[V, informe G sección 4, inferencia que se prueba en banco]**.
+**Etiqueta.** Una etiqueta se provisiona solo con la herramienta propia de OpskrOn y su lector, con clave diversificada por UID según AN10922 como recomendación y no como requisito de NXP **[V, informe G fila R30]**. El estado de la etiqueta y su asignación a un punto son eventos. Retirar una etiqueta la revoca en el servidor antes de colocar la sustitución. Una lectura posterior de una etiqueta revocada genera A9 con la marca de posible clonado o instalación errónea, como pide el paquete del modelo C. No se activa el límite de lecturas del contador en producción, porque cualquiera puede leer la etiqueta y agotarlo, lo que sería una denegación de servicio **[V, informe G sección 4]**. En una etiqueta agotada o reprovisionada, el servidor guarda una época de clave, porque un contador que vuelve a 1 no es una repetición si hubo reprovisión **[V, informe G sección 4, inferencia que se prueba en banco]**.
 
 ## 6. Tiempo y trabajo sin red
 
@@ -95,7 +95,7 @@ El evaluador no usa nunca el reloj de un dispositivo para decidir un vencimiento
 
 ## 7. Modelo de amenazas de L2
 
-Las amenazas generales del modelo de presencia sección 7 siguen vigentes: compañero que ficha por otro, préstamo del móvil, colusión con un supervisor, relé en vivo, GPS simulado y manipulación del reloj. Aquí se concretan las propias de una ronda. Un principio por encima de todos: Kanten no elimina la colusión humana ni el relé en vivo. Los reduce, los hace visibles y deja huella.
+Las amenazas generales del modelo de presencia sección 7 siguen vigentes: compañero que ficha por otro, préstamo del móvil, colusión con un supervisor, relé en vivo, GPS simulado y manipulación del reloj. Aquí se concretan las propias de una ronda. Un principio por encima de todos: OpskrOn no elimina la colusión humana ni el relé en vivo. Los reduce, los hace visibles y deja huella.
 
 ### 7.1 Tabla de abusos
 
@@ -120,7 +120,7 @@ Estado de detección esperado según el diseño, sin datos medidos **[NV]**. D s
 | AM-15 | Relé en vivo: un cómplice presenta la lectura desde otro sitio | Sin defensa criptográfica en G4. Geocerca reciente y tiempos | Posible por geocerca y secuencia | Aceptado como riesgo declarado en G4. Reforzar con ancla local o PDA | N |
 | AM-16 | Falsificar la hora para que una ronda parezca a tiempo | Hora del servidor como cota superior. Reloj monótono. Cuarentena por antigüedad máxima | Calidad de tiempo sospechosa | Revisión | M |
 | AM-17 | Manipulación por un administrador del cliente de datos de ronda | Libro de solo inserción. Correcciones por adición | Verificación de la cadena. Sello externo | Evidencia de lo ocurrido. No impide la colusión | D |
-| AM-18 | Acceso de soporte de Kanten a datos de un tenant | Acceso solo por circuito registrado en el libro. Mínimo privilegio | Revisión de los accesos de soporte | Corte de acceso y revisión | M |
+| AM-18 | Acceso de soporte de OpskrOn a datos de un tenant | Acceso solo por circuito registrado en el libro. Mínimo privilegio | Revisión de los accesos de soporte | Corte de acceso y revisión | M |
 
 ### 7.2 Detalle de los tres abusos que más preocupan
 
@@ -136,7 +136,7 @@ Estado de detección esperado según el diseño, sin datos medidos **[NV]**. D s
 
 **Minimización.** Se guarda el resultado de la geocerca en cada toque y las coordenadas solo si el tenant lo activa **[NV, propuesta]**. Las fotos son opcionales, no se hacen de personas por diseño y no se analizan. No hay ranking individual: los cuadros de mando por encima de supervisor agregan por sede y por ruta.
 
-**Información previa y evaluación de impacto.** El texto informativo versionado, con aceptación por tenant, explica qué se registra, para qué, cuánto se conserva y a quién se muestra. El artículo 90 de la LOPDGDD exige información previa, expresa y clara cuando se usa geolocalización para el control laboral **[R, marco de dimensiones]**. Si la geocerca de un toque cuenta como geolocalización en ese sentido lo decide el abogado **[NV]**. El cliente es responsable y Kanten encargado, y el kit incluye una plantilla de evaluación de impacto de rondas. La puntuación de confianza y las anomalías no producen consecuencia laboral automática, para no entrar en el artículo 22 del RGPD **[NV, auditoría D]**, y su clasificación frente al Reglamento de IA, aplicable al empleo desde diciembre de 2027, la hace el abogado **[V para la fecha, NV para la clasificación]**.
+**Información previa y evaluación de impacto.** El texto informativo versionado, con aceptación por tenant, explica qué se registra, para qué, cuánto se conserva y a quién se muestra. El artículo 90 de la LOPDGDD exige información previa, expresa y clara cuando se usa geolocalización para el control laboral **[R, marco de dimensiones]**. Si la geocerca de un toque cuenta como geolocalización en ese sentido lo decide el abogado **[NV]**. El cliente es responsable y OpskrOn encargado, y el kit incluye una plantilla de evaluación de impacto de rondas. La puntuación de confianza y las anomalías no producen consecuencia laboral automática, para no entrar en el artículo 22 del RGPD **[NV, auditoría D]**, y su clasificación frente al Reglamento de IA, aplicable al empleo desde diciembre de 2027, la hace el abogado **[V para la fecha, NV para la clasificación]**.
 
 ## 9. Auditoría
 

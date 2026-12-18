@@ -1,6 +1,6 @@
 # Plantilla de proyecto para trabajar con Claude Code
 
-26 de noviembre de 2026, borrador. Sirve para arrancar cualquier proyecto nuevo, o para ordenar uno que ya existe, con las mismas reglas que usa Kanten Ops. No es una regla oficial de Claude Code: es la organización que recomienda Kanten. Los formatos de los archivos de agente y de comandos son los de Claude Code [NV hasta probarlos en el Mac, donde se confirman con la documentación oficial].
+26 de noviembre de 2026, borrador. Sirve para arrancar cualquier proyecto nuevo, o para ordenar uno que ya existe, con las mismas reglas que usa OpskrOn. No es una regla oficial de Claude Code: es la organización que recomienda OpskrOn. Los formatos de los archivos de agente y de comandos son los de Claude Code [NV hasta probarlos en el Mac, donde se confirman con la documentación oficial].
 
 ## Qué contiene
 

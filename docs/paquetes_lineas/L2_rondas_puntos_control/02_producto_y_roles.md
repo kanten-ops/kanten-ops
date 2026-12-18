@@ -62,7 +62,7 @@ El texto de A2 no acusa. Dice «no se ha recibido evidencia de inicio de la rond
 1. **El proveedor de correo o de push falla o retrasa.** Contramedida: dos canales como mínimo por severidad alta, registro de entrega y escalado por falta de acuse, que no depende de la entrega sino de la ausencia de respuesta.
 2. **iPhone y Android recortan las notificaciones.** El modelo de presencia ya señala que en iPhone el push solo funciona con la PWA instalada y puede caducar, y que sin red el aviso no llega **[V parcial, MODELO_REPORTE_ACCESO_SEGURO.md sección 2.5]**. Contramedida: el push nunca es el único canal y ningún nivel de garantía depende de él.
 3. **El destinatario tiene las notificaciones apagadas, o el receptor ha cambiado de puesto.** Contramedida: comprobación de destinatarios al guardar una regla, con prueba de entrega, y revisión periódica de que cada destinatario ha acusado alguna vez en 30 días **[NV]**.
-4. **El evaluador de la plataforma se para.** Contramedida: el evaluador escribe un latido cada minuto. Un vigilante externo independiente del proveedor principal consulta el estado de ese latido y avisa a Kanten por otro canal si falta. El panel del tenant muestra «evaluación activa, última a las HH:MM» y se vuelve rojo si la edad supera un umbral. Los términos del servicio deben decir que se trata de un objetivo y no de una garantía **[NV]**.
+4. **El evaluador de la plataforma se para.** Contramedida: el evaluador escribe un latido cada minuto. Un vigilante externo independiente del proveedor principal consulta el estado de ese latido y avisa a OpskrOn por otro canal si falta. El panel del tenant muestra «evaluación activa, última a las HH:MM» y se vuelve rojo si la edad supera un umbral. Los términos del servicio deben decir que se trata de un objetivo y no de una garantía **[NV]**.
 5. **Silencio que parece normalidad.** Si no llega ninguna alerta, el administrador no sabe si todo fue bien o si el sistema falló. Contramedida: resumen de turno que se envía siempre, con rondas evaluadas, alertas generadas, avisos entregados y acusados. Un resumen que no llega es en sí mismo una señal.
 6. **Alguien reduce los destinatarios o amplía las tolerancias.** Es un ataque interno y se trata en el documento 03: versionado, vista previa del impacto, notificación a otros administradores y, en el paquete Crítico, doble aprobación.
 
@@ -129,7 +129,7 @@ Configura rutas, reglas y destinatarios, y gestiona etiquetas.
 | Pantalla | Contenido |
 |---|---|
 | A1 Rutas y puntos | Editor con croquis de la sede, puntos arrastrables, orden, tiempos y evidencia por punto. Importación masiva desde hoja de cálculo |
-| A2 Plantillas y versiones | Plantillas estándar de Kanten, sus modificaciones del tenant, historial de versiones y vista previa del impacto antes de guardar. Vigencia futura, sin efecto retroactivo |
+| A2 Plantillas y versiones | Plantillas estándar de OpskrOn, sus modificaciones del tenant, historial de versiones y vista previa del impacto antes de guardar. Vigencia futura, sin efecto retroactivo |
 | A3 Destinatarios y escalado | Cadena por severidad, canales, tiempos de acuse y prueba de entrega |
 | A4 Etiquetas | Inventario por sede: estado, última lectura, contador visto, precinto, repuestos, historial de sustituciones |
 | A5 Informes de ronda | Informe por periodo, ruta o sede, con nivel de garantía y huella. Exportación para el cliente final |
@@ -146,7 +146,7 @@ Las reglas son datos versionados y no código, con tres niveles: **plataforma**,
 
 | Nivel | Qué fija | Quién lo cambia |
 |---|---|---|
-| Plataforma | Límites duros, plantillas estándar, tipos de alerta y severidades mínimas, catálogos base | Kanten |
+| Plataforma | Límites duros, plantillas estándar, tipos de alerta y severidades mínimas, catálogos base | OpskrOn |
 | Tenant | Modificaciones de las plantillas dentro de los límites, catálogos de motivos, destinatarios, cadena de escalado, texto informativo | Administrador del tenant |
 | Centro | Rutas y puntos concretos, horarios, excepciones, destinatarios locales | Administrador del tenant o supervisor con permiso delegado |
 
@@ -154,7 +154,7 @@ Un nivel inferior puede endurecer lo que el superior fija y solo puede relajarlo
 
 ### 4.1 Plantillas estándar de partida
 
-Las plantillas estándar son versionadas y las mantiene Kanten. Cada una lleva un número de versión, una fecha de vigencia y un registro de cambios. Todos los valores son de partida **[NV]**.
+Las plantillas estándar son versionadas y las mantiene OpskrOn. Cada una lleva un número de versión, una fecha de vigencia y un registro de cambios. Todos los valores son de partida **[NV]**.
 
 | Plantilla | Uso | Orden | Tiempos | Evidencia | Alertas |
 |---|---|---|---|---|---|
@@ -193,7 +193,7 @@ El nivel registrado es el de la lectura efectiva. Una ronda mixta informa el niv
 
 **Simple. Limpieza de oficinas, 12 centros pequeños** (caso X1, SIMPLE). Ruta de tres zonas por centro, orden libre, sin mínimos, una placa por zona y una de repuesto. Alertas A2 y A4 al supervisor por correo y aplicación, con resumen diario. Paquete Reforzado en Android y QR fijo para iPhone. Es la configuración con menos código nuevo y valida L2 en el primer segmento.
 
-**Complejo. Empresa de seguridad privada con rondas en 25 sedes** (caso X3, COMPLEJA alta). Rondas nocturnas con orden estricto, mínimos y máximos, subcontratación de un nivel y cliente final que exige ver a la subcontrata. Requiere L1, L2 y L4 con G4, PDA en las sedes mayores, escalado con acuse a tres niveles y vigilante externo del evaluador. Es el caso en el que la frontera con la Ley 5/2014 pesa más: el tenant debe ser una empresa de seguridad privada autorizada y declararlo, y Kanten no atiende sus alertas (documento 06).
+**Complejo. Empresa de seguridad privada con rondas en 25 sedes** (caso X3, COMPLEJA alta). Rondas nocturnas con orden estricto, mínimos y máximos, subcontratación de un nivel y cliente final que exige ver a la subcontrata. Requiere L1, L2 y L4 con G4, PDA en las sedes mayores, escalado con acuse a tres niveles y vigilante externo del evaluador. Es el caso en el que la frontera con la Ley 5/2014 pesa más: el tenant debe ser una empresa de seguridad privada autorizada y declararlo, y OpskrOn no atiende sus alertas (documento 06).
 
 **Combinado. Polígono con limpieza, vigilancia y mantenimiento** (K2). Tres empresas en un mismo recinto, cada una con sus rutas. Placas IP68 en puntos exteriores con geocerca como apoyo sin red. Tres tenants federados o uno con tres empresas, decisión del cliente. La ronda de vigilancia no se vende como servicio de seguridad certificado.
 

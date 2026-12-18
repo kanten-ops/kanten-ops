@@ -17,14 +17,14 @@ Partí del catálogo de reutilización y de los informes A a F de `docs/descubri
 | Solidtime | Registro de tiempo y facturación de horas | AGPL v3 | V | Descartado como código |
 | Horilla | RRHH abierto con asistencia | LGPL v2.1 | V | No evaluada en funciones. Queda como referencia si hace falta |
 | TimeTrex | Asistencia y nómina de código abierto | Sin leer | NV | Fuera del alcance (incluye nómina) |
-| ODK Collect | Formularios offline con envío idempotente | Apache 2.0 | V | Idea: el envío con identificador del cliente. Podría usarse, pero Kanten no necesita formularios en L1 |
+| ODK Collect | Formularios offline con envío idempotente | Apache 2.0 | V | Idea: el envío con identificador del cliente. Podría usarse, pero OpskrOn no necesita formularios en L1 |
 | Traccar | Seguimiento GPS con geocercas | Apache 2.0 (informe C) | R | No se usa: el seguimiento continuo está descartado. Idea: separar la ingestión del motor de reglas |
 
-Conclusión. No existe un proyecto abierto maduro que combine fichaje con nivel de garantía, evidencia verificable y cola offline cifrada. Los proyectos abiertos de RRHH son monolitos con copyleft fuerte (GPL, AGPL) que obligarían a abrir el código de Kanten, y los de tiempo (Kimai, Solidtime) miden horas facturables, no presencia. Esto es una ausencia en mis búsquedas y no una prueba de que no exista, así que la marca es **NV**.
+Conclusión. No existe un proyecto abierto maduro que combine fichaje con nivel de garantía, evidencia verificable y cola offline cifrada. Los proyectos abiertos de RRHH son monolitos con copyleft fuerte (GPL, AGPL) que obligarían a abrir el código de OpskrOn, y los de tiempo (Kimai, Solidtime) miden horas facturables, no presencia. Esto es una ausencia en mis búsquedas y no una prueba de que no exista, así que la marca es **NV**.
 
 ## 3. Qué existe: productos comerciales
 
-| Producto | Qué cubre | Precio publicado por agregadores | Marca | Lectura para Kanten |
+| Producto | Qué cubre | Precio publicado por agregadores | Marca | Lectura para OpskrOn |
 |---|---|---|---|---|
 | Sesame HR | Fichaje con más de doce métodos, vacaciones, turnos | Desde 4,75 euros por empleado y mes en anual, mínimo de 15 empleados | R | Competidor español de referencia. Evidencia por GPS, IP o similar, sin ledger verificable |
 | Factorial | RRHH completo con control horario | Desde 5,50 euros por persona y mes | R | Gama alta, suite modular |
@@ -32,7 +32,7 @@ Conclusión. No existe un proyecto abierto maduro que combine fichaje con nivel 
 | Kenjo | Control horario y RRHH | Sin cifra leída | NV | Mencionado en el plan, sin análisis |
 | Jibble | Fichaje con kiosco | Plan gratuito según agregadores | R | Techo de precio del fichaje genérico |
 
-El plan señala que casi todos usan GPS, IP o reconocimiento facial y que la queja más repetida es que la geolocalización falla (R). El estudio del panorama competitivo (24 de noviembre de 2026) matiza que ya se anuncian piezas sueltas de lo que Kanten propone: FacilityApps junta NFC, QR, GPS, terminal, trabajo sin red y listas de control (R), TimeTac junta NFC, trabajo sin red, ISO 27001 y DATEV (V) y Kronjop declara hash encadenado y sello RFC 3161 (R). La ausencia de un producto con la combinación completa sigue siendo una ausencia de búsqueda y no una prueba (NV). Kanten no compite en "fichaje", compite en evidencia con grado visible, sin ordenador fijo y con trabajo sin red, y debe convivir con la herramienta de RRHH que el cliente ya tenga mediante exportación.
+El plan señala que casi todos usan GPS, IP o reconocimiento facial y que la queja más repetida es que la geolocalización falla (R). El estudio del panorama competitivo (24 de noviembre de 2026) matiza que ya se anuncian piezas sueltas de lo que OpskrOn propone: FacilityApps junta NFC, QR, GPS, terminal, trabajo sin red y listas de control (R), TimeTac junta NFC, trabajo sin red, ISO 27001 y DATEV (V) y Kronjop declara hash encadenado y sello RFC 3161 (R). La ausencia de un producto con la combinación completa sigue siendo una ausencia de búsqueda y no una prueba (NV). OpskrOn no compite en "fichaje", compite en evidencia con grado visible, sin ordenador fijo y con trabajo sin red, y debe convivir con la herramienta de RRHH que el cliente ya tenga mediante exportación.
 
 No he investigado los relojes de fichaje físicos con terminal propietario ni las integraciones concretas con programas de gestoría. Son huecos de descubrimiento, no decisiones.
 
@@ -56,7 +56,7 @@ No he investigado los relojes de fichaje físicos con terminal propietario ni la
 | Verificador del mensaje SDM | `ntag424-dna-verify` (Node, sin dependencias) | Apache 2.0 | V | Referencia de contraste. La implementación es propia sobre AN12196 |
 | Biblioteca npm `ntag424` | nikeee/node-ntag424 | AGPL v3 (informe B) | V (informe B) | Descartada. Prohibido copiar o enlazar |
 | Herramienta de provisión | `ntag424-pcsc` | MIT, versión 0.1 beta (informe B) | V (informe B) | Adaptar tras prueba de banco con el lector real |
-| Pruebas de inclusión de lote | Tessera (Apache 2.0) y OpenTimestamps server (LGPL) | Leídas hoy | V | Solo inspiración. Kanten usa un árbol de Merkle propio sobre Postgres y sello RFC 3161 |
+| Pruebas de inclusión de lote | Tessera (Apache 2.0) y OpenTimestamps server (LGPL) | Leídas hoy | V | Solo inspiración. OpskrOn usa un árbol de Merkle propio sobre Postgres y sello RFC 3161 |
 | Sello de tiempo | Autoridad RFC 3161 gratuita o cualificada eIDAS | Servicio | NV | Decisión abierta (nº 11 del resumen) |
 | Autenticación y claims | Supabase Auth con el Custom Access Token Hook | Servicio | R | Adoptar. `tenant_id` y rol salen de tablas del servidor, nunca de metadatos que escriba el cliente |
 | Almacén append-only inmutable | immudb | BSL (informe B) | R | Descartada |

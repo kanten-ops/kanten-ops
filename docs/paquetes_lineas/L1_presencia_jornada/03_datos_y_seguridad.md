@@ -23,7 +23,7 @@ El vocabulario es neutro. Toda tabla de negocio lleva `tenant_id`. Las tablas ma
 | `evento_posicion` | Posición del evento | event_id, tenant_id, coordenadas, precisión, edad, sal | Borrable a los 90 días. Hash comprometido en el evento |
 | `contador_visto` | Contadores aceptados por placa | placa_id, contador, event_id | Para repetición y orden |
 | `solicitud_correccion` | Petición del trabajador | id, tenant_id, trabajador, evento referido, texto, estado | |
-| `politica_plantilla` | Plantilla de plataforma versionada | id, versión, contenido, `valid_from` | Solo la crea Kanten |
+| `politica_plantilla` | Plantilla de plataforma versionada | id, versión, contenido, `valid_from` | Solo la crea OpskrOn |
 | `politica_tenant`, `politica_sede` | Reglas del cliente versionadas | id, tenant_id, versión, contenido, `valid_from`, `valid_to`, autor | Sin efecto retroactivo |
 | `texto_informativo` | Texto a los trabajadores | id, tenant_id, versión, vigencia | |
 | `aceptacion_texto`* | Aceptación por trabajador | trabajador, versión, fecha, dispositivo | |
@@ -88,7 +88,7 @@ El hash **se calcula siempre en el servidor**. El cliente no puede fijar el hash
 * Particiones por mes. Las particiones antiguas pasan a archivo frío sin modificar su contenido.
 * Pruebas de manipulación deliberada (L1-S-19 a L1-S-22).
 
-**Límite honesto.** El propietario de la tabla o un superusuario de la base de datos puede saltarse privilegios y disparadores. Contra eso no hay criptografía interna que valga. La defensa es doble: la cabeza de la cadena y la raíz de cada lote se publican fuera del proveedor principal (sello RFC 3161 y copia de las cabeceras en otro almacén bajo otra cuenta), y una **verificación periódica** recalcula la cadena y la compara con las cabeceras externas. Tras restaurar una copia, la misma verificación demuestra que no falta ni cambia nada. Esto cubre la amenaza de manipulación por alguien interno de Kanten en G5. En G1 a G4 la amenaza queda abierta según el modelo de presencia, y se mitiga con procesos (acceso a producción con doble control, registro de las acciones del superadministrador, custodia de claves).
+**Límite honesto.** El propietario de la tabla o un superusuario de la base de datos puede saltarse privilegios y disparadores. Contra eso no hay criptografía interna que valga. La defensa es doble: la cabeza de la cadena y la raíz de cada lote se publican fuera del proveedor principal (sello RFC 3161 y copia de las cabeceras en otro almacén bajo otra cuenta), y una **verificación periódica** recalcula la cadena y la compara con las cabeceras externas. Tras restaurar una copia, la misma verificación demuestra que no falta ni cambia nada. Esto cubre la amenaza de manipulación por alguien interno de OpskrOn en G5. En G1 a G4 la amenaza queda abierta según el modelo de presencia, y se mitiga con procesos (acceso a producción con doble control, registro de las acciones del superadministrador, custodia de claves).
 
 ### 3.4 Sellado por lotes
 
@@ -111,7 +111,7 @@ Pendientes para un abogado: si un `worker_ref` seudónimo sigue siendo dato pers
 |---|---|---|---|
 | Firma del dispositivo | ECDSA P-256 con clave WebCrypto no exportable (o Keystore en nativo, o WebAuthn) | El dispositivo guarda la privada. El servidor, la pública y su tipo | Sustituye al HMAC del Blueprint (propuesta pendiente de aprobación). En PWA no hay atestación: `attestation_level = ninguna` |
 | Mensaje de la placa | CMAC con AES-128 truncado a 8 bytes, con contador de 24 bits | La placa y el servidor comparten la clave. El móvil no la tiene | Es un MAC simétrico, no una firma digital: quien posea la clave puede producirlo y no hay no repudio (informe G, R49, **V**) |
-| Claves de las placas | Clave maestra por tenant y claves diversificadas por UID (AN10922). Época o versión de clave por placa | Sistema de gestión de claves de Kanten | Si la clave SDMMetaRead no se diversifica por UID (modo cifrado), debe custodiarse con cuidado |
+| Claves de las placas | Clave maestra por tenant y claves diversificadas por UID (AN10922). Época o versión de clave por placa | Sistema de gestión de claves de OpskrOn | Si la clave SDMMetaRead no se diversifica por UID (modo cifrado), debe custodiarse con cuidado |
 | Ancla de tiempo | Hora y nonce firmados por el servidor | Clave de firma del servidor, con rotación y claves antiguas conservadas para verificar | |
 | Informes y exportaciones | Hash SHA-256 del archivo, registrado en el libro, y firma del manifiesto con clave del servidor | | La firma cualificada es un paso aparte, que se compra |
 | Sello externo | RFC 3161 por lote | La autoridad | Decisión abierta nº 11 |
@@ -154,7 +154,7 @@ Cada abuso indica cómo se previene, se detecta y se responde. Las pruebas que l
 | T-L1-12 | **Placa de repuesto robada** y presentada sin asignar | Estado "en reserva" que el servidor rechaza hasta la activación | Lectura de una placa en reserva | Revocar la placa y alertar |
 | T-L1-13 | **Un supervisor o administrador del cliente edita o crea horas** a su conveniencia o por colusión | Corrección solo por adición con motivo, segunda aprobación, un supervisor no revisa sus eventos | Concentración de correcciones, altas o cambios fuera de horario | Alerta al administrador, auditoría. La colusión humana no se elimina |
 | T-L1-14 | **Trabajador fantasma o suplente sin alta legal** (fraude en el alta) | Alta con autorizante registrado, caducidad, límites de duración, trabajador temporal con vigencia | Altas fuera de horario, suplentes repetidos | Registro inmutable de quién autorizó. Los ToS trasladan la responsabilidad laboral al cliente |
-| T-L1-15 | **Alguien interno de Kanten altera el libro** | Sin permisos de escritura, doble control en producción, sellos y copia de cabeceras externas | Verificación periódica de cadena y comparación externa | Incidente grave, aviso al cliente y análisis |
+| T-L1-15 | **Alguien interno de OpskrOn altera el libro** | Sin permisos de escritura, doble control en producción, sellos y copia de cabeceras externas | Verificación periódica de cadena y comparación externa | Incidente grave, aviso al cliente y análisis |
 | T-L1-16 | **Fuga entre tenants** por un error de RLS o `tenant_id` forjado | RLS en toda tabla, claim firmado, pruebas con dos tenants | Consulta de CI sin política, Advisors de Supabase | Corte y parche, aviso del incidente |
 | T-L1-17 | **Falsificar el claim** o usar un token de otro tenant | Claim emitido por el servidor, caducidad corta, hook controlado | Token con firma inválida, peticiones con `tenant_id` en cuerpo | Rotar claves de firma, revocar sesiones |
 | T-L1-18 | **Robo de la clave del dispositivo** o clonado de sesión | WebCrypto no exportable, sesión ligada a clave, detección de primer uso | Firma válida desde un dispositivo en dos lugares | Revocar. En PWA, no se puede bloquear la copia del perfil |
@@ -172,7 +172,7 @@ Persisten hasta G5 tres amenazas que la criptografía no resuelve: el compañero
 
 ## 8. Protección de datos personales
 
-**Reparto de papeles (propuesta).** El cliente es responsable del tratamiento y Kanten es encargado, con contrato de encargo (art. 28 RGPD) y lista de subencargados con país y mecanismo de transferencia. Kanten puede ser responsable propio de datos de administradores, de analítica de producto y de las reglas de anomalía que defina. Esto exige un abogado (**NV**).
+**Reparto de papeles (propuesta).** El cliente es responsable del tratamiento y OpskrOn es encargado, con contrato de encargo (art. 28 RGPD) y lista de subencargados con país y mecanismo de transferencia. OpskrOn puede ser responsable propio de datos de administradores, de analítica de producto y de las reglas de anomalía que defina. Esto exige un abogado (**NV**).
 
 **Datos que trata L1:** identificación del trabajador, eventos de presencia, posición en el instante del fichaje, hora, dispositivo, versión de navegador, IP de recepción como indicio, motivos y puntuación de confianza, y datos de administradores. **No trata:** biometría (desactivada por defecto), imágenes, posición continua, datos de salud ni contenido de comunicaciones.
 
@@ -184,7 +184,7 @@ Persisten hasta G5 tres amenazas que la criptografía no resuelve: el compañero
 
 ## 9. Registro de auditoría
 
-Hay dos registros distintos. El **libro de eventos** guarda hechos de campo. El **registro de auditoría administrativa** guarda las acciones de personas con privilegios: cambios de política con antes y después, altas y bajas de trabajadores y dispositivos, revocaciones, Kill Switch, correcciones aprobadas, exportaciones, accesos de lectura y sesiones de soporte. Es de solo inserción, con su propia cadena de hashes, también por tenant. Las sesiones de soporte de Kanten requieren motivo, ticket y consentimiento del administrador, y se anotan en el registro del cliente. Los rechazos de seguridad (firma inválida, contador repetido, dispositivo revocado) van a un registro de seguridad con retención corta y sin datos personales innecesarios.
+Hay dos registros distintos. El **libro de eventos** guarda hechos de campo. El **registro de auditoría administrativa** guarda las acciones de personas con privilegios: cambios de política con antes y después, altas y bajas de trabajadores y dispositivos, revocaciones, Kill Switch, correcciones aprobadas, exportaciones, accesos de lectura y sesiones de soporte. Es de solo inserción, con su propia cadena de hashes, también por tenant. Las sesiones de soporte de OpskrOn requieren motivo, ticket y consentimiento del administrador, y se anotan en el registro del cliente. Los rechazos de seguridad (firma inválida, contador repetido, dispositivo revocado) van a un registro de seguridad con retención corta y sin datos personales innecesarios.
 
 ## 10. Qué se guarda, cuánto y cuándo se borra
 

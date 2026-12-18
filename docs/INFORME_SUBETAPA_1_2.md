@@ -1,6 +1,6 @@
 # Informe de cierre de la subetapa 1.2: libro de eventos inmutable
 
-27 de noviembre de 2026. Marcas: [V] comprobado por Kanten ejecutándolo, [NV] sin comprobar. **Ninguna persona técnica ha revisado este trabajo.** Lo construyó un agente y lo revisaron otros tres agentes de IA (seguridad, comprobación funcional y lógica de negocio), cada uno sin haber visto cómo se escribió. Fuentes del diseño: `docs/PLAN_FASE_1.md` (secciones 4 a 7), el paquete L1 (`03_datos_y_seguridad.md`, `05_plan_pruebas.md`) y las decisiones D-022 y D-030.
+27 de noviembre de 2026. Marcas: [V] comprobado por OpskrOn ejecutándolo, [NV] sin comprobar. **Ninguna persona técnica ha revisado este trabajo.** Lo construyó un agente y lo revisaron otros tres agentes de IA (seguridad, comprobación funcional y lógica de negocio), cada uno sin haber visto cómo se escribió. Fuentes del diseño: `docs/PLAN_FASE_1.md` (secciones 4 a 7), el paquete L1 (`03_datos_y_seguridad.md`, `05_plan_pruebas.md`) y las decisiones D-022 y D-030.
 
 ## Qué se construyó
 

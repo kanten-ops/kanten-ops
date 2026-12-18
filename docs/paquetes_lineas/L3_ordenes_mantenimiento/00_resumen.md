@@ -4,7 +4,7 @@ Versión 0.2, borrador del 24 de noviembre de 2026. Mercado inicial: España, en
 
 ## 1. Qué es
 
-L3 convierte un trabajo técnico en un expediente verificable. Una orden nace de una solicitud, una alerta o un plan preventivo, se asigna a una persona con la cualificación exigida, se ejecuta paso a paso con fotos, mediciones y dosificaciones, y termina en un acta PDF que el cliente firma en pantalla. Cada paso es un evento firmado por el dispositivo y encadenado con SHA-256 en un libro donde solo se puede añadir. El operario descarga al empezar la jornada órdenes, manuales y datos del día, y trabaja igual sin red. Cualquiera puede comprobar la integridad del expediente sin fiarse de Kanten, aunque la cadena prueba que nadie alteró los registros y no que el trabajo estuviera bien hecho.
+L3 convierte un trabajo técnico en un expediente verificable. Una orden nace de una solicitud, una alerta o un plan preventivo, se asigna a una persona con la cualificación exigida, se ejecuta paso a paso con fotos, mediciones y dosificaciones, y termina en un acta PDF que el cliente firma en pantalla. Cada paso es un evento firmado por el dispositivo y encadenado con SHA-256 en un libro donde solo se puede añadir. El operario descarga al empezar la jornada órdenes, manuales y datos del día, y trabaja igual sin red. Cualquiera puede comprobar la integridad del expediente sin fiarse de OpskrOn, aunque la cadena prueba que nadie alteró los registros y no que el trabajo estuviera bien hecho.
 
 El vocabulario es neutro (sede, zona, trabajador, activo, evento, orden). La limpieza es el primer caso de validación y no el alcance: la misma línea sirve a una planta, a una revisión de instalaciones, a una ronda de limpieza con productos o a una avería en un hotel.
 
@@ -74,7 +74,7 @@ Las licencias de `01_descubrimiento.md` se leyeron del archivo LICENSE el 21 de 
 | 4 | Retención de fotos, firma y actas frente a un libro inmutable; firma dinámica como posible dato biométrico | Datos personales separados del hash, estado bloqueado antes de borrar, firma solo como forma |
 | 5 | Motor de sincronización y política de conflictos | Seguir lo que decida L1 tras el experimento de tres días |
 | 6 | Un tenant con varias empresas o tenants federados | Tenant con empresas hijas y alcance por empresa como segunda condición de RLS |
-| 7 | Responsabilidad sobre dosis y fichas de producto | La ficha la carga y valida el cliente; Kanten solo calcula y registra |
+| 7 | Responsabilidad sobre dosis y fichas de producto | La ficha la carga y valida el cliente; OpskrOn solo calcula y registra |
 | 8 | Sello gratuito o cualificado | Gratuito al empezar, cualificado como opción de pago |
 | 9 | Autenticación del cliente que firma | Enlace de vida corta y código al correo registrado |
 | 10 | Mecanismo de voz | Web Speech API con voces locales únicamente |

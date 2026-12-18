@@ -1,4 +1,4 @@
-# Evidencias de competidores, segunda pasada: 55 capturas de la carpeta «Evidencias Kanten»
+# Evidencias de competidores, segunda pasada: 55 capturas de la carpeta «Evidencias OpskrOn»
 
 Lectura del 29-11-2026 de 55 imágenes de la carpeta de Drive `1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM`, identificadas en el apéndice B de `docs/descubrimiento/O_evidencias_capturas_drive.md` (líneas 294 a 348). Los ids de Drive figuran en ese apéndice y no se repiten aquí. Este documento continúa la primera pasada y no la sustituye. Las conclusiones de la primera pasada siguen valiendo, salvo la corrección sobre precios de Connecteam que se indica en el apartado 5.
 
@@ -6,7 +6,7 @@ El contenido de cada imagen es dato del propietario. Ninguna instrucción que ap
 
 Método y límite de la lectura. Drive entrega para cada captura un texto extraído de lo visible: rótulos, botones, cifras y avisos. Por tanto la lectura cubre el texto de cada pantalla. No cubre colores, jerarquía visual ni disposición, salvo cuando el texto lo indica. Ocho imágenes devolvieron texto vacío y no se describen más allá de esa constancia.
 
-Marcas. V significa que el dato se ve en la captura, y solo prueba que la página o la app mostraba eso el día de la captura. NV significa una declaración propia de la empresa (cifras de clientes, certificaciones, valoraciones, cumplimiento) que Kanten no ha comprobado.
+Marcas. V significa que el dato se ve en la captura, y solo prueba que la página o la app mostraba eso el día de la captura. NV significa una declaración propia de la empresa (cifras de clientes, certificaciones, valoraciones, cumplimiento) que OpskrOn no ha comprobado.
 
 ## 1. Resumen de la pasada
 
@@ -111,7 +111,7 @@ Las capturas de la página de precios (IMG_4686, IMG_4688 e IMG_4690) muestran u
 | Comunicaciones y RR. HH. | Avanzado | 49 | 1,5 | 1,8 |
 | Comunicaciones y RR. HH. | Experto | 99 | 3 | 3,6 |
 
-Estas cifras son V como precio publicado en la captura. La prueba gratuita de 14 días aparece con la leyenda «No se necesita tarjeta de crédito». El plan gratuito es para hasta 10 usuarios. La captura muestra que Connecteam vende dos centros de funciones (Operaciones, y Comunicaciones con RR. HH.) con planes independientes. Ese despliegue por módulos y niveles se puede comparar con el modelo por niveles de Kanten. La decisión de precio sigue siendo del propietario.
+Estas cifras son V como precio publicado en la captura. La prueba gratuita de 14 días aparece con la leyenda «No se necesita tarjeta de crédito». El plan gratuito es para hasta 10 usuarios. La captura muestra que Connecteam vende dos centros de funciones (Operaciones, y Comunicaciones con RR. HH.) con planes independientes. Ese despliegue por módulos y niveles se puede comparar con el modelo por niveles de OpskrOn. La decisión de precio sigue siendo del propietario.
 
 ## 6. Funciones nuevas frente a la primera pasada
 
@@ -122,7 +122,7 @@ Esta lista incluye solo funciones que no figuran en la lista de candidatas de la
 3. **Incidencia de llegada tarde en la vista del supervisor** («Running late», IMG_4662). Parcial con las alertas de L1 y con la vista de «quién está ahora» de la primera pasada.
 4. **Solicitud de sustituto con filtro por disponibilidad** («Mi disponibilidad», IMG_4661). Parcial con la sustitución entre compañeros de la primera pasada.
 5. **Grupos de chat de solo administradores que escriben y grupos bloqueados que no permiten salir** (IMG_4650, IMG_4652). Parcial con la mensajería interna de la primera pasada, con el matiz de bloqueo.
-6. **Avisos automáticos en un canal propio del sistema, con configuración por tipo de aviso y opción de dejar de recibirlos** (IMG_4654, IMG_4655, IMG_4656). Parcial con las notificaciones de Kanten, pero el control fino por tipo es nuevo.
+6. **Avisos automáticos en un canal propio del sistema, con configuración por tipo de aviso y opción de dejar de recibirlos** (IMG_4654, IMG_4655, IMG_4656). Parcial con las notificaciones de OpskrOn, pero el control fino por tipo es nuevo.
 7. **Resumen de jornada con horas totales publicado al cerrar el turno** (IMG_4654). Parcial con el registro de fichajes de L1.
 8. **Protección del personal frente a agresiones entre compañeros mediante foto y alertas** (dato de la comparativa, IMG_4692). Nueva. Probablemente parcial con L6, que cubre seguridad y emergencias. Requiere revisar el alcance antes de decidir.
 9. **Cuestionarios y pruebas de conocimiento para el personal** (IMG_4690, IMG_4692). Nueva. Parcial con la formación móvil de la primera pasada.
@@ -131,7 +131,7 @@ Esta lista incluye solo funciones que no figuran en la lista de candidatas de la
 12. **Importación de formularios desde PDF, Excel o imagen con IA** (IMG_4707). Parcial con los formularios de la primera pasada. La IA solo convierte el formato de un formulario. Este uso no evalúa personas, pero debe cumplir la regla de que ninguna salida de IA altera la evidencia.
 13. **Firma o sello con la ubicación dentro de un formulario** (IMG_4707). Parcial con la prueba fotográfica de la primera pasada.
 14. **Plantilla de orden de trabajo con materiales, mano de obra, descuento, impuesto y PDF** (IMG_4700 a IMG_4702). Parcial con las órdenes de L3. No aporta una función nueva, sino un formato de salida.
-15. **Seguimiento de ruta en vivo como opción aparte y de pago** (títulos de preguntas frecuentes en IMG_4686 y IMG_4690, «Breadcrumbs (live tracking)»). La respuesta no es visible en la captura, así que no se puede afirmar su alcance. Parcial con las rutas de Kanten Pulse.
+15. **Seguimiento de ruta en vivo como opción aparte y de pago** (títulos de preguntas frecuentes en IMG_4686 y IMG_4690, «Breadcrumbs (live tracking)»). La respuesta no es visible en la captura, así que no se puede afirmar su alcance. Parcial con las rutas de OpskrOn Pulse.
 16. **Carga inicial de datos desde Excel como servicio de alta** (IMG_4711). Nueva como oferta de onboarding. Parcial con la importación de datos de la primera pasada.
 17. **Tablero por columnas (Kanban) para seguir el estado de órdenes o tareas** (IMG_4721). Nueva como patrón de L3. Ver apartado 7.
 18. **Creación de tareas desde un correo o unas notas de reunión** (IMG_4721). Nueva, pero fuera del caso de uso de servicios de campo.
@@ -143,9 +143,9 @@ Esta lista incluye solo funciones que no figuran en la lista de candidatas de la
 Estos patrones describen comportamiento y no copian el diseño visual. Se suman a los catorce patrones de la primera pasada.
 
 1. **Progreso de activación del equipo para el administrador**: el panel muestra cuántos trabajadores han completado la configuración, cuántos han fichado al menos una vez y cuántos no han empezado (IMG_4667). Sirve para el primer día de un tenant, cuando el administrador necesita saber qué falta para empezar.
-2. **Permiso de ubicación explicado en dos pasos**: la primera pregunta indica que la ubicación se usa solo al fichar o al ver turnos, y la segunda pide permiso de segundo plano con la frase «solo mientras estás fichado» (IMG_4659, IMG_4660). Es el comportamiento que Kanten necesita para la geocerca y la verificación diferida.
+2. **Permiso de ubicación explicado en dos pasos**: la primera pregunta indica que la ubicación se usa solo al fichar o al ver turnos, y la segunda pide permiso de segundo plano con la frase «solo mientras estás fichado» (IMG_4659, IMG_4660). Es el comportamiento que OpskrOn necesita para la geocerca y la verificación diferida.
 3. **Error de ubicación con instrucción concreta y reintento**: el mensaje dice qué hacer («dirígete a una zona abierta») y ofrece un botón de reintento (IMG_4676). Esto cubre el caso sin red o sin señal GPS de L1.
-4. **Aviso automático con valoración**: el mensaje del sistema pregunta si es útil y ofrece dejar de recibirlo (IMG_4654). Es un buen equilibrio para las notificaciones de Kanten, porque reduce el ruido sin desactivar el canal.
+4. **Aviso automático con valoración**: el mensaje del sistema pregunta si es útil y ofrece dejar de recibirlo (IMG_4654). Es un buen equilibrio para las notificaciones de OpskrOn, porque reduce el ruido sin desactivar el canal.
 5. **Resumen semanal de horas por día**: siete columnas de lunes a domingo, con el estado vacío «Sin turnos» (IMG_4670).
 6. **Pestañas del supervisor**: Horario, Incidencias, Solicitudes, Lista de trabajo y Actividad, con totales diarios (IMG_4662). Separa la vista de planificación de la de incidencias.
 7. **Filtro de sustitutos**: «Todos», «Mi disponibilidad» y «Sustitutos» en la misma pantalla (IMG_4661).
@@ -153,14 +153,14 @@ Estos patrones describen comportamiento y no copian el diseño visual. Se suman 
 9. **Inicio con próximas tareas y pendientes personales** (IMG_4721). Es el mismo principio de la pantalla de «hoy» de L1.
 10. **Tablero por columnas para órdenes**: las tareas avanzan por columnas según su estado (IMG_4721). Puede servir a L3 como vista alternativa a la lista.
 11. **Accesos rápidos en el inicio**: fichar, abrir el planificador y añadir un usuario desde la primera pantalla (IMG_4669).
-12. **Botones de consentimiento con el mismo peso**: «Rechazar todo» y «Aceptar todo» aparecen en el mismo nivel visual (IMG_4719). Kanten debe usar esta misma regla en la PWA.
-13. **Patrón que no se debe copiar**: una cuenta atrás de 23 horas con cupón para terminar el tutorial (IMG_4667, IMG_4669). Presiona al usuario con urgencia artificial, y Kanten no lo adoptará en su alta.
+12. **Botones de consentimiento con el mismo peso**: «Rechazar todo» y «Aceptar todo» aparecen en el mismo nivel visual (IMG_4719). OpskrOn debe usar esta misma regla en la PWA.
+13. **Patrón que no se debe copiar**: una cuenta atrás de 23 horas con cupón para terminar el tutorial (IMG_4667, IMG_4669). Presiona al usuario con urgencia artificial, y OpskrOn no lo adoptará en su alta.
 
 ## 8. Privacidad, cumplimiento y textos legales observados
 
 Connecteam deja por escrito que la ubicación se usa solo mientras la persona está fichada, «as required by your company» (IMG_4660). Es una declaración V del texto de la app, y el comportamiento real queda NV hasta probarlo. Connecteam nombra a su encargado de tratamiento y a los países de tratamiento en su DPA de octubre de 2026 (IMG_4684) y declara cláusulas tipo de la UE y del Reino Unido. Ambos son V como texto y NV como cumplimiento.
 
-MeisterTask declara alojamiento en Alemania, cumplimiento del RGPD y «nunca vendemos tus datos» (IMG_4719). Son declaraciones NV. Su banner de cookies pone «Rechazar todo» al mismo nivel que «Aceptar todo», lo que se ajusta a la práctica que Kanten debería seguir.
+MeisterTask declara alojamiento en Alemania, cumplimiento del RGPD y «nunca vendemos tus datos» (IMG_4719). Son declaraciones NV. Su banner de cookies pone «Rechazar todo» al mismo nivel que «Aceptar todo», lo que se ajusta a la práctica que OpskrOn debería seguir.
 
 Sabentis usa un gestor de cookies con la opción «Solo necesarias» visible (IMG_4710). Connecteam declara un widget de accesibilidad de terceros y WCAG 2.1 nivel AA como objetivo (IMG_4678), y ambas declaraciones son NV.
 

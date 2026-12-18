@@ -71,7 +71,7 @@ Cola local (Dexie, Apache 2.0, 4.4.7 de oct. de 2026 **[V]**, o PowerSync según
 
 Se leyeron los nombres de clases, campos y estados del modelo de Atlas (AGPL v3). No se copió código, texto ni estructura de tablas.
 
-| Concepto en Atlas **[V, nombres leídos]** | Idea que se toma | Dónde difiere Kanten |
+| Concepto en Atlas **[V, nombres leídos]** | Idea que se toma | Dónde difiere OpskrOn |
 |---|---|---|
 | Orden con estados abierta, en curso, en espera y completada, solicitud y plan preventivo de origen | Una orden conserva su origen | Nueve estados, no reabribles, estado como proyección de eventos |
 | Campo de firma y de quién completó y cuándo | La firma pertenece al cierre | La firma es un evento ligado a una huella, no un campo editable |

@@ -9,7 +9,7 @@ Estado: parcialmente verificado. Los créditos de Firecrawl se repusieron el 28-
 - **V**: leído el 28-11-2026 en la fuente primaria. Cada V remite a una fuente con código F1 a F9, cuya URL y resultado constan en la sección 7.
 - **V\***: marcado V en una lectura del 24 o 26-11-2026, según consta en el repositorio. No se ha releído hoy.
 - **R**: fuente secundaria. Incluye fragmentos de buscador y snippets de revendedores.
-- **NV**: sin verificar. Es la propuesta de Kanten o una inferencia.
+- **NV**: sin verificar. Es la propuesta de OpskrOn o una inferencia.
 
 ## 1. Resumen
 
@@ -83,7 +83,7 @@ Cada ficha responde a qué es, cómo se usa, con qué se combina, para qué sirv
 
 **Qué es.** Lector USB de sobremesa con ranura SAM. Lee tarjetas ISO 14443 tipo A y B, habla ISO 14443-4 y expone una interfaz PC/SC (F4, F5, V).
 
-**Cómo se usa.** En provisión, Kanten envía APDU al chip desde una aplicación en el ordenador de preparación: selección de la aplicación NDEF, autenticación AES, cambio de claves y configuración de SDM. La ranura SAM ISO 7816 clase A (F4, V) podría guardar una clave maestra fuera del ordenador. La ficha no dice que la ranura sirva para diversificar claves. Ese dato solo aparece en la versión china de la ficha (R). El lector no verifica nada: solo transporta.
+**Cómo se usa.** En provisión, OpskrOn envía APDU al chip desde una aplicación en el ordenador de preparación: selección de la aplicación NDEF, autenticación AES, cambio de claves y configuración de SDM. La ranura SAM ISO 7816 clase A (F4, V) podría guardar una clave maestra fuera del ordenador. La ficha no dice que la ranura sirva para diversificar claves. Ese dato solo aparece en la versión china de la ficha (R). El lector no verifica nada: solo transporta.
 
 **Con qué se combina.** Con una aplicación de provisión propia (por construir o por adoptar tras revisar licencia, según el catálogo de reutilización), con el chip NTAG 424 DNA y con un SAM si se decide esa vía. La custodia de claves la define la política pendiente de aprobación 10.
 
@@ -113,7 +113,7 @@ Cada ficha responde a qué es, cómo se usa, con qué se combina, para qué sirv
 
 **Qué es.** Lector de sobremesa para tarjetas LF y HF. Se puede configurar con firmware y opciones. Admite teclado USB, puerto COM virtual, RS-232, CCID/PC/SC 2.01 y SDK con aplicaciones dentro del lector (V\*).
 
-**Cómo se usa.** En provisión, la aplicación de Kanten se conecta por PC/SC o por COM virtual, o carga una aplicación en el propio lector a través del SDK. Sus dos ranuras SAM permitirían diversificación de claves, igual que en el ACR1552U, aunque esto no se ha releído.
+**Cómo se usa.** En provisión, la aplicación de OpskrOn se conecta por PC/SC o por COM virtual, o carga una aplicación en el propio lector a través del SDK. Sus dos ranuras SAM permitirían diversificación de claves, igual que en el ACR1552U, aunque esto no se ha releído.
 
 **Con qué se combina.** Con el SDK de Elatec, con sus SAM y con el chip NTAG 424 DNA. La compatibilidad depende del firmware y de las opciones instaladas.
 
@@ -143,7 +143,7 @@ Cada ficha responde a qué es, cómo se usa, con qué se combina, para qué sirv
 
 **Cómo se usa.** Como lector de provisión o de quiosco, controlado por el SDK del fabricante, cuyo ejemplo está escrito en consola C (F9, V).
 
-**Con qué se combina.** Con su SDK, que exige revisar la licencia antes de adoptar código. La página no declara la licencia (NV), y la política de Kanten exige leer el archivo LICENSE y evitar código copyleft.
+**Con qué se combina.** Con su SDK, que exige revisar la licencia antes de adoptar código. La página no declara la licencia (NV), y la política de OpskrOn exige leer el archivo LICENSE y evitar código copyleft.
 
 **Para qué sirve.** Alternativa de provisión junto al ACR1552U, o lector de quiosco de bajo coste.
 
@@ -169,11 +169,11 @@ Cada ficha responde a qué es, cómo se usa, con qué se combina, para qué sirv
 
 **Cómo se usa.** Como lector de apoyo para tabletas que no tienen NFC, con una aplicación nativa que se conecte por Bluetooth.
 
-**Con qué se combina.** Con una aplicación nativa para iOS o Android, que no existe todavía en Kanten.
+**Con qué se combina.** Con una aplicación nativa para iOS o Android, que no existe todavía en OpskrOn.
 
 **Para qué sirve.** Solo para provisionar o leer desde una tableta Apple, con aplicación nativa propia. Esta opción no entra en la fase 1.
 
-**Por qué no.** El borrador documenta que su emulación de teclado entrega solo el UID, que se puede copiar, y Kanten no se apoya en el UID (DISPOSITIVOS, sección 5). No hay declaración de NTAG 424 DNA (NV). Aunque el precio es conocido (95 euros, V\*), no se compra. La consulta al vendedor del borrador sigue pendiente.
+**Por qué no.** El borrador documenta que su emulación de teclado entrega solo el UID, que se puede copiar, y OpskrOn no se apoya en el UID (DISPOSITIVOS, sección 5). No hay declaración de NTAG 424 DNA (NV). Aunque el precio es conocido (95 euros, V\*), no se compra. La consulta al vendedor del borrador sigue pendiente.
 
 **Dato relevante para el iPhone.** Desde el iPhone XS, el sistema lee la placa en segundo plano y abre su URL en Safari, sin lector propio (R, ShopNFC). NXP describe que los dispositivos con NFC integrado abren el enlace sin aplicación dedicada (F2, V). Si la URL con SDM llega al servidor y este la verifica, el iPhone podría fichar sin ninguna aplicación ni lector. Esa conclusión para Safari en iOS sigue sin probarse (NV).
 
@@ -207,7 +207,7 @@ Cada ficha responde a qué es, cómo se usa, con qué se combina, para qué sirv
 
 **Cómo se usa.** En ecosistemas de pago y transporte con tecnología FeliCa.
 
-**Para qué sirve.** Nada en el alcance de Kanten Ops.
+**Para qué sirve.** Nada en el alcance de OpskrOn.
 
 **Por qué no.** Su foco es FeliCa, sin declaración de NTAG 424 DNA (R). Se descarta por no servir al chip de la placa.
 
@@ -235,7 +235,7 @@ Cada ficha responde a qué es, cómo se usa, con qué se combina, para qué sirv
 
 **Para qué sirve.** Acceso físico con credenciales de HID y Apple Wallet, sin relación con el fichaje por NTAG 424 DNA.
 
-**Por qué no para SDM.** Sus credenciales declaradas no incluyen NTAG 424 DNA ni SDM (R). La inferencia de que sus medidas de seguridad no verifican mensajes SUN es de Kanten y no está declarada por HID (NV). Confirmarlo exige la documentación para desarrolladores de HID o contacto directo.
+**Por qué no para SDM.** Sus credenciales declaradas no incluyen NTAG 424 DNA ni SDM (R). La inferencia de que sus medidas de seguridad no verifican mensajes SUN es de OpskrOn y no está declarada por HID (NV). Confirmarlo exige la documentación para desarrolladores de HID o contacto directo.
 
 ### Ficha 13. 2N, lector NFC OSDP 13,56 MHz (pedido 9151023)
 
@@ -255,7 +255,7 @@ Cada ficha responde a qué es, cómo se usa, con qué se combina, para qué sirv
 
 ## 4. Prueba mínima antes de comprar
 
-Esta prueba la hace Kanten con un lector real y una placa real. No se contrata a nadie y no requiere compra hasta que se apruebe.
+Esta prueba la hace OpskrOn con un lector real y una placa real. No se contrata a nadie y no requiere compra hasta que se apruebe.
 
 1. Enumerar el lector y confirmar que transmite APDU ISO/IEC 14443-4 sin filtrar. Los candidatos con ficha de ISO 14443-4 leída son el ACR1552U (F5, V) y el µFR, cuya ficha de SDM no lo detalla.
 2. Seleccionar la aplicación NDEF del NTAG 424 DNA y leer su NDEF con SDM desactivado.

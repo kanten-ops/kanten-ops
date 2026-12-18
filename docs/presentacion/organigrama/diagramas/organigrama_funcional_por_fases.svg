@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 890" role="img" aria-label="Organigrama funcional con 20 roles agrupados en seis áreas. Cada rol muestra quién lo cubre en la Fase 0, la Fase 1 y la Fase 2: persona, agente de IA con revisión o especialista externo." font-family="Arial, Helvetica, sans-serif">
-<title>Organigrama funcional de Kanten por fases</title>
+<title>Organigrama funcional de OpskrOn por fases</title>
 <rect width="1600" height="890" fill="#ffffff"/>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker></defs>
-<text x="20" y="32" font-size="22" fill="#12262B" font-weight="700" text-anchor="start">Organigrama funcional de Kanten por fases</text>
+<text x="20" y="32" font-size="22" fill="#12262B" font-weight="700" text-anchor="start">Organigrama funcional de OpskrOn por fases</text>
 <text x="20" y="54" font-size="14" fill="#44595E" text-anchor="start">F0 diseño (hoy) · F1 piloto con clientes controlados · F2 operación estable. P persona, A agente de IA con revisión, E especialista externo.</text>
 <rect x="600" y="72" width="400" height="84" rx="8" fill="#fff" stroke="#44595E" stroke-width="1.6"/>
 <text x="610" y="93" font-size="14" fill="#12262B" font-weight="700" text-anchor="start">Dirección general</text>

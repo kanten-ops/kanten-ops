@@ -33,7 +33,7 @@ Dentro: ciclo de vida, asignación, ejecución guiada, fotos, dosificación, cua
 | L3-F-13 | Generar el acta de una orden completa | Campos de la sección 9 de `02_producto_y_roles.md`, huellas D y H y evento `acta_generada` | | P1 |
 | L3-F-14 | El cliente firma el acta | Firma ligada a D; orden CERRADA | ● | P1 |
 | L3-F-15 | Cierre sin firma con motivo | El supervisor aprueba; el informe distingue estos cierres | | P1 |
-| L3-F-16 | Exportar el paquete y verificarlo con el verificador | Huellas, cadena y sello confirmados sin acceso a Kanten | | P1 |
+| L3-F-16 | Exportar el paquete y verificarlo con el verificador | Huellas, cadena y sello confirmados sin acceso a OpskrOn | | P1 |
 | L3-F-17 | Intentar reabrir una cerrada; crear seguimiento; rectificar el acta; corregir con autor y motivo | Rechazo; orden nueva vinculada; acta v2 conserva v1; el evento original no cambia | | P1 |
 | L3-F-18 | Cancelar una orden en ejecución | CANCELADA con motivo; lo ejecutado se conserva | | P2 |
 | L3-F-19 | Leer en voz alta un paso y una dosis | Lectura correcta en español con unidades; sin voz local, botón desactivado | ● | P2 |

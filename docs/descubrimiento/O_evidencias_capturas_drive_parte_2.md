@@ -8,7 +8,7 @@ Criterios de este documento. No se copia ninguna imagen al repositorio. No se re
 
 De las 55 entradas, 48 tienen texto útil y 7 salen vacías. Las 48 con texto pertenecen a Connecteam: la propia app muestra la marca, y aparecen sus ajustes, sus páginas legales y su texto promocional. La mayoría de pantallas son de la cuenta de prueba del propietario, así que sus datos de uso son V de pantalla real de la prueba. Las páginas legales y el texto de marketing son V solo en cuanto a lo que dicen.
 
-Este lote aporta 13 funciones que no figuran entre las de la primera pasada (sección 4) y 9 patrones de interfaz para las pantallas de L1 (sección 5). Las funciones más relevantes para Kanten son la cuenta única con varias empresas, el panel de sincronización con contadores y el registro de actividad para el administrador.
+Este lote aporta 13 funciones que no figuran entre las de la primera pasada (sección 4) y 9 patrones de interfaz para las pantallas de L1 (sección 5). Las funciones más relevantes para OpskrOn son la cuenta única con varias empresas, el panel de sincronización con contadores y el registro de actividad para el administrador.
 
 ## 2. Connecteam, pantalla por pantalla
 
@@ -116,7 +116,7 @@ Sin texto extraíble, por lo que no se describen: IMG_4580.PNG, IMG_4592.PNG, IM
 Las funciones siguientes no aparecen entre las 22 de la sección 4 de la primera pasada. Cada una es una candidata, y requiere nota de descubrimiento y decisión del propietario.
 
 1. **Acceso al salario ganado desde el inicio** (IMG_4619). V la opción visible; NV su funcionamiento. Toca pagos anticipados sobre horas trabajadas, así que necesita revisión legal antes de considerarla.
-2. **Una cuenta en varias empresas con cambio de contexto** (IMG_4626, IMG_4636). Un mismo usuario entra en varias organizaciones y cambia entre ellas, y la app avisa si ya tiene sesión abierta en esa empresa. Para Kanten afecta al modelo multi-tenant: cambiar de tenant exige emitir un token con el claim correcto, no basta con cambiar una vista.
+2. **Una cuenta en varias empresas con cambio de contexto** (IMG_4626, IMG_4636). Un mismo usuario entra en varias organizaciones y cambia entre ellas, y la app avisa si ya tiene sesión abierta en esa empresa. Para OpskrOn afecta al modelo multi-tenant: cambiar de tenant exige emitir un token con el claim correcto, no basta con cambiar una vista.
 3. **Disponibilidad declarada por el trabajador, por días** (IMG_4594, IMG_4585). Filtro «Mi disponibilidad» y estados «Disponible todo el día». Conviene comprobar si L4 la prevé, porque no figura en la primera pasada.
 4. **Segmentación de mensajes por situación laboral en vivo** (IMG_4605, IMG_4606, IMG_4608). Segmentos «En el trabajo ahora», «Ingreso con retraso», «Programado para hoy» y «Programado para mañana». Parcial con la mensajería de la función 1 de la primera pasada, pero la segmentación por presencia en vivo es nueva y debe revisarse frente a la política de «IA que no evalúa personas» y frente a la regla de no inferir estados.
 5. **Enlace de suscripción al calendario personal** (IMG_4597). Un enlace para Google Calendar, Outlook o Apple Calendar que muestra los turnos del trabajador. Nueva.
@@ -124,10 +124,10 @@ Las funciones siguientes no aparecen entre las 22 de la sección 4 de la primera
 7. **Panel de sincronización con contadores visibles** (IMG_4601, IMG_4622). Muestra pendientes, enviados y fallos, y permite reiniciar la prueba en el teléfono. Nueva como vista de diagnóstico. Sirve para la cola cifrada offline de la sección 8 del CLAUDE.md del proyecto, y debe ocultarse al operario.
 8. **Registro de actividad para el administrador** (IMG_4617). Feed con cambios de estado de turnos, publicaciones y primeros inicios de sesión. Parcial con Veritas, que ya prevé el ledger; falta la vista de administración. La captura muestra además una marca temporal del dispositivo incoherente («1/01 01:00am»), lo que confirma que la fecha de cada evento debe salir del servidor.
 9. **Mesa de ayuda por departamentos** (IMG_4632). Canales de consulta por área (turnos, RRHH, finanzas y soporte urgente) con aviso de formularios pendientes. Parcial con las incidencias de L3, pero como canal de consultas es nueva.
-10. **Guía integrada con tutoriales cortos y bot de empresa** (IMG_4626, IMG_4628, IMG_4630, IMG_4634). Tutoriales de 1 a 2 minutos organizados por módulo y un bot de empresa con agentes de IA. Parcial con el asistente sobre manuales locales de la capa de IA; Connecteam usa vídeo, y Kanten respondería desde manuales cifrados.
-11. **Recordatorios de turno configurables** (IMG_4587). Aviso una hora antes del turno, al empezar, al publicar un horario, al cambiar un estado y al recibir una oferta. Parcial con las notificaciones de Kanten, que no detallan los disparadores.
+10. **Guía integrada con tutoriales cortos y bot de empresa** (IMG_4626, IMG_4628, IMG_4630, IMG_4634). Tutoriales de 1 a 2 minutos organizados por módulo y un bot de empresa con agentes de IA. Parcial con el asistente sobre manuales locales de la capa de IA; Connecteam usa vídeo, y OpskrOn respondería desde manuales cifrados.
+11. **Recordatorios de turno configurables** (IMG_4587). Aviso una hora antes del turno, al empezar, al publicar un horario, al cambiar un estado y al recibir una oferta. Parcial con las notificaciones de OpskrOn, que no detallan los disparadores.
 12. **Panel de actividad de usuarios por día en la pestaña admin** (IMG_4639). Gráfico semanal de usuarios activos. Parcial con Pulse; no es un tablero de operaciones.
-13. **Ficha de empleado con datos bancarios** (IMG_4616). V de los campos. No es una función que Kanten deba copiar; se recoge en la sección 6 como advertencia de minimización de datos.
+13. **Ficha de empleado con datos bancarios** (IMG_4616). V de los campos. No es una función que OpskrOn deba copiar; se recoge en la sección 6 como advertencia de minimización de datos.
 
 ## 5. Patrones de interfaz útiles para las pantallas de L1
 
@@ -145,15 +145,15 @@ Se describen solo comportamientos. No se copia ningún diseño visual.
 
 ## 6. Privacidad, seguridad y cumplimiento observados
 
-Los ajustes muestran en claro el código de empresa y el PIN del kiosco (IMG_4618). Kanten no debe copiar ese patrón: el registro de terminal usa claves propias por dispositivo (CLAUDE.md, sección 5), y un PIN de kiosco no debe mostrarse de nuevo una vez creado.
+Los ajustes muestran en claro el código de empresa y el PIN del kiosco (IMG_4618). OpskrOn no debe copiar ese patrón: el registro de terminal usa claves propias por dispositivo (CLAUDE.md, sección 5), y un PIN de kiosco no debe mostrarse de nuevo una vez creado.
 
-El enlace general de acceso lleva un token visible en el enlace (IMG_4599). Un alta por enlace en Kanten necesita tokens de un solo uso o de vida corta. Esto es una recomendación de diseño sin verificación de la implementación de Connecteam.
+El enlace general de acceso lleva un token visible en el enlace (IMG_4599). Un alta por enlace en OpskrOn necesita tokens de un solo uso o de vida corta. Esto es una recomendación de diseño sin verificación de la implementación de Connecteam.
 
-La ficha de empleado pide fecha de nacimiento, género, dirección particular y datos bancarios (IMG_4616). Son V de los campos. Para Kanten, cada campo debe justificarse por una finalidad antes de existir, y los datos bancarios quedan fuera del alcance del fichaje.
+La ficha de empleado pide fecha de nacimiento, género, dirección particular y datos bancarios (IMG_4616). Son V de los campos. Para OpskrOn, cada campo debe justificarse por una finalidad antes de existir, y los datos bancarios quedan fuera del alcance del fichaje.
 
 La marca temporal visible en el feed de actividad no es fiable (IMG_4617). Refuerza que el hash y la fecha de cada evento de la cadena se calculen en el servidor, como exige la sección 5 de CLAUDE.md.
 
-Los textos legales describen una plataforma en la que el cliente es responsable del tratamiento de su personal y Connecteam actúa como proveedor de la herramienta (IMG_4621, IMG_4624). Es coherente con la posición de Kanten en la sección 6 de CLAUDE.md. V el texto; NV su aplicación en la práctica.
+Los textos legales describen una plataforma en la que el cliente es responsable del tratamiento de su personal y Connecteam actúa como proveedor de la herramienta (IMG_4621, IMG_4624). Es coherente con la posición de OpskrOn en la sección 6 de CLAUDE.md. V el texto; NV su aplicación en la práctica.
 
 El badge «SOC 2» y la frase «número 1 del mundo» son NV (IMG_4601). El texto legal menciona además sus propios subencargados en la versión de 2026 que aparece en la primera pasada; no se vuelve a verificar aquí.
 

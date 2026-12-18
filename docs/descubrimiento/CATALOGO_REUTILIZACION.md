@@ -1,4 +1,4 @@
-# Catálogo de reutilización de Kanten Ops
+# Catálogo de reutilización de OpskrOn
 
 Versión 0.1, borrador para aprobación, 21 de noviembre de 2026. Resume el descubrimiento hecho antes de programar: qué existe ya, con qué licencia y qué conviene adoptar, adaptar o construir. Los informes completos están en esta misma carpeta (A a F) y cada dato lleva su marca de confianza: **V** leído en la fuente, **R** fuente secundaria, **NV** sin verificar.
 
@@ -38,7 +38,7 @@ Versión 0.1, borrador para aprobación, 21 de noviembre de 2026. Resume el desc
 
 ## 2. Lo que se estudia y se reimplementa, sin copiar código
 
-Estas piezas tienen licencia copyleft (AGPL, GPL o similar) que obligaría a abrir el código de Kanten, así que solo se leen para aprender su modelo de datos.
+Estas piezas tienen licencia copyleft (AGPL, GPL o similar) que obligaría a abrir el código de OpskrOn, así que solo se leen para aprender su modelo de datos.
 
 | Proyecto | Licencia | Qué se toma como idea |
 |---|---|---|
@@ -83,7 +83,7 @@ Los informes proponen 13 puertas, entre ellas pruebas de RLS entre dos clientes,
 2. Decidir con la gestoría el proveedor de VeriFactu antes del 1 de enero de 2027.
 3. Aprobar la política de licencias: solo permisivas en el producto, y AGPL únicamente como herramienta externa y con aval legal.
 4. Aprobar Strix como ronda nocturna informativa, con límite de gasto y datos sintéticos.
-5. Decidir si Kanten usa FreeTSA al empezar o contrata ya un sello cualificado.
+5. Decidir si OpskrOn usa FreeTSA al empezar o contrata ya un sello cualificado.
 
 ## 7. Límites de este descubrimiento
 
@@ -170,14 +170,14 @@ Licencias leídas de los archivos LICENSE de los clones (`/home/user/ref` y `/ho
 | `exceljs/exceljs` 4.4.0 | MIT (Guyon Roche) | Retirado: nómina y rejilla comparten ahora un único Excel propio, sin dependencias (D-REJ-12). | `src/lib/xlsx.ts` |
 | `bpampuch/pdfmake` 0.3.16 | MIT | Adoptar como dependencia para el PDF de la hoja de horas, con carga diferida | `src/nomina/hoja-pdf.ts` |
 | `szimek/signature_pad` 5.1.9 | MIT | Adoptar como dependencia para la firma manuscrita; se leyó `src/signature_pad.ts` (eventos `endStroke`, `toDataURL`, `fromData`) para conservar el trazo al girar el móvil | `src/componentes/nomina/LienzoFirma.tsx` |
-| `bbalet/jorani` | MIT | Adaptar el modelo, sin código: `Dayoffs_model.php` (festivo de día, mañana o tarde, medio día = 0,5) pasa a `nomina.festivo`; `Overtime_model.php` (horas extra solicitadas, aceptadas o rechazadas) inspira la decisión pagar o recuperar de `nomina.compensacion`; `Entitleddays_model.php` (días con derecho por contrato o persona) confirma el modelo de saldo, que Kanten ya tenía en `l4` | `supabase/migrations/20261225000100_nomina_y_firma.sql` |
-| `vbuch/node-signpdf` | MIT | Estudiado (`packages/signpdf/src/signpdf.js`: marcador `ByteRange` y `Contents` rellenados después de calcular el resumen). Firma PAdES con certificado: no se adopta, porque exige un certificado de la empresa que Kanten no custodia. El sello de las hojas es una entrada de la cadena SHA-256 de auditoría del cliente | `nomina.hoja_firma` |
-| `MatthiasValvekens/pyHanko` | MIT | Estudiado (`pkgs/pyhanko/src/pyhanko/sign/timestamps/api.py`: solicitud RFC 3161 con resumen y nonce). Un sello de tiempo de una autoridad externa queda como mejora: el libro de Kanten ya ancla la hora, y la cabecera externa de `ledger` puede publicarse en una autoridad cuando exista contrato | pendiente |
-| `documenso/documenso` | AGPL-3.0 | Solo estudiado: `packages/lib/constants/envelope-reminder.ts` (primer recordatorio tras N días, repetición cada M días, tope de ventana de 30 días y de número de recordatorios, por destinatario). Kanten reimplementa el esquema propio: cada N días hasta M veces, configurable por cliente | `nomina.recordatorio` |
+| `bbalet/jorani` | MIT | Adaptar el modelo, sin código: `Dayoffs_model.php` (festivo de día, mañana o tarde, medio día = 0,5) pasa a `nomina.festivo`; `Overtime_model.php` (horas extra solicitadas, aceptadas o rechazadas) inspira la decisión pagar o recuperar de `nomina.compensacion`; `Entitleddays_model.php` (días con derecho por contrato o persona) confirma el modelo de saldo, que OpskrOn ya tenía en `l4` | `supabase/migrations/20261225000100_nomina_y_firma.sql` |
+| `vbuch/node-signpdf` | MIT | Estudiado (`packages/signpdf/src/signpdf.js`: marcador `ByteRange` y `Contents` rellenados después de calcular el resumen). Firma PAdES con certificado: no se adopta, porque exige un certificado de la empresa que OpskrOn no custodia. El sello de las hojas es una entrada de la cadena SHA-256 de auditoría del cliente | `nomina.hoja_firma` |
+| `MatthiasValvekens/pyHanko` | MIT | Estudiado (`pkgs/pyhanko/src/pyhanko/sign/timestamps/api.py`: solicitud RFC 3161 con resumen y nonce). Un sello de tiempo de una autoridad externa queda como mejora: el libro de OpskrOn ya ancla la hora, y la cabecera externa de `ledger` puede publicarse en una autoridad cuando exista contrato | pendiente |
+| `documenso/documenso` | AGPL-3.0 | Solo estudiado: `packages/lib/constants/envelope-reminder.ts` (primer recordatorio tras N días, repetición cada M días, tope de ventana de 30 días y de número de recordatorios, por destinatario). OpskrOn reimplementa el esquema propio: cada N días hasta M veces, configurable por cliente | `nomina.recordatorio` |
 | `docusealco/docuseal`, `LibreSign/libresign`, `opensignlabs/opensign` | AGPL-3.0 | Solo estudiados (estados del firmante, envío, reenvío). No se copia nada | |
 | `frappe/hrms` | GPL-3.0 | Solo estudiado (`compensatory_leave_request`: horas extra que generan permiso compensatorio). No se copia nada | |
 
-Formatos de importación de a3innuva Nómina, A3Nom, Sage Nóminas y ContaSol: NV. Las fuentes encontradas son artículos de terceros, no la documentación del fabricante. Kanten no los inventa: los deja como perfiles de exportación editables y marcados «sin verificar». Falta contrastar con la documentación de cada fabricante o con la gestoría cliente: columnas y orden, códigos de concepto, separador y decimal, codificación, formato de fecha y si la importación pide una fila por concepto.
+Formatos de importación de a3innuva Nómina, A3Nom, Sage Nóminas y ContaSol: NV. Las fuentes encontradas son artículos de terceros, no la documentación del fabricante. OpskrOn no los inventa: los deja como perfiles de exportación editables y marcados «sin verificar». Falta contrastar con la documentación de cada fabricante o con la gestoría cliente: columnas y orden, códigos de concepto, separador y decimal, codificación, formato de fecha y si la importación pide una fila por concepto.
 ## Planificación completa (bloque rejilla, D-REJ-1 a D-REJ-11, 17-12-2026)
 
 Licencias leídas de los archivos LICENSE de los clones en `/home/user/ref/` el 17-12-2026.

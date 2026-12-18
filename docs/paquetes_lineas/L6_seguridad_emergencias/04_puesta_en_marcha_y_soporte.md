@@ -13,11 +13,11 @@ Un cliente solo entra en el proceso de alta de L6 si cumple estos requisitos, qu
 | P-03 | Al menos tres responsables de respuesta con disponibilidad en las franjas de trabajo solitario, y un turno que cubra noches y fines de semana si hay trabajo en esas franjas | Dirección del cliente |
 | P-04 | Dispositivos de empresa para los trabajadores incluidos, con la versión de sistema y de navegador exigida y datos de móvil a cargo de la empresa (art. 14.5 **[V]**) | Cliente |
 | P-05 | Texto informativo a los trabajadores y a su representación, evaluación de impacto de protección de datos y registro del tratamiento | DPO o asesor del cliente |
-| P-06 | Mapa de cobertura de las zonas de trabajo solitario, hecho con medición real y no con el mapa del operador | Cliente con apoyo de Kanten |
+| P-06 | Mapa de cobertura de las zonas de trabajo solitario, hecho con medición real y no con el mapa del operador | Cliente con apoyo de OpskrOn |
 | P-07 | Decisión sobre código de coacción y sobre si el SOS se activa | Dirección y prevención |
-| P-08 | Contrato específico de L6 firmado, aceptación de los Términos y de la política de uso aceptable | Cliente y abogado de Kanten |
+| P-08 | Contrato específico de L6 firmado, aceptación de los Términos y de la política de uso aceptable | Cliente y abogado de OpskrOn |
 | P-09 | Confirmación de que el cliente no pretende usar L6 en espacios confinados, trabajos en caliente, atmósferas peligrosas o alturas extremas como medida preventiva | Dirección del cliente |
-| P-10 | Confirmación de que el cliente conoce que Kanten no es central receptora de alarmas, y de su papel como responsable de la respuesta | Dirección del cliente |
+| P-10 | Confirmación de que el cliente conoce que OpskrOn no es central receptora de alarmas, y de su papel como responsable de la respuesta | Dirección del cliente |
 
 ## 2. Alta del cliente, paso a paso
 
@@ -53,7 +53,7 @@ Cada trabajador y responsable firma que ha recibido formación y que entiende lo
 
 ## 5. Soporte
 
-L6 no cambia la regla de que Kanten no responde a emergencias. Su soporte es técnico y se organiza en tres niveles.
+L6 no cambia la regla de que OpskrOn no responde a emergencias. Su soporte es técnico y se organiza en tres niveles.
 
 | Nivel | Qué atiende | Respuesta objetivo |
 |---|---|---|
@@ -61,9 +61,9 @@ L6 no cambia la regla de que Kanten no responde a emergencias. Su soporte es té
 | Incidencia de entrega | Un canal falla, el canario falla, un cliente informa de una alerta no recibida | Prioridad alta durante todo el periodo en que L6 está activa en algún cliente. Plazo y cobertura de guardia **por definir** |
 | Incidente grave | Fallo generalizado de entrega o caída del motor | Aviso a los clientes afectados sin dilación. Procedimiento de brecha cuando hay datos personales. Contacto 24 horas, que el plan exige antes del primer cliente **[R]** |
 
-**Qué se comunica al cliente y cómo.** Si el guardián externo detecta que el motor no late o que un canal falla de forma sostenida, la plataforma envía un aviso técnico a los administradores del cliente por un canal distinto del que falló, con texto «Las alertas de L6 no se están entregando por el canal X: use su procedimiento alternativo». Kanten no se ofrece a atender las alertas. La consecuencia contractual de no hacerlo se aborda con el abogado.
+**Qué se comunica al cliente y cómo.** Si el guardián externo detecta que el motor no late o que un canal falla de forma sostenida, la plataforma envía un aviso técnico a los administradores del cliente por un canal distinto del que falló, con texto «Las alertas de L6 no se están entregando por el canal X: use su procedimiento alternativo». OpskrOn no se ofrece a atender las alertas. La consecuencia contractual de no hacerlo se aborda con el abogado.
 
-**Guardia.** La existencia de una guardia de Kanten es un requisito de la puerta de activación (G-12) porque un fallo de entrega durante una noche sin guardia puede durar horas. Si Kanten no puede sostenerla, L6 no se activa.
+**Guardia.** La existencia de una guardia de OpskrOn es un requisito de la puerta de activación (G-12) porque un fallo de entrega durante una noche sin guardia puede durar horas. Si OpskrOn no puede sostenerla, L6 no se activa.
 
 **Incidencias de seguridad.** Una alerta no entregada que además haya tenido consecuencias para una persona se trata como incidente grave: se conservan los eventos, se congela el borrado, se informa al asegurador y se activa la revisión posterior. Esta clasificación se decide con el abogado y el asegurador, y no por el equipo de soporte.
 
@@ -93,8 +93,8 @@ La baja de un cliente es uno de los procesos críticos que faltaban según la au
 3. **Retirada de los avisos.** El cliente debe retirar a sus trabajadores la dependencia de L6 en su procedimiento y confirmarlo por escrito.
 4. **Exportación.** Entrega al cliente de sus eventos, políticas y cadenas verificables con hash y un verificador. La Directiva de datos (Reglamento 2023/2854) impone reglas de cambio de proveedor del SaaS **[V para fechas, alcance NV según la auditoría D]**.
 5. **Borrado.** De los datos personales (contactos, posiciones, teléfonos) y conservación del hash pseudonimizado. El plazo de conservación de la evidencia de eventos se acuerda en el contrato (ver `03_datos_y_seguridad.md`, sección 9).
-6. **Hardware.** Devolución o borrado de los terminales de Kanten si los hubiera, y desregistro de los de cliente.
-7. **Pausa o retirada del producto por parte de Kanten.** Si Kanten decidiera dejar de ofrecer L6, avisa con antelación contractual y entrega a cada cliente la exportación. Es un riesgo que el cliente debe conocer porque su procedimiento de seguridad no debe depender de un único proveedor.
+6. **Hardware.** Devolución o borrado de los terminales de OpskrOn si los hubiera, y desregistro de los de cliente.
+7. **Pausa o retirada del producto por parte de OpskrOn.** Si OpskrOn decidiera dejar de ofrecer L6, avisa con antelación contractual y entrega a cada cliente la exportación. Es un riesgo que el cliente debe conocer porque su procedimiento de seguridad no debe depender de un único proveedor.
 
 ## 8. Indicadores de operación (propuesta)
 

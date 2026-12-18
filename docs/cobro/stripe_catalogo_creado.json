@@ -2,84 +2,84 @@
   "modo": "prueba",
   "moneda": "eur",
   "productos": {
-    "kanten_base_centro": "kanten_base_centro",
-    "kanten_mod_cuadrantes": "kanten_mod_cuadrantes",
-    "kanten_mod_ofertas_turno": "kanten_mod_ofertas_turno",
-    "kanten_mod_ausencias": "kanten_mod_ausencias",
-    "kanten_mod_pases_temporales": "kanten_mod_pases_temporales",
-    "kanten_mod_placas_nfc": "kanten_mod_placas_nfc",
-    "kanten_mod_dispositivo_registrado_obligatorio": "kanten_mod_dispositivo_registrado_obligatorio",
-    "kanten_mod_base_conocimiento": "kanten_mod_base_conocimiento",
-    "kanten_mod_asistente_ia": "kanten_mod_asistente_ia",
-    "kanten_ajuste_minimo": "kanten_ajuste_minimo"
+    "ops_base_centro": "ops_base_centro",
+    "ops_mod_cuadrantes": "ops_mod_cuadrantes",
+    "ops_mod_ofertas_turno": "ops_mod_ofertas_turno",
+    "ops_mod_ausencias": "ops_mod_ausencias",
+    "ops_mod_pases_temporales": "ops_mod_pases_temporales",
+    "ops_mod_placas_nfc": "ops_mod_placas_nfc",
+    "ops_mod_dispositivo_registrado_obligatorio": "ops_mod_dispositivo_registrado_obligatorio",
+    "ops_mod_base_conocimiento": "ops_mod_base_conocimiento",
+    "ops_mod_asistente_ia": "ops_mod_asistente_ia",
+    "ops_ajuste_minimo": "ops_ajuste_minimo"
   },
   "precios": {
-    "kanten_base_centro_mensual": {
+    "ops_base_centro_mensual": {
       "id": "price_1UnTNuL1rdC8mdBJBmeLBQZg",
-      "producto": "kanten_base_centro",
+      "producto": "ops_base_centro",
       "centimos": 900,
       "moneda": "eur",
       "fuente": "sitio"
     },
-    "kanten_mod_cuadrantes_centro_mensual": {
+    "ops_mod_cuadrantes_centro_mensual": {
       "id": "price_1UnTNuL1rdC8mdBJDWunZTbB",
-      "producto": "kanten_mod_cuadrantes",
+      "producto": "ops_mod_cuadrantes",
       "centimos": 500,
       "moneda": "eur",
       "fuente": "sitio"
     },
-    "kanten_mod_ofertas_turno_centro_mensual": {
+    "ops_mod_ofertas_turno_centro_mensual": {
       "id": "price_1UnTNvL1rdC8mdBJRQDbXh9m",
-      "producto": "kanten_mod_ofertas_turno",
+      "producto": "ops_mod_ofertas_turno",
       "centimos": 200,
       "moneda": "eur",
       "fuente": "provisional"
     },
-    "kanten_mod_ausencias_centro_mensual": {
+    "ops_mod_ausencias_centro_mensual": {
       "id": "price_1UnTNwL1rdC8mdBJexczX3Zx",
-      "producto": "kanten_mod_ausencias",
+      "producto": "ops_mod_ausencias",
       "centimos": 300,
       "moneda": "eur",
       "fuente": "provisional"
     },
-    "kanten_mod_pases_temporales_centro_mensual": {
+    "ops_mod_pases_temporales_centro_mensual": {
       "id": "price_1UnTNxL1rdC8mdBJpm0KVi0R",
-      "producto": "kanten_mod_pases_temporales",
+      "producto": "ops_mod_pases_temporales",
       "centimos": 300,
       "moneda": "eur",
       "fuente": "provisional"
     },
-    "kanten_mod_placas_nfc_centro_mensual": {
+    "ops_mod_placas_nfc_centro_mensual": {
       "id": "price_1UnTNxL1rdC8mdBJaM2oJCmM",
-      "producto": "kanten_mod_placas_nfc",
+      "producto": "ops_mod_placas_nfc",
       "centimos": 400,
       "moneda": "eur",
       "fuente": "provisional"
     },
-    "kanten_mod_dispositivo_registrado_obligatorio_centro_mensual": {
+    "ops_mod_dispositivo_registrado_obligatorio_centro_mensual": {
       "id": "price_1UnTNyL1rdC8mdBJM4zhdb3H",
-      "producto": "kanten_mod_dispositivo_registrado_obligatorio",
+      "producto": "ops_mod_dispositivo_registrado_obligatorio",
       "centimos": 600,
       "moneda": "eur",
       "fuente": "sitio_equivalencia"
     },
-    "kanten_mod_base_conocimiento_centro_mensual": {
+    "ops_mod_base_conocimiento_centro_mensual": {
       "id": "price_1UnTsXL1rdC8mdBJMKgkfwrl",
-      "producto": "kanten_mod_base_conocimiento",
+      "producto": "ops_mod_base_conocimiento",
       "centimos": 300,
       "moneda": "eur",
       "fuente": "provisional"
     },
-    "kanten_mod_asistente_ia_centro_mensual": {
+    "ops_mod_asistente_ia_centro_mensual": {
       "id": "price_1UnTsYL1rdC8mdBJrdnwzxmw",
-      "producto": "kanten_mod_asistente_ia",
+      "producto": "ops_mod_asistente_ia",
       "centimos": 800,
       "moneda": "eur",
       "fuente": "provisional"
     },
-    "kanten_ajuste_minimo_centimo": {
+    "ops_ajuste_minimo_centimo": {
       "id": "price_1UnTNzL1rdC8mdBJDHolqt5y",
-      "producto": "kanten_ajuste_minimo",
+      "producto": "ops_ajuste_minimo",
       "centimos": 1,
       "moneda": "eur",
       "fuente": "sitio"
@@ -90,9 +90,9 @@
     "es_predeterminada": true
   },
   "acciones": [
-    "producto creado kanten_mod_base_conocimiento",
-    "precio creado kanten_mod_base_conocimiento_centro_mensual -> price_1UnTsXL1rdC8mdBJMKgkfwrl",
-    "producto creado kanten_mod_asistente_ia",
-    "precio creado kanten_mod_asistente_ia_centro_mensual -> price_1UnTsYL1rdC8mdBJrdnwzxmw"
+    "producto creado ops_mod_base_conocimiento",
+    "precio creado ops_mod_base_conocimiento_centro_mensual -> price_1UnTsXL1rdC8mdBJMKgkfwrl",
+    "producto creado ops_mod_asistente_ia",
+    "precio creado ops_mod_asistente_ia_centro_mensual -> price_1UnTsYL1rdC8mdBJrdnwzxmw"
   ]
 }

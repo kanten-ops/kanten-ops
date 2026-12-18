@@ -80,7 +80,7 @@ Tipos de evento de L4: módulo activado o desactivado, versión de reglas propue
 1. Una versión se crea en estado borrador y recibe su hash cuando se propone. El contenido no se puede modificar después. Si hay que cambiarlo, se crea otra versión.
 2. La aprobación la hace un administrador distinto del autor cuando el tenant tiene al menos dos administradores. Para el conjunto de plataforma, la aprobación de un segundo SuperAdmin es obligatoria (aprobación a cuatro ojos, propuesta NV).
 3. Cada versión indica **vigente desde** una fecha con huso de la sede. Se evalúa cada turno con la versión vigente en la **fecha del turno**. Esto impide que un cambio retroactivo reescriba lo ya evaluado.
-4. La **fuente declarada** de un ajuste es obligatoria cuando el parámetro lo exige. Se guarda el texto y la huella SHA-256 del documento si se sube. Kanten no verifica que la fuente diga lo que el administrador afirma.
+4. La **fuente declarada** de un ajuste es obligatoria cuando el parámetro lo exige. Se guarda el texto y la huella SHA-256 del documento si se sube. OpskrOn no verifica que la fuente diga lo que el administrador afirma.
 5. Retirar una versión no la borra. Un error de regla se corrige con una versión nueva que la sustituye desde una fecha. Las celdas ya evaluadas conservan su aviso con la versión usada.
 6. **Cómo se audita un cambio de regla.** El evento de aprobación guarda: versión nueva y anterior, diferencias parámetro por parámetro, autor, aprobador, fuente declarada, vigencia, vista previa de impacto calculada en ese momento y hash del contenido. Cualquiera con permiso de auditoría puede verificar que el contenido de la versión coincide con su hash y que el evento está en la cadena.
 
@@ -125,13 +125,13 @@ Cada fila describe un abuso concreto y su respuesta en tres tiempos. Las pruebas
 | AM-L4-11 | **Dispositivo revocado que sigue editando sin red** | Revocación inmediata para peticiones nuevas y borrado local ordenado (kill switch). Operaciones en cola de un dispositivo revocado en cuarentena | Operaciones recibidas de un dispositivo revocado con aviso | Revisión manual de lo encolado antes de aplicar |
 | AM-L4-12 | **Importación maliciosa**: archivo con fórmulas que se ejecutan al abrirlo, tamaño enorme, filas que tocan trabajadores ajenos | Límite de tamaño y de filas. Prefijado de celdas que empiezan por símbolos de fórmula al exportar. Validación de cada fila contra el tenant y la sede del administrador. Importación a borrador | Registro de la huella del archivo y de errores | Rechazo con informe. Sin efectos parciales salvo elección expresa |
 | AM-L4-13 | **Inundación de notificaciones** o abuso del canal | Límites por usuario y por evento. Agrupación de avisos. Ventana de silencio | Contadores por tenant y alarmas de coste | Pausa del canal por tenant y revisión |
-| AM-L4-14 | **Manipular la plantilla estándar de plataforma** desde dentro de Kanten | Aprobación a cuatro ojos. Versionado y hash. Registro del autor. Los tenants adoptan versiones nuevas de forma explícita | Verificación de la cadena de versiones de plataforma. Comparación con una copia publicada por Kanten | Retirada de la versión, comunicado a los tenants que la adoptaron y reevaluación de lo afectado |
+| AM-L4-14 | **Manipular la plantilla estándar de plataforma** desde dentro de OpskrOn | Aprobación a cuatro ojos. Versionado y hash. Registro del autor. Los tenants adoptan versiones nuevas de forma explícita | Verificación de la cadena de versiones de plataforma. Comparación con una copia publicada por OpskrOn | Retirada de la versión, comunicado a los tenants que la adoptaron y reevaluación de lo afectado |
 
 Persisten tres amenazas que la tecnología no elimina: el supervisor que planifica mal a propósito, la colusión entre supervisor y trabajador y la presión del cliente para ajustar el cuadrante a la nómina. La defensa es detección, auditoría y separación de funciones.
 
 ## 7. Datos personales
 
-Reparto propuesto, a revisar por un abogado: la empresa cliente es **responsable del tratamiento** y Kanten **encargado**. Kanten puede ser responsable de sus propios datos de administradores y analítica de producto (auditoría D, NV).
+Reparto propuesto, a revisar por un abogado: la empresa cliente es **responsable del tratamiento** y OpskrOn **encargado**. OpskrOn puede ser responsable de sus propios datos de administradores y analítica de producto (auditoría D, NV).
 
 | Dato | Tratamiento en L4 |
 |---|---|

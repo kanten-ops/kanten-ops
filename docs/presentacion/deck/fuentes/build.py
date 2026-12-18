@@ -17,6 +17,6 @@ for s in slides:
     for w in s.warn:
         bad += 1; print(f'AVISO diapositiva {s.n}: {w}')
 print('diapositivas', len(slides), 'avisos', bad)
-build_pptx(slides, OUT / 'Kanten_presentacion_ejecutiva.pptx', len(slides))
-build_html(slides, OUT / 'Kanten_presentacion_ejecutiva.html', len(slides))
+build_pptx(slides, OUT / 'OpskrOn_presentacion_ejecutiva.pptx', len(slides))
+build_html(slides, OUT / 'OpskrOn_presentacion_ejecutiva.html', len(slides))
 print('ok', OUT)

@@ -1,4 +1,4 @@
-# Estudio exhaustivo de hardware para los ocho modelos de captura de Kanten Ops
+# Estudio exhaustivo de hardware para los ocho modelos de captura de OpskrOn
 
 Fecha de consulta: 2026-11-24. Autor: analista de producto y hardware. Este estudio cubre los modelos A a H de la descripción ampliada, ordenados de la implantación más rápida a la más robusta, con los equipos concretos que cada uno necesita, sus requisitos mínimos, el nivel de garantía que alcanza, el tiempo de instalación, el coste relativo, los modos de fallo, el ciclo de vida y una prueba rápida de aceptación. No es asesoramiento legal ni una oferta comercial, y no modifica ningún otro archivo del repositorio.
 
@@ -6,7 +6,7 @@ Fecha de consulta: 2026-11-24. Autor: analista de producto y hardware. Este estu
 
 El hallazgo principal es que el hardware útil para la primera pyme de limpieza es barato y ya se vende en Europa, y que lo caro y lo incierto son tres cosas que no son el chip: el soporte antimanipulación de la placa, el terminal fijo del modelo D y el nodo del modelo E. Una etiqueta NTAG 424 DNA de pared cuesta entre 0,79 y 1,08 euros en el tramo de 100 unidades según el listado de ShopNFC leído hoy, y el lector de provisión cuesta de 45 a 105 euros. Un terminal Android con NFC cuesta de 300 a 750 euros según el listado. En cambio, no se encontró en las fuentes accesibles ningún soporte antivandálico para placas con precio, ningún nodo de ancla local como producto, ni una etiqueta antimanipulación con NTAG 424 DNA con stock en tienda. El resumen por modelo, el orden de rápido a robusto y la recomendación de arranque están en las secciones 4, 5 y 6.
 
-Cada dato lleva su marca, según el criterio del repositorio: **[V]** leído en la fuente oficial o en la página del vendedor, **[R]** fuente secundaria o dato trasladado de un documento previo del repositorio sin releer la fuente, **[NV]** sin verificar o propuesta de Kanten. Los datos leídos hoy llevan la fecha 2026-11-24. Los precios de listado de las tiendas no indican si incluyen IVA, de modo que se tratan como precios sin confirmar el IVA, y ninguno incluye envío, instalación ni mano de obra. No se leyó ningún precio de instalación, de soporte antivandálico ni de nodo local, y por eso esos conceptos quedan sin cifra. Las estimaciones de coste internas que ya figuran en `docs/MODELO_REPORTE_ACCESO_SEGURO.md` se citan como NV y nunca se mezclan con los precios leídos.
+Cada dato lleva su marca, según el criterio del repositorio: **[V]** leído en la fuente oficial o en la página del vendedor, **[R]** fuente secundaria o dato trasladado de un documento previo del repositorio sin releer la fuente, **[NV]** sin verificar o propuesta de OpskrOn. Los datos leídos hoy llevan la fecha 2026-11-24. Los precios de listado de las tiendas no indican si incluyen IVA, de modo que se tratan como precios sin confirmar el IVA, y ninguno incluye envío, instalación ni mano de obra. No se leyó ningún precio de instalación, de soporte antivandálico ni de nodo local, y por eso esos conceptos quedan sin cifra. Las estimaciones de coste internas que ya figuran en `docs/MODELO_REPORTE_ACCESO_SEGURO.md` se citan como NV y nunca se mezclan con los precios leídos.
 
 ## 1. Método y estado de lectura de las fuentes
 
@@ -106,9 +106,9 @@ La búsqueda no localizó con precio ninguna cubierta transparente atornillada, 
 
 ## 3. Requisitos mínimos propuestos
 
-La tabla separa lo que se leyó de lo que Kanten propone como mínimo. Las columnas de propuesta son decisiones de producto y no un dato de fuente, y por eso llevan la marca NV hasta que el piloto las valide.
+La tabla separa lo que se leyó de lo que OpskrOn propone como mínimo. Las columnas de propuesta son decisiones de producto y no un dato de fuente, y por eso llevan la marca NV hasta que el piloto las valide.
 
-| Requisito | Dato leído | Mínimo propuesto por Kanten | Marca |
+| Requisito | Dato leído | Mínimo propuesto por OpskrOn | Marca |
 |---|---|---|---|
 | NFC del móvil o terminal | El chip cumple ISO/IEC 14443 capas 1 a 4 y NFC Forum Tipo 4 [V, NXP]. Web NFC solo en Chrome para Android, con discrepancia entre MDN y caniuse [R] | NFC integrado y comprobado en la ficha del modelo exacto, no por la gama | V el chip; R Web NFC |
 | iPhone | Desde el iPhone XS se lee en segundo plano y el NDEF con URL lo abre el sistema, de modo que sin app propia lo gestiona Safari [R, vendedor y Apple a través de informes previos] | Tratar el iPhone como modelo A, o como C solo con contenedor nativo | R |
@@ -221,18 +221,18 @@ El modelo F no es un método principal: corrobora otro modelo con sistemas que e
 
 | Aspecto | Detalle | Marca |
 |---|---|---|
-| Equipos y componentes | Integración con los sistemas del cliente por API o exportación. Si el cliente no tiene ninguno, piezas que Kanten puede aportar: sensores de apertura (Ingics iBS05H a 24,90), de movimiento (iBS09PIR a 59,00), pasarela BLE (iGS03 a 69,00) y lectores de control de accesos (LabKey Next a 116,10, unidades de control de 242,00 a 459,00). Deister y Loxone aparecen en informes previos como fabricantes con llaves y accesos, sin lectura propia | V los precios; R los fabricantes |
+| Equipos y componentes | Integración con los sistemas del cliente por API o exportación. Si el cliente no tiene ninguno, piezas que OpskrOn puede aportar: sensores de apertura (Ingics iBS05H a 24,90), de movimiento (iBS09PIR a 59,00), pasarela BLE (iGS03 a 69,00) y lectores de control de accesos (LabKey Next a 116,10, unidades de control de 242,00 a 459,00). Deister y Loxone aparecen en informes previos como fabricantes con llaves y accesos, sin lectura propia | V los precios; R los fabricantes |
 | Requisitos mínimos | Reloj sincronizado con el del sistema del cliente, correspondencia clara entre credencial y persona, base jurídica para tratar esas señales, y un acuerdo de integración con el cliente | NV |
 | Nivel de garantía | No tiene nivel propio: suma una corroboración independiente y puede subir el resultado hasta G5 | R |
 | Tiempo de instalación | Desde horas, con un sensor, hasta semanas, con una integración que depende del cliente | NV |
-| Coste relativo | Muy variable. Los componentes aportados por Kanten cuestan de 25 a 460 euros por pieza en el listado, y la integración con sistemas ajenos no tiene cifra | V el rango; sin dato la integración |
+| Coste relativo | Muy variable. Los componentes aportados por OpskrOn cuestan de 25 a 460 euros por pieza en el listado, y la integración con sistemas ajenos no tiene cifra | V el rango; sin dato la integración |
 | Modos de fallo y mantenimiento | Cambios de firmware o de configuración en el sistema del cliente, desfase de reloj, baja de credenciales no comunicada, y sensor con pila agotada. Se mantiene con un inventario de integraciones y alertas por señal ausente | NV |
 | Ciclo de vida y retirada | Al terminar el contrato se desconectan las integraciones, se borran los mapas de credenciales y se devuelven o retiran los sensores propios | NV |
 | Prueba rápida de aceptación | Provocar un evento de prueba en el sistema del cliente, como un desarmado o una apertura, y comprobar que llega con hora y persona correctas al libro y que se correlaciona con el toque principal. Duración estimada de 30 minutos | NV |
 
 ### 4.8 Modelo E, ancla local (G5)
 
-El modelo E añade un nodo del centro que co firma el evento por la red local, también sin internet, y alcanza el nivel más alto. Entra en la segunda fase del plan y exige un certificado HTTPS local válido. No se encontró ningún producto de ancla local en las fuentes accesibles: es un componente que Kanten tendría que definir, de modo que lo que sigue es una descripción de clases de componentes y no una lista de modelos.
+El modelo E añade un nodo del centro que co firma el evento por la red local, también sin internet, y alcanza el nivel más alto. Entra en la segunda fase del plan y exige un certificado HTTPS local válido. No se encontró ningún producto de ancla local en las fuentes accesibles: es un componente que OpskrOn tendría que definir, de modo que lo que sigue es una descripción de clases de componentes y no una lista de modelos.
 
 | Aspecto | Detalle | Marca |
 |---|---|---|
@@ -242,7 +242,7 @@ El modelo E añade un nodo del centro que co firma el evento por la red local, t
 | Tiempo de instalación | De 2 a 4 horas por centro, más la configuración de red del cliente | NV |
 | Coste relativo | Medio a alto. Al coste del nodo se suman la instalación y la coordinación con el responsable de red del cliente, que no tienen cifra. Solo compensa donde la exigencia máxima lo justifica | NV |
 | Modos de fallo y mantenimiento | Corte eléctrico, cambio de la red del cliente, certificado caducado, deriva del reloj, robo del nodo y fin de soporte del firmware. Mantenimiento con renovación automática de certificados, vigilancia remota y reposición | NV |
-| Ciclo de vida y retirada | Si Kanten comercializa el nodo con su marca, asume las obligaciones de fabricante, incluida la ciberresiliencia del software que lo acompañe (sección 8). Al retirar se borran las claves, se recoge el nodo y se retira el certificado | R la ciberresiliencia; NV el resto |
+| Ciclo de vida y retirada | Si OpskrOn comercializa el nodo con su marca, asume las obligaciones de fabricante, incluida la ciberresiliencia del software que lo acompañe (sección 8). Al retirar se borran las claves, se recoge el nodo y se retira el certificado | R la ciberresiliencia; NV el resto |
 | Prueba rápida de aceptación | Desconectar internet y comprobar la co firma, cortar y restablecer la corriente y verificar el rearranque, caducar el certificado en un banco y comprobar el aviso, y medir el retardo de la co firma. Duración estimada de 60 minutos | NV |
 
 ## 5. Comparación entre modelos, de rápido a robusto
@@ -317,7 +317,7 @@ Esta sección recoge solo lo que se leyó. Lo que no se pudo leer figura al fina
 
 ### 8.1 Marcado CE y evaluación de la conformidad
 
-El marcado CE lo coloca únicamente el fabricante o su representante autorizado, y con él el fabricante asume la responsabilidad de la conformidad con todos los requisitos de armonización aplicables **[V, Reglamento (CE) n.º 765/2008, artículo 30]**. Una declaración UE de conformidad y la documentación técnica se conservan hasta diez años después de la introducción en el mercado del equipo radioeléctrico **[V, Directiva 2014/53/UE, artículo 10.4]**. Un importador o distribuidor que comercializa un equipo con su nombre o marca, o lo modifica de forma que afecte a su conformidad, asume las obligaciones del fabricante **[V, Real Decreto 188/2016, artículo 13]**. Es la consecuencia directa de decidir entre revender y marcar con marca propia: si Kanten vende hardware de otras marcas con su CE, sus obligaciones son las de un distribuidor, y si lo comercializa con su nombre, son las de un fabricante. El propietario ya señaló que Kanten tendrá hardware de marca propia, de modo que esa decisión es la primera de la sección 9.
+El marcado CE lo coloca únicamente el fabricante o su representante autorizado, y con él el fabricante asume la responsabilidad de la conformidad con todos los requisitos de armonización aplicables **[V, Reglamento (CE) n.º 765/2008, artículo 30]**. Una declaración UE de conformidad y la documentación técnica se conservan hasta diez años después de la introducción en el mercado del equipo radioeléctrico **[V, Directiva 2014/53/UE, artículo 10.4]**. Un importador o distribuidor que comercializa un equipo con su nombre o marca, o lo modifica de forma que afecte a su conformidad, asume las obligaciones del fabricante **[V, Real Decreto 188/2016, artículo 13]**. Es la consecuencia directa de decidir entre revender y marcar con marca propia: si OpskrOn vende hardware de otras marcas con su CE, sus obligaciones son las de un distribuidor, y si lo comercializa con su nombre, son las de un fabricante. El propietario ya señaló que OpskrOn tendrá hardware de marca propia, de modo que esa decisión es la primera de la sección 9.
 
 ### 8.2 Directiva de equipos radioeléctricos y lectores NFC
 
@@ -325,12 +325,12 @@ La Directiva 2014/53/UE se aplica a los equipos que emiten o reciben intencionad
 
 | Pieza | Tratamiento | Marca |
 |---|---|---|
-| Móvil, tableta o PDA con NFC | Equipo radioeléctrico con el marcado CE de su fabricante. Kanten, si solo lo revende, es distribuidor y comprueba el CE, la documentación y las instrucciones en castellano | V el marco; NV la aplicación |
+| Móvil, tableta o PDA con NFC | Equipo radioeléctrico con el marcado CE de su fabricante. OpskrOn, si solo lo revende, es distribuidor y comprueba el CE, la documentación y las instrucciones en castellano | V el marco; NV la aplicación |
 | Lector NFC alimentado, de mesa o integrado en un terminal | Genera un campo de 13,56 MHz con el que se comunica con la etiqueta, lo que encaja en la definición del artículo 2.1.1. Los lectores leídos declaran CE, RoHS2, REACH y WEEE en la ficha del vendedor. Esa declaración es del vendedor y no sustituye a la declaración UE de conformidad | V el texto y la declaración del vendedor; NV la conclusión |
 | Etiqueta o placa NFC pasiva | Eurosmart sostiene que los productos RFID pasivos sin batería no son equipo radioeléctrico a efectos de la RED, y hay posiciones contrarias. No se pudo leer la guía de la Comisión | [R, posiciones en conflicto] |
 | Equipo conectado a internet | El Reglamento Delegado (UE) 2022/30 exige requisitos de ciberseguridad desde el 1 de agosto de 2025 y el Reglamento Delegado (UE) 2026/339 lo deroga desde el 11 de diciembre de 2027, cuando se aplica el Reglamento de Ciberresiliencia (UE) 2024/2847 en bloque, con notificaciones desde el 11 de septiembre de 2026 | R |
 
-La recomendación de proceso es pedir al fabricante de las placas una declaración escrita de si el producto es equipo radioeléctrico, o su declaración UE de conformidad, conservarla, y consultar al ministerio competente si el fabricante no la da. Para los lectores y terminales que Kanten venda o alquile, se exige la declaración UE de conformidad antes de comprar el lote.
+La recomendación de proceso es pedir al fabricante de las placas una declaración escrita de si el producto es equipo radioeléctrico, o su declaración UE de conformidad, conservarla, y consultar al ministerio competente si el fabricante no la da. Para los lectores y terminales que OpskrOn venda o alquile, se exige la declaración UE de conformidad antes de comprar el lote.
 
 ### 8.3 Seguridad eléctrica y compatibilidad electromagnética
 
@@ -338,7 +338,7 @@ La Directiva de baja tensión 2014/35/UE se aplica al material eléctrico con un
 
 ### 8.4 RoHS
 
-La Directiva 2011/65/UE prohíbe en los aparatos eléctricos y electrónicos introducidos en el mercado el plomo, el mercurio, el cromo hexavalente y los polibromobifenilos y polibromodifeniléteres por encima del 0,1 % en peso de material homogéneo, y el cadmio por encima del 0,01 % **[V, artículo 4 y anexo II]**. Cubre, entre otras categorías, los equipos de informática y telecomunicaciones, los instrumentos de vigilancia y control y los demás aparatos no clasificados **[V, anexo I]**. El fabricante elabora la documentación técnica, hace el control interno del módulo A, redacta la declaración UE de conformidad y coloca el marcado CE **[V, artículo 7]**. España la transpone con el Real Decreto 219/2013, que define los aparatos eléctricos y electrónicos con los mismos límites de tensión de 1000 V en alterna y 1500 V en continua **[V, artículo 3]**. Si Kanten comercializa sus placas con marca propia, debe poder aportar el control RoHS del fabricante del inlay.
+La Directiva 2011/65/UE prohíbe en los aparatos eléctricos y electrónicos introducidos en el mercado el plomo, el mercurio, el cromo hexavalente y los polibromobifenilos y polibromodifeniléteres por encima del 0,1 % en peso de material homogéneo, y el cadmio por encima del 0,01 % **[V, artículo 4 y anexo II]**. Cubre, entre otras categorías, los equipos de informática y telecomunicaciones, los instrumentos de vigilancia y control y los demás aparatos no clasificados **[V, anexo I]**. El fabricante elabora la documentación técnica, hace el control interno del módulo A, redacta la declaración UE de conformidad y coloca el marcado CE **[V, artículo 7]**. España la transpone con el Real Decreto 219/2013, que define los aparatos eléctricos y electrónicos con los mismos límites de tensión de 1000 V en alterna y 1500 V en continua **[V, artículo 3]**. Si OpskrOn comercializa sus placas con marca propia, debe poder aportar el control RoHS del fabricante del inlay.
 
 ### 8.5 Residuos de aparatos y baterías
 
@@ -364,7 +364,7 @@ La Directiva (UE) 2024/2853 de responsabilidad por productos defectuosos se apli
 6. **Permisos de red.** Autorizar los hosts de la sección 7.3 que interesen, empezando por Samsung, Identiv, ACS, Beontag, Tageos, Sunmi y MDN con caniuse, para releer Web NFC y cerrar la lectura de los fabricantes.
 7. **Terminal fijo del modelo D.** Elegir una gama única de terminal para reducir el soporte, y comprobar en la ficha oficial que incluye NFC.
 8. **Revisión laboralista del modelo G.** Pedir la revisión antes de ofrecerlo como estándar.
-9. **Producto del modelo E.** Decidir si Kanten definirá un nodo propio o lo pospone hasta que un cliente lo exija.
+9. **Producto del modelo E.** Decidir si OpskrOn definirá un nodo propio o lo pospone hasta que un cliente lo exija.
 
 ## 10. Lo que este estudio no es
 

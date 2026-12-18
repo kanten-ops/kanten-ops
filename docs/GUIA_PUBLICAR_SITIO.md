@@ -31,7 +31,7 @@ El archivo `vercel.publico.json` ya lleva fijados el correo de contacto (`contac
 npx vercel deploy --prod --local-config vercel.publico.json
 ```
 
-Respuestas a las preguntas de la primera vez: iniciar sesión en el navegador, scope VisualizaStudio, proyecto nuevo con el nombre `kanten-sitio`, directorio `./`, y `n` si ofrece cambiar ajustes. Si el programa dice que no reconoce la opción `--local-config` (no pude comprobarla desde aquí), haz esto en su lugar:
+Respuestas a las preguntas de la primera vez: iniciar sesión en el navegador, scope VisualizaStudio, proyecto nuevo con el nombre `ops-sitio`, directorio `./`, y `n` si ofrece cambiar ajustes. Si el programa dice que no reconoce la opción `--local-config` (no pude comprobarla desde aquí), haz esto en su lugar:
 
 ```
 cp vercel.json vercel.privado.json
@@ -44,11 +44,11 @@ Así el archivo privado vuelve a su sitio y no se sube nada al repositorio por e
 
 ## 4. Que cualquiera pueda verla
 
-En el panel de Vercel, proyecto `kanten-sitio`, ve a Settings y luego Deployment Protection. En «Vercel Authentication» elige la opción que protege solo las vistas previas, para que la producción sea pública. Si no, las personas sin cuenta verán una pantalla de inicio de sesión.
+En el panel de Vercel, proyecto `ops-sitio`, ve a Settings y luego Deployment Protection. En «Vercel Authentication» elige la opción que protege solo las vistas previas, para que la producción sea pública. Si no, las personas sin cuenta verán una pantalla de inicio de sesión.
 
 ## 5. Conectar kantenops.com
 
-1. En Vercel, proyecto `kanten-sitio`, Settings, Domains: añade `kantenops.com` y `www.kantenops.com`.
+1. En Vercel, proyecto `ops-sitio`, Settings, Domains: añade `kantenops.com` y `www.kantenops.com`.
 2. Vercel te mostrará los registros DNS que necesita. Normalmente son un registro A para `@` y un CNAME para `www` (los valores exactos te los da Vercel, usa esos y no los de memoria).
 3. Entra en tu proveedor del dominio, que el propietario confirmó el 8-12-2026 que es Bluehost (D-006), busca la gestión de DNS y crea esos registros. **No cambies los servidores de nombres (nameservers)**: si lo haces, puedes romper el correo del dominio.
 4. Espera de unos minutos a unas horas, y abre `https://kantenops.com/es/`.
@@ -63,4 +63,4 @@ Abre la dirección en el móvil y en el ordenador, prueba el botón de fichar de
 
 ## 8. Lo que no cambia
 
-El nombre «Kanten» sigue marcado como provisional hasta la búsqueda de marca del 1-12-2026. Las páginas legales son borrador y el aviso legal con tus datos como prestador sigue pendiente. Si algo falla, copia el mensaje de error de la Terminal y mándamelo, sin contraseñas.
+El nombre «OpskrOn» sigue marcado como provisional hasta la búsqueda de marca del 1-12-2026. Las páginas legales son borrador y el aviso legal con tus datos como prestador sigue pendiente. Si algo falla, copia el mensaje de error de la Terminal y mándamelo, sin contraseñas.

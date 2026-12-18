@@ -1,14 +1,14 @@
-# R. Alcance funcional que Kanten Ops debe construir para superar a Skello
+# R. Alcance funcional que OpskrOn debe construir para superar a Skello
 
-Fecha: 16 de diciembre de 2026. Estado: nota de descubrimiento, sin código. Fija qué tiene que existir en Kanten para superar a Skello en funcionalidad, plataforma y servicio, no en número de clientes. Explota entero el material de capturas que el propietario entregó y que ya estaba transcrito en el repositorio, y lo cruza con las 47 fotos de la demostración de Skello del 16 de diciembre y con lo que Kanten tiene construido hoy.
+Fecha: 16 de diciembre de 2026. Estado: nota de descubrimiento, sin código. Fija qué tiene que existir en OpskrOn para superar a Skello en funcionalidad, plataforma y servicio, no en número de clientes. Explota entero el material de capturas que el propietario entregó y que ya estaba transcrito en el repositorio, y lo cruza con las 47 fotos de la demostración de Skello del 16 de diciembre y con lo que OpskrOn tiene construido hoy.
 
 Marcas. **V** significa leído en la fuente que se cita: una foto, un documento del repositorio o una migración. En el caso de un competidor, V solo prueba que la pantalla o la página decía eso ese día. **R** es fuente secundaria. **NV** es propuesta de esta nota o dato sin verificar. Toda propuesta de tabla, función o pantalla es NV por definición. Cuando una fuente no muestra algo, se escribe «no consta», y eso no afirma que el competidor carezca de la función.
 
-Cómo se citan las fuentes. Las fotos de Skello se citan por los ocho primeros caracteres del nombre del archivo, por ejemplo `fa00ef1c`. Los documentos de capturas se abrevian así: **D0** es `O_evidencias_capturas_drive.md`, **D1** a **D5** son sus partes 1 a 5 y **AM** es `O_evidencias_capturas_apps_moviles_2026-12-01.md`. Las capturas de Drive conservan su nombre `IMG_xxxx`. En el estado de Kanten, **T** es tabla, **F** es función de base de datos, **M** es maqueta y **P** es pantalla programada.
+Cómo se citan las fuentes. Las fotos de Skello se citan por los ocho primeros caracteres del nombre del archivo, por ejemplo `fa00ef1c`. Los documentos de capturas se abrevian así: **D0** es `O_evidencias_capturas_drive.md`, **D1** a **D5** son sus partes 1 a 5 y **AM** es `O_evidencias_capturas_apps_moviles_2026-12-01.md`. Las capturas de Drive conservan su nombre `IMG_xxxx`. En el estado de OpskrOn, **T** es tabla, **F** es función de base de datos, **M** es maqueta y **P** es pantalla programada.
 
 ## 1. Resumen
 
-Kanten tiene hoy más base de datos que Skello enseña y ninguna pantalla que un cliente pueda usar. El esquema `l4` ya guarda cuadrantes por sede con borrador y publicación versionada, ofertas e intercambios con comprobación de descanso y un libro de ausencias encadenado, y los esquemas `ledger` y `dispositivos` dan un fichaje verificable con placas NFC que ningún competidor de las capturas declara (V, migraciones). Sin embargo, `src/app` solo contiene la página de inicio y la página sin conexión (V), de modo que el administrador no puede planificar y el trabajador no puede ver su turno, fichar contra él ni pedir una ausencia.
+OpskrOn tiene hoy más base de datos que Skello enseña y ninguna pantalla que un cliente pueda usar. El esquema `l4` ya guarda cuadrantes por sede con borrador y publicación versionada, ofertas e intercambios con comprobación de descanso y un libro de ausencias encadenado, y los esquemas `ledger` y `dispositivos` dan un fichaje verificable con placas NFC que ningún competidor de las capturas declara (V, migraciones). Sin embargo, `src/app` solo contiene la página de inicio y la página sin conexión (V), de modo que el administrador no puede planificar y el trabajador no puede ver su turno, fichar contra él ni pedir una ausencia.
 
 Skello enseña en su demostración un producto de planificación completo para un negocio por turnos: rejilla semanal por empleado con vistas de día, semana y mes, turnos con puesto, proyecto, descanso, tareas, notas y archivos, ausencias con un catálogo largo de tipos, contadores anuales con anualización, un informe mensual preparado para nómina con bloqueo de días, y una app del trabajador con cinco pestañas (V, fotos). No enseña rondas, visitas, placas NFC, pases temporales, funcionamiento sin red ni ninguna prueba de integridad del registro.
 
@@ -47,7 +47,7 @@ Las fotos son de una pantalla durante una videollamada de demostración, con dat
 
 Lo que las fotos no muestran, y por tanto no consta: el contenido de Proyectos, Empleados, Control horario, Cuadro de mando y Contratación; la configuración de avisos, reglas, planificación automática y control horario; las opciones de exportación; el formulario de una solicitud en la app; la pestaña Planificación de la app; cómo se cubre un turno sin asignar; cualquier intercambio entre trabajadores; el fichaje por QR, PIN, foto, NFC o tableta; el comportamiento sin red; chat; precios; y el alta de una cuenta. De la web pública de Skello sí hay cuatro capturas en Drive, que declaran fichaje en tableta con PIN y, si se activa, foto aleatoria o firma, y fichaje en móvil con geolocalización de entrada y salida (V el texto, D5, `IMG_4852` e `IMG_4857`).
 
-## 3. Lo que Kanten tiene hoy
+## 3. Lo que OpskrOn tiene hoy
 
 **Tablas y funciones (V, `supabase/migrations/`).** `core` tiene cliente, sede, zona, trabajador con seudónimo y estado, datos personales cifrados aparte, roles con sedes, módulos por cliente con catálogo, aceptación de condiciones y sesiones de soporte. `core.sede` solo tiene nombre y zona horaria. `ledger` tiene el libro de eventos de solo inserción con cadena SHA-256, lotes con raíz de Merkle, sellos, puntos de control, auditoría de administración y funciones de verificación, entre ellas `verificar_cadena` y `verificar_mi_cadena`. El contenido de un evento admite `pos_commit`, `geocerca` con los valores dentro, fuera o desconocida, y `precision_m`, pero ninguna tabla guarda la geocerca de una sede. `dispositivos` tiene dispositivo con clave propia y revocación, código de alta de un solo uso, placa NTAG 424 DNA con época y contador, lecturas, eventos retenidos, y las funciones `verificar_sdm`, `borde_ingerir` y `revocar_dispositivo`. `l1` tiene la política de presencia en tres niveles como versiones de solo inserción, la respuesta a una salida desviada, alertas, correcciones por adición con decisión aparte, pases temporales de 1 a 24 horas y las funciones `mi_jornada`, `mi_politica`, `tramos`, `proponer_correccion`, `decidir_correccion` y `emitir_pase`. `l4` tiene cuadrante por sede con rango de hasta 62 días, celda de borrador, versión publicada con hash encadenado, turno asignado, oferta y su estado, ausencia y su estado, apunte de ausencia encadenado, adjunto de ausencia, y las funciones `crear_cuadrante`, `poner_celda`, `quitar_celda`, `publicar_cuadrante`, `comprobar_descanso`, `ofrecer_turno`, `aceptar_oferta`, `decidir_oferta`, `asignar_saldo`, `saldo_ausencia`, `solicitar_ausencia`, `decidir_ausencia`, `choques`, `registrar_adjunto` y `borrar_adjunto`. `plataforma` tiene `alta_cliente` y el encendido de módulos.
 
@@ -59,11 +59,11 @@ Tres límites del modelo pesan en esta nota. Una celda y un turno asignado solo 
 
 ## 4. Matriz de capacidades
 
-En la columna de Kanten, «ninguna» en P significa que no hay pantalla programada, que es el caso de todas las filas.
+En la columna de OpskrOn, «ninguna» en P significa que no hay pantalla programada, que es el caso de todas las filas.
 
 ### 4.1 Planificación
 
-| Capacidad | Skello | Otros | Kanten hoy |
+| Capacidad | Skello | Otros | OpskrOn hoy |
 |---|---|---|---|
 | Cuadrante por sede con rejilla semanal | Rejilla por empleado y día con totales, vistas Día, Semana y Mes (V, `fa00ef1c`, `9988411a`) | Connecteam: calendario con vistas Lista, Día, 3 días y Semana (V, D2 `IMG_4586`; AM 3 bis). Shiftbase: cuadrante con disponibilidad, conflictos y vista por departamento (V, D0 2.2; D4 `IMG_4820`). tamigo: cuadrante con coste a la vista (V, D4 `IMG_4802`) | T: `l4.cuadrante`, `celda_borrador`, `cuadrante_version`, `turno_asignado`. F: crear, poner, quitar, publicar, `turnos_vigentes`. M: solo widgets (06). P: ninguna |
 | Vista por puesto | Pestaña «Puestos» junto a «Empleados» (V, `fa00ef1c`). Su contenido no consta | Connecteam: turno con «trabajo», etiquetas y color (V, AM novena tanda) | T: no existe puesto. F, M, P: nada |
@@ -73,12 +73,12 @@ En la columna de Kanten, «ninguna» en P significa que no hay pantalla programa
 | Borrador y publicación | Estados «Parcialmente publicado» y «Planificación publicada», candado por día (V, `f14e5771`, `9988411a`) | Connecteam: «Guardar borrador» y «Publicar turno» (V, AM novena tanda) | T y F: borrador separado y publicación por versiones con hash encadenado. No hay publicación parcial ni candado por día. P: ninguna |
 | Necesidades de personal | Fila propia en la rejilla (V, `fa00ef1c`). Su contenido aparece vacío | Shiftbase: previsión de demanda en la planificación (V, D4 `IMG_4818`). tamigo: turnos según comensales previstos (V, D4 `IMG_4802`) | T: nada. M: widget `L4.huecos` con previstos y cubiertos (06) |
 | Avisos al planificar | Puntos rojos en turnos y «7 anomalías de programación» en el informe (V, `9988411a`, `9a5452f0`). El criterio no consta | Bizneo: convenio validado al planificar (V el texto, D0 2.7). Connecteam: alertas de horas extra antes de programar (V, D1 `IMG_4506`). Fichap: motor de reglas con modo sombra (V el texto, `O_competidores_fichap_trowel_trackingtime.md`) | T: reglas de descanso en la política versionada. F: `comprobar_descanso`. M: 06 y 13. P: ninguna |
-| Planificación automática | Entradas «Planificación automática» y «Smart Planner» en el menú y filtro «Planificación inteligente» (V, `01508a7d`, `5c4a0d58`). Su funcionamiento no consta | Connecteam: programación con IA (V el texto, D1 `IMG_4506`). Shiftbase: «planificación automática ya disponible» (V el texto, D4 `IMG_4808`). Sesame: «crea los turnos de la semana con IA» (V el texto, D5 `IMG_4863`) | Nada. La política de IA de Kanten excluye decisiones automatizadas sobre trabajadores (V, `CLAUDE.md` sección 11) |
+| Planificación automática | Entradas «Planificación automática» y «Smart Planner» en el menú y filtro «Planificación inteligente» (V, `01508a7d`, `5c4a0d58`). Su funcionamiento no consta | Connecteam: programación con IA (V el texto, D1 `IMG_4506`). Shiftbase: «planificación automática ya disponible» (V el texto, D4 `IMG_4808`). Sesame: «crea los turnos de la semana con IA» (V el texto, D5 `IMG_4863`) | Nada. La política de IA de OpskrOn excluye decisiones automatizadas sobre trabajadores (V, `CLAUDE.md` sección 11) |
 | Filtros, deshacer e imprimir | Filtros por equipo, proyecto, empleado, puesto y ausencia; deshacer, rehacer e imprimir (V, `5c4a0d58`, `f14e5771`) | Connecteam: filtros Solo yo, Todos, Mi disponibilidad, Sustitutos (V, D1 `IMG_4575`) | Nada |
 
 ### 4.2 Plantillas, rotaciones, turnos abiertos e intercambios
 
-| Capacidad | Skello | Otros | Kanten hoy |
+| Capacidad | Skello | Otros | OpskrOn hoy |
 |---|---|---|---|
 | Plantillas de turno | No consta en las fotos | Shiftbase: plantillas reutilizables con un «Turno de día 09:00 a 17:30» ya creado (V, D0 2.2, `IMG_4837`). Connecteam: plantillas, duplicados y turnos recurrentes (V, D1 `IMG_4498`) | Nada. M: la 13 nombra «Tipos de turno» como pestaña |
 | Rotaciones y repetición | Interruptor «Rotación» por equipo y «Repetir turno» con repetición personalizada (V, `4d71a9b2`, `ac628754`). El detalle de la rotación no consta | Connecteam: copia de horarios semana a semana (V, D1 `IMG_4543`). Bizneo: simulador de patrones (V el texto, D0 2.7) | Nada |
@@ -88,7 +88,7 @@ En la columna de Kanten, «ninguna» en P significa que no hay pantalla programa
 
 ### 4.3 Fichaje y sus métodos
 
-| Capacidad | Skello | Otros | Kanten hoy |
+| Capacidad | Skello | Otros | OpskrOn hoy |
 |---|---|---|---|
 | Fichaje en la app ligado al turno | Elegir el turno planificado o «Fichar sin turno», empezar, comentar, terminar y resumen (V, `64d43b9a`, `de87c4a2`, `7764e4cc`) | Connecteam: botón «Registrar entrada», tarjeta con contador, registro diario y fin de turno con nota (V, D1 `IMG_4566` a `IMG_4568`; D2 `IMG_4576`). Click: botón único que cambia con el estado (V, `O_interfaz_click_es.md`) | T: `ledger.evento`. F: `borde_ingerir`, `l1.mi_jornada`, `l1.tramos`. El evento no referencia un turno; el cruce está previsto como widget `L4.cruce`. M: 03 con «Fichar con la placa». P: ninguna; existe la cola local sin pantalla de fichaje |
 | GPS y geocerca | Texto «Te encuentras alrededor de» y una dirección al empezar y al terminar (V, `64d43b9a`, `7764e4cc`). Su web declara geolocalización de entrada y salida (V el texto, D5 `IMG_4852`). Que restrinja el fichaje no consta | Connecteam: geocerca por zona y salida automática al salir (V el texto, D1 `IMG_4501`, `IMG_4502`); permiso en dos pasos y error de ubicación con reintento (V, D3 `IMG_4659`, `IMG_4660`, `IMG_4676`). MyControlHR: radio del centro desactivable (V, D5 `IMG_4916`). tamigo: geocerca (V el texto, D4 `IMG_4786`) | T: el evento admite `pos_commit`, `geocerca` y `precision_m`; la política tiene `radio_geocerca_m` y el suelo `posicion_continua` en falso. La sede no tiene coordenadas ni polígono. F: ninguna que compare posición con sede. M: nada. P: ninguna |
@@ -102,7 +102,7 @@ En la columna de Kanten, «ninguna» en P significa que no hay pantalla programa
 
 ### 4.4 Ausencias, saldos, contadores y bolsa de horas
 
-| Capacidad | Skello | Otros | Kanten hoy |
+| Capacidad | Skello | Otros | OpskrOn hoy |
 |---|---|---|---|
 | Solicitud y decisión de ausencias | Lista «En espera» y «Tratadas» en la app y alta de ausencia desde el cuadrante (V, `78f42844`, `ff138a00`) | Connecteam: políticas como tarjetas, estados Pendiente, Denegada y Aprobada, aviso de choque con un turno antes de enviar (V, D2 `IMG_4581`, `IMG_4614`). Shiftbase: al aprobar, el turno pasa a abierto (V el texto, D0 2.2) | T: `l4.ausencia`, `ausencia_estado`. F: `solicitar_ausencia`, `decidir_ausencia`, `choques`. M: nada. P: ninguna |
 | Catálogo de tipos | Más de una docena de permisos con buscador y enlace a la configuración (V, `684483be`, `0fc2f43c`) | Connecteam: Time Off, Sick leave y Unpaid Leave (V, D0 2.1) | T: seis categorías fijas en una restricción (vacaciones, permiso retribuido, asuntos propios, ausencia justificada, baja, no disponible). No hay tabla de tipos por cliente |
@@ -115,7 +115,7 @@ En la columna de Kanten, «ninguna» en P significa que no hay pantalla programa
 
 ### 4.5 Tareas, archivos y comentarios del turno, y documentos del trabajador
 
-| Capacidad | Skello | Otros | Kanten hoy |
+| Capacidad | Skello | Otros | OpskrOn hoy |
 |---|---|---|---|
 | Tareas del turno | El administrador añade tareas al turno y el trabajador las marca; quedan tachadas en el resumen del fichaje (V, `4433df92`, `14e663e3`, `9316c450`) | Connecteam: tareas en el turno con Completar y Rechazar y progreso «3/5» (V, D1 `IMG_4569`, `IMG_4571`). Vigilant: tareas con estados, listas de comprobación y hasta tres firmas (V el texto, D4 `IMG_4752`) | Nada. No hay esquema `l3` ni tabla de tareas |
 | Archivos del turno | Fotos o documentos, 6 archivos de 10 MB, en web y app (V, `4433df92`, `c68a8108`) | Connecteam: adjuntos como un plano en PDF (V, D1 `IMG_4571`) | Nada para turnos. Existe el patrón en `ausencia_adjunto` |
@@ -124,7 +124,7 @@ En la columna de Kanten, «ninguna» en P significa que no hay pantalla programa
 
 ### 4.6 Informe, exportación a nómina, avisos y chat
 
-| Capacidad | Skello | Otros | Kanten hoy |
+| Capacidad | Skello | Otros | OpskrOn hoy |
 |---|---|---|---|
 | Informe del periodo | Tabla mensual por empleado y semana con contadores de inicio y fin (V, `9a5452f0`) | Connecteam: informe laboral con Regular, Extra, Total y Ausencia por día y semana (V, D2 `IMG_4577`). Shiftbase: recargos y saldo durante el periodo (V el texto, D0 2.2) | F: `l1.tramos` y `l1.mi_jornada`. M: 03 con «Horas registradas» y la nota de que no es nómina. P: B8 prevista, sin programar |
 | Cierre del periodo | «31 días a bloquear para nómina» y candados por semana (V, `9a5452f0`) | Shiftbase: cierre por departamento tras el cual no se imputan horas (V el texto, D0 2.2). TrackingTime: registrar, aprobar y cerrar (V el texto, ficha) | Nada. La corrección por adición existe, pero no un cierre de periodo |
@@ -136,7 +136,7 @@ En la columna de Kanten, «ninguna» en P significa que no hay pantalla programa
 
 ### 4.7 Rondas, visitas, alta guiada y facturación
 
-| Capacidad | Skello | Otros | Kanten hoy |
+| Capacidad | Skello | Otros | OpskrOn hoy |
 |---|---|---|---|
 | Rondas y puntos de control | No consta | Vigilant: control de rondas con patrones, avisos de anomalías, parte digital e informe, y puntos con etiqueta NFC del cliente (V el texto, D4 `IMG_4749`, `IMG_4754`). CheckingPlan: lista de comprobación asociada a un punto (V el texto, D5 `IMG_4878`). Dorlet: rondas en su software de accesos (V el texto, D4 `IMG_4775`) | T y F: nada. M: 04 (supervisor) y 14 (plantilla de ronda), y los widgets `L2.*`. P: ninguna. El catálogo dice que no existe un proyecto abierto maduro (V) |
 | Visitas | No consta | Vigilant: control de visitas con entrada, salida y a quién se visita (V el texto, D0 2.3). Dorlet: visitas en DASSnet (V el texto, D4 `IMG_4775`). NÜO: llave digital temporal (V el texto, D4 `IMG_4761`) | T: solo `l1.pase_temporal` para sustitutos. F: `emitir_pase`. M: 07. P: A10 prevista, sin programar |
@@ -162,9 +162,9 @@ Las decisiones siguen la regla del proyecto: adoptar una pieza con licencia perm
 
 **H7. Geocerca por sede.** Columnas: dirección, latitud, longitud y radio en `core.sede`, y una tabla `core.sede_geocerca` con el polígono y su versión cuando el cliente lo dibuje. Función: el servidor no recibe la posición en claro, así que la comparación se hace en el dispositivo y el evento declara `geocerca` como ya admite el esquema; hace falta `core.mi_sede_geocerca()` para descargar el polígono y que funcione sin red. Pantallas: mapa en Sedes y zonas (B3) y texto previo al permiso de ubicación en la app, con el error y el reintento que muestra Connecteam. Decisión: **adoptar** MapLibre GL JS, terra-draw y Turf.js (BSD-3 y MIT, V).
 
-**H8. QR dinámico, PIN de tableta y llave del teléfono.** Tablas: `dispositivos.pin_trabajador` con resumen del PIN e intentos fallidos. Columna: `pin_kiosco` en la lista de métodos permitidos de la plantilla. Funciones: `dispositivos.verificar_qr` con código rotativo emitido por un terminal registrado, `dispositivos.verificar_pin` con límite de intentos, y el registro de una passkey por trabajador. Pantallas: modo quiosco en tableta con teclado de PIN y QR en pantalla; en la consola, alta y reinicio de PIN sin volver a mostrarlo. Decisión: **adoptar** otpauth para el QR rotativo y SimpleWebAuthn para la passkey (MIT, V), y **construir** el PIN. El PIN se registra con un grado de garantía bajo, porque identifica peor que una placa o una llave de dispositivo. La passkey usa la huella o el rostro del propio teléfono sin que Kanten reciba ese dato, que es la única forma de «biometría del dispositivo» compatible con el suelo de plataforma vigente.
+**H8. QR dinámico, PIN de tableta y llave del teléfono.** Tablas: `dispositivos.pin_trabajador` con resumen del PIN e intentos fallidos. Columna: `pin_kiosco` en la lista de métodos permitidos de la plantilla. Funciones: `dispositivos.verificar_qr` con código rotativo emitido por un terminal registrado, `dispositivos.verificar_pin` con límite de intentos, y el registro de una passkey por trabajador. Pantallas: modo quiosco en tableta con teclado de PIN y QR en pantalla; en la consola, alta y reinicio de PIN sin volver a mostrarlo. Decisión: **adoptar** otpauth para el QR rotativo y SimpleWebAuthn para la passkey (MIT, V), y **construir** el PIN. El PIN se registra con un grado de garantía bajo, porque identifica peor que una placa o una llave de dispositivo. La passkey usa la huella o el rostro del propio teléfono sin que OpskrOn reciba ese dato, que es la única forma de «biometría del dispositivo» compatible con el suelo de plataforma vigente.
 
-**H9. Foto al fichar.** Skello y Connecteam la declaran como verificación de identidad. En Kanten la comparación automática de rostros queda fuera porque la plantilla la prohíbe como suelo. Lo que sí cabe es una foto de evidencia del trabajo, sin rostro, ligada a una tarea o a un punto de control, que ya está prevista como «tarjeta de acción única con foto» en el catálogo (V, sección 3). Tabla: `l3.evidencia_foto` con huella, objeto cifrado y retención, siguiendo `ausencia_adjunto`. Decisión: **construir** la foto de evidencia y no construir la foto de identidad.
+**H9. Foto al fichar.** Skello y Connecteam la declaran como verificación de identidad. En OpskrOn la comparación automática de rostros queda fuera porque la plantilla la prohíbe como suelo. Lo que sí cabe es una foto de evidencia del trabajo, sin rostro, ligada a una tarea o a un punto de control, que ya está prevista como «tarjeta de acción única con foto» en el catálogo (V, sección 3). Tabla: `l3.evidencia_foto` con huella, objeto cifrado y retención, siguiendo `ausencia_adjunto`. Decisión: **construir** la foto de evidencia y no construir la foto de identidad.
 
 **H10. Tipos de ausencia, horas y repetición.** Tabla: `l4.tipo_ausencia` por cliente con nombre, si consume saldo, si es retribuida y categoría neutra de exportación, partiendo de un catálogo estándar de plataforma. Columnas: `tipo_id`, `horas` y franja opcional en `l4.ausencia`. Funciones: ampliar `solicitar_ausencia` a medio día y a horas, y `l4.repetir_ausencia`. Pantallas: buscador de tipos y configuración de tipos en la consola; en la app, alta con aviso de choque antes de enviar, que `l4.choques` ya calcula. Decisión: **construir**, manteniendo categorías sin diagnóstico como hoy.
 
@@ -180,7 +180,7 @@ Las decisiones siguen la regla del proyecto: adoptar una pieza con licencia perm
 
 **H16. Avisos al trabajador.** Tablas: `core.aviso` por destinatario con tipo, referencia y lectura, y `core.preferencia_aviso` por tipo. Funciones: disparadores al publicar un cuadrante, al cambiar un turno propio, al decidirse una solicitud y antes del inicio del turno. Pantallas: bandeja en Inicio y ajustes por tipo. Decisión: **adoptar** Supabase Realtime para la bandeja, React Email y Resend para correo, y Web Push detrás de una interfaz (V, catálogo), con pgmq y pg_cron para los recordatorios.
 
-**H17. Chat.** Ninguna foto de Skello lo muestra y AM lo dejó fuera del alcance mínimo. La versión que supera a Skello sin convertir Kanten en una herramienta de mensajería es el comentario en el turno (H13) más un comunicado con acuse de lectura. Tablas: `core.comunicado` y `core.comunicado_lectura`. Decisión: **construir** el comunicado y **aplazar** el chat de grupos hasta que un piloto lo pida.
+**H17. Chat.** Ninguna foto de Skello lo muestra y AM lo dejó fuera del alcance mínimo. La versión que supera a Skello sin convertir OpskrOn en una herramienta de mensajería es el comentario en el turno (H13) más un comunicado con acuse de lectura. Tablas: `core.comunicado` y `core.comunicado_lectura`. Decisión: **construir** el comunicado y **aplazar** el chat de grupos hasta que un piloto lo pida.
 
 **H18. Rondas y puntos de control.** Tablas del esquema `l2`: plantilla de ronda versionada, punto de control enlazado a `dispositivos.placa`, ronda planificada, lectura de punto y alerta de ronda. Funciones: evaluador con latido y las alertas A1 a A11 del paquete L2. Pantallas: maquetas 04 y 14 y las de operario descritas en `PANELES_POR_LINEA.md`. Decisión: **construir**, como ya fija el catálogo, reutilizando la verificación SDM y el libro.
 
@@ -190,23 +190,23 @@ Las decisiones siguen la regla del proyecto: adoptar una pieza con licencia perm
 
 **H21. Facturación.** Tablas: `plataforma.plan`, `plataforma.suscripcion` y `plataforma.uso_mensual` con trabajadores activos por cliente. Funciones: cálculo de trabajador activo en SQL propio. Pantallas: B17 y B13. Decisión: **adoptar** Stripe para el cobro y **comprar** la facturación electrónica a un programa certificado, como ya fija el catálogo (V). El precio es decisión del propietario.
 
-## 6. Dónde puede Kanten superar a Skello con lo que ya tiene
+## 6. Dónde puede OpskrOn superar a Skello con lo que ya tiene
 
-**Registro que se puede comprobar.** Cada fichaje de Kanten entra en una cadena SHA-256 de solo inserción, con lotes de Merkle, sello de tiempo y una función que permite al propio trabajador verificar su cadena (V, `ledger`). Las ausencias tienen su propia cadena y cada publicación de cuadrante lleva un hash encadenado (V, `l4`). Skello enseña candados por día y «días a bloquear para nómina» (V, `9a5452f0`), que es un bloqueo dentro de su sistema; ninguna foto muestra una prueba que un tercero pueda comprobar. Esta ventaja solo existe ante un cliente si la pantalla la enseña, así que el indicador de integridad y «Descargar mi copia» deben estar en la primera versión de la consola y de la app.
+**Registro que se puede comprobar.** Cada fichaje de OpskrOn entra en una cadena SHA-256 de solo inserción, con lotes de Merkle, sello de tiempo y una función que permite al propio trabajador verificar su cadena (V, `ledger`). Las ausencias tienen su propia cadena y cada publicación de cuadrante lleva un hash encadenado (V, `l4`). Skello enseña candados por día y «días a bloquear para nómina» (V, `9a5452f0`), que es un bloqueo dentro de su sistema; ninguna foto muestra una prueba que un tercero pueda comprobar. Esta ventaja solo existe ante un cliente si la pantalla la enseña, así que el indicador de integridad y «Descargar mi copia» deben estar en la primera versión de la consola y de la app.
 
-**Fichajes dudosos tratados como tales.** En la demostración de Skello dos fichajes de uno y dos minutos terminan en «¡Turno completo!» sin ninguna advertencia (V, `7764e4cc`, `9316c450`). Kanten ya tiene `duracion_minima_valida_s`, `doble_toque_s` y la alerta `registro_corto` (V, `l1`). Lo mismo ocurre con la corrección, que en Kanten es un evento nuevo con decisión de otra persona y nunca una edición.
+**Fichajes dudosos tratados como tales.** En la demostración de Skello dos fichajes de uno y dos minutos terminan en «¡Turno completo!» sin ninguna advertencia (V, `7764e4cc`, `9316c450`). OpskrOn ya tiene `duracion_minima_valida_s`, `doble_toque_s` y la alerta `registro_corto` (V, `l1`). Lo mismo ocurre con la corrección, que en OpskrOn es un evento nuevo con decisión de otra persona y nunca una edición.
 
-**Funcionamiento sin red.** Ninguna foto de Skello muestra qué pasa sin conexión. Kanten tiene la cola local probada y la ingesta idempotente (V, `src/cola`), y la maqueta 03 ya define el texto «guardado en el móvil, se enviará al volver la conexión». Para que supere a Skello, las tareas, comentarios y solicitudes de la app deben pasar por la misma cola.
+**Funcionamiento sin red.** Ninguna foto de Skello muestra qué pasa sin conexión. OpskrOn tiene la cola local probada y la ingesta idempotente (V, `src/cola`), y la maqueta 03 ya define el texto «guardado en el móvil, se enviará al volver la conexión». Para que supere a Skello, las tareas, comentarios y solicitudes de la app deben pasar por la misma cola.
 
-**Placas NFC verificadas.** Skello ficha con la ubicación aproximada del teléfono y, según su web, con PIN o foto en tableta. Kanten verifica en el servidor una placa NTAG 424 DNA con contador que no se puede repetir (V, `dispositivos.verificar_sdm`, `lectura_placa`). Vigilant y Connecteam declaran etiquetas NFC, pero ninguna captura habla de verificación criptográfica de la lectura.
+**Placas NFC verificadas.** Skello ficha con la ubicación aproximada del teléfono y, según su web, con PIN o foto en tableta. OpskrOn verifica en el servidor una placa NTAG 424 DNA con contador que no se puede repetir (V, `dispositivos.verificar_sdm`, `lectura_placa`). Vigilant y Connecteam declaran etiquetas NFC, pero ninguna captura habla de verificación criptográfica de la lectura.
 
-**Pases temporales.** Skello no muestra ninguna forma de dar acceso por horas a un sustituto. Kanten tiene `l1.pase_temporal` y `l1.emitir_pase` con autorizante registrado y tope de 24 horas (V). Unido al turno sin asignar de H3, cubre el hueco de una baja de última hora de principio a fin.
+**Pases temporales.** Skello no muestra ninguna forma de dar acceso por horas a un sustituto. OpskrOn tiene `l1.pase_temporal` y `l1.emitir_pase` con autorizante registrado y tope de 24 horas (V). Unido al turno sin asignar de H3, cubre el hueco de una baja de última hora de principio a fin.
 
-**Rondas.** Skello no las muestra y es un producto de planificación. Kanten las tiene diseñadas con dos maquetas y aún sin tablas, de modo que hoy es una ventaja de alcance y no de producto. Construidas sobre las placas ya verificadas, llevan a Kanten al terreno de Vigilant, donde Skello no compite.
+**Rondas.** Skello no las muestra y es un producto de planificación. OpskrOn las tiene diseñadas con dos maquetas y aún sin tablas, de modo que hoy es una ventaja de alcance y no de producto. Construidas sobre las placas ya verificadas, llevan a OpskrOn al terreno de Vigilant, donde Skello no compite.
 
-**Reglas como datos y privacidad por diseño.** La política en tres niveles con versiones, suelos de plataforma y comprobación de descanso antes de aceptar un intercambio ya existe (V, `l1`, `l4`). Los suelos prohíben la posición continua, el ranking de personas y la biometría. Skello muestra un asistente de IA que revisa la nómina; Kanten puede ofrecer las mismas comprobaciones como reglas deterministas que se explican solas (H15).
+**Reglas como datos y privacidad por diseño.** La política en tres niveles con versiones, suelos de plataforma y comprobación de descanso antes de aceptar un intercambio ya existe (V, `l1`, `l4`). Los suelos prohíben la posición continua, el ranking de personas y la biometría. Skello muestra un asistente de IA que revisa la nómina; OpskrOn puede ofrecer las mismas comprobaciones como reglas deterministas que se explican solas (H15).
 
-**Lo que no hay que prometer todavía.** La planificación automática, el cuadro de mando y la contratación aparecen en el menú de Skello y Kanten no tiene nada equivalente. Las dos primeras quedan fuera de esta nota hasta ver su contenido, y la tercera está fuera del alcance del producto.
+**Lo que no hay que prometer todavía.** La planificación automática, el cuadro de mando y la contratación aparecen en el menú de Skello y OpskrOn no tiene nada equivalente. Las dos primeras quedan fuera de esta nota hasta ver su contenido, y la tercera está fuera del alcance del producto.
 
 ## 7. Orden de construcción propuesto
 

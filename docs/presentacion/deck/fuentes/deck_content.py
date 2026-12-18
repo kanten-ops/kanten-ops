@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Contenido de las 28 diapositivas. Todo sale de Kanten_descripcion_ampliada.md."""
+"""Contenido de las 28 diapositivas. Todo sale de OpskrOn_descripcion_ampliada.md."""
 from deck_lib import *
 
 DOC = REPO / 'docs'
@@ -26,7 +26,7 @@ def new(n, title, kicker, notes, ref):
 def foot(s, right_limit=1224, left=56):
     s.rect(left, 676, right_limit - left, 1, fill=BORDER)
     s.text(left, 684, 700, 20, FOOT, size=11, color=GRAY, lh=1.2, sp=0)
-    s.text(right_limit - 300, 684, 300, 20, f'Kanten Ops, identidad provisional  ·  {s.n} / {TOTAL}', size=11, color=GRAY, align='r', lh=1.2, sp=0)
+    s.text(right_limit - 300, 684, 300, 20, f'OpskrOn, identidad provisional  ·  {s.n} / {TOTAL}', size=11, color=GRAY, align='r', lh=1.2, sp=0)
 
 def svgpng(name):
     return SVGPNG / name
@@ -38,9 +38,9 @@ def build_slides():
     S = []
 
     # ---------------------------------------------------------------- 1 portada
-    s = Slide(1, 'Kanten Ops: presentación ejecutiva detallada', 'Portada',
-        'Presentación ejecutiva detallada de Kanten Ops, preparada para directivos, inversores, clientes grandes y asesores jurídicos. '
-        'Kanten será un servicio de evidencia verificable de presencia y de trabajo de campo: software en la nube, hardware, instalación y soporte. '
+    s = Slide(1, 'OpskrOn: presentación ejecutiva detallada', 'Portada',
+        'Presentación ejecutiva detallada de OpskrOn, preparada para directivos, inversores, clientes grandes y asesores jurídicos. '
+        'OpskrOn será un servicio de evidencia verificable de presencia y de trabajo de campo: software en la nube, hardware, instalación y soporte. '
         'Antes de empezar conviene fijar dos ideas. Primera: hoy todo está en diseño y documentación, sin código, sin producto construido y sin clientes de pago. '
         'Segunda: el nombre y la identidad visual son provisionales y el nombre está pendiente de comprobación. '
         'Versión 0.1, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países.',
@@ -63,12 +63,12 @@ def build_slides():
     S.append(s)
 
     # ---------------------------------------------------------------- 2 estado real
-    s = new(2, 'Hoy Kanten es diseño y documentación: no hay código, producto ni clientes', 'Estado real del producto',
-        'Esta diapositiva dice sin rodeos dónde está Kanten. Todo lo que describe la presentación está escrito y revisado en papel. '
+    s = new(2, 'Hoy OpskrOn es diseño y documentación: no hay código, producto ni clientes', 'Estado real del producto',
+        'Esta diapositiva dice sin rodeos dónde está OpskrOn. Todo lo que describe la presentación está escrito y revisado en papel. '
         'La palabra diseñado significa escrito y revisado en papel. La palabra implementado significa que funciona en un sistema real, algo que hoy no ocurre con ninguna pieza. '
         'Los 563 casos de prueba escritos para las seis líneas son diseño de pruebas, no resultados: ninguno se ha ejecutado. '
         'No hay hardware fabricado ni probado en campo, no hay clientes de pago ni piloto. Los clientes potenciales han pedido algo parecido, sobre todo para el registro de jornada y las suplencias, pero sin piloto eso es una señal cualitativa y no una medida. '
-        'Sobre el nombre: Kanten y los nombres de las capas Flow, Pulse y Veritas están pendientes de comprobación. No se pudo consultar ningún registro oficial de marcas, la búsqueda preliminar encontró nombres cercanos en el mismo sector de software y un dominio idéntico con titular desconocido, y fuentes secundarias añaden una marca de ropa de París, una empresa china con un nombre casi idéntico, marcas japonesas de agar y la palabra común en alemán y neerlandés [R]. '
+        'Sobre el nombre: OpskrOn y los nombres de las capas Flow, Pulse y Veritas están pendientes de comprobación. No se pudo consultar ningún registro oficial de marcas, la búsqueda preliminar encontró nombres cercanos en el mismo sector de software y un dominio idéntico con titular desconocido, y fuentes secundarias añaden una marca de ropa de París, una empresa china con un nombre casi idéntico, marcas japonesas de agar y la palabra común en alemán y neerlandés [R]. '
         'Por eso la presentación no usa símbolos de marca registrada y no afirma que el nombre esté libre. Antes de cualquier solicitud se encargará un informe profesional de anterioridades. '
         'Cómo leer las marcas: V es leído en una fuente oficial o primaria, R es fuente secundaria, NV es sin verificar o propuesta propia, y por definir marca una decisión pendiente.',
         'Descripción ampliada, aviso de estado, nota sobre el nombre, cómo leer la confianza de los datos y tabla de estado real de la sección 1. Cautela: ninguna cifra de esta diapositiva describe un hecho medido.')
@@ -85,7 +85,7 @@ def build_slides():
     s.text(56, yb + 92, 764, 60, 'La demanda citada por clientes potenciales, sobre todo para registro de jornada y suplencias, es una señal cualitativa y no una medida: no hay piloto.',
            size=13.5, color=GRAY, lh=1.35, sp=0)
     card(s, 852, Y0, 372, 262, 'Nombre pendiente de comprobación',
-         ['Kanten, Flow, Pulse y Veritas no se han podido contrastar con ningún registro oficial de marcas. Hay nombres cercanos en software, una marca de ropa en París, una empresa china de nombre casi idéntico y la palabra común en alemán y neerlandés [R].',
+         ['OpskrOn, Flow, Pulse y Veritas no se han podido contrastar con ningún registro oficial de marcas. Hay nombres cercanos en software, una marca de ropa en París, una empresa china de nombre casi idéntico y la palabra común en alemán y neerlandés [R].',
           'Sin símbolos de marca registrada. Se encargará un informe de anterioridades.'],
          accent=AMB, fill=AMB_BG, hh=26, hsize=15, bsize=13, sp=6)
     s.rect(852, Y0 + 278, 372, 188, fill=WHITE, line=BORDER, r=8)
@@ -95,7 +95,7 @@ def build_slides():
         '[R] fuente secundaria',
         '[NV] sin verificar o propuesta propia',
         '[por definir] decisión pendiente',
-        dict(t='Los datos sin marca describen el diseño de Kanten, no un hecho del mundo.', size=12, color=GRAY)], size=13, sp=6)
+        dict(t='Los datos sin marca describen el diseño de OpskrOn, no un hecho del mundo.', size=12, color=GRAY)], size=13, sp=6)
     foot(s); S.append(s)
 
     # ---------------------------------------------------------------- 3 problema
@@ -103,7 +103,7 @@ def build_slides():
         'El problema aparece donde el trabajo ocurre fuera de una oficina con ordenador fijo y alguien necesita fiarse de lo que ocurrió. '
         'Cinco ejemplos de campo. Limpieza multicentro: muchos centros pequeños, poca gente en cada uno y desplazamientos durante la jornada, sin ordenador y a veces sin cobertura. '
         'Vigilancia y rondas: el cliente final exige saber que un vigilante pasó por cada punto, en orden y dentro de una ventana horaria. '
-        'Mantenimiento reglamentario, por ejemplo ascensores y puertas automáticas: cada revisión debe quedar registrada. Es un sector que estamos validando con empresas reales; Kanten no sustituye su software técnico, no certifica el cumplimiento de la norma y no hace diagnóstico. '
+        'Mantenimiento reglamentario, por ejemplo ascensores y puertas automáticas: cada revisión debe quedar registrada. Es un sector que estamos validando con empresas reales; OpskrOn no sustituye su software técnico, no certifica el cumplimiento de la norma y no hace diagnóstico. '
         'Suplencias urgentes: debe quedar registrado quién autorizó a la persona y hasta cuándo puede entrar. '
         'Obra con subcontratas: el contratista principal debe saber quién está dentro y con qué permiso. '
         'Una empresa de servicios debe demostrar a sus trabajadores, a su cliente final y a la Inspección que alguien estuvo en un sitio y cumplió una tarea. '
@@ -131,14 +131,14 @@ def build_slides():
     foot(s); S.append(s)
 
     # ---------------------------------------------------------------- 4 qué es
-    s = new(4, 'Kanten convierte cada entrada, ronda, orden o visita en un evento verificable', 'Qué es Kanten',
-        'Kanten Ops será un servicio de evidencia verificable de presencia y de trabajo de campo. Combina software en la nube, hardware, instalación y soporte. '
+    s = new(4, 'OpskrOn convierte cada entrada, ronda, orden o visita en un evento verificable', 'Qué es OpskrOn',
+        'OpskrOn será un servicio de evidencia verificable de presencia y de trabajo de campo. Combina software en la nube, hardware, instalación y soporte. '
         'La idea en una frase: cada entrada, salida, ronda, orden de trabajo o visita se convierte en un evento con hora, lugar, dispositivo, persona y un nivel de garantía que dice cuánto lo respalda y por qué. '
         'Los eventos entran en un libro de solo inserción, de modo que cualquier alteración posterior se puede detectar. '
-        'Kanten no declara que una persona estuvo en un sitio: presenta evidencia de presencia con un grado y unos motivos, y una persona decide qué hacer con ella. '
+        'OpskrOn no declara que una persona estuvo en un sitio: presenta evidencia de presencia con un grado y unos motivos, y una persona decide qué hacer con ella. '
         'El libro demuestra integridad, es decir, que un dispositivo registrado emitió un evento en ese orden y que nadie lo modificó después. No demuestra por sí solo quién sostenía el dispositivo ni dónde estaba. '
         'Es un producto genérico y configurable: la limpieza multicentro es el primer caso de validación, no el límite del alcance. '
-        'Si Kanten comercializará hardware propio o de reventa es una decisión por definir.',
+        'Si OpskrOn comercializará hardware propio o de reventa es una decisión por definir.',
         'Descripción ampliada, secciones 1, 2.1 y 2.4. Cautela: hardware, marca y condiciones de oferta están por definir.')
     s.text(56, Y0, 700, 56, 'Un evento verificable es un registro con hora, lugar, dispositivo, persona y un nivel de garantía que dice cuánto lo respalda y por qué.', size=17, bold=True, lh=1.35, sp=0)
     labs = ['Hora', 'Lugar', 'Dispositivo', 'Persona', 'Garantía G1 a G5']
@@ -156,15 +156,15 @@ def build_slides():
     s.img(776, Y0, 448, 252, prep_image(FOT / 'modelo_c_placa_nfc.jpg', 448, 252),
           'Una mano acerca un móvil a una placa NFC fijada junto a la puerta de un centro. Imagen de ejemplo creada con IA.')
     s.rect(776, Y0 + 290, 448, 188, fill=INK, r=8)
-    s.text(796, Y0 + 290, 408, 188, 'Kanten no declara que una persona estuvo en un sitio. Presenta evidencia de presencia con un grado y unos motivos.',
+    s.text(796, Y0 + 290, 408, 188, 'OpskrOn no declara que una persona estuvo en un sitio. Presenta evidencia de presencia con un grado y unos motivos.',
            size=18, bold=True, color=WHITE, anchor='m', lh=1.35, sp=0)
     foot(s); S.append(s)
 
     # ---------------------------------------------------------------- 5 diferenciación
     s = new(5, 'La propuesta es evidencia con grado visible, sin ordenador fijo por sede y con trabajo sin red', 'Propuesta de valor y diferenciación',
         'La propuesta no es un fichaje más. Es evidencia con nivel de garantía visible, sin ordenador fijo en cada sede y con trabajo sin conexión, en un único producto. Se apoya en siete rasgos: nivel de garantía por evento, alternativas al móvil personal, calidad del tiempo sin red, registrar y marcar antes que bloquear, verificador exterior del libro, configuración sin código y producto genérico. '
-        'Frente al fichaje genérico, la diferencia que Kanten puede sostener es de método: el fichaje genérico responde sobre todo a quién con una credencial y a dónde con la posición del móvil, mientras que Kanten separa quién, dónde y cuándo y pide factores distintos para cada uno. La posición del móvil es un indicio y no una medida. '
-        'Cautela comercial: el plan no encontró, en las búsquedas hechas, un producto que combine nivel de garantía, trabajo sin red, placa por centro y configuración por línea, pero eso es una ausencia en esas búsquedas y no una prueba de que no exista [NV], y las piezas sueltas ya se anuncian: FacilityApps junta NFC, QR, GPS, terminal, trabajo sin red y listas [R], TimeTac junta NFC, trabajo sin red, ISO 27001 y DATEV [V] y Kronjop declara hash encadenado y sello RFC 3161 [R]. Por eso Kanten no presenta una tabla de competidores. '
+        'Frente al fichaje genérico, la diferencia que OpskrOn puede sostener es de método: el fichaje genérico responde sobre todo a quién con una credencial y a dónde con la posición del móvil, mientras que OpskrOn separa quién, dónde y cuándo y pide factores distintos para cada uno. La posición del móvil es un indicio y no una medida. '
+        'Cautela comercial: el plan no encontró, en las búsquedas hechas, un producto que combine nivel de garantía, trabajo sin red, placa por centro y configuración por línea, pero eso es una ausencia en esas búsquedas y no una prueba de que no exista [NV], y las piezas sueltas ya se anuncian: FacilityApps junta NFC, QR, GPS, terminal, trabajo sin red y listas [R], TimeTac junta NFC, trabajo sin red, ISO 27001 y DATEV [V] y Kronjop declara hash encadenado y sello RFC 3161 [R]. Por eso OpskrOn no presenta una tabla de competidores. '
         'Sin red y NFC no diferencian por sí solos, y el libro inmutable tampoco: lo que se propone como diferencia es la calidad del tiempo, el ancla firmada y un verificador que ejecuta un tercero, hoy por publicar y probar.',
         'Descripción ampliada, secciones 4.1, 4.2 y 4.3. Cautela: la ausencia de competidores en las búsquedas es NV.')
     rasgos = [('Nivel de garantía por evento', 'Cada evento declara G1 a G5, puntuación, motivos y versión de reglas, y se puede recalcular.'),
@@ -180,7 +180,7 @@ def build_slides():
         s.text(100, y_, 660, 62, [dict(t=hd, bold=True, size=15, sp=1), dict(t=bd, size=13, color=GRAY)], lh=1.28, sp=2)
     card(s, 800, Y0, 424, 310, 'Frente al fichaje genérico',
          ['El genérico responde sobre todo a quién con una credencial y a dónde con la posición del móvil [R].',
-          'Kanten separa quién, dónde y cuándo, y pide factores distintos para cada uno.',
+          'OpskrOn separa quién, dónde y cuándo, y pide factores distintos para cada uno.',
           'La posición del móvil es un indicio, no una medida: se toma solo en el instante del evento.'], accent=TEAL, hh=26, bsize=15, sp=10)
     card(s, 800, Y0 + 326, 424, 170, 'Cautela comercial',
          ['No se encontró un producto con esta combinación en las búsquedas hechas [NV], pero las piezas sueltas ya se anuncian (FacilityApps, TimeTac, Kronjop). Sin tabla de competidores.'],
@@ -243,7 +243,7 @@ def build_slides():
     def rowlab(y, h, a_, b_=''):
         s.text(LX, y, 126, h, [dict(t=a_, size=11.5, bold=True, color=TEAL, sp=1)] + ([dict(t=b_, size=11, color=GRAY)] if b_ else []), anchor='m', lh=1.15, sp=1)
     rowlab(Y0 + 36, 92, 'PLANES', 'por zona')
-    pl = [('Esencial', 'G1 a G2', 'A QR fijo. Sin hardware de Kanten.', 'B QR rotativo es G3: excepción.', TEAL),
+    pl = [('Esencial', 'G1 a G2', 'A QR fijo. Sin hardware de OpskrOn.', 'B QR rotativo es G3: excepción.', TEAL),
           ('Reforzado', 'G3 a G4', 'B, C, D, G y H.', 'Placas NFC por sede, tablet o terminal fijo.', BLUE),
           ('Crítico', 'G5', 'E y F sumados a C, D o H.', 'Terminales gestionados y sello externo.', ACC)]
     for i, (nm, g, l1, l2, col) in enumerate(pl):
@@ -333,7 +333,7 @@ def build_slides():
          'No calcula salarios, horas extra ni cotizaciones. Sin biometría, sin seguimiento continuo y sin foto en cada fichaje. En iPhone el nivel es inferior mientras no exista contenedor nativo.'],
         prep_image(DOS / '02_presencia.jpg', 476, 268), 'Ilustración isométrica de un terminal de pared que lee una tarjeta personal. Imagen de ejemplo creada con IA.',
         '', '')
-    card(s, 748, ky, 476, 152, 'Amenaza que persiste hasta el grado más alto', 'El compañero que ficha por otro. Kanten la dificulta y la detecta con reglas, y abre una revisión humana. No la elimina.', accent=ACC, fill=ACC_BG, hh=26, hsize=15, bsize=13.5, sp=4)
+    card(s, 748, ky, 476, 152, 'Amenaza que persiste hasta el grado más alto', 'El compañero que ficha por otro. OpskrOn la dificulta y la detecta con reglas, y abre una revisión humana. No la elimina.', accent=ACC, fill=ACC_BG, hh=26, hsize=15, bsize=13.5, sp=4)
     foot(s); S.append(s)
 
     # L2
@@ -369,11 +369,11 @@ def build_slides():
     # L4
     s, ky = line_slide(12, 'L4 Turnos y cuadrantes', 'L4 planifica turnos con avisos orientativos que nunca bloquean',
         'L4 planifica quién trabaja dónde y cuándo con una rejilla de una fila por trabajador y una columna por día. Admite tipos de turno nocturnos y partidos, reglas de descanso y de jornada que avisan al planificador, y un cruce con los fichajes de L1 que muestra entradas tarde, salidas anticipadas y diferencias. Cada cuadrante publicado es una versión numerada e inmutable que solo otra versión sustituye. Se puede editar sin red, y la publicación se hace siempre en el servidor. '
-        'La usan supervisores, planificadores, dispatcher y el administrador, que activa el módulo por cliente. Kanten ofrece una configuración estándar versionada de tipos de turno y reglas de descanso que el administrador puede modificar; las reglas son datos versionados. '
+        'La usan supervisores, planificadores, dispatcher y el administrador, que activa el módulo por cliente. OpskrOn ofrece una configuración estándar versionada de tipos de turno y reglas de descanso que el administrador puede modificar; las reglas son datos versionados. '
         'Límites: los avisos son orientativos y no certifican cumplimiento legal ni bloquean la publicación. El cruce con L1 nunca bloquea un fichaje. La exportación entrega cantidades y nunca importes. No hay optimización automática de turnos: el Reglamento europeo de IA sitúa el empleo entre los usos de alto riesgo, aplicables desde el 2 de diciembre de 2027 según el plan [R]. La primera versión no incluye contenidos de convenios, solo plantillas de parámetros que el cliente rellena con su fuente. Un cuadrante es evidencia de lo planificado, no del trabajo realizado.',
         'Descripción ampliada, sección 6.4 y diagrama del flujo del cuadrante de L4. Cautela: avisos orientativos; la fecha del Reglamento de IA es de fuente secundaria [R].',
         ['Rejilla de una fila por trabajador y una columna por día, con turnos nocturnos y partidos, reglas de descanso y cruce con los fichajes de L1. Cada cuadrante publicado es una versión numerada e inmutable. Se edita sin red y se publica siempre en el servidor.',
-         'Supervisores, planificadores y dispatcher. El administrador activa el módulo por cliente. Kanten ofrece una configuración estándar versionada que el administrador puede modificar.',
+         'Supervisores, planificadores y dispatcher. El administrador activa el módulo por cliente. OpskrOn ofrece una configuración estándar versionada que el administrador puede modificar.',
          'Las reglas son datos versionados: cada celda se evalúa con la regla vigente en la fecha del turno, citando versión y fuente. El historial dice quién propuso, quién aprobó y cuándo se notificó.',
          'Los avisos no certifican cumplimiento legal ni bloquean la publicación. El cruce con L1 nunca bloquea un fichaje. Exporta cantidades, nunca importes. Sin optimización automática de turnos [R].'],
         prep_image(FOT / 'dosier_turnos.jpg', 476, 268), 'Una tableta muestra un cuadrante de turnos por colores sobre una mesa de trabajo. Imagen de ejemplo creada con IA.', '', '')
@@ -392,14 +392,14 @@ def build_slides():
          'Cada pase deja en el libro quién lo autorizó y caduca por diseño. La identificación sigue la política del cliente y la foto del visitante está desactivada por defecto.',
          'No abre puertas, tornos ni cerraduras. No verifica altas en la Seguridad Social, contratos ni formación. Sin reconocimiento facial ni cribado frente a listas externas.'],
         prep_image(FOT / 'dosier_visitantes.jpg', 476, 268), 'Una tableta de recepción y una acreditación sobre un mostrador, junto a unos tornos. Imagen de ejemplo creada con IA.', '', '')
-    card(s, 748, ky, 476, 152, 'La suplencia es responsabilidad del cliente', 'Kanten es un proveedor de herramientas de trazabilidad. La responsabilidad laboral y legal de contrataciones y suplencias es de la empresa cliente, según los Términos de Servicio.', accent=AMB, fill=AMB_BG, hh=26, hsize=15, bsize=13.5, sp=4)
+    card(s, 748, ky, 476, 152, 'La suplencia es responsabilidad del cliente', 'OpskrOn es un proveedor de herramientas de trazabilidad. La responsabilidad laboral y legal de contrataciones y suplencias es de la empresa cliente, según los Términos de Servicio.', accent=AMB, fill=AMB_BG, hh=26, hsize=15, bsize=13.5, sp=4)
     foot(s); S.append(s)
 
     # L6 (sin imagen: llaves)
     s, _ = line_slide(14, 'L6 Seguridad y emergencias', 'L6 apoya al trabajador solitario y permanece apagada hasta cumplir su puerta de activación',
         'L6 es el apoyo al trabajador solitario. Combina cuatro mecanismos que el cliente puede mezclar: un aviso de inactividad, un check in periódico, un botón SOS con pulsación sostenida y ventana de cancelación, y un aviso de caída que queda definido como modo reservado y no se implementa. Detrás hay una cadena de alerta: sesión, plazo en el servidor, notificación por varios canales, acuse de una persona y escalado a la siguiente si nadie responde. La cadena es la parte difícil del producto. '
         'Seguridad: el servidor mantiene un plazo vivo por sesión, de modo que si vence abre una alerta aunque el móvil no vuelva a conectar; cada alerta se intenta por más de un canal y a más de una persona, y ningún recibo de entrega sustituye al acuse de una persona. '
-        'Límites: no es una central receptora de alarmas, no es un servicio de alarma certificado, no llama a los servicios de emergencia y no verifica nada por sí misma. La Ley 5/2014 reserva esa actividad a empresas de seguridad privada [V] y Kanten no pretende serlo. No promete que una alerta llegue, que alguien responda, que no haya falsas alarmas ni que detecte caídas. '
+        'Límites: no es una central receptora de alarmas, no es un servicio de alarma certificado, no llama a los servicios de emergencia y no verifica nada por sí misma. La Ley 5/2014 reserva esa actividad a empresas de seguridad privada [V] y OpskrOn no pretende serlo. No promete que una alerta llegue, que alguien responda, que no haya falsas alarmas ni que detecte caídas. '
         'Puerta de activación: L6 se enciende solo con cuatro llaves a la vez, ninguna al alcance del cliente por sí sola. La puerta del producto reúne 26 condiciones verificables y hoy las 26 están sin cumplir. El plan admite como primera salida solo el aviso de inactividad, tras una fase interna y un piloto en paralelo con el procedimiento del cliente. L6 no se vende por grado de garantía.',
         'Descripción ampliada, sección 6.6 y diagrama de la cadena de alerta de L6. Cautela: L6 desactivada; las 26 condiciones están sin cumplir; revisión jurídica necesaria.',
         ['Combina aviso de inactividad, check in periódico y botón SOS con ventana de cancelación. El aviso de caída queda como modo reservado y no se implementa. Detrás hay una cadena de alerta con plazo en el servidor, varios canales, acuse de una persona y escalado.',
@@ -508,7 +508,7 @@ def build_slides():
 
     # ---------------------------------------------------------------- 18 seguridad por capas
     s = new(18, 'La seguridad descansa en ocho capas: si una falla, las demás limitan el daño o dejan rastro', 'Seguridad por capas',
-        'La seguridad de Kanten no descansa en una sola pieza. Son capas que se complementan, de modo que si una falla las demás limitan el daño o dejan rastro. Todo lo que sigue es diseño, escrito y revisado, pero sin código que lo implemente. '
+        'La seguridad de OpskrOn no descansa en una sola pieza. Son capas que se complementan, de modo que si una falla las demás limitan el daño o dejan rastro. Todo lo que sigue es diseño, escrito y revisado, pero sin código que lo implemente. '
         'Uno, aislamiento entre clientes: lo impone la base de datos y no solo la aplicación; una tabla sin política de aislamiento no se incorpora. Dos, libro de eventos inmutable con el hash en el servidor, de solo inserción, con sellado externo por lotes. Tres, firmas y claves: cada dispositivo firma con una clave no exportable y cada placa tiene claves propias derivadas de una maestra. Se propone una firma asimétrica por dispositivo, a la espera de aprobación. Cuatro, dispositivos registrados y revocables. Cinco, kill switch: revoca un dispositivo y ordena el borrado local; en una aplicación web borra los datos del sitio, no todo el dispositivo, y no surte efecto hasta que el equipo se reconecte. Seis, auditoría con registro inmutable y acceso temporal para un auditor. Siete, protección de datos: posición solo en el instante del evento, biometría desactivada, seudónimo en el libro. Es una propuesta [NV] que debe validar un abogado. Ocho, cifrado de documentos, manuales y cola local. '
         'Límite honesto: quien administre la base de datos con permisos totales puede saltarse esas barreras, y por eso existe la copia externa. Las comprobaciones previas a aceptar código, incluida una prueba de penetración externa antes del plan Crítico, están propuestas y no se han ejecutado.',
         'Descripción ampliada, sección 9.1 y diagrama capas_seguridad. Cautela: diseño sin código; la protección de datos es propuesta NV.')
@@ -535,9 +535,9 @@ def build_slides():
 
     # ---------------------------------------------------------------- 19 garantías en tres sentidos
     s = new(19, 'La palabra garantía tiene tres sentidos con responsables distintos, y no deben confundirse', 'Garantías en tres sentidos',
-        'La palabra garantía tiene en Kanten tres significados distintos, con responsables y marcos diferentes. Mezclarlos es una fuente de malentendidos comerciales y jurídicos. '
+        'La palabra garantía tiene en OpskrOn tres significados distintos, con responsables y marcos diferentes. Mezclarlos es una fuente de malentendidos comerciales y jurídicos. '
         'Primero, garantía de la evidencia, niveles G1 a G5: cuánto respalda un evento concreto su presencia. No es una garantía legal ni una promesa de resultado; garantiza que el cliente sabe qué respaldo tiene cada registro y por qué, no que el registro sea veraz, que se acepte ante un tribunal o que el cliente cumpla la ley. '
-        'Segundo, garantía de hardware: qué ocurre si una placa, un terminal o una tarjeta sale defectuosa. La garantía legal de consumo protege a personas físicas fuera de su actividad y a ciertas entidades sin ánimo de lucro [V]; una empresa de limpieza que compra placas no es consumidora. Entre empresas rige el contrato y, de forma supletoria, el Código Civil, con la responsabilidad del vendedor por vicios ocultos que se extingue a los seis meses desde la entrega [V]. Por eso Kanten necesita una garantía contractual propia, escrita y con procedimiento. Plazos, remedios, envío y tope de responsabilidad están por definir. Exclusiones previstas: vandalismo, instalación distinta de la indicada, desgaste normal, manipulación del chip y fuerza mayor. La limitación no puede excluir el dolo [V]. '
+        'Segundo, garantía de hardware: qué ocurre si una placa, un terminal o una tarjeta sale defectuosa. La garantía legal de consumo protege a personas físicas fuera de su actividad y a ciertas entidades sin ánimo de lucro [V]; una empresa de limpieza que compra placas no es consumidora. Entre empresas rige el contrato y, de forma supletoria, el Código Civil, con la responsabilidad del vendedor por vicios ocultos que se extingue a los seis meses desde la entrega [V]. Por eso OpskrOn necesita una garantía contractual propia, escrita y con procedimiento. Plazos, remedios, envío y tope de responsabilidad están por definir. Exclusiones previstas: vandalismo, instalación distinta de la indicada, desgaste normal, manipulación del chip y fuerza mayor. La limitación no puede excluir el dolo [V]. '
         'Tercero, garantía y soporte del servicio: disponibilidad, tiempos de respuesta y asistencia. No existe un estándar obligatorio y el documento no fija ningún porcentaje. Se proponen cuatro severidades y cuatro niveles de soporte; los tiempos y los créditos de servicio están por definir.',
         'Descripción ampliada, sección 10. Cautela: la estructura de garantía de hardware y de servicio es propuesta para discutir con abogados; plazos y cifras por definir.')
     cols3 = [
@@ -554,36 +554,36 @@ def build_slides():
         s.text(x_ + 18, Y0 + 22, 340, 52, [dict(t=hd, size=17, bold=True, sp=2), dict(t=sub, size=12.5, color=GRAY)], lh=1.2, sp=2)
         s.text(x_ + 18, Y0 + 86, 340, 292, bullets(items, size=15, sp=10), size=15, lh=1.36)
     s.rect(56, Y0 + 402, 1168, 60, fill=ACC_BG, line=ACC, r=8)
-    s.text(74, Y0 + 402, 1132, 60, 'Mezclar los tres sentidos es una fuente de malentendidos comerciales y jurídicos. Kanten los separa siempre y los plazos y niveles de servicio hoy están sin fijar [por definir].', size=13.5, bold=True, anchor='m', lh=1.3, sp=0)
+    s.text(74, Y0 + 402, 1132, 60, 'Mezclar los tres sentidos es una fuente de malentendidos comerciales y jurídicos. OpskrOn los separa siempre y los plazos y niveles de servicio hoy están sin fijar [por definir].', size=13.5, bold=True, anchor='m', lh=1.3, sp=0)
     foot(s); S.append(s)
 
     # ---------------------------------------------------------------- 20 protección de datos
     s = new(20, 'El marco legal solo está marcado: un abogado en España debe revisarlo antes del primer cliente de pago', 'Protección de datos y marco legal',
         'Esta diapositiva solo marca y resume. No es asesoramiento jurídico. Todo el marco lo debe revisar un abogado en España antes de comercializar nada, y esa revisión es un requisito previo al primer cliente de pago. Los textos de las leyes se leyeron en el BOE en los casos marcados V; el resto procede de fuentes secundarias o está sin verificar. '
-        'Registro de jornada: el artículo 34.9 del Estatuto de los Trabajadores exige un registro diario con la hora de inicio y fin de cada persona, conservado cuatro años [V]. El real decreto de registro digital sigue sin confirmarse: dictamen crítico del Consejo de Estado el 23 de marzo de 2026, declaración de Trabajo a principios de octubre y fuentes hasta el 21 de octubre sin aprobación [R]; la aprobación y la fecha son [NV] y falta leer el BOE y La Moncloa. Reparto de papeles: el cliente es responsable del tratamiento y Kanten encargado, con contrato conforme al artículo 28 del RGPD [NV]. Geolocalización: la LOPDGDD exige informar de forma previa, expresa y clara [V]. Móvil personal: el artículo 87 regula solo los dispositivos facilitados por el empleador, así que el uso del móvil propio es zona gris y se exige una alternativa sin coste [V]. Biometría: categoría especial del RGPD; la guía de la AEPD de noviembre de 2023 exige justificar el uso de biometría y no admite el consentimiento como base [V]; una sentencia de la Audiencia Nacional de 30 de junio de 2026 la habría anulado por razones formales, sin valorar el fondo, según fuentes secundarias [R]; por defecto está desactivada. Seguridad privada y prevención: afecta a L2 y a L6 [V]. Normativa de producto: no está resuelto si una placa pasiva cuenta como equipo radioeléctrico [R]. Otros países: España primero, con abogados locales antes de cualquier venta. '
-        'En los Términos de Servicio, en propuesta, el cliente acepta que es responsable del tratamiento y de informar a sus trabajadores, que la responsabilidad laboral, de contratación y de suplencias es suya y que Kanten no garantiza el valor probatorio. La aceptación se registra por cliente, con versión, fecha y persona.',
+        'Registro de jornada: el artículo 34.9 del Estatuto de los Trabajadores exige un registro diario con la hora de inicio y fin de cada persona, conservado cuatro años [V]. El real decreto de registro digital sigue sin confirmarse: dictamen crítico del Consejo de Estado el 23 de marzo de 2026, declaración de Trabajo a principios de octubre y fuentes hasta el 21 de octubre sin aprobación [R]; la aprobación y la fecha son [NV] y falta leer el BOE y La Moncloa. Reparto de papeles: el cliente es responsable del tratamiento y OpskrOn encargado, con contrato conforme al artículo 28 del RGPD [NV]. Geolocalización: la LOPDGDD exige informar de forma previa, expresa y clara [V]. Móvil personal: el artículo 87 regula solo los dispositivos facilitados por el empleador, así que el uso del móvil propio es zona gris y se exige una alternativa sin coste [V]. Biometría: categoría especial del RGPD; la guía de la AEPD de noviembre de 2023 exige justificar el uso de biometría y no admite el consentimiento como base [V]; una sentencia de la Audiencia Nacional de 30 de junio de 2026 la habría anulado por razones formales, sin valorar el fondo, según fuentes secundarias [R]; por defecto está desactivada. Seguridad privada y prevención: afecta a L2 y a L6 [V]. Normativa de producto: no está resuelto si una placa pasiva cuenta como equipo radioeléctrico [R]. Otros países: España primero, con abogados locales antes de cualquier venta. '
+        'En los Términos de Servicio, en propuesta, el cliente acepta que es responsable del tratamiento y de informar a sus trabajadores, que la responsabilidad laboral, de contratación y de suplencias es suya y que OpskrOn no garantiza el valor probatorio. La aceptación se registra por cliente, con versión, fecha y persona.',
         'Descripción ampliada, sección 11. Cautela: no es asesoramiento jurídico; las marcas V, R y NV indican el grado de verificación de cada fila.')
     s.rect(56, Y0 - 2, 1168, 44, fill=ACC_BG, line=ACC, r=8)
     s.text(74, Y0 - 2, 1132, 44, '**No es asesoramiento jurídico.** Un abogado en España debe revisar todo el marco antes de comercializar nada y antes del primer cliente de pago.', size=14, anchor='m', lh=1.25, sp=0)
     h = s.table(56, Y0 + 54, [196, 880, 92], ['Tema', 'Resumen y cautela', 'Marca'], [
         ['Registro de jornada', 'El artículo 34.9 del Estatuto exige registro diario de inicio y fin, conservado cuatro años. El real decreto digital sigue sin confirmarse (dictamen crítico del 23 de marzo; fuentes hasta el 21 de octubre).', '[V] [R]'],
-        ['Reparto de papeles', 'El cliente es responsable del tratamiento y Kanten encargado, con contrato del artículo 28 del RGPD y anexos.', '[NV]'],
-        ['Geolocalización', 'La LOPDGDD exige informar de forma previa, expresa y clara. Kanten toma la posición solo al fichar.', '[V]'],
+        ['Reparto de papeles', 'El cliente es responsable del tratamiento y OpskrOn encargado, con contrato del artículo 28 del RGPD y anexos.', '[NV]'],
+        ['Geolocalización', 'La LOPDGDD exige informar de forma previa, expresa y clara. OpskrOn toma la posición solo al fichar.', '[V]'],
         ['Móvil personal', 'El artículo 87 regula solo dispositivos del empleador. El móvil propio es zona gris: alternativa obligatoria y sin coste.', '[V]'],
         ['Biometría', 'Categoría especial del RGPD, desactivada por defecto. La guía de la AEPD de 2023 exige justificar su uso y no admite el consentimiento; su anulación consta solo en fuentes secundarias.', '[V] [R]'],
         ['Seguridad privada y prevención', 'La ley reserva a empresas autorizadas las centrales de alarmas y mantiene el deber del empresario. Afecta a L2 y L6.', '[V]'],
         ['Normativa de producto', 'Marcado CE, equipos radioeléctricos, residuos de aparatos y responsabilidad por productos. Sin resolver el caso de la placa pasiva.', '[R]'],
         ['Otros países', 'España primero. Abogados locales antes de cualquier venta en otro mercado.', '[R] [NV]']],
         size=13.5, hsize=12.5, pady=5.5, maxh=440)
-    s.text(56, Y0 + 54 + h + 8, 1168, 44, 'Términos de Servicio (propuesta): la responsabilidad laboral, de contratación y de suplencias es del cliente, y Kanten es proveedor de herramientas de trazabilidad. La aceptación se registra por cliente.', size=12.5, color=GRAY, lh=1.3, sp=0)
+    s.text(56, Y0 + 54 + h + 8, 1168, 44, 'Términos de Servicio (propuesta): la responsabilidad laboral, de contratación y de suplencias es del cliente, y OpskrOn es proveedor de herramientas de trazabilidad. La aceptación se registra por cliente.', size=12.5, color=GRAY, lh=1.3, sp=0)
     foot(s); S.append(s)
 
     # ---------------------------------------------------------------- 21 hardware y ciclo de vida
     s = new(21, 'El hardware es hoy un catálogo de referencias, y su ciclo de vida tiene huecos que cerrar antes del primer lote', 'Hardware y ciclo de vida de los equipos',
-        'Kanten prevé ofrecer hardware junto al software, con instalación y soporte. Hoy es un catálogo de referencias y una guía, no una línea de producto: no hay nada fabricado ni probado en campo. '
+        'OpskrOn prevé ofrecer hardware junto al software, con instalación y soporte. Hoy es un catálogo de referencias y una guía, no una línea de producto: no hay nada fabricado ni probado en campo. '
         'El ecosistema incluye placas y etiquetas NFC con chip NTAG 424 DNA, tarjetas personales, terminales fijos (tablet Android con NFC en modo kiosco), PDAs rugerizadas de gama baja en modo kiosco, ancla local, móviles y tablets de empresa, lectores USB y ordenadores de provisión, y soportes, cubiertas y precintos. '
         'No se presentan precios en esta diapositiva: los costes de material de las etiquetas y tarjetas se verificaron en dos tiendas, y los de terminales, PDAs y soportes son estimaciones o no tienen cifra. '
-        'Marca propia o reventa: si Kanten revende hardware de otras marcas con su marcado CE, sus obligaciones son las de un distribuidor; si lo comercializa con su marca, asume las de fabricante. La decisión está por definir y condiciona todo lo demás. '
+        'Marca propia o reventa: si OpskrOn revende hardware de otras marcas con su marcado CE, sus obligaciones son las de un distribuidor; si lo comercializa con su marca, asume las de fabricante. La decisión está por definir y condiciona todo lo demás. '
         'Ciclo de vida: una auditoría inventarió 32 activos, 19 físicos y 13 digitales. Según ese criterio ninguno estaba cubierto del todo por la documentación, 18 lo estaban en parte y 14 no figuraban. Compra y recepción, provisión, instalación, sustitución y baja de un cliente tienen cada una lo que prevé el diseño y lo que falta. La altura de colocación de 80 a 120 centímetros es un criterio por analogía con la accesibilidad y no es obligatoria [V]. Sobre metal hace falta un separador de ferrita [R]. Cuando cambie la lectura web de NFC, hoy experimental y sin soporte en iPhone, habrá que revisar el plan.',
         'Descripción ampliada, secciones 12.1 y 12.2. Cautela: nada fabricado; marca propia o reventa por definir; no se muestran precios.')
     s.img(56, Y0, 330, 186, prep_image(DOS / '01_placa_nfc.jpg', 330, 186), 'Ilustración isométrica de un móvil que se acerca a una placa NFC redonda junto a una puerta de cristal. Imagen de ejemplo creada con IA.')
@@ -632,7 +632,7 @@ def build_slides():
         'La organización se diseña alrededor de una regla: el agente propone y la persona aprueba. Los agentes de IA construyen y revisan con rapidez, pero ninguna decisión de seguridad, legal o de riesgo la toma un agente. Quien produce una pieza no la aprueba, y lo crítico, como claves maestras, acceso a producción, activación de módulos o notificación de una brecha, lo firman dos personas, y la segunda persona no puede ser un agente. '
         'Tres fases. La fase 0, diseño, es hoy: sin clientes ni código en producción, trabajan el propietario, agentes de IA especializados con revisión y especialistas externos contratados por encargo. La fase 1, piloto con clientes controlados, incorpora las primeras personas con rol propio: responsable técnico, producto y cliente, instalación y soporte, más asesores. La fase 2, operación estable, crece en instalación, soporte y logística según los centros activos, no según el número de clientes. '
         'Carencia declarada: hoy nadie con perfil técnico aprueba las piezas críticas, y la organización lo declara en lugar de repartir una responsabilidad sobre quien no puede ejercerla. Todos los tiempos, cadencias y umbrales organizativos son propuestas sin verificar [NV] hasta que el piloto los mida. '
-        'Soporte, según la descripción: nivel 0 autoservicio, nivel 1 remoto, nivel 2 escalado técnico y nivel 3 in situ. Los trabajadores no son clientes de soporte de Kanten: con miles de trabajadores no es viable, así que el soporte se presta a los administradores designados por el cliente. Los horarios, tiempos y tarifas están por definir.',
+        'Soporte, según la descripción: nivel 0 autoservicio, nivel 1 remoto, nivel 2 escalado técnico y nivel 3 in situ. Los trabajadores no son clientes de soporte de OpskrOn: con miles de trabajadores no es viable, así que el soporte se presta a los administradores designados por el cliente. Los horarios, tiempos y tarifas están por definir.',
         'Descripción ampliada, sección 10.3; Organigrama operacional, secciones 1 y 2 (propuesta). Cautela: tiempos y cadencias NV; horarios y tarifas de soporte por definir.')
     ph3 = [('Fase 0 · diseño, hoy', 'El propietario, agentes de IA con revisión y especialistas externos por encargo. Sin clientes ni código en producción.', AMB),
            ('Fase 1 · piloto', 'Primeras personas con rol propio: responsable técnico, producto y cliente, instalación y soporte, más asesores.', BLUE),
@@ -646,7 +646,7 @@ def build_slides():
         ['0 Autoservicio', 'Base de conocimiento, guías de instalación con fotos y diagnóstico guiado.', 'Propuesto'],
         ['1 Remoto', 'Correo o chat, revisión de configuración, rotación de claves y revocación de dispositivos.', 'Horario y tiempos [por definir]'],
         ['2 Escalado técnico', 'Análisis de incidencias de sincronización, libro e integraciones.', 'Cuándo se factura [por definir]'],
-        ['3 In situ', 'Instalación, sustitución o inspección de placas, por Kanten o por instalador homologado.', 'Cobertura y tarifa [por definir]']], size=13.5, hsize=12.5, maxh=340)
+        ['3 In situ', 'Instalación, sustitución o inspección de placas, por OpskrOn o por instalador homologado.', 'Cobertura y tarifa [por definir]']], size=13.5, hsize=12.5, maxh=340)
     s.text(604, Y0 + h + 14, 620, 120, [dict(t='**Carencia declarada.** Hoy nadie con perfil técnico aprueba las piezas críticas. La organización lo dice y no reparte esa responsabilidad sobre quien no puede ejercerla.', sp=8),
                                          dict(t='Los trabajadores no son clientes de soporte: se atiende a los administradores designados por el cliente.', color=GRAY)], size=13, lh=1.35, sp=8)
     foot(s); S.append(s)
@@ -684,21 +684,21 @@ def build_slides():
     foot(s); S.append(s)
 
     # ---------------------------------------------------------------- 25 no es ni promete
-    s = new(25, 'Kanten entrega evidencia con grado, y no nómina, alarmas, vigilancia ni garantías jurídicas', 'Lo que Kanten no es ni promete',
-        'Esta diapositiva fija los límites que protegen tanto al cliente como a Kanten. '
+    s = new(25, 'OpskrOn entrega evidencia con grado, y no nómina, alarmas, vigilancia ni garantías jurídicas', 'Lo que OpskrOn no es ni promete',
+        'Esta diapositiva fija los límites que protegen tanto al cliente como a OpskrOn. '
         'No es un sistema de nómina, ni de finanzas ni de contabilidad, ni para el cliente ni como servicio a terceros: entrega evidencia y cantidades registradas que el cliente exporta a su sistema. No es una central receptora de alarmas, un servicio de alarma certificado ni un servicio de vigilancia, y no llama al 112. No es un servicio de vigilancia de personas: no hace seguimiento continuo de la posición, no usa biometría por defecto, no hace foto ni vídeo en cada fichaje, no hace análisis por IA de cómo ejecuta el trabajo cada operario y no hace ranking individual. No es un asesor jurídico. '
-        'No promete que el registro sea aceptado como prueba por un tribunal o por la Inspección, que nadie pueda ficharse de forma fraudulenta, que una alerta llegue o alguien responda a tiempo, que haya funcionamiento en zonas sin red más allá de lo declarado, que el cliente cumpla la ley por usar el producto, un iPhone con el mismo nivel que un Android con Chrome mientras no exista contenedor nativo, hardware ni precios definitivos, ni que el nombre Kanten esté disponible o sea registrable. '
+        'No promete que el registro sea aceptado como prueba por un tribunal o por la Inspección, que nadie pueda ficharse de forma fraudulenta, que una alerta llegue o alguien responda a tiempo, que haya funcionamiento en zonas sin red más allá de lo declarado, que el cliente cumpla la ley por usar el producto, un iPhone con el mismo nivel que un Android con Chrome mientras no exista contenedor nativo, hardware ni precios definitivos, ni que el nombre OpskrOn esté disponible o sea registrable. '
         'Lenguaje comercial permitido: evidencia de presencia con un nivel de garantía, el registro es íntegro y no consta alteración posterior, objetivos de entrega medidos y publicados, y complemento de su evaluación de riesgos.',
         'Descripción ampliada, secciones 4.3 y 15. Cautela: estos límites deben mantenerse en todo texto público.')
     s.rect(56, Y0, 572, 392, fill=WHITE, line=BORDER, r=8); s.rect(56, Y0, 572, 8, fill=ACC)
-    s.text(76, Y0 + 20, 532, 28, 'Kanten no es', size=19, bold=True, color=ACC, lh=1.2, sp=0)
+    s.text(76, Y0 + 20, 532, 28, 'OpskrOn no es', size=19, bold=True, color=ACC, lh=1.2, sp=0)
     s.text(76, Y0 + 58, 532, 326, bullets([
         'Un sistema de nómina, finanzas ni contabilidad. Entrega cantidades registradas que el cliente exporta.',
         'Una central receptora de alarmas, un servicio de alarma certificado ni un servicio de vigilancia. No llama al 112.',
         'Vigilancia de personas: sin seguimiento continuo de la posición, sin biometría por defecto, sin foto ni vídeo en cada fichaje, sin análisis por IA del operario y sin ranking individual.',
         'Un asesor jurídico. Los avisos de convenio y de descanso son orientativos.'], size=15, sp=12), size=15, lh=1.34)
     s.rect(652, Y0, 572, 392, fill=WHITE, line=BORDER, r=8); s.rect(652, Y0, 572, 8, fill=AMB)
-    s.text(672, Y0 + 20, 532, 28, 'Kanten no promete', size=19, bold=True, color=AMB, lh=1.2, sp=0)
+    s.text(672, Y0 + 20, 532, 28, 'OpskrOn no promete', size=19, bold=True, color=AMB, lh=1.2, sp=0)
     s.text(672, Y0 + 58, 532, 326, bullets([
         'Que un tribunal o la Inspección acepte el registro como prueba. Lo decide quien juzga.',
         'Que nadie pueda ficharse de forma fraudulenta: se detecta, no se elimina.',
@@ -707,7 +707,7 @@ def build_slides():
         'Que el cliente cumpla la ley por usar el producto.',
         'Un iPhone con el mismo nivel que un Android con Chrome, mientras no exista contenedor nativo.',
         'Hardware, precios, plazos de garantía ni niveles de servicio definitivos.',
-        'Que el nombre Kanten esté disponible o sea registrable.'], size=14, sp=7), size=14, lh=1.32)
+        'Que el nombre OpskrOn esté disponible o sea registrable.'], size=14, sp=7), size=14, lh=1.32)
     s.rect(56, Y0 + 408, 1168, 88, fill=TEAL_BG, line=TEAL, r=8)
     s.text(76, Y0 + 408, 1128, 88, [dict(t='LENGUAJE COMERCIAL PERMITIDO', size=11.5, bold=True, color=TEAL, sp=4), dict(t='Evidencia de presencia con un nivel de garantía. El registro es íntegro y no consta alteración posterior. Objetivos de entrega medidos y publicados. Complemento de su evaluación de riesgos.', size=15)], anchor='m', lh=1.32, sp=4)
     foot(s); S.append(s)
@@ -747,15 +747,15 @@ def build_slides():
 
     # ---------------------------------------------------------------- 27 anexo identidad
     s = new(27, 'Anexo: la identidad visual es provisional y se apoya en una paleta y dos tipografías', 'Anexo A · identidad provisional',
-        'La identidad corporativa de Kanten es provisional, igual que el nombre. Esta presentación usa los tokens de la identidad: la paleta del modo claro, el logotipo horizontal y el símbolo. Las tipografías de la identidad son Space Grotesk para títulos e Inter para cuerpo, ambas con licencia SIL OFL 1.1 [V]. '
+        'La identidad corporativa de OpskrOn es provisional, igual que el nombre. Esta presentación usa los tokens de la identidad: la paleta del modo claro, el logotipo horizontal y el símbolo. Las tipografías de la identidad son Space Grotesk para títulos e Inter para cuerpo, ambas con licencia SIL OFL 1.1 [V]. '
         'Por compatibilidad, el archivo PowerPoint usa Calibri como tipografía real y deja Space Grotesk e Inter como referencia; el archivo HTML y el PDF incrustan Inter. '
         'La identidad no usa símbolos de marca registrada porque el nombre está pendiente de comprobación. Los textos mínimos de contraste siguen los umbrales de los tokens: 4,5 para texto normal y 3 para texto grande y elementos no textuales. '
         'Las imágenes de ejemplo de esta presentación son ilustraciones creadas con IA y no representan un producto real. Se han descartado las imágenes con códigos QR generados por IA que no son funcionales y la portada que muestra un robot de Android sobre la PDA.',
-        'Kanten_identidad_corporativa_provisional.html y assets/tokens.json. Cautela: identidad y nombre provisionales, sujetos a comprobación.')
+        'OpskrOn_identidad_corporativa_provisional.html y assets/tokens.json. Cautela: identidad y nombre provisionales, sujetos a comprobación.')
     s.rect(56, Y0, 560, 150, fill=WHITE, line=BORDER, r=8)
     s.logo(84, Y0 + 40, 70, 'h', LOGO_PNG, LOGO_SVG)
     s.rect(56, Y0 + 166, 560, 150, fill=INK, r=8)
-    s.logo(84, Y0 + 206, 70, 'h', LOGO_INV_PNG, LOGO_INV_SVG, alt='Logotipo inverso de Kanten Ops, identidad provisional')
+    s.logo(84, Y0 + 206, 70, 'h', LOGO_INV_PNG, LOGO_INV_SVG, alt='Logotipo inverso de OpskrOn, identidad provisional')
     sw_ = [('Tinta', INK), ('Verde azulado', TEAL), ('Acento', ACC), ('Azul', BLUE), ('Ámbar', AMB), ('Gris', GRAY), ('Borde', BORDER), ('Fondo suave', BG1), ('Fondo claro', BG2), ('Blanco', WHITE)]
     for i, (nm, hx) in enumerate(sw_):
         x_, y_ = 56 + (i % 5) * 112, Y0 + 336 + (i // 5) * 82
@@ -769,14 +769,14 @@ def build_slides():
     # ---------------------------------------------------------------- 28 FAQ
     s = new(28, 'Anexo: seis preguntas que hará cualquier directivo, inversor, cliente o asesor jurídico', 'Anexo B · preguntas frecuentes',
         'Las preguntas frecuentes completas están en la sección 16 de la descripción ampliada. Estas seis son las más importantes. '
-        'Uno, el producto no existe todavía: existe diseño y documentación; ninguna de las 563 pruebas escritas se ha ejecutado y cualquier demostración es una maqueta ilustrativa. Dos, valor probatorio: Kanten no lo garantiza, ofrece evidencia con un nivel declarado, un registro íntegro y un paquete verificable con un verificador independiente, y los Términos excluyen expresamente el valor probatorio. Tres, sin cobertura el evento se guarda en una cola cifrada y se envía al volver la red, con la hora estimada y su calidad marcada; lo que no funciona sin red es la revocación inmediata de un dispositivo y la entrega de avisos. Cuatro, iPhone: con limitaciones, porque la lectura web de NFC solo existe en Chrome para Android y el nivel es inferior hasta que exista un contenedor nativo, decisión pendiente. Cinco, fichar por otro: es una amenaza que ningún grado elimina, y Kanten la dificulta, la detecta y abre revisión humana. Seis, móvil personal: no debe obligarse, el diseño exige una alternativa real y sin coste y las dudas jurídicas están marcadas para revisión de un abogado. '
+        'Uno, el producto no existe todavía: existe diseño y documentación; ninguna de las 563 pruebas escritas se ha ejecutado y cualquier demostración es una maqueta ilustrativa. Dos, valor probatorio: OpskrOn no lo garantiza, ofrece evidencia con un nivel declarado, un registro íntegro y un paquete verificable con un verificador independiente, y los Términos excluyen expresamente el valor probatorio. Tres, sin cobertura el evento se guarda en una cola cifrada y se envía al volver la red, con la hora estimada y su calidad marcada; lo que no funciona sin red es la revocación inmediata de un dispositivo y la entrega de avisos. Cuatro, iPhone: con limitaciones, porque la lectura web de NFC solo existe en Chrome para Android y el nivel es inferior hasta que exista un contenedor nativo, decisión pendiente. Cinco, fichar por otro: es una amenaza que ningún grado elimina, y OpskrOn la dificulta, la detecta y abre revisión humana. Seis, móvil personal: no debe obligarse, el diseño exige una alternativa real y sin coste y las dudas jurídicas están marcadas para revisión de un abogado. '
         'La pregunta sobre el precio no se aborda en esta presentación: todavía no hay precios y los importes del plan son hipótesis por definir.',
         'Descripción ampliada, sección 16, preguntas 1, 3, 4, 5, 6 y 7. Cautela: no se presentan precios porque no existen y quedan fuera de alcance.')
     faqs = [('¿Existe ya el producto?', 'No. Existe diseño y documentación. No hay código, hardware probado en campo ni clientes. Ninguna de las 563 pruebas escritas se ha ejecutado.', ACC),
-            ('¿Tiene valor probatorio?', 'Kanten no lo garantiza. Ofrece evidencia con nivel declarado, registro íntegro y un verificador independiente. Lo que valga ante un tribunal lo decide el tribunal.', AMB),
+            ('¿Tiene valor probatorio?', 'OpskrOn no lo garantiza. Ofrece evidencia con nivel declarado, registro íntegro y un verificador independiente. Lo que valga ante un tribunal lo decide el tribunal.', AMB),
             ('¿Qué pasa si no hay cobertura?', 'El evento espera en una cola cifrada y se envía al volver la red, con la hora estimada y su calidad marcada. No funcionan sin red la revocación inmediata ni los avisos.', TEAL),
             ('¿Funciona con iPhone?', 'Con limitaciones. Según las fuentes, la lectura web de NFC solo existe en Chrome para Android [R]. Es del cliente web: un contenedor nativo la resolvería. Hasta entonces hay QR o terminal con tarjeta.', BLUE),
-            ('¿Puede un trabajador fichar por otro?', 'Puede intentarlo. Ningún grado lo elimina. Kanten lo dificulta con la firma del dispositivo y las reglas de anomalía, lo detecta y abre una revisión humana.', ACC),
+            ('¿Puede un trabajador fichar por otro?', 'Puede intentarlo. Ningún grado lo elimina. OpskrOn lo dificulta con la firma del dispositivo y las reglas de anomalía, lo detecta y abre una revisión humana.', ACC),
             ('¿Obliga al móvil personal?', 'No debe. El diseño exige una alternativa real y sin coste, y que el cliente no sancione su rechazo. Las dudas jurídicas están marcadas para un abogado.', TEAL)]
     cw, ch = 376, 236
     for i, (q, a, col) in enumerate(faqs):

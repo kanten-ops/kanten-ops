@@ -1,10 +1,10 @@
 # L5, producto, roles y pantallas
 
-Todas las cifras, plazos y umbrales de este documento son propuesta de Kanten sin validar con clientes (**NV**), salvo los que citan una fuente. Los diagramas están en `diagramas/`.
+Todas las cifras, plazos y umbrales de este documento son propuesta de OpskrOn sin validar con clientes (**NV**), salvo los que citan una fuente. Los diagramas están en `diagramas/`.
 
 ## 1. Principios de producto
 
-1. **Registrar y marcar antes que bloquear**, como en el resto de Kanten. L5 solo bloquea donde el cliente lo pide de forma expresa: pases de ventana fija y zonas con aprobación obligatoria del anfitrión.
+1. **Registrar y marcar antes que bloquear**, como en el resto de OpskrOn. L5 solo bloquea donde el cliente lo pide de forma expresa: pases de ventana fija y zonas con aprobación obligatoria del anfitrión.
 2. **Mínimo de datos del tercero.** Un visitante no tiene relación laboral con el cliente. Se pide lo necesario para el fin de seguridad y control de acceso, y se conserva poco tiempo (apartado 7 de `03_datos_y_seguridad.md`).
 3. **El servidor decide.** Quién emite, cuándo caduca, si un pase sigue vigente y qué tenant es el dueño del dato lo fija el servidor a partir del claim firmado del JWT. Nada de lo que envía la aplicación se toma como dato de confianza.
 4. **Todo pase caduca.** El tope de 24 horas es de plataforma. El cliente puede acortarlo, nunca alargarlo. Prolongar una suplencia exige un pase nuevo con su propio autorizante.
@@ -174,9 +174,9 @@ Estados: **borrador, emitido, entregado, reclamado, activo, caducado, revocado, 
 
 ### 5.3 Atestaciones y requisitos previos
 
-Para que Kanten no aparezca como instrumento para trabajar sin alta (hallazgo de la auditoría legal, **R** interno), la emisión exige que el administrador marque, con el texto de los Términos vigentes:
+Para que OpskrOn no aparezca como instrumento para trabajar sin alta (hallazgo de la auditoría legal, **R** interno), la emisión exige que el administrador marque, con el texto de los Términos vigentes:
 
-* **Atestación de alta.** «Confirmo que la relación laboral o mercantil de esta persona con mi empresa se ha formalizado conforme a la normativa aplicable antes de que empiece a trabajar.» Es una declaración del cliente. Kanten no la verifica y lo dice en pantalla.
+* **Atestación de alta.** «Confirmo que la relación laboral o mercantil de esta persona con mi empresa se ha formalizado conforme a la normativa aplicable antes de que empiece a trabajar.» Es una declaración del cliente. OpskrOn no la verifica y lo dice en pantalla.
 * **Atestación de información preventiva.** «Confirmo que esta persona recibirá la información de riesgos de la sede antes de empezar.» El pase puede exigir que el sustituto confirme haberla recibido.
 * **Referencia interna opcional.** Un texto libre breve para que el cliente enlace el pase con su propio expediente. No se piden contratos ni documentos.
 
@@ -241,9 +241,9 @@ Las reglas son datos versionados, no código (CLAUDE.md, sección 11). Los tres 
 | Retención de datos identificativos del visitante | 30 días tras la salida | Tenant | Ver apartado 7 de `03_datos_y_seguridad.md` |
 | Retención del contacto de preregistro | 24 horas tras la visita | Tenant | Hasta el mínimo que fije la plantilla |
 | Antigüedad máxima de dato en lista de presentes | 15 minutos | Tenant, sede | n/a |
-| Texto informativo | Plantilla Kanten en castellano, versionada | Tenant, sede | La versión aceptada se registra |
+| Texto informativo | Plantilla OpskrOn en castellano, versionada | Tenant, sede | La versión aceptada se registra |
 
-Las plantillas se llaman «Oficina con recepción», «Obra o industria con contratistas», «Sede desatendida con suplencias» y «Zona restringida». Cada una es una versión de plataforma con número. Si Kanten publica una versión nueva, los tenants conservan la suya hasta aceptar la actualización tras ver la vista previa de impacto, con vigencia futura y sin efecto retroactivo (plan de negocio, sección 3, **R** interno). Cada cambio de política es un evento del libro con autor.
+Las plantillas se llaman «Oficina con recepción», «Obra o industria con contratistas», «Sede desatendida con suplencias» y «Zona restringida». Cada una es una versión de plataforma con número. Si OpskrOn publica una versión nueva, los tenants conservan la suya hasta aceptar la actualización tras ver la vista previa de impacto, con vigencia futura y sin efecto retroactivo (plan de negocio, sección 3, **R** interno). Cada cambio de política es un evento del libro con autor.
 
 ## 8. Evacuación y recuento
 

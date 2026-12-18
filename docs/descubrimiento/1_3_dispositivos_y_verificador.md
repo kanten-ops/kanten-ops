@@ -28,7 +28,7 @@ Quedan por crear según el plan: `core.dispositivo`, `core.clave_dispositivo`, `
 
 | Candidato | Lenguaje | Licencia leída | Marca | Lo que se vio |
 |---|---|---|---|---|
-| `nfc-developer/sdm-backend` | Python (Flask, pycryptodome) | MIT, «Copyright (c) 2019 Michał Leszczyński» | V | Implementa AN12196 de forma completa: modo AES y modo LRP, clave de sesión con SV2, MAC truncado a los bytes de índice impar, descifrado de datos de fichero. La clave de archivo se obtiene mediante una función del UID, que encaja con el modelo de Kanten. |
+| `nfc-developer/sdm-backend` | Python (Flask, pycryptodome) | MIT, «Copyright (c) 2019 Michał Leszczyński» | V | Implementa AN12196 de forma completa: modo AES y modo LRP, clave de sesión con SV2, MAC truncado a los bytes de índice impar, descifrado de datos de fichero. La clave de archivo se obtiene mediante una función del UID, que encaja con el modelo de OpskrOn. |
 | `hamza-arshad/ntag424-dna-verify` | Node.js, sin dependencias | Archivo LICENSE: Apache-2.0, «Copyright 2025 Hamza Arshad». Además `package.json` y el árbol del README dicen MIT, y el pie del README dice Apache-2.0 | V (LICENSE) | **No implementa el MAC de NXP.** Ver 3.2. |
 | `johnnyb/nfc-sun-decoder` | Go | MIT | V (LICENSE). El README describe MAC con clave de sesión y solo PICCData, pero el código no se leyó | Candidato a segundo contraste. |
 | `johnnyb/ntag424-java` | Java | MIT | V | Biblioteca de la etiqueta, no verificador de servidor. API inestable según su README. |
@@ -154,11 +154,11 @@ Falta repetir esto en Deno, que es lo que ejecutan las Edge Functions de Supabas
 | NFC Developer App (nfcdeveloper.com) | NV | NV | Sin respuesta del sitio. Alternativa sin código para un piloto pequeño, sin evaluar |
 | `RfidResearchGroup/proxmark3` y `obsttube/mfrc522_ntag424dna` | NV | NV | Citados en el README de ntag424-pcsc como contraste de estructura de bytes. No se leyó su licencia |
 
-### 7.2 Lo que ntag424-pcsc no cubre y Kanten necesita
+### 7.2 Lo que ntag424-pcsc no cubre y OpskrOn necesita
 
 Según su README [V]: genera claves aleatorias por lote y las guarda en un archivo `keys.json`, usa la clave 1 para cifrar PICCData y la clave 2 para el MAC, y cambia las claves 1, 2 y 0. Los puntos que el plan exige y que no figuran:
 
-1. **Claves diversificadas por UID.** Ninguna derivación. Kanten necesita que la clave de archivo sea función del UID y de la época.
+1. **Claves diversificadas por UID.** Ninguna derivación. OpskrOn necesita que la clave de archivo sea función del UID y de la época.
 2. **Obtención de claves del servidor.** El plan dice que la herramienta pide al servidor las claves derivadas y nunca guarda la maestra. El README solo conoce un archivo local.
 3. **Las cinco claves.** La nota B recoge que se cambian las cinco en la provisión (hoja técnica p.14). El README menciona solo tres.
 4. **Época de clave y estado de la placa**, registro en `l1.placa` y reanudación sin dejar placas a medias (prueba C-B-13).

@@ -4,7 +4,7 @@ Nota de descubrimiento pedida por el propietario («además de bases de plantill
 
 ## 1. Punto de partida en el repositorio
 
-Kanten ya tiene decidido usar shadcn/ui como base de los paneles: `docs/diseno_paneles/CATALOGO_COMPONENTES_Y_PLANTILLAS.md` cataloga 65 componentes base de shadcn con su nombre exacto, y la fase 1 pide 35 de ellos más 8 piezas a medida para los tres paneles de L1 (V, leído hoy). Next.js 16.4.6 ya está en la raíz y en `sitio/` (V). Ese catálogo reconoce que no se leyeron las licencias de los registros comunitarios de shadcn. Lo que se evalúa aquí es qué bloques y plantillas ya hechas encajan sobre esa base para no construir desde cero, que es justo el motivo de la regla de descubrimiento.
+OpskrOn ya tiene decidido usar shadcn/ui como base de los paneles: `docs/diseno_paneles/CATALOGO_COMPONENTES_Y_PLANTILLAS.md` cataloga 65 componentes base de shadcn con su nombre exacto, y la fase 1 pide 35 de ellos más 8 piezas a medida para los tres paneles de L1 (V, leído hoy). Next.js 16.4.6 ya está en la raíz y en `sitio/` (V). Ese catálogo reconoce que no se leyeron las licencias de los registros comunitarios de shadcn. Lo que se evalúa aquí es qué bloques y plantillas ya hechas encajan sobre esa base para no construir desde cero, que es justo el motivo de la regla de descubrimiento.
 
 ## 2. Shadcn UI Kit (shadcnuikit.com, de Bundui)
 
@@ -18,7 +18,7 @@ Kanten ya tiene decidido usar shadcn/ui como base de los paneles: `docs/diseno_p
 
 * **Qué son** (R): catálogo de plantillas de Vercel y de la comunidad, muchas de ellas repositorios públicos en GitHub con panel, autenticación o suscripciones. La licencia **varía por plantilla**: unas son MIT y otras no declaran ninguna, y una plantilla sin licencia no se puede reutilizar aunque sea pública (NV, no se leyó ninguna concreta).
 * **Decisión: estudiar caso por caso y reimplementar el patrón, y adaptar solo lo que tenga MIT leída en su LICENSE.** No hay una plantilla concreta elegida. Un candidato razonable que apareció en la búsqueda es un arranque de panel gratuito sobre shadcn con licencia MIT (R, extracto de una discusión de GitHub de shadcn/ui), que queda sin leer.
-* **Lo que no se hace.** Una plantilla de Vercel que incluya Stripe, Supabase Auth con su propio esquema o su propia gestión de organizaciones no se adopta, porque chocaría con el aislamiento por `tenant_id` y las funciones de Kanten (CLAUDE.md, sección 4). Se estudia y se reimplementa.
+* **Lo que no se hace.** Una plantilla de Vercel que incluya Stripe, Supabase Auth con su propio esquema o su propia gestión de organizaciones no se adopta, porque chocaría con el aislamiento por `tenant_id` y las funciones de OpskrOn (CLAUDE.md, sección 4). Se estudia y se reimplementa.
 
 ## 4. Política de licencias aplicable
 

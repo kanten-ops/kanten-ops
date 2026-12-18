@@ -1,6 +1,6 @@
-# Organigrama del negocio de Kanten Ops
+# Organigrama del negocio de OpskrOn
 
-Versión 0.1, 8 de diciembre de 2026, borrador para decisión del propietario. Muestra cómo se organiza **lo que Kanten Ops es y vende**: sus unidades de negocio, sus mercados, sus canales y la cadena de personas que intervienen en cada cliente. El organigrama de **recursos** (dinero, personas, tecnología y el resto) está aparte, en `ORGANIGRAMA_DE_RECURSOS.md`, y el organigrama funcional por fases ya existente sigue en `docs/presentacion/organigrama/Kanten_organigrama_operacional.md`, que este documento no sustituye.
+Versión 0.1, 8 de diciembre de 2026, borrador para decisión del propietario. Muestra cómo se organiza **lo que OpskrOn es y vende**: sus unidades de negocio, sus mercados, sus canales y la cadena de personas que intervienen en cada cliente. El organigrama de **recursos** (dinero, personas, tecnología y el resto) está aparte, en `ORGANIGRAMA_DE_RECURSOS.md`, y el organigrama funcional por fases ya existente sigue en `docs/presentacion/organigrama/OpskrOn_organigrama_operacional.md`, que este documento no sustituye.
 
 Marcas: V decidido o leído en el repositorio, NV propuesta de este documento. Cada caja indica quién la cubre hoy: **P** una persona, **A** un agente de IA con revisión, **E** un especialista externo.
 
@@ -10,9 +10,9 @@ Marcas: V decidido o leído en el repositorio, NV propuesta de este documento. C
 KANTEN OPS (dirección: el propietario, P)
 │
 ├── 1. PLATAFORMA (producto base)
-│     ├── Kanten Flow ....... núcleo operativo: órdenes, fichajes, recursos, sincronización
-│     ├── Kanten Pulse ...... monitorización: dashboard, geocercas, alertas, terminales
-│     └── Kanten Veritas .... seguridad y auditoría: libro inmutable, firma, actas
+│     ├── OpskrOn Flow ....... núcleo operativo: órdenes, fichajes, recursos, sincronización
+│     ├── OpskrOn Pulse ...... monitorización: dashboard, geocercas, alertas, terminales
+│     └── OpskrOn Veritas .... seguridad y auditoría: libro inmutable, firma, actas
 │
 ├── 2. LÍNEAS DE SERVICIO (lo que se activa y se cobra por separado)
 │     ├── L1 Presencia y jornada ............ línea de entrada

@@ -6,11 +6,11 @@ Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial:
 
 * **V** leído en la fuente oficial o en el archivo LICENSE durante esta sesión.
 * **R** fuente secundaria, resumen de buscador o documento interno del repositorio sin reverificar.
-* **NV** sin verificar, propuesta de Kanten o conocimiento general. Todos los umbrales, plazos y precios de este paquete son NV salvo que se indique otra marca.
+* **NV** sin verificar, propuesta de OpskrOn o conocimiento general. Todos los umbrales, plazos y precios de este paquete son NV salvo que se indique otra marca.
 
 ## 1. Qué es L5
 
-L5 es la línea de Kanten Ops que registra quién entra a una sede, a quién visita, cuándo y cuándo sale, y que emite pases temporales de 1 a 24 horas para trabajadores sustitutos. Estos pases se conocen internamente como «Fantasmas» (CLAUDE.md, sección 6). Cada pase deja en el libro de eventos un registro inmutable de la persona del cliente que lo autorizó. L5 reutiliza el motor común: aislamiento por `tenant_id` con RLS, dispositivos registrados y revocables, cola offline cifrada y libro de solo inserción con hash calculado en el servidor.
+L5 es la línea de OpskrOn que registra quién entra a una sede, a quién visita, cuándo y cuándo sale, y que emite pases temporales de 1 a 24 horas para trabajadores sustitutos. Estos pases se conocen internamente como «Fantasmas» (CLAUDE.md, sección 6). Cada pase deja en el libro de eventos un registro inmutable de la persona del cliente que lo autorizó. L5 reutiliza el motor común: aislamiento por `tenant_id` con RLS, dispositivos registrados y revocables, cola offline cifrada y libro de solo inserción con hash calculado en el servidor.
 
 L5 resuelve cuatro problemas concretos:
 
@@ -53,7 +53,7 @@ Los segmentos donde L5 tiene mayor peso según el mapa de campos son obra con su
 * **Reconocimiento facial y biometría.** No se ofrecen en L5. El artículo 9.1 del RGPD prohíbe en principio el tratamiento de datos biométricos para identificar de forma unívoca (**V**) y el plan de negocio los descarta (**R** interno).
 * **Fotografía del visitante.** Desactivada por defecto. Solo se activa con una marca de plataforma y una declaración del cliente de que ha hecho su evaluación de impacto (apartado 7 de `03_datos_y_seguridad.md`).
 * **Apertura de puertas, tornos o cerraduras.** El plan marca la integración con tornos como «Won't» por ahora (**R** interno). L5 registra y valida, no acciona.
-* **Verificar altas en Seguridad Social, contratos o formación.** Kanten registra la declaración del cliente y la aceptación del sustituto, no comprueba la realidad laboral.
+* **Verificar altas en Seguridad Social, contratos o formación.** OpskrOn registra la declaración del cliente y la aceptación del sustituto, no comprueba la realidad laboral.
 * **Lista de vigilancia o cribado de visitantes** frente a bases externas.
 * **Pagos, nómina, facturación a terceros.** Fuera de alcance de este encargo.
 * **Sistema de alarma o de evacuación certificado.** El recuento es una ayuda y no sustituye el plan de emergencia.

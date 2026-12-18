@@ -1,6 +1,6 @@
-# Organigrama operacional de Kanten Ops
+# Organigrama operacional de OpskrOn
 
-Versión 0.1, borrador para decisión, 24 de noviembre de 2026. Kanten Ops no tiene clientes, ni código en producción, ni equipo humano más allá del propietario. Este documento diseña la organización que hace falta para implantar, gestionar, controlar y dar soporte al servicio, y la reparte en tres fases para que crezca sin fingir un tamaño que todavía no existe. No es asesoramiento jurídico ni laboral. Nómina, finanzas y contabilidad quedan fuera: la administración y la gestoría aparecen solo como frontera externa, sin importes ni sueldos.
+Versión 0.1, borrador para decisión, 24 de noviembre de 2026. OpskrOn no tiene clientes, ni código en producción, ni equipo humano más allá del propietario. Este documento diseña la organización que hace falta para implantar, gestionar, controlar y dar soporte al servicio, y la reparte en tres fases para que crezca sin fingir un tamaño que todavía no existe. No es asesoramiento jurídico ni laboral. Nómina, finanzas y contabilidad quedan fuera: la administración y la gestoría aparecen solo como frontera externa, sin importes ni sueldos.
 
 ## 0. Cómo leer este documento
 
@@ -20,7 +20,7 @@ En el organigrama, cada rol indica quién lo cubre: **P** una persona, **A** un 
 2. **Hoy hay una persona y veinte funciones.** El propietario conoce el campo y decide el negocio, pero no es programador ni ingeniero. La Fase 0 se sostiene con agentes bajo revisión y especialistas externos, y el organigrama declara la carencia que eso crea: nadie con perfil técnico aprueba las piezas críticas.
 3. **La Fase 1 necesita personas concretas, pocas y con nombre de rol.** Un responsable técnico con acceso a producción, una persona de producto y cliente, una persona de instalación y soporte de primer nivel, y asesores externos, que es el mínimo que recomienda la auditoría de operaciones **[R]**. Los roles de instalación, soporte y logística escalan con los centros activos, no con el número de clientes.
 4. **Lo crítico lo firman dos personas.** Claves maestras, acceso a producción, revocaciones masivas, activación de módulos y notificación de brechas exigen una segunda persona, y la segunda persona no puede ser un agente.
-5. **El mayor riesgo organizativo es el interno.** El modelo de presencia deja abierta la manipulación por alguien de Kanten en los grados bajos, y solo se cierra con procesos: doble control, registro de las acciones del SuperAdmin, entornos separados y reglas escritas para los agentes. Las secciones 7 y 9 las desarrollan.
+5. **El mayor riesgo organizativo es el interno.** El modelo de presencia deja abierta la manipulación por alguien de OpskrOn en los grados bajos, y solo se cierra con procesos: doble control, registro de las acciones del SuperAdmin, entornos separados y reglas escritas para los agentes. Las secciones 7 y 9 las desarrollan.
 6. **Lo que falta es más grave que lo que hay.** No existe entidad jurídica, ni contratos, ni seguro, ni procedimiento de brechas, ni política de claves, ni servicio de prevención. La sección 10 ordena las carencias y las decisiones abiertas.
 
 ## 1. Principios de diseño
@@ -37,7 +37,7 @@ En el organigrama, cada rol indica quién lo cubre: **P** una persona, **A** un 
 
 **Crecer con los centros, no con los clientes.** El trabajo de instalar, atender y reponer depende de cuántos centros hay activos y de cuántas visitas exigen. Dimensionar por número de clientes engaña, porque un cliente de diez centros pequeños y uno de cuarenta cargan de forma muy distinta al equipo de campo. La auditoría de operaciones lo recomienda así **[R]**.
 
-**Lo externo se nombra y se acota.** Abogado, protección de datos, propiedad industrial, pruebas de intrusión, instaladores, servicio de prevención y gestoría son especialistas externos con encargo escrito. Kanten no les delega la decisión, les pide dictamen. Un dictamen que no existe no se da por obtenido.
+**Lo externo se nombra y se acota.** Abogado, protección de datos, propiedad industrial, pruebas de intrusión, instaladores, servicio de prevención y gestoría son especialistas externos con encargo escrito. OpskrOn no les delega la decisión, les pide dictamen. Un dictamen que no existe no se da por obtenido.
 
 **Honestidad sobre el tamaño.** Un organigrama no sirve si describe una empresa mayor que la real. Cada rol de la sección 2 dice quién lo cubre hoy, y donde la cobertura es débil el documento lo marca como carencia en lugar de repartir una responsabilidad sobre quien no puede ejercerla.
 
@@ -53,7 +53,7 @@ En el organigrama, cada rol indica quién lo cubre: **P** una persona, **A** un 
 
 ### 2.2 Organigrama
 
-![Organigrama funcional de Kanten por fases](diagramas/organigrama_funcional_por_fases.svg)
+![Organigrama funcional de OpskrOn por fases](diagramas/organigrama_funcional_por_fases.svg)
 
 El organigrama es funcional, no jerárquico por personas: una misma persona puede cubrir varios roles en la Fase 1, siempre que no viole la separación de funciones. Lo que no puede hacer una misma persona es producir y aprobar la misma pieza crítica, ni custodiar sola una clave maestra.
 
@@ -94,7 +94,7 @@ Una función que hoy cubre solo un agente y que mañana exige persona lleva su n
 
 ### 2.5 Delegado de protección de datos
 
-El RGPD obliga al responsable y al encargado a designar un delegado cuando su actividad principal consista en una observación habitual y sistemática de interesados a gran escala, o en el tratamiento a gran escala de categorías especiales de datos (art. 37.1, **[V]**). Con muchos trabajadores de clientes fichando cada día, Kanten puede quedar dentro del primer supuesto, y la valoración la debe hacer un abogado de datos **[NV]**. El organigrama lo trata como función externa desde la Fase 0: aunque no fuera obligatorio, el RGPD permite designarlo de forma voluntaria (art. 37.4, **[V]**), y el contrato de encargo, la evaluación de impacto propia y el registro de actividades del encargado necesitan una persona cualificada que los firme.
+El RGPD obliga al responsable y al encargado a designar un delegado cuando su actividad principal consista en una observación habitual y sistemática de interesados a gran escala, o en el tratamiento a gran escala de categorías especiales de datos (art. 37.1, **[V]**). Con muchos trabajadores de clientes fichando cada día, OpskrOn puede quedar dentro del primer supuesto, y la valoración la debe hacer un abogado de datos **[NV]**. El organigrama lo trata como función externa desde la Fase 0: aunque no fuera obligatorio, el RGPD permite designarlo de forma voluntaria (art. 37.4, **[V]**), y el contrato de encargo, la evaluación de impacto propia y el registro de actividades del encargado necesitan una persona cualificada que los firme.
 
 ## 3. Fichas de rol
 
@@ -216,7 +216,7 @@ Cada ficha resume el propósito, las responsabilidades, lo que el rol decide y l
 
 | Campo | Contenido |
 |---|---|
-| Propósito | Garantizar que ni los atacantes ni el propio personal de Kanten pueden alterar la evidencia, y que los incidentes se gestionan. |
+| Propósito | Garantizar que ni los atacantes ni el propio personal de OpskrOn pueden alterar la evidencia, y que los incidentes se gestionan. |
 | Responsabilidades | Política de claves, custodia de las claves maestras con una segunda persona, revisión de accesos, plan de respuesta a incidentes y brechas, procedimiento de notificación de vulnerabilidades, reglas de los agentes, revisión de seguridad de los cambios críticos, contacto con la prueba de intrusión externa. |
 | Decide | Qué se considera incidente de seguridad, clasificación y contención, revocación de accesos de personas y agentes, bloqueo de un despliegue por motivo de seguridad. |
 | No decide | La comunicación a clientes o autoridades sin DIR, la aceptación de un riesgo residual sin DIR, cualquier cambio sobre su propio acceso. |
@@ -230,7 +230,7 @@ Cada ficha resume el propósito, las responsabilidades, lo que el rol decide y l
 
 | Campo | Contenido |
 |---|---|
-| Propósito | Asegurar el cumplimiento de Kanten como encargado del tratamiento y apoyar al cliente como responsable. |
+| Propósito | Asegurar el cumplimiento de OpskrOn como encargado del tratamiento y apoyar al cliente como responsable. |
 | Responsabilidades | Contrato de encargo con anexos de seguridad y subencargados, registro de actividades como encargado, evaluación de impacto propia y plantilla para el cliente, texto informativo versionado, inventario de transferencias, borrado frente al libro, aviso de brechas. |
 | Decide | Su dictamen sobre cada punto. No ejecuta cambios en el producto. |
 | No decide | Decisiones de negocio o de arquitectura. Es consultor y firma el dictamen. |
@@ -261,7 +261,7 @@ Cada ficha resume el propósito, las responsabilidades, lo que el rol decide y l
 | Propósito | Instalar, probar y entregar con acta las placas y los equipos en los centros del cliente. |
 | Responsabilidades | Visita previa y plano, colocación según la guía del modelo C, antimanipulación, prueba de aceptación, acta de entrega con foto, sustitución y mantenimiento, coordinación de actividades con el titular del centro. |
 | Decide | La ubicación concreta de cada placa dentro de las reglas de la guía y si una superficie exige separador. |
-| No decide | Provisionar placas fuera de la herramienta de Kanten, modificar cuadros eléctricos o equipos de seguridad contra incendios, aceptar condiciones de riesgo no evaluadas. |
+| No decide | Provisionar placas fuera de la herramienta de OpskrOn, modificar cuadros eléctricos o equipos de seguridad contra incendios, aceptar condiciones de riesgo no evaluadas. |
 | Competencias | Instalación física con herramientas manuales, trabajo en escalera, formación acreditada en prevención, trato con el cliente. Empieza con instalación propia o un único subcontratista con contrato, no con una red abierta de autónomos **[R, auditoría C]**. |
 | Herramientas | Kit de instalación por centro, herramienta de provisión, lista de comprobación imprimible, hoja de incidencias. |
 | Relaciones | CAM, PER, IMP, SOP, el coordinador del cliente. |
@@ -356,8 +356,8 @@ Cada ficha resume el propósito, las responsabilidades, lo que el rol decide y l
 
 | Campo | Contenido |
 |---|---|
-| Propósito | Seleccionar, formar y evaluar a instaladores y personal de soporte, y cumplir la prevención de riesgos laborales y la coordinación de actividades de Kanten. |
-| Responsabilidades | Selección con criterios escritos, formación acreditada del instalador, evaluación periódica, altas y bajas con sus accesos, acuerdos de confidencialidad, organización de la prevención de Kanten, evaluación de riesgos de la tarea de taladrar y trabajar en escalera, coordinación con el titular del centro, contrato de instalador. |
+| Propósito | Seleccionar, formar y evaluar a instaladores y personal de soporte, y cumplir la prevención de riesgos laborales y la coordinación de actividades de OpskrOn. |
+| Responsabilidades | Selección con criterios escritos, formación acreditada del instalador, evaluación periódica, altas y bajas con sus accesos, acuerdos de confidencialidad, organización de la prevención de OpskrOn, evaluación de riesgos de la tarea de taladrar y trabajar en escalera, coordinación con el titular del centro, contrato de instalador. |
 | Decide | Quién entra al equipo de campo y soporte dentro del presupuesto aprobado, y la formación exigida. |
 | No decide | La relación laboral o mercantil del instalador y la responsabilidad solidaria, que fija un abogado laboralista. |
 | Competencias | Selección y formación de perfiles técnicos de campo, nociones de prevención, interlocución con el servicio de prevención. |
@@ -401,16 +401,16 @@ Cada ficha resume el propósito, las responsabilidades, lo que el rol decide y l
 **Reglas que acompañan a la matriz.**
 
 1. **Alta de un cliente.** El alta no empieza sin contratos firmados y aceptación de los Términos registrada por tenant, que el servidor exige antes de activar el flag. El tenant se crea con doble control y administradores con autenticación fuerte, nunca con contraseña compartida. El tiempo hasta activar se mide desde la firma.
-2. **Instalación.** La provisión de las placas se hace solo con la herramienta de Kanten, preferentemente en un puesto controlado y no en el centro del cliente. Antes de iniciar la visita se coordina con el titular del centro la información de riesgos (RD 171/2004, arts. 4 y 9, **[V]**). Sin foto de la instalación asociada al registro, el alta de la placa no se cierra.
+2. **Instalación.** La provisión de las placas se hace solo con la herramienta de OpskrOn, preferentemente en un puesto controlado y no en el centro del cliente. Antes de iniciar la visita se coordina con el titular del centro la información de riesgos (RD 171/2004, arts. 4 y 9, **[V]**). Sin foto de la instalación asociada al registro, el alta de la placa no se cierra.
 3. **Soporte de incidencias.** El soporte se presta a administradores designados por el cliente. Un agente puede diagnosticar con metadatos y proponer, pero la respuesta al cliente la envía una persona. Una incidencia que parezca de seguridad sale del carril de soporte y pasa al proceso 5 o al 11.
-4. **Gestión de claves.** La clave maestra de cada tenant, de la que se diversifican las claves de las placas, vive en un sistema de gestión de claves de Kanten con copia. La ceremonia de alta, rotación y recuperación exige dos personas, SEG y DIR, y deja registro. Ningún agente ve una clave real. Se prefiere revocar en el servidor antes que rotar en campo.
-5. **Respuesta a brechas.** SEG lleva la respuesta técnica y DIR aprueba lo que obliga a la empresa: qué se comunica y a quién. El encargado notifica al responsable del tratamiento sin dilación indebida, y el responsable notifica a la autoridad en un máximo de 72 horas cuando procede (RGPD art. 33, **[V]**). Si Kanten vende hardware con firmware propio, también rige el procedimiento de notificación del Reglamento de Ciberresiliencia, aplicable desde el 11 de septiembre de 2026 **[R, auditoría D]**.
+4. **Gestión de claves.** La clave maestra de cada tenant, de la que se diversifican las claves de las placas, vive en un sistema de gestión de claves de OpskrOn con copia. La ceremonia de alta, rotación y recuperación exige dos personas, SEG y DIR, y deja registro. Ningún agente ve una clave real. Se prefiere revocar en el servidor antes que rotar en campo.
+5. **Respuesta a brechas.** SEG lleva la respuesta técnica y DIR aprueba lo que obliga a la empresa: qué se comunica y a quién. El encargado notifica al responsable del tratamiento sin dilación indebida, y el responsable notifica a la autoridad en un máximo de 72 horas cuando procede (RGPD art. 33, **[V]**). Si OpskrOn vende hardware con firmware propio, también rige el procedimiento de notificación del Reglamento de Ciberresiliencia, aplicable desde el 11 de septiembre de 2026 **[R, auditoría D]**.
 6. **Cambios y despliegues.** Ningún cambio llega a producción sin las puertas de la sección 7. En RLS, libro de eventos, criptografía y autenticación aprueban dos personas, ARQ y SEG, y el agente no cuenta como una de ellas.
 7. **Revisión de accesos.** SEG revisa cada trimestre las cuentas de personas y agentes, las llaves físicas, el rol SuperAdmin y el acceso de emergencia. Los accesos del propio SEG los revisa DIR. Las altas y bajas de personal disparan la revisión fuera de calendario.
 8. **Baja de cliente.** Exportación completa con verificador de hashes, revocación de todas las placas y dispositivos, recogida de hardware con acta, tenant en solo lectura hasta cumplir los cuatro años de conservación del registro de jornada o la entrega documentada, borrado criptográfico y constancia. La cláusula de salida la revisa un abogado a la luz del Reglamento de Datos **[R]**.
 9. **Activación de un módulo.** Para los módulos ordinarios, A es PRD. Para L5 y L6, A es DIR, con seguridad, abogado y producto presentes y por escrito, y el flag exige doble aprobación con registro firmado. Ningún agente cierra una puerta.
-10. **Dispositivos perdidos o revocados.** La revocación la ordena el administrador del cliente o un SuperAdmin de Kanten, con doble control. Con red el servidor rechaza al instante las peticiones del dispositivo y ordena el borrado local. El Kill Switch de una PWA borra los datos del sitio solo cuando el móvil vuelve a conectar, y así debe decirlo el producto. Una placa se revoca al abrir la incidencia si hay sospecha de manipulación y al activar el repuesto si es una avería, con un método de contingencia entre medias.
-11. **Comunicación de vulnerabilidades.** Kanten publica una dirección de contacto de seguridad, clasifica cada aviso, parchea con las puertas habituales, avisa a los clientes afectados y, cuando proceda, notifica según el Reglamento de Ciberresiliencia **[R]**. DIR aprueba el texto de cualquier notificación externa.
+10. **Dispositivos perdidos o revocados.** La revocación la ordena el administrador del cliente o un SuperAdmin de OpskrOn, con doble control. Con red el servidor rechaza al instante las peticiones del dispositivo y ordena el borrado local. El Kill Switch de una PWA borra los datos del sitio solo cuando el móvil vuelve a conectar, y así debe decirlo el producto. Una placa se revoca al abrir la incidencia si hay sospecha de manipulación y al activar el repuesto si es una avería, con un método de contingencia entre medias.
+11. **Comunicación de vulnerabilidades.** OpskrOn publica una dirección de contacto de seguridad, clasifica cada aviso, parchea con las puertas habituales, avisa a los clientes afectados y, cuando proceda, notifica según el Reglamento de Ciberresiliencia **[R]**. DIR aprueba el texto de cualquier notificación externa.
 
 ## 5. Mapa del proceso de implantación de un cliente
 
@@ -450,7 +450,7 @@ El recorrido sale del documento de puesta en marcha de L1, que fija responsables
 
 ### 6.1 Niveles
 
-El soporte se presta solo a administradores designados por el cliente. A los trabajadores los atienden su supervisor y su administrador. Atender a los trabajadores desde Kanten arruinaría la viabilidad del soporte con un cliente de miles de personas **[R, auditoría C]**.
+El soporte se presta solo a administradores designados por el cliente. A los trabajadores los atienden su supervisor y su administrador. Atender a los trabajadores desde OpskrOn arruinaría la viabilidad del soporte con un cliente de miles de personas **[R, auditoría C]**.
 
 | Nivel | Quién | Qué cubre | Canal |
 |---|---|---|---|
@@ -469,11 +469,11 @@ El soporte se presta solo a administradores designados por el cliente. A los tra
 | S3 | Fallo de un dispositivo, alerta falsa, duda de configuración | 1 día laborable | Horario laboral |
 | S4 | Mejora o formación | 3 días laborables | Horario laboral |
 
-El horario ampliado responde a que los turnos de limpieza empiezan antes de las 6 de la mañana y terminan de noche **[R, auditoría C]**. Los tiempos son objetivos, no garantías: ningún compromiso de disponibilidad puede superar lo que sostienen los proveedores, y Supabase ofrece SLA del 99,9 % solo en su nivel Enterprise **[R, auditoría C]**. Hasta que Kanten contrate ese nivel, se habla de objetivos.
+El horario ampliado responde a que los turnos de limpieza empiezan antes de las 6 de la mañana y terminan de noche **[R, auditoría C]**. Los tiempos son objetivos, no garantías: ningún compromiso de disponibilidad puede superar lo que sostienen los proveedores, y Supabase ofrece SLA del 99,9 % solo en su nivel Enterprise **[R, auditoría C]**. Hasta que OpskrOn contrate ese nivel, se habla de objetivos.
 
 ### 6.3 Camino de las incidencias de seguridad
 
-Cualquier nivel puede abrir un incidente de seguridad, pero soporte no lo clasifica. Un fallo de verificación de la cadena, un manual cuya huella no coincide, una lectura de placa clonada, un acceso indebido de personal de Kanten o la sospecha de una brecha salen del carril normal.
+Cualquier nivel puede abrir un incidente de seguridad, pero soporte no lo clasifica. Un fallo de verificación de la cadena, un manual cuya huella no coincide, una lectura de placa clonada, un acceso indebido de personal de OpskrOn o la sospecha de una brecha salen del carril normal.
 
 1. Se abre un incidente de seguridad y se conservan los eventos. Se congela el borrado.
 2. SEG clasifica: brecha, vulnerabilidad, abuso interno u otra causa. Contiene con apoyo de N3.
@@ -485,7 +485,7 @@ Una placa perdida o robada se trata como incidente de seguridad del centro, no c
 
 ### 6.4 Camino de L6
 
-L6 está desactivada por defecto. Kanten no es central receptora de alarmas ni atiende emergencias: el soporte de L6 es técnico y no sustituye al procedimiento del cliente.
+L6 está desactivada por defecto. OpskrOn no es central receptora de alarmas ni atiende emergencias: el soporte de L6 es técnico y no sustituye al procedimiento del cliente.
 
 | Nivel | Qué atiende | Respuesta |
 |---|---|---|
@@ -493,7 +493,7 @@ L6 está desactivada por defecto. Kanten no es central receptora de alarmas ni a
 | Incidencia de entrega | Un canal falla, el canario falla o un cliente informa de una alerta no recibida | Prioridad alta durante todo el periodo en que L6 esté activa en algún cliente, con guardia |
 | Incidente grave | Fallo generalizado de entrega o caída del motor | Aviso sin dilación a los clientes afectados por un canal distinto, procedimiento de brecha si hay datos personales, informe al asegurador, contacto de 24 horas |
 
-La guardia de Kanten es un requisito de la puerta de activación (G-12). Si no se puede sostener, L6 no se activa. La puerta tiene además condiciones legales, de seguro y de pruebas que hoy están todas sin cumplir: la opinión jurídica sobre la Ley 5/2014, la póliza con cobertura confirmada, la prueba de penetración externa del flujo de SOS y la medición de entrega con 300 alertas por perfil y ninguna alerta completa perdida.
+La guardia de OpskrOn es un requisito de la puerta de activación (G-12). Si no se puede sostener, L6 no se activa. La puerta tiene además condiciones legales, de seguro y de pruebas que hoy están todas sin cumplir: la opinión jurídica sobre la Ley 5/2014, la póliza con cobertura confirmada, la prueba de penetración externa del flujo de SOS y la medición de entrega con 300 alertas por perfil y ninguna alerta completa perdida.
 
 ### 6.5 Qué no promete el modelo
 
@@ -503,7 +503,7 @@ No promete atender a los trabajadores, ni cubrir las 24 horas más allá de la g
 
 ![Gobierno y control](diagramas/gobierno_y_control.svg)
 
-El gobierno de Kanten es pequeño a propósito: pocas revisiones, cada una con un responsable humano, una entrada y una salida registrada. Todas las cadencias son propuestas **[NV]** que el piloto debe ajustar.
+El gobierno de OpskrOn es pequeño a propósito: pocas revisiones, cada una con un responsable humano, una entrada y una salida registrada. Todas las cadencias son propuestas **[NV]** que el piloto debe ajustar.
 
 ### 7.1 Revisiones periódicas y por evento
 
@@ -598,7 +598,7 @@ Las herramientas salen del catálogo de reutilización y del inventario de recur
 
 | Herramienta y función | Propietario | Criticidad | Si falla | Alternativa | Estado |
 |---|---|---|---|---|---|
-| **Supabase**: Postgres con RLS, Auth, Storage cifrado, Realtime, funciones de borde, pgmq y pg_cron | ARQ | Crítica | Sin altas, sin sincronización y sin libro nuevo. Los dispositivos siguen encolando eventos cifrados sin red y los envían al volver. | Copia propia cifrada en otro proveedor de la UE y esquema en Postgres estándar. Un segundo proveedor exige un plan de salida probado. | No existe proyecto de Kanten. Sin SLA a nivel Pro **[R]**. |
+| **Supabase**: Postgres con RLS, Auth, Storage cifrado, Realtime, funciones de borde, pgmq y pg_cron | ARQ | Crítica | Sin altas, sin sincronización y sin libro nuevo. Los dispositivos siguen encolando eventos cifrados sin red y los envían al volver. | Copia propia cifrada en otro proveedor de la UE y esquema en Postgres estándar. Un segundo proveedor exige un plan de salida probado. | No existe proyecto de OpskrOn. Sin SLA a nivel Pro **[R]**. |
 | **Vercel**: despliegue de la PWA en Next.js | ARQ | Alta | No se publican versiones nuevas. La PWA ya instalada sigue funcionando con la versión en caché **[NV]**. | Cloudflare o Railway, ya disponibles y sin decisión de uso. | Listo, falta proyecto y dominio. |
 | **Repositorio y revisiones (GitHub)** con integración continua y las 13 puertas | ARQ | Crítica | No se fusiona ni se despliega, y se pierde la revisión. | Copia espejo del repositorio fuera del proveedor principal **[NV]**. | Sin acceso desde la sesión. Falta crearlo y proteger ramas. |
 | **Análisis de seguridad en CI**: gitleaks, OSV-Scanner o Trivy, Semgrep CE, zizmor, license-report y CycloneDX | SEG | Alta | Las puertas 5 a 9 quedan sin cubrir y el cambio no se fusiona. | Ejecutarlas en local mientras se repara y registrar la excepción. | Por configurar con el repositorio. |
@@ -610,10 +610,10 @@ Las herramientas salen del catálogo de reutilización y del inventario de recur
 | **Atención al cliente**: tickets, base de conocimiento y estado del servicio | SOP | Alta | Sin trazabilidad de incidencias ni punto único de contacto. | Formulario y correo, como define el nivel N1, con Resend. | Por elegir. No hay candidato en el catálogo. |
 | **Resend y React Email**: correo a clientes y avisos | SOP | Alta | Los avisos de incidente no llegan. | Bird, para enviar por un canal distinto. | Listo, sin dominio de envío configurado. |
 | **Bird**: SMS y mensajería, solo para alta, recuperación y L6 | ARQ | Media, crítica si L6 se activa | Sin segundo factor de alta y sin avisos de L6. | Segundo proveedor de SMS y de voz con conmutación probada (condición G-10 de L6). | Listo, segundo proveedor por elegir. |
-| **Stripe**: cobro, con trabajador activo calculado en SQL propio | DIR | Media | Cobro manual. | Domiciliación SEPA B2B, por definir. | Sin cuenta de Kanten. |
+| **Stripe**: cobro, con trabajador activo calculado en SQL propio | DIR | Media | Cobro manual. | Domiciliación SEPA B2B, por definir. | Sin cuenta de OpskrOn. |
 | **Facturación electrónica y VeriFactu**: B2Brouter como primera candidata | DIR con gestoría | Crítica por plazo | Facturar con un sistema no conforme tras la fecha obligada. | Otro programa certificado, a decidir con la gestoría. | Decisión pendiente, fecha 1 de enero de 2027 para sociedades **[R]**. |
 | **Sellado de tiempo**: FreeTSA al empezar, proveedor cualificado eIDAS como opción | SEG | Alta | Los lotes se acumulan sin sello externo y se sellan al volver el servicio. | Segunda autoridad de sellado antes del primer cliente de pago. | Decisión del propietario pendiente. |
-| **Almacén de claves maestras** de cada tenant, con copia | SEG | Crítica | No se pueden provisionar placas ni diversificar claves. La pérdida de la clave obliga a visitar cada centro. | Ninguna barata: se evita con copia, segunda persona y procedimiento de recuperación. | Por elegir. La guía lo llama sistema de claves de Kanten y no consta en el catálogo. |
+| **Almacén de claves maestras** de cada tenant, con copia | SEG | Crítica | No se pueden provisionar placas ni diversificar claves. La pérdida de la clave obliga a visitar cada centro. | Ninguna barata: se evita con copia, segunda persona y procedimiento de recuperación. | Por elegir. La guía lo llama sistema de claves de OpskrOn y no consta en el catálogo. |
 | **Gestor de contraseñas y llaves físicas** de autenticación fuerte | SEG | Crítica | Cuentas con contraseña débil o compartida. | Passkeys de plataforma como respaldo, nunca como sustituto de la llave física en producción. | Por elegir. |
 | **Dominio de las etiquetas** | DIR, con ARQ | Crítica | Cambiarlo obliga a reescribir cada placa instalada. | No hay sustitución barata. Registro de varios años, bloqueo de transferencia, DNSSEC, segundo administrador. | Sin reservar. Debe cerrarse antes de grabar la primera URL. |
 | **Copia propia cifrada** fuera del proveedor principal, con prueba de restauración | ARQ | Crítica | Si se borra el proyecto se pierde el registro que debe conservarse cuatro años. Las copias de Supabase duran siete días **[R]**. | Es en sí la alternativa. | Propuesta en L1, no existe. |
@@ -677,7 +677,7 @@ Cada persona que entra firma confidencialidad, recibe la formación en seguridad
 
 ### 10.1 Carencias organizativas, de mayor a menor gravedad
 
-1. **No hay perfil técnico humano que apruebe las piezas críticas.** Hoy el propietario no es ingeniero y los agentes construyen. Sin responsable técnico con acceso a producción y sin responsable de seguridad con competencia, nadie puede aprobar de verdad RLS, libro, criptografía ni claves. La Fase 0 se apoya en revisión externa de las piezas críticas, pero la Fase 1 no debe empezar sin esos dos roles cubiertos, aunque sea por servicio externo **[R, auditoría C]**. Además la amenaza de un interno de Kanten sigue abierta en los grados bajos y solo se cierra con los procesos de las secciones 7 y 9 **[R, modelo de presencia]**.
+1. **No hay perfil técnico humano que apruebe las piezas críticas.** Hoy el propietario no es ingeniero y los agentes construyen. Sin responsable técnico con acceso a producción y sin responsable de seguridad con competencia, nadie puede aprobar de verdad RLS, libro, criptografía ni claves. La Fase 0 se apoya en revisión externa de las piezas críticas, pero la Fase 1 no debe empezar sin esos dos roles cubiertos, aunque sea por servicio externo **[R, auditoría C]**. Además la amenaza de un interno de OpskrOn sigue abierta en los grados bajos y solo se cierra con los procesos de las secciones 7 y 9 **[R, modelo de presencia]**.
 2. **No existe sujeto jurídico que contrate.** Falta entidad y estructura societaria, titularidad del código con cesión de derechos de colaboradores y agentes, contratos (términos con licencia de uso, encargo de tratamiento, acuerdo de piloto, hardware, instalador), seguro de responsabilidad civil, de producto y ciber, y registro de marca y dominios. Sin sujeto no se puede ser encargado del tratamiento ni firmar el primer piloto **[R, auditoría A]**.
 3. **No hay procedimiento de brechas, de vulnerabilidades ni guardia.** El plan promete contacto de 24 horas y aviso al cliente en menos de 24 horas, pero no existen el plan, el canal ni la guardia. El plazo del cliente corre también en fines de semana (RGPD art. 33, **[V]**) y la notificación de incidentes y vulnerabilidades del Reglamento de Ciberresiliencia se aplica desde el 11 de septiembre de 2026 **[R]**. Una guardia necesita al menos dos personas que roten o un servicio externo.
 4. **La política de claves, el dominio de las etiquetas y el almacén de claves no están decididos.** Son las decisiones más caras de deshacer y deben cerrarse antes del primer lote de placas, junto con la política de dominio de varios años **[R, auditoría B]**.
@@ -704,7 +704,7 @@ Las decisiones técnicas y de producto abiertas del repositorio, 22 en la audito
 | 8 | Herramienta de atención al cliente, base de conocimiento y página de estado | SOP | PRD | Antes del piloto |
 | 9 | Seguro de responsabilidad civil, de producto y ciber, con cobertura de la limitación contractual | LEG con corredor | DIR | Antes del primer piloto con datos reales |
 | 10 | Quién figura como fabricante o importador y qué hardware lleva marca propia | PRD | DIR | Antes de diseñar el hardware |
-| 11 | Quién atiende al trabajador: administrador del cliente o Kanten | SOP | PRD | Antes del primer cliente |
+| 11 | Quién atiende al trabajador: administrador del cliente o OpskrOn | SOP | PRD | Antes del primer cliente |
 | 12 | Cadencia y alcance de la auditoría interna y de la revisión de accesos | SEG | DIR | Durante el piloto |
 | 13 | Segunda fuente del chip y del proveedor de etiquetas, y contrato de suministro | CIC | DIR | Antes del primer lote |
 | 14 | Si L6 se pospone y las páginas públicas dejan de mencionar el botón de emergencia | PRD | DIR | Cuanto antes **[R, auditoría F]** |
@@ -721,23 +721,23 @@ Las decisiones técnicas y de producto abiertas del repositorio, 22 en la audito
 
 ## Anexo A. Normativa citada y su marca
 
-Los textos consolidados se leyeron el 24 de noviembre de 2026 en la API de datos abiertos del BOE. Lo que cada norma exige a Kanten en concreto, y si le alcanza, queda como **[NV]** hasta que lo confirme un abogado laboralista y un servicio de prevención.
+Los textos consolidados se leyeron el 24 de noviembre de 2026 en la API de datos abiertos del BOE. Lo que cada norma exige a OpskrOn en concreto, y si le alcanza, queda como **[NV]** hasta que lo confirme un abogado laboralista y un servicio de prevención.
 
 | Norma | Qué se leyó | Dónde se usa | Marca |
 |---|---|---|---|
-| Ley 31/1995 de Prevención de Riesgos Laborales, arts. 14, 16, 24, 30 y 31 | Deber de protección, plan y evaluación de riesgos, coordinación de actividades empresariales, organización de la prevención y servicios de prevención. El art. 24.1 obliga a cooperar a las empresas que concurren en un centro, el 24.3 a vigilar a contratistas en los propios centros y el 24.5 extiende cooperación e información a los autónomos. | PER, INS, sección 5 y 10 | **[V]** el texto. **[NV]** su alcance sobre Kanten. |
-| Real Decreto 171/2004, arts. 3, 4, 5, 9, 10, 11 y 13 | Objetivos, deber de cooperación a todas las empresas y autónomos concurrentes existan o no relaciones jurídicas, medios de coordinación, deber del titular del centro de dar instrucciones, vigilancia del empresario principal, lista de medios y coordinador. | INS, PER, proceso 2 | **[V]** el texto. **[NV]** si el art. 10 alcanza a Kanten, porque el centro es del cliente y la colocación de placas probablemente no sea su actividad propia. Los arts. 4 y 9 sí aplican con seguridad razonable. |
-| Real Decreto 39/1997, arts. 10, 11 y 12 | Modalidades de organización de la prevención. La asunción personal por el empresario exige entre otras condiciones que desarrolle de forma habitual su actividad en el centro de trabajo y excluye la vigilancia de la salud. | PER | **[V]** el texto. **[NV]** la modalidad que corresponde a Kanten, que un equipo de campo en centros ajenos difícilmente cubre con la asunción personal. |
-| Estatuto de los Trabajadores, art. 42 | Subcontratación: la empresa principal comprueba cuotas de la Seguridad Social y responde solidariamente de obligaciones de Seguridad Social durante tres años y de las salariales durante el año siguiente a la contrata. | PER, contrato de instalador | **[V]** el texto. **[NV]** si Kanten es empresa principal respecto de los instaladores. |
+| Ley 31/1995 de Prevención de Riesgos Laborales, arts. 14, 16, 24, 30 y 31 | Deber de protección, plan y evaluación de riesgos, coordinación de actividades empresariales, organización de la prevención y servicios de prevención. El art. 24.1 obliga a cooperar a las empresas que concurren en un centro, el 24.3 a vigilar a contratistas en los propios centros y el 24.5 extiende cooperación e información a los autónomos. | PER, INS, sección 5 y 10 | **[V]** el texto. **[NV]** su alcance sobre OpskrOn. |
+| Real Decreto 171/2004, arts. 3, 4, 5, 9, 10, 11 y 13 | Objetivos, deber de cooperación a todas las empresas y autónomos concurrentes existan o no relaciones jurídicas, medios de coordinación, deber del titular del centro de dar instrucciones, vigilancia del empresario principal, lista de medios y coordinador. | INS, PER, proceso 2 | **[V]** el texto. **[NV]** si el art. 10 alcanza a OpskrOn, porque el centro es del cliente y la colocación de placas probablemente no sea su actividad propia. Los arts. 4 y 9 sí aplican con seguridad razonable. |
+| Real Decreto 39/1997, arts. 10, 11 y 12 | Modalidades de organización de la prevención. La asunción personal por el empresario exige entre otras condiciones que desarrolle de forma habitual su actividad en el centro de trabajo y excluye la vigilancia de la salud. | PER | **[V]** el texto. **[NV]** la modalidad que corresponde a OpskrOn, que un equipo de campo en centros ajenos difícilmente cubre con la asunción personal. |
+| Estatuto de los Trabajadores, art. 42 | Subcontratación: la empresa principal comprueba cuotas de la Seguridad Social y responde solidariamente de obligaciones de Seguridad Social durante tres años y de las salariales durante el año siguiente a la contrata. | PER, contrato de instalador | **[V]** el texto. **[NV]** si OpskrOn es empresa principal respecto de los instaladores. |
 | Ley 32/2006, art. 2 | Su ámbito son contratos en régimen de subcontratación para trabajos en obras de construcción. | PER | **[V]** el texto. **[NV]** si la colocación de placas es obra de construcción, y probablemente no lo es. |
 | RGPD, arts. 33 y 37 | Plazos de notificación de brechas, el encargado avisa sin dilación indebida y el responsable en 72 horas cuando es posible. Casos en que se designa DPD y posibilidad de hacerlo de forma voluntaria. | Secciones 2.5, 6.3 y proceso 5 | **[V]** (texto del Diario Oficial de la Unión Europea). |
-| Reglamento de Ciberresiliencia (UE) 2024/2847, art. 14 | Notificación de vulnerabilidades explotadas e incidentes graves, aplicable desde el 11 de septiembre de 2026. Alcance sobre el software de Kanten sin confirmar. | Procesos 5 y 11 | **[R]** la auditoría D lo marca V, no releído aquí. **[NV]** el alcance. |
+| Reglamento de Ciberresiliencia (UE) 2024/2847, art. 14 | Notificación de vulnerabilidades explotadas e incidentes graves, aplicable desde el 11 de septiembre de 2026. Alcance sobre el software de OpskrOn sin confirmar. | Procesos 5 y 11 | **[R]** la auditoría D lo marca V, no releído aquí. **[NV]** el alcance. |
 | Directiva (UE) 2024/2853 de responsabilidad por productos defectuosos | Se aplica a productos introducidos o puestos en servicio después del 9 de diciembre de 2026. | Sección 10, seguro | **[R]** |
 | Reglamento de Datos (UE) 2023/2854 | Aplicable desde el 12 de septiembre de 2025, con reglas de cambio de proveedor. | Proceso 8 | **[R]** |
 | Ley 5/2014 de Seguridad Privada | Afecta a rondas de L2 y a la monitorización de SOS de L6. | Sección 6.4 | **[NV]** |
 | VeriFactu, Real Decreto ley 15/2025 | Fecha de 1 de enero de 2027 para contribuyentes del Impuesto sobre Sociedades y 1 de julio de 2027 para el resto. Existe un aplazamiento anunciado sin norma publicada. | Sección 8 y 10 | **[R]** |
 
-Las consecuencias de estas normas para la organización son tres. Primero, Kanten tiene deber de cooperación en prevención cuando sus instaladores trabajan en un centro ajeno, haya o no contrato con otras empresas, y debe recibir la información de riesgos del titular antes de empezar, trasladarla a su personal y cumplir sus instrucciones. Segundo, debe organizar la prevención de su propio personal por una de las modalidades legales, y un servicio de prevención ajeno es la opción que más probablemente encaje con un equipo que trabaja en centros de terceros **[NV]**. Tercero, la relación con los instaladores se decide con asesoramiento, porque un autónomo queda dentro del deber de cooperación y el riesgo de falso autónomo y de responsabilidad solidaria por contratas es real.
+Las consecuencias de estas normas para la organización son tres. Primero, OpskrOn tiene deber de cooperación en prevención cuando sus instaladores trabajan en un centro ajeno, haya o no contrato con otras empresas, y debe recibir la información de riesgos del titular antes de empezar, trasladarla a su personal y cumplir sus instrucciones. Segundo, debe organizar la prevención de su propio personal por una de las modalidades legales, y un servicio de prevención ajeno es la opción que más probablemente encaje con un equipo que trabaja en centros de terceros **[NV]**. Tercero, la relación con los instaladores se decide con asesoramiento, porque un autónomo queda dentro del deber de cooperación y el riesgo de falso autónomo y de responsabilidad solidaria por contratas es real.
 
 ## Anexo B. Glosario de códigos
 

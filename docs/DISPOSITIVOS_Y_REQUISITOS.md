@@ -1,8 +1,8 @@
 # Dispositivos admitidos y requisitos generales del negocio
 
-Versión 0.1, 25 de noviembre de 2026, borrador. Reúne qué dispositivos sirven para Kanten Ops, con qué condiciones, y qué necesita una empresa cliente para poder usarlo. Marcas: [V] leído en la fuente, [R] fuente secundaria, [NV] sin verificar o propuesta de Kanten. Lo que no ha sido probado en un aparato real lleva [NV]. Este documento se entrega al propietario junto con la documentación del kit del cliente, en la subetapa 1.8 del plan de la fase 1, o antes si lo pide.
+Versión 0.1, 25 de noviembre de 2026, borrador. Reúne qué dispositivos sirven para OpskrOn, con qué condiciones, y qué necesita una empresa cliente para poder usarlo. Marcas: [V] leído en la fuente, [R] fuente secundaria, [NV] sin verificar o propuesta de OpskrOn. Lo que no ha sido probado en un aparato real lleva [NV]. Este documento se entrega al propietario junto con la documentación del kit del cliente, en la subetapa 1.8 del plan de la fase 1, o antes si lo pide.
 
-**Cómo leer este documento.** Ningún aparato de esta lista es una dependencia de Kanten. Cada uno es una modalidad de captura, un camino por el que llega al sistema la evidencia de que alguien estuvo en un lugar, y cada modalidad declara el nivel de garantía que alcanza. El núcleo recibe eventos de cualquier modalidad por una interfaz común y no sabe qué aparato los produjo. Si un aparato no sirve, o desaparece del mercado, se apaga esa modalidad y el resto sigue. Los mínimos que se anotan abajo, por ejemplo los del iPhone, dicen qué modalidad se puede ofrecer con ese aparato y no lo que el sistema necesita para funcionar (D-022).
+**Cómo leer este documento.** Ningún aparato de esta lista es una dependencia de OpskrOn. Cada uno es una modalidad de captura, un camino por el que llega al sistema la evidencia de que alguien estuvo en un lugar, y cada modalidad declara el nivel de garantía que alcanza. El núcleo recibe eventos de cualquier modalidad por una interfaz común y no sabe qué aparato los produjo. Si un aparato no sirve, o desaparece del mercado, se apaga esa modalidad y el resto sigue. Los mínimos que se anotan abajo, por ejemplo los del iPhone, dicen qué modalidad se puede ofrecer con ese aparato y no lo que el sistema necesita para funcionar (D-022).
 
 ## 1. Respuesta corta: ¿sirve una tableta Android?
 
@@ -18,7 +18,7 @@ Sirve si el modelo exacto trae NFC integrado y se usa con Chrome. Muchas tableta
 | Fichar con la placa NFC | Tableta Apple | No | No lee NFC | [NV] |
 | Fichar con QR fijo, el método de respaldo | Cualquier móvil o tableta con cámara y navegador | Sí | Es el método que cubre al iPhone y a quien no tiene NFC. Garantía menor que la placa | [R] |
 | Paneles de supervisor, dispatcher y administrador | Ordenador, tableta o móvil con navegador actual | Sí | La compatibilidad exacta se fija en la subetapa 1.7 | [NV] |
-| Preparar las placas, solo Kanten | Lector de provisión, el uTrust 3700 F o el ACR1252U | Por probar | Ninguna ficha leída nombra el NTAG 424 DNA entre los chips compatibles | [V] |
+| Preparar las placas, solo OpskrOn | Lector de provisión, el uTrust 3700 F o el ACR1252U | Por probar | Ninguna ficha leída nombra el NTAG 424 DNA entre los chips compatibles | [V] |
 
 Terminales profesionales con NFC que aparecen en el estudio de hardware, como referencia y no como recomendación [V, fichas leídas el 24-11-2026]: Samsung Galaxy XCover7 Enterprise Edition, Samsung Galaxy Tab Active5 5G Enterprise Edition, Sunmi L3, Sunmi M3, Sunmi CPad de 11 pulgadas y Chainway P100 BC. Ninguno forma parte de la fase 1.
 
@@ -49,7 +49,7 @@ Son propuestas de producto que se validan con pruebas propias en aparatos reales
 - **Lugares donde colocar placas:** superficie limpia y seca, sin pintura gruesa ni metal bajo la placa salvo que sea un disco antimetal. De 45 a 60 minutos de instalación en un centro pequeño y hasta 24 horas de curado antes de la prueba final [NV].
 - **Móviles con NFC y Chrome** en el personal que ficha con placa, o QR como respaldo.
 
-### 4.2 Lo que necesita Kanten para poder ofrecerlo
+### 4.2 Lo que necesita OpskrOn para poder ofrecerlo
 
 - **Entidad jurídica, dominio dedicado a las placas y política de custodia de claves** escritos, antes de grabar placas de producción (aprobación 10).
 - **Revisión técnica humana** de lo crítico, con una persona independiente de los agentes (aprobación 6).
@@ -60,7 +60,7 @@ Son propuestas de producto que se validan con pruebas propias en aparatos reales
 ## 5. Qué falta confirmar
 
 - **Lector candidato ACR1555U** (ShopNFC, referencia LS-ACR1555U, 95,00 euros, 83,60 euros por unidad desde 10, leído el 26-11-2026 [R]). Funciona por Bluetooth 5.2 con cifrado AES-128 y por USB-C, con PC/SC y USB CCID, y declara compatibilidad con iPadOS 16 o posterior. Podría servir para que una tableta Apple lea placas, pero solo con una aplicación nativa, porque su emulación de teclado entrega solo el UID, que se puede copiar. La ficha no nombra el NTAG 424 DNA, y declara ISO 14443 tipo A, que es el protocolo del chip [NV]. No se compra. Se incluye en la consulta al vendedor de D-016, con dos preguntas: si trabaja con el NTAG 424 DNA incluida su autenticación, y si el fabricante ofrece un kit de desarrollo para iOS.
-- Que una placa NTAG 424 DNA, con su mensaje de autenticación dinámico, funciona al tocarla con un iPhone. La página de ShopNFC dice que el iPhone admite los chips NFC Forum de tipo 1 a 5, con NTAG entre ellos, pero no nombra el NTAG 424 DNA ni su firma por toque. Fuente comercial y centrada en iOS 13 y 14, sin versiones posteriores [R]. La lectura del UID que menciona vale para aplicaciones nativas, no para Safari, y Kanten no se apoya en el UID, porque se puede copiar. Si el mensaje dinámico llega al servidor como dirección al tocar el iPhone, el iPhone podría fichar sin aplicación [NV, inferencia de Kanten]. Se prueba con un iPhone real y una placa real antes de prometerlo.
+- Que una placa NTAG 424 DNA, con su mensaje de autenticación dinámico, funciona al tocarla con un iPhone. La página de ShopNFC dice que el iPhone admite los chips NFC Forum de tipo 1 a 5, con NTAG entre ellos, pero no nombra el NTAG 424 DNA ni su firma por toque. Fuente comercial y centrada en iOS 13 y 14, sin versiones posteriores [R]. La lectura del UID que menciona vale para aplicaciones nativas, no para Safari, y OpskrOn no se apoya en el UID, porque se puede copiar. Si el mensaje dinámico llega al servidor como dirección al tocar el iPhone, el iPhone podría fichar sin aplicación [NV, inferencia de OpskrOn]. Se prueba con un iPhone real y una placa real antes de prometerlo.
 - Que los lectores de provisión admiten el NTAG 424 DNA y su autenticación.
 - Que los chips llegan con las claves de fábrica.
 - Que el Android del propietario tiene NFC, y qué móviles usará cada cliente.

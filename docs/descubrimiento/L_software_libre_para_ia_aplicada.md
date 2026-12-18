@@ -1,4 +1,4 @@
-# L. Software libre para implementar IA aplicada en Kanten
+# L. Software libre para implementar IA aplicada en OpskrOn
 
 **Versión 0.1, 24 de noviembre de 2026.** Nota de descubrimiento de solo lectura. No se incorporó nada al repositorio, no se descargó ningún modelo, dato ni repositorio completo y no se hizo commit. Cada dato lleva su marca según CLAUDE.md, sección 9: **[V]** leído hoy en la fuente, **[R]** fuente secundaria o dato deducido de otro sitio, **[NV]** sin verificar. **No es asesoramiento jurídico.** Un abogado debe revisar cada licencia antes de incorporar nada al producto.
 
@@ -8,7 +8,7 @@ El encargo del propietario es catalogar software libre que sirva para implementa
 
 **Cómo se leyó.** La licencia del código se leyó con curl del archivo LICENSE, COPYING o license.txt en raw.githubusercontent.com. La licencia de los modelos se leyó en el encabezado de su ficha de Hugging Face, que es distinta de la del código. Las fechas de actividad vienen de los registros de paquetes, no de GitHub: PyPI, npm y el proxy de módulos de Go devuelven la fecha del último lanzamiento publicado y Hugging Face la de última modificación de la ficha. Esas fechas son **[V]** como dato del registro, pero no equivalen a la fecha del último commit. Los lenguajes no se leyeron proyecto a proyecto: salen de la ecosistema del paquete o del conocimiento general y cuentan como **[R]**.
 
-**Qué no se pudo leer.** La API de GitHub y las páginas github.com respondieron 403 porque la sesión solo habilita repositorios atados, de modo que no hay fechas de commit ni de lanzamiento para los proyectos sin paquete (whisper.cpp, llama.cpp, WeNet, detectron2, CVAT y otros): quedan **[NV]**. La herramienta de búsqueda de Firecrawl devolvió un aviso de créditos agotados y no se usó. Se hizo en su lugar una búsqueda web general solo para sistemas parecidos a Kanten, y las licencias de lo que apareció se leyeron luego en cada LICENSE. No se buscó de nuevo software de rondas de vigilancia ni de fichaje con anomalías: el catálogo ya recoge que no existe un proyecto abierto maduro de rondas **[R]**. No se leyeron las páginas de documentación de ningún proyecto, así que cualquier capacidad que dependa de ellas, como los topes de coste de LiteLLM, sigue en **[NV]**. La calidad en español de la mayoría de modelos tampoco se leyó: solo se anotan cifras cuando la ficha las daba en texto.
+**Qué no se pudo leer.** La API de GitHub y las páginas github.com respondieron 403 porque la sesión solo habilita repositorios atados, de modo que no hay fechas de commit ni de lanzamiento para los proyectos sin paquete (whisper.cpp, llama.cpp, WeNet, detectron2, CVAT y otros): quedan **[NV]**. La herramienta de búsqueda de Firecrawl devolvió un aviso de créditos agotados y no se usó. Se hizo en su lugar una búsqueda web general solo para sistemas parecidos a OpskrOn, y las licencias de lo que apareció se leyeron luego en cada LICENSE. No se buscó de nuevo software de rondas de vigilancia ni de fichaje con anomalías: el catálogo ya recoge que no existe un proyecto abierto maduro de rondas **[R]**. No se leyeron las páginas de documentación de ningún proyecto, así que cualquier capacidad que dependa de ellas, como los topes de coste de LiteLLM, sigue en **[NV]**. La calidad en español de la mayoría de modelos tampoco se leyó: solo se anotan cifras cuando la ficha las daba en texto.
 
 ## 2. Reconocimiento de voz utilizable en español
 
@@ -129,7 +129,7 @@ La nota separa la anomalía técnica, que describe dispositivos y es de bajo rie
 | twitter/AnomalyDetection, github.com/twitter/AnomalyDetection | Detección en series, paquete de R. R [R] | [NV] | **GPL v3** [V] | **Estudiar y reimplementar** | Copyleft fuerte |
 | deepchecks/deepchecks, github.com/deepchecks/deepchecks | Pruebas de validación de modelos y datos. Python | 0.19.1, 2024-12-15 (PyPI) | **AGPL** [V] | **Estudiar y reimplementar** | Copyleft de red |
 
-**Recuento.** Veintitrés filas: 18 aptas y 5 descartadas o solo para estudio (ADTK, Luminol, Alibi Detect, Twitter AnomalyDetection y Deepchecks). Para A1 no hace falta ninguna: son reglas en SQL con un simulador de fallos escrito por Kanten, como ya dice el informe G. Para A2 hay base permisiva madura en scikit-learn, ruptures y STUMPY. A3 queda cerrado por la nota hasta contar con datos y dictamen. Ninguna biblioteca sustituye la etiqueta del supervisor, que es el verdadero cuello de botella.
+**Recuento.** Veintitrés filas: 18 aptas y 5 descartadas o solo para estudio (ADTK, Luminol, Alibi Detect, Twitter AnomalyDetection y Deepchecks). Para A1 no hace falta ninguna: son reglas en SQL con un simulador de fallos escrito por OpskrOn, como ya dice el informe G. Para A2 hay base permisiva madura en scikit-learn, ruptures y STUMPY. A3 queda cerrado por la nota hasta contar con datos y dictamen. Ninguna biblioteca sustituye la etiqueta del supervisor, que es el verdadero cuello de botella.
 
 ## 5. Modelos de lenguaje abiertos, marcos de ejecución y robustez frente a inyección
 
@@ -217,7 +217,7 @@ La nota de diseño ya propone adaptar LiteLLM tras una prueba de tres días y, c
 
 **Recuento.** Diecinueve filas: 14 aptas, 3 descartadas (Phoenix, los modelos de spaCy y scrubadub) y 2 pendientes por licencia sin leer (el reconocedor de entidades en español y Lunary). La pasarela puede arrancar con LiteLLM o con el plan B de Postgres. Redactar datos personales en español **no tiene hoy una pieza lista y permisiva**: es el hueco más importante de esta categoría.
 
-## 7. Sistemas abiertos parecidos a Kanten
+## 7. Sistemas abiertos parecidos a OpskrOn
 
 Esta categoría sirve para estudiar el modelo de datos y los flujos, no para copiar código. Los proyectos con AGPL, GPL o BSL se leen y se reimplementan. La lectura da una conclusión negativa sobre el encargo: de todos los sistemas leídos, **ninguno muestra funciones de IA en lo leído**. El README de Atlas CMMS no menciona IA **[V, por ausencia de coincidencias]**, y SuperCMMS lista «mantenimiento predictivo» entre sus componentes pero advierte que es un proyecto en desarrollo con solo el código del servidor **[V]**. Eso no prueba que otros sistemas no tengan IA, porque no se leyó su documentación **[NV]**. Para el diseño de la capa de IA, estos sistemas aportan sobre todo el modelo de órdenes, activos, turnos y visitas, que es lo que la nota llama el libro de eventos de L1 a L3. No se encontró ni se buscó de nuevo un proyecto de rondas de vigilancia con puntos de control **[NV]**.
 
@@ -290,7 +290,7 @@ La evaluación es el requisito que la nota pone antes de cualquier peldaño: un 
 
 La recomendación sigue el orden de riesgo de la nota: V0, A0, A1 y F1 primero, después V1, y nada de F2, F3 ni A3 hasta tener datos y dictamen.
 
-**Peldaños que no necesitan IA ni modelos.** V0 usa las voces del dispositivo. A0 y A1 son reglas en SQL sobre el libro, con un simulador de dispositivos con fallos inyectados que escribe Kanten, con un dueño humano distinto del que escribe las reglas, como ya dice el informe G. Para A1 se puede usar great_expectations si se quiere declarar las reglas como datos, pero no es imprescindible.
+**Peldaños que no necesitan IA ni modelos.** V0 usa las voces del dispositivo. A0 y A1 son reglas en SQL sobre el libro, con un simulador de dispositivos con fallos inyectados que escribe OpskrOn, con un dueño humano distinto del que escribe las reglas, como ya dice el informe G. Para A1 se puede usar great_expectations si se quiere declarar las reglas como datos, pero no es imprescindible.
 
 **F1, integridad técnica de la foto.** OpenCV y scikit-image para nitidez y exposición, Pillow para recompresión y degradaciones sintéticas, imagehash o PDQ para duplicados y exifr para leer los metadatos antes de eliminarlos. Se añade c2pa solo si se decide que la procedencia firmada por el móvil complementa la firma propia. Todo corre en CPU, sin GPU, y los umbrales quedan **[por definir]** hasta tener fotos reales de varios centros.
 
@@ -307,7 +307,7 @@ La recomendación sigue el orden de riesgo de la nota: V0, A0, A1 y F1 primero, 
 3. **Hospedaje en la UE.** Elegir proveedor y GPU, y fijar el presupuesto. Ningún proyecto leído lo resuelve por sí mismo, y la memoria necesaria de la mayoría de modelos no se leyó **[NV]**.
 4. **Modelo de lenguaje.** Elegir con un banco propio entre Mistral-Small, Qwen3, Salamandra y ALIA, porque la calidad en español no se leyó en ninguna ficha.
 5. **Redacción de datos personales en español.** Decidir si basta con reglas y seudónimos o si se evalúa un reconocedor de entidades con licencia permisiva.
-6. **Umbrales.** Fijar los de nitidez, error de palabras y avisos con datos de piloto. Ninguno de esta nota es una medida de Kanten.
+6. **Umbrales.** Fijar los de nitidez, error de palabras y avisos con datos de piloto. Ninguno de esta nota es una medida de OpskrOn.
 7. **Revisión humana.** Nombrar a la persona que revisa seguridad y evaluación, porque los agentes no pueden hacerlo, como dice la nota.
 
 ## 11. Límites de verificación

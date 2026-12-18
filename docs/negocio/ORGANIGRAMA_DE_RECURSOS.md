@@ -1,6 +1,6 @@
-# Organigrama empresarial de recursos de Kanten Ops
+# Organigrama empresarial de recursos de OpskrOn
 
-Versión 0.1, 8 de diciembre de 2026, borrador para decisión del propietario. Ordena **con qué cuenta y qué le falta** la empresa: recursos financieros, humanos, tecnológicos, técnicos, logísticos, legales, comerciales, de información y de calidad y seguridad. Es complementario a `ORGANIGRAMA_DEL_NEGOCIO.md` (qué se vende) y al organigrama funcional por fases de `docs/presentacion/organigrama/Kanten_organigrama_operacional.md`, de donde salen los códigos de rol.
+Versión 0.1, 8 de diciembre de 2026, borrador para decisión del propietario. Ordena **con qué cuenta y qué le falta** la empresa: recursos financieros, humanos, tecnológicos, técnicos, logísticos, legales, comerciales, de información y de calidad y seguridad. Es complementario a `ORGANIGRAMA_DEL_NEGOCIO.md` (qué se vende) y al organigrama funcional por fases de `docs/presentacion/organigrama/OpskrOn_organigrama_operacional.md`, de donde salen los códigos de rol.
 
 **Marcas.** V leído en el repositorio. R fuente secundaria. S estimación de agente sin respaldo de clientes. NV propuesta de este documento. **Cobertura:** P persona, A agente de IA con revisión, E especialista externo. Regla de todo el organigrama: el agente propone y la persona aprueba, y lo crítico lo firman dos personas, la segunda siempre humana (V).
 
@@ -147,7 +147,7 @@ LEGALES
 ├── Entidad ............ sociedad limitada recomendada, pendiente del abogado mercantil
 ├── Contratos .......... términos de servicio, encargo de tratamiento, custodia de hardware, piloto
 ├── Protección de datos  DPD externo, evaluación de impacto, texto informativo, registro de tratamientos
-├── Propiedad intelectual  marca Kanten Ops, dominio kantenops.com, código y documentación
+├── Propiedad intelectual  marca OpskrOn, dominio kantenops.com, código y documentación
 ├── Seguros ............ responsabilidad civil y ciberriesgo
 ├── Normativa de producto  RGPD, Ley 5/2014, registro de jornada, Reglamento de IA, marcado CE
 └── Certificaciones .... ISO 27001, ENS y SOC 2 solo cuando un cliente concreto las exija
@@ -156,12 +156,12 @@ LEGALES
 | Recurso | Estado | Fuente |
 |---|---|---|
 | Entidad jurídica | No existe. Se constituye tras el 15-12-2026 si el propietario lo decide y lo paga | V |
-| Marca | «Kanten Ops» es la opción de menor riesgo en las búsquedas de la OMPI del 7-12-2026. Faltan EUIPO y OEPM, y no debe solicitarse antes del informe de anterioridades | V |
+| Marca | «OpskrOn» es la opción de menor riesgo en las búsquedas de la OMPI del 7-12-2026. Faltan EUIPO y OEPM, y no debe solicitarse antes del informe de anterioridades | V |
 | Dominio | kantenops.com por confirmar a nombre de la sociedad con segundo administrador | V |
 | Contratos | Sin redactar. Se preparan con hechos de lo construido, en paralelo y sin bloquear la construcción | V |
 | Protección de datos | El RGPD obliga a designar delegado si hay observación habitual y sistemática a gran escala, valoración para el abogado | V |
 | Seguros | Sin contratar. Hace falta lista de exclusiones revisada | V |
-| Ley 5/2014 | Afecta a L2 y a L6. Kanten no pretende ser empresa de seguridad privada | V |
+| Ley 5/2014 | Afecta a L2 y a L6. OpskrOn no pretende ser empresa de seguridad privada | V |
 | Reglamento europeo de IA | El empleo es uso de alto riesgo, aplicable desde el 2 de diciembre de 2027 | V |
 | Servicios de nivel | El plan Pro de Supabase no incluye SLA del 99,9 %, así que no se promete en contrato | V |
 | Certificaciones | Costes de primer año entre unos diez mil y varias decenas de miles, según fuentes comerciales | R |

@@ -4,7 +4,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 # Los HTML intermedios se escriben en BUILD_DIR (por defecto, junto a las fuentes).
-BUILD_DIR = os.environ.get('KANTEN_BUILD_DIR', HERE.rstrip('/')) + '/'
+BUILD_DIR = os.environ.get('OPS_BUILD_DIR', HERE.rstrip('/')) + '/'
 VERSION = '0.5'
 FECHA = '2026-11-24'
 IMG = '/home/user/Kanten-Ops/docs/paquetes/modelo_c/imagenes/'
@@ -147,12 +147,12 @@ def build(version=VERSION):
     toc = '<section class="toc"><h1>Contenido</h1><ol>' + ''.join('<li><b>Parte %s.</b> %s<span>%s</span></li>' % (n, html.escape(t), html.escape(s)) for n, t, s, _ in partes) + '</ol>' \
         '<div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> verificado en la página oficial o del vendedor al preparar este documento. <span class="b r">R</span> reportado por una fuente secundaria. <span class="b nv">NV</span> no verificado o propuesta. <span class="b pd">por definir</span> decisión comercial o legal pendiente.</div>' \
         '<p class="note">Este documento no es asesoramiento legal. Las imágenes fotográficas son ejemplos creados con IA y no muestran un producto concreto. Las listas de comprobación y las hojas de prueba están pensadas para imprimirse.</p></section>'
-    cover = ('<section class="cover"><div><p class="top">Kanten Ops · Paquete de modelo</p><h1>Modelo C: placa NFC y móvil</h1>'
+    cover = ('<section class="cover"><div><p class="top">OpskrOn · Paquete de modelo</p><h1>Modelo C: placa NFC y móvil</h1>'
              '<p class="sub">Hardware, instalación, soporte, garantía y pruebas, en un documento listo para imprimir.</p></div>'
              '<img src="%s" alt="Un móvil junto a una placa NFC en la pared">'
              '<div class="meta">Versión %s, borrador para revisión · 24 de noviembre de 2026 (%s) · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section>') % (b64img('uso_toque_placa.jpg', 1400), version, FECHA)
     body = cover + toc + ''.join(part(n, t, s, b) for n, t, s, b in partes)
-    doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, paquete del modelo C</title><style>%s</style></head><body>%s</body></html>' % (CSS, body)
+    doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>OpskrOn, paquete del modelo C</title><style>%s</style></head><body>%s</body></html>' % (CSS, body)
     out = BUILD_DIR + 'paquete_modelo_c.html'
     open(out, 'w', encoding='utf8').write(doc)
     return out
@@ -167,7 +167,7 @@ def cut(text, start_re, end_re):
 def build_sheet(title, md, fname, orient='vertical'):
     body = md2html(md, demote=0)
     css = CSS.replace('@page { size: A4;', '@page { size: A4 landscape;') if orient == 'horizontal' else CSS
-    doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body><section><p class="note">Kanten Ops · Modelo C</p><h1>%s</h1><p class="note">Hoja para imprimir en A4 %s. Rellena a bolígrafo y archiva con el acta de entrega.</p>%s</section></body></html>' % (html.escape(title), css, html.escape(title), orient, body)
+    doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body><section><p class="note">OpskrOn · Modelo C</p><h1>%s</h1><p class="note">Hoja para imprimir en A4 %s. Rellena a bolígrafo y archiva con el acta de entrega.</p>%s</section></body></html>' % (html.escape(title), css, html.escape(title), orient, body)
     open(BUILD_DIR + fname, 'w', encoding='utf8').write(doc)
     return BUILD_DIR + fname
 

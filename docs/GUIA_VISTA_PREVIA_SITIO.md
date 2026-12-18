@@ -37,7 +37,7 @@ La primera vez te preguntará si instala el programa, di que sí (`y`). Después
 2. **Set up and deploy?** `y`.
 3. **Which scope?** elige tu equipo, VisualizaStudio.
 4. **Link to existing project?** `n`.
-5. **Project name?** escribe `kanten-sitio-prueba`.
+5. **Project name?** escribe `ops-sitio-prueba`.
 6. **In which directory is your code located?** pulsa Enter (es `./`).
 7. Si pregunta por cambiar ajustes, di `n`: ya están en el archivo `vercel.json`.
 

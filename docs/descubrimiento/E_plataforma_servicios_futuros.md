@@ -1,6 +1,6 @@
 # Descubrimiento E: plataforma SaaS y servicios para más adelante
 
-Fecha: 21 de noviembre de 2026. Investigador "reuse-first" para Kanten Ops. Solo lectura: no se ha escrito código ni ejecutado git.
+Fecha: 21 de noviembre de 2026. Investigador "reuse-first" para OpskrOn. Solo lectura: no se ha escrito código ni ejecutado git.
 
 Leyenda de confianza: **[V]** leído en la fuente ahora (archivo LICENSE en raw.githubusercontent.com, registro npm o PyPI); **[R]** fuente secundaria (búsqueda web, sitios comerciales bloqueados); **[NV]** no verificado. Limitación de esta sesión: la API de GitHub quedó bloqueada, así que la fecha del último commit de los repositorios **no** se ha podido leer. Donde indico "última publicación" uso la fecha de la última versión en npm o PyPI, que sí es verificable. Donde no hay paquete, queda [NV].
 
@@ -9,7 +9,7 @@ Esfuerzo ahorrado: estimaciones en días de un desarrollador, siempre [NV] porqu
 ## 0. Hallazgos que cambian decisiones (leer primero)
 
 1. **Lago (facturación por uso) es AGPLv3 [V]** y **Documenso y DocuSeal (firma) también [V]**. No se incorpora su código. Flexprice parece también GNU (copyright SQUIRRELLY, cabecera "GN…") [V parcial, falta leer la versión]. Nango usa Elastic License 2.0 [V]: no es código abierto y prohíbe ofrecerlo como servicio gestionado.
-2. **VeriFactu no es lo mismo que Stripe.** Kanten emite facturas a sus clientes en España, así que necesita un programa de facturación que cumpla VeriFactu [R]. Calendario: 1 de enero de 2027 para sociedades y 1 de julio de 2027 para el resto, según las FAQ de la AEAT para desarrolladores vía búsqueda [R]. Hoy es 21 de noviembre de 2026: faltan semanas para la primera fecha. La biblioteca más adulta en JavaScript no existe: la lista de Eseperio muestra la fila de Node vacía [V]. La opción prudente es **comprar** (B2Brouter, Fiskaly, Quaderno y otros ofrecen API VeriFactu [R]) o usar un software de facturación ya certificado, no construir.
+2. **VeriFactu no es lo mismo que Stripe.** OpskrOn emite facturas a sus clientes en España, así que necesita un programa de facturación que cumpla VeriFactu [R]. Calendario: 1 de enero de 2027 para sociedades y 1 de julio de 2027 para el resto, según las FAQ de la AEAT para desarrolladores vía búsqueda [R]. Hoy es 21 de noviembre de 2026: faltan semanas para la primera fecha. La biblioteca más adulta en JavaScript no existe: la lista de Eseperio muestra la fila de Node vacía [V]. La opción prudente es **comprar** (B2Brouter, Fiskaly, Quaderno y otros ofrecen API VeriFactu [R]) o usar un software de facturación ya certificado, no construir.
 3. **Piper cambió de casa y de licencia.** El repositorio rhasspy/piper (MIT [V]) dice "el desarrollo se ha movido" a OHF-Voice/piper1-gpl, cuyo archivo COPYING es **GPLv3 [V]**. Además, las voces tienen licencias propias y muchas son de uso no comercial [R]. Para lectura en voz alta sin conexión, la primera opción es la Web Speech API del navegador y la segunda un motor con licencia clara (Kokoro, Apache 2.0 [R]).
 4. **Supabase Auth ya resuelve casi todo el RBAC**: el "Custom Access Token Hook" mete claims en el JWT y está disponible en Free y Pro [R, docs de Supabase]. Es exactamente el mecanismo que pide CLAUDE.md para `tenant_id`.
 5. **Ningún kit trae `tenant_id` en un claim firmado de serie.** Los kits modelan "cuenta" o "organización". Sirven de inspiración de esquema, como ya decía el plan, no como base.
@@ -26,9 +26,9 @@ Esfuerzo ahorrado: estimaciones en días de un desarrollador, siempre [NV] porqu
 | [Vercel saas-starter](https://github.com/nextjs/saas-starter) | Plantilla SaaS oficial de Next.js con equipos y Stripe | MIT, copyright 2025 [V] | [NV] | Gratis | Referencia de equipos e invitaciones | Parece usar Postgres con Drizzle y no Supabase Auth [NV] | **VIGILAR** | 2 a 3 días |
 | [BoxyHQ SaaS Starter Kit](https://github.com/boxyhq/saas-starter-kit) | Equipos, roles, SSO SAML, auditoría, webhooks, API keys, Stripe | Apache 2.0 [V] | [NV] | Gratis | Es el kit abierto que más piezas de "empresa" trae | Usa Prisma y NextAuth, no Supabase [NV]; es un sistema aparte | **ADAPTAR** (referencia de diseño de auditoría, webhooks y SSO) | 5 a 8 días |
 
-Lo que nos falta frente a cualquier kit: claim `tenant_id` firmado, múltiples centros por tenant, dispositivos registrados, planes y flags por tenant, y todo lo offline. Eso es propio de Kanten y no está en ningún kit.
+Lo que nos falta frente a cualquier kit: claim `tenant_id` firmado, múltiples centros por tenant, dispositivos registrados, planes y flags por tenant, y todo lo offline. Eso es propio de OpskrOn y no está en ningún kit.
 
-**Recomendación de bloque:** no adoptar ningún kit completo. Copiar ideas de Basejump (invitaciones, roles, helpers pgTAP) y de BoxyHQ (auditoría y SSO), y construir el esquema de Kanten con `tenant_id` y el hook de claims.
+**Recomendación de bloque:** no adoptar ningún kit completo. Copiar ideas de Basejump (invitaciones, roles, helpers pgTAP) y de BoxyHQ (auditoría y SSO), y construir el esquema de OpskrOn con `tenant_id` y el hook de claims.
 
 ## 2. Autenticación, roles, permisos y SSO
 
@@ -60,8 +60,8 @@ Lo que nos falta frente a cualquier kit: claim `tenant_id` firmado, múltiples c
 
 | Candidato | Qué resuelve | Licencia / modelo | Madurez | Encaje | Riesgos | Recomendación | Ahorro [NV] |
 |---|---|---|---|---|---|---|---|
-| [B2Brouter API VeriFactu](https://www.b2brouter.net/es/api-verifactu/) | API VeriFactu con sandbox, SDK PHP, punto de acceso Peppol, ISO 27001 [R] | Comercial; WooCommerce desde 15 €/mes con 50 transacciones [R] | Producto establecido [R] | Emitir facturas de Kanten a clientes sin construir nada | Sitio bloqueado, precios para volumen [NV] | **ADOPTAR** (candidato principal) | 20 a 40 días |
-| [Fiskaly VeriFactu](https://fiskaly.com/signes/verifactu) | API REST para desarrolladores de software de facturación | Comercial, prueba gratuita [R] | Alemán, bien establecido en fiscalidad de caja [R] | Alternativa si Kanten ofreciera facturación a sus clientes | Importe [NV] | **VIGILAR** | 20 a 40 días |
+| [B2Brouter API VeriFactu](https://www.b2brouter.net/es/api-verifactu/) | API VeriFactu con sandbox, SDK PHP, punto de acceso Peppol, ISO 27001 [R] | Comercial; WooCommerce desde 15 €/mes con 50 transacciones [R] | Producto establecido [R] | Emitir facturas de OpskrOn a clientes sin construir nada | Sitio bloqueado, precios para volumen [NV] | **ADOPTAR** (candidato principal) | 20 a 40 días |
+| [Fiskaly VeriFactu](https://fiskaly.com/signes/verifactu) | API REST para desarrolladores de software de facturación | Comercial, prueba gratuita [R] | Alemán, bien establecido en fiscalidad de caja [R] | Alternativa si OpskrOn ofreciera facturación a sus clientes | Importe [NV] | **VIGILAR** | 20 a 40 días |
 | Quaderno | API VeriFactu para desarrolladores y cálculo de impuestos internacional [R] | Comercial | [R] | Útil si se vende fuera de España (IVA, ventanilla única) | Importe [NV] | **VIGILAR** | 10 a 20 días |
 | [Verifactu-PHP (josemmo)](https://github.com/josemmo/Verifactu-PHP) | Biblioteca para generar y enviar registros VeriFactu | MIT [V]; v0.3.4, 102 estrellas [R] | Joven, v0.x | Solo referencia: es PHP, el stack es Next.js | Versión 0.x; cumplimiento sin garantía | **ADAPTAR** solo como lectura de la especificación | 5 a 10 días |
 | [VeriFactu (mdiago)](https://github.com/mdiago/VeriFactu) | Biblioteca .NET completa con declaración responsable | **AGPLv3 [V]** | n/a | n/a | **No incorporar código AGPL** | **DESCARTAR** (leer para entender, no copiar) | n/a |
@@ -156,7 +156,7 @@ Ninguno es del día 1. Todos van detrás de feature flag por tenant.
 
 Las marcas no se han podido inspeccionar a fondo (sitios comerciales bloqueados). Lo siguiente es lo que cada una se suele citar como buen ejemplo; confianza **[NV]** salvo indicación. No copiar elementos de marca, texto ni iconografía propios.
 
-| Referencia | Qué mirar | Para qué sirve a Kanten |
+| Referencia | Qué mirar | Para qué sirve a OpskrOn |
 |---|---|---|
 | Jobber [R: una reseña de 2024 la nombra mejor para jardinería y limpieza pequeñas] | Vista del día del operario, tarjetas de trabajo, estados claros | Pantalla de ruta y trabajos del día (L3) |
 | Housecall Pro [R: reseña de 2024, para fontanería y climatización pequeñas] | Flujo móvil de la visita: llegada, trabajo, cobro | Flujo de orden de servicio |
@@ -203,7 +203,7 @@ Las marcas no se han podido inspeccionar a fondo (sitios comerciales bloqueados)
 ## Dudas por verificar
 
 1. Actividad real (último commit, incidencias abiertas) de Basejump, Makerkit Lite, Nextbase, saas-starter, BoxyHQ, OpenMeter, Polar, Autumn, Svix, Novu y Uptime Kuma: la API de GitHub estaba bloqueada.
-2. Si Stripe (o el programa de facturación elegido) cumple VeriFactu para las facturas de Kanten; consultar a la gestoría y a la AEAT. Confirmar que el calendario no ha cambiado desde diciembre de 2025.
+2. Si Stripe (o el programa de facturación elegido) cumple VeriFactu para las facturas de OpskrOn; consultar a la gestoría y a la AEAT. Confirmar que el calendario no ha cambiado desde diciembre de 2025.
 3. Plan exacto de Supabase necesario para SSO SAML (la documentación se contradice) y precio de WorkOS por conexión.
 4. Licencia del servidor de Autumn, versión completa de Flexprice y licencia de OpenSign.
 5. Tarifa oficial de WhatsApp en Europa desde octubre de 2026 (las fuentes difieren); tarifa de SMS por operador.

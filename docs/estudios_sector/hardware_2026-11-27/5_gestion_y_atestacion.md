@@ -24,7 +24,7 @@ En la gestión de flota no hay un candidato claro, pero ya hay precios de fuente
 
 El borrado remoto tiene un límite estructural. En un terminal sin conexión, el servidor puede revocar la clave y bloquear cualquier envío, pero no puede borrar datos locales sin un agente de gestión instalado. El comando `EraseDevice` de Apple existe (V) y Android tiene `wipeData`, con sus banderas leídas el 28-11-2026 (V). Si ambos comandos se ejecutan con el terminal sin conexión sigue sin verificarse (NV). Cumplir el «borrado local inmediato» de CLAUDE.md sección 5 exige MDM o aceptar que el borrado local ocurre cuando el terminal vuelve a conectarse (inferencia, NV).
 
-Decisiones que quedan para el propietario, sin tomarlas aquí: el canal de distribución de la app nativa (Google Play o canal propio), si el parque incluirá terminales sin servicios de Google, si el MDM lo pone el cliente o Kanten, y si el borrado sin conexión es requisito o aspiración. Cada una cambia la ficha de atestación y la de kiosco.
+Decisiones que quedan para el propietario, sin tomarlas aquí: el canal de distribución de la app nativa (Google Play o canal propio), si el parque incluirá terminales sin servicios de Google, si el MDM lo pone el cliente o OpskrOn, y si el borrado sin conexión es requisito o aspiración. Cada una cambia la ficha de atestación y la de kiosco.
 
 Principio aplicado (D-022): el aparato es una modalidad de captura. Cada modalidad declara su nivel de garantía, y el servidor es el que verifica. Ninguna atestación se convierte en requisito del núcleo.
 
@@ -159,9 +159,9 @@ Cada ficha responde a las cinco preguntas de D-024: qué es, cómo se usa, con q
 
 **Con qué se combina.** Con un DPC, que puede ser el MDM del cliente o uno propio. Con Android Enterprise en sus modos de administración. La página de dispositivos dedicados, leída el 28-11-2026, nombra el dispositivo dedicado (COSU), el totalmente gestionado y el de propiedad de la empresa, con provisión por código QR y por NFC (V, `developer.android.com/work/dpc/dedicated-devices`). La lista completa de modos sigue sin verificar (NV): la visión general de `developer.android.com/work`, leída ese día con otra pregunta, no la contiene. Con Key Attestation y Play Integrity, para verificar el terminal.
 
-**Para qué sirve.** Convierte un terminal Android en un quiosco de placa o de fichaje, con la app de Kanten como única app visible.
+**Para qué sirve.** Convierte un terminal Android en un quiosco de placa o de fichaje, con la app de OpskrOn como única app visible.
 
-**Por qué sí.** Es la vía nativa, documentada y madura para kiosco en Android. Funciona en terminales propios del cliente y en terminales de Kanten con un DPC.
+**Por qué sí.** Es la vía nativa, documentada y madura para kiosco en Android. Funciona en terminales propios del cliente y en terminales de OpskrOn con un DPC.
 
 **Por qué con condiciones.** Requiere que un DPC administre el dispositivo o el usuario, lo que la tabla de la página limita a dispositivos totalmente gestionados, usuarios afiliados o secundarios (V). Un móvil personal con perfil de trabajo no entra en esa tabla (inferencia, NV). Por eso el kiosco no aplica al BYOD del Nivel 1.
 
@@ -183,7 +183,7 @@ Cada ficha responde a las cinco preguntas de D-024: qué es, cómo se usa, con q
 
 ### 3.9 MDM comerciales y abiertos
 
-Esta ficha agrupa los candidatos a gestionar la flota. Ninguno está elegido. La función de Kanten es el canal de la modalidad, no el MDM, y el MDM sería una dependencia del cliente o un servicio tercero.
+Esta ficha agrupa los candidatos a gestionar la flota. Ninguno está elegido. La función de OpskrOn es el canal de la modalidad, no el MDM, y el MDM sería una dependencia del cliente o un servicio tercero.
 
 **Microsoft Intune (V para el precio).** La página de Microsoft lista Plan 1 en 8 USD por usuario y mes, Plan 2 en 4 USD por usuario y mes como complemento, y la Suite en 10 USD por usuario y mes, todos con pago anual (V, `microsoft.com/en-us/security/business/microsoft-Intune-pricing`, leída el 27-11-2026, sin fecha de actualización visible). El precio es por usuario, no por dispositivo. Un terminal compartido por turnos tiene que modelarse con el usuario asignado, y eso cambia la cuenta (inferencia, NV). Las funciones de kiosco, Android Enterprise, atestación y borrado en Intune no se leyeron (NV).
 
@@ -199,7 +199,7 @@ Esta ficha agrupa los candidatos a gestionar la flota. Ninguno está elegido. La
 
 **Fleet (V para la licencia y el precio).** El núcleo, `github.com/fleetdm/fleet`, tiene licencia MIT según su archivo LICENSE leído el 27-11-2026 (V). La carpeta `ee/` se rige por la Fleet Enterprise Edition License, leída el 28-11-2026: el software solo puede usarse en producción con una suscripción EE vigente, así que no es código abierto utilizable (V). La carpeta `docs/` es CC BY-SA 4.0 (V). La página de precios da el plan Free a 0 USD y Premium a 7 USD por host y mes (V). El plan gratuito menciona «multi-platform MDM support» sin nombrar sistemas operativos, así que la cobertura de Android e iOS no se verificó (NV).
 
-**Lo que la política de Kanten exige con los abiertos.** Según el CLAUDE.md, no se incorpora código AGPL, GPL ni BSL: se estudia y se reimplementa. Headwind y Fleet núcleo, con licencias permisivas leídas, serían candidatos a estudiar, pero antes hay que leer las licencias de cada repositorio que se use, incluido el agente móvil. La carpeta `ee/` de Fleet queda fuera por su licencia de producción con suscripción.
+**Lo que la política de OpskrOn exige con los abiertos.** Según el CLAUDE.md, no se incorpora código AGPL, GPL ni BSL: se estudia y se reimplementa. Headwind y Fleet núcleo, con licencias permisivas leídas, serían candidatos a estudiar, pero antes hay que leer las licencias de cada repositorio que se use, incluido el agente móvil. La carpeta `ee/` de Fleet queda fuera por su licencia de producción con suscripción.
 
 ### 3.10 Borrado remoto y kill switch
 
@@ -210,7 +210,7 @@ Esta ficha agrupa los candidatos a gestionar la flota. Ninguno está elegido. La
 - Android: `DevicePolicyManager.wipeData(int)` con las banderas `WIPE_EXTERNAL_STORAGE` (desde el API 9), `WIPE_RESET_PROTECTION_DATA` (desde el API 22) y `WIPE_EUICC` (desde el API 28), leídas el 28-11-2026 (V, `developer.android.com/reference/android/app/admin/DevicePolicyManager`). La misma referencia atribuye `WIPE_EUICC` a `wipeDevice(int)`, lo que es una incoherencia de la documentación. Si el borrado es inmediato y si exige conexión no aparece en la página (NV).
 - Sin MDM: el servidor puede revocar la clave del dispositivo y rechazar sus envíos, y la app borra sus datos al siguiente contacto con el servidor (inferencia, NV).
 
-**Con qué se combina.** Con MDM, que es la única vía de borrado local en un terminal sin conexión (inferencia, NV). Con revocación en el servidor, que sí depende de Kanten (inferencia, NV).
+**Con qué se combina.** Con MDM, que es la única vía de borrado local en un terminal sin conexión (inferencia, NV). Con revocación en el servidor, que sí depende de OpskrOn (inferencia, NV).
 
 **Para qué sirve.** Cumplir el kill switch de CLAUDE.md sección 5 en terminales gestionados. Sin MDM, la revocación protege los envíos futuros, pero no garantiza que los datos locales desaparezcan.
 
@@ -226,7 +226,7 @@ Esta ficha agrupa los candidatos a gestionar la flota. Ninguno está elegido. La
 
 **Cómo se usa.** El sitio añade el registro de la sesión en el inicio de sesión y un endpoint de renovación que Chrome llama cuando caduca la cookie corta (R, extracto de la guía). Si el dispositivo no tiene almacenamiento seguro de claves, DBSC vuelve al comportamiento normal sin romper el inicio de sesión (R, extracto).
 
-**Con qué se combina.** Con cualquier sesión web que Kanten use desde Chrome en Windows. No comparte la clave de la PWA, que es una clave WebCrypto distinta con otra garantía (inferencia, NV).
+**Con qué se combina.** Con cualquier sesión web que OpskrOn use desde Chrome en Windows. No comparte la clave de la PWA, que es una clave WebCrypto distinta con otra garantía (inferencia, NV).
 
 **Para qué sirve.** Dificulta que una cookie robada se use desde otro equipo. No identifica a la persona ni demuestra el modelo del dispositivo (inferencia, NV).
 
@@ -238,7 +238,7 @@ Esta ficha agrupa los candidatos a gestionar la flota. Ninguno está elegido. La
 
 **Requisitos leídos.** Solo los contextos seguros pueden acceder al contenido NFC (V). El escaneo se activa desde una interacción del usuario y se pausa cuando la página pierde el foco o la pantalla se apaga (V). Los pasos del algoritmo de `scan()` y `write()` no exigen gesto de usuario (V).
 
-**Compatibilidad.** La página de MDN leída el 28-11-2026 no trajo tabla de compatibilidad, así que el soporte por navegador y plataforma sigue sin verificar (NV). Sin esa tabla no se puede decir qué aparatos de Kanten pueden leer desde la PWA.
+**Compatibilidad.** La página de MDN leída el 28-11-2026 no trajo tabla de compatibilidad, así que el soporte por navegador y plataforma sigue sin verificar (NV). Sin esa tabla no se puede decir qué aparatos de OpskrOn pueden leer desde la PWA.
 
 **Por qué importa.** Si el terminal no tiene Web NFC, leer placas exigirá aplicación nativa, y eso cambia el horizonte H1 de `VISION_HARDWARE.md` (inferencia, NV).
 

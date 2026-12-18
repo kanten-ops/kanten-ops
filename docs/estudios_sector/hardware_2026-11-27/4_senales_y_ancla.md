@@ -2,7 +2,7 @@
 
 Fecha: 27-11-2026. Estado: repetición del área 4 según D-024, sin tope de precio y por capacidad. Parte del borrador parcial del 26-11-2026, pero cada dato del borrador se ha releído o queda marcado como pendiente. Actualizado el 28-11-2026: las marcas y datos cambiados se explican en la sección «Verificado el 28-11-2026», al final. Actualizado el 29-11-2026 para Kontakt.io: sus lecturas están en la sección «Verificado el 29-11-2026», también al final.
 
-Marcas: V leído en la fuente completa o en su página principal. V* extracto o resumen leído por una herramienta (buscador, resumen de página o fragmento de datasheet), que no sustituye a la lectura entera. R fuente secundaria, comentario o resumen de buscador. NV sin verificar o propuesta de Kanten. Desde el 28-11-2026, V también se aplica a extractos literales de la fuente primaria obtenidos con la herramienta de extracción, según la regla de esa revisión. La lectura entera de cada norma queda pendiente para cualquier uso jurídico.
+Marcas: V leído en la fuente completa o en su página principal. V* extracto o resumen leído por una herramienta (buscador, resumen de página o fragmento de datasheet), que no sustituye a la lectura entera. R fuente secundaria, comentario o resumen de buscador. NV sin verificar o propuesta de OpskrOn. Desde el 28-11-2026, V también se aplica a extractos literales de la fuente primaria obtenidos con la herramienta de extracción, según la regla de esa revisión. La lectura entera de cada norma queda pendiente para cualquier uso jurídico.
 
 Nota sobre la lectura del 27-11-2026. Firecrawl no tenía créditos. El error indica que la cuota se repone el 28-11-2026 a las 06:44 UTC, y no el 27-11 como decía el borrador. La lectura se hizo con WebFetch y WebSearch. La red de la sesión no resuelve kontakt.io, cassianetworks.com, advantech.com, support.blacklinesafety.com, wiki.teltonika-gps.com, rfc-editor.org, ietf.org, arxiv.org, boe.es, eur-lex.europa.eu, ec.europa.eu, gsc-europa.eu, esa.int ni conceptosjuridicos.com. Por eso casi todos los datos de fabricante siguen en V* o R.
 
@@ -14,7 +14,7 @@ La primera es que ninguna baliza comercial leída demuestra que autentica sus an
 
 La segunda es que el ancla local no existe como producto. Las pasarelas BLE (Cassia), los routers (Teltonika) y los mini PC (Advantech) transportan datos, pero ninguno declara co-firmar eventos ajenos ni sellar tiempo sin red. El candidato más serio en seguridad sigue siendo la Cassia X2000. Su datasheet confirma un chip TPM y firmware firmado por certificado (V), y una nota de prensa añade arranque seguro y almacenamiento seguro (V*). El datasheet fija IP66 y no IP67 (V), y lista marcado CE, FCC, IC, SRRC y CB, pero no RED (V). El Advantech UNO-137 tiene TPM 2.0 en su datasheet (V), pero el datasheet leído corresponde al UNO-137 sin la sigla V2, y no hemos leído su arranque seguro ni el tipo de pila de su reloj de tiempo real.
 
-La tercera es que el tiempo fiable sin red exige dos piezas. Una es un reloj de hardware con respaldo, cuya fiabilidad no está confirmada en ninguna ficha leída. La otra es un sello externo cuando la evidencia debe valer fuera de la empresa. RFC 3161 define el protocolo de sello, que firma solo el resumen del dato y usa una clave reservada al sello (V). El sello cualificado eIDAS tiene presunción de exactitud de fecha y hora (V, artículo 41 del Reglamento 910/2014). Un nodo sin red puede guardar el resumen del evento y el orden, y pedir el sello cuando vuelva la conexión. Esa idea es propuesta de Kanten (NV).
+La tercera es que el tiempo fiable sin red exige dos piezas. Una es un reloj de hardware con respaldo, cuya fiabilidad no está confirmada en ninguna ficha leída. La otra es un sello externo cuando la evidencia debe valer fuera de la empresa. RFC 3161 define el protocolo de sello, que firma solo el resumen del dato y usa una clave reservada al sello (V). El sello cualificado eIDAS tiene presunción de exactitud de fecha y hora (V, artículo 41 del Reglamento 910/2014). Un nodo sin red puede guardar el resumen del evento y el orden, y pedir el sello cuando vuelva la conexión. Esa idea es propuesta de OpskrOn (NV).
 
 La cuarta es que la posición de exterior tiene una defensa nueva. Galileo OSNMA, la autenticación de los mensajes de navegación, se declaró operativa el 24-07-2025 y es gratuita (V, página del Centro Europeo de Servicios GNSS). Solo protege las señales que la lleven, y el receptor debe soportarla (NV).
 
@@ -112,7 +112,7 @@ Veredicto. Candidato a nodo de transporte con identidad, pendiente de confirmar 
 
 Qué es. Mini PC industrial sin ventilador. El borrador citaba un procesador Intel Atom x6413E o x6425RE y 8 GB de DDR4. El datasheet del UNO-137 leído hoy, que no lleva la sigla V2, lista un Intel Atom E3940 a 1,6 GHz (V), así que el procesador del V2 queda sin verificar (NV). Tiene TPM 2.0 (V en el datasheet del UNO-137 y V* en la ficha del V2). El rango de entrada de 10 a 36 V CC no se ha leído (NV). Un fragmento de datasheet menciona una pila de RTC sin tipo (V*).
 
-Cómo se usa. Como nodo local que guarda eventos cifrados, sella el orden de los eventos y los envía cuando vuelve la red. Sería la base de un nodo propio, con software de Kanten sobre sistema operativo estándar.
+Cómo se usa. Como nodo local que guarda eventos cifrados, sella el orden de los eventos y los envía cuando vuelve la red. Sería la base de un nodo propio, con software de OpskrOn sobre sistema operativo estándar.
 
 Con qué se combina. Con un elemento seguro o el TPM para la clave de identidad, con un SAI para el apagón, y con el reloj de la pila.
 
@@ -130,7 +130,7 @@ Qué es. Dispositivo de detección de gas y de seguridad del trabajador, con det
 
 Cómo se usa. Lo lleva el trabajador. Envía eventos al sistema del fabricante, que los sella con hora y lugar.
 
-Con qué se combina. No se combina con el fichaje de Kanten. Sería una fuente independiente de posición en exterior o en zonas peligrosas, cuando el centro lo exige por seguridad laboral.
+Con qué se combina. No se combina con el fichaje de OpskrOn. Sería una fuente independiente de posición en exterior o en zonas peligrosas, cuando el centro lo exige por seguridad laboral.
 
 Para qué sirve. Para la seguridad del trabajador en zonas con riesgo de gas, no para acreditar presencia. Su uso como prueba de fichaje sería un desvío de finalidad.
 
@@ -174,7 +174,7 @@ Qué es. Chips o dispositivos que guardan una clave privada y firman sin exporta
 
 Cómo se usa. El servidor o el nodo firma el evento con una clave que nunca sale del dispositivo. El verificador comprueba la firma con la clave pública.
 
-Con qué se combina. Con el sellado de tiempo, con el registro de dispositivos revocables y con el servidor de Kanten.
+Con qué se combina. Con el sellado de tiempo, con el registro de dispositivos revocables y con el servidor de OpskrOn.
 
 Para qué sirve. Para la identidad del nodo y para la firma de la cadena SHA-256 de la que habla el CLAUDE.md, sección 5. En el diseño de D-022, la verificación vive en el servidor, de modo que la clave de firma debe estar en el servidor, en un HSM de la UE.
 
@@ -188,7 +188,7 @@ Veredicto. Sí para el servidor, con un HSM certificado, en la UE. Sí para el n
 
 Qué es. RFC 3161 es el protocolo para pedir a una autoridad de sellado (TSA) un sello que demuestra que un dato existía en un momento. Solo se envía el resumen del dato. La TSA firma el resumen con una clave reservada solo para sellos y la fecha de su reloj. La RFC exige una fuente de tiempo fiable (V). En el extracto leído no aparece una tolerancia numérica, que queda en la política de cada TSA (V*). Es una norma de agosto de 2001 (V), y su actualización por la RFC 5816 no se ha confirmado en el texto leído (V*). El sello cualificado eIDAS es un servicio de confianza regulado. Según el artículo 41, apartado 2, del Reglamento 910/2014, un sello cualificado goza de presunción de exactitud de la fecha y hora que indica, y de integridad del dato al que se vincula (V, EUR-Lex, leído el 28-11-2026). El artículo 42 enumera los requisitos, y solo se leyó su encabezado (V). La lista completa queda pendiente.
 
-Cómo se usa. El sistema envía el resumen de cada lote de eventos a la TSA cuando hay red. La respuesta se guarda junto al evento. Cualquiera puede verificarla con la clave pública de la TSA, sin confiar en Kanten.
+Cómo se usa. El sistema envía el resumen de cada lote de eventos a la TSA cuando hay red. La respuesta se guarda junto al evento. Cualquiera puede verificarla con la clave pública de la TSA, sin confiar en OpskrOn.
 
 Con qué se combina. Con la cadena SHA-256 del libro de eventos. El sello valida la fecha del último bloque, y la cadena valida el orden de los anteriores.
 
@@ -240,7 +240,7 @@ La Directiva ePrivacy, en su artículo 5(3), regula el acceso a información alm
 
 Sobre el RGPD, los artículos 5, 6, 35 y 88 sobre minimización, base jurídica, evaluación de impacto y tratamiento en el empleo no se leyeron hoy (NV). La evaluación de impacto es probablemente exigible para seguimiento sistemático de trabajadores, pero eso debe confirmarlo el abogado (NV).
 
-Consecuencias para el diseño, que son propuesta de Kanten (NV).
+Consecuencias para el diseño, que son propuesta de OpskrOn (NV).
 
 La corroboración se hace en el momento del fichaje, nunca de forma continua. No se guarda trayectoria. El identificador no lleva el nombre del trabajador y se guarda solo el tiempo necesario para el registro legal. La señal solo puede sumar grado a la evidencia, nunca bajarlo ni decidir sobre la persona, lo que es coherente con la política de IA que no evalúa personas. Hay siempre una alternativa sin baliza, como la placa o el QR, y el trabajador recibe información previa. Las balizas de terceros que no son del centro, como las de un vehículo o de un objeto, no se leen.
 
@@ -338,7 +338,7 @@ Se leyó con Firecrawl en modo de cita literal la página o el PDF indicado, y c
 
 Las contradicciones con fuente primaria son siete. El portal de la Comisión no confirma la fecha de adopción del WP 249. La Cassia es IP66 y no IP67. El procesador del datasheet del UNO-137 no coincide con el del borrador para el V2. La temperatura de 60 °C no aparece en el datasheet leído. La cifra de 91 euros del Nitrokey no aparece. El precio del ATECC608B supera el tope del borrador en 100 unidades. El FIPS del YubiHSM 2 tiene una cifra distinta en el reseller austriaco.
 
-Para el diseño, lo leído refuerza dos decisiones que son propuesta de Kanten y no están aprobadas por el propietario (NV). La primera es que la corroboración de presencia no guarde trayectoria, porque la guía de la AEPD sitúa la finalidad del registro en el horario y no en la ubicación. La segunda es que la pasarela de referencia sea la Cassia X2000 solo si se confirma RED y reloj, dado que su IP66 es el dato firme.
+Para el diseño, lo leído refuerza dos decisiones que son propuesta de OpskrOn y no están aprobadas por el propietario (NV). La primera es que la corroboración de presencia no guarde trayectoria, porque la guía de la AEPD sitúa la finalidad del registro en el horario y no en la ubicación. La segunda es que la pasarela de referencia sea la Cassia X2000 solo si se confirma RED y reloj, dado que su IP66 es el dato firme.
 
 ## Verificado el 29-11-2026
 

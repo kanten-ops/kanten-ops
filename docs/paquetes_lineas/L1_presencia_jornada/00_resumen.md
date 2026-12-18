@@ -73,7 +73,7 @@ Los paquetes salen del plan de negocio y son hipótesis a validar en pilotos. Lo
 
 | Paquete | Grados | Hardware típico | Orientación de precio del plan (NV) |
 |---|---|---|---|
-| Esencial | G1 a G2 | QR fijo impreso o QR rotativo, móviles de los trabajadores, sin hardware de Kanten | 4 a 6 euros por sede y 1,50 a 2,50 por trabajador activo al mes |
+| Esencial | G1 a G2 | QR fijo impreso o QR rotativo, móviles de los trabajadores, sin hardware de OpskrOn | 4 a 6 euros por sede y 1,50 a 2,50 por trabajador activo al mes |
 | Reforzado | G3 a G4 | Placa NFC y móvil (C), o terminal con tarjeta (D) | Esencial más 5 a 9 euros por sede y 0,80 a 1,20 por trabajador |
 | Crítico | G5 | Ancla local, corroboración externa, sello cualificado, terminales gestionados | Reforzado más 25 a 60 euros por sede, hardware aparte |
 
@@ -93,7 +93,7 @@ La plataforma base (39 a 79 euros por tenant al mes, NV) incluye la primera lín
 | 2 | PWA pura o contenedor nativo | iPhone sin NFC fiable, sin atestación, Kill Switch que solo borra datos del sitio | PWA primero, contenedor en la fase 4, con un criterio numérico de paso (porcentaje de lecturas fallidas por plataforma) |
 | 3 | Regla para contadores de etiqueta legítimos fuera de orden | NXP fija como mínimo rechazar valores vistos o fuera de orden. El plan de pruebas del modelo C proponía aceptarlos con marca | Rechazar los repetidos. Retener y revisar los no vistos y menores que el máximo, y registrar la excepción con sus controles compensatorios |
 | 4 | Separar datos personales y hash para poder suprimir sin romper el ledger | El ET obliga a conservar cuatro años y el RGPD reconoce supresión con excepciones | Diseño de la sección 4 de `03_datos_y_seguridad.md`, a validar por abogado |
-| 5 | Quién atiende al trabajador cuando su móvil no lee la placa | Con miles de trabajadores, atenderlos desde Kanten no es viable | Soporte solo a administradores designados por el cliente |
+| 5 | Quién atiende al trabajador cuando su móvil no lee la placa | Con miles de trabajadores, atenderlos desde OpskrOn no es viable | Soporte solo a administradores designados por el cliente |
 | 6 | Móvil personal frente a móvil de empresa, y alternativa | La jurisprudencia citada desaconseja imponer el móvil personal (R) | Alternativa obligatoria: móvil de empresa compartido, terminal con tarjeta o fichaje asistido por supervisor (este último, con reserva normativa pendiente de un laboralista, ver `02_producto_y_roles.md`, sección 5) |
 | 7 | Dónde vive el trabajador temporal: L1 o L5 | Las suplencias tocan registro de jornada y pases | L1 incluye solo el alta con caducidad y autorizante. L5 añade pases de visitante y cuota |
 | 8 | Dominio de las etiquetas y custodia de claves maestras | La URL grabada en cada placa fija el dominio durante toda su vida | Dominio dedicado y registro de varios años antes de grabar la primera etiqueta. Política de claves antes del primer lote |

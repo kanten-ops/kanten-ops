@@ -30,7 +30,7 @@ El paquete físico incluye placas NFC por punto del modelo C, soportes y cubiert
 
 ## Qué no incluye
 
-No incluye seguimiento continuo de posición, respuesta a emergencias, botón SOS ni trabajo solitario (L6, aplazado). No incluye monitorización de alarmas, comunicación a las fuerzas y cuerpos de seguridad ni atención por Kanten de las alertas del cliente. No incluye vídeo, reconocimiento de imágenes, biometría, ranking individual de trabajadores ni nómina o facturación del cliente.
+No incluye seguimiento continuo de posición, respuesta a emergencias, botón SOS ni trabajo solitario (L6, aplazado). No incluye monitorización de alarmas, comunicación a las fuerzas y cuerpos de seguridad ni atención por OpskrOn de las alertas del cliente. No incluye vídeo, reconocimiento de imágenes, biometría, ranking individual de trabajadores ni nómina o facturación del cliente.
 
 ## Modelos de captura y garantía
 

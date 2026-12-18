@@ -1,4 +1,4 @@
-# R2. Latinoamérica y Caribe: competencia, normativa de presencia y variante para Kanten
+# R2. Latinoamérica y Caribe: competencia, normativa de presencia y variante para OpskrOn
 
 Fecha de corte: 24 de noviembre de 2026. Alcance: México, Colombia, Chile, Argentina, Perú, Brasil, Uruguay, Ecuador, Panamá, Costa Rica y República Dominicana. Esto es un análisis de mercado con marcas de verificación. No es asesoramiento jurídico.
 
@@ -10,7 +10,7 @@ Un aviso que afecta a las conclusiones: casi todos los datos de tamaño, funcion
 
 ## 1. Empresas por país
 
-Marcas: R resumen de búsqueda (la web oficial no se pudo abrir), NV sin verificar. Solapes con las líneas de Kanten: L1 presencia y jornada, L2 rondas, L3 órdenes y mantenimiento, L4 turnos, L5 visitantes y accesos, L6 trabajador solitario. Modelo de cobro: solo el tipo.
+Marcas: R resumen de búsqueda (la web oficial no se pudo abrir), NV sin verificar. Solapes con las líneas de OpskrOn: L1 presencia y jornada, L2 rondas, L3 órdenes y mantenimiento, L4 turnos, L5 visitantes y accesos, L6 trabajador solitario. Modelo de cobro: solo el tipo.
 
 ### 1.1 Brasil
 
@@ -99,7 +99,7 @@ Lo que sale de las copias del Anexo IX que el buscador citó, siempre por fragme
 
 Las fuentes de prensa añaden geolocalización e inalterabilidad como exigencias; la geolocalización como exigencia del anexo está sin confirmar: NV. Tampoco se confirmaron los formatos de los archivos de datos (AFD, AEJ) ni el papel de ICP-Brasil en la firma: NV.
 
-Lectura para Kanten. Es la mayor oportunidad y la mayor barrera. La oportunidad es que el REP-P es solo software, sin autorización previa de modelo, y que la cadena de hashes en el servidor y el comprobante firmado se parecen a lo que Kanten ya diseña. La barrera es triple: el registro en el INPI, el cumplimiento del Anexo IX tal como esté vigente, y un mercado ya maduro donde casi todos los competidores se declaran conformes. La presencia por placa NFC y móvil no está contemplada de forma explícita en las fuentes leídas; si el toque de placa cuenta como marcación de un colector en línea es una cuestión que solo un abogado local o la Inspección pueden responder: NV.
+Lectura para OpskrOn. Es la mayor oportunidad y la mayor barrera. La oportunidad es que el REP-P es solo software, sin autorización previa de modelo, y que la cadena de hashes en el servidor y el comprobante firmado se parecen a lo que OpskrOn ya diseña. La barrera es triple: el registro en el INPI, el cumplimiento del Anexo IX tal como esté vigente, y un mercado ya maduro donde casi todos los competidores se declaran conformes. La presencia por placa NFC y móvil no está contemplada de forma explícita en las fuentes leídas; si el toque de placa cuenta como marcación de un colector en línea es una cuestión que solo un abogado local o la Inspección pueden responder: NV.
 
 Hardware y radio. Según una guía de un tercero (TechInBrazil), todo equipo de comunicación de radiación restringida con transmisor activo, como un lector NFC, necesita homologación de la Anatel (Ato 14.448/2017 sobre requisitos técnicos y Resolução 715/2019 sobre procedimiento), mientras que las etiquetas pasivas de identificación no necesitarían certificación. Es interpretación de un tercero, no norma: R con confianza baja. Vender sin sello de homologación puede acarrear multa y retirada.
 
@@ -137,7 +137,7 @@ El Decreto Supremo 004-2006-TR obliga a llevar un registro de asistencia permane
 
 Ecuador: la Superintendencia de Protección de Datos Personales calificó de excesivo e innecesario el uso de biometría para registrar la asistencia, y sostiene que el consentimiento del trabajador no es libre por la asimetría de la relación; sugiere tarjetas o registros manuales [R]. Eso favorece a un producto sin biometría. Costa Rica: el proyecto 21.182 crearía la obligación de un registro de jornada, físico o digital; su estado no se confirmó [R, NV]. Uruguay: el Decreto 278/017 regula la planilla de trabajo unificada y el Libro de Registro Laboral; el Decreto 46/2026 derogó el 279/017 y mueve el registro ante la Inspección General del Trabajo; si el reloj digital sirve como documento: NV [R]. Panamá y República Dominicana: sin resultados normativos útiles: NV.
 
-## 3. Variante que necesitaría Kanten por país
+## 3. Variante que necesitaría OpskrOn por país
 
 Todo lo de esta sección es NV: son hipótesis de trabajo sin validar con clientes ni abogados locales.
 
@@ -151,23 +151,23 @@ Todo lo de esta sección es NV: son hipótesis de trabajo sin validar con client
 | Argentina | Español | Ley 27.802 en litigio; geolocalización en teléfono personal cuestionada por un juez | Restricciones de importación y cambiarias sin investigar | Inestabilidad económica como riesgo: NV | SoftGuard como socio posible en rondas | Alta por riesgo macroeconómico y jurídico |
 | Uruguay, Ecuador, Panamá, Costa Rica, República Dominicana | Español | Ver 2.7 | Sin investigar | Sin datos | Distribuidores de seguridad; presencia de GeoVictoria | Desconocida; mercados pequeños para un segundo paso |
 
-Requisito común: textos informativos por país, plazos de conservación, exportaciones que cada ministerio acepte y reglas de descanso, es decir el paquete de configuración por país que ya prevé el diseño neutro de Kanten. En Brasil y Chile además el sistema entero está sujeto a registro o certificación, lo que no se resuelve con configuración.
+Requisito común: textos informativos por país, plazos de conservación, exportaciones que cada ministerio acepte y reglas de descanso, es decir el paquete de configuración por país que ya prevé el diseño neutro de OpskrOn. En Brasil y Chile además el sistema entero está sujeto a registro o certificación, lo que no se resuelve con configuración.
 
-## 4. Empresas, productos o marcas llamadas Kanten
+## 4. Empresas, productos o marcas llamadas OpskrOn
 
-La búsqueda de "Kanten" con México, Colombia, Chile, Brasil, Argentina y Perú no devolvió ninguna empresa, producto o marca con ese nombre ni muy parecido en software de operaciones. La coincidencia fonética más cercana es Kangen Water, una marca de distribuidores de un ionizador de agua con presencia en Perú, Chile, México y España; es un sector sin relación con Kanten. Una búsqueda web no sustituye a una búsqueda de marca registrada: queda pendiente consultar los registros de marcas de cada país (INPI de Brasil, IMPI de México, INAPI de Chile, SIC de Colombia, Indecopi de Perú): NV.
+La búsqueda de "OpskrOn" con México, Colombia, Chile, Brasil, Argentina y Perú no devolvió ninguna empresa, producto o marca con ese nombre ni muy parecido en software de operaciones. La coincidencia fonética más cercana es Kangen Water, una marca de distribuidores de un ionizador de agua con presencia en Perú, Chile, México y España; es un sector sin relación con OpskrOn. Una búsqueda web no sustituye a una búsqueda de marca registrada: queda pendiente consultar los registros de marcas de cada país (INPI de Brasil, IMPI de México, INAPI de Chile, SIC de Colombia, Indecopi de Perú): NV.
 
 ## 5. Conclusiones
 
 1. Tres países más prometedores, por este orden: México, Brasil y Chile, todo NV. México, porque el registro electrónico de jornada entraría en vigor el 1 de enero de 2027 con reglas técnicas aún por publicar, el idioma coincide, la competencia local en campo es débil y no hay un régimen de certificación previa conocido. Brasil, porque es el mayor mercado y porque la norma técnica del REP-P deja entrar con solo software, con una barrera alta que protege a quien la supere. Chile, porque la Resolución 38 define un estándar de evidencia que premia a un producto con libro verificable, a costa de pagar una certificación independiente y competir con tres incumbentes ya aprobados. Perú queda como seguidor rápido por su obligación clara y su barrera baja.
 
-2. Mínimos de mercado que hay que cubrir antes de vender: control de asistencia y turnos con exportación limpia hacia la nómina de terceros, porque casi toda la competencia es una suite de RR. HH. con nómina (Runa, Buk, Talana, Factorial, Sesame); integración con relojes y equipos habituales, ya que Runa se integra con Control iD, Dimep y GeoVictoria; app móvil en Android de gama baja y media; funcionamiento sin conexión; y, en Brasil y Chile, la conformidad de sistema con la norma local. Kanten no calcula nómina, de modo que sin integraciones queda fuera de la compra típica.
+2. Mínimos de mercado que hay que cubrir antes de vender: control de asistencia y turnos con exportación limpia hacia la nómina de terceros, porque casi toda la competencia es una suite de RR. HH. con nómina (Runa, Buk, Talana, Factorial, Sesame); integración con relojes y equipos habituales, ya que Runa se integra con Control iD, Dimep y GeoVictoria; app móvil en Android de gama baja y media; funcionamiento sin conexión; y, en Brasil y Chile, la conformidad de sistema con la norma local. OpskrOn no calcula nómina, de modo que sin integraciones queda fuera de la compra típica.
 
 3. Diferenciales que serían reales, si se validan: la placa NFC con mensaje dinámico y nivel de garantía por evento, porque los competidores encontrados anuncian GPS, facial y capas antifraude y no un nivel de garantía declarado; el libro con hash en el servidor y verificador independiente, que encaja con el hash SHA-256 y la firma que pide el REP-P; la ausencia de biometría por defecto, alineada con el rechazo de la autoridad de Ecuador, el consentimiento expreso que exige Chile y la postura estricta de Colombia; y el Android de gama baja como terreno natural de la placa, dado el peso de Samsung, Xiaomi y Motorola. No es diferencial el funcionamiento sin red: Pontotel y SoftGuard ya lo declaran. Tampoco lo es la configurabilidad por sí sola.
 
 4. Segmentos con hueco aparente: rondas y puntos de control con NFC (la oferta visible es SoftGuard, Patrol Points y kits sueltos), limpieza y facilities con presencia por puesto (solo Pontotel tiene una página específica) y visitantes en nube (oferta global y pocos nombres locales). El trabajador solitario no tiene un líder regional con respaldo normativo, pero L6 sigue desactivada y por diseño exige condiciones que hoy no se cumplen.
 
-5. Riesgos principales: (a) la norma brasileña puede no reconocer el toque de placa como marcación válida y exige registro INPI y Anexo IX, con un riesgo de rediseño alto; (b) la certificación chilena y la fecha incierta de la Ley 21.719; (c) las disposiciones mexicanas aún no existen y pueden fijar requisitos técnicos que Kanten no cumpla; (d) hardware: la homologación de radio en Brasil, México y Chile y la importación no están investigadas, y un lector activo puede exigir trámite aunque la placa pasiva no; (e) competidores con base instalada grande y la suite de RR. HH. como paquete (Sólides y Tangerino declaran 25.000 empresas); (f) casi todos los datos de este informe son declaraciones de proveedores o resúmenes de buscador, sin lectura oficial; (g) la laguna de mercado en Perú, Ecuador, Panamá, Costa Rica, Uruguay y República Dominicana no es una ausencia de competencia.
+5. Riesgos principales: (a) la norma brasileña puede no reconocer el toque de placa como marcación válida y exige registro INPI y Anexo IX, con un riesgo de rediseño alto; (b) la certificación chilena y la fecha incierta de la Ley 21.719; (c) las disposiciones mexicanas aún no existen y pueden fijar requisitos técnicos que OpskrOn no cumpla; (d) hardware: la homologación de radio en Brasil, México y Chile y la importación no están investigadas, y un lector activo puede exigir trámite aunque la placa pasiva no; (e) competidores con base instalada grande y la suite de RR. HH. como paquete (Sólides y Tangerino declaran 25.000 empresas); (f) casi todos los datos de este informe son declaraciones de proveedores o resúmenes de buscador, sin lectura oficial; (g) la laguna de mercado en Perú, Ecuador, Panamá, Costa Rica, Uruguay y República Dominicana no es una ausencia de competencia.
 
 ## 6. Hosts bloqueados y laguna de acceso
 

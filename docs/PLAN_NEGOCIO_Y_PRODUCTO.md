@@ -1,4 +1,4 @@
-# Plan de negocio y producto de Kanten Ops
+# Plan de negocio y producto de OpskrOn
 
 Estado: borrador de planificación, 20 de noviembre de 2026. Sintetiza nueve informes de agentes de investigación de solo lectura y una pasada de verificación. Nada de lo descrito está implementado. Es un plan para decidir, no una previsión ni asesoramiento jurídico o financiero.
 
@@ -23,7 +23,7 @@ Cada dato lleva una etiqueta de confianza:
 
 ## 1. Resumen ejecutivo
 
-1. Kanten Ops no inventa una tecnología nueva. Compone piezas conocidas (MAC por toque NFC con CMAC, passkeys, cadena de hashes, sello de tiempo, cola offline) en un producto vertical con un motor común y seis líneas activables.
+1. OpskrOn no inventa una tecnología nueva. Compone piezas conocidas (MAC por toque NFC con CMAC, passkeys, cadena de hashes, sello de tiempo, cola offline) en un producto vertical con un motor común y seis líneas activables.
 2. El diferencial defendible no es una función, es el conjunto: evidencia de presencia con nivel de garantía visible, funcionamiento sin red, placa NFC por centro y configuración por línea. Los agentes no encontraron un producto que lo combine, pero eso es una ausencia en sus búsquedas y no una prueba **[R]**. El estudio del panorama competitivo (24 de noviembre de 2026) precisa que las piezas sueltas ya se anuncian (FacilityApps, TimeTac y Kronjop), que trabajar sin red y leer NFC no diferencian por sí solos, y que lo que puede diferenciar es la calidad del tiempo, el ancla firmada y un verificador exterior del libro **[R]**.
 3. El primer segmento es limpieza multicentro, con 40.400 empresas, el 95 % con menos de 20 empleados, y unos 500.000 trabajadores **[R]**. La línea de entrada es presencia y jornada.
 4. El software tiene márgenes brutos altos (en torno al 90 % en las líneas de presencia) **[S]**. El resultado depende de la nómina, de la adquisición y del soporte, no de la infraestructura. Ningún escenario modelado es rentable el primer año con la adquisición incluida **[S]**.
@@ -245,7 +245,7 @@ Las licencias y la madurez salen de búsquedas web y no de leer cada archivo LIC
 | Área | Recomendación |
 |---|---|
 | Almacén local y sincronización | WatermelonDB no encaja en una PWA pura, porque en web usa LokiJS, que según una fuente interesada está sin mantenimiento desde 2022. Opciones reales: cola propia de solo inserción sobre Dexie (Apache 2.0), PowerSync (clientes abiertos, servidor con licencia FSL que pasa a Apache a los dos años) o RxDB (núcleo Apache, almacenamiento OPFS de pago). ElectricSQL sirve de inspiración para descargar manuales y rutas, pero no resuelve la cola de escritura offline |
-| NTAG 424 DNA | No hay una biblioteca madura y auditada. Hay piezas pequeñas de poca tracción (pylibsdm, un crate de Rust, schnee, ntag424 para Node). La verificación es corta (claves AES diversificadas, CMAC y contador), así que se recomienda implementarla en Kanten con pruebas contra los vectores de las notas de aplicación AN12196 y AN10922 de NXP (la hoja técnica NT4H2421Gx no los incluye). En Deno no hay AES-CMAC nativo, por lo que hará falta una implementación auditada |
+| NTAG 424 DNA | No hay una biblioteca madura y auditada. Hay piezas pequeñas de poca tracción (pylibsdm, un crate de Rust, schnee, ntag424 para Node). La verificación es corta (claves AES diversificadas, CMAC y contador), así que se recomienda implementarla en OpskrOn con pruebas contra los vectores de las notas de aplicación AN12196 y AN10922 de NXP (la hoja técnica NT4H2421Gx no los incluye). En Deno no hay AES-CMAC nativo, por lo que hará falta una implementación auditada |
 | Configuración de etiquetas | Herramienta de escritorio propia sobre nfc-pcsc (MIT) con lector USB, tras probar que el lector concreto admite los comandos de NTAG 424 DNA |
 | Registro a prueba de manipulación | Cadena SHA-256 en Postgres con árbol de Merkle por lote y sello RFC 3161. Tessera y Rekor v2 sirven de inspiración para pruebas de inclusión. Trillian está en mantenimiento, e immudb duplicaría el almacén y rompería el aislamiento por RLS |
 | WebAuthn | SimpleWebAuthn (MIT). Las passkeys de Supabase Auth siguen en beta y están pensadas para iniciar sesión, no para cada fichaje |
@@ -253,7 +253,7 @@ Las licencias y la madurez salen de búsquedas web y no de leer cada archivo LIC
 | Política configurable | json-logic-engine (MIT) para reglas versionadas, con límites de profundidad y de tiempo y pruebas con entradas hostiles. Cedar para permisos por rol. OPA, descartado por pesado |
 | Postgres | pgTAP con los helpers de Basejump, pgmq, pg_cron y PostGIS para geocercas. PostGIS es GPLv2 y conviene que lo revise un abogado, aunque se use como servicio de base de datos |
 | Cliente | Turf.js para geocerca offline, pdfmake para actas con el hash registrado en el ledger y la firma como paso aparte, Playwright con Chromium para pruebas offline |
-| Plantillas multi tenant | Basejump como inspiración del esquema, sin adoptarlo, porque usa `account_id` y Kanten exige `tenant_id` en un claim firmado |
+| Plantillas multi tenant | Basejump como inspiración del esquema, sin adoptarlo, porque usa `account_id` y OpskrOn exige `tenant_id` en un claim firmado |
 
 Stack recomendado para los primeros tres meses: Next.js PWA con Dexie como capa local y cola cifrada, Supabase con RLS y pgTAP, funciones de borde con SimpleWebAuthn y verificador SDM propio, pgmq y pg_cron, json-logic-engine para la política, y pdfmake para las actas. Alternativas: PowerSync en lugar de la cola propia si se acepta su licencia y se valida Safari en el piloto, y WatermelonDB solo si se decide contenedor nativo.
 
@@ -261,7 +261,7 @@ Riesgos de dependencias: fijar versiones y revisar cada dependencia, porque una 
 
 ## 9. Código abierto y licencias
 
-Las licencias no se comprobaron leyendo el archivo LICENSE en ningún caso. Regla práctica para Kanten **[R]**: leer cualquier código copyleft para aprender y reimplementar desde cero, y reutilizar solo bibliotecas permisivas. Esto lo debe confirmar un abogado.
+Las licencias no se comprobaron leyendo el archivo LICENSE en ningún caso. Regla práctica para OpskrOn **[R]**: leer cualquier código copyleft para aprender y reimplementar desde cero, y reutilizar solo bibliotecas permisivas. Esto lo debe confirmar un abogado.
 
 | Categoría | Proyectos |
 |---|---|

@@ -9,7 +9,7 @@
 <text x="34" y="128" font-size="13.5" fill="#44595E" text-anchor="start">Trabajador, supervisor y</text>
 <text x="34" y="145" font-size="13.5" fill="#44595E" text-anchor="start">administrador designado. El</text>
 <text x="34" y="162" font-size="13.5" fill="#44595E" text-anchor="start">administrador es quien abre la</text>
-<text x="34" y="179" font-size="13.5" fill="#44595E" text-anchor="start">incidencia con Kanten.</text>
+<text x="34" y="179" font-size="13.5" fill="#44595E" text-anchor="start">incidencia con OpskrOn.</text>
 <rect x="320" y="80" width="280" height="260" rx="10" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/>
 <rect x="320" y="80" width="280" height="36" rx="10" fill="#0B7A6F"/>
 <rect x="320" y="100" width="280" height="16" rx="0" fill="#0B7A6F"/>
@@ -69,7 +69,7 @@
 <rect x="820" y="380" width="760" height="34" rx="10" fill="#12262B"/>
 <rect x="820" y="400" width="760" height="14" rx="0" fill="#12262B"/>
 <text x="834" y="403" font-size="16" fill="#fff" font-weight="700" text-anchor="start">Camino de L6 (desactivada por defecto)</text>
-<text x="834" y="440" font-size="13.5" fill="#44595E" text-anchor="start">Kanten no es central receptora ni atiende emergencias. El soporte es técnico y la</text>
+<text x="834" y="440" font-size="13.5" fill="#44595E" text-anchor="start">OpskrOn no es central receptora ni atiende emergencias. El soporte es técnico y la</text>
 <text x="834" y="457" font-size="13.5" fill="#44595E" text-anchor="start">guardia es condición de la puerta G-12.</text>
 <rect x="834" y="490" width="232" height="150" rx="8" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1.4"/>
 <text x="844" y="514" font-size="14.5" fill="#12262B" font-weight="700" text-anchor="start">Soporte técnico</text>
@@ -93,7 +93,7 @@
 <text x="1336" y="568" font-size="13" fill="#44595E" text-anchor="start">por canal distinto,</text>
 <text x="1336" y="584" font-size="13" fill="#44595E" text-anchor="start">congelar borrado, informar</text>
 <text x="1336" y="600" font-size="13" fill="#44595E" text-anchor="start">al asegurador.</text>
-<text x="834" y="665" font-size="14" fill="#B23F0C" font-weight="700" text-anchor="start">Si Kanten no puede sostener la guardia, L6 no se activa.</text>
+<text x="834" y="665" font-size="14" fill="#B23F0C" font-weight="700" text-anchor="start">Si OpskrOn no puede sostener la guardia, L6 no se activa.</text>
 <rect x="20" y="705" width="1560" height="235" rx="10" fill="#F6F9F9" stroke="#CBD8D9" stroke-width="1.4"/>
 <text x="34" y="731" font-size="16" fill="#12262B" font-weight="700" text-anchor="start">Severidades y primera respuesta (propuesta NV, no garantía)</text>
 <text x="34" y="758" font-size="13.5" fill="#0B7A6F" font-weight="700" text-anchor="start">Nivel</text>

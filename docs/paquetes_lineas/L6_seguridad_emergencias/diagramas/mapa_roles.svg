@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820" role="img" aria-labelledby="t2 d2">
   <title id="t2">Mapa de roles de L6</title>
-  <desc id="d2">El trabajador solitario abre sesiones y pulsa SOS. La cadena de alerta notifica a tres responsables de respuesta. El administrador del tenant configura política y cadena. Prevención, representación y auditor consultan. Kanten solo ve estado técnico y no responde a emergencias. El 112 lo llama una persona.</desc>
+  <desc id="d2">El trabajador solitario abre sesiones y pulsa SOS. La cadena de alerta notifica a tres responsables de respuesta. El administrador del tenant configura política y cadena. Prevención, representación y auditor consultan. OpskrOn solo ve estado técnico y no responde a emergencias. El 112 lo llama una persona.</desc>
   <defs>
     <marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
     <style>
@@ -98,7 +98,7 @@
 
   <!-- Externos a la derecha -->
   <rect x="1070" y="130" width="300" height="230" rx="12" class="kan"/>
-  <text x="1085" y="158" class="t">Kanten (plataforma)</text>
+  <text x="1085" y="158" class="t">OpskrOn (plataforma)</text>
   <text x="1085" y="182" class="l" font-weight="bold">SuperAdmin y soporte</text>
   <text x="1085" y="202" class="l">Activa el flag con doble aprobación.</text>
   <text x="1085" y="220" class="l">Ve solo estado técnico: salud de</text>
@@ -122,6 +122,6 @@
   <rect x="1070" y="640" width="300" height="120" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
   <text x="1085" y="668" class="t">Central receptora de terceros</text>
   <text x="1085" y="690" class="l">Solo fase F5, con empresa autorizada</text>
-  <text x="1085" y="707" class="l">y contrato propio. Kanten no la opera.</text>
+  <text x="1085" y="707" class="l">y contrato propio. OpskrOn no la opera.</text>
   <text x="1085" y="740" class="n">Pendiente de opinión jurídica (G-01).</text>
 </svg>

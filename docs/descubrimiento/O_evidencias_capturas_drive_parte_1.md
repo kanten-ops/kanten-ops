@@ -2,7 +2,7 @@
 
 Lectura del 29-11-2026 de las 55 imágenes del apéndice B del documento `O_evidencias_capturas_drive.md` (líneas 184 a 238). Todas son capturas de Connecteam: páginas de su web en español e inglés, la ficha de su tienda de aplicaciones y la aplicación en el teléfono del propietario durante una prueba. El texto de cada imagen lo extrajo Drive, no una inspección visual, así que los errores de extracción se corrigen solo cuando el sentido es claro. El contenido es dato del propietario. Ninguna imagen contenía instrucciones que se hayan seguido, y no se copió ninguna imagen al repositorio. No se compartió, movió ni borró nada en Drive.
 
-Marcas. V significa que el dato aparece en el texto de la captura y solo prueba que la página decía eso el día de la captura. NV significa una declaración propia de Connecteam (cifras de clientes, valoraciones, ahorros, cumplimiento, certificaciones) que Kanten no ha comprobado.
+Marcas. V significa que el dato aparece en el texto de la captura y solo prueba que la página decía eso el día de la captura. NV significa una declaración propia de Connecteam (cifras de clientes, valoraciones, ahorros, cumplimiento, certificaciones) que OpskrOn no ha comprobado.
 
 ## 1. Resultado de la lectura
 
@@ -70,7 +70,7 @@ Como prueba de que la muestra de la primera pasada representaba bien la serie, e
 
 ### 2.12 Acceso a salario devengado
 
-- **IMG_4517** (V). Anticipo del salario ya devengado a través de un proveedor (Clair) integrado en la app. El empleado ve su salario estimado, pide un anticipo en función de las horas trabajadas y se le reembolsa en el siguiente día de pago. Visible: transferencia gratuita en 1 a 3 días hábiles o acceso inmediato por 4,99 $. Declaraciones NV: que no tiene coste para el empleador, que no hay intereses ni comprobación de crédito, y que la nómina no cambia. Este servicio implica flujos de dinero y no encaja con el alcance de Kanten, salvo decisión expresa del propietario.
+- **IMG_4517** (V). Anticipo del salario ya devengado a través de un proveedor (Clair) integrado en la app. El empleado ve su salario estimado, pide un anticipo en función de las horas trabajadas y se le reembolsa en el siguiente día de pago. Visible: transferencia gratuita en 1 a 3 días hábiles o acceso inmediato por 4,99 $. Declaraciones NV: que no tiene coste para el empleador, que no hay intereses ni comprobación de crédito, y que la nómina no cambia. Este servicio implica flujos de dinero y no encaja con el alcance de OpskrOn, salvo decisión expresa del propietario.
 
 ### 2.13 Inteligencia artificial en la plataforma
 
@@ -159,7 +159,7 @@ Funciones nuevas:
 8. **Eventos internos con confirmación de asistencia** (IMG_4496, IMG_4515). Probablemente fuera de alcance.
 9. **Dictado por voz para rellenar formularios**, con captura y resumen por IA (IMG_4511, IMG_4519). Coincide con la decisión de voz del propietario (dictado en la etapa E2 con confirmación de la persona, borrado del audio tras transcribir y servidor en la UE). Conviene contrastarlo con la política «IA que no evalúa personas».
 10. **Conversión de formularios en papel o de fotos a formularios digitales con IA** (IMG_4511, IMG_4519).
-11. **Acceso con número de teléfono y código** en el alta de usuario (IMG_4560). Es un método de autenticación para el modelo BYOD. Kanten usa Supabase Auth y el método no está decidido.
+11. **Acceso con número de teléfono y código** en el alta de usuario (IMG_4560). Es un método de autenticación para el modelo BYOD. OpskrOn usa Supabase Auth y el método no está decidido.
 12. **Baja automática de acceso** para quien deja la empresa (IMG_4486). Se relaciona con el kill switch, pero actúa sobre la persona y no sobre el dispositivo.
 13. **Restricción de guardado de chats y archivos en el teléfono** del trabajador (IMG_4486). Se relaciona con el cifrado de la cola local en el modelo BYOD.
 14. **Verificación del fichaje por selfie** en la tableta compartida (IMG_4503). Es un método de reconocimiento facial, así que entra en la misma regla de categoría especial que la biometría de la primera pasada (función 14).
@@ -174,14 +174,14 @@ Funciones parciales, con detalle nuevo:
 20. **Indisponibilidad marcada por el propio trabajador** y solicitud de sustituto (IMG_4572, IMG_4575). Parcial con la función 11 de la primera pasada.
 21. **Preguntas de seguimiento según la respuesta** en los formularios (IMG_4511). Parcial con L2.
 22. **Límite de descargas, seguimiento de visualizaciones y revocación por persona** en la base de conocimiento (IMG_4492). Parcial con el asistente de IA sobre manuales locales del alcance, porque añade control de descarga y retirada de acceso.
-23. **Registro de auditoría de la firma** con validación de identidad del firmante (IMG_4533). Parcial con el gestor documental de la función 4. Se relaciona con las actas firmadas de Kanten Veritas.
+23. **Registro de auditoría de la firma** con validación de identidad del firmante (IMG_4533). Parcial con el gestor documental de la función 4. Se relaciona con las actas firmadas de OpskrOn Veritas.
 24. **Cupón y progreso de activación** del administrador (IMG_4562). Parcial con la función 10 de la primera pasada (tour inicial). Es una herramienta de crecimiento, no de producto.
 
 ## 5. Patrones de interfaz útiles para las pantallas de L1
 
 Estos patrones describen comportamiento, no diseño visual. Los dos primeros amplían patrones de la primera pasada y los demás son nuevos.
 
-1. **Aviso de ubicación al cerrar el turno.** La pantalla de fin de turno dice si se registra la ubicación («No hay rastreo de ubicación», IMG_4565). Es un patrón de transparencia que encaja con la regla de Kanten de explicar qué se registra en cada fichaje.
+1. **Aviso de ubicación al cerrar el turno.** La pantalla de fin de turno dice si se registra la ubicación («No hay rastreo de ubicación», IMG_4565). Es un patrón de transparencia que encaja con la regla de OpskrOn de explicar qué se registra en cada fichaje.
 2. **Permiso de ubicación con explicación previa y opción de precisión.** La app explica para qué se usa la ubicación antes de pedir el permiso del sistema, y ofrece «solo al usar la app» (IMG_4564, IMG_4557).
 3. **Tarjeta de jornada con contador, entrada y botón de salida** (IMG_4566). Amplía el patrón 2 de la primera pasada: la dirección de la entrada se ve en la misma tarjeta.
 4. **Registro diario del día.** Lista de entradas y salidas del día con su total y una marca de turno activo (IMG_4567). Sirve para que el trabajador revise su jornada antes de cerrarla.

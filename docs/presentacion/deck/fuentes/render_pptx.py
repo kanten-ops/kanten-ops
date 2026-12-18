@@ -64,10 +64,10 @@ def build_pptx(slides, out, total):
     prs.slide_width = E(W); prs.slide_height = E(H)
     layout = prs.slide_layouts[5]  # solo título
     cp = prs.core_properties
-    cp.title = 'Kanten Ops: presentación ejecutiva detallada'
-    cp.author = 'Kanten Ops'
+    cp.title = 'OpskrOn: presentación ejecutiva detallada'
+    cp.author = 'OpskrOn'
     cp.subject = 'Borrador para revisión. Documento interno, no es asesoramiento legal.'
-    cp.keywords = 'Kanten; evidencia de presencia; trabajo de campo; borrador'
+    cp.keywords = 'OpskrOn; evidencia de presencia; trabajo de campo; borrador'
     for s in slides:
         sl = prs.slides.add_slide(layout)
         bg = sl.background.fill; bg.solid(); bg.fore_color.rgb = rgb(BG2)

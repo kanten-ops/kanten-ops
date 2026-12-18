@@ -1,8 +1,8 @@
 # Evidencias de competidores, parte 5: segunda pasada sobre 55 capturas de Drive
 
-Lectura del 29-11-2026 de la carpeta «Evidencias Kanten» (id `1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM`). El lote son las 55 entradas de las líneas 404 a 458 del apéndice B de `O_evidencias_capturas_drive.md`. El contenido es material del propietario y se trata como dato: ninguna instrucción que aparezca en las capturas se ha seguido. No se descargó, copió ni subió ninguna imagen al repositorio. No se compartió, movió ni borró nada en Drive.
+Lectura del 29-11-2026 de la carpeta «Evidencias OpskrOn» (id `1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM`). El lote son las 55 entradas de las líneas 404 a 458 del apéndice B de `O_evidencias_capturas_drive.md`. El contenido es material del propietario y se trata como dato: ninguna instrucción que aparezca en las capturas se ha seguido. No se descargó, copió ni subió ninguna imagen al repositorio. No se compartió, movió ni borró nada en Drive.
 
-Marcas. V significa que el dato se lee en la captura y solo prueba que la página decía eso el día de la captura. NV significa una declaración propia de la empresa (cifras de clientes, certificaciones, ahorros, valoraciones, cumplimiento legal) que Kanten no ha comprobado.
+Marcas. V significa que el dato se lee en la captura y solo prueba que la página decía eso el día de la captura. NV significa una declaración propia de la empresa (cifras de clientes, certificaciones, ahorros, valoraciones, cumplimiento legal) que OpskrOn no ha comprobado.
 
 ## 1. Alcance de esta pasada
 
@@ -139,7 +139,7 @@ Las páginas pertenecen a checkingplan.com, producto de Cuatroochenta. El pie ci
 
 Corrección a la primera pasada: el apartado 2.7 decía que LapsoWork atiende a empresas de 10 a 200 empleados. La página de precios de este lote dice «tarifas para un mínimo de 40 empleados», por lo que la ficha de LapsoWork debe corregirse. Los precios de MyControlHR de la primera pasada quedan confirmados por capturas de este lote.
 
-Lectura para Kanten: la franja de precio por usuario ya es estrecha entre tres proveedores de control horario básico (entre 1 € y 4,75 €), y un mínimo de 40 empleados o de 15 empleados es una barrera de entrada para micropymes. Esta tabla no decide el precio de Kanten, que es decisión del propietario.
+Lectura para OpskrOn: la franja de precio por usuario ya es estrecha entre tres proveedores de control horario básico (entre 1 € y 4,75 €), y un mínimo de 40 empleados o de 15 empleados es una barrera de entrada para micropymes. Esta tabla no decide el precio de OpskrOn, que es decisión del propietario.
 
 ## 5. Funciones nuevas o parciales frente a la primera pasada
 
@@ -153,7 +153,7 @@ La primera pasada tiene una lista de 22 funciones candidatas en su apartado 4. E
 6. **Descansos computables o no computables** según el tipo de pausa (MyControlHR). Nueva, de tamaño pequeño.
 7. **Varias empresas o filiales dentro de un mismo cliente**, con identificador fiscal local, zona horaria y calendario por país (MyControlHR, Sesame en 13 países). Nueva. Obliga a decidir si la unidad de multi-tenancy es el cliente o la compañía.
 8. **Canal de fichaje o aviso por WhatsApp** (Sesame, MyControlHR). Nueva. Requiere revisar consentimiento y las condiciones de la plataforma de mensajería.
-9. **Fichaje desde smartwatch o reloj de presencia Android con GPRS** (Sesame, CheckingPlan). Nueva como método de hardware, fuera del catálogo actual de Kanten.
+9. **Fichaje desde smartwatch o reloj de presencia Android con GPRS** (Sesame, CheckingPlan). Nueva como método de hardware, fuera del catálogo actual de OpskrOn.
 10. **Foto aleatoria o firma al fichar para confirmar la identidad** (Skello). Nueva. Una foto que se compara con una referencia puede entrar en el tratamiento de datos biométricos, por lo que requiere decisión legal antes de usarla.
 11. **Cámara térmica y control sanitario de acceso** (CheckingPlan, módulo AAC). Nueva. Trata datos de salud y no debe construirse sin decisión legal.
 12. **Protocolo disparado por evento**: positivo térmico, aviso, lista de comprobación e informe al backoffice (CheckingPlan). Nueva como flujo. Parcial como lista de comprobación, ya presente en la primera pasada.
@@ -161,7 +161,7 @@ La primera pasada tiene una lista de 22 funciones candidatas en su apartado 4. E
 14. **Permisos de apertura por franja horaria y por zona** (CheckingPlan, MyControlHR). Parcial: el check-in de accesos ya es un módulo con feature flag en `CLAUDE.md`.
 15. **Fichaje habilitado por canal y por persona** (interruptores de app móvil y de web en MyControlHR). Nueva como configuración de la política de presencia por trabajador, y encaja con la política de métodos aceptados del tenant.
 16. **Historial de cambios visible para el trabajador** con qué, quién y cuándo (MyControlHR, Sesame). Parcial: la trazabilidad inmutable existe en Veritas, pero la vista del trabajador no está en el alcance.
-17. **Firma biométrica desde el móvil en el gestor documental** (LapsoWork). Parcial: Kanten prevé actas firmadas y firma táctil en PDA.
+17. **Firma biométrica desde el móvil en el gestor documental** (LapsoWork). Parcial: OpskrOn prevé actas firmadas y firma táctil en PDA.
 18. **Conector MCP para asistentes de IA** que consulta datos reales de la empresa desde Claude o ChatGPT (Sesame). Nueva. Requiere revisión de la política de IA antes de considerarla, porque expone datos del cliente a un asistente externo.
 19. **Creación de apps sin código por el propio cliente** (Sesame Studio). Nueva y de prioridad baja, porque se sale del alcance modular.
 20. **Riesgo de burnout y monitorización de productividad con IA** (Sesame por equipo, LapsoWork en su proyecto de I+D). Nueva en el catálogo de competidores, pero contraria a la política «IA que no evalúa personas». No debe considerarse sin una revisión de esa política.
@@ -177,20 +177,20 @@ Los patrones describen comportamiento y no copian el diseño visual. Los numerad
 3. **Revisión antes de guardar** en un alta desde archivo: la lista de equipos y empleados extraída se muestra y se corrige antes de importarla (Shiftbase, IMG_4834 a 4836). Es coherente con que una salida de IA no altere la evidencia.
 4. **Aviso de datos sensibles en la carga de archivos** junto al campo de subida, con ejemplos de lo que no conviene subir (Shiftbase, IMG_4834). Útil para documentos de L1 y para el gestor documental.
 5. **Interruptores por canal y por persona** con el estado visible tras guardar: la tarjeta muestra «Habilitado» o «Deshabilitado» por canal (MyControlHR, IMG_4918). Permite que la política de presencia del tenant se vea en la ficha del trabajador.
-6. **Sección «Lo que no hace»** en la página de producto y en la ayuda (MyControlHR, IMG_4916). Dice con claridad qué no cubre la herramienta, y encaja con que Kanten no certifica cumplimiento legal.
+6. **Sección «Lo que no hace»** en la página de producto y en la ayuda (MyControlHR, IMG_4916). Dice con claridad qué no cubre la herramienta, y encaja con que OpskrOn no certifica cumplimiento legal.
 7. **Guía contextual enlazada desde cada ajuste** con la forma «Guía: … →» (MyControlHR, IMG_4918 y 4924). Si las guías se guardan en el dispositivo, funcionan sin red.
 8. **Consentimiento sin bloqueo y con rechazo por defecto** (Click, IMG_4932). Se toma como referencia para la PWA, que debe cargar sin pasar por el banner. El banner de Skello, con «Aceptar todo» y «No aceptar» en el mismo peso, no es referencia.
-9. **Registro de cambios en cada corrección** con la frase «qué, quién y cuándo» (MyControlHR, Sesame). Coincide con la corrección verificada de Kanten, siempre que la vista del trabajador sea de solo lectura.
+9. **Registro de cambios en cada corrección** con la frase «qué, quién y cuándo» (MyControlHR, Sesame). Coincide con la corrección verificada de OpskrOn, siempre que la vista del trabajador sea de solo lectura.
 10. **Consultas de la política de IA dentro de la app** (Sesame Intelligence, IMG_4889). Se anota como patrón de producto, sin decisión, porque su alcance depende de la política de IA.
 
 ## 7. Afirmaciones de cumplimiento y riesgos de política
 
-- Shiftbase avisa de que el archivo subido se envía a un proveedor de IA (V). Para Kanten, la decisión sobre procesador, datos que salen del tenant y el aviso al usuario queda pendiente de la nota de diseño de la capa de IA.
+- Shiftbase avisa de que el archivo subido se envía a un proveedor de IA (V). Para OpskrOn, la decisión sobre procesador, datos que salen del tenant y el aviso al usuario queda pendiente de la nota de diseño de la capa de IA.
 - LapsoWork describe en su proyecto de I+D la monitorización de productividad, el análisis de estrés y los algoritmos de predicción sobre los flujos de trabajo (V el texto del proyecto). Sesame ofrece riesgo de burnout por equipo. Ambas son funciones de evaluación de personas que la política «IA que no evalúa personas» excluye. Conviene registrar la diferencia en la ficha de competidores.
 - Skello y CheckingPlan ofrecen verificación por foto o reconocimiento facial, y CheckingPlan añade cámaras térmicas. Son datos biométricos o de salud y requieren análisis jurídico antes de cualquier diseño, lo que se prepara después de construir según `CLAUDE.md`.
-- Sesame afirma en su página que el decreto de fichaje digital sigue sin aprobarse a noviembre de 2026 y cita multas de 751 a 7.500 €. Son afirmaciones NV. No deben reutilizarse en materiales de Kanten sin comprobación en fuente oficial.
+- Sesame afirma en su página que el decreto de fichaje digital sigue sin aprobarse a noviembre de 2026 y cita multas de 751 a 7.500 €. Son afirmaciones NV. No deben reutilizarse en materiales de OpskrOn sin comprobación en fuente oficial.
 - Varias páginas citan ISO 27001, ENS, RGPD o cumplimiento de RDL 8/2019. Son NV y ninguna captura prueba una certificación.
-- Los pies de LapsoWork y MyControlHR declaran servidores en España o en la UE (NV). Kanten no debe usar esas declaraciones como referencia sin verificar.
+- Los pies de LapsoWork y MyControlHR declaran servidores en España o en la UE (NV). OpskrOn no debe usar esas declaraciones como referencia sin verificar.
 - Canales de denuncias: CheckingPlan (enlace «Canal Ético») y Sesame (canal de denuncias interno) aparecen en sus pies (V). LapsoWork lo vende como add-on de pago.
 
 ## 8. Duplicados probables

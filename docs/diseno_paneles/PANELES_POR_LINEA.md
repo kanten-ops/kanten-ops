@@ -1,6 +1,6 @@
 # Paneles de control por línea: panel base común y vistas de L1 a L6
 
-Versión 0.1, borrador para revisión del propietario, 25 de noviembre de 2026. Es un documento de diseño: no contiene código de aplicación ni construye nada. Todo lo propuesto es **[NV]** o **[por definir]**. La marca **[V]** significa que el dato se leyó en el archivo del repositorio que se cita, y no valida el diseño que describe. **[R]** es una fuente secundaria o un documento interno que declara haber leído la norma o la biblioteca. Los datos de las maquetas son sintéticos y llevan la etiqueta de ejemplo. El nombre Kanten Ops es provisional y se lee de `marca.config.json` **[V]**.
+Versión 0.1, borrador para revisión del propietario, 25 de noviembre de 2026. Es un documento de diseño: no contiene código de aplicación ni construye nada. Todo lo propuesto es **[NV]** o **[por definir]**. La marca **[V]** significa que el dato se leyó en el archivo del repositorio que se cita, y no valida el diseño que describe. **[R]** es una fuente secundaria o un documento interno que declara haber leído la norma o la biblioteca. Los datos de las maquetas son sintéticos y llevan la etiqueta de ejemplo. El nombre OpskrOn es provisional y se lee de `marca.config.json` **[V]**.
 
 ## 1. Resumen de una página
 
@@ -53,7 +53,7 @@ La maqueta 01 muestra el panel base con L1 y L2 activas. Las capas de marca ayud
 
 **Filtros.** Sede, zona y periodo (hoy, turno, semana, mes, rango) **[NV]**. Solo estrechan lo que el rol ya puede ver, porque el aislamiento lo impone el servidor con RLS y el `tenant_id` sale del claim firmado **[V, CLAUDE.md sección 4]**. Viajan en la dirección de la página, de modo que una vista se puede compartir con otra persona del mismo rol, patrón que usa el starter de Kiranism **[R, N_plantillas]**. Por defecto el supervisor ve su sede y su zona.
 
-**Indicador de integridad.** Tres estados: íntegro con hora de verificación, verificación pendiente y fallo. El fallo se pinta de alerta, avisa al administrador y a Kanten y enlaza al verificador. El libro es de solo inserción y su hash se calcula en el servidor **[V, CLAUDE.md sección 5]**.
+**Indicador de integridad.** Tres estados: íntegro con hora de verificación, verificación pendiente y fallo. El fallo se pinta de alerta, avisa al administrador y a OpskrOn y enlaza al verificador. El libro es de solo inserción y su hash se calcula en el servidor **[V, CLAUDE.md sección 5]**.
 
 **Estado de dispositivos y sincronización.** Terminales activos de los registrados, cola local pendiente, terminales sin envío reciente y revocados. En la fase 1 la revocación y el borrado local se gestionan desde el panel del administrador **[V, PLAN_FASE_1]**.
 
@@ -172,7 +172,7 @@ Cada línea aporta widgets a un catálogo común y un panel de inicio por defect
 
 **Configurable.** Plantillas, prioridades, objetivos de plazo, quién resuelve conflictos y los widgets visibles. **No configurable.** El bloqueo de paso de seguridad sin foto, el bloqueo sin cualificación vigente, la huella de manuales y que nadie reabre una orden cerrada.
 
-**Riesgos legales visibles.** El acta lleva firma electrónica simple, que puede impugnarse, y nunca muestra precios ni totales **[V, docs 02 y 06 de L3]**. Las fichas de dosis las carga y valida el cliente, y Kanten no decide quién cumple una cualificación como la del riesgo eléctrico **[R, doc 06 de L3]**. Las fotos no deben incluir personas, y esa política va visible en la tarjeta de foto.
+**Riesgos legales visibles.** El acta lleva firma electrónica simple, que puede impugnarse, y nunca muestra precios ni totales **[V, docs 02 y 06 de L3]**. Las fichas de dosis las carga y valida el cliente, y OpskrOn no decide quién cumple una cualificación como la del riesgo eléctrico **[R, doc 06 de L3]**. Las fotos no deben incluir personas, y esa política va visible en la tarjeta de foto.
 
 ### 4.4 L4 Turnos y cuadrantes
 
@@ -238,7 +238,7 @@ Cada línea aporta widgets a un catálogo común y un panel de inicio por defect
 
 **Configurable.** Modos activados, duraciones, intervalos, cadena de escalado y simulacros, dentro de límites que cada nivel solo puede endurecer. **No configurable.** El mínimo de dos canales y dos personas verificadas, el canario, el acuse humano y la ausencia de aviso de caída **[V, doc 02 de L6 sección 6]**.
 
-**Riesgos legales visibles.** La Ley 5/2014, en sus artículos 5.1.g, 5.2 y 47, reserva a empresas de seguridad privada la recepción y verificación de señales de alarma, y el producto decide que Kanten nunca recibe, verifica ni transmite alertas ni avisa al 112 **[R, doc 06 de L6]**. El panel lo refleja con un banner fijo, con enlaces de marcación que el responsable ejecuta y con la prohibición de rótulos como "protegido" o "garantizado", porque la presentación y las instrucciones cuentan en la valoración del defecto del producto **[R, Directiva 2024/2853, doc 06 de L6]**. El superadministrador no ve contenido de alertas ni datos de trabajadores, ni siquiera por configuración. Nada de esto es asesoramiento legal: un abogado debe revisarlo antes de activar la línea.
+**Riesgos legales visibles.** La Ley 5/2014, en sus artículos 5.1.g, 5.2 y 47, reserva a empresas de seguridad privada la recepción y verificación de señales de alarma, y el producto decide que OpskrOn nunca recibe, verifica ni transmite alertas ni avisa al 112 **[R, doc 06 de L6]**. El panel lo refleja con un banner fijo, con enlaces de marcación que el responsable ejecuta y con la prohibición de rótulos como "protegido" o "garantizado", porque la presentación y las instrucciones cuentan en la valoración del defecto del producto **[R, Directiva 2024/2853, doc 06 de L6]**. El superadministrador no ve contenido de alertas ni datos de trabajadores, ni siquiera por configuración. Nada de esto es asesoramiento legal: un abogado debe revisarlo antes de activar la línea.
 
 ## 5. Configuración y capacidad de cambio
 
@@ -248,7 +248,7 @@ La regla de CLAUDE.md es configuración en tres niveles, plataforma, tenant y ce
 
 | Nivel | Quién lo cambia | Qué contiene |
 |---|---|---|
-| Estándar de plataforma | Kanten, con aprobación de un segundo superadministrador **[V, doc 02 de L4]** | Catálogo de widgets, distribuciones por defecto por rol y línea, suelos (widgets bloqueados), tema por defecto, textos |
+| Estándar de plataforma | OpskrOn, con aprobación de un segundo superadministrador **[V, doc 02 de L4]** | Catálogo de widgets, distribuciones por defecto por rol y línea, suelos (widgets bloqueados), tema por defecto, textos |
 | Ajustes del tenant | Administrador del tenant | Distribución por rol, qué bloquea para los centros, tema de marca, qué delega, vistas compartibles |
 | Ajustes por centro | Administrador del tenant o del centro si se le delega | Orden, visibilidad y tamaño dentro de lo no bloqueado, filtros por defecto, umbrales delegados |
 
@@ -417,7 +417,7 @@ El orden es propuesta **[NV]** y cada puerta es **[por definir]**, salvo la que 
 6. **Qué ve el cliente final en subcontratas y centros con varias empresas.** Depende de la decisión de tenants federados que L1 deja abierta **[V, doc 02 de L1, decisión 9]**.
 7. **Alcance sin red del panel del supervisor.** Recomendación: abrir con la última copia y mostrar su edad.
 8. **Tope de widgets por panel y presupuesto de tiempo real.** Cada widget en vivo consume parte del canal por tenant **[R, N_plantillas]**.
-9. **Si el fallo del evaluador de L2 se muestra como Crítica al tenant** o solo a Kanten, que es lo que hoy describe el documento de L2 como señal interna.
+9. **Si el fallo del evaluador de L2 se muestra como Crítica al tenant** o solo a OpskrOn, que es lo que hoy describe el documento de L2 como señal interna.
 10. **Orden de las líneas tras la fase 1** y si L6 se construye. Recomendación: L2 y L3, luego L4 y L5, L6 al final y condicionada.
 11. **Qué parte del tema puede cambiar el cliente.** Recomendación: marca y primario sí, urgencias no.
 12. **Si el nombre del producto aparece en el panel del cliente o solo su marca**, dado que el nombre sigue sin comprobar **[R, descripción ampliada]**.

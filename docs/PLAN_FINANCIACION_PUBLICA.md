@@ -6,18 +6,18 @@ Creado el 29-11-2026 a partir de una captura de la web de LapsoWork aportada por
 
 ## 1. Qué muestra la captura (V, captura del propietario)
 
-La página de financiación de LapsoWork presenta tres actuaciones: un proyecto de I+D+i cofinanciado por la Unión Europea (FEDER) con presupuesto de 85.000 € y ayuda de 68.000 €, el programa Xpande Digital de una Cámara de Comercio con inversión de 5.350 € y ayuda de 4.547,50 €, y el programa GoToMarket de la Junta de Extremadura. Lo relevante para Kanten: un competidor directo usa la financiación pública como argumento de confianza y como palanca de caja. La misma web, según el resumen de terceros (R), ofrece el plan básico a 2 € por empleado y mes y el avanzado a 3,50 €, con 30 días de prueba y sin permanencia, y declara ENS de nivel medio e ISO 9001 (declaraciones propias, NV). Eso baja otra vez el suelo de precios que tenía el estudio de estrategia (Sesame desde 5,25 €) y obliga a que la oferta base de Kanten compita por evidencia verificable y trabajo sin red, no por precio.
+La página de financiación de LapsoWork presenta tres actuaciones: un proyecto de I+D+i cofinanciado por la Unión Europea (FEDER) con presupuesto de 85.000 € y ayuda de 68.000 €, el programa Xpande Digital de una Cámara de Comercio con inversión de 5.350 € y ayuda de 4.547,50 €, y el programa GoToMarket de la Junta de Extremadura. Lo relevante para OpskrOn: un competidor directo usa la financiación pública como argumento de confianza y como palanca de caja. La misma web, según el resumen de terceros (R), ofrece el plan básico a 2 € por empleado y mes y el avanzado a 3,50 €, con 30 días de prueba y sin permanencia, y declara ENS de nivel medio e ISO 9001 (declaraciones propias, NV). Eso baja otra vez el suelo de precios que tenía el estudio de estrategia (Sesame desde 5,25 €) y obliga a que la oferta base de OpskrOn compita por evidencia verificable y trabajo sin red, no por precio.
 
 ## 2. Líneas candidatas (todas R o NV hasta leer la convocatoria)
 
-| Línea | Qué es | Encaje con Kanten | Marca |
+| Línea | Qué es | Encaje con OpskrOn | Marca |
 |---|---|---|---|
 | I+D+i empresarial cofinanciada con FEDER en Andalucía | Ayuda a un proyecto de investigación con reto técnico, en torno al 80 % de gastos elegibles en el ejemplo de LapsoWork | Posible si el proyecto tiene incertidumbre técnica real y la empresa tiene alta en Andalucía | NV |
-| Xpande Digital (Cámaras de Comercio) | Internacionalización digital, ayuda pequeña, convocatoria 2026 cerrada según el resumen | Solo si Kanten vende fuera de España | NV |
+| Xpande Digital (Cámaras de Comercio) | Internacionalización digital, ayuda pequeña, convocatoria 2026 cerrada según el resumen | Solo si OpskrOn vende fuera de España | NV |
 | GoToMarket (Junta de Extremadura) | Regional de Extremadura | No encaja por territorio | R |
 | NEOTEC (CDTI) | Empresas tecnológicas jóvenes | Convocatoria 2026 cerró el 14-05-2026; la ayuda cubre el 85 % con tope de 325.000 €; el capital mínimo de 20.000 € que citaba una fuente no consta en el texto leído | V extractos oficiales, 29-11 |
 | ENISA | Préstamos participativos | Préstamo general de 25.000 a 1.500.000 €, con fondos propios iguales al importe (no el 50 % que decía una fuente); «Jóvenes Emprendedores» no aparece en enisa.es; la certificación de empresa emergente es gratuita y solo para sociedades | V enisa.es, 29-11 |
-| Kit Digital | Digitalización para pymes clientes, no financia a Kanten | El agente digitalizador necesita 100.000 € de facturación y el control de presencia no está entre las diez categorías del Anexo IV; no hay convocatoria de 2026 en el BOE leído. Vía de comprador posible con la categoría de gestión de procesos, a confirmar | V bases ETD/1498/2021, 29-11 |
+| Kit Digital | Digitalización para pymes clientes, no financia a OpskrOn | El agente digitalizador necesita 100.000 € de facturación y el control de presencia no está entre las diez categorías del Anexo IV; no hay convocatoria de 2026 en el BOE leído. Vía de comprador posible con la categoría de gestión de procesos, a confirmar | V bases ETD/1498/2021, 29-11 |
 
 ## 3. Requisitos que casi seguro aplican (R, a confirmar en cada convocatoria)
 
@@ -25,7 +25,7 @@ Empresa o autónomo con alta y al corriente con Hacienda y Seguridad Social; pro
 
 ## 4. Cómo plantear el proyecto (consejo)
 
-El enfoque de LapsoWork (IA aplicada al estrés y al bienestar) **no es copiable**: la política de Kanten es que la IA no evalúa personas. El reto técnico propio de Kanten, que hay que contrastar con el texto de la convocatoria, es la evidencia de presencia verificable por un tercero con resiliencia sin red: cadena de integridad en el servidor con reconciliación de eventos creados offline en varios dispositivos, supresión de datos personales por destrucción de clave sin romper las huellas, verificación criptográfica de etiquetas NFC con contador y reglas versionadas como datos con herencia no delegable. Son incertidumbres técnicas reales, ya documentadas en los informes de las subetapas. Título provisional: «Evidencia verificable de presencia con resiliencia sin conexión y protección de datos por diseño».
+El enfoque de LapsoWork (IA aplicada al estrés y al bienestar) **no es copiable**: la política de OpskrOn es que la IA no evalúa personas. El reto técnico propio de OpskrOn, que hay que contrastar con el texto de la convocatoria, es la evidencia de presencia verificable por un tercero con resiliencia sin red: cadena de integridad en el servidor con reconciliación de eventos creados offline en varios dispositivos, supresión de datos personales por destrucción de clave sin romper las huellas, verificación criptográfica de etiquetas NFC con contador y reglas versionadas como datos con herencia no delegable. Son incertidumbres técnicas reales, ya documentadas en los informes de las subetapas. Título provisional: «Evidencia verificable de presencia con resiliencia sin conexión y protección de datos por diseño».
 
 ## 5. Qué se puede reclamar y qué no (consejo, a confirmar)
 
@@ -52,8 +52,8 @@ Se puede desarrollar todo, y no es ilegal. Lo que no se puede es presentar como 
 
 ## 9. Observaciones de la web de LapsoWork (capturas del propietario, 29-11-2026, V en la captura)
 
-- Su proyecto cofinanciado incluye técnicas de **seudonimización** y algoritmos de IA aplicados al entorno laboral. La seudonimización también es pieza central de Kanten, de modo que hay un ángulo técnico común, pero la parte de IA sobre bienestar no entra en la política de Kanten.
-- Ofrecen ocho módulos (control horario, vacaciones y ausencias, reparto de nóminas, gestor documental, turnos, teletrabajo con geolocalización opcional, app iOS y Android) y un **canal de denuncias** (Ley 2/2023, obligatorio a partir de 50 empleados) como complemento de pago a 299,99 € al año. Es una oportunidad de módulo que Kanten no tiene en el alcance y que su libro inmutable resolvería bien (idea, sin decidir).
+- Su proyecto cofinanciado incluye técnicas de **seudonimización** y algoritmos de IA aplicados al entorno laboral. La seudonimización también es pieza central de OpskrOn, de modo que hay un ángulo técnico común, pero la parte de IA sobre bienestar no entra en la política de OpskrOn.
+- Ofrecen ocho módulos (control horario, vacaciones y ausencias, reparto de nóminas, gestor documental, turnos, teletrabajo con geolocalización opcional, app iOS y Android) y un **canal de denuncias** (Ley 2/2023, obligatorio a partir de 50 empleados) como complemento de pago a 299,99 € al año. Es una oportunidad de módulo que OpskrOn no tiene en el alcance y que su libro inmutable resolvería bien (idea, sin decidir).
 - Su pie de página invita a «preguntar a la IA» con enlaces a ChatGPT, Perplexity, Claude y Google: posicionamiento para buscadores de IA. Se anota para el plan del sitio web.
 - La escala del proyecto financiado es de unos 85.000 € de presupuesto y 9 meses, como referencia de tamaño para el nuestro.
 
@@ -65,7 +65,7 @@ Según una búsqueda web, la línea andaluza de I+D+i empresarial la gestiona la
 
 Véase `descubrimiento/R_andalucia_trade_idi.md`. Corrige la búsqueda de la sección 10: las bases son el Decreto 114/2024 (BOJA 120, 21-06-2024) y no una orden; la intensidad leída es del 45 % para micro y pequeña empresa que presenta sola y del 50 % en agrupación (el 75 % no aparece en ninguna fuente leída); la ventanilla se amplió hasta el 30-06-2026 y ya cerró, de modo que hoy no hay convocatoria abierta. Quedan anunciadas, sin publicación localizada, una línea no competitiva de 18 M€ y una competitiva de 70 M€. Requisitos: solo sociedad mercantil, cooperativa o sociedad laboral (los autónomos quedan excluidos); establecimiento en Andalucía; presupuesto mínimo de 30.000 € y hasta 400.000 € de ayuda; máximo 2 años; solo se subvenciona personal con contrato y alta en la Seguridad Social a tarifa fija por hora más un 15 % de costes indirectos, y la investigación contractual, sin equipos, materiales ni amortización; pago único tras justificar, sin anticipo, con fondo de maniobra del 20 %; memoria oficial de hasta 70 páginas con evaluación externa. La solicitud va antes del inicio de los trabajos y no se financia lo ya hecho.
 
-**Consecuencias para Kanten.** Hace falta constituir una sociedad antes de solicitar y contratar personal para que haya gasto subvencionable, de modo que el calendario es entidad, plantilla y después solicitud. Como el pago llega al final y sin anticipo, el proyecto necesita caja propia o un préstamo puente.
+**Consecuencias para OpskrOn.** Hace falta constituir una sociedad antes de solicitar y contratar personal para que haya gasto subvencionable, de modo que el calendario es entidad, plantilla y después solicitud. Como el pago llega al final y sin anticipo, el proyecto necesita caja propia o un préstamo puente.
 
 ## 12. Apoyos andaluces que no exigen capital (lectura del 29-11-2026)
 

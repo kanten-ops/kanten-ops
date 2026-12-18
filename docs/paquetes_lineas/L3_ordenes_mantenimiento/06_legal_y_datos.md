@@ -1,12 +1,12 @@
 # L3, legal y datos
 
-Versión 0.2, 24 de noviembre de 2026. Este documento solo marca y resume, con su fuente, los puntos legales que afectan a L3. No es asesoramiento jurídico ni concluye qué debe hacer ningún cliente ni Kanten. Cada fila indica qué dice la fuente, si se leyó (V), si procede de otro documento o de una fuente secundaria (R) o si no se pudo contrastar (NV), y qué dato de producto toca. Los textos del BOE se leyeron el 21 de noviembre de 2026 en la versión del diario oficial; las consolidadas pueden incluir modificaciones posteriores que no se compararon.
+Versión 0.2, 24 de noviembre de 2026. Este documento solo marca y resume, con su fuente, los puntos legales que afectan a L3. No es asesoramiento jurídico ni concluye qué debe hacer ningún cliente ni OpskrOn. Cada fila indica qué dice la fuente, si se leyó (V), si procede de otro documento o de una fuente secundaria (R) o si no se pudo contrastar (NV), y qué dato de producto toca. Los textos del BOE se leyeron el 21 de noviembre de 2026 en la versión del diario oficial; las consolidadas pueden incluir modificaciones posteriores que no se compararon.
 
 ## 1. Protección de datos
 
 | Tema | Qué dice la fuente | Fuente | Marca | Dato de producto |
 |---|---|---|---|---|
-| Papeles, conservación y supresión | El cliente es responsable y Kanten encargado, con contrato y subencargados; se conserva el tiempo necesario y se suprime cuando procede | Reglamento (UE) 2016/679, artículos 5, 17, 28 y 32, citados en el plan; texto no abierto | NV | Contrato de encargo y retención por categoría |
+| Papeles, conservación y supresión | El cliente es responsable y OpskrOn encargado, con contrato y subencargados; se conserva el tiempo necesario y se suprime cuando procede | Reglamento (UE) 2016/679, artículos 5, 17, 28 y 32, citados en el plan; texto no abierto | NV | Contrato de encargo y retención por categoría |
 | Bloqueo de datos | Al rectificar o suprimir, el responsable bloquea los datos (reserva sin tratamiento ni visualización, salvo para jueces, Fiscalía o administraciones) durante la prescripción de responsabilidades y luego los destruye | LOPDGDD, artículo 32, BOE-A-2018-16673 | V | El borrado pasa por un estado "bloqueado" |
 | Dispositivos digitales | El empleador fija criterios de uso de los dispositivos que da al trabajador, con participación de los representantes | LOPDGDD, artículo 87 | V | Alternativa al móvil personal y política de uso aceptable |
 | Geolocalización laboral | Admitida para el control laboral con información previa, expresa, clara e inequívoca a trabajadores y representantes y con los derechos de acceso, rectificación, limitación y supresión | LOPDGDD, artículo 90 | V | Posición solo en el evento; la información previa es del cliente |

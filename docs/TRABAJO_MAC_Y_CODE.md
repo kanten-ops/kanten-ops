@@ -19,14 +19,14 @@ El Mac **no edita código del repositorio**. Solo hace `git pull` para traer lo 
 ```
 ~/Proyectos/
 ├── kanten-ops/                   El repositorio. No se mueve ni se renombra.
-└── _kanten-materiales/           Fuera de git. Solo para el propietario.
+└── _ops-materiales/           Fuera de git. Solo para el propietario.
     ├── resultados-moviles/       Capturas y tablas de la prueba en teléfonos
     ├── revision-humana/          Contacto y papeles del revisor técnico
     ├── hardware/                 Fotos, presupuestos y fichas descargadas
     └── capturas/                 Pantallazos para enseñar a Code
 ```
 
-Crear las de materiales: `mkdir -p ~/Proyectos/_kanten-materiales/{resultados-moviles,revision-humana,hardware,capturas}`. Abrir en Finder: `open ~/Proyectos`. Para tenerlas en la barra lateral, arrastrar la carpeta `Proyectos` a la barra lateral izquierda del Finder.
+Crear las de materiales: `mkdir -p ~/Proyectos/_ops-materiales/{resultados-moviles,revision-humana,hardware,capturas}`. Abrir en Finder: `open ~/Proyectos`. Para tenerlas en la barra lateral, arrastrar la carpeta `Proyectos` a la barra lateral izquierda del Finder.
 
 ## Disco SSD externo
 

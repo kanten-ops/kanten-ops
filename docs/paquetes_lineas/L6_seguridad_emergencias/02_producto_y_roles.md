@@ -29,7 +29,7 @@ Para sesiones largas, la política define un intervalo (propuesta de partida de 
 
 Visible en la pantalla de sesión activa y accesible desde la pantalla de bloqueo cuando el sistema operativo lo permita. Para evitar pulsaciones accidentales requiere una pulsación sostenida de 2 segundos y abre una cuenta atrás de 10 segundos con «Cancelar» (ambas cifras **NV**, configurables). Pasada la cuenta atrás, el SOS se envía a la cadena como alerta de prioridad máxima, sin preaviso al trabajador.
 
-Dos decisiones deliberadas. Primera, **no hay ruta corta al 112 dentro del producto**: la pantalla incluye un botón «Llamar al 112» que abre el marcador del teléfono, porque la llamada es del trabajador y no de Kanten. Segunda, la cancelación durante el SOS exige el mismo factor que la apertura de sesión del dispositivo (passkey o PIN local), y existe un **código de coacción opcional**: un PIN distinto que parece cancelar pero mantiene la alerta y la marca como «cancelación bajo coacción». Se propone como mitigación del abuso descrito en `03_datos_y_seguridad.md` y requiere decisión del cliente.
+Dos decisiones deliberadas. Primera, **no hay ruta corta al 112 dentro del producto**: la pantalla incluye un botón «Llamar al 112» que abre el marcador del teléfono, porque la llamada es del trabajador y no de OpskrOn. Segunda, la cancelación durante el SOS exige el mismo factor que la apertura de sesión del dispositivo (passkey o PIN local), y existe un **código de coacción opcional**: un PIN distinto que parece cancelar pero mantiene la alerta y la marca como «cancelación bajo coacción». Se propone como mitigación del abuso descrito en `03_datos_y_seguridad.md` y requiere decisión del cliente.
 
 ### 2.4 Aviso de caída: modo reservado
 
@@ -66,7 +66,7 @@ Cuatro puntos que merecen precisión.
 
 * **Los canales de un mismo paso van en paralelo**, no en cascada, porque cada segundo de espera de un canal fallido es un segundo perdido.
 * **Acuse y asunción son dos cosas.** «Acuso» dice «lo he visto». «Asumo» dice «yo me encargo». La cadena para solo con una asunción. Un acuse sin asunción en un plazo configurable reanuda el escalado, porque un responsable que ve y no actúa es un modo de fallo.
-* **Kanten no es responsable de emergencias.** Cuando una alerta queda sin atender, la plataforma avisa a los administradores y responsables del cliente. Kanten recibe solo telemetría técnica de entrega, para soporte, y no actúa sobre la alerta.
+* **OpskrOn no es responsable de emergencias.** Cuando una alerta queda sin atender, la plataforma avisa a los administradores y responsables del cliente. OpskrOn recibe solo telemetría técnica de entrega, para soporte, y no actúa sobre la alerta.
 * **El 112 lo decide una persona.** La pantalla del responsable ofrece «Llamar al trabajador» y «Llamar al 112», ambas como enlaces de marcación del teléfono del responsable. El producto no marca ni transmite nada a los servicios de emergencia.
 
 ## 5. Flujos por rol y pantallas
@@ -121,7 +121,7 @@ Las reglas se guardan como datos versionados, nunca como código. Cada versión 
 
 | Nivel | Quién lo fija | Qué define | Ejemplo |
 |---|---|---|---|
-| Plataforma | Kanten | Plantilla estándar: todos los modos apagados, límites máximos y mínimos, canales admitidos, mínimos de seguridad (dos canales, dos personas, canario) | La política estándar no puede publicarse con menos de dos canales |
+| Plataforma | OpskrOn | Plantilla estándar: todos los modos apagados, límites máximos y mínimos, canales admitidos, mínimos de seguridad (dos canales, dos personas, canario) | La política estándar no puede publicarse con menos de dos canales |
 | Tenant | Admin del tenant | Modos activados, duraciones, intervalos, tiempos, cadena de escalado base, textos, código de coacción | Inactividad y check in activados, SOS desactivado |
 | Centro o zona | Admin del tenant o del centro | Ajustes locales dentro de los límites del tenant: intervalo más corto en un sótano, ventana sin cobertura declarada, responsables locales | Sala de calderas con check in cada 30 minutos |
 
@@ -158,6 +158,6 @@ Los estados de la aplicación sin red están en `diagramas/estados_sin_red.svg`.
 
 **Casos combinados.** Varias empresas con trabajadores solitarios en un mismo centro generan cadenas cruzadas. Cada empresa define su cadena con sus responsables, y el tenant del cliente final ve el estado agregado sin datos personales ajenos. La coordinación de actividades empresariales del art. 24 de la Ley 31/1995 **[V]** sigue siendo del cliente.
 
-## 9. Lo que L6 usa del resto de Kanten
+## 9. Lo que L6 usa del resto de OpskrOn
 
 L6 se apoya en la presencia (L1) para conocer sede y zona, en el registro de dispositivos y el Kill Switch, en el libro de eventos de solo inserción y en los roles del marco. Revocar un dispositivo con una sesión activa abre una alerta de «dispositivo revocado durante sesión».

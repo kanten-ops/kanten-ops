@@ -1,6 +1,6 @@
 # Síntesis de las capturas de la competencia (29-11-2026)
 
-Reúne las seis notas `O_evidencias_capturas_drive.md` y `O_evidencias_capturas_drive_parte_1.md` a `parte_5.md`, que cubren los 341 archivos de la carpeta de Drive «Evidencias Kanten» (32 PDF de páginas web, 66 imágenes en la primera pasada y 275 en la segunda). Las lecturas se basan en el texto que Drive extrae de cada imagen, no en la inspección visual, y cubren rótulos y datos, no diseño ni color. V es lo que se ve en la captura; las declaraciones de las empresas (clientes, certificaciones, ahorros) son NV. Lo que sigue en recomendaciones es consejo, no regla, y las decisiones de alcance son del propietario.
+Reúne las seis notas `O_evidencias_capturas_drive.md` y `O_evidencias_capturas_drive_parte_1.md` a `parte_5.md`, que cubren los 341 archivos de la carpeta de Drive «Evidencias OpskrOn» (32 PDF de páginas web, 66 imágenes en la primera pasada y 275 en la segunda). Las lecturas se basan en el texto que Drive extrae de cada imagen, no en la inspección visual, y cubren rótulos y datos, no diseño ni color. V es lo que se ve en la captura; las declaraciones de las empresas (clientes, certificaciones, ahorros) son NV. Lo que sigue en recomendaciones es consejo, no regla, y las decisiones de alcance son del propietario.
 
 ## 1. Competidores con material propio
 

@@ -1,12 +1,12 @@
-# Plan del sitio web público de Kanten Ops
+# Plan del sitio web público de OpskrOn
 
 Versión 0.1, borrador para aprobación del propietario, 24 de noviembre de 2026. Incluye la nota de descubrimiento. Este plan no construye ni publica nada: no se ha comprado ni registrado ningún dominio, no se ha creado ningún proyecto ni cuenta y no se ha escrito código. Según la sección 9 de `CLAUDE.md`, el plan se propone, se aprueba y solo entonces se ejecuta. **No es asesoramiento legal.**
 
-**Cómo leer la confianza de los datos.** [V] significa leído en la fuente durante esta preparación. [R] significa fuente secundaria. [NV] significa sin verificar o propuesta propia. [por definir] marca una decisión o una cifra pendiente. Los datos sin marca describen el diseño de Kanten, que sigue en papel, y no un hecho del mundo.
+**Cómo leer la confianza de los datos.** [V] significa leído en la fuente durante esta preparación. [R] significa fuente secundaria. [NV] significa sin verificar o propuesta propia. [por definir] marca una decisión o una cifra pendiente. Los datos sin marca describen el diseño de OpskrOn, que sigue en papel, y no un hecho del mundo.
 
 ## 1. Resumen de una página
 
-**Qué es este sitio.** Es la web pública de Kanten Ops: un escaparate honesto que explica qué será el servicio, cómo se obtiene la evidencia de presencia y de trabajo de campo, qué límites tiene y cómo participar en un piloto. Hoy todo Kanten está en diseño y documentación, sin código, sin producto y sin clientes de pago, y el sitio lo dirá en su primera pantalla. Habla de lo que será y del piloto, nunca de lo que ya existe.
+**Qué es este sitio.** Es la web pública de OpskrOn: un escaparate honesto que explica qué será el servicio, cómo se obtiene la evidencia de presencia y de trabajo de campo, qué límites tiene y cómo participar en un piloto. Hoy todo OpskrOn está en diseño y documentación, sin código, sin producto y sin clientes de pago, y el sitio lo dirá en su primera pantalla. Habla de lo que será y del piloto, nunca de lo que ya existe.
 
 **A quién habla.** Primero a gerentes y supervisores de pymes de servicios de campo, con las empresas de limpieza de varios centros como primer caso. Después al comprador del cliente final, que puede exigir prueba de presencia, y a abogados y asesores que revisarán el producto antes de recomendarlo.
 
@@ -58,7 +58,7 @@ Estas reglas valen para cada texto, imagen y metadato del sitio. Se aplican con 
 2. **No se afirma que la marca esté registrada ni protegida.** Sin símbolos ® ni ™, sin «marca registrada», sin «protegido por». No se ha consultado ningún registro oficial y el encargo al agente de propiedad industrial sigue pendiente.
 3. **No se promete lo que no existe.** Sin clientes, sin producto, sin certificaciones. Los textos usan el futuro y expresiones como «será», «se prevé» y «diseñado». Una banda de estado en Inicio dice que el servicio está en diseño. No hay capturas de un producto que no existe: las maquetas llevan el rótulo «Maqueta ilustrativa».
 4. **No se afirma cumplimiento legal ni certificación.** Prohibido: «cumple el RGPD», «cumple la ley de registro de jornada», «homologado», «certificado», «con validez legal», «ISO 27001». Permitido: «complemento de su evaluación de riesgos» y «el cumplimiento es responsabilidad de la empresa cliente».
-5. **Frase de alcance. Propuesta pendiente de aprobación del propietario [NV]:** «Kanten registra y protege la evidencia de que alguien estuvo en un lugar y realizó una tarea, y hace más difícil falsearla. No verifica la calidad del trabajo, no certifica el cumplimiento de ninguna norma y no sustituye la responsabilidad de la empresa que presta el servicio.» Hasta su aprobación no se publica. Una observación crítica: «protege» y «registra» describen el diseño, no un hecho. Conviene que la frase vaya precedida del aviso de estado o que se redacte en futuro («registrará»). Es una decisión del propietario con el abogado.
+5. **Frase de alcance. Propuesta pendiente de aprobación del propietario [NV]:** «OpskrOn registra y protege la evidencia de que alguien estuvo en un lugar y realizó una tarea, y hace más difícil falsearla. No verifica la calidad del trabajo, no certifica el cumplimiento de ninguna norma y no sustituye la responsabilidad de la empresa que presta el servicio.» Hasta su aprobación no se publica. Una observación crítica: «protege» y «registra» describen el diseño, no un hecho. Conviene que la frase vaya precedida del aviso de estado o que se redacte en futuro («registrará»). Es una decisión del propietario con el abogado.
 6. **Sin precios públicos al arranque**, salvo decisión del propietario. El aviso legal exige informar con claridad del precio solo cuando el servicio haga referencia a precios [V, artículo 10.1.f]. Tampoco hay cifras de ahorro ni de rendimiento.
 7. **Sin fotos de clientes ni datos reales.** Ni logotipos, ni testimonios, ni casos con nombre. Los ejemplos de informe usan datos ficticios y lo dicen. Las imágenes creadas con IA llevan el pie «Imagen de ejemplo creada con IA», pero al arrancar se prefieren los diagramas propios: ya se descartaron imágenes con códigos QR o lectores inventados por el modelo, y una foto de un producto que no existe induce a error.
 8. **Lenguaje sobre evidencia.** Se dice «evidencia de presencia con un nivel de garantía», «el registro es íntegro, no consta alteración posterior» y «objetivos de entrega medidos y publicados». No se dice «inmutable», «infalsificable», «a prueba de fraude», «sin fraude», «libro cualificado», «el primero», «el único» ni «nadie ofrece esto». El panorama competitivo muestra que el funcionamiento sin red, el NFC y el libro encadenado ya los anuncian otros, de modo que no se presentan como exclusivos.
@@ -76,7 +76,7 @@ Estas reglas valen para cada texto, imagen y metadato del sitio. Se aplican con 
 
 ## 4. Mapa del sitio y contenido por página
 
-![Mapa del sitio público propuesto de Kanten Ops](diagramas_sitio/mapa_sitio.svg)
+![Mapa del sitio público propuesto de OpskrOn](diagramas_sitio/mapa_sitio.svg)
 
 El mapa distingue lo que se construye al arrancar de lo que se retrasa. Al arrancar hay seis páginas de contenido y cuatro legales. Las direcciones no contienen el nombre de la marca y llevan el idioma como prefijo, de modo que un cambio de nombre no rompe enlaces.
 
@@ -98,7 +98,7 @@ Cada esquema indica qué dice la página, qué la respalda y qué acción pide. 
 
 ### 4.1 Inicio
 
-**Qué dice.** Una frase de propuesta («evidencia verificable de presencia y de trabajo de campo»), el problema en tres líneas de campo, el recorrido de un toque de placa en cuatro pasos, la banda de estado («en diseño, buscamos pilotos») y el bloque de lo que Kanten no es, con la frase de alcance si se aprueba.
+**Qué dice.** Una frase de propuesta («evidencia verificable de presencia y de trabajo de campo»), el problema en tres líneas de campo, el recorrido de un toque de placa en cuatro pasos, la banda de estado («en diseño, buscamos pilotos») y el bloque de lo que OpskrOn no es, con la frase de alcance si se aprueba.
 **Qué prueba.** El diagrama del recorrido del evento, que ya existe en la descripción ampliada, y la lista de límites. No hay cifras ni logotipos.
 **Qué pide.** Una sola acción, «Ver el programa de pilotos», y un enlace secundario a «Cómo funciona».
 
@@ -128,7 +128,7 @@ Cada esquema indica qué dice la página, qué la respalda y qué acción pide. 
 
 ### 4.6 Seguridad y privacidad
 
-**Qué dice.** En llano y con límites: cómo se separan los datos de cada cliente, cómo se registran los dispositivos y cómo se revocan, qué se guarda y qué no (sin biometría por defecto, sin seguimiento continuo de la posición, posición solo en el instante del evento), qué se hace con las claves y quién es responsable de qué. El cliente es responsable del tratamiento y Kanten encargada, el cliente informa a sus trabajadores y a su representación, y ofrece una alternativa al móvil personal. Termina con «Lo que Kanten no puede garantizar».
+**Qué dice.** En llano y con límites: cómo se separan los datos de cada cliente, cómo se registran los dispositivos y cómo se revocan, qué se guarda y qué no (sin biometría por defecto, sin seguimiento continuo de la posición, posición solo en el instante del evento), qué se hace con las claves y quién es responsable de qué. El cliente es responsable del tratamiento y OpskrOn encargada, el cliente informa a sus trabajadores y a su representación, y ofrece una alternativa al móvil personal. Termina con «Lo que OpskrOn no puede garantizar».
 **Qué prueba.** El mapa de amenazas y las capas de seguridad del diseño. No hay auditoría externa, ni prueba de intrusión, ni certificación, y la página lo dice con esas palabras. ISO 27001 y ENS se planifican y no se anuncian antes de tenerlos.
 **Qué pide.** Escribir para recibir la ficha técnica en una conversación, o solicitar un piloto.
 
@@ -202,12 +202,12 @@ Nada de esta sección se ha comprado ni registrado. Las consultas de dominio se 
 
 | Opción | Estado leído | Riesgo | Puerta |
 |---|---|---|---|
-| kanten.com | Registrado desde el 19 de marzo de 1996, vence el 20 de marzo de 2027, servidores de GoDaddy, última modificación el 28 de febrero de 2026, titular no visible [V] | Un titular con el dominio exacto desde hace treinta años puede tener marca o nombre comercial [NV]. Un acercamiento directo puede encarecer una compra [NV] | El agente identifica al titular y valora una compra por intermediario. No se contacta directamente. No se depende de este dominio |
+| ops.com | Registrado desde el 19 de marzo de 1996, vence el 20 de marzo de 2027, servidores de GoDaddy, última modificación el 28 de febrero de 2026, titular no visible [V] | Un titular con el dominio exacto desde hace treinta años puede tener marca o nombre comercial [NV]. Un acercamiento directo puede encarecer una compra [NV] | El agente identifica al titular y valora una compra por intermediario. No se contacta directamente. No se depende de este dominio |
 | kantenops.com | Registrado el 15 de noviembre de 2026, vence el 15 de noviembre de 2028, servidores de Bluehost [V]. Si lo registró el propietario o un tercero **está por aclarar** | Si es de un tercero, alguien lo registró justo antes de este trabajo y hay que saber quién es antes de invertir en el nombre. Si es del propietario, a título personal habrá que cederlo a la sociedad | Responder la pregunta D1. Si es de un tercero, actuación según el agente |
 | kanten-ops.com | No consta registrado: el servicio responde 404 [V] | Un 404 no garantiza que siga libre ni impide una reserva en un registrador. El guion se confunde al dictar el correo [NV] | Opción de reserva. No se compra mientras el nombre esté en duda |
 | Otras extensiones (.es, .io, .app y variantes) | No comprobables desde este entorno [V, fallo de acceso] | Sin evaluar | Comprobar con un registrador, por ejemplo la consulta de .es en Red.es [NV] |
 
-**El nombre.** El nombre Kanten y los de las capas son provisionales. La búsqueda preliminar no pudo consultar ningún registro oficial de marcas y encontró nombres cercanos en el mismo sector de software, con riesgo alto a priori en uno de ellos (Kantan Software) y medio a alto en otro (Kantar), todos sin comprobar en registro [R]. El informe del agente es el que decide, no esta nota.
+**El nombre.** El nombre OpskrOn y los de las capas son provisionales. La búsqueda preliminar no pudo consultar ningún registro oficial de marcas y encontró nombres cercanos en el mismo sector de software, con riesgo alto a priori en uno de ellos (Kantan Software) y medio a alto en otro (Kantar), todos sin comprobar en registro [R]. El informe del agente es el que decide, no esta nota.
 
 **Cómo se construye con un nombre que puede cambiar.** El sitio lee el nombre, el sufijo, el descriptor y las capas del archivo `docs/presentacion/identidad/assets/build/marca.config.json`, y los colores y tipografías de `tokens.json`, que ya declara el nombre como provisional. Ningún texto, imagen de metadatos ni dirección de correo contiene el nombre escrito a mano: se rellenan en la compilación. Cambiar de nombre significa cambiar un archivo y recompilar. El dominio y el correo de contacto son variables de entorno, no texto. Las direcciones del sitio no contienen la marca.
 
@@ -219,7 +219,7 @@ Nada de esta sección se ha comprado ni registrado. Las consultas de dominio se 
 
 Si el propietario decide publicar sin cumplir alguna, debe quedar escrito como decisión asumida con su riesgo, y esta nota recomienda no hacerlo con la primera.
 
-**Qué se decide con el agente de propiedad industrial.** El informe de anterioridades de los signos y territorios del encargo ya redactado; el riesgo de cada coincidencia; si se protege solo el nombre principal o también las submarcas; qué hacer con kanten.com y kantenops.com; quién es titular de la marca y cuándo se cede; si el sitio puede usar el nombre antes de presentar solicitud; y el texto de los avisos de marca en el pie. Mientras tanto, no se encarga logotipo definitivo, papelería ni material de marca, y el sitio usa la identidad provisional.
+**Qué se decide con el agente de propiedad industrial.** El informe de anterioridades de los signos y territorios del encargo ya redactado; el riesgo de cada coincidencia; si se protege solo el nombre principal o también las submarcas; qué hacer con ops.com y kantenops.com; quién es titular de la marca y cuándo se cede; si el sitio puede usar el nombre antes de presentar solicitud; y el texto de los avisos de marca en el pie. Mientras tanto, no se encarga logotipo definitivo, papelería ni material de marca, y el sitio usa la identidad provisional.
 
 ## 7. Descubrimiento: lo que ya existe
 
@@ -384,11 +384,11 @@ Las etapas E0 y E1 no cuestan nada más que trabajo y no dependen del nombre, el
 
 ### 13.1 Inicio
 
-**Banda de estado.** Kanten Ops está en fase de diseño. Todavía no hay producto en funcionamiento ni clientes. Buscamos las primeras empresas con las que probarlo.
+**Banda de estado.** OpskrOn está en fase de diseño. Todavía no hay producto en funcionamiento ni clientes. Buscamos las primeras empresas con las que probarlo.
 
 **Título.** Evidencia verificable de presencia y de trabajo de campo.
 
-**Subtítulo.** Kanten Ops será un servicio para empresas que trabajan fuera de la oficina y necesitan demostrar que alguien estuvo en un sitio y cumplió una tarea.
+**Subtítulo.** OpskrOn será un servicio para empresas que trabajan fuera de la oficina y necesitan demostrar que alguien estuvo en un sitio y cumplió una tarea.
 
 **El problema.** El trabajo de campo sucede lejos de un ordenador fijo. Un parte en papel se pierde. Un fichaje basado solo en la posición del móvil falla en interiores y se puede simular. Quien presta el servicio, su cliente y quien revisa necesitan algo más fiable que un papel firmado a posteriori.
 
@@ -401,9 +401,9 @@ Las etapas E0 y E1 no cuestan nada más que trabajo y no dependen del nombre, el
 
 **Qué verá la empresa.** Cada registro dice cuánto respaldo tiene y por qué. Un nivel alto no declara la verdad de un hecho: dice con qué factores se obtuvo.
 
-**Lo que Kanten no es.** No es un sistema de nómina ni de contabilidad. No es una central de alarmas. No hace seguimiento continuo de la posición ni usa biometría por defecto. No sustituye a su asesor. [Propuesta pendiente de aprobación] Kanten registrará la evidencia de que alguien estuvo en un lugar y realizó una tarea, y hará más difícil falsearla. No verifica la calidad del trabajo, no certifica el cumplimiento de ninguna norma y no sustituye la responsabilidad de la empresa que presta el servicio.
+**Lo que OpskrOn no es.** No es un sistema de nómina ni de contabilidad. No es una central de alarmas. No hace seguimiento continuo de la posición ni usa biometría por defecto. No sustituye a su asesor. [Propuesta pendiente de aprobación] OpskrOn registrará la evidencia de que alguien estuvo en un lugar y realizó una tarea, y hará más difícil falsearla. No verifica la calidad del trabajo, no certifica el cumplimiento de ninguna norma y no sustituye la responsabilidad de la empresa que presta el servicio.
 
-**Límites.** Ningún sistema impide que un compañero fiche por otro o que alguien preste su móvil. Kanten lo dificulta y lo señala para revisión, pero no lo elimina. En iPhone el nivel será inferior al de un Android con Chrome mientras no exista una aplicación instalable. Su aceptación como prueba ante un tribunal o la Inspección no depende de Kanten.
+**Límites.** Ningún sistema impide que un compañero fiche por otro o que alguien preste su móvil. OpskrOn lo dificulta y lo señala para revisión, pero no lo elimina. En iPhone el nivel será inferior al de un Android con Chrome mientras no exista una aplicación instalable. Su aceptación como prueba ante un tribunal o la Inspección no depende de OpskrOn.
 
 **Acción.** Ver el programa de pilotos.
 
@@ -439,7 +439,7 @@ Las etapas E0 y E1 no cuestan nada más que trabajo y no dependen del nombre, el
 | Guía de cookies de la AEPD, mayo de 2024, en aepd.es | Leída en el PDF [V] |
 | LICENSE de Next.js, Astro, Eleventy, Hugo, Tailwind CSS, shadcn/ui, next-intl, React Email, SDK de Resend, CookieConsent, Klaro, Umami, Plausible, Matomo, GoatCounter, ALTCHA, axe-core, Pa11y, Lighthouse CI, Playwright, Nu Html Checker, html-validate, Fontsource, Radix, Lucide, satori y Jekyll | Leídos en raw.githubusercontent.com [V] |
 | Exportación estática de Next.js en nextjs.org | Leída [V] |
-| RDAP de Verisign para kanten.com, kantenops.com y kanten-ops.com | Consultado el 24 de noviembre de 2026 [V] |
+| RDAP de Verisign para ops.com, kantenops.com y kanten-ops.com | Consultado el 24 de noviembre de 2026 [V] |
 | next-intl.dev | No accesible desde este entorno; compatibilidad con exportación estática sin verificar [NV] |
 | RGPD, LOPDGDD, textos de accesibilidad aplicables y condiciones de proveedores de alojamiento y correo | No leídos [NV] |
 | API de GitHub | 403: faltan fechas de actividad de los repositorios |

@@ -1,16 +1,16 @@
-# Catálogo de productos de Kanten Ops: identidad, líneas, especificaciones, requisitos, accesorios, herramientas y protocolos
+# Catálogo de productos de OpskrOn: identidad, líneas, especificaciones, requisitos, accesorios, herramientas y protocolos
 
-Versión 0.1, 8 de diciembre de 2026, borrador para decisión del propietario. Reúne en un solo lugar lo que Kanten Ops ofrece y cómo se compone, a partir de lo que el repositorio ya decidió: `CLAUDE.md` (secciones 2, 3, 5, 6, 7 y 11), `docs/PLAN_NEGOCIO_Y_PRODUCTO.md`, `docs/ALCANCE_COMPLETO.md`, `docs/presentacion/descripcion/Kanten_descripcion_ampliada.md`, `docs/DISPOSITIVOS_Y_REQUISITOS.md` y `docs/VISION_HARDWARE.md`. No inventa funciones ni precios: donde un dato no existe, lo dice.
+Versión 0.1, 8 de diciembre de 2026, borrador para decisión del propietario. Reúne en un solo lugar lo que OpskrOn ofrece y cómo se compone, a partir de lo que el repositorio ya decidió: `CLAUDE.md` (secciones 2, 3, 5, 6, 7 y 11), `docs/PLAN_NEGOCIO_Y_PRODUCTO.md`, `docs/ALCANCE_COMPLETO.md`, `docs/presentacion/descripcion/OpskrOn_descripcion_ampliada.md`, `docs/DISPOSITIVOS_Y_REQUISITOS.md` y `docs/VISION_HARDWARE.md`. No inventa funciones ni precios: donde un dato no existe, lo dice.
 
 **Marcas de confianza.** V leído en un documento del repositorio o en una fuente primaria. R fuente secundaria. NV propuesta de este documento, sin verificar. Los precios son hipótesis de agente sin respaldo de clientes (S del plan de negocio) y nada aquí es una oferta.
 
-**Aviso sobre nombres.** Los nombres de las capas (Flow, Pulse, Veritas) y el de la familia (Kanten Ops) vienen de `CLAUDE.md` (V), y el de la familia salió como el de menor riesgo de las búsquedas de la OMPI del 7-12-2026 (`Q_marca_kanten.md`, sección 10). Los nombres de línea, de módulo y de accesorio de este documento son **descriptivos y provisionales (NV)**: ninguno se ha buscado como marca, y no deben usarse en público como marca antes de la búsqueda en la EUIPO y la OEPM. Las palabras «Kiosk» y «Drop» quedan fuera por lo leído el 7-12-2026.
+**Aviso sobre nombres.** Los nombres de las capas (Flow, Pulse, Veritas) y el de la familia (OpskrOn) vienen de `CLAUDE.md` (V), y el de la familia salió como el de menor riesgo de las búsquedas de la OMPI del 7-12-2026 (`Q_marca_ops.md`, sección 10). Los nombres de línea, de módulo y de accesorio de este documento son **descriptivos y provisionales (NV)**: ninguno se ha buscado como marca, y no deben usarse en público como marca antes de la búsqueda en la EUIPO y la OEPM. Las palabras «Kiosk» y «Drop» quedan fuera por lo leído el 7-12-2026.
 
 ## 1. Identidad de la familia
 
 | Campo | Contenido |
 |---|---|
-| Nombre | **Kanten Ops** (V). Corporativo y de ecosistema. |
+| Nombre | **OpskrOn** (V). Corporativo y de ecosistema. |
 | Qué es | Un SaaS B2B modular para operaciones de campo, que convierte cada presencia, ronda, orden y turno en evidencia verificable, también sin red (V, `CLAUDE.md`, sección 1). |
 | A quién | Facility Services, mantenimiento técnico, control de activos y servicios profesionales. Primer caso de validación: limpieza multicentro. Quedan fuera la paquetería masiva y la logística de última milla (V). |
 | Promesa | Evidencia con nivel de garantía visible, en lugar de «prueba» o «cumplimiento legal» (V, plan de negocio, sección 7). |
@@ -20,11 +20,11 @@ Versión 0.1, 8 de diciembre de 2026, borrador para decisión del propietario. R
 
 ## 2. Tipos de producto
 
-Kanten Ops se compone de seis tipos de producto que se combinan por cliente y por zona. Un cliente compra funciones, no niveles, y el nivel de garantía es un multiplicador aparte (V, plan de negocio, sección 2).
+OpskrOn se compone de seis tipos de producto que se combinan por cliente y por zona. Un cliente compra funciones, no niveles, y el nivel de garantía es un multiplicador aparte (V, plan de negocio, sección 2).
 
 | Tipo | Qué es | Nombre | Se vende solo | Estado |
 |---|---|---|---|---|
-| 1. Plataforma | Núcleo común: aislamiento entre clientes, roles, dispositivos, libro inmutable, cola sin red, política y alertas | Kanten Ops, con las capas **Flow**, **Pulse** y **Veritas** | No, es la base que incluye la primera línea | Núcleo, libro, dispositivos y flujos de L1 construidos en base de datos (V, informes de las subetapas 1.1, 1.2, 1.3 y 1.5a) |
+| 1. Plataforma | Núcleo común: aislamiento entre clientes, roles, dispositivos, libro inmutable, cola sin red, política y alertas | OpskrOn, con las capas **Flow**, **Pulse** y **Veritas** | No, es la base que incluye la primera línea | Núcleo, libro, dispositivos y flujos de L1 construidos en base de datos (V, informes de las subetapas 1.1, 1.2, 1.3 y 1.5a) |
 | 2. Líneas de servicio | Lo que el cliente activa y paga por separado: L1 a L6 | Presencia, Rondas, Órdenes, Turnos, Visitas y Aviso (aprobados por el propietario el 8-12-2026 para uso interno, sin búsqueda de marca) | Sí | L1 en construcción, L2 a L6 diseñadas |
 | 3. Módulos transversales | Funciones activables por tenant con feature flag | Descriptivos (NV) | Sí, sobre una línea | Diseñados, casi todos sin construir |
 | 4. Planes de garantía | Multiplicador de evidencia por zona | **Esencial**, **Reforzado** y **Crítico** (propuesta pendiente de aprobación) | No | Propuesta |
@@ -35,7 +35,7 @@ Kanten Ops se compone de seis tipos de producto que se combinan por cliente y po
 
 ## 3. Tipo 1: la plataforma y sus tres capas
 
-### 3.1 Kanten Flow, el núcleo operativo
+### 3.1 OpskrOn Flow, el núcleo operativo
 
 | Campo | Contenido |
 |---|---|
@@ -45,7 +45,7 @@ Kanten Ops se compone de seis tipos de producto que se combinan por cliente y po
 | Requisitos | Un dispositivo registrado por persona o por puesto, política de presencia publicada en tres niveles y texto informativo aceptado por cada trabajador antes de fichar. |
 | Estado | Esquemas `core`, `l1` y `l4` con RLS y 1123 comprobaciones de base de datos pasadas (V, `ESTADO_Y_PENDIENTES.md`). |
 
-### 3.2 Kanten Pulse, la monitorización
+### 3.2 OpskrOn Pulse, la monitorización
 
 | Campo | Contenido |
 |---|---|
@@ -55,7 +55,7 @@ Kanten Ops se compone de seis tipos de producto que se combinan por cliente y po
 | Requisitos | Conexión de los supervisores para las vistas en vivo, y Realtime acotado a supervisores y latidos agregados para controlar el coste (V, plan, sección 6). |
 | Estado | Diseñada. Las pantallas son el trabajo de la subetapa 1.7, sobre la consola descrita en `docs/descubrimiento/W_consola_administracion_goodbarber_y_shadcn.md`. |
 
-### 3.3 Kanten Veritas, la seguridad y la auditoría
+### 3.3 OpskrOn Veritas, la seguridad y la auditoría
 
 | Campo | Contenido |
 |---|---|
@@ -146,7 +146,7 @@ Cada línea declara qué hace, sus sublíneas, sus especificaciones funcionales,
 | Sublíneas | Aviso de inactividad con confirmación antes del vencimiento, check-in periódico, botón SOS con pulsación sostenida y ventana de cancelación. El aviso de caída queda reservado y sin implementar. |
 | Especificaciones funcionales | Plazo vivo en el servidor por sesión, de modo que vence y abre alerta aunque el móvil no conecte. Cada alerta se intenta por más de un canal y a más de una persona, y ningún recibo de entrega sustituye al acuse de una persona. |
 | Puerta de activación | Cuatro llaves a la vez: indicador de plataforma con segundo aprobador, registro de activación firmado, contrato específico aceptado y política de protección con al menos dos canales y dos personas verificadas (V). |
-| Límites | No es central receptora ni sistema certificado y no llama al 112. La Ley 5/2014 reserva esa actividad a empresas de seguridad privada y Kanten no pretende serlo. No se vende por grado de garantía (V). |
+| Límites | No es central receptora ni sistema certificado y no llama al 112. La Ley 5/2014 reserva esa actividad a empresas de seguridad privada y OpskrOn no pretende serlo. No se vende por grado de garantía (V). |
 | Orientación de precio | 3 a 7 euros por trabajador protegido, más 2 a 4 si hay central receptora externa (S). |
 | Estado | Diseñada, al final del orden. El plan recomienda lanzar solo el aviso de inactividad hasta contar con póliza y diseño redundante (V). |
 
@@ -157,12 +157,12 @@ Se activan por tenant con feature flag y se apoyan en una línea. Los apagados p
 | Módulo (nombre descriptivo, NV) | Qué hace | Se apoya en | Estado | Condición de entrada |
 |---|---|---|---|---|
 | Credenciales físicas NFC | Tarjetas y placas como identidad o lugar (V, `CLAUDE.md`, sección 2) | L1 | Verificador y provisión construidos sin hardware | Prueba con aparato real (D-024) |
-| Asistente sobre manuales locales | Consulta en lenguaje natural de los manuales descargados al dispositivo. Kanten no vende IA, la usa como motor interno (V) | L3 | Diseñado por peldaños | Dictamen jurídico del peldaño |
+| Asistente sobre manuales locales | Consulta en lenguaje natural de los manuales descargados al dispositivo. OpskrOn no vende IA, la usa como motor interno (V) | L3 | Diseñado por peldaños | Dictamen jurídico del peldaño |
 | Dictado y lectura en voz alta | Dictado de notas a texto con confirmación y borrado del audio, y lectura de pasos al operario. Sin clonación de voces ni identificar por la voz (V) | L1 y L3 | Diseñado, peldaño V1 | Servidor propio en la UE |
 | Ausencias y vacaciones | Libro de ausencias con solicitud, decisión de otra persona y saldo como suma | L4 | Construido en base de datos (D-072) | Revisión del laboralista |
 | Variables de nómina | Horas, ausencias y pluses exportables a la nómina, sin calcularla | L4 | Propuesta (D-041) | Formatos de los sistemas de nómina |
 | Portal del trabajador | Consulta del propio registro, corrección solicitada y aceptación de textos | L1 | Diseñado | L1 con exportación |
-| Exportación a la Inspección y verificador público | Paquete firmado de eventos con verificador de hashes que corre sin Kanten | L1 y Veritas | Diseñado, en 1.6 | Regla `l1.evento_cuenta` aplicada al exportar |
+| Exportación a la Inspección y verificador público | Paquete firmado de eventos con verificador de hashes que corre sin OpskrOn | L1 y Veritas | Diseñado, en 1.6 | Regla `l1.evento_cuenta` aplicada al exportar |
 | Revisión trimestral de accesos | Certificación periódica de roles, dispositivos y pases, e informe de separación de funciones | Plataforma | Propuesta (nota V de SAP) | Decisión en la 1.7 |
 | Servidor MCP de solo lectura | Consulta de datos del tenant por agentes del cliente | Plataforma | Incluido sin diseño (D-048) | Nota con la licencia del SDK |
 | Automatizaciones y avisos por WhatsApp | Disparadores y canal de aviso | Plataforma | Para después (D-058) | Motor de reglas estable |
@@ -176,7 +176,7 @@ Propuesta pendiente de aprobación (`descripcion ampliada`, sección 5). Se apli
 
 | Plan | Garantía | Modelos de captura | Qué evidencia produce | Orientación de hardware |
 |---|---|---|---|---|
-| **Esencial** | G1 a G2 | A QR fijo | Integridad del libro y detección por reglas | Móviles de los trabajadores, sin hardware de Kanten |
+| **Esencial** | G1 a G2 | A QR fijo | Integridad del libro y detección por reglas | Móviles de los trabajadores, sin hardware de OpskrOn |
 | **Reforzado** | G3 a G4 | B QR rotativo, C placa NFC, D terminal con tarjeta, G puente de cuadrilla, H PDA | Presencia física con contador y código de autenticación de la placa | Placas NFC por sede, tablet o terminal fijo |
 | **Crítico** | G5 | E ancla local y F señales externas sumadas a C, D o H | G4 más ancla local, señales independientes y sello | Terminales gestionados, sello externo, PDA, custodia por contrato |
 
@@ -189,7 +189,7 @@ Ningún aparato es una dependencia: cada uno es una modalidad de captura que ent
 | Familia | Referencia o ejemplo | Para qué | Dato leído | Estado |
 |---|---|---|---|---|
 | Placa de pared NTAG 424 DNA | Pegatina económica o disco antimetal | Modelo C | 0,79 euros la pegatina y de 0,94 a 1,08 el disco, tramo de 100 unidades, sin stock el día de la consulta (V). Chip de -25 a 70 grados (V) | H0 aprobado, comprado para prueba |
-| Lector de provisión | uTrust 3700 F, ACR1252U | Preparar placas, solo Kanten | Ninguna ficha leída nombra el NTAG 424 DNA (V) | Por probar |
+| Lector de provisión | uTrust 3700 F, ACR1252U | Preparar placas, solo OpskrOn | Ninguna ficha leída nombra el NTAG 424 DNA (V) | Por probar |
 | Lector Bluetooth y USB-C | ACR1555U | Leer placas con tableta Apple vía aplicación nativa | 95,00 euros, 83,60 desde 10 unidades (R) | Por probar |
 | Móvil o tableta Android con NFC | Cualquiera con NFC y Chrome | Fichar y paneles | De 300 a 750 euros el terminal (V, estudio) | Por probar con placas reales |
 | Terminal fijo o de recepción | Sunmi V3 MIX, L3, M3, CPad de 11 pulgadas | D y L5 | Sin precio en la ficha del V3 MIX (V) | H1, por probar |
@@ -197,7 +197,7 @@ Ningún aparato es una dependencia: cada uno es una modalidad de captura que ent
 | PDA rugerizada de gama baja | Ulefone, Oukitel en modo kiosco (V, `CLAUDE.md`, sección 3) | H | Modelo H | H1 |
 | Puesto duro con escáner | Datalogic Memor 12 | H | 1.665 euros, sin stock (V) | Caro frente a alternativas |
 | Nodo de ancla local | Por definir | E | No se encontró ninguno como producto (V, estudio) | H2 |
-| Aparato propio | Terminal con marca de Kanten | G5 con atestación | Asume obligaciones de fabricante (V) | H3 sin fecha |
+| Aparato propio | Terminal con marca de OpskrOn | G5 con atestación | Asume obligaciones de fabricante (V) | H3 sin fecha |
 | Soportes y carcasas | Soporte de pared, cubierta antivandálica | Acceso público y zonas de paso | IK07 en paso y IK08 en acceso público (propuesta NV) | Por definir |
 | Alimentación | Cargador continuo certificado o PoE | Terminales fijos | Propuesta NV | Por definir |
 | Impresión | Etiquetas QR y acreditaciones | A y L5 | Propuesta NV | Por definir |
@@ -211,7 +211,7 @@ Ningún aparato es una dependencia: cada uno es una modalidad de captura que ent
 | Servicio | Qué incluye | Quién lo presta | Estado |
 |---|---|---|---|
 | Implantación | Datos de partida, colocación de placas con 45 a 60 minutos por centro pequeño y hasta 24 horas de curado, alta de personas y prueba final (NV) | Persona de instalación con apoyo externo | Sin rol hasta la fase 1 |
-| Kit de cumplimiento | Contrato de encargo, texto informativo versionado, plantilla de evaluación de impacto, registro de tratamientos y guion de consulta a la representación | Documentos de Kanten revisados por el abogado | Por redactar tras construir, con hechos de lo probado |
+| Kit de cumplimiento | Contrato de encargo, texto informativo versionado, plantilla de evaluación de impacto, registro de tratamientos y guion de consulta a la representación | Documentos de OpskrOn revisados por el abogado | Por redactar tras construir, con hechos de lo probado |
 | Formación y guías | Guía del operario, del supervisor y del administrador, y de la app en el móvil | Agentes con revisión | Guías de móvil y sitio existentes |
 | Soporte | Primer nivel, segundo y tercero, con severidades y guardia | Personas y agentes | Diseñado en el organigrama operacional |
 | Piloto | 30 días gratis hasta en 3 sedes y piloto de pago de 60 a 90 días para Reforzado o Crítico (S) | Equipo completo | Pendiente de entidad, contratos y seguro |
@@ -252,7 +252,7 @@ Política de licencias (D-045): se admiten MIT, ISC, BSD, Apache-2.0, PostgreSQL
 
 **Del cliente:** contrato de encargo, texto informativo y comunicación a la representación, administradores con segundo factor, registro de jornada actual en paralelo en el piloto, acta de préstamo de hardware, datos de partida y una alternativa al móvil personal.
 
-**De Kanten:** entidad jurídica, dominio dedicado a las placas y política de custodia de claves antes de grabar placas de producción; revisión técnica humana independiente de lo crítico; base de datos de pago antes de cualquier dato real; abogado mercantil, laboral y de datos; seguros de responsabilidad civil y ciberriesgo; plan de brechas con aviso al cliente en menos de 24 horas y notificación completa en 72; y la gestoría para VeriFactu y facturación (V, `DISPOSITIVOS_Y_REQUISITOS.md`, sección 4, y `Q_empresa_y_operaciones.md`, secciones 2 y 9).
+**De OpskrOn:** entidad jurídica, dominio dedicado a las placas y política de custodia de claves antes de grabar placas de producción; revisión técnica humana independiente de lo crítico; base de datos de pago antes de cualquier dato real; abogado mercantil, laboral y de datos; seguros de responsabilidad civil y ciberriesgo; plan de brechas con aviso al cliente en menos de 24 horas y notificación completa en 72; y la gestoría para VeriFactu y facturación (V, `DISPOSITIVOS_Y_REQUISITOS.md`, sección 4, y `Q_empresa_y_operaciones.md`, secciones 2 y 9).
 
 ## 12. Lo que este catálogo no resuelve
 

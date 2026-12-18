@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="t d"><title id="t">Versionado de reglas de L4</title><desc id="d">Tres niveles de configuración con versiones inmutables, vigencia por fecha del turno y registro de cada cambio en el libro.</desc><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2F4B66"/></marker></defs><rect width="1000" height="620" fill="#FFFFFF"/><text x="500" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">L4: versionado de reglas en tres niveles</text>
 <text x="500" y="52" text-anchor="middle" font-size="13" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">Cada versión es inmutable, lleva hash, autor, aprobador y fuente. Un error se corrige con otra versión.</text>
 <rect x="20" y="80" width="960" height="92" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
-<text x="35" y="104" text-anchor="start" font-size="14" font-weight="700" fill="#2F4B66" font-family="Helvetica, Arial, sans-serif">Plataforma (Kanten)</text>
+<text x="35" y="104" text-anchor="start" font-size="14" font-weight="700" fill="#2F4B66" font-family="Helvetica, Arial, sans-serif">Plataforma (OpskrOn)</text>
 <rect x="240" y="94" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#2F4B66" stroke-width="1.5"/>
 <text x="345.0" y="114.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">v1.0 estándar</text>
 <text x="345.0" y="130.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">hash 9f3a…</text>

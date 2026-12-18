@@ -1,6 +1,6 @@
 # L4, Turnos y cuadrantes: puesta en marcha y soporte
 
-Versión 0.2, borrador del 24 de noviembre de 2026. Todos los plazos, tiempos y cifras son propuesta NV. Kanten no tiene clientes todavía, de modo que este recorrido se validará con el piloto. Para L4 no hay instalación de hardware propia: usa las placas, terminales y dispositivos de L1. Cuando una tarea dependa de ellos se remite a la guía de L1.
+Versión 0.2, borrador del 24 de noviembre de 2026. Todos los plazos, tiempos y cifras son propuesta NV. OpskrOn no tiene clientes todavía, de modo que este recorrido se validará con el piloto. Para L4 no hay instalación de hardware propia: usa las placas, terminales y dispositivos de L1. Cuando una tarea dependa de ellos se remite a la guía de L1.
 
 ## 1. Requisitos previos antes del primer cliente de pago
 
@@ -16,18 +16,18 @@ Son los del plan, sección 7, aplicados a L4. Sin ellos no se activa el módulo 
 
 | Paso | Qué ocurre | Responsable | Entregable |
 |---|---|---|---|
-| 1. Cualificación | Cuestionario de los 17 ejes del marco de dimensiones, con atención a turnos (E11), regulación (E07), subcontratación (E10) y madurez digital (E15). Clasificación simple, compleja o combinada | Comercial de Kanten con el cliente | Ficha de cliente |
-| 2. Contrato y condiciones | Contrato marco, encargo de tratamiento, aceptación de Términos de Servicio registrada por tenant | Kanten y cliente | Aceptación registrada |
-| 3. Alta del tenant y activación de L4 | Creación del tenant, flag de L4, rol del primer administrador | SuperAdmin de Kanten | Tenant activo, evento de activación en el libro |
-| 4. Estructura | Alta de empresas, sedes con huso horario, zonas y trabajadores. Alta masiva por plantilla | Administrador del cliente con ayuda de Kanten | Estructura cargada |
+| 1. Cualificación | Cuestionario de los 17 ejes del marco de dimensiones, con atención a turnos (E11), regulación (E07), subcontratación (E10) y madurez digital (E15). Clasificación simple, compleja o combinada | Comercial de OpskrOn con el cliente | Ficha de cliente |
+| 2. Contrato y condiciones | Contrato marco, encargo de tratamiento, aceptación de Términos de Servicio registrada por tenant | OpskrOn y cliente | Aceptación registrada |
+| 3. Alta del tenant y activación de L4 | Creación del tenant, flag de L4, rol del primer administrador | SuperAdmin de OpskrOn | Tenant activo, evento de activación en el libro |
+| 4. Estructura | Alta de empresas, sedes con huso horario, zonas y trabajadores. Alta masiva por plantilla | Administrador del cliente con ayuda de OpskrOn | Estructura cargada |
 | 5. Roles y alcance | Supervisores y dispatchers por sede, delegaciones, segundo administrador para la aprobación a cuatro ojos | Administrador | Matriz de roles firmada |
 | 6. Elección de plantilla | Se adopta la versión estándar o se parte de ella. Cada ajuste lleva su fuente declarada. Vista previa de impacto | Administrador y, si procede, su asesor laboral | Conjunto de reglas del tenant aprobado |
 | 7. Tipos de turno | Catálogo propio sobre el estándar, con comprobación visual de nocturnos y partidos | Supervisor y administrador | Catálogo aprobado |
 | 8. Importación de cuadrantes existentes | Ver sección 3 | Supervisor | Cuadrante en borrador |
 | 9. Información a trabajadores | Texto informativo entregado, consulta a la representación realizada por el cliente | Cliente | Acta del cliente |
-| 10. Formación | Ver sección 4 | Kanten | Registro de asistencia |
-| 11. Ejecución en paralelo | Dos a cuatro semanas con el sistema anterior y L4, sin publicar al trabajador al principio (NV) | Cliente y Kanten | Informe de diferencias |
-| 12. Arranque | Primera publicación real. Revisión a los 7 y 30 días | Cliente y Kanten | Acta de arranque |
+| 10. Formación | Ver sección 4 | OpskrOn | Registro de asistencia |
+| 11. Ejecución en paralelo | Dos a cuatro semanas con el sistema anterior y L4, sin publicar al trabajador al principio (NV) | Cliente y OpskrOn | Informe de diferencias |
+| 12. Arranque | Primera publicación real. Revisión a los 7 y 30 días | Cliente y OpskrOn | Acta de arranque |
 
 ## 3. Importación de cuadrantes existentes
 
@@ -57,7 +57,7 @@ Mensaje clave de la formación: los avisos son orientativos y no certifican nada
 
 ## 5. Soporte
 
-Se usan los cuatro niveles del modelo de garantía y soporte de Kanten (documento 04 del paquete del modelo C), con horarios, canales y tiempos aún por definir.
+Se usan los cuatro niveles del modelo de garantía y soporte de OpskrOn (documento 04 del paquete del modelo C), con horarios, canales y tiempos aún por definir.
 
 | Nivel | Qué cubre en L4 |
 |---|---|
@@ -74,22 +74,22 @@ El soporte **nunca modifica un cuadrante ni una regla del cliente**. Orienta. Si
 
 | Incidencia | Causa habitual | Respuesta |
 |---|---|---|
-| Una regla de plataforma publicada con un valor erróneo | Error de Kanten | Nueva versión que la sustituye desde una fecha, comunicado a los tenants que la adoptaron, informe de las celdas reevaluadas. Nunca se edita la versión errónea |
-| El cliente cargó un ajuste con una fuente equivocada | Error del cliente | Nueva versión del tenant. Kanten no corrige fuentes |
+| Una regla de plataforma publicada con un valor erróneo | Error de OpskrOn | Nueva versión que la sustituye desde una fecha, comunicado a los tenants que la adoptaron, informe de las celdas reevaluadas. Nunca se edita la versión errónea |
+| El cliente cargó un ajuste con una fuente equivocada | Error del cliente | Nueva versión del tenant. OpskrOn no corrige fuentes |
 | Conflictos acumulados tras días sin red | Sedes sin cobertura | Cola de conflictos con resolución guiada. Si es sistemático, cambiar el flujo a planificar con antelación |
 | Dispositivo perdido con borradores sin sincronizar | Pérdida | Kill switch. Las operaciones en cola, si llegan, se ponen en cuarentena para revisión |
 | Discrepancias masivas en el cruce | Placa NFC estropeada o zona de baja garantía | Remitir a soporte de L1 antes de culpar al cuadrante |
 
 ## 7. Plan de salida y exportación
 
-Salida voluntaria o cierre del contrato. Responde también a la obligación de que el cliente pueda cambiar de proveedor y recuperar sus datos, que el Reglamento de Datos regula para servicios en la nube (aplicable desde el 12 de septiembre de 2025, V según auditoría D, alcance concreto sobre Kanten NV).
+Salida voluntaria o cierre del contrato. Responde también a la obligación de que el cliente pueda cambiar de proveedor y recuperar sus datos, que el Reglamento de Datos regula para servicios en la nube (aplicable desde el 12 de septiembre de 2025, V según auditoría D, alcance concreto sobre OpskrOn NV).
 
 1. **Exportación completa.** El administrador solicita el paquete de salida: versiones de cuadrante, versiones de reglas con fuente y huella, tipos de turno, solicitudes, sustituciones, cruces, auditoría de L4 y un manifiesto con la huella SHA-256 de cada archivo. Formato CSV y JSON con descripción de campos, con cantidades y estados y nunca importes, y con las celdas de texto libre prefijadas contra fórmulas.
-2. **Verificador.** Herramienta independiente, de código publicado por Kanten, que recalcula cadenas y hashes. El cliente puede conservarla con su paquete.
-3. **Conservación en el cliente.** Los cuatro años de conservación del registro de jornada (art. 34.9 ET, V) son del cliente. El paquete le permite conservar los cuadrantes asociados durante el mismo plazo sin depender de Kanten.
+2. **Verificador.** Herramienta independiente, de código publicado por OpskrOn, que recalcula cadenas y hashes. El cliente puede conservarla con su paquete.
+3. **Conservación en el cliente.** Los cuatro años de conservación del registro de jornada (art. 34.9 ET, V) son del cliente. El paquete le permite conservar los cuadrantes asociados durante el mismo plazo sin depender de OpskrOn.
 4. **Periodo de gracia.** Tras el cierre, los datos quedan en solo lectura durante un plazo por definir (propuesta 90 días) y después se borran con certificado. El borrado criptográfico del perfil y la retención de hashes sin datos personales siguen la sección 7 de `03_datos_y_seguridad.md`.
 5. **Costes.** Una exportación estándar desde la aplicación no tiene coste. El de una exportación asistida lo fijará el contrato (por definir).
-6. **Continuidad.** Si Kanten dejara de operar, el cliente debe tener una copia reciente. Se recomienda una exportación mensual automática opcional, por el riesgo de conservación a largo plazo señalado en la auditoría C.
+6. **Continuidad.** Si OpskrOn dejara de operar, el cliente debe tener una copia reciente. Se recomienda una exportación mensual automática opcional, por el riesgo de conservación a largo plazo señalado en la auditoría C.
 
 ## 8. Medidas del piloto específicas de L4 (NV)
 

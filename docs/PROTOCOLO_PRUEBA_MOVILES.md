@@ -1,10 +1,10 @@
-# Pruebas de la app de Kanten en un teléfono real
+# Pruebas de la app de OpskrOn en un teléfono real
 
 El primer apartado es el guion de la app nativa completa (17-12-2026, paso 3). El segundo conserva la prueba de la cola sin red en una página web que se hizo en la subetapa 1.4 (28-11-2026). Todo con datos ficticios y sin coste.
 
 ## Guion de la app nativa, una prueba por capacidad
 
-Requisito: la app «Kanten Dev» instalada según `docs/GUIA_APP_EN_TU_MOVIL.md`, con la clave pública puesta y una cuenta de ensayo de un operario. Repetir en cada teléfono (Android y iPhone) y anotar si funciona, con la frase exacta que muestra la app. Las capturas son de pantalla completa; antes de enviarlas, comprueba que no se ve ninguna clave.
+Requisito: la app «OpskrOn Dev» instalada según `docs/GUIA_APP_EN_TU_MOVIL.md`, con la clave pública puesta y una cuenta de ensayo de un operario. Repetir en cada teléfono (Android y iPhone) y anotar si funciona, con la frase exacta que muestra la app. Las capturas son de pantalla completa; antes de enviarlas, comprueba que no se ve ninguna clave.
 
 Para cada una, abre «Conexión y pruebas del móvil» (enlace pequeño bajo el formulario de «Entrar» o en «Cuenta»). Arriba debe decir «Estás dentro de la app (iPhone)» o «(Android)»; si dice «navegador», no se está probando lo nativo.
 
@@ -15,9 +15,9 @@ Para cada una, abre «Conexión y pruebas del móvil» (enlace pequeño bajo el 
 | 3 | Fichar sin red | Modo avión, «Fichar entrada» dos veces, cerrar la app del todo, reabrirla, quitar el modo avión y esperar 15 s | Tras reabrir siguen 2 fichajes «pendientes de envío»; al volver la red pasan a «enviado» solos, sin duplicados | Pantalla con los pendientes y otra con ellos enviados |
 | 4 | Reinicio con pendientes | Modo avión, fichar, reiniciar el teléfono, abrir la app | Los pendientes siguen ahí (esto prueba que SQLite cifrado sobrevive; en el iPhone es lo que IndexedDB no garantizaba) | Pantalla tras el reinicio |
 | 5 | QR | Tarjeta «Código QR», «Escanear código»; enseñar al teléfono un QR desde otra pantalla | Pide permiso de cámara una vez, abre la cámara y muestra «Leído: …». Probar con luz normal y escasa | Pantalla con el resultado |
-| 6 | NFC | Tarjeta «Placa NFC», «Leer placa», acercar una placa NTAG 424 DNA o cualquier etiqueta NDEF | Muestra «Leída: https://…» con la URL de la placa. Si la placa trae el mensaje de Kanten, la URL lleva los parámetros del SDM. Anotar cuántas lecturas salen por toque y si el contador de la URL sube en cada toque. iPhone: hace falta cuenta de pago (paso B.4 de la guía) | Pantalla con la URL leída (tapa los parámetros largos si quieres) |
+| 6 | NFC | Tarjeta «Placa NFC», «Leer placa», acercar una placa NTAG 424 DNA o cualquier etiqueta NDEF | Muestra «Leída: https://…» con la URL de la placa. Si la placa trae el mensaje de OpskrOn, la URL lleva los parámetros del SDM. Anotar cuántas lecturas salen por toque y si el contador de la URL sube en cada toque. iPhone: hace falta cuenta de pago (paso B.4 de la guía) | Pantalla con la URL leída (tapa los parámetros largos si quieres) |
 | 7 | Ubicación | Tarjeta «Ubicación», «Probar ubicación»; dar «Mientras se usa la app» | Pide permiso solo ahora, nunca al abrir la app. Muestra precisión y coordenadas. Después, negarlo en Ajustes y repetir: «Sin posición». Comprobar en Fichaje que sin permiso se puede fichar igual | Pantalla con el resultado y otra con el permiso negado |
-| 8 | Aviso local | Tarjeta «Aviso en el teléfono», «Avisarme en 5 segundos», permitir notificaciones, bloquear la pantalla | Llega la notificación «Kanten Dev» en unos 5 s (en Android 12 o superior puede tardar hasta un minuto si el sistema no concede alarmas exactas; anotarlo) | Captura de la notificación |
+| 8 | Aviso local | Tarjeta «Aviso en el teléfono», «Avisarme en 5 segundos», permitir notificaciones, bloquear la pantalla | Llega la notificación «OpskrOn Dev» en unos 5 s (en Android 12 o superior puede tardar hasta un minuto si el sistema no concede alarmas exactas; anotarlo) | Captura de la notificación |
 | 9 | Kiosco (solo Android) | Encender el interruptor «Modo kiosco» (tarjeta «Interruptores»), cerrar y abrir la app, tarjeta «Modo kiosco», «Activar» | Pantalla completa y teclas bloqueadas. «Salir» lo desactiva. Anotar si se puede salir con el botón de inicio o con el de atrás: se espera que sí en algún caso, porque no es el bloqueo de empresa | Pantalla en modo kiosco y nota de qué teclas escapan |
 | 10 | Atestación | Encender el interruptor «Atestación del aparato», reiniciar la app, tarjeta «Atestación», «Comprobar» | Dice si el aparato la admite y el formato. No envía nada | Pantalla con el resultado |
 | 11 | Interruptores | Apagar «Base de datos cifrada», reiniciar la app, repetir la prueba 1 | Dice «almacenamiento del navegador»: el interruptor funciona. Volver a encenderlo | Pantalla con el resultado |

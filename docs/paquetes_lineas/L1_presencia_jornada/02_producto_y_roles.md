@@ -112,8 +112,8 @@ La tabla usa la nomenclatura A a H del encargo y los grados G1 a G5 del modelo d
 
 ### 6.1 Cómo funciona
 
-* **Plataforma.** Plantillas estándar versionadas, publicadas por Kanten, de solo lectura para el cliente. Tienen suelos que ningún nivel inferior puede bajar: libro inmutable, biometría desactivada, posición solo en el evento, y retención mínima por obligación legal.
-* **Tenant.** Una copia de la plantilla elegida, con ajustes dentro de los límites. El administrador puede modificarla o solicitar mejoras a Kanten.
+* **Plataforma.** Plantillas estándar versionadas, publicadas por OpskrOn, de solo lectura para el cliente. Tienen suelos que ningún nivel inferior puede bajar: libro inmutable, biometría desactivada, posición solo en el evento, y retención mínima por obligación legal.
+* **Tenant.** Una copia de la plantilla elegida, con ajustes dentro de los límites. El administrador puede modificarla o solicitar mejoras a OpskrOn.
 * **Sede.** Ajustes puntuales sobre la política del tenant, solo en los parámetros que el tenant haya marcado como delegables.
 
 La resolución va de la sede al tenant y a la plataforma, con los suelos de plataforma por encima de todo. Las reglas son **datos versionados** (filas con `valid_from` y `valid_to`), no código. Cada versión se guarda, y un evento queda ligado a la versión de reglas con la que se evaluó, para poder recalcular. Los avisos de convenio son orientativos y no certifican cumplimiento.
@@ -207,7 +207,7 @@ Limpieza, seguridad, mantenimiento y aparcamiento en zonas compartidas. Cuatro p
 
 ### 9.5 Caso combinado: obra con subcontratas (K3)
 
-Acceso de obra con modelo D o H y tarjeta personal, trabajadores temporales con caducidad y autorizante registrado, zona de altura con lista de presentes. L1 aporta el registro. L5 aporta pases y L3 permisos. La responsabilidad laboral de cada empresa es suya, y Kanten aporta evidencia, no sustituye el libro oficial de subcontratación.
+Acceso de obra con modelo D o H y tarjeta personal, trabajadores temporales con caducidad y autorizante registrado, zona de altura con lista de presentes. L1 aporta el registro. L5 aporta pases y L3 permisos. La responsabilidad laboral de cada empresa es suya, y OpskrOn aporta evidencia, no sustituye el libro oficial de subcontratación.
 
 ## 10. Requisitos de producto de L1
 

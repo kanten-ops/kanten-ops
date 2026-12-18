@@ -1,4 +1,4 @@
-# Modelo de reporte de presencia y acceso seguro de Kanten Ops
+# Modelo de reporte de presencia y acceso seguro de OpskrOn
 
 Estado: borrador de investigación, 20 de noviembre de 2026. Sintetiza el trabajo de once agentes de investigación de solo lectura y una pasada de verificación posterior. No es asesoramiento jurídico. Nada de lo descrito aquí está implementado todavía.
 
@@ -108,7 +108,7 @@ El sistema envía un aviso al móvil del trabajador para pedirle una reconfirmac
 Un terminal Android con NFC e internet, fijado en el acceso del centro, y una tarjeta personal por trabajador. El lugar lo aporta el propio terminal, que es propiedad de la empresa y está instalado físicamente, y la persona la aporta la tarjeta. No hace falta ningún servidor en el local: el terminal habla con la nube por wifi o por SIM y guarda los toques en una cola cifrada cuando no hay red. Además elimina la dependencia del móvil personal del trabajador.
 
 * **Hardware:** tablet Android con NFC o PDA rugerizada en Modo Kiosco, con soporte antimanipulación, alimentación continua y conectividad.
-* **Software:** aplicación nativa de Kanten en modo de tarea bloqueada, con clave asimétrica propia del terminal registrada en el servidor.
+* **Software:** aplicación nativa de OpskrOn en modo de tarea bloqueada, con clave asimétrica propia del terminal registrada en el servidor.
 * **Tarjeta:** NTAG 424 DNA con validación en el servidor (las claves no están en el terminal, y un toque sin red queda pendiente de validar), o DESFire EV3 con módulo seguro en el terminal si se necesita validar al instante sin red.
 * **Punto débil:** la tarjeta se puede prestar. Se mitiga con PIN en el terminal, reglas de anomalía y, si el cliente lo decide, otro factor.
 * **Coste orientativo [NV]:** terminal de 100 a 450 euros según sea tablet o PDA, soporte de 20 a 60 euros, SIM de 5 a 10 euros al mes, tarjetas de 1 a 4 euros.
@@ -123,7 +123,7 @@ Prioridad actual del proyecto: una empresa de limpieza con muchos centros peque�
 * **Flujo:** el trabajador llega, toca la placa de entrada con su móvil y la aplicación abre las tareas de ese centro. Al terminar toca la placa de salida. Entrada y salida se emparejan, y una entrada sin salida genera alerta.
 * **Offline:** el toque se lee sin red. La aplicación guarda el mensaje de la etiqueta (contador y MAC de la etiqueta, un CMAC simétrico sin no repudio) junto con su propia firma de dispositivo, y el servidor valida el MAC de la etiqueta y el contador al sincronizar.
 * **Instalación por centro:** una o dos etiquetas colocadas dentro del local, no visibles desde fuera, con variante antimanipulación y cubierta transparente. La variante no se encontró a la venta en ShopNFC ni en rfid.it **[V]**; Identiv la declara en una ficha de abril de 2026 y Tageos ofrece sellos antimanipulación con un chip sin contrastar con SUN, sin distribución europea ni stock confirmados **[R]**, y falta pedir presupuesto. Una etiqueta por zona si hay rondas. Coste de material de etiquetas por centro de 2,4 a 3,2 euros sin IVA según la gama, con tres etiquetas (entrada, salida y repuesto) en el tramo de 100 unidades **[V]**, con precios de ShopNFC y rfid.it leídos el 2026-11-21 (ver `docs/paquetes/modelo_c`). Soportes y cubiertas no tienen precio **[NV]**.
-* **Alta masiva:** lector USB y un guion propio de Kanten que configura las etiquetas por lotes, asocia cada identificador de etiqueta a su centro y zona en la base de datos, y deja etiquetas de repuesto y un procedimiento de sustitución.
+* **Alta masiva:** lector USB y un guion propio de OpskrOn que configura las etiquetas por lotes, asocia cada identificador de etiqueta a su centro y zona en la base de datos, y deja etiquetas de repuesto y un procedimiento de sustitución.
 * **Plataforma:** el NFC web solo funciona en Chrome para Android **[R]**. En iPhone, el toque abre el navegador con la dirección de la etiqueta y no la PWA instalada, con almacenamiento separado, y la clave del dispositivo no queda ligada al hardware. Es un nivel inferior **[NV]**. NXP solo garantiza el mecanismo SUN en Android sin aplicación y en iOS 11 con una aplicación **[V]** (hoja técnica NT4H2421Gx, p.1). Es una limitación del cliente web y no del chip. Opciones: móvil Android de empresa para quien no tenga Android, o contenedor nativo más adelante.
 * **Móvil personal:** la jurisprudencia citada por un agente **[R]** desaconseja obligar al trabajador a usar su móvil personal. Debe haber alternativa: móvil de empresa, o fichar con el móvil de un supervisor o un terminal compartido en los centros mayores.
 * **Amenaza residual conocida:** un trabajador en el centro toca la placa y envía el mensaje a un compañero que lo presenta desde otro sitio. Una PWA no puede autenticarse con la etiqueta de forma completa. Se mitiga con la geocerca reciente al enviar, la calidad del tiempo, la comparación del dispositivo que envía con el que leyó, y las reglas de anomalía. No se elimina.
@@ -206,7 +206,7 @@ C cubre en gran medida, P parcial o solo detecta, A abierta. Estimaciones de un 
 | Reenvío en vivo | A | A | P | P | C |
 | Colusión con supervisor | A | P | P | P | P |
 | Manipulación por el administrador del cliente | C | C | C | C | C |
-| Manipulación por alguien interno de Kanten | A | A | A | A | C |
+| Manipulación por alguien interno de OpskrOn | A | A | A | A | C |
 | Borrado de eventos | P | P | P | P | C |
 | Fraude en el alta de trabajadores | A | P | P | P | P |
 
@@ -219,7 +219,7 @@ Una PWA no detecta root, emuladores ni ubicación simulada, y no tiene atestaci�
 * **Registro de jornada:** obligatorio, con el horario de inicio y fin de cada persona, conservado cuatro años a disposición de los trabajadores, su representación y la Inspección. Debe ser fiable y no manipulable. El tribunal europeo exige un sistema "objetivo, fiable y accesible". Un proyecto de real decreto de registro digital sigue sin confirmarse: dictamen crítico del Consejo de Estado el 23 de marzo de 2026 y fuentes hasta el 21 de octubre de 2026 sin aprobación **[R]**, con la aprobación y la fecha **[NV]**.
 * **Geolocalización:** el artículo 90 de la LOPDGDD exige informar de forma previa, expresa y clara a trabajadores y representantes. El Tribunal Supremo anuló en 2021 un sistema que obligaba a usar el móvil personal del repartidor **[R]**. De ahí: posición solo al fichar, información previa y alternativa a usar el móvil personal.
 * **Biometría:** categoría especial del artículo 9 del RGPD. La guía de la AEPD de 2023 exige justificar el uso de biometría y no admite el consentimiento como base (lectura directa) y, según fuentes secundarias, fue anulada por la Audiencia Nacional por razones formales **[R, la nota de la sentencia]**. El criterio de fondo, necesidad y proporcionalidad con alternativas menos intrusivas y evaluación de impacto, sigue vigente. Decisión de producto: biometría desactivada por defecto, activable solo por el cliente con evaluación de impacto y base jurídica propias, y siempre con alternativa. La biometría del comportamiento y el reconocimiento de emociones en el trabajo se descartan por riesgo con el Reglamento de IA.
-* **Representación de los trabajadores:** consulta previa si no hay convenio o acuerdo. El cliente es responsable del tratamiento y Kanten encargado, con contrato de encargo.
+* **Representación de los trabajadores:** consulta previa si no hay convenio o acuerdo. El cliente es responsable del tratamiento y OpskrOn encargado, con contrato de encargo.
 * **Conservación:** cuatro años para el registro. Datos auxiliares (posición, IP, hash de dispositivo) con plazos más cortos y justificados.
 * **Convenios de limpieza:** muchos convenios provinciales. Pausas, descansos y si la pausa cuenta como trabajo deben ser configurables por convenio, centro y tenant, como datos versionados, y los avisos son orientativos.
 
@@ -264,7 +264,7 @@ Orden sugerido de mercados, con el mismo sesgo de la fuente: España, Chile, Bra
 3. Fijar un estándar y un reforzado por defecto (propuesta: G2 y G3 o G4).
 4. PWA pura o contenedor nativo (afecta a NFC en iOS, atestación y detección de root).
 5. Biometría desactivada por defecto.
-6. Herramienta propia de Kanten para configurar etiquetas NFC, sin aplicaciones de terceros.
+6. Herramienta propia de OpskrOn para configurar etiquetas NFC, sin aplicaciones de terceros.
 7. Qué corroboraciones externas se ofrecen primero.
 8. Mercado inicial y calendario de cumplimiento por país.
 

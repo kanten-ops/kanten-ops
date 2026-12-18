@@ -4,7 +4,7 @@ Fecha: 29-11-2026. Estado: estudio no realizado. Esta nota registra por qué no 
 
 ## Qué se intentó
 
-El propietario pidió mirar la interfaz de click.es, un sitio cuya naturaleza se desconoce. El primer paso era leer la página principal para decidir si es un producto comparable con Kanten (fichaje, evidencia de presencia, operaciones de campo, ausencias, turnos). Ese paso no se pudo completar.
+El propietario pidió mirar la interfaz de click.es, un sitio cuya naturaleza se desconoce. El primer paso era leer la página principal para decidir si es un producto comparable con OpskrOn (fichaje, evidencia de presencia, operaciones de campo, ausencias, turnos). Ese paso no se pudo completar.
 
 Se probaron estos accesos, todos a páginas públicas y sin enviar nada:
 

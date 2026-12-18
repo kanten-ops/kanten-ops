@@ -1,6 +1,6 @@
-# Alcance completo de Kanten Ops: qué existe en el producto y en qué orden se construye
+# Alcance completo de OpskrOn: qué existe en el producto y en qué orden se construye
 
-Versión 0.1, 26 de noviembre de 2026, borrador. El propietario pidió no construir un Kanten a medias ni amputado. Este documento es la lista completa del producto y garantiza que nada sale de una fase sin una etapa, un criterio de entrada y una razón escritos. Las fases ordenan la construcción, no recortan el producto. Marcas: [V] decidido por el propietario o leído en un documento, [R] documento del repositorio, [NV] propuesta de Kanten. Fuentes: `PLAN_FASE_1.md` secciones 2.2 y 2.3, `PLAN_VERIFICACION_Y_ESCALAMIENTO.md` sección 4, `CLAUDE.md` secciones 2 y 11, `NOTA_DISENO_CAPA_IA.md`, D-010, D-019 a D-024.
+Versión 0.1, 26 de noviembre de 2026, borrador. El propietario pidió no construir un OpskrOn a medias ni amputado. Este documento es la lista completa del producto y garantiza que nada sale de una fase sin una etapa, un criterio de entrada y una razón escritos. Las fases ordenan la construcción, no recortan el producto. Marcas: [V] decidido por el propietario o leído en un documento, [R] documento del repositorio, [NV] propuesta de OpskrOn. Fuentes: `PLAN_FASE_1.md` secciones 2.2 y 2.3, `PLAN_VERIFICACION_Y_ESCALAMIENTO.md` sección 4, `CLAUDE.md` secciones 2 y 11, `NOTA_DISENO_CAPA_IA.md`, D-010, D-019 a D-024.
 
 ## 1. Regla
 
@@ -24,7 +24,7 @@ Todo lo de esta lista forma parte del producto. Una fase construye una parte y d
 | L3 Órdenes y mantenimiento | Diseñada | Tras L2 | L1 cerrada |
 | L4 Turnos y cuadrantes | Diseñada | Tras L3 | L1 cerrada |
 | Ausencias y vacaciones (módulo con L4) | Incluido por decisión del propietario (D-041), sin diseño | Con L4 | Reglas de convenio como datos versionados y revisión del laboralista |
-| Variables de nómina: horas, ausencias y pluses listos para exportar a la nómina | Propuesta de Kanten (D-041), pendiente de confirmar | Con L4 | Formatos de los sistemas de nómina comprobados |
+| Variables de nómina: horas, ausencias y pluses listos para exportar a la nómina | Propuesta de OpskrOn (D-041), pendiente de confirmar | Con L4 | Formatos de los sistemas de nómina comprobados |
 | Cálculo completo de nómina | En estudio (D-041), no decidido | A decidir tras el estudio | Estudio legal y de mercado por país |
 | Contabilidad | Fuera por ahora, posible más adelante (D-041) | Después de la madurez | Decisión del propietario |
 | L5 Visitantes y accesos | Diseñada | Tras L4 | L1 cerrada |

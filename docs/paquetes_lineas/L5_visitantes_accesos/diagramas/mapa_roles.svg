@@ -87,7 +87,7 @@
 
   <!-- plataforma -->
   <rect class="grp" x="820" y="500" width="350" height="240"/>
-  <text x="835" y="522" class="g">Plataforma Kanten</text>
+  <text x="835" y="522" class="g">Plataforma OpskrOn</text>
   <rect class="box" x="835" y="535" width="320" height="185"/>
   <text x="845" y="556" class="t">SuperAdmin de plataforma</text>
   <text x="845" y="574" class="s">Aprovisiona tenants y activa flags.</text>

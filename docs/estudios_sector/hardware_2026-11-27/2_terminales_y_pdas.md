@@ -53,7 +53,7 @@ Estas fichas no son aparatos, pero deciden qué aparato sirve.
 
 ### 2.1 Lectura de la placa NTAG 424 DNA en modo SUN
 
-- **Qué es.** Un chip NXP que, en modo SUN (Secure Unique NFC), entrega en su mensaje NDEF una URL con un criptograma AES-128 que cambia en cada lectura. El servidor de Kanten verifica el criptograma. La hoja de datos de NXP no se leyó en esta revisión, así que la descripción sigue en R.
+- **Qué es.** Un chip NXP que, en modo SUN (Secure Unique NFC), entrega en su mensaje NDEF una URL con un criptograma AES-128 que cambia en cada lectura. El servidor de OpskrOn verifica el criptograma. La hoja de datos de NXP no se leyó en esta revisión, así que la descripción sigue en R.
 - **Cómo se usa.** Al tocar la placa, el teléfono lee la URL y la envía al servidor, que valida la lectura y registra el fichaje. Según fuentes secundarias, no hace falta aplicación en el teléfono (R).
 - **Con qué se combina.** Cualquier lector NFC que abra URL en modo NDEF. En iPhone, la lectura en segundo plano abre la URL en Safari tras una notificación (V, Apple). En Android, la documentación de NFC describe que ACTION_NDEF_DISCOVERED tiene prioridad en el despacho de etiquetas (R, extracto de búsqueda; la página completa no se pudo leer por falta de créditos).
 - **Para qué sirve.** Garantizar que la marca de presencia procede de una placa física y no de una copia del identificador. El servidor, no el aparato, verifica el criptograma (principio D-022).
@@ -174,7 +174,7 @@ Estas fichas no son aparatos, pero deciden qué aparato sirve.
 
 ## 4. Qué no encaja en el criterio de D-022 y D-024
 
-Ningún aparato de esta lista es una dependencia de Kanten. Ninguno debe imponer campos al evento. El criterio de «por qué sí» de cada ficha se apoya en que el aparato sea una modalidad que entra por la misma interfaz. Ninguna ficha cierra precio de instalación, de soporte ni de gestión por EMM, porque ninguna fuente leída los da.
+Ningún aparato de esta lista es una dependencia de OpskrOn. Ninguno debe imponer campos al evento. El criterio de «por qué sí» de cada ficha se apoya en que el aparato sea una modalidad que entra por la misma interfaz. Ninguna ficha cierra precio de instalación, de soporte ni de gestión por EMM, porque ninguna fuente leída los da.
 
 ## 5. Lo que sigue sin verificar
 

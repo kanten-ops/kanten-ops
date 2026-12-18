@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kanten Ops, catálogo de componentes y plantillas</title><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OpskrOn, catálogo de componentes y plantillas</title><style>
 @page { size: A4; margin: 18mm 15mm 18mm 15mm; }
 * { box-sizing: border-box; }
 body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
@@ -50,9 +50,9 @@ td code, th code { font-size: 7.6pt; word-break: break-word; }
 table { font-size: 8pt; }
 pre { background:#EAF0F0; padding:6pt; font-size:8pt; border-radius:3pt; overflow:hidden; page-break-inside: avoid; }
 pre code { background: none; }
-</style></head><body><section class="cover"><div><p class="top">Kanten Ops · Diseño de paneles</p><h1>Catálogo de componentes y plantillas listas de Kanten Ops</h1><p class="sub">Un conjunto cerrado de bloques, campos y plantillas entre los que el cliente elige, enlazado con lo que ya existe en shadcn/ui.</p></div><div></div><div class="meta">Versión 0.1, borrador para revisión del propietario · 2026-11-25 · Nombre de marca provisional.</div></section><section class="toc"><h1>Contenido</h1><ol><li>1. Resumen de una página</li><li>2. Inventario real de shadcn/ui</li><li>3. Mapa de correspondencia</li><li>4. Campos y formularios ya preparados</li><li>5. Plantillas listas de panel</li><li>6. Plantillas de tareas y rutinas por sector</li><li>7. Reglas de gobierno del catálogo</li><li>8. Qué entra en la fase 1 y qué después</li><li>9. Decisiones para el propietario</li><li>Anexo A. Nombres exactos de los 70 bloques de gráficas</li><li>Anexo B. Fuentes consultadas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído hoy en la fuente oficial o en el archivo del repositorio que se cita. <span class="b r">R</span> fuente secundaria o documento interno que declara haberla leído. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Documento de diseño y documentación: no construye nada y no es asesoramiento legal. Los datos de las maquetas son sintéticos.</p></section><section><p>Versión 0.1, borrador para revisión del propietario, 25 de noviembre de 2026. Es un documento de diseño y documentación: no contiene código de aplicación ni construye nada. Enlaza el diseño de paneles de <code>PANELES_POR_LINEA.md</code> con lo que ya existe en shadcn/ui. <strong><span class="b v">V</span></strong> significa leído hoy en la fuente oficial que se cita (ui.shadcn.com, registry.npmjs.org, el archivo LICENSE del repositorio, BOE y O*NET) o en el archivo del repositorio de Kanten que se cita. <strong><span class="b r">R</span></strong> es una fuente secundaria o un documento interno que declara haber leído la norma o la fuente. <strong><span class="b nv">NV</span></strong> es un dato sin verificar o una propuesta propia. <strong><span class="b pd">por definir</span></strong> es una decisión pendiente. Todo lo propuesto es <span class="b nv">NV</span> aunque no lo repita en cada línea. Los datos de las maquetas son sintéticos.</p>
+</style></head><body><section class="cover"><div><p class="top">OpskrOn · Diseño de paneles</p><h1>Catálogo de componentes y plantillas listas de OpskrOn</h1><p class="sub">Un conjunto cerrado de bloques, campos y plantillas entre los que el cliente elige, enlazado con lo que ya existe en shadcn/ui.</p></div><div></div><div class="meta">Versión 0.1, borrador para revisión del propietario · 2026-11-25 · Nombre de marca provisional.</div></section><section class="toc"><h1>Contenido</h1><ol><li>1. Resumen de una página</li><li>2. Inventario real de shadcn/ui</li><li>3. Mapa de correspondencia</li><li>4. Campos y formularios ya preparados</li><li>5. Plantillas listas de panel</li><li>6. Plantillas de tareas y rutinas por sector</li><li>7. Reglas de gobierno del catálogo</li><li>8. Qué entra en la fase 1 y qué después</li><li>9. Decisiones para el propietario</li><li>Anexo A. Nombres exactos de los 70 bloques de gráficas</li><li>Anexo B. Fuentes consultadas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído hoy en la fuente oficial o en el archivo del repositorio que se cita. <span class="b r">R</span> fuente secundaria o documento interno que declara haberla leído. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Documento de diseño y documentación: no construye nada y no es asesoramiento legal. Los datos de las maquetas son sintéticos.</p></section><section><p>Versión 0.1, borrador para revisión del propietario, 25 de noviembre de 2026. Es un documento de diseño y documentación: no contiene código de aplicación ni construye nada. Enlaza el diseño de paneles de <code>PANELES_POR_LINEA.md</code> con lo que ya existe en shadcn/ui. <strong><span class="b v">V</span></strong> significa leído hoy en la fuente oficial que se cita (ui.shadcn.com, registry.npmjs.org, el archivo LICENSE del repositorio, BOE y O*NET) o en el archivo del repositorio de OpskrOn que se cita. <strong><span class="b r">R</span></strong> es una fuente secundaria o un documento interno que declara haber leído la norma o la fuente. <strong><span class="b nv">NV</span></strong> es un dato sin verificar o una propuesta propia. <strong><span class="b pd">por definir</span></strong> es una decisión pendiente. Todo lo propuesto es <span class="b nv">NV</span> aunque no lo repita en cada línea. Los datos de las maquetas son sintéticos.</p>
 <h2>1. Resumen de una página</h2>
-<p><strong>La idea.</strong> Kanten ofrece un conjunto cerrado y probado de bloques, campos y plantillas entre los que el cliente elige. El propietario no tiene que inventar nada: abre la pantalla de elegir plantilla, ve opciones con miniatura, escoge una y la ajusta dentro de límites claros. Casi todo existe ya en shadcn/ui: 65 componentes base, 97 bloques y 471 elementos de registro, con licencia MIT <span class="b v">V</span>. Lo que shadcn no trae, y Kanten construye, son 19 piezas a medida, como el distintivo de nivel de garantía, la franja de integridad del libro y la cola de revisión.</p>
+<p><strong>La idea.</strong> OpskrOn ofrece un conjunto cerrado y probado de bloques, campos y plantillas entre los que el cliente elige. El propietario no tiene que inventar nada: abre la pantalla de elegir plantilla, ve opciones con miniatura, escoge una y la ajusta dentro de límites claros. Casi todo existe ya en shadcn/ui: 65 componentes base, 97 bloques y 471 elementos de registro, con licencia MIT <span class="b v">V</span>. Lo que shadcn no trae, y OpskrOn construye, son 19 piezas a medida, como el distintivo de nivel de garantía, la franja de integridad del libro y la cola de revisión.</p>
 <p><strong>Qué queda catalogado.</strong> 65 componentes base de shadcn con su nombre exacto, 35 widgets y 17 pantallas por línea con su correspondencia, 102 campos configurables con valores por defecto, límites y nivel de cambio, 17 plantillas de panel (12 por línea y 5 por sector de arranque), 14 rutinas de tareas por sector con la licencia de cada fuente leída, y cinco maquetas nuevas de la pantalla de elegir plantilla y de formularios de configuración.</p>
 <p><strong>La advertencia crítica.</strong> Demasiadas opciones sueltas generan paneles imposibles de mantener. Si cada cliente combina libremente 35 widgets, 100 campos y rejillas a su gusto, soporte no podrá reproducir ningún panel y cada actualización romperá a alguien. Por eso el catálogo ofrece paquetes y plantillas, no piezas sueltas sin orden. El cliente elige una plantilla completa, la ajusta dentro de ranuras fijas de tres tamaños y solo añade widgets que pertenecen a una línea que ya tiene activada. Los suelos de plataforma no se quitan y todo cambio es una versión nueva con autor y motivo. Cada componente nuevo pasa por una puerta de admisión con licencia permisiva leída, prueba de accesibilidad y mapa de uso (sección 7).</p>
 <p><strong>Qué se hace primero.</strong> La fase 1 solo necesita L1: tres paneles fijos (supervisor, dispatcher y administrador), 35 componentes base de shadcn, 8 piezas a medida y 21 campos. El editor, el selector de plantillas y las líneas L2 a L6 llegan después (sección 8).</p>
@@ -61,7 +61,7 @@ pre code { background: none; }
 <h2>2. Inventario real de shadcn/ui</h2>
 <h3>2.1 Cómo se leyó</h3>
 <p>Se descargaron el índice de componentes <code>https://ui.shadcn.com/r/index.json</code>, el registro del estilo <code>https://ui.shadcn.com/r/styles/new-york-v4/registry.json</code>, las páginas de documentación de cada componente, el archivo <code>LICENSE.md</code> del repositorio <code>shadcn-ui/ui</code> y los metadatos de los paquetes en <code>registry.npmjs.org</code> <span class="b v">V</span>. La licencia es MIT (Copyright 2023 shadcn) y el paquete <code>shadcn</code> está en la versión 4.23.0, también MIT <span class="b v">V</span>.</p>
-<p>Hay tres cifras que parecen contradecirse y no lo hacen. El índice <code>/r/index.json</code> lista 65 elementos de tipo interfaz <span class="b v">V</span>. El registro del estilo <code>new-york-v4</code> contiene 471 elementos: 239 ejemplos, 97 bloques, 61 de interfaz, 52 fuentes, 13 internos, 5 temas, 2 estilos, 1 biblioteca y 1 hook <span class="b v">V</span>. La diferencia entre 65 y 61 son cuatro componentes que solo aparecen en el índice: <code>code-block</code>, <code>questionnaire</code>, <code>toast</code> y <code>trace</code> <span class="b v">V</span>. Además, el archivo <code>apps/v4/registry.json</code> de la rama principal del repositorio trae 411 elementos y 54 de interfaz, así que el repositorio y el registro publicado no coinciden en este momento <span class="b v">V</span>. Kanten debe trabajar contra el registro publicado y fijar la versión del CLI.</p>
+<p>Hay tres cifras que parecen contradecirse y no lo hacen. El índice <code>/r/index.json</code> lista 65 elementos de tipo interfaz <span class="b v">V</span>. El registro del estilo <code>new-york-v4</code> contiene 471 elementos: 239 ejemplos, 97 bloques, 61 de interfaz, 52 fuentes, 13 internos, 5 temas, 2 estilos, 1 biblioteca y 1 hook <span class="b v">V</span>. La diferencia entre 65 y 61 son cuatro componentes que solo aparecen en el índice: <code>code-block</code>, <code>questionnaire</code>, <code>toast</code> y <code>trace</code> <span class="b v">V</span>. Además, el archivo <code>apps/v4/registry.json</code> de la rama principal del repositorio trae 411 elementos y 54 de interfaz, así que el repositorio y el registro publicado no coinciden en este momento <span class="b v">V</span>. OpskrOn debe trabajar contra el registro publicado y fijar la versión del CLI.</p>
 <p>Las bases de los componentes son tres: Radix, Base UI y React Aria, y cada componente tiene una página de documentación por base <span class="b v">V</span>. Elegir una es la decisión 1.</p>
 <h3>2.2 Componentes base (65)</h3>
 <p>Los nombres de la columna central son los del registro y se leyeron en <code>/r/index.json</code> <span class="b v">V</span>. Las descripciones de uso son propuesta <span class="b nv">NV</span>.</p>
@@ -70,7 +70,7 @@ pre code { background: none; }
 <tr>
 <th>Grupo</th>
 <th>Nombre exacto en el registro</th>
-<th>Uso en Kanten</th>
+<th>Uso en OpskrOn</th>
 </tr>
 </thead>
 <tbody>
@@ -207,16 +207,16 @@ pre code { background: none; }
 </tr>
 </tbody>
 </table>
-<p>Las dependencias de la columna de bibliotecas se leyeron en el campo <code>dependencies</code> de <code>/r/index.json</code> y cambian según la base elegida <span class="b v">V</span>. Dos puntos exigen cuidado: el registro fija Recharts en 3.8.0 mientras npm ya publica la 3.11.1, y <code>calendar</code> pide siempre la última versión de react-day-picker, que hoy es de la serie 10. Kanten debe fijar ambas versiones y probar antes de subirlas.</p>
+<p>Las dependencias de la columna de bibliotecas se leyeron en el campo <code>dependencies</code> de <code>/r/index.json</code> y cambian según la base elegida <span class="b v">V</span>. Dos puntos exigen cuidado: el registro fija Recharts en 3.8.0 mientras npm ya publica la 3.11.1, y <code>calendar</code> pide siempre la última versión de react-day-picker, que hoy es de la serie 10. OpskrOn debe fijar ambas versiones y probar antes de subirlas.</p>
 <h3>2.4 Bloques</h3>
-<p>Son 97 bloques <span class="b v">V</span>: <code>dashboard-01</code>, <code>sidebar-01</code> a <code>sidebar-16</code>, <code>login-01</code> a <code>login-05</code>, <code>signup-01</code> a <code>signup-05</code> y 70 variantes de gráficas. Se instalan copiando su código al repositorio, de modo que su mantenimiento pasa a ser de Kanten.</p>
+<p>Son 97 bloques <span class="b v">V</span>: <code>dashboard-01</code>, <code>sidebar-01</code> a <code>sidebar-16</code>, <code>login-01</code> a <code>login-05</code>, <code>signup-01</code> a <code>signup-05</code> y 70 variantes de gráficas. Se instalan copiando su código al repositorio, de modo que su mantenimiento pasa a ser de OpskrOn.</p>
 <p><strong>Panel.</strong> <code>dashboard-01</code> es un panel con barra lateral, gráficas y tabla de datos (descripción del registro, traducida) <span class="b v">V</span>. Depende de <code>sidebar</code>, <code>breadcrumb</code>, <code>separator</code>, <code>label</code>, <code>chart</code>, <code>card</code>, <code>select</code>, <code>tabs</code>, <code>table</code>, <code>toggle-group</code>, <code>badge</code>, <code>button</code>, <code>checkbox</code>, <code>dropdown-menu</code>, <code>drawer</code>, <code>input</code>, <code>avatar</code>, <code>sheet</code> y <code>sonner</code> <span class="b v">V</span>. Es un esqueleto fijo y no un panel reconfigurable [R, informe N]. Sirve de referencia de carcasa.</p>
 <table>
 <thead>
 <tr>
 <th>Bloque</th>
 <th>Qué es (descripción del registro, traducida)</th>
-<th>Uso en Kanten</th>
+<th>Uso en OpskrOn</th>
 </tr>
 </thead>
 <tbody>
@@ -302,8 +302,8 @@ pre code { background: none; }
 </tr>
 </tbody>
 </table>
-<p><strong>Inicio de sesión y alta.</strong> <code>login-01</code> formulario sencillo, <code>login-02</code> dos columnas con imagen de portada, <code>login-03</code> fondo de color suave, <code>login-04</code> formulario con imagen, <code>login-05</code> solo con correo <span class="b v">V</span>. <code>signup-01</code> a <code>signup-05</code> son las variantes de alta, con la quinta con proveedores sociales <span class="b v">V</span>. Kanten da de alta por código o por invitación, de modo que no usa los bloques de alta. Se propone <code>login-01</code> para supervisor y administrador, o <code>login-05</code> si se entra con enlace al correo <span class="b nv">NV</span>.</p>
-<p><strong>Gráficas.</strong> Hay 70 bloques de gráficas sobre <code>chart</code> y Recharts <span class="b v">V</span>: 10 de áreas, 10 de barras, 10 de líneas, 11 de tarta, 14 de radar, 6 de radiales, 9 de bocadillos de datos. Los nombres exactos van en el anexo A. Kanten usa tres: <code>chart-bar-stacked</code> para la garantía por zona, <code>chart-bar-horizontal</code> para la cobertura y <code>chart-bar-default</code> para las órdenes por prioridad, todas con tabla alternativa <span class="b nv">NV</span>. Se descartan las gráficas de radar y de tarta para personas, porque llevan a comparar trabajadores.</p>
+<p><strong>Inicio de sesión y alta.</strong> <code>login-01</code> formulario sencillo, <code>login-02</code> dos columnas con imagen de portada, <code>login-03</code> fondo de color suave, <code>login-04</code> formulario con imagen, <code>login-05</code> solo con correo <span class="b v">V</span>. <code>signup-01</code> a <code>signup-05</code> son las variantes de alta, con la quinta con proveedores sociales <span class="b v">V</span>. OpskrOn da de alta por código o por invitación, de modo que no usa los bloques de alta. Se propone <code>login-01</code> para supervisor y administrador, o <code>login-05</code> si se entra con enlace al correo <span class="b nv">NV</span>.</p>
+<p><strong>Gráficas.</strong> Hay 70 bloques de gráficas sobre <code>chart</code> y Recharts <span class="b v">V</span>: 10 de áreas, 10 de barras, 10 de líneas, 11 de tarta, 14 de radar, 6 de radiales, 9 de bocadillos de datos. Los nombres exactos van en el anexo A. OpskrOn usa tres: <code>chart-bar-stacked</code> para la garantía por zona, <code>chart-bar-horizontal</code> para la cobertura y <code>chart-bar-default</code> para las órdenes por prioridad, todas con tabla alternativa <span class="b nv">NV</span>. Se descartan las gráficas de radar y de tarta para personas, porque llevan a comparar trabajadores.</p>
 <h2>3. Mapa de correspondencia</h2>
 <h3>3.1 Los 35 widgets del anexo 9</h3>
 <p>Cada fila dice qué se compone con shadcn y qué hay que construir. Las piezas K-nn están en la sección 3.3.</p>
@@ -738,8 +738,8 @@ pre code { background: none; }
 </table>
 <h2>4. Campos y formularios ya preparados</h2>
 <h3>4.1 Cómo se lee</h3>
-<p>Un campo configurable lleva siempre los mismos metadatos: tipo, valor por defecto de Kanten, rango de cordura, si se puede delegar, si exige fuente declarada y su suelo de plataforma. L4 ya los define, con la gravedad del aviso que nunca es bloqueo [V, doc 02 de L4, sección 4], y el catálogo los generaliza. Todos los campos se pintan con el mismo envoltorio (K-09), con un chip de quién puede cambiarlo, el candado si hay suelo y la versión.</p>
-<p><strong>Niveles.</strong> P es plataforma: solo Kanten, con aprobación de un segundo superadministrador. C es cliente: el administrador del tenant. S es centro o sede, solo si el cliente lo marca como delegable. "Usuario" es la persona que usa la pantalla. Un nivel inferior solo puede endurecer lo que fija el superior y nunca baja un suelo [V, docs 02 de L1, L2, L4 y L6]. <strong>Marca.</strong> La marca de cada fila aplica al valor por defecto y al límite. Los valores de L4 que citan el Estatuto de los Trabajadores y el RD 1561 son <span class="b r">R</span>: el documento de L4 declara haberlos leído en el BOE. Este catálogo no añade ninguna norma legal ni la interpreta.</p>
+<p>Un campo configurable lleva siempre los mismos metadatos: tipo, valor por defecto de OpskrOn, rango de cordura, si se puede delegar, si exige fuente declarada y su suelo de plataforma. L4 ya los define, con la gravedad del aviso que nunca es bloqueo [V, doc 02 de L4, sección 4], y el catálogo los generaliza. Todos los campos se pintan con el mismo envoltorio (K-09), con un chip de quién puede cambiarlo, el candado si hay suelo y la versión.</p>
+<p><strong>Niveles.</strong> P es plataforma: solo OpskrOn, con aprobación de un segundo superadministrador. C es cliente: el administrador del tenant. S es centro o sede, solo si el cliente lo marca como delegable. "Usuario" es la persona que usa la pantalla. Un nivel inferior solo puede endurecer lo que fija el superior y nunca baja un suelo [V, docs 02 de L1, L2, L4 y L6]. <strong>Marca.</strong> La marca de cada fila aplica al valor por defecto y al límite. Los valores de L4 que citan el Estatuto de los Trabajadores y el RD 1561 son <span class="b r">R</span>: el documento de L4 declara haberlos leído en el BOE. Este catálogo no añade ninguna norma legal ni la interpreta.</p>
 <p><strong>Tipos de campo.</strong> Se reducen a diez, todos de shadcn salvo los dos propios: número con unidad (<code>input-group</code>), elección única (<code>select</code> o <code>radio-group</code>), elección corta (<code>toggle-group</code>), elección múltiple (<code>checkbox</code> dentro de <code>field</code>), interruptor (<code>switch</code>), fecha (<code>popover</code> con <code>calendar</code>), texto (<code>textarea</code>), tabla editable (<code>table</code> con <code>dialog</code>), ventana horaria (K-10) y cadena de escalado (K-11). Con pocos tipos, el formulario se genera desde los metadatos y no se dibuja pantalla a pantalla <span class="b nv">NV</span>.</p>
 <h3>4.2 L1 Presencia y jornada (política de presencia) (20 campos)</h3>
 <table>
@@ -747,7 +747,7 @@ pre code { background: none; }
 <tr>
 <th>Campo</th>
 <th>Tipo</th>
-<th>Defecto de Kanten</th>
+<th>Defecto de OpskrOn</th>
 <th>Límite o suelo</th>
 <th>Nivel</th>
 <th>Marca</th>
@@ -901,7 +901,7 @@ pre code { background: none; }
 <tr>
 <td><code>texto_info</code> Texto informativo antes de fichar</td>
 <td><code>textarea</code> y <code>calendar</code> (vigencia)</td>
-<td>Plantilla de Kanten en castellano</td>
+<td>Plantilla de OpskrOn en castellano</td>
 <td>Obligatorio: no se activa el fichaje sin versión</td>
 <td>P, C, S</td>
 <td><span class="b v">V</span></td>
@@ -922,7 +922,7 @@ pre code { background: none; }
 <tr>
 <th>Campo</th>
 <th>Tipo</th>
-<th>Defecto de Kanten</th>
+<th>Defecto de OpskrOn</th>
 <th>Límite o suelo</th>
 <th>Nivel</th>
 <th>Marca</th>
@@ -1057,7 +1057,7 @@ pre code { background: none; }
 <tr>
 <th>Campo</th>
 <th>Tipo</th>
-<th>Defecto de Kanten</th>
+<th>Defecto de OpskrOn</th>
 <th>Límite o suelo</th>
 <th>Nivel</th>
 <th>Marca</th>
@@ -1108,7 +1108,7 @@ pre code { background: none; }
 <td><code>ficha_dosis</code> Ficha de dosificación</td>
 <td><code>field</code> en <code>dialog</code></td>
 <td>Vacía: la carga el cliente</td>
-<td>Máximo duro bloquea; Kanten no suministra dosis</td>
+<td>Máximo duro bloquea; OpskrOn no suministra dosis</td>
 <td>C</td>
 <td><span class="b v">V</span></td>
 </tr>
@@ -1184,7 +1184,7 @@ pre code { background: none; }
 <tr>
 <th>Campo</th>
 <th>Tipo</th>
-<th>Defecto de Kanten</th>
+<th>Defecto de OpskrOn</th>
 <th>Límite o suelo</th>
 <th>Nivel</th>
 <th>Marca</th>
@@ -1327,7 +1327,7 @@ pre code { background: none; }
 <tr>
 <th>Campo</th>
 <th>Tipo</th>
-<th>Defecto de Kanten</th>
+<th>Defecto de OpskrOn</th>
 <th>Límite o suelo</th>
 <th>Nivel</th>
 <th>Marca</th>
@@ -1338,7 +1338,7 @@ pre code { background: none; }
 <td><code>l5_plantilla</code> Plantilla de política</td>
 <td><code>select</code></td>
 <td>Oficina con recepción; Obra o industria con contratistas; Sede desatendida con suplencias; Zona restringida</td>
-<td>Versionadas por Kanten</td>
+<td>Versionadas por OpskrOn</td>
 <td>C</td>
 <td><span class="b v">V</span></td>
 </tr>
@@ -1449,7 +1449,7 @@ pre code { background: none; }
 <tr>
 <td><code>texto_visitante</code> Texto informativo al visitante</td>
 <td><code>textarea</code> versionado</td>
-<td>Plantilla de Kanten en castellano</td>
+<td>Plantilla de OpskrOn en castellano</td>
 <td>Se registra la versión aceptada</td>
 <td>C, S</td>
 <td><span class="b nv">NV</span></td>
@@ -1470,7 +1470,7 @@ pre code { background: none; }
 <tr>
 <th>Campo</th>
 <th>Tipo</th>
-<th>Defecto de Kanten</th>
+<th>Defecto de OpskrOn</th>
 <th>Límite o suelo</th>
 <th>Nivel</th>
 <th>Marca</th>
@@ -1565,7 +1565,7 @@ pre code { background: none; }
 <tr>
 <th>Campo</th>
 <th>Tipo</th>
-<th>Defecto de Kanten</th>
+<th>Defecto de OpskrOn</th>
 <th>Límite o suelo</th>
 <th>Nivel</th>
 <th>Marca</th>
@@ -1624,14 +1624,14 @@ pre code { background: none; }
 <td><code>panel_tope</code> Tope de widgets por panel</td>
 <td><code>input</code> de solo lectura</td>
 <td>Por definir</td>
-<td>Lo fija Kanten</td>
+<td>Lo fija OpskrOn</td>
 <td>P</td>
 <td><span class="b pd">por definir</span></td>
 </tr>
 <tr>
 <td><code>panel_logo</code> Logotipo del cliente</td>
 <td><code>input</code> (archivo)</td>
-<td>Marca de Kanten</td>
+<td>Marca de OpskrOn</td>
 <td>Se guarda con la versión del tema</td>
 <td>C</td>
 <td><span class="b nv">NV</span></td>
@@ -2650,7 +2650,7 @@ pre code { background: none; }
 <td>O*NET OnLine (ocupaciones 37-2011.00, 37-3011.00, 43-4051.00, 53-7062.00, 49-9071.00)</td>
 <td>CC BY 4.0, salvo fuentes externas <span class="b v">V</span></td>
 <td>Incorporar con atribución y aviso de modificación</td>
-<td>"This page includes information from O<em>NET OnLine by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O</em>NET® is a trademark of USDOL/ETA." Si se traduce o adapta, decir que lo cambió Kanten y que USDOL/ETA no lo ha aprobado <span class="b v">V</span></td>
+<td>"This page includes information from O<em>NET OnLine by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O</em>NET® is a trademark of USDOL/ETA." Si se traduce o adapta, decir que lo cambió OpskrOn y que USDOL/ETA no lo ha aprobado <span class="b v">V</span></td>
 <td>Enunciados de tareas en inglés, a traducir y validar</td>
 </tr>
 <tr>
@@ -2678,7 +2678,7 @@ pre code { background: none; }
 </table>
 <p>Ninguna de estas fuentes da frecuencias por zona, tiempos de ejecución ni listas de comprobación completas [R, informe H, sección 9]. Por eso las rutinas siguientes llevan los pasos y dejan la frecuencia y los tiempos al cliente.</p>
 <h3>6.2 Catorce rutinas de partida</h3>
-<p>Cada paso es una propuesta <span class="b nv">NV</span> derivada de la fuente que se cita y debe validarla un experto local o el servicio de prevención del cliente. Los pasos en cursiva no se leyeron: de esa unidad solo consta el título y se marca "por leer". Kanten no redacta procedimientos de seguridad ni dosis [V, doc 02 de L3, secciones 6 y 7].</p>
+<p>Cada paso es una propuesta <span class="b nv">NV</span> derivada de la fuente que se cita y debe validarla un experto local o el servicio de prevención del cliente. Los pasos en cursiva no se leyeron: de esa unidad solo consta el título y se marca "por leer". OpskrOn no redacta procedimientos de seguridad ni dosis [V, doc 02 de L3, secciones 6 y 7].</p>
 <table>
 <thead>
 <tr>
@@ -2839,14 +2839,14 @@ pre code { background: none; }
 </tbody>
 </table>
 <h3>7.3 Versiones y compatibilidad</h3>
-<p>Los componentes de shadcn se copian al repositorio y dejan de actualizarse solos: su mantenimiento es de Kanten [V, informe N]. Se propone una revisión trimestral con el CLI fijado, diff revisado por una persona y prueba de accesibilidad. Las bibliotecas que el registro fija o deja abiertas (Recharts 3.8.0 y react-day-picker) se fijan en el repositorio. El catálogo se versiona con número mayor y menor: el menor añade widgets o campos, el mayor retira un elemento o cambia la forma de un dato guardado. Cada instancia guarda su <code>widget_version</code> y las distribuciones conservan las instancias de líneas desactivadas [R, informe N]. Una versión nueva de plataforma llega al cliente como propuesta con comparación y nunca se adopta sola [V, doc 02 de L4].</p>
+<p>Los componentes de shadcn se copian al repositorio y dejan de actualizarse solos: su mantenimiento es de OpskrOn [V, informe N]. Se propone una revisión trimestral con el CLI fijado, diff revisado por una persona y prueba de accesibilidad. Las bibliotecas que el registro fija o deja abiertas (Recharts 3.8.0 y react-day-picker) se fijan en el repositorio. El catálogo se versiona con número mayor y menor: el menor añade widgets o campos, el mayor retira un elemento o cambia la forma de un dato guardado. Cada instancia guarda su <code>widget_version</code> y las distribuciones conservan las instancias de líneas desactivadas [R, informe N]. Una versión nueva de plataforma llega al cliente como propuesta con comparación y nunca se adopta sola [V, doc 02 de L4].</p>
 <h3>7.4 Quién decide qué</h3>
 <table>
 <thead>
 <tr>
 <th>Decisión</th>
 <th>Propietario</th>
-<th>Kanten (equipo técnico y agentes)</th>
+<th>OpskrOn (equipo técnico y agentes)</th>
 <th>Cliente</th>
 </tr>
 </thead>
@@ -2974,7 +2974,7 @@ pre code { background: none; }
 <li><strong>Cuántas plantillas oficiales se publican.</strong> Recomendación: Las 3 de L1 en la fase 1 y las 5 de sector con E3. No pasar de 20 hasta tener cinco clientes y observar qué cambian.</li>
 <li><strong>Qué es suelo de plataforma en campos y widgets.</strong> Recomendación: Los 7 widgets con candado, los campos con suelo (retención del evento, texto informativo, tope de pase, canario, resumen de turno, A9 y A10) y los banners legales. Confirmar con <code>PANELES_POR_LINEA.md</code>, sección 3.3.</li>
 <li><strong>Tope de widgets por panel.</strong> Recomendación: 10 en escritorio y 6 en móvil, a ajustar tras el piloto, porque cada widget en vivo consume canal de tiempo real [R, informe N].</li>
-<li><strong>Quién aprueba un componente nuevo.</strong> Recomendación: Kanten decide licencia, accesibilidad y mapa de uso. El propietario aprueba solo lo que cambia lo que ve el cliente o el vocabulario.</li>
+<li><strong>Quién aprueba un componente nuevo.</strong> Recomendación: OpskrOn decide licencia, accesibilidad y mapa de uso. El propietario aprueba solo lo que cambia lo que ve el cliente o el vocabulario.</li>
 <li><strong>Qué plantilla de política entra en la fase 1.</strong> Recomendación: Presencia estándar v1 (oficinas y comercios, bajo riesgo de fraude), porque L1 mínimo no necesita el refuerzo de G3 y G4 en el primer piloto <span class="b nv">NV</span>.</li>
 <li><strong>Si se precargan rutinas de sector.</strong> Recomendación: Sí, solo las 14 con fuente leída, sin frecuencias ni tiempos, rotuladas "borrador a validar" y con la atribución de cada fuente.</li>
 <li><strong>Cómo tratar el texto del INSST.</strong> Recomendación: Citar y enlazar, sin reformular consejos de seguridad. Un abogado debe confirmar el alcance de las cinco condiciones antes de copiar extractos.</li>

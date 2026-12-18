@@ -1,6 +1,6 @@
 # Visión de hardware: la escalera completa
 
-Versión 0.1, 26 de noviembre de 2026, borrador. El propietario señaló que atarse al piloto limita la previsión de hasta dónde puede llegar Kanten. Este documento ordena el hardware por horizontes de producto y no por lo que necesita el piloto. No repite el estudio: se apoya en `docs/estudios_sector/hardware_estudio_exhaustivo.md` y en `docs/descubrimiento/K_modelos_de_propiedad.md`. Marcas: [V] leído en la fuente, [R] documento del repositorio, [NV] propuesta de Kanten sin comprobar.
+Versión 0.1, 26 de noviembre de 2026, borrador. El propietario señaló que atarse al piloto limita la previsión de hasta dónde puede llegar OpskrOn. Este documento ordena el hardware por horizontes de producto y no por lo que necesita el piloto. No repite el estudio: se apoya en `docs/estudios_sector/hardware_estudio_exhaustivo.md` y en `docs/descubrimiento/K_modelos_de_propiedad.md`. Marcas: [V] leído en la fuente, [R] documento del repositorio, [NV] propuesta de OpskrOn sin comprobar.
 
 ## 1. Idea central
 
@@ -14,10 +14,10 @@ Esto va más allá del piloto: ningún aparato fija el techo ni el suelo del sis
 
 | Horizonte | Qué es | Garantía | Aparatos | Quién lo paga | Estado |
 |---|---|---|---|---|---|
-| H0, prueba de protocolo | Comprobar placa, lectores y móviles reales | Sin medir | Placas y dos lectores comprados (D-016), móviles del propietario | Kanten | Aprobado |
+| H0, prueba de protocolo | Comprobar placa, lectores y móviles reales | Sin medir | Placas y dos lectores comprados (D-016), móviles del propietario | OpskrOn | Aprobado |
 | H1, reventa y alquiler certificado | Ofrecer aparatos de terceros ya certificados, con contrato de custodia | G3 a G4 | Móviles y tabletas Android con NFC, PDAs, terminales fijos con NFC y escáner, lectores | Cliente, o alquiler | A probar con aparato real antes de ofrecer [NV] |
-| H2, componente propio sobre piezas de terceros | Placa personalizada fabricada por un tercero y nodo de ancla local definido por Kanten | G5 | Nodo del centro con almacenamiento cifrado y reloj fiable, placa con antimanipulación | Cliente | Por definir. No se encontró ningún nodo de ancla como producto [V, estudio 4.8] |
-| H3, aparato propio | Terminal con marca de Kanten | G5 con atestación | Diseño propio | Kanten, con financiación | Sin fecha. Exige asumir obligaciones de fabricante [R] |
+| H2, componente propio sobre piezas de terceros | Placa personalizada fabricada por un tercero y nodo de ancla local definido por OpskrOn | G5 | Nodo del centro con almacenamiento cifrado y reloj fiable, placa con antimanipulación | Cliente | Por definir. No se encontró ningún nodo de ancla como producto [V, estudio 4.8] |
+| H3, aparato propio | Terminal con marca de OpskrOn | G5 con atestación | Diseño propio | OpskrOn, con financiación | Sin fecha. Exige asumir obligaciones de fabricante [R] |
 
 ## 3. Qué aparatos caben en H1, con lo que ya se ha leído
 
@@ -46,4 +46,4 @@ De H0 a H1: una placa real firma un toque, el servidor lo verifica y el aparato 
 
 ## 6. Lo que este documento no es
 
-No fija precios de instalación, de soporte ni de un nodo propio, porque ninguna fuente leída los da. Los horizontes y sus condiciones son propuesta de Kanten [NV] y no sustituyen la revisión de un abogado sobre la propiedad de los equipos (D-007).
+No fija precios de instalación, de soporte ni de un nodo propio, porque ninguna fuente leída los da. Los horizontes y sus condiciones son propuesta de OpskrOn [NV] y no sustituyen la revisión de un abogado sobre la propiedad de los equipos (D-007).

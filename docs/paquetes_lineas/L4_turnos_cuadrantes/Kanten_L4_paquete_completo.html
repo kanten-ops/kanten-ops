@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, L4 Turnos y cuadrantes</title><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>OpskrOn, L4 Turnos y cuadrantes</title><style>
 @page { size: A4; margin: 18mm 15mm 18mm 15mm; }
 * { box-sizing: border-box; }
 body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
@@ -43,7 +43,7 @@ blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; b
 .sheet { page-break-before: always; }
 .id { white-space: nowrap; }
 td.id, td:first-child code { white-space: nowrap; }
-</style></head><body><section class="cover"><div><p class="top">Kanten Ops · Paquete de línea de servicio</p><h1>L4 Turnos y cuadrantes</h1><p class="sub">Línea de servicio: cuadrantes, reglas de descanso y cruce con fichajes. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> Línea L4, Turnos y cuadrantes</li><li><b>Parte 1.</b> L4, Turnos y cuadrantes: nota de descubrimiento</li><li><b>Parte 2.</b> L4, Turnos y cuadrantes: producto, roles y pantallas</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L4, Turnos y cuadrantes: datos y seguridad</li><li><b>Parte 4.</b> L4, Turnos y cuadrantes: puesta en marcha y soporte</li><li><b>Parte 5.</b> L4, Turnos y cuadrantes: plan de pruebas</li><li><b>Parte 6.</b> L4, Turnos y cuadrantes: marco legal y de datos</li><li><b>Parte 7.</b> L4, Turnos y cuadrantes: imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>Línea L4, Turnos y cuadrantes</h1><p class="note"></p><p>Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada de lo descrito está implementado. Este paquete documenta la línea con el detalle necesario para construirla, instalarla, venderla y darle soporte.</p>
+</style></head><body><section class="cover"><div><p class="top">OpskrOn · Paquete de línea de servicio</p><h1>L4 Turnos y cuadrantes</h1><p class="sub">Línea de servicio: cuadrantes, reglas de descanso y cruce con fichajes. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> Línea L4, Turnos y cuadrantes</li><li><b>Parte 1.</b> L4, Turnos y cuadrantes: nota de descubrimiento</li><li><b>Parte 2.</b> L4, Turnos y cuadrantes: producto, roles y pantallas</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L4, Turnos y cuadrantes: datos y seguridad</li><li><b>Parte 4.</b> L4, Turnos y cuadrantes: puesta en marcha y soporte</li><li><b>Parte 5.</b> L4, Turnos y cuadrantes: plan de pruebas</li><li><b>Parte 6.</b> L4, Turnos y cuadrantes: marco legal y de datos</li><li><b>Parte 7.</b> L4, Turnos y cuadrantes: imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>Línea L4, Turnos y cuadrantes</h1><p class="note"></p><p>Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada de lo descrito está implementado. Este paquete documenta la línea con el detalle necesario para construirla, instalarla, venderla y darle soporte.</p>
 <h2>0. Cómo leer este paquete</h2>
 <p>Cada dato lleva una marca. <span class="b v">V</span> significa leído hoy en la fuente oficial o primaria, con fecha y ruta. <span class="b r">R</span> significa fuente secundaria. <span class="b nv">NV</span> significa sin verificar o propuesta propia, y es la marca de todos los umbrales, tiempos, precios y parámetros por defecto de este paquete salvo que se diga otra cosa. <strong>Por definir</strong> marca una decisión pendiente de negocio o de un abogado. Cuando una marca V procede de una auditoría anterior del repositorio y no de una lectura de hoy, se indica. El vocabulario es neutro: sede (lo que otros documentos llaman centro), zona, trabajador, turno, evento.</p>
 <p>Archivos del paquete: <code>00_resumen.md</code> (este documento), <code>01_descubrimiento.md</code> (qué existe y qué se decide), <code>02_producto_y_roles.md</code> (flujos, pantallas, configuración, requisitos), <code>03_datos_y_seguridad.md</code> (datos, RLS, versionado, amenazas, retención), <code>04_puesta_en_marcha_y_soporte.md</code> (alta, importación, soporte, salida), <code>05_plan_pruebas.md</code> (pruebas L4-F, L4-O, L4-S, L4-U, L4-D, L4-R y hojas), <code>06_legal_y_datos.md</code> (marco legal con fuente y marca), <code>07_imagenes_propuestas.md</code> (ocho imágenes) y <code>diagramas/</code> (flujo del cuadrante, roles, versionado de reglas y edición sin red).</p>
@@ -52,7 +52,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <p>Tres rasgos definen la línea y salen de decisiones de producto confirmadas en <code>CLAUDE.md</code>, sección 11.</p>
 <ul>
 <li><strong>El módulo es opcional.</strong> Se activa por tenant con un feature flag y el administrador del tenant decide si lo usa.</li>
-<li><strong>Las reglas son datos versionados, no código.</strong> Kanten publica una configuración estándar con tipos de turno y reglas de descanso por defecto. El administrador puede modificarla, ajustarla por centro o pedir mejoras. Cada cambio crea una versión nueva e inmutable.</li>
+<li><strong>Las reglas son datos versionados, no código.</strong> OpskrOn publica una configuración estándar con tipos de turno y reglas de descanso por defecto. El administrador puede modificarla, ajustarla por centro o pedir mejoras. Cada cambio crea una versión nueva e inmutable.</li>
 <li><strong>Los avisos son orientativos.</strong> Ningún aviso certifica cumplimiento legal ni bloquea la publicación de un cuadrante. Tampoco el cruce con L1 bloquea ni condiciona un fichaje.</li>
 </ul>
 <h2>2. La frontera con la nómina</h2>
@@ -93,7 +93,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <td>Información previa, consulta a la representación, base jurídica</td>
 </tr>
 <tr>
-<td>Kanten</td>
+<td>OpskrOn</td>
 <td>SuperAdmin de plataforma</td>
 <td>Publicar y mantener la configuración estándar sin acceso a datos de negocio</td>
 </tr>
@@ -181,7 +181,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <h2>7. Decisiones abiertas y riesgos principales</h2>
 <ol>
 <li><strong>Interpretación de las reglas del Estatuto.</strong> El descanso semanal acumulable en 14 días y el promedio nocturno de 8 horas en 15 días admiten lecturas distintas. Se exponen como parámetros y exigen revisión de un abogado laboral antes de fijar valores por defecto.</li>
-<li><strong>Convenios.</strong> La primera versión no incluye contenido de convenios, solo plantillas de parámetros que el cliente rellena con su fuente. Ofrecer plantillas por convenio haría a Kanten responsable de su exactitud.</li>
+<li><strong>Convenios.</strong> La primera versión no incluye contenido de convenios, solo plantillas de parámetros que el cliente rellena con su fuente. Ofrecer plantillas por convenio haría a OpskrOn responsable de su exactitud.</li>
 <li><strong>Aviso o bloqueo.</strong> La decisión confirmada es aviso orientativo. Queda abierta una confirmación reforzada con motivo escrito al publicar con avisos.</li>
 <li><strong>Consulta a la representación.</strong> El art. 64.5 f del Estatuto sobre sistemas de organización y control del trabajo puede afectar a la implantación (V el texto, NV la interpretación). El kit del cliente incluye un guion.</li>
 <li><strong>Conflictos sin red.</strong> La política de edición concurrente no usa "gana el último" y debe validarse con supervisores reales.</li>
@@ -397,7 +397,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </ul>
 <h3>Estados</h3>
 <p>El cuadrante pasa por borrador, publicado, sustituido y archivado, y solo el servidor publica: un publicado nunca vuelve a borrador, se deriva uno nuevo. Una celda en borrador puede estar vacía, asignada, con aviso o en conflicto, y con conflicto no se publica. Una solicitud pasa por propuesta, aceptada por la otra parte, aprobada, rechazada, retirada o caducada, siempre con autor y hora del servidor. Una sustitución pasa por solicitada, cubierta, pase pendiente, pase emitido y cerrada. Un aviso al trabajador queda pendiente, enviado, visto o caducado, y visto no significa aceptado. Una versión de reglas es borrador, propuesta, aprobada, vigente o retirada, y retirada solo deja de aplicarse a fechas nuevas.</p>
-<h2>3. Configuración estándar de Kanten (plantilla versionada v1, NV)</h2>
+<h2>3. Configuración estándar de OpskrOn (plantilla versionada v1, NV)</h2>
 <p>Los valores son propuesta inicial. Los que citan el ET indican si el texto fija el valor o lo delega.</p>
 <h3>3.1 Tipos de turno estándar</h3>
 <p>Ejemplos iniciales que el tenant adapta <span class="b nv">NV</span>: M mañana 06:00 a 14:00, T tarde 14:00 a 22:00, N noche 22:00 a 06:00 del día siguiente con marca de franja nocturna, P partido 08:00 a 12:00 y 16:00 a 20:00, C continuo 08:00 a 16:00, L libre, y cuatro ausencias genéricas (vacaciones, permiso, formación, otra) sin motivo ni saldo. M, T, N y C llevan una pausa de 15 minutos que no computa como trabajo.</p>
@@ -552,7 +552,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <tbody>
 <tr>
 <td>Plataforma</td>
-<td>SuperAdmin de Kanten, con aprobación de un segundo SuperAdmin</td>
+<td>SuperAdmin de OpskrOn, con aprobación de un segundo SuperAdmin</td>
 <td>Tipos de turno y conjunto de reglas estándar, versionados</td>
 <td>Nadie del tenant puede modificarlo. Se hereda</td>
 </tr>
@@ -575,7 +575,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <h3>4.1 Vista previa de impacto</h3>
 <p>Antes de aprobar una versión nueva, el administrador ve cuántas celdas ya planificadas del futuro generarían avisos nuevos o dejarían de generarlos, por sede. Un cambio con vigencia futura no altera lo ya evaluado. La versión nueva se evalúa por la <strong>fecha del turno</strong>: un turno del 28 de febrero se evalúa con la versión vigente el 28 de febrero, y el del 1 de marzo, con la que entra el 1 de marzo.</p>
 <h3>4.2 Plantillas y mejoras</h3>
-<p>Kanten ofrece la plantilla estándar y, más adelante, plantillas por sector. Ninguna incorpora contenido de convenios en la primera versión. El administrador puede pedir mejoras desde la propia aplicación. La petición queda registrada y no modifica nada hasta que Kanten publique una versión nueva de plataforma. Si Kanten publica una versión nueva, el tenant la ve como propuesta y decide cuándo adoptarla. Nunca se adopta sola.</p>
+<p>OpskrOn ofrece la plantilla estándar y, más adelante, plantillas por sector. Ninguna incorpora contenido de convenios en la primera versión. El administrador puede pedir mejoras desde la propia aplicación. La petición queda registrada y no modifica nada hasta que OpskrOn publique una versión nueva de plataforma. Si OpskrOn publica una versión nueva, el tenant la ve como propuesta y decide cuándo adoptarla. Nunca se adopta sola.</p>
 <h2>5. Flujos y pantallas por rol</h2>
 <p>Estados comunes: <strong>cargando</strong>, <strong>vacía</strong> (con acción sugerida), <strong>normal</strong>, <strong>con avisos</strong>, <strong>error</strong> (mensaje y reintento) y <strong>sin red</strong> (banner con hora de descarga y versión).</p>
 <h3>5.1 Operario</h3>
@@ -1096,7 +1096,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <figcaption>diagrama_roles.svg</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="t d"><title id="t">Versionado de reglas de L4</title><desc id="d">Tres niveles de configuración con versiones inmutables, vigencia por fecha del turno y registro de cada cambio en el libro.</desc><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2F4B66"/></marker></defs><rect width="1000" height="620" fill="#FFFFFF"/><text x="500" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#14212E" font-family="Helvetica, Arial, sans-serif">L4: versionado de reglas en tres niveles</text>
 <text x="500" y="52" text-anchor="middle" font-size="13" font-weight="400" fill="#445566" font-family="Helvetica, Arial, sans-serif">Cada versión es inmutable, lleva hash, autor, aprobador y fuente. Un error se corrige con otra versión.</text>
 <rect x="20" y="80" width="960" height="92" rx="8" fill="#EEF3F8" stroke="#2F4B66" stroke-width="1.5"/>
-<text x="35" y="104" text-anchor="start" font-size="14" font-weight="700" fill="#2F4B66" font-family="Helvetica, Arial, sans-serif">Plataforma (Kanten)</text>
+<text x="35" y="104" text-anchor="start" font-size="14" font-weight="700" fill="#2F4B66" font-family="Helvetica, Arial, sans-serif">Plataforma (OpskrOn)</text>
 <rect x="240" y="94" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#2F4B66" stroke-width="1.5"/>
 <text x="345.0" y="114.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">v1.0 estándar</text>
 <text x="345.0" y="130.2" text-anchor="middle" font-size="12" font-weight="400" fill="#14212E" font-family="Helvetica, Arial, sans-serif">hash 9f3a…</text>
@@ -1339,7 +1339,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <li>Una versión se crea en estado borrador y recibe su hash cuando se propone. El contenido no se puede modificar después. Si hay que cambiarlo, se crea otra versión.</li>
 <li>La aprobación la hace un administrador distinto del autor cuando el tenant tiene al menos dos administradores. Para el conjunto de plataforma, la aprobación de un segundo SuperAdmin es obligatoria (aprobación a cuatro ojos, propuesta NV).</li>
 <li>Cada versión indica <strong>vigente desde</strong> una fecha con huso de la sede. Se evalúa cada turno con la versión vigente en la <strong>fecha del turno</strong>. Esto impide que un cambio retroactivo reescriba lo ya evaluado.</li>
-<li>La <strong>fuente declarada</strong> de un ajuste es obligatoria cuando el parámetro lo exige. Se guarda el texto y la huella SHA-256 del documento si se sube. Kanten no verifica que la fuente diga lo que el administrador afirma.</li>
+<li>La <strong>fuente declarada</strong> de un ajuste es obligatoria cuando el parámetro lo exige. Se guarda el texto y la huella SHA-256 del documento si se sube. OpskrOn no verifica que la fuente diga lo que el administrador afirma.</li>
 <li>Retirar una versión no la borra. Un error de regla se corrige con una versión nueva que la sustituye desde una fecha. Las celdas ya evaluadas conservan su aviso con la versión usada.</li>
 <li><strong>Cómo se audita un cambio de regla.</strong> El evento de aprobación guarda: versión nueva y anterior, diferencias parámetro por parámetro, autor, aprobador, fuente declarada, vigencia, vista previa de impacto calculada en ese momento y hash del contenido. Cualquiera con permiso de auditoría puede verificar que el contenido de la versión coincide con su hash y que el evento está en la cadena.</li>
 </ol>
@@ -1493,16 +1493,16 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 <tr>
 <td>AM-L4-14</td>
-<td><strong>Manipular la plantilla estándar de plataforma</strong> desde dentro de Kanten</td>
+<td><strong>Manipular la plantilla estándar de plataforma</strong> desde dentro de OpskrOn</td>
 <td>Aprobación a cuatro ojos. Versionado y hash. Registro del autor. Los tenants adoptan versiones nuevas de forma explícita</td>
-<td>Verificación de la cadena de versiones de plataforma. Comparación con una copia publicada por Kanten</td>
+<td>Verificación de la cadena de versiones de plataforma. Comparación con una copia publicada por OpskrOn</td>
 <td>Retirada de la versión, comunicado a los tenants que la adoptaron y reevaluación de lo afectado</td>
 </tr>
 </tbody>
 </table>
 <p>Persisten tres amenazas que la tecnología no elimina: el supervisor que planifica mal a propósito, la colusión entre supervisor y trabajador y la presión del cliente para ajustar el cuadrante a la nómina. La defensa es detección, auditoría y separación de funciones.</p>
 <h2>7. Datos personales</h2>
-<p>Reparto propuesto, a revisar por un abogado: la empresa cliente es <strong>responsable del tratamiento</strong> y Kanten <strong>encargado</strong>. Kanten puede ser responsable de sus propios datos de administradores y analítica de producto (auditoría D, NV).</p>
+<p>Reparto propuesto, a revisar por un abogado: la empresa cliente es <strong>responsable del tratamiento</strong> y OpskrOn <strong>encargado</strong>. OpskrOn puede ser responsable de sus propios datos de administradores y analítica de producto (auditoría D, NV).</p>
 <table>
 <thead>
 <tr>
@@ -1594,7 +1594,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 </tbody>
 </table>
-<p>El cliente puede ampliar o reducir cada plazo con su justificación. Tras el cierre del contrato rige el plan de salida de <code>04_puesta_en_marcha_y_soporte.md</code>.</p></section><section class="part"><p class="note">Parte 4</p><h1>L4, Turnos y cuadrantes: puesta en marcha y soporte</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Todos los plazos, tiempos y cifras son propuesta NV. Kanten no tiene clientes todavía, de modo que este recorrido se validará con el piloto. Para L4 no hay instalación de hardware propia: usa las placas, terminales y dispositivos de L1. Cuando una tarea dependa de ellos se remite a la guía de L1.</p>
+<p>El cliente puede ampliar o reducir cada plazo con su justificación. Tras el cierre del contrato rige el plan de salida de <code>04_puesta_en_marcha_y_soporte.md</code>.</p></section><section class="part"><p class="note">Parte 4</p><h1>L4, Turnos y cuadrantes: puesta en marcha y soporte</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Todos los plazos, tiempos y cifras son propuesta NV. OpskrOn no tiene clientes todavía, de modo que este recorrido se validará con el piloto. Para L4 no hay instalación de hardware propia: usa las placas, terminales y dispositivos de L1. Cuando una tarea dependa de ellos se remite a la guía de L1.</p>
 <h2>1. Requisitos previos antes del primer cliente de pago</h2>
 <p>Son los del plan, sección 7, aplicados a L4. Sin ellos no se activa el módulo para un cliente real.</p>
 <ol>
@@ -1618,25 +1618,25 @@ td.id, td:first-child code { white-space: nowrap; }
 <tr>
 <td>1. Cualificación</td>
 <td>Cuestionario de los 17 ejes del marco de dimensiones, con atención a turnos (E11), regulación (E07), subcontratación (E10) y madurez digital (E15). Clasificación simple, compleja o combinada</td>
-<td>Comercial de Kanten con el cliente</td>
+<td>Comercial de OpskrOn con el cliente</td>
 <td>Ficha de cliente</td>
 </tr>
 <tr>
 <td>2. Contrato y condiciones</td>
 <td>Contrato marco, encargo de tratamiento, aceptación de Términos de Servicio registrada por tenant</td>
-<td>Kanten y cliente</td>
+<td>OpskrOn y cliente</td>
 <td>Aceptación registrada</td>
 </tr>
 <tr>
 <td>3. Alta del tenant y activación de L4</td>
 <td>Creación del tenant, flag de L4, rol del primer administrador</td>
-<td>SuperAdmin de Kanten</td>
+<td>SuperAdmin de OpskrOn</td>
 <td>Tenant activo, evento de activación en el libro</td>
 </tr>
 <tr>
 <td>4. Estructura</td>
 <td>Alta de empresas, sedes con huso horario, zonas y trabajadores. Alta masiva por plantilla</td>
-<td>Administrador del cliente con ayuda de Kanten</td>
+<td>Administrador del cliente con ayuda de OpskrOn</td>
 <td>Estructura cargada</td>
 </tr>
 <tr>
@@ -1672,19 +1672,19 @@ td.id, td:first-child code { white-space: nowrap; }
 <tr>
 <td>10. Formación</td>
 <td>Ver sección 4</td>
-<td>Kanten</td>
+<td>OpskrOn</td>
 <td>Registro de asistencia</td>
 </tr>
 <tr>
 <td>11. Ejecución en paralelo</td>
 <td>Dos a cuatro semanas con el sistema anterior y L4, sin publicar al trabajador al principio <span class="b nv">NV</span></td>
-<td>Cliente y Kanten</td>
+<td>Cliente y OpskrOn</td>
 <td>Informe de diferencias</td>
 </tr>
 <tr>
 <td>12. Arranque</td>
 <td>Primera publicación real. Revisión a los 7 y 30 días</td>
-<td>Cliente y Kanten</td>
+<td>Cliente y OpskrOn</td>
 <td>Acta de arranque</td>
 </tr>
 </tbody>
@@ -1762,7 +1762,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </table>
 <p>Mensaje clave de la formación: los avisos son orientativos y no certifican nada. El planificador sigue siendo responsable de cumplir ley y convenio. Se enseña a leer un aviso: regla, versión, fuente y origen del valor.</p>
 <h2>5. Soporte</h2>
-<p>Se usan los cuatro niveles del modelo de garantía y soporte de Kanten (documento 04 del paquete del modelo C), con horarios, canales y tiempos aún por definir.</p>
+<p>Se usan los cuatro niveles del modelo de garantía y soporte de OpskrOn (documento 04 del paquete del modelo C), con horarios, canales y tiempos aún por definir.</p>
 <table>
 <thead>
 <tr>
@@ -1803,13 +1803,13 @@ td.id, td:first-child code { white-space: nowrap; }
 <tbody>
 <tr>
 <td>Una regla de plataforma publicada con un valor erróneo</td>
-<td>Error de Kanten</td>
+<td>Error de OpskrOn</td>
 <td>Nueva versión que la sustituye desde una fecha, comunicado a los tenants que la adoptaron, informe de las celdas reevaluadas. Nunca se edita la versión errónea</td>
 </tr>
 <tr>
 <td>El cliente cargó un ajuste con una fuente equivocada</td>
 <td>Error del cliente</td>
-<td>Nueva versión del tenant. Kanten no corrige fuentes</td>
+<td>Nueva versión del tenant. OpskrOn no corrige fuentes</td>
 </tr>
 <tr>
 <td>Conflictos acumulados tras días sin red</td>
@@ -1829,14 +1829,14 @@ td.id, td:first-child code { white-space: nowrap; }
 </tbody>
 </table>
 <h2>7. Plan de salida y exportación</h2>
-<p>Salida voluntaria o cierre del contrato. Responde también a la obligación de que el cliente pueda cambiar de proveedor y recuperar sus datos, que el Reglamento de Datos regula para servicios en la nube (aplicable desde el 12 de septiembre de 2025, V según auditoría D, alcance concreto sobre Kanten NV).</p>
+<p>Salida voluntaria o cierre del contrato. Responde también a la obligación de que el cliente pueda cambiar de proveedor y recuperar sus datos, que el Reglamento de Datos regula para servicios en la nube (aplicable desde el 12 de septiembre de 2025, V según auditoría D, alcance concreto sobre OpskrOn NV).</p>
 <ol>
 <li><strong>Exportación completa.</strong> El administrador solicita el paquete de salida: versiones de cuadrante, versiones de reglas con fuente y huella, tipos de turno, solicitudes, sustituciones, cruces, auditoría de L4 y un manifiesto con la huella SHA-256 de cada archivo. Formato CSV y JSON con descripción de campos, con cantidades y estados y nunca importes, y con las celdas de texto libre prefijadas contra fórmulas.</li>
-<li><strong>Verificador.</strong> Herramienta independiente, de código publicado por Kanten, que recalcula cadenas y hashes. El cliente puede conservarla con su paquete.</li>
-<li><strong>Conservación en el cliente.</strong> Los cuatro años de conservación del registro de jornada (art. 34.9 ET, V) son del cliente. El paquete le permite conservar los cuadrantes asociados durante el mismo plazo sin depender de Kanten.</li>
+<li><strong>Verificador.</strong> Herramienta independiente, de código publicado por OpskrOn, que recalcula cadenas y hashes. El cliente puede conservarla con su paquete.</li>
+<li><strong>Conservación en el cliente.</strong> Los cuatro años de conservación del registro de jornada (art. 34.9 ET, V) son del cliente. El paquete le permite conservar los cuadrantes asociados durante el mismo plazo sin depender de OpskrOn.</li>
 <li><strong>Periodo de gracia.</strong> Tras el cierre, los datos quedan en solo lectura durante un plazo por definir (propuesta 90 días) y después se borran con certificado. El borrado criptográfico del perfil y la retención de hashes sin datos personales siguen la sección 7 de <code>03_datos_y_seguridad.md</code>.</li>
 <li><strong>Costes.</strong> Una exportación estándar desde la aplicación no tiene coste. El de una exportación asistida lo fijará el contrato (por definir).</li>
-<li><strong>Continuidad.</strong> Si Kanten dejara de operar, el cliente debe tener una copia reciente. Se recomienda una exportación mensual automática opcional, por el riesgo de conservación a largo plazo señalado en la auditoría C.</li>
+<li><strong>Continuidad.</strong> Si OpskrOn dejara de operar, el cliente debe tener una copia reciente. Se recomienda una exportación mensual automática opcional, por el riesgo de conservación a largo plazo señalado en la auditoría C.</li>
 </ol>
 <h2>8. Medidas del piloto específicas de L4 <span class="b nv">NV</span></h2>
 <p>Porcentaje de cuadrantes publicados dentro de la aplicación, avisos de regla por cuadrante, avisos desestimados con y sin motivo, tiempo medio de resolución de un conflicto, discrepancias del cruce por cada cien turnos, solicitudes resueltas en plazo y disposición a pagar. El criterio de éxito del plan (dos de tres pilotos con más del 80 por ciento de adopción semanal y al menos uno dispuesto a pagar, S) se aplica a la adopción semanal del cuadrante por los supervisores.</p></section><section class="part"><p class="note">Parte 5</p><h1>L4, Turnos y cuadrantes: plan de pruebas</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Describe el comportamiento esperado según el diseño de <code>02</code> y <code>03</code>. Nada está implementado, de modo que los resultados esperados no son observaciones. Todos los umbrales son NV, propuestas que el equipo debe aprobar antes del piloto.</p>
@@ -3051,7 +3051,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 </tbody>
 </table>
-<p>Acta de riesgos aceptados: lista de hallazgos, motivo de aceptación y fecha de revisión, firmada por el responsable del piloto y por el responsable de seguridad.</p></section><section class="part"><p class="note">Parte 6</p><h1>L4, Turnos y cuadrantes: marco legal y de datos</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Este documento <strong>no es asesoramiento legal</strong>. Resume lo leído, con su fuente y su marca, para que un abogado laboralista y uno de protección de datos lo revisen. Kanten Ops entrega herramientas y evidencia. La responsabilidad laboral y legal de la planificación recae en la empresa cliente, como establecen los Términos de Servicio previstos (CLAUDE.md, sección 6).</p>
+<p>Acta de riesgos aceptados: lista de hallazgos, motivo de aceptación y fecha de revisión, firmada por el responsable del piloto y por el responsable de seguridad.</p></section><section class="part"><p class="note">Parte 6</p><h1>L4, Turnos y cuadrantes: marco legal y de datos</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Este documento <strong>no es asesoramiento legal</strong>. Resume lo leído, con su fuente y su marca, para que un abogado laboralista y uno de protección de datos lo revisen. OpskrOn entrega herramientas y evidencia. La responsabilidad laboral y legal de la planificación recae en la empresa cliente, como establecen los Términos de Servicio previstos (CLAUDE.md, sección 6).</p>
 <p>Marcas: <span class="b v">V</span> leído hoy en texto oficial consolidado del BOE (datos abiertos del BOE, consultado el 21 de noviembre de 2026, versión consolidada vigente en esa fecha), <span class="b r">R</span> fuente secundaria, <span class="b nv">NV</span> sin verificar. Una lectura V acredita el texto leído, no su interpretación. Si la norma cambió después del 21 de noviembre de 2026, este documento queda desfasado.</p>
 <h2>1. Cómo se reparte la regulación de turnos y descansos</h2>
 <p>Tres planos distintos, que el producto no mezcla.</p>
@@ -3291,7 +3291,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <p>Efecto de la desconexión digital sobre el producto: L4 incluye una ventana de silencio para los avisos push. Que un aviso no se envíe en la ventana no sustituye la política interna de la empresa ni el deber de preaviso.</p>
 <h2>6. Registro digital y convenios</h2>
 <p><strong>Real decreto del registro digital.</strong> No se ha confirmado su publicación a 21 de noviembre de 2026. El último dato de la auditoría D es que no figuraba en el Consejo de Ministros del 15 de septiembre de 2026 <span class="b r">R</span>. El estudio del panorama competitivo (24 de noviembre de 2026) añade que el Consejo de Estado emitió un dictamen crítico el 23 de marzo de 2026, que el Ministerio de Trabajo declaró a principios de octubre que esperaba llevarlo al Consejo de Ministros ese mes y que las fuentes más recientes, hasta el 21 de octubre, no confirman su aprobación <span class="b r">R</span>. Falta leer el BOE y La Moncloa. Estado actual: NV. La configuración por datos de L4 permite adaptar campos y formato, pero el registro lo ofrece L1.</p>
-<p><strong>Convenios colectivos.</strong> Ninguno se ha leído, así que cualquier regla de convenio es NV. Kanten no ofrecerá plantillas por convenio sin revisar cada texto, su vigencia y su ámbito, y sin un responsable de mantenerlas.</p>
+<p><strong>Convenios colectivos.</strong> Ninguno se ha leído, así que cualquier regla de convenio es NV. OpskrOn no ofrecerá plantillas por convenio sin revisar cada texto, su vigencia y su ámbito, y sin un responsable de mantenerlas.</p>
 <p><strong>Jornada.</strong> El art. 34.1 leído indica 40 horas semanales de promedio anual. Una jornada pactada inferior se parametriza con su fuente. Los cambios legales posteriores hay que vigilarlos en el BOE <span class="b nv">NV</span>.</p>
 <h2>7. Lo que L4 no hace, por diseño</h2>
 <ul>

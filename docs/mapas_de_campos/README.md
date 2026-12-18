@@ -1,4 +1,4 @@
-# Mapa de campos de Kanten Ops
+# Mapa de campos de OpskrOn
 
 Versión 0.1, borrador de trabajo, 21 de noviembre de 2026. Reúne 55 sectores donde puede aplicarse el sistema, agrupados en tres bloques (edificios e instalaciones, salud y servicios a personas, industria y exteriores), con el marco para clasificar cualquier operación como simple, compleja o combinada. Está apoyado en los códigos oficiales NACE y CNAE.
 

@@ -185,7 +185,7 @@ El piloto del plan es de tres a cinco clientes durante 8 a 12 semanas, con éxit
 | CA-L1-08 | Revocación con red | Rechazo en 60 segundos o menos | L1-S-24 |
 | CA-L1-09 | Entradas sin salida resueltas por el supervisor | Más del 90 por ciento en 24 horas | L1-F-04, L1-U-04 |
 | CA-L1-10 | Falsos positivos de la cola de revisión | A fijar con el piloto. Se mide, no se promete | L1-F-14 |
-| CA-L1-11 | Exportación y verificación independiente | Paquete verificado con el verificador fuera de Kanten | L1-F-24, 25 |
+| CA-L1-11 | Exportación y verificación independiente | Paquete verificado con el verificador fuera de OpskrOn | L1-F-24, 25 |
 | CA-L1-12 | Comprensión del estado por los trabajadores | 90 por ciento | L1-U-02 |
 | CA-L1-13 | Instalación | 45 a 60 minutos por sede pequeña (la guía del modelo C) y la sede entra en producción el mismo día | Modelo C, aceptación |
 | CA-L1-14 | Adopción semanal | Más de 80 por ciento de los trabajadores previstos ficha cada semana | Piloto |
@@ -315,6 +315,6 @@ Condiciones: consentimiento informado, sin grabar caras, sin datos reales, parti
 
 | Cierre | |
 |---|---|
-| Responsable de Kanten (nombre, fecha, firma) | |
+| Responsable de OpskrOn (nombre, fecha, firma) | |
 | Responsable del cliente (nombre, fecha, firma) | |
 | Decisión | Avanzar a venta repetible ☐ Repetir pruebas ☐ Cerrar piloto ☐ |

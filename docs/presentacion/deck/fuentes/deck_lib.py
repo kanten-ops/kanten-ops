@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Biblioteca de montaje de la presentación ejecutiva de Kanten.
+"""Biblioteca de montaje de la presentación ejecutiva de OpskrOn.
 Una diapositiva es una lista de primitivas en un lienzo de 1280x720 px.
 Los mismos primitivos se dibujan en PPTX (python-pptx) y en HTML."""
 import os, re, math, base64, hashlib, html as htmlmod
 from pathlib import Path
 from PIL import Image, ImageFont
 
-REPO = Path(os.environ.get('KANTEN_REPO') or Path(__file__).resolve().parents[4])
-WORK = Path(os.environ.get('KANTEN_WORK') or '/tmp/kanten_deck_work')
+REPO = Path(os.environ.get('OPS_REPO') or Path(__file__).resolve().parents[4])
+WORK = Path(os.environ.get('OPS_WORK') or '/tmp/ops_deck_work')
 WORK.mkdir(parents=True, exist_ok=True)
 (WORK / 'img').mkdir(exist_ok=True)
 
@@ -23,7 +23,7 @@ W, H = 1280, 720
 FOOT = 'Documento interno, borrador para revisión, no es asesoramiento legal'
 AICAP = 'Imagen de ejemplo creada con IA'
 
-INTER_DIR = Path(os.environ.get('KANTEN_INTER_DIR', '/usr/share/fonts/opentype/inter'))
+INTER_DIR = Path(os.environ.get('OPS_INTER_DIR', '/usr/share/fonts/opentype/inter'))
 FONT_R = str(INTER_DIR / 'Inter-Regular.otf')
 FONT_B = str(INTER_DIR / 'Inter-Bold.otf')
 _fc = {}
@@ -116,7 +116,7 @@ class Slide:
             self.text(x, y + h + 3, w, 16, AICAP, size=10.5, color=GRAY, italic=True, lh=1.2, sp=0)
     def svg(self, x, y, w, h, svgpath, pngpath, alt):
         self.els.append(dict(t='svg', x=x, y=y, w=w, h=h, svg=str(svgpath), png=str(pngpath), alt=alt))
-    def logo(self, x, y, h, variant, pngpath, svgpath, alt='Kanten Ops, identidad provisional'):
+    def logo(self, x, y, h, variant, pngpath, svgpath, alt='OpskrOn, identidad provisional'):
         ratio = {'h': 306.6 / 64, 'sym': 1}[variant]
         self.els.append(dict(t='logo', x=x, y=y, w=h * ratio, h=h, png=str(pngpath), svg=str(svgpath), alt=alt))
     def table(self, x, y, col_w, header, rows, size=12.5, hsize=12, padx=9, pady=7, lh=1.3,

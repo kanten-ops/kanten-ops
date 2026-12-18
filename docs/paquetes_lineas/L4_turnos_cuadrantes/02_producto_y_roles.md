@@ -25,7 +25,7 @@ Versión 0.2, borrador del 24 de noviembre de 2026. Todo lo descrito es diseño 
 
 El cuadrante pasa por borrador, publicado, sustituido y archivado, y solo el servidor publica: un publicado nunca vuelve a borrador, se deriva uno nuevo. Una celda en borrador puede estar vacía, asignada, con aviso o en conflicto, y con conflicto no se publica. Una solicitud pasa por propuesta, aceptada por la otra parte, aprobada, rechazada, retirada o caducada, siempre con autor y hora del servidor. Una sustitución pasa por solicitada, cubierta, pase pendiente, pase emitido y cerrada. Un aviso al trabajador queda pendiente, enviado, visto o caducado, y visto no significa aceptado. Una versión de reglas es borrador, propuesta, aprobada, vigente o retirada, y retirada solo deja de aplicarse a fechas nuevas.
 
-## 3. Configuración estándar de Kanten (plantilla versionada v1, NV)
+## 3. Configuración estándar de OpskrOn (plantilla versionada v1, NV)
 
 Los valores son propuesta inicial. Los que citan el ET indican si el texto fija el valor o lo delega.
 
@@ -72,7 +72,7 @@ El RD 1561 se aplica a mayores de 18 años y exige compensar la reducción con d
 
 | Nivel | Quién lo edita | Qué contiene | Límite |
 |---|---|---|---|
-| Plataforma | SuperAdmin de Kanten, con aprobación de un segundo SuperAdmin | Tipos de turno y conjunto de reglas estándar, versionados | Nadie del tenant puede modificarlo. Se hereda |
+| Plataforma | SuperAdmin de OpskrOn, con aprobación de un segundo SuperAdmin | Tipos de turno y conjunto de reglas estándar, versionados | Nadie del tenant puede modificarlo. Se hereda |
 | Tenant | Administrador del tenant | Ajustes de cualquier parámetro editable, tipos de turno propios, plantillas de rotación, política de avisos y notificaciones | Cada ajuste de regla exige una **fuente declarada** (texto libre y documento opcional con su huella) |
 | Centro (sede) | Administrador de la sede, si el tenant lo delega | Parámetros que el tenant haya marcado como delegables, y tipos de turno propios de la sede | Dentro de los rangos que fije el tenant |
 
@@ -86,7 +86,7 @@ Antes de aprobar una versión nueva, el administrador ve cuántas celdas ya plan
 
 ### 4.2 Plantillas y mejoras
 
-Kanten ofrece la plantilla estándar y, más adelante, plantillas por sector. Ninguna incorpora contenido de convenios en la primera versión. El administrador puede pedir mejoras desde la propia aplicación. La petición queda registrada y no modifica nada hasta que Kanten publique una versión nueva de plataforma. Si Kanten publica una versión nueva, el tenant la ve como propuesta y decide cuándo adoptarla. Nunca se adopta sola.
+OpskrOn ofrece la plantilla estándar y, más adelante, plantillas por sector. Ninguna incorpora contenido de convenios en la primera versión. El administrador puede pedir mejoras desde la propia aplicación. La petición queda registrada y no modifica nada hasta que OpskrOn publique una versión nueva de plataforma. Si OpskrOn publica una versión nueva, el tenant la ve como propuesta y decide cuándo adoptarla. Nunca se adopta sola.
 
 ## 5. Flujos y pantallas por rol
 

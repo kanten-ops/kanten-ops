@@ -2,7 +2,7 @@
 
 Este archivo resume las reglas del proyecto para cualquier agente que trabaje en el repositorio. Si una instrucción puntual lo contradice, se pregunta antes de actuar.
 
-Estado de las fuentes: sintetizado a partir del Blueprint Maestro v1.4, el documento de Arquitectura de Marca y los dos historiales de decisiones. El documento `KANTEN_AI_ENGINEERING_PROTOCOL.md` no se ha recibido todavía, de modo que la sección 9 es provisional y debe reemplazarse cuando exista.
+Estado de las fuentes: sintetizado a partir del Blueprint Maestro v1.4, el documento de Arquitectura de Marca y los dos historiales de decisiones. El documento `OPS_AI_ENGINEERING_PROTOCOL.md` no se ha recibido todavía, de modo que la sección 9 es provisional y debe reemplazarse cuando exista.
 
 ## 1. Producto y alcance
 
@@ -58,7 +58,7 @@ Niveles comerciales: Nivel 1 Liviano (BYOD, sin coste de hardware), Nivel 2 Indu
 
 ## 9. Flujo de trabajo de agentes (provisional)
 
-Pendiente de sustituir por el contenido de `KANTEN_AI_ENGINEERING_PROTOCOL.md`. Mientras tanto rigen estas reglas, derivadas de las instrucciones del usuario:
+Pendiente de sustituir por el contenido de `OPS_AI_ENGINEERING_PROTOCOL.md`. Mientras tanto rigen estas reglas, derivadas de las instrucciones del usuario:
 
 * No se escribe código de aplicación ni se ejecutan comandos sin aprobación explícita del plan correspondiente. Excepción vigente desde el 25-11-2026: el modo continuo descrito al final de esta sección.
 * Se trabaja por fases, que ordenan la construcción y no limitan el alcance. Fuera del modo continuo, cada fase se propone, se aprueba y recién entonces se ejecuta.

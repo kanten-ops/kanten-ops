@@ -57,5 +57,5 @@
 <text x="570" y="420" font-size="10.5" font-weight="400" fill="#B3261E" text-anchor="middle">evaluador y soporte</text>
 <line x1="850" y1="450" x2="660" y2="350" stroke="#12262B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mi)"/>
 <text x="800" y="415" font-size="10.5" font-weight="400" fill="#12262B" text-anchor="middle">consulta</text>
-<text x="20" y="630" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Cadena de escalado por defecto: nivel 1 supervisor, nivel 2 dispatcher, nivel 3 administrador o guardia que designe el cliente. Kanten no atiende las alertas del cliente.</text>
+<text x="20" y="630" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Cadena de escalado por defecto: nivel 1 supervisor, nivel 2 dispatcher, nivel 3 administrador o guardia que designe el cliente. OpskrOn no atiende las alertas del cliente.</text>
 </svg>

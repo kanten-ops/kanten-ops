@@ -8236,7 +8236,7 @@
       }
      }
     ],
-    "nota": "Kanten no es sistema de alarma certificado; el eje decide cuándo hay que integrar un tercero."
+    "nota": "OpskrOn no es sistema de alarma certificado; el eje decide cuándo hay que integrar un tercero."
    },
    {
     "id": "E07",
@@ -8373,7 +8373,7 @@
       "efecto": {
        "modelos_presencia": "D o H en el acceso; G5 si el contrato lo exige.",
        "lineas": "L1, L5 y L3.",
-       "configuracion": "Cada empresa es responsable del tratamiento de sus datos; Kanten como encargado con contratos separados; evidencia compartida sin mezclar datos personales."
+       "configuracion": "Cada empresa es responsable del tratamiento de sus datos; OpskrOn como encargado con contratos separados; evidencia compartida sin mezclar datos personales."
       }
      }
     ],
@@ -9072,7 +9072,7 @@
     ],
     "indice_coordinacion": "4 perfiles, varias empresas y un perfil COMPLEJA (alta): índice 5 (3 + 1 + 1).",
     "cuidados": [
-     "Los datos de pacientes quedan fuera: Kanten registra presencia y actas, no historias clínicas.",
+     "Los datos de pacientes quedan fuera: OpskrOn registra presencia y actas, no historias clínicas.",
      "Evaluación de impacto antes del piloto.",
      "Ruta de desinfección y quirófanos con actas firmadas y hash."
     ],
@@ -9205,7 +9205,7 @@
     "indice_coordinacion": "3 perfiles, varias empresas y perfil COMPLEJA (alta): índice 4 (2 + 1 + 1).",
     "cuidados": [
      "La responsabilidad laboral de cada empresa es suya: se refuerza en los Términos de Servicio (CLAUDE.md, sección 6).",
-     "Libro de subcontratación: Kanten aporta evidencia, no sustituye el libro oficial."
+     "Libro de subcontratación: OpskrOn aporta evidencia, no sustituye el libro oficial."
     ],
     "clase": "COMBINADA"
    },
@@ -10002,7 +10002,7 @@
     "ejes": [
      "E06"
     ],
-    "decide": "Si hace falta L6 (hoy aplazada) y si Kanten solo registra presencia.",
+    "decide": "Si hace falta L6 (hoy aplazada) y si OpskrOn solo registra presencia.",
     "senal": "Riesgo alto: aclarar por escrito que no es un sistema de alarma."
    },
    {
@@ -10104,7 +10104,7 @@
       "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"
      },
      "proteccion_datos_trabajadores": {
-      "texto": "RGPD más LOPDGDD; el empleador es responsable del tratamiento y Kanten encargado. Biometría: la guía de la AEPD fue anulada por la Audiencia Nacional el 30 de junio de 2026 por razones formales, los principios siguen vigentes.",
+      "texto": "RGPD más LOPDGDD; el empleador es responsable del tratamiento y OpskrOn encargado. Biometría: la guía de la AEPD fue anulada por la Audiencia Nacional el 30 de junio de 2026 por razones formales, los principios siguen vigentes.",
       "confianza": "R",
       "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 (texto de la LOPDGDD leído; la sentencia sale del documento del modelo de presencia)"
      },

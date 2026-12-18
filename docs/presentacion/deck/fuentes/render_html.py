@@ -184,7 +184,7 @@ def build_html(slides, out, total):
     lis = ''.join(f'<li><button type="button"><b>{s.n}</b><span>{H_.escape(plain(s.title))}</span></button></li>' for s in slides)
     doc = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kanten Ops: presentación ejecutiva detallada</title>
+<title>OpskrOn: presentación ejecutiva detallada</title>
 <meta name="description" content="Borrador para revisión. Documento interno, no es asesoramiento legal. Hoy todo está en diseño y documentación.">
 <style>{faces}{CSS}</style></head><body>
 <div id="bar"></div>

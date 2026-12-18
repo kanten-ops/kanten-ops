@@ -4,7 +4,7 @@ Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial:
 
 ## 1. Qué es
 
-L6 es el apoyo de Kanten Ops al trabajador solitario. Cuando una persona trabaja fuera de la vista y del oído de sus compañeros, L6 vigila que alguien esté pendiente de ella mediante cuatro mecanismos que el cliente puede combinar:
+L6 es el apoyo de OpskrOn al trabajador solitario. Cuando una persona trabaja fuera de la vista y del oído de sus compañeros, L6 vigila que alguien esté pendiente de ella mediante cuatro mecanismos que el cliente puede combinar:
 
 * **Aviso de inactividad** (temporizador de hombre muerto). El trabajador abre una sesión con una duración prevista y debe confirmar que está bien antes de que venza. Si no lo hace, el servidor avisa a las personas que el cliente designó.
 * **Check in periódico**. Durante una sesión larga, la aplicación pide una confirmación cada cierto intervalo, y cada confirmación mueve el vencimiento hacia delante.
@@ -15,7 +15,7 @@ Detrás de los mecanismos hay una cadena de alerta: sesión, plazo en el servido
 
 ## 2. Qué NO es
 
-L6 no es una central receptora de alarmas, no es un sistema de alarma certificado, no llama a los servicios de emergencia y no verifica nada por sí misma. Tampoco sustituye a la evaluación de riesgos, al plan de emergencia ni a las medidas preventivas del cliente. La Ley 5/2014 reserva a las empresas de seguridad privada la explotación de centrales para recibir, verificar y transmitir señales de alarma y la monitorización de señales de dispositivos auxiliares para la seguridad de personas (art. 5.1.g y 5.2) **[V]**. Kanten no pretende ser esa empresa. Si un cliente exige una central, la vía es un tercero autorizado, descrito en `06_legal_y_datos.md`.
+L6 no es una central receptora de alarmas, no es un sistema de alarma certificado, no llama a los servicios de emergencia y no verifica nada por sí misma. Tampoco sustituye a la evaluación de riesgos, al plan de emergencia ni a las medidas preventivas del cliente. La Ley 5/2014 reserva a las empresas de seguridad privada la explotación de centrales para recibir, verificar y transmitir señales de alarma y la monitorización de señales de dispositivos auxiliares para la seguridad de personas (art. 5.1.g y 5.2) **[V]**. OpskrOn no pretende ser esa empresa. Si un cliente exige una central, la vía es un tercero autorizado, descrito en `06_legal_y_datos.md`.
 
 ## 3. Quién compra y quién usa
 
@@ -26,7 +26,7 @@ L6 no es una central receptora de alarmas, no es un sistema de alarma certificad
 | Trabajador solitario (operario) | Abre sesiones, confirma, pulsa SOS | Usa un móvil de empresa o un terminal; el art. 14.5 impide cargar sobre el trabajador el coste de las medidas **[V]** |
 | Responsable de respuesta (supervisor, dispatcher o persona designada) | Recibe, acusa y resuelve alertas | Es el humano que cierra la cadena. Sin él, L6 solo genera ruido |
 | Prevención de riesgos del cliente | Revisa informes de simulacro y falsas alarmas | Alinea L6 con la evaluación de riesgos |
-| Kanten (SuperAdmin, soporte) | Opera la plataforma y la salud de los canales | Nunca responde a emergencias ni accede a datos de negocio |
+| OpskrOn (SuperAdmin, soporte) | Opera la plataforma y la salud de los canales | Nunca responde a emergencias ni accede a datos de negocio |
 
 ## 4. Qué resuelve
 
@@ -43,7 +43,7 @@ Resuelve un problema acotado: que el silencio de un trabajador aislado se convie
 
 **No promete**:
 
-* Que una alerta llegue. Las redes móviles, los operadores de SMS, los servicios de notificación del sistema operativo y el propio teléfono del trabajador o del responsable no están bajo control de Kanten.
+* Que una alerta llegue. Las redes móviles, los operadores de SMS, los servicios de notificación del sistema operativo y el propio teléfono del trabajador o del responsable no están bajo control de OpskrOn.
 * Que alguien responda ni en cuánto tiempo. La respuesta es del cliente.
 * Que no haya falsas alarmas ni falsos silencios.
 * Que el producto detecte caídas, accidentes, pérdida de conciencia o ubicación precisa.
@@ -59,7 +59,7 @@ Resuelve un problema acotado: que el silencio de un trabajador aislado se convie
 | «Le salva la vida», «protección 24/7», «siempre vigilado» | Promesa de resultado y de vigilancia | «Avisa a las personas que usted designa si no hay confirmación» |
 | «Respuesta inmediata», «tiempo real» aplicado a la respuesta | La respuesta es humana | «Aviso inmediato a su equipo» solo si la prueba lo respalda |
 | «Detecta caídas», «hombre caído» | Modo no implementado | No usar mientras no exista dispositivo integrado |
-| «Llama al 112», «contacta con emergencias» | Kanten no lo hace | «El responsable decide si llama al 112» |
+| «Llama al 112», «contacta con emergencias» | OpskrOn no lo hace | «El responsable decide si llama al 112» |
 | «Cumple la normativa de trabajador solitario» | Sin norma leída que lo permita | «Complemento de su evaluación de riesgos» |
 | «Sin falsas alarmas» | Imposible de sostener | «Doble confirmación configurable y registro de falsas alarmas» |
 | «Localización permanente» | Contradice la decisión de producto | «Posición solo al iniciar la sesión y al activar un SOS» |
@@ -87,7 +87,7 @@ El plan orienta el precio de L6 en 3 a 7 euros por trabajador protegido, más 2 
 | L6 Inactividad y SOS | Lo anterior más botón SOS | Solo con dispositivo de empresa y piloto superado |
 | L6 con central de terceros | Integración con una central receptora de alarmas autorizada que presta el servicio con su propio contrato | Fuera de la primera ola. Exige revisión de la Ley 5/2014, contrato tripartito y seguro |
 
-L6 no se vende por grado de garantía de presencia (Esencial, Reforzado, Crítico). Esos grados miden la evidencia de presencia de L1 y no la fiabilidad de una alerta. Mezclarlos confundiría al cliente, y «Crítico» ya tiene dos significados en la documentación. El hardware de pulsador, si llega, se revende de un tercero con marcado CE y no lleva marca de Kanten (ver `06_legal_y_datos.md`).
+L6 no se vende por grado de garantía de presencia (Esencial, Reforzado, Crítico). Esos grados miden la evidencia de presencia de L1 y no la fiabilidad de una alerta. Mezclarlos confundiría al cliente, y «Crítico» ya tiene dos significados en la documentación. El hardware de pulsador, si llega, se revende de un tercero con marcado CE y no lleva marca de OpskrOn (ver `06_legal_y_datos.md`).
 
 ## 8. Contenido del paquete
 
@@ -100,7 +100,7 @@ Descubrimiento (`01`), producto y roles (`02`), datos y seguridad (`03`), puesta
 3. **Dispositivo del trabajador.** Móvil de empresa obligatorio o terminal dedicado. El art. 14.5 de la Ley 31/1995 impide que el coste de las medidas recaiga en el trabajador **[V]**, y el art. 87 de la LOPDGDD solo regula los dispositivos facilitados por el empleador, lo que deja el móvil personal en zona gris **[R, según la auditoría D]**.
 4. **Contenedor nativo.** La PWA no garantiza ejecución en segundo plano, y en iPhone Web Push exige la aplicación instalada **[R]**. Un contenedor nativo mejora la entrega pero cambia el alcance de producto y de certificación.
 5. **Canal de voz y de SMS.** Proveedor, ruta y sustituto. Los conectores de Bird disponibles en la sesión son una candidata, no una decisión **[NV]**.
-6. **Quién notifica el fallo de la plataforma.** Cómo se informa al cliente de que sus alertas no se están entregando, sin que Kanten asuma el papel de responsable de emergencias.
+6. **Quién notifica el fallo de la plataforma.** Cómo se informa al cliente de que sus alertas no se están entregando, sin que OpskrOn asuma el papel de responsable de emergencias.
 7. **Orden de la cadena con eventos creados sin red** (decisión abierta ya listada en `CLAUDE.md`, sección 12), que aquí afecta directamente al SOS emitido sin cobertura.
 8. **Modo de caída.** Si se integra algún dispositivo de tercero o se descarta definitivamente.
 9. **Hardware de pulsador.** Reventa sin marca o ningún hardware; marca propia queda descartada hasta tener recursos de cumplimiento (ver auditoría A y D).

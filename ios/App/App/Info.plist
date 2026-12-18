@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Kanten Dev</string>
+        <string>OpskrOn Dev</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -23,11 +23,11 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NFCReaderUsageDescription</key>
-	<string>Kanten usa el NFC solo para leer la placa de un punto de control o de un fichaje cuando acercas el teléfono. No guarda nada de la placa salvo el mensaje que la identifica.</string>
+	<string>OpskrOn usa el NFC solo para leer la placa de un punto de control o de un fichaje cuando acercas el teléfono. No guarda nada de la placa salvo el mensaje que la identifica.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Kanten usa la cámara solo cuando tocas «Escanear código» para leer el QR de un fichaje, un punto de control o una etiqueta, y para adjuntar la foto de un parte si lo pides.</string>
+	<string>OpskrOn usa la cámara solo cuando tocas «Escanear código» para leer el QR de un fichaje, un punto de control o una etiqueta, y para adjuntar la foto de un parte si lo pides.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Kanten mira dónde estás solo en el instante en que fichas, para comprobar que estás en tu centro de trabajo. No te sigue mientras te mueves ni con la app cerrada. Puedes fichar sin permitirlo.</string>
+	<string>OpskrOn mira dónde estás solo en el instante en que fichas, para comprobar que estás en tu centro de trabajo. No te sigue mientras te mueves ni con la app cerrada. Puedes fichar sin permitirlo.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

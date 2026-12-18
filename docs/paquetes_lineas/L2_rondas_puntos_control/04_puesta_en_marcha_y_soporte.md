@@ -21,7 +21,7 @@ Es la tarea que más influye en la calidad de la evidencia y en la tasa de falsa
 
 **Paso 1: recorrer la ruta con un cronómetro.** Con el responsable de la sede se recorre el itinerario completo, caminando al ritmo normal y anotando el tiempo entre cada par de puntos, con el trabajo que se realiza en cada uno. Se hace dos veces, en horario real, y se anota si hay obstáculos: puertas con llave, ascensores, accesos que cambian por hora.
 
-**Paso 2: elegir los puntos.** Un punto debe estar donde el trabajo exige que alguien esté, no donde sea cómodo tocar. Se busca un punto por zona relevante, con una densidad que permita demostrar el servicio sin convertir la ronda en una carga. Para limpieza, un punto por zona. Para mantenimiento, un punto junto a cada activo con lista de comprobación. Para vigilancia, los puntos pactados en el plan de seguridad del cliente, que lo define el cliente y no Kanten. Se evita el exceso de puntos: cada punto añade un toque, un coste mensual y una posible fuente de falsos avisos.
+**Paso 2: elegir los puntos.** Un punto debe estar donde el trabajo exige que alguien esté, no donde sea cómodo tocar. Se busca un punto por zona relevante, con una densidad que permita demostrar el servicio sin convertir la ronda en una carga. Para limpieza, un punto por zona. Para mantenimiento, un punto junto a cada activo con lista de comprobación. Para vigilancia, los puntos pactados en el plan de seguridad del cliente, que lo define el cliente y no OpskrOn. Se evita el exceso de puntos: cada punto añade un toque, un coste mensual y una posible fuente de falsos avisos.
 
 **Paso 3: fijar el orden.** Estricto solo cuando el orden tiene sentido físico o de seguridad. Flexible por grupos cuando hay plantas. Libre cuando no importa. Un orden estricto innecesario genera alertas A5 sin valor.
 
@@ -73,15 +73,15 @@ El horario de soporte y los tiempos de respuesta por severidad son decisiones co
 
 **Etiquetas.** Estados: en reserva, activa, revocada, retirada y destruida. Una etiqueta pasa de reserva a activa al asignarse a un punto. Pasa a revocada cuando se sospecha de manipulación o clonado, o al retirarla. Una etiqueta destruida se anota. El UID de una etiqueta retirada no se reasigna. Los eventos de cada etiqueta se conservan con su historial de asignaciones. La sustitución sigue el paquete del modelo C: revocar antes de instalar la nueva, activar un repuesto, foto y registro, pruebas rápidas y retención del historial. Durante el intervalo sin placa, el punto queda «sin etiqueta» y la ruta lo trata con el método de contingencia definido: QR fijo temporal en G1 o salto justificado, ambos marcados. La auditoría de ciclo de vida recomienda revocar al abrir la incidencia si hay sospecha de manipulación, y al activar el repuesto si es una avería **[R, auditoría B]**.
 
-**Mantenimiento.** Inspección mensual por el responsable de la sede con un toque de prueba y comprobación visual de cubierta y precinto, y revisión trimestral o semestral por Kanten o el instalador, con comparación con la foto original, como en el modelo C. Tras una reforma o una pintura se repite la prueba de aceptación y se revisan los tiempos de ruta si cambió el recorrido.
+**Mantenimiento.** Inspección mensual por el responsable de la sede con un toque de prueba y comprobación visual de cubierta y precinto, y revisión trimestral o semestral por OpskrOn o el instalador, con comparación con la foto original, como en el modelo C. Tras una reforma o una pintura se repite la prueba de aceptación y se revisan los tiempos de ruta si cambió el recorrido.
 
 ## 7. Plan de salida
 
-Un cliente que cancela L2 debe poder llevarse la evidencia sin depender de Kanten. El plan de salida incluye cinco cosas.
+Un cliente que cancela L2 debe poder llevarse la evidencia sin depender de OpskrOn. El plan de salida incluye cinco cosas.
 
 1. **Exportación completa** de rutas, puntos, plantillas con sus versiones, eventos, alertas, avisos, incidencias y evidencia, en formatos abiertos, con el manifiesto de huellas.
 2. **Verificador de hashes** independiente que permita comprobar la cadena del tenant y el sello externo sin la plataforma, en línea con la vista de auditor temporal.
 3. **Informe de cierre** con el estado de las rondas abiertas, las alertas abiertas y las etiquetas activas.
-4. **Devolución del hardware** en alquiler con acta y borrado remoto de dispositivos, y revocación de todas las etiquetas del tenant o su transferencia con reprovisión de claves si el cliente se queda con ellas. Una etiqueta provisionada con claves de Kanten no funciona con otro sistema si no se transfieren las claves, y transferirlas es una decisión de seguridad que debe quedar escrita **[NV]**.
-5. **Conservación y borrado.** El cliente conserva sus obligaciones, entre ellas los cuatro años del registro de jornada si las rondas forman parte de ella. Kanten borra los datos al terminar el plazo pactado, con el hash pseudonimizado conservado en el libro, según el diseño propuesto.
+4. **Devolución del hardware** en alquiler con acta y borrado remoto de dispositivos, y revocación de todas las etiquetas del tenant o su transferencia con reprovisión de claves si el cliente se queda con ellas. Una etiqueta provisionada con claves de OpskrOn no funciona con otro sistema si no se transfieren las claves, y transferirlas es una decisión de seguridad que debe quedar escrita **[NV]**.
+5. **Conservación y borrado.** El cliente conserva sus obligaciones, entre ellas los cuatro años del registro de jornada si las rondas forman parte de ella. OpskrOn borra los datos al terminar el plazo pactado, con el hash pseudonimizado conservado en el libro, según el diseño propuesto.
 

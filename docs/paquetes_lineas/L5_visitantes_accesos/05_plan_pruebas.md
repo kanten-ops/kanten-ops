@@ -278,6 +278,6 @@ Se marca una casilla por prueba. Toda falla se describe en la hoja de incidencia
 |---|---|---|
 | CA-L5-01 a CA-L5-14, una fila por criterio | | ☐ |
 
-| Firma del responsable de Kanten | Firma del responsable del cliente | Fecha |
+| Firma del responsable de OpskrOn | Firma del responsable del cliente | Fecha |
 |---|---|---|
 | | | |

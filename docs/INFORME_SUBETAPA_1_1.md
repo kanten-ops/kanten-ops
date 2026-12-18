@@ -1,6 +1,6 @@
 # Informe de cierre de la subetapa 1.1: núcleo multi-tenant y RLS
 
-25 de noviembre de 2026. Marcas: [V] comprobado por Kanten ejecutándolo, [NV] sin comprobar. Fuentes del diseño: `docs/PLAN_FASE_1.md` (secciones 4 a 6) y el paquete L1 (`03_datos_y_seguridad.md`, `05_plan_pruebas.md`).
+25 de noviembre de 2026. Marcas: [V] comprobado por OpskrOn ejecutándolo, [NV] sin comprobar. Fuentes del diseño: `docs/PLAN_FASE_1.md` (secciones 4 a 6) y el paquete L1 (`03_datos_y_seguridad.md`, `05_plan_pruebas.md`).
 
 ## Qué se construyó
 
@@ -16,7 +16,7 @@ Un agente revisor ajeno a la construcción intentó romper la migración y repro
 
 ## Lo que no pude comprobar [NV]
 
-El entorno es una imitación de Supabase. Queda sin comprobar contra un proyecto real que el hook se registre en Auth, que el JWT lleve los claims `kanten_*` y `aal`, y que PostgREST se comporte como la simulación. Un claim sigue vigente hasta que el token caduque, de modo que bajar el rol de alguien o borrarlo tarda hasta una hora en surtir efecto (salvo el superadministrador, que se revalida en cada consulta). El rendimiento con volumen y la concurrencia no se han medido.
+El entorno es una imitación de Supabase. Queda sin comprobar contra un proyecto real que el hook se registre en Auth, que el JWT lleve los claims `ops_*` y `aal`, y que PostgREST se comporte como la simulación. Un claim sigue vigente hasta que el token caduque, de modo que bajar el rol de alguien o borrarlo tarda hasta una hora en surtir efecto (salvo el superadministrador, que se revalida en cada consulta). El rendimiento con volumen y la concurrencia no se han medido.
 
 ## Riesgo que queda
 

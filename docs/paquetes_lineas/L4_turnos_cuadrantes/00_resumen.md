@@ -15,7 +15,7 @@ L4 permite planificar quién trabaja dónde y cuándo. Su pieza central es el **
 Tres rasgos definen la línea y salen de decisiones de producto confirmadas en `CLAUDE.md`, sección 11.
 
 * **El módulo es opcional.** Se activa por tenant con un feature flag y el administrador del tenant decide si lo usa.
-* **Las reglas son datos versionados, no código.** Kanten publica una configuración estándar con tipos de turno y reglas de descanso por defecto. El administrador puede modificarla, ajustarla por centro o pedir mejoras. Cada cambio crea una versión nueva e inmutable.
+* **Las reglas son datos versionados, no código.** OpskrOn publica una configuración estándar con tipos de turno y reglas de descanso por defecto. El administrador puede modificarla, ajustarla por centro o pedir mejoras. Cada cambio crea una versión nueva e inmutable.
 * **Los avisos son orientativos.** Ningún aviso certifica cumplimiento legal ni bloquea la publicación de un cuadrante. Tampoco el cruce con L1 bloquea ni condiciona un fichaje.
 
 ## 2. La frontera con la nómina
@@ -31,7 +31,7 @@ L4 no calcula salarios, pluses, horas extraordinarias pagadas ni vacaciones deve
 | Supervisor y dispatcher | Encargado de sede, de zona o de cobertura | Montar el cuadrante, cubrir ausencias, resolver cambios y discrepancias |
 | Operario | Trabajador del cliente | Ver su turno sin red, pedir un cambio, recibir avisos sin invadir su descanso |
 | Responsable del tratamiento | La empresa cliente | Información previa, consulta a la representación, base jurídica |
-| Kanten | SuperAdmin de plataforma | Publicar y mantener la configuración estándar sin acceso a datos de negocio |
+| OpskrOn | SuperAdmin de plataforma | Publicar y mantener la configuración estándar sin acceso a datos de negocio |
 
 ## 4. Qué resuelve
 
@@ -68,7 +68,7 @@ Un suplente con pase de 24 horas o menos no cuenta como activo salvo que repita 
 ## 7. Decisiones abiertas y riesgos principales
 
 1. **Interpretación de las reglas del Estatuto.** El descanso semanal acumulable en 14 días y el promedio nocturno de 8 horas en 15 días admiten lecturas distintas. Se exponen como parámetros y exigen revisión de un abogado laboral antes de fijar valores por defecto.
-2. **Convenios.** La primera versión no incluye contenido de convenios, solo plantillas de parámetros que el cliente rellena con su fuente. Ofrecer plantillas por convenio haría a Kanten responsable de su exactitud.
+2. **Convenios.** La primera versión no incluye contenido de convenios, solo plantillas de parámetros que el cliente rellena con su fuente. Ofrecer plantillas por convenio haría a OpskrOn responsable de su exactitud.
 3. **Aviso o bloqueo.** La decisión confirmada es aviso orientativo. Queda abierta una confirmación reforzada con motivo escrito al publicar con avisos.
 4. **Consulta a la representación.** El art. 64.5 f del Estatuto sobre sistemas de organización y control del trabajo puede afectar a la implantación (V el texto, NV la interpretación). El kit del cliente incluye un guion.
 5. **Conflictos sin red.** La política de edición concurrente no usa "gana el último" y debe validarse con supervisores reales.

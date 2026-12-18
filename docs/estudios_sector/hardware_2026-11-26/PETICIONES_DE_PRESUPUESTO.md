@@ -1,6 +1,6 @@
 # Peticiones de presupuesto y de información técnica: borradores
 
-26 de noviembre de 2026, borrador. **No se ha enviado nada.** Enviar es una acción externa y la decide el propietario, que también decide con qué nombre se firma, porque Kanten aún no tiene entidad jurídica (aprobación 10 del plan). Los datos entre corchetes se rellenan al enviar. Las peticiones piden presupuesto y muestras, no compran nada, y no incluyen datos personales de nadie. Están en español. Si el proveedor es extranjero, se traducen al enviarlas.
+26 de noviembre de 2026, borrador. **No se ha enviado nada.** Enviar es una acción externa y la decide el propietario, que también decide con qué nombre se firma, porque OpskrOn aún no tiene entidad jurídica (aprobación 10 del plan). Los datos entre corchetes se rellenan al enviar. Las peticiones piden presupuesto y muestras, no compran nada, y no incluyen datos personales de nadie. Están en español. Si el proveedor es extranjero, se traducen al enviarlas.
 
 ## Texto común
 

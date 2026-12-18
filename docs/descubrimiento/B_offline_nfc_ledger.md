@@ -162,7 +162,7 @@ Razones, con su base:
 
 ### 3. NFC y SDM
 
-- Escribir en Kanten el verificador SDM (servidor), contrastándolo contra los vectores de NXP (AN12196 y AN10922; la hoja técnica NT4H2421Gx no trae vectores) y contra las dos implementaciones permisivas (hamza-arshad, Apache-2.0, y sdm-backend, MIT).
+- Escribir en OpskrOn el verificador SDM (servidor), contrastándolo contra los vectores de NXP (AN12196 y AN10922; la hoja técnica NT4H2421Gx no trae vectores) y contra las dos implementaciones permisivas (hamza-arshad, Apache-2.0, y sdm-backend, MIT).
 - Verificar siempre en el servidor al sincronizar; no llevar claves AES al móvil.
 - Condicionantes de NXP para el modelo de claves: con PICCData cifrado la clave SDMMetaRead no se diversifica por UID, porque el servidor no conoce el UID hasta descifrar (AN12196 p.10); se asignan roles a las cinco claves, con la clave 0 solo para la herramienta de alta; se cambian las cinco claves en la provisión (hoja técnica p.14); se guarda una época o versión de clave por etiqueta; y el contador de autenticaciones fallidas bloquea una clave al acumular 1.000 fallos (se restan 10 por cada autenticación correcta) y retrasa las respuestas tras 50 seguidos (AN12196 p.43).
 - Herramienta de alta masiva: partir de ntag424-pcsc (MIT, beta) con pyscard, tras una prueba con el lector y las etiquetas reales.

@@ -1,4 +1,4 @@
-package com.kantenops.dev;
+package com.opskron.app;
 
 import com.getcapacitor.BridgeActivity;
 

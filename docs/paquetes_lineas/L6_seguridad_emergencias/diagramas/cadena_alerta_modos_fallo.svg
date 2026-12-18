@@ -161,6 +161,6 @@
 
   <rect x="45" y="750" width="1310" height="74" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
   <text x="62" y="778" class="t">Riesgo residual que ningún diseño elimina</text>
-  <text x="62" y="800" class="l">Un SOS pulsado sin red no llega hasta que haya red. Todos los responsables pueden estar fuera de alcance a la vez. Los operadores y proveedores no están bajo control de Kanten.</text>
+  <text x="62" y="800" class="l">Un SOS pulsado sin red no llega hasta que haya red. Todos los responsables pueden estar fuera de alcance a la vez. Los operadores y proveedores no están bajo control de OpskrOn.</text>
   <text x="62" y="817" class="l">Por eso el producto no promete entrega ni respuesta y se presenta como complemento del procedimiento del cliente.</text>
 </svg>

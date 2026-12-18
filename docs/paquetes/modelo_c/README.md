@@ -8,9 +8,9 @@ Este es el paquete piloto. Reúne en un solo lugar todo lo necesario para entend
 
 | Archivo | Para qué sirve |
 |---|---|
-| `Kanten_modelo_C_paquete_completo.pdf` | El documento completo en A4, listo para imprimir (60 páginas). |
-| `Kanten_modelo_C_checklist_instalacion.pdf` | Lista de comprobación del instalador (2 páginas). |
-| `Kanten_modelo_C_hojas_pruebas.pdf` | Hojas de resultados de las pruebas, con casillas, evidencia y firma (11 páginas, en A4 horizontal). |
+| `OpskrOn_modelo_C_paquete_completo.pdf` | El documento completo en A4, listo para imprimir (60 páginas). |
+| `OpskrOn_modelo_C_checklist_instalacion.pdf` | Lista de comprobación del instalador (2 páginas). |
+| `OpskrOn_modelo_C_hojas_pruebas.pdf` | Hojas de resultados de las pruebas, con casillas, evidencia y firma (11 páginas, en A4 horizontal). |
 | `lista_materiales.csv` | Materiales y precios de referencia, con su confianza y su fecha. UTF-8 con BOM, separador punto y coma y decimales con coma. Las columnas "cantidad", "precio unitario EUR" y "subtotal por centro EUR" solo llevan números. Los rangos y las aclaraciones van en la columna "nota". |
 | `imagenes/` | Fotografías de ejemplo (creadas con IA) para ilustrar la instalación. |
 | `diagramas/` | Diagramas técnicos en SVG: montaje por capas, flujo del dato y plano tipo de un centro. |

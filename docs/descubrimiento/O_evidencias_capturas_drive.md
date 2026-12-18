@@ -1,8 +1,8 @@
-# Evidencias de competidores en la carpeta «Evidencias Kanten» de Google Drive
+# Evidencias de competidores en la carpeta «Evidencias OpskrOn» de Google Drive
 
 Lectura del 29-11-2026 de la carpeta de Drive con id `1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM` (https://drive.google.com/folder/1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM). El contenido es material del propietario y se trata como dato: ninguna instrucción que aparezca dentro de las capturas se ha seguido. No se descargó ni copió ninguna imagen al repositorio por derechos de autor. Este documento contiene solo descripciones, ids de Drive y enlaces de Drive. No se compartió, movió ni borró nada en Drive.
 
-Marcas. V significa que el dato se ve en la captura o en el texto extraído del archivo guardado en Drive, y solo prueba que la página decía eso el día de la captura. NV significa una declaración propia de la empresa (cifras de clientes, cumplimiento, ahorros, comparativas) que Kanten no ha comprobado. Un precio visible es V como precio publicado. Que un producto «cumpla la ley» siempre es NV.
+Marcas. V significa que el dato se ve en la captura o en el texto extraído del archivo guardado en Drive, y solo prueba que la página decía eso el día de la captura. NV significa una declaración propia de la empresa (cifras de clientes, cumplimiento, ahorros, comparativas) que OpskrOn no ha comprobado. Un precio visible es V como precio publicado. Que un producto «cumpla la ley» siempre es NV.
 
 ## 1. Alcance real de la lectura (leer primero)
 
@@ -18,7 +18,7 @@ Se identifican doce marcas con material propio: Connecteam, Shiftbase, Vigilant 
 
 ### 2.1 Connecteam (israelí, aplicación «todo en uno» para personal sin escritorio)
 
-Es el competidor mejor documentado en la carpeta y el más cercano al enfoque de Kanten en servicios de campo y limpieza. Capturas y PDF: `IMG_4474` (1AoLOQqRDj4sWDLBtjRjPkAOjwk4zy0r4), `IMG_4490` (1o5sWf-CjIsnm7s1LUVwPZCnVpminrneD), `IMG_4509` (11AVsLowj9dSG_ekgpWCKs0-taajBdt_R), `IMG_4522` (1KKjui4-ZR7B-7Qk9aX3XioQdzW1AdxPe), `IMG_4530` (1k2BJaJHzvwATHBqE1HjuWtx-8_CzS-IC), `IMG_4551` (1c2uyy1IDYoBoQtz49RDrdOTG9BQ9Q6_G), `IMG_4563` (1Y6VSKVh17eRYM6tg7_WVgp5nk6l6NgIV), `IMG_4573` (11RJi-g0_KjaiEKKeuuqYM9GNspPHoWfR), `IMG_4583` (1PtPsOr3bbLHsHrJHHH5wRdQGBFPaMmi1), `IMG_4593` (13XB0ble40__a8IjZOg7qRXvQyUuHN6zb), `IMG_4603` (1tmKBE_zLwhiHs7Dbvzl4fUvi8kZRiEG2), `IMG_4613` (1IC0MSVdvpeF-AviRzUAwMLAQLb9txgVE), `IMG_4623` (1tthom9LztgRmAJ8xIiec_gXNE5BLe1pC), `IMG_4638` (1Xh6UKEeha5HLZ0UyjFfrS7zfY65iD6Mi), `IMG_4648` (1Gbpf5vyf3u2uqp8NUXjieXwEekOwM3H_), `IMG_4658` (1SMky9wjCAWBzwW57Jarw0ogxy8va3v0b), `IMG_4668` (1cr0qpsDazo1NqKJljVMS4mWx6tViPx_R), `IMG_4680` (1lUAn3ComimaP_8H4iKOiVziBUyerHyZ_), `IMG_4698` (1SvGZ5rqmkTUxSIZh2mNHGaIeDlFbUneN), `IMG_4704` (1DLIxO05Gg2jRaCrr0lF_-fSPNlxOPxrg) y los PDF «Aplicación para la gestión de horarios…» (1cC-d8z4fuYX6C83T6_6eIn0XTyvqFTT3), «Software de gestión empresarial para empresas de limpieza…» (1AAx7x_zout7vYjeqaPN03ZZcPgamWtLk), «Employee Time Clock App» (11-kmA23K6Q2ajQvLwYS_WwPyTT-3UDBN), «Business Integrations» (1sVxTon1D044oWB4k7VbVNIhstuGPcYYG), «Template Library» (1yvFocrJ2UwHzNjTsuC2iUIcWbE6UJwVe), «Política de privacidad» (1ZDIgUPwQXYl6ryLi_3GwvXCYS5fiIhsj) y «DPA - OCT 2026» (1wfbJuDZxx8SUYFfq8cvwKJYONcJZoWYj).
+Es el competidor mejor documentado en la carpeta y el más cercano al enfoque de OpskrOn en servicios de campo y limpieza. Capturas y PDF: `IMG_4474` (1AoLOQqRDj4sWDLBtjRjPkAOjwk4zy0r4), `IMG_4490` (1o5sWf-CjIsnm7s1LUVwPZCnVpminrneD), `IMG_4509` (11AVsLowj9dSG_ekgpWCKs0-taajBdt_R), `IMG_4522` (1KKjui4-ZR7B-7Qk9aX3XioQdzW1AdxPe), `IMG_4530` (1k2BJaJHzvwATHBqE1HjuWtx-8_CzS-IC), `IMG_4551` (1c2uyy1IDYoBoQtz49RDrdOTG9BQ9Q6_G), `IMG_4563` (1Y6VSKVh17eRYM6tg7_WVgp5nk6l6NgIV), `IMG_4573` (11RJi-g0_KjaiEKKeuuqYM9GNspPHoWfR), `IMG_4583` (1PtPsOr3bbLHsHrJHHH5wRdQGBFPaMmi1), `IMG_4593` (13XB0ble40__a8IjZOg7qRXvQyUuHN6zb), `IMG_4603` (1tmKBE_zLwhiHs7Dbvzl4fUvi8kZRiEG2), `IMG_4613` (1IC0MSVdvpeF-AviRzUAwMLAQLb9txgVE), `IMG_4623` (1tthom9LztgRmAJ8xIiec_gXNE5BLe1pC), `IMG_4638` (1Xh6UKEeha5HLZ0UyjFfrS7zfY65iD6Mi), `IMG_4648` (1Gbpf5vyf3u2uqp8NUXjieXwEekOwM3H_), `IMG_4658` (1SMky9wjCAWBzwW57Jarw0ogxy8va3v0b), `IMG_4668` (1cr0qpsDazo1NqKJljVMS4mWx6tViPx_R), `IMG_4680` (1lUAn3ComimaP_8H4iKOiVziBUyerHyZ_), `IMG_4698` (1SvGZ5rqmkTUxSIZh2mNHGaIeDlFbUneN), `IMG_4704` (1DLIxO05Gg2jRaCrr0lF_-fSPNlxOPxrg) y los PDF «Aplicación para la gestión de horarios…» (1cC-d8z4fuYX6C83T6_6eIn0XTyvqFTT3), «Software de gestión empresarial para empresas de limpieza…» (1AAx7x_zout7vYjeqaPN03ZZcPgamWtLk), «Employee Time Clock App» (11-kmA23K6Q2ajQvLwYS_WwPyTT-3UDBN), «Business Integrations» (1sVxTon1D044oWB4k7VbVNIhstuGPcYYG), «Template Library» (1yvFocrJ2UwHzNjTsuC2iUIcWbE6UJwVe), «Política de privacidad» (1ZDIgUPwQXYl6ryLi_3GwvXCYS5fiIhsj) y «DPA - OCT 2026» (1wfbJuDZxx8SUYFfq8cvwKJYONcJZoWYj).
 
 | Pantalla | Dato concreto | Marca |
 |---|---|---|
@@ -93,7 +93,7 @@ Sabentis (PDF 1KZGBrrN0Ielal5swDOKwiFW3azOW6Nzt): prevención de riesgos laboral
 
 CheckingPlan (PDF 1li8Y79t6v_4sUWRet5kB7higFILUJQtw): catálogo de dispositivos IoT y sensores, con relojes biométricos (hasta 50.000 plantillas faciales y 5.000 de palma), NFC, huella, PoE, y reenvío de peticiones de usuarios a apps de back office.
 
-Dorlet (PDF 1SHclHTmKfVvGTEzhJBkElfrorJbH15os, `IMG_4773` 1vJkqIkpNKT3XUE5pQb0Fn-DYccZ0BiDq) y NÜO Polo (PDF 1bncHo1LqPYXTGpxZtexzHhFRWQy7YF3b): fabricantes de lectores y controladoras de acceso (EVOpass, iButton, UHF, facial, ANPR, MIFARE Plus EV1, NFC y Bluetooth con el móvil como llave). Sirven como hardware de referencia para el método D de Kanten. MeisterTask (PDF 1B7hiAtsq24JR4ykLu8RvbPowwR675ot9): tablero Kanban con tareas ilimitadas gratis y RGPD declarado (NV), solo referencia de interfaz.
+Dorlet (PDF 1SHclHTmKfVvGTEzhJBkElfrorJbH15os, `IMG_4773` 1vJkqIkpNKT3XUE5pQb0Fn-DYccZ0BiDq) y NÜO Polo (PDF 1bncHo1LqPYXTGpxZtexzHhFRWQy7YF3b): fabricantes de lectores y controladoras de acceso (EVOpass, iButton, UHF, facial, ANPR, MIFARE Plus EV1, NFC y Bluetooth con el móvil como llave). Sirven como hardware de referencia para el método D de OpskrOn. MeisterTask (PDF 1B7hiAtsq24JR4ykLu8RvbPowwR675ot9): tablero Kanban con tareas ilimitadas gratis y RGPD declarado (NV), solo referencia de interfaz.
 
 ## 3. Precios comparados
 
@@ -113,13 +113,13 @@ Solo hay tres competidores con cifras visibles en las capturas. Los demás exige
 | MyControlHR (ficha previa) | Basic y Pro | 2,5 € y 4,5 € por usuario y mes más IVA | 2,5 € y 4,5 € | No consta | Ficha del repositorio, no capturas |
 | Shiftbase, Vigilant, Nubhora, tamigo, Bizneo, Beebole, Sabentis | Sin cifra | Prueba de 14 o 30 días o demo | No visible | No visible | V (ausencia) |
 
-El suelo de mercado de control horario básico es de aproximadamente 1 € a 2,5 € por usuario y mes, con Click por debajo del euro a partir de 21 usuarios. Connecteam fija un nivel gratuito de 10 usuarios con todas las funciones, que cualquier oferta de Kanten para micropymes tendrá que explicar. Los competidores de servicios con hardware (Vigilant) venden por uso o por demo, sin precio público, lo que deja espacio para publicar una tarifa clara. Esta tabla no decide el precio de Kanten, que es decisión del propietario.
+El suelo de mercado de control horario básico es de aproximadamente 1 € a 2,5 € por usuario y mes, con Click por debajo del euro a partir de 21 usuarios. Connecteam fija un nivel gratuito de 10 usuarios con todas las funciones, que cualquier oferta de OpskrOn para micropymes tendrá que explicar. Los competidores de servicios con hardware (Vigilant) venden por uso o por demo, sin precio público, lo que deja espacio para publicar una tarifa clara. Esta tabla no decide el precio de OpskrOn, que es decisión del propietario.
 
 ## 4. Funciones que aparecen en varios competidores y que no están en `docs/ALCANCE_COMPLETO.md`
 
 El alcance cubre presencia y jornada (L1), rondas (L2), órdenes y mantenimiento (L3), turnos (L4), ausencias y vacaciones, variables de nómina, visitas (L5), seguridad y emergencias (L6), IA, notificaciones y mapas. Las siguientes funciones aparecen en al menos dos competidores de la muestra y no tienen fila propia en ese documento. Una función que ya existe de otra forma se marca «parcial». Es una lista de candidatas, no una decisión: cada una requiere nota de descubrimiento y decisión del propietario.
 
-1. **Mensajería interna y muro de empresa**: chat de equipo con grupos y confirmación de lectura (Connecteam), comunicación en tamigo y alertas internas en Nubhora. Parcial: Kanten solo prevé notificaciones.
+1. **Mensajería interna y muro de empresa**: chat de equipo con grupos y confirmación de lectura (Connecteam), comunicación en tamigo y alertas internas en Nubhora. Parcial: OpskrOn solo prevé notificaciones.
 2. **Directorio de empleados y contactos externos** con campos personalizados y visibilidad por rol (Connecteam, portal del empleado en Nubhora, LapsoWork).
 3. **Formularios y checklists personalizables con foto y firma como prueba** (Connecteam, Vigilant con hasta tres firmas). Parcial: probablemente caben en L2 y L3, pero el alcance no los nombra.
 4. **Gestor documental con firma electrónica y distribución de nóminas** (LapsoWork, Connecteam documentos, Bizneo firma digital).
@@ -129,10 +129,10 @@ El alcance cubre presencia y jornada (L1), rondas (L2), órdenes y mantenimiento
 8. **Gestión del absentismo con KPI** (Nubhora, Bizneo, tamigo tendencias de ausencias).
 9. **Cumplimiento de convenio validado en tiempo real al planificar** (Bizneo, Connecteam alertas de descansos, tamigo reglas de descanso). Parcial: L4 con reglas versionadas.
 10. **Planificación automática de turnos con IA y turnos abiertos que el trabajador solicita** (Connecteam, Shiftbase). Parcial: L4 existe, la IA queda bajo la política de «IA que no evalúa personas», que exige revisar esta función.
-11. **Sustituciones y cambios de turno entre compañeros con aprobación** (Connecteam, Shiftbase). Parcial: Kanten tiene pases de suplencia, pero no un flujo entre trabajadores.
+11. **Sustituciones y cambios de turno entre compañeros con aprobación** (Connecteam, Shiftbase). Parcial: OpskrOn tiene pases de suplencia, pero no un flujo entre trabajadores.
 12. **Quiosco por navegador con PIN en cualquier tablet** (Shiftbase, Bizneo, Connecteam, Click PIN de cuatro dígitos, Vigilant fichador PIN). Parcial: método D con tarjeta y terminal.
 13. **Tarjeta virtual en el móvil con QR, código de barras o BLE** (Click con wallet, Nubhora BLE, NÜO NFC en el móvil). Parcial: «alternativa al móvil personal».
-14. **Biometría (huella o reconocimiento facial) como método de fichaje** (Nubhora, Bizneo, CheckingPlan). Kanten no la tiene en el catálogo de métodos y exige decisión legal por el tratamiento de categoría especial.
+14. **Biometría (huella o reconocimiento facial) como método de fichaje** (Nubhora, Bizneo, CheckingPlan). OpskrOn no la tiene en el catálogo de métodos y exige decisión legal por el tratamiento de categoría especial.
 15. **Fichaje por llamada perdida o telefónico** (Vigilant presencia activa virtual): útil para centros sin datos móviles, no figura en el alcance.
 16. **Geolocalización restrictiva, geocerca y salida automática al abandonar el lugar** (Connecteam, Bizneo, tamigo, Shiftbase por IP o ubicación). Parcial: «mapas, polígonos de geocerca».
 17. **Costes, tarifas y presupuesto por proyecto, cliente o ubicación, y coste laboral en vivo** (Beebole, Connecteam, tamigo KPI de coste sobre ventas). No figura en el alcance.
@@ -149,21 +149,21 @@ Los patrones se describen sin copiar diseño visual, solo comportamiento.
 1. **Pestañas inferiores de cuatro a cinco elementos** con Inicio, Buscar, Chat, Perfil y Admin (Connecteam), y pestaña de administración dentro de la misma app para un supervisor que también ficha.
 2. **Tarjeta de estado del día con botón único de fichar y contador**: «En jornada, llevas 3 h 12 min, entrada 07:57, salida estimada 15:00» (Click), y «listo para fichar entrada» con cronómetro (LapsoWork). Un solo gesto principal y el estado visible.
 3. **Vista de «quién está ahora»** con empezados, en descanso y llegadas tarde en un resumen (Shiftbase, Connecteam).
-4. **Marca de hueco el mismo día**: el fichaje de salida que falta se señala el mismo día y no a fin de mes (Shiftbase). Encaja con la verificación diferida de Kanten.
+4. **Marca de hueco el mismo día**: el fichaje de salida que falta se señala el mismo día y no a fin de mes (Shiftbase). Encaja con la verificación diferida de OpskrOn.
 5. **Solicitudes con estado** Pendiente, Denegada, Aprobada, y mensaje de que todas se envían a aprobación (Connecteam). Para correcciones de fichaje.
 6. **Políticas de ausencia como lista de tarjetas** con historial vacío explícito y botón único «solicitar» (Connecteam).
 7. **Aprobar con el efecto a la vista**: cada solicitud muestra su impacto en el cuadrante y el saldo antes de aceptar (Shiftbase).
 8. **Informes de excepciones** en lugar de listados completos (Bizneo).
 9. **Alta guiada en dos pasos con plantillas precreadas editables** y opción «saltar» (Shiftbase: dolor principal y plantillas de turnos). Útil para el estándar de plataforma modificable por el tenant.
 10. **Tour inicial del administrador** que dice «el panel web tiene más funciones» y separa lo básico del móvil (Connecteam).
-11. **Código de empresa y PIN de quiosco en Ajustes** como mecanismo simple de vincular dispositivos (Connecteam). Contrastar con el registro de terminal propio de Kanten.
+11. **Código de empresa y PIN de quiosco en Ajustes** como mecanismo simple de vincular dispositivos (Connecteam). Contrastar con el registro de terminal propio de OpskrOn.
 12. **Selector de mapas al abrir una ubicación** (Google Maps o Apple Maps) desde el detalle del turno (Connecteam).
 13. **Panel con tres roles claros**: propietario, responsable y empleado, con la vista de cada uno (Connecteam).
 14. **Aviso de consentimiento de cookies bloqueante antes de ver contenido** en tamigo, Bizneo y LapsoWork: patrón a evitar para la PWA, que debería cargar sin él.
 
 ## 6. Mensajes de privacidad y de cumplimiento observados
 
-Connecteam muestra una página RGPD, un DPA fechado, una lista de subencargados que incluye a Anthropic por su agente de IA, y distingue el papel de encargado frente al del cliente como responsable. Vigilant cita ISO/IEC 27001:2022 y RGPD. Nubhora, Sabentis y MeisterTask citan ISO 27001. LapsoWork cita ENS, eIDAS y ISO 9001. Shiftbase cita «servidores europeos conforme al RGPD» y un centro de confianza. Click habla de registro inalterable y de conservación de cuatro años. Todos los textos de cumplimiento son declaraciones propias (NV) y ninguna captura prueba una certificación. Para Kanten es relevante que Connecteam nombra públicamente sus subencargados de IA, lo que respalda la regla de transparencia de la nota de diseño de la capa de IA.
+Connecteam muestra una página RGPD, un DPA fechado, una lista de subencargados que incluye a Anthropic por su agente de IA, y distingue el papel de encargado frente al del cliente como responsable. Vigilant cita ISO/IEC 27001:2022 y RGPD. Nubhora, Sabentis y MeisterTask citan ISO 27001. LapsoWork cita ENS, eIDAS y ISO 9001. Shiftbase cita «servidores europeos conforme al RGPD» y un centro de confianza. Click habla de registro inalterable y de conservación de cuatro años. Todos los textos de cumplimiento son declaraciones propias (NV) y ninguna captura prueba una certificación. Para OpskrOn es relevante que Connecteam nombra públicamente sus subencargados de IA, lo que respalda la regla de transparencia de la nota de diseño de la capa de IA.
 
 ## 7. Capturas ilegibles, vacías o duplicadas
 

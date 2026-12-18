@@ -66,7 +66,7 @@ Los niveles, horarios y tiempos de respuesta del soporte son decisiones del nego
 | Retraso de sincronización | Media | |
 | Dudas de uso | Baja | |
 
-**Plan de brechas.** Kanten, como encargado, avisa al cliente sin dilación indebida, y el cliente valora la notificación a la autoridad de control en un máximo de 72 horas (artículo 33 del RGPD, **V**). La auditoría de operaciones señala que el plan, el canal y la guardia no existen todavía (hallazgo C3, **R** interno). L5 no puede prometer un aviso en 24 horas hasta que existan.
+**Plan de brechas.** OpskrOn, como encargado, avisa al cliente sin dilación indebida, y el cliente valora la notificación a la autoridad de control en un máximo de 72 horas (artículo 33 del RGPD, **V**). La auditoría de operaciones señala que el plan, el canal y la guardia no existen todavía (hallazgo C3, **R** interno). L5 no puede prometer un aviso en 24 horas hasta que existan.
 
 **Soporte con acceso a datos.** El técnico de soporte necesita autorización del cliente y deja un evento. No se le dan a ver nombres de visitantes salvo que el cliente lo autorice para ese caso.
 
@@ -101,7 +101,7 @@ La sustitución de una placa o terminal sigue el procedimiento del modelo C, con
 
 ## 7. Plan de salida y fin de contrato
 
-La salida debe ser ordenada y no puede perder la evidencia del cliente. Además, el Reglamento de Datos (UE) 2023/2854 obliga a facilitar el cambio de proveedor de servicios de tratamiento de datos (capítulo VI, fechas **V** y alcance sobre Kanten **NV**, informe D). Pasos:
+La salida debe ser ordenada y no puede perder la evidencia del cliente. Además, el Reglamento de Datos (UE) 2023/2854 obliga a facilitar el cambio de proveedor de servicios de tratamiento de datos (capítulo VI, fechas **V** y alcance sobre OpskrOn **NV**, informe D). Pasos:
 
 1. **Aviso y calendario.** El cliente comunica la baja. Se fija la fecha y el periodo de gracia.
 2. **Revocación.** Se revocan todos los pases vivos y las credenciales de visita. Se desactivan los canales de entrega.

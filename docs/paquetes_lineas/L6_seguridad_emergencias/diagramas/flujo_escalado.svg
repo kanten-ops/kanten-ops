@@ -104,7 +104,7 @@
   <rect x="500" y="580" width="870" height="120" rx="10" class="bad"/>
   <text x="516" y="606" class="t">Alerta sin atender</text>
   <text x="516" y="628" class="l">Si el paso 3 termina sin asunción, se avisa a todos los responsables y al administrador del tenant, y se repite cada intervalo</text>
-  <text x="516" y="646" class="l">hasta que alguien asuma. Kanten recibe solo telemetría técnica de entrega y no actúa sobre la alerta.</text>
+  <text x="516" y="646" class="l">hasta que alguien asuma. OpskrOn recibe solo telemetría técnica de entrega y no actúa sobre la alerta.</text>
   <text x="516" y="676" class="n">Un fallo de proveedor no detiene el escalado: se conmuta al segundo proveedor y se registra.</text>
   <polyline points="1180,500 1180,530 1180,578" fill="none" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#a3r)"/>
   <text x="1190" y="548" class="n">paso 3 sin asunción</text>

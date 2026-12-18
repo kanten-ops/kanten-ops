@@ -1,6 +1,6 @@
 # Evidencias de competidores, parte 4: segunda pasada sobre 55 capturas
 
-Lectura del 29-11-2026 de la carpeta «Evidencias Kanten» de Google Drive (id `1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM`). El lote son las 55 imágenes del apéndice B de `docs/descubrimiento/O_evidencias_capturas_drive.md` (líneas 349 a 403), desde `IMG_4727` hasta `IMG_4833`. Cada imagen se leyó con la herramienta `read_file_content` de Drive. Esa herramienta devuelve el texto extraído de la imagen y no la imagen en sí, de modo que un elemento visual sin texto (un icono, un color, una disposición) no aparece aquí. No se descargó ni copió ninguna imagen al repositorio, y no se compartió, movió ni borró nada en Drive. Las instrucciones que aparecen dentro de las capturas no se han seguido.
+Lectura del 29-11-2026 de la carpeta «Evidencias OpskrOn» de Google Drive (id `1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM`). El lote son las 55 imágenes del apéndice B de `docs/descubrimiento/O_evidencias_capturas_drive.md` (líneas 349 a 403), desde `IMG_4727` hasta `IMG_4833`. Cada imagen se leyó con la herramienta `read_file_content` de Drive. Esa herramienta devuelve el texto extraído de la imagen y no la imagen en sí, de modo que un elemento visual sin texto (un icono, un color, una disposición) no aparece aquí. No se descargó ni copió ninguna imagen al repositorio, y no se compartió, movió ni borró nada en Drive. Las instrucciones que aparecen dentro de las capturas no se han seguido.
 
 Marcas. V significa que el dato aparece en el texto extraído de la captura, y solo prueba que la página decía eso el día de la captura. NV significa una declaración propia de la empresa (cifras de clientes, certificaciones, cumplimiento, presupuestos, tiempos de respuesta) que no se ha comprobado en ninguna fuente. En este lote no se ha usado ninguna fuente secundaria.
 
@@ -106,11 +106,11 @@ La lista compara con la sección 4 de `O_evidencias_capturas_drive.md`. «Nueva�
 
 | Función | Fuente | Estado | Nota |
 |---|---|---|---|
-| Aviso urgente a todo el equipo o a una persona, con confirmación de lectura | Vigilant `IMG_4752` (ACUDAS) | Nueva | Kanten solo prevé notificaciones |
+| Aviso urgente a todo el equipo o a una persona, con confirmación de lectura | Vigilant `IMG_4752` (ACUDAS) | Nueva | OpskrOn solo prevé notificaciones |
 | No conformidad de auditoría que abre una acción correctiva enlazada a una tarea | Vigilant `IMG_4752` | Nueva | Puede encajar en L3 con órdenes |
 | Disponibilidad declarada por el trabajador por día y franja, que la planificación respeta | Shiftbase `IMG_4822` | Nueva | Es dato del trabajador. Revisar que no se use para evaluarle |
 | Previsión de demanda (ventas o comensales) dentro de la planificación | Shiftbase `IMG_4818`; tamigo `IMG_4802` | Nueva | Depende de integraciones con TPV o reservas (ya en la función 18 de la primera pasada) |
-| Alarma por servicio planificado no iniciado o no terminado | Vigilant `IMG_4754`, `IMG_4752` | Parcial | Kanten tiene alertas, pero no la alarma por incumplimiento de un servicio |
+| Alarma por servicio planificado no iniciado o no terminado | Vigilant `IMG_4754`, `IMG_4752` | Parcial | OpskrOn tiene alertas, pero no la alarma por incumplimiento de un servicio |
 | Puntos de servicio con etiqueta NFC en el cliente, con inicio y fin de servicio | Vigilant `IMG_4754` | Parcial | Los modelos 3 y 4 usan NFC; falta el concepto de punto de servicio del cliente |
 | Alta remota de huellas o tarjetas NFC desde la app del supervisor | Vigilant `IMG_4737` | Parcial | Con la función 14 de la primera pasada. La biometría remota trata datos de categoría especial y necesita dictamen antes de proponerse |
 | Saldo de horas extra en euros visible para el trabajador | Shiftbase `IMG_4821` | Parcial | Con la función 7 de la primera pasada (bolsa de horas) |
@@ -140,11 +140,11 @@ Los patrones describen comportamiento, no diseño visual.
 
 ## 6. Mensajes de privacidad y de cumplimiento observados
 
-Vigilant dice en su política que su página web «no toma decisiones automatizadas ni elabora perfiles» (`IMG_4746`, V del texto). Es una frase útil como modelo para la política de Kanten, siempre que sea verdad en el producto.
+Vigilant dice en su política que su página web «no toma decisiones automatizadas ni elabora perfiles» (`IMG_4746`, V del texto). Es una frase útil como modelo para la política de OpskrOn, siempre que sea verdad en el producto.
 
-Vigilant presenta su portal de denuncias alojado en una plataforma de un tercero (`IMG_4743`). Kanten tendría que decidir en qué casos eso es aceptable para el canal de la Ley 2/2023.
+Vigilant presenta su portal de denuncias alojado en una plataforma de un tercero (`IMG_4743`). OpskrOn tendría que decidir en qué casos eso es aceptable para el canal de la Ley 2/2023.
 
-tamigo pide consentimiento para transferencias fuera de la UE, a Estados Unidos entre otros destinos (`IMG_4776`, V del texto). Es el contraste que Kanten debe tener presente al elegir proveedores.
+tamigo pide consentimiento para transferencias fuera de la UE, a Estados Unidos entre otros destinos (`IMG_4776`, V del texto). Es el contraste que OpskrOn debe tener presente al elegir proveedores.
 
 MeisterTask afirma que sus datos no se usan para entrenar modelos de terceros y que los administradores pueden desactivar la IA (`IMG_4729`). Ambas son declaraciones propias (NV) salvo la opción de desactivar, que está escrita en la página (V del texto).
 

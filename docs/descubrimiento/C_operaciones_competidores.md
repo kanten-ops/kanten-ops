@@ -42,7 +42,7 @@ Recomendaciones: ADOPTAR (integrar o usar como servicio), ADAPTAR (reimplementar
 |---|---|---|---|---|---|---|---|
 | 16 | Guard tour abierto | Rondas de vigilancia con NFC | La búsqueda no encontró ningún proyecto abierto maduro; todos los resultados son comerciales **[R]** | n/a | n/a | Confirma el hueco que ya señalaba el plan: L2 es desarrollo propio, reutilizando la placa NFC y el motor de eventos | n/a (construir, con el modelo de ronda copiado de los comerciales) |
 | 17 | Comerciales de guard tour: Silvertrac, Omnigo, Patrol Points, COREDINATE, FlexPatrol | Rondas con NFC, código de barras, baliza o GPS, incidencias, informes al cliente | Propietarios | n/a | No publicados en las fuentes consultadas **[NV]** | Son el benchmark de L2: ruta, ventanas, ronda tardía, informe al cliente, incidencias con foto. Ninguno mostró evidencia criptográfica **[R]** | VIGILAR (benchmark) |
-| 18 | [Traccar](https://github.com/traccar/traccar) | Servidor de seguimiento GPS con geocercas y eventos | Apache 2.0 en LICENSE.txt **[V]** | Muy activo **[R]** | Gratis | Es un servidor Java para dispositivos GPS; Kanten prohíbe seguimiento continuo. Aporta la idea de separar ingestión de eventos y reglas | ADAPTAR (idea). No integrar |
+| 18 | [Traccar](https://github.com/traccar/traccar) | Servidor de seguimiento GPS con geocercas y eventos | Apache 2.0 en LICENSE.txt **[V]** | Muy activo **[R]** | Gratis | Es un servidor Java para dispositivos GPS; OpskrOn prohíbe seguimiento continuo. Aporta la idea de separar ingestión de eventos y reglas | ADAPTAR (idea). No integrar |
 | 19 | [tcedi-ovms](https://github.com/tcedi/tcedi-ovms) | Visitantes: registro, badge, impresión | Apache 2.0 **[V]** | Desconocida **[NV]** | Gratis | Aplicación interna de empresa, sin multi tenant ni offline | ADAPTAR (campos y flujo) |
 | 20 | [visitas](https://github.com/djsincla/visitas) | Registro de visitantes ligero, Node más SQLite, API | Apache 2.0 **[V]** | Desconocida **[NV]** | Gratis | Proyecto pequeño, útil como referencia de flujo mínimo | VIGILAR |
 | 21 | [EasyVisit](https://github.com/ozzi-/EasyVisit) | Visitantes recurrentes, avisos por correo y SMS, auditoría a syslog | No pude leer LICENSE en main ni master **[NV]** | Desconocida **[NV]** | Gratis | No usar mientras no se confirme la licencia | VIGILAR |
@@ -58,14 +58,14 @@ Recomendaciones: ADOPTAR (integrar o usar como servicio), ADAPTAR (reimplementar
 | 31 | Sesame HR | Fichaje, vacaciones, ausencias, turnos, más de 12 métodos de fichaje | Propietario | n/a | Essential desde 4,75 € por empleado y mes en anual, 5,25 € mensual, mínimo de 15 empleados **[R]** | Competidor español de referencia. Evidencia por GPS, IP o similares, sin ledger verificable ni NFC por placa **[R]** | VIGILAR (benchmark y posible integración de exportación) |
 | 32 | Factorial | RRHH completo con control horario | Propietario | n/a | Desde 5,50 € por persona y mes **[R]** | Competidor de gama alta, suite modular | VIGILAR |
 | 33 | Woffu | Control horario | Propietario | n/a | Desde 1,50 € por usuario y mes **[R]** | Presión de precio en el extremo bajo | VIGILAR |
-| 34 | Jibble | Fichaje con GPS, geocercas, kiosco, plan gratis ilimitado | Propietario | n/a | Gratis ilimitado con 2 geocercas; Premium unos 4,49 USD y Ultimate 7,99 USD por usuario y mes anual desde marzo de 2026 (cifras discrepantes) **[R]** | Prueba que el fichaje básico es gratis. Kanten no puede competir en fichaje genérico, solo en evidencia verificable y centros sin PC | VIGILAR |
+| 34 | Jibble | Fichaje con GPS, geocercas, kiosco, plan gratis ilimitado | Propietario | n/a | Gratis ilimitado con 2 geocercas; Premium unos 4,49 USD y Ultimate 7,99 USD por usuario y mes anual desde marzo de 2026 (cifras discrepantes) **[R]** | Prueba que el fichaje básico es gratis. OpskrOn no puede competir en fichaje genérico, solo en evidencia verificable y centros sin PC | VIGILAR |
 | 35 | [Documenso](https://github.com/documenso/documenso) | Firma electrónica abierta con API | **AGPL v3** en LICENSE y README **[V]**; plan Enterprise aparte | Activo; npm SDK 0.9.1 de sep 2026 sin campo de licencia **[V]** | Gratis autoalojado; nube de pago **[R]** | AGPL: no incorporar. Como servicio externo aislado (llamada por API) es discutible y requiere revisión jurídica. Su firma no es cualificada por sí misma **[NV]** | DESCARTAR incorporación; VIGILAR como servicio |
 | 36 | [OpenSign](https://github.com/OpenSignLabs/OpenSign) | Firma electrónica abierta | AGPL v3 salvo directorio con licencia propia **[V]** | Activo **[R]** | Gratis y nube | Mismo problema que Documenso | DESCARTAR incorporación |
 | 37 | [pdfmake](https://www.npmjs.com/package/pdfmake) y [@signpdf/signpdf](https://www.npmjs.com/package/@signpdf/signpdf) | Generación de actas PDF y firma PAdES de PDF con certificado | pdfmake MIT 0.3.15 del 20 nov 2026 **[V]**; signpdf MIT 4.0.0 del 19 oct 2026 **[V]**; pdf-lib MIT pero sin publicar desde 2021 **[V]** | Activos los dos primeros **[V]** | Gratis | Cubre acta con hash; la firma cualificada se compra a un prestador | ADOPTAR pdfmake; VIGILAR signpdf; descartar pdf-lib por abandono |
 
 ## Parte 3. Benchmark de funciones por línea
 
-Clasificación: **I** imprescindible (su ausencia es una limitación obvia frente al mercado), **D** diferencial (Kanten puede destacar), **P** prescindible o posponible. La columna "Mercado" indica quién lo ofrece según fuentes **[R]** salvo que se diga otra cosa; no verifiqué cada función en la web oficial de cada producto.
+Clasificación: **I** imprescindible (su ausencia es una limitación obvia frente al mercado), **D** diferencial (OpskrOn puede destacar), **P** prescindible o posponible. La columna "Mercado" indica quién lo ofrece según fuentes **[R]** salvo que se diga otra cosa; no verifiqué cada función en la web oficial de cada producto.
 
 ### L1 Presencia y jornada
 
@@ -181,7 +181,7 @@ Lo siguiente es de memoria y no está verificado **[NV]**: el Estatuto de los Tr
 2. **Un solver de optimización de cuadrantes propio.** Si algún día se pide asignación automática, usar Timefold Community (Apache 2.0) o OR-Tools como servicio aparte, sin reescribir un solver. En el MVP basta un cuadrante manual con validaciones.
 3. **Un editor visual de formularios general ni un motor de encuestas.** Basta el esquema de protocolo propio; si hace falta un runtime de formulario, evaluar `survey-core` (MIT) antes de escribir uno. No usar KoboToolbox, Formbricks ni Documenso (AGPL).
 4. **Una plataforma de firma electrónica.** Documenso y OpenSign son AGPL. Generar el acta con pdfmake y comprar la firma cualificada a un prestador.
-5. **Fichaje genérico por GPS o reconocimiento facial.** Sesame, Factorial, Woffu y Jibble lo cubren y a menos de 6 € por empleado, con Jibble gratis. Kanten solo compite por evidencia con nivel de garantía.
+5. **Fichaje genérico por GPS o reconocimiento facial.** Sesame, Factorial, Woffu y Jibble lo cubren y a menos de 6 € por empleado, con Jibble gratis. OpskrOn solo compite por evidencia con nivel de garantía.
 6. **Un módulo de RRHH (vacaciones, nómina, evaluaciones, contratación).** Frappe HRMS, OrangeHRM, Factorial y Sesame lo hacen. Solo ausencias y bajas mínimas para cruzar con el cuadrante, o integrar.
 7. **Seguimiento continuo por GPS al estilo Traccar.** Choca con la decisión de posición solo al fichar.
 8. **Un servidor de formularios sincronizados tipo ODK.** Reimplementar la idea (formulario versionado, envío idempotente), no el producto.
@@ -204,7 +204,7 @@ Lo siguiente es de memoria y no está verificado **[NV]**: el Estatuto de los Tr
 3. Función y precio actuales en las webs oficiales de Sesame, Factorial, Woffu, Jibble, MaintainX, Limble, UpKeep, Fiix y SafetyCulture: las cifras son de agregadores y varias discrepan.
 4. Si SafetyCulture, MaintainX y los guard tour comerciales funcionan sin red de verdad en móvil y con qué límites.
 5. Reglas exactas del Estatuto de los Trabajadores y de los convenios de limpieza, seguridad, hostelería y construcción, texto del BOE, y si el real decreto de registro digital se ha publicado.
-6. Si usar Documenso o similar como servicio externo por API evita la obligación AGPL sobre Kanten; consulta jurídica.
+6. Si usar Documenso o similar como servicio externo por API evita la obligación AGPL sobre OpskrOn; consulta jurídica.
 7. Coste real de FullCalendar Premium y de los plugins de Schedule-X, y si la rejilla de cuadrante propia es viable.
 8. Condiciones y precios de Timefold Enterprise y Platform (no publicados).
 9. L6 y la matriz sector por línea (esta última a cargo de otros tres agentes).

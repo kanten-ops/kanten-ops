@@ -1,4 +1,4 @@
-# Kanten Ops, modelo C. Guía de instalación y puesta en marcha de placas NFC
+# OpskrOn, modelo C. Guía de instalación y puesta en marcha de placas NFC
 
 Versión 0.5 del 2026-11-24 (versión de trabajo inicial del 2026-11-21). Destinatario: instalador sin formación en NFC. Imprimir en A4 y llevar al centro.
 
@@ -6,7 +6,7 @@ Versión 0.5 del 2026-11-24 (versión de trabajo inicial del 2026-11-21). Destin
 
 * **[V]** verificada en una fuente que se cita con URL.
 * **[R]** reportada por una fuente secundaria. Se cita la fuente y conviene contrastarla con el texto oficial.
-* **[NV]** no verificada. Es una propuesta de Kanten o una práctica habitual que hay que validar en las pruebas piloto.
+* **[NV]** no verificada. Es una propuesta de OpskrOn o una práctica habitual que hay que validar en las pruebas piloto.
 
 Estado de la verificación (tercera revisión, 2026-11-21): con curl se descargó y leyó el DB SUA de codigotecnico.org, y la franja de 0,80 a 1,20 m de los mecanismos accesibles sube a [V]. Se detectó y corrigió un error de la versión anterior (el espacio 0,80 x 1,20 m es de plazas reservadas para silla de ruedas, no de mecanismos). El documento leído es la versión de diciembre de 2019 con comentarios, archivada como "anteriores", y puede haber una versión posterior. Las páginas de NXP AN12339, AN13219 y AN11276 respondieron "Page not available" o 404 al descargarlas, de modo que lo dicho sobre metal y ferrita sigue [R] y no se leyó de la fuente. La hoja técnica NT4H2421Gx y AN12196 se descargaron después de esta revisión (ver `docs/descubrimiento/FUENTES_NXP.md`). Esta guía no cita marcas, modelos ni precios. Los componentes se describen por especificaciones, y la elección concreta la decide el equipo de hardware.
 
@@ -41,7 +41,7 @@ Reglas de ubicación:
 
 Altura recomendada:
 
-* La propuesta de Kanten es colocar el centro de la placa entre 0,80 m y 1,20 m del suelo, franja que coincide con la de los mecanismos accesibles del CTE (más abajo). Esa altura sirve a la mayoría de las personas de pie y a quienes usan silla de ruedas.
+* La propuesta de OpskrOn es colocar el centro de la placa entre 0,80 m y 1,20 m del suelo, franja que coincide con la de los mecanismos accesibles del CTE (más abajo). Esa altura sirve a la mayoría de las personas de pie y a quienes usan silla de ruedas.
 * Referencia normativa **[V]**, leída el 2026-11-21 en el documento "DB SUA con comentarios del Ministerio de Fomento" (versión de diciembre de 2019, archivada como "DB anteriores"): https://www.codigotecnico.org/pdf/Documentos/SUA/DBcomAnteriores/DccSUA_20191220-limpio.pdf . El apartado 1.2.8 de SUA 9 exige que, excepto en el interior de viviendas y zonas de ocupación nula, los interruptores, los dispositivos de intercomunicación y los pulsadores de alarma sean mecanismos accesibles. El Anejo A (Terminología) define como mecanismos accesibles los situados a una altura entre 80 y 120 cm cuando son elementos de mando y control, a una distancia de al menos 35 cm de los encuentros en rincón, con contraste cromático respecto del entorno. La tabla de condiciones de itinerario accesible del mismo documento repite la franja de 0,80 a 1,20 m para mecanismos de apertura y cierre de puertas.
 * Corrección respecto a la versión anterior de esta guía: las dimensiones de 0,80 x 1,20 m (aproximación frontal) y 0,80 x 1,50 m (aproximación lateral) que se citaron como espacio de aproximación del mecanismo **no son de mecanismos**. En el Anejo A pertenecen a la definición de "plaza reservada para usuarios de silla de ruedas" **[V]**. No se ha encontrado en ese documento un espacio de aproximación específico para mecanismos, de modo que esta guía no lo cita como norma. Se recomienda dejar frente a la placa un espacio libre sin obstáculos que permita acercar el móvil a una persona en silla de ruedas **[NV]**.
 * Una placa NFC de fichaje no es un interruptor, un dispositivo de intercomunicación ni un pulsador de alarma, de modo que SUA 9 no la regula directamente. La franja de 0,80 a 1,20 m se aplica como criterio de buena práctica por analogía. Falta contrastar con la versión vigente del DB SUA y con la norma autonómica del centro **[NV]**.
@@ -84,16 +84,16 @@ Objetivo: que sea difícil copiar, mover, tapar o arrancar la placa sin que se n
 Qué hacer si alguien arranca una placa o se sospecha de manipulación:
 
 1. No toque lo que quede. Haga una foto del punto y de los restos.
-2. El responsable del centro avisa a Kanten Ops por el canal de incidencias.
-3. Kanten revoca el identificador de la placa en el servidor, de modo que cualquier lectura posterior se rechace. Esto debe hacerse antes de colocar la sustitución.
+2. El responsable del centro avisa a OpskrOn por el canal de incidencias.
+3. OpskrOn revoca el identificador de la placa en el servidor, de modo que cualquier lectura posterior se rechace. Esto debe hacerse antes de colocar la sustitución.
 4. Se revisa el registro de eventos de esa placa en la ventana previa al incidente, para detectar lecturas anómalas **[NV]**.
 5. Se programa la sustitución (apartado 8) con una placa nueva, nunca reutilizando la dañada.
 
-## 5. Provisión por lotes con la herramienta propia de Kanten y lector USB PC/SC
+## 5. Provisión por lotes con la herramienta propia de OpskrOn y lector USB PC/SC
 
-Nota de estado: la herramienta de provisión de Kanten todavía no existe. Esta sección describe el flujo funcional y los datos que debe registrar, no su implementación. No se escribe código en este documento.
+Nota de estado: la herramienta de provisión de OpskrOn todavía no existe. Esta sección describe el flujo funcional y los datos que debe registrar, no su implementación. No se escribe código en este documento.
 
-Regla firme: **no se usan aplicaciones de terceros para escribir, configurar o bloquear las etiquetas.** Ni aplicaciones móviles de programación NFC, ni utilidades del fabricante del lector, ni programas que guarden las claves fuera del sistema de Kanten. La provisión se hace únicamente con la herramienta propia de Kanten, conectada a la cuenta del tenant, y con un lector USB que cumpla el estándar PC/SC (el sistema operativo lo presenta como lector de tarjetas inteligentes). El equipo de hardware fijará el modelo.
+Regla firme: **no se usan aplicaciones de terceros para escribir, configurar o bloquear las etiquetas.** Ni aplicaciones móviles de programación NFC, ni utilidades del fabricante del lector, ni programas que guarden las claves fuera del sistema de OpskrOn. La provisión se hace únicamente con la herramienta propia de OpskrOn, conectada a la cuenta del tenant, y con un lector USB que cumpla el estándar PC/SC (el sistema operativo lo presenta como lector de tarjetas inteligentes). El equipo de hardware fijará el modelo.
 
 ### 5.1 Datos que registra la herramienta
 
@@ -107,22 +107,22 @@ Por cada etiqueta provisionada, la herramienta registra al menos:
 | Centro | Sede donde se instalará |
 | Zona | Código de zona del plano (apartado 1) |
 | Tipo | Entrada, salida o ronda |
-| Clave diversificada | La clave de esa etiqueta, derivada de una clave maestra del tenant y de su UID. La clave en sí no se muestra ni se imprime. Se guarda en el sistema de claves de Kanten, no en la herramienta ni en el equipo del instalador |
+| Clave diversificada | La clave de esa etiqueta, derivada de una clave maestra del tenant y de su UID. La clave en sí no se muestra ni se imprime. Se guarda en el sistema de claves de OpskrOn, no en la herramienta ni en el equipo del instalador |
 | Fecha y hora | Del momento de provisión |
-| Operario | Instalador que provisionó, con su identidad en Kanten |
+| Operario | Instalador que provisionó, con su identidad en OpskrOn |
 | Foto de la instalación | Foto del punto con la placa colocada, enlazada al registro |
 | Resultado | Correcto, error o bloqueada para revisión |
 
-Los registros de provisión forman parte de la cadena inmutable de Kanten Ops (CLAUDE.md, sección 5). Un cambio posterior se hace con un evento nuevo, no editando el anterior.
+Los registros de provisión forman parte de la cadena inmutable de OpskrOn (CLAUDE.md, sección 5). Un cambio posterior se hace con un evento nuevo, no editando el anterior.
 
 ### 5.2 Flujo funcional
 
-1. **Crear el lote.** El administrador de Kanten o del tenant abre un lote y declara cuántas placas, para qué centros y qué tipos. El sistema genera la lista esperada.
+1. **Crear el lote.** El administrador de OpskrOn o del tenant abre un lote y declara cuántas placas, para qué centros y qué tipos. El sistema genera la lista esperada.
 2. **Autenticar al operario.** El instalador inicia sesión en la herramienta. Sin sesión no se puede provisionar.
 3. **Conectar el lector.** La herramienta detecta el lector USB y lo identifica. Si no lo reconoce, no continúa.
 4. **Leer la etiqueta virgen.** El instalador apoya la etiqueta en el lector. La herramienta lee su UID, comprueba que es una etiqueta del tipo esperado y que no está ya provisionada.
 5. **Asignar centro, zona y tipo.** El instalador elige de la lista del lote a qué centro, zona y tipo corresponde esa etiqueta.
-6. **Configurar.** La herramienta calcula la clave diversificada, la escribe en la etiqueta, activa el mensaje con contador y CMAC y, según decida Kanten, protege la configuración contra reescritura **[NV]**. Cada paso se hace con la herramienta de Kanten, sin intervención manual de claves.
+6. **Configurar.** La herramienta calcula la clave diversificada, la escribe en la etiqueta, activa el mensaje con contador y CMAC y, según decida OpskrOn, protege la configuración contra reescritura **[NV]**. Cada paso se hace con la herramienta de OpskrOn, sin intervención manual de claves.
 7. **Verificar.** La herramienta lee la etiqueta como lo haría un móvil, valida el CMAC y el contador, y confirma que el servidor reconoce el UID y lo asocia al centro y zona elegidos.
 8. **Registrar.** Se graba el registro de la tabla 5.1. Si algo falla, la etiqueta queda marcada como error y se aparta, sin reutilizarla.
 9. **Etiquetar el envase** con la referencia de inventario, y no con claves ni UID completos, y guardar la etiqueta en su bolsa por centro.
@@ -137,7 +137,7 @@ Provisione por centro al menos una etiqueta de repuesto adicional para cada tipo
 
 * La provisión se hace preferentemente en la oficina o en un puesto controlado, no en el centro del cliente, y se entregan etiquetas ya provisionadas **[NV]**. Si se hace en el centro, solo con la herramienta autenticada.
 * El lector USB no se comparte con otras aplicaciones durante la provisión.
-* Las claves nunca salen del sistema de claves de Kanten, ni por pantalla, ni en archivos, ni por correo.
+* Las claves nunca salen del sistema de claves de OpskrOn, ni por pantalla, ni en archivos, ni por correo.
 * Las etiquetas con error se destruyen físicamente y se anotan como destruidas.
 
 ## 6. Prueba de aceptación in situ
@@ -169,7 +169,7 @@ Se entrega al cliente:
 * Procedimiento de incidencias: placa dañada, robada o movida.
 * Acta de instalación firmada por el responsable del centro y el instalador.
 
-Registra el instalador (en la herramienta de Kanten, no en papel, salvo que no haya red):
+Registra el instalador (en la herramienta de OpskrOn, no en papel, salvo que no haya red):
 
 * Lote, identificador de etiqueta, centro, zona, tipo, fecha y operario.
 * Foto de la instalación y número del precinto.
@@ -181,10 +181,10 @@ Registra el instalador (en la herramienta de Kanten, no en papel, salvo que no h
 
 ### 8.1 Sustitución
 
-1. El responsable del centro avisa a Kanten y describe el motivo (daño, robo, desprendimiento, sospecha).
-2. Kanten revoca la placa antigua en el servidor. Desde ese momento, sus lecturas se rechazan.
+1. El responsable del centro avisa a OpskrOn y describe el motivo (daño, robo, desprendimiento, sospecha).
+2. OpskrOn revoca la placa antigua en el servidor. Desde ese momento, sus lecturas se rechazan.
 3. El instalador activa una etiqueta de repuesto (apartado 5.3) o provisiona una nueva con la herramienta, asignándola al mismo centro, zona y tipo.
-4. Retire los restos de la placa antigua. Si se recupera, se entrega a Kanten para destruirla o inutilizarla.
+4. Retire los restos de la placa antigua. Si se recupera, se entrega a OpskrOn para destruirla o inutilizarla.
 5. Instale la nueva con las mismas reglas del apartado 3 y 4. Haga foto y registre.
 6. Compruebe con las pruebas rápidas del apartado 6.
 7. El historial conserva ambas placas con sus fechas. Nunca se reasigna el identificador antiguo.
@@ -194,10 +194,10 @@ Registra el instalador (en la herramienta de Kanten, no en papel, salvo que no h
 Frecuencia propuesta, a validar en piloto **[NV]**:
 
 * **Mensual, por el responsable del centro:** comprobar a simple vista que la placa está en su sitio, limpia y con la cubierta intacta, y que el precinto no está roto. Hacer un toque de prueba.
-* **Trimestral o semestral, por Kanten o el instalador:** revisión visual, prueba de lectura, revisión de adhesivo, sellado y precinto, y comparación con la foto original.
+* **Trimestral o semestral, por OpskrOn o el instalador:** revisión visual, prueba de lectura, revisión de adhesivo, sellado y precinto, y comparación con la foto original.
 * **Anual:** revisión de todos los centros y cambio de placas con desgaste visible.
 * **Tras una reforma o pintura del local:** repetir la prueba de aceptación.
-* **Alertas del sistema:** Kanten vigila placas sin lecturas durante varios días en un centro activo, o con muchas lecturas rechazadas, y las trata como posible daño o manipulación **[NV]**.
+* **Alertas del sistema:** OpskrOn vigila placas sin lecturas durante varios días en un centro activo, o con muchas lecturas rechazadas, y las trata como posible daño o manipulación **[NV]**.
 
 ## 9. Herramientas y consumibles por centro
 
@@ -205,7 +205,7 @@ Todo en especificación genérica, sin marcas.
 
 Herramientas (por instalador):
 
-* Móvil Android con NFC y la aplicación de Kanten, para la prueba.
+* Móvil Android con NFC y la aplicación de OpskrOn, para la prueba.
 * Ordenador portátil con la herramienta de provisión y lector USB PC/SC (solo si se provisiona en el centro).
 * Taladro a baterías con brocas para obra y para azulejo, y destornilladores, incluido el juego para tornillería antivandálica.
 * Nivel pequeño, cinta métrica y lápiz.
@@ -266,7 +266,7 @@ La normativa de prevención de riesgos laborales aplicable a trabajos en altura,
 * No instale ni modifique nada en cuadros eléctricos, equipos de seguridad contra incendios ni puertas cortafuegos.
 * Use adhesivos, sellador y alcohol con ventilación y lejos de llamas.
 * Si el centro es de otra empresa, pida la información de riesgos del centro y respete sus normas de acceso.
-* Si detecta amianto, humedad estructural o un riesgo que no reconoce, pare y avise al responsable y a Kanten.
+* Si detecta amianto, humedad estructural o un riesgo que no reconoce, pare y avise al responsable y a OpskrOn.
 * Avise de cualquier accidente al responsable de su empresa y anótelo en la hoja de incidencias.
 
 ---
@@ -351,7 +351,7 @@ Centro: ____________________  Fecha: ____________  Instalador: _________________
 
 **Provisión y registro**
 
-- [ ] Se usó solo la herramienta propia de Kanten, sin aplicaciones de terceros
+- [ ] Se usó solo la herramienta propia de OpskrOn, sin aplicaciones de terceros
 - [ ] Registrados lote, identificador de etiqueta, centro, zona, tipo, fecha y operario
 - [ ] Foto de la instalación enlazada al registro
 - [ ] Etiquetas con error apartadas y marcadas como destruidas

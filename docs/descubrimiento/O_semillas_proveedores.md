@@ -1,6 +1,6 @@
 # Semillas para el estudio de la oferta internacional
 
-28 de noviembre de 2026. Lista de partida para los agentes del estudio de mañana. **Todo viene de memoria de Kanten [NV]**: los nombres, el país, el tamaño y el tipo de producto hay que comprobarlos en la fuente antes de usarlos, y puede haber cambiado desde entonces. Los tamaños son orientativos (G grande o filial de grupo grande, M mediana, P pequeña o local). No es una recomendación de entrar en ningún mercado.
+28 de noviembre de 2026. Lista de partida para los agentes del estudio de mañana. **Todo viene de memoria de OpskrOn [NV]**: los nombres, el país, el tamaño y el tipo de producto hay que comprobarlos en la fuente antes de usarlos, y puede haber cambiado desde entonces. Los tamaños son orientativos (G grande o filial de grupo grande, M mediana, P pequeña o local). No es una recomendación de entrar en ningún mercado.
 
 ## Control horario, presencia y turnos
 
@@ -22,7 +22,7 @@
 * **Rondas y seguridad privada:** Silvertrac y Patrol Points (P, Estados Unidos), Trackforce Valiant (M, Estados Unidos, plantillas de seguridad).
 * **Visitantes y accesos:** Envoy (M, Estados Unidos), Proxyclick, ahora de Eptura (M, Bélgica), SwipedOn (P, Nueva Zelanda), Salto (G, España, control de accesos con NFC), Kisi y Brivo (M, Estados Unidos).
 
-## Piezas que Kanten podría usar o con las que podría conectarse
+## Piezas que OpskrOn podría usar o con las que podría conectarse
 
 * **Firma y sellado de tiempo con valor legal:** Signaturit y Lleida.net (P a M, España, servicios de confianza), Docusign (G). Útiles para el sello cualificado previsto en la subetapa 1.2b y para firmas de actas.
 * **Sistemas de nómina y contabilidad a los que exportar:** los de la lista de arriba de cada región, más A3 y Sage en España (G, comprobar).

@@ -1,6 +1,6 @@
 # Interfaces de acceso, de dueño y de cada perfil, con interruptores
 
-Versión 0.1, 25 de noviembre de 2026, borrador. Responde a la petición del propietario de partir de las plantillas de shadcn y de Vercel para tener interfaces completas, por perfil y desde el principio, de modo que no se diseñen a ciegas y que cada cliente apague lo que no use. Marcas: [V] comprobado en la fuente, [R] fuente secundaria o documento del repositorio, [NV] propuesta de Kanten sin comprobar. Este documento no repite lo que ya existe: reutiliza `docs/descubrimiento/N_plantillas_de_paneles.md`, `docs/diseno_paneles/CATALOGO_COMPONENTES_Y_PLANTILLAS.md` y `docs/diseno_paneles/PANELES_POR_LINEA.md`, y añade lo que faltaba: las pantallas de acceso, la consola del dueño y la de plataforma, y el sistema de interruptores.
+Versión 0.1, 25 de noviembre de 2026, borrador. Responde a la petición del propietario de partir de las plantillas de shadcn y de Vercel para tener interfaces completas, por perfil y desde el principio, de modo que no se diseñen a ciegas y que cada cliente apague lo que no use. Marcas: [V] comprobado en la fuente, [R] fuente secundaria o documento del repositorio, [NV] propuesta de OpskrOn sin comprobar. Este documento no repite lo que ya existe: reutiliza `docs/descubrimiento/N_plantillas_de_paneles.md`, `docs/diseno_paneles/CATALOGO_COMPONENTES_Y_PLANTILLAS.md` y `docs/diseno_paneles/PANELES_POR_LINEA.md`, y añade lo que faltaba: las pantallas de acceso, la consola del dueño y la de plataforma, y el sistema de interruptores.
 
 ## 1. Qué se estudió y qué se concluyó
 
@@ -16,11 +16,11 @@ La conclusión es doble. Primero, shadcn resuelve la carcasa, los formularios, l
 | Supervisor | Responsable de una zona o sede | Móvil y navegador | `supervisor` |
 | Dispatcher | Centro de coordinación | Navegador | `dispatcher` |
 | Dueño de la cuenta | Administrador del cliente, con segundo factor | Navegador | `admin_tenant` |
-| Plataforma | Personal de Kanten | Consola propia | `superadmin` |
+| Plataforma | Personal de OpskrOn | Consola propia | `superadmin` |
 | Lectores | Auditor temporal, representación de los trabajadores, encargado de centro | Navegador, solo lectura | Por definir en 1.6 |
 | Visitante y sustituto | Persona con pase de 1 a 24 horas | Pantalla única | Sin cuenta |
 
-«Dueño» se entiende aquí como el administrador del cliente, que es quien manda en su cuenta, y la consola de plataforma como la del propietario de Kanten. Si el propietario quiso decir otra cosa, el cambio es de nombre y no de estructura.
+«Dueño» se entiende aquí como el administrador del cliente, que es quien manda en su cuenta, y la consola de plataforma como la del propietario de OpskrOn. Si el propietario quiso decir otra cosa, el cambio es de nombre y no de estructura.
 
 ## 3. El sistema de interruptores
 
@@ -57,7 +57,7 @@ Reglas comunes [NV]:
 | A9 | Mi cuenta y seguridad: sesiones y dispositivos activos, idioma | Todos | `tabs`, `table`, `switch`, `alert-dialog` | Cierre remoto de una sesión | Suelo | 1 |
 | A10 | Pase temporal con cuenta atrás | Sustituto, visitante | `card`, `progress`, `badge` | K-14 | Capa A (L5) | Con L5 |
 
-Los bloques de alta (`signup-01` a `signup-05`) no se usan, porque Kanten da de alta por invitación o por código [R, catálogo 2.4].
+Los bloques de alta (`signup-01` a `signup-05`) no se usan, porque OpskrOn da de alta por invitación o por código [R, catálogo 2.4].
 
 ## 5. Consola del dueño de la cuenta
 

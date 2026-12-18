@@ -1,6 +1,6 @@
-# Paquetes por línea de servicio de Kanten Ops
+# Paquetes por línea de servicio de OpskrOn
 
-Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para variantes por país. Quedan fuera de alcance la nómina, las finanzas y la contabilidad, tanto de la empresa interna como de servicio a terceros. Kanten entrega evidencia que el cliente exporta a su propio sistema de nómina.
+Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para variantes por país. Quedan fuera de alcance la nómina, las finanzas y la contabilidad, tanto de la empresa interna como de servicio a terceros. OpskrOn entrega evidencia que el cliente exporta a su propio sistema de nómina.
 
 Cada línea es un servicio que se vende. Los modelos de captura (A a H) son la forma de obtener la evidencia y tienen sus propios paquetes en `docs/paquetes/`, de los que hoy solo existe el del modelo C.
 
@@ -23,12 +23,12 @@ Cada carpeta lleva ocho o nueve documentos en Markdown, de 00 a 07 u 08, más di
 
 | Carpeta | Línea | PDF completo | Hojas de prueba | Pruebas |
 |---|---|---|---|---|
-| `L1_presencia_jornada` | Presencia y jornada | `Kanten_L1_paquete_completo.pdf` | `Kanten_L1_hojas_pruebas.pdf` | 122 |
-| `L2_rondas_puntos_control` | Rondas y puntos de control | `Kanten_L2_paquete_completo.pdf` | `Kanten_L2_hojas_pruebas.pdf` | 95 |
-| `L3_ordenes_mantenimiento` | Órdenes y mantenimiento | `Kanten_L3_paquete_completo.pdf` | `Kanten_L3_hojas_pruebas.pdf` | 85 |
-| `L4_turnos_cuadrantes` | Turnos y cuadrantes | `Kanten_L4_paquete_completo.pdf` | `Kanten_L4_hojas_pruebas.pdf` | 104 |
-| `L5_visitantes_accesos` | Visitantes y accesos | `Kanten_L5_paquete_completo.pdf` | `Kanten_L5_hojas_pruebas.pdf` | 86 |
-| `L6_seguridad_emergencias` | Seguridad y emergencias, desactivada por defecto | `Kanten_L6_paquete_completo.pdf` | `Kanten_L6_hojas_pruebas.pdf` | 71 |
+| `L1_presencia_jornada` | Presencia y jornada | `OpskrOn_L1_paquete_completo.pdf` | `OpskrOn_L1_hojas_pruebas.pdf` | 122 |
+| `L2_rondas_puntos_control` | Rondas y puntos de control | `OpskrOn_L2_paquete_completo.pdf` | `OpskrOn_L2_hojas_pruebas.pdf` | 95 |
+| `L3_ordenes_mantenimiento` | Órdenes y mantenimiento | `OpskrOn_L3_paquete_completo.pdf` | `OpskrOn_L3_hojas_pruebas.pdf` | 85 |
+| `L4_turnos_cuadrantes` | Turnos y cuadrantes | `OpskrOn_L4_paquete_completo.pdf` | `OpskrOn_L4_hojas_pruebas.pdf` | 104 |
+| `L5_visitantes_accesos` | Visitantes y accesos | `OpskrOn_L5_paquete_completo.pdf` | `OpskrOn_L5_hojas_pruebas.pdf` | 86 |
+| `L6_seguridad_emergencias` | Seguridad y emergencias, desactivada por defecto | `OpskrOn_L6_paquete_completo.pdf` | `OpskrOn_L6_hojas_pruebas.pdf` | 71 |
 
 Cada línea tiene además su ZIP descargable en esta misma carpeta: `paquete_L1.zip` a `paquete_L6.zip`.
 

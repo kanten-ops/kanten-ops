@@ -1,4 +1,4 @@
-# Paquete de revisión del libro de eventos inmutable (Kanten Ops, subetapa 1.2)
+# Paquete de revisión del libro de eventos inmutable (OpskrOn, subetapa 1.2)
 
 Fecha de generación: ver el commit que contiene este archivo. Este documento reúne en un solo archivo lo que hace falta para revisar el diseño, sin acceso al repositorio. **Es confidencial.**
 
@@ -6,7 +6,7 @@ Fecha de generación: ver el commit que contiene este archivo. Este documento re
 
 Eres un revisor técnico de seguridad y de bases de datos. Si eres un modelo de IA, dilo en tu informe: el propietario del proyecto necesita saber que esta revisión no es la de una persona técnica, y la tuya no la sustituye.
 
-**Contexto.** Kanten Ops es un SaaS multi-tenant para operaciones de campo. Esta pieza es el libro de eventos inmutable: una cadena SHA-256 por cliente, calculada siempre en el servidor, en PostgreSQL sobre Supabase, que registra fichajes y otros eventos y no se puede modificar sin que se note. Es lo más caro de rehacer cuando ya hay datos, porque el contrato del evento y la fórmula del hash quedan fijados por los eventos ya escritos. Todo lo probado se hizo con datos inventados sobre una imitación de Supabase, no sobre un proyecto real.
+**Contexto.** OpskrOn es un SaaS multi-tenant para operaciones de campo. Esta pieza es el libro de eventos inmutable: una cadena SHA-256 por cliente, calculada siempre en el servidor, en PostgreSQL sobre Supabase, que registra fichajes y otros eventos y no se puede modificar sin que se note. Es lo más caro de rehacer cuando ya hay datos, porque el contrato del evento y la fórmula del hash quedan fijados por los eventos ya escritos. Todo lo probado se hizo con datos inventados sobre una imitación de Supabase, no sobre un proyecto real.
 
 **Tu trabajo.** Intenta romperlo, no confirmarlo. No me digas que está bien salvo que hayas buscado activamente cómo fallaría y puedas decir qué intentaste. Busca en concreto:
 
@@ -106,7 +106,7 @@ Archivo: `docs/INFORME_SUBETAPA_1_2.md`
 ```markdown
 # Informe de cierre de la subetapa 1.2: libro de eventos inmutable
 
-27 de noviembre de 2026. Marcas: [V] comprobado por Kanten ejecutándolo, [NV] sin comprobar. **Ninguna persona técnica ha revisado este trabajo.** Lo construyó un agente y lo revisaron otros tres agentes de IA (seguridad, comprobación funcional y lógica de negocio), cada uno sin haber visto cómo se escribió. Fuentes del diseño: `docs/PLAN_FASE_1.md` (secciones 4 a 7), el paquete L1 (`03_datos_y_seguridad.md`, `05_plan_pruebas.md`) y las decisiones D-022 y D-030.
+27 de noviembre de 2026. Marcas: [V] comprobado por OpskrOn ejecutándolo, [NV] sin comprobar. **Ninguna persona técnica ha revisado este trabajo.** Lo construyó un agente y lo revisaron otros tres agentes de IA (seguridad, comprobación funcional y lógica de negocio), cada uno sin haber visto cómo se escribió. Fuentes del diseño: `docs/PLAN_FASE_1.md` (secciones 4 a 7), el paquete L1 (`03_datos_y_seguridad.md`, `05_plan_pruebas.md`) y las decisiones D-022 y D-030.
 
 ## Qué se construyó
 
@@ -974,7 +974,7 @@ as $$ select int8send((extract(epoch from p) * 1000000)::bigint) $$;
 -- Cabecera de una cadena vacía: distinta para cada tenant.
 create function ledger.genesis(p_tenant uuid) returns bytea
 language sql immutable strict set search_path = pg_catalog, pg_temp
-as $$ select sha256(convert_to('KANTEN-LEDGER-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)) $$;
+as $$ select sha256(convert_to('OPS-LEDGER-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)) $$;
 
 -- Codificaciones de ancho fijo o con longitud, sin ambigüedad entre campos. Un valor nulo se
 -- distingue siempre de cualquier otro, incluido el identificador nulo.
@@ -992,7 +992,7 @@ create function ledger.campo_bytes(p bytea) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$ select int8send(case when p is null then -1 else octet_length(p) end) || coalesce(p, ''::bytea) $$;
 
--- hash = SHA-256( 'KANTEN-LEDGER-V1' 00 tenant seq prev t_recibido_en_microsegundos
+-- hash = SHA-256( 'OPS-LEDGER-V1' 00 tenant seq prev t_recibido_en_microsegundos
 --                 registrado_por estado_trabajador estado_cadena_dispositivo firma firma_alg
 --                 firma_verificada longitud(contenido) contenido ).
 -- El identificador del evento, el dispositivo y todo lo que declara el cliente viajan dentro de
@@ -1005,7 +1005,7 @@ create function ledger.hash_evento(
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
   select sha256(
-    convert_to('KANTEN-LEDGER-V1', 'UTF8') || '\x00'::bytea
+    convert_to('OPS-LEDGER-V1', 'UTF8') || '\x00'::bytea
     || ledger.uuid_bytes(p_tenant) || int8send(p_seq) || p_prev || ledger.micros(p_recibido)
     || ledger.opt_uuid(p_registrado_por) || ledger.campo(p_trabajador_estado) || ledger.campo(p_estado_cadena)
     || ledger.campo_bytes(p_firma) || ledger.campo(p_firma_alg)
@@ -2365,8 +2365,8 @@ create function app.current_tenant_id() returns uuid
 language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select case
-    when (app.claims() ->> 'kanten_tenant_id') ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-      then (app.claims() ->> 'kanten_tenant_id')::uuid
+    when (app.claims() ->> 'ops_tenant_id') ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+      then (app.claims() ->> 'ops_tenant_id')::uuid
     else null
   end
 $$;
@@ -2375,8 +2375,8 @@ create function app.current_rol() returns core.rol
 language sql stable set search_path = pg_catalog, pg_temp
 as $$
   select case
-    when (app.claims() ->> 'kanten_rol') in ('operario', 'supervisor', 'dispatcher', 'admin_tenant', 'superadmin')
-      then (app.claims() ->> 'kanten_rol')::core.rol
+    when (app.claims() ->> 'ops_rol') in ('operario', 'supervisor', 'dispatcher', 'admin_tenant', 'superadmin')
+      then (app.claims() ->> 'ops_rol')::core.rol
     else null
   end
 $$;
@@ -2388,8 +2388,8 @@ as $$
   select coalesce(
     (select array_agg(e::uuid)
        from jsonb_array_elements_text(
-              case when jsonb_typeof(app.claims() -> 'kanten_sedes') = 'array'
-                   then app.claims() -> 'kanten_sedes' else '[]'::jsonb end) as e
+              case when jsonb_typeof(app.claims() -> 'ops_sedes') = 'array'
+                   then app.claims() -> 'ops_sedes' else '[]'::jsonb end) as e
       where e ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'),
     '{}'::uuid[])
 $$;
@@ -2578,15 +2578,15 @@ declare
   v record;
   claims jsonb := coalesce(event -> 'claims', '{}'::jsonb);
 begin
-  claims := claims - 'kanten_tenant_id' - 'kanten_rol' - 'kanten_sedes';
+  claims := claims - 'ops_tenant_id' - 'ops_rol' - 'ops_sedes';
   select ru.tenant_id, ru.rol, ru.sedes into v
     from core.rol_usuario ru
    where ru.user_id = (event ->> 'user_id')::uuid;
   if found then
     claims := claims || jsonb_build_object(
-      'kanten_tenant_id', v.tenant_id,
-      'kanten_rol', v.rol,
-      'kanten_sedes', to_jsonb(v.sedes));
+      'ops_tenant_id', v.tenant_id,
+      'ops_rol', v.rol,
+      'ops_sedes', to_jsonb(v.sedes));
   end if;
   return jsonb_set(event, '{claims}', claims);
 end
@@ -2899,7 +2899,7 @@ alter default privileges for role postgres in schema tests grant execute on func
 
 -- Identificadores deterministas para poder referirse a las filas por nombre.
 create function tests.id(p text) returns uuid
-language sql immutable as $$ select md5('kanten-prueba:' || p)::uuid $$;
+language sql immutable as $$ select md5('ops-prueba:' || p)::uuid $$;
 grant execute on function tests.id(text) to anon, authenticated;
 
 -- Tablas de negocio con tenant_id, y la tabla tenant, que se identifica por id.
@@ -2926,13 +2926,13 @@ begin
     'exp', coalesce(p_exp, extract(epoch from now())::bigint + 3600));
   if p_rol <> 'superadmin' then
     v_claims := v_claims || jsonb_build_object(
-      'kanten_tenant_id', tests.id('tenant-' || p_t),
-      'kanten_rol', p_rol,
-      'kanten_sedes', case when p_rol in ('operario', 'supervisor')
+      'ops_tenant_id', tests.id('tenant-' || p_t),
+      'ops_rol', p_rol,
+      'ops_sedes', case when p_rol in ('operario', 'supervisor')
                            then jsonb_build_array(tests.id('sede-' || p_t || '1'))
                            else '[]'::jsonb end);
   else
-    v_claims := v_claims || jsonb_build_object('kanten_rol', 'superadmin');
+    v_claims := v_claims || jsonb_build_object('ops_rol', 'superadmin');
   end if;
   perform set_config('request.jwt.claims', v_claims::text, true);
   set local role authenticated;
@@ -3044,7 +3044,7 @@ const int8 = (n) => {
 };
 
 export const genesis = (tenant) =>
-  sha256(Buffer.from('KANTEN-LEDGER-V1-GENESIS'), Buffer.from([0]), uuidBytes(tenant));
+  sha256(Buffer.from('OPS-LEDGER-V1-GENESIS'), Buffer.from([0]), uuidBytes(tenant));
 
 // Microsegundos desde la época a partir de una cadena ISO con zona. Se evita Date, que solo
 // llega a milisegundos, y se trabaja con la parte fraccionaria como texto.
@@ -3065,13 +3065,13 @@ const campo = (t) => {
 };
 const campoBytes = (b) => (b == null ? int8(-1) : Buffer.concat([int8(b.length), b]));
 
-// hash = SHA-256( 'KANTEN-LEDGER-V1' 00 tenant seq prev micros registrado_por estado_trabajador
+// hash = SHA-256( 'OPS-LEDGER-V1' 00 tenant seq prev micros registrado_por estado_trabajador
 //                 estado_cadena firma firma_alg firma_verificada longitud(contenido) contenido ).
 export const hashEvento = ({ tenant, seq, prev, recibido, registradoPor = null, trabajadorEstado,
   estadoCadena, firma = null, firmaAlg = null, firmaVerificada = false, contenido }) => {
   const c = Buffer.from(contenido, 'utf8');
   return sha256(
-    Buffer.from('KANTEN-LEDGER-V1'), Buffer.from([0]),
+    Buffer.from('OPS-LEDGER-V1'), Buffer.from([0]),
     uuidBytes(tenant), int8(seq), prev, int8(micros(recibido)),
     optUuid(registradoPor), campo(trabajadorEstado), campo(estadoCadena),
     campoBytes(firma), campo(firmaAlg), Buffer.from([firmaVerificada ? 1 : 0]),

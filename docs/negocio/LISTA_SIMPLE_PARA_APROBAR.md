@@ -18,8 +18,8 @@ Son lo que el cliente activa y paga por separado. Los códigos L1 a L6 se quedan
 | 2 | **Rondas** (L2) | Comprueba que alguien pasó por una lista de puntos, en orden y dentro de un horario. | Mantener. |
 | 3 | **Órdenes** (L3) | Gestiona trabajos de mantenimiento y de inspección, con pasos guiados y acta firmada. | Mantener. |
 | 4 | **Turnos** (L4) | Dice quién trabaja dónde y cuándo, con reglas guardadas como datos. | Mantener. |
-| 5 | **Accesos** (L5) | Registra visitantes y suplencias temporales. | **Cambiar a «Visitas».** «Accesos» se confunde con el control de puertas, que Kanten no hace, y con la revisión de accesos de usuarios, que es otra función. |
-| 6 | **Alerta** (L6) | Apoyo al trabajador que está solo, apagada por defecto. | **Cambiar a «Aviso».** «Alerta» suena a central de alarmas, y Kanten dice expresamente que no lo es. |
+| 5 | **Accesos** (L5) | Registra visitantes y suplencias temporales. | **Cambiar a «Visitas».** «Accesos» se confunde con el control de puertas, que OpskrOn no hace, y con la revisión de accesos de usuarios, que es otra función. |
+| 6 | **Alerta** (L6) | Apoyo al trabajador que está solo, apagada por defecto. | **Cambiar a «Aviso».** «Alerta» suena a central de alarmas, y OpskrOn dice expresamente que no lo es. |
 
 ## B. Los tres planes de garantía
 
@@ -36,4 +36,4 @@ Los nombres de los módulos (credenciales físicas, dictado, ausencias, portal d
 
 ## Condición de uso público
 
-Los nombres de línea no son marcas, pero el equipo no los usa en público hasta que el propietario los apruebe y se vea el resultado de las búsquedas en la EUIPO y la OEPM. El propietario dice que esos hallazgos los tiene gerencia. El equipo de construcción no los ha visto, de modo que sigue tratando como no verificado (NV) que «Kanten» y las variantes estén libres en esas oficinas.
+Los nombres de línea no son marcas, pero el equipo no los usa en público hasta que el propietario los apruebe y se vea el resultado de las búsquedas en la EUIPO y la OEPM. El propietario dice que esos hallazgos los tiene gerencia. El equipo de construcción no los ha visto, de modo que sigue tratando como no verificado (NV) que «OpskrOn» y las variantes estén libres en esas oficinas.

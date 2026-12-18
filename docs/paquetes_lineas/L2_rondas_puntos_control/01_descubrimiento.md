@@ -51,7 +51,7 @@ Los productos de rondas comparten un catálogo de funciones muy estable, lo que 
 | Silvertrac, FlexPatrol, XPressEntry, Pancomp Secure | Ronda con NFC, y en algunos casos GPS, incidencias y informes. Sin precios por centro públicos **[NV]** |
 | CheckingPlan de Vodafone | QR de validez fija y sin necesidad de internet, y NFC sin confirmar: tres informes (B, D y E) no confirman la ronda con NFC. Probablemente servicios generales y facility, a falta de leer la ficha de Vodafone **[R]**. Sin precios por centro públicos **[NV]** |
 
-Se toma como patrón la ruta con orden y ventanas, las alertas de inicio tardío, fin tardío y ronda incompleta, varios medios de lectura, incidencias con foto e informes para el cliente final. Kanten aporta lo que esas fichas no muestran: MAC dinámico por lectura validado en servidor, nivel de garantía visible, trabajo sin red con calidad de tiempo, libro de solo inserción y auditoría de cambios de regla, con tiempos mínimos y máximos entre puntos como regla de primera clase. Que ningún competidor lo ofrezca es una ausencia de búsqueda y no una prueba **[NV]**.
+Se toma como patrón la ruta con orden y ventanas, las alertas de inicio tardío, fin tardío y ronda incompleta, varios medios de lectura, incidencias con foto e informes para el cliente final. OpskrOn aporta lo que esas fichas no muestran: MAC dinámico por lectura validado en servidor, nivel de garantía visible, trabajo sin red con calidad de tiempo, libro de solo inserción y auditoría de cambios de regla, con tiempos mínimos y máximos entre puntos como regla de primera clase. Que ningún competidor lo ofrezca es una ausencia de búsqueda y no una prueba **[NV]**.
 
 ## 4. Decisión por componente
 

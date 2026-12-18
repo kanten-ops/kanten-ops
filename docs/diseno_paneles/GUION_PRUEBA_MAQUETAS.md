@@ -409,7 +409,7 @@ Los umbrales son valores por defecto [NV] que se ajustan tras la primera ronda. 
 
 <!-- hoja -->
 
-**Sesión sobre dibujos de pantallas de un programa de gestión de presencia** (nombre provisional: Kanten Ops). Responsable: [por definir; hoy no existe entidad jurídica]. Contacto: [nombre, correo, teléfono].
+**Sesión sobre dibujos de pantallas de un programa de gestión de presencia** (nombre provisional: OpskrOn). Responsable: [por definir; hoy no existe entidad jurídica]. Contacto: [nombre, correo, teléfono].
 
 1. **Qué es.** Le enseñamos dibujos de pantallas de un programa que todavía no existe, le pedimos que haga unas tareas con ellos y que cuente casos de su trabajo. Dura unos 65 minutos. No es una venta ni una prueba de su trabajo: se prueban los dibujos, no a usted.
 2. **Qué anotamos.** Tomamos notas a mano con un código en lugar de su nombre. No anotamos nombres de compañeros ni de clientes. Si usted lo acepta, grabamos solo el audio, sin imagen. El audio se pasa a texto en un equipo propio y se borra al revisar la transcripción, como máximo en [por definir] días.

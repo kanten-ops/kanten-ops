@@ -76,7 +76,7 @@
 <circle cx="184" cy="118.56" r="1.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
 <text x="194" y="118" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">CRÍTICA</text>
 <text x="264" y="116" font-size="12" font-weight="700" fill="#12262B" text-anchor="start">Sin latido del evaluador (L2)</text>
-<text x="264" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Desde 09:20 · avisar a Kanten</text>
+<text x="264" y="132" font-size="11" font-weight="400" fill="#44595E" text-anchor="start">Desde 09:20 · avisar a OpskrOn</text>
 <text x="538" y="116" font-size="11" font-weight="400" fill="#44595E" text-anchor="end">21 min</text>
 <line x1="170" y1="140" x2="540" y2="140" stroke="#EAF0F0" stroke-width="1"/>
 <rect x="172" y="146" width="75.56" height="20" rx="10" fill="#FFFFFF" stroke="#B23F0C" stroke-width="1.2" />

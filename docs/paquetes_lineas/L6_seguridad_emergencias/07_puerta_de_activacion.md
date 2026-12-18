@@ -6,14 +6,14 @@ Versión 0.2, 24 de noviembre de 2026. Define la lista de condiciones que deben 
 
 La puerta tiene dos niveles. La **puerta de producto** habilita la línea en la plataforma y se cierra una vez, o de nuevo ante un cambio relevante. La **puerta de cliente** habilita a un tenant concreto y se cierra cliente por cliente. Sin ambas, el flag no se enciende (`00_resumen.md`, sección 6).
 
-Las condiciones son verificables: cada una tiene evidencia concreta y un responsable con nombre. Una condición se marca como cumplida solo cuando la evidencia está archivada y la firma quien no la produjo, para que nadie verifique su propio trabajo. La decisión final de cada puerta la toma el propietario de Kanten con el abogado, el responsable de seguridad y el responsable de producto presentes y por escrito. Ningún agente automático puede cerrarla.
+Las condiciones son verificables: cada una tiene evidencia concreta y un responsable con nombre. Una condición se marca como cumplida solo cuando la evidencia está archivada y la firma quien no la produjo, para que nadie verifique su propio trabajo. La decisión final de cada puerta la toma el propietario de OpskrOn con el abogado, el responsable de seguridad y el responsable de producto presentes y por escrito. Ningún agente automático puede cerrarla.
 
 ### Fases
 
 | Fase | Quién usa L6 | Condición de entrada |
 |---|---|---|
 | F0 Documentada | Nadie | Este paquete aprobado |
-| F1 Interna | Personal de Kanten con dispositivos propios, sin clientes | G-06, G-09, G-20 y G-26 |
+| F1 Interna | Personal de OpskrOn con dispositivos propios, sin clientes | G-06, G-09, G-20 y G-26 |
 | F2 Piloto controlado | Un cliente con pocos trabajadores, en paralelo con su procedimiento vigente | Puerta de producto completa salvo G-23 a G-25, y puerta de cliente |
 | F3 Disponibilidad limitada | Clientes que superen la puerta de cliente, paquete L6 Inactividad | Piloto cerrado con criterios cumplidos |
 | F4 SOS | Los clientes que pidan SOS con dispositivo de empresa | G-08 con prueba externa, y resultados del piloto de F2 con SOS |
@@ -36,7 +36,7 @@ El plan solo admite F1 a F3 en la primera salida. F4 y F5 requieren una decisió
 | G-09 | Pruebas de aislamiento entre dos tenants en integración continua para todas las tablas de L6, y Advisors de Supabase sin hallazgos | Registro de integración continua e informe | Ingeniería | No cumplida |
 | G-10 | Segundo proveedor de SMS y de voz con conmutación probada durante una caída simulada | L6-O-14 apta | Ingeniería | No cumplida |
 | G-11 | Canario y guardián externo operando durante al menos 30 días seguidos sin fallos no detectados **[NV]** | Registro del guardián y del canario | Ingeniería | No cumplida |
-| G-12 | Guardia de Kanten para incidencias de entrega, con contacto 24 horas y procedimiento de aviso a clientes | Calendario de guardia y procedimiento firmado | Propietario | No cumplida |
+| G-12 | Guardia de OpskrOn para incidencias de entrega, con contacto 24 horas y procedimiento de aviso a clientes | Calendario de guardia y procedimiento firmado | Propietario | No cumplida |
 | G-13 | Procedimiento de notificación de vulnerabilidades e incidentes (art. 14 del Reglamento 2024/2847, vigente desde el 11 de septiembre de 2026 **[V]**) y plan de brechas | Documento aprobado y simulacro | Responsable de seguridad | No cumplida |
 | G-14 | Póliza con cobertura confirmada por escrito de responsabilidad civil de producto y de explotación para lesiones derivadas de L6, y revisión de las exclusiones | Carta del corredor y póliza | Propietario con corredor | No cumplida |
 | G-15 | Lista de dispositivos y versiones admitidos y excluidos | Matriz de la hoja 8.6 | Responsable de pruebas | No cumplida |
@@ -58,14 +58,14 @@ Antes de abrir el flag de un tenant se verifica, con evidencia, cada uno de P-01
 
 | Id | Condición | Evidencia | Responsable |
 |---|---|---|---|
-| C-01 | Aceptación del contrato L6, de los Términos y de la política de uso aceptable | Registro por tenant | Cliente y Kanten |
-| C-02 | Medición de cobertura por zona y plan alternativo para las zonas sin cobertura | Informe | Kanten con el cliente |
+| C-01 | Aceptación del contrato L6, de los Términos y de la política de uso aceptable | Registro por tenant | Cliente y OpskrOn |
+| C-02 | Medición de cobertura por zona y plan alternativo para las zonas sin cobertura | Informe | OpskrOn con el cliente |
 | C-03 | Cadena publicada con mínimo dos canales y dos personas verificadas, y tres responsables | Captura A2 | Admin del tenant |
-| C-04 | Formación registrada de trabajadores, responsables y admins | Firmas en el libro | Kanten y cliente |
+| C-04 | Formación registrada de trabajadores, responsables y admins | Firmas en el libro | OpskrOn y cliente |
 | C-05 | Simulacro inicial superado en todas las zonas tipo | Informe de simulacro | Cliente |
 | C-06 | Pruebas de sitio F-10, O-12 y D-05 aptas | Hojas firmadas | Responsable de pruebas |
 | C-07 | Confirmación por escrito de que el procedimiento actual del cliente continúa vigente y que L6 no lo sustituye | Carta del cliente | Dirección del cliente |
-| C-08 | Doble aprobación del flag | Registro | Kanten |
+| C-08 | Doble aprobación del flag | Registro | OpskrOn |
 
 ## 4. Piloto controlado (fase F2)
 
@@ -74,8 +74,8 @@ Antes de abrir el flag de un tenant se verifica, con evidencia, cada uno de P-01
 * **Paralelo.** El procedimiento actual del cliente sigue en vigor y nadie reduce su protección por usar L6.
 * **Simulacros.** Al menos tres, uno fuera de horario, y revisión semanal de falsas alarmas, contactos y canales.
 * **Métricas.** Las de `04`, sección 8, más cualquier alerta real y su cronología completa.
-* **Criterios de éxito.** CA-L6-10 y ausencia de incidentes de entrega no detectados por Kanten.
-* **Responsable.** Un responsable de piloto en Kanten, con un homólogo en el cliente, y revisión por el técnico de prevención al final.
+* **Criterios de éxito.** CA-L6-10 y ausencia de incidentes de entrega no detectados por OpskrOn.
+* **Responsable.** Un responsable de piloto en OpskrOn, con un homólogo en el cliente, y revisión por el técnico de prevención al final.
 
 ## 5. Pausa, retirada y nueva puerta
 

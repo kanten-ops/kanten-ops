@@ -113,6 +113,6 @@
   <text x="45" y="650" class="s">Revocación: no llega al dispositivo. Al sincronizar, los eventos con hora estimada posterior a la revocación o al fin van a cuarentena y se avisa al administrador.</text>
   <text x="45" y="670" class="s">Los eventos anteriores a la revocación se aceptan aunque lleguen tarde. Nada se descarta ni se acepta en silencio.</text>
   <text x="45" y="690" class="s">Reloj del móvil manipulado: el servidor conserva el dato original, estima la hora con el ancla y marca el evento como sospechoso.</text>
-  <text x="45" y="720" class="s">Límite declarado: Kanten no verifica altas, contratos ni formación. La responsabilidad laboral y legal de la suplencia es de la empresa cliente (Términos de Servicio).</text>
+  <text x="45" y="720" class="s">Límite declarado: OpskrOn no verifica altas, contratos ni formación. La responsabilidad laboral y legal de la suplencia es de la empresa cliente (Términos de Servicio).</text>
   <text x="45" y="740" class="s">El libro prueba integridad y atribuye la autorización a una persona del cliente, no que la persona sustituta cumpla los requisitos laborales.</text>
 </svg>

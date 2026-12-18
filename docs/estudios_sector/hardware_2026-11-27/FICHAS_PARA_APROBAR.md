@@ -1,6 +1,6 @@
 # Fichas de compra del lote de prueba H0, para que las apruebe el propietario
 
-29 de noviembre de 2026. Marcas: **V** leído hoy o el 28-11 en la fuente con su URL, **R** fuente secundaria, **NV** sin verificar. **No se compra nada hasta que el propietario apruebe cada ficha por escrito** (D-024). Los precios son los de tienda en el momento de la lectura, sin confirmar el IVA ni el envío, salvo que se diga. Todo esto prepara la prueba H0 de `VISION_HARDWARE.md`: comprobar que una placa real, un lector y un móvil funcionan juntos con el sistema de Kanten. No es una compra de producción.
+29 de noviembre de 2026. Marcas: **V** leído hoy o el 28-11 en la fuente con su URL, **R** fuente secundaria, **NV** sin verificar. **No se compra nada hasta que el propietario apruebe cada ficha por escrito** (D-024). Los precios son los de tienda en el momento de la lectura, sin confirmar el IVA ni el envío, salvo que se diga. Todo esto prepara la prueba H0 de `VISION_HARDWARE.md`: comprobar que una placa real, un lector y un móvil funcionan juntos con el sistema de OpskrOn. No es una compra de producción.
 
 ## Resumen para decidir
 

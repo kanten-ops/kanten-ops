@@ -1,6 +1,6 @@
 # L1 Presencia y jornada: puesta en marcha y soporte
 
-Versión 0.2, 24 de noviembre de 2026. Es un proceso propuesto (**NV**) escrito sin clientes ni equipo todavía. Los tiempos son objetivos que Kanten podría cumplir con el equipo real, no garantías. Donde se remite al paquete del modelo C, se cita su sección. Los paquetes de los modelos A, B, D, E, F, G y H están pendientes.
+Versión 0.2, 24 de noviembre de 2026. Es un proceso propuesto (**NV**) escrito sin clientes ni equipo todavía. Los tiempos son objetivos que OpskrOn podría cumplir con el equipo real, no garantías. Donde se remite al paquete del modelo C, se cita su sección. Los paquetes de los modelos A, B, D, E, F, G y H están pendientes.
 
 ## 1. Alta del cliente de principio a fin
 
@@ -10,7 +10,7 @@ Responsables: **Producto y cliente (PC)**, quien lleva venta, contrato y seguimi
 |---|---|---|---|---|
 | 0 Cualificación | Entender sedes, trabajadores, móviles, convenio, método actual de registro. Rellenar las 17 preguntas del marco de dimensiones | PC | Clasificación simple, compleja o combinada y paquete recomendado | 1 reunión |
 | 0 | Presupuesto con paquete, sedes y trabajadores previstos | PC | Oferta | 3 días |
-| 1 Contrato | Términos de Servicio con la aclaración de que Kanten es herramienta de trazabilidad y la responsabilidad laboral es del cliente, contrato de encargo con anexos de seguridad y subencargados, política de uso aceptable | PC y ASE | Contratos firmados, aceptación de ToS registrada por tenant | Según el cliente |
+| 1 Contrato | Términos de Servicio con la aclaración de que OpskrOn es herramienta de trazabilidad y la responsabilidad laboral es del cliente, contrato de encargo con anexos de seguridad y subencargados, política de uso aceptable | PC y ASE | Contratos firmados, aceptación de ToS registrada por tenant | Según el cliente |
 | 1 | Kit de cumplimiento del cliente: plantilla de evaluación de impacto, registro de tratamientos, texto informativo versionado, guion de consulta a la representación | PC y ASE | Kit entregado | 5 días |
 | 2 Alta del tenant | Crear tenant, activar L1 y flags, elegir plantilla, designar a los administradores del cliente con autenticación fuerte | TEC | Tenant en producción vacío | 1 día |
 | 2 | Cargar sedes, zonas y geocercas, y trabajadores por CSV. Importar horarios si hay | Administrador del cliente con IS | Datos cargados y validados | 1 a 3 días |
@@ -51,7 +51,7 @@ El indicador que más importa es el **tiempo hasta activar**: de la firma al pri
 | H PDA | PDA rugerizada con aplicación de kiosco y firma táctil | Paquete del modelo H (pendiente) |
 | E y F | Ancla local y señales externas, en el grado Crítico | Paquetes E y F (pendientes) |
 
-**Decisiones que protege la instalación.** El dominio de las etiquetas debe estar reservado antes de grabar la primera URL, con titularidad clara, registro de varios años y segundo administrador. La política de claves (clave maestra por tenant en un sistema de gestión de claves con copia, claves diversificadas por UID, época visible y revocación en servidor antes que rotación en campo) debe estar escrita antes del primer lote. Las placas de repuesto en poder del cliente tienen estado "en reserva": el servidor las rechaza hasta que se activan. La instalación en el centro del cliente obliga a Kanten a coordinar actividades con el titular del centro (RD 171/2004, arts. 4 y 9, **V**, auditoría C). La red de instalación empieza con instalación propia o un subcontratista con contrato, no con una red abierta de autónomos.
+**Decisiones que protege la instalación.** El dominio de las etiquetas debe estar reservado antes de grabar la primera URL, con titularidad clara, registro de varios años y segundo administrador. La política de claves (clave maestra por tenant en un sistema de gestión de claves con copia, claves diversificadas por UID, época visible y revocación en servidor antes que rotación en campo) debe estar escrita antes del primer lote. Las placas de repuesto en poder del cliente tienen estado "en reserva": el servidor las rechaza hasta que se activan. La instalación en el centro del cliente obliga a OpskrOn a coordinar actividades con el titular del centro (RD 171/2004, arts. 4 y 9, **V**, auditoría C). La red de instalación empieza con instalación propia o un subcontratista con contrato, no con una red abierta de autónomos.
 
 ## 4. Formación
 
@@ -67,15 +67,15 @@ Los avisos se redactan en lenguaje llano, y la formación incluye el mensaje de 
 
 ## 5. Soporte por niveles y tiempos propuestos
 
-El soporte se presta solo a administradores designados por el cliente, no a los trabajadores (decisión abierta nº 5). Con un cliente de miles de trabajadores, atenderlos desde Kanten arruinaría la viabilidad del soporte, y los trabajadores se atienden por su supervisor y administrador.
+El soporte se presta solo a administradores designados por el cliente, no a los trabajadores (decisión abierta nº 5). Con un cliente de miles de trabajadores, atenderlos desde OpskrOn arruinaría la viabilidad del soporte, y los trabajadores se atienden por su supervisor y administrador.
 
 | Nivel | Quién | Qué cubre | Canal |
 |---|---|---|---|
 | N0 Autoservicio | El propio cliente | Base de conocimiento, guías, estado de la plataforma, diagnóstico de dispositivo en pantalla | Web |
-| N1 Soporte inicial | Kanten | Altas, revocaciones, dudas de configuración, incidencias típicas | Formulario y correo |
-| N2 Soporte técnico | Kanten | Sincronización, placas, firma y verificación, exportaciones | Cola interna |
-| N3 Ingeniería | Kanten | Defectos del producto, brechas, libro | Cola interna |
-| Instalación y reposición | Kanten o instalador con contrato | Visitas, sustitución de placas, retirada | Según contrato |
+| N1 Soporte inicial | OpskrOn | Altas, revocaciones, dudas de configuración, incidencias típicas | Formulario y correo |
+| N2 Soporte técnico | OpskrOn | Sincronización, placas, firma y verificación, exportaciones | Cola interna |
+| N3 Ingeniería | OpskrOn | Defectos del producto, brechas, libro | Cola interna |
+| Instalación y reposición | OpskrOn o instalador con contrato | Visitas, sustitución de placas, retirada | Según contrato |
 
 | Severidad | Ejemplo | Primera respuesta (NV) | Cobertura |
 |---|---|---|---|
@@ -139,7 +139,7 @@ La baja de un cliente no existe como proceso en los documentos actuales (auditor
 | 1 Aviso de baja | El cliente comunica la baja y elige entre exportación con custodia o entrega documentada | Cliente |
 | 2 Exportación completa | Registro de jornada, paquete verificable y manifiesto firmado, con el verificador de hashes. Se entrega al cliente con acuse | PC y TEC |
 | 3 Revocación | Se revocan todas las placas, credenciales y dispositivos del tenant. Kill Switch en los dispositivos que conecten | IS y TEC |
-| 4 Hardware | Recogida de equipos de Kanten con acta, borrado certificado y destino de las placas que queden en la pared (las placas revocadas no autentican) | IS |
+| 4 Hardware | Recogida de equipos de OpskrOn con acta, borrado certificado y destino de las placas que queden en la pared (las placas revocadas no autentican) | IS |
 | 5 Custodia | El tenant queda en solo lectura hasta cumplir el plazo de cuatro años o la entrega documentada. El cliente sigue siendo el responsable | TEC |
 | 6 Borrado | Borrado criptográfico de las claves de trabajador, destrucción de la posición y de las copias, y eliminación de las particiones al cumplirse el plazo | TEC |
 | 7 Constancia | Certificado de borrado y de devolución | PC |

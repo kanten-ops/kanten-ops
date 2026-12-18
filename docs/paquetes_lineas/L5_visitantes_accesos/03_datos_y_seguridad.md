@@ -1,6 +1,6 @@
 # L5, datos y seguridad
 
-Diseño conceptual, sin código. Todo lo dicho es propuesta de Kanten (**NV**) salvo que se cite una fuente. Se apoya en las reglas de seguridad de `CLAUDE.md` (secciones 4 y 5) y en el modelo de presencia (`docs/MODELO_REPORTE_ACCESO_SEGURO.md`).
+Diseño conceptual, sin código. Todo lo dicho es propuesta de OpskrOn (**NV**) salvo que se cite una fuente. Se apoya en las reglas de seguridad de `CLAUDE.md` (secciones 4 y 5) y en el modelo de presencia (`docs/MODELO_REPORTE_ACCESO_SEGURO.md`).
 
 ## 1. Requisitos de seguridad que rigen toda la línea
 
@@ -111,7 +111,7 @@ El libro prueba integridad, no veracidad. Si el administrador legítimo autoriza
 
 ## 6. Modelo de amenazas
 
-Para cada abuso se describe cómo se previene, cómo se detecta y cómo se responde. Las probabilidades y los impactos son juicio de Kanten, sin datos medidos (**NV**). El nivel residual dice qué queda abierto aunque se apliquen las medidas.
+Para cada abuso se describe cómo se previene, cómo se detecta y cómo se responde. Las probabilidades y los impactos son juicio de OpskrOn, sin datos medidos (**NV**). El nivel residual dice qué queda abierto aunque se apliquen las medidas.
 
 ### T1. Compartir o reenviar un pase
 
@@ -159,7 +159,7 @@ Dos variantes: llenar el sistema de visitas falsas para ocultar una real o para 
 
 * **Prevención:** RLS con alcance por sede y por rol. El quiosco no muestra visitas previas ni autocompleta nombres. La búsqueda de anfitrión muestra nombre de pila y departamento solo de la sede. Los resultados de la tablet de recepción se limitan a los presentes. La exportación masiva está disponible solo para el administrador, exige confirmación reforzada, queda registrada y pasa por límites de volumen. Los datos personales están cifrados en reposo, la lectura de `visitor_pii` pasa por funciones auditadas y el cifrado de campo impide que una copia de la base lleve nombres en claro sin las claves.
 * **Detección:** alerta por lecturas de `visitor_pii` por encima de la media del rol, exportaciones fuera de horario y consultas de un rol sin necesidad aparente.
-* **Respuesta:** suspender el acceso del miembro, revocar sesiones, revisar el registro de lectura, informar al responsable del tratamiento (el cliente) para que valore la notificación de la violación a la autoridad de control en 72 horas (artículo 33 del RGPD, **V**: sin dilación indebida y, de ser posible, en un máximo de 72 horas). Kanten, como encargado, avisa al cliente sin dilación y en un plazo contractual más corto (propuesta de 24 horas, **R** interno, que la auditoría legal pide alinear con el artículo 33).
+* **Respuesta:** suspender el acceso del miembro, revocar sesiones, revisar el registro de lectura, informar al responsable del tratamiento (el cliente) para que valore la notificación de la violación a la autoridad de control en 72 horas (artículo 33 del RGPD, **V**: sin dilación indebida y, de ser posible, en un máximo de 72 horas). OpskrOn, como encargado, avisa al cliente sin dilación y en un plazo contractual más corto (propuesta de 24 horas, **R** interno, que la auditoría legal pide alinear con el artículo 33).
 * **Residual:** captura de pantalla de la lista de presentes por quien ya tiene permiso legítimo. Se mitiga con la marca de agua del usuario y con la retención corta.
 
 ### T6. Fraude de tráfico de SMS y abuso de envíos
@@ -204,8 +204,8 @@ Dos variantes: llenar el sistema de visitas falsas para ocultar una real o para 
 El riesgo es legal más que técnico: que se emitan pases a personas que trabajan sin alta (auditoría legal, **R** interno).
 
 * **Prevención:** atestaciones obligatorias en la emisión, texto de uso aceptable en los Términos, y tope de 24 horas.
-* **Detección:** patrón de la misma persona con muchos pases repetidos, informe al administrador y al responsable designado por el cliente. No se informa a terceros ni a autoridades por iniciativa de Kanten.
-* **Respuesta:** Kanten se atiene al contrato. Un abogado debe definir qué hace Kanten ante un uso abusivo de los Términos (derecho de suspensión, conservación de la prueba). Ver `06_legal_y_datos.md`.
+* **Detección:** patrón de la misma persona con muchos pases repetidos, informe al administrador y al responsable designado por el cliente. No se informa a terceros ni a autoridades por iniciativa de OpskrOn.
+* **Respuesta:** OpskrOn se atiene al contrato. Un abogado debe definir qué hace OpskrOn ante un uso abusivo de los Términos (derecho de suspensión, conservación de la prueba). Ver `06_legal_y_datos.md`.
 
 ### T13. Manipular el recuento de evacuación
 
@@ -213,7 +213,7 @@ El riesgo es legal más que técnico: que se emitan pases a personas que trabaja
 * **Detección:** cambios de marca posteriores con motivo, discrepancias con la hoja en papel.
 * **Residual:** quien no pasó por un punto de registro no está en la lista.
 
-### T14. Acceso indebido de personal de Kanten
+### T14. Acceso indebido de personal de OpskrOn
 
 * **Prevención:** el SuperAdmin no tiene política de lectura sobre tablas de negocio, el soporte pide autorización del cliente, el acceso a producción exige doble control, y las acciones del rol quedan en el libro. Es el punto abierto de seguridad operativa de la auditoría C (hallazgo C4, **R** interno).
 * **Detección:** revisión periódica del registro de soporte.
@@ -244,7 +244,7 @@ No hay un plazo legal general localizado para los registros de visitas. El únic
 * **Pantallas que no exponen** datos de otros visitantes.
 * **Información al sustituto** con el aviso del artículo 14 del RGPD, porque sus datos los dio el cliente.
 * **Derecho de acceso** del visitante (artículo 15, **V**): L5 ofrece la exportación de los datos de una persona al administrador del cliente, que verifica la identidad de forma manual, porque los visitantes no tienen cuenta.
-* **Evaluación de impacto**: Kanten aporta una plantilla por línea. La decide el cliente, que es el responsable (artículo 35, **V**, se exige cuando hay alto riesgo, y la lista de la AEPD no se ha leído, **NV**).
+* **Evaluación de impacto**: OpskrOn aporta una plantilla por línea. La decide el cliente, que es el responsable (artículo 35, **V**, se exige cuando hay alto riesgo, y la lista de la AEPD no se ha leído, **NV**).
 * **Registro de lecturas** de datos personales y revisión periódica.
 
 ## 8. Retención y borrado sin romper el libro inmutable

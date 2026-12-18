@@ -1,4 +1,4 @@
-# Reglas reales y consejos de Kanten, separados
+# Reglas reales y consejos de OpskrOn, separados
 
 29 de noviembre de 2026. El propietario preguntó qué reglas se habían inventado los agentes. Este documento separa lo que es una regla con fuente de lo que es un consejo o una interpretación, para que no se vuelvan a mezclar. **Regla** solo es lo que tiene una fuente escrita de las tres siguientes. Todo lo demás es consejo y se presenta como tal, con la palabra «recomiendo» o «mi opinión».
 
@@ -15,8 +15,8 @@
 
 * «No competir en precio», «no abrir otra línea hasta confirmar con clientes» y «hablar con tres a cinco empresas antes de gastar»: consejos de negocio míos, no reglas.
 * «Los conectores solo cuando lo pida un cliente que paga»: inventada. El propietario la corrigió.
-* «No hacer suite de recursos humanos ni calcular nómina»: ampliaba una frase del plan («Kanten suma eventos y no calcula nómina») hasta convertirla en prohibición. Es una decisión de alcance del propietario.
-* Preocuparse de que Sesame o Factorial «vean a Kanten como competidor»: no es una regla ni un riesgo relevante para el diseño. El propietario lo corrigió.
+* «No hacer suite de recursos humanos ni calcular nómina»: ampliaba una frase del plan («OpskrOn suma eventos y no calcula nómina») hasta convertirla en prohibición. Es una decisión de alcance del propietario.
+* Preocuparse de que Sesame o Factorial «vean a OpskrOn como competidor»: no es una regla ni un riesgo relevante para el diseño. El propietario lo corrigió.
 * Límites de «máximo dos o cuatro agentes» y «máximo 12 a 25 llamadas por agente»: topes de coste que puse yo, contra la instrucción del propietario de seguir hasta agotar los créditos.
 * «Latinoamérica y Estados Unidos solo para ideas, no para entrar ahora»: inventada y atribuida a D-042. Corregida.
 * No incluir motivos de salud en la lista de salidas: interpretación mía del RGPD, no un dictamen. Queda pendiente del laboralista.

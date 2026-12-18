@@ -92,7 +92,7 @@ La base del diseño ya está elegida: shadcn/ui con sus bloques, TanStack Table,
 | Etiquetas NFC NTAG 424 DNA, lectores, terminales, tabletas de firma | **Comprar hardware** | Siempre se compra; lo que se construye es el software que lo provisiona y lo verifica |
 | Compra y configuración de hardware | **En pausa** | Hasta que apruebes las fichas del estudio (D-024) |
 
-La frontera con el hardware es nítida: Kanten no fabrica ningún aparato, y toda la inteligencia de verificación vive en el servidor, de modo que cualquier lector o móvil con la capacidad mínima sirve (D-022).
+La frontera con el hardware es nítida: OpskrOn no fabrica ningún aparato, y toda la inteligencia de verificación vive en el servidor, de modo que cualquier lector o móvil con la capacidad mínima sirve (D-022).
 
 ## 10. Viabilidad del modelo de negocio
 

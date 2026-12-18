@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, L5 Visitantes y accesos</title><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>OpskrOn, L5 Visitantes y accesos</title><style>
 @page { size: A4; margin: 18mm 15mm 18mm 15mm; }
 * { box-sizing: border-box; }
 body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
@@ -43,15 +43,15 @@ blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; b
 .sheet { page-break-before: always; }
 .id { white-space: nowrap; }
 td.id, td:first-child code { white-space: nowrap; }
-</style></head><body><section class="cover"><div><p class="top">Kanten Ops · Paquete de línea de servicio</p><h1>L5 Visitantes y accesos</h1><p class="sub">Línea de servicio: visitantes, accesos y pases temporales. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> Línea L5, Visitantes y accesos</li><li><b>Parte 1.</b> L5, nota de descubrimiento</li><li><b>Parte 2.</b> L5, producto, roles y pantallas</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L5, datos y seguridad</li><li><b>Parte 4.</b> L5, puesta en marcha, soporte y ciclo de vida</li><li><b>Parte 5.</b> L5, plan de pruebas</li><li><b>Parte 6.</b> L5, marco legal y de datos</li><li><b>Parte 7.</b> L5, imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>Línea L5, Visitantes y accesos</h1><p class="note"></p><p>Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para variantes por país. Nada de lo descrito está implementado. No es asesoramiento jurídico.</p>
+</style></head><body><section class="cover"><div><p class="top">OpskrOn · Paquete de línea de servicio</p><h1>L5 Visitantes y accesos</h1><p class="sub">Línea de servicio: visitantes, accesos y pases temporales. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> Línea L5, Visitantes y accesos</li><li><b>Parte 1.</b> L5, nota de descubrimiento</li><li><b>Parte 2.</b> L5, producto, roles y pantallas</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L5, datos y seguridad</li><li><b>Parte 4.</b> L5, puesta en marcha, soporte y ciclo de vida</li><li><b>Parte 5.</b> L5, plan de pruebas</li><li><b>Parte 6.</b> L5, marco legal y de datos</li><li><b>Parte 7.</b> L5, imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>Línea L5, Visitantes y accesos</h1><p class="note"></p><p>Versión 0.2, borrador para revisión, 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para variantes por país. Nada de lo descrito está implementado. No es asesoramiento jurídico.</p>
 <h2>Cómo leer las marcas</h2>
 <ul>
 <li><span class="b v">V</span> leído en la fuente oficial o en el archivo LICENSE durante esta sesión.</li>
 <li><span class="b r">R</span> fuente secundaria, resumen de buscador o documento interno del repositorio sin reverificar.</li>
-<li><span class="b nv">NV</span> sin verificar, propuesta de Kanten o conocimiento general. Todos los umbrales, plazos y precios de este paquete son NV salvo que se indique otra marca.</li>
+<li><span class="b nv">NV</span> sin verificar, propuesta de OpskrOn o conocimiento general. Todos los umbrales, plazos y precios de este paquete son NV salvo que se indique otra marca.</li>
 </ul>
 <h2>1. Qué es L5</h2>
-<p>L5 es la línea de Kanten Ops que registra quién entra a una sede, a quién visita, cuándo y cuándo sale, y que emite pases temporales de 1 a 24 horas para trabajadores sustitutos. Estos pases se conocen internamente como «Fantasmas» (CLAUDE.md, sección 6). Cada pase deja en el libro de eventos un registro inmutable de la persona del cliente que lo autorizó. L5 reutiliza el motor común: aislamiento por <code>tenant_id</code> con RLS, dispositivos registrados y revocables, cola offline cifrada y libro de solo inserción con hash calculado en el servidor.</p>
+<p>L5 es la línea de OpskrOn que registra quién entra a una sede, a quién visita, cuándo y cuándo sale, y que emite pases temporales de 1 a 24 horas para trabajadores sustitutos. Estos pases se conocen internamente como «Fantasmas» (CLAUDE.md, sección 6). Cada pase deja en el libro de eventos un registro inmutable de la persona del cliente que lo autorizó. L5 reutiliza el motor común: aislamiento por <code>tenant_id</code> con RLS, dispositivos registrados y revocables, cola offline cifrada y libro de solo inserción con hash calculado en el servidor.</p>
 <p>L5 resuelve cuatro problemas concretos:</p>
 <ol>
 <li><strong>Saber quién está dentro.</strong> El cliente obtiene una lista de presentes por sede y zona, que incluye visitantes, contratistas y sustitutos con pase, y que sigue siendo consultable sin red en el último estado sincronizado.</li>
@@ -130,7 +130,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <li><strong>Reconocimiento facial y biometría.</strong> No se ofrecen en L5. El artículo 9.1 del RGPD prohíbe en principio el tratamiento de datos biométricos para identificar de forma unívoca (<span class="b v">V</span>) y el plan de negocio los descarta (<span class="b r">R</span> interno).</li>
 <li><strong>Fotografía del visitante.</strong> Desactivada por defecto. Solo se activa con una marca de plataforma y una declaración del cliente de que ha hecho su evaluación de impacto (apartado 7 de <code>03_datos_y_seguridad.md</code>).</li>
 <li><strong>Apertura de puertas, tornos o cerraduras.</strong> El plan marca la integración con tornos como «Won't» por ahora (<span class="b r">R</span> interno). L5 registra y valida, no acciona.</li>
-<li><strong>Verificar altas en Seguridad Social, contratos o formación.</strong> Kanten registra la declaración del cliente y la aceptación del sustituto, no comprueba la realidad laboral.</li>
+<li><strong>Verificar altas en Seguridad Social, contratos o formación.</strong> OpskrOn registra la declaración del cliente y la aceptación del sustituto, no comprueba la realidad laboral.</li>
 <li><strong>Lista de vigilancia o cribado de visitantes</strong> frente a bases externas.</li>
 <li><strong>Pagos, nómina, facturación a terceros.</strong> Fuera de alcance de este encargo.</li>
 <li><strong>Sistema de alarma o de evacuación certificado.</strong> El recuento es una ayuda y no sustituye el plan de emergencia.</li>
@@ -334,7 +334,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <td>Kiosco de asistencia como dispositivo con token.</td>
 <td>El archivo LICENSE de la rama <code>master</code> declara LGPLv3 <span class="b v">V</span>. El catálogo decía «licencias propias» <span class="b r">R</span>, por lo que hay que unificar esa fila. La edición Enterprise es propietaria <span class="b nv">NV</span>.</td>
 <td>No se ha verificado que traiga un módulo de visitantes.</td>
-<td><strong>Solo estudio</strong> del patrón de dispositivo con token, que Kanten ya tiene en su diseño.</td>
+<td><strong>Solo estudio</strong> del patrón de dispositivo con token, que OpskrOn ya tiene en su diseño.</td>
 </tr>
 </tbody>
 </table>
@@ -446,7 +446,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 <tr>
 <td>Ledger, autorizante inmutable, política versionada, aislamiento</td>
-<td>Motor común de Kanten</td>
+<td>Motor común de OpskrOn</td>
 <td>n/a</td>
 <td><strong>Construir</strong>, ya decidido en el catálogo (sección 3).</td>
 </tr>
@@ -486,10 +486,10 @@ td.id, td:first-child code { white-space: nowrap; }
 <li>Abrir las fichas de Eptura Visitor, Envoy y Vizito desde un navegador autorizado y verificar preregistro, evacuación y retención configurable.</li>
 <li>Revisar si Odoo Community incluye algún módulo de visitantes y con qué licencia.</li>
 <li>Confirmar con el abogado que adaptar flujos de proyectos Apache-2.0 sin copiar código no exige más atribución que la del propio texto de la licencia.</li>
-</ol></section><section class="part"><p class="note">Parte 2</p><h1>L5, producto, roles y pantallas</h1><p class="note"></p><p>Todas las cifras, plazos y umbrales de este documento son propuesta de Kanten sin validar con clientes (<span class="b nv">NV</span>), salvo los que citan una fuente. Los diagramas están en <code>diagramas/</code>.</p>
+</ol></section><section class="part"><p class="note">Parte 2</p><h1>L5, producto, roles y pantallas</h1><p class="note"></p><p>Todas las cifras, plazos y umbrales de este documento son propuesta de OpskrOn sin validar con clientes (<span class="b nv">NV</span>), salvo los que citan una fuente. Los diagramas están en <code>diagramas/</code>.</p>
 <h2>1. Principios de producto</h2>
 <ol>
-<li><strong>Registrar y marcar antes que bloquear</strong>, como en el resto de Kanten. L5 solo bloquea donde el cliente lo pide de forma expresa: pases de ventana fija y zonas con aprobación obligatoria del anfitrión.</li>
+<li><strong>Registrar y marcar antes que bloquear</strong>, como en el resto de OpskrOn. L5 solo bloquea donde el cliente lo pide de forma expresa: pases de ventana fija y zonas con aprobación obligatoria del anfitrión.</li>
 <li><strong>Mínimo de datos del tercero.</strong> Un visitante no tiene relación laboral con el cliente. Se pide lo necesario para el fin de seguridad y control de acceso, y se conserva poco tiempo (apartado 7 de <code>03_datos_y_seguridad.md</code>).</li>
 <li><strong>El servidor decide.</strong> Quién emite, cuándo caduca, si un pase sigue vigente y qué tenant es el dueño del dato lo fija el servidor a partir del claim firmado del JWT. Nada de lo que envía la aplicación se toma como dato de confianza.</li>
 <li><strong>Todo pase caduca.</strong> El tope de 24 horas es de plataforma. El cliente puede acortarlo, nunca alargarlo. Prolongar una suplencia exige un pase nuevo con su propio autorizante.</li>
@@ -810,9 +810,9 @@ td.id, td:first-child code { white-space: nowrap; }
 <li>El registro de entrega guarda el resultado del envío y el coste, sin guardar el texto con el enlace.</li>
 </ol>
 <h3>5.3 Atestaciones y requisitos previos</h3>
-<p>Para que Kanten no aparezca como instrumento para trabajar sin alta (hallazgo de la auditoría legal, <span class="b r">R</span> interno), la emisión exige que el administrador marque, con el texto de los Términos vigentes:</p>
+<p>Para que OpskrOn no aparezca como instrumento para trabajar sin alta (hallazgo de la auditoría legal, <span class="b r">R</span> interno), la emisión exige que el administrador marque, con el texto de los Términos vigentes:</p>
 <ul>
-<li><strong>Atestación de alta.</strong> «Confirmo que la relación laboral o mercantil de esta persona con mi empresa se ha formalizado conforme a la normativa aplicable antes de que empiece a trabajar.» Es una declaración del cliente. Kanten no la verifica y lo dice en pantalla.</li>
+<li><strong>Atestación de alta.</strong> «Confirmo que la relación laboral o mercantil de esta persona con mi empresa se ha formalizado conforme a la normativa aplicable antes de que empiece a trabajar.» Es una declaración del cliente. OpskrOn no la verifica y lo dice en pantalla.</li>
 <li><strong>Atestación de información preventiva.</strong> «Confirmo que esta persona recibirá la información de riesgos de la sede antes de empezar.» El pase puede exigir que el sustituto confirme haberla recibido.</li>
 <li><strong>Referencia interna opcional.</strong> Un texto libre breve para que el cliente enlace el pase con su propio expediente. No se piden contratos ni documentos.</li>
 </ul>
@@ -979,13 +979,13 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 <tr>
 <td>Texto informativo</td>
-<td>Plantilla Kanten en castellano, versionada</td>
+<td>Plantilla OpskrOn en castellano, versionada</td>
 <td>Tenant, sede</td>
 <td>La versión aceptada se registra</td>
 </tr>
 </tbody>
 </table>
-<p>Las plantillas se llaman «Oficina con recepción», «Obra o industria con contratistas», «Sede desatendida con suplencias» y «Zona restringida». Cada una es una versión de plataforma con número. Si Kanten publica una versión nueva, los tenants conservan la suya hasta aceptar la actualización tras ver la vista previa de impacto, con vigencia futura y sin efecto retroactivo (plan de negocio, sección 3, <span class="b r">R</span> interno). Cada cambio de política es un evento del libro con autor.</p>
+<p>Las plantillas se llaman «Oficina con recepción», «Obra o industria con contratistas», «Sede desatendida con suplencias» y «Zona restringida». Cada una es una versión de plataforma con número. Si OpskrOn publica una versión nueva, los tenants conservan la suya hasta aceptar la actualización tras ver la vista previa de impacto, con vigencia futura y sin efecto retroactivo (plan de negocio, sección 3, <span class="b r">R</span> interno). Cada cambio de política es un evento del libro con autor.</p>
 <h2>8. Evacuación y recuento</h2>
 <p>La lista de presentes se alimenta de entradas y salidas de visitantes, de pases activos y, si L1 está activa, de los fichajes de trabajadores. En una evacuación:</p>
 <ol>
@@ -1129,7 +1129,7 @@ td.id, td:first-child code { white-space: nowrap; }
   <text x="45" y="650" class="s">Revocación: no llega al dispositivo. Al sincronizar, los eventos con hora estimada posterior a la revocación o al fin van a cuarentena y se avisa al administrador.</text>
   <text x="45" y="670" class="s">Los eventos anteriores a la revocación se aceptan aunque lleguen tarde. Nada se descarta ni se acepta en silencio.</text>
   <text x="45" y="690" class="s">Reloj del móvil manipulado: el servidor conserva el dato original, estima la hora con el ancla y marca el evento como sospechoso.</text>
-  <text x="45" y="720" class="s">Límite declarado: Kanten no verifica altas, contratos ni formación. La responsabilidad laboral y legal de la suplencia es de la empresa cliente (Términos de Servicio).</text>
+  <text x="45" y="720" class="s">Límite declarado: OpskrOn no verifica altas, contratos ni formación. La responsabilidad laboral y legal de la suplencia es de la empresa cliente (Términos de Servicio).</text>
   <text x="45" y="740" class="s">El libro prueba integridad y atribuye la autorización a una persona del cliente, no que la persona sustituta cumpla los requisitos laborales.</text>
 </svg>
 <figcaption>flujo_pase_temporal.svg</figcaption></figure><figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t1 d1" font-family="Helvetica, Arial, sans-serif">
@@ -1340,7 +1340,7 @@ td.id, td:first-child code { white-space: nowrap; }
 
   <!-- plataforma -->
   <rect class="grp" x="820" y="500" width="350" height="240"/>
-  <text x="835" y="522" class="g">Plataforma Kanten</text>
+  <text x="835" y="522" class="g">Plataforma OpskrOn</text>
   <rect class="box" x="835" y="535" width="320" height="185"/>
   <text x="845" y="556" class="t">SuperAdmin de plataforma</text>
   <text x="845" y="574" class="s">Aprovisiona tenants y activa flags.</text>
@@ -1363,7 +1363,7 @@ td.id, td:first-child code { white-space: nowrap; }
 
   <rect class="warn" x="810" y="300" width="360" height="0"/>
 </svg>
-<figcaption>mapa_roles.svg</figcaption></figure></section><section class="part"><p class="note">Parte 3</p><h1>L5, datos y seguridad</h1><p class="note"></p><p>Diseño conceptual, sin código. Todo lo dicho es propuesta de Kanten (<span class="b nv">NV</span>) salvo que se cite una fuente. Se apoya en las reglas de seguridad de <code>CLAUDE.md</code> (secciones 4 y 5) y en el modelo de presencia (<code>docs/MODELO_REPORTE_ACCESO_SEGURO.md</code>).</p>
+<figcaption>mapa_roles.svg</figcaption></figure></section><section class="part"><p class="note">Parte 3</p><h1>L5, datos y seguridad</h1><p class="note"></p><p>Diseño conceptual, sin código. Todo lo dicho es propuesta de OpskrOn (<span class="b nv">NV</span>) salvo que se cite una fuente. Se apoya en las reglas de seguridad de <code>CLAUDE.md</code> (secciones 4 y 5) y en el modelo de presencia (<code>docs/MODELO_REPORTE_ACCESO_SEGURO.md</code>).</p>
 <h2>1. Requisitos de seguridad que rigen toda la línea</h2>
 <ol>
 <li><strong>Seguro por defecto.</strong> Fotografía, SMS, número de documento y delegación de emisión de pases están desactivados hasta que se activen de forma expresa.</li>
@@ -1649,7 +1649,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tbody>
 </table>
 <h2>6. Modelo de amenazas</h2>
-<p>Para cada abuso se describe cómo se previene, cómo se detecta y cómo se responde. Las probabilidades y los impactos son juicio de Kanten, sin datos medidos (<span class="b nv">NV</span>). El nivel residual dice qué queda abierto aunque se apliquen las medidas.</p>
+<p>Para cada abuso se describe cómo se previene, cómo se detecta y cómo se responde. Las probabilidades y los impactos son juicio de OpskrOn, sin datos medidos (<span class="b nv">NV</span>). El nivel residual dice qué queda abierto aunque se apliquen las medidas.</p>
 <h3>T1. Compartir o reenviar un pase</h3>
 <ul>
 <li><strong>Antes de reclamarlo.</strong> Quien recibe el enlace de reclamación puede reenviarlo.</li>
@@ -1694,7 +1694,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <ul>
 <li><strong>Prevención:</strong> RLS con alcance por sede y por rol. El quiosco no muestra visitas previas ni autocompleta nombres. La búsqueda de anfitrión muestra nombre de pila y departamento solo de la sede. Los resultados de la tablet de recepción se limitan a los presentes. La exportación masiva está disponible solo para el administrador, exige confirmación reforzada, queda registrada y pasa por límites de volumen. Los datos personales están cifrados en reposo, la lectura de <code>visitor_pii</code> pasa por funciones auditadas y el cifrado de campo impide que una copia de la base lleve nombres en claro sin las claves.</li>
 <li><strong>Detección:</strong> alerta por lecturas de <code>visitor_pii</code> por encima de la media del rol, exportaciones fuera de horario y consultas de un rol sin necesidad aparente.</li>
-<li><strong>Respuesta:</strong> suspender el acceso del miembro, revocar sesiones, revisar el registro de lectura, informar al responsable del tratamiento (el cliente) para que valore la notificación de la violación a la autoridad de control en 72 horas (artículo 33 del RGPD, <span class="b v">V</span>: sin dilación indebida y, de ser posible, en un máximo de 72 horas). Kanten, como encargado, avisa al cliente sin dilación y en un plazo contractual más corto (propuesta de 24 horas, <span class="b r">R</span> interno, que la auditoría legal pide alinear con el artículo 33).</li>
+<li><strong>Respuesta:</strong> suspender el acceso del miembro, revocar sesiones, revisar el registro de lectura, informar al responsable del tratamiento (el cliente) para que valore la notificación de la violación a la autoridad de control en 72 horas (artículo 33 del RGPD, <span class="b v">V</span>: sin dilación indebida y, de ser posible, en un máximo de 72 horas). OpskrOn, como encargado, avisa al cliente sin dilación y en un plazo contractual más corto (propuesta de 24 horas, <span class="b r">R</span> interno, que la auditoría legal pide alinear con el artículo 33).</li>
 <li><strong>Residual:</strong> captura de pantalla de la lista de presentes por quien ya tiene permiso legítimo. Se mitiga con la marca de agua del usuario y con la retención corta.</li>
 </ul>
 <h3>T6. Fraude de tráfico de SMS y abuso de envíos</h3>
@@ -1738,8 +1738,8 @@ td.id, td:first-child code { white-space: nowrap; }
 <p>El riesgo es legal más que técnico: que se emitan pases a personas que trabajan sin alta (auditoría legal, <span class="b r">R</span> interno).</p>
 <ul>
 <li><strong>Prevención:</strong> atestaciones obligatorias en la emisión, texto de uso aceptable en los Términos, y tope de 24 horas.</li>
-<li><strong>Detección:</strong> patrón de la misma persona con muchos pases repetidos, informe al administrador y al responsable designado por el cliente. No se informa a terceros ni a autoridades por iniciativa de Kanten.</li>
-<li><strong>Respuesta:</strong> Kanten se atiene al contrato. Un abogado debe definir qué hace Kanten ante un uso abusivo de los Términos (derecho de suspensión, conservación de la prueba). Ver <code>06_legal_y_datos.md</code>.</li>
+<li><strong>Detección:</strong> patrón de la misma persona con muchos pases repetidos, informe al administrador y al responsable designado por el cliente. No se informa a terceros ni a autoridades por iniciativa de OpskrOn.</li>
+<li><strong>Respuesta:</strong> OpskrOn se atiene al contrato. Un abogado debe definir qué hace OpskrOn ante un uso abusivo de los Términos (derecho de suspensión, conservación de la prueba). Ver <code>06_legal_y_datos.md</code>.</li>
 </ul>
 <h3>T13. Manipular el recuento de evacuación</h3>
 <ul>
@@ -1747,7 +1747,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <li><strong>Detección:</strong> cambios de marca posteriores con motivo, discrepancias con la hoja en papel.</li>
 <li><strong>Residual:</strong> quien no pasó por un punto de registro no está en la lista.</li>
 </ul>
-<h3>T14. Acceso indebido de personal de Kanten</h3>
+<h3>T14. Acceso indebido de personal de OpskrOn</h3>
 <ul>
 <li><strong>Prevención:</strong> el SuperAdmin no tiene política de lectura sobre tablas de negocio, el soporte pide autorización del cliente, el acceso a producción exige doble control, y las acciones del rol quedan en el libro. Es el punto abierto de seguridad operativa de la auditoría C (hallazgo C4, <span class="b r">R</span> interno).</li>
 <li><strong>Detección:</strong> revisión periódica del registro de soporte.</li>
@@ -1824,7 +1824,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <li><strong>Pantallas que no exponen</strong> datos de otros visitantes.</li>
 <li><strong>Información al sustituto</strong> con el aviso del artículo 14 del RGPD, porque sus datos los dio el cliente.</li>
 <li><strong>Derecho de acceso</strong> del visitante (artículo 15, <span class="b v">V</span>): L5 ofrece la exportación de los datos de una persona al administrador del cliente, que verifica la identidad de forma manual, porque los visitantes no tienen cuenta.</li>
-<li><strong>Evaluación de impacto</strong>: Kanten aporta una plantilla por línea. La decide el cliente, que es el responsable (artículo 35, <span class="b v">V</span>, se exige cuando hay alto riesgo, y la lista de la AEPD no se ha leído, <span class="b nv">NV</span>).</li>
+<li><strong>Evaluación de impacto</strong>: OpskrOn aporta una plantilla por línea. La decide el cliente, que es el responsable (artículo 35, <span class="b v">V</span>, se exige cuando hay alto riesgo, y la lista de la AEPD no se ha leído, <span class="b nv">NV</span>).</li>
 <li><strong>Registro de lecturas</strong> de datos personales y revisión periódica.</li>
 </ul>
 <h2>8. Retención y borrado sin romper el libro inmutable</h2>
@@ -2012,7 +2012,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 </tbody>
 </table>
-<p><strong>Plan de brechas.</strong> Kanten, como encargado, avisa al cliente sin dilación indebida, y el cliente valora la notificación a la autoridad de control en un máximo de 72 horas (artículo 33 del RGPD, <span class="b v">V</span>). La auditoría de operaciones señala que el plan, el canal y la guardia no existen todavía (hallazgo C3, <span class="b r">R</span> interno). L5 no puede prometer un aviso en 24 horas hasta que existan.</p>
+<p><strong>Plan de brechas.</strong> OpskrOn, como encargado, avisa al cliente sin dilación indebida, y el cliente valora la notificación a la autoridad de control en un máximo de 72 horas (artículo 33 del RGPD, <span class="b v">V</span>). La auditoría de operaciones señala que el plan, el canal y la guardia no existen todavía (hallazgo C3, <span class="b r">R</span> interno). L5 no puede prometer un aviso en 24 horas hasta que existan.</p>
 <p><strong>Soporte con acceso a datos.</strong> El técnico de soporte necesita autorización del cliente y deja un evento. No se le dan a ver nombres de visitantes salvo que el cliente lo autorice para ese caso.</p>
 <p><strong>Qué se mide en soporte:</strong> pases emitidos, reclamados, caducados sin uso, revocados, eventos en cuarentena, entregas fallidas, consumo de SMS, visitas sin salida, sincronización de terminales. Todo sin datos personales.</p>
 <h2>5. Incidencias operativas frecuentes y respuesta</h2>
@@ -2099,7 +2099,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </table>
 <p>La sustitución de una placa o terminal sigue el procedimiento del modelo C, con la corrección que pide la auditoría: revocar al abrir la incidencia si hay sospecha de manipulación y al activar el repuesto si es una avería, con un método de contingencia en el intervalo (hallazgo del informe B, <span class="b r">R</span> interno). En L5 la contingencia es el papel y el supervisor con el modelo G.</p>
 <h2>7. Plan de salida y fin de contrato</h2>
-<p>La salida debe ser ordenada y no puede perder la evidencia del cliente. Además, el Reglamento de Datos (UE) 2023/2854 obliga a facilitar el cambio de proveedor de servicios de tratamiento de datos (capítulo VI, fechas <span class="b v">V</span> y alcance sobre Kanten <span class="b nv">NV</span>, informe D). Pasos:</p>
+<p>La salida debe ser ordenada y no puede perder la evidencia del cliente. Además, el Reglamento de Datos (UE) 2023/2854 obliga a facilitar el cambio de proveedor de servicios de tratamiento de datos (capítulo VI, fechas <span class="b v">V</span> y alcance sobre OpskrOn <span class="b nv">NV</span>, informe D). Pasos:</p>
 <ol>
 <li><strong>Aviso y calendario.</strong> El cliente comunica la baja. Se fija la fecha y el periodo de gracia.</li>
 <li><strong>Revocación.</strong> Se revocan todos los pases vivos y las credenciales de visita. Se desactivan los canales de entrega.</li>
@@ -3263,7 +3263,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <table>
 <thead>
 <tr>
-<th>Firma del responsable de Kanten</th>
+<th>Firma del responsable de OpskrOn</th>
 <th>Firma del responsable del cliente</th>
 <th>Fecha</th>
 </tr>
@@ -3289,8 +3289,8 @@ td.id, td:first-child code { white-space: nowrap; }
 <h2>2. Protección de datos de visitantes</h2>
 <h3>2.1 Quién es quién</h3>
 <ul>
-<li><strong>El cliente es el responsable del tratamiento</strong> de los datos de sus visitantes y de sus sustitutos, y <strong>Kanten es el encargado</strong>, con contrato de encargo (modelo del plan de negocio y de la auditoría D, <span class="b r">R</span> interno). El artículo 28 del RGPD no se ha leído (<span class="b nv">NV</span>).</li>
-<li>Kanten puede actuar como responsable de sus propios tratamientos (registros técnicos, métricas de producto, gestión de cuentas de administradores). Hay que decidir y separar esos tratamientos (auditoría D, <span class="b r">R</span> interno).</li>
+<li><strong>El cliente es el responsable del tratamiento</strong> de los datos de sus visitantes y de sus sustitutos, y <strong>OpskrOn es el encargado</strong>, con contrato de encargo (modelo del plan de negocio y de la auditoría D, <span class="b r">R</span> interno). El artículo 28 del RGPD no se ha leído (<span class="b nv">NV</span>).</li>
+<li>OpskrOn puede actuar como responsable de sus propios tratamientos (registros técnicos, métricas de producto, gestión de cuentas de administradores). Hay que decidir y separar esos tratamientos (auditoría D, <span class="b r">R</span> interno).</li>
 <li>Los visitantes son terceros sin relación laboral con el cliente, y sus datos los obtiene el cliente del propio visitante, o del anfitrión que lo preregistra, que obtiene el dato de otra fuente.</li>
 </ul>
 <h3>2.2 Principios aplicables (RGPD artículo 5, <span class="b v">V</span>)</h3>
@@ -3333,7 +3333,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 </tbody>
 </table>
-<p>Kanten no elige la base por el cliente. La plantilla del kit incluye una ponderación de interés legítimo en blanco, para que el cliente la complete (<span class="b nv">NV</span>).</p>
+<p>OpskrOn no elige la base por el cliente. La plantilla del kit incluye una ponderación de interés legítimo en blanco, para que el cliente la complete (<span class="b nv">NV</span>).</p>
 <h3>2.4 Información al interesado</h3>
 <ul>
 <li><strong>Cuando los datos los da el propio visitante,</strong> el artículo 11 de la LOPDGDD (<span class="b v">V</span>) permite dar la información básica en una primera capa, con la identidad del responsable, la finalidad y la posibilidad de ejercer los derechos de los artículos 15 a 22 del RGPD, e indicar una dirección electrónica o medio para acceder al resto de la información. Esa es la estructura del aviso del quiosco.</li>
@@ -3352,13 +3352,13 @@ td.id, td:first-child code { white-space: nowrap; }
 <h3>2.7 Decisiones automatizadas</h3>
 <p>Las alertas de L5 son para revisión humana. El artículo 22 del RGPD no se ha leído en esta sesión (<span class="b nv">NV</span>). La auditoría D lo señala para la puntuación de confianza. Ninguna consecuencia sobre una persona depende solo de una alerta de L5.</p>
 <h3>2.8 Biometría y fotografía</h3>
-<p>El artículo 9.1 del RGPD (<span class="b v">V</span>) prohíbe, salvo excepciones del apartado 2, el tratamiento de datos biométricos dirigidos a identificar de manera unívoca a una persona física, y de datos de salud, entre otras categorías. Cuándo una fotografía pasa a ser dato biométrico depende de si se somete a un tratamiento técnico específico, un matiz que no se ha leído en fuente oficial (<span class="b nv">NV</span>). La guía de la AEPD sobre biometría en el control de presencia fue anulada por la Audiencia Nacional por razones formales, sin valorar el fondo (<span class="b v">V</span> en el modelo de presencia, <span class="b nv">NV</span> según la auditoría D, que no pudo reverificarlo). Los principios del RGPD siguen vigentes. La postura de Kanten para L5 es no ofrecer reconocimiento facial y dejar la fotografía desactivada por defecto.</p>
+<p>El artículo 9.1 del RGPD (<span class="b v">V</span>) prohíbe, salvo excepciones del apartado 2, el tratamiento de datos biométricos dirigidos a identificar de manera unívoca a una persona física, y de datos de salud, entre otras categorías. Cuándo una fotografía pasa a ser dato biométrico depende de si se somete a un tratamiento técnico específico, un matiz que no se ha leído en fuente oficial (<span class="b nv">NV</span>). La guía de la AEPD sobre biometría en el control de presencia fue anulada por la Audiencia Nacional por razones formales, sin valorar el fondo (<span class="b v">V</span> en el modelo de presencia, <span class="b nv">NV</span> según la auditoría D, que no pudo reverificarlo). Los principios del RGPD siguen vigentes. La postura de OpskrOn para L5 es no ofrecer reconocimiento facial y dejar la fotografía desactivada por defecto.</p>
 <h2>3. Conservación</h2>
 <table>
 <thead>
 <tr>
 <th>Dato</th>
-<th>Plazo propuesto por Kanten <span class="b nv">NV</span></th>
+<th>Plazo propuesto por OpskrOn <span class="b nv">NV</span></th>
 <th>Apoyo</th>
 </tr>
 </thead>
@@ -3391,7 +3391,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <tr>
 <td>Registro de lecturas y de acciones de administración</td>
 <td>Plazo por definir con el abogado</td>
-<td><span class="b nv">NV</span>. Es un dato de personal del cliente y de Kanten.</td>
+<td><span class="b nv">NV</span>. Es un dato de personal del cliente y de OpskrOn.</td>
 </tr>
 </tbody>
 </table>
@@ -3402,7 +3402,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <li><strong>Coordinación.</strong> El Real Decreto 171/2004 (<span class="b v">V</span>, artículos 4 y 7) extiende el deber de cooperación a todas las empresas y autónomos concurrentes, existan o no relaciones jurídicas entre ellos. La información debe ser suficiente y darse antes del inicio de las actividades, y por escrito cuando los riesgos sean graves o muy graves. El empresario titular debe informar a los demás de los riesgos propios del centro y de las medidas de emergencia.</li>
 <li><strong>Trabajadores temporales.</strong> El artículo 28 de la Ley 31/1995 (<span class="b v">V</span>) establece que los trabajadores con relaciones temporales o de duración determinada, y los contratados por empresas de trabajo temporal, disfrutan del mismo nivel de protección en seguridad y salud que los demás, y que el empresario debe garantizar que, antes de iniciar su actividad, reciban información sobre los riesgos a los que van a estar expuestos y la formación suficiente y adecuada al puesto.</li>
 <li><strong>Qué implica para los pases a sustitutos.</strong> Un sustituto con un pase de unas horas es un trabajador que va a ejercer una actividad en un centro y entra en el ámbito de los artículos citados, <strong>de manera que la formación y la información previas son responsabilidad del empresario del cliente, y un pase no las sustituye</strong> (conclusión de producto sobre textos leídos, <span class="b nv">NV</span> en cuanto a su aplicación a cada tipo de relación). L5 ofrece el soporte técnico de requisitos previos: registra la entrega de la información y exige la confirmación del sustituto, nada más. No verifica contenido ni formación.</li>
-<li><strong>Kanten como empresa concurrente.</strong> Cuando Kanten instala equipos en centros del cliente con su personal o con instaladores, puede ser empresa concurrente y debe cumplir la coordinación (auditoría D, <span class="b v">V</span> para el artículo 24 y <span class="b v">V</span> ahora para los artículos 4 y 7 del real decreto). La guía de instalación del modelo C deja este punto pendiente.</li>
+<li><strong>OpskrOn como empresa concurrente.</strong> Cuando OpskrOn instala equipos en centros del cliente con su personal o con instaladores, puede ser empresa concurrente y debe cumplir la coordinación (auditoría D, <span class="b v">V</span> para el artículo 24 y <span class="b v">V</span> ahora para los artículos 4 y 7 del real decreto). La guía de instalación del modelo C deja este punto pendiente.</li>
 <li><strong>Otras obligaciones preventivas</strong> (evaluación de riesgos del puesto, vigilancia de la salud, formación según el artículo 19, planes de emergencia): no leídas (<span class="b nv">NV</span>).</li>
 <li><strong>Evacuación.</strong> El plan de emergencia y su alcance son del cliente. L5 es una ayuda de recuento. La normativa específica de planes de autoprotección y evacuación no se ha investigado (<span class="b nv">NV</span>).</li>
 </ul>
@@ -3412,10 +3412,10 @@ td.id, td:first-child code { white-space: nowrap; }
 <li><strong>Infracción.</strong> El artículo 22 de la LISOS (<span class="b v">V</span>), apartado 2, tipifica como grave no solicitar, en tiempo y forma, la afiliación inicial o el alta de los trabajadores que ingresen al servicio del empresario, considerando una infracción por cada trabajador afectado. La cuantía de la sanción en vigor no se ha leído y no se cita aquí (<span class="b nv">NV</span>). La copia de la ley consultada contenía las cuantías originales en pesetas y su conversión, y puede no reflejar las revisiones posteriores.</li>
 <li><strong>Momento del alta.</strong> Que el alta deba solicitarse antes del inicio de la prestación del servicio es un criterio general que no se ha leído en el reglamento de afiliación (<span class="b nv">NV</span>). La auditoría D lo marca como omisión de fondo (<span class="b nv">NV</span>).</li>
 <li><strong>Tipos de relación del sustituto.</strong> La relación puede ser un empleado propio de otra sede, una contratación directa, un trabajador de una empresa de trabajo temporal, un empleado de una subcontrata o un autónomo. Las consecuencias en alta y cotización son distintas para cada una y no se han analizado (<span class="b nv">NV</span>), por lo que el campo «relación con el cliente» del pase es informativo y lo declara el cliente.</li>
-<li><strong>Implicación de producto.</strong> Un pase de 1 a 24 horas permite que alguien acceda y fiche en cuestión de minutos desde su emisión. Eso puede facilitar que se empiece a trabajar antes de formalizar el alta (<span class="b r">R</span> interno, auditoría D). L5 no puede ni debe verificarlo. La mitigación del diseño es la atestación del administrador antes de emitir, el texto de uso aceptable en los Términos, el límite de 24 horas, el registro inmutable de quién autorizó y un informe de recurrencia por persona que el cliente puede revisar. Un abogado laboral debe validar que esa mitigación basta para que Kanten no figure como instrumento, y si hace falta algo más (decisión abierta 10).</li>
+<li><strong>Implicación de producto.</strong> Un pase de 1 a 24 horas permite que alguien acceda y fiche en cuestión de minutos desde su emisión. Eso puede facilitar que se empiece a trabajar antes de formalizar el alta (<span class="b r">R</span> interno, auditoría D). L5 no puede ni debe verificarlo. La mitigación del diseño es la atestación del administrador antes de emitir, el texto de uso aceptable en los Términos, el límite de 24 horas, el registro inmutable de quién autorizó y un informe de recurrencia por persona que el cliente puede revisar. Un abogado laboral debe validar que esa mitigación basta para que OpskrOn no figure como instrumento, y si hace falta algo más (decisión abierta 10).</li>
 </ul>
 <h2>6. Responsabilidad del cliente y Términos de Servicio</h2>
-<p>CLAUDE.md, sección 6, establece que los Términos de Servicio fijan que Kanten es un proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal de contrataciones y suplencias recae en la empresa cliente, y que la aceptación se registra por tenant. Contenido que el abogado debería valorar para L5 (propuesta, <span class="b nv">NV</span>):</p>
+<p>CLAUDE.md, sección 6, establece que los Términos de Servicio fijan que OpskrOn es un proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal de contrataciones y suplencias recae en la empresa cliente, y que la aceptación se registra por tenant. Contenido que el abogado debería valorar para L5 (propuesta, <span class="b nv">NV</span>):</p>
 <ol>
 <li>Definición del servicio como herramienta de registro y trazabilidad, sin control de puertas ni verificación laboral.</li>
 <li>Responsabilidad del cliente sobre las contrataciones, las altas, las cotizaciones, la formación preventiva y la información a trabajadores y visitantes.</li>
@@ -3427,7 +3427,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <li>Aceptación por tenant con versión, quién aceptó y cuándo, y efecto de una versión nueva.</li>
 <li>Cláusulas de salida, portabilidad y borrado (Reglamento de Datos, <span class="b v">V</span> en fechas y <span class="b nv">NV</span> en alcance).</li>
 </ol>
-<p>Un límite honesto: aunque los Términos trasladen la responsabilidad, no impiden que un tercero, por ejemplo una autoridad, pregunte a Kanten. El diseño debe limitar lo que Kanten conserva sobre los sustitutos y aun así permitir demostrar quién autorizó cada pase.</p>
+<p>Un límite honesto: aunque los Términos trasladen la responsabilidad, no impiden que un tercero, por ejemplo una autoridad, pregunte a OpskrOn. El diseño debe limitar lo que OpskrOn conserva sobre los sustitutos y aun así permitir demostrar quién autorizó cada pase.</p>
 <h2>7. Otras normas que rozan L5</h2>
 <table>
 <thead>
@@ -3440,7 +3440,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <tbody>
 <tr>
 <td>Reglamento de Ciberresiliencia (UE) 2024/2847, artículo 14</td>
-<td>Notificación de vulnerabilidades explotadas desde el 11 de septiembre de 2026, con alcance sobre el software de Kanten sin determinar</td>
+<td>Notificación de vulnerabilidades explotadas desde el 11 de septiembre de 2026, con alcance sobre el software de OpskrOn sin determinar</td>
 <td>Fechas <span class="b v">V</span> (informe D), alcance <span class="b nv">NV</span></td>
 </tr>
 <tr>
@@ -3460,7 +3460,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 <tr>
 <td>Seguridad privada (Ley 5/2014)</td>
-<td>Si un cliente usa L5 como recepción de un servicio de vigilancia, hay que confirmar que Kanten no presta ese servicio</td>
+<td>Si un cliente usa L5 como recepción de un servicio de vigilancia, hay que confirmar que OpskrOn no presta ese servicio</td>
 <td><span class="b nv">NV</span>, auditoría D</td>
 </tr>
 <tr>
@@ -3470,7 +3470,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 <tr>
 <td>Servicios de telecomunicaciones</td>
-<td>Posible exigencia si Kanten revende conectividad con terminales</td>
+<td>Posible exigencia si OpskrOn revende conectividad con terminales</td>
 <td><span class="b nv">NV</span></td>
 </tr>
 </tbody>
@@ -3479,15 +3479,15 @@ td.id, td:first-child code { white-space: nowrap; }
 <p>Antes del primer cliente de pago con L5:</p>
 <ol>
 <li>Redacción de los Términos, del contrato de encargo y de la política de uso aceptable con las cláusulas del apartado 6.</li>
-<li>Si la mitigación del apartado 5 basta para no ser instrumento de trabajo sin alta, y la actuación de Kanten ante un uso abusivo.</li>
+<li>Si la mitigación del apartado 5 basta para no ser instrumento de trabajo sin alta, y la actuación de OpskrOn ante un uso abusivo.</li>
 <li>Base jurídica por defecto de la plantilla y modelo de ponderación del interés legítimo.</li>
 <li>Texto del aviso en dos capas, del aviso del sustituto, del cartel y de la invitación.</li>
 <li>Plazo de conservación por defecto y excepciones por sector (obra, seguridad privada, sanidad).</li>
 <li>Si el compromiso con la clave destruida deja de ser dato personal y si el borrado criptográfico cumple el artículo 17 (decisión abierta 4).</li>
-<li>Si Kanten necesita delegado de protección de datos y registro de actividades como encargado.</li>
+<li>Si OpskrOn necesita delegado de protección de datos y registro de actividades como encargado.</li>
 <li>Alcance de la obligación de evaluación de impacto para el cliente, por sector, y el contenido de la plantilla.</li>
 <li>Encaje de la fotografía opcional y de la política de no ofrecer reconocimiento.</li>
-<li>Efecto de los pases sobre la prevención de riesgos (formación e información previas) y sobre la coordinación entre empresas, también cuando Kanten instala.</li>
+<li>Efecto de los pases sobre la prevención de riesgos (formación e información previas) y sobre la coordinación entre empresas, también cuando OpskrOn instala.</li>
 <li>Transferencias y subencargados, incluido el proveedor de SMS.</li>
 <li>Cómo y cuándo se avisa de una brecha al cliente y qué plazo contractual es compatible con el artículo 33.</li>
 <li>Cualquier cláusula de responsabilidad, seguro de responsabilidad civil y de ciberriesgo.</li>

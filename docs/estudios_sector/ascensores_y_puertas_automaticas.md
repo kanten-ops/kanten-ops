@@ -1,12 +1,12 @@
 # Ascensores y puertas automáticas: ¿somos competentes en este sector?
 
-Estudio de sector, versión 0.1, 24 de noviembre de 2026. Kanten Ops está en diseño, sin clientes ni código, y este documento no es asesoramiento legal ni técnico de ascensores: marca lo que dicen las fuentes y resume. Cada dato lleva su marca: **V** leído en la fuente oficial o primaria en esta sesión, **R** fuente secundaria o dato leído solo en el resumen de un buscador, **NV** sin verificar, inferencia o propuesta propia. No se citan precios.
+Estudio de sector, versión 0.1, 24 de noviembre de 2026. OpskrOn está en diseño, sin clientes ni código, y este documento no es asesoramiento legal ni técnico de ascensores: marca lo que dicen las fuentes y resume. Cada dato lleva su marca: **V** leído en la fuente oficial o primaria en esta sesión, **R** fuente secundaria o dato leído solo en el resumen de un buscador, **NV** sin verificar, inferencia o propuesta propia. No se citan precios.
 
 Límite de la investigación. En esta sesión solo se pudieron abrir páginas de boe.es. Los sitios de empresas, de prensa sectorial (Alimarket, Interempresas) y de gobiernos autonómicos no se pudieron abrir, y EUR-Lex devolvió una respuesta vacía. Por eso todo dato de empresas y de normas técnicas privadas lleva la marca R o NV, y ningún dato de empresa se leyó en su propia web.
 
 ## 1. Respuesta corta
 
-No, hoy no somos competentes en mantenimiento de ascensores ni de puertas automáticas, y la presentación ejecutiva no debe dar a entender que lo somos. Kanten puede ofrecer algo útil a este sector, una capa de evidencia con parte, fotos, firma, trabajo sin red y trazabilidad, pero esa utilidad es una hipótesis por validar con empresas del sector y con un técnico competente. El estudio de la norma lo demuestra con un hecho concreto: el mapa de campos de Kanten cita como vigente el Real Decreto 88/2013 con la marca V, y ese real decreto está derogado desde el 1 de julio de 2024 por el Real Decreto 355/2024 **[V]**. Un error así en el propio punto de partida indica que el conocimiento del sector es todavía superficial.
+No, hoy no somos competentes en mantenimiento de ascensores ni de puertas automáticas, y la presentación ejecutiva no debe dar a entender que lo somos. OpskrOn puede ofrecer algo útil a este sector, una capa de evidencia con parte, fotos, firma, trabajo sin red y trazabilidad, pero esa utilidad es una hipótesis por validar con empresas del sector y con un técnico competente. El estudio de la norma lo demuestra con un hecho concreto: el mapa de campos de OpskrOn cita como vigente el Real Decreto 88/2013 con la marca V, y ese real decreto está derogado desde el 1 de julio de 2024 por el Real Decreto 355/2024 **[V]**. Un error así en el propio punto de partida indica que el conocimiento del sector es todavía superficial.
 
 La estrategia honesta es complementar y no competir. Las grandes empresas tienen plataforma propia y conectividad de fabricante. Las opciones reales, si existen, están en conservadoras pequeñas y en empresas de puertas automáticas que hoy trabajan con papel, Excel o programas genéricos, y eso también es una hipótesis **[NV]**.
 
@@ -35,7 +35,7 @@ El mercado está concentrado: en datos de 2022, las cinco primeras empresas suma
 
 ### 2.3 Qué no sabemos
 
-No hay evidencia pública verificada de qué usan las conservadoras pequeñas para el parte, la ruta, la evidencia y la firma. El mapa de Kanten dice «software del fabricante (Otis, Schindler, TKE), software propio, Excel, apps de gestión de rutas» sin marca de verificación, de modo que debe tratarse como **[NV]**. La respuesta solo se obtiene entrevistando a empresas, y la sección 8 propone las preguntas.
+No hay evidencia pública verificada de qué usan las conservadoras pequeñas para el parte, la ruta, la evidencia y la firma. El mapa de OpskrOn dice «software del fabricante (Otis, Schindler, TKE), software propio, Excel, apps de gestión de rutas» sin marca de verificación, de modo que debe tratarse como **[NV]**. La respuesta solo se obtiene entrevistando a empresas, y la sección 8 propone las preguntas.
 
 ## 3. Qué exige la norma
 
@@ -43,7 +43,7 @@ Esta sección resume el texto consolidado leído en boe.es. No sustituye a un ju
 
 ### 3.1 Ascensores: Real Decreto 355/2024 y su ITC AEM 1
 
-**Norma vigente.** El Real Decreto 355/2024, de 2 de abril, aprueba la nueva ITC AEM 1 «Ascensores», publicada en el BOE del 13 de abril de 2024 y en vigor desde el 1 de julio de 2024 **[V]**. Deroga expresamente el Real Decreto 88/2013, que el mapa de Kanten cita como vigente, y el Real Decreto 57/2005 **[V]**. El Real Decreto 203/2016 regula los requisitos de seguridad para la comercialización de ascensores y componentes, no su mantenimiento **[V, título leído]**. Las referencias a UNE-EN 81-20 y 81-50 del mapa quedan como normas de producto. Para el mantenimiento, la ITC remite a UNE 58720, y para las inspecciones, a UNE 192008-1 y 192008-2 **[V que la ITC las cita; contenido de las normas NV, son de pago y no se leyeron]**.
+**Norma vigente.** El Real Decreto 355/2024, de 2 de abril, aprueba la nueva ITC AEM 1 «Ascensores», publicada en el BOE del 13 de abril de 2024 y en vigor desde el 1 de julio de 2024 **[V]**. Deroga expresamente el Real Decreto 88/2013, que el mapa de OpskrOn cita como vigente, y el Real Decreto 57/2005 **[V]**. El Real Decreto 203/2016 regula los requisitos de seguridad para la comercialización de ascensores y componentes, no su mantenimiento **[V, título leído]**. Las referencias a UNE-EN 81-20 y 81-50 del mapa quedan como normas de producto. Para el mantenimiento, la ITC remite a UNE 58720, y para las inspecciones, a UNE 192008-1 y 192008-2 **[V que la ITC las cita; contenido de las normas NV, son de pago y no se leyeron]**.
 
 **Quién puede mantener.** El mantenimiento debe hacerlo una empresa conservadora que haya presentado una declaración responsable ante la comunidad autónoma. Debe contar como mínimo con una persona técnica titulada universitaria con competencias en la materia, que es la responsable técnica, y con una persona conservadora, que pueden ser la misma si cumple ambos requisitos. También debe tener un seguro de responsabilidad civil profesional con la cobertura mínima que fija la norma **[V]**. La persona conservadora acredita su capacidad por una de cinco vías: título universitario, título de formación profesional o certificado de profesionalidad, competencia reconocida por experiencia laboral, cualificación reconocida de otro Estado miembro, o certificación de una entidad acreditada bajo UNE-EN ISO/IEC 17024 con el contenido mínimo del anexo X **[V]**. Las empresas ya habilitadas siguen sin nueva declaración, y el personal ya cualificado mantiene su cualificación **[V]**.
 
@@ -59,7 +59,7 @@ Esta sección resume el texto consolidado leído en boe.es. No sustituye a un ju
 
 ### 3.2 Inspecciones por organismo de control
 
-Las inspecciones periódicas las hacen organismos de control acreditados y se realizan al menos cada dos años en edificios industriales o de pública concurrencia (por ejemplo hoteles y hospitales), cada cuatro años en edificios de más de veinte viviendas o más de cuatro plantas servidas, y cada seis en los demás casos **[V]**. Antes de inspeccionar, el organismo debe tener a su disposición el número de registro, el expediente técnico, el último certificado y el registro de mantenimiento con el histórico de averías y accidentes del año anterior **[V]**. Los defectos se clasifican en leves, graves y muy graves **[V]**. Para Kanten, el dato útil es que el registro de mantenimiento es un documento que la autoridad y el organismo piden, y que un historial exportable e íntegro puede ayudar, aunque eso no lo convierte en el registro legal **[NV]**.
+Las inspecciones periódicas las hacen organismos de control acreditados y se realizan al menos cada dos años en edificios industriales o de pública concurrencia (por ejemplo hoteles y hospitales), cada cuatro años en edificios de más de veinte viviendas o más de cuatro plantas servidas, y cada seis en los demás casos **[V]**. Antes de inspeccionar, el organismo debe tener a su disposición el número de registro, el expediente técnico, el último certificado y el registro de mantenimiento con el histórico de averías y accidentes del año anterior **[V]**. Los defectos se clasifican en leves, graves y muy graves **[V]**. Para OpskrOn, el dato útil es que el registro de mantenimiento es un documento que la autoridad y el organismo piden, y que un historial exportable e íntegro puede ayudar, aunque eso no lo convierte en el registro legal **[NV]**.
 
 ### 3.3 Puertas automáticas peatonales
 
@@ -69,16 +69,16 @@ Las fuentes secundarias añaden que UNE-EN 16005 es la norma de seguridad de uso
 
 ## 4. Análisis de brechas
 
-Todo lo que sigue sobre Kanten es diseño sin implementar y su marca es **[NV]** hasta que un piloto lo valide.
+Todo lo que sigue sobre OpskrOn es diseño sin implementar y su marca es **[NV]** hasta que un piloto lo valide.
 
-### 4.1 Lo que Kanten cubre bien sobre el papel
+### 4.1 Lo que OpskrOn cubre bien sobre el papel
 
-| Necesidad | Qué tiene Kanten en diseño | Reserva |
+| Necesidad | Qué tiene OpskrOn en diseño | Reserva |
 |---|---|---|
 | Parte por visita con hora de inicio y fin, técnico, fotos, mediciones y firma | L3 registra pasos, fotos, mediciones, tiempos con su calidad y acta firmada | El boletín exige campos y firma del conservador concretos, y esto no está modelado (ver 4.2) |
 | Trabajo sin red en hueco y cuarto de máquinas | Descarga de la jornada, cola cifrada y sincronización con reintentos | Falta probar la lectura de placa NFC en metal, hueco y cuarto de máquinas |
 | Identificar el activo correcto | Placa NFC o QR por activo, aviso si el activo es distinto | El número RAE y la ficha del ascensor se cargan por el cliente |
-| Cualificación del técnico | Bloqueo al asignar e iniciar sin cualificación vigente, también sin red | Kanten registra y comprueba la fecha, no verifica la habilitación administrativa de la comunidad |
+| Cualificación del técnico | Bloqueo al asignar e iniciar sin cualificación vigente, también sin red | OpskrOn registra y comprueba la fecha, no verifica la habilitación administrativa de la comunidad |
 | Trazabilidad íntegra | Libro de solo inserción con encadenamiento, verificador independiente y exportación | Prueba que no se alteró, no que el trabajo estuviera bien hecho |
 | Jornada y descansos del técnico | L1 y L4 con reglas de descanso por defecto | Los avisos son orientativos y no certifican convenio |
 
@@ -95,7 +95,7 @@ Todo lo que sigue sobre Kanten es diseño sin implementar y su marca es **[NV]**
 
 ### 4.3 Lo que no cubre y no debemos pretender cubrir
 
-Kanten no diagnostica averías ni valida técnicamente ninguna comprobación. No debe contener listas de comprobación «según la norma» salvo que las redacte y firme un técnico competente de la empresa cliente, porque UNE 58720, UNE-EN 12635 y las demás son normas de pago cuyo texto no puede incrustarse y cuya interpretación es de un profesional. No elabora el plan de mantenimiento por tipo de ascensor ni el manual con el protocolo de rescate, que son obligaciones de la conservadora, aunque podría guardarlos como documentos con huella. No se integra con las plataformas de los fabricantes: no hay evidencia de interfaces abiertas y no es un objetivo **[NV]**. No es monitorización remota ni telegestión, ni sustituye la comunicación bidireccional de cabina, que es hardware. No gestiona repuestos, existencias ni facturación, que están fuera de alcance. No declara la validez legal de un boletín o registro digital, que depende de la comunidad autónoma y del acuerdo con el titular. No asume la declaración responsable, el seguro, las comunicaciones de altas y bajas ni los avisos de accidente a la administración, que son obligaciones de la empresa, aunque más adelante podría ofrecer recordatorios.
+OpskrOn no diagnostica averías ni valida técnicamente ninguna comprobación. No debe contener listas de comprobación «según la norma» salvo que las redacte y firme un técnico competente de la empresa cliente, porque UNE 58720, UNE-EN 12635 y las demás son normas de pago cuyo texto no puede incrustarse y cuya interpretación es de un profesional. No elabora el plan de mantenimiento por tipo de ascensor ni el manual con el protocolo de rescate, que son obligaciones de la conservadora, aunque podría guardarlos como documentos con huella. No se integra con las plataformas de los fabricantes: no hay evidencia de interfaces abiertas y no es un objetivo **[NV]**. No es monitorización remota ni telegestión, ni sustituye la comunicación bidireccional de cabina, que es hardware. No gestiona repuestos, existencias ni facturación, que están fuera de alcance. No declara la validez legal de un boletín o registro digital, que depende de la comunidad autónoma y del acuerdo con el titular. No asume la declaración responsable, el seguro, las comunicaciones de altas y bajas ni los avisos de accidente a la administración, que son obligaciones de la empresa, aunque más adelante podría ofrecer recordatorios.
 
 ### 4.4 Lo que requiere un experto del sector
 
@@ -107,11 +107,11 @@ Hace falta un técnico competente en ascensores y otro en puertas automáticas p
 
 **b) ¿Podemos competir con las plataformas que ya usan estas empresas o complementarlas?** Complementar, y solo en un caso acotado. Las plataformas de fabricante son sistemas integrados con conectividad en el propio aparato, y no hay base para pensar que una conservadora grande con plataforma propia adopte una herramienta ajena. Competir con ellas en diagnóstico, monitorización o gestión integral es inviable y no debe intentarse. La complementariedad solo tiene sentido donde la plataforma no llega: el parte con evidencia de terceros, la prueba de presencia en el activo y el trabajo sin red de quien no tiene plataforma.
 
-**c) ¿En qué segmento tendríamos opciones reales?** La hipótesis de trabajo es doble. Primero, conservadoras pequeñas, de decenas o pocos cientos de ascensores, que hoy usan papel, Excel o un programa genérico y que deben cumplir la entrega del boletín y conservar el registro. Segundo, empresas de mantenimiento de puertas automáticas, un campo más fragmentado y menos reglado. Quedan muy abajo las grandes conservadoras, por tener plataforma propia, y las comunidades de propietarios como cliente directo, porque pagan poco por visita y no son quien decide la herramienta del técnico. Todo esto es **[NV]** hasta que entrevistas y un piloto lo confirmen, y el riesgo comercial más probable es que la conservadora pequeña no encuentre en Kanten nada que no resuelva ya con un programa económico o con su flujo actual.
+**c) ¿En qué segmento tendríamos opciones reales?** La hipótesis de trabajo es doble. Primero, conservadoras pequeñas, de decenas o pocos cientos de ascensores, que hoy usan papel, Excel o un programa genérico y que deben cumplir la entrega del boletín y conservar el registro. Segundo, empresas de mantenimiento de puertas automáticas, un campo más fragmentado y menos reglado. Quedan muy abajo las grandes conservadoras, por tener plataforma propia, y las comunidades de propietarios como cliente directo, porque pagan poco por visita y no son quien decide la herramienta del técnico. Todo esto es **[NV]** hasta que entrevistas y un piloto lo confirmen, y el riesgo comercial más probable es que la conservadora pequeña no encuentre en OpskrOn nada que no resuelva ya con un programa económico o con su flujo actual.
 
 ## 6. Cómo presentar este sector
 
-**Frase recomendada para la presentación y los documentos:** «Kanten es una capa de evidencia para empresas de mantenimiento reglamentario: parte con fotos y firma, trabajo sin red y un registro íntegro y verificable. En ascensores y puertas automáticas lo estamos validando con empresas del sector. No sustituimos su software técnico, no certificamos el cumplimiento de la norma y no hacemos diagnóstico.»
+**Frase recomendada para la presentación y los documentos:** «OpskrOn es una capa de evidencia para empresas de mantenimiento reglamentario: parte con fotos y firma, trabajo sin red y un registro íntegro y verificable. En ascensores y puertas automáticas lo estamos validando con empresas del sector. No sustituimos su software técnico, no certificamos el cumplimiento de la norma y no hacemos diagnóstico.»
 
 **Frases que evitar:**
 
@@ -133,9 +133,9 @@ Hace falta un técnico competente en ascensores y otro en puertas automáticas p
 
 **Con quién.** Una conservadora pequeña de ascensores, o una empresa de mantenimiento de puertas automáticas, con entre dos y cuatro técnicos y una cartera que permita unos veinte o treinta activos en el piloto, y con una persona técnica responsable dispuesta a validar. La cifra es una propuesta **[NV]**.
 
-**Alcance.** Solo L3, en modo paralelo: el técnico sigue entregando el boletín oficial y Kanten registra la misma visita sin sustituirlo. Placas NFC en cuarto de máquinas o en el equipo, con QR de respaldo, y descarga de la ruta del día. Sin L6, sin integración, sin monitorización y sin prometer validez legal. Una duración de ocho a doce semanas **[NV]**.
+**Alcance.** Solo L3, en modo paralelo: el técnico sigue entregando el boletín oficial y OpskrOn registra la misma visita sin sustituirlo. Placas NFC en cuarto de máquinas o en el equipo, con QR de respaldo, y descarga de la ruta del día. Sin L6, sin integración, sin monitorización y sin prometer validez legal. Una duración de ocho a doce semanas **[NV]**.
 
-**Qué debe validar un técnico del sector antes de empezar.** Las listas de comprobación y los pasos críticos, redactados o aprobados por la persona técnica responsable de la empresa a partir de su propio plan de mantenimiento. La correspondencia entre los campos del boletín oficial y los de L3. Qué pasos exigen foto, medición o confirmación de seguridad. El protocolo ante una anomalía grave, que debe seguir el procedimiento de la empresa y no el de Kanten. Y una revisión jurídica del uso del registro como complemento, no como sustituto, en la comunidad del piloto.
+**Qué debe validar un técnico del sector antes de empezar.** Las listas de comprobación y los pasos críticos, redactados o aprobados por la persona técnica responsable de la empresa a partir de su propio plan de mantenimiento. La correspondencia entre los campos del boletín oficial y los de L3. Qué pasos exigen foto, medición o confirmación de seguridad. El protocolo ante una anomalía grave, que debe seguir el procedimiento de la empresa y no el de OpskrOn. Y una revisión jurídica del uso del registro como complemento, no como sustituto, en la comunidad del piloto.
 
 **Métricas.**
 
@@ -208,7 +208,7 @@ Hace falta un técnico competente en ascensores y otro en puertas automáticas p
 
 **Resúmenes de buscador [R].** Alimarket (informes de elevación 2024 y 2025, noticias de Fain y de Fain Puertas), Interempresas (Fain, Manusa, M2CS, Liftel, Hörmann, AEPA), Informa D&B, páginas de Otis, Orona y KONE, FIMPA e IFEMA Smart Doors, el catálogo de ENOR, una guía de la Comunidad Autónoma de Aragón sobre puertas automáticas y TÜV SÜD. Ninguna se abrió en su origen en esta sesión.
 
-**No verificado [NV].** El contenido de UNE 58720, UNE 192008, UNE-EN 12635, UNE-EN 16005 y UNE 85121. La fecha de aplicación del Reglamento (UE) 2023/1230. El texto vigente del documento básico SUA. La maquetación del anexo V. Lo que usan las conservadoras pequeñas. La identidad de «Elevan». Las interfaces abiertas de las plataformas de fabricante. Todo lo propuesto para Kanten.
+**No verificado [NV].** El contenido de UNE 58720, UNE 192008, UNE-EN 12635, UNE-EN 16005 y UNE 85121. La fecha de aplicación del Reglamento (UE) 2023/1230. El texto vigente del documento básico SUA. La maquetación del anexo V. Lo que usan las conservadoras pequeñas. La identidad de «Elevan». Las interfaces abiertas de las plataformas de fabricante. Todo lo propuesto para OpskrOn.
 
 **Dos documentos del repositorio que conviene revisar** a raíz de este estudio: el mapa de campos (sector ascensores y vecino de mantenimiento industrial, que también lista «Ascensores (RD 203/2016)» como NV de mantenimiento) y la sección 2.2 de la descripción ampliada.
 
@@ -223,7 +223,7 @@ Las dos direcciones que aportó el propietario se leyeron el 24 de noviembre de 
 | Lo digital que publica | Línea M2M con telemetría del estado del equipo, llamada sin contacto desde el móvil («On Call»), pantallas en cabina, línea digital de emergencia y un **portal de clientes** donde el cliente consulta facturas, **partes de trabajo y partes de mantenimiento**. | En la portada no describe herramientas digitales para sus técnicos ni para sus clientes. Ofrece apertura de puertas por móvil y por matrícula como producto. |
 | Qué no se ve | La aplicación que usan sus técnicos en campo ni cómo guardan la evidencia. | Ídem: no se ve el sistema interno, y que la portada no lo mencione no prueba que no exista. |
 
-**Lectura para Kanten.**
+**Lectura para OpskrOn.**
 
 1. FAIN ya ofrece a sus clientes acceso digital a los partes de trabajo y de mantenimiento, y telemetría en el propio ascensor. En esa parte del problema no aporta valor diferencial una capa de evidencia nueva: compite con un portal propio y con la conectividad del aparato. Es un cliente poco probable en el corto plazo.
 2. Elevan no publica nada equivalente. Eso es una pista, no una conclusión: puede usar un sistema interno que no muestra, y solo se sabe preguntándoles.

@@ -66,9 +66,9 @@ Los precios están en moneda de listado, sin IVA cuando la fuente lo indica. Los
 
 **Qué es.** Chip NFC de tipo 4 con AES-128 y un mensaje dinámico (SUN o SDM). En cada toque genera un UID, un contador y un CMAC. El UID y el contador pueden ir en claro o cifrados (V, 28-11-2026, AN12196, p.24 y 31). La hoja NT4H2421Gx, Rev. 3.0 de 31-01-2019, declara cinco claves AES configurables (V). La autenticación mutua de tres pasos y la firma de originalidad ECC siguen siendo R, no releídas.
 
-**Cómo se usa.** El servidor guarda las claves de cada etiqueta y su último contador. Cada toque envía una URL con el mensaje SUN. El servidor deriva las claves de sesión, calcula el CMAC y lo compara, y exige que el contador sea mayor que el anterior (V, AN12196, p.9, 14 y 17). La configuración del SUN se hace con el comando ChangeFileSettings (V, AN12196, p.31). El aparato solo transporta la lectura, lo que es coherente con D-022. La nota de NXP indica que los dispositivos con NFC abren el enlace sin ninguna aplicación instalada (V, AN12196, p.2). Eso confirma la lectura sin app en el teléfono, aunque no se ha probado con los aparatos de Kanten (NV).
+**Cómo se usa.** El servidor guarda las claves de cada etiqueta y su último contador. Cada toque envía una URL con el mensaje SUN. El servidor deriva las claves de sesión, calcula el CMAC y lo compara, y exige que el contador sea mayor que el anterior (V, AN12196, p.9, 14 y 17). La configuración del SUN se hace con el comando ChangeFileSettings (V, AN12196, p.31). El aparato solo transporta la lectura, lo que es coherente con D-022. La nota de NXP indica que los dispositivos con NFC abren el enlace sin ninguna aplicación instalada (V, AN12196, p.2). Eso confirma la lectura sin app en el teléfono, aunque no se ha probado con los aparatos de OpskrOn (NV).
 
-**Con qué se combina.** Un lector NFC que lea tipo 4 y un servicio que cargue las claves, ya sea el de NXP o el de la plataforma de Kanten. Además, un backend con el registro de contadores por etiqueta.
+**Con qué se combina.** Un lector NFC que lea tipo 4 y un servicio que cargue las claves, ya sea el de NXP o el de la plataforma de OpskrOn. Además, un backend con el registro de contadores por etiqueta.
 
 **Para qué sirve.** Para demostrar que una etiqueta física concreta se ha leído en un momento concreto. No demuestra quién la sostenía. Esa distinción debe figurar en cualquier texto que hable de presencia.
 
@@ -128,7 +128,7 @@ Los precios están en moneda de listado, sin IVA cuando la fuente lo indica. Los
 
 **Para qué sirve.** Un formato en el que la carcasa la diseña el cliente, con precio bajo en volumen. En el inlay de 25 mm, la ficha da 0,68 USD a 1.000 uds y 0,45 USD a 10.000 uds (V, 29-11-2026). El R anterior de 0,60 USD a 1.000 uds queda contradicho.
 
-**Por qué no.** Está en EE. UU., fuera de la UE. La preconfiguración de claves supone que el cliente confía en el proveedor para las claves finales, lo que choca con el requisito de que nadie fuera de Kanten vea las claves. El texto general de la tienda indica que las personalizaciones tienen MOQ de 500 uds y unas tres semanas de plazo (V, 29-11-2026), pero no hay cifras por producto. El tamper loop TT está descatalogado y sin precio (V), así que la tarjeta y el token con 424 son los únicos formatos con tamper activo que se podrían pedir, y ninguno de los dos declara antimanipulación. Las fichas PDF no se han abierto.
+**Por qué no.** Está en EE. UU., fuera de la UE. La preconfiguración de claves supone que el cliente confía en el proveedor para las claves finales, lo que choca con el requisito de que nadie fuera de OpskrOn vea las claves. El texto general de la tienda indica que las personalizaciones tienen MOQ de 500 uds y unas tres semanas de plazo (V, 29-11-2026), pero no hay cifras por producto. El tamper loop TT está descatalogado y sin precio (V), así que la tarjeta y el token con 424 son los únicos formatos con tamper activo que se podrían pedir, y ninguno de los dos declara antimanipulación. Las fichas PDF no se han abierto.
 
 ### 3.6 Identiv: ID-TOM, ID-Safe y ID-A517
 
@@ -136,7 +136,7 @@ Los precios están en moneda de listado, sin IVA cuando la fuente lo indica. Los
 
 **Cómo se usa.** Como etiqueta de la gama Identiv, pegada o integrada según el formato.
 
-**Con qué se combina.** La codificación del fabricante, si acepta claves de Kanten, o la codificación propia. Identiv también aparece en el repositorio como posible proveedor del lector uTrust 3700 F (ver `PETICIONES_DE_PRESUPUESTO.md`), pero esa compatibilidad no está confirmada (NV).
+**Con qué se combina.** La codificación del fabricante, si acepta claves de OpskrOn, o la codificación propia. Identiv también aparece en el repositorio como posible proveedor del lector uTrust 3700 F (ver `PETICIONES_DE_PRESUPUESTO.md`), pero esa compatibilidad no está confirmada (NV).
 
 **Para qué sirve.** Es el fabricante europeo más directo para 424 con ficha pública, si las fichas lo confirman.
 
@@ -190,11 +190,11 @@ Los precios están en moneda de listado, sin IVA cuando la fuente lo indica. Los
 
 **Qué es.** Un servicio de NXP que permite al cliente aportar sus propias claves y su dominio. Las claves se insertan en la fábrica de NXP, derivadas de un maestro guardado en módulos de seguridad FIPS 140-2 de nivel 3 (V, 28-11-2026, folleto de NXP de octubre de 2019 y página «Value-Add NFC Services», revisada el 18-01-2023). Según la página, la opción de claves propias pertenece al servicio de autenticación y redirección. El dominio propio se enlaza al servicio por DNS, tanto en ese servicio como en el de validación y redirección (V).
 
-**Cómo se usa.** Kanten pediría chips al fabricante o a un distribuidor, enviaría las claves derivadas de su maestro o usaría las de NXP, y configuraría el dominio del servicio. El servidor verificaría las URL con esas claves.
+**Cómo se usa.** OpskrOn pediría chips al fabricante o a un distribuidor, enviaría las claves derivadas de su maestro o usaría las de NXP, y configuraría el dominio del servicio. El servidor verificaría las URL con esas claves.
 
 **Con qué se combina.** Un maestro de claves propio, guardado fuera del personal de producción, y el servidor de verificación. Las claves de la aplicación no deben pasar por el mismo sitio que las de fábrica.
 
-**Para qué sirve.** Garantizar que ningún chip sale con claves de fábrica y que la clave final solo la conoce Kanten. Esto cumple el punto más importante de `FUENTES_NXP.md` y de `PETICIONES_DE_PRESUPUESTO.md` (ver la sección 4).
+**Para qué sirve.** Garantizar que ningún chip sale con claves de fábrica y que la clave final solo la conoce OpskrOn. Esto cumple el punto más importante de `FUENTES_NXP.md` y de `PETICIONES_DE_PRESUPUESTO.md` (ver la sección 4).
 
 **Por qué sí.** Es la única vía de claves propias que se ha encontrado en fuentes oficiales de NXP (V).
 

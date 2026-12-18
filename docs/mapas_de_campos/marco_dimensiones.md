@@ -73,7 +73,7 @@ Una operación de campo se describe con 17 ejes. Cada eje tiene tres niveles (ba
 | Alto | D (tarjeta personal en terminal) o H; F (señales del cliente) para completar. | L1 y L5 (pases temporales). | Tarjeta personal con PIN, gestión de altas y bajas por turno, pase de 1 a 24 horas con autorizante registrado. |
 
 **E06. Nivel de riesgo laboral**  
-Nota: Kanten no es sistema de alarma certificado; el eje decide cuándo hay que integrar un tercero.
+Nota: OpskrOn no es sistema de alarma certificado; el eje decide cuándo hay que integrar un tercero.
 
 | Nivel | Modelos de presencia | Líneas | Configuración |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Nota: Es el eje que más genera la categoría COMBINADA multiempresa.
 |---|---|---|---|
 | Bajo | Cualquiera. | Sin cambio. | Un tenant, una empresa. |
 | Medio | C o D con tarjeta por empresa. | L1 y L5. | Jerarquía de empresas dentro del tenant o tenants federados; cada empresa ve solo a sus trabajadores; el cliente ve el agregado. |
-| Alto | D o H en el acceso; G5 si el contrato lo exige. | L1, L5 y L3. | Cada empresa es responsable del tratamiento de sus datos; Kanten como encargado con contratos separados; evidencia compartida sin mezclar datos personales. |
+| Alto | D o H en el acceso; G5 si el contrato lo exige. | L1, L5 y L3. | Cada empresa es responsable del tratamiento de sus datos; OpskrOn como encargado con contratos separados; evidencia compartida sin mezclar datos personales. |
 
 **E11. Turnos y horarios**
 
@@ -235,7 +235,7 @@ Un hospital contrata a una sola empresa de facility (o a varias) para limpieza, 
 | Accesos y muelles de carga | D con tarjeta personal y L5 para visitas y proveedores | G4 a G5 |  |
 | Oficinas y almacenes | A o B | G2 a G3 |  |
 
-Cuidados: Los datos de pacientes quedan fuera: Kanten registra presencia y actas, no historias clínicas. Evaluación de impacto antes del piloto. Ruta de desinfección y quirófanos con actas firmadas y hash.
+Cuidados: Los datos de pacientes quedan fuera: OpskrOn registra presencia y actas, no historias clínicas. Evaluación de impacto antes del piloto. Ruta de desinfección y quirófanos con actas firmadas y hash.
 
 ### K2. Limpieza más vigilancia más mantenimiento en un polígono industrial
 
@@ -274,7 +274,7 @@ Obra de edificación con contratista principal y subcontratas encadenadas, jorna
 | Zonas de altura o espacios confinados | H con lista de presentes y permiso de trabajo | G4 a G5 | L6 aplazada; el aviso de inactividad no sustituye al plan de emergencias. |
 | Casetas y oficinas | B o A | G2 a G3 |  |
 
-Cuidados: La responsabilidad laboral de cada empresa es suya: se refuerza en los Términos de Servicio (CLAUDE.md, sección 6). Libro de subcontratación: Kanten aporta evidencia, no sustituye el libro oficial.
+Cuidados: La responsabilidad laboral de cada empresa es suya: se refuerza en los Términos de Servicio (CLAUDE.md, sección 6). Libro de subcontratación: OpskrOn aporta evidencia, no sustituye el libro oficial.
 
 ### K4. Hotel con camareras, mantenimiento y recepción
 
@@ -473,7 +473,7 @@ Cuadro de alto nivel, no exhaustivo. Cada celda lleva su etiqueta de confianza. 
 | Aspecto | Hallazgo | Confianza | Fuente |
 |---|---|---|---|
 | Registro de jornada | Registro diario de jornada obligatorio con hora concreta de inicio y fin, conservado cuatro años y disponible para trabajadores, representantes e Inspección (art. 34.9 ET). Un real decreto de registro digital no está confirmado como publicado: dictamen crítico del Consejo de Estado el 23 de marzo de 2026 y fuentes hasta el 21 de octubre de 2026 sin aprobación, con la aprobación y la fecha sin verificar (falta leer BOE y La Moncloa). | [V] el art. 34.9, [R] el estado del decreto | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430 |
-| Protección de datos de trabajadores | RGPD más LOPDGDD; el empleador es responsable del tratamiento y Kanten encargado. Biometría: la guía de la AEPD de 2023 exige justificar el uso de biometría y no admite el consentimiento como base (lectura directa del informe E del panorama competitivo); según fuentes secundarias fue anulada por la Audiencia Nacional el 30 de junio de 2026 por razones formales, y los principios siguen vigentes. | [R] la nota de la sentencia | https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 (texto de la LOPDGDD leído; la sentencia sale del documento del modelo de presencia) |
+| Protección de datos de trabajadores | RGPD más LOPDGDD; el empleador es responsable del tratamiento y OpskrOn encargado. Biometría: la guía de la AEPD de 2023 exige justificar el uso de biometría y no admite el consentimiento como base (lectura directa del informe E del panorama competitivo); según fuentes secundarias fue anulada por la Audiencia Nacional el 30 de junio de 2026 por razones formales, y los principios siguen vigentes. | [R] la nota de la sentencia | https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 (texto de la LOPDGDD leído; la sentencia sale del documento del modelo de presencia) |
 | Móvil personal | El art. 87 LOPDGDD obliga a fijar criterios de uso de dispositivos digitales puestos a disposición por el empleador. La jurisprudencia citada en el documento del modelo desaconseja imponer el móvil personal. | [V] | https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 |
 | Geolocalización laboral | Art. 90 LOPDGDD: el empleador puede tratar datos de geolocalización para el control laboral con información previa, expresa, clara e inequívoca a trabajadores y representantes, y con los derechos de acceso, rectificación, limitación y supresión. | [V] | https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 |
 | Firma electrónica | Firma electrónica regulada por eIDAS y la normativa española; el valor probatorio depende del tipo (simple, avanzada, cualificada). | [NV] | Reglamento (UE) 910/2014 (eIDAS) y su revisión de 2024; texto no abierto en esta sesión |
@@ -667,7 +667,7 @@ Falta: Registro de jornada por estado. Leyes estatales de datos personales y geo
 | 3 | ¿Qué servicios distintos conviven en una misma sede y quién los presta? | E17, E10 | Si es operación combinada y cuántos perfiles hay. | Dos o más empresas: pedir contratos y quién es responsable de los datos de cada una. |
 | 4 | ¿Qué móvil usan hoy los trabajadores y estarían dispuestos a usar el suyo para fichar? ¿Hay quien no tenga? | E05 | Modelo C frente a D o H y alternativa al móvil personal. | Mezcla con iPhone: aclarar el nivel de garantía real en iPhone. |
 | 5 | ¿Hay cobertura estable en los puntos donde se ficha o se hacen las tareas? ¿Hay sótanos, exteriores o naves? | E03, E04 | Peso de la cola offline, modelo E y etiquetas IP68. | Sin red habitual: no vender B (QR rotativo) como solución. |
-| 6 | ¿Qué riesgos tiene la tarea y existe trabajo solitario, alturas o espacios confinados? | E06 | Si hace falta L6 (hoy aplazada) y si Kanten solo registra presencia. | Riesgo alto: aclarar por escrito que no es un sistema de alarma. |
+| 6 | ¿Qué riesgos tiene la tarea y existe trabajo solitario, alturas o espacios confinados? | E06 | Si hace falta L6 (hoy aplazada) y si OpskrOn solo registra presencia. | Riesgo alto: aclarar por escrito que no es un sistema de alarma. |
 | 7 | ¿Qué convenio o regulación sectorial aplica y qué sanciones han tenido por jornada o por prevención? | E07 | Reglas versionadas, avisos orientativos y revisión jurídica. | Sector regulado: pedir el convenio y la última inspección. |
 | 8 | ¿Qué le exige su cliente final: informe mensual, actas con fotos o evidencia auditable con penalizaciones? | E08, E14 | Nivel de garantía (G2 a G5) y vista de auditor. | Penalizaciones por SLA: evidencia y sello externo. |
 | 9 | ¿Qué porcentaje de plantilla cambia en un año y cuántas suplencias de último minuto hay a la semana? | E09, E11 | Pases temporales, alta masiva y cobro por trabajador activo. | Más del 50 %: tarjetas de pase y regla de cobro. |

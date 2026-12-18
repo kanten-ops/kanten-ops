@@ -1,12 +1,12 @@
-# Kanten Ops: presentación integral del sistema
+# OpskrOn: presentación integral del sistema
 
 Versión 1.0, 13 de diciembre de 2026. Describe la naturaleza completa del producto: qué es, qué hace, cómo está construido, cómo se vende, cómo se instala, cómo se protege y qué límites declara. No describe el estado de avance de la construcción, que se lleva en `docs/ESTADO_Y_PENDIENTES.md`.
 
 **Cómo leer las cifras y los nombres.** Los precios son hipótesis de trabajo sin respaldo de clientes y no constituyen una oferta. Los niveles de garantía y sus porcentajes de cobertura son estimaciones de diseño, sin medición en campo. Los nombres de línea, de plan y de nivel de hardware están aprobados para uso interno, y ninguno se ha comprobado como marca registrable. Nada de lo que sigue es asesoramiento jurídico, y el marco legal debe revisarlo un abogado antes de vender.
 
-## 1. Qué es Kanten Ops
+## 1. Qué es OpskrOn
 
-Kanten Ops es un servicio de evidencia verificable para el trabajo de campo. Convierte cada entrada, salida, ronda, orden de trabajo, turno y visita en un evento firmado por un dispositivo registrado, ordenado en un libro donde solo se puede añadir, y acompañado por un nivel de garantía que dice cuánto respalda ese evento y por qué. Combina software en la nube (SaaS multiempresa), aplicaciones para móviles, tabletas y terminales, hardware pasivo y activo opcional, y servicios de implantación y soporte.
+OpskrOn es un servicio de evidencia verificable para el trabajo de campo. Convierte cada entrada, salida, ronda, orden de trabajo, turno y visita en un evento firmado por un dispositivo registrado, ordenado en un libro donde solo se puede añadir, y acompañado por un nivel de garantía que dice cuánto respalda ese evento y por qué. Combina software en la nube (SaaS multiempresa), aplicaciones para móviles, tabletas y terminales, hardware pasivo y activo opcional, y servicios de implantación y soporte.
 
 El producto es genérico y configurable. La limpieza multicentro es el primer caso de validación y no el límite del alcance: el vocabulario del sistema es neutro (sede, zona, trabajador, evento) y el cliente configura su política a partir de plantillas estándar que puede modificar. Quedan fuera la paquetería masiva y la logística de última milla.
 
@@ -18,13 +18,13 @@ Una empresa de servicios debe demostrar a sus trabajadores, a su cliente final y
 
 El problema aparece con claridad en la limpieza multicentro, donde muchas sedes pequeñas tienen pocos trabajadores que se desplazan entre ellas. Aparece también en la vigilancia, donde el cliente exige saber que alguien pasó por cada punto en orden y dentro de una ventana horaria. Se repite en el mantenimiento reglamentario, donde cada revisión debe quedar registrada por quien tiene la habilitación exigida, en las suplencias urgentes, donde hay que dejar escrito quién autorizó a una persona ajena a entrar y hasta cuándo, y en las obras con subcontratas, donde el contratista principal debe saber quién está dentro y con qué permiso.
 
-Kanten responde registrando cada evento con grado y motivos, funcionando sin red, sin exigir un ordenador por sede, marcando las anomalías en lugar de bloquear el trabajo, dejando rastro de cada corrección y entregando evidencia, no nómina.
+OpskrOn responde registrando cada evento con grado y motivos, funcionando sin red, sin exigir un ordenador por sede, marcando las anomalías en lugar de bloquear el trabajo, dejando rastro de cada corrección y entregando evidencia, no nómina.
 
-## 3. Qué entiende Kanten por evidencia
+## 3. Qué entiende OpskrOn por evidencia
 
-El libro demuestra **integridad**: que un dispositivo registrado emitió un evento en ese orden y que nadie lo modificó después. No demuestra por sí solo **autenticidad**, es decir, quién sostenía el dispositivo ni dónde estaba. Por eso Kanten combina factores de categorías distintas que responden a tres preguntas separadas: quién ficha, dónde y cuándo, y con qué dispositivo. La hora y el lugar se guardan como evidencias distintas y ninguna se da por buena sin contraste.
+El libro demuestra **integridad**: que un dispositivo registrado emitió un evento en ese orden y que nadie lo modificó después. No demuestra por sí solo **autenticidad**, es decir, quién sostenía el dispositivo ni dónde estaba. Por eso OpskrOn combina factores de categorías distintas que responden a tres preguntas separadas: quién ficha, dónde y cuándo, y con qué dispositivo. La hora y el lugar se guardan como evidencias distintas y ninguna se da por buena sin contraste.
 
-Kanten no declara que una persona estuvo en un sitio. Presenta evidencia de presencia con un grado y unos motivos legibles, y una persona decide qué hacer con ella. Una puntuación de confianza baja abre una revisión humana y nunca declara fraude por sí sola.
+OpskrOn no declara que una persona estuvo en un sitio. Presenta evidencia de presencia con un grado y unos motivos legibles, y una persona decide qué hacer con ella. Una puntuación de confianza baja abre una revisión humana y nunca declara fraude por sí sola.
 
 ## 4. A quién sirve
 
@@ -46,7 +46,7 @@ La oferta se compone de seis tipos de producto que se combinan por cliente y por
 
 ### 5.1 La plataforma y sus tres capas
 
-La plataforma lleva la marca **Kanten Ops** y se organiza en tres capas. **Kanten Flow** es el núcleo operativo: órdenes de servicio, fichajes, recursos, asignación de tareas y sincronización de manuales y PDF sin red. **Kanten Pulse** es la monitorización: panel en vivo, geocercas, alertas, rutas del día entendidas como la lista de sedes y tareas planificadas, y estado de terminales. **Kanten Veritas** es la seguridad y la auditoría: libro inmutable con cadena SHA-256, autenticación ligada al dispositivo y actas de servicio firmadas.
+La plataforma lleva la marca **OpskrOn** y se organiza en tres capas. **OpskrOn Flow** es el núcleo operativo: órdenes de servicio, fichajes, recursos, asignación de tareas y sincronización de manuales y PDF sin red. **OpskrOn Pulse** es la monitorización: panel en vivo, geocercas, alertas, rutas del día entendidas como la lista de sedes y tareas planificadas, y estado de terminales. **OpskrOn Veritas** es la seguridad y la auditoría: libro inmutable con cadena SHA-256, autenticación ligada al dispositivo y actas de servicio firmadas.
 
 ### 5.2 Las seis líneas de servicio
 
@@ -73,7 +73,7 @@ El plan se aplica por zona, de modo que una oficina puede estar en Esencial y un
 
 | Plan | Garantía | Qué produce | Hardware típico |
 |---|---|---|---|
-| **Esencial** | G1 a G2 | Integridad del libro y detección por reglas | Móviles de los trabajadores, sin hardware de Kanten |
+| **Esencial** | G1 a G2 | Integridad del libro y detección por reglas | Móviles de los trabajadores, sin hardware de OpskrOn |
 | **Reforzado** | G3 a G4 | Presencia física con contador y código de autenticación de la placa | Placas NFC por sede, tableta o terminal fijo |
 | **Crítico** | G5 | Lo anterior más ancla local, señales independientes y sello externo | Terminales gestionados, custodia por contrato |
 
@@ -98,7 +98,7 @@ Un modelo de captura es la forma física de obtener la evidencia de presencia. L
 
 Los cinco niveles de garantía son una etiqueta técnica y no una promesa legal. G1 combina QR fijo, geocerca puntual, firma de dispositivo y hora del servidor. G2 añade reglas de anomalía y cola de revisión. G3 usa un QR rotativo de ventana corta. G4 exige la placa NFC con mensaje dinámico. G5 suma ancla local, corroboración independiente y terminales gestionados con atestación y sello externo. Tres amenazas persisten hasta el nivel más alto porque la criptografía no las resuelve: el compañero que ficha por otro, el préstamo voluntario del móvil y la colusión con un supervisor. La defensa es la detección, la auditoría y la separación de funciones, y el producto lo declara abiertamente.
 
-En la placa NFC, el chip genera un mensaje único en cada toque con un contador de 24 bits y un código de autenticación que solo produce quien tiene la clave. Cada placa lleva claves propias derivadas de una clave maestra que no sale nunca del servidor, y la carga de claves la realiza una herramienta propia de Kanten, sin entregar secretos a terceros. La aplicación añade posición, hora y la firma de su propio dispositivo, y el servidor valida todo y rechaza contadores repetidos.
+En la placa NFC, el chip genera un mensaje único en cada toque con un contador de 24 bits y un código de autenticación que solo produce quien tiene la clave. Cada placa lleva claves propias derivadas de una clave maestra que no sale nunca del servidor, y la carga de claves la realiza una herramienta propia de OpskrOn, sin entregar secretos a terceros. La aplicación añade posición, hora y la firma de su propio dispositivo, y el servidor valida todo y rechaza contadores repetidos.
 
 ## 7. Arquitectura técnica
 
@@ -139,23 +139,23 @@ La seguridad no descansa en una sola pieza sino en capas que se complementan, de
 7. **Protección de datos desde el diseño.** La posición se toma solo en el instante del fichaje, sin seguimiento continuo. La biometría está desactivada por defecto. El libro contiene un seudónimo y no el nombre del trabajador, cuyos datos viven en una tabla separada y cifrada que se puede suprimir al terminar el plazo de conservación sin romper la cadena.
 8. **Documentos cifrados.** Los manuales se guardan cifrados, su huella SHA-256 se registra en la base de datos y el dispositivo la comprueba al descargarlos.
 
-Kanten declara con claridad lo que no puede garantizar: quién sostenía el dispositivo, un reenvío en vivo con un navegador, el estado del equipo del trabajador sin una aplicación nativa, la hora exacta de cada toque sin red, la entrega de avisos por redes que no controla, y el valor probatorio final, que decide quien juzga. Antes de manejar datos reales de personas se prevén una prueba de penetración externa y las certificaciones correspondientes.
+OpskrOn declara con claridad lo que no puede garantizar: quién sostenía el dispositivo, un reenvío en vivo con un navegador, el estado del equipo del trabajador sin una aplicación nativa, la hora exacta de cada toque sin red, la entrega de avisos por redes que no controla, y el valor probatorio final, que decide quien juzga. Antes de manejar datos reales de personas se prevén una prueba de penetración externa y las certificaciones correspondientes.
 
 ## 9. Pases temporales
 
-Para suplencias urgentes, un administrador del cliente emite pases de 1 a 24 horas. Se registra de forma inmutable quién los autorizó, caducan por diseño y cada sede dispone de una cuota proporcional a su plantilla. Los Términos de Servicio establecen que Kanten es un proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal de contrataciones y suplencias recae en la empresa cliente. La aceptación de los términos se registra por cliente.
+Para suplencias urgentes, un administrador del cliente emite pases de 1 a 24 horas. Se registra de forma inmutable quién los autorizó, caducan por diseño y cada sede dispone de una cuota proporcional a su plantilla. Los Términos de Servicio establecen que OpskrOn es un proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal de contrataciones y suplencias recae en la empresa cliente. La aceptación de los términos se registra por cliente.
 
 ## 10. Inteligencia artificial
 
-Kanten no vende inteligencia artificial: la usa como motor interno de sus productos y servicios. La política es de **IA que no evalúa personas**: ninguna decisión automatizada recae sobre trabajadores y ninguna salida de IA altera la evidencia. Las capacidades diseñadas son el dictado de notas a texto, con confirmación de la persona, borrado del audio tras la transcripción y servidor propio en la Unión Europea, la lectura en voz alta de descripciones, pasos y valores, y un asistente que responde consultas sobre manuales descargados al dispositivo. Queda descartada la clonación de voces, la identificación por la voz y la inferencia de estados de ánimo. No se entrena con datos de clientes en el arranque, y la recogida de datos de los pilotos para mejora exige consentimiento, retención definida y una cláusula revisada por un abogado.
+OpskrOn no vende inteligencia artificial: la usa como motor interno de sus productos y servicios. La política es de **IA que no evalúa personas**: ninguna decisión automatizada recae sobre trabajadores y ninguna salida de IA altera la evidencia. Las capacidades diseñadas son el dictado de notas a texto, con confirmación de la persona, borrado del audio tras la transcripción y servidor propio en la Unión Europea, la lectura en voz alta de descripciones, pasos y valores, y un asistente que responde consultas sobre manuales descargados al dispositivo. Queda descartada la clonación de voces, la identificación por la voz y la inferencia de estados de ánimo. No se entrena con datos de clientes en el arranque, y la recogida de datos de los pilotos para mejora exige consentimiento, retención definida y una cláusula revisada por un abogado.
 
 ## 11. Hardware y logística
 
-Ningún aparato es una dependencia obligatoria: cada uno es una modalidad de captura que entra por una interfaz común y declara su garantía. El ecosistema comprende placas NTAG 424 DNA en pegatina o en disco antimetal, lectores de provisión que usa solo Kanten para preparar las placas, móviles y tabletas Android con NFC, terminales fijos de recepción, terminales y PDA rugerizados para vigilancia y exteriores, lectores Bluetooth para tabletas Apple, y, como horizonte, nodos de ancla local y un terminal propio con atestación.
+Ningún aparato es una dependencia obligatoria: cada uno es una modalidad de captura que entra por una interfaz común y declara su garantía. El ecosistema comprende placas NTAG 424 DNA en pegatina o en disco antimetal, lectores de provisión que usa solo OpskrOn para preparar las placas, móviles y tabletas Android con NFC, terminales fijos de recepción, terminales y PDA rugerizados para vigilancia y exteriores, lectores Bluetooth para tabletas Apple, y, como horizonte, nodos de ancla local y un terminal propio con atestación.
 
-La logística sigue un ciclo de vida: el cliente solicita placas, Kanten las prepara y personaliza con claves propias, las envía con su identificador, el cliente las instala siguiendo la guía con fotografías y, al instalarse, queda asociada la placa a su sede. Si una pieza falla, se abre un caso con su identificador, se provisionan las claves de la pieza nueva antes del envío y, al instalar la nueva, se revoca la antigua con el autor registrado. La garantía contractual de hardware, entre empresas, se propone con plazos que no superen la que Kanten obtenga de su fabricante, con exclusiones por vandalismo, instalación distinta de la indicada, manipulación del chip y fuerza mayor.
+La logística sigue un ciclo de vida: el cliente solicita placas, OpskrOn las prepara y personaliza con claves propias, las envía con su identificador, el cliente las instala siguiendo la guía con fotografías y, al instalarse, queda asociada la placa a su sede. Si una pieza falla, se abre un caso con su identificador, se provisionan las claves de la pieza nueva antes del envío y, al instalar la nueva, se revoca la antigua con el autor registrado. La garantía contractual de hardware, entre empresas, se propone con plazos que no superen la que OpskrOn obtenga de su fabricante, con exclusiones por vandalismo, instalación distinta de la indicada, manipulación del chip y fuerza mayor.
 
-El soporte de campo para el lector de provisión es mínimo: basta un lector para preparar las placas de todos los clientes, y solo Kanten lo usa. Para fichar no hace falta ningún lector adicional, porque el trabajador usa el NFC de su propio móvil o el de la tableta o el terminal de la sede.
+El soporte de campo para el lector de provisión es mínimo: basta un lector para preparar las placas de todos los clientes, y solo OpskrOn lo usa. Para fichar no hace falta ningún lector adicional, porque el trabajador usa el NFC de su propio móvil o el de la tableta o el terminal de la sede.
 
 ## 12. Propuesta comercial
 
@@ -178,7 +178,7 @@ Estas cifras son hipótesis de agente sin respaldo de clientes y se validarán c
 
 ### 12.2 Propuesta de valor
 
-Kanten ofrece evidencia con nivel de garantía visible en lugar de promesas de prueba o de cumplimiento legal, funcionamiento real sin red, ausencia de ordenador por sede, hardware pasivo de bajo coste que sustituye a los terminales caros, una elección explícita de método de presencia por zona, y un registro exportable con verificador que corre sin depender de Kanten. Frente al fichaje genérico, la diferencia está en que el grado de cada evento y sus motivos son visibles, en que las anomalías se marcan sin bloquear a quien trabaja, y en que ningún dato se corrige sin dejar rastro.
+OpskrOn ofrece evidencia con nivel de garantía visible en lugar de promesas de prueba o de cumplimiento legal, funcionamiento real sin red, ausencia de ordenador por sede, hardware pasivo de bajo coste que sustituye a los terminales caros, una elección explícita de método de presencia por zona, y un registro exportable con verificador que corre sin depender de OpskrOn. Frente al fichaje genérico, la diferencia está en que el grado de cada evento y sus motivos son visibles, en que las anomalías se marcan sin bloquear a quien trabaja, y en que ningún dato se corrige sin dejar rastro.
 
 El lenguaje comercial se limita a lo que el sistema puede sostener. No se promete cumplimiento legal ni valor probatorio, no se usan presiones de venta como cuentas atrás o cupones, y el tono es sobrio, técnico y honesto con los límites.
 
@@ -198,18 +198,18 @@ El soporte se presta a los administradores designados por el cliente, no a los t
 
 ### 13.3 Plan de salida
 
-El cliente puede exportar todo su registro con un verificador independiente que comprueba los hashes sin depender de Kanten. La supresión de datos personales al terminar el plazo de conservación no rompe la cadena, porque el libro contiene seudónimos.
+El cliente puede exportar todo su registro con un verificador independiente que comprueba los hashes sin depender de OpskrOn. La supresión de datos personales al terminar el plazo de conservación no rompe la cadena, porque el libro contiene seudónimos.
 
 ## 14. Marco legal y protección de datos
 
-El cliente es el responsable del tratamiento y Kanten el encargado, con contrato conforme al artículo 28 del RGPD. La base jurídica es la obligación legal de registro de jornada (artículo 34.9 del Estatuto de los Trabajadores, con conservación de cuatro años) y no el consentimiento. La posición se toma solo al fichar, con información previa expresa a trabajadores y representantes. El uso del móvil personal se ofrece siempre con una alternativa real y sin coste para quien no pueda o no quiera usarlo. La biometría exige justificación, evaluación de impacto y alternativa, y por eso está apagada por defecto. Kanten ofrece plantillas de evaluación de impacto y el cliente decide.
+El cliente es el responsable del tratamiento y OpskrOn el encargado, con contrato conforme al artículo 28 del RGPD. La base jurídica es la obligación legal de registro de jornada (artículo 34.9 del Estatuto de los Trabajadores, con conservación de cuatro años) y no el consentimiento. La posición se toma solo al fichar, con información previa expresa a trabajadores y representantes. El uso del móvil personal se ofrece siempre con una alternativa real y sin coste para quien no pueda o no quiera usarlo. La biometría exige justificación, evaluación de impacto y alternativa, y por eso está apagada por defecto. OpskrOn ofrece plantillas de evaluación de impacto y el cliente decide.
 
-El cliente acepta que es responsable del tratamiento, de la información a los trabajadores y de la consulta a su representación, que los avisos de convenio son orientativos y no certifican cumplimiento, que la responsabilidad laboral de contrataciones y suplencias es suya, y que Kanten no garantiza el valor probatorio, solo ofrece integridad y trazabilidad. La normativa de producto (marcado CE, equipos radioeléctricos, residuos de aparatos, ciberresiliencia y responsabilidad por productos defectuosos) se revisa antes de comercializar el hardware, y las líneas de Rondas y Aviso requieren además revisión jurídica por su cercanía con la ley de seguridad privada.
+El cliente acepta que es responsable del tratamiento, de la información a los trabajadores y de la consulta a su representación, que los avisos de convenio son orientativos y no certifican cumplimiento, que la responsabilidad laboral de contrataciones y suplencias es suya, y que OpskrOn no garantiza el valor probatorio, solo ofrece integridad y trazabilidad. La normativa de producto (marcado CE, equipos radioeléctricos, residuos de aparatos, ciberresiliencia y responsabilidad por productos defectuosos) se revisa antes de comercializar el hardware, y las líneas de Rondas y Aviso requieren además revisión jurídica por su cercanía con la ley de seguridad privada.
 
-## 15. Lo que Kanten no es
+## 15. Lo que OpskrOn no es
 
-Kanten no es un sistema de nómina, de finanzas ni de contabilidad: entrega horas, ausencias y pluses exportables, y no calcula salarios. No es una central de alarmas ni una empresa de seguridad privada. No usa biometría ni seguimiento continuo de la posición por defecto. No optimiza turnos de forma automática, porque el empleo es un uso de alto riesgo en el reglamento europeo de IA. No abre puertas ni tornos: registra y valida, no acciona. No garantiza que un registro sea veraz ante un tribunal ni que el cliente cumpla la ley.
+OpskrOn no es un sistema de nómina, de finanzas ni de contabilidad: entrega horas, ausencias y pluses exportables, y no calcula salarios. No es una central de alarmas ni una empresa de seguridad privada. No usa biometría ni seguimiento continuo de la posición por defecto. No optimiza turnos de forma automática, porque el empleo es un uso de alto riesgo en el reglamento europeo de IA. No abre puertas ni tornos: registra y valida, no acciona. No garantiza que un registro sea veraz ante un tribunal ni que el cliente cumpla la ley.
 
 ## 16. Resumen en una página
 
-Kanten Ops es un SaaS B2B modular para operaciones de campo que convierte presencia, rondas, órdenes, turnos y visitas en evidencia verificable. Su base técnica es un libro inmutable con hash en el servidor, aislamiento por cliente impuesto en la base de datos, firma por dispositivo registrado y revocable, y una cola cifrada que funciona sin red. Su oferta se compone de seis líneas activables, ocho modelos de captura con cinco niveles de garantía, tres planes (Esencial, Reforzado, Crítico) y tres niveles de hardware (Básico, Industrial, Gestionado). Su prioridad es la placa NFC con claves propias de Kanten, que permite fichar con el móvil del trabajador sin instalar un ordenador por sede. Su política de IA no evalúa personas, su política de datos minimiza y seudonimiza, y sus límites están declarados sin adornos. Su primer caso de validación es la limpieza multicentro en España, y su diseño es genérico para cualquier operación con trabajo distribuido.
+OpskrOn es un SaaS B2B modular para operaciones de campo que convierte presencia, rondas, órdenes, turnos y visitas en evidencia verificable. Su base técnica es un libro inmutable con hash en el servidor, aislamiento por cliente impuesto en la base de datos, firma por dispositivo registrado y revocable, y una cola cifrada que funciona sin red. Su oferta se compone de seis líneas activables, ocho modelos de captura con cinco niveles de garantía, tres planes (Esencial, Reforzado, Crítico) y tres niveles de hardware (Básico, Industrial, Gestionado). Su prioridad es la placa NFC con claves propias de OpskrOn, que permite fichar con el móvil del trabajador sin instalar un ordenador por sede. Su política de IA no evalúa personas, su política de datos minimiza y seudonimiza, y sus límites están declarados sin adornos. Su primer caso de validación es la limpieza multicentro en España, y su diseño es genérico para cualquier operación con trabajo distribuido.

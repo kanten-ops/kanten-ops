@@ -1,4 +1,4 @@
-# R1 Europa: competencia, normativa y entrada para Kanten (sin España)
+# R1 Europa: competencia, normativa y entrada para OpskrOn (sin España)
 
 Fecha de la investigación: 24 de noviembre de 2026. Este informe marca y resume, no es asesoramiento jurídico. Marcas de confianza: V leído en la fuente oficial o en la web del propio proveedor, R resumen de buscador o fuente secundaria, NV sin verificar.
 
@@ -10,7 +10,7 @@ La cobertura por país es desigual. Portugal e Irlanda tienen una sola o dos emp
 
 ## 1. Empresas por país o grupo (30)
 
-Códigos de líneas de Kanten: L1 presencia y jornada, L2 rondas, L3 órdenes y mantenimiento, L4 turnos, L5 visitantes y accesos, L6 trabajador solitario. Capturas: GPS, QR, NFC, BIO biometría, TERM terminal fijo. El modelo de cobro indica solo el tipo.
+Códigos de líneas de OpskrOn: L1 presencia y jornada, L2 rondas, L3 órdenes y mantenimiento, L4 turnos, L5 visitantes y accesos, L6 trabajador solitario. Capturas: GPS, QR, NFC, BIO biometría, TERM terminal fijo. El modelo de cobro indica solo el tipo.
 
 ### Reino Unido
 
@@ -106,7 +106,7 @@ Una operadora de facility irlandesa usa registro por smartphone o línea telefó
 
 La sentencia de la Gran Sala de 14 de mayo de 2019 (CCOO contra Deutsche Bank SAE, ECLI:EU:C:2019:402) dice en su fallo que los artículos 3, 5 y 6 de la Directiva 2003/88, leídos a la luz del artículo 31.2 de la Carta, y los artículos 4.1, 11.3 y 16.3 de la Directiva 89/391, se oponen a una normativa nacional que, según su interpretación jurisprudencial, no obliga a los empleadores a establecer un sistema que permita medir la jornada diaria de cada trabajador [V, texto leído en EUR-Lex]. El apartado 60 formula el estándar como un sistema "objetivo, fiable y accesible". El apartado 63 deja a los Estados miembros decidir las modalidades concretas y, en particular, la forma del sistema, teniendo en cuenta las particularidades de cada sector y de ciertas empresas, entre otras su tamaño [V]. El apartado 66 afirma que el coste no puede subordinar la protección de la salud y la seguridad [V].
 
-Consecuencia para Kanten: la sentencia no impone tecnología ni exige un sistema electrónico, y la propia Corte admite adaptaciones por tamaño y sector. El estándar "objetivo, fiable y accesible" es un criterio de mínimos que Kanten puede usar como lenguaje comercial solo si no promete cumplimiento legal.
+Consecuencia para OpskrOn: la sentencia no impone tecnología ni exige un sistema electrónico, y la propia Corte admite adaptaciones por tamaño y sector. El estándar "objetivo, fiable y accesible" es un criterio de mínimos que OpskrOn puede usar como lenguaje comercial solo si no promete cumplimiento legal.
 
 La sentencia posterior C-531/23 (Loredas, 19 de diciembre de 2024) reafirmó la obligación general de registro y consideró incompatible la exclusión del servicio doméstico en la normativa española [R, no leída en EUR-Lex].
 
@@ -127,16 +127,16 @@ La sentencia posterior C-531/23 (Loredas, 19 de diciembre de 2024) reafirmó la 
 
 ### 2.3 Protección de datos de los trabajadores
 
-El RGPD rige en toda la región y el Reino Unido tiene su propio régimen (UK GDPR) con la ICO. Los criterios nacionales más relevantes para Kanten, que no usa biometría ni seguimiento continuo, son los siguientes.
+El RGPD rige en toda la región y el Reino Unido tiene su propio régimen (UK GDPR) con la ICO. Los criterios nacionales más relevantes para OpskrOn, que no usa biometría ni seguimiento continuo, son los siguientes.
 
-* Biometría. La Autoriteit Persoonsgegevens neerlandesa multó con 725.000 euros a una empresa por exigir huellas para el control de asistencia, por falta de consentimiento válido y de necesidad [R, 2020]. La CNIL considera excesivos los dispositivos biométricos o con foto sistemática para controlar horarios y sancionó con 10.000 euros en 2018 [R]. El Garante italiano multó con 30.000 euros a una autoridad sanitaria en 2021 y con 4.000 euros a un instituto escolar en 2025 por huellas, y sostiene que el consentimiento no basta [R]. La ICO ordenó en febrero de 2024 a Serco Leisure dejar de usar reconocimiento facial y huella para asistencia [R, procedente del repositorio]. Estos datos favorecen la postura de Kanten de dejar la biometría desactivada, mientras que TeamSystem, Tamigo y TimeTac ofrecen biometría o terminales con huella [R y V].
-* Geolocalización. En Francia solo es lícita si no existe otro medio (Conseil d'État 2017, según el repositorio, R). En Italia se discute entre geolocalización continua prohibida y puntual al fichar aceptada en una sentencia de primera instancia de 2026 (repositorio, R). Kanten toma posición solo en el instante del evento, lo que encaja.
+* Biometría. La Autoriteit Persoonsgegevens neerlandesa multó con 725.000 euros a una empresa por exigir huellas para el control de asistencia, por falta de consentimiento válido y de necesidad [R, 2020]. La CNIL considera excesivos los dispositivos biométricos o con foto sistemática para controlar horarios y sancionó con 10.000 euros en 2018 [R]. El Garante italiano multó con 30.000 euros a una autoridad sanitaria en 2021 y con 4.000 euros a un instituto escolar en 2025 por huellas, y sostiene que el consentimiento no basta [R]. La ICO ordenó en febrero de 2024 a Serco Leisure dejar de usar reconocimiento facial y huella para asistencia [R, procedente del repositorio]. Estos datos favorecen la postura de OpskrOn de dejar la biometría desactivada, mientras que TeamSystem, Tamigo y TimeTac ofrecen biometría o terminales con huella [R y V].
+* Geolocalización. En Francia solo es lícita si no existe otro medio (Conseil d'État 2017, según el repositorio, R). En Italia se discute entre geolocalización continua prohibida y puntual al fichar aceptada en una sentencia de primera instancia de 2026 (repositorio, R). OpskrOn toma posición solo en el instante del evento, lo que encaja.
 * Alemania. La codeterminación del consejo de empresa interviene en los sistemas de control (repositorio, NV). El asunto C-34/21 (30 de marzo de 2023) precisa que una norma nacional específica de datos laborales debe cumplir el artículo 88.2 del RGPD, y un comentarista deduce que el artículo 26 de la ley federal de protección de datos podría inaplicarse; es lectura de un autor [R, NV].
 * Móvil personal. En el Reino Unido la ICO exige alternativa a sistemas biométricos y transparencia (R). Las normas italianas distinguen registro de presencia de control continuo (R). Para el resto no hay norma específica leída.
 
 ### 2.4 Directiva sobre trabajo en plataformas
 
-La Directiva (UE) 2024/2831 entró en vigor el 1 de diciembre de 2024 y su transposición vence el 2 de diciembre de 2026, con reglas de transparencia y supervisión humana sobre la gestión algorítmica [R]. No aplica a Kanten, porque sus clientes no son plataformas digitales de trabajo. Solo sería relevante si una futura optimización automática de turnos se vendiera a una plataforma. El Reglamento de IA, que sitúa el empleo entre los usos de alto riesgo desde diciembre de 2027 según el plan, pesa más para L4 [R, del repositorio].
+La Directiva (UE) 2024/2831 entró en vigor el 1 de diciembre de 2024 y su transposición vence el 2 de diciembre de 2026, con reglas de transparencia y supervisión humana sobre la gestión algorítmica [R]. No aplica a OpskrOn, porque sus clientes no son plataformas digitales de trabajo. Solo sería relevante si una futura optimización automática de turnos se vendiera a una plataforma. El Reglamento de IA, que sitúa el empleo entre los usos de alto riesgo desde diciembre de 2027 según el plan, pesa más para L4 [R, del repositorio].
 
 ### 2.5 Otras normas de producto
 
@@ -170,24 +170,24 @@ La columna de dificultad es una estimación del analista, toda ella NV. "Conveni
 * Nórdicos y Suiza o Austria: asociaciones de seguridad y limpieza nacionales, integradores de control de accesos como dormakaba (que figura como socio de terminales de ATOSS, R).
 * Integradores de terminales y NFC locales: no se identificó ninguno en esta sesión.
 
-## 4. Nombres iguales o parecidos a Kanten
+## 4. Nombres iguales o parecidos a OpskrOn
 
-La búsqueda no encontró una empresa o producto Kanten de fichaje, turnos o facility. Hay estos nombres, todos R:
+La búsqueda no encontró una empresa o producto OpskrOn de fichaje, turnos o facility. Hay estos nombres, todos R:
 
-* Kanten, marca de ropa de París fundada en 2013, con web kanten.fr y programa Kanten Radio. Sector distinto, pero Francia es candidato a mercado.
-* Kanten Ltd, firma con dirección en Hong Kong y envíos de calzado a Estados Unidos según una web de datos de comercio.
-* Chengdu Kanten Technology Co., Ltd, titular de marcas de electrodomésticos en Estados Unidos.
-* Kanten Solutions Co., página de fabricación por contrato de baja calidad, sin país.
+* OpskrOn, marca de ropa de París fundada en 2013, con web ops.fr y programa OpskrOn Radio. Sector distinto, pero Francia es candidato a mercado.
+* OpskrOn Ltd, firma con dirección en Hong Kong y envíos de calzado a Estados Unidos según una web de datos de comercio.
+* Chengdu OpskrOn Technology Co., Ltd, titular de marcas de electrodomésticos en Estados Unidos.
+* OpskrOn Solutions Co., página de fabricación por contrato de baja calidad, sin país.
 * Kantata, software de gestión de proyectos, con nombre muy parecido (distinto sector).
 
-En alemán "Kanten" es el plural de "Kante" (borde) y en neerlandés es plural de "kant" y también "encaje"; esa lectura como palabra común puede restar distintividad como marca y posicionamiento en buscadores en Alemania y Países Bajos [NV, conocimiento lingüístico, sin búsqueda en EUIPO]. No se consultaron registros EUIPO ni nacionales, y esa comprobación sigue pendiente.
+En alemán "OpskrOn" es el plural de "Kante" (borde) y en neerlandés es plural de "kant" y también "encaje"; esa lectura como palabra común puede restar distintividad como marca y posicionamiento en buscadores en Alemania y Países Bajos [NV, conocimiento lingüístico, sin búsqueda en EUIPO]. No se consultaron registros EUIPO ni nacionales, y esa comprobación sigue pendiente.
 
 ## 5. Conclusiones
 
 1. **Tres países más prometedores para un segundo mercado (juicio NV).** Primero Portugal: idioma cercano, el artículo 202 ya obliga a registrar sin imponer método, la competencia local confirmada es escasa en esta búsqueda y los generalistas (Factorial, Cegid) no destacan por evidencia, de modo que la entrada es barata aunque el mercado es pequeño. Segundo Alemania: es el único país con un borrador de registro electrónico obligatorio, una sentencia del tribunal federal y una oferta amplia, pero con competidores establecidos (ATOSS, TimeTac, COREDINATE) y consejos de empresa, así que exige socio de nómina como DATEV y una versión alemana completa. Tercero Francia: tamaño grande, criterio de "fiable e infalsificable" y hostilidad de la CNIL hacia la biometría, que favorece a un producto sin biometría, a costa de competir con Kelio, Octime y Skello, y con la jurisprudencia de 2024 que relaja la prueba. En vigilancia: Bélgica, si se confirma la obligación de 2027, y Dinamarca, donde la ley ya rige pero Planday y Tamigo dominan.
 2. **Mínimos de mercado que hay que cubrir.** Registro de entrada y salida por app y por terminal, planificación de turnos, ausencias como etiquetas, exportación a la nómina del país (DATEV en Alemania, programas de nómina locales en los demás), versión en el idioma local, alojamiento en la UE, texto informativo y plantilla de evaluación de impacto por país, y acceso del trabajador a su registro, que ya ofrecen Tamigo y TimeTac. Funcionamiento sin red y NFC también son hoy comunes: TimeTac anuncia pegatinas NFC y sin red, COREDINATE y deister anuncian NFC y sin red (todo V), y Zucchetti y Factorial los citan (R).
 3. **Diferenciales que podrían ser reales.** El nivel de garantía por evento, la autenticación criptográfica de la placa NTAG 424 DNA con contador validado en el servidor, el libro encadenado con verificador independiente y la configuración por sede para centros pequeños. En esta sesión ninguna página leída declaró autenticación criptográfica de la etiqueta ni un libro verificable por terceros; TimeTac habla de "a prueba de manipulación" sin detalle técnico. Esa ausencia es de esta búsqueda y no prueba que no exista [NV]. El resto del conjunto (NFC, sin red, informes en PDF, rondas con fotos) ya lo ofrecen otros y no diferencia.
-4. **Riesgos.** Mercado de fichaje muy cubierto y barato en toda la región, con apps gratuitas o integradas en la nómina. Kanten no calcula nómina, y varios clientes europeos esperan interfaz de nómina. Los competidores con biometría (TimeTac con huella, Tamigo y TeamSystem con terminales biométricos) cubren casos que Kanten descarta. Hay riesgo de declaración jurídica: la sentencia C-55/18 no certifica ningún producto y Kanten debe seguir sin prometer cumplimiento. L5 y L6 afrontan oferta especializada (Eptura, Peoplesafe) y L6 sigue desactivada. Alemania añade consejos de empresa y exigencia de alojamiento. El nombre Kanten es palabra común en alemán y neerlandés y exige búsqueda en registros de marcas. Todo el equipo sigue sin clientes de pago ni código, así que los plazos y la dificultad de esta lista son hipótesis.
+4. **Riesgos.** Mercado de fichaje muy cubierto y barato en toda la región, con apps gratuitas o integradas en la nómina. OpskrOn no calcula nómina, y varios clientes europeos esperan interfaz de nómina. Los competidores con biometría (TimeTac con huella, Tamigo y TeamSystem con terminales biométricos) cubren casos que OpskrOn descarta. Hay riesgo de declaración jurídica: la sentencia C-55/18 no certifica ningún producto y OpskrOn debe seguir sin prometer cumplimiento. L5 y L6 afrontan oferta especializada (Eptura, Peoplesafe) y L6 sigue desactivada. Alemania añade consejos de empresa y exigencia de alojamiento. El nombre OpskrOn es palabra común en alemán y neerlandés y exige búsqueda en registros de marcas. Todo el equipo sigue sin clientes de pago ni código, así que los plazos y la dificultad de esta lista son hipótesis.
 5. **Prioridades de verificación.** Leer en fuente oficial el artículo 202 portugués, el estado del proyecto alemán, la directiva de equipos radioeléctricos y la solicitud de marca en EUIPO antes de decidir el segundo mercado.
 
 ## 6. Hosts bloqueados o no leídos

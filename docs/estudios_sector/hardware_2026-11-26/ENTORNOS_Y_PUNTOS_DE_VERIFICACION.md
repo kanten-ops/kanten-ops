@@ -1,10 +1,10 @@
-# Entornos que Kanten puede abordar y puntos de verificación observados
+# Entornos que OpskrOn puede abordar y puntos de verificación observados
 
-26 de noviembre de 2026, borrador. El propietario pidió abordar todos los entornos que se pueda y aportó cinco fotografías de puntos de verificación reales. Marcas: [V] observación directa del propietario en las fotos, [R] documento del repositorio, [NV] inferencia de Kanten. No se copian las fotos al repositorio, porque muestran locales de terceros.
+26 de noviembre de 2026, borrador. El propietario pidió abordar todos los entornos que se pueda y aportó cinco fotografías de puntos de verificación reales. Marcas: [V] observación directa del propietario en las fotos, [R] documento del repositorio, [NV] inferencia de OpskrOn. No se copian las fotos al repositorio, porque muestran locales de terceros.
 
 ## 1. Lo que muestran las fotos
 
-| N.º | Qué se ve | Qué enseña para Kanten | Marca |
+| N.º | Qué se ve | Qué enseña para OpskrOn | Marca |
 |---|---|---|---|
 | 1 | Una tableta de firma con pantalla y lápiz atado con cable, de la marca Wacom según su rótulo, en un mostrador de atención al público, tras una mampara de metacrilato, con un adhesivo con QR para hacer una pre-solicitud desde el móvil | Captura de firma en un puesto fijo, con el lápiz atado para que no se pierda, protegida y por cable. Sirve para firmar actas, consentimientos y recepciones. El QR adelanta el trámite desde el móvil del usuario. Modelo exacto no legible | V lo visible, NV el modelo |
 | 2 | Un cartel de cartón con dos QR impresos, uno para descargar una aplicación y otro para escribir por WhatsApp, cubiertos con soportes de plástico transparente | Un QR fijo impreso es lo más barato y lo que todo el mundo entiende, y es nuestro método A, de garantía baja porque se puede fotografiar y reenviar. Un canal de mensajería como puerta de entrada es otra modalidad posible | V |
@@ -15,7 +15,7 @@
 
 ## 2. Entornos que se pueden abordar
 
-Se aborda todo lo que Kanten pueda cubrir con garantía y con las certificaciones del caso, sin descartar por coste. Quedan fuera por decisión del propietario la paquetería masiva y la logística de última milla [R, CLAUDE.md sección 1].
+Se aborda todo lo que OpskrOn pueda cubrir con garantía y con las certificaciones del caso, sin descartar por coste. Quedan fuera por decisión del propietario la paquetería masiva y la logística de última milla [R, CLAUDE.md sección 1].
 
 | Entorno | Ejemplos | Qué cambia para el hardware | Modalidades que encajan [NV] |
 |---|---|---|---|

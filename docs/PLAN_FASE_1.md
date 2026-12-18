@@ -1,4 +1,4 @@
-# Plan de la fase 1 de Kanten Ops
+# Plan de la fase 1 de OpskrOn
 
 Versión 0.1, borrador para aprobación del propietario, 24 de noviembre de 2026. La fase 1 corresponde a la etapa E1 del plan de verificación y escalamiento, la rebanada completa. Este documento propone y no ejecuta: según la sección 9 de `CLAUDE.md`, no se escribe código ni se crea ningún proyecto hasta que el propietario apruebe el plan. Marcas: [V] leído en la fuente, [R] fuente secundaria, [NV] sin verificar o propuesta de este plan, y [por definir] decisión pendiente. Todo lo que este plan propone es [NV] aunque la frase no lo repita. No incluye precios ni cifras de dinero, y no es asesoramiento legal.
 
@@ -6,7 +6,7 @@ Versión 0.1, borrador para aprobación del propietario, 24 de noviembre de 2026
 
 **Qué se construye.** La primera planta del producto, terminada de punta a punta: un núcleo donde cada cliente ve solo sus datos, un libro de eventos que solo admite añadir y cuya integridad se puede comprobar, un registro de móviles con revocación inmediata, un verificador del mensaje que emite la placa NFC, y la línea L1 de presencia y jornada con la placa y un móvil Android (el modelo C). Funciona sin red, produce un informe de presencia con el nivel de garantía de cada fichaje y una exportación que el cliente lleva a su propia nómina. Incluye un panel mínimo para supervisor y dispatcher y la recogida de datos del piloto con consentimiento.
 
-**Qué se consigue.** Un piloto con tres a cinco clientes controlados que pueden fichar de verdad, sin red, con evidencia que un tercero técnico verifica fuera de Kanten. La puerta de salida es medible: las 105 pruebas de L1 que entran en esta fase pasan o quedan documentadas como abiertas, el aislamiento entre clientes no deja ni una fila cruzada, el libro rechaza toda modificación y la cadena se verifica tras restaurar una copia.
+**Qué se consigue.** Un piloto con tres a cinco clientes controlados que pueden fichar de verdad, sin red, con evidencia que un tercero técnico verifica fuera de OpskrOn. La puerta de salida es medible: las 105 pruebas de L1 que entran en esta fase pasan o quedan documentadas como abiertas, el aislamiento entre clientes no deja ni una fila cruzada, el libro rechaza toda modificación y la cadena se verifica tras restaurar una copia.
 
 **Qué NO se consigue.** No hay rondas, órdenes, turnos ni visitantes (L2 a L6), ni otros modelos de captura, ni capa de IA, ni otros sectores o países, ni cobro, ni nómina. El piloto no sustituye el registro legal de jornada del cliente: corre en paralelo a su método actual y con trabajadores voluntarios, porque la alternativa obligatoria al móvil personal se difiere a E2.
 
@@ -31,7 +31,7 @@ Los términos técnicos se explican en el anexo B.
 | Verificador de la placa | Comprobación en el servidor del mensaje SDM de la NTAG 424 DNA, reimplementada desde las notas de NXP, sin copiar código AGPL ni GPL | Sin verificador la placa es una pegatina | L1-S-01 a S-06, S-08, S-39 |
 | L1 con modelo C | Fichar entrada y salida con placa y móvil Android, emparejado de jornada, alertas, correcciones por adición, política de tres niveles como datos versionados, trabajadores temporales con caducidad, texto informativo | Es el caso de uso que se valida con clientes | L1-F, L1-O, L1-S restantes |
 | Sin red | Cola local cifrada, envío idempotente, ancla de tiempo y calidad del tiempo. Experimento de tres días entre PowerSync y cola propia antes de elegir | Es el diferencial y la mayor incógnita técnica | L1-O-01 a O-14, experimento 1.4 |
-| Informe y exportación | Informe de presencia con nivel de garantía y motivos, CSV del periodo, paquete verificable con verificador independiente. Kanten suma eventos y no calcula nómina | El cliente necesita llevarlo a su gestoría | L1-F-24, F-25, R-07 |
+| Informe y exportación | Informe de presencia con nivel de garantía y motivos, CSV del periodo, paquete verificable con verificador independiente. OpskrOn suma eventos y no calcula nómina | El cliente necesita llevarlo a su gestoría | L1-F-24, F-25, R-07 |
 | Panel mínimo | Supervisor: quién está dentro, cola de revisión y correcciones. Dispatcher: cobertura de solo lectura. Administrador: dispositivos, trabajadores y exportación | Sin panel, el supervisor no puede resolver una entrada sin salida | L1-F-32, U-04, R-06 |
 | Datos del piloto | Etiquetas y rasgos técnicos con consentimiento, sin contenido bruto (sección 2.5) | Conserva la opción de evaluar y mejorar más adelante | Revisión de registros, CA-L1-15 |
 
@@ -105,7 +105,7 @@ Qué hay que **construir** porque no existe hecho: el libro y su verificador, el
 
 ### 4.1 Un proyecto de Supabase en la organización existente
 
-La organización de Supabase del propietario tiene plan Pro y ocho proyectos de otros usos, ninguno de Kanten [V, consulta de hoy con la herramienta de Supabase]. Siete están en `eu-west-1` y uno en `eu-west-2`. El proyecto de Kanten no existe. Crear uno cuesta dinero y exige aprobación expresa del propietario, y esa aprobación (la número 3) solo se pide después de comprobar el coste. La lista de herramientas de Supabase de esta sesión no incluye una consulta de coste [V], de modo que el coste se comprueba en el panel de la organización o en la página de precios de Supabase y el propietario lo confirma por escrito antes de crear nada.
+La organización de Supabase del propietario tiene plan Pro y ocho proyectos de otros usos, ninguno de OpskrOn [V, consulta de hoy con la herramienta de Supabase]. Siete están en `eu-west-1` y uno en `eu-west-2`. El proyecto de OpskrOn no existe. Crear uno cuesta dinero y exige aprobación expresa del propietario, y esa aprobación (la número 3) solo se pide después de comprobar el coste. La lista de herramientas de Supabase de esta sesión no incluye una consulta de coste [V], de modo que el coste se comprueba en el panel de la organización o en la página de precios de Supabase y el propietario lo confirma por escrito antes de crear nada.
 
 **Propuesta.** Un solo proyecto ahora, que actúa como desarrollo e integración y contiene solo datos sintéticos. Las pruebas de cada cambio corren en una base local efímera (la CLI de Supabase en la integración continua), que no cuesta nada en la nube. El proyecto de producción es un segundo proyecto que se crea en la subetapa 1.8, con su propia aprobación (la número 12) y su comprobación de coste. La razón es crítica: el libro tiene retención legal de cuatro años [V, art. 34.9 ET], y datos reales de trabajadores no deben convivir con restauraciones, borrados y experimentos de desarrollo. Como las migraciones viven en git, recrear el esquema en producción es una operación repetible. La alternativa es usar Supabase Branching sobre un único proyecto, con ramas persistentes para desarrollo y producción. Existe en la documentación oficial [V], pero su coste por rama en el plan no se leyó [NV]. Si el propietario prefiere un solo proyecto, el plan sigue siendo válido con Branching, y la pérdida es aislamiento entre datos reales y de pruebas.
 
@@ -196,7 +196,7 @@ De las 122, **105 entran en la fase 1 y 17 se aplazan.** El mapa dice cuáles se
 
 | Bloque | En fase 1 | Automatizadas | Manuales con dispositivos o placas | Manuales con personas | Aplazadas | Responsable |
 |---|---|---|---|---|---|---|
-| F funcionales (34) | 30 | 28: F-01 a F-06, F-09 a F-18, F-20 a F-24, F-26 a F-28, F-31 a F-34 | F-29 | F-25 (el Revisor ejecuta el verificador fuera de Kanten) | F-07, F-08, F-19, F-30 | Agentes. Revisor en F-25 |
+| F funcionales (34) | 30 | 28: F-01 a F-06, F-09 a F-18, F-20 a F-24, F-26 a F-28, F-31 a F-34 | F-29 | F-25 (el Revisor ejecuta el verificador fuera de OpskrOn) | F-07, F-08, F-19, F-30 | Agentes. Revisor en F-25 |
 | O sin red (17) | 14 | 12: O-01, O-03, O-04, O-05, O-07 a O-14 | O-02, O-06 (reinicio real) | | O-15, O-16, O-17 | Agentes. Propietario en O-02 y O-06 |
 | S seguridad (41) | 36 | 31: S-01 a S-06, S-08, S-09, S-13 a S-26, S-29 a S-34, S-36, S-37, S-39 | S-07, S-12, S-38, S-40, S-41 | | S-10, S-11, S-27, S-28, S-35 | Agentes. Revisor firma S-01 a S-06 y S-14 a S-22 |
 | U usabilidad (10) | 9 | | | 9: U-01 a U-04, U-06 a U-10 (U-06 mezcla análisis automático y revisión) | U-05 | Propietario con el cliente piloto |
@@ -272,7 +272,7 @@ Puerta: las 59 pruebas asignadas a 1.5 pasan, con las P1 sin excepción y las P2
 
 **1.6 Informe, exportación, portal y texto. Tamaño: mediano.**
 Entregables: informe de presencia con nivel de garantía y motivos, CSV del periodo con hash anotado en el libro, paquete verificable y verificador independiente, portal del trabajador (su registro y su copia), acceso de auditor temporal de solo lectura con caducidad, y enlaces de descarga con caducidad.
-Puerta: el revisor valida un paquete con el verificador fuera de Kanten (CA-L1-11), L1-F-23 a F-26 y S-30 pasan, y la comprensión del texto informativo alcanza el 80 por ciento en las sesiones (L1-U-08).
+Puerta: el revisor valida un paquete con el verificador fuera de OpskrOn (CA-L1-11), L1-F-23 a F-26 y S-30 pasan, y la comprensión del texto informativo alcanza el 80 por ciento en las sesiones (L1-U-08).
 
 **1.7 Panel mínimo. Tamaño: mediano.**
 Entregables: supervisor (quién está dentro, cola de revisión, resolución de alertas), dispatcher (cobertura de solo lectura con «esperado» por sede y día) y administrador (dispositivos y revocación, trabajadores, CSV y temporales, exportaciones, plantilla de política limitada).
@@ -318,7 +318,7 @@ El modelo completo de amenazas de L1 (T-L1-01 a T-L1-27) está en `03_datos_y_se
 | **Un agente de IA con credenciales de producción escribe donde no debe** | Los agentes no tienen acceso a producción. Las migraciones llegan por git y por integración continua con aprobación humana. El claim `service_role` nunca llega al cliente | Puerta 12, revisión de permisos de las herramientas |
 | **Pérdida de las claves maestras de placas** | Custodia con dos titulares, copia sellada, ensayo de recuperación antes del primer lote | Aprobación 10 |
 | **Cuenta del propietario o de la organización comprometida** | MFA en todas las cuentas de la organización de Supabase y de GitHub, ramas protegidas, secretos fuera del repositorio | Puerta A2 y lista de comprobación de 1.0 |
-| **Abuso del kill switch por un administrador** | Registro inmutable con autor y motivo, dos modos definidos, derecho propio e independiente de Kanten a revocar y a revertir (modelo K) | L1-S-24 y revisión |
+| **Abuso del kill switch por un administrador** | Registro inmutable con autor y motivo, dos modos definidos, derecho propio e independiente de OpskrOn a revocar y a revertir (modelo K) | L1-S-24 y revisión |
 | **Persistentes hasta G5**: fichar por un compañero, préstamo voluntario del móvil, colusión con un supervisor | La criptografía no los resuelve. Defensa por detección, auditoría y separación de funciones | Documentadas como abiertas |
 
 ### 8.2 Qué revisa una persona técnica humana
@@ -407,7 +407,7 @@ El propietario decidió por delegación, con una preferencia expresa por un mode
 | Recogida de datos del piloto con consentimiento | **Confirmada** | Cláusula del abogado para evaluar y mejorar. El consentimiento del trabajador es base frágil | Sección 2.5 y aprobación 13 |
 | Modelo mixto de propiedad: placas, soportes y tarjetas se venden, terminales y PDAs en alquiler con contrato de custodia, piloto en préstamo con acta | **Confirmada como preferencia** por delegación | Redacción de contratos y régimen de garantía por el abogado | Actas de préstamo del piloto en 1.8 |
 | Empezar revendiendo hardware certificado y pasar a marca propia por etapas, con revisión de un abogado | **Recomendación pendiente de abogado** | Obligaciones de fabricante, residuos, baterías y ciberresiliencia si se marca hardware | Ninguno en la fase 1, que revende |
-| Kanten custodia las claves con revocación al salir el cliente | **Confirmada**, con redacción **pendiente de abogado** | Política de custodia y opción de transferencia o depósito | Aprobación 10 y sección 7 |
+| OpskrOn custodia las claves con revocación al salir el cliente | **Confirmada**, con redacción **pendiente de abogado** | Política de custodia y opción de transferencia o depósito | Aprobación 10 y sección 7 |
 | Sin entrenar con datos de clientes al arranque | **Confirmada**, con cláusula futura **pendiente de abogado** | Anonimización demostrable si algún día se cambia | Sección 2.5 |
 | Repositorio: se prefiere la organización `kanten-ops` frente a la cuenta personal | **Preferencia confirmada** | La creación es una aprobación aparte, y el nombre debe comprobarse | Aprobación 2 |
 
@@ -415,7 +415,7 @@ El propietario decidió por delegación, con una preferencia expresa por un mode
 
 | Término | Qué significa |
 |---|---|
-| Tenant | Un cliente de Kanten, con sus datos separados de los demás |
+| Tenant | Un cliente de OpskrOn, con sus datos separados de los demás |
 | RLS | Reglas dentro de la base de datos que impiden que un cliente lea o escriba datos de otro, aunque la aplicación se equivoque |
 | JWT y claim | El pase firmado que recibe cada sesión. El claim es el dato del pase que dice a qué cliente pertenece. Como lo firma el servidor, nadie puede cambiarlo |
 | SHA-256 y cadena | Una huella de cada evento. Cada evento guarda la huella del anterior, de modo que cambiar uno rompe todos los siguientes |

@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Kanten Ops, L3 Órdenes y mantenimiento</title><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>OpskrOn, L3 Órdenes y mantenimiento</title><style>
 @page { size: A4; margin: 18mm 15mm 18mm 15mm; }
 * { box-sizing: border-box; }
 body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
@@ -43,9 +43,9 @@ blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; b
 .sheet { page-break-before: always; }
 .id { white-space: nowrap; }
 td.id, td:first-child code { white-space: nowrap; }
-</style></head><body><section class="cover"><div><p class="top">Kanten Ops · Paquete de línea de servicio</p><h1>L3 Órdenes y mantenimiento</h1><p class="sub">Línea de servicio: órdenes, ejecución guiada, actas y activos. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> L3, Órdenes y mantenimiento</li><li><b>Parte 1.</b> L3, nota de descubrimiento</li><li><b>Parte 2.</b> L3, producto y roles</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L3, datos y seguridad</li><li><b>Parte 4.</b> L3, puesta en marcha y soporte</li><li><b>Parte 5.</b> L3, plan de pruebas</li><li><b>Parte 6.</b> L3, legal y datos</li><li><b>Parte 7.</b> L3, imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>L3, Órdenes y mantenimiento</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada está implementado y esto no es asesoramiento jurídico. Cada dato lleva su marca: <span class="b v">V</span> leído en la fuente en esta sesión, <span class="b r">R</span> fuente secundaria o dato de otro documento del repositorio, <span class="b nv">NV</span> sin verificar o propuesta propia, <strong>por definir</strong> decisión pendiente. Todo umbral, plazo, precio y regla de este paquete es <span class="b nv">NV</span> salvo que se diga otra cosa.</p>
+</style></head><body><section class="cover"><div><p class="top">OpskrOn · Paquete de línea de servicio</p><h1>L3 Órdenes y mantenimiento</h1><p class="sub">Línea de servicio: órdenes, ejecución guiada, actas y activos. Documentación completa para construir, instalar, vender, probar y dar soporte, lista para imprimir.</p></div><div></div><div class="meta">Versión 0.2, borrador para revisión · 2026-11-24 · Mercado inicial: España, en euros, con diseño preparado para variantes por país.</div></section><section class="toc"><h1>Contenido</h1><ol><li><b>Parte 0.</b> L3, Órdenes y mantenimiento</li><li><b>Parte 1.</b> L3, nota de descubrimiento</li><li><b>Parte 2.</b> L3, producto y roles</li><li><b>Anexo.</b> Diagramas de la línea</li><li><b>Parte 3.</b> L3, datos y seguridad</li><li><b>Parte 4.</b> L3, puesta en marcha y soporte</li><li><b>Parte 5.</b> L3, plan de pruebas</li><li><b>Parte 6.</b> L3, legal y datos</li><li><b>Parte 7.</b> L3, imágenes propuestas</li></ol><div class="legend"><b>Cómo leer la confianza de los datos.</b> <span class="b v">V</span> leído en la fuente oficial o primaria al preparar este documento. <span class="b r">R</span> fuente secundaria. <span class="b nv">NV</span> sin verificar o propuesta. <span class="b pd">por definir</span> decisión pendiente.</div><p class="note">Este documento no es asesoramiento legal. Las partes legales solo marcan y resumen lo aplicable, y las debe revisar un abogado. Quedan fuera de alcance la nómina, las finanzas y la contabilidad.</p></section><section class="part"><p class="note">Parte 0</p><h1>L3, Órdenes y mantenimiento</h1><p class="note"></p><p>Versión 0.2, borrador del 24 de noviembre de 2026. Mercado inicial: España, en euros, con diseño preparado para otros países. Nada está implementado y esto no es asesoramiento jurídico. Cada dato lleva su marca: <span class="b v">V</span> leído en la fuente en esta sesión, <span class="b r">R</span> fuente secundaria o dato de otro documento del repositorio, <span class="b nv">NV</span> sin verificar o propuesta propia, <strong>por definir</strong> decisión pendiente. Todo umbral, plazo, precio y regla de este paquete es <span class="b nv">NV</span> salvo que se diga otra cosa.</p>
 <h2>1. Qué es</h2>
-<p>L3 convierte un trabajo técnico en un expediente verificable. Una orden nace de una solicitud, una alerta o un plan preventivo, se asigna a una persona con la cualificación exigida, se ejecuta paso a paso con fotos, mediciones y dosificaciones, y termina en un acta PDF que el cliente firma en pantalla. Cada paso es un evento firmado por el dispositivo y encadenado con SHA-256 en un libro donde solo se puede añadir. El operario descarga al empezar la jornada órdenes, manuales y datos del día, y trabaja igual sin red. Cualquiera puede comprobar la integridad del expediente sin fiarse de Kanten, aunque la cadena prueba que nadie alteró los registros y no que el trabajo estuviera bien hecho.</p>
+<p>L3 convierte un trabajo técnico en un expediente verificable. Una orden nace de una solicitud, una alerta o un plan preventivo, se asigna a una persona con la cualificación exigida, se ejecuta paso a paso con fotos, mediciones y dosificaciones, y termina en un acta PDF que el cliente firma en pantalla. Cada paso es un evento firmado por el dispositivo y encadenado con SHA-256 en un libro donde solo se puede añadir. El operario descarga al empezar la jornada órdenes, manuales y datos del día, y trabaja igual sin red. Cualquiera puede comprobar la integridad del expediente sin fiarse de OpskrOn, aunque la cadena prueba que nadie alteró los registros y no que el trabajo estuviera bien hecho.</p>
 <p>El vocabulario es neutro (sede, zona, trabajador, activo, evento, orden). La limpieza es el primer caso de validación y no el alcance: la misma línea sirve a una planta, a una revisión de instalaciones, a una ronda de limpieza con productos o a una avería en un hotel.</p>
 <h2>2. Quién compra, quién usa y qué resuelve</h2>
 <p>Compra la empresa de facility, mantenimiento o limpieza multicentro (administrador del tenant y dirección de operaciones), a menudo porque su cliente final, como un hospital, un centro comercial o una planta, le exige evidencia (E08 del marco de dimensiones). Usan a diario el operario o técnico, el supervisor y el dispatcher, y firma el encargado del cliente. El plan sitúa a L3 como núcleo en mantenimiento técnico y facility, donde compite con productos maduros <strong><span class="b r">R</span></strong>. El hueco no está en tener órdenes y actas, que todos tienen, sino en la evidencia verificable, el bloqueo por cualificación y el funcionamiento sin red como diseño <strong><span class="b nv">NV</span></strong>.</p>
@@ -174,7 +174,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <tr>
 <td>7</td>
 <td>Responsabilidad sobre dosis y fichas de producto</td>
-<td>La ficha la carga y valida el cliente; Kanten solo calcula y registra</td>
+<td>La ficha la carga y valida el cliente; OpskrOn solo calcula y registra</td>
 </tr>
 <tr>
 <td>8</td>
@@ -413,7 +413,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <tr>
 <th>Concepto en Atlas <strong>[V, nombres leídos]</strong></th>
 <th>Idea que se toma</th>
-<th>Dónde difiere Kanten</th>
+<th>Dónde difiere OpskrOn</th>
 </tr>
 </thead>
 <tbody>
@@ -590,7 +590,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <tr>
 <td>Portal del cliente y verificador</td>
 <td>Actas, incidencias y estado en solo lectura; recálculo de huellas y cadena</td>
-<td>Portal en línea; el verificador funciona sin conexión a Kanten</td>
+<td>Portal en línea; el verificador funciona sin conexión a OpskrOn</td>
 </tr>
 </tbody>
 </table>
@@ -599,10 +599,10 @@ td.id, td:first-child code { white-space: nowrap; }
 <p><strong>Paso de seguridad.</strong> Pide una foto de comprobación (el cuadro con el bloqueo colocado, la señal de suelo mojado) y mantiene bloqueado el avance hasta que la foto está tomada y el operario confirma con una casilla lo que se exige. Usa la cámara en directo, no la galería. Sobre la foto se dibujan marcadores (círculo, flecha, texto corto) en una capa SVG aparte, de modo que la original conserva su huella. Si la cámara falla, el paso no se completa y se ofrece pausar la orden con motivo: no hay excepción que permita seguir sin foto. El bloqueo es ayuda al procedimiento y no garantía criptográfica, porque un dispositivo manipulado podría enviar un evento sin foto. Por eso el servidor comprueba al sincronizar que cada paso de seguridad tiene su foto con huella coincidente, y marca y retiene el cierre si falta.</p>
 <p><strong>Voz.</strong> Cada tarjeta tiene un botón que lee título, instrucción y valores con su unidad ("veinte mililitros por litro"). Usa la síntesis de voz del navegador solo con voces locales, para que ningún texto salga del dispositivo, y no lee datos personales. Sin voz española local, el botón se desactiva con aviso. No hay reconocimiento de voz ni clonación.</p>
 <h2>6. Calculadora de dosificación</h2>
-<p>La ficha de producto la carga el administrador del tenant desde la ficha técnica del fabricante y la valida; Kanten no suministra dosis. Una ficha contiene el producto, la unidad de dosis (por ejemplo, mililitros por litro de solución), la dosis nominal, el mínimo, el máximo permitido, el diluyente, las instrucciones de seguridad enlazadas a la ficha de datos de seguridad (documento con huella) y la versión.</p>
+<p>La ficha de producto la carga el administrador del tenant desde la ficha técnica del fabricante y la valida; OpskrOn no suministra dosis. Una ficha contiene el producto, la unidad de dosis (por ejemplo, mililitros por litro de solución), la dosis nominal, el mínimo, el máximo permitido, el diluyente, las instrucciones de seguridad enlazadas a la ficha de datos de seguridad (documento con huella) y la versión.</p>
 <p>El operario indica el volumen de solución que va a preparar y la aplicación calcula la cantidad de producto con aritmética decimal. Un ejemplo ilustrativo, sin valor técnico: con una dosis nominal de 20 ml por litro y 10 litros de solución, la cantidad es 200 ml. La pantalla muestra el resultado, el rango permitido y lo lee en voz alta si se pide. Una dosis por debajo del mínimo genera aviso. Una dosis por encima del máximo bloquea el paso y solo un supervisor con permiso puede autorizar una excepción, que queda como evento con su autor. El servidor recalcula con la misma versión de la ficha y marca cualquier diferencia. El evento guarda producto, versión de ficha, volumen, resultado y, si se escanea, el lote. El redondeo y las unidades se fijan por ficha. Elegir la dosis correcta para una superficie o un uso sigue siendo responsabilidad del cliente y su servicio de prevención.</p>
 <h2>7. Trabajos con cualificación obligatoria</h2>
-<p>Una plantilla, un tipo de activo o una zona pueden exigir una o varias cualificaciones. Un ejemplo: la normativa de riesgo eléctrico define al trabajador autorizado como el que el empresario autoriza para ciertos trabajos con riesgo eléctrico y al cualificado como el autorizado con formación acreditada o experiencia certificada de dos años o más, y exige que los trabajos en tensión los hagan trabajadores cualificados y, en alta tensión, que estén autorizados por escrito tras comprobar su capacidad y con un procedimiento definido por escrito <strong>[V, Real Decreto 614/2001, anexos I y III]</strong>. Kanten no decide quién cumple esa definición. El cliente registra la cualificación del trabajador con su documento (que recibe huella SHA-256), su fecha de caducidad y quién la verificó, y L3 comprueba que existe, está vigente y es de un tipo exigido.</p>
+<p>Una plantilla, un tipo de activo o una zona pueden exigir una o varias cualificaciones. Un ejemplo: la normativa de riesgo eléctrico define al trabajador autorizado como el que el empresario autoriza para ciertos trabajos con riesgo eléctrico y al cualificado como el autorizado con formación acreditada o experiencia certificada de dos años o más, y exige que los trabajos en tensión los hagan trabajadores cualificados y, en alta tensión, que estén autorizados por escrito tras comprobar su capacidad y con un procedimiento definido por escrito <strong>[V, Real Decreto 614/2001, anexos I y III]</strong>. OpskrOn no decide quién cumple esa definición. El cliente registra la cualificación del trabajador con su documento (que recibe huella SHA-256), su fecha de caducidad y quién la verificó, y L3 comprueba que existe, está vigente y es de un tipo exigido.</p>
 <p><strong>Dónde bloquea.</strong> En la asignación, en el inicio de ejecución (en línea, por una función del servidor que rechaza la llamada) y en el dispositivo sin red, con la lista de cualificaciones vigentes del propio trabajador descargada. La lista descargada declara hasta cuándo es válida: por defecto 24 horas y, como máximo, el mínimo entre la caducidad más próxima y el tope de plataforma (propuesto 72 horas). Si la caché caduca sin red, el trabajador no puede iniciar nuevos trabajos que exijan cualificación hasta volver a descargarla. Si una cualificación se revoca mientras el trabajador está sin red, el inicio se acepta al sincronizar pero se marca "inválido", se retiene el cierre de la orden y se avisa al supervisor; el hecho queda registrado y el cliente decide.</p>
 <p><strong>Quién registra.</strong> Registrar una cualificación y verificarla son dos acciones de dos personas distintas en los tipos marcados como regulados <strong><span class="b nv">NV</span></strong>. Un trabajador no puede registrar ni verificar las suyas. No hay ninguna opción para saltarse el bloqueo en una orden en curso: la salida es reasignar.</p>
 <h2>8. Conflictos de edición sin red</h2>
@@ -714,7 +714,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 </tbody>
 </table>
-<p><strong>Plantillas estándar versionadas.</strong> Kanten publica un punto de partida: PL-L3-01 correctivo con diagnóstico, PL-L3-02 preventivo con medición, PL-L3-03 trabajo eléctrico con cualificación y paso de seguridad, PL-L3-04 limpieza con producto y dosificación, PL-L3-05 inspección con lista de comprobación y PL-L3-06 cierre sin firma por cliente ausente. Son estructuras: el contenido técnico y los límites de las fichas los redacta y valida el cliente con su servicio de prevención. Una versión nueva no altera las órdenes ya asignadas, y una retirada por seguridad avisa al sincronizar y bloquea el cierre.</p>
+<p><strong>Plantillas estándar versionadas.</strong> OpskrOn publica un punto de partida: PL-L3-01 correctivo con diagnóstico, PL-L3-02 preventivo con medición, PL-L3-03 trabajo eléctrico con cualificación y paso de seguridad, PL-L3-04 limpieza con producto y dosificación, PL-L3-05 inspección con lista de comprobación y PL-L3-06 cierre sin firma por cliente ausente. Son estructuras: el contenido técnico y los límites de las fichas los redacta y valida el cliente con su servicio de prevención. Una versión nueva no altera las órdenes ya asignadas, y una retirada por seguridad avisa al sincronizar y bloquea el cierre.</p>
 <h2>11. Modelos de captura que usa L3</h2>
 <ul>
 <li><strong>A, QR fijo en el activo (G1):</strong> identifica el activo e inicia la orden. Puede fotografiarse y reenviarse; en iPhone es la única opción.</li>
@@ -805,7 +805,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <!-- cliente -->
 <rect x="665" y="45" width="220" height="500" rx="10" fill="#F7FAFA" stroke="#8FA3A6" stroke-width="2"/>
 <text x="678" y="68" font-size="13" font-weight="700" fill="#12262B">Cliente y auditor</text>
-<text x="678" y="83" font-size="9.5">verifican sin fiarse de Kanten</text>
+<text x="678" y="83" font-size="9.5">verifican sin fiarse de OpskrOn</text>
 <rect x="678" y="98" width="194" height="78" rx="6" fill="#fff" stroke="#8FA3A6" stroke-width="1.6"/>
 <text x="688" y="116" font-weight="700" fill="#12262B">Portal de solo lectura</text>
 <text x="688" y="131">actas, incidencias y estado de</text>
@@ -816,7 +816,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <text x="688" y="223">recalcula huellas del PDF, de las</text>
 <text x="688" y="237">fotos y de la cadena; comprueba</text>
 <text x="688" y="251">el sello de tiempo y el digest</text>
-<text x="688" y="265">de la firma. Funciona sin Kanten.</text>
+<text x="688" y="265">de la firma. Funciona sin OpskrOn.</text>
 <rect x="678" y="296" width="194" height="84" rx="6" fill="#fff" stroke="#8FA3A6" stroke-width="1.6"/>
 <text x="688" y="314" font-weight="700" fill="#12262B">Paquete de exportación</text>
 <text x="688" y="329">PDF, carga canónica, fotos,</text>
@@ -1008,7 +1008,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <rect x="465" y="410" width="420" height="68" rx="8" fill="#fff" stroke="#0B7A6F" stroke-width="2"/>
 <text x="476" y="430" font-weight="700" fill="#12262B">9. Verificación independiente</text>
 <text x="476" y="446">El verificador recalcula H, D, la cadena y el sello con el paquete de</text>
-<text x="476" y="460">exportación y sin acceso a Kanten. Comprueba integridad, no autoría.</text>
+<text x="476" y="460">exportación y sin acceso a OpskrOn. Comprueba integridad, no autoría.</text>
 <path d="M115 374 L115 408" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/>
 <path d="M575 374 L575 408" stroke="#12262B" stroke-width="1.8" marker-end="url(#a)"/>
 </g>
@@ -1208,7 +1208,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <p><strong>Máquina de estados.</strong> El servidor mantiene la tabla de transiciones permitidas. Un evento posterior a <code>orden_cerrada</code> solo es admisible si es de tipo <code>correccion_registrada</code>, un comentario o un adjunto anexo, nunca uno que cambie lo ya cerrado.</p>
 <p><strong>Verificación y copias.</strong> La cadena se verifica en pantalla y tras restaurar cualquier copia. La tabla se particiona por mes desde el primer día. Las claves de firma de anclas y de actas se rotan conservando las antiguas para validar evidencias previas.</p>
 <h2>4. Actas firmadas</h2>
-<p>El acta se genera siempre en el servidor, desde la carga canónica reconstruida con los eventos, y nunca desde datos enviados por el cliente. Registra tres huellas: <strong>D</strong>, la de la carga canónica sobre la que firmó el cliente; <strong>H</strong>, la del PDF entregado, y la raíz de la orden. La firma manuscrita se guarda como trazos, solo forma, y su huella va en el evento de firma. El PDF es un objeto inmutable: la ruta incluye su huella y la política del cubo no permite sobrescribir. Rectificar crea la versión 2 y conserva la 1. El verificador recalcula H, D, la cadena y el sello y funciona sin acceso a Kanten (<code>diagramas/flujo_acta_firma.svg</code>). Lo que prueba es integridad y orden; no que la foto sea real, que el firmante sea quien dice ser ni que el trabajo estuviera bien hecho.</p>
+<p>El acta se genera siempre en el servidor, desde la carga canónica reconstruida con los eventos, y nunca desde datos enviados por el cliente. Registra tres huellas: <strong>D</strong>, la de la carga canónica sobre la que firmó el cliente; <strong>H</strong>, la del PDF entregado, y la raíz de la orden. La firma manuscrita se guarda como trazos, solo forma, y su huella va en el evento de firma. El PDF es un objeto inmutable: la ruta incluye su huella y la política del cubo no permite sobrescribir. Rectificar crea la versión 2 y conserva la 1. El verificador recalcula H, D, la cadena y el sello y funciona sin acceso a OpskrOn (<code>diagramas/flujo_acta_firma.svg</code>). Lo que prueba es integridad y orden; no que la foto sea real, que el firmante sea quien dice ser ni que el trabajo estuviera bien hecho.</p>
 <h2>5. Cifrado y huella de manuales y fotos</h2>
 <ul>
 <li><strong>Manual o ficha.</strong> En el servidor, almacén cifrado en reposo por la plataforma, versión inmutable y ruta por tenant. En el dispositivo, cifrado con una clave no exportable. Su huella SHA-256 está en el registro y en un manifiesto firmado por el servidor. El dispositivo la comprueba al descargar y cada vez que abre el documento, y un trabajo periódico del servidor vuelve a calcularla.</li>
@@ -1251,7 +1251,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <td><strong>Saltarse la cualificación</strong>: cuenta ajena, caché sin red, cualificación falsa registrada, administrador cómplice</td>
 <td>Comprobación en asignación, inicio y dispositivo; caché con caducidad; registro y verificación por dos personas en tipos regulados; documento con huella; credencial personal</td>
 <td>Al sincronizar se revalida todo inicio y se marca "cualificación inválida"; informe de altas recientes y de las no verificadas</td>
-<td>Retener el cierre, avisar a supervisor y cliente, revisar las órdenes ejecutadas. Kanten no valida que el título sea auténtico y no evita compartir credenciales</td>
+<td>Retener el cierre, avisar a supervisor y cliente, revisar las órdenes ejecutadas. OpskrOn no valida que el título sea auténtico y no evita compartir credenciales</td>
 </tr>
 <tr>
 <td>AM-L3-04</td>
@@ -1311,10 +1311,10 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 <tr>
 <td>AM-L3-12</td>
-<td><strong>Escalada y abuso de soporte</strong>: un operario edita plantillas, un empleado de Kanten lee fotos</td>
+<td><strong>Escalada y abuso de soporte</strong>: un operario edita plantillas, un empleado de OpskrOn lee fotos</td>
 <td>Mínimo privilegio, funciones por rol, soporte con motivo en el libro y autorización del administrador para fotos y actas</td>
 <td>Auditoría de administración e informe de accesos de soporte</td>
-<td>Revocar y avisar al cliente. El abuso interno de Kanten solo se cubre del todo en G5</td>
+<td>Revocar y avisar al cliente. El abuso interno de OpskrOn solo se cubre del todo en G5</td>
 </tr>
 <tr>
 <td>AM-L3-13</td>
@@ -1340,7 +1340,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tbody>
 </table>
 <h2>7. Datos personales</h2>
-<p>Kanten actúa como encargado y el cliente como responsable, con contrato de encargo y lista de subencargados (<code>06_legal_y_datos.md</code>). L3 aplica el mínimo de datos.</p>
+<p>OpskrOn actúa como encargado y el cliente como responsable, con contrato de encargo y lista de subencargados (<code>06_legal_y_datos.md</code>). L3 aplica el mínimo de datos.</p>
 <ul>
 <li><strong>Identificación del trabajador y su dispositivo:</strong> para asignar y atribuir eventos. Identificador interno en los eventos y nombre en tabla aparte. El cliente final solo lo ve si el tenant lo decide.</li>
 <li><strong>Posición:</strong> solo en el evento y con su precisión, sin seguimiento continuo y sin posición en los metadatos de las fotos.</li>
@@ -1353,7 +1353,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <h2>8. Auditoría</h2>
 <p>El registro de administración es de solo inserción y guarda: publicación y retirada de reglas y plantillas con su vista previa de impacto, cambios de roles, altas y verificaciones de cualificaciones, cambios de fichas de producto, publicación de manuales con sus aprobadores, altas y revocaciones de dispositivos, asignaciones masivas, exportaciones y todo acceso de soporte con su motivo. El administrador y el auditor temporal pueden consultarlo; el SuperAdmin solo en el ámbito de soporte autorizado. Un informe de anomalías de uso cubre cierres sin firma, correcciones por autor, altas de cualificación recientes, reasignaciones tardías y accesos de soporte.</p>
 <h2>9. Retención</h2>
-<p>La retención es del cliente como responsable. Kanten ofrece valores por defecto, que un abogado debe revisar y que el administrador puede acortar o ampliar dentro del marco legal. Como orientación, las acciones personales sin plazo especial prescriben a los cinco años desde que puede exigirse la obligación <strong>[V, Código Civil, artículo 1964.2, texto de la Ley 42/2015]</strong>; no es un mandato de conservación.</p>
+<p>La retención es del cliente como responsable. OpskrOn ofrece valores por defecto, que un abogado debe revisar y que el administrador puede acortar o ampliar dentro del marco legal. Como orientación, las acciones personales sin plazo especial prescriben a los cinco años desde que puede exigirse la obligación <strong>[V, Código Civil, artículo 1964.2, texto de la Ley 42/2015]</strong>; no es un mandato de conservación.</p>
 <table>
 <thead>
 <tr>
@@ -1400,7 +1400,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <ol start="0">
 <li><strong>Cualificación</strong> (comercial con operaciones): encaje por los ejes E01 a E17 del marco y clasificación simple, compleja o combinada.</li>
 <li><strong>Contrato</strong> (dirección y abogado): términos de servicio, contrato de encargo, política de uso aceptable, garantía y soporte, con la aceptación registrada por tenant.</li>
-<li><strong>Alta del tenant</strong> (operaciones de Kanten): empresas, sedes, zonas, roles y módulos por flag.</li>
+<li><strong>Alta del tenant</strong> (operaciones de OpskrOn): empresas, sedes, zonas, roles y módulos por flag.</li>
 <li><strong>Activos</strong> (cliente con apoyo): importación y etiquetas QR.</li>
 <li><strong>Plantillas y reglas</strong> (administrador del cliente): adopción de las estándar y adaptación con prevención.</li>
 <li><strong>Cualificaciones y manuales</strong> (administrador y prevención): carga, huellas y verificación.</li>
@@ -1411,7 +1411,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <li><strong>Despliegue</strong> del resto de sedes por lotes.</li>
 </ol>
 <h2>2. Alta del cliente</h2>
-<p>Antes de crear datos, se cierran: los términos de servicio, que establecen que Kanten es proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal del trabajo es del cliente (<code>CLAUDE.md</code>, sección 6); el contrato de encargo del tratamiento con anexo de seguridad, subencargados y plazo de aviso de brecha; el kit de evaluación de impacto para el cliente y la información previa a trabajadores, que se reutilizan de L1; y una política de uso aceptable que incluya no fotografiar personas ni objetos personales, no compartir credenciales y no usar L3 para trabajo sin alta. Kanten no escribe esos textos en este paquete.</p>
+<p>Antes de crear datos, se cierran: los términos de servicio, que establecen que OpskrOn es proveedor de herramientas de trazabilidad y que la responsabilidad laboral y legal del trabajo es del cliente (<code>CLAUDE.md</code>, sección 6); el contrato de encargo del tratamiento con anexo de seguridad, subencargados y plazo de aviso de brecha; el kit de evaluación de impacto para el cliente y la información previa a trabajadores, que se reutilizan de L1; y una política de uso aceptable que incluya no fotografiar personas ni objetos personales, no compartir credenciales y no usar L3 para trabajo sin alta. OpskrOn no escribe esos textos en este paquete.</p>
 <p>El tenant se crea con el módulo L3 activado por flag. El administrador del cliente recibe una invitación y registra su passkey. Se configuran empresas (si hay subcontratas), sedes y zonas, y los roles. En operaciones multiempresa se decide antes de importar nada si habrá un tenant con empresas hijas o tenants federados (decisión abierta 6), porque no se puede cambiar después sin migrar datos.</p>
 <h2>3. Carga de activos</h2>
 <p>La plantilla de importación es un CSV con una fila por activo: identificador del cliente, nombre, sede, zona, activo padre, categoría, número de serie, fabricante, modelo, criticidad, plantilla de mantenimiento asociada y observaciones. La importación valida, antes de guardar: sede y zona existentes, jerarquía sin ciclos, identificadores del cliente sin duplicados y campos obligatorios. Muestra un informe de errores por fila y no guarda nada si el tenant elige "todo o nada". Cada activo recibe un identificador opaco aleatorio que es el que aparece en el QR, de modo que el código no revela nombre, sede ni cliente y solo resuelve para un usuario autenticado con alcance. Una hoja imprimible por sede reúne los QR con el nombre del activo y la zona.</p>
@@ -1429,9 +1429,9 @@ td.id, td:first-child code { white-space: nowrap; }
 <li><strong>Herramienta de provisión:</strong> el tipo de etiqueta pasa de entrada, salida y ronda a incluir "activo" (propuesta), vinculado al identificador del activo y con la lista de activos del lote.</li>
 <li><strong>Respaldo:</strong> un QR resistente junto a la placa, porque el iPhone no lee NFC desde el cliente web (un contenedor nativo lo resolvería) y una placa dañada no debe parar el trabajo.</li>
 </ul>
-<p>Del chip importa lo verificado: UID de 7 bytes, contador de 24 bits y uno solo por chip, MAC truncado a 8 bytes, clave de fábrica de ceros, y contador que al llegar a su máximo deja de permitir lecturas sin autenticar <strong>[V, informe G]</strong>. La verificación la hace el servidor, la herramienta de Kanten es la única que escribe claves y no se usan aplicaciones de terceros. Una etiqueta no se reasigna a otro activo: sustituir un equipo exige revocarla y provisionar otra, para no mezclar historiales. Cada instalación se cierra con una foto del punto con la placa colocada, enlazada al registro, y una prueba de lectura con el dispositivo de un operario real. Sin foto, el alta no se cierra.</p>
+<p>Del chip importa lo verificado: UID de 7 bytes, contador de 24 bits y uno solo por chip, MAC truncado a 8 bytes, clave de fábrica de ceros, y contador que al llegar a su máximo deja de permitir lecturas sin autenticar <strong>[V, informe G]</strong>. La verificación la hace el servidor, la herramienta de OpskrOn es la única que escribe claves y no se usan aplicaciones de terceros. Una etiqueta no se reasigna a otro activo: sustituir un equipo exige revocarla y provisionar otra, para no mezclar historiales. Cada instalación se cierra con una foto del punto con la placa colocada, enlazada al registro, y una prueba de lectura con el dispositivo de un operario real. Sin foto, el alta no se cierra.</p>
 <h2>6. Formación</h2>
-<p>Kanten forma en el uso de la herramienta y no sustituye a la formación preventiva que el empresario debe dar a cada trabajador <strong>[V, Ley 31/1995, artículo 19]</strong>. Propuesta <strong><span class="b nv">NV</span></strong>: el operario hace una práctica de unos 60 minutos con una orden de ensayo (descarga, identificar activo, tarjeta única, foto de seguridad, dosificación, incidencia, firma, qué hacer sin red y ante un conflicto) y recibe una tarjeta de bolsillo; el supervisor, una sesión de unos 90 minutos sobre revisión, conflictos, cierres sin firma y puente de cuadrilla; el dispatcher y el administrador, sesiones prácticas con acompañamiento en las primeras semanas; y el encargado del cliente, una guía de una página sobre qué firma. La evaluación es completar una orden de ensayo sin ayuda, y se registra quién se formó y cuándo.</p>
+<p>OpskrOn forma en el uso de la herramienta y no sustituye a la formación preventiva que el empresario debe dar a cada trabajador <strong>[V, Ley 31/1995, artículo 19]</strong>. Propuesta <strong><span class="b nv">NV</span></strong>: el operario hace una práctica de unos 60 minutos con una orden de ensayo (descarga, identificar activo, tarjeta única, foto de seguridad, dosificación, incidencia, firma, qué hacer sin red y ante un conflicto) y recibe una tarjeta de bolsillo; el supervisor, una sesión de unos 90 minutos sobre revisión, conflictos, cierres sin firma y puente de cuadrilla; el dispatcher y el administrador, sesiones prácticas con acompañamiento en las primeras semanas; y el encargado del cliente, una guía de una página sobre qué firma. La evaluación es completar una orden de ensayo sin ayuda, y se registra quién se formó y cuándo.</p>
 <h2>7. Soporte e incidencias</h2>
 <p>Los niveles de soporte, la reposición y la garantía siguen la estructura del paquete del modelo C (documento 04, apartado C), con plazos <strong>por definir</strong>. Severidades propuestas: <strong>S1</strong>, acceso cruzado entre tenants, acta con huella que no verifica, cualificación que bloquea a todos los trabajadores de un cliente o eventos perdidos, con atención inmediata y aviso al cliente en menos de 24 horas si hay brecha <strong>[R, plan]</strong>; <strong>S2</strong>, un centro no puede iniciar o cerrar órdenes, fotos que no suben o manual bloqueado; <strong>S3</strong>, conflictos sin resolver, lectura intermitente de etiquetas o ficha dudosa; <strong>S4</strong>, consultas y mejoras.</p>
 <table>
@@ -1478,13 +1478,13 @@ td.id, td:first-child code { white-space: nowrap; }
 <p>Cada incidencia tiene registro con tenant, gravedad, evidencia y cierre. Un soporte que necesite ver datos de negocio abre un acceso con motivo que queda en el libro.</p>
 <h2>8. Ciclo de vida de equipos y etiquetas</h2>
 <p><strong>Equipos.</strong> Móviles, tabletas de firma y PDA pasan por los estados en stock, entregado, activo, en reparación, revocado y retirado. El alta registra la clave pública y el titular; la baja revoca la clave y ordena el borrado local, y si el equipo es alquilado se recoge con acta y borrado certificado. Un equipo perdido se revoca de inmediato (Kill Switch). Residuos, garantía y custodia siguen el paquete del modelo C, pendientes de abogado.</p>
-<p><strong>Etiquetas.</strong> Estados: reserva, activa, revocada y retirada. Una de repuesto se provisiona con antelación y se activa sin provisión en campo. El responsable del centro comprueba cada mes que está en su sitio, limpia, con un toque de prueba; las revisiones trimestral, semestral y anual del paquete del modelo C se adaptan a equipos con desgaste <strong><span class="b nv">NV</span></strong>. Kanten vigila etiquetas sin lecturas durante varios días en un activo en servicio y las que acumulan lecturas rechazadas, y las trata como posible daño o manipulación. Hasta que NXP aclare si los incrementos del contador cuentan como ciclos de escritura, el horizonte prudente es de 200.000 lecturas <strong>[R, informe G]</strong>, y en activos de uso muy intensivo conviene prever la sustitución. Las plantillas y manuales retirados por seguridad avisan al sincronizar, y las claves de firma se rotan conservando las antiguas.</p>
+<p><strong>Etiquetas.</strong> Estados: reserva, activa, revocada y retirada. Una de repuesto se provisiona con antelación y se activa sin provisión en campo. El responsable del centro comprueba cada mes que está en su sitio, limpia, con un toque de prueba; las revisiones trimestral, semestral y anual del paquete del modelo C se adaptan a equipos con desgaste <strong><span class="b nv">NV</span></strong>. OpskrOn vigila etiquetas sin lecturas durante varios días en un activo en servicio y las que acumulan lecturas rechazadas, y las trata como posible daño o manipulación. Hasta que NXP aclare si los incrementos del contador cuentan como ciclos de escritura, el horizonte prudente es de 200.000 lecturas <strong>[R, informe G]</strong>, y en activos de uso muy intensivo conviene prever la sustitución. Las plantillas y manuales retirados por seguridad avisan al sincronizar, y las claves de firma se rotan conservando las antiguas.</p>
 <h2>9. Plan de salida</h2>
 <p>La baja de un cliente es un proceso definido en el contrato:</p>
 <ol>
 <li><strong>Aviso y congelación.</strong> Se suspenden nuevas órdenes y se fija una fecha de salida.</li>
 <li><strong>Exportación.</strong> El cliente recibe, en formatos abiertos, sus activos, plantillas, reglas, cualificaciones, órdenes, actas PDF, fotos, huellas, la prueba de cadena, los sellos de tiempo y el verificador de hashes. Un cliente que migra a otro sistema tiene CSV y JSON de activos, plantillas y órdenes.</li>
-<li><strong>Verificación.</strong> El cliente comprueba el paquete con el verificador, sin Kanten.</li>
+<li><strong>Verificación.</strong> El cliente comprueba el paquete con el verificador, sin OpskrOn.</li>
 <li><strong>Revocación.</strong> Se revocan todos los dispositivos y etiquetas, con borrado local ordenado, y se cierran los accesos.</li>
 <li><strong>Custodia.</strong> Un periodo de solo lectura hasta cumplir el plazo que el cliente haya fijado o hasta la entrega documentada.</li>
 <li><strong>Borrado.</strong> Se borran los datos personales y los objetos (borrado criptográfico si aplica) y se conservan solo hashes y metadatos sin datos personales cuando el cliente lo pida, para que la cadena siga siendo verificable. Se expide un certificado de borrado.</li>
@@ -1618,7 +1618,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <tr>
 <td>L3-F-16</td>
 <td>Exportar el paquete y verificarlo con el verificador</td>
-<td>Huellas, cadena y sello confirmados sin acceso a Kanten</td>
+<td>Huellas, cadena y sello confirmados sin acceso a OpskrOn</td>
 <td></td>
 <td>P1</td>
 </tr>
@@ -2564,7 +2564,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 </tbody>
 </table>
-<p><strong>8.6 Aceptación del piloto.</strong> Para cada CA-L3-01 a CA-L3-15: resultado medido, umbral, cumple (sí o no) y observaciones. Después: número de hallazgos "No detecta"; acta de riesgos aceptados (sí o no); decisión (pasa, pasa con condiciones, no pasa); nombre y firma del responsable técnico y del responsable de producto; fecha.</p></section><section class="part"><p class="note">Parte 6</p><h1>L3, legal y datos</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Este documento solo marca y resume, con su fuente, los puntos legales que afectan a L3. No es asesoramiento jurídico ni concluye qué debe hacer ningún cliente ni Kanten. Cada fila indica qué dice la fuente, si se leyó <span class="b v">V</span>, si procede de otro documento o de una fuente secundaria <span class="b r">R</span> o si no se pudo contrastar <span class="b nv">NV</span>, y qué dato de producto toca. Los textos del BOE se leyeron el 21 de noviembre de 2026 en la versión del diario oficial; las consolidadas pueden incluir modificaciones posteriores que no se compararon.</p>
+<p><strong>8.6 Aceptación del piloto.</strong> Para cada CA-L3-01 a CA-L3-15: resultado medido, umbral, cumple (sí o no) y observaciones. Después: número de hallazgos "No detecta"; acta de riesgos aceptados (sí o no); decisión (pasa, pasa con condiciones, no pasa); nombre y firma del responsable técnico y del responsable de producto; fecha.</p></section><section class="part"><p class="note">Parte 6</p><h1>L3, legal y datos</h1><p class="note"></p><p>Versión 0.2, 24 de noviembre de 2026. Este documento solo marca y resume, con su fuente, los puntos legales que afectan a L3. No es asesoramiento jurídico ni concluye qué debe hacer ningún cliente ni OpskrOn. Cada fila indica qué dice la fuente, si se leyó <span class="b v">V</span>, si procede de otro documento o de una fuente secundaria <span class="b r">R</span> o si no se pudo contrastar <span class="b nv">NV</span>, y qué dato de producto toca. Los textos del BOE se leyeron el 21 de noviembre de 2026 en la versión del diario oficial; las consolidadas pueden incluir modificaciones posteriores que no se compararon.</p>
 <h2>1. Protección de datos</h2>
 <table>
 <thead>
@@ -2579,7 +2579,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <tbody>
 <tr>
 <td>Papeles, conservación y supresión</td>
-<td>El cliente es responsable y Kanten encargado, con contrato y subencargados; se conserva el tiempo necesario y se suprime cuando procede</td>
+<td>El cliente es responsable y OpskrOn encargado, con contrato y subencargados; se conserva el tiempo necesario y se suprime cuando procede</td>
 <td>Reglamento (UE) 2016/679, artículos 5, 17, 28 y 32, citados en el plan; texto no abierto</td>
 <td>NV</td>
 <td>Contrato de encargo y retención por categoría</td>

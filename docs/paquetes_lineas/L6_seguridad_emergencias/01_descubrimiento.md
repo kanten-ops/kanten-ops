@@ -15,7 +15,7 @@ La red de la sesión permite hosts limitados. Pude leer directamente el BOE, los
 
 Todos los datos de esta tabla son **R**. Sirven para saber qué espera un cliente que ya conoce el mercado, no para copiar nada.
 
-| Referencia | Tipo | Funciones que se observan | Lo que enseña a Kanten |
+| Referencia | Tipo | Funciones que se observan | Lo que enseña a OpskrOn |
 |---|---|---|---|
 | Blackline Safety, familia G7 y Loner | Dispositivo dedicado con red celular y opción de satélite, monitorización en nube | Caída, falta de movimiento, check in perdido, SOS con pestillo, texto bidireccional. Temporizador de check in configurable de 30 a 180 minutos según una ficha de distribuidor | Un dispositivo dedicado resuelve la detección y el fallo de cobertura de un modo que una PWA no puede. También vende una aplicación móvil para riesgo menor, lo que sugiere dos niveles de producto |
 | OK Alone | Aplicación móvil de check in | Permite acortar el siguiente check in; avisa de check in perdidos por correo, llamada y SMS, solos o combinados | El patrón de «acortar el próximo plazo» es útil cuando el trabajo cambia de riesgo durante la jornada |
@@ -25,15 +25,15 @@ Todos los datos de esta tabla son **R**. Sirven para saber qué espera un client
 | Tracmi (hombre muerto para trabajadores solitarios, prensa española) | Dispositivo comercial en España | Funciones de hombre muerto | Existe oferta española. Sin más datos |
 | Peoplesafe y SoloProtect | Proveedores británicos de servicios de trabajador solitario | Aparecen en explicaciones de BS 8484. No se pudo leer qué ofrecen | **NV**: no se describen sus funciones |
 
-La conclusión de mercado es doble. Un producto que solo vigila inactividad con una app está bien cubierto y a precios bajos por varias empresas. Un producto con detección de caída o central de monitorización viene casi siempre con dispositivo dedicado y con una central acreditada detrás. Kanten no tiene ventaja en ninguno de los dos. Su diferencia posible es la **evidencia inmutable de lo que ocurrió** y el encaje con presencia, órdenes y turnos del mismo tenant. Eso explica por qué L6 se documenta pero no se empuja.
+La conclusión de mercado es doble. Un producto que solo vigila inactividad con una app está bien cubierto y a precios bajos por varias empresas. Un producto con detección de caída o central de monitorización viene casi siempre con dispositivo dedicado y con una central acreditada detrás. OpskrOn no tiene ventaja en ninguno de los dos. Su diferencia posible es la **evidencia inmutable de lo que ocurrió** y el encaje con presencia, órdenes y turnos del mismo tenant. Eso explica por qué L6 se documenta pero no se empuja.
 
 ## 3. Normas de referencia
 
-| Norma | Qué es | Estado de lectura | Uso en Kanten |
+| Norma | Qué es | Estado de lectura | Uso en OpskrOn |
 |---|---|---|---|
 | BS 8484:2022, código de práctica para servicios de dispositivos de trabajador solitario | Norma británica. La edición de 2022 saca de su ámbito los requisitos de monitorización de centrales, que pasan a BS 9518 **[R, resúmenes de NSI y BSI]** | No leída. Hosts bloqueados | Referencia conceptual de qué significa «servicio de trabajador solitario». No se afirma conformidad con ella ni se adopta. Es una norma del Reino Unido |
 | BS 9518, procesamiento de señales de alarma por una central | Complementa a EN 50518 **[R]** | No leída | Solo para el diseño de requisitos si algún día hay central de terceros |
-| EN 50518:2019+A1:2023, centros de monitorización y recepción de alarmas | Define dos categorías de centro receptor **[R]** | No leída | Criterio para elegir una central de terceros, no para Kanten |
+| EN 50518:2019+A1:2023, centros de monitorización y recepción de alarmas | Define dos categorías de centro receptor **[R]** | No leída | Criterio para elegir una central de terceros, no para OpskrOn |
 | Cifra de «30 segundos» para conectar con una central | Atribuida a BS 8484 por un proveedor **[R, no confirmada en la norma]** | No verificable | **NV**. No se usa como objetivo |
 | BS 7858, selección de personal | Citada por un proveedor para el personal de servicio **[R]** | No leída | Se anota como pregunta para una central de terceros |
 
@@ -44,7 +44,7 @@ No encontré una norma española equivalente leída en fuente oficial. La búsqu
 | Proyecto | Qué es | Licencia leída | Decisión |
 |---|---|---|---|
 | `adamdecaf/deadcheck` | Interruptor de hombre muerto automático que usa servicios externos para el disparo final, de modo que la alerta sale aunque caiga la infraestructura propia **[R, descripción del resultado de búsqueda]** | Apache-2.0 **[V, `LICENSE` en la rama principal]** | **Estudiar y reimplementar la idea.** El principio de que el vigilante no puede depender de la disponibilidad del sistema vigilado se aplica al guardián externo de L6. No se incorpora su código porque es una herramienta general de un solo mantenedor y no entiende de tenants, RLS ni libro de eventos |
-| `circa10a/dead-mans-switch` | Aplicación autoalojada con interfaz, API y CLI que envía mensajes por varios proveedores si no se reinicia un temporizador **[R]** | MIT **[V, `LICENSE`, 2026]** | **Estudiar.** Es el modelo de datos más cercano (temporizadores, reinicio, proveedores). No se adopta como núcleo: Kanten necesita plazos dentro de Postgres con aislamiento por tenant y eventos encadenados |
+| `circa10a/dead-mans-switch` | Aplicación autoalojada con interfaz, API y CLI que envía mensajes por varios proveedores si no se reinicia un temporizador **[R]** | MIT **[V, `LICENSE`, 2026]** | **Estudiar.** Es el modelo de datos más cercano (temporizadores, reinicio, proveedores). No se adopta como núcleo: OpskrOn necesita plazos dentro de Postgres con aislamiento por tenant y eventos encadenados |
 | Traccar (servidor) | Plataforma abierta de seguimiento GPS con soporte de más de 200 protocolos **[V, README]** | Apache-2.0 **[V, `LICENSE.txt`]** | **Descartar para L6.** Es seguimiento continuo, que el plan descarta como decisión de producto, y añade un servicio Java más que operar. Podría reconsiderarse solo si se integra un pulsador de tercero que ya hable uno de sus protocolos |
 | LastSignal, Gone Man's Switch | Interruptores de hombre muerto de uso personal **[R]** | **NV** | No se usan |
 | Aplicaciones de trabajador solitario abiertas | No se encontró ninguna madura con cadena de escalado **[R]** | n/a | Confirma que hay que construir la cadena |
@@ -66,7 +66,7 @@ No se incorpora código AGPL, GPL ni BSL. Ninguno de los proyectos revisados lo 
 
 ## 6. Qué no existe y hay que construir
 
-1. **El plazo vivo en el servidor** como mecanismo central (sesión, vencimiento, prórroga por confirmación), integrado con el libro de eventos de Kanten.
+1. **El plazo vivo en el servidor** como mecanismo central (sesión, vencimiento, prórroga por confirmación), integrado con el libro de eventos de OpskrOn.
 2. **La cadena de escalado versionada y configurable en tres niveles** con acuse por persona y no por entrega.
 3. **El canario de extremo a extremo** que prueba periódicamente cada canal hasta un dispositivo propio y alimenta el estado de protección que ve el trabajador.
 4. **La comprobación previa** que impide iniciar una sesión si el dispositivo, los permisos o la cadena no están sanos.

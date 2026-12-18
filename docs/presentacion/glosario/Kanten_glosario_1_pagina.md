@@ -1,4 +1,4 @@
-# Glosario de Kanten en una página
+# Glosario de OpskrOn en una página
 
 ## Palabras del trabajo de campo
 
@@ -14,14 +14,14 @@
 * **Sede o centro.** Cada lugar de trabajo de un cliente.
 * **Pase temporal.** Acceso por horas para quien cubre a otro con urgencia, con quién lo autorizó anotado.
 
-## Lo que ofrece Kanten
+## Lo que ofrece OpskrOn
 
 * **Línea (L1 a L6).** Cada servicio que se vende: presencia y jornada, rondas, órdenes y mantenimiento, turnos, visitantes y seguridad.
 * **Modelo de captura (A a H).** La manera de obtener la prueba: QR fijo, QR que cambia, placa NFC con móvil, terminal con tarjeta, ancla local, señales externas, puente de cuadrilla y terminal rugerizado.
 * **Nivel de garantía (G1 a G5).** Cuánta confianza da un registro según cómo se obtuvo. Cuanto más alto, más difícil de falsear.
 * **Evidencia.** Conjunto de datos que prueba que algo ocurrió.
 * **Informe de presencia.** Documento que resume quién estuvo, cuándo y con qué nivel de garantía.
-* **Cliente o tenant.** Cada empresa que usa Kanten, con sus datos separados de las demás.
+* **Cliente o tenant.** Cada empresa que usa OpskrOn, con sus datos separados de las demás.
 * **Política.** Reglas que configura el cliente: métodos aceptados, pausas y avisos.
 * **Piloto.** Prueba real con pocos clientes antes de vender de forma general.
 
@@ -39,7 +39,7 @@
 * **Contenedor nativo.** Aplicación instalada en el móvil. Permite lo que una PWA no puede, como atestar el dispositivo.
 * **Atestación de dispositivo.** Comprobación de que el móvil es genuino y no está manipulado.
 * **Modo kiosco y MDM.** Bloquear un dispositivo a una sola aplicación y gestionar muchos a distancia.
-* **Biometría.** Huella o rostro. Kanten no la usa por defecto.
+* **Biometría.** Huella o rostro. OpskrOn no la usa por defecto.
 * **API y exportación.** Conexión con otros programas, por ejemplo con la nómina del cliente.
 * **Aislamiento entre clientes.** Regla de la base de datos que impide ver datos de otro cliente.
 * **SaaS.** Software que se alquila por internet.

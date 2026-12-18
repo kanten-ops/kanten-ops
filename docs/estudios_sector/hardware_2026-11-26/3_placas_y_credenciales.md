@@ -74,7 +74,7 @@ Lo que sé, con su marca:
 3. **IK (impacto)**: ningún resultado menciona IK. Los soportes antivandálicos (carcasas metálicas, remaches, abrazaderas) no se han localizado. Habrá que buscar fabricantes de carcasas de checkpoint o diseñar un soporte propio.
 4. **Resistencia UV**: no declarada en ninguna fuente leída.
 5. **TagTamper en volumen**: NXP lo describe como «sampling now with select customers». Hay que verificar disponibilidad real, plazos y MOQ con los convertidores (Identiv, rfidlabel.com, GoToTags).
-6. **Claves de fábrica frente a configurables**: la fuente leída no dice con qué claves se entrega ningún producto. Es el punto más importante para Kanten (la clave debe ser del cliente o de Kanten, nunca la de fábrica). Pregunta obligatoria a cada proveedor: ¿se entrega con claves de fábrica 00..00? ¿pueden cargar claves derivadas de un maestro nuestro sin que las vea su personal? ¿tiene el servicio certificación de seguridad (p. ej. ISO 27001)?
+6. **Claves de fábrica frente a configurables**: la fuente leída no dice con qué claves se entrega ningún producto. Es el punto más importante para OpskrOn (la clave debe ser del cliente o de OpskrOn, nunca la de fábrica). Pregunta obligatoria a cada proveedor: ¿se entrega con claves de fábrica 00..00? ¿pueden cargar claves derivadas de un maestro nuestro sin que las vea su personal? ¿tiene el servicio certificación de seguridad (p. ej. ISO 27001)?
 7. **Declaración de conformidad (RoHS, REACH, RED/CE)**: no encontrada para ningún producto.
 8. **SEOS**: no se abrió ninguna fuente. Su licenciamiento pasa por HID y es un ecosistema cerrado; hace falta contacto comercial.
 9. **Precios de DESFire EV3**: el precio de IDCOLOR agrupa EV1-EV3 sin desglosar; no hay precio EV3 firme.
