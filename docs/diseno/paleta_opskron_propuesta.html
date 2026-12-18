@@ -1,0 +1,68 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Propuesta de paleta OpskrOn</title>
+<style>
+:root{--verde:#459A0F;--verde-2:#56A647;--lima:#EDFE00;--tinta:#1D1D1B;--verde-texto:#2F6B08;--blanco:#fff;--gris-50:#F6F7F4;--gris-100:#ECEEE8;--gris-500:#5E625A;--tinta-2:#0F0F0E;
+--degradado:linear-gradient(90deg,var(--lima),var(--verde-2) 55%,var(--verde))}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--tinta);background:var(--blanco)}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:center;padding:18px}
+.pill{display:flex;gap:28px;align-items:center;background:var(--tinta);color:#fff;padding:8px 8px 8px 22px;border-radius:99px;font-size:15px}
+.pill b{font-weight:700;letter-spacing:-.02em;font-size:20px}.pill a{color:#d9dbd3}
+.btn{display:inline-block;padding:2px;border-radius:99px;background:var(--degradado)}
+.btn span{display:block;background:var(--tinta-2);color:#fff;padding:12px 28px;border-radius:99px;font-weight:600;font-size:15px}
+.btn.claro{background:#fff;border:1px solid var(--gris-100)}.btn.claro span{background:#fff;color:var(--tinta)}
+.sm{background:#fff;color:var(--tinta);padding:10px 22px;border-radius:99px;font-weight:600}
+.hero{text-align:center;padding:56px 0 40px}
+.eti{display:inline-flex;gap:8px;align-items:center;background:var(--gris-100);border-radius:99px;padding:4px 14px 4px 4px;font-size:13px;color:var(--gris-500)}
+.eti i{font-style:normal;background:#fff;border-radius:99px;padding:3px 10px;color:var(--verde-texto);font-weight:600}
+h1{font-size:64px;line-height:1.05;letter-spacing:-.035em;margin:22px 0 10px;font-weight:600}
+.res{display:inline-block;padding:3px;border-radius:26px;background:var(--degradado)}
+.res b{display:block;background:linear-gradient(#1D1D1B,#000);color:#fff;padding:2px 22px 6px;border-radius:23px;font-weight:600}
+.res em{font-style:normal;background:var(--degradado);-webkit-background-clip:text;color:transparent}
+.lead{color:var(--gris-500);font-size:20px;max-width:560px;margin:16px auto 28px}
+.acc{display:flex;gap:14px;justify-content:center}
+.banda{margin:36px 16px;border-radius:22px;padding:4px;background:linear-gradient(135deg,var(--lima),var(--verde))}
+.banda>div{background:var(--tinta-2);border-radius:19px;padding:56px 40px;position:relative;overflow:hidden}
+.banda>div:before{content:"";position:absolute;left:-120px;top:-160px;width:420px;height:420px;border-radius:50%;background:var(--verde);opacity:.28;filter:blur(90px)}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.card{background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card h3{margin:0;font-size:15px}.fila{display:flex;justify-content:space-between;align-items:center;background:var(--gris-50);border-radius:10px;padding:10px 12px;font-size:14px}
+.fila small{display:block;color:var(--gris-500)}.ok{color:var(--verde-texto);font-weight:700}
+.tit{background:var(--tinta);color:#fff;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.punto{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lima);margin-right:8px}
+.planes{padding:60px 0}.planes h2{text-align:center;font-size:48px;letter-spacing:-.03em;margin:0 0 26px;font-weight:600}
+.tog{display:flex;justify-content:center;gap:12px;align-items:center;color:var(--gris-500);font-size:14px;margin-bottom:28px}
+.sw{width:46px;height:24px;border-radius:99px;background:var(--verde);position:relative}.sw:after{content:"";position:absolute;right:4px;top:4px;width:16px;height:16px;border-radius:50%;background:#fff}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:var(--gris-100);border-radius:24px;padding:34px 28px}.plan .n{color:var(--gris-500);font-weight:500}
+.plan .p{font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1;margin:12px 0 6px}.plan .p small{font-size:14px;color:var(--gris-500);font-weight:500}
+.plan ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;font-size:14px;font-weight:500}
+.plan li:before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--verde);margin-right:10px;vertical-align:-3px}
+.dest{padding:3px;border-radius:27px;background:var(--degradado);position:relative}
+.dest .in{background:#000;color:#fff;border-radius:24px;padding:34px 28px;height:100%}.dest .n{color:#fff}.dest .p small{color:#c9cbc3}
+.dest .ins{position:absolute;top:-14px;right:22px;background:var(--tinta);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid #ffffff22}
+.dest li:before{background:var(--lima)}
+.paleta{display:flex;gap:10px;padding:20px 0 50px;flex-wrap:wrap}.sw2{width:150px;border-radius:12px;overflow:hidden;border:1px solid var(--gris-100);font-size:12px}.sw2 div{height:64px}.sw2 p{margin:0;padding:8px 10px}
+</style>
+<nav><div class="pill"><b>OpskrOn</b><a>Producto</a><a>Precios</a><a>Módulos</a><span class="sm">Pedir demostración</span></div></nav>
+<section class="hero w"><span class="eti"><i>Nuevo</i>Fichaje, partes y evidencia para equipos de campo</span>
+<h1>Cada turno, con su registro.<br>OpskrOn <span class="res"><b><em>demuestra</em> presencia.</b></span></h1>
+<p class="lead">Control horario, cuadrantes y partes de visita que funcionan sin cobertura y dejan una prueba que nadie puede alterar.</p>
+<div class="acc"><a class="btn"><span>Pedir demostración</span></a><a class="btn claro"><span>Ver cómo funciona</span></a></div></section>
+<section class="banda"><div><div class="tres">
+<div class="card"><h3>1 · Fichar</h3><div class="fila"><span>Placa NFC<small>Sede Norte, 07:58</small></span><span class="ok">✓</span></div><div class="fila"><span>Sin cobertura<small>Se guarda y se envía luego</small></span><span class="ok">✓</span></div></div>
+<div class="card"><h3>2 · Registrar</h3><div class="tit"><span><i class="punto"></i>Cadena de huellas</span><span>SHA-256</span></div><div class="fila"><span>Evento 4.218<small>Encadenado al anterior</small></span><span class="ok">✓</span></div></div>
+<div class="card"><h3>3 · Demostrar</h3><div class="fila"><span>Acta de visita<small>Firmada por el cliente</small></span><span class="ok">✓</span></div><div class="fila"><span>Verificador público<small>Cualquiera puede comprobarla</small></span><span class="ok">✓</span></div></div>
+</div></div></section>
+<section class="planes w"><h2>Precios por trabajador</h2><div class="tog"><span>Mensual</span><span class="sw"></span><span>Anual, 10 meses de 12</span></div>
+<div class="g3">
+<div class="plan"><div class="n">Esencial</div><div class="p">1,49 €<small> /trabajador/mes</small></div><div style="color:var(--gris-500);font-size:14px">Gratis hasta 5 trabajadores</div><ul><li>Fichaje y pausas<li>Asistente sobre manuales<li>Funciona sin cobertura</ul></div>
+<div class="dest"><span class="ins">★ Más elegido</span><div class="in plan" style="background:#000"><div class="n">Profesional</div><div class="p">3,20 €<small> /trabajador/mes</small></div><div style="color:#c9cbc3;font-size:14px">Todo lo de Esencial</div><ul><li>Cuadrantes<li>Ausencias<li>Nómina y firma</ul></div></div>
+<div class="plan"><div class="n">Completo</div><div class="p">5,20 €<small> /trabajador/mes</small></div><div style="color:var(--gris-500);font-size:14px">Todo lo de Profesional</div><ul><li>Rondas y activos<li>Partes de visita<li>Rentabilidad por cliente</ul></div>
+</div>
+<div class="paleta">
+<div class="sw2"><div style="background:#459A0F"></div><p><b>Verde</b> #459A0F<br>relleno y gráficos</p></div>
+<div class="sw2"><div style="background:#56A647"></div><p><b>Verde 2</b> #56A647<br>degradados</p></div>
+<div class="sw2"><div style="background:#EDFE00"></div><p><b>Lima</b> #EDFE00<br>solo sobre oscuro</p></div>
+<div class="sw2"><div style="background:#1D1D1B"></div><p><b>Tinta</b> #1D1D1B<br>texto y fondos</p></div>
+<div class="sw2"><div style="background:#2F6B08"></div><p><b>Verde texto</b> #2F6B08<br>texto verde, 6,5:1</p></div>
+<div class="sw2"><div style="background:#F6F7F4"></div><p><b>Gris 50</b> #F6F7F4<br>superficies</p></div></div></section>
