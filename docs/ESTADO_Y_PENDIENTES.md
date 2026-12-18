@@ -293,3 +293,13 @@ Esta sección es el mensaje de arranque para quien continúe. Lo que sigue manda
 **Pendiente.** El ensayo no tiene inquilinos ni usuarios: se vació todo, y para probar la app hay que crear un inquilino de demostración con usuarios ficticios. El `site_url` de Auth y los orígenes `OPS_APP_URL`, `OPS_RP_ID` y `OPS_ORIGINS` siguen apuntando a los dominios de Vercel actuales, y cambian cuando `opskron.com` abra con candado. Los archivos de prueba de almacenamiento se borraron de la base; no se pudo comprobar que desaparecieran también del almacén físico. Siguen sin rotarse la clave de servicio, la secreta y la clave JWT del ensayo.
 
 **Todavía con el nombre anterior, fuera del código.** Los nombres de la organización y el proyecto en Supabase, los proyectos de Vercel `kanten-ops` y `kanten-ops-app` (y con ellos las direcciones `*.vercel.app` que usan Auth y los secretos), el repositorio de GitHub y la carpeta de trabajo. Se renombran desde sus paneles o con la autorización del propietario, junto con el cambio de dominio, porque cambian direcciones en uso. Dentro del repositorio quedan el dominio y el correo de contacto publicados hasta que `opskron.com` esté activo, y las imágenes de logotipo y de pantallas que muestran el nombre dibujado.
+
+### Publicación en producción con OpskrOn y dominio nuevo (18-12-2026)
+
+**Hecho y comprobado en vivo.** `opskron.com` sirve la versión OpskrOn de la web pública (cero apariciones del nombre anterior) y `app.opskron.com` sirve la app con la misma marca. `www.opskron.com` redirige a la raíz. `kantenops.com`, `www.kantenops.com` y `app.kantenops.com` redirigen de forma permanente (308) a `opskron.com` y `app.opskron.com`, con la ruta incluida (`vercel.json` de la raíz y de `sitio/`). Los proyectos de Vercel se renombraron a `opskron-sitio` y `opskron-app`; el proyecto de Supabase del ensayo, a `opskron-ensayo`. Auth tiene `site_url` y lista de orígenes con `app.opskron.com` y las direcciones nuevas `opskron-app*.vercel.app`; los secretos `OPS_APP_URL`, `OPS_RP_ID` y `OPS_ORIGINS` apuntan a `app.opskron.com`.
+
+**Sigue pendiente, y es del propietario.**
+* El nombre de la organización de Supabase («kantenops-software's Org») no se puede cambiar por la API: se cambia en el panel de Supabase, en Settings de la organización.
+* El repositorio `kanten-ops/kanten-ops` y la carpeta de trabajo conservan el nombre antiguo; se renombran en GitHub, en Settings del repositorio (GitHub redirige el nombre viejo).
+* Crear el buzón `contacto@opskron.com` en cPanel y copiar SPF y DKIM de «Email Deliverability» al DNS; la web ya publica esa dirección.
+* Paleta y logotipo nuevos: falta su revisión de `docs/diseno/paleta_opskron_propuesta.html` antes de aplicarlos.
