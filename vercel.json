@@ -1,4 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["fra1"]
+  "regions": [
+    "fra1"
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "app.kantenops.com"
+        }
+      ],
+      "destination": "https://app.opskron.com/:path*",
+      "permanent": true
+    }
+  ]
 }
