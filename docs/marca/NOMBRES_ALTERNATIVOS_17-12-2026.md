@@ -4,7 +4,7 @@ Lectura técnica, no un dictamen jurídico. Marcas: V comprobado en esta sesión
 
 ## Qué se pidió
 
-El propietario pidió preseleccionar nombre y aplicar la comprobación a OpskrOn o KronopS, a raíz del riesgo detectado con KANTAN (marca española en software, clase 9, desde 2018). No se cambió ningún nombre en el código ni en los textos, y no se registró ningún dominio.
+El propietario pidió preseleccionar nombre y aplicar la comprobación a OpskrOn o KronopS. No se cambió ningún nombre en el código ni en los textos, y no se registró ningún dominio.
 
 ## Dominios .com (RDAP de Verisign) [V]
 
@@ -32,4 +32,4 @@ OpskrOn parece más defendible que KronopS: el dominio .com está libre y no apa
 1. Decidir si se cambia el nombre (decisión del propietario; hay que registrarla en `REGISTRO_DE_DECISIONES.md` antes de implementarla).
 2. Repetir en TMview OPSKRON y KRONOPS, clases 9, 35 y 42, oficinas ES, EU, CO, MX, CL y PE.
 3. Comprobar .es, .io, .app y las cuentas de redes con un registrador.
-4. Si se cambia, la sociedad sigue siendo Kanten Ops Colombia SAS hasta que se decida otra cosa, y el nombre debe vivir en una sola constante del sitio para que el cambio sea de una línea.
+4. Si se cambia, la sociedad sigue siendo la sociedad por constituir hasta que se decida otra cosa, y el nombre debe vivir en una sola constante del sitio para que el cambio sea de una línea.

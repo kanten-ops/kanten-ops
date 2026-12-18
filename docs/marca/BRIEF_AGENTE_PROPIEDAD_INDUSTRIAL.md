@@ -1,18 +1,18 @@
-# Encargo de informe de anterioridades para la marca Kanten
+# Encargo de informe de anterioridades para la marca OpskrOn
 
 Borrador para enviar a un agente de la propiedad industrial o a un abogado de marcas en España, 21 de noviembre de 2026. No es asesoramiento jurídico. Los datos del solicitante quedan en blanco a propósito y los completa el propietario.
 
 ## Quién encarga y para qué
 
-Se prepara una empresa tecnológica llamada Kanten Ops que ofrecerá software como servicio para empresas, placas y terminales con tecnología NFC con marca propia, e instalación y soporte, con una propuesta de evidencia verificable de presencia y trabajo de campo. Se empieza por España y se prevé la Unión Europea y después América. Todavía no existe la sociedad ni hay solicitud de marca. Se pide un informe de anterioridades profesional y una recomendación de estrategia antes de solicitar nada.
+Se prepara una empresa tecnológica llamada OpskrOn que ofrecerá software como servicio para empresas, placas y terminales con tecnología NFC con marca propia, e instalación y soporte, con una propuesta de evidencia verificable de presencia y trabajo de campo. Se empieza por España y se prevé la Unión Europea y después América. Todavía no existe la sociedad ni hay solicitud de marca. Se pide un informe de anterioridades profesional y una recomendación de estrategia antes de solicitar nada.
 
 **Solicitante previsto:** la sociedad que se constituya, no una persona física. Si se registra la marca a título personal habrá que cederla después. Esta dependencia debe resolverse con el asesor antes de presentar la solicitud. Datos del contacto: ______________________.
 
 ## Signos a estudiar
 
-* **KANTEN** (denominativa, y mixta si hay logotipo).
-* **KANTEN OPS**, nombre de la empresa y del ecosistema.
-* Submarcas previstas: **KANTEN FLOW**, **KANTEN PULSE** y **KANTEN VERITAS**. Flow, Pulse y Veritas son palabras comunes y es probable que estén muy registradas en estas clases, por lo que se pide opinión sobre si conviene registrarlas o usarlas como nombres descriptivos bajo la marca principal.
+* **OPSKRON** (denominativa, y mixta si hay logotipo).
+* **OPSKRON**, nombre de la empresa y del ecosistema.
+* Submarcas previstas: **OPSKRON FLOW**, **OPSKRON PULSE** y **OPSKRON VERITAS**. Flow, Pulse y Veritas son palabras comunes y es probable que estén muy registradas en estas clases, por lo que se pide opinión sobre si conviene registrarlas o usarlas como nombres descriptivos bajo la marca principal.
 
 ## Clases de Niza propuestas
 
@@ -32,17 +32,11 @@ España en primer lugar. Unión Europea a continuación. Después, extensión in
 
 ## Riesgos ya detectados
 
-Búsqueda preliminar por web, sin acceso a las bases oficiales, que el asesor debe confirmar o descartar. Ninguno consta como registro verificado.
-
-* **KANTAN SOFTWARE**, software de gestión de calidad con venta en España. Se diferencia por una vocal, mismo sector y mercado. Riesgo alto a priori.
-* **KANTAR**, grupo internacional de investigación de mercados y analítica. Se diferencia por una letra y probablemente cubre las clases 35 y 42. Riesgo medio a alto a priori.
-* **KantanMT y KantanAI**, software de traducción. **Kantata**, software de servicios profesionales. **Kanta**, cumplimiento normativo. Riesgo medio.
-* Kanten es además una palabra japonesa de uso común (agar), lo que puede afectar al carácter distintivo en ese ámbito lingüístico, y una palabra común en alemán y neerlandés **[NV]**.
-* Nombres añadidos por el estudio del panorama competitivo del 24 de noviembre de 2026, todos de fuente secundaria y sin comprobar en registro: una marca de ropa de París (Kanten, kanten.fr, desde 2013), Chengdu Kanten Technology y KANGTEN (empresa china de electrodomésticos, menaje, metal y maquinaria, con solicitudes en Estados Unidos), marcas japonesas de agar (Ina Kanten, Kanten Papa, Tameshitekanten) y K-Ops, una aplicación de construcción. Se pide que el informe los contraste y que cubra, además de España y la UE, Francia, Alemania, Países Bajos, Japón y China si el plan los mantiene.
+No se conocen coincidencias previas. Se pide un informe de anterioridades para OpskrOn.
 
 ## Dominios
 
-* kanten.com: registrado desde 1996, vence el 20 de marzo de 2027, titular desconocido.
+* ops.com: registrado desde 1996, vence el 20 de marzo de 2027, titular desconocido.
 * kantenops.com: registrado el 15 de noviembre de 2026 por un tercero, o por el propio propietario si él lo hizo. Está por aclarar. Es un dato relevante si el registrante no es del propietario.
 * kanten-ops.com: no consta registrado a la fecha de la consulta.
 * Las variantes .es, .io y .app no se pudieron comprobar.

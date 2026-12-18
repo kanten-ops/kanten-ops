@@ -7,7 +7,7 @@ Versión 0.1, 8 de diciembre de 2026, borrador para decisión del propietario. O
 ## 1. Vista general
 
 ```
-RECURSOS DE KANTEN OPS
+RECURSOS DE OPSKRON
 │
 ├── 1. FINANCIEROS ....... capital, gasto, ayudas, cobro y fiscalidad
 ├── 2. HUMANOS ........... dirección, producto, técnica, soporte, instalación, personas

@@ -7,8 +7,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 BUILD_DIR = os.environ.get('OPS_BUILD_DIR', HERE.rstrip('/')) + '/'
 VERSION = '0.5'
 FECHA = '2026-11-24'
-IMG = '/home/user/Kanten-Ops/docs/paquetes/modelo_c/imagenes/'
-OUT_DIR = '/home/user/Kanten-Ops/docs/paquetes/modelo_c/'
+IMG = HERE + '../imagenes/'
+OUT_DIR = HERE + '../'
 
 def b64img(fn, w=1400, q=76):
     im = Image.open(IMG + fn).convert('RGB')

@@ -207,7 +207,7 @@ Nada de esta sección se ha comprado ni registrado. Las consultas de dominio se 
 | kanten-ops.com | No consta registrado: el servicio responde 404 [V] | Un 404 no garantiza que siga libre ni impide una reserva en un registrador. El guion se confunde al dictar el correo [NV] | Opción de reserva. No se compra mientras el nombre esté en duda |
 | Otras extensiones (.es, .io, .app y variantes) | No comprobables desde este entorno [V, fallo de acceso] | Sin evaluar | Comprobar con un registrador, por ejemplo la consulta de .es en Red.es [NV] |
 
-**El nombre.** El nombre OpskrOn y los de las capas son provisionales. La búsqueda preliminar no pudo consultar ningún registro oficial de marcas y encontró nombres cercanos en el mismo sector de software, con riesgo alto a priori en uno de ellos (Kantan Software) y medio a alto en otro (Kantar), todos sin comprobar en registro [R]. El informe del agente es el que decide, no esta nota.
+**El nombre.** El nombre OpskrOn y los de las capas son provisionales. La búsqueda preliminar no pudo consultar ningún registro oficial de marcas. El informe del agente es el que decide, no esta nota.
 
 **Cómo se construye con un nombre que puede cambiar.** El sitio lee el nombre, el sufijo, el descriptor y las capas del archivo `docs/presentacion/identidad/assets/build/marca.config.json`, y los colores y tipografías de `tokens.json`, que ya declara el nombre como provisional. Ningún texto, imagen de metadatos ni dirección de correo contiene el nombre escrito a mano: se rellenan en la compilación. Cambiar de nombre significa cambiar un archivo y recompilar. El dominio y el correo de contacto son variables de entorno, no texto. Las direcciones del sitio no contienen la marca.
 

@@ -4,7 +4,7 @@ Fecha de la consulta: 24 de noviembre de 2026. Alcance: lo que ofrecerá OpskrOn
 
 ## 0. Método y límites de las fuentes
 
-Todas las consultas a webs de empresas y a textos oficiales con WebFetch fallaron porque el proxy de la sesión no resuelve esos hosts (error ENOTFOUND; lista en la sección 8). Por eso casi todo procede de resúmenes de WebSearch, que son fuentes secundarias, y lleva la marca **R**. Hay una sola excepción: la hoja informativa nº 21 del Departamento de Trabajo de Estados Unidos sobre registros de la FLSA, que leí completa con la herramienta de rastreo web de la sesión y marco **V** (es una hoja informativa, no el reglamento, y la revisión es de julio de 2008). Un segundo intento con esa herramienta, sobre la página de precios de MaintainX, fue denegado por el clasificador de permisos de la sesión; no lo repetí ni busqué otra vía. Lo que no pude confirmar lleva **NV**. Las cifras de clientes y de tamaño son afirmaciones de las propias empresas o de agregadores y no están auditadas. Ninguna web de empresa se leyó en su fuente oficial, de modo que ninguna fila de empresa lleva V.
+Todas las consultas a webs de empresas y a textos oficiales con WebFetch fallaron porque el proxy de la sesión no resuelve esos hosts (error ENOTFOUND; lista en la sección 7). Por eso casi todo procede de resúmenes de WebSearch, que son fuentes secundarias, y lleva la marca **R**. Hay una sola excepción: la hoja informativa nº 21 del Departamento de Trabajo de Estados Unidos sobre registros de la FLSA, que leí completa con la herramienta de rastreo web de la sesión y marco **V** (es una hoja informativa, no el reglamento, y la revisión es de julio de 2008). Un segundo intento con esa herramienta, sobre la página de precios de MaintainX, fue denegado por el clasificador de permisos de la sesión; no lo repetí ni busqué otra vía. Lo que no pude confirmar lleva **NV**. Las cifras de clientes y de tamaño son afirmaciones de las propias empresas o de agregadores y no están auditadas. Ninguna web de empresa se leyó en su fuente oficial, de modo que ninguna fila de empresa lleva V.
 
 ## 1. Empresas relevantes (35)
 
@@ -161,11 +161,7 @@ La normativa norteamericana no obliga a ninguna evidencia sofisticada, pero crea
 | Socios posibles | Integradores y distribuidores de control de accesos y seguridad, asociaciones de contratistas de servicios de edificios, mercados de aplicaciones de nómina, revendedores de trabajador solitario | NV |
 | Dificultad de entrada | Alta en el mercado general de fichaje; media a alta en un nicho vertical (limpieza y seguridad con contratos que exigen informe al cliente) con un socio local; Canadá anglófono más accesible que Quebec | NV |
 
-## 5. Nombres parecidos a OpskrOn
-
-Dos búsquedas con "OpskrOn" y con "OpskrOn" en los sectores de personal, instalaciones, control horario y servicios de campo no devolvieron ninguna empresa, producto ni marca con ese nombre en Estados Unidos o Canadá (**R**). Es una ausencia en esas búsquedas y no una garantía; no se consultaron registros de marcas. Aparecieron nombres cercanos sin relación aparente: Kantan Software (categoría de cumplimiento en Capterra), K-Ops (aplicación de construcción listada en Capterra Alemania), Kantata (software de servicios profesionales, que apareció en una comparativa) y OPS de C-SAM (activos y personas). La cercanía fonética con Kantan, que opera en la categoría de cumplimiento, merece una búsqueda formal de marca en la USPTO y en la CIPO antes de invertir en la marca (**NV**).
-
-## 6. Conclusiones
+## 5. Conclusiones
 
 1. **Hay sitio, pero no en el fichaje genérico.** El control horario básico está saturado, con productos baratos o gratuitos y con integración de nómina de serie. El hueco plausible está en evidencia con nivel de garantía, placa NFC autenticada y libro verificable para clientes cuyo cliente final o cuyo litigio exige prueba, en limpieza y seguridad por contrata. Que ningún producto de la muestra enseñe cadena de hashes ni placa autenticada es una ausencia en búsquedas secundarias (**NV**).
 2. **La normativa favorece más la integridad y la conservación que la sofisticación.** La FLSA acepta cualquier método exacto (V), California y Ontario trasladan el riesgo al empleador cuando faltan registros (R) y Nueva York exige seis años (R). Un libro íntegro con calidad de hora declarada tiene valor defensivo, no obligatorio.
@@ -174,9 +170,9 @@ Dos búsquedas con "OpskrOn" y con "OpskrOn" en los sectores de personal, instal
 5. **El diferencial "sin red" no es nuevo y debe demostrarse.** Varios competidores lo anuncian (Homebase, Omnigo, Workyard, QuickBooks Time) y las reseñas lo discuten. Lo defendible es la calidad del tiempo declarada en cada evento y la cola cifrada con reintentos idempotentes, no la mera existencia del modo sin red.
 6. **La mayor barrera técnica es el teléfono.** La lectura NFC por navegador funciona en Android y no en iPhone; el modelo C pierde garantía donde dominen los iPhone, de modo que OpskrOn necesitaría QR rotativo, terminal fijo o contenedor nativo para vender en Estados Unidos. El peso real del iPhone en plantillas de campo es NV.
 7. **Entrada recomendada, si se decide entrar (NV).** Nicho vertical, no horizontal: limpieza comercial y seguridad con contratos que exigen informe de rondas y de presencia, empezando por un socio local (integrador o contratista) y un estado de normativa manejable, con Canadá anglófono como segundo paso. Quebec queda para después por idioma y biometría.
-8. **Riesgos.** Sobrecarga de normas por estado; coste de integraciones y de certificaciones de confianza; competidores gratuitos que fijan el techo de precio; dependencia de la lectura NFC en navegador; elección de hardware con marca propia que activa obligaciones de radio y de producto; y proximidad de nombre con Kantan (a verificar). Todo lo anterior requiere abogados locales por estado y provincia antes de vender.
+8. **Riesgos.** Sobrecarga de normas por estado; coste de integraciones y de certificaciones de confianza; competidores gratuitos que fijan el techo de precio; dependencia de la lectura NFC en navegador; y elección de hardware con marca propia que activa obligaciones de radio y de producto. Todo lo anterior requiere abogados locales por estado y provincia antes de vender.
 
-## 7. Preguntas pendientes
+## 6. Preguntas pendientes
 
 1. Texto vigente de 29 CFR 516 y de las leyes estatales en fuente oficial (hosts bloqueados).
 2. Registros de Columbia Británica y de Quebec; norma provincial de trabajador solitario.
@@ -184,9 +180,8 @@ Dos búsquedas con "OpskrOn" y con "OpskrOn" en los sectores de personal, instal
 4. Funcionamiento sin red real de TrackTik, Omnigo, Silvertrac y Guard1.
 5. Cuota de iPhone en plantillas de campo y comportamiento de NFC en navegador en Estados Unidos.
 6. Estado de la ley de datos de salud de Washington frente a datos laborales y de las leyes de monitorización de California.
-7. Búsqueda formal de marca en USPTO y CIPO.
 
-## 8. Hosts bloqueados o no accesibles
+## 7. Hosts bloqueados o no accesibles
 
 Con WebFetch (todos con error ENOTFOUND, es decir, fuera de la lista de dominios permitidos de la sesión):
 
@@ -201,7 +196,7 @@ Con WebFetch (todos con error ENOTFOUND, es decir, fuera de la lista de dominios
 
 Con la herramienta de rastreo web de la sesión: www.dol.gov se leyó con éxito (fuente de la marca V); www.getmaintainx.com fue denegado por el clasificador de permisos y no se reintentó. Hosts de empresas citadas (Deputy, Homebase, When I Work, Connecteam, Jibble, Envoy, ServiceTitan, Jobber, Swept, Blackline, SafetyLine y el resto) no se intentaron con WebFetch tras comprobar que el proxy bloqueaba también un host de empresa y uno de derecho; sus datos proceden de WebSearch.
 
-## 9. Fuentes principales (todas R salvo la primera)
+## 8. Fuentes principales (todas R salvo la primera)
 
 * https://www.dol.gov/agencies/whd/fact-sheets/21-flsa-recordkeeping (V)
 * https://www.isba.org/node/102523 y https://www.insideprivacy.com/data-privacy/seventh-circuit-holds-that-bipa-amendment-applies-retroactively/ (BIPA)

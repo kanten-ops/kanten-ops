@@ -449,7 +449,7 @@ create trigger solo_insercion_vaciado before truncate on ron.alerta for each sta
 create function ron.huella_lectura(l ron.lectura) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-RONDA-LECTURA-V1', 'UTF8') || '\x00'::bytea
+  select sha256(convert_to('OPS-RONDA-LECTURA-V1', 'UTF8') || '\x00'::bytea
     || ledger.uuid_bytes(l.tenant_id) || ledger.uuid_bytes(l.id) || ledger.uuid_bytes(l.ronda_id) || ledger.opt_uuid(l.punto_id)
     || ledger.uuid_bytes(l.worker_ref) || ledger.campo(l.valida::text) || ledger.campo(l.motivo) || ledger.campo(l.metodo)
     || ledger.campo(l.grado::text) || ledger.campo(((extract(epoch from l.leida_en) * 1000000)::bigint)::text)
@@ -2191,7 +2191,7 @@ end $$;
 create function ron.hash_informe(p_tenant uuid, p_id uuid, p_ambito text, p_desde date, p_hasta date, p_titulo text, p_contenido jsonb) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-RONDAS-INFORME-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant) || ledger.uuid_bytes(p_id)
+  select sha256(convert_to('OPS-RONDAS-INFORME-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant) || ledger.uuid_bytes(p_id)
     || ledger.campo(p_ambito) || ledger.campo(p_desde::text) || ledger.campo(p_hasta::text) || ledger.campo(p_titulo) || ledger.campo(p_contenido::text))
 $$;
 

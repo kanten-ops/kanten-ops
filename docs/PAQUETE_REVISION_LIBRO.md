@@ -1476,7 +1476,7 @@ create function ledger.hash_auditoria(
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
   select sha256(
-    convert_to('KANTEN-AUDIT-V1', 'UTF8') || '\x00'::bytea
+    convert_to('OPS-AUDIT-V1', 'UTF8') || '\x00'::bytea
     || ledger.uuid_bytes(p_tenant) || int8send(p_seq) || p_prev || ledger.micros(p_registrado)
     || ledger.opt_uuid(p_actor)
     || ledger.campo(p_accion) || ledger.campo(p_objeto) || ledger.campo(p_antes) || ledger.campo(p_despues))

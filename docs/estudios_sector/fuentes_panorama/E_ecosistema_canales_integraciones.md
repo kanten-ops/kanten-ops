@@ -154,7 +154,7 @@ Total de fichas numeradas: 14 de nómina, 8 de prevención, 6 de ERP y facility,
  CCOO, UGT                                                  |
         | influyen / canal                                  v
         v                                           +--------------+
-  EMPRESA DE SERVICIOS (cliente) <==== contrata ===>| KANTEN OPS   |
+  EMPRESA DE SERVICIOS (cliente) <==== contrata ===>| OPSKRON   |
   limpieza, mantenimiento,                          | placa NFC +  |
   seguridad, residencias                            | libro + L1   |
         ^   ^                                       +--------------+
@@ -282,4 +282,4 @@ WebFetch no resolvió ninguno de los hosts que se probaron con esa herramienta. 
 | Baja | Webs de ASPEL, AFELIN, AES, APROSER, AMI, FENIE y de los consejos de graduados sociales y de gestores | Condiciones de proveedores y eventos. Los dominios exactos no están confirmados |
 | Baja | www.digital.gob.es | Registro de instaladores de telecomunicaciones |
 
-Fuentes leídas por mí con marca V: texto consolidado del BOE por su API de datos abiertos para el Estatuto de los Trabajadores, el Real Decreto-ley 8/2019, la Ley Orgánica 3/2018, la Ley 31/1995, el Real Decreto 171/2004, la Ley 9/2017, el Real Decreto 311/2022, la Ley 32/2006, la Ley 5/2014 y el Real Decreto 10/2025; el PDF de la AEPD sobre control de presencia con sistemas biométricos; y la resolución del BOE de 23 de mayo de 2013 que publica el I Convenio colectivo sectorial de limpieza de edificios y locales. Copias de trabajo en `/tmp/claude-0/-home-user-Kanten-Ops/b11d6841-6c0b-57fa-b51a-79c449a0789c/scratchpad/mercado/raw/`.
+Fuentes leídas por mí con marca V: texto consolidado del BOE por su API de datos abiertos para el Estatuto de los Trabajadores, el Real Decreto-ley 8/2019, la Ley Orgánica 3/2018, la Ley 31/1995, el Real Decreto 171/2004, la Ley 9/2017, el Real Decreto 311/2022, la Ley 32/2006, la Ley 5/2014 y el Real Decreto 10/2025; el PDF de la AEPD sobre control de presencia con sistemas biométricos; y la resolución del BOE de 23 de mayo de 2013 que publica el I Convenio colectivo sectorial de limpieza de edificios y locales. Copias de trabajo en `/tmp/claude-0/-home-user-el repositorio/b11d6841-6c0b-57fa-b51a-79c449a0789c/scratchpad/mercado/raw/`.

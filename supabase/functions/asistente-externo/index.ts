@@ -1,3 +1,5 @@
+// ws fijada en 8.18.3: el registro de npm anuncia la 8.23.4 sin su archivo y el despliegue falla al resolverla.
+import 'npm:ws@8.18.3';
 // Función de borde «asistente-externo» (Supabase Edge Functions, Deno): búsqueda fuera de la base de conocimiento
 // con aviso, límites y sin datos personales. Toda la lógica de decisión está en ../_shared/ia_externa_nucleo.ts
 // (probada con node --test); los adaptadores de proveedor, en ../_shared/ia_externa_proveedores.ts (Vercel AI SDK,

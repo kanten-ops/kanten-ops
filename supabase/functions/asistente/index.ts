@@ -1,3 +1,5 @@
+// ws fijada en 8.18.3: el registro de npm anuncia la 8.23.4 sin su archivo y el despliegue falla al resolverla.
+import 'npm:ws@8.18.3';
 // Función de borde «asistente» (Supabase Edge Functions, Deno): asistente de IA dentro del producto.
 //
 // ESTADO: escrita y revisada, NO EJECUTADA ni desplegada. En el entorno de construcción no hay Deno,

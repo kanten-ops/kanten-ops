@@ -156,7 +156,7 @@ end $$;
 create function pausas.huella_pausa(p pausas.pausa) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-PAUSA-V1', 'UTF8') || '\x00'::bytea
+  select sha256(convert_to('OPS-PAUSA-V1', 'UTF8') || '\x00'::bytea
     || ledger.uuid_bytes(p.tenant_id) || ledger.uuid_bytes(p.event_id) || ledger.uuid_bytes(p.worker_ref)
     || ledger.campo(p.motivo) || ledger.campo(p.pagada::text) || ledger.campo(p.cuenta_descanso::text)
     || ledger.campo(p.max_min::text) || ledger.campo(p.config_hash))
@@ -367,7 +367,7 @@ create function pausas.hash_config(p_nivel text, p_tenant uuid, p_sede uuid, p_v
 returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-PAUSAS-CONFIG-V1', 'UTF8') || '\x00'::bytea
+  select sha256(convert_to('OPS-PAUSAS-CONFIG-V1', 'UTF8') || '\x00'::bytea
     || ledger.campo(p_nivel) || ledger.opt_uuid(p_tenant) || ledger.opt_uuid(p_sede)
     || int4send(p_version) || ledger.micros(p_valid_from) || ledger.campo(p_valores::text))
 $$;

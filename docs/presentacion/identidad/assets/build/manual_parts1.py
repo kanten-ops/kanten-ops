@@ -10,7 +10,8 @@ def b64img(path, width, q=70):
     im = Image.open(path).convert('RGB'); im = im.resize((width, int(im.height * width / im.width)))
     buf = io.BytesIO(); im.save(buf, 'JPEG', quality=q, optimize=True)
     return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
-DOS = '/home/user/Kanten-Ops/docs/dosier/'
+import os as _os
+DOS = _os.path.abspath(_os.path.join(_os.path.dirname(__file__), '..', '..', '..', '..', 'dosier')) + '/'
 IMG = {k: b64img(DOS + v, 760, 66) for k, v in dict(
     placa='01_placa_nfc.jpg', offline='05_offline.jpg', mant='07_mantenimiento.jpg', turnos='08_turnos.jpg', port10='10_portada.jpg',
     f_port='fotos/dosier_portada.jpg', f_placa='fotos/modelo_c_placa_nfc.jpg', f_mant='fotos/dosier_mantenimiento.jpg').items()}

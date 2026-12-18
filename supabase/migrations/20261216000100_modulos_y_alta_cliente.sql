@@ -723,7 +723,7 @@ begin
       return l1.rechazo(s.tenant, 'pase_rechazado', jsonb_build_object('worker_ref', p_worker_ref), s.actor, 'no_es_temporal');
     end if;
   end if;
-  v_hash := sha256(convert_to('KANTEN-PASE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(s.tenant)
+  v_hash := sha256(convert_to('OPS-PASE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(s.tenant)
     || ledger.uuid_bytes(v_id) || ledger.uuid_bytes(w.worker_ref) || ledger.uuid_bytes(p_sede)
     || ledger.micros(v_inicio) || ledger.micros(v_fin) || ledger.campo(p_motivo) || ledger.opt_uuid(s.actor));
   insert into l1.pase_temporal (id, tenant_id, trabajador_id, worker_ref, sede_id, inicio, fin, motivo, autorizado_por, hash)

@@ -151,7 +151,6 @@ def build_body2(P):
 <tr><td>Licencia de Space Grotesk (SIL OFL 1.1)</td><td><strong>V</strong></td><td>OFL.txt del repositorio oficial, leído el 24/11/2026</td></tr>
 <tr><td>Licencia de Inter (SIL OFL 1.1)</td><td><strong>V</strong></td><td>LICENSE.txt del repositorio oficial, leído el 24/11/2026</td></tr>
 <tr><td>Relaciones de contraste</td><td><strong>V</strong></td><td>Calculadas con el código de la sección 5 al generar el manual</td></tr>
-<tr><td>Riesgo de nombres parecidos (Kantan Software, Kantar)</td><td><strong>R</strong> y <strong>NV</strong></td><td>Búsqueda preliminar de marca del 21/11/2026, sin consulta a registros oficiales</td></tr>
 <tr><td>Condiciones de uso del N-Mark y del símbolo de pago sin contacto</td><td><strong>NV</strong></td><td>No consultadas en fuente oficial</td></tr>
 <tr><td>Hallazgos en las imágenes del dosier</td><td><strong>R</strong></td><td>Revisión visual de las imágenes, sin análisis técnico</td></tr>
 <tr><td>Valores CMYK, Pantone y medidas físicas del hardware</td><td><strong>NV</strong></td><td>Pendientes de prueba y de fabricante</td></tr></tbody></table></div>
@@ -175,7 +174,7 @@ def assemble():
 <p class="kicker" style="margin-top:32px">Manual de marca · versión @@V@@ · @@F@@</p>
 <h1>Identidad corporativa provisional</h1>
 <p style="font-size:1.25rem;color:var(--k-text-2)">@@D@@. Un sistema de identidad completo y utilizable, construido sobre una sola variable de nombre y unos pocos tokens.</p>
-<div class="aviso"><strong>Provisional.</strong> El nombre «@@NO@@» está pendiente de comprobación de marca. Hay nombres parecidos en el sector, entre ellos Kantan Software y Kantar, según la búsqueda preliminar. No se usa ™ ni ®, y no debe afirmarse que la marca esté registrada.</div>
+<div class="aviso"><strong>Provisional.</strong> El nombre «@@NO@@» está pendiente de comprobación de marca. No se usa ™ ni ®, y no debe afirmarse que la marca esté registrada.</div>
 </div></header>
 <nav class="toc" aria-label="Índice"><div class="wrap"><ol>''').replace('@@V@@', CFG['version']).replace('@@F@@', CFG['fecha']).replace('@@D@@', CFG['descriptor'])
     top += ''.join('<li><a href="#%s">%s</a></li>' % (a, b) for a, b in toc) + '</ol></div></nav><main>'

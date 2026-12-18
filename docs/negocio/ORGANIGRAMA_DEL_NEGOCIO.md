@@ -7,7 +7,7 @@ Marcas: V decidido o leído en el repositorio, NV propuesta de este documento. C
 ## 1. Estructura del negocio
 
 ```
-KANTEN OPS (dirección: el propietario, P)
+OPSKRON (dirección: el propietario, P)
 │
 ├── 1. PLATAFORMA (producto base)
 │     ├── OpskrOn Flow ....... núcleo operativo: órdenes, fichajes, recursos, sincronización
@@ -83,7 +83,7 @@ Cada etapa tiene un responsable de la tabla de recursos y una puerta que la prot
 Cada cliente es un **tenant** aislado. Estas son las personas que intervienen y lo que cada una hace (V, `CLAUDE.md`, sección 4, y descripción ampliada, sección 8).
 
 ```
-KANTEN (plataforma)
+OPSKRON (plataforma)
 │  SuperAdmin de plataforma ......... gestiona tenants y flags; sin lectura de la evidencia
 │
 └── TENANT (empresa cliente)

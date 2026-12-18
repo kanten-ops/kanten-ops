@@ -82,7 +82,7 @@ test("los textos cubren todos los estados y traducen los motivos conocidos", () 
 });
 
 const CONTENIDO: ContenidoInforme = {
-  version: "KANTEN-RONDAS-INFORME-V1", ambito: "periodo", periodo: { desde: "2026-12-14", hasta: "2026-12-20" }, sede: "Centro", ruta: null, generado_en: "2026-12-21T08:00:00Z",
+  version: "OPS-RONDAS-INFORME-V1", ambito: "periodo", periodo: { desde: "2026-12-14", hasta: "2026-12-20" }, sede: "Centro", ruta: null, generado_en: "2026-12-21T08:00:00Z",
   empresa: { nombre: "Empresa Ficticia SL", color: "#0B7A6F" },
   resumen: { rondas: 1, completadas: 0, incompletas: 1, omitidas: 0, canceladas: 0, en_curso: 0, pendientes: 0, cumplimiento_pct: 0, puntos_esperados: 2, puntos_leidos: 1, lecturas_fuera_de_orden: 1,
     lecturas_fuera_de_geocerca: 0, lecturas_rechazadas: 1, intervalo_medio_s: 90, grado_medio: 2, rondas_iniciadas_tarde: 0, incidencias: 1, alertas: 2 },

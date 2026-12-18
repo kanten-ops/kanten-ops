@@ -1,3 +1,5 @@
+// ws fijada en 8.18.3: el registro de npm anuncia la 8.23.4 sin su archivo y el despliegue falla al resolverla.
+import 'npm:ws@8.18.3';
 // Función de borde «cobro» (Supabase Edge Functions, Deno): contratación con Stripe.
 //
 // ESTADO: escrita y revisada, NO EJECUTADA en Deno (en el entorno de construcción no hay Deno ni

@@ -1,3 +1,5 @@
+// ws fijada en 8.18.3: el registro de npm anuncia la 8.23.4 sin su archivo y el despliegue falla al resolverla.
+import 'npm:ws@8.18.3';
 // Función de borde «fichaje-foto» (Supabase Edge Functions, Deno).
 //
 // POST ?ruta=<cliente>/<sede>/<evento>.jpg|.firma.png con los bytes en el cuerpo y el token del usuario:

@@ -37,7 +37,7 @@ Cuatro profesionales que no son abogados completan el mapa y quedan fuera de est
 
 **Cómo leer las tablas.** Cada fila lleva el identificador de la pregunta, la prioridad con su fase (P1 bloquea una aprobación o una decisión de diseño de esa fase, P2 es importante y P3 es útil), la pregunta con su contexto, el documento de origen, la decisión de OpskrOn que depende de la respuesta y la respuesta que se necesita. «Aprob.» remite a la sección 11 del plan de la fase 1.
 
-**Siglas de origen.** PF1 `docs/PLAN_FASE_1.md`. K `docs/descubrimiento/K_modelos_de_propiedad.md`. IA `docs/NOTA_DISENO_CAPA_IA.md`. L1 a L6 `docs/paquetes_lineas/Lx_*/06_legal_y_datos.md`, con el número de la sección. LT `docs/paquetes_lineas/README.md`. WEB `docs/PLAN_SITIO_WEB.md`. PAN `docs/diseno_paneles/PANELES_POR_LINEA.md`. MARCA `docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md` y `BUSQUEDA_PRELIMINAR_MARCA.md`. COR `docs/CORRECCIONES_APLICADAS_2026-11-24.md`. AM `docs/descubrimiento/I_fuentes_de_seguridad_laboral_america.md`. HW `docs/estudios_sector/hardware_estudio_exhaustivo.md`. G `docs/descubrimiento/G_bancos_de_datos_abiertos.md`. PVE `docs/PLAN_VERIFICACION_Y_ESCALAMIENTO.md`. CL `CLAUDE.md`.
+**Siglas de origen.** PF1 `docs/PLAN_FASE_1.md`. K `docs/descubrimiento/K_modelos_de_propiedad.md`. IA `docs/NOTA_DISENO_CAPA_IA.md`. L1 a L6 `docs/paquetes_lineas/Lx_*/06_legal_y_datos.md`, con el número de la sección. LT `docs/paquetes_lineas/README.md`. WEB `docs/PLAN_SITIO_WEB.md`. PAN `docs/diseno_paneles/PANELES_POR_LINEA.md`. MARCA `docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md`. COR `docs/CORRECCIONES_APLICADAS_2026-11-24.md`. AM `docs/descubrimiento/I_fuentes_de_seguridad_laboral_america.md`. HW `docs/estudios_sector/hardware_estudio_exhaustivo.md`. G `docs/descubrimiento/G_bancos_de_datos_abiertos.md`. PVE `docs/PLAN_VERIFICACION_Y_ESCALAMIENTO.md`. CL `CLAUDE.md`.
 
 ### 3.1 Protección de datos
 
@@ -87,7 +87,7 @@ Cuatro profesionales que no son abogados completan el mapa y quedan fuera de est
 | M3 | **P1**, antes del piloto | ¿Cómo se redacta la limitación de responsabilidad entre empresas sin excluir dolo ni negligencia grave, y cómo interactúa con el control de cláusulas abusivas y la Ley 7/1998 de condiciones generales [NV]? Incluye excluir el valor probatorio y entregar evidencia sin sustituir libros oficiales | K §3.8 p.2, §9 p.6; L1 §5 p.7 | Términos de Servicio; aprob. 13 | Estructura de límites válidos y cláusulas obligatorias |
 | M4 | P2, antes de producción | ¿Qué cláusulas y atestaciones del administrador hacen vinculante el traslado al cliente de la responsabilidad por suplencias? ¿Qué puede preguntar aún una autoridad a OpskrOn? | CL §6; L5 §6 | ToS; política de uso aceptable | Texto y límite frente a terceros |
 | M5 | **P1**, antes del piloto | ¿Qué figura es el préstamo con acta (comodato u otra) y qué cláusulas mínimas lleva: inventario por serie y chip, fecha de fin, conversión, época de claves, datos, daño y robo, seguro? ¿El piloto es servicio de ensayo exento del cambio de proveedor [V según K, art. 31.2 Reglamento de Datos]? | K §3.7, §3.8 p.1; PF1 aprob. 13 | Aprob. 13; subetapa 1.8 | Plantilla de contrato de piloto y de acta |
-| M6 | **P1**, antes de grabar un lote de producción | ¿Es válida la custodia de claves por OpskrOn con revocación al terminar el contrato? ¿Cómo se ofrecen transferencia con reprovisión o depósito en tercero? ¿Es exigible un depósito de claves y del dominio de las placas si OpskrOn cesa, y con cuántos años de mantenimiento? | K §3.8 p.7 y 9, §6.7 p.7; PF1 §7 | Política de custodia, aprob. 10 | Cláusula modelo y opción por defecto |
+| M6 | **P1**, antes de grabar un lote de producción | ¿Es válida la custodia de claves por OpskrOn con revocación al terminar el contrato? ¿Cómo se ofrecen transferencia con reprovisión o depósito en tercero? ¿Es exigible un depósito de claves y del dominio de las placas si OpskrOn cesa, y con cuántos años de mantenimiento? | K §3.8 p.7 y 9, §6.7 p.6; PF1 §7 | Política de custodia, aprob. 10 | Cláusula modelo y opción por defecto |
 | M7 | **P1**, antes de producción | ¿Es el servicio un «servicio de tratamiento de datos» del Reglamento de Datos, aplicable desde el 12 de septiembre de 2025 [V]? ¿Qué es exportable y qué puede excluirse (plantillas, motor)? ¿Cómo se concilian el preaviso, el periodo transitorio del art. 25 [V] y los cuatro años del registro? | K §5.7 p.6 y 8, §4.5 p.3; L1 §4 | Plan de salida; ToS | Sí o no, lista de exportables y cláusulas |
 | M8 | **P1**, antes de la aprobación 6 | ¿Qué contrato de cesión de derechos, confidencialidad e independencia firma la persona técnica revisora y todo colaborador antes de escribir o revisar código? | K §6.4, §6.5 | Aprob. 6 | Plantilla firmada antes de empezar |
 | M9 | P2, antes de producción | ¿Quién es titular del código escrito por agentes de IA bajo revisión humana y por contratistas, y qué ocurre si contiene fragmentos con licencia incompatible? | K §4.5 p.7, §6.4, §9 p.7 | Registro de procedencia; cláusulas | Titularidad y cláusulas protectoras |
@@ -105,11 +105,9 @@ El encargo de partida es `docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md`. Las 
 
 | ID | Prioridad y fase | Pregunta y contexto | Origen | Decisión que depende | Respuesta que se necesita |
 |---|---|---|---|---|---|
-| PI1 | **P1**, antes de publicar el sitio | ¿Qué riesgo de oposición tienen KANTEN y KANTEN OPS frente a Kantan Software, Kantar, Kantata, Kanta y los demás nombres hallados, todos sin comprobar en registro [R]? ¿Qué implica para poner la marca en un soporte físico? | MARCA; K §6.7 p.2 | Aprob. 2 como cautela; A2 del sitio | Riesgo por signo y alternativas |
-| PI2 | **P1**, antes de publicar el sitio | ¿Quién solicita y cuándo, en qué clases (9, 35, 42, y 45, 37 y 38 si se activan), con qué estrategia en España, la UE y Madrid, y conviene registrar Flow, Pulse y Veritas? | MARCA; K §6.7 p.1 | Aprob. 10; A2 | Estrategia y orden de presentación |
-| PI3 | **P1**, antes de grabar un lote | kantenops.com se registró el 15 de noviembre de 2026 y ops.com existe desde 1996 [V, RDAP según WEB]. ¿Qué dominio se graba en las placas, a nombre de quién, por cuántos años, y qué se hace si kantenops.com es de un tercero? Falta que el propietario responda si lo registró él | WEB §6 y D1; MARCA | Aprob. 10; A3 | Dominio recomendado, titular y plan |
-| PI4 | P2, antes de publicar el sitio | ¿Puede el sitio usar el nombre y llevar un aviso de marca antes de presentar solicitud, sin símbolo ® ni ™? | WEB §6; MARCA | A2 del sitio | Sí o no y texto del pie |
-| PI5 | P3, antes de otros países | ¿Qué territorios amplían el informe (Francia, Alemania, Países Bajos, Japón, China) y qué efecto tiene que la palabra signifique agar en japonés y borde en alemán y neerlandés [NV]? | COR #10; MARCA | Expansión | Lista de territorios |
+| PI1 | **P1**, antes de publicar el sitio | ¿Quién solicita y cuándo, en qué clases (9, 35, 42, y 45, 37 y 38 si se activan), con qué estrategia en España, la UE y Madrid, y conviene registrar Flow, Pulse y Veritas? | MARCA; K §6.7 p.1 | Aprob. 10; A2 | Estrategia y orden de presentación |
+| PI2 | **P1**, antes de grabar un lote | kantenops.com se registró el 15 de noviembre de 2026 y ops.com existe desde 1996 [V, RDAP según WEB]. ¿Qué dominio se graba en las placas, a nombre de quién, por cuántos años, y qué se hace si kantenops.com es de un tercero? Falta que el propietario responda si lo registró él | WEB §6 y D1; MARCA | Aprob. 10; A3 | Dominio recomendado, titular y plan |
+| PI3 | P2, antes de publicar el sitio | ¿Puede el sitio usar el nombre y llevar un aviso de marca antes de presentar solicitud, sin símbolo ® ni ™? | WEB §6; MARCA | A2 del sitio | Sí o no y texto del pie |
 
 ### 3.5 Seguridad privada (Ley 5/2014)
 
@@ -146,7 +144,7 @@ El único material disponible procede de fuentes secundarias. Colombia y Chile s
 
 ## 4. Qué entregar a cada abogado y qué no
 
-**Regla general.** Cada abogado recibe un paquete a medida, no el repositorio. Antes de enviar nada, el propietario firma con él un acuerdo de confidencialidad. Todos los documentos son diseño y borradores, sin código ni datos reales, y cada paquete debe decirlo en la carta de remisión. Las rutas parten de `/home/user/Kanten-Ops/`.
+**Regla general.** Cada abogado recibe un paquete a medida, no el repositorio. Antes de enviar nada, el propietario firma con él un acuerdo de confidencialidad. Todos los documentos son diseño y borradores, sin código ni datos reales, y cada paquete debe decirlo en la carta de remisión. Las rutas parten de `el repositorio/`.
 
 | Abogado | Documentos que se entregan |
 |---|---|
@@ -154,7 +152,7 @@ El único material disponible procede de fuentes secundarias. Colombia y Chile s
 | **Protección de datos** | `docs/descubrimiento/K_modelos_de_propiedad.md` (plano 3), `docs/NOTA_DISENO_CAPA_IA.md` (secciones 2, 8, 9 y 10), los `06_legal_y_datos.md` y los `03_datos_y_seguridad.md` de L1 a L5, `docs/diseno_paneles/PANELES_POR_LINEA.md`, `docs/PLAN_SITIO_WEB.md` (sección 5), `docs/descubrimiento/G_bancos_de_datos_abiertos.md` |
 | **Laboralista** | `docs/paquetes_lineas/L1_presencia_jornada/` (`00_resumen`, `02_producto_y_roles` y `06_legal_y_datos`), `docs/paquetes_lineas/L4_turnos_cuadrantes/06_legal_y_datos.md`, `docs/paquetes_lineas/L5_visitantes_accesos/06_legal_y_datos.md`, `docs/NOTA_DISENO_CAPA_IA.md` (sección 9), `docs/PLAN_VERIFICACION_Y_ESCALAMIENTO.md` (V7), `docs/CORRECCIONES_APLICADAS_2026-11-24.md`, `docs/MODELO_REPORTE_ACCESO_SEGURO.md` |
 | **Mercantil y contratos** | `docs/descubrimiento/K_modelos_de_propiedad.md` completo, `docs/PLAN_SITIO_WEB.md` (secciones 5, 6 y 12), `docs/descubrimiento/CATALOGO_REUTILIZACION.md`, la sección 4 de cada `04_puesta_en_marcha_y_soporte.md` (plan de salida), `docs/PLAN_NEGOCIO_Y_PRODUCTO.md` |
-| **Propiedad industrial** | `docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md`, `docs/marca/BUSQUEDA_PRELIMINAR_MARCA.md`, `docs/PLAN_SITIO_WEB.md` (sección 6), `docs/presentacion/identidad/` si el agente pide ver la identidad provisional |
+| **Propiedad industrial** | `docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md`, `docs/PLAN_SITIO_WEB.md` (sección 6), `docs/presentacion/identidad/` si el agente pide ver la identidad provisional |
 | **Seguridad privada** | `docs/paquetes_lineas/L2_rondas_puntos_control/06_legal_y_datos.md` y `02_producto_y_roles.md`, lo mismo de L6, `docs/diseno_paneles/PANELES_POR_LINEA.md` (secciones 4.2 y 4.6) |
 | **Producto y equipos** | `docs/estudios_sector/hardware_estudio_exhaustivo.md` (sección 8 y 9), `docs/descubrimiento/K_modelos_de_propiedad.md` (plano 1), `docs/paquetes/modelo_c/fuentes_editables/04_garantia_soporte_normativa.md`, los `06_legal_y_datos.md` de L1 y L6 |
 | **Abogado local** | Solo el dossier, `docs/descubrimiento/I_fuentes_de_seguridad_laboral_america.md` y el `06_legal_y_datos.md` de la línea que se quiera vender, con la advertencia de que las normas del país no se leyeron |
@@ -169,7 +167,7 @@ El único material disponible procede de fuentes secundarias. Colombia y Chile s
 2. ¿Trabaja con la forma de la ficha del anexo A, y entrega una respuesta por pregunta?
 3. ¿Distingue en su dictamen lo que lee en la norma de lo que interpreta, y cita el artículo?
 4. ¿Tiene seguro de responsabilidad civil profesional y de qué ámbito?
-5. ¿Tiene conflictos con proveedores o competidores de OpskrOn, o con titulares de los nombres cercanos a la marca?
+5. ¿Tiene conflictos con proveedores o competidores de OpskrOn?
 6. ¿Puede coordinarse con los demás especialistas en los puntos compartidos, como el texto informativo y la supresión?
 7. ¿Quién firma el dictamen y quién lo revisa dentro de la firma?
 8. ¿Qué parte de la pregunta considera que excede su especialidad y debe ir a otro profesional?
@@ -217,7 +215,7 @@ Cada respuesta se guarda como una ficha en `docs/legal/dictamenes/`, una ruta [p
 | N.º | Aprobación | Depende de dictamen | De qué y de quién |
 |---|---|---|---|
 | 1 | Aprobar el plan | No | Es el plan que ordena los dictámenes |
-| 2 | Crear la organización `kanten-ops` en GitHub | No | Cautela: nombre y marca, PI1 |
+| 2 | Crear la organización `kanten-ops` en GitHub | No | Cautela: marca, PI1 |
 | 3 | Proyecto de Supabase de desarrollo | Parcial | Solo si hubiera datos personales: D7 |
 | 4 | Experimento PowerSync frente a cola propia | Parcial | Licencia FSL: M10 |
 | 5 | Hardware de piloto | Parcial | Residuos, CE y préstamo: E1, E3, E8 |
@@ -225,7 +223,7 @@ Cada respuesta se guarda como una ficha en `docs/legal/dictamenes/`, una ruta [p
 | 7 | Sellado RFC 3161 | Parcial | Para la decisión posterior sobre prestador cualificado: M11 |
 | 8 | Los nueve recortes | Sí, recortes 1 y 8 | D6, D15, T2 |
 | 9 | Enmiendas a `CLAUDE.md` | No | Son decisiones técnicas |
-| 10 | Entidad, dominio y custodia de claves | Sí | M1, M6, PI3, E2 |
+| 10 | Entidad, dominio y custodia de claves | Sí | M1, M6, PI2, E2 |
 | 11 | Encargo al abogado y al laboralista | Sí | D1 a D8, T1 a T6 |
 | 12 | Proyecto de producción de Supabase | Sí | D7, D11, E5, M7 |
 | 13 | Clientes piloto, contratos y actas | Sí | M3, M5, D5, T2, T3, T5 |

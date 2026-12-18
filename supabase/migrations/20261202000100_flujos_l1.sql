@@ -785,7 +785,7 @@ create function l1.hash_politica(p_nivel text, p_tenant uuid, p_sede uuid, p_pla
                                  p_basada uuid, p_valid_from timestamptz, p_doc jsonb) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-POLITICA-V1', 'UTF8') || '\x00'::bytea
+  select sha256(convert_to('OPS-POLITICA-V1', 'UTF8') || '\x00'::bytea
     || ledger.campo(p_nivel) || ledger.opt_uuid(p_tenant) || ledger.opt_uuid(p_sede) || ledger.campo(p_plantilla)
     || int4send(p_version) || ledger.opt_uuid(p_basada) || ledger.micros(p_valid_from) || ledger.campo(p_doc::text))
 $$;
@@ -1317,13 +1317,13 @@ $$;
 
 create function l4.genesis_ausencias(p_tenant uuid) returns bytea
 language sql immutable strict set search_path = pg_catalog, pg_temp
-as $$ select sha256(convert_to('KANTEN-AUSENCIAS-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)) $$;
+as $$ select sha256(convert_to('OPS-AUSENCIAS-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)) $$;
 
 create function l4.hash_apunte(p_tenant uuid, p_seq bigint, p_prev bytea, p_en timestamptz, p_worker uuid, p_tipo text,
                                p_categoria text, p_cantidad numeric, p_ausencia uuid, p_actor uuid) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-AUSENCIAS-V1', 'UTF8') || '\x00'::bytea
+  select sha256(convert_to('OPS-AUSENCIAS-V1', 'UTF8') || '\x00'::bytea
     || ledger.uuid_bytes(p_tenant) || int8send(p_seq) || p_prev || ledger.micros(p_en) || ledger.uuid_bytes(p_worker)
     || ledger.campo(p_tipo) || ledger.campo(p_categoria) || ledger.campo(p_cantidad::numeric(7, 2)::text)
     || ledger.opt_uuid(p_ausencia) || ledger.opt_uuid(p_actor))
@@ -1758,7 +1758,7 @@ begin
       return l1.rechazo(s.tenant, 'pase_rechazado', jsonb_build_object('worker_ref', p_worker_ref), s.actor, 'no_es_temporal');
     end if;
   end if;
-  v_hash := sha256(convert_to('KANTEN-PASE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(s.tenant)
+  v_hash := sha256(convert_to('OPS-PASE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(s.tenant)
     || ledger.uuid_bytes(v_id) || ledger.uuid_bytes(w.worker_ref) || ledger.uuid_bytes(p_sede)
     || ledger.micros(v_inicio) || ledger.micros(v_fin) || ledger.campo(p_motivo) || ledger.opt_uuid(s.actor));
   insert into l1.pase_temporal (id, tenant_id, trabajador_id, worker_ref, sede_id, inicio, fin, motivo, autorizado_por, hash)

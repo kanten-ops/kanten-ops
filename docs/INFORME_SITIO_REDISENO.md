@@ -35,7 +35,7 @@ Las imágenes son las maquetas propias del repositorio, no fotos. `sitio/scripts
 | `presencia-movil` | 03, L1 móvil del operario | L1 en Producto |
 | `rondas-panel`, `ordenes-panel`, `turnos-panel`, `visitantes-panel`, `seguridad-panel` | 04 a 08 | Su línea en Producto |
 
-**No se usó ninguna foto.** Las de `docs/dosier/fotos` están descritas en el propio repositorio como «imagen de ejemplo creada con IA» (`docs/presentacion/descripcion/Kanten_descripcion_ampliada.md`) y ningún documento recoge su licencia (V, leído). Usarlas habría incumplido la condición del encargo y habría reforzado justo la objeción del propietario.
+**No se usó ninguna foto.** Las de `docs/dosier/fotos` están descritas en el propio repositorio como «imagen de ejemplo creada con IA» (`docs/presentacion/descripcion/OpskrOn_descripcion_ampliada.md`) y ningún documento recoge su licencia (V, leído). Usarlas habría incumplido la condición del encargo y habría reforzado justo la objeción del propietario.
 
 El móvil del héroe, la sincronización, el cuadrante y la cadena no son imágenes: son interfaz construida en HTML y CSS con datos ficticios rotulados. Las huellas de la cadena son SHA-256 reales, calculadas al compilar en `src/lib/cadena.ts` y recortadas a 8 caracteres; el texto dice que en el producto las calcula el servidor.
 
@@ -90,7 +90,7 @@ Al mirar las capturas se corrigieron cuatro defectos: las dos columnas de la sin
 
 ## 6. Modo público
 
-`npm run test:publico` pasa en las dos variantes, con contacto y sin él: términos vigilados, peso y las nueve comprobaciones de extremo a extremo en cada una, incluidos el sitemap de 13 páginas, la canónica, Open Graph y cero peticiones a terceros (V). La compilación pública `KANTEN_PUBLICO=1 KANTEN_CONTACTO=contacto@kantenops.com KANTEN_URL_SITIO=https://kantenops.com KANTEN_DESPLIEGUE=vercel npm run build` termina sin errores y deja la exportación en `sitio/out`, que el repositorio ignora (V). En modo público la página de inicio pesa 199,4 KB, porque sus metadatos son más largos, de modo que ahí el margen es de 0,6 KB.
+`npm run test:publico` pasa en las dos variantes, con contacto y sin él: términos vigilados, peso y las nueve comprobaciones de extremo a extremo en cada una, incluidos el sitemap de 13 páginas, la canónica, Open Graph y cero peticiones a terceros (V). La compilación pública `OPS_PUBLICO=1 OPS_CONTACTO=contacto@kantenops.com OPS_URL_SITIO=https://kantenops.com OPS_DESPLIEGUE=vercel npm run build` termina sin errores y deja la exportación en `sitio/out`, que el repositorio ignora (V). En modo público la página de inicio pesa 199,4 KB, porque sus metadatos son más largos, de modo que ahí el margen es de 0,6 KB.
 
 ## 7. Capturas
 

@@ -749,7 +749,7 @@ create function nomina.hash_firma_doc(p_tenant uuid, p_doc uuid, p_firmante uuid
                                       p_firma_sha bytea, p_declaracion text, p_en timestamptz) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-DOCFIRMA-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant) || ledger.uuid_bytes(p_doc)
+  select sha256(convert_to('OPS-DOCFIRMA-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant) || ledger.uuid_bytes(p_doc)
                 || ledger.uuid_bytes(p_firmante) || int4send(p_orden) || p_huella || p_prev || p_firma_sha
                 || ledger.campo(p_declaracion) || ledger.micros(p_en))
 $$;
@@ -1230,7 +1230,7 @@ create view api.documento_eventos with (security_invoker = true) as
 create function nomina.hash_finiquito(p_tenant uuid, p_id uuid, p_worker uuid, p_baja date, p_snapshot jsonb) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-FINIQUITO-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant) || ledger.uuid_bytes(p_id)
+  select sha256(convert_to('OPS-FINIQUITO-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant) || ledger.uuid_bytes(p_id)
                 || ledger.uuid_bytes(p_worker) || convert_to(p_baja::text, 'UTF8') || convert_to(p_snapshot::text, 'UTF8'))
 $$;
 

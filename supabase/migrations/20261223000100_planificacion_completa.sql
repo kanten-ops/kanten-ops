@@ -1886,13 +1886,13 @@ $$;
 -- Libro de la bolsa de horas: cadena SHA-256 por cliente, de solo inserción.
 create function horario.genesis_bolsa(p_tenant uuid) returns bytea
 language sql immutable strict set search_path = pg_catalog, pg_temp
-as $$ select sha256(convert_to('KANTEN-BOLSA-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)) $$;
+as $$ select sha256(convert_to('OPS-BOLSA-V1-GENESIS', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)) $$;
 
 create function horario.hash_bolsa(p_tenant uuid, p_seq bigint, p_prev bytea, p_en timestamptz, p_worker uuid, p_tipo text,
                                    p_minutos int, p_ref text, p_actor uuid) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-BOLSA-V1', 'UTF8') || '\x00'::bytea
+  select sha256(convert_to('OPS-BOLSA-V1', 'UTF8') || '\x00'::bytea
     || ledger.uuid_bytes(p_tenant) || int8send(p_seq) || p_prev || ledger.micros(p_en) || ledger.uuid_bytes(p_worker)
     || ledger.campo(p_tipo) || ledger.campo(p_minutos::text) || ledger.campo(coalesce(p_ref, '')) || ledger.opt_uuid(p_actor))
 $$;
@@ -3433,7 +3433,7 @@ $$;
 create function horario.hash_periodo(p_tenant uuid, p_periodo uuid, p_contenido jsonb) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-PERIODO-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant) || ledger.uuid_bytes(p_periodo)
+  select sha256(convert_to('OPS-PERIODO-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant) || ledger.uuid_bytes(p_periodo)
                 || convert_to(p_contenido::text, 'UTF8'))
 $$;
 

@@ -250,9 +250,9 @@ create function dispositivos.etiqueta_envoltura(p_kek bytea, p_tenant uuid, p_ve
 returns bytea
 language sql immutable strict set search_path = pg_catalog, pg_temp
 as $$
-  select extensions.hmac(convert_to('KANTEN-MAESTRA-SDM-V1', 'UTF8') || ledger.uuid_bytes(p_tenant) || int4send(p_version)
+  select extensions.hmac(convert_to('OPS-MAESTRA-SDM-V1', 'UTF8') || ledger.uuid_bytes(p_tenant) || int4send(p_version)
                          || p_iv || p_cifrada,
-                         sha256(convert_to('KANTEN-KEK-MAC-V1', 'UTF8') || p_kek), 'sha256')
+                         sha256(convert_to('OPS-KEK-MAC-V1', 'UTF8') || p_kek), 'sha256')
 $$;
 
 create function dispositivos.guardar_maestra(p_tenant uuid, p_version int, p_clave bytea) returns void
@@ -546,7 +546,7 @@ as $$ select '0123456789ABCDEFGHJKMNPQRSTVWXYZ' $$;
 
 create function dispositivos.hash_verificador(p_selector text, p_verificador text) returns bytea
 language sql immutable strict set search_path = pg_catalog, pg_temp
-as $$ select sha256(convert_to('KANTEN-ALTA-V1' || chr(10) || p_selector || chr(10) || p_verificador, 'UTF8')) $$;
+as $$ select sha256(convert_to('OPS-ALTA-V1' || chr(10) || p_selector || chr(10) || p_verificador, 'UTF8')) $$;
 
 -- ---------------------------------------------------------------------------
 -- Verificador SDM/SUN

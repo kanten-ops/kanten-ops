@@ -68,10 +68,8 @@ def build_slides():
         'La palabra diseñado significa escrito y revisado en papel. La palabra implementado significa que funciona en un sistema real, algo que hoy no ocurre con ninguna pieza. '
         'Los 563 casos de prueba escritos para las seis líneas son diseño de pruebas, no resultados: ninguno se ha ejecutado. '
         'No hay hardware fabricado ni probado en campo, no hay clientes de pago ni piloto. Los clientes potenciales han pedido algo parecido, sobre todo para el registro de jornada y las suplencias, pero sin piloto eso es una señal cualitativa y no una medida. '
-        'Sobre el nombre: OpskrOn y los nombres de las capas Flow, Pulse y Veritas están pendientes de comprobación. No se pudo consultar ningún registro oficial de marcas, la búsqueda preliminar encontró nombres cercanos en el mismo sector de software y un dominio idéntico con titular desconocido, y fuentes secundarias añaden una marca de ropa de París, una empresa china con un nombre casi idéntico, marcas japonesas de agar y la palabra común en alemán y neerlandés [R]. '
-        'Por eso la presentación no usa símbolos de marca registrada y no afirma que el nombre esté libre. Antes de cualquier solicitud se encargará un informe profesional de anterioridades. '
         'Cómo leer las marcas: V es leído en una fuente oficial o primaria, R es fuente secundaria, NV es sin verificar o propuesta propia, y por definir marca una decisión pendiente.',
-        'Descripción ampliada, aviso de estado, nota sobre el nombre, cómo leer la confianza de los datos y tabla de estado real de la sección 1. Cautela: ninguna cifra de esta diapositiva describe un hecho medido.')
+        'Descripción ampliada, aviso de estado, cómo leer la confianza de los datos y tabla de estado real de la sección 1. Cautela: ninguna cifra de esta diapositiva describe un hecho medido.')
     h = s.table(56, Y0, [262, 262, 240], ['Elemento', 'Diseñado', 'Implementado'], [
         ['Plan de negocio, modelo de seguridad y catálogo de reutilización', 'Sí', 'No aplica'],
         ['Seis paquetes de línea con 563 pruebas escritas', 'Sí', 'Ninguna prueba ejecutada'],
@@ -84,13 +82,9 @@ def build_slides():
            size=16, bold=True, color=WHITE, anchor='m', lh=1.3, sp=0)
     s.text(56, yb + 92, 764, 60, 'La demanda citada por clientes potenciales, sobre todo para registro de jornada y suplencias, es una señal cualitativa y no una medida: no hay piloto.',
            size=13.5, color=GRAY, lh=1.35, sp=0)
-    card(s, 852, Y0, 372, 262, 'Nombre pendiente de comprobación',
-         ['OpskrOn, Flow, Pulse y Veritas no se han podido contrastar con ningún registro oficial de marcas. Hay nombres cercanos en software, una marca de ropa en París, una empresa china de nombre casi idéntico y la palabra común en alemán y neerlandés [R].',
-          'Sin símbolos de marca registrada. Se encargará un informe de anterioridades.'],
-         accent=AMB, fill=AMB_BG, hh=26, hsize=15, bsize=13, sp=6)
-    s.rect(852, Y0 + 278, 372, 188, fill=WHITE, line=BORDER, r=8)
-    s.text(868, Y0 + 290, 340, 22, 'Cómo leer las marcas', size=15, bold=True, lh=1.2, sp=0)
-    s.text(868, Y0 + 318, 344, 140, [
+    s.rect(852, Y0, 372, 188, fill=WHITE, line=BORDER, r=8)
+    s.text(868, Y0 + 12, 340, 22, 'Cómo leer las marcas', size=15, bold=True, lh=1.2, sp=0)
+    s.text(868, Y0 + 40, 344, 140, [
         '[V] leído en una fuente oficial o primaria',
         '[R] fuente secundaria',
         '[NV] sin verificar o propuesta propia',

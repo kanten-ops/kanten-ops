@@ -6,7 +6,7 @@ Fecha de la investigación: 24 de noviembre de 2026. Este informe marca y resume
 
 WebFetch no pudo resolver ningún host externo en esta sesión (error de nombre para eur-lex.europa.eu, curia.europa.eu, www.timetac.com y www.atoss.com). Como alternativa, la herramienta de lectura de Firecrawl sí abrió varias páginas, y por eso hay lecturas V de EUR-Lex, de legislation.gov.uk y de las webs de TimeTac, COREDINATE, deister, Joblogic, Peoplesafe y Tamigo. La web de ATOSS no se abrió porque el sistema de permisos denegó esa llamada y no se buscó otra vía; ATOSS queda en R. WebSearch solo devuelve resúmenes y es de ámbito estadounidense, así que casi toda la normativa nacional y la mayoría de los datos de empresas quedan en R. Ningún dato incluye precios. El tamaño de cada empresa solo se indica cuando la propia web o un resumen lo dice; en el resto es NV.
 
-La cobertura por país es desigual. Portugal e Irlanda tienen una sola o dos empresas porque la búsqueda no encontró proveedores locales claros; eso es una ausencia de la búsqueda, no una prueba de que no existan. Los nombres de asociaciones y socios de la sección 4 proceden de memoria del analista y están todos en NV.
+La cobertura por país es desigual. Portugal e Irlanda tienen una sola o dos empresas porque la búsqueda no encontró proveedores locales claros; eso es una ausencia de la búsqueda, no una prueba de que no existan. Los nombres de asociaciones y socios de la sección 3 proceden de memoria del analista y están todos en NV.
 
 ## 1. Empresas por país o grupo (30)
 
@@ -170,27 +170,15 @@ La columna de dificultad es una estimación del analista, toda ella NV. "Conveni
 * Nórdicos y Suiza o Austria: asociaciones de seguridad y limpieza nacionales, integradores de control de accesos como dormakaba (que figura como socio de terminales de ATOSS, R).
 * Integradores de terminales y NFC locales: no se identificó ninguno en esta sesión.
 
-## 4. Nombres iguales o parecidos a OpskrOn
-
-La búsqueda no encontró una empresa o producto OpskrOn de fichaje, turnos o facility. Hay estos nombres, todos R:
-
-* OpskrOn, marca de ropa de París fundada en 2013, con web ops.fr y programa OpskrOn Radio. Sector distinto, pero Francia es candidato a mercado.
-* OpskrOn Ltd, firma con dirección en Hong Kong y envíos de calzado a Estados Unidos según una web de datos de comercio.
-* Chengdu OpskrOn Technology Co., Ltd, titular de marcas de electrodomésticos en Estados Unidos.
-* OpskrOn Solutions Co., página de fabricación por contrato de baja calidad, sin país.
-* Kantata, software de gestión de proyectos, con nombre muy parecido (distinto sector).
-
-En alemán "OpskrOn" es el plural de "Kante" (borde) y en neerlandés es plural de "kant" y también "encaje"; esa lectura como palabra común puede restar distintividad como marca y posicionamiento en buscadores en Alemania y Países Bajos [NV, conocimiento lingüístico, sin búsqueda en EUIPO]. No se consultaron registros EUIPO ni nacionales, y esa comprobación sigue pendiente.
-
-## 5. Conclusiones
+## 4. Conclusiones
 
 1. **Tres países más prometedores para un segundo mercado (juicio NV).** Primero Portugal: idioma cercano, el artículo 202 ya obliga a registrar sin imponer método, la competencia local confirmada es escasa en esta búsqueda y los generalistas (Factorial, Cegid) no destacan por evidencia, de modo que la entrada es barata aunque el mercado es pequeño. Segundo Alemania: es el único país con un borrador de registro electrónico obligatorio, una sentencia del tribunal federal y una oferta amplia, pero con competidores establecidos (ATOSS, TimeTac, COREDINATE) y consejos de empresa, así que exige socio de nómina como DATEV y una versión alemana completa. Tercero Francia: tamaño grande, criterio de "fiable e infalsificable" y hostilidad de la CNIL hacia la biometría, que favorece a un producto sin biometría, a costa de competir con Kelio, Octime y Skello, y con la jurisprudencia de 2024 que relaja la prueba. En vigilancia: Bélgica, si se confirma la obligación de 2027, y Dinamarca, donde la ley ya rige pero Planday y Tamigo dominan.
 2. **Mínimos de mercado que hay que cubrir.** Registro de entrada y salida por app y por terminal, planificación de turnos, ausencias como etiquetas, exportación a la nómina del país (DATEV en Alemania, programas de nómina locales en los demás), versión en el idioma local, alojamiento en la UE, texto informativo y plantilla de evaluación de impacto por país, y acceso del trabajador a su registro, que ya ofrecen Tamigo y TimeTac. Funcionamiento sin red y NFC también son hoy comunes: TimeTac anuncia pegatinas NFC y sin red, COREDINATE y deister anuncian NFC y sin red (todo V), y Zucchetti y Factorial los citan (R).
 3. **Diferenciales que podrían ser reales.** El nivel de garantía por evento, la autenticación criptográfica de la placa NTAG 424 DNA con contador validado en el servidor, el libro encadenado con verificador independiente y la configuración por sede para centros pequeños. En esta sesión ninguna página leída declaró autenticación criptográfica de la etiqueta ni un libro verificable por terceros; TimeTac habla de "a prueba de manipulación" sin detalle técnico. Esa ausencia es de esta búsqueda y no prueba que no exista [NV]. El resto del conjunto (NFC, sin red, informes en PDF, rondas con fotos) ya lo ofrecen otros y no diferencia.
-4. **Riesgos.** Mercado de fichaje muy cubierto y barato en toda la región, con apps gratuitas o integradas en la nómina. OpskrOn no calcula nómina, y varios clientes europeos esperan interfaz de nómina. Los competidores con biometría (TimeTac con huella, Tamigo y TeamSystem con terminales biométricos) cubren casos que OpskrOn descarta. Hay riesgo de declaración jurídica: la sentencia C-55/18 no certifica ningún producto y OpskrOn debe seguir sin prometer cumplimiento. L5 y L6 afrontan oferta especializada (Eptura, Peoplesafe) y L6 sigue desactivada. Alemania añade consejos de empresa y exigencia de alojamiento. El nombre OpskrOn es palabra común en alemán y neerlandés y exige búsqueda en registros de marcas. Todo el equipo sigue sin clientes de pago ni código, así que los plazos y la dificultad de esta lista son hipótesis.
-5. **Prioridades de verificación.** Leer en fuente oficial el artículo 202 portugués, el estado del proyecto alemán, la directiva de equipos radioeléctricos y la solicitud de marca en EUIPO antes de decidir el segundo mercado.
+4. **Riesgos.** Mercado de fichaje muy cubierto y barato en toda la región, con apps gratuitas o integradas en la nómina. OpskrOn no calcula nómina, y varios clientes europeos esperan interfaz de nómina. Los competidores con biometría (TimeTac con huella, Tamigo y TeamSystem con terminales biométricos) cubren casos que OpskrOn descarta. Hay riesgo de declaración jurídica: la sentencia C-55/18 no certifica ningún producto y OpskrOn debe seguir sin prometer cumplimiento. L5 y L6 afrontan oferta especializada (Eptura, Peoplesafe) y L6 sigue desactivada. Alemania añade consejos de empresa y exigencia de alojamiento. Todo el equipo sigue sin clientes de pago ni código, así que los plazos y la dificultad de esta lista son hipótesis.
+5. **Prioridades de verificación.** Leer en fuente oficial el artículo 202 portugués, el estado del proyecto alemán y la directiva de equipos radioeléctricos antes de decidir el segundo mercado.
 
-## 6. Hosts bloqueados o no leídos
+## 5. Hosts bloqueados o no leídos
 
 Bloqueados con WebFetch (error de resolución): eur-lex.europa.eu, curia.europa.eu, www.timetac.com, www.atoss.com. Las dos primeras y TimeTac sí se leyeron con la herramienta de Firecrawl.
 

@@ -1,3 +1,5 @@
+// ws fijada en 8.18.3: el registro de npm anuncia la 8.23.4 sin su archivo y el despliegue falla al resolverla.
+import 'npm:ws@8.18.3';
 // Función de borde «acceso» (Supabase Edge Functions, Deno).
 //
 // ESTADO: escrita y probada solo con la lógica compartida (../_shared/acceso.ts, node --test) y con el

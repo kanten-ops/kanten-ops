@@ -4,7 +4,7 @@ Fecha: 8-12-2026. Pedido por el propietario. Son criterios generales, no una rec
 
 ## Qué se le pide
 
-El encargo está en `BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md`: informe de anterioridades de «Kanten» y «Kanten Ops» en las clases 9, 35, 42 y 45, con las variantes Kantan, Kantar, Canten y Kanthen, y su opinión sobre dónde y cómo registrar.
+El encargo está en `BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md`: informe de anterioridades de «OpskrOn» en las clases 9, 35, 42 y 45, y su opinión sobre dónde y cómo registrar.
 
 ## Cinco requisitos que debe cumplir
 
@@ -29,10 +29,9 @@ El encargo está en `BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md`: informe de anteriori
 2. ¿Cuántas marcas de software o servicios B2B ha llevado en los últimos tres años?
 3. ¿Qué bases consulta para el informe y cuánto tarda?
 4. ¿Cuánto cuesta cada fase, y qué parte son tasas oficiales?
-5. ¿Qué haría ante Kantan Software y Kantar, que son las dos pistas de mayor riesgo del informe preliminar?
-6. ¿Recomienda marca española, de la Unión Europea o internacional, y por qué?
-7. ¿Qué pasa si hay una oposición después de presentar y qué cuesta defenderla?
+5. ¿Recomienda marca española, de la Unión Europea o internacional, y por qué?
+6. ¿Qué pasa si hay una oposición después de presentar y qué cuesta defenderla?
 
 ## Cómo decidir
 
-Se piden presupuestos a dos o tres candidatos con el mismo encargo y se comparan por precio cerrado, método del informe y plazo. El propietario aprueba el gasto por escrito antes de que nadie empiece. Hasta tener el informe, «Kanten» sigue NV como marca libre y los nombres de línea no se usan en público.
+Se piden presupuestos a dos o tres candidatos con el mismo encargo y se comparan por precio cerrado, método del informe y plazo. El propietario aprueba el gasto por escrito antes de que nadie empiece. Hasta tener el informe, «OpskrOn» sigue NV como marca libre y los nombres de línea no se usan en público.

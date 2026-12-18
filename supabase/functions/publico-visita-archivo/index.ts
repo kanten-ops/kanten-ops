@@ -1,3 +1,5 @@
+// ws fijada en 8.18.3: el registro de npm anuncia la 8.23.4 sin su archivo y el despliegue falla al resolverla.
+import 'npm:ws@8.18.3';
 // Función de borde «publico-visita-archivo» (Supabase Edge Functions, Deno). Sin sesión: se abre con el enlace del
 // informe (?t=<token>&a=<archivo>) o del portal (?p=<token>&a=<logotipo>).
 //

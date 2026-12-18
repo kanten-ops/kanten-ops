@@ -61,7 +61,7 @@ export async function verificar(clave: CryptoKey, mensaje: Uint8Array, firma: Ui
 // tipo no sirva como firma de otro.
 export function mensajeAlta(codigo: string, spki: Uint8Array): Uint8Array {
   const norm = codigo.toUpperCase().replace(/[-\s]/g, '');
-  const cab = UTF8.encode(`KANTEN-ALTA-V1\n${norm}\n`);
+  const cab = UTF8.encode(`OPS-ALTA-V1\n${norm}\n`);
   const out = new Uint8Array(cab.length + spki.length);
   out.set(cab);
   out.set(spki, cab.length);
@@ -71,7 +71,7 @@ export function mensajeAlta(codigo: string, spki: Uint8Array): Uint8Array {
 // La consulta de estado y la confirmación de borrado llevan prefijos distintos: la firma de una
 // consulta no sirve para confirmar un borrado que no se hizo (D-071, M1).
 export function mensajeEstado(dispositivoId: string, instante: string, nonce: string, accion: 'estado' | 'borrado' = 'estado'): Uint8Array {
-  const prefijo = accion === 'borrado' ? 'KANTEN-BORRADO-V1' : 'KANTEN-ESTADO-V1';
+  const prefijo = accion === 'borrado' ? 'OPS-BORRADO-V1' : 'OPS-ESTADO-V1';
   return UTF8.encode(`${prefijo}\n${dispositivoId}\n${instante}\n${nonce}`);
 }
 

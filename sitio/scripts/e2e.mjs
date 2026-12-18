@@ -18,6 +18,7 @@ import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { crearServidor } from "./servir.mjs";
 import { PAGINAS, CAMINOS } from "./paginas.mjs";
 import { CONTACTO, OUT, PUBLICO } from "./salida.mjs";
@@ -34,8 +35,7 @@ function cargarPlaywright() {
 }
 const { chromium } = cargarPlaywright();
 
-const CAPTURAS =
-  process.env.CAPTURAS_DIR ?? "/tmp/claude-0/-home-user-kanten-ops/9b90d00b-00c9-567b-9183-e03940b9713c/scratchpad/sitio";
+const CAPTURAS = process.env.CAPTURAS_DIR ?? join(tmpdir(), "ops-sitio-capturas");
 const SIN_CAPTURAS = process.env.SIN_CAPTURAS === "1";
 mkdirSync(CAPTURAS, { recursive: true });
 const MODO = PUBLICO ? `público (${CONTACTO ? "con contacto" : "sin contacto"})` : "modo privado (noindex)";

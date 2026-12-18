@@ -947,14 +947,14 @@ begin
     into v_inc from act.visita_incidencia i left join act.archivo a on a.tenant_id = i.tenant_id and a.id = i.foto_id
    where i.tenant_id = p_tenant and i.visita_id = p_visita;
   select f.huella into v_firma from act.firma f where f.tenant_id = p_tenant and f.id = v.firma_cliente_id;
-  v_base := sha256(convert_to('KANTEN-VISITA-V1', 'UTF8') || '\x00'::bytea
+  v_base := sha256(convert_to('OPS-VISITA-V1', 'UTF8') || '\x00'::bytea
     || ledger.uuid_bytes(v.tenant_id) || ledger.uuid_bytes(v.id) || ledger.uuid_bytes(v.inmueble_id) || ledger.uuid_bytes(v.servicio_id)
     || ledger.campo(v.fecha::text) || ledger.opt_uuid(v.worker_ref) || ledger.campo(act.us(v.llegada_en)) || ledger.campo(act.us(v.llegada_declarada))
     || ledger.campo(v.geocerca) || ledger.campo(act.us(v.salida_en)) || ledger.campo(act.us(v.cerrada_en))
     || ledger.campo(v.tareas::text) || ledger.campo(v.mediciones::text) || ledger.campo(v_fotos) || ledger.campo(v_inc)
     || ledger.campo(v.nota_trabajador) || ledger.campo(v.nota_cliente) || ledger.campo_bytes(v_firma));
   if v.llegada_garantia is null then return v_base; end if;
-  return sha256(convert_to('KANTEN-VISITA-V2', 'UTF8') || '\x00'::bytea || v_base
+  return sha256(convert_to('OPS-VISITA-V2', 'UTF8') || '\x00'::bytea || v_base
     || ledger.campo(v.geocerca_origen) || ledger.campo(v.llegada_garantia::text) || ledger.opt_uuid(v.llegada_prueba_id));
 end $$;
 

@@ -392,6 +392,6 @@ Firma del instalador: ____________________  Firma del responsable del centro: __
 * Código de accesibilidad de Cataluña, anexo 3f, vía Iberley **[R]**: https://www.iberley.es/legislacion/anexo-3f-codigo-accesibilidad-cataluna
 * Documento técnico de accesibilidad de la Junta de Andalucía, abril 2012 (mencionado en la búsqueda, rango 0,70 a 1,20 m para mecanismos de descarga de aseos, no usado en la guía) **[R]**: https://www.juntadeandalucia.es/export/drupaljda/Documento_Tecnico_Accesibilidad_Abril_2012.pdf
 * Separador de ferrita en etiquetas sobre metal, información de un fabricante de inlays **[R]**: https://rfid.averydennison.com/en/home/product-finder/block-on-metal.html
-* Modelo interno: /home/user/Kanten-Ops/docs/MODELO_REPORTE_ACCESO_SEGURO.md, secciones 2.7 y 7, y /home/user/Kanten-Ops/CLAUDE.md.
+* Modelo interno: docs/MODELO_REPORTE_ACCESO_SEGURO.md, secciones 2.7 y 7, y el repositorio/CLAUDE.md.
 
 Pendientes de verificación antes de publicar: versión vigente del DB SUA posterior a 2019, documentos AN11276, AN12339 y AN13219 de NXP (no descargables con curl), norma autonómica de cada comunidad donde se instale, y normativa de prevención de riesgos laborales para trabajos en altura y coordinación de actividades.

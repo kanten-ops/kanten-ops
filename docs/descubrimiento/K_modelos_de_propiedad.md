@@ -285,7 +285,7 @@ OpskrOn arranca como encargada estricta. La cláusula de uso para mejora se limi
 
 ### 6.1 La marca
 
-El nombre OpskrOn y los de las capas Flow, Pulse y Veritas están pendientes de comprobación. No se pudo consultar ningún registro oficial, la búsqueda preliminar encontró nombres cercanos en el mismo sector (Kantan, Kantata, Kantar) y el informe de anterioridades profesional está por encargar (`docs/marca`). Además, ningún documento nombra todavía a la entidad que será titular de la marca y del código. Por eso la recomendación es de orden y no de nombre: la marca se registra a nombre de la sociedad que se constituya, nunca de una persona física, y si se registrase antes a título personal habrá que cederla después. Hasta tener el informe no se usa el símbolo de marca registrada ni se afirma que la marca esté protegida. El texto de las placas y terminales con la marca grabada o impresa tiene efectos de producto: convierte a OpskrOn en productora a efectos de residuos (sección 3.5).
+El nombre OpskrOn y los de las capas Flow, Pulse y Veritas están pendientes de comprobación. No se pudo consultar ningún registro oficial y el informe de anterioridades profesional está por encargar (`docs/marca`). Además, ningún documento nombra todavía a la entidad que será titular de la marca y del código. Por eso la recomendación es de orden y no de nombre: la marca se registra a nombre de la sociedad que se constituya, nunca de una persona física, y si se registrase antes a título personal habrá que cederla después. Hasta tener el informe no se usa el símbolo de marca registrada ni se afirma que la marca esté protegida. El texto de las placas y terminales con la marca grabada o impresa tiene efectos de producto: convierte a OpskrOn en productora a efectos de residuos (sección 3.5).
 
 ### 6.2 Marca blanca por cliente
 
@@ -335,12 +335,11 @@ Marca y código a nombre de la sociedad. Informe de anterioridades antes de soli
 ### 6.7 Preguntas para el abogado
 
 1. ¿Quién debe ser el solicitante de la marca y cuándo se cede si se registra antes de constituir la sociedad? ¿Qué clases cubren software, hardware y servicios, y conviene proteger las capas?
-2. ¿Qué riesgo de confusión hay con los nombres cercanos detectados y qué implica para el uso de la marca en el hardware?
-3. ¿Qué obligaciones nacen si OpskrOn permite a un revendedor presentar el servicio como propio, tanto en protección de datos como en responsabilidad frente al cliente final?
-4. ¿Qué efecto tiene el copyleft de archivo de la biblioteca de notificaciones y la licencia de PostGIS y de PowerSync sobre el producto distribuido al navegador y a las aplicaciones nativas?
-5. ¿Cómo se acredita la titularidad del código escrito con ayuda de agentes de inteligencia artificial y qué cláusulas protegen a OpskrOn y a sus clientes frente a reclamaciones?
-6. ¿Es conveniente publicar el verificador con licencia permisiva, qué acuerdo de contribución exige y cómo afecta a la propiedad industrial de OpskrOn?
-7. ¿Cómo se garantiza la continuidad de las placas si OpskrOn pierde el dominio o cesa su actividad, y puede imponerse un depósito del dominio o de las claves?
+2. ¿Qué obligaciones nacen si OpskrOn permite a un revendedor presentar el servicio como propio, tanto en protección de datos como en responsabilidad frente al cliente final?
+3. ¿Qué efecto tiene el copyleft de archivo de la biblioteca de notificaciones y la licencia de PostGIS y de PowerSync sobre el producto distribuido al navegador y a las aplicaciones nativas?
+4. ¿Cómo se acredita la titularidad del código escrito con ayuda de agentes de inteligencia artificial y qué cláusulas protegen a OpskrOn y a sus clientes frente a reclamaciones?
+5. ¿Es conveniente publicar el verificador con licencia permisiva, qué acuerdo de contribución exige y cómo afecta a la propiedad industrial de OpskrOn?
+6. ¿Cómo se garantiza la continuidad de las placas si OpskrOn pierde el dominio o cesa su actividad, y puede imponerse un depósito del dominio o de las claves?
 
 ## 7. Quién es dueño de qué
 

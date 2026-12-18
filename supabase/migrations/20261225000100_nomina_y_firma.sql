@@ -977,14 +977,14 @@ $$;
 create function nomina.hash_linea(p_tenant uuid, p_cierre uuid, p_worker uuid, p_variables jsonb) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-NOMINA-LINEA-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)
+  select sha256(convert_to('OPS-NOMINA-LINEA-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)
                 || ledger.uuid_bytes(p_cierre) || ledger.uuid_bytes(p_worker) || convert_to(p_variables::text, 'UTF8'))
 $$;
 
 create function nomina.hash_hoja(p_tenant uuid, p_hoja uuid, p_contenido jsonb) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-HOJA-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)
+  select sha256(convert_to('OPS-HOJA-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)
                 || ledger.uuid_bytes(p_hoja) || convert_to(p_contenido::text, 'UTF8'))
 $$;
 
@@ -992,7 +992,7 @@ create function nomina.hash_firma(p_tenant uuid, p_hoja uuid, p_worker uuid, p_h
                                   p_declaracion text, p_en timestamptz) returns bytea
 language sql immutable set search_path = pg_catalog, pg_temp
 as $$
-  select sha256(convert_to('KANTEN-FIRMA-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)
+  select sha256(convert_to('OPS-FIRMA-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(p_tenant)
                 || ledger.uuid_bytes(p_hoja) || ledger.uuid_bytes(p_worker) || p_hash_contenido || p_firma_sha
                 || ledger.campo(p_declaracion) || ledger.micros(p_en))
 $$;
@@ -1626,7 +1626,7 @@ begin
   select string_agg(nomina.hash_linea(s.tenant, v_cierre, (x ->> 'w')::uuid, x -> 'v'), ''::bytea order by (x ->> 'w')::uuid)
     into v_hashes from jsonb_array_elements(v_lineas) x;
   v_n := jsonb_array_length(v_lineas);
-  v_hash := sha256(convert_to('KANTEN-NOMINA-CIERRE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(s.tenant)
+  v_hash := sha256(convert_to('OPS-NOMINA-CIERRE-V1', 'UTF8') || '\x00'::bytea || ledger.uuid_bytes(s.tenant)
                    || ledger.uuid_bytes(v_cierre) || ledger.uuid_bytes(p.id) || int4send(v_version)
                    || convert_to(to_jsonb(c)::text, 'UTF8') || coalesce(v_hashes, ''::bytea));
   v_seq := ledger.registrar_auditoria(s.tenant, s.actor, 'nomina.cierre', 'nomina.periodo/' || p.id::text, null,

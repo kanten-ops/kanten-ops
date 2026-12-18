@@ -115,7 +115,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <p>Cuatro profesionales que no son abogados completan el mapa y quedan fuera de este dossier: un técnico de prevención para L6 [R, <code>L6 06_legal_y_datos.md</code>], un corredor de seguros para las pólizas, la gestoría para la facturación certificada que el plan fecha el 1 de enero de 2027 [R, <code>PLAN_FASE_1.md</code> sección 10] y la persona técnica independiente de la aprobación 6.</p>
 <h2>3. Preguntas por especialista</h2>
 <p><strong>Cómo leer las tablas.</strong> Cada fila lleva el identificador de la pregunta, la prioridad con su fase (P1 bloquea una aprobación o una decisión de diseño de esa fase, P2 es importante y P3 es útil), la pregunta con su contexto, el documento de origen, la decisión de OpskrOn que depende de la respuesta y la respuesta que se necesita. «Aprob.» remite a la sección 11 del plan de la fase 1.</p>
-<p><strong>Siglas de origen.</strong> PF1 <code>docs/PLAN_FASE_1.md</code>. K <code>docs/descubrimiento/K_modelos_de_propiedad.md</code>. IA <code>docs/NOTA_DISENO_CAPA_IA.md</code>. L1 a L6 <code>docs/paquetes_lineas/Lx_*/06_legal_y_datos.md</code>, con el número de la sección. LT <code>docs/paquetes_lineas/README.md</code>. WEB <code>docs/PLAN_SITIO_WEB.md</code>. PAN <code>docs/diseno_paneles/PANELES_POR_LINEA.md</code>. MARCA <code>docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md</code> y <code>BUSQUEDA_PRELIMINAR_MARCA.md</code>. COR <code>docs/CORRECCIONES_APLICADAS_2026-11-24.md</code>. AM <code>docs/descubrimiento/I_fuentes_de_seguridad_laboral_america.md</code>. HW <code>docs/estudios_sector/hardware_estudio_exhaustivo.md</code>. G <code>docs/descubrimiento/G_bancos_de_datos_abiertos.md</code>. PVE <code>docs/PLAN_VERIFICACION_Y_ESCALAMIENTO.md</code>. CL <code>CLAUDE.md</code>.</p>
+<p><strong>Siglas de origen.</strong> PF1 <code>docs/PLAN_FASE_1.md</code>. K <code>docs/descubrimiento/K_modelos_de_propiedad.md</code>. IA <code>docs/NOTA_DISENO_CAPA_IA.md</code>. L1 a L6 <code>docs/paquetes_lineas/Lx_*/06_legal_y_datos.md</code>, con el número de la sección. LT <code>docs/paquetes_lineas/README.md</code>. WEB <code>docs/PLAN_SITIO_WEB.md</code>. PAN <code>docs/diseno_paneles/PANELES_POR_LINEA.md</code>. MARCA <code>docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md</code>. COR <code>docs/CORRECCIONES_APLICADAS_2026-11-24.md</code>. AM <code>docs/descubrimiento/I_fuentes_de_seguridad_laboral_america.md</code>. HW <code>docs/estudios_sector/hardware_estudio_exhaustivo.md</code>. G <code>docs/descubrimiento/G_bancos_de_datos_abiertos.md</code>. PVE <code>docs/PLAN_VERIFICACION_Y_ESCALAMIENTO.md</code>. CL <code>CLAUDE.md</code>.</p>
 <h3>3.1 Protección de datos</h3>
 <table>
 <thead>
@@ -435,7 +435,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <td>M6</td>
 <td><strong>P1</strong>, antes de grabar un lote de producción</td>
 <td>¿Es válida la custodia de claves por OpskrOn con revocación al terminar el contrato? ¿Cómo se ofrecen transferencia con reprovisión o depósito en tercero? ¿Es exigible un depósito de claves y del dominio de las placas si OpskrOn cesa, y con cuántos años de mantenimiento?</td>
-<td>K §3.8 p.7 y 9, §6.7 p.7; PF1 §7</td>
+<td>K §3.8 p.7 y 9, §6.7 p.6; PF1 §7</td>
 <td>Política de custodia, aprob. 10</td>
 <td>Cláusula modelo y opción por defecto</td>
 </tr>
@@ -538,21 +538,13 @@ td.id, td:first-child code { white-space: nowrap; }
 <tr>
 <td>PI1</td>
 <td><strong>P1</strong>, antes de publicar el sitio</td>
-<td>¿Qué riesgo de oposición tienen KANTEN y KANTEN OPS frente a Kantan Software, Kantar, Kantata, Kanta y los demás nombres hallados, todos sin comprobar en registro <span class="b r">R</span>? ¿Qué implica para poner la marca en un soporte físico?</td>
-<td>MARCA; K §6.7 p.2</td>
-<td>Aprob. 2 como cautela; A2 del sitio</td>
-<td>Riesgo por signo y alternativas</td>
-</tr>
-<tr>
-<td>PI2</td>
-<td><strong>P1</strong>, antes de publicar el sitio</td>
 <td>¿Quién solicita y cuándo, en qué clases (9, 35, 42, y 45, 37 y 38 si se activan), con qué estrategia en España, la UE y Madrid, y conviene registrar Flow, Pulse y Veritas?</td>
 <td>MARCA; K §6.7 p.1</td>
 <td>Aprob. 10; A2</td>
 <td>Estrategia y orden de presentación</td>
 </tr>
 <tr>
-<td>PI3</td>
+<td>PI2</td>
 <td><strong>P1</strong>, antes de grabar un lote</td>
 <td>kantenops.com se registró el 15 de noviembre de 2026 y ops.com existe desde 1996 [V, RDAP según WEB]. ¿Qué dominio se graba en las placas, a nombre de quién, por cuántos años, y qué se hace si kantenops.com es de un tercero? Falta que el propietario responda si lo registró él</td>
 <td>WEB §6 y D1; MARCA</td>
@@ -560,20 +552,12 @@ td.id, td:first-child code { white-space: nowrap; }
 <td>Dominio recomendado, titular y plan</td>
 </tr>
 <tr>
-<td>PI4</td>
+<td>PI3</td>
 <td>P2, antes de publicar el sitio</td>
 <td>¿Puede el sitio usar el nombre y llevar un aviso de marca antes de presentar solicitud, sin símbolo ® ni ™?</td>
 <td>WEB §6; MARCA</td>
 <td>A2 del sitio</td>
 <td>Sí o no y texto del pie</td>
-</tr>
-<tr>
-<td>PI5</td>
-<td>P3, antes de otros países</td>
-<td>¿Qué territorios amplían el informe (Francia, Alemania, Países Bajos, Japón, China) y qué efecto tiene que la palabra signifique agar en japonés y borde en alemán y neerlandés <span class="b nv">NV</span>?</td>
-<td>COR #10; MARCA</td>
-<td>Expansión</td>
-<td>Lista de territorios</td>
 </tr>
 </tbody>
 </table>
@@ -752,7 +736,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tbody>
 </table>
 <h2>4. Qué entregar a cada abogado y qué no</h2>
-<p><strong>Regla general.</strong> Cada abogado recibe un paquete a medida, no el repositorio. Antes de enviar nada, el propietario firma con él un acuerdo de confidencialidad. Todos los documentos son diseño y borradores, sin código ni datos reales, y cada paquete debe decirlo en la carta de remisión. Las rutas parten de <code>/home/user/Kanten-Ops/</code>.</p>
+<p><strong>Regla general.</strong> Cada abogado recibe un paquete a medida, no el repositorio. Antes de enviar nada, el propietario firma con él un acuerdo de confidencialidad. Todos los documentos son diseño y borradores, sin código ni datos reales, y cada paquete debe decirlo en la carta de remisión. Las rutas parten de <code>el repositorio/</code>.</p>
 <table>
 <thead>
 <tr>
@@ -779,7 +763,7 @@ td.id, td:first-child code { white-space: nowrap; }
 </tr>
 <tr>
 <td><strong>Propiedad industrial</strong></td>
-<td><code>docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md</code>, <code>docs/marca/BUSQUEDA_PRELIMINAR_MARCA.md</code>, <code>docs/PLAN_SITIO_WEB.md</code> (sección 6), <code>docs/presentacion/identidad/</code> si el agente pide ver la identidad provisional</td>
+<td><code>docs/marca/BRIEF_AGENTE_PROPIEDAD_INDUSTRIAL.md</code>, <code>docs/PLAN_SITIO_WEB.md</code> (sección 6), <code>docs/presentacion/identidad/</code> si el agente pide ver la identidad provisional</td>
 </tr>
 <tr>
 <td><strong>Seguridad privada</strong></td>
@@ -803,7 +787,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <li>¿Trabaja con la forma de la ficha del anexo A, y entrega una respuesta por pregunta?</li>
 <li>¿Distingue en su dictamen lo que lee en la norma de lo que interpreta, y cita el artículo?</li>
 <li>¿Tiene seguro de responsabilidad civil profesional y de qué ámbito?</li>
-<li>¿Tiene conflictos con proveedores o competidores de OpskrOn, o con titulares de los nombres cercanos a la marca?</li>
+<li>¿Tiene conflictos con proveedores o competidores de OpskrOn?</li>
 <li>¿Puede coordinarse con los demás especialistas en los puntos compartidos, como el texto informativo y la supresión?</li>
 <li>¿Quién firma el dictamen y quién lo revisa dentro de la firma?</li>
 <li>¿Qué parte de la pregunta considera que excede su especialidad y debe ir a otro profesional?</li>
@@ -910,7 +894,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <td>2</td>
 <td>Crear la organización <code>kanten-ops</code> en GitHub</td>
 <td>No</td>
-<td>Cautela: nombre y marca, PI1</td>
+<td>Cautela: marca, PI1</td>
 </tr>
 <tr>
 <td>3</td>
@@ -958,7 +942,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <td>10</td>
 <td>Entidad, dominio y custodia de claves</td>
 <td>Sí</td>
-<td>M1, M6, PI3, E2</td>
+<td>M1, M6, PI2, E2</td>
 </tr>
 <tr>
 <td>11</td>

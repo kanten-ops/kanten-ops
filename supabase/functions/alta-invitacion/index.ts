@@ -1,3 +1,5 @@
+// ws fijada en 8.18.3: el registro de npm anuncia la 8.23.4 sin su archivo y el despliegue falla al resolverla.
+import 'npm:ws@8.18.3';
 // Función de borde «alta-invitacion» (Supabase Edge Functions, Deno). Punto de entrada PÚBLICO del
 // alta por código de invitación y de la recuperación de acceso por código.
 //
