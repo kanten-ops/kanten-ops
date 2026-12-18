@@ -1,7 +1,7 @@
 {
-  "nombre": "Opskron",
+  "nombre": "OpskrOn",
   "sufijo": "",
-  "prefijo_archivos": "Opskron",
+  "prefijo_archivos": "OpskrOn",
   "descriptor": "Evidencia verificable de presencia y trabajo de campo",
   "capas": [
     "Flow",

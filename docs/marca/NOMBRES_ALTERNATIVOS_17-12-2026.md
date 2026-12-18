@@ -1,10 +1,10 @@
-# Nombres alternativos: Opskron y KronopS (17-12-2026)
+# Nombres alternativos: OpskrOn y KronopS (17-12-2026)
 
 Lectura técnica, no un dictamen jurídico. Marcas: V comprobado en esta sesión con una herramienta, R fuente secundaria, NV sin verificar.
 
 ## Qué se pidió
 
-El propietario pidió preseleccionar nombre y aplicar la comprobación a Opskron o KronopS, a raíz del riesgo detectado con KANTAN (marca española en software, clase 9, desde 2018). No se cambió ningún nombre en el código ni en los textos, y no se registró ningún dominio.
+El propietario pidió preseleccionar nombre y aplicar la comprobación a OpskrOn o KronopS, a raíz del riesgo detectado con KANTAN (marca española en software, clase 9, desde 2018). No se cambió ningún nombre en el código ni en los textos, y no se registró ningún dominio.
 
 ## Dominios .com (RDAP de Verisign) [V]
 
@@ -20,12 +20,12 @@ El propietario pidió preseleccionar nombre y aplicar la comprobación a Opskron
 - **Kronjop** (kronjop.com): HRIS con control horario, fichaje por QR, Madrid, expansión a México y Brasil. Está documentado en `docs/descubrimiento/O_competidor_kronjop.md`. KronopS comparte con Kronjop la raíz «Kron» y las letras «o» y «p», y compite en los mismos mercados y productos.
 - **Kronhos** (kronhos.com): una búsqueda web devolvió su producto «On Time», registro de asistencia desde móvil [R].
 - **Kronos**: marca muy conocida de gestión horaria de plantillas, que aparece en los resultados de búsqueda como guía de formación [R]. KronopS suena casi igual en español.
-- **Oskron**: reloj híbrido de una marca alemana [R]. Es otro sector, pero la grafía es muy cercana a Opskron.
-- Una búsqueda web de «Opskron» no devolvió ninguna empresa de software con ese nombre [R]. Eso no demuestra que esté libre en los registros de marcas.
+- **Oskron**: reloj híbrido de una marca alemana [R]. Es otro sector, pero la grafía es muy cercana a OpskrOn.
+- Una búsqueda web de «OpskrOn» no devolvió ninguna empresa de software con ese nombre [R]. Eso no demuestra que esté libre en los registros de marcas.
 
 ## Lectura
 
-Opskron parece más defendible que KronopS: el dominio .com está libre y no apareció una empresa homónima. KronopS tiene el .com ocupado, y es fonética y visualmente cercano a Kronjop, Kronhos y Kronos, que operan en control horario, el mismo producto y los mismos mercados. Ninguno de los dos pasó por TMview, la SIC de Colombia, la OEPM ni la EUIPO.
+OpskrOn parece más defendible que KronopS: el dominio .com está libre y no apareció una empresa homónima. KronopS tiene el .com ocupado, y es fonética y visualmente cercano a Kronjop, Kronhos y Kronos, que operan en control horario, el mismo producto y los mismos mercados. Ninguno de los dos pasó por TMview, la SIC de Colombia, la OEPM ni la EUIPO.
 
 ## Pendiente
 

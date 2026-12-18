@@ -1,10 +1,10 @@
 {
   "Meta": {
-    "title": "Opskron",
+    "title": "OpskrOn",
     "description": "Operaciones de campo con evidencia que se puede comprobar, también sin conexión."
   },
   "Home": {
-    "title": "Opskron",
+    "title": "OpskrOn",
     "subtitle": "Esqueleto de la subetapa 1.0",
     "body": "Esta aplicación todavía no tiene funciones de negocio. Existe para comprobar que se compila, se revisa de forma automática y se publica en la UE."
   },
@@ -13,7 +13,7 @@
     "body": "No hay red en este momento. Lo que ya estaba descargado en este dispositivo sigue disponible."
   },
   "Contenedor": {
-    "title": "Opskron",
+    "title": "OpskrOn",
     "conRed": "Con red",
     "sinRed": "Sin red",
     "plataforma": "Plataforma: {nombre}"

@@ -21,7 +21,7 @@ export default function PlataformaLayout({ children }: { children: ReactNode }) 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "16px" }}>
       <header className="fila-envuelta" style={{ marginBottom: 16 }}>
-        <strong>Opskron · Plataforma</strong>
+        <strong>OpskrOn · Plataforma</strong>
         <nav aria-label="Plataforma" className="fila-envuelta" style={{ whiteSpace: "nowrap", gap: 16 }}>
           <Link className="enlace-texto" href="/plataforma/importar">Importar personas</Link>
           <Link className="enlace-texto" href="/plataforma/gratis">Plan Gratis</Link>
