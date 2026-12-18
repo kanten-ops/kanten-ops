@@ -23,25 +23,47 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "kantenops.com"
         }
       ],
-      "destination": "https://opskron.com/:path*",
+      "destination": "https://opskron.com/",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "kantenops.com"
+        }
+      ],
+      "destination": "https://opskron.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "www.kantenops.com"
         }
       ],
-      "destination": "https://opskron.com/:path*",
+      "destination": "https://opskron.com/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.kantenops.com"
+        }
+      ],
+      "destination": "https://opskron.com/$1",
       "permanent": true
     },
     {

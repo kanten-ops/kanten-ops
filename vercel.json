@@ -5,14 +5,25 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "app.kantenops.com"
         }
       ],
-      "destination": "https://app.opskron.com/:path*",
+      "destination": "https://app.opskron.com/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "app.kantenops.com"
+        }
+      ],
+      "destination": "https://app.opskron.com/$1",
       "permanent": true
     }
   ]
