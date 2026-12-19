@@ -18,6 +18,7 @@ const ENLACES_PLATAFORMA = [
   { href: "/plataforma/auditoria", texto: "Auditoría" },
   { href: "/plataforma/importar", texto: "Importar personas" },
   { href: "/plataforma/gratis", texto: "Plan Gratis" },
+  { href: "/plataforma/gracia", texto: "Periodo de gracia" },
 ] as const;
 
 export default function PlataformaLayout({ children }: { children: ReactNode }) {

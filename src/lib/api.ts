@@ -30,6 +30,9 @@ export function aErrorApi(e: unknown): ErrorApi {
   if (x.code === "42501" && x.details === "modulo_no_contratado") {
     return new ErrorApi("Esta función no está contratada. La plataforma la activa para tu empresa.", x.code, x.details);
   }
+  if (x.code === "42501" && x.details === "gracia_vencida") {
+    return new ErrorApi("El periodo de gracia ha vencido. El administrador debe confirmar el acta de aceptación de la instalación para dar de alta personas o dispositivos o cambiar la configuración. El fichaje y la evidencia siguen funcionando.", x.code, x.details);
+  }
   if (x.code === "42501") return new ErrorApi(mensaje.startsWith("Solo") || mensaje.length > 20 ? mensaje : "No tienes permiso para hacer esto", x.code, x.details ?? null);
   if (x.code === "23505") return new ErrorApi("Ya existe algo con ese nombre", x.code, x.details ?? null);
   if (x.code === "PGRST301" || x.code === "PGRST303") return new ErrorApi("La sesión ha caducado. Vuelve a entrar.", x.code);

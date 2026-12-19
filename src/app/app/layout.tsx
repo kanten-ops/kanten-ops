@@ -7,6 +7,7 @@ import { IcoSinRed } from "@/componentes/Iconos";
 import HojaMas from "@/componentes/navegacion/HojaMas";
 import { Icono } from "@/componentes/navegacion/iconos";
 import AvisoBandeja from "@/componentes/activos/AvisoBandeja";
+import BandaGracia from "@/componentes/gracia/BandaGracia";
 import { ProveedorBandeja } from "@/componentes/activos/ProveedorBandeja";
 import { ProveedorEquipo, useEquipoOpcional } from "@/componentes/equipo/ProveedorEquipo";
 import PuertaInformacion from "@/componentes/privacidad/PuertaInformacion";
@@ -73,6 +74,7 @@ function Cascaron({ children }: { children: ReactNode }) {
           <IcoSinRed /> <span>Sin conexión. Lo que ficho y lo que pido se guarda en el móvil y se envía al volver.{actualizadoEn ? ` Datos de ${horaCorta(actualizadoEn)}.` : ""}</span>
         </div>
       ) : null}
+      <BandaGracia compacta />
       <AvisoBandeja />
       <main className="movil-cuerpo"><PuertaInformacion>{children}</PuertaInformacion></main>
       <nav className="movil-pestanas" aria-label="Principal">

@@ -81,6 +81,7 @@ export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
   { href: "/consola/asistente/externo", texto: "Asistente externo", icono: "chat", grupo: "Conocimiento y asistente", modulo: "asistente_ia", roles: ["admin_tenant"], palabras: "ia busqueda fuera internet proveedor clave limites advertencia riesgo" },
   { href: "/consola/sedes", texto: "Sedes y zonas", icono: "sede", grupo: "Ajustes", palabras: "centros ubicaciones geocerca" },
   { href: "/consola/acceso", texto: "Acceso y dispositivos", icono: "candado", grupo: "Ajustes", roles: GESTORES, palabras: "seguridad segundo factor totp llave dispositivos móvil aprobar niveles reautenticación" },
+  { href: "/consola/gracia", texto: "Periodo de gracia", icono: "reloj", grupo: "Ajustes", roles: ["admin_tenant"], palabras: "instalación arranque acta aceptación cuenta atrás vencimiento prórroga gracia avisos" },
   { href: "/consola/grupo", texto: "Grupo de empresas", icono: "equipo", grupo: "Ajustes", atajo: "z", roles: ["admin_tenant"], palabras: "organización invitación invitar aceptar rechazar salir varias empresas consolidada agregada vista de grupo" },
   { href: "/consola/privacidad", texto: "Privacidad y derechos", icono: "candado", grupo: "Ajustes", palabras: "rgpd datos personales protección de datos derechos acceso rectificación supresión solicitudes información lectura encargado responsable" },
   { href: "/consola/soporte", texto: "Soporte de OpskrOn", icono: "candado", grupo: "Ajustes", roles: ["admin_tenant"], palabras: "ayuda sesión de soporte abrir cerrar agente plataforma ticket consentimiento acceso" },
@@ -96,7 +97,7 @@ export function entradasConsola(c: ContextoMenu): EntradaMenu[] {
 }
 
 /** Con pocas entradas el menú se enseña entero; con muchas, solo la sección activa. La persona puede plegar y desplegar el resto. */
-export const MAX_ENTRADAS_ABIERTO = 20;
+export const MAX_ENTRADAS_ABIERTO = 21;
 export const abiertoPorDefecto = (entradas: readonly EntradaMenu[]): boolean => entradas.length <= MAX_ENTRADAS_ABIERTO;
 
 export interface GrupoMenu { grupo: string; entradas: EntradaMenu[] }
