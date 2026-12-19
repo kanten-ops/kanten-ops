@@ -129,3 +129,13 @@ Es una página pública de una sola visita de mantenimiento semanal de una pisci
 3. El sitio necesita una **página de empaquetado por módulo y nivel**, con una matriz que diga qué incluye cada módulo y cada nivel, como la de Bizneo pero con los precios visibles.
 4. Un **centro de ayuda** de unos 200 artículos y un registro de novedades con la etiqueta «pequeños deseos» dan al cliente la sensación de producto vivo.
 5. Frente a Fichap, el mensaje de OpskrOn es el trabajo completo de campo (rondas, activos, visitas, actas), no solo el fichaje.
+
+## 8. Corrección y fuentes que ya existían (19-12-2026)
+
+Una afirmación del primer informe de esta sesión era inexacta: dije que las capturas del propietario no estaban en el repositorio. Sí lo estaban, en `docs/descubrimiento`: la carpeta de Drive «Evidencias» (341 archivos, id `1ufvj7DZSjp2doeTnGvqQakb3MiZjfFPM`) se leyó entera el 29-11-2026 en seis documentos (`O_evidencias_capturas_drive.md` y sus cinco partes), junto con fichas de Kronjop, MyControlHR, Fichap, Trowel y TrackingTime, un panorama internacional y estudios por región. Este estudio no los había usado. La nueva pasada los cita como fuente y no los repite.
+
+Carpetas de Drive localizadas en esta pasada y no leídas hasta ahora: «Visitpro» (id `1tTE0PXyJl09R4Hx4U2TACFthq5lDiMV2`, unas 50 capturas de la aplicación; lectura en curso en `docs/descubrimiento/O_visitpro_capturas_drive.md`) y «Capturas de pantallas» (id `15iQqUGCotg5WhCGmKzZlwwyHTFV1LDsO`, con capturas y vídeos del 29-11-2026). La lista de cien plataformas de referencia que el propietario pegó está en `PLATAFORMAS_REFERENCIA.md`.
+
+## 9. Decisión del propietario sobre la prueba y el modo gratuito
+
+La prueba dura 17 días con resultados reales, los datos y los accesos nunca se bloquean, y lo que se pausa son los servicios no gratuitos, de modo que la empresa pasa al modo gratuito sin perder nada (D-088 en el registro de decisiones). El sitio y el configurador deben explicar esa regla en lenguaje claro, no esconderla en las condiciones.
