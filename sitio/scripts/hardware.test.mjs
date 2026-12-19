@@ -3,10 +3,10 @@
 // calculadora no guarda nada ni llama a ningún servicio.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { calcularHardware, descuentoPorSedes, normalizar, valorRescate } from "../src/lib/hardware.ts";
+import { calcularHardware, descuentoPorSedes, fechaLarga, muestraPreciosHardware, normalizar, preciosDeArticulos, textoNotaPrecios, valorRescate } from "../src/lib/hardware.ts";
 import { PAGINAS } from "./paginas.mjs";
 
 const SITIO = fileURLToPath(new URL("..", import.meta.url));
@@ -121,4 +121,89 @@ test("la calculadora no usa almacenamiento, red ni terceros", () => {
     assert.doesNotMatch(t, /localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|https?:\/\//, f);
   }
   assert.doesNotMatch(leer("src/datos/hardware.json"), /OpskrOn/);
+});
+
+// ---------- Nota de precios de hardware (19-12-2026) ----------
+const NOTA = mensajes.hardware.notaPrecios;
+const paginasDetalle = ["captura", "servicio"].flatMap((t) =>
+  readdirSync(join(SITIO, "src/datos/paginas", t))
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => ({ id: `${t}/${f.replace(/\.json$/, "")}`, texto: leer(`src/datos/paginas/${t}/${f}`), json: JSON.parse(leer(`src/datos/paginas/${t}/${f}`)) })),
+);
+
+test("la fecha de los precios está en hardware.json y se muestra en formato largo", () => {
+  assert.equal(d.fechaPrecios, "2026-12-19");
+  assert.equal(fechaLarga("2026-12-19"), "19 de diciembre de 2026");
+  assert.equal(fechaLarga("2027-01-05"), "5 de enero de 2027");
+  assert.equal(fechaLarga("sin fecha"), "sin fecha");
+  assert.equal(fechaLarga(""), "");
+});
+
+test("la nota dice lo que ordenó el propietario, sin alarmismo, y toma la fecha de hardware.json", () => {
+  for (const frase of [
+    "Precios de referencia en euros, sin IVA, a fecha {fecha}",
+    "No son una oferta",
+    "se confirman por escrito en una cotización con la vigencia que indique",
+    "previa verificación del precio y de las existencias del proveedor",
+    "Los equipos de otros fabricantes se rigen por la garantía, las actualizaciones y el soporte de su fabricante o proveedor",
+    "Las placas y tarjetas programadas por {marca}, la instalación, el software y los equipos en alquiler se rigen por las condiciones de {marca}",
+  ]) assert.ok(NOTA.includes(frase), `la nota no dice «${frase}»`);
+  // Redacción revisada: sin «intermediaria», sin «almacén» y sin limitar la venta a empresas.
+  assert.doesNotMatch(NOTA, /intermediari|almac[eé]n|solo a empresas|exclusiv/i);
+  const texto = textoNotaPrecios(NOTA, d);
+  assert.match(texto, /sin IVA, a fecha 19 de diciembre de 2026\./);
+  assert.doesNotMatch(texto, /\{fecha\}/);
+  assert.doesNotMatch(NOTA, /[—–]|ficticio|¡|URGENTE|atención|aviso importante|cuidado/i);
+  // Cambiar la fecha en un solo sitio cambia la nota.
+  assert.match(textoNotaPrecios(NOTA, { fechaPrecios: "2027-02-01" }), /a fecha 1 de febrero de 2027\./);
+});
+
+test("la nota es un único texto: no se repite escrita a mano en páginas ni en otros mensajes", () => {
+  const todo = JSON.stringify(mensajes);
+  assert.equal(todo.split("No son una oferta").length - 1, 1, "el texto de la nota debe estar solo en hardware.notaPrecios");
+  for (const p of paginasDetalle) assert.doesNotMatch(p.texto, /No son una oferta|previa verificación del precio/, p.id);
+  assert.doesNotMatch(JSON.stringify(mensajes.hardware.calc), /Precios de lista que pueden cambiar/);
+});
+
+test("se detecta el precio de un artículo de hardware y solo ese", () => {
+  assert.equal(preciosDeArticulos(d).length, 12);
+  assert.ok(muestraPreciosHardware("Se compra por 390 € o se alquila desde 20,50 € al mes.", d));
+  assert.ok(muestraPreciosHardware("La tarjeta personal NFC cuesta 2,50 € y se compra aparte", d));
+  assert.ok(muestraPreciosHardware("26,00 € al mes", d));
+  assert.ok(muestraPreciosHardware("520\u00a0€", d));
+  assert.ok(!muestraPreciosHardware("facturación mínima de 15 € al mes", d));
+  assert.ok(!muestraPreciosHardware("desde 1,49 € por trabajador y mes, 3,20 € y 5,20 €", d));
+  assert.ok(!muestraPreciosHardware("costó 1.390 € o 0,390 €", d));
+  assert.ok(!muestraPreciosHardware("149 € para hasta 20 trabajadores y 399 €", d));
+});
+
+test("toda página de captura o de servicios que muestra precios de hardware lleva la nota", () => {
+  const conPrecios = paginasDetalle.filter((p) => p.json.notaHardware === true || muestraPreciosHardware(JSON.stringify(p.json), d)).map((p) => p.id);
+  for (const esperada of ["servicio/hardware", "servicio/instalacion", "captura/pda-rugerizada", "captura/puente-cuadrilla", "captura/quiosco-nfc"]) assert.ok(conPrecios.includes(esperada), `${esperada} debería llevar la nota`);
+  // La página de detalle decide la nota con la misma función y la pinta junto a los datos de cabecera.
+  const detalle = leer("src/componentes/Detalle.tsx");
+  assert.match(detalle, /muestraPreciosHardware\(JSON\.stringify\(p\)/);
+  assert.match(detalle, /p\.notaHardware === true/);
+  assert.match(detalle, /<NotaHardware idioma=\{idioma\} \/>/);
+  // Hardware: nota bajo la lista de precios y junto al resultado de la calculadora; precios: en el cuadro de hardware.
+  assert.match(leer("src/componentes/HardwareBloque.tsx"), /<NotaHardware idioma=\{idioma\}/);
+  assert.match(leer("src/componentes/HardwareBloque.tsx"), /nota=\{textoNota\(idioma\)\}/);
+  assert.match(leer("src/componentes/CalculadoraHardware.tsx"), /data-nota-hardware/);
+  assert.match(leer("src/app/[locale]/precios/page.tsx"), /<NotaHardware idioma=\{locale\} \/>/);
+  assert.match(leer("src/componentes/NotaHardware.tsx"), /data-nota-hardware/);
+});
+
+test("la nota no usa almacenamiento, red ni terceros", () => {
+  assert.doesNotMatch(leer("src/componentes/NotaHardware.tsx"), /localStorage|sessionStorage|fetch\(|https?:\/\//);
+});
+
+test("el siguiente paso de un precio de hardware es «Pedir cotización», sin carrito ni pago inmediato", () => {
+  assert.equal(mensajes.hardware.cotizar, "Pedir cotización");
+  assert.equal(mensajes.hardware.calc.presupuesto, "Pedir cotización");
+  assert.match(leer("src/componentes/HardwareBloque.tsx"), /\{t\.cotizar\}/);
+  assert.match(leer("src/componentes/HardwareBloque.tsx"), /ruta\(idioma, "demo"\)/);
+  // Ningún texto de la web ofrece carrito, compra inmediata ni pago de hardware.
+  const todo = JSON.stringify(mensajes) + paginasDetalle.map((p) => p.texto).join("\n") + leer("src/datos/hardware.json");
+  assert.doesNotMatch(todo, /carrito|añadir al|comprar ahora|pago inmediato|pagar ahora|checkout/i);
+  assert.doesNotMatch(leer("src/componentes/CalculadoraHardware.tsx") + leer("src/componentes/HardwareBloque.tsx"), /<form|stripe|checkout|carrito/i);
 });

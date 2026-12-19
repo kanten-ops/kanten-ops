@@ -1,5 +1,6 @@
 import "../app/hardware.css";
 import Link from "./Enlace";
+import NotaHardware, { textoNota } from "./NotaHardware";
 import CalculadoraHardware from "./CalculadoraHardware";
 import datos from "../datos/hardware.json";
 import { marca, mensajes, ruta } from "../lib/i18n";
@@ -45,6 +46,12 @@ export default function HardwareBloque({ idioma }: { idioma: string }) {
           <h3>{t.tablaTitulo}</h3>
           <p className="nota" style={{ marginBottom: 12 }}>
             {t.tablaTexto}
+          </p>
+          <NotaHardware idioma={idioma} clase="nota-hw-tabla" />
+          <p className="hw-cotizar">
+            <a className="btn btn-primario" href={ruta(idioma, "demo")}>
+              {t.cotizar}
+            </a>
           </p>
           <div className="tabla-envoltura" tabIndex={0} role="region" aria-label={t.tablaTitulo}>
             <table className="hw-precios">
@@ -103,6 +110,7 @@ export default function HardwareBloque({ idioma }: { idioma: string }) {
             t={t.calc as never}
             hrefPresupuesto={ruta(idioma, "demo")}
             iva={datos.iva}
+            nota={textoNota(idioma)}
           />
           <p style={{ marginTop: 16 }}>
             <Link className="enlace-flecha" href={ruta(idioma, "precios")}>

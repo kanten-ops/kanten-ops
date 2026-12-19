@@ -9,6 +9,7 @@ import { marca, mensajes, ruta } from "../../../lib/i18n";
 import { metaPagina } from "../../../lib/seo";
 import { calcular, euros, precios } from "../../../lib/precios";
 import { pagina } from "../../../lib/paginas";
+import NotaHardware from "../../../componentes/NotaHardware";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -271,6 +272,7 @@ export default async function Precios({ params }: P) {
               <div className="caja-nota">
                 <h3>{t.hardwareTitulo}</h3>
                 <p style={{ margin: 0, color: "var(--texto-2)" }}>{d.hardware}</p>
+                <NotaHardware idioma={locale} />
                 <p style={{ margin: "12px 0 0" }}>
                   <Link className="enlace-flecha" href={`${ruta(locale, "servicios/hardware")}#sedes`}>
                     {t.hardwareEnlace}

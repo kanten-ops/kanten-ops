@@ -4,6 +4,7 @@ import "../globals.css";
 import Cabecera, { type DatosCabecera } from "../../componentes/Cabecera";
 import { Pie } from "../../componentes/Bloques";
 import Movimiento from "../../componentes/Movimiento";
+import Animaciones from "../../componentes/Animaciones";
 import AsistenteCarga from "../../componentes/AsistenteCarga";
 import textosAsistente from "../../datos/asistente.json";
 import { idiomas, marca, mensajes, ruta } from "../../lib/i18n";
@@ -105,6 +106,7 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
           {m.comun.saltar}
         </a>
         <Movimiento />
+        <Animaciones textos={{ pausar: m.comun.animPausar, reanudar: m.comun.animReanudar }} />
         <Cabecera datos={datos} />
         <main id="contenido" tabIndex={-1}>
           {children}

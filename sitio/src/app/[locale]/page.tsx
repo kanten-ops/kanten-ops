@@ -9,7 +9,6 @@ import Movil from "../../componentes/Movil";
 import Recorrido from "../../componentes/Recorrido";
 import Contador from "../../componentes/Contador";
 import CadenaDemo from "../../componentes/CadenaDemo";
-import Repetir from "../../componentes/Repetir";
 import TarjetasAnimadas from "../../componentes/TarjetasAnimadas";
 import Configurador from "../../componentes/ConfiguradorCarga";
 import { LlamadaDemo } from "../../componentes/Bloques";
@@ -77,6 +76,31 @@ export default async function Inicio({ params }: P) {
               </li>
             ))}
           </ul>
+        </div>
+        <div className="contenedor portada-dia">
+          <section className="dia" id="demo-dia" aria-labelledby="dia-titulo" data-bucle="" data-ciclo-ms="15000">
+            <header className="dia-cabeza">
+              <h2 id="dia-titulo">{i.animadas.dia.titulo}</h2>
+              <p className="nota">{i.animadas.dia.texto}</p>
+            </header>
+            <p className="sr-only">{i.animadas.dia.alt}</p>
+            <span className="dia-riel" aria-hidden="true">
+              <i className="dia-relleno" />
+              <b className="dia-marca" />
+            </span>
+            <ol className="dia-lista">
+              {i.animadas.dia.paradas.map((p, k) => (
+                <li key={p.hora} className="dia-parada" style={{ "--t": `${k * 3}s` } as CSSProperties}>
+                  <span className="dia-hora mono">{p.hora}</span>
+                  <h3>{p.titulo}</h3>
+                  <p>{p.texto}</p>
+                  <Link className="enlace-flecha" href={ruta(locale, p.modulo)}>
+                    {i.animadas.dia.ver}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
         <div className="contenedor portada-escena">
           <div className="portada-marco">
@@ -153,7 +177,7 @@ export default async function Inicio({ params }: P) {
             <p>{i.animadas.texto}</p>
           </div>
           <TarjetasAnimadas
-            t={{ repetir: i.animadas.repetir, verModulo: i.recorridoVer, tarjetas: i.animadas.tarjetas }}
+            t={{ verModulo: i.recorridoVer, tarjetas: i.animadas.tarjetas }}
             hrefModulo={(modulo) => ruta(locale, modulo)}
           />
           <p className="nota nota-fotos">{i.animadas.rotulo}</p>
@@ -195,7 +219,7 @@ export default async function Inicio({ params }: P) {
             </div>
           </div>
           <h3 className="subtitulo-sync">{i.sinRedDemoTitulo}</h3>
-          <div className="sync" id="demo-sinred" data-una-vez="">
+          <div className="sync" id="demo-sinred" data-bucle="" data-ciclo-ms="9000">
             <div className="sync-col">
               <h4>{i.sinRedMovil}</h4>
               <ol>
@@ -241,7 +265,6 @@ export default async function Inicio({ params }: P) {
             </div>
             <p className="sync-resumen">
               <span>{i.sinRedResumen}</span>
-              <Repetir objetivo="demo-sinred" texto={i.verOtraVez} />
             </p>
           </div>
           <p className="hito-pie">

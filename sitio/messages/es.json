@@ -27,7 +27,9 @@
     "volverA": "Volver a {titulo}",
     "accesoAntes": "Al acceder o crear tu cuenta se aplica la",
     "accesoEnlace": "política de privacidad del acceso y del alta",
-    "accesoHref": "legal/privacidad-acceso"
+    "accesoHref": "legal/privacidad-acceso",
+    "animPausar": "Pausar animaciones",
+    "animReanudar": "Reanudar animaciones"
   },
   "nav": {
     "producto": {
@@ -411,7 +413,6 @@
       "anuncioSalida": "Salida fichada a las"
     },
     "sinRedDemoTitulo": "Una ronda en un sótano sin señal",
-    "verOtraVez": "Ver otra vez",
     "sinRedNota": "Sin red, la app dice «guardado, pendiente de envío». No dice «validado» hasta que el servidor lo comprueba.",
     "sinRedMovil": "En el móvil",
     "sinRedServidor": "En el servidor",
@@ -512,15 +513,244 @@
     "animadas": {
       "ceja": "En movimiento",
       "titulo": "Así trabaja cada módulo",
-      "texto": "Cuatro momentos de la jornada, con datos de ejemplo. Arrancan al llegar aquí y puedes verlos otra vez.",
-      "repetir": "Repetir animaciones",
+      "texto": "Ocho momentos de la jornada, con datos de ejemplo. Se repiten solos mientras están a la vista y puedes detenerlos con el botón «Pausar animaciones».",
       "rotulo": "Datos de ejemplo. Lo que ves es una ilustración, no una captura de una empresa real.",
       "tarjetas": [
-        { "id": "fichaje", "n": "01", "titulo": "Fichaje con prueba y recibo", "texto": "Se verifica con el método que cada sede acepta y devuelve un recibo con código.", "estado": "Entrada registrada, 08:59", "recibo": "Recibo", "codigo": "A7K2-9M", "modulo": "producto/fichaje" },
-        { "id": "horas", "n": "02", "titulo": "Horas con aprobación", "texto": "Pausas, horas extra y correcciones llegan a quien supervisa antes del cierre.", "filas": [ { "quien": "Persona A", "dato": "Pausa de 30 min", "estado": "Registrada" }, { "quien": "Persona B", "dato": "Horas extra +1 h", "estado": "Aprobada" }, { "quien": "Persona C", "dato": "Corrección de salida", "estado": "Aprobada" } ], "aprobadas": "Decididas 3 de 3", "modulo": "producto/pausas" },
-        { "id": "zona", "n": "03", "titulo": "Zona de trabajo", "texto": "La posición se toma solo al fichar y el servidor responde si estás dentro, fuera o es desconocida.", "estados": [ { "id": "dentro", "texto": "Dentro" }, { "id": "fuera", "texto": "Fuera" }, { "id": "desconocida", "texto": "Desconocida" } ], "pie": "Lectura de ejemplo al fichar: dentro de la zona", "modulo": "producto/fichaje" },
-        { "id": "cuadrante", "n": "04", "titulo": "Cuadrante por franja y día", "texto": "Cada franja se rellena por día y los huecos quedan marcados hasta que alguien los cubre.", "dias": ["L", "M", "X", "J", "V", "S", "D"], "franjas": ["Mañana", "Tarde", "Noche"], "hueco": "Por cubrir", "publicado": "Semana publicada", "modulo": "producto/cuadrantes" }
-      ]
+        {
+          "id": "fichaje",
+          "n": "01",
+          "titulo": "Fichaje con prueba y recibo",
+          "texto": "Se verifica con el método que cada sede acepta y devuelve un recibo con código.",
+          "camara": "Foto de evidencia opcional",
+          "estado": "Entrada registrada, 08:59",
+          "recibo": "Recibo",
+          "codigo": "A7K2-9M",
+          "pie": "Sin reconocimiento facial ni identificación biométrica.",
+          "alt": "Una persona, dibujada como una silueta, aparece encuadrada en un marco de cámara. Se hace una foto de evidencia opcional y el marco se cierra. Después aparecen la entrada registrada a las 08:59 y el recibo con el código A7K2-9M. No hay reconocimiento facial ni identificación biométrica.",
+          "modulo": "producto/fichaje"
+        },
+        {
+          "id": "zona",
+          "n": "02",
+          "titulo": "Proximidad a la zona de trabajo",
+          "texto": "Cada lectura se toma al tocar para fichar y el servidor responde fuera, cerca o dentro.",
+          "lectura": "Lectura al fichar",
+          "distancia": "Distancia a la zona",
+          "tramos": [
+            {
+              "id": "fuera",
+              "texto": "Fuera",
+              "metros": "120 m"
+            },
+            {
+              "id": "cerca",
+              "texto": "Cerca",
+              "metros": "45 m"
+            },
+            {
+              "id": "dentro",
+              "texto": "Dentro",
+              "metros": "8 m"
+            }
+          ],
+          "pie": "La posición solo se toma en el instante de fichar. No hay seguimiento continuo.",
+          "alt": "Tres lecturas puntuales, cada una al tocar para fichar. En la primera la persona está fuera, a 120 metros de la zona de trabajo. En la segunda está cerca, a 45 metros. En la tercera está dentro, a 8 metros. La posición solo se toma en el instante de fichar y no se sigue de forma continua.",
+          "modulo": "producto/fichaje"
+        },
+        {
+          "id": "cuadrante",
+          "n": "03",
+          "titulo": "Cuadrante por franja y día",
+          "texto": "Cada franja se rellena por día y los huecos quedan marcados hasta que alguien los cubre.",
+          "dias": [
+            "L",
+            "M",
+            "X",
+            "J",
+            "V",
+            "S",
+            "D"
+          ],
+          "franjas": [
+            "Mañana",
+            "Tarde",
+            "Noche"
+          ],
+          "hueco": "Por cubrir",
+          "publicado": "Semana publicada",
+          "modulo": "producto/cuadrantes"
+        },
+        {
+          "id": "rondas",
+          "n": "04",
+          "titulo": "Rondas con NFC",
+          "texto": "Cada punto se confirma al acercar el móvil a su placa y la ronda queda con la hora de cada toque.",
+          "puntos": [
+            {
+              "lugar": "Acceso norte",
+              "hora": "09:02"
+            },
+            {
+              "lugar": "Pasillo B",
+              "hora": "09:18"
+            },
+            {
+              "lugar": "Cuarto técnico",
+              "hora": "09:34"
+            },
+            {
+              "lugar": "Cubierta",
+              "hora": "09:51"
+            }
+          ],
+          "hecho": "Hecho",
+          "cuenta": "Ronda completa, 4 de 4 puntos",
+          "alt": "Una ronda con cuatro puntos. El móvil se acerca a la placa NFC de cada punto, uno tras otro: acceso norte a las 09:02, pasillo B a las 09:18, cuarto técnico a las 09:34 y cubierta a las 09:51. Al final la ronda queda completa, con los cuatro puntos hechos.",
+          "modulo": "producto/rondas"
+        },
+        {
+          "id": "horas",
+          "n": "05",
+          "titulo": "Horas con aprobación",
+          "texto": "Quien ficha ve cómo se llena su jornada hora a hora y la empresa ve lo mismo, con el total del día y las horas por aprobar.",
+          "vistaOperador": "Vista del operador",
+          "vistaEmpresa": "Vista de la empresa",
+          "reloj": "Reloj de la jornada",
+          "jornada": "Jornada",
+          "de": "de 8 h",
+          "total": "Total del día",
+          "pendientes": "Por aprobar",
+          "pendiente": "Pendiente",
+          "filas": [
+            {
+              "quien": "Persona A",
+              "dato": "Pausa de 30 min",
+              "estado": "Registrada"
+            },
+            {
+              "quien": "Persona B",
+              "dato": "Horas extra +1 h",
+              "estado": "Aprobada"
+            },
+            {
+              "quien": "Persona C",
+              "dato": "Corrección de salida",
+              "estado": "Aprobada"
+            }
+          ],
+          "alt": "Dos vistas con el mismo reloj, de las 08:00 a las 16:00. En la vista del operador, el contador de jornada se llena hora a hora hasta 8 horas de 8. En la vista de la empresa, las horas de tres personas suben a la vez hasta un total de 24 horas, y las dos horas por aprobar, unas horas extra y una corrección de salida, se resuelven una a una hasta quedar aprobadas.",
+          "modulo": "producto/pausas"
+        },
+        {
+          "id": "activos",
+          "n": "06",
+          "titulo": "Control de activos: préstamo y devolución",
+          "texto": "Cada herramienta sale y vuelve con su registro de quién la tiene y desde cuándo.",
+          "pieza": "Taladro AC-014",
+          "almacen": "Almacén",
+          "puesto": "En uso",
+          "estados": [
+            {
+              "texto": "En almacén"
+            },
+            {
+              "texto": "Prestado a Marta L."
+            },
+            {
+              "texto": "Devuelto, 15:40"
+            }
+          ],
+          "registro": [
+            "Préstamo 09:10, Marta L.",
+            "Devolución 15:40, Marta L."
+          ],
+          "alt": "Un taladro con la etiqueta AC-014 está en el almacén. A las 09:10 se presta a Marta L. y pasa a la zona de uso. A las 15:40 vuelve al almacén y el registro guarda el préstamo y la devolución con su hora.",
+          "modulo": "producto/activos"
+        },
+        {
+          "id": "partes",
+          "n": "07",
+          "titulo": "Partes de visita: firma y entrega",
+          "texto": "El parte se rellena, el cliente firma en la pantalla y el informe se entrega con su código.",
+          "lineas": [
+            "Tarea realizada",
+            "Material usado",
+            "Observaciones"
+          ],
+          "firma": "Firma del cliente",
+          "estados": [
+            {
+              "texto": "Parte en curso"
+            },
+            {
+              "texto": "Firmado por el cliente"
+            },
+            {
+              "texto": "Informe entregado, 16:05"
+            }
+          ],
+          "recibo": "Informe",
+          "codigo": "P4-2C81",
+          "alt": "Un parte de visita se rellena línea a línea: tarea realizada, material usado y observaciones. Después el cliente firma en la pantalla y el informe se entrega a las 16:05 con el código P4-2C81.",
+          "modulo": "producto/partes"
+        },
+        {
+          "id": "gracia",
+          "n": "08",
+          "titulo": "Periodo de gracia del arranque",
+          "texto": "Tras el alta corre una cuenta atrás de 72 horas. Al llegar a cero se envía el aviso y se firma el acta de aceptación.",
+          "restan": "Restan",
+          "unidad": "h",
+          "aviso": "Aviso",
+          "acta": "Acta de aceptación",
+          "estados": [
+            {
+              "texto": "Periodo de gracia en marcha"
+            },
+            {
+              "texto": "Plazo cumplido: aviso enviado"
+            },
+            {
+              "texto": "Acta de aceptación firmada"
+            }
+          ],
+          "pie": "Demostración acelerada: 72 horas en unos segundos.",
+          "alt": "Una cuenta atrás baja de 72 horas a 0. Mientras corre, el estado es periodo de gracia en marcha. Al llegar a cero se envía el aviso automático y después se firma el acta de aceptación. La demostración está acelerada: las 72 horas pasan en unos segundos.",
+          "modulo": "servicios/instalacion"
+        }
+      ],
+      "dia": {
+        "titulo": "Un día de trabajo, de principio a fin",
+        "texto": "Cuatro momentos de una jornada, con datos de ejemplo.",
+        "ver": "Ver módulo",
+        "alt": "Línea de una jornada con cuatro paradas. A las 08:02 la entrada, a las 10:15 una ronda con NFC, a las 13:30 el cuadrante con la semana publicada y a las 16:03 el parte firmado y la salida. Datos de ejemplo.",
+        "paradas": [
+          {
+            "hora": "08:02",
+            "titulo": "Entrada",
+            "texto": "Ficha con QR, placa o PIN y recibe su recibo.",
+            "modulo": "producto/fichaje"
+          },
+          {
+            "hora": "10:15",
+            "titulo": "Ronda",
+            "texto": "Cuatro puntos con NFC, también sin cobertura.",
+            "modulo": "producto/rondas"
+          },
+          {
+            "hora": "13:30",
+            "titulo": "Cuadrante",
+            "texto": "Los huecos se cubren y la semana se publica.",
+            "modulo": "producto/cuadrantes"
+          },
+          {
+            "hora": "16:03",
+            "titulo": "Parte y salida",
+            "texto": "El cliente firma, el informe se entrega y las horas se aprueban.",
+            "modulo": "producto/partes"
+          }
+        ]
+      }
     },
     "configuradorTitulo": "Marca lo que necesitas y mira qué plan te toca",
     "configuradorTexto": "Cada módulo pertenece a un plan. Al marcar uno, el plan sube solo si hace falta, y el precio sale de la misma tabla que la página de precios.",
@@ -1776,6 +2006,9 @@
     }
   },
   "hardware": {
+    "notaTitulo": "Sobre estos precios",
+    "cotizar": "Pedir cotización",
+    "notaPrecios": "Precios de referencia en euros, sin IVA, a fecha {fecha}. No son una oferta: se confirman por escrito en una cotización con la vigencia que indique, previa verificación del precio y de las existencias del proveedor. Los equipos de otros fabricantes se rigen por la garantía, las actualizaciones y el soporte de su fabricante o proveedor. Las placas y tarjetas programadas por {marca}, la instalación, el software y los equipos en alquiler se rigen por las condiciones de {marca}.",
     "etiqueta": "Varias sedes",
     "indice": "Varias sedes",
     "titulo": "Instalación en varias sedes",
@@ -1841,8 +2074,7 @@
       "comparacionCompra": "Comprando los equipos:",
       "comparacionAlquiler": "Alquilando los equipos:",
       "bonificacion": "Bonificación de instalación por número de sedes: {pct} %.",
-      "nota": "Precios de lista que pueden cambiar antes de que confirmes el pedido. El presupuesto definitivo lo ves antes de pagar.",
-      "presupuesto": "Pedir presupuesto con estas cifras"
+      "presupuesto": "Pedir cotización"
     },
     "limiteTitulo": "Qué incluye y qué no",
     "limite": [

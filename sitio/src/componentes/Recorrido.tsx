@@ -1,6 +1,7 @@
 "use client";
 import Link from "./Enlace";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { estadoServidor, leerEstado, suscribirEstado } from "../lib/animacion-cliente";
 import Captura from "./Captura";
 
 export type PasoRecorrido = { id: string; pestana: string; titulo: string; texto: string; imagen: string; alt: string; familia?: string };
@@ -12,24 +13,26 @@ const TIEMPO = 4.5; // segundos por pantalla
 // Recorrido de pantallas del producto: una barra de pestañas, un contador «01 / 08», el texto y la captura de la
 // misma pantalla a la misma altura, y una barra de progreso que dura 4,5 s. La propia animación de la barra manda
 // el avance (al terminar pasa a la siguiente), así la barra y el cambio van siempre a la par; se pausa al pasar el
-// ratón, al enfocar con el teclado o con el botón de pausa, y se reanuda donde estaba. Con movimiento reducido o sin
-// JavaScript no avanza sola: se ve la primera pantalla y se cambia con las pestañas.
+// ratón, al enfocar con el teclado, con su botón de pausa o con el botón global «Pausar animaciones», y se reanuda
+// donde estaba. Con movimiento reducido o sin JavaScript no avanza sola hasta que se pulse «Reanudar animaciones»:
+// se ve la primera pantalla y se cambia con las pestañas.
 export default function Recorrido({ pasos, t, href, familias }: { pasos: PasoRecorrido[]; t: TextosRecorrido; href: string; familias?: FamiliaRecorrido[] }) {
   const [i, setI] = useState(0);
-  const [auto, setAuto] = useState(false);
   const [encima, setEncima] = useState(false);
   const [enfocado, setEnfocado] = useState(false);
   const [detenido, setDetenido] = useState(false);
   const raiz = useRef<HTMLDivElement>(null);
   const lista = useRef<HTMLDivElement>(null);
   const n = pasos.length;
-  const pausado = encima || enfocado || detenido;
+  const global = useSyncExternalStore(suscribirEstado, leerEstado, estadoServidor);
+  const [enPantalla, setEnPantalla] = useState(false);
+  const pausado = encima || enfocado || detenido || global === "pausa";
+  const auto = enPantalla && (global === "marcha" || global === "pausa");
 
   useEffect(() => {
-    const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const el = raiz.current;
-    if (reducido || !el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((es) => setAuto(!!es[0]?.isIntersecting), { threshold: 0.4 });
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((es) => setEnPantalla(!!es[0]?.isIntersecting), { threshold: 0.4 });
     io.observe(el);
     return () => io.disconnect();
   }, []);

@@ -10,6 +10,8 @@ export type ArticuloHardware = {
   alquiler?: Record<string, number>;
 };
 export interface DatosHardware {
+  /** Fecha de referencia de los precios, en formato AAAA-MM-DD. Se cambia solo en hardware.json y sale en toda nota de precios. */
+  fechaPrecios?: string;
   permanencias: number[];
   valorRescate: { suelo: number; meses: number };
   articulos: ArticuloHardware[];
@@ -110,4 +112,30 @@ export function valorRescate(d: DatosHardware, precioVenta: number, mesesCumplid
   const m = Math.max(0, mesesCumplidos);
   const fraccion = Math.max(d.valorRescate.suelo, 1 - m / d.valorRescate.meses);
   return Math.round(precioVenta * fraccion * 100) / 100;
+}
+
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+/** «2026-12-19» a «19 de diciembre de 2026». Si el formato no es AAAA-MM-DD devuelve el texto tal cual. */
+export function fechaLarga(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  const mes = m ? MESES[Number(m[2]) - 1] : undefined;
+  return m && mes ? `${Number(m[3])} de ${mes} de ${m[1]}` : iso;
+}
+
+/** Texto único de la nota de precios: sustituye {fecha} por la fecha de hardware.json en formato largo. */
+export function textoNotaPrecios(plantilla: string, d: Pick<DatosHardware, "fechaPrecios">): string {
+  return plantilla.replace(/\{fecha\}/g, fechaLarga(d.fechaPrecios ?? ""));
+}
+
+const cifra = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ","));
+
+/** Todos los precios de los artículos (compra y cuotas de alquiler), sin repetir. */
+export function preciosDeArticulos(d: DatosHardware): number[] {
+  return [...new Set(d.articulos.flatMap((a) => [a.venta, ...Object.values(a.alquiler ?? {})]))];
+}
+
+/** ¿El texto muestra el precio de algún artículo de hardware («10,50 €», «390 €», «26,00 €»…)? */
+export function muestraPreciosHardware(texto: string, d: DatosHardware): boolean {
+  return preciosDeArticulos(d).some((v) => new RegExp(`(?<![\\d,.])${cifra(v).replace(",", "\\,")}(?:,00)?[\\s\\u00a0]?€`).test(texto));
 }

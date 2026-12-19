@@ -1,0 +1,12 @@
+{
+  "name": "opskron-provision-nfc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Herramienta de provisión de etiquetas NTAG 424 DNA con lector PC/SC. Solo la biblioteca nativa de lectores se instala aparte, aquí, para que el proyecto principal no dependa de un compilador ni de pcsc-lite.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@pokusew/pcsclite": "0.6.0"
+  }
+}

@@ -1,6 +1,7 @@
 {
   "id": "instalacion",
   "tipo": "servicio",
+  "notaHardware": true,
   "titulo": "Instalación",
   "meta": {
     "titulo": "Instalación: autoservicio, guiada o completa",

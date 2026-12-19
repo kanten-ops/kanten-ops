@@ -33,7 +33,6 @@ export type TextosCalculadoraHardware = {
   comparacionCompra: string;
   comparacionAlquiler: string;
   bonificacion: string;
-  nota: string;
   presupuesto: string;
 };
 
@@ -42,7 +41,7 @@ const aEntrada = (e: EntradaHardware): Record<keyof EntradaHardware, string> => 
   equipo: e.equipo, equiposPorSede: String(e.equiposPorSede), modalidad: e.modalidad, instalacion: e.instalacion,
 });
 
-export default function CalculadoraHardware({ datos, ejemplo, t, hrefPresupuesto, iva }: { datos: DatosHardware; ejemplo: EntradaHardware; t: TextosCalculadoraHardware; hrefPresupuesto: string; iva: string }) {
+export default function CalculadoraHardware({ datos, ejemplo, t, hrefPresupuesto, iva, nota }: { datos: DatosHardware; ejemplo: EntradaHardware; t: TextosCalculadoraHardware; hrefPresupuesto: string; iva: string; nota: { titulo: string; texto: string } }) {
   const id = useId();
   const [v, setV] = useState(aEntrada(ejemplo));
   const poner = (k: keyof EntradaHardware) => (e: { target: { value: string } }) => setV((a) => ({ ...a, [k]: e.target.value }));
@@ -134,9 +133,12 @@ export default function CalculadoraHardware({ datos, ejemplo, t, hrefPresupuesto
             {t.comparacionAlquiler} <span className="por">{euros(alquilando.coste36, 2)}</span>
           </span>
         ) : null}
-        <span style={{ fontSize: "0.85rem", marginTop: 8 }}>
-          {t.nota} {iva}.
-        </span>
+        <span style={{ fontSize: "0.85rem", marginTop: 8 }}>{iva}.</span>
+        <aside className="nota-hw nota-hw-calc" data-nota-hardware="" aria-label={nota.titulo}>
+          <p>
+            <b>{nota.titulo}.</b> {nota.texto}
+          </p>
+        </aside>
         <a className="btn btn-primario hw-presupuesto" href={hrefPresupuesto}>
           {t.presupuesto}
         </a>

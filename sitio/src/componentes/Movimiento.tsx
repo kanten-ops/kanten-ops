@@ -3,14 +3,13 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { registrarPagina } from "../lib/rastro";
 
-// Activa el movimiento de la página sin tocar el contenido. Hace tres cosas, todas opcionales:
+// Activa el movimiento de la página sin tocar el contenido. Hace dos cosas, ambas opcionales:
 //   1. marca la cabecera cuando la página se ha desplazado;
 //   2. un único revelado (aparecer con una subida corta) para las cabezas de sección y las imágenes;
-//   3. arranca, al entrar en pantalla, las demostraciones de una sola pasada ([data-una-vez]).
+//   (las demostraciones en bucle [data-bucle] las gobierna el componente Animaciones.)
 // Sin JavaScript, o con movimiento reducido, el contenido se ve completo y quieto: los estados
 // ocultos y las animaciones solo existen con html[data-mov].
 const REVELADOS = ".hito-cabeza, .cabeza-seccion, .captura, .titulo-suelto, .det-sec h2, .det-pasos li, .det-comp, .det-rol, .det-fila, .det-guia, .det-hechos li";
-const UNA_VEZ = "[data-una-vez]";
 
 export default function Movimiento() {
   const ruta = usePathname();
@@ -50,7 +49,6 @@ export default function Movimiento() {
       revelados.forEach((e) => {
         e.dataset.rev = "";
       });
-      const demos = Array.from(document.querySelectorAll<HTMLElement>(UNA_VEZ));
       raiz.dataset.mov = "1";
       io = new IntersectionObserver(
         (entradas) => {
@@ -63,7 +61,7 @@ export default function Movimiento() {
         },
         { rootMargin: "0px 0px -10% 0px", threshold: 0.2 },
       );
-      [...revelados, ...demos].forEach((e) => io?.observe(e));
+      revelados.forEach((e) => io?.observe(e));
     }
 
     return () => {

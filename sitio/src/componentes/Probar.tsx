@@ -11,6 +11,7 @@ import Link from "./Enlace";
 import Informe, { type TextosInforme } from "./Informe";
 import { Icono } from "./Iconos";
 import { euros } from "../lib/precios";
+import { estadoServidor, leerEstado, suscribirEstado } from "../lib/animacion-cliente";
 import { totalMensual } from "../lib/calculo";
 import type { Mensajes } from "../lib/i18n";
 import {
@@ -37,11 +38,6 @@ type Props = {
 };
 
 const sinSuscripcion = () => () => {};
-const suscribirMovimiento = (aviso: () => void) => {
-  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-  mq.addEventListener("change", aviso);
-  return () => mq.removeEventListener("change", aviso);
-};
 const PANELES = new Set(["cuadrantes", "rondas", "rentabilidad"]);
 const PERSONAS_INICIAL = 12;
 const SEDES_INICIAL = 2;
@@ -226,10 +222,12 @@ function Demo({ cfg, datos, marcados, planId, t, modulos, informe, vistas }: { c
   const orden = useMemo(() => nombres(e.cfg), [e.cfg]);
   const nombre = (i: number) => nombreDe(i, orden, t.tu);
   const metodos = useMemo(() => (planId === "completo" ? ["qr", "pin", "llave", "nfc"] : ["qr", "pin", "llave"]), [planId]);
-  // En vivo salvo que la persona prefiera menos movimiento: entonces solo avanza cuando ella lo pide.
-  const reducido = useSyncExternalStore(suscribirMovimiento, () => window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => true);
-  const [manual, setManual] = useState<boolean | null>(null);
-  const vivo = manual ?? !reducido;
+  // En vivo salvo que la persona prefiera menos movimiento: entonces solo avanza cuando ella lo pide, con el botón
+  // de la demo o con «Reanudar animaciones». El botón global «Pausar animaciones» la detiene.
+  const global = useSyncExternalStore(suscribirEstado, leerEstado, estadoServidor);
+  // La elección manual vale mientras no cambie el estado global: al pausar o reanudar todas, se descarta.
+  const [manual, setManual] = useState<{ v: boolean; g: string } | null>(null);
+  const vivo = (manual && manual.g === global ? manual.v : null) ?? global === "marcha";
   const [sede, setSede] = useState(0);
   const [metodo, setMetodo] = useState("qr");
   const [aviso, setAviso] = useState("");
@@ -290,7 +288,7 @@ function Demo({ cfg, datos, marcados, planId, t, modulos, informe, vistas }: { c
                 <i aria-hidden="true" />
                 {vivo ? t.vivo : t.pausado}
               </span>
-              <button type="button" className="pr-boton" onClick={() => setManual(!vivo)}>
+              <button type="button" className="pr-boton" onClick={() => setManual({ v: !vivo, g: global })}>
                 {vivo ? t.pausar : t.reanudar}
               </button>
               <button type="button" className="pr-boton" onClick={() => despachar({ tipo: "tick", metodos })} disabled={e.personas.length < 2}>

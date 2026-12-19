@@ -454,10 +454,28 @@ thead th { font-size: var(--t-nota); color: var(--texto-2); }
 html[data-mov] [data-rev] { opacity: 0; transform: translateY(10px); transition: opacity var(--dur-larga) var(--sale), transform var(--dur-larga) var(--sale); }
 html[data-mov] [data-rev][data-visible="1"] { opacity: 1; transform: none; }
 
+/* Movimiento reducido: sin transiciones y sin animaciones. Las animaciones en bucle solo se declaran cuando la persona
+   pulsa «Reanudar animaciones» (html[data-anim="marcha"] o "pausa"); hasta entonces se ve el estado final, quieto. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  html:not([data-anim="marcha"]):not([data-anim="pausa"]) *, html:not([data-anim="marcha"]):not([data-anim="pausa"]) *::before, html:not([data-anim="marcha"]):not([data-anim="pausa"]) *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 }
+
+/* Animaciones en bucle. Se detienen del todo (sin consumir CPU) cuando la persona las pausa, cuando la pestaña no está
+   visible y cuando su demostración está fuera de pantalla. Las gobierna el componente Animaciones. */
+html[data-anim="pausa"] *, html[data-anim="pausa"] *::before, html[data-anim="pausa"] *::after,
+html[data-oculta] *, html[data-oculta] *::before, html[data-oculta] *::after,
+[data-bucle][data-fuera] *, [data-bucle][data-fuera] *::before, [data-bucle][data-fuera] *::after { animation-play-state: paused !important; }
+html[data-bucles] [data-bucle] :is(.tj-escena, .dia-lista, .sync-col, .sync-enlace) { transition: opacity 0.4s var(--sale); }
+html[data-bucles] [data-bucle][data-reinicio] :is(.tj-escena, .dia-lista, .sync-col, .sync-enlace) { opacity: 0; }
+
+/* Botón global «Pausar animaciones» / «Reanudar animaciones». */
+.anim-control { position: fixed; left: 16px; bottom: 16px; z-index: 890; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1.5px solid var(--borde); background: var(--superficie); color: var(--texto); font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; box-shadow: var(--sombra); }
+.anim-control:hover { border-color: var(--texto); }
+.anim-control[hidden] { display: none; }
+.anim-control svg { flex: none; }
+@media print { .anim-control { display: none; } }
 
 /* El atributo hidden manda sobre cualquier display de los componentes. */
 [hidden] { display: none !important; }
@@ -670,3 +688,12 @@ body { -webkit-tap-highlight-color: color-mix(in srgb, var(--primario) 18%, tran
 .plan-uso ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; }
 .plan-uso li a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.92rem; font-weight: 600; }
 .plan-uso .btn { width: 100%; }
+
+/* Nota de precios de hardware: informativa, sin alarma. Un solo texto reutilizado (componente NotaHardware). */
+.nota-hw { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px; max-width: 76ch; border: 1px solid var(--borde); border-radius: var(--radio-control); background: var(--papel-2); color: var(--texto-2); font-size: var(--t-nota); line-height: 1.5; text-align: left; }
+.nota-hw svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--primario-texto); }
+.nota-hw p { margin: 0; }
+.nota-hw b { color: var(--texto); }
+.nota-hw-tabla { margin-bottom: 14px; }
+.nota-hw-calc { margin-top: 12px; background: transparent; border-color: rgb(255 255 255 / 0.28); color: var(--sobre-banda-2); }
+.nota-hw-calc b { color: var(--blanco); }

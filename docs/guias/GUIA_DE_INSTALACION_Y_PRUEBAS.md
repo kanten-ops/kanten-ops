@@ -14,7 +14,7 @@ Estado real de lo que vas a probar, para que un fallo no te sorprenda ni te haga
 | Consola de placas y tarjetas (registrar, sustituir, revocar, revisar lecturas retenidas) | Construida (`src/componentes/fichaje/ConsolaEtiquetasNfc.tsx`). Nunca usada con una placa real | D-NFC-06 |
 | Cola sin red cifrada en el teléfono | Construida. Probada en navegador. Nunca en un teléfono real con placa | `ESTADO_REAL_19-12-2026.md` |
 | Herramienta de provisión (lógica, resumen de claves, reanudación) con placa simulada | Construida y probada | `supabase/functions/_shared/provision.ts` |
-| **Adaptador de la herramienta al lector USB real** | **No existe todavía.** Se escribirá con `ntag424-pcsc` (MIT) y `pyscard` cuando haya lector y placas | cabecera de `provision.ts`; D-NFC-08 |
+| **Adaptador de la herramienta al lector USB real** | **Construido** en `scripts/nfc/provision/` (PC/SC, licencia ISC) y verificado contra una etiqueta simulada a nivel de protocolo; falta la primera prueba con un lector y una etiqueta físicos | `scripts/nfc/provision/LEEME.md`; D-NFC-09 |
 | App «OpskrOn Dev» Android (APK) | Compila. Nunca arrancó en un teléfono real | `ESTADO_REAL_19-12-2026.md` |
 | App en iPhone | Se compila en un Mac con Xcode. NFC solo con cuenta de Apple de pago | `GUIA_APP_EN_TU_MOVIL.md`, parte B |
 | Modo kiosco, atestación y avisos remotos de la app nativa | Apagados por interruptor. El modo kiosco de la app no es el bloqueo de empresa | `PROTOCOLO_PRUEBA_MOVILES.md`, prueba 9 |
@@ -114,9 +114,9 @@ node scripts/nfc/simulador.mjs --maestra 00000000000000000000000000000000 --uid 
 
 **Prueba de repetición con el teléfono real y sin provisión (opcional, NV, nunca ejecutada).** Con una pegatina NFC que acepte escritura libre (una de las de prueba sin provisionar, si el chip lo permite sin autenticarse, o cualquier pegatina NTAG213 genérica), escribe con una aplicación de escritura NFC una URL generada por el simulador. Al tocarla con el teléfono dos veces, la primera lectura debe entrar y la segunda, con el mismo contador, debe quedar retenida (prueba P-06). El UID que cuenta es el del mensaje simulado, que debe estar registrado en la consola.
 
-### C.2 Con el lector real (cuando exista el adaptador)
+### C.2 Con el lector real
 
-**Estado: el adaptador al lector todavía no existe (NV).** No hay que seguir estos pasos hasta que el equipo diga por escrito que está construido y probado. Mientras tanto, lo que sí puedes hacer con el lector comprado es la **prueba de aceptación del lector** de la sección 4 del estudio de hardware (`docs/estudios_sector/hardware_2026-11-27/1_lectores_y_acceso.md`), en el orden que sigue. Si el lector falla en los pasos 1 o 3, queda descartado para provisión.
+**Estado: el adaptador al lector está construido y probado contra una etiqueta simulada (`scripts/nfc/provision/`, con `LEEME.md` para el instalador). La primera etiqueta real es la prueba que falta: sigue el orden de abajo y anota el resultado en la hoja de registro. Si el lector falla en los pasos 1 o 3, queda descartado para provisión.**
 
 Prueba de aceptación del lector, con una placa de fábrica y los lectores en este orden: D-Logic µFR Nano y ACR1552U.
 
@@ -128,7 +128,7 @@ Prueba de aceptación del lector, con una placa de fábrica y los lectores en es
 
 Si los cinco pasos pasan con el mismo lector y la misma placa, el lector queda aprobado para provisión.
 
-**Flujo de provisión previsto cuando exista el adaptador** (el de `provisionar()`, ya probado con placa simulada, `provision.ts`):
+**Flujo de provisión** (el de `provisionar()`, ya probado con placa simulada, `provision.ts`):
 
 1. La persona instaladora entra con el administrador del cliente, con segundo factor, en la herramienta de provisión.
 2. Conecta el lector y apoya una placa sin provisionar.

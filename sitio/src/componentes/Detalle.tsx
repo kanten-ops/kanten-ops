@@ -10,8 +10,11 @@ import Informe from "./Informe";
 import { JsonLd, faqLd } from "./DatosEstructurados";
 import NotaAcceso from "./NotaAcceso";
 import HardwareBloque from "./HardwareBloque";
+import NotaHardware from "./NotaHardware";
+import datosHardware from "../datos/hardware.json";
 import { mensajes, ruta } from "../lib/i18n";
 import { carpetas, pagina, type PaginaDetalle } from "../lib/paginas";
+import { muestraPreciosHardware, type DatosHardware } from "../lib/hardware";
 
 // Dirección pública de una página de detalle o de su carpeta.
 export function caminoDetalle(tipo: PaginaDetalle["tipo"], id: string) {
@@ -44,6 +47,8 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
   const hrefProbar = p.tipo === "producto" ? `${ruta(idioma, m.comun.probarHref)}?modulo=${p.id}` : ruta(idioma, m.comun.probarHref);
   const textoProbar = p.tipo === "producto" ? m.comun.ctaProbarModulo : m.comun.ctaProbar;
   const relacionados = p.relacionados.map((r) => ({ ref: r, pg: resolver(r) })).filter((x) => x.pg);
+  // La nota de precios sale en toda página que muestra el precio de un artículo de hardware, o que lo declara con notaHardware.
+  const conNota = p.notaHardware === true || muestraPreciosHardware(JSON.stringify(p), datosHardware as unknown as DatosHardware);
   const combinaciones = p.composiciones.map((c) => ({ ...c, pg: resolver(c.con) }));
   return (
     <>
@@ -76,6 +81,7 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
         </div>
         <NotaAcceso idioma={idioma} />
         <p className="nota" style={{ marginTop: 16, maxWidth: "70ch" }}>{d.estadoNota}</p>
+        {conNota ? <NotaHardware idioma={idioma} /> : null}
       </CabezaPagina>
 
       {p.video ? (

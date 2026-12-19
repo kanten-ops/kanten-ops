@@ -59,7 +59,7 @@ Estas piezas tienen licencia copyleft (AGPL, GPL o similar) que obligaría a abr
 1. La **tarjeta de acción única** con bloqueo hasta que se confirma la foto de seguridad, y la capa de marcadores SVG sobre la foto.
 2. La **calculadora de dosificación** y las reglas de la rejilla del cuadrante con descansos.
 3. El **libro de eventos inmutable en Postgres**: cadena SHA-256, bloqueo por tenant, rechazo de modificaciones, árbol de Merkle por lote y sello RFC 3161, más la verificación en pantalla y tras restaurar una copia.
-4. El **verificador SDM** en el servidor, contrastado con los vectores de NXP y con las dos referencias permisivas (hamza-arshad, Apache-2.0, y sdm-backend, MIT), y la **herramienta de provisión** de placas con lector USB, partiendo de ntag424-pcsc (MIT, beta) tras probarla.
+4. El **verificador SDM** en el servidor, contrastado con los vectores de NXP y con las dos referencias permisivas (hamza-arshad, Apache-2.0, y sdm-backend, MIT), y la **herramienta de provisión** de placas con lector USB, partiendo de ntag424-pcsc (MIT, beta) tras probarla. Actualizado el 19-12-2026: construida en `scripts/nfc/provision/` sin ntag424-pcsc, que no se pudo leer; ver `NFC_FICHAJE_SDM.md`, sección 7.
 5. El **generador de pruebas de aislamiento por tabla**, el registro inmutable de acciones de administración y la tabla de módulos por tenant.
 6. Las **rondas y puntos de control** (línea 2): no existe un proyecto abierto maduro.
 7. El **posicionamiento**: no se vende "fichaje", sino evidencia verificable, sin ordenador fijo y con trabajo sin conexión. El techo de precio del mercado de fichaje ronda los 5 a 6 euros por empleado y mes **[R]**, y el precio de la línea 1 del plan es defendible. El de la línea 3 queda por debajo de MaintainX, UpKeep y Limble **[R]**.
@@ -135,6 +135,13 @@ Studio Admin (`arhamkhnz/next-shadcn-admin-dashboard`), MIT leída en su LICENSE
 | Turfjs/turf | MIT | Adoptado (`@turf/boolean-point-in-polygon`, `distance`, `point-to-line-distance`, `helpers`) en el cliente; algoritmos portados a PL/pgSQL y contrastados | `src/fichaje/geometria.ts`, `fich.en_anillo`, `fich.dist_borde_m`, `fich.dist_m`, `scripts/fichaje-geometria.test.mjs` |
 | MasterKale/SimpleWebAuthn | MIT | Adoptado (`@simplewebauthn/server` y `browser`): registro y uso de llaves; estudiados sus flujos de reto | `supabase/functions/_shared/passkey.ts`, `src/fichaje/passkey.ts` |
 | nfc-developer/sdm-backend | MIT | Solo contraste ya usado (SDM de placas); sin cambios en este bloque | |
+| pokusew/node-pcsclite (`@pokusew/pcsclite` 0.6.0) | ISC, `LICENSE.md` leído | Adoptado como dependencia aparte (módulo nativo) para hablar con lectores PC/SC | `scripts/nfc/provision/lector-pcsc.mjs`, `scripts/nfc/provision/package.json` |
+| pokusew/nfc-pcsc 0.8.1 | MIT, `LICENSE.md` leído | Solo estudiado (opciones de `connect`); no se adopta | |
+| jannschu/ntag424 (crate de Rust 0.1.1) | `MIT OR Apache-2.0` declarada en `Cargo.toml` y en las cabeceras SPDX; sin archivo LICENSE en el paquete | Solo estudiado, sin copiar código: sus pruebas aportan los vectores publicados de AN12196 y capturas de hardware real | `scripts/nfc-provision.test.mjs` (vectores), `docs/descubrimiento/NFC_FICHAJE_SDM.md` sección 7 |
+| morozj01/react-native-ntag-424 1.0.2 | MIT, `LICENSE` leído | Solo estudiado, sin copiar: confirma convenciones de ChangeKey | |
+| ntag424-pcsc (GitHub, lucia-malickova) | MIT según los metadatos de GitHub, sin acceso al repositorio | No leído ni adoptado: corrige la entrada de la sección 3, que lo daba por punto de partida sin haberlo leído | |
+| pyscard 2.3.2 | LGPL-2.1, `LICENSE` leído | Descartado: la herramienta es de Node | |
+| vsmartcard (lector virtual de pcscd) | GPL-2.0 o posterior, copyright de Debian leído | Solo programa externo de prueba, opcional; no se incorpora ni se distribuye | `scripts/nfc/provision/puente-vpcd.mjs` (solo el protocolo, sin su código) |
 | JamesLMilner/terra-draw (+ adaptador MapLibre) | MIT | Adoptado: dibujo y edición del polígono | `src/componentes/fichaje/Mapa.tsx` |
 | maplibre/maplibre-gl-js | BSD-3-Clause | Adoptado: mapa | idem y `public/maplibre-gl-worker.mjs` |
 | kazuhikoarase/qrcode-generator | MIT | Adoptado: dibujar el QR de la tableta | `src/fichaje/qr-imagen.ts` |

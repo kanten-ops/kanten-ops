@@ -59,3 +59,6 @@ GoogleService-Info.plist
 # APK de depuración que deja npm run app:apk, y claves locales de compilación
 out-apk/
 *.apk
+
+# Registro local de la herramienta de provisión de etiquetas NFC (UID y lotes de un cliente: no se sube)
+registro-provision*.jsonl

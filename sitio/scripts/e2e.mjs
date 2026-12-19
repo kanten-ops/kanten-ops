@@ -13,6 +13,9 @@
 //   5. La maqueta del fichaje cambia de entrada a salida y respeta el modo sin red.
 //   6. El menú móvil y los desplegables funcionan con teclado.
 //   7. No hay desplazamiento horizontal a 390 px.
+//   8. Animaciones en bucle: vuelven a empezar, se pausan fuera de pantalla, con la pestaña oculta y con el botón
+//      «Pausar animaciones», y respetan prefers-reduced-motion (sin avance automático hasta «Reanudar animaciones»).
+//   9. Nota de precios de hardware junto a cada precio de hardware, y siguiente paso «Pedir cotización», sin carrito.
 // Hace capturas a 390 y 1280 px (deviceScaleFactor 1) en el directorio de capturas.
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
@@ -42,6 +45,15 @@ const MODO = PUBLICO ? `público (${CONTACTO ? "con contacto" : "sin contacto"})
 const URL_PRUEBA = (process.env.OPS_URL_SITIO ?? "").replace(/\/+$/, "") || "https://prueba.invalid";
 const EXTERNOS_PERMITIDOS = new Set(["app.opskron.com", "kronjop.com", "www.sesamehr.es", "www.jibble.io"]); // acceso a la app y fuentes de la comparativa
 const marcaCompleta = JSON.parse(readFileSync(new URL("../src/generado/marca.json", import.meta.url), "utf8")).completo;
+const hardware = JSON.parse(readFileSync(new URL("../src/datos/hardware.json", import.meta.url), "utf8"));
+const mensajesEs = JSON.parse(readFileSync(new URL("../messages/es.json", import.meta.url), "utf8"));
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const [anio, mes, dia] = hardware.fechaPrecios.split("-").map(Number);
+const FECHA_NOTA = `${dia} de ${MESES[mes - 1]} de ${anio}`;
+const NOTA_ESPERADA = mensajesEs.hardware.notaPrecios.replace("{fecha}", FECHA_NOTA).replace(/\{marca\}/g, marcaCompleta);
+const PRECIOS_HW = [...new Set(hardware.articulos.flatMap((a) => [a.venta, ...Object.values(a.alquiler ?? {})]))].map((v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",")));
+const REGEX_PRECIO_HW = new RegExp(`(?<![\\d,.])(?:${PRECIOS_HW.map((p) => p.replace(",", "\\,")).join("|")})(?:,00)?[\\s\u00a0]?€`);
+const CON_NOTA_HW = ["/es/servicios/hardware/", "/es/servicios/instalacion/", "/es/captura/pda-rugerizada/", "/es/captura/puente-cuadrilla/", "/es/captura/quiosco-nfc/", "/es/precios/"];
 if (!existsSync(OUT)) {
   console.error(`No hay exportación en ${OUT}. Compila antes en este modo.`);
   process.exit(2);
@@ -97,6 +109,7 @@ try {
       og: Object.fromEntries([...document.querySelectorAll('meta[property^="og:"]')].map((m) => [m.getAttribute("property"), m.getAttribute("content")])),
       twitter: Object.fromEntries([...document.querySelectorAll('meta[name^="twitter:"]')].map((m) => [m.getAttribute("name"), m.getAttribute("content")])),
       texto: document.body.innerText,
+      notasHw: [...document.querySelectorAll("[data-nota-hardware]")].map((n) => ({ texto: n.textContent.replace(/\s+/g, " ").trim(), visible: n.getBoundingClientRect().width > 0 && getComputedStyle(n).visibility !== "hidden" })),
       ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((x) => x.textContent ?? ""),
       mailtos: document.querySelectorAll('a[href^="mailto:"]').length,
       cookies: document.cookie,
@@ -142,6 +155,15 @@ try {
     if (CON_MAQUETA.includes(ruta) && !minusculas.includes("demo interactiva")) fallo(`${ruta}: falta el rótulo «Demo interactiva»`);
     if (ruta === "/es/precios/" && (!minusculas.includes("sin iva") || !minusculas.includes("1,49") || !minusculas.includes("3,20") || !minusculas.includes("5,20") || !minusculas.includes("hasta 5 trabajadores"))) fallo(`${ruta}: faltan los precios aprobados o la nota «sin IVA»`);
     if (ruta === "/es/comparativa/" && !/consultado el 17 de diciembre de 2026/i.test(info.texto)) fallo(`${ruta}: la comparativa no indica la fecha de consulta`);
+    // Nota de precios de hardware: toda página que muestra el precio de un artículo la lleva, visible y con el texto único.
+    const muestraHw = REGEX_PRECIO_HW.test(info.texto);
+    if ((muestraHw || CON_NOTA_HW.includes(ruta)) && !info.notasHw.length) fallo(`${ruta}: muestra precios de hardware o lo declara y no lleva la nota de precios`);
+    for (const n of info.notasHw) {
+      if (!n.visible) fallo(`${ruta}: la nota de precios de hardware no se ve`);
+      if (!n.texto.includes(NOTA_ESPERADA)) fallo(`${ruta}: la nota de precios no es el texto único (${n.texto.slice(0, 80)}…)`);
+    }
+    if (!muestraHw && !CON_NOTA_HW.includes(ruta) && info.notasHw.length) fallo(`${ruta}: lleva la nota de precios de hardware sin mostrar ningún precio`);
+    if (/carrito|añadir al carrito|comprar ahora|pagar ahora|pago inmediato/i.test(info.texto)) fallo(`${ruta}: ofrece carrito o pago inmediato de hardware`);
     if (info.mailtos) fallo(`${ruta}: hay enlaces mailto: antes de enviar el formulario`);
     if (info.cookies) fallo(`${ruta}: hay cookies (${info.cookies})`);
     if (info.almacen) fallo(`${ruta}: guarda datos en el almacenamiento del navegador`);
@@ -395,7 +417,7 @@ try {
   // En vivo: sin tocar nada entran fichajes.
   await pp.waitForTimeout(3300);
   if ((await kpi("Fichajes de hoy")) <= fichajes0) fallo("el panel no recibe fichajes en vivo");
-  await pp.getByRole("button", { name: "Pausar" }).click();
+  await pp.getByRole("button", { name: "Pausar", exact: true }).click();
   const congelado = await kpi("Fichajes de hoy");
   await pp.waitForTimeout(3000);
   if ((await kpi("Fichajes de hoy")) !== congelado) fallo("«Pausar» no detiene los fichajes en vivo");
@@ -497,7 +519,7 @@ try {
   const ficha0 = await ppr.locator(".pr-kpis > div", { hasText: "Fichajes de hoy" }).locator("dd").innerText();
   await ppr.waitForTimeout(3300);
   if ((await ppr.locator(".pr-kpis > div", { hasText: "Fichajes de hoy" }).locator("dd").innerText()) !== ficha0) fallo("con movimiento reducido la demo avanza sola");
-  if (!(await ppr.getByRole("button", { name: "Reanudar" }).isVisible())) fallo("con movimiento reducido falta «Reanudar»");
+  if (!(await ppr.getByRole("button", { name: "Reanudar", exact: true }).isVisible())) fallo("con movimiento reducido falta «Reanudar»");
   await ppr.getByRole("button", { name: "Simular un fichaje" }).click();
   if ((await ppr.locator(".pr-kpis > div", { hasText: "Fichajes de hoy" }).locator("dd").innerText()) === ficha0) fallo("«Simular un fichaje» no añade un evento");
   await ctxPR.close();
@@ -607,6 +629,14 @@ try {
   const puntual = () => ph.locator('[data-prueba="hw-puntual"]').innerText();
   const cuotaHw = () => ph.locator('[data-prueba="hw-cuota"]').innerText();
   const norm = (t) => t.replace(/\u00a0/g, " ");
+ // Nota de precios: bajo la lista, junto al resultado de la calculadora y bajo los datos de cabecera; y «Pedir cotización».
+  const notasPagina = await ph.locator("[data-nota-hardware]").evaluateAll((l) => l.map((n) => ({ dentro: n.closest("#precios-hardware") ? "lista" : n.closest(".hw-resultado") ? "calculadora" : n.closest(".pagina-cabeza") ? "cabecera" : "otra", texto: n.textContent.replace(/\s+/g, " ").trim() })));
+  for (const donde of ["lista", "calculadora", "cabecera"]) if (!notasPagina.some((n) => n.dentro === donde)) fallo(`/es/servicios/hardware/: falta la nota de precios en «${donde}»`);
+  if (!notasPagina.every((n) => n.texto.includes(NOTA_ESPERADA))) fallo("/es/servicios/hardware/: las notas de precios no repiten el texto único");
+  if (!/sin IVA, a fecha 19 de diciembre de 2026\./.test(notasPagina[0]?.texto ?? "")) fallo("la nota de precios no muestra la fecha 19 de diciembre de 2026 de hardware.json");
+  const cotizar = ph.locator('a:has-text("Pedir cotización")');
+  if ((await cotizar.count()) < 2 || !(await cotizar.evaluateAll((l) => l.every((a) => a.getAttribute("href")?.endsWith("/es/demo/"))))) fallo("el siguiente paso de los precios de hardware debe ser «Pedir cotización» hacia «Hablar con una persona»");
+  if (await ph.locator('form, [class*="carrito"], button:has-text("Comprar"), button:has-text("Pagar")').count()) fallo("la página de hardware muestra carrito, formulario de pago o botón de compra");
   if (norm(await puntual()) !== "1075 €" || norm(await cuotaHw()) !== "130,00 €") fallo(`el ejemplo de la calculadora no da 1075 € y 130,00 € (${await puntual()}, ${await cuotaHw()})`);
   await ph.getByLabel("Cómo quieres los equipos").selectOption("compra");
   if (norm(await puntual()) !== "3025 €" || (await cuotaHw()) !== "Ninguna") fallo("comprando los equipos el ejemplo no da 3025 € y sin cuota");
@@ -644,6 +674,158 @@ try {
   if (!SIN_CAPTURAS) await phm.locator("#sedes").screenshot({ path: join(CAPTURAS, "390_hardware_sedes.png") });
   await ctxHM.close();
   ok("hardware: calculadora con compra y alquiler, límites, sin red ni almacenamiento, enlaces desde /probar y /precios y campos táctiles");
+
+
+  // ---------- Animaciones en bucle ----------
+  console.log("Animaciones en bucle");
+  const corriendo = (p, sel) => p.evaluate((q) => document.querySelector(q).getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation && a.playState === "running").length, sel);
+  const hayAnimaciones = (p, sel) => p.evaluate((q) => document.querySelector(q).getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation).length, sel);
+  const ciclo = (p, sel) => p.evaluate((q) => Number(document.querySelector(q).dataset.ciclo ?? "-1"), sel);
+  const ctxA = await contexto(1280, 800);
+  const pa = await ctxA.newPage();
+  const SEL = "#demo-modulos";
+  await pa.goto(BASE + "/es/", { waitUntil: "networkidle" });
+  // Ciclo corto solo para la prueba: se declara antes de que la demostración entre en pantalla.
+  await pa.evaluate((q) => { document.querySelector(q).dataset.cicloMs = "1500"; }, SEL);
+  if ((await pa.evaluate(() => document.documentElement.dataset.anim)) !== "marcha" || !(await pa.evaluate(() => document.documentElement.dataset.bucles))) fallo("las animaciones no arrancan en marcha");
+  const botonAnim = pa.getByRole("button", { name: "Pausar animaciones" });
+  if (!(await botonAnim.isVisible())) fallo("falta el botón visible «Pausar animaciones»");
+  const caja = await botonAnim.boundingBox();
+  if (!caja || caja.height < 43.5 || caja.width < 43.5) fallo("el botón «Pausar animaciones» es menor de 44 px");
+  // Antes de entrar en pantalla la demostración espera quieta y sin gastar nada.
+  if (await pa.evaluate((q) => document.querySelector(q).hasAttribute("data-visible"), SEL)) fallo("la demostración arranca antes de entrar en pantalla");
+  await pa.locator(SEL).scrollIntoViewIfNeeded();
+  await pa.waitForFunction((q) => document.querySelector(q).hasAttribute("data-visible"), SEL, { timeout: 5000 });
+  if ((await corriendo(pa, SEL)) < 5) fallo("al entrar en pantalla la demostración no anima");
+  // 1. La animación vuelve a empezar tras acabar (bucle), una vez y otra.
+  const c0 = await ciclo(pa, SEL);
+  await pa.waitForTimeout(3300);
+  const c1 = await ciclo(pa, SEL);
+  if (c1 < c0 + 2) fallo(`la animación no vuelve a empezar tras acabar (ciclo ${c0} y después ${c1})`);
+  const tiempos = await pa.evaluate((q) => document.querySelector(q).getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation).map((a) => a.currentTime), SEL);
+  if (!tiempos.some((t) => t < 1500)) fallo("tras el reinicio las animaciones no empiezan desde su principio");
+  // 2. Fuera de pantalla se pausa del todo: sin animaciones en marcha y el ciclo no avanza.
+  await pa.evaluate(() => window.scrollTo(0, 0));
+  await pa.waitForFunction((q) => document.querySelector(q).dataset.fuera === "1", SEL, { timeout: 5000 });
+  if ((await corriendo(pa, SEL)) !== 0) fallo("fuera de pantalla quedan animaciones en marcha");
+  const f0 = await ciclo(pa, SEL);
+  await pa.waitForTimeout(2600);
+  if ((await ciclo(pa, SEL)) !== f0) fallo("fuera de pantalla el ciclo sigue avanzando");
+  await pa.locator(SEL).scrollIntoViewIfNeeded();
+  await pa.waitForFunction((q) => !document.querySelector(q).hasAttribute("data-fuera"), SEL, { timeout: 5000 });
+  await pa.waitForTimeout(1800);
+  if ((await ciclo(pa, SEL)) <= f0) fallo("al volver a la pantalla la animación no se reanuda");
+  // 3. Pestaña oculta: se detiene y vuelve al mostrarse.
+  await pa.evaluate(() => { Object.defineProperty(document, "hidden", { configurable: true, get: () => true }); document.dispatchEvent(new Event("visibilitychange")); });
+  if (!(await pa.evaluate(() => "oculta" in document.documentElement.dataset)) || (await corriendo(pa, SEL)) !== 0) fallo("con la pestaña oculta las animaciones siguen en marcha");
+  const o0 = await ciclo(pa, SEL);
+  await pa.waitForTimeout(2200);
+  if ((await ciclo(pa, SEL)) !== o0) fallo("con la pestaña oculta el ciclo sigue avanzando");
+  await pa.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event("visibilitychange")); });
+  await pa.waitForTimeout(1800);
+  if ((await ciclo(pa, SEL)) <= o0) fallo("al mostrar la pestaña la animación no se reanuda");
+  // 4. El botón pausa y reanuda todas: demostraciones, recorrido y demo en vivo.
+  await botonAnim.click();
+  if ((await pa.evaluate(() => document.documentElement.dataset.anim)) !== "pausa") fallo("«Pausar animaciones» no pone el estado en pausa");
+  const reanudar = pa.getByRole("button", { name: "Reanudar animaciones" });
+  if (!(await reanudar.isVisible()) || (await pa.getByRole("button", { name: "Pausar animaciones" }).count())) fallo("el botón no cambia a «Reanudar animaciones»");
+  if ((await corriendo(pa, SEL)) !== 0 || (await corriendo(pa, "#demo-sinred")) !== 0 || (await corriendo(pa, "#demo-dia")) !== 0) fallo("en pausa quedan animaciones en marcha");
+  const p0 = await ciclo(pa, SEL);
+  await pa.waitForTimeout(2200);
+  if ((await ciclo(pa, SEL)) !== p0) fallo("en pausa el ciclo sigue avanzando");
+  await pa.locator(".recorrido").scrollIntoViewIfNeeded();
+  await pa.waitForTimeout(400);
+  const barraPausada = await pa.evaluate(() => [...document.querySelectorAll(".recorrido-barra i")].every((i) => i.getAnimations().every((a) => a.playState !== "running")));
+  if (!barraPausada) fallo("en pausa el recorrido sigue avanzando");
+  await reanudar.click();
+  if ((await pa.evaluate(() => document.documentElement.dataset.anim)) !== "marcha") fallo("«Reanudar animaciones» no devuelve la marcha");
+  await pa.locator(SEL).scrollIntoViewIfNeeded();
+  await pa.waitForTimeout(2000);
+  if ((await ciclo(pa, SEL)) <= p0) fallo("tras reanudar la animación no avanza");
+  if ((await corriendo(pa, SEL)) < 5) fallo("tras reanudar no hay animaciones en marcha");
+  // 5. Contenido accesible: cada escena es decorativa y lleva su texto alternativo equivalente; las paradas del día enlazan a su módulo.
+  const escenas = await pa.evaluate(() => [...document.querySelectorAll(".tj-escena")].map((e) => ({ oculta: e.getAttribute("aria-hidden") === "true", alt: e.previousElementSibling?.className === "sr-only" ? e.previousElementSibling.textContent.length : 0 })));
+  if (escenas.length !== 8 || escenas.some((e) => !e.oculta || e.alt < 20)) fallo(`las ocho escenas animadas deben ser decorativas y llevar texto alternativo (${JSON.stringify(escenas)})`);
+  const paradas = await pa.locator(".dia-parada a").evaluateAll((l) => l.map((a) => ({ href: a.getAttribute("href"), visible: a.getBoundingClientRect().width > 0 && getComputedStyle(a).opacity === "1" })));
+  const esperadas = ["/es/producto/fichaje/", "/es/producto/rondas/", "/es/producto/cuadrantes/", "/es/producto/partes/"];
+  if (paradas.length !== 4 || paradas.some((x, k) => x.href !== esperadas[k] || !x.visible)) fallo(`las paradas del día deben enlazar a su módulo y verse siempre (${JSON.stringify(paradas)})`);
+  for (const [i, h] of [["tj-fichaje", /Foto de evidencia opcional/], ["tj-horas", /Vista del operador[\s\S]*Vista de la empresa/], ["tj-zona", /Lectura al fichar/]]) {
+    const texto = await pa.locator(`article[aria-labelledby="${i}"]`).innerText();
+    if (!h.test(texto)) fallo(`${i}: falta su texto visible (${h})`);
+  }
+  if (/reconocimiento facial/i.test(await pa.locator('article[aria-labelledby="tj-fichaje"] .tj-camara').innerText())) fallo("la escena del fichaje habla de reconocimiento facial");
+  const almacenA = await pa.evaluate(() => ({ c: document.cookie, n: localStorage.length + sessionStorage.length }));
+  if (almacenA.c || almacenA.n) fallo(`las animaciones guardan datos: ${JSON.stringify(almacenA)}`);
+  if (!SIN_CAPTURAS) {
+    await pa.locator("#demo-dia").scrollIntoViewIfNeeded();
+    await pa.waitForTimeout(1500);
+    await pa.locator("#demo-dia").screenshot({ path: join(CAPTURAS, "1280_animacion_dia.png") });
+  }
+  await pa.close();
+  await ctxA.close();
+  ok("animaciones: bucle que vuelve a empezar, pausa fuera de pantalla, con la pestaña oculta y con el botón, textos alternativos y enlaces a su módulo");
+
+  // Movimiento reducido: sin avance automático y con el botón para reanudar.
+  const ctxAR = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+  const par = await ctxAR.newPage();
+  await par.goto(BASE + "/es/", { waitUntil: "networkidle" });
+  await par.evaluate(() => window.scrollTo(0, 2200));
+  await par.locator(SEL).scrollIntoViewIfNeeded();
+  await par.waitForTimeout(1500);
+  if ((await par.evaluate(() => document.documentElement.dataset.anim)) !== "quieta" || (await par.evaluate(() => "bucles" in document.documentElement.dataset))) fallo("con movimiento reducido las animaciones no empiezan quietas");
+  if (!(await par.getByRole("button", { name: "Reanudar animaciones" }).isVisible())) fallo("con movimiento reducido falta el botón «Reanudar animaciones»");
+  if ((await hayAnimaciones(par, SEL)) !== 0 || (await par.evaluate((q) => document.querySelector(q).hasAttribute("data-visible"), SEL))) fallo("con movimiento reducido avanzan solas las demostraciones");
+  if (await par.evaluate(() => document.querySelector(".recorrido-barra")?.dataset.activa === "1")) fallo("con movimiento reducido el recorrido avanza solo");
+  const opaco = await par.evaluate(() => [".tj-estado", ".tj-recibo", ".tj-fase-3", ".tj-rp"].map((q) => getComputedStyle(document.querySelector(q)).opacity));
+  if (opaco.some((o) => o === "0")) fallo(`con movimiento reducido el estado final no se ve completo (${opaco})`);
+  await par.getByRole("button", { name: "Reanudar animaciones" }).click();
+  await par.locator(SEL).scrollIntoViewIfNeeded();
+  await par.waitForFunction((q) => document.querySelector(q).hasAttribute("data-visible"), SEL, { timeout: 5000 });
+  if ((await par.evaluate(() => document.documentElement.dataset.anim)) !== "marcha" || (await corriendo(par, SEL)) < 5) fallo("«Reanudar animaciones» no pone en marcha las animaciones con movimiento reducido");
+  await par.getByRole("button", { name: "Pausar animaciones" }).click();
+  if ((await corriendo(par, SEL)) !== 0) fallo("con movimiento reducido, tras pausar siguen animaciones en marcha");
+  await par.close();
+  await ctxAR.close();
+  ok("movimiento reducido: empiezan quietas con el estado final completo, y el botón «Reanudar animaciones» las pone en marcha y las pausa");
+
+  // Sin JavaScript: el estado final, completo y quieto.
+  const ctxSJ = await browser.newContext({ viewport: { width: 1280, height: 800 }, javaScriptEnabled: false });
+  const psj = await ctxSJ.newPage();
+  await psj.goto(BASE + "/es/", { waitUntil: "load" });
+  const sj = await psj.evaluate(() => ({ bucles: "bucles" in document.documentElement.dataset, opaco: [".tj-estado", ".tj-recibo", ".tj-fase-3", ".tj-hitos li", ".dia-parada"].map((q) => getComputedStyle(document.querySelector(q)).opacity), animando: [...document.querySelectorAll("[data-bucle]")].flatMap((e) => e.getAnimations({ subtree: true })).filter((a) => a instanceof CSSAnimation && a.playState === "running").length }));
+  if (sj.bucles || sj.opaco.some((o) => o === "0") || sj.animando) fallo(`sin JavaScript las demostraciones no se ven completas y quietas (${JSON.stringify(sj)})`);
+  await ctxSJ.close();
+  ok("sin JavaScript: las demostraciones se ven completas y quietas");
+
+  // Demo en vivo de /probar: el botón global la detiene y la reanuda.
+  const ctxPV = await contexto(1280, 900);
+  const ppv = await ctxPV.newPage();
+  await ppv.goto(BASE + "/es/probar/", { waitUntil: "networkidle" });
+  const kpiV = () => ppv.locator(".pr-kpis > div", { hasText: "Fichajes de hoy" }).locator("dd").innerText();
+  await ppv.waitForTimeout(3200);
+  await ppv.getByRole("button", { name: "Pausar animaciones" }).click();
+  const v0 = await kpiV();
+  await ppv.waitForTimeout(3300);
+  if ((await kpiV()) !== v0) fallo("con «Pausar animaciones» la demo en vivo de /probar sigue avanzando");
+  await ppv.getByRole("button", { name: "Reanudar animaciones" }).click();
+  await ppv.waitForTimeout(3300);
+  if ((await kpiV()) === v0) fallo("con «Reanudar animaciones» la demo en vivo de /probar no avanza");
+  await ctxPV.close();
+  ok("/probar: «Pausar animaciones» detiene la demo en vivo y «Reanudar animaciones» la reanuda");
+
+  // 390 px: el botón cabe, se ve y no desborda.
+  const ctxAM = await contexto(390, 844);
+  const pam = await ctxAM.newPage();
+  await pam.goto(BASE + "/es/", { waitUntil: "networkidle" });
+  const cm = await pam.getByRole("button", { name: "Pausar animaciones" }).boundingBox();
+  if (!cm || cm.height < 43.5 || cm.x < 0 || cm.x + cm.width > 390) fallo("a 390 px el botón «Pausar animaciones» no cabe o es menor de 44 px");
+  if (!SIN_CAPTURAS) {
+    await pam.locator("#demo-horas").scrollIntoViewIfNeeded();
+    await pam.waitForTimeout(9000);
+    await pam.locator("#demo-horas").screenshot({ path: join(CAPTURAS, "390_animacion_horas.png") });
+  }
+  await ctxAM.close();
+  ok("animaciones a 390 px: botón visible de 44 px");
 
   // ---------- Peticiones externas ----------
   if (externas.length) for (const e of new Set(externas)) fallo(`petición a un dominio de terceros: ${e}`);

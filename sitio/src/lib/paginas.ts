@@ -55,6 +55,8 @@ export type PaginaDetalle = {
   maqueta?: "fichaje";
   /** Bloque propio de la página (de momento solo «hardware»: instalación en varias sedes con su calculadora). Ver src/componentes/HardwareBloque.tsx. */
   bloque?: "hardware";
+  /** La página habla de precios de instalación o de hardware sin citar un artículo de la lista: lleva igualmente la nota de precios. */
+  notaHardware?: boolean;
   /** Informe interactivo con datos de ejemplo (solo «rentabilidad» de momento). Ver src/componentes/Informe.tsx. */
   informe?: import("../componentes/Informe").TextosInforme;
   /** Archivos del repositorio que respaldan el texto. No se publica. */
