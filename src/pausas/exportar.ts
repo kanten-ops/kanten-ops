@@ -9,7 +9,7 @@ const horas = (min: number | null | undefined): number | null => (min === null |
 
 export interface MetaPausas { sedes: Record<string, string>; sede: string; generado: string }
 
-const ESTADO_PAUSA: Record<string, string> = { cerrada: "Cerrada", abierta: "Abierta", cerrada_por_salida: "Cerrada por la salida" };
+const ESTADO_PAUSA: Record<string, string> = { cerrada: "Cerrada", abierta: "Abierta", cerrada_por_salida: "Cerrada por la salida", sin_cierre: "Sin cierre (la jornada terminó sin salida)" };
 
 /** Tres tablas: una fila por persona, una por persona y día y una por pausa. */
 export function tablasPausas(inf: InformePausas, meta: MetaPausas): { resumen: Tabla; dias: Tabla; pausas: Tabla } {

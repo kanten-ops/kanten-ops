@@ -183,15 +183,16 @@ Salen de `docs/negocio/REQUISITOS_DE_ENTRADA_Y_DEFINICION_DE_TERMINADO.md`, que 
 
 ## Defectos de los paneles vistos con datos sintéticos, 19-12-2026
 
-Los encontró la siembra de actividad del ensayo (`docs/guias/SEMILLA_DE_ACTIVIDAD_DEL_ENSAYO.md`). Se corrigen en una migración correctiva con sus pruebas.
+Los encontró la siembra de actividad del ensayo (`docs/guias/SEMILLA_DE_ACTIVIDAD_DEL_ENSAYO.md`). Se corrigieron el 19-12-2026 en la migración correctiva `20270136000100` con sus pruebas (D-114).
 
-| N.º | Pendiente | Tipo |
-|---|---|---|
-| 105 | 🚨 «Presentes ahora» cuenta a quien dejó la salida sin fichar hace dos días: `l1.tramos` devuelve el último tramo abierto de la ventana ampliada de 2 días sin comprobar su inicio | Defecto de cálculo |
-| 106 | 🚨 Tras una jornada sin salida no se puede cerrar una pausa al día siguiente: `pausas.tramos_pausa` asocia las pausas a la entrada vieja y el fin de pausa se rechaza con `sin_pausa_abierta` | Defecto de cálculo |
-| 107 | 🚨 Al volver a fichar entrada, la incidencia «sin salida» se cierra sola con el texto falso «la jornada ya tiene salida»; esas horas no computan y la administración ya no ve la incidencia | Defecto de cálculo |
-| 108 | 🔶 Reevaluar con `pausas.evaluar` una hora pasada cierra incidencias posteriores (solo con llamadas con horas pasadas) | Defecto menor |
-| 109 | ⚪ La evaluación deja correos en `avisos.cola` dirigidos a cuentas de prueba; ningún proceso del repositorio los envía. Confirmar antes de abrir a personas reales que la cola no se vacía hacia un SMTP real con datos del ensayo | Comprobación |
+| N.º | Pendiente | Tipo | Estado |
+|---|---|---|---|
+| 105 | ~~🚨 «Presentes ahora» cuenta a quien dejó la salida sin fichar hace dos días: `l1.tramos` devuelve el último tramo abierto de la ventana ampliada de 2 días sin comprobar su inicio~~ | Defecto de cálculo | **Cerrado el 19-12-2026 (D-114, migración `20270136000100`).** `api.panel_resumen` solo cuenta una jornada abierta que empezó dentro de `jornada_max_abierta_h` de la empresa (14 h por defecto); `l1.tramos` no cambia y la jornada abandonada sigue visible como incidencia «sin salida». Prueba `33_correcciones_presentes_pausas_incidencias`: 4 de las comprobaciones fallaban antes y pasan; mutantes M1 y M2 detectados |
+| 106 | ~~🚨 Tras una jornada sin salida no se puede cerrar una pausa al día siguiente: `pausas.tramos_pausa` asocia las pausas a la entrada vieja y el fin de pausa se rechaza con `sin_pausa_abierta`~~ | Defecto de cálculo | **Cerrado el 19-12-2026 (D-114).** Una entrada nueva fuera del doble toque empieza otra jornada y las pausas cuelgan de la jornada en la que ocurrieron; la pausa que la jornada vieja no cerró queda como `sin_cierre`. Prueba 33 (sección 106): el fin de pausa de la jornada nueva se acepta y las horas netas descuentan la pausa; mutantes M3 a M5 detectados |
+| 107 | ~~🚨 Al volver a fichar entrada, la incidencia «sin salida» se cierra sola con el texto falso «la jornada ya tiene salida»; esas horas no computan y la administración ya no ve la incidencia~~ | Defecto de cálculo | **Cerrado el 19-12-2026 (D-114).** Una entrada nueva ya no resuelve nada: la incidencia solo se cierra sola con una salida de la propia jornada (fichada o de una corrección aprobada) o si la entrada ya no consta, y el texto dice cuál. Las incidencias que el texto falso cerró en el ensayo no se reabren solas (ver la nota de reaplicación en la guía de la semilla). Prueba 33 (sección 107); mutantes M6 a M9 detectados |
+| 108 | ~~🔶 Reevaluar con `pausas.evaluar` una hora pasada cierra incidencias posteriores (solo con llamadas con horas pasadas)~~ | Defecto menor | **Cerrado el 19-12-2026 (D-114).** Solo se consideran incidencias con hora de referencia no posterior a la hora evaluada (y con la tolerancia del turno vencida en «sin entrada»). Prueba 33 (sección 108); mutantes M10 y M11 detectados |
+| 109 | ⚪ La evaluación deja correos en `avisos.cola` dirigidos a cuentas de prueba; ningún proceso del repositorio los envía. Confirmar antes de abrir a personas reales que la cola no se vacía hacia un SMTP real con datos del ensayo | Comprobación | Sin hacer |
+| 110 | 🔶 Error de hidratación de React #418 (HTML) en producción, intermitente (entre el 28 y el 55 % de las cargas en `next start` local y en app.opskron.com); no sale en desarrollo y la página se recupera sola renderizando en el cliente. **Descartado:** el registro del service worker (con registro propio tras la carga y con ningún registro la tasa no baja: 18 y 14 de 32). **Pista parcial:** con `htmlLimitedBots: /.*/` (metadatos bloqueantes) baja a 9 de 32, sin resultado concluyente. Siguiente paso: construir con la versión de desarrollo de React para obtener el mensaje completo | Defecto menor, sin efecto visible | Comparar el HTML del servidor con el del cliente en una carga fallida, o aislar por rutas (layout mínimo) hasta dar con el componente |
 
 ## Lo que se retiró de lo público
 

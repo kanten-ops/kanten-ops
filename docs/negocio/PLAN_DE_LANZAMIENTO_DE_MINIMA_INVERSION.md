@@ -4,6 +4,8 @@ Fecha: 19-12-2026. Pregunta del propietario: si se puede iniciar el negocio sin 
 
 ## 1. Respuesta corta
 
+> **Corrección del 19-12-2026.** El piloto «sin cobrar» de la etapa E1 se sustituye por un **piloto de pago facturado** y se añade un arranque delgado de unos 1.130 a 1.825 euros y unos 140 euros al mes. Ver `ARRANQUE_DELGADO_Y_PILOTO_FACTURADO.md`. Las cifras de este plan describen la versión prudente completa.
+
 **Riesgo cero no existe, pero la pérdida se puede acotar a una cifra conocida y escalonar.** Ningún negocio nuevo garantiza que no se pierda lo invertido. Lo que sí se puede hacer es decidir de antemano la pérdida máxima que se acepta, gastar por puertas y no pasar a la siguiente hasta que se cumpla una meta que demuestre demanda.
 
 **Mínima inversión por etapa (sin IVA):**
@@ -11,7 +13,7 @@ Fecha: 19-12-2026. Pregunta del propietario: si se puede iniciar el negocio sin 
 | Etapa | Qué permite | Una vez | Al mes | Qué parte se recupera si se para |
 |---|---|---|---|---|
 | E0, simulación (hoy) | Seguir construyendo y probando con datos de ejemplo | 0 euros adicionales | 0 | No hay gasto nuevo |
-| E1, piloto cerrado con datos reales de pocas empresas, sin cobrar (puerta G1) | Operar con personas ajenas con contrato y seguro | 4.657 euros | 146 euros | Los 697 euros de hardware son stock reutilizable |
+| E1, piloto cerrado de pago facturado con datos reales de pocas empresas (puerta G1) | Operar con personas ajenas con contrato y seguro | 4.657 euros | 146 euros | Los 697 euros de hardware son stock reutilizable |
 | E2, cobrar (puertas G2 y G3) | Facturar y cobrar con Stripe real, con prueba de intrusión | 8.957 euros acumulados | 164 euros acumulados, más comisiones de Stripe de 2,3 a 3 % | El hardware; el resto es gasto |
 
 **Pérdida máxima si se abandona en E1 sin haber vendido nada:** unos 3.960 euros puntuales perdidos (4.657 menos los 697 de hardware) más 146 euros por mes de permanencia: 4.398 euros si se para al tercer mes y 4.836 al sexto. Esa es la cifra que debe aceptar el propietario antes de abrir E1. En E2 la pérdida máxima sube a unos 8.260 euros más 164 por mes (8.957 menos los 697 de hardware).
