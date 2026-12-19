@@ -21,6 +21,6 @@ PSQL=("$BIN/psql" -X -q -v ON_ERROR_STOP=1 -h "$WORK" -p "$PORT" -U postgres)
 "${PSQL[@]}" -d ops_int -f "$REPO/supabase/tests/support/supabase_stub.sql" >/dev/null
 for f in "$REPO"/supabase/migrations/*.sql; do "${PSQL[@]}" -d ops_int -f "$f" >/dev/null 2>&1 || { echo "Falla la migración $(basename "$f")" >&2; "${PSQL[@]}" -d ops_int -f "$f" >/dev/null; exit 1; }; done
 # En la base de recorrido el rol de borde puede iniciar sesión (en un proyecto real su credencial la da el entorno, nunca una migración).
-"${PSQL[@]}" -d ops_int -c "alter role ops_integracion login" >/dev/null
+"${PSQL[@]}" -d ops_int -c "alter role ops_integracion login" -c "alter role ops_entrega login" >/dev/null
 export E2E_INT_SOCKET="$WORK" E2E_INT_PORT="$PORT" E2E_INT_DB=ops_int E2E_INT_PSQL="$BIN/psql" E2E_INT_REPO="$REPO"
 node "$REPO/scripts/e2e-integraciones/recorrido.mjs"

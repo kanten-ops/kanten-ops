@@ -9,7 +9,7 @@ REF="${OPS_ENSAYO_REF:-dzpgjnicbxcvqwywfngt}"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 declare -A JWT=( [acceso]=true [alta-invitacion]=false [asistente]=true [asistente-externo]=true [cobro]=true
   [cobro-webhook]=false [dispositivos]=false [fichaje-foto]=true [fichaje-passkey]=true [publico-visita-archivo]=false [ronda-lectura]=true
-  [alta-publica]=true [fichaje-nfc]=true [api-publica]=false [webhooks-entrega]=false )
+  [alta-publica]=true [fichaje-nfc]=true [api-publica]=false [webhooks-entrega]=false [webhooks-gestion]=true )
 AUTH=(); [ -n "${SUPABASE_ACCESS_TOKEN:-}" ] && AUTH=(-H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN")
 LISTA=("$@"); [ ${#LISTA[@]} -eq 0 ] && LISTA=("${!JWT[@]}")
 for f in "${LISTA[@]}"; do

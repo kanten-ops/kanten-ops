@@ -61,3 +61,16 @@ verify_jwt = false
 # Alta pública autoservicio: la persona llega con su token de usuario (correo ya confirmado) y la función crea su empresa.
 [functions.alta-publica]
 verify_jwt = true
+
+# API pública de lectura: se autentica con una clave de API (Authorization: Bearer opk_...), que no es un JWT de Auth; sin esta entrada la pasarela
+# local o un despliegue manual contestaría 401 a toda petición (revisión de seguridad 19-12-2026, B-12).
+[functions.api-publica]
+verify_jwt = false
+
+# Entrega de webhooks: la llama el planificador con Authorization: Bearer <OPS_ENTREGA_SECRETO>, que tampoco es un JWT de Auth.
+[functions.webhooks-entrega]
+verify_jwt = false
+
+# Gestión de secretos de webhook desde la consola: sí lleva el JWT de la sesión de la persona.
+[functions.webhooks-gestion]
+verify_jwt = true

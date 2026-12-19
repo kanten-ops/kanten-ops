@@ -8,23 +8,30 @@ import 'npm:ws@8.18.3';
 //
 // La programa un planificador (pg_cron con pg_net, o el programador de Supabase) cada minuto con una petición POST y
 //   Authorization: Bearer <OPS_ENTREGA_SECRETO>.
-// Secretos (fuera del repositorio): OPS_INTEGRACION_DB_URL (rol ops_integracion) y OPS_ENTREGA_SECRETO.
-// Limitación conocida: la comprobación de que el nombre del destino no resuelva a una IP privada y la petición posterior son dos pasos separados,
-// de modo que un DNS malicioso podría cambiar de respuesta entre ambos (rebinding). Se mitiga porque esta función no tiene acceso a ninguna
-// red privada del cliente; queda como pendiente anotado.
+// Secretos (fuera del repositorio), los tres obligatorios; si falta alguno la función falla cerrada (503) sin tocar la base:
+//   OPS_ENTREGA_DB_URL   credencial del rol ops_entrega, que solo ejecuta integ.tomar_entregas e integ.registrar_entrega. NO es la de la API pública
+//                        (OPS_INTEGRACION_DB_URL, rol ops_integracion): quien comprometa la API pública no alcanza las direcciones ni los secretos.
+//   OPS_ENTREGA_SECRETO  lo que debe llevar el planificador en Authorization.
+//   OPS_WEBHOOK_KEK      clave de envoltura (64 cifras hexadecimales) de los secretos de firma de los webhooks. La base no la tiene: la recibe aquí, por
+//                        llamada, como parámetro de integ.tomar_entregas.
+// Limitación conocida: la comprobación de que el nombre del destino no resuelva a una IP privada y la petición posterior son dos pasos separados.
+// Se resuelve dos veces (la segunda justo antes de conectar) y el conjunto debe coincidir, lo que reduce la ventana del rebinding de DNS pero no la
+// cierra; el riesgo residual está en docs/integraciones/ENVIO_DE_WEBHOOKS.md.
 
 import { entorno } from '../_shared/entorno.ts';
 import postgres from 'npm:postgres@3.4.5';
 import { procesarTanda, type DependenciasEnvio, type EntregaPendiente } from '../_shared/webhooks_salida.ts';
+import { kekWebhookValida, secretoValido } from '../_shared/secreto_entrega.ts';
 
-const sql = postgres(entorno('OPS_INTEGRACION_DB_URL') ?? '', { prepare: false, max: 3 });
+const sql = postgres(entorno('OPS_ENTREGA_DB_URL') ?? '', { prepare: false, max: 3 });
 const SECRETO = entorno('OPS_ENTREGA_SECRETO') ?? '';
+const KEK = entorno('OPS_WEBHOOK_KEK');
 
 type ConDns = { Deno: { resolveDns(h: string, t: 'A' | 'AAAA'): Promise<string[]> } };
 
 const dep: DependenciasEnvio = {
   tomar: async (max) => {
-    const r = await sql`select * from integ.tomar_entregas(${max}::int)`;
+    const r = await sql`select * from integ.tomar_entregas(${max}::int, ${KEK ?? ''}::text)`;
     return r.map((x) => ({ id: x.id, url: x.url, evento: x.evento, payload: x.payload, creada_en: new Date(x.creada_en).toISOString(), intentos: x.intentos, secretos: x.secretos })) as EntregaPendiente[];
   },
   registrar: async (id, status, error) => {
@@ -47,7 +54,9 @@ const dep: DependenciasEnvio = {
 Deno.serve(async (req: Request) => {
   if (req.method !== 'POST') return new Response(null, { status: 405 });
   const t = req.headers.get('authorization')?.replace(/^Bearer /i, '') ?? '';
-  if (!SECRETO || t.length !== SECRETO.length || ![...t].every((c, i) => c === SECRETO[i])) return new Response(null, { status: 401 });
+  if (!(await secretoValido(t, SECRETO))) return new Response(null, { status: 401 });
+  // Falla cerrada: sin la clave de envoltura no se toca la bandeja (ni se envía nada sin firma).
+  if (!kekWebhookValida(KEK)) return new Response(JSON.stringify({ motivo: 'servicio_sin_clave_de_envoltura' }), { status: 503, headers: { 'content-type': 'application/json' } });
   const r = await procesarTanda(dep, 25);
   return new Response(JSON.stringify(r), { status: 200, headers: { 'content-type': 'application/json' } });
 });

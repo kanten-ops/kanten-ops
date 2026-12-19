@@ -79,6 +79,7 @@ Dos incoherencias internas que no son preguntas legales pero conviene conocer an
 | N83 | P2, ola 1 | En el modo gratuito, los datos de una empresa «durmiente» no se borran nunca (D-088, D-089). ¿Es defendible conservar sin límite, y qué aviso o plazo máximo deben fijarse? | `docs/REGISTRO_DE_DECISIONES.md`, D-088 y D-089 | Política del plan Gratis | Plazo máximo y aviso |
 | N84 | P3, ola 1 | Cuando se amplíen los roles externos invitables (gestoría, cliente final con lectura), ¿qué papel tiene cada uno respecto a los datos de los trabajadores y quién autoriza el acceso? | `docs/diseno/VIAS_DE_ACCESO.md`, secciones 3 y 5; `docs/REGISTRO_DE_DECISIONES.md`, D-102 | Roles invitables | Papel por rol y texto de la invitación |
 | N85 | P3, ola 1 | La tabla `plataforma.agente_soporte` guarda el nombre visible de los agentes de soporte de OpskrOn en un registro de solo inserción. ¿Qué información y retención corresponden a esos datos de personal propio? | `docs/REGISTRO_DE_DECISIONES.md`, D-104 | Registro de agentes | Texto y plazo |
+| N103 | P2, ola 2 | La API de lectura y el webhook `ausencia.aprobada` envían hoy el `motivo` de la ausencia y su categoría, incluida la categoría `baja`, tal como las escribe el cliente; son datos que pueden revelar la salud de una persona. Se propone no enviar nunca el motivo y enviar la categoría solo si el administrador la marca como exportable, con `baja` excluida por defecto. ¿Basta con eso para que OpskrOn actúe como encargado sin tratar categorías especiales, qué debe decir el acuerdo de tratamiento con la gestoría o suite que recibe esos datos y qué base y qué cautelas se exigen al cliente si decide enviarlos? Concreta el pendiente 62 | `docs/seguridad/REVISION_SEGURIDAD_19-12-2026_PROVISION_API_NOMINA.md`, hallazgo B-11; `docs/REGISTRO_DE_DECISIONES.md`, D-112 y D-113 | Qué campos de ausencias salen por la API y por los webhooks | Texto del acuerdo y de la configuración |
 
 ### 2.2 Derecho laboral
 
@@ -139,11 +140,11 @@ Dos incoherencias internas que no son preguntas legales pero conviene conocer an
 | Prioridad | Cantidad | IDs |
 |---|---|---|
 | P1 | 19 | N67, N68, N70, N71, N73, N74, N75, N76, N77, N86, N89, N90, N91, N93, N94, N98, N99, N101, N102 |
-| P2 | 14 | N69, N72, N78, N79, N80, N81, N82, N83, N87, N88, N92, N95, N96, N100 |
+| P2 | 15 | N69, N72, N78, N79, N80, N81, N82, N83, N87, N88, N92, N95, N96, N100, N103 |
 | P3 | 3 | N84, N85, N97 |
-| Total | 36 | N67 a N102 |
+| Total | 37 | N67 a N103 |
 
-Por especialista: protección de datos 19 (N67 a N85), laboral 3 (N86 a N88), mercantil 10 (N89 a N97 y N102), propiedad industrial 2 (N98 y N99) y producto y equipos 2 (N100 y N101).
+Por especialista: protección de datos 20 (N67 a N85 y N103), laboral 3 (N86 a N88), mercantil 10 (N89 a N97 y N102), propiedad industrial 2 (N98 y N99) y producto y equipos 2 (N100 y N101).
 
 ## 4. Qué no se pregunta
 

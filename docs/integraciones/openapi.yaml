@@ -32,12 +32,17 @@ info:
     Ventana fija de un minuto por clave. Cada respuesta lleva `X-RateLimit-Limit`, `X-RateLimit-Remaining` y `X-RateLimit-Reset` (segundos hasta el
     reinicio). Al pasarse, 429 con `Retry-After`. Un parámetro mal formado se rechaza antes de contar la llamada.
 
+    El límite de cada clave no supera el techo de la plataforma: 120 peticiones por minuto, salvo que la plataforma lo suba para una empresa concreta
+    (queda registrado). Muchos intentos con claves inválidas desde un mismo origen también reciben 429.
+
     ## Paginación
     Las listas devuelven `siguiente`: un cursor opaco que se pasa tal cual como `cursor` en la petición siguiente, con los mismos filtros. Cuando es
     `null` no hay más. En `/v1/fichajes` la página es de **personas** (`limite` personas), no de jornadas.
 
     ## Webhooks
-    Los eventos salen firmados. Véase la sección `webhooks` de este documento y los ejemplos de verificación más abajo.
+    La dirección de cada webhook es `https` en el puerto 443, sin credenciales ni direcciones numéricas, y debe resolver a direcciones públicas: se comprueba al
+    guardarla y otra vez al enviar. Cada empresa puede tener hasta 10 webhooks, y la prueba de envío admite 5 por hora y webhook. El secreto de firma se
+    muestra una vez y OpskrOn lo guarda cifrado. Los eventos salen firmados. Véase la sección `webhooks` de este documento y los ejemplos de verificación más abajo.
 
     ### Verificar la firma (Node.js)
     ```js
@@ -175,7 +180,7 @@ paths:
       summary: Jornadas (fichajes aprobados)
       description: |
         Las jornadas de entrada y salida que deduce el libro, con las correcciones aprobadas aplicadas. Por defecto, solo las válidas que computan.
-        Máximo 62 días por petición. Requiere el alcance `fichajes`.
+        Máximo 62 días por petición y 50 personas por página (además, un tope de jornadas por página: si se supera, la página trae menos personas y el `siguiente` continúa donde queda). Requiere el alcance `fichajes`.
       parameters:
         - { $ref: "#/components/parameters/DesdeObligatorio" }
         - { $ref: "#/components/parameters/HastaObligatorio" }
@@ -320,7 +325,7 @@ components:
       name: limite
       in: query
       schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
-      description: Elementos por página (personas en `/v1/fichajes`).
+      description: Elementos por página (personas en `/v1/fichajes`, donde el máximo es 50).
     Cursor:
       name: cursor
       in: query

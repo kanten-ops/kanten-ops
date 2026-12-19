@@ -61,20 +61,90 @@ export function cuerpoEntrega(e: Pick<EntregaPendiente, "id" | "evento" | "cread
 // Direcciones: solo https público. Complementa la comprobación de la base de datos.
 // ---------------------------------------------------------------------------------------------
 
-/** IPv4 o IPv6 literal en un rango que no es de Internet pública. */
-export function esIpNoPublica(ip: string): boolean {
-  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
+/** Cuatro bytes de una dirección IPv4 en notación decimal con puntos, o null si no lo es. */
+function bytesIpv4(s: string): number[] | null {
+  const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s);
+  if (!m) return null;
+  const b = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+  return b.every((n) => n <= 255) ? b : null;
+}
+
+/** Dieciséis bytes de una dirección IPv6 (con «::», con IPv4 al final o en cualquier combinación), o null si no se puede interpretar. */
+function bytesIpv6(s: string): number[] | null {
+  let t = s.toLowerCase().replace(/^\[|\]$/g, "");
+  if (t.includes("%") || !t.includes(":") || /[^0-9a-f:.]/.test(t)) return null;
+  // Una IPv4 al final ocupa los dos últimos grupos.
+  const v4 = /(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})$/.exec(t);
   if (v4) {
-    const [a, b] = [Number(v4[1]), Number(v4[2])];
-    if ([a, b, Number(v4[3]), Number(v4[4])].some((n) => n > 255)) return true;
-    return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 168) || (a === 192 && b === 0) || (a === 198 && (b === 18 || b === 19)) || a >= 224;
+    const b = bytesIpv4(v4[1]!);
+    if (!b) return null;
+    t = t.slice(0, t.length - v4[1]!.length) + ((b[0]! << 8) | b[1]!).toString(16) + ":" + ((b[2]! << 8) | b[3]!).toString(16);
   }
-  const t = ip.toLowerCase().replace(/^\[|\]$/g, "");
-  if (!t.includes(":")) return false;
-  const mapeada = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(t);
-  if (mapeada) return esIpNoPublica(mapeada[1]!);
-  return t === "::" || t === "::1" || t.startsWith("fe80:") || /^f[cd]/.test(t) || t.startsWith("ff") || t.startsWith("2001:db8");
+  if (t.includes(".")) return null;
+  const mitades = t.split("::");
+  if (mitades.length > 2) return null;
+  const grupos = (x: string): string[] | null => (x === "" ? [] : x.split(":"));
+  const a = grupos(mitades[0]!);
+  const z = mitades.length === 2 ? grupos(mitades[1]!) : [];
+  if (!a || !z) return null;
+  let todos: string[];
+  if (mitades.length === 2) {
+    const faltan = 8 - a.length - z.length;
+    if (faltan < 1) return null;
+    todos = [...a, ...Array<string>(faltan).fill("0"), ...z];
+  } else {
+    todos = a;
+  }
+  if (todos.length !== 8 || todos.some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return null;
+  return todos.flatMap((g) => [parseInt(g, 16) >> 8, parseInt(g, 16) & 255]);
+}
+
+/** Rangos IPv4 que no son de Internet pública: [primer byte, segundo byte (opcional), bits del prefijo]. */
+const IPV4_RESERVADAS: [number[], number][] = [
+  [[0], 8], [[10], 8], [[100, 64], 10], [[127], 8], [[169, 254], 16], [[172, 16], 12], [[192, 0, 0], 24], [[192, 0, 2], 24], [[192, 168], 16],
+  [[198, 18], 15], [[198, 51, 100], 24], [[203, 0, 113], 24], [[224], 4], [[240], 4],
+];
+
+/** Rangos IPv6 que no son de Internet pública: bytes del prefijo y bits. */
+const IPV6_RESERVADAS: [number[], number][] = [
+  [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xff], 96], // ::ffff:0:0/96, IPv4 mapeada en cualquier forma
+  [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 96], // ::/96: sin especificar, bucle local (::1) e IPv4 compatible
+  [[0, 0x64, 0xff, 0x9b, 0, 0, 0, 0, 0, 0, 0, 0], 96], // 64:ff9b::/96, NAT64
+  [[0, 0x64, 0xff, 0x9b, 0, 1], 48], // 64:ff9b:1::/48, NAT64 local
+  [[0x20, 0x02], 16], // 2002::/16, 6to4
+  [[0x01, 0x00, 0, 0, 0, 0, 0, 0], 64], // 100::/64, descarte
+  [[0xfc], 7], // fc00::/7, direcciones locales únicas
+  [[0xfe, 0x80], 10], // fe80::/10, enlace local
+  [[0xfe, 0xc0], 10], // fec0::/10, local de sitio (obsoleta)
+  [[0xff], 8], // ff00::/8, multicast
+  [[0x20, 0x01, 0x0d, 0xb8], 32], // 2001:db8::/32, documentación
+  [[0x20, 0x01, 0, 0], 32], // 2001::/32, Teredo
+  [[0x20, 0x01, 0x00, 0x10], 28], // 2001:10::/28, ORCHID
+  [[0x3f, 0xff], 20], // 3fff::/20, documentación
+  [[0x5f, 0x00], 16], // 5f00::/16, SRv6
+];
+
+/** Compara los primeros `bits` bits de dos listas de bytes. */
+function mismoPrefijo(b: number[], pref: number[], bits: number): boolean {
+  for (let i = 0; i < bits; i++) {
+    const byte = i >> 3;
+    const mascara = 0x80 >> (i & 7);
+    if (((b[byte] ?? 0) & mascara) !== ((pref[byte] ?? 0) & mascara)) return false;
+  }
+  return true;
+}
+
+/**
+ * IPv4 o IPv6 literal en un rango que no es de Internet pública. La dirección se interpreta en bytes, no por su texto: «::ffff:7f00:1»,
+ * «0:0:0:0:0:ffff:127.0.0.1» y «::FFFF:127.0.0.1» son la misma dirección. Lo que no se puede interpretar se trata como no público.
+ */
+export function esIpNoPublica(ip: string): boolean {
+  const t = ip.trim().toLowerCase().replace(/^\[|\]$/g, "");
+  const v4 = bytesIpv4(t);
+  if (v4) return IPV4_RESERVADAS.some(([p, bits]) => mismoPrefijo(v4, p, bits));
+  const v6 = bytesIpv6(t);
+  if (!v6) return true;
+  return IPV6_RESERVADAS.some(([p, bits]) => mismoPrefijo(v6, p, bits));
 }
 
 export function comprobarUrl(url: string): { ok: true; host: string } | { ok: false; motivo: string } {
@@ -82,10 +152,14 @@ export function comprobarUrl(url: string): { ok: true; host: string } | { ok: fa
   try { u = new URL(url); } catch { return { ok: false, motivo: "url_mal_formada" }; }
   if (u.protocol !== "https:") return { ok: false, motivo: "solo_https" };
   if (u.username || u.password) return { ok: false, motivo: "url_con_credenciales" };
-  const h = u.hostname.toLowerCase();
-  if (h === "localhost" || /\.(local|localhost|internal|lan|home|corp)$/.test(h) || !h.includes(".") && !h.includes(":")) return { ok: false, motivo: "direccion_no_publica" };
+  // Solo el puerto 443: new URL() lo deja vacío cuando es el de https, tanto si se escribió como si no. Cualquier otro (22, 6379, 8443...) se rechaza.
+  if (u.port !== "") return { ok: false, motivo: "puerto_no_permitido" };
+  // El punto final es el mismo nombre: «localhost.» y «metadata.google.internal.» no escapan de las comprobaciones de abajo.
+  const h = u.hostname.toLowerCase().replace(/\.+$/, "");
+  if (h === "" || h === "localhost" || /\.(local|localhost|internal|lan|home|corp)$/.test(h) || !h.includes(".") && !h.includes(":")) return { ok: false, motivo: "direccion_no_publica" };
   if (/^(metadata|instance-data)(\.|$)|(^|\.)metadata\.google\.internal$/.test(h)) return { ok: false, motivo: "direccion_no_publica" };
-  if (esIpNoPublica(h) || /^\[/.test(u.host) || /^\d+$/.test(h) || /^0x/i.test(h)) return { ok: false, motivo: "direccion_no_publica" };
+  // Ninguna dirección numérica, ni siquiera pública (la base de datos tampoco las admite): URL() ya normaliza «127.1» y «0x7f.1» a una IPv4 de cuatro cifras.
+  if (/^\[/.test(u.host) || /^[0-9.]+$/.test(h) || /^0x/i.test(h) || bytesIpv4(h) || h.includes(":")) return { ok: false, motivo: "direccion_no_publica" };
   return { ok: true, host: h };
 }
 
@@ -108,6 +182,8 @@ export const ESPERA_ENVIO_MS = 10_000;
 export async function enviarEntrega(dep: DependenciasEnvio, e: EntregaPendiente): Promise<{ status: number; error: string | null }> {
   const c = comprobarUrl(e.url);
   if (!c.ok) return { status: 0, error: c.motivo };
+  // Sin secreto no se firma: una entrega cuyo secreto no se pudo descifrar no sale (y no sale sin firma).
+  if (e.secretos.length === 0) return { status: 0, error: "secreto_ilegible" };
   let ips: string[];
   try { ips = await dep.resolver(c.host); } catch { return { status: 0, error: "no_se_pudo_resolver" }; }
   if (ips.length === 0) return { status: 0, error: "no_se_pudo_resolver" };
@@ -118,12 +194,26 @@ export async function enviarEntrega(dep: DependenciasEnvio, e: EntregaPendiente)
     "content-type": "application/json", "user-agent": "OpskrOn-Webhooks/1", "x-opskron-evento": e.evento, "x-opskron-entrega": e.id,
     "x-opskron-firma": await cabeceraFirma(e.secretos, t, cuerpo),
   };
+  // Contra el rebinding de DNS: justo antes de conectar se resuelve otra vez y el conjunto de direcciones debe ser el mismo. Reduce la ventana a lo
+  // que tarda fetch en resolver por su cuenta, pero no la cierra (riesgo residual documentado en docs/integraciones/ENVIO_DE_WEBHOOKS.md): conectar
+  // a la IP ya validada con Deno.connect y Deno.startTls exige una prueba bajo Deno que no se ha hecho.
+  try {
+    const otra = await dep.resolver(c.host);
+    if (otra.length === 0 || otra.some(esIpNoPublica)) return { status: 0, error: "direccion_no_publica" };
+    if (!mismoConjunto(ips, otra)) return { status: 0, error: "direccion_cambiante" };
+  } catch { return { status: 0, error: "no_se_pudo_resolver" }; }
   try {
     const status = await dep.post(e.url, cabeceras, cuerpo, ESPERA_ENVIO_MS);
     return { status, error: status >= 200 && status < 300 ? null : status >= 300 && status < 400 ? "redireccion_no_seguida" : `http_${status}` };
   } catch (x) {
     return { status: 0, error: (x as Error).name === "AbortError" || (x as Error).name === "TimeoutError" ? "tiempo_agotado" : "error_de_red" };
   }
+}
+
+function mismoConjunto(a: string[], b: string[]): boolean {
+  const A = [...new Set(a.map((x) => x.toLowerCase()))].sort();
+  const B = [...new Set(b.map((x) => x.toLowerCase()))].sort();
+  return A.length === B.length && A.every((x, i) => x === B[i]);
 }
 
 /** Toma una tanda, envía cada entrega (de cinco en cinco) y anota el resultado. */

@@ -19,6 +19,9 @@ export interface PeticionApi {
   ruta: string;
   consulta: URLSearchParams;
   autorizacion: string | null;
+  /** SHA-256 (64 cifras hexadecimales) del origen de la llamada, que calcula la función de borde: la base cuenta con él los intentos con una clave
+   *  que no existe y anota el origen de cada llamada. La dirección IP no entra en la base. */
+  origen?: string | null;
 }
 
 export interface RespuestaHttp {
@@ -37,6 +40,13 @@ export const LLAMADAS: Record<string, { funcion: string; tipos: string[]; params
   "/v1/fichajes": { funcion: "api_fichajes", tipos: ["text", "date", "date", "uuid", "boolean", "int", "text"], params: ["desde", "hasta", "worker_ref", "todos", "limite", "cursor"] },
   "/v1/ausencias": { funcion: "api_ausencias", tipos: ["text", "date", "date", "boolean", "uuid", "int", "text"], params: ["desde", "hasta", "todas", "worker_ref", "limite", "cursor"] },
 };
+
+/** Tipos de los argumentos de una llamada: los de LLAMADAS y, si va el origen, un último «text» (p_origen). */
+export function tiposDe(funcion: string, nArgs: number): string[] {
+  const l = Object.values(LLAMADAS).find((x) => x.funcion === funcion);
+  if (!l) throw new Error("función desconocida");
+  return nArgs > l.tipos.length ? [...l.tipos, "text"] : l.tipos;
+}
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TOKEN = /^opk_[0-9a-f]{8}_[0-9a-f]{64}$/;
@@ -91,7 +101,8 @@ export async function manejar(dep: DependenciasApi, p: PeticionApi): Promise<Res
   }
   let r: RespuestaDb;
   try {
-    r = await dep.llamar(llamada.funcion, [m[1]!, ...par.args]);
+    const origen = p.origen && /^[0-9a-f]{64}$/.test(p.origen) ? p.origen : null;
+    r = await dep.llamar(llamada.funcion, [m[1]!, ...par.args, ...(origen ? [origen] : [])]);
   } catch {
     return error(500, "error_interno", "No se pudo atender la petición. Inténtalo de nuevo.");
   }

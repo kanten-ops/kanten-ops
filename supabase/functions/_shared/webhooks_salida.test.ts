@@ -46,7 +46,7 @@ test("el cuerpo lleva id, evento, fecha y datos, y ningún secreto", () => {
 });
 
 test("direcciones: solo https público", () => {
-  for (const u of ["https://hooks.ejemplo.test/x", "https://api.gestoria.es:8443/hook?x=1", "https://a.b.c.example.com/"]) assert.equal(comprobarUrl(u).ok, true, u);
+  for (const u of ["https://hooks.ejemplo.test/x", "https://api.gestoria.es/hook?x=1", "https://a.b.c.example.com/", "https://hooks.ejemplo.test:443/x", "https://hooks.ejemplo.test./x"]) assert.equal(comprobarUrl(u).ok, true, u);
   const malas: [string, string][] = [
     ["http://hooks.ejemplo.test/x", "solo_https"], ["https://localhost/x", "direccion_no_publica"], ["https://127.0.0.1/x", "direccion_no_publica"],
     ["https://10.1.2.3/x", "direccion_no_publica"], ["https://192.168.0.5/x", "direccion_no_publica"], ["https://172.16.0.1/x", "direccion_no_publica"],
@@ -61,6 +61,87 @@ test("direcciones: solo https público", () => {
   assert.equal(esIpNoPublica("::ffff:127.0.0.1"), true, "IPv4 mapeada en IPv6");
   assert.equal(esIpNoPublica("2606:4700:4700::1111"), false);
   assert.equal(esIpNoPublica("fd00::1"), true);
+});
+
+test("direcciones: solo el puerto 443 (revisión de seguridad, M-2)", () => {
+  for (const u of ["https://hooks.ejemplo.test:22/x", "https://hooks.ejemplo.test:6379/", "https://hooks.ejemplo.test:8443/x", "https://hooks.ejemplo.test:80/x",
+    "https://hooks.ejemplo.test:65535/x"]) assert.deepEqual(comprobarUrl(u), { ok: false, motivo: "puerto_no_permitido" }, u);
+  assert.deepEqual(comprobarUrl("https://hooks.ejemplo.test:443/x"), { ok: true, host: "hooks.ejemplo.test" }, "el 443 explícito vale");
+  assert.equal(comprobarUrl("https://bad.cafe/x").ok, true, "un dominio hecho solo de letras hexadecimales no es una dirección");
+});
+
+test("direcciones: el punto final del nombre no esquiva las comprobaciones", () => {
+  assert.deepEqual(comprobarUrl("https://hooks.ejemplo.test./x"), { ok: true, host: "hooks.ejemplo.test" }, "se comprueba y se resuelve sin el punto");
+  for (const u of ["https://localhost./x", "https://metadata.google.internal./x", "https://servidor.local./x", "https://127.0.0.1./x", "https://intranet./x"]) {
+    assert.equal(comprobarUrl(u).ok, false, u);
+  }
+});
+
+test("direcciones: formas raras de escribir una IPv4 (URL() las normaliza y se rechazan)", () => {
+  for (const u of ["https://127.1/x", "https://0x7f.1/x", "https://0177.0.0.1/x", "https://2130706433/x", "https://017700000001/x", "https://0x7f000001/x",
+    "https://127.0.0.1:22/x", "https://[::ffff:7f00:1]/x", "https://[::ffff:127.0.0.1]/x", "https://[0:0:0:0:0:ffff:7f00:1]/x", "https://[::FFFF:A9FE:A9FE]/x"]) {
+    assert.equal(comprobarUrl(u).ok, false, u);
+  }
+  assert.equal(comprobarUrl("https://93.184.216.34/x").ok, false, "ni una IP pública escrita como número: se usa un nombre");
+});
+
+test("IPv6: la dirección se interpreta en bytes, en cualquier forma de escribirla", () => {
+  const no = [
+    "::ffff:7f00:1", "::ffff:a9fe:a9fe", "::ffff:127.0.0.1", "0:0:0:0:0:ffff:7f00:1", "::FFFF:7F00:1", "0000:0000:0000:0000:0000:ffff:0a00:0001", "::ffff:8.8.8.8",
+    "fe80::1", "fe90::1", "fea0::1", "feb0::1", "febf:ffff::1", "fec0::1",
+    "::", "::1", "0:0:0:0:0:0:0:1", "::7f00:1", "::a00:1", "::8.8.8.8",
+    "64:ff9b::7f00:1", "64:ff9b::a9fe:a9fe", "64:ff9b::8.8.8.8", "64:ff9b:1::1",
+    "2002:7f00:1::", "2002:a9fe:a9fe::1", "2002::1",
+    "100::1", "100:0:0:0:ffff:ffff:ffff:ffff",
+    "fc00::1", "fd12:3456::1", "fdff::1", "ff02::1", "ff00::", "2001:db8::1", "2001::1", "3fff::1", "5f00::1",
+    "no-es-una-ip:", "1:2:3:4:5:6:7:8:9", "1::2::3", "fe80::1%eth0", "::g", "1:2:3:4:5:6:7",
+  ];
+  for (const ip of no) assert.equal(esIpNoPublica(ip), true, ip);
+  const si = ["2606:4700:4700::1111", "2001:4860:4860::8888", "2a00:1450:4001:81e::200e", "2620:fe::fe", "[2606:4700:4700::1111]", "2001:db9::1", "1::1"];
+  for (const ip of si) assert.equal(esIpNoPublica(ip), false, ip);
+});
+
+test("IPv4 reservadas: todos los rangos de la lista", () => {
+  const no = ["0.0.0.0", "0.1.2.3", "10.0.0.1", "10.255.255.255", "100.64.0.1", "100.127.255.255", "127.0.0.1", "127.255.255.254", "169.254.169.254", "172.16.0.1",
+    "172.31.255.255", "192.0.0.1", "192.0.0.255", "192.0.2.1", "192.168.1.1", "198.18.0.1", "198.19.255.255", "198.51.100.7", "203.0.113.9", "224.0.0.1", "239.255.255.255",
+    "240.0.0.1", "255.255.255.255", "256.1.1.1", "1.2.3"];
+  for (const ip of no) assert.equal(esIpNoPublica(ip), true, ip);
+  const si = ["1.1.1.1", "8.8.8.8", "93.184.216.34", "100.63.255.255", "100.128.0.1", "172.15.255.255", "172.32.0.1", "192.0.1.1", "192.0.3.1", "192.169.0.1", "198.17.255.255",
+    "198.20.0.1", "198.51.101.1", "203.0.114.1", "223.255.255.255"];
+  for (const ip of si) assert.equal(esIpNoPublica(ip), false, ip);
+});
+
+test("rebinding: se vuelve a resolver justo antes de conectar y el conjunto de direcciones debe ser el mismo", async () => {
+  // Primera respuesta pública, segunda privada: no se envía.
+  let n = 0;
+  const cambia = red({ resolver: async () => (++n === 1 ? ["93.184.216.34"] : ["127.0.0.1"]) });
+  assert.deepEqual(await enviarEntrega(cambia, entrega()), { status: 0, error: "direccion_no_publica" });
+  assert.equal(cambia.enviados.length, 0);
+  // Segunda respuesta pública pero distinta: tampoco.
+  n = 0;
+  const otra = red({ resolver: async () => (++n === 1 ? ["93.184.216.34"] : ["8.8.8.8"]) });
+  assert.deepEqual(await enviarEntrega(otra, entrega()), { status: 0, error: "direccion_cambiante" });
+  assert.equal(otra.enviados.length, 0);
+  // Mismo conjunto en otro orden: se envía.
+  n = 0;
+  const igual = red({ resolver: async () => (++n === 1 ? ["93.184.216.34", "8.8.8.8"] : ["8.8.8.8", "93.184.216.34"]) });
+  assert.deepEqual(await enviarEntrega(igual, entrega()), { status: 200, error: null });
+  assert.equal(igual.enviados.length, 1);
+  // La segunda resolución falla: no se envía.
+  n = 0;
+  const cae = red({ resolver: async () => { if (++n === 2) throw new Error("SERVFAIL"); return ["93.184.216.34"]; } });
+  assert.deepEqual(await enviarEntrega(cae, entrega()), { status: 0, error: "no_se_pudo_resolver" });
+  assert.equal(cae.enviados.length, 0);
+  // Resuelve dos veces por entrega, ni una más.
+  let veces = 0;
+  await enviarEntrega(red({ resolver: async () => { veces++; return ["93.184.216.34"]; } }), entrega());
+  assert.equal(veces, 2);
+});
+
+test("una entrega sin secreto legible no sale, y no sale sin firma", async () => {
+  const d = red();
+  assert.deepEqual(await enviarEntrega(d, entrega({ secretos: [] })), { status: 0, error: "secreto_ilegible" });
+  assert.equal(d.enviados.length, 0);
 });
 
 function red(p: Partial<DependenciasEnvio> & { respuestas?: Record<string, number> } = {}): DependenciasEnvio & { enviados: { url: string; cab: Record<string, string>; cuerpo: string }[]; anotado: [string, number, string | null][] } {

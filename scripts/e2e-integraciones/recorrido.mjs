@@ -6,6 +6,8 @@
 //   - el envío de webhooks con la lógica compartida de «webhooks-entrega» (el DNS y la red se sustituyen por dobles locales: no hay TLS ni DNS real);
 //   - el conector de ejemplo, ejecutado como proceso aparte contra la API.
 // Todo con una empresa ficticia. Lo que NO comprueba: la ejecución bajo Deno, Supabase alojado, TLS real ni DNS real.
+// Roles (revisión de seguridad 19-12-2026, M-3): la API de lectura entra como ops_integracion y la entrega de webhooks como ops_entrega, que no se solapan.
+// La clave de envoltura de los secretos de webhook (OPS_WEBHOOK_KEK en las funciones de borde) es aquí una clave de prueba.
 import { execFile, execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import http from "node:http";
@@ -20,6 +22,7 @@ import { procesarTanda, verificarFirma } from "../../supabase/functions/_shared/
 
 const run = promisify(execFile);
 const { E2E_INT_SOCKET: SOCKET, E2E_INT_PORT: PORT, E2E_INT_DB: DB, E2E_INT_PSQL: PSQL, E2E_INT_REPO: REPO } = process.env;
+const KEK = "ab".repeat(32);
 let n = 0;
 let fallos = 0;
 function ok(cond, msg) {
@@ -61,11 +64,11 @@ admin("a", `select api.nomina_guardar_ficha(tests.wr('tr-a1'), 'E-001', 'CC-10',
 admin("b", `select api.nomina_guardar_ficha(tests.wr('tr-b1'), 'B-001', 'CC-20', 'horas', null)`);
 
 // Webhooks y claves antes de cerrar y aprobar, para que los eventos se encolen.
-const whA = adminJson("a", `api.integ_webhook_guardar('{"nombre": "Suite RRHH", "url": "https://hooks-a.ejemplo.test/entrada", "eventos": ["periodo.cerrado", "periodo.reabierto", "ausencia.aprobada", "ausencia.cancelada", "fichaje.corregido"]}')`);
-const whB = adminJson("b", `api.integ_webhook_guardar('{"nombre": "ERP de B", "url": "https://hooks-b.ejemplo.test/entrada", "eventos": ["periodo.cerrado", "periodo.reabierto", "ausencia.aprobada"]}')`);
-const tokA = adminJson("a", `api.integ_clave_crear('Suite de RR. HH.', array['fichajes','ausencias','horas'], 90, 200)`).clave;
+const whA = adminJson("a", `api.integ_webhook_guardar('{"nombre": "Suite RRHH", "url": "https://hooks-a.ejemplo.test/entrada", "eventos": ["periodo.cerrado", "periodo.reabierto", "ausencia.aprobada", "ausencia.cancelada", "fichaje.corregido"]}', '${KEK}')`);
+const whB = adminJson("b", `api.integ_webhook_guardar('{"nombre": "ERP de B", "url": "https://hooks-b.ejemplo.test/entrada", "eventos": ["periodo.cerrado", "periodo.reabierto", "ausencia.aprobada"]}', '${KEK}')`);
+const tokA = adminJson("a", `api.integ_clave_crear('Suite de RR. HH.', array['fichajes','ausencias','horas'], 90, 100)`).clave;
 const tokAbajo = adminJson("a", `api.integ_clave_crear('Ritmo bajo', array['fichajes','ausencias','horas'], 30, 3)`);
-const tokB = adminJson("b", `api.integ_clave_crear('ERP de B', array['fichajes','ausencias','horas'], 90, 200)`).clave;
+const tokB = adminJson("b", `api.integ_clave_crear('ERP de B', array['fichajes','ausencias','horas'], 90, 100)`).clave;
 
 const fichar = (t, tr, tipo, d, hora, clave) => q(`select tests.fichar('${t}', '${tr}', '${tipo}', tests.h('${dia(d)} ${hora}'), '${clave}')`);
 fichar("a", "tr-a1", "entrada", 0, "08:00", "e1"); fichar("a", "tr-a1", "salida", 0, "16:00", "s1");
@@ -123,7 +126,7 @@ console.log("\nAPI de lectura");
 const est = await get("/v1/estado", tokA);
 ok(est.status === 200 && est.cuerpo.clave.nombre === "Suite de RR. HH.", "estado de la clave de A");
 valida("Clave", [est.cuerpo.clave], "el estado");
-ok(est.cab.get("x-ratelimit-limit") === "200" && Number(est.cab.get("x-ratelimit-remaining")) <= 199, "cabeceras de ritmo");
+ok(est.cab.get("x-ratelimit-limit") === "100" && Number(est.cab.get("x-ratelimit-remaining")) <= 99, "cabeceras de ritmo");
 ok((await get("/v1/estado")).status === 401 && (await get("/v1/estado", "opk_00000000_" + "0".repeat(64))).status === 401, "sin clave o con una inventada: 401");
 
 const fA = await get("/v1/fichajes", tokA, { desde: dia(0), hasta });
@@ -266,8 +269,8 @@ const rA = await receptor(whA.secreto);
 const rB = await receptor(whB.secreto);
 const destino = { "hooks-a.ejemplo.test": rA.puerto, "hooks-b.ejemplo.test": rB.puerto };
 const depEnvio = {
-  tomar: async (max) => JSON.parse(psql("ops_integracion", `select coalesce(jsonb_agg(to_jsonb(t)), '[]'::jsonb)::text from integ.tomar_entregas(${max}) t`)),
-  registrar: async (id, status, error) => psql("ops_integracion", `select integ.registrar_entrega(${lit(id, "uuid")}, ${status}, ${lit(error, "text")})`),
+  tomar: async (max) => JSON.parse(psql("ops_entrega", `select coalesce(jsonb_agg(to_jsonb(t)), '[]'::jsonb)::text from integ.tomar_entregas(${max}, '${KEK}') t`)),
+  registrar: async (id, status, error) => psql("ops_entrega", `select integ.registrar_entrega(${lit(id, "uuid")}, ${status}, ${lit(error, "text")})`),
   resolver: async () => ["93.184.216.34"],
   post: async (url, cabeceras, cuerpo) => {
     const u = new URL(url);
@@ -305,7 +308,7 @@ const pruebas = rB.recibidos.filter((x) => x.cuerpo.evento === "prueba");
 ok(pruebas.length === 2 && pruebas[0].cuerpo.id === pruebas[1].cuerpo.id, "el reintento lleva el mismo identificador (idempotencia)");
 
 // Rotación del secreto con solape: firma doble.
-const rot = adminJson("a", `api.integ_webhook_rotar_secreto('${whA.id}', 24)`);
+const rot = adminJson("a", `api.integ_webhook_rotar_secreto('${whA.id}', 24, '${KEK}')`);
 admin("a", `select api.integ_webhook_probar('${whA.id}')`);
 rA.secreto = rot.secreto;
 await procesarTanda(depEnvio, 50);
@@ -324,6 +327,16 @@ igual((await get("/v1/horas", tokA, { periodo: perA })).cuerpo.datos, [], "y sus
 const sinAbrir = Number(q("select count(*) from integ.entrega where estado = 'pendiente'"));
 ok(sinAbrir === 0, "no queda ninguna entrega pendiente");
 ok(Number(q("select count(*) from integ.acceso a join integ.clave_api c on c.id = a.clave_id where a.tenant_id <> c.tenant_id")) === 0, "ningún acceso registrado apunta a una clave de otra empresa");
+
+// Roles separados y secretos cifrados.
+console.log("\nRoles y secretos");
+const denegado = (usuario, sql) => { try { psql(usuario, sql); return false; } catch (e) { return /permission denied/.test(String(e.stderr ?? e.message)); } };
+ok(denegado("ops_integracion", `select * from integ.tomar_entregas(5, '${KEK}')`), "la función pública no puede tomar entregas (ni sus secretos ni direcciones)");
+ok(denegado("ops_entrega", `select integ.api_estado('${tokA}')`), "la de entrega no puede leer la API");
+ok(denegado("ops_entrega", `select * from integ.webhook_secreto`) && denegado("ops_integracion", `select * from integ.webhook_secreto`), "ningún rol de borde lee la tabla de secretos");
+ok(Number(q("select count(*) from integ.webhook_secreto where secreto_cifrado::text like '%whsec%' or encode(secreto_cifrado, 'escape') like '%whsec%'")) === 0, "en la tabla no hay ningún secreto en claro");
+ok(q(`select integ.descifrar_secreto(secreto_cifrado, '${KEK}') from integ.webhook_secreto where webhook_id = '${whB.id}'`) === whB.secreto, "con la clave de envoltura se recupera el secreto que se mostró una sola vez");
+ok(q(`select coalesce(integ.descifrar_secreto(secreto_cifrado, '${"cd".repeat(32)}'), 'ilegible') from integ.webhook_secreto where webhook_id = '${whB.id}'`) === "ilegible", "y con otra clave no");
 
 api.close(); rA.servidor.close(); rB.servidor.close();
 console.log(`\nRECORRIDO: ${n} comprobaciones, ${fallos} fallos`);

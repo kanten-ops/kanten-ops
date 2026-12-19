@@ -27,16 +27,15 @@ import {
 import { atenderProvision, MAX_BYTES_PROVISION, type DependenciasProvision } from '../_shared/provision_remota.ts';
 import { base64aBytes } from '../_shared/firma.ts';
 import { deHex } from '../_shared/sdm.ts';
+import { cabecerasCors, origenesPermitidos } from '../_shared/cors.ts';
 
 const sql = postgres(entorno('OPS_BORDE_DB_URL') ?? '', { prepare: false, max: 5 });
 const KEK = entorno('OPS_KEK_SDM') ?? '';
 const URL_BASE = entorno('OPS_NFC_URL_BASE') ?? '';
 const auth = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '');
-const cors = {
-  'access-control-allow-origin': '*',
-  'access-control-allow-headers': 'authorization, apikey, content-type, x-client-info',
-  'access-control-allow-methods': 'POST, OPTIONS',
-};
+// CORS: solo los orígenes de la lista (OPS_CORS_ORIGENES; por defecto https://app.opskron.com). Una petición sin Origen (la herramienta de provisión,
+// la aplicación nativa) no lo necesita.
+const ORIGENES = origenesPermitidos(entorno('OPS_CORS_ORIGENES'));
 
 async function usuarioDelToken(token: string | null): Promise<Usuario | null> {
   if (!token) return null;
@@ -99,9 +98,9 @@ const provision: DependenciasProvision = {
   },
 };
 
-const responder = (status: number, cuerpo: unknown) => new Response(JSON.stringify(cuerpo), { status, headers: { ...cors, 'content-type': 'application/json' } });
-
 Deno.serve(async (req: Request) => {
+  const cors = cabecerasCors(req.headers.get('origin'), ORIGENES);
+  const responder = (status: number, cuerpo: unknown) => new Response(JSON.stringify(cuerpo), { status, headers: { ...cors, 'content-type': 'application/json' } });
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (req.method !== 'POST') return new Response(null, { status: 405, headers: cors });
   const ruta = new URL(req.url).pathname.replace(/^\/fichaje-nfc/, '');

@@ -97,12 +97,13 @@ export function validarComprobar(c: Record<string, unknown>): Validada<{ sdm: st
 }
 
 /**
- * Las claves solo viajan por TLS. Supabase termina el TLS en su pasarela y avisa del protocolo original en x-forwarded-proto: si llega y no es
- * https, la petición se rechaza. Sin la cabecera (ejecución local de desarrollo) no hay nada que comprobar.
+ * Las claves solo viajan por TLS. Supabase termina el TLS en su pasarela y avisa del protocolo original en x-forwarded-proto: solo se acepta si llega
+ * y es https. Sin la cabecera la petición se rechaza (antes se dejaba pasar, de modo que una petición que llegara por otro camino sin pasarela se
+ * habría atendido en claro; revisión de seguridad 19-12-2026, B-9). Una ejecución local de desarrollo la pone ella misma.
  */
 export function tlsAceptable(forwardedProto: string | null): boolean {
   const p = (forwardedProto ?? '').split(',')[0]?.trim().toLowerCase() ?? '';
-  return p === '' || p === 'https';
+  return p === 'https';
 }
 
 /** Cabeceras de toda respuesta de provisión: ninguna caché, de ningún nivel, puede guardar una respuesta con claves. */
@@ -137,9 +138,10 @@ const rechazo = (status: number, motivo: string): RespuestaProvision => con({ st
  */
 export async function atenderProvision(dep: DependenciasProvision, ruta: string, token: string | null, cuerpo: Record<string, unknown>, forwardedProto: string | null = null): Promise<RespuestaProvision> {
   if (!tlsAceptable(forwardedProto)) return rechazo(400, 'tls_requerido');
-  const u = await dep.usuario(token);
-  if (!u) return rechazo(401, 'sin_sesion');
   try {
+    // La verificación del token también está dentro del try: si Supabase Auth falla, la respuesta es la genérica y no un error sin controlar.
+    const u = await dep.usuario(token);
+    if (!u) return rechazo(401, 'sin_sesion');
     switch (ruta) {
       case '/provision/solicitar': {
         const v = validarSolicitud(cuerpo);

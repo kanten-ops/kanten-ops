@@ -200,8 +200,12 @@ ok(verificarEnBase(TENANT_A, (await lectura(rep)).sdm)[0] === "placa_en_reserva"
 r = await herramienta(placa(SEDE_A), { correo: "supervisor@piloto.test", secreto: SECRETO_INSTALADOR, etiquetas: [placas[1]] });
 ok(r.codigo === 6 && /--reprovisionar/.test(r.errores), "volver a provisionar una placa activa se rechaza y explica cómo hacerlo a propósito");
 ok(placas[1].versionesClave.every((v) => v === 1), "y la etiqueta no se tocó");
+// Revisión de seguridad del 19-12-2026 (A-1): un instalador habilitado, aunque pida --reprovisionar, no puede reprovisionar una placa activa.
 r = await herramienta(placa(SEDE_A, ["--reprovisionar"]), { correo: "supervisor@piloto.test", secreto: SECRETO_INSTALADOR, etiquetas: [placas[1]] });
-ok(r.codigo === 0, `con --reprovisionar pasa a la época siguiente (salida ${r.codigo})`);
+ok(r.codigo === 6 && /reprovision_solo_administrador/.test(r.errores), "un instalador no reprovisiona una placa activa ni con --reprovisionar (reprovision_solo_administrador)");
+ok(placas[1].versionesClave.every((v) => v === 1) && sql(`select epoca || '/' || estado from dispositivos.placa where uid = decode('${UID(11)}', 'hex')`) === "1/activa", "y la etiqueta y su época quedan intactas");
+r = await herramienta(placa(SEDE_A, ["--reprovisionar"]), { correo: "admin@piloto.test", secreto: TOTP_ADMIN_A, etiquetas: [placas[1]] });
+ok(r.codigo === 0, `el administrador con segundo factor sí: con --reprovisionar pasa a la época siguiente (salida ${r.codigo})`);
 if (r.codigo !== 0) console.log(r.texto);
 ok(sql(`select epoca || '/' || estado from dispositivos.placa where uid = decode('${UID(11)}', 'hex')`) === "2/activa", "la base la tiene en la época 2 y activa");
 ok(placas[1].versionesClave.every((v) => v === 2), "y la etiqueta lleva la versión de clave 2");
@@ -288,7 +292,7 @@ const prov = await rpc("provisiones", { p_limite: 200 }, adminA.access_token);
 ok(prov.status === 200 && prov.datos.some((x) => x.quien === "supervisor@piloto.test" && x.estado === "confirmada") && prov.datos.some((x) => x.quien === "Administrador"), "la consola del administrador muestra quién provisionó qué y cuándo");
 ok(prov.datos.every((x) => !("uid" in x)) && prov.datos.every((x) => /^[0-9a-f]{4}$/.test(x.uid_fin)), "solo con el final del UID");
 const inst = await rpc("instaladores", {}, adminA.access_token);
-ok(inst.status === 200 && inst.datos.length === 1 && inst.datos[0].estado === "revocada" && inst.datos[0].correo === "supervisor@piloto.test" && inst.datos[0].etiquetas_confirmadas >= 7, "y la lista de instaladores, con su estado y lo que provisionaron");
+ok(inst.status === 200 && inst.datos.length === 1 && inst.datos[0].estado === "revocada" && inst.datos[0].correo === "supervisor@piloto.test" && inst.datos[0].etiquetas_confirmadas >= 6, "y la lista de instaladores, con su estado y lo que provisionaron");
 const provB = await rpc("provisiones", { p_limite: 200 }, adminB.access_token);
 ok(provB.status === 200 && provB.datos.length >= 1 && provB.datos.every((x) => x.quien === "Administrador"), "el administrador de B solo ve lo de B");
 const sup = await rpc("provisiones", {}, sinMfa.access_token);

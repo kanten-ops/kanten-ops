@@ -77,7 +77,8 @@ export function crearFuncionNfc({ db, pgPuerto, psql, host = "localhost", usuari
       return json(res, 400, { estado: "rechazado", motivo: "peticion_mal_formada" });
     }
     if (esProvision) {
-      const r = await atenderProvision(provision, ruta, token, cuerpo, req.headers["x-forwarded-proto"] ?? null);
+      // La pasarela de Supabase pone siempre x-forwarded-proto y la función rechaza una petición que no lo trae (B-9): el simulador hace de pasarela.
+      const r = await atenderProvision(provision, ruta, token, cuerpo, req.headers["x-forwarded-proto"] ?? "https");
       return json(res, r.status, r.cuerpo, r.cabeceras);
     }
     try {

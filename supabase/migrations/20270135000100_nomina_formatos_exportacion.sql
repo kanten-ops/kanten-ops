@@ -137,12 +137,33 @@ declare
   n nomina.perfil_export;
   v_id uuid := nullif(p ->> 'id', '')::uuid;
   e jsonb;
+  v_antes text;
+  v_despues text;
 begin
   perform app.exigir_modulo('cierre_nomina');
   perform l1.exigir_admin_mfa(s);
-  n := jsonb_populate_record(null::nomina.perfil_export, p - 'id' - 'tenant_id' - 'creado_en');
+  -- tenant_id, la verificación del fabricante y la fecha de creación nunca vienen del cliente (revisión de seguridad 19-12-2026, B-13).
+  n := jsonb_populate_record(null::nomina.perfil_export, p - 'id' - 'tenant_id' - 'creado_en' - 'verificacion');
+  -- Tamaños y caracteres: lo que se guarda se vuelve a mostrar y a exportar, y no debe llevar caracteres de control ni crecer sin límite.
+  if jsonb_typeof(coalesce(n.conceptos, '[]'::jsonb)) <> 'array' or jsonb_array_length(coalesce(n.conceptos, '[]'::jsonb)) > 60
+     or jsonb_typeof(coalesce(n.columnas_fijas, '[]'::jsonb)) <> 'array' or jsonb_array_length(coalesce(n.columnas_fijas, '[]'::jsonb)) > 30 then
+    raise exception 'Demasiados conceptos o columnas en el perfil' using errcode = '22023';
+  end if;
+  if n.notas is not null and (length(n.notas) > 500 or n.notas ~ '[\u0001-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]') then
+    raise exception 'Las notas del perfil llevan como mucho 500 caracteres y ningún carácter de control' using errcode = '22023';
+  end if;
+  if n.titulos_largo is not null and (jsonb_typeof(n.titulos_largo) <> 'object' or exists (
+       select 1 from jsonb_each(n.titulos_largo) kv
+        where kv.key not in ('concepto', 'descripcion', 'cantidad') or jsonb_typeof(kv.value) <> 'string'
+           or length(kv.value #>> '{}') not between 1 and 60 or (kv.value #>> '{}') ~ '[[:cntrl:]\u202A-\u202E\u2066-\u2069]')) then
+    raise exception 'Los títulos del formato largo no son válidos' using errcode = '22023';
+  end if;
+  if length(btrim(coalesce(n.nombre, ''))) not between 1 and 80 or n.nombre ~ '[[:cntrl:]]' then
+    raise exception 'El nombre del perfil lleva de 1 a 80 caracteres sin caracteres de control' using errcode = '22023';
+  end if;
   for e in select * from jsonb_array_elements(coalesce(n.conceptos, '[]'::jsonb)) loop
     if jsonb_typeof(e) <> 'object'
+       or coalesce(e ->> 'titulo', '') ~ '[[:cntrl:]]' or coalesce(e ->> 'codigo', '') ~ '[[:cntrl:]]'
        or coalesce(e ->> 'campo', '') !~ '^(trabajadas|ordinarias|extra|extra_pagar|extra_recuperar|nocturnas|festivas|dias_trabajados|retraso_min|descuento_retraso_min|salida_anticipada_min|descuento_salida_min|turnos_sin_fichaje|equivalentes_recargo|(ausencia|plus|recargo):[a-z][a-z0-9_]{1,30})$'
        or length(coalesce(e ->> 'titulo', '')) not between 1 and 60
        or length(coalesce(e ->> 'codigo', '')) > 20
@@ -161,6 +182,9 @@ begin
   end loop;
   if not nomina.plantilla_columnas_valida(n.columnas) then
     raise exception 'La plantilla de columnas no es válida' using errcode = '22023';
+  end if;
+  if v_id is not null then
+    select encode(sha256(convert_to(to_jsonb(x)::text, 'UTF8')), 'hex') into v_antes from nomina.perfil_export x where x.tenant_id = s.tenant and x.id = v_id;
   end if;
   if v_id is null then
     insert into nomina.perfil_export (tenant_id, nombre, plantilla_origen, formato, separador, decimal_sep, codificacion, con_cabecera,
@@ -189,6 +213,12 @@ begin
       raise exception 'El perfil no existe en el cliente' using errcode = '42501';
     end if;
   end if;
+  -- Rastro de cada cambio de perfil: quién, cuál y la huella del contenido antes y después (no el contenido, que puede llevar códigos de la gestoría).
+  select encode(sha256(convert_to(to_jsonb(x)::text, 'UTF8')), 'hex') into v_despues from nomina.perfil_export x where x.tenant_id = s.tenant and x.id = v_id;
+  perform ledger.registrar_auditoria(s.tenant, s.actor, 'nomina.perfil_guardar', 'nomina.perfil_export/' || v_id::text,
+    case when v_antes is null then null else jsonb_build_object('huella', v_antes)::text end,
+    jsonb_build_object('huella', v_despues, 'nombre', btrim(n.nombre), 'origen', coalesce(n.plantilla_origen, 'generico'), 'activo', coalesce(n.activo, true),
+                       'verificado_por_el_cliente', coalesce(n.verificado, false))::text);
   return v_id;
 end
 $$;

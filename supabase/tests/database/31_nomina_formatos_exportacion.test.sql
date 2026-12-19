@@ -5,6 +5,8 @@ select no_plan();
 \ir fixtures/planificacion.sql
 
 create function tests.h(p text) returns timestamptz language sql immutable as $$ select (p::timestamp) at time zone 'Europe/Madrid' $$;
+create function tests.aud(p_t text, p_accion text) returns bigint language sql stable security definer as $$
+  select count(*) from ledger.auditoria_admin where tenant_id = tests.id('tenant-' || p_t) and accion like p_accion $$;
 create function tests.dia(n int) returns text language sql stable security definer as $$ select ((select v from tests.k where n = 'base')::date + n)::text $$;
 create function tests.fichar(p_t text, p_tr text, p_tipo text, p_hora timestamptz, p_key text)
 returns uuid language plpgsql security definer as $$
@@ -103,6 +105,42 @@ select is(tests.intento(format($$select api.nomina_guardar_perfil('{"nombre": "x
 select is(api.nomina_guardar_perfil('{"nombre": "Con valor fijo", "columnas_fijas": [{"campo": "const:EMP-7", "titulo": "Empresa"}, {"campo": "periodo_mes", "titulo": "Mes"}]}') is not null, true,
   'sí un valor fijo y el mes en las fijas');
 
+-- Revisión de seguridad del 19-12-2026 (B-13): tamaños, caracteres de control, campos que el cliente no decide y rastro de auditoría.
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'notas', repeat('n', 501)))$$) like '22023:%', true, 'B-13: notas de más de 500 caracteres no se admiten');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'notas', 'a' || chr(7) || 'b'))$$) like '22023:%', true, 'ni notas con un carácter de control');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'notas', 'a' || chr(8238) || 'b'))$$) like '22023:%', true, 'ni con un carácter de dirección de texto (U+202E)');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'Con salto de línea', 'notas', 'primera' || chr(10) || 'segunda'))$$), 'ok', 'pero un salto de línea en las notas sí');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'titulos_largo', jsonb_build_object('concepto', repeat('t', 61))))$$) like '22023:%', true, 'títulos del formato largo de más de 60 caracteres no se admiten');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'titulos_largo', jsonb_build_object('sueldo', 'Sueldo')))$$) like '22023:%', true, 'ni un título que no existe');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'titulos_largo', jsonb_build_object('concepto', 'a' || chr(9) || 'b')))$$) like '22023:%', true, 'ni con un carácter de control');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'titulos_largo', jsonb_build_object('concepto', 7)))$$) like '22023:%', true, 'ni uno que no es texto');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'titulos_largo', jsonb_build_array('a')))$$) like '2%:%', true, 'ni una lista en lugar de un objeto');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'conceptos', jsonb_build_array(jsonb_build_object('campo', 'trabajadas', 'titulo', 'H', 'codigo', 'a' || chr(10) || 'b', 'formato', 'minutos'))))$$) like '22023:%', true,
+  'el código de un concepto no lleva saltos de línea');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'conceptos', jsonb_build_array(jsonb_build_object('campo', 'trabajadas', 'titulo', 'H' || chr(7), 'codigo', '1', 'formato', 'minutos'))))$$) like '22023:%', true,
+  'ni su título caracteres de control');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'x', 'conceptos', (select jsonb_agg(jsonb_build_object('campo', 'trabajadas', 'titulo', 'H', 'codigo', i::text, 'formato', 'minutos')) from generate_series(1, 61) i)))$$) like '22023:%', true,
+  'ni más de 60 conceptos');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', repeat('n', 81)))$$) like '22023:%', true, 'ni un nombre de más de 80 caracteres');
+select is(tests.intento($$select api.nomina_guardar_perfil(jsonb_build_object('nombre', 'a' || chr(7)))$$) like '22023:%', true, 'ni un nombre con caracteres de control');
+-- Lo que el cliente no decide: la empresa y la lectura del fabricante.
+select is(api.nomina_guardar_perfil(jsonb_build_object('nombre', 'Con empresa ajena', 'tenant_id', tests.id('tenant-b'), 'verificacion', jsonb_build_object('marca_diseno', 'V', 'leido_el', '2099-01-01'))) is not null, true,
+  'un cliente que manda tenant_id y verificacion no consigue ni cambiar de empresa ni darse por verificado por el fabricante');
+select is((select count(*) from api.nomina_perfiles where nombre = 'Con empresa ajena'), 1::bigint, 'el perfil es de A');
+reset role;
+select is((select tenant_id from nomina.perfil_export where nombre = 'Con empresa ajena'), tests.id('tenant-a'), 'y está en la empresa de quien lo guardó, no en la que decía el cuerpo');
+select is((select count(*) from nomina.perfil_export where nombre = 'Con empresa ajena' and tenant_id = tests.id('tenant-b')), 0::bigint, 'B no recibió nada');
+select is((select verificacion ->> 'marca_diseno' from nomina.perfil_export where nombre = 'Con empresa ajena'), null::text, 'y la verificación no es la que mandó el cliente');
+select is((select count(*) from nomina.perfil_export where verificacion ->> 'leido_el' = '2099-01-01'), 0::bigint, 'ninguna lectura de fabricante falsa en la tabla');
+-- Rastro de auditoría de los cambios de perfil.
+select is(tests.aud('a', 'nomina.perfil_guardar') >= 3, true, 'cada cambio de perfil queda en la cadena de auditoría de la empresa');
+select is((select count(*) from ledger.auditoria_admin where tenant_id = tests.id('tenant-a') and accion = 'nomina.perfil_guardar' and despues::jsonb ->> 'huella' !~ '^[0-9a-f]{64}$'), 0::bigint, 'con la huella del contenido');
+select is((select count(*) from ledger.auditoria_admin where tenant_id = tests.id('tenant-a') and accion = 'nomina.perfil_guardar' and (coalesce(despues, '') like '%primera%' or coalesce(despues, '') like '%0042%')), 0::bigint,
+  'y no el contenido del perfil (notas, valores fijos)');
+select is((select count(*) from ledger.auditoria_admin where tenant_id = tests.id('tenant-a') and accion = 'nomina.perfil_guardar' and antes is not null), 1::bigint, 'la edición del perfil de la gestoría lleva su huella anterior');
+select is((select count(*) from ledger.auditoria_admin where tenant_id = tests.id('tenant-b') and accion = 'nomina.perfil_guardar'), 0::bigint, 'y B no tiene nada de A');
+select tests.actuar('admin_tenant', 'a');
+
 -- Aislamiento entre empresas
 select tests.actuar('admin_tenant', 'b');
 select is((select count(*) from api.nomina_perfiles where nombre in ('Gestoría Ejemplo', 'Con valor fijo')), 0::bigint, 'B no ve los perfiles de A');
@@ -111,7 +149,7 @@ select is(tests.intento(format($$select api.nomina_borrar_perfil(%L)$$, tests.u(
 select is(api.nomina_asegurar_perfiles(), true, 'B pide los suyos');
 select is((select count(*) from api.nomina_perfiles), 6::bigint, 'tiene sus seis, sin los de A');
 reset role;
-select is((select count(*) from nomina.perfil_export where tenant_id = tests.id('tenant-a')), 8::bigint, 'A conserva los suyos tras el intento de B');
+select is((select count(*) from nomina.perfil_export where tenant_id = tests.id('tenant-a')), 10::bigint, 'A conserva los suyos (ocho y los dos de las pruebas B-13) tras el intento de B');
 
 -- ===========================================================================================
 -- 4. El informe de la base y lo que se exporta: el total cuadra con las jornadas del libro

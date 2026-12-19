@@ -1,7 +1,7 @@
 // Pruebas de la capa HTTP de la API pública con un doble de la base de datos.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LLAMADAS, leerParametros, manejar, type DependenciasApi, type RespuestaDb } from "./api_publica.ts";
+import { LLAMADAS, leerParametros, manejar, tiposDe, type DependenciasApi, type RespuestaDb } from "./api_publica.ts";
 
 const TOKEN = "opk_" + "ab12cd34" + "_" + "0".repeat(64);
 const UUID = "6776b177-39a6-4b4f-bb17-315053ae0f3e";
@@ -106,4 +106,20 @@ test("un fallo de la base da 500 genérico, sin detalles", async () => {
   const r = await manejar(dep, get("/v1/estado"));
   assert.equal(r.status, 500);
   assert.ok(!JSON.stringify(r.cuerpo).includes("password"));
+});
+
+test('el origen (huella SHA-256 de la IP) viaja como último argumento solo si es válido', async () => {
+  const llamadas: { funcion: string; args: unknown[] }[] = [];
+  const dep: DependenciasApi = { llamar: async (funcion, args) => { llamadas.push({ funcion, args }); return { estado: 200, cuerpo: {} }; } };
+  const h = 'ab'.repeat(32);
+  const base = { metodo: 'GET', ruta: '/v1/estado', consulta: new URLSearchParams(), autorizacion: `Bearer ${TOKEN}` };
+  await manejar(dep, { ...base, origen: h });
+  await manejar(dep, { ...base, origen: null });
+  await manejar(dep, { ...base, origen: '203.0.113.9' });
+  await manejar(dep, { ...base });
+  assert.deepEqual(llamadas.map((l) => l.args), [[TOKEN, h], [TOKEN], [TOKEN], [TOKEN]], 'una dirección IP en claro no pasa: solo la huella de 64 cifras');
+  assert.deepEqual(tiposDe('api_estado', 2), ['text', 'text']);
+  assert.deepEqual(tiposDe('api_estado', 1), ['text']);
+  assert.deepEqual(tiposDe('api_fichajes', 8), [...LLAMADAS['/v1/fichajes']!.tipos, 'text']);
+  assert.throws(() => tiposDe('otra', 1));
 });

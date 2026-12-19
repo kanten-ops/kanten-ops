@@ -404,8 +404,13 @@ select is((tests.sol('admin_tenant-a', '04e10000000009', 'placa', 'sede-a1', nul
 select is((tests.sol('admin_tenant-a', '04e10000000009', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s1', 'aal2', 5 * 3600))) ->> 'motivo', 'segundo_factor_antiguo',
   'ni con un segundo factor de hace cinco horas');
 select is((tests.sol('admin_tenant-a', '04e10000000009', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s1', 'aal2', 3 * 3600))) ->> 'estado', 'concedida', 'con uno de hace tres horas sí');
-select is((tests.sol('admin_tenant-a', '04e10000000010', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s1', 'aal2', 0, false))) ->> 'estado', 'concedida',
-  'y sin dato de antigüedad en las claims, el nivel aal2 basta');
+select is((tests.sol('admin_tenant-a', '04e10000000010', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s1', 'aal2', 0, false))) ->> 'motivo', 'segundo_factor_sin_fecha',
+  'B-5: sin la marca de tiempo del segundo factor en las claims no se puede saber si es reciente, y se rechaza');
+select is((tests.sol('admin_tenant-a', '04e10000000010', 'placa', 'sede-a1', null, null, null, 'activa', false,
+  jsonb_build_object('aal', 'aal2', 'amr', jsonb_build_array(jsonb_build_object('method', 'totp'))))) ->> 'motivo', 'segundo_factor_sin_fecha', 'ni con un amr que no lleva la marca de tiempo');
+select is((tests.sol('admin_tenant-a', '04e10000000010', 'placa', 'sede-a1', null, null, null, 'activa', false,
+  jsonb_build_object('aal', 'aal2', 'amr', jsonb_build_array(jsonb_build_object('method', 'totp', 'timestamp', extract(epoch from now())::bigint))))) ->> 'motivo', 'sesion_sin_identificador',
+  'ni un token sin session_id: la concesión se ata a la sesión');
 -- El instalador habilitado provisiona; con la habilitación vencida o revocada, no.
 select is((tests.sol('supervisor-a', '04e10000000011', 'placa', 'sede-a1', 'zona-a1', null, null, 'activa', false, tests.cl('s5'))) ->> 'estado', 'concedida', 'el instalador habilitado pide su concesión');
 select tests.guardar_v('c5', (tests.sol('supervisor-a', '04e10000000011', 'placa', 'sede-a1', 'zona-a1', null, null, 'activa', false, tests.cl('s5'))) ->> 'concesion_id');
@@ -471,7 +476,7 @@ select ok((tests.sol('admin_tenant-a', '04e30000000003')) ->> 'estado' = 'conced
 select is((select count(*) from dispositivos.concesion_provision c where c.actor = ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-admin_tenant-a')) and c.estado = 'emitida' and c.caduca_en > now()), 3::bigint,
   'el administrador tiene tres concesiones abiertas');
 select is((tests.sol('admin_tenant-a', '04e30000000004')) ->> 'motivo', 'demasiadas_concesiones_abiertas', 'la cuarta se rechaza');
-select is((tests.sol('admin_tenant-a', '04e30000000004')) -> 'espera_s', '300'::jsonb, 'con el tiempo que conviene esperar');
+select is((select e between 1 and 600 from (select ((tests.sol('admin_tenant-a', '04e30000000004')) ->> 'espera_s')::int e) q), true, 'con el tiempo que conviene esperar: lo que falta para que venza la primera de las tres abiertas (B-7)');
 select is((tests.sol('admin_tenant-a', '04e30000000001')) ->> 'estado', 'concedida', 'pero retomar una de las abiertas sí, porque sustituye a la suya');
 select is((select count(*) from dispositivos.placa where uid = '\x04e30000000004'), 0::bigint, 'y la rechazada no dejó una etiqueta a medias');
 -- Por hora y por cuenta.
@@ -597,6 +602,160 @@ select is((select count(*) from dispositivos.placa c where to_jsonb(c)::text ~ t
 select is((select count(*) from dispositivos.lectura_placa c where to_jsonb(c)::text ~ tests.v('claves_a')), 0::bigint, 'ni en las lecturas');
 select is((select count(*) from ledger.evento c where to_jsonb(c)::text ~ tests.v('claves_a')), 0::bigint, 'ni en el libro');
 select is((select length(tests.v('claves_a')) > 500), true, 'la comprobación busca de verdad: son decenas de claves distintas');
+
+-- ===========================================================================================
+-- 10. Revisión de seguridad del 19-12-2026 (migración 20270127000200)
+-- ===========================================================================================
+create function tests.actuar_plataforma(p_aal text default 'aal2') returns void language plpgsql as $$
+begin
+  reset role;
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', tests.id('user-superadmin'), 'role', 'authenticated', 'aal', p_aal,
+    'exp', extract(epoch from now())::bigint + 3600, 'ops_rol', 'superadmin')::text, true);
+  set local role authenticated;
+end $$;
+-- Las secciones anteriores agotaron el tope diario de B con concesiones de relleno: se mandan a hace tres días, como hace olvidar_abiertas con lo abierto.
+create function tests.envejecer(p_t text) returns void language plpgsql as $$
+begin
+  reset role;
+  perform set_config('session_replication_role', 'replica', true);
+  update dispositivos.concesion_provision set emitida_en = emitida_en - interval '3 days', caduca_en = caduca_en - interval '3 days'
+   where tenant_id = tests.id('tenant-' || p_t) and emitida_en > now() - interval '2 days';
+  perform set_config('session_replication_role', 'origin', true);
+end $$;
+select tests.olvidar_rechazos();
+select tests.olvidar_abiertas('a');
+select tests.olvidar_abiertas('b');
+select tests.envejecer('b');
+-- Un instalador habilitado (la cuenta dispatcher-a) y una placa y una tarjeta ya en servicio, puestas por el administrador.
+insert into dispositivos.habilitacion_instalador (tenant_id, user_id, motivo, concedida_por, caduca_en)
+values (tests.id('tenant-a'), tests.id('user-dispatcher-a'), 'Instalador de las pruebas de la revisión', gen_random_uuid(), now() + interval '1 day');
+select ok(tests.alta_remota('admin_tenant-a', 'a', '04e70000000001', 'placa', 'sede-a1') is not null, 'A-1: el administrador pone en servicio una placa de la empresa');
+select ok(tests.alta_remota('admin_tenant-a', 'a', '04e70000000003', 'tarjeta', null, 'tr-a2') is not null, 'y una tarjeta');
+select tests.guardar_v('placa71', (select id::text from dispositivos.placa where uid = '\x04e70000000001'));
+select tests.guardar_v('tarj73', (select id::text from dispositivos.placa where uid = '\x04e70000000003'));
+
+-- A-1. Un instalador ve el UID de cualquier etiqueta de su empresa y no puede reprovisionarla ni sustituirla.
+select is((tests.sol('dispatcher-a', '04e70000000001', 'placa', 'sede-a1', null, null, null, 'activa', true, tests.cl('s6'))) ->> 'motivo', 'reprovision_solo_administrador',
+  'A-1: un instalador no reprovisiona una placa activa de su empresa');
+select is((tests.sol('dispatcher-a', '04e70000000001', 'placa', null, null, null, null, 'activa', true, tests.cl('s6'))) ->> 'motivo', 'reprovision_solo_administrador', 'ni sin repetir el destino');
+select is((tests.sol('dispatcher-a', '04e70000000003', 'tarjeta', null, null, 'tr-a2', null, 'activa', true, tests.cl('s6'))) ->> 'motivo', 'reprovision_solo_administrador', 'ni una tarjeta');
+select is((select estado || '/' || epoca from dispositivos.placa where uid = '\x04e70000000001'), 'activa/1', 'la placa sigue activa y en su época: no pasó ni unos segundos a «en provisión»');
+select is((select count(*) from dispositivos.concesion_provision where uid in ('\x04e70000000001', '\x04e70000000003') and via = 'instalador'), 0::bigint, 'y el instalador no tiene ninguna concesión sobre ellas');
+select is((tests.sol('dispatcher-a', '04e70000000001', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s6'))) ->> 'motivo', 'etiqueta_ya_registrada', 'sin pedir la reprovisión, una activa no se toca');
+select is((tests.sol('dispatcher-a', '04e70000000004', 'tarjeta', null, null, 'tr-a2', (select id from dispositivos.placa where uid = '\x04e70000000003'), 'activa', false, tests.cl('s6'))) ->> 'motivo',
+  'sustituye_solo_administrador', 'A-1: tampoco sustituye una etiqueta viva con «sustituye»');
+select is((select estado from dispositivos.placa where uid = '\x04e70000000003'), 'activa', 'y la tarjeta sigue activa');
+select is((select count(*) from dispositivos.placa where uid = '\x04e70000000004'), 0::bigint, 'sin dejar la nueva a medias');
+-- El administrador sí: reprovisiona y sustituye.
+select tests.guardar_v('rep7', (tests.sol('admin_tenant-a', '04e70000000001', 'placa', 'sede-a1', null, null, null, 'activa', true))::text);
+select is((tests.v('rep7')::jsonb) ->> 'reprovision', 'true', 'el administrador sí reprovisiona');
+select tests.guardar_v('rep7', (tests.v('rep7')::jsonb) ->> 'concesion_id');
+-- Y una reprovisión empezada por el administrador la continúa el administrador: el instalador no la retoma (daría las claves de la etiqueta física).
+select is((tests.sol('dispatcher-a', '04e70000000001', 'placa', null, null, null, null, 'activa', false, tests.cl('s6'))) ->> 'motivo', 'reprovision_solo_administrador',
+  'A-1: el instalador no retoma una reprovisión del administrador');
+select is((tests.cla('dispatcher-a', tests.u('rep7'), '04e70000000001', 'anteriores', tests.cl('s6'))) ->> 'motivo', 'concesion_desconocida', 'ni pide las claves anteriores con su concesión');
+select is((select estado from dispositivos.concesion_provision where id = tests.u('rep7')), 'emitida', 'la concesión del administrador sigue abierta');
+select is((tests.cla('admin_tenant-a', tests.u('rep7'), '04e70000000001', 'anteriores')) -> 'claves', tests.kx('a', '04e70000000001', 1), 'y el administrador recibe las anteriores');
+select is((tests.cla('admin_tenant-a', tests.u('rep7'), '04e70000000001', 'nuevas')) -> 'claves', tests.kx('a', '04e70000000001', 2), 'y las nuevas');
+select is((tests.cer('admin_tenant-a', tests.u('rep7'), '04e70000000001', tests.sdm('a', '\x04e70000000001', 2, 1))) ->> 'estado', 'activa', 'y cierra');
+-- Un alta nueva y una etiqueta que nunca estuvo en servicio sí las retoma un instalador.
+select is((tests.sol('dispatcher-a', '04e70000000005', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s6'))) ->> 'estado', 'concedida', 'el instalador registra una etiqueta nueva');
+select is((tests.sol('dispatcher-a', '04e70000000005', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s6'))) ->> 'estado', 'concedida', 'y la retoma si queda a medias: nunca estuvo en servicio');
+select is((tests.sol('admin_tenant-a', '04e70000000005', 'placa', 'sede-a1')) ->> 'estado', 'concedida', 'y el administrador también');
+select is((tests.sol('admin_tenant-a', '04e70000000004', 'tarjeta', null, null, 'tr-a2', (select id from dispositivos.placa where uid = '\x04e70000000003'))) ->> 'estado', 'concedida', 'el administrador sí sustituye una tarjeta');
+select is((select estado from dispositivos.placa where uid = '\x04e70000000003'), 'revocada', 'y la anterior queda revocada');
+
+-- B-1. Un UID de otra empresa y un UID libre dan la misma respuesta ante un destino inválido.
+select tests.olvidar_rechazos();
+select is((tests.sol('admin_tenant-b', '04e70000000001', 'placa', 'sede-a1')) ->> 'motivo', 'sede_no_valida', 'B-1: con un UID de A y una sede que no es de B, sede_no_valida');
+select is((tests.sol('admin_tenant-b', '04e7ffffffff01', 'placa', 'sede-a1')) ->> 'motivo', 'sede_no_valida', 'y con un UID libre, exactamente lo mismo');
+select is((tests.sol('admin_tenant-b', '04e70000000001', 'placa', null)) ->> 'motivo', (tests.sol('admin_tenant-b', '04e7ffffffff02', 'placa', null)) ->> 'motivo', 'sin sede, también igual');
+select is((tests.sol('admin_tenant-b', '04e70000000001', 'placa', 'sede-b1', 'zona-a1')) ->> 'motivo', 'zona_no_valida', 'con una zona que no es de B: zona_no_valida');
+select is((tests.sol('admin_tenant-b', '04e7ffffffff03', 'placa', 'sede-b1', 'zona-a1')) ->> 'motivo', 'zona_no_valida', 'igual con un UID libre');
+select is((tests.sol('admin_tenant-b', '04e70000000001', 'tarjeta', null, null, 'tr-a1')) ->> 'motivo', (tests.sol('admin_tenant-b', '04e7ffffffff04', 'tarjeta', null, null, 'tr-a1')) ->> 'motivo',
+  'y con una persona que no es de B');
+select is((tests.sol('admin_tenant-b', '04e70000000001', 'placa', 'sede-b1', null, 'tr-b1')) ->> 'motivo', (tests.sol('admin_tenant-b', '04e7ffffffff05', 'placa', 'sede-b1', null, 'tr-b1')) ->> 'motivo',
+  'y con una placa que dice tener titular');
+select is((tests.sol('admin_tenant-b', '04e70000000001', 'placa', 'sede-b1')) ->> 'motivo', 'uid_no_registrable', 'con un destino válido, el UID de A no se puede registrar en B');
+
+-- B-1. Acaparar un UID y liberarlo: la plataforma, con segundo factor, y solo si nunca estuvo en servicio.
+select tests.guardar_v('acap', (tests.sol('admin_tenant-b', '04e8000000aa01', 'placa', 'sede-b1'))::text);
+select is((tests.v('acap')::jsonb) ->> 'estado', 'concedida', 'B registra el UID de una etiqueta que va a comprar A');
+select is((tests.sol('admin_tenant-a', '04e8000000aa01', 'placa', 'sede-a1')) ->> 'motivo', 'uid_no_registrable', 'y A queda sin poder registrarla');
+select tests.guardar_v('acap_placa', (select id::text from dispositivos.placa where uid = '\x04e8000000aa01'));
+select tests.actuar('admin_tenant', 'a');
+select throws_ok($$select api.plataforma_liberar_uid('04e8000000aa01', 'Acaparado por otra empresa, comprobado con el dueño')$$, '42501', null, 'el administrador de una empresa no libera UID');
+select tests.actuar_plataforma('aal1');
+select throws_ok($$select api.plataforma_liberar_uid('04e8000000aa01', 'Acaparado por otra empresa, comprobado con el dueño')$$, '42501', null, 'ni la plataforma sin segundo factor');
+select tests.actuar_plataforma();
+select throws_ok($$select api.plataforma_liberar_uid('no es un uid', 'Acaparado por otra empresa, comprobado con el dueño')$$, '22023', null, 'el UID son 14 cifras hexadecimales');
+select throws_ok($$select api.plataforma_liberar_uid('04e8000000aa01', 'corto')$$, '22023', null, 'el motivo pide explicación');
+select throws_ok($$select api.plataforma_liberar_uid('04e8000000bb99', 'Un UID que nadie registró nunca')$$, '22023', null, 'un UID sin etiqueta no se libera');
+select throws_ok($$select api.plataforma_liberar_uid('04e70000000001', 'Etiqueta en servicio, no se debe poder liberar')$$, '22023', null, 'una etiqueta que ya estuvo en servicio no se libera nunca');
+select throws_ok($$select api.plataforma_liberar_uid('04e10000000007', 'Etiqueta de reserva en servicio, no se debe poder liberar')$$, '22023', null, 'ni una en reserva');
+select is((api.plataforma_liberar_uid('04e8000000aa01', 'Acaparado por otra empresa, comprobado con el dueño')) ->> 'estado', 'liberado', 'la plataforma libera el UID acaparado');
+reset role;
+select is((select estado from dispositivos.placa where id = tests.u('acap_placa')), 'retirada', 'la fila acaparada queda retirada');
+select is((select get_byte(uid, 0) from dispositivos.placa where id = tests.u('acap_placa')), 255, 'con un UID que ninguna etiqueta real puede tener');
+select is((select count(*) from dispositivos.placa where uid = '\x04e8000000aa01'), 0::bigint, 'y el UID queda libre');
+select is((select estado || '/' || motivo_cierre from dispositivos.concesion_provision where id = (tests.v('acap')::jsonb ->> 'concesion_id')::uuid), 'anulada/uid_liberado', 'su concesión abierta queda anulada, conservando el UID original');
+select is((select count(*) from dispositivos.uid_liberado where tenant_id = tests.id('tenant-b') and uid = '\x04e8000000aa01'), 1::bigint, 'queda el rastro en una tabla de solo inserción');
+select is(tests.espera_audit('b', 'plataforma.liberar_uid'), 1::bigint, 'y en la cadena de auditoría de la empresa que lo tenía');
+select throws_ok($$update dispositivos.uid_liberado set motivo = 'cambiado a posteriori' where true$$, '42501', null, 'el rastro no se cambia');
+select throws_ok($$delete from dispositivos.uid_liberado where true$$, '42501', null, 'ni se borra');
+select throws_ok($$truncate dispositivos.uid_liberado$$, '42501', null, 'ni se vacía');
+select throws_ok($$update dispositivos.placa set uid = '\x04e8000000aa02' where id = tests.u('placa71')$$, '42501', null, 'el UID de una etiqueta sigue sin poder cambiarse fuera de la liberación');
+select throws_ok($$select set_config('ops.liberando_uid', 'si', true); update dispositivos.placa set uid = '\x04e8000000aa03' where id = tests.u('placa71')$$, '42501', null,
+  'ni activando la marca a mano: una activa no se libera');
+select is((tests.sol('admin_tenant-a', '04e8000000aa01', 'placa', 'sede-a1')) ->> 'estado', 'concedida', 'A ya puede registrar su etiqueta');
+select is((select tenant_id from dispositivos.placa where uid = '\x04e8000000aa01'), tests.id('tenant-a'), 'y es suya');
+select tests.actuar('admin_tenant', 'b');
+select is((select count(*) from dispositivos.uid_liberado), 1::bigint, 'el administrador de la empresa que lo tenía ve que se liberó');
+select tests.actuar('admin_tenant', 'a');
+select is((select count(*) from dispositivos.uid_liberado), 0::bigint, 'y el de A no ve lo de B');
+reset role;
+
+-- B-7. Los reintentos de una misma etiqueta no cuentan como concesiones sin cerrar, y la espera es la real.
+select tests.olvidar_rechazos();
+select tests.olvidar_abiertas('a');
+select is((select count(*) from generate_series(1, 25) i where (tests.sol('dispatcher-a', '04e70000000006', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s6'))) ->> 'estado' = 'concedida'), 25::bigint,
+  'B-7: un instalador con un lector inestable puede reintentar 25 veces la misma etiqueta sin bloquearse');
+select is((select count(*) from dispositivos.concesion_provision where uid = '\x04e70000000006' and motivo_cierre = 'sustituida'), 24::bigint, 'las 24 anteriores quedaron como sustituidas');
+select is((select count(*) from dispositivos.concesion_provision where uid = '\x04e70000000006' and estado = 'emitida'), 1::bigint, 'y solo queda una abierta');
+select is((tests.sol('dispatcher-a', '04e70000000007', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s6'))) ->> 'estado', 'concedida', 'y puede pasar a la siguiente');
+select tests.olvidar_abiertas('a');
+select tests.relleno('a', (select id from dispositivos.placa where uid = '\x04e70000000006'), '04e70000000006', ledger.seudonimo_autor(tests.id('tenant-a'), tests.id('user-dispatcher-a')), 150, 'confirmada', interval '59 minutes');
+select is((select e between 30 and 120 from (select ((tests.sol('dispatcher-a', '04e70000000008', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s6'))) ->> 'espera_s')::int e) q), true,
+  'la espera que se devuelve es lo que falta para que la concesión más antigua salga de la hora: un minuto, no los 300 s de siempre');
+select is((tests.sol('dispatcher-a', '04e70000000008', 'placa', 'sede-a1', null, null, null, 'activa', false, tests.cl('s6'))) ->> 'motivo', 'exceso_de_ritmo', 'con su motivo');
+
+-- B-8. Un administrador sin segundo factor no lee las tablas de provisión (UID completos, sesiones).
+select tests.actuar('admin_tenant', 'a', 'aal1');
+select is((select count(*) from dispositivos.concesion_provision), 0::bigint, 'B-8: sin segundo factor no se leen las concesiones');
+select is((select count(*) from dispositivos.habilitacion_instalador), 0::bigint, 'ni las habilitaciones');
+select is((select count(*) from dispositivos.provision_rechazo), 0::bigint, 'ni los rechazos');
+select tests.actuar('admin_tenant', 'a');
+select is((select count(*) from dispositivos.concesion_provision) > 0, true, 'con segundo factor sí');
+select is((select count(*) from dispositivos.habilitacion_instalador) > 0, true, 'y las habilitaciones');
+select is((select count(*) from pg_policy p where p.polrelid in ('dispositivos.habilitacion_instalador'::regclass, 'dispositivos.concesion_provision'::regclass,
+              'dispositivos.provision_rechazo'::regclass, 'dispositivos.uid_liberado'::regclass) and pg_get_expr(p.polqual, p.polrelid) !~ 'soy_admin_con_mfa'), 0::bigint,
+  'todas las políticas de lectura de provisión piden el segundo factor');
+reset role;
+
+-- Las puertas, para anon y para service_role.
+select tests.anonimo();
+select throws_ok($$select dispositivos.borde_provision_solicitar(tests.id('user-admin_tenant-a'), '{}'::jsonb, '\x04e10000000099', 'placa', null, null, null, null, null, 'activa', false)$$,
+  '42501', null, 'anon no llama a las puertas del servicio de confianza');
+reset role;
+set local role service_role;
+select throws_ok($$select dispositivos.borde_provision_solicitar(tests.id('user-admin_tenant-a'), '{}'::jsonb, '\x04e10000000099', 'placa', null, null, null, null, null, 'activa', false)$$,
+  '42501', null, 'ni service_role');
+select throws_ok($$select api.plataforma_liberar_uid('04e8000000aa01', 'service_role no es la plataforma con sesión')$$, '42501', null, 'ni libera UID');
+reset role;
+
+-- B-6. Los límites se comprueban con candado por cuenta y empresa (la carrera real se prueba con scripts/db-test-concurrencia-provision.sh).
+select is((select position('pg_advisory_xact_lock' in prosrc) > 0 from pg_proc where proname = 'borde_provision_solicitar' and pronamespace = 'dispositivos'::regnamespace), true,
+  'B-6: la puerta de solicitud toma un candado de transacción antes de comprobar los límites');
 
 select * from finish();
 rollback;

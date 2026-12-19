@@ -1,9 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  CABECERAS_PROVISION, MAX_BYTES_PROVISION, atenderProvision, estadoDeRespuesta, tlsAceptable, validarAnular, validarClaves, validarComprobar, validarMensaje, validarSolicitud,
+  CABECERAS_PROVISION, MAX_BYTES_PROVISION, atenderProvision as atenderProvisionSinCabecera, estadoDeRespuesta, tlsAceptable, validarAnular, validarClaves, validarComprobar, validarMensaje, validarSolicitud,
   type DependenciasProvision,
 } from './provision_remota.ts';
+
+/** La función de borde recibe siempre x-forwarded-proto de la pasarela de Supabase: las pruebas la ponen salvo que prueben su ausencia. */
+const atenderProvision = (dep: DependenciasProvision, ruta: string, token: string | null, cuerpo: Record<string, unknown>, proto: string | null = 'https') =>
+  atenderProvisionSinCabecera(dep, ruta, token, cuerpo, proto);
 
 const U = '11111111-1111-4111-8111-111111111111';
 const C = '22222222-2222-4222-8222-222222222222';
@@ -61,8 +65,10 @@ test('claves, verificar, cerrar, anular y comprobar validan sus campos', () => {
   assert.ok(!validarComprobar({ sdm: 'x' }).ok);
 });
 
-test('TLS: sin cabecera se acepta (desarrollo local), con https también y con http no', () => {
-  assert.equal(tlsAceptable(null), true);
+test('TLS: sin cabecera se rechaza (B-9), con https se acepta y con http no', () => {
+  assert.equal(tlsAceptable(null), false);
+  assert.equal(tlsAceptable(''), false);
+  assert.equal(tlsAceptable('  '), false);
   assert.equal(tlsAceptable('https'), true);
   assert.equal(tlsAceptable('HTTPS'), true);
   assert.equal(tlsAceptable('https,http'), true, 'el primer salto es el del cliente');
@@ -172,4 +178,29 @@ test('atender una ruta de provisión no escribe nada en ningún registro', async
     Object.assign(console, original);
   }
   assert.deepEqual(escrito, [], 'ni consola ni errores');
+});
+
+test('B-9: sin la cabecera x-forwarded-proto la petición se rechaza antes de mirar la sesión', async () => {
+  const { dep, llamadas } = dobles();
+  const a = await atenderProvision(dep, '/provision/claves', 'bueno', { concesion: C, uid: '04e10000000001', etapa: 'nuevas' }, null);
+  assert.equal(a.status, 400);
+  assert.deepEqual(a.cuerpo, { estado: 'rechazado', motivo: 'tls_requerido' });
+  assert.equal(llamadas.length, 0);
+});
+
+test('B-9: si la verificación del token falla, la respuesta es la genérica y no una excepción sin controlar', async () => {
+  const { dep } = dobles();
+  dep.usuario = async () => { throw new Error('auth caído: secreto interno'); };
+  const r = await atenderProvision(dep, '/provision/solicitar', 'bueno', { uid: '04e10000000001', tipo: 'placa', sede_id: SEDE });
+  assert.ok(r.status >= 400, 'es un error');
+  assert.ok(!JSON.stringify(r.cuerpo).includes('secreto interno'), 'sin detalle del error interno');
+  for (const [k, v] of Object.entries(CABECERAS_PROVISION)) assert.equal(r.cabeceras[k], v);
+});
+
+test('A-1: los motivos nuevos de la base que no son de ritmo no devuelven 429', () => {
+  for (const m of ['reprovision_solo_administrador', 'sustituye_solo_administrador', 'segundo_factor_sin_fecha']) {
+    assert.equal(estadoDeRespuesta({ estado: 'rechazado', motivo: m }).status, 200, m);
+  }
+  assert.deepEqual(estadoDeRespuesta({ estado: 'rechazado', motivo: 'exceso_de_ritmo', espera_s: 2290 }), { status: 429, cabeceras: { 'retry-after': '2290' } },
+    'el Retry-After es el que da la base (B-7)');
 });
