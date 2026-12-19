@@ -202,3 +202,24 @@ ISO 22301, ISO 9001 e ISO/IEC 42001 cuando un pliego o un cliente grande las exi
 * El estado del real decreto de registro digital de jornada es contradictorio entre fuentes (R). Hay que consultar el BOE.
 * No se confirmó si la app nativa o el servicio alojado de OpskrOn son productos con elementos digitales a efectos del Reglamento de Ciberresiliencia.
 * Se tomaron las certificaciones de competidores (Sesame, Factorial, TimeTac) de comparativas y de listados de terceros, no de sus certificados.
+
+## 6. Proyección local e internacional (19-12-2026)
+
+Pregunta del propietario: qué certificados se pueden y se necesita conseguir para proyectar el producto en lo local y en lo internacional. No es para ahora. Todo lo marcado NV son datos de conocimiento general que no se leyeron en fuente y que el abogado y el certificador deben confirmar por país.
+
+| Ámbito | Certificado o norma | Se necesita | Cuándo | Marca |
+|---|---|---|---|---|
+| Cualquier país | ISO/IEC 27001 (con 27701 de privacidad) | Es el certificado que más piden las cuentas medianas y grandes en todos los mercados. Con él se contestan casi todos los cuestionarios | Fase 2, cuando haya clientes que lo pidan | R (este documento, ficha 3.1) |
+| España | ENS categoría media | Solo para vender a administraciones públicas y a quien les presta servicios | Si aparecen contratos públicos | R |
+| España | Cumplimiento RGPD y LOPDGDD demostrable (registro de actividades, contrato de encargo, evaluaciones de impacto, procedimiento de brechas) | Se necesita para todas las ventas. No es un certificado: se demuestra con documentos | Ya está redactado en `docs/plantillas_rgpd/` | V |
+| Unión Europea | Reglamento de Ciberresiliencia, solo si se vende hardware con marca propia; notificación de vulnerabilidades desde el 11-09-2026 | Pregunta N101 para el abogado | Antes de abrir | V (páginas de la Comisión) |
+| Unión Europea | Esquema europeo de certificación de nube (EUCS) | Todavía en definición. No actuar | Seguimiento | NV |
+| Norteamérica | SOC 2 tipo I y II | Lo piden clientes de Estados Unidos y multinacionales en lugar de la ISO 27001 | Solo con clientes que lo exijan | R |
+| Reino Unido | Cyber Essentials | Esquema barato que piden proveedores de clientes británicos | Si se vende allí | NV |
+| Colombia | Cumplimiento de la Ley 1581 de 2012 de protección de datos y registro de bases de datos ante la Superintendencia de Industria y Comercio, cuando aplique | Se necesita antes de operar allí con datos de personas | Antes del primer cliente colombiano, con abogado local | NV |
+| Colombia | ISO/IEC 27001 con un organismo acreditado por ONAC, o por ENAC si el certificador es europeo y el alcance es el servicio alojado | El certificado ISO 27001 se reconoce internacionalmente; para pliegos locales puede exigirse un certificador acreditado en el país | Cuando un cliente lo pida | NV |
+| México, Chile, Brasil y otros | Leyes locales de datos (LFPDPPP, Ley 19.628 y su reforma, LGPD) y acreditadores propios (ema, INN, Inmetro) | Se necesita conocer la ley de cada país antes de vender. La ISO 27001 sirve como base común | Por país, con abogado local | NV |
+| Hardware con marca propia | Marcado CE, directiva RED, EN 303 645 | Solo si OpskrOn vende un terminal propio. Con equipos de terceros no | Solo si el propietario decide hardware propio | R |
+| Seguridad privada | Habilitación y normativa sectorial si se vende rondas como servicio de vigilancia | No es certificación de software. Seguimiento | Antes de vender rondas a empresas de seguridad privada | R |
+
+**Orden recomendado para proyectar.** Primero lo que casi no cuesta y se reutiliza para todo (fase 0 y 1 de la hoja de ruta). Después la ISO/IEC 27001 como certificado único que abre casi todos los mercados, con 27701 cuando los clientes pidan privacidad. SOC 2 y las normas locales solo cuando un cliente de ese mercado las pida. Nada de esto bloquea la construcción.
