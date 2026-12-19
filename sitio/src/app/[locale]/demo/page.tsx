@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "../../../componentes/Enlace";
 import FormularioDemo from "../../../componentes/FormularioDemo";
 import { CabezaPagina } from "../../../componentes/Bloques";
 import { Icono, type NombreIcono } from "../../../componentes/Iconos";
@@ -25,6 +26,16 @@ export default async function Demo({ params }: P) {
       <CabezaPagina idioma={locale} etiqueta={p.etiqueta} titulo={p.h1} intro={p.intro} migas={[{ texto: p.titulo }]} />
       <section className="seccion" aria-label={p.titulo}>
         <div className="contenedor">
+          <div className="caja-probar">
+            <div>
+              <h2>{p.probarTitulo}</h2>
+              <p>{p.probarTexto}</p>
+            </div>
+            <Link className="btn btn-primario" href={ruta(locale, m.comun.probarHref)}>
+              {p.probarEnlace}
+              <Icono nombre="flecha" />
+            </Link>
+          </div>
           <div className="rejilla r3">
             {p.bloques.map((b, i) => (
               <div className="tarjeta" key={b.titulo}>

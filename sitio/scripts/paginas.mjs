@@ -21,6 +21,7 @@ export const PAGINAS = [
   "/es/captura/",
   "/es/servicios/",
   "/es/sectores/",
+  "/es/probar/",
   "/es/precios/",
   "/es/comparativa/",
   "/es/seguridad-privacidad/",

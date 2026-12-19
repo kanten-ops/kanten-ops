@@ -37,7 +37,7 @@
     },
     {
       "titulo": "Pide el alta de tu negocio",
-      "texto": "Hoy {marca} da de alta la empresa y a su primer administrador a petición, con una referencia de pedido o contrato, y la empresa empieza en el plan Gratis. El alta pública y automática está en desarrollo. La petición se hace desde la página «Pedir una demo»."
+      "texto": "Hoy {marca} da de alta la empresa y a su primer administrador a petición, con una referencia de pedido o contrato, y la empresa empieza en el plan Gratis. El alta pública y automática está en desarrollo. La petición se hace desde la página «Hablar con una persona»."
     },
     {
       "titulo": "Entra y asegura la cuenta",
@@ -168,7 +168,7 @@
   "faq": [
     {
       "p": "¿Puedo crear mi cuenta yo mismo ahora?",
-      "r": "Todavía no. El alta pública y automática está en desarrollo. Hoy el alta de una empresa se hace a petición, desde la página «Pedir una demo»."
+      "r": "Todavía no. El alta pública y automática está en desarrollo. Hoy el alta de una empresa se hace a petición, desde la página «Hablar con una persona»."
     },
     {
       "p": "Me ha invitado mi empresa, ¿qué hago?",

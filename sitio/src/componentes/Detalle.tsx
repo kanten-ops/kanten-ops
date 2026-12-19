@@ -37,6 +37,9 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
     ["guias", d.guias],
     ["preguntas", d.faq],
   ] as const;
+  // En las páginas de módulo, «Probar este módulo» lleva a la demo con ese módulo ya elegido (?modulo=, se lee en el navegador sin guardar nada).
+  const hrefProbar = p.tipo === "producto" ? `${ruta(idioma, m.comun.probarHref)}?modulo=${p.id}` : ruta(idioma, m.comun.probarHref);
+  const textoProbar = p.tipo === "producto" ? m.comun.ctaProbarModulo : m.comun.ctaProbar;
   const relacionados = p.relacionados.map((r) => ({ ref: r, pg: resolver(r) })).filter((x) => x.pg);
   const combinaciones = p.composiciones.map((c) => ({ ...c, pg: resolver(c.con) }));
   return (
@@ -57,12 +60,15 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
           ))}
         </ul>
         <div className="acciones" style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <a className="btn btn-primario" href={m.comun.empezarHref}>
-            {m.comun.cta}
+          <Link className="btn btn-primario" href={hrefProbar}>
+            {textoProbar}
             <Icono nombre="flecha" />
+          </Link>
+          <a className="btn btn-secundario" href={m.comun.empezarHref}>
+            {m.comun.cta}
           </a>
-          <Link className="btn btn-secundario" href={ruta(idioma, "precios")}>
-            {d.verPrecios}
+          <Link className="enlace-discreto" href={ruta(idioma, "demo")}>
+            {m.comun.ctaDemo}
           </Link>
         </div>
         <p className="nota" style={{ marginTop: 16, maxWidth: "70ch" }}>{d.estadoNota}</p>
@@ -303,7 +309,7 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
         </section>
       ) : null}
 
-      <LlamadaDemo idioma={idioma} titulo={d.ctaTitulo} texto={d.ctaTexto} />
+      <LlamadaDemo idioma={idioma} titulo={d.ctaTitulo} texto={d.ctaTexto} probar={hrefProbar} probarTexto={textoProbar} />
     </>
   );
 }

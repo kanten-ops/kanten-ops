@@ -17,7 +17,7 @@
     { "id": "duda", "texto": "Tengo una duda" },
     { "id": "persona", "texto": "Hablar con una persona" }
   ],
-  "chipsFin": { "precios": "Ver los planes", "contacto": "Pedir mi cuenta o una demo", "otra": "Otra pregunta", "faq": "Ver todas las preguntas", "seguridad": "Ver seguridad y privacidad", "producto": "Ver el producto" },
+  "chipsFin": { "precios": "Ver los planes", "contacto": "Hablar con una persona", "otra": "Otra pregunta", "faq": "Ver todas las preguntas", "seguridad": "Ver seguridad y privacidad", "producto": "Ver el producto" },
   "plan": {
     "sector": "Vamos a ello. ¿En qué tipo de empresa trabajas?",
     "tamano": "¿Cuántas personas ficharían en tu equipo? Puedes elegir un tramo o escribir un número.",
@@ -62,8 +62,8 @@
     "precio": "Los planes se cobran por trabajador activo y mes, sin IVA: Esencial {esencial}, Profesional {profesional} y Completo {completo}, con un mínimo mensual de {minEsencial}, {minProfesional} y {minCompleto}. El plan Gratis cubre hasta {gratisMax} trabajadores y {gratisCentros} centro. Con el pago anual pagas {pagados} meses de {cubiertos}.",
     "gratis": "Sí. El plan Gratis admite hasta {gratisMax} trabajadores activos y {gratisCentros} centro, con las funciones del plan Esencial, sin tarjeta y sin fecha de caducidad. Para abrir tu cuenta, déjanos tus datos en el formulario de contacto.",
     "descuento": "Te lo digo claro: no tengo descuentos que ofrecerte por aquí y no voy a prometerte uno. Lo que sí está publicado y es oficial es el plan Gratis, el pago anual, en el que pagas {pagados} meses de {cubiertos} y la instalación guiada va incluida, y el trienal, con un {descuentoTrienal} % de descuento y las instalaciones guiada y completa incluidas. Si tu equipo es grande o tu caso es especial, lo estudia una persona.",
-    "persona": "Claro. Puedes pedir una demo o hablar con una persona desde el formulario de contacto. Cuéntales cuántas personas sois y qué quieres resolver, y llegarán con la respuesta preparada.",
-    "demo": "Con gusto. Desde el formulario de contacto pides una demo y la preparan con tu caso: cuántas personas sois, en qué sector y qué quieres resolver.",
+    "persona": "Claro. Puedes montar tu propia demo ahora, sin registro, en la página «Probar ahora», o hablar con una persona desde el formulario de contacto. Cuéntales cuántas personas sois y qué quieres resolver, y llegarán con la respuesta preparada.",
+    "demo": "Con gusto. Puedes construir tu demo tú mismo en la página «Probar ahora», con tu actividad, tu equipo y tus módulos, sin registro. Si prefieres que te la enseñe una persona, usa el formulario de contacto.",
     "seguridad": "Los datos de las empresas de España y Europa se alojan en centros de datos de la Unión Europea, y cada empresa solo ve sus propios datos. Cada fichaje queda en un registro que no se reescribe sin que se note. Lo detallamos en la página de seguridad y privacidad.",
     "sinred": "Fichar sin cobertura funciona: el fichaje se guarda cifrado en el móvil, con su recibo, y se envía solo cuando vuelve la conexión. Sin red, la app dice «guardado, pendiente de envío» y no dice «validado» hasta que el servidor lo comprueba.",
     "duda": "Dime tu duda con tus palabras o elige un tema.",

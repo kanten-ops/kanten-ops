@@ -21,6 +21,9 @@
     "volverArriba": "Volver arriba",
     "empezarHref": "https://app.opskron.com/alta",
     "ctaDemo": "Hablar con una persona",
+    "ctaProbar": "Probar ahora",
+    "ctaProbarModulo": "Probar este módulo",
+    "probarHref": "probar",
     "volverA": "Volver a {titulo}"
   },
   "nav": {
@@ -131,6 +134,10 @@
         "titulo": "Producto",
         "enlaces": [
           {
+            "texto": "Probar ahora",
+            "href": "probar"
+          },
+          {
             "texto": "Visión general",
             "href": "producto"
           },
@@ -173,7 +180,7 @@
         "titulo": "Ayuda",
         "enlaces": [
           {
-            "texto": "Pedir una demo",
+            "texto": "Hablar con una persona",
             "href": "demo"
           },
           {
@@ -447,7 +454,7 @@
     "porTrabajador": "por trabajador y mes",
     "gratis": "Gratis",
     "ctaTitulo": "Mira cómo quedaría con tu empresa",
-    "ctaTexto": "Cuéntanos cuántas personas y centros tienes. Te enseñamos la aplicación con datos de ejemplo y te decimos qué plan encaja.",
+    "ctaTexto": "Monta tu demo con tu actividad y tu equipo, o empieza gratis. Si prefieres hablar con alguien, te responde una persona.",
     "cadenaHoraAlterada": "10:45",
     "cadenaColumnas": {
       "hora": "Hora",
@@ -896,6 +903,26 @@
     "incluye": "Incluye",
     "minimo": "Facturación mínima: {minimo} al mes.",
     "planesTitulo": "Elige el plan",
+    "usoTitulo": "Qué puedes hacer con este plan",
+    "usoProbar": "Probar el plan {plan}",
+    "usos": {
+      "gratis": {
+        "texto": "Fichar con QR, GPS, foto o PIN y llevar el registro de la jornada de un equipo de hasta cinco personas, con el asistente básico.",
+        "modulos": ["fichaje", "pausas", "sin-red", "asistente"]
+      },
+      "esencial": {
+        "texto": "Dar de alta a todo el equipo, fichar en cada sede con las pruebas que pidas, anotar pausas e incidencias y sacar los informes de jornada.",
+        "modulos": ["fichaje", "pausas", "sin-red", "asistente"]
+      },
+      "profesional": {
+        "texto": "Planificar la semana en cuadrantes, controlar ausencias y saldos, ofrecer e intercambiar turnos y preparar la nómina para tu gestoría.",
+        "modulos": ["cuadrantes", "ausencias", "nomina"]
+      },
+      "completo": {
+        "texto": "Hacer rondas con puntos de control, controlar activos, entregar partes de visita al cliente y ver la rentabilidad de cada cliente y servicio.",
+        "modulos": ["rondas", "activos", "partes", "rentabilidad"]
+      }
+    },
     "gratisPrecio": "0 €",
     "modalidadesTitulo": "Cómo pagas",
     "modalidadesTexto": "La modalidad mensual tiene permanencia y no incluye instalación. Las prepagadas ahorran dinero y llevan la instalación incluida.",
@@ -1154,7 +1181,7 @@
       "terminos": "Términos del servicio"
     },
     "ctaTitulo": "¿Tienes preguntas de seguridad?",
-    "ctaTexto": "Pídenos una demo y las vemos con quien en tu empresa lleve la protección de datos.",
+    "ctaTexto": "Habla con una persona y las vemos con quien en tu empresa lleve la protección de datos.",
     "tituloMeta": "Seguridad y privacidad de los datos"
   },
   "faq": {
@@ -1162,7 +1189,7 @@
     "descripcion": "Respuestas sobre el plan gratuito, el fichaje, la nómina, el trabajo sin red, la seguridad y la contratación de {marca}.",
     "etiqueta": "Ayuda",
     "h1": "Preguntas frecuentes",
-    "intro": "Si no encuentras lo que buscas, pídenos una demo y lo vemos juntos.",
+    "intro": "Si no encuentras lo que buscas, habla con una persona y lo vemos juntos.",
     "lista": [
       {
         "p": "¿El plan gratuito tiene límite de tiempo?",
@@ -1227,12 +1254,155 @@
     ],
     "tituloMeta": "Preguntas frecuentes sobre el plan gratis"
   },
+  "probar": {
+    "titulo": "Probar ahora",
+    "tituloMeta": "Construye tu demo y mira el precio al instante",
+    "descripcion": "Elige tu actividad, cuántas personas y sedes tienes y los módulos que quieres. {marca} funciona al instante con datos de ejemplo y te dice el precio mensual.",
+    "etiqueta": "Probar ahora",
+    "h1": "Construye tu demo",
+    "intro": "Elige tu actividad, tu equipo y los módulos que quieres. La demo se monta ahora mismo en tu navegador con datos de ejemplo: ficha, aprueba horas y mira cómo cambian los totales y el precio. No hace falta registrarse.",
+    "nota": "No se guarda nada, ni en tu navegador ni en un servidor. Al cerrar la página, la demo desaparece.",
+    "actividadTitulo": "Tu actividad",
+    "actividadAria": "Actividad",
+    "equipoTitulo": "Tu equipo",
+    "personas": "Personas",
+    "sedes": "Sedes",
+    "modulosTitulo": "Tus módulos",
+    "modulosTexto": "Los módulos de la base van siempre. Marca los que quieras añadir y mira cómo cambia el plan.",
+    "modulosAria": "Módulos",
+    "base": "Base",
+    "activo": "Añadido",
+    "incluido": "Incluido en el plan",
+    "libre": "Añadir",
+    "desdePlan": "Desde el plan {plan}",
+    "baseTexto": "Va en todos los planes",
+    "comoFunciona": "Cómo funciona",
+    "resumenAria": "Resumen del plan y del precio",
+    "planEtiqueta": "Tu plan",
+    "totalEtiqueta": "Total al mes",
+    "gratis": "Gratis",
+    "gratisTexto": "Hasta 5 trabajadores y 1 centro, sin tarjeta.",
+    "porTrabajador": "por trabajador y mes, sin IVA",
+    "minimo": "Incluye la facturación mínima de {minimo} al mes.",
+    "precioNota": "Precio con pago mensual y sin IVA. La modalidad anual y la trienal salen más baratas en la página de precios.",
+    "activar": "Activar este plan",
+    "hablar": "Hablar con una persona",
+    "verPrecios": "Ver todos los precios",
+    "demoTitulo": "Tu demo, funcionando",
+    "rotulo": "Datos de ejemplo generados en tu navegador",
+    "reloj": "Hora en la demo",
+    "vivo": "En vivo",
+    "pausado": "En pausa",
+    "pausar": "Pausar",
+    "reanudar": "Reanudar",
+    "simular": "Simular un fichaje",
+    "panelTitulo": "Panel del día",
+    "kpiPresentes": "Presentes ahora",
+    "kpiFichajes": "Fichajes de hoy",
+    "kpiSedes": "Sedes con personal",
+    "kpiHoras": "Horas por aprobar",
+    "feedTitulo": "Fichajes entrando",
+    "feedVacio": "Todavía no hay fichajes.",
+    "entrada": "Entrada",
+    "salida": "Salida",
+    "punto": "Punto de control",
+    "metodos": { "qr": "QR de la sede", "pin": "PIN", "llave": "Llave del teléfono", "nfc": "Placa NFC" },
+    "sedesTitulo": "Presentes por sede",
+    "sedeCol": "Sede",
+    "presentesCol": "Presentes",
+    "tu": "Tú",
+    "ficharTitulo": "Ficha tú mismo",
+    "ficharTexto": "Eres la primera persona de la lista. Elige sede y método, ficha y mira el evento en el panel, tus horas y los totales.",
+    "sedeCampo": "Sede",
+    "metodoCampo": "Método",
+    "fichaEntrada": "Fichar entrada",
+    "fichaSalida": "Fichar salida",
+    "avisoEntrada": "Entrada registrada a las {hora} en {sede}.",
+    "avisoSalida": "Salida registrada a las {hora}. Tu jornada de {horas} h está pendiente de aprobar.",
+    "relojNota": "Al fichar la salida, el reloj de la demo salta hasta el final de tu turno para que veas la jornada completa.",
+    "horasTitulo": "Horas por aprobar",
+    "horasTexto": "Cada fila es una jornada cerrada. Aprueba una a una o todas a la vez y mira los totales.",
+    "pendientes": "Pendientes",
+    "aprobadas": "Aprobadas",
+    "unidadHoras": "h",
+    "aprobar": "Aprobar",
+    "aprobarDe": "Aprobar las horas de {nombre}",
+    "aprobarTodas": "Aprobar todas",
+    "aprobada": "Aprobada",
+    "incidencia": "Salida sin fichar",
+    "completa": "Jornada completa",
+    "ayer": "Ayer",
+    "hoy": "Hoy",
+    "horasVacio": "No queda nada por aprobar.",
+    "cuadranteTitulo": "Cuadrante de la semana",
+    "cuadranteTexto": "Los huecos sin cubrir aparecen en ámbar. Cúbrelos y baja el contador.",
+    "dias": ["L", "M", "X", "J", "V", "S", "D"],
+    "diasAria": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
+    "turnos": ["M", "T", "N"],
+    "turnosAria": ["mañana", "tarde", "noche"],
+    "libre": "L",
+    "libreAria": "libre",
+    "leyenda": "M mañana, T tarde, N noche, L libre",
+    "filaHuecos": "Sin cubrir",
+    "hueco": "Hueco",
+    "cubrir": "Cubrir",
+    "cubrirDe": "Cubrir el hueco de {dia}, turno de {turno}",
+    "cubierto": "Cubierto",
+    "huecosPorCubrir": "Huecos por cubrir",
+    "rondaTitulo": "Ronda del día",
+    "rondaTexto": "Marca cada punto de control al escanearlo. La ronda completa queda como un único registro.",
+    "marcar": "Marcar",
+    "marcarDe": "Marcar el punto {punto}",
+    "hecho": "Hecho",
+    "pendiente": "Pendiente",
+    "progreso": "{hechos} de {total} puntos",
+    "rondaCompleta": "Ronda completa",
+    "informeTitulo": "Informe de rentabilidad",
+    "informeTexto": "Las horas que apruebas pasan al informe. Pasa el ratón, enfoca o pulsa un cliente para ver sus horas, su ingreso, su coste y su margen.",
+    "tambienTitulo": "Tu demo incluye además",
+    "tambienTexto": "Estos módulos están en tu plan y se activan igual desde la aplicación.",
+    "cierreTitulo": "¿Te encaja? Actívalo tal como lo has montado",
+    "cierreTexto": "Empieza con el plan que te ha salido. Si prefieres verlo con una persona, te lo enseñamos con tu caso.",
+    "sectores": [
+      {
+        "id": "limpieza",
+        "sedes": ["Oficinas Centro", "Colegio Norte", "Clínica Sur", "Centro Comercial", "Residencia Este", "Polideportivo", "Hotel Mar", "Biblioteca", "Nave Logística", "Edificio Plaza"],
+        "clientes": ["Cliente A", "Cliente B", "Cliente C", "Cliente D"],
+        "servicios": ["Limpieza diaria", "Cristales", "Limpieza de fondo", "Desinfección"],
+        "puntos": ["Portería", "Planta 1", "Planta 2", "Aseos", "Almacén", "Salida de emergencia"]
+      },
+      {
+        "id": "mantenimiento",
+        "sedes": ["Urbanización Los Pinos", "Hotel Costa", "Residencial Sur", "Club Náutico", "Edificio Aurora", "Camping Lago", "Colegio Mayor", "Parque Norte", "Torre Mercado", "Villas del Este"],
+        "clientes": ["Comunidad A", "Comunidad B", "Cliente C", "Cliente D"],
+        "servicios": ["Revisión mensual", "Piscinas", "Jardinería", "Climatización"],
+        "puntos": ["Cuarto de máquinas", "Cuadro eléctrico", "Depuradora", "Cubierta", "Garaje", "Ascensor"]
+      },
+      {
+        "id": "vigilancia",
+        "sedes": ["Nave 1", "Nave 2", "Polígono Oeste", "Almacén Central", "Obra Torre", "Centro Logístico", "Aparcamiento Sur", "Planta Industrial", "Muelle Norte", "Sede Corporativa"],
+        "clientes": ["Cliente A", "Cliente B", "Cliente C", "Cliente D"],
+        "servicios": ["Control de accesos", "Ronda nocturna", "Vigilancia fija", "Recepción"],
+        "puntos": ["Entrada principal", "Muelle de carga", "Perímetro norte", "Sala de control", "Aparcamiento", "Cierre de nave"]
+      },
+      {
+        "id": "profesionales",
+        "sedes": ["Despacho Centro", "Oficina Norte", "Delegación Sur", "Cliente Industrial", "Obra Mirador", "Clínica Este", "Colegio Oeste", "Taller Central", "Local Plaza", "Sede Puerto"],
+        "clientes": ["Cliente A", "Cliente B", "Cliente C", "Cliente D"],
+        "servicios": ["Visitas técnicas", "Auditoría", "Consultoría", "Formación"],
+        "puntos": ["Recepción", "Sala de reuniones", "Archivo", "Sala de equipos", "Terraza", "Salida"]
+      }
+    ]
+  },
   "demo": {
-    "titulo": "Pedir una demo",
-    "descripcion": "Pide una demo de {marca}: cuéntanos cuántas personas y centros tienes y te enseñamos la aplicación con datos de ejemplo y el precio para tu plantilla.",
-    "etiqueta": "Demo",
-    "h1": "Pide una demo",
-    "intro": "Cuéntanos cuántas personas y centros tienes. Te enseñamos la aplicación con datos de ejemplo y te decimos qué plan encaja. Responde una persona.",
+    "titulo": "Hablar con una persona",
+    "descripcion": "Habla con una persona de {marca}: cuéntanos cuántas personas y centros tienes y te enseñamos la aplicación con tu caso y el precio para tu plantilla.",
+    "etiqueta": "Contacto",
+    "h1": "Habla con una persona",
+    "intro": "Cuéntanos cuántas personas y centros tienes. Te enseñamos la aplicación con tu caso y te decimos qué plan encaja. Responde una persona.",
+    "probarTitulo": "¿Prefieres verlo tú mismo ahora?",
+    "probarTexto": "Construye tu demo con tu actividad, tu equipo y tus módulos. Funciona al instante, sin registro, con datos de ejemplo.",
+    "probarEnlace": "Probar ahora",
     "bloques": [
       {
         "titulo": "Qué verás",
@@ -1320,7 +1490,7 @@
       "textoMensaje": "Texto del mensaje",
       "volver": "Cambiar los datos"
     },
-    "tituloMeta": "Pide una demo de control horario y partes"
+    "tituloMeta": "Habla con una persona de control horario y partes"
   },
   "recursos": {
     "titulo": "Glosario",
@@ -1460,7 +1630,7 @@
     "migaCaptura": "Cómo se ficha",
     "migaServicio": "Servicios",
     "ctaTitulo": "Pruébalo con tu equipo",
-    "ctaTexto": "Empieza con el plan Gratis o pide una demostración y te enseñamos esta función con datos de ejemplo.",
+    "ctaTexto": "Prueba la demo con datos de ejemplo y tu propio equipo, o empieza con el plan Gratis.",
     "tituloSeccion": {
       "producto": "Producto",
       "captura": "Modelos de captura",

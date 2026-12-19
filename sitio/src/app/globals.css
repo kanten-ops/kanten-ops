@@ -641,3 +641,28 @@ body { -webkit-tap-highlight-color: color-mix(in srgb, var(--primario) 18%, tran
 .volver { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; margin: 0 0 8px; border: 1px solid var(--borde); border-radius: 999px; background: var(--papel); color: var(--texto); font: inherit; font-size: var(--t-nota); font-weight: 600; cursor: pointer; }
 .volver:hover { border-color: var(--texto); }
 .volver:focus-visible { outline: 3px solid var(--foco, #2455B8); outline-offset: 2px; }
+
+/* ---------- Jerarquía de acciones (21-12-2026): probar ahora, empezar gratis y, más discreto, hablar con una persona ---------- */
+.enlace-discreto { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; font-weight: 500; font-size: 0.95rem; color: var(--texto-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.enlace-discreto:hover { color: var(--texto); text-decoration-thickness: 2px; }
+.banda .enlace-discreto, .menu-movil .enlace-discreto { color: var(--sobre-banda-2); }
+.banda .enlace-discreto:hover, .menu-movil .enlace-discreto:hover { color: var(--blanco); }
+.llamada-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.hero-terciarias { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin: 10px 0 0; }
+.cabecera .btn-secundario { color: var(--h-texto); border-color: color-mix(in srgb, var(--h-texto) 40%, transparent); }
+.cabecera .btn-secundario:hover { border-color: var(--h-texto); }
+.cabecera-acciones .cta-segundo, .cabecera .nav-enlace.hablar { display: none; }
+@media (min-width: 1260px) { .cabecera-acciones .cta-segundo { display: inline-flex; } }
+@media (min-width: 1440px) { .cabecera .nav-enlace.hablar { display: inline-flex; font-size: 0.9rem; color: var(--h-texto-2); } }
+.menu-movil .btn-secundario { color: #F6F7F4; border-color: rgb(255 255 255 / 0.4); }
+.menu-movil .btn-secundario:hover { border-color: #F6F7F4; }
+.menu-movil .enlace-discreto { font-weight: 500; }
+.caja-probar { display: grid; gap: 16px; align-items: center; padding: 20px 24px; margin-bottom: 32px; border: 1.5px solid var(--primario); border-radius: var(--radio-lg); background: color-mix(in srgb, var(--primario) 8%, var(--superficie)); }
+@media (min-width: 800px) { .caja-probar { grid-template-columns: minmax(0, 1fr) auto; } }
+.caja-probar h2 { font-size: 1.3rem; margin: 0 0 4px; }
+.caja-probar p { margin: 0; color: var(--texto-2); }
+.plan-uso { display: grid; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--borde); }
+.plan-uso p { margin: 0; color: var(--texto-2); font-size: 0.92rem; }
+.plan-uso ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; }
+.plan-uso li a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.92rem; font-weight: 600; }
+.plan-uso .btn { width: 100%; }

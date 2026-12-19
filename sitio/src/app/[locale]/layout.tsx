@@ -6,7 +6,7 @@ import { Pie } from "../../componentes/Bloques";
 import Movimiento from "../../componentes/Movimiento";
 import AsistenteCarga from "../../componentes/AsistenteCarga";
 import textosAsistente from "../../datos/asistente.json";
-import { idiomas, marca, mensajes } from "../../lib/i18n";
+import { idiomas, marca, mensajes, ruta } from "../../lib/i18n";
 import { PUBLICO } from "../../lib/modo";
 import { datosEntidad } from "../../lib/entidad";
 import { baseMetadatos } from "../../lib/seo";
@@ -70,6 +70,10 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
       inicio: m.comun.inicio,
       acceder: m.comun.acceder,
       accederHref: m.comun.accederHref,
+      probar: m.comun.ctaProbar,
+      probarHref: ruta(locale, m.comun.probarHref),
+      hablar: m.comun.ctaDemo,
+      hablarHref: ruta(locale, "demo"),
     },
     grupos: [
       { id: "producto", titulo: m.nav.producto.titulo, items: m.nav.producto.items, iconos: ICONOS.producto ?? [], columnas: true },

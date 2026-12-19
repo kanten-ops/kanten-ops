@@ -12,7 +12,7 @@ type Grupo = { id: string; titulo: string; items: Item[]; iconos: NombreIcono[];
 export type DatosCabecera = {
   idioma: string;
   marca: { nombre: string; sufijo: string };
-  textos: { abrirMenu: string; cerrarMenu: string; menuPrincipal: string; cta: string; empezarHref: string; inicio: string; acceder: string; accederHref: string };
+  textos: { abrirMenu: string; cerrarMenu: string; menuPrincipal: string; cta: string; empezarHref: string; inicio: string; acceder: string; accederHref: string; probar: string; probarHref: string; hablar: string; hablarHref: string };
   grupos: Grupo[];
   precios: { titulo: string; href: string };
 };
@@ -134,9 +134,15 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
           <a className="nav-enlace acceso" href={textos.accederHref}>
             {textos.acceder}
           </a>
-          <a className="btn btn-primario" href={textos.empezarHref}>
+          <Link className="nav-enlace hablar" href={textos.hablarHref}>
+            {textos.hablar}
+          </Link>
+          <a className="btn btn-secundario cta-segundo" href={textos.empezarHref}>
             {textos.cta}
           </a>
+          <Link className="btn btn-primario" href={textos.probarHref}>
+            {textos.probar}
+          </Link>
           <button
             type="button"
             className="boton-menu"
@@ -175,9 +181,15 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
           <a className="enlace-simple" href={textos.accederHref}>
             {textos.acceder}
           </a>
-          <a className="btn btn-primario" href={textos.empezarHref} onClick={() => setMovil(false)}>
+          <Link className="btn btn-primario" href={textos.probarHref} onClick={() => setMovil(false)}>
+            {textos.probar}
+          </Link>
+          <a className="btn btn-secundario" href={textos.empezarHref} onClick={() => setMovil(false)}>
             {textos.cta}
           </a>
+          <Link className="enlace-simple enlace-discreto" href={textos.hablarHref} onClick={() => setMovil(false)}>
+            {textos.hablar}
+          </Link>
         </div>
       </nav>
     </header>

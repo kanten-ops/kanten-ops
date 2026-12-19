@@ -54,7 +54,7 @@ export function CabezaPagina({
   );
 }
 
-export function LlamadaDemo({ idioma, titulo, texto, cta }: { idioma: string; titulo?: string; texto?: string; cta?: string }) {
+export function LlamadaDemo({ idioma, titulo, texto, probar, probarTexto }: { idioma: string; titulo?: string; texto?: string; probar?: string; probarTexto?: string }) {
   const m = mensajes(idioma);
   return (
     <section className="seccion">
@@ -64,12 +64,15 @@ export function LlamadaDemo({ idioma, titulo, texto, cta }: { idioma: string; ti
             <h2>{titulo ?? m.inicio.ctaTitulo}</h2>
             <p>{texto ?? m.inicio.ctaTexto}</p>
           </div>
-          <div>
-            <a className="btn btn-primario" href={m.comun.empezarHref}>
-              {cta ?? m.comun.cta}
+          <div className="llamada-acciones">
+            <Link className="btn btn-primario" href={probar ?? ruta(idioma, m.comun.probarHref)}>
+              {probarTexto ?? m.comun.ctaProbar}
               <Icono nombre="flecha" />
-            </a>{" "}
-            <Link className="btn btn-secundario" href={ruta(idioma, "demo")}>
+            </Link>
+            <a className="btn btn-secundario" href={m.comun.empezarHref}>
+              {m.comun.cta}
+            </a>
+            <Link className="enlace-discreto" href={ruta(idioma, "demo")}>
               {m.comun.ctaDemo}
             </Link>
           </div>

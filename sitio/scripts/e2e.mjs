@@ -374,6 +374,161 @@ try {
   ok("prefers-reduced-motion anula transiciones");
   await ctxR.close();
 
+  // ---------- Demo «Construye tu demo» (/es/probar/) ----------
+  console.log("Demo de /es/probar/");
+  const ctxP = await contexto(1280, 900);
+  const pp = await ctxP.newPage();
+  await pp.goto(BASE + "/es/probar/", { waitUntil: "networkidle" });
+  const kpi = async (etiqueta) => Number(((await pp.locator(".pr-kpis > div", { hasText: etiqueta }).locator("dd").innerText()).match(/^\d+/) ?? ["NaN"])[0]);
+  const filas = () => pp.locator(".pr-feed .pr-fila").count();
+  // La acción principal de cabecera y portada es «Probar ahora» y apunta a /probar.
+  const cabeceraProbar = pp.locator(".cabecera-acciones a.btn-primario");
+  if (!/Probar ahora/.test(await cabeceraProbar.innerText()) || !(await cabeceraProbar.getAttribute("href"))?.endsWith("/es/probar/")) fallo("la cabecera no tiene «Probar ahora» como acción principal hacia /es/probar/");
+  const alta = await pp.locator(".cabecera-acciones a.btn-secundario").getAttribute("href");
+  if (!/app\.opskron\.com\/alta$/.test(alta ?? "")) fallo(`«Empezar gratis» de la cabecera no lleva al alta: ${alta}`);
+  // Datos y precio en el estado inicial.
+  const sectorInicial = await pp.locator(".pr-sector[aria-pressed='true']").innerText();
+  const sedesInicial = await pp.locator(".pr-sedes tbody th").allInnerTexts();
+  if (!sedesInicial.length || (await filas()) < 3) fallo("la demo no arranca con datos de ejemplo");
+  const presentes0 = await kpi("Presentes ahora");
+  const fichajes0 = await kpi("Fichajes de hoy");
+  // En vivo: sin tocar nada entran fichajes.
+  await pp.waitForTimeout(3300);
+  if ((await kpi("Fichajes de hoy")) <= fichajes0) fallo("el panel no recibe fichajes en vivo");
+  await pp.getByRole("button", { name: "Pausar" }).click();
+  const congelado = await kpi("Fichajes de hoy");
+  await pp.waitForTimeout(3000);
+  if ((await kpi("Fichajes de hoy")) !== congelado) fallo("«Pausar» no detiene los fichajes en vivo");
+  // Fichar entrada y salida con teclado y ratón.
+  const fichajesAntes = await kpi("Fichajes de hoy");
+  const presentesAntes = await kpi("Presentes ahora");
+  const botonFichar = pp.locator(".pr-fichar");
+  await botonFichar.focus();
+  await pp.keyboard.press("Enter");
+  if (!/Fichar salida/.test(await botonFichar.innerText())) fallo("fichar entrada no cambia el botón a «Fichar salida»");
+  if ((await kpi("Fichajes de hoy")) !== fichajesAntes + 1) fallo("fichar entrada no añade un evento");
+  if ((await kpi("Presentes ahora")) !== presentesAntes + 1) fallo("fichar entrada no suma un presente");
+  if (!/Tú/.test(await pp.locator(".pr-feed .pr-fila").first().innerText()) || !/Entrada/.test(await pp.locator(".pr-feed .pr-fila").first().innerText())) fallo("el evento de entrada no aparece el primero de la lista");
+  const pendientes0 = await pp.locator(".pr-horas-kpis > div", { hasText: "Pendientes" }).locator("dd").innerText();
+  await botonFichar.click();
+  if (!/Fichar entrada/.test(await botonFichar.innerText())) fallo("fichar salida no devuelve el botón a «Fichar entrada»");
+  if ((await kpi("Fichajes de hoy")) !== fichajesAntes + 2) fallo("fichar salida no añade un evento");
+  const pendientes1 = await pp.locator(".pr-horas-kpis > div", { hasText: "Pendientes" }).locator("dd").innerText();
+  if (pendientes0 === pendientes1) fallo("tras fichar la salida no aparecen horas por aprobar");
+  if (!/Hoy/.test(await pp.locator(".pr-horas li").first().innerText())) fallo("la jornada fichada no aparece la primera entre las horas por aprobar");
+  // Aprobar horas cambia los totales.
+  const aprobadas0 = await pp.locator(".pr-horas-kpis > div", { hasText: "Aprobadas" }).locator("dd").innerText();
+  await pp.locator(".pr-horas li").first().getByRole("button", { name: /Aprobar/ }).click();
+  const aprobadas1 = await pp.locator(".pr-horas-kpis > div", { hasText: "Aprobadas" }).locator("dd").innerText();
+  const pendientes2 = await pp.locator(".pr-horas-kpis > div", { hasText: "Pendientes" }).locator("dd").innerText();
+  if (aprobadas0 === aprobadas1 || pendientes1 === pendientes2) fallo("aprobar horas no cambia los totales");
+  await pp.getByRole("button", { name: "Aprobar todas" }).click();
+  if (!(await pp.getByRole("button", { name: "Aprobar todas" }).isDisabled()) || !/^0\b/.test(await pp.locator(".pr-horas-kpis > div", { hasText: "Pendientes" }).locator("dd").innerText())) fallo("«Aprobar todas» no deja las horas pendientes a cero");
+  // Cambiar de actividad cambia los datos y los módulos.
+  await pp.getByRole("button", { name: "Vigilancia", exact: true }).click();
+  const sedesVigilancia = await pp.locator(".pr-sedes tbody th").allInnerTexts();
+  if (sedesVigilancia.join("|") === sedesInicial.join("|")) fallo("cambiar de actividad no cambia las sedes de ejemplo");
+  if (!sedesVigilancia.some((x) => /^Nave/.test(x))) fallo(`las sedes de vigilancia no corresponden a la actividad: ${sedesVigilancia}`);
+  if (!(await pp.getByRole("heading", { name: "Ronda del día" }).isVisible())) fallo("con vigilancia debe verse la ronda del día");
+  await pp.locator(".pr-ronda li").first().waitFor();
+  const hechos0 = await pp.locator(".pr-ronda li[data-hecho='1']").count();
+  await pp.locator(".pr-ronda li[data-hecho='0']").first().getByRole("button").click();
+  if ((await pp.locator(".pr-ronda li[data-hecho='1']").count()) !== hechos0 + 1) fallo("marcar un punto de la ronda no lo da por hecho");
+  // Módulos y precio: añadir rentabilidad sube el plan a Completo, aparece el informe y el enlace de alta lleva plan y módulos.
+  await pp.getByRole("button", { name: "Limpieza", exact: true }).click();
+  if (!(await pp.getByRole("heading", { name: "Cuadrante de la semana" }).isVisible())) fallo("con limpieza debe verse el cuadrante");
+  const huecos0 = Number(await pp.locator(".pr-tarjeta-cabeza .pr-contador b").first().innerText());
+  await pp.locator(".pr-fila-huecos button").first().click();
+  if (Number(await pp.locator(".pr-tarjeta-cabeza .pr-contador b").first().innerText()) !== huecos0 - 1) fallo("cubrir un hueco no baja el contador");
+  const resumen = pp.locator(".pr-resumen").first();
+  const totalAntes = await resumen.locator(".pr-resumen-total b").innerText();
+  await pp.getByRole("checkbox", { name: "Rentabilidad por cliente" }).check();
+  if (!/Completo/.test(await resumen.locator(".pr-resumen-plan b").innerText())) fallo("marcar un módulo Completo no sube el plan a Completo");
+  if ((await resumen.locator(".pr-resumen-total b").innerText()) === totalAntes) fallo("el precio no cambia al añadir módulos");
+  if (!(await pp.getByRole("heading", { name: "Informe de rentabilidad" }).isVisible()) || !(await pp.locator(".inf").isVisible())) fallo("con rentabilidad debe verse el informe");
+  const hrefActivar = (await resumen.getByRole("link", { name: /Activar este plan/ }).getAttribute("href")) ?? "";
+  if (!/^https:\/\/app\.opskron\.com\/alta\?plan=completo&modalidad=mensual&trabajadores=\d+&sedes=\d+&modulos=.*rentabilidad/.test(hrefActivar)) fallo(`el enlace «Activar este plan» no lleva plan y módulos: ${hrefActivar}`);
+  if (!/\/es\/demo\/$/.test((await resumen.getByRole("link", { name: "Hablar con una persona" }).getAttribute("href")) ?? "")) fallo("«Hablar con una persona» no lleva a /es/demo/");
+  // Informe: pasar el cursor por un cliente cambia la lectura.
+  const lecturaAntes = await pp.locator(".inf-lectura b").innerText();
+  await pp.locator(".inf-col").first().locator("button").nth(1).hover();
+  if ((await pp.locator(".inf-lectura b").innerText()) === lecturaAntes) fallo("el informe de la demo no reacciona al cursor");
+  // Sin almacenamiento ni cookies.
+  const almacen = await pp.evaluate(() => ({ c: document.cookie, n: localStorage.length + sessionStorage.length }));
+  if (almacen.c || almacen.n) fallo(`la demo guarda datos en el navegador: ${JSON.stringify(almacen)}`);
+  if (!SIN_CAPTURAS) await pp.screenshot({ path: join(CAPTURAS, "1280_probar_completa.png"), fullPage: true });
+  // Enlaces de entrada: ?modulo= y ?plan=.
+  const pq = await ctxP.newPage();
+  await pq.goto(BASE + "/es/probar/?modulo=rondas", { waitUntil: "networkidle" });
+  if (!(await pq.getByRole("checkbox", { name: "Rondas de vigilancia" }).isChecked())) fallo("?modulo=rondas no deja el módulo ya elegido");
+  await pq.goto(BASE + "/es/probar/?plan=profesional", { waitUntil: "networkidle" });
+  if (!/Profesional/.test(await pq.locator(".pr-resumen-plan b").first().innerText())) fallo("?plan=profesional no deja el plan Profesional");
+  await pq.goto(BASE + "/es/probar/?plan=%3Cscript%3E&modulo=../../x", { waitUntil: "networkidle" });
+  if (!(await pq.locator(".pr-resumen").first().isVisible())) fallo("una dirección con valores raros rompe la demo");
+  // Cada página de módulo lleva a la demo con ese módulo elegido.
+  await pq.goto(BASE + "/es/producto/rondas/", { waitUntil: "networkidle" });
+  const probarModulo = pq.getByRole("link", { name: "Probar este módulo" }).first();
+  if (!(await probarModulo.getAttribute("href"))?.endsWith("/es/probar/?modulo=rondas")) fallo("la página del módulo no enlaza a /es/probar/?modulo=rondas");
+  await probarModulo.click();
+  await pq.waitForURL(/\/es\/probar\/\?modulo=rondas/);
+  await pq.locator(".pr-resumen").first().waitFor();
+  if (!(await pq.getByRole("checkbox", { name: "Rondas de vigilancia" }).isChecked())) fallo("«Probar este módulo» no llega con el módulo elegido");
+  // «Hablar con una persona» ya no es la acción principal de /demo y esa página enlaza a /probar.
+  await pq.goto(BASE + "/es/demo/", { waitUntil: "networkidle" });
+  if (!(await pq.locator('a[href$="/es/probar/"]').count())) fallo("la página de contacto no enlaza a /es/probar/");
+  if (!/Habla con una persona/.test(await pq.locator("h1").innerText())) fallo("/es/demo/ debe presentarse como «Hablar con una persona»");
+  // Precios: cada plan lleva «Qué puedes hacer con este plan» y su enlace a la demo con el plan elegido.
+  await pq.goto(BASE + "/es/precios/", { waitUntil: "networkidle" });
+  if ((await pq.locator(".plan-uso").count()) !== 4) fallo("faltan las líneas «Qué puedes hacer con este plan» en la página de precios");
+  for (const plan of ["gratis", "esencial", "profesional", "completo"]) if (!(await pq.locator(`.plan-uso a[href$="/es/probar/?plan=${plan}"]`).count())) fallo(`precios: falta el enlace a /es/probar/?plan=${plan}`);
+  // Portada: jerarquía de acciones.
+  await pq.goto(BASE + "/es/", { waitUntil: "networkidle" });
+  const heroAcciones = await pq.locator(".hero-ctas a").allInnerTexts();
+  if (!/Probar ahora/.test(heroAcciones[0] ?? "") || !/Empezar gratis/.test(heroAcciones[1] ?? "")) fallo(`la portada no ordena sus acciones (${heroAcciones.join(" | ")})`);
+  if (!/Hablar con una persona/.test(await pq.locator(".hero-terciarias").innerText())) fallo("la portada no ofrece «Hablar con una persona» como tercera acción");
+  await pq.close();
+  await ctxP.close();
+  ok("demo de /probar: datos en vivo, fichar con teclado, aprobar horas, cambio de actividad y de módulos, precio, enlaces de entrada y jerarquía de acciones");
+
+  // Movimiento reducido: la demo no avanza sola y se puede reanudar.
+  const ctxPR = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  const ppr = await ctxPR.newPage();
+  await ppr.goto(BASE + "/es/probar/", { waitUntil: "networkidle" });
+  const ficha0 = await ppr.locator(".pr-kpis > div", { hasText: "Fichajes de hoy" }).locator("dd").innerText();
+  await ppr.waitForTimeout(3300);
+  if ((await ppr.locator(".pr-kpis > div", { hasText: "Fichajes de hoy" }).locator("dd").innerText()) !== ficha0) fallo("con movimiento reducido la demo avanza sola");
+  if (!(await ppr.getByRole("button", { name: "Reanudar" }).isVisible())) fallo("con movimiento reducido falta «Reanudar»");
+  await ppr.getByRole("button", { name: "Simular un fichaje" }).click();
+  if ((await ppr.locator(".pr-kpis > div", { hasText: "Fichajes de hoy" }).locator("dd").innerText()) === ficha0) fallo("«Simular un fichaje» no añade un evento");
+  await ctxPR.close();
+
+  // Móvil estrecho: 390 y 280 px, sin desplazamiento horizontal y con objetivos táctiles de 44 px.
+  for (const ancho of [390, 280]) {
+    const ctxN = await contexto(ancho, 800);
+    const pn = await ctxN.newPage();
+    await pn.goto(BASE + "/es/probar/?plan=completo&personas=60&sedes=10", { waitUntil: "networkidle" });
+    await pn.waitForTimeout(500);
+    const desborde = await pn.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (desborde > 0) {
+      const culpables = await pn.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1).slice(0, 5).map((e) => `${e.tagName.toLowerCase()}.${e.className}`));
+      fallo(`/es/probar/ a ${ancho} px: desplazamiento horizontal de ${desborde}px (${culpables.join(", ")})`);
+    }
+    const pequenos = await pn.evaluate(() =>
+      [...document.querySelectorAll(".pr button, .pr select, .pr input, .pr a, .btn")]
+        .filter((e) => {
+          const r = e.getBoundingClientRect();
+          const cs = getComputedStyle(e);
+          return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && !e.closest(".sr-only") && !e.classList.contains("sr-only");
+        })
+        .filter((e) => e.getBoundingClientRect().height < 43.5 || e.getBoundingClientRect().width < 43.5)
+        .map((e) => `${e.tagName.toLowerCase()}.${e.className} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)} «${(e.textContent ?? "").trim().slice(0, 24)}»`),
+    );
+    if (pequenos.length) fallo(`/es/probar/ a ${ancho} px: objetivos táctiles menores de 44 px: ${pequenos.slice(0, 6).join("; ")}`);
+    if (!SIN_CAPTURAS) await pn.screenshot({ path: join(CAPTURAS, `${ancho}_probar_completa.png`), fullPage: true });
+    await ctxN.close();
+  }
+  ok("/es/probar/ a 390 y 280 px: sin desplazamiento horizontal y con objetivos táctiles de 44 px");
+
   // ---------- Peticiones externas ----------
   if (externas.length) for (const e of new Set(externas)) fallo(`petición a un dominio de terceros: ${e}`);
   else ok("cero peticiones a dominios de terceros");

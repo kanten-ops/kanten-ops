@@ -51,13 +51,22 @@ export default async function Inicio({ params }: P) {
           </h1>
           <p className="lead">{i.heroTexto}</p>
           <div className="hero-ctas">
-            <a className="btn btn-primario" href={m.comun.empezarHref}>
+            <Link className="btn btn-primario" href={ruta(locale, m.comun.probarHref)}>
+              {m.comun.ctaProbar}
+              <Icono nombre="flecha" />
+            </Link>
+            <a className="btn btn-secundario" href={m.comun.empezarHref}>
               {m.comun.cta}
             </a>
-            <Link className="btn btn-secundario" href={ruta(locale, "precios")}>
+          </div>
+          <p className="hero-terciarias">
+            <Link className="enlace-discreto" href={ruta(locale, "demo")}>
+              {m.comun.ctaDemo}
+            </Link>
+            <Link className="enlace-discreto" href={ruta(locale, "precios")}>
               {m.comun.ctaSecundaria}
             </Link>
-          </div>
+          </p>
           <ul className="garantias">
             {i.heroGarantias.map((g) => (
               <li key={g}>

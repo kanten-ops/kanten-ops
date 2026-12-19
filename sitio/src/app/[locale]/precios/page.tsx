@@ -67,6 +67,25 @@ export default async function Precios({ params }: P) {
                   ))}
                 </ul>
                 {minimo(p.id) ? <p style={{ margin: 0, color: "var(--texto-2)", fontSize: "0.9rem" }}>{t.minimo.replace("{minimo}", euros(minimo(p.id)!))}</p> : null}
+                <div className="plan-uso">
+                  <h4 className="subtitulo-lista" style={{ margin: 0 }}>
+                    {t.usoTitulo}
+                  </h4>
+                  <p>{(t.usos as Record<string, { texto: string; modulos: string[] }>)[p.id]?.texto}</p>
+                  <ul>
+                    {((t.usos as Record<string, { texto: string; modulos: string[] }>)[p.id]?.modulos ?? []).map((id) => {
+                      const mod = m.producto.modulos.find((x) => x.id === id);
+                      return mod ? (
+                        <li key={id}>
+                          <Link href={ruta(locale, pagina("producto", id) ? `producto/${id}` : `producto#${id}`)}>{mod.titulo}</Link>
+                        </li>
+                      ) : null;
+                    })}
+                  </ul>
+                  <Link className="btn btn-secundario" href={`${ruta(locale, m.comun.probarHref)}?plan=${p.id}`}>
+                    {t.usoProbar.replace("{plan}", p.nombre)}
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
