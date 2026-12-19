@@ -14,6 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("title"),
     description: t("description"),
     applicationName: "OpskrOn",
+    // La app está en pruebas con datos de ejemplo: no se indexa hasta que el propietario decida abrirla al público.
+    robots: { index: false, follow: false },
   };
 }
 
