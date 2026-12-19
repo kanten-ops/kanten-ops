@@ -53,8 +53,8 @@ export function MensajesOperacion({ op }: { op: Pick<Operacion, "error" | "aviso
 }
 
 /** Confirmación de una acción que no se deshace sola. El botón principal se desactiva mientras la acción corre. */
-export function Confirmar({ titulo, descripcion, textoAccion, peligro, ocupado, error, onConfirmar, onCerrar, children }: {
-  titulo: string; descripcion: string; textoAccion: string; peligro?: boolean; ocupado: boolean; error?: string;
+export function Confirmar({ titulo, descripcion, textoAccion, peligro, ocupado, error, deshabilitado, onConfirmar, onCerrar, children }: {
+  titulo: string; descripcion: string; textoAccion: string; peligro?: boolean; ocupado: boolean; error?: string; deshabilitado?: boolean;
   onConfirmar: () => void; onCerrar: () => void; children?: ReactNode;
 }) {
   return (
@@ -65,7 +65,7 @@ export function Confirmar({ titulo, descripcion, textoAccion, peligro, ocupado, 
         {error ? <Alerta tipo="error">{error}</Alerta> : null}
         <DialogFooter>
           <Button type="button" variant="outline" className={TACTIL} onClick={onCerrar} disabled={ocupado}>Cancelar</Button>
-          <Button type="button" variant={peligro ? "destructive" : "default"} className={TACTIL} onClick={onConfirmar} disabled={ocupado} data-testid="confirmar-grupo-accion">{textoAccion}</Button>
+          <Button type="button" variant={peligro ? "destructive" : "default"} className={TACTIL} onClick={onConfirmar} disabled={ocupado || deshabilitado} data-testid="confirmar-grupo-accion">{textoAccion}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

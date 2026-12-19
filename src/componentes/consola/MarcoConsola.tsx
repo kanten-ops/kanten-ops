@@ -14,7 +14,7 @@ import { destinoPorRol, puedeEntrar } from "@/lib/rutas";
 import { useSesion, useSesionLista } from "@/lib/sesion";
 import { LogoTipo } from "@/componentes/marca/Logo";
 
-const ETIQUETA_ROL = { operario: "Operario", supervisor: "Supervisor", dispatcher: "Dispatcher", admin_tenant: "Administrador", superadmin: "Plataforma" } as const;
+const ETIQUETA_ROL = { operario: "Operario", supervisor: "Supervisor", dispatcher: "Dispatcher", admin_tenant: "Administrador", superadmin: "Plataforma", admin_grupo: "Administrador de grupo" } as const;
 
 export default function MarcoConsola({ children }: { children: ReactNode }) {
   const { estado } = useSesion();

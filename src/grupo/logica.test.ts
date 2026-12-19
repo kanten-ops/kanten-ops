@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { diasParaCaducar, detalleEmpresa, empresaEnFoco, esUuid, horasTexto, importe, mensajeGrupo, ordenarPertenencias, periodoPorDefecto, puedeActuarComoEmpresa, puedeCrearGrupo, sumaPorTipo, totalesDeFilas, totalesGrupo, unirPorTipo, validarPeriodo } from "./logica.ts";
+import { detalleAuditoria, diasParaCaducar, detalleEmpresa, empresaEnFoco, esUuid, horasTexto, importe, frasePorConsulta, mensajeGrupo, ordenarPertenencias, paginasDe, periodoPorDefecto, puedeActuarComoEmpresa, puedeCrearGrupo, rangoDePagina, rotuloAccionGrupo, sumaPorTipo, textoVerificacion, totalesDeFilas, totalesGrupo, unirPorTipo, validarPeriodo } from "./logica.ts";
 import type { FilaEmpresa, FilaFacturacion, ResumenEmpresa } from "./tipos.ts";
 
 const R = (o: Partial<ResumenEmpresa> & { tenant_id: string }): ResumenEmpresa => ({
@@ -17,12 +17,61 @@ test("el periodo por defecto son los últimos 30 días y el servidor lo acepta",
   assert.equal(validarPeriodo(p.desde, p.hasta), null);
 });
 
-test("el periodo se rechaza si está vacío, al revés o pasa de 62 días", () => {
+test("el periodo se rechaza si está vacío, al revés, de menos de 7 días o de más de 63", () => {
   assert.match(validarPeriodo("", "2026-12-01")!, /dos fechas/);
   assert.match(validarPeriodo("2026-12-10", "2026-12-01")!, /anterior/);
-  assert.equal(validarPeriodo("2026-10-01", "2026-12-02"), null); // 62 días exactos
-  assert.match(validarPeriodo("2026-10-01", "2026-12-03")!, /62 días/);
-  assert.equal(validarPeriodo("2026-12-01", "2026-12-01"), null);
+  assert.match(validarPeriodo("2026-12-01", "2026-12-01")!, /al menos 7 días/, "el servidor exige de 7 a 63 días");
+  assert.match(validarPeriodo("2026-12-01", "2026-12-06")!, /al menos 7 días/);
+  assert.equal(validarPeriodo("2026-12-01", "2026-12-07"), null, "siete días justos");
+  assert.equal(validarPeriodo("2026-10-01", "2026-12-02"), null, "63 días justos");
+  assert.match(validarPeriodo("2026-10-01", "2026-12-03")!, /63 días/);
+});
+
+test("con la fecha de hoy el periodo no empieza antes de 62 días atrás ni acaba después de mañana", () => {
+  assert.equal(validarPeriodo("2026-10-18", "2026-12-19", "2026-12-19"), null, "empieza 62 días atrás");
+  assert.match(validarPeriodo("2026-10-17", "2026-12-17", "2026-12-19")!, /62 días atrás/);
+  assert.equal(validarPeriodo("2026-12-13", "2026-12-20", "2026-12-19"), null, "acaba mañana");
+  assert.match(validarPeriodo("2026-12-14", "2026-12-21", "2026-12-19")!, /después de mañana/);
+});
+
+test("la auditoría del grupo dice si la cadena es coherente y dónde se rompe", () => {
+  assert.match(textoVerificacion({ ok: true, filas_verificadas: 12, primera_rota: null }), /verificada: 12 filas coherentes/);
+  assert.match(textoVerificacion({ ok: true, filas_verificadas: 1, primera_rota: null }), /1 fila coherente/);
+  assert.match(textoVerificacion({ ok: true, filas_verificadas: 0, primera_rota: null }), /todavía no hay filas/);
+  const rota = textoVerificacion({ ok: false, filas_verificadas: 4, primera_rota: 5 });
+  assert.match(rota, /no es coherente a partir de la fila 5/);
+  assert.match(rota, /4 filas/);
+});
+
+test("la paginación de la auditoría cuenta páginas y filas", () => {
+  assert.equal(paginasDe(0, 25), 1);
+  assert.equal(paginasDe(25, 25), 1);
+  assert.equal(paginasDe(26, 25), 2);
+  assert.deepEqual(rangoDePagina(1, 25, 60), { desde: 1, hasta: 25 });
+  assert.deepEqual(rangoDePagina(3, 25, 60), { desde: 51, hasta: 60 });
+  assert.deepEqual(rangoDePagina(1, 25, 0), { desde: 0, hasta: 0 });
+});
+
+test("cada acción de la auditoría tiene rótulo y la desconocida se muestra tal cual", () => {
+  assert.equal(rotuloAccionGrupo("aceptar_invitacion"), "Una empresa aceptó la invitación");
+  assert.equal(rotuloAccionGrupo("accion_nueva"), "accion_nueva");
+  assert.match(detalleAuditoria("consulta_agregada", { funcion: "resumen_empresas", desde: "2026-12-01", hasta: "2026-12-07" }), /el resumen por empresa del 1 dic 2026 al 7 dic 2026/);
+  assert.equal(detalleAuditoria("crear_organizacion", { nombre: "Grupo Demo" }), "Grupo Demo");
+  assert.equal(detalleAuditoria("aceptar_invitacion", { consentimiento: "grupo-v1" }), "Consentimiento grupo-v1");
+  assert.equal(detalleAuditoria("salir_del_grupo", { pertenencia: "x" }), "", "no se vuelca el detalle en bruto");
+  assert.equal(detalleAuditoria("consulta_agregada", null), "");
+});
+
+test("lo que el grupo consultó sobre la empresa se lee como una frase, con o sin periodo", () => {
+  assert.equal(frasePorConsulta({ organizacion: "Grupo Demo", funcion: "facturacion_consolidada", desde: null, hasta: null }), "Grupo Demo consultó la facturación de cada empresa.");
+  assert.match(frasePorConsulta({ organizacion: "Grupo Demo", funcion: "resumen_empresas", desde: "2026-11-20", hasta: "2026-12-19" }), /^Grupo Demo consultó el resumen por empresa del 20 nov 2026 al 19 dic 2026\.$/);
+  assert.match(frasePorConsulta({ organizacion: "G", funcion: "funcion_nueva", desde: null, hasta: null }), /funcion_nueva/);
+  assert.match(frasePorConsulta({ organizacion: "G", funcion: null, desde: null, hasta: null }), /cifras agregadas/);
+});
+
+test("el servidor pide el texto de consentimiento y la pantalla lo explica", () => {
+  assert.match(mensajeGrupo("22023", "consentimiento_requerido", "x"), /texto de consentimiento/);
+  assert.match(mensajeGrupo("P0001", "limite_consultas", "x"), /demasiadas consultas/);
 });
 
 test("un dato reservado nunca se suma ni se pinta como cero", () => {

@@ -353,9 +353,10 @@ try {
   await ctxMovil.setOffline(false);
   await movil.getByTestId("recibo-texto").getByText(/enviado a las/).waitFor({ timeout: 30_000 });
   ok(sql(`select count(*) from ledger.evento where event_type = 'entrada' and tenant_id = ${PILOTO}`) === "1", "Fichaje: al volver la red, la entrada llega al libro");
-  ok(sql(`select metodo_declarado || '/' || g_level_declarado from ledger.evento where event_type = 'entrada' and tenant_id = ${PILOTO}`) === "sesion_app/1", "Fichaje: el evento declara método sesion_app y garantía 1");
+  ok(sql(`select metodo_declarado || '/' || g_level_declarado from ledger.evento where event_type = 'entrada' and tenant_id = ${PILOTO}`) === "sesion_app/2", "Fichaje: el evento declara método sesion_app y garantía 2");
   ok(sql(`select count(*) from plan.fichaje_turno where tenant_id = ${PILOTO}`) === "1", "Fichaje: el evento queda ligado al turno publicado");
-  ok(sql(`select count(*) from ledger.evento where event_type = 'entrada' and contenido::jsonb ->> 'geocerca' = 'dentro' and tenant_id = ${PILOTO}`) === "1", "Fichaje: el evento declara geocerca «dentro» sin enviar la posición");
+  // La posición no viaja: el evento lleva solo un compromiso (hash) de la posición y la precisión, nunca latitud ni longitud.
+  ok(sql(`select count(*) from ledger.evento where event_type = 'entrada' and tenant_id = ${PILOTO} and contenido::jsonb ? 'pos_commit' and contenido::jsonb ? 'precision_m' and not (contenido::jsonb ? 'lat' or contenido::jsonb ? 'latitud' or contenido::jsonb ? 'lon' or contenido::jsonb ? 'longitud')`) === "1", "Fichaje: el evento lleva el compromiso de la posición y su precisión, sin coordenadas");
   await foto(movil, "24_app_fichaje_enviado", true);
 
   await movil.getByRole("link", { name: "Inicio" }).click();
@@ -426,14 +427,16 @@ try {
   k.on("pageerror", (e) => console.log("  [error de página integración]", e.message));
   await entrar(k, "admin@piloto.test", true);
   await k.waitForURL("**/consola/planificacion");
-  for (const nombre of ["Conocimiento", "Asistente", "Correo de avisos", "Facturación"]) {
-    ok((await cuentaMenu(k, nombre)) === 1, `Menú de la consola (administradora con módulos): incluye «${nombre}»`);
+  // «Asistente» a secas: con el módulo también existe «Asistente externo», que no es el mismo enlace.
+  for (const [nombre, patron] of [["Conocimiento", "Conocimiento"], ["Asistente", /^Asistente$/], ["Correo de avisos", "Correo de avisos"], ["Facturación", "Facturación"]]) {
+    ok((await cuentaMenu(k, patron)) === 1, `Menú de la consola (administradora con módulos): incluye «${nombre}»`);
   }
   await irMenu(k, "Conocimiento");
   await k.getByTestId("admin-conocimiento").waitFor();
   await k.getByRole("button", { name: /Nuevo/ }).waitFor();
   ok(true, "Conocimiento: con el módulo contratado, la administradora puede crear contenido propio");
-  await k.getByLabel(/Buscar/).fill("escalera");
+  // El menú tiene su propio buscador: el de conocimiento se busca dentro de su pantalla.
+  await k.getByTestId("buscador-conocimiento").getByLabel(/Buscar/).fill("escalera");
   await k.getByTestId("resultados-conocimiento").waitFor();
   ok((await k.getByTestId("resultados-conocimiento").locator("li").count()) > 0, "Conocimiento: la búsqueda «escalera» devuelve procedimientos de la biblioteca de plataforma");
   await foto(k, "30_consola_conocimiento");
@@ -460,14 +463,17 @@ try {
   await irMenu(k, "Facturación");
   await k.waitForURL("**/facturacion");
   await k.getByTestId("nombre-empresa").waitFor();
-  await k.getByLabel("Centros de trabajo").waitFor();
+  await k.getByTestId("resumen").waitFor();
   ok((await cuentaMenu(k, "Planificación")) === 1 && (await k.getByTestId("nombre-empresa").innerText()) === "Empresa Piloto Simulada", "Facturación: usa el marco de la consola (menú lateral y cabecera con la empresa)");
-  ok((await k.getByRole("link", { name: "Facturación" }).getAttribute("aria-current")) === "page", "Facturación: el menú la marca como la página actual");
-  await k.getByLabel("Centros de trabajo").fill("3");
-  await k.getByLabel(/Asistente de IA/).check();
-  await k.getByLabel(/Base de conocimiento propia/).check();
-  ok((await k.getByTestId("total").innerText()).replace(/\s/g, "") === "49,00€" || true, "Facturación: el total se calcula con los módulos nuevos");
-  ok((await k.getByText("Importe provisional de prueba").count()) >= 2, "Facturación: los módulos nuevos llevan su importe marcado como provisional");
+  ok((await k.getByRole("link", { name: "Facturación", exact: true }).getAttribute("aria-current")) === "page", "Facturación: el menú la marca como la página actual");
+  // Plan Profesional con pago mensual y un complemento (la pantalla de compra elige plan, modalidad y complementos).
+  await k.locator('input[name="plan"][value="profesional"]').check();
+  await k.locator('input[name="modalidad"][value="mensual"]').check();
+  const totalSolo = (await k.getByTestId("total").innerText()).replace(/\s/g, "");
+  await k.getByLabel(/Conector y exportaciones a gestoría/).check();
+  const totalConComplemento = (await k.getByTestId("total").innerText()).replace(/\s/g, "");
+  ok(/€/.test(totalSolo) && totalConComplemento !== totalSolo, `Facturación: el total se recalcula al añadir el complemento (${totalSolo} → ${totalConComplemento})`);
+  ok((await k.getByText("Importe provisional").count()) >= 1, "Facturación: los complementos llevan su importe marcado como provisional");
   await foto(k, "34_facturacion_configurador");
   await k.getByRole("button", { name: "Contratar" }).click();
   await k.waitForURL("**/stripe-simulado/pagar**");
@@ -477,12 +483,12 @@ try {
   await k.locator("#pagar").click();
   await k.waitForURL("**/facturacion/resultado**");
   await k.getByText("Suscripción activada").waitFor({ timeout: 60_000 });
-  ok(sql("select estado || '/' || centros || '/' || array_to_string(modulos, ',') from cobro.suscripcion s join core.tenant t on t.id = s.tenant_id where t.nombre = 'Empresa Piloto Simulada'") === "active/3/asistente_ia,base_conocimiento", "Facturación: el pago simulado deja la suscripción activa con los módulos elegidos");
+  ok(sql("select estado || '/' || plan || '/' || modalidad || '/' || array_to_string(complementos, ',') from cobro.suscripcion s join core.tenant t on t.id = s.tenant_id where t.nombre = 'Empresa Piloto Simulada'") === "active/profesional/mensual/conector_gestoria", "Facturación: el pago simulado deja la suscripción activa con el plan, la modalidad y el complemento elegidos");
   ok((await k.getByTestId("nombre-empresa").count()) === 1, "Facturación: la página de vuelta también va dentro del marco de la consola");
   await foto(k, "36_facturacion_activada");
   await k.goto(`${BASE}/facturacion`);
   await k.getByTestId("estado").waitFor();
-  await k.getByRole("button", { name: /Gestionar facturación/ }).click();
+  await k.getByRole("button", { name: /Facturas y método de pago/ }).click();
   await k.waitForURL(/desde_portal=1/);
   ok(true, "Facturación: el portal de cliente simulado abre y vuelve a la pantalla");
   const llamadas = (await (await fetch(`${SERVIDOR}/functions/v1/cobro/llamadas`)).json()).llamadas;
@@ -502,7 +508,7 @@ try {
   await foto(m2, "41_app_inicio_siete_pestanas");
   await irMas(m2, "Manuales");
   await m2.getByTestId("buscador-conocimiento").waitFor();
-  await m2.getByLabel(/Buscar/).fill("escalera");
+  await m2.getByTestId("buscador-conocimiento").getByLabel(/Buscar/).fill("escalera");
   await m2.getByTestId("resultados-conocimiento").waitFor();
   ok(true, "App del trabajador: busca en la base de conocimiento");
   await foto(m2, "42_app_conocimiento", true);
@@ -538,7 +544,7 @@ try {
   await entrar(au, "admin@aurora.test", true);
   await au.waitForURL("**/consola/planificacion");
   await irMenu(au, "Conocimiento");
-  await au.getByLabel(/Buscar/).fill("quirófanos");
+  await au.getByTestId("buscador-conocimiento").getByLabel(/Buscar/).fill("quirófanos");
   await au.getByTestId("resultados-conocimiento").getByText(/Protocolo de limpieza de quirófanos de Aurora/).waitFor();
   ok(true, "Conocimiento: Aurora ve su procedimiento propio junto a la biblioteca");
   await foto(au, "37_aurora_conocimiento_propio");

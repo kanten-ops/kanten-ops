@@ -24,9 +24,10 @@ import { useSesionLista } from "@/lib/sesion";
 import { fechaLocal } from "@/lib/tiempo";
 import { ROTULO_TIPO } from "@/pausas/textos";
 import { ROTULO_ALERTA } from "@/rondas/textos";
-import { grupoApi, sondearAdministradorDeGrupo } from "@/grupo/api";
+import { grupoApi, sondearOrganizacion } from "@/grupo/api";
 import { UMBRAL_PRIVACIDAD, detalleEmpresa, empresaEnFoco, horasTexto, mensajeGrupo, periodoPorDefecto, sumaPorTipo, totalesGrupo, validarPeriodo } from "@/grupo/logica";
-import type { FilaEmpresa, FilaFacturacion, FilaTotal, ResumenEmpresa } from "@/grupo/tipos";
+import type { AdministradorGrupo, FilaEmpresa, FilaFacturacion, FilaTotal, OrganizacionGrupo, ResumenEmpresa } from "@/grupo/tipos";
+import AuditoriaGrupo from "./AuditoriaGrupo";
 import FacturacionGrupo from "./FacturacionGrupo";
 import GestionGrupo from "./GestionGrupo";
 import { TACTIL } from "./comun";
@@ -35,7 +36,7 @@ const CLAVE_FOCO = "ops.grupo.empresa-en-foco";
 const rotuloIncidencia = (t: string) => (ROTULO_TIPO as Record<string, string>)[t] ?? t;
 const rotuloAlerta = (t: string) => ROTULO_ALERTA[t] ?? t;
 
-interface Datos { filas: FilaEmpresa[]; resumen: ResumenEmpresa[]; facturas: FilaFacturacion[]; totales: FilaTotal[] }
+interface Datos { organizacion: OrganizacionGrupo; filas: FilaEmpresa[]; resumen: ResumenEmpresa[]; facturas: FilaFacturacion[]; totales: FilaTotal[]; administradores: AdministradorGrupo[] }
 
 export default function VistaGrupo() {
   const { cliente } = useSesionLista();
@@ -43,20 +44,24 @@ export default function VistaGrupo() {
   const [esAdmin, setEsAdmin] = useState<boolean | null>(null);
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
-  const [periodoInicial] = useState(() => periodoPorDefecto(fechaLocal(new Date().toISOString(), "Europe/Madrid")));
+  const [hoy] = useState(() => fechaLocal(new Date().toISOString(), "Europe/Madrid"));
+  const [periodoInicial] = useState(() => periodoPorDefecto(hoy));
   const [periodo, setPeriodo] = useState(periodoInicial);
   const [foco, setFoco] = useState<string | null>(null);
-  const problema = validarPeriodo(periodo.desde, periodo.hasta);
+  const problema = validarPeriodo(periodo.desde, periodo.hasta, hoy);
 
   const cargar = useCallback(async (p: { desde: string; hasta: string }) => {
-    if (validarPeriodo(p.desde, p.hasta)) return;
+    if (validarPeriodo(p.desde, p.hasta, hoy)) return;
     setCargando(true);
     try {
-      const sondeo = await sondearAdministradorDeGrupo(cliente);
+      // La organización la da api.grupo_mi_organizacion: solo contesta a un administrador de grupo con segundo factor.
+      const sondeo = await sondearOrganizacion(cliente);
       setEsAdmin(sondeo.es);
-      if (!sondeo.es) { setCargando(false); return; }
-      const [resumen, facturas, totales] = await Promise.all([grupoApi.resumen(cliente, p.desde, p.hasta), grupoApi.facturacion(cliente), grupoApi.totales(cliente)]);
-      setDatos({ filas: sondeo.filas, resumen, facturas, totales });
+      if (!sondeo.es || !sondeo.organizacion) { setCargando(false); return; }
+      const [filas, resumen, facturas, totales, administradores] = await Promise.all([
+        grupoApi.empresas(cliente), grupoApi.resumen(cliente, p.desde, p.hasta), grupoApi.facturacion(cliente), grupoApi.totales(cliente), grupoApi.administradores(cliente),
+      ]);
+      setDatos({ organizacion: sondeo.organizacion, filas, resumen, facturas, totales, administradores });
       let guardada: string | null = null;
       try { guardada = localStorage.getItem(CLAVE_FOCO); } catch { /* sin almacenamiento: no pasa nada */ }
       setFoco((actual) => empresaEnFoco(actual ?? guardada, resumen));
@@ -67,7 +72,7 @@ export default function VistaGrupo() {
     } finally {
       setCargando(false);
     }
-  }, [cliente]);
+  }, [cliente, hoy]);
   const cargaInicial = useCallback(() => cargar(periodoInicial), [cargar, periodoInicial]);
   useCargaDiferida(cargaInicial);
 
@@ -107,6 +112,7 @@ export default function VistaGrupo() {
         <h1 className="mr-auto text-[22px] font-bold">Vista de grupo</h1>
         <Badge variant="outline"><ShieldCheckIcon /> Solo cifras agregadas</Badge>
       </div>
+      {datos ? <Organizacion o={datos.organizacion} /> : null}
 
       <form className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); void cargar(periodo); }} aria-label="Periodo y empresa en foco">
         <div className="flex flex-col gap-1.5"><Label htmlFor="g-desde">Desde</Label><Input id="g-desde" type="date" value={periodo.desde} onChange={(e) => setPeriodo({ ...periodo, desde: e.target.value })} className={`${TACTIL} w-auto`} /></div>
@@ -132,6 +138,7 @@ export default function VistaGrupo() {
             <TabsTrigger value="facturacion" className={TACTIL}>Facturación</TabsTrigger>
             <TabsTrigger value="empresas" className={TACTIL}>Empresas</TabsTrigger>
             <TabsTrigger value="administradores" className={TACTIL}>Administradores</TabsTrigger>
+            <TabsTrigger value="auditoria" className={TACTIL}>Auditoría</TabsTrigger>
           </TabsList>
 
           <TabsContent value="resumen" className="flex flex-col gap-4" data-testid="pestana-resumen">
@@ -164,15 +171,45 @@ export default function VistaGrupo() {
           </TabsContent>
 
           <TabsContent value="empresas" className="flex flex-col gap-4" data-testid="pestana-empresas">
-            <GestionGrupo seccion="empresas" filas={datos.filas} onCambio={() => cargar(periodo)} />
+            <GestionGrupo seccion="empresas" filas={datos.filas} administradores={datos.administradores} onCambio={() => cargar(periodo)} />
           </TabsContent>
 
           <TabsContent value="administradores" className="flex flex-col gap-4" data-testid="pestana-administradores">
-            <GestionGrupo seccion="administradores" filas={datos.filas} onCambio={() => cargar(periodo)} />
+            <GestionGrupo seccion="administradores" filas={datos.filas} administradores={datos.administradores} onCambio={() => cargar(periodo)} />
+          </TabsContent>
+
+          <TabsContent value="auditoria" className="flex flex-col gap-4" data-testid="pestana-auditoria">
+            <AuditoriaGrupo />
           </TabsContent>
         </Tabs>
       ) : null}
     </div>
+  );
+}
+
+function Organizacion({ o }: { o: OrganizacionGrupo }) {
+  return (
+    <Card data-testid="organizacion-grupo">
+      <CardHeader>
+        <CardTitle>{o.nombre}</CardTitle>
+        <CardDescription>
+          {o.empresa_fundadora ? `Fundada por ${o.empresa_fundadora}. ` : ""}Texto de consentimiento {o.consentimiento_vigente}. Cada empresa decide si entra y puede salir cuando quiera.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3">
+        <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-4">
+          <div><dt className="text-[13px] text-muted-foreground">Empresas activas</dt><dd className="m-0 font-semibold tabular-nums" data-testid="org-empresas-activas">{o.empresas_activas}</dd></div>
+          <div><dt className="text-[13px] text-muted-foreground">Invitaciones pendientes</dt><dd className="m-0 font-semibold tabular-nums">{o.invitaciones_pendientes}</dd></div>
+          <div><dt className="text-[13px] text-muted-foreground">Administradores</dt><dd className="m-0 font-semibold tabular-nums" data-testid="org-administradores">{o.administradores}</dd></div>
+          <div><dt className="text-[13px] text-muted-foreground">Invitaciones de administrador</dt><dd className="m-0 font-semibold tabular-nums">{o.invitaciones_administrador_pendientes}</dd></div>
+        </dl>
+        <details>
+          <summary className="min-h-11 cursor-pointer py-2 text-[14px] font-medium">Qué datos recibe el grupo de cada empresa</summary>
+          <ul className="m-0 list-disc pl-5 text-[14px]" data-testid="datos-compartidos">{o.datos_compartidos.map((d) => <li key={d}>{d}</li>)}</ul>
+          <p className="mt-2 text-[13px] text-muted-foreground">Con menos de {o.umbral_privacidad} personas, las horas, las incidencias y las alertas no se muestran.</p>
+        </details>
+      </CardContent>
+    </Card>
   );
 }
 

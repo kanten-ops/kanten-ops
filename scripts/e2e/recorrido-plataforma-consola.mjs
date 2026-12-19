@@ -2,10 +2,10 @@
 // Recorrido de extremo a extremo (Chromium con Playwright) de la consola del superadministrador contra el entorno de demostración de
 // scripts/e2e/arrancar.sh (cuenta plataforma@ops-demo.test con segundo factor). Datos sintéticos.
 // Comprueba: llega a la lista de empresas, da de alta una empresa nueva con la referencia de un contrato, una referencia repetida se
-// rechaza, las pantallas de soporte y auditoría explican lo que todavía no ofrece el servidor sin inventar datos, y la consola de una
-// empresa sigue cerrada para la plataforma sin una sesión de soporte. El alta deja filas en tablas de solo inserción: para repetirlo
-// hay que volver a levantar el entorno. ESTADO: escrito contra los textos y los data-testid de las pantallas; NO se ha podido
-// ejecutar donde se construyó (sin Playwright ni PostgREST). Hasta que se ejecute, nada de esto cuenta como probado.
+// rechaza, la búsqueda de cuenta por correo rellena el alta sin enseñar datos de la cuenta, la lista da el plan y el estado de todas las
+// empresas, el administrador de una empresa abre una sesión de soporte (con segundo factor, motivo y ticket) y la plataforma ve su
+// resumen y la cierra, la auditoría registra todo eso, y la consola de una empresa sigue cerrada para la plataforma sin una sesión
+// de soporte. El alta deja filas en tablas de solo inserción: para repetirlo hay que volver a levantar el entorno.
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -27,6 +27,16 @@ const foto = (page, nombre) => page.screenshot({ path: join(SALIDA, `${nombre}.p
 const CUENTA_1 = "2c9e4a10-7b1d-4f3a-8e55-0a1b2c3d4e51";
 const CUENTA_2 = "2c9e4a10-7b1d-4f3a-8e55-0a1b2c3d4e52";
 sql(`insert into auth.users (id, email) values ('${CUENTA_1}', 'nuevo1@alta.test'), ('${CUENTA_2}', 'nuevo2@alta.test') on conflict (id) do nothing`);
+async function entrarEmpresa(page, correo) {
+  await page.goto(`${BASE}/acceso`);
+  await page.getByLabel("Correo electrónico").fill(correo);
+  await page.getByLabel("Contraseña").fill("Prueba-2026!");
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await page.getByLabel("Código").waitFor(); await page.getByLabel("Código").fill(totp(TOTP_ADMIN_A)); await page.getByRole("button", { name: "Verificar" }).click();
+  await page.waitForURL(/\/consola/, { timeout: 60000 });
+}
+sql(`update auth.users set email_confirmed_at = now() where email in ('nuevo1@alta.test', 'nuevo2@alta.test', 'admin@piloto.test')`);
+const SUPER_ID = sql("select id from auth.users where email = 'plataforma@ops-demo.test'");
 const REF = `contrato-e2e-${Date.now()}`;
 
 const nav = await chromium.launch();
@@ -47,6 +57,13 @@ try {
   const antes = Number(sql("select count(*) from core.tenant"));
   ok((await p.getByTestId("total-empresas").innerText()) === String(antes), `Lista: muestra las ${antes} empresas de la base`);
   ok(await p.getByRole("navigation", { name: "Plataforma" }).getByRole("link", { name: "Soporte" }).isVisible(), "Menú: Empresas, Soporte y Auditoría están en la plataforma");
+  const conPlan = Number(sql("select count(*) from cobro.plan_tenant"));
+  const sinPlanEsperadas = antes - conPlan;
+  const textoSin = (await p.getByTestId("sin-datos-de-plan").count()) ? await p.getByTestId("sin-datos-de-plan").innerText() : "";
+  ok(sinPlanEsperadas === 0 ? textoSin === "" : textoSin.startsWith(String(sinPlanEsperadas)), `Lista: el plan y el estado son de todas las empresas (${conPlan} con plan, ${sinPlanEsperadas} sin fila de plan)`);
+  const planes = sql("select string_agg(distinct plan, ',') from cobro.plan_tenant");
+  const cabecera = await p.getByTestId("tabla-empresas").innerText();
+  ok(planes.split(",").every((x) => x === "" || cabecera.toLowerCase().includes(x.slice(0, 4))), `Lista: la tabla enseña el plan de las empresas de pago y no solo las del plan Gratis (${planes})`);
   await foto(p, "01_empresas");
 
   // 2. Alta
@@ -55,7 +72,19 @@ try {
   ok((await p.getByRole("alert").count()) >= 4, "Alta: un formulario vacío señala cada campo que falta y no envía nada");
   ok(Number(sql("select count(*) from core.tenant")) === antes, "Alta: no se creó ninguna empresa con el formulario vacío");
   await p.getByLabel("Nombre de la empresa").fill("Empresa de Alta E2E (ejemplo)");
-  await p.getByLabel("Cuenta del administrador").fill(CUENTA_1);
+  await p.getByLabel("Correo para buscar la cuenta").fill("nadie@no-existe.test");
+  await p.getByTestId("buscar-cuenta-boton").click();
+  await p.getByTestId("resultado-cuenta").getByText(/No hay ninguna cuenta con ese correo/).waitFor({ timeout: 30000 });
+  await p.getByLabel("Correo para buscar la cuenta").fill("admin@piloto.test");
+  await p.getByTestId("buscar-cuenta-boton").click();
+  await p.getByTestId("resultado-cuenta").getByText(/ya tiene un rol/).waitFor({ timeout: 30000 });
+  ok(await p.getByLabel("Cuenta del administrador", { exact: true }).inputValue() === "", "Buscar cuenta: una cuenta con rol no rellena el identificador");
+  await p.getByLabel("Correo para buscar la cuenta").fill("nuevo1@alta.test");
+  await p.getByTestId("buscar-cuenta-boton").click();
+  await p.getByTestId("resultado-cuenta").getByText(/libre para el alta/).waitFor({ timeout: 30000 });
+  ok(await p.getByLabel("Cuenta del administrador", { exact: true }).inputValue() === CUENTA_1, "Buscar cuenta: una cuenta libre rellena su identificador en el alta");
+  ok(Number(sql("select count(*) from plataforma.busqueda_cuenta")) === 3, "Buscar cuenta: cada búsqueda queda anotada (con huella del correo, no el correo)");
+  ok(sql("select count(*) from plataforma.busqueda_cuenta where encode(huella, 'escape') like '%@%'") === "0", "Buscar cuenta: el registro no guarda el correo");
   await p.getByLabel("Versión de las condiciones").fill("v1-e2e");
   await p.getByLabel("Referencia del contrato o pedido").fill(REF);
   await p.getByLabel("Identificador fiscal").fill("E2E12345A");
@@ -70,7 +99,7 @@ try {
   // Referencia repetida con otra cuenta libre
   await p.getByTestId("abrir-alta").click();
   await p.getByLabel("Nombre de la empresa").fill("Otra Empresa E2E (ejemplo)");
-  await p.getByLabel("Cuenta del administrador").fill(CUENTA_2);
+  await p.getByLabel("Cuenta del administrador", { exact: true }).fill(CUENTA_2);
   await p.getByLabel("Versión de las condiciones").fill("v1-e2e");
   await p.getByLabel("Referencia del contrato o pedido").fill(REF);
   await p.getByLabel("Identificador fiscal").fill("E2E54321B");
@@ -79,16 +108,62 @@ try {
   ok(Number(sql("select count(*) from core.tenant")) === antes + 1, "Alta: una referencia repetida se rechaza y no crea nada");
   await p.keyboard.press("Escape");
 
-  // 3. Soporte y auditoría: lo que no existe se dice, no se inventa
+  // 3. Soporte: el administrador de una empresa abre una sesión; la plataforma la ve, pide el resumen y la cierra
   await p.goto(`${BASE}/plataforma/soporte`);
   await p.getByTestId("regla-soporte").waitFor({ timeout: 30000 });
   ok((await p.getByTestId("regla-soporte").innerText()).includes("Sin una sesión de soporte abierta"), "Soporte: la regla de acceso está a la vista");
-  ok((await p.getByTestId("funcion-pendiente").count()) + (await p.getByTestId("sin-sesiones").count()) >= 1, "Soporte: dice que no hay sesiones o que el servidor aún no las ofrece");
-  await foto(p, "03_soporte");
+  await p.getByTestId("sin-sesiones").waitFor({ timeout: 30000 });
+  ok(true, "Soporte: sin sesiones abiertas por ninguna empresa, lo dice");
+  const AGENTE = await p.getByTestId("id-agente").innerText();
+  ok(AGENTE === SUPER_ID, "Soporte: enseña el identificador del agente para dárselo a la empresa");
+  await foto(p, "03_soporte_sin_sesiones");
+  const ce = await nav.newContext({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 2, locale: "es-ES", timezoneId: "Europe/Madrid", reducedMotion: "reduce" });
+  const e = await ce.newPage();
+  await entrarEmpresa(e, "admin@talleres.test");
+  await e.goto(`${BASE}/consola/soporte`);
+  await e.getByTestId("abrir-sesion-soporte").waitFor({ timeout: 30000 });
+  await e.getByTestId("abrir-sesion-enviar").click();
+  ok((await e.getByRole("alert").count()) >= 3, "Soporte (empresa): un formulario vacío señala lo que falta y no abre nada");
+  ok(sql("select count(*) from core.sesion_soporte") === "0", "Soporte (empresa): no se abrió ninguna sesión con el formulario vacío");
+  await e.getByLabel("Identificador del agente de soporte").fill(CUENTA_2);
+  await e.getByLabel("Ticket").fill("SOP-E2E-1");
+  await e.getByLabel("Motivo").fill("Revisar una importación de personas que falló");
+  await e.getByTestId("abrir-sesion-enviar").click();
+  await e.getByText(/Ese identificador no es el de un agente de soporte/).waitFor({ timeout: 30000 });
+  ok(sql("select count(*) from core.sesion_soporte") === "0", "Soporte (empresa): un agente que no es de la plataforma se rechaza");
+  await e.getByLabel("Identificador del agente de soporte").fill(AGENTE);
+  await e.getByLabel("Duración").selectOption("3");
+  await e.getByTestId("abrir-sesion-enviar").click();
+  await e.getByTestId("aviso-soporte").waitFor({ timeout: 30000 });
+  ok(sql("select count(*) from core.sesion_soporte where ticket = 'SOP-E2E-1' and fin - inicio = interval '3 hours'") === "1", "Soporte (empresa): la sesión se abre con el ticket, el motivo y la duración elegida");
+  ok(sql("select count(*) from ledger.auditoria_admin where accion = 'soporte.abrir'") === "1", "Soporte (empresa): la apertura queda en la cadena de auditoría de la empresa");
+  ok(await e.getByTestId("sesion-abierta").first().getAttribute("data-estado") === "abierta", "Soporte (empresa): la sesión aparece abierta con su botón de cerrar");
+  await foto(e, "03a_empresa_sesion_abierta");
+  await p.reload();
+  await p.getByTestId("sesion-soporte").first().waitFor({ timeout: 30000 });
+  ok((await p.getByTestId("sesion-soporte").first().getAttribute("data-estado")) === "abierta", "Soporte: la plataforma ve la sesión abierta por la empresa");
+  await p.getByTestId("ver-resumen-soporte").click();
+  await p.getByTestId("resumen-soporte").waitFor({ timeout: 30000 });
+  const resumen = await p.getByTestId("resumen-soporte").innerText();
+  ok(resumen.includes("Talleres Norte") && /Trabajadores activos/.test(resumen), "Soporte: con la sesión abierta, el resumen de la empresa (sin personas)");
+  ok(sql("select count(*) from ledger.auditoria_admin where accion = 'soporte.leer'") === "1", "Soporte: la lectura queda en la cadena de la empresa");
+  await foto(p, "03_soporte_resumen");
+  // La empresa cierra su sesión y la plataforma ya no puede pedir nada
+  await e.getByTestId("cerrar-sesion").click();
+  await e.getByText("Sesión cerrada. La plataforma ya no ve los datos de tu empresa.").waitFor({ timeout: 30000 });
+  ok(sql("select count(*) from core.sesion_soporte_cierre") === "1", "Soporte (empresa): cerrar la sesión deja su cierre registrado");
+  await foto(e, "03b_empresa_sesion_cerrada");
+  await p.reload();
+  await p.getByTestId("sesion-soporte").first().waitFor({ timeout: 30000 });
+  ok((await p.getByTestId("sesion-soporte").first().getAttribute("data-estado")) === "cerrada" && await p.getByTestId("ver-resumen-soporte").isDisabled(), "Soporte: con la sesión cerrada, la plataforma ya no puede pedir el resumen");
+  await ce.close();
+
+  // 3b. Auditoría: lo anterior queda registrado
   await p.goto(`${BASE}/plataforma/auditoria`);
-  await p.getByTestId("plataforma-auditoria").waitFor({ timeout: 30000 });
-  await p.waitForTimeout(1500);
-  ok((await p.getByTestId("funcion-pendiente").count()) + (await p.getByTestId("tabla-auditoria").count()) >= 1, "Auditoría: muestra el registro o dice que el servidor aún no lo ofrece");
+  await p.getByTestId("tabla-auditoria").waitFor({ timeout: 30000 });
+  const auditoria = await p.getByTestId("tabla-auditoria").innerText();
+  ok(/Sesión de soporte abierta/.test(auditoria) && /Lectura con sesión de soporte/.test(auditoria) && /Sesión de soporte cerrada/.test(auditoria) && /Alta de empresa/.test(auditoria), "Auditoría: aparecen el alta, la apertura, la lectura y el cierre de soporte");
+  ok(!auditoria.includes("@"), "Auditoría: sin correos ni datos de negocio, solo autor seudonimizado");
   await foto(p, "04_auditoria");
 
   // 4. Sin sesión de soporte no hay acceso a datos de una empresa

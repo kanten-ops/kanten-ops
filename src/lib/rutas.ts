@@ -12,6 +12,8 @@ export function destinoPorRol(rol: Rol | null | undefined): string {
       return "/consola/planificacion";
     case "superadmin":
       return "/plataforma/empresas";
+    case "admin_grupo":
+      return "/grupo";
     default:
       return "/acceso";
   }
@@ -21,6 +23,8 @@ export function destinoPorRol(rol: Rol | null | undefined): string {
 export function puedeEntrar(zona: "consola" | "app" | "plataforma" | "grupo", rol: Rol | null | undefined, tieneFicha: boolean): boolean {
   if (zona === "plataforma") return rol === "superadmin";
   if (!rol || rol === "superadmin") return false;
+  // La cuenta que solo administra un grupo no tiene empresa: ve su zona y nada más.
+  if (rol === "admin_grupo") return zona === "grupo";
   // El grupo es de una cuenta de empresa; que administre uno lo decide la base (api.grupo_*), no esta lista.
   if (zona === "grupo") return true;
   if (zona === "consola") return rol !== "operario";
@@ -28,4 +32,4 @@ export function puedeEntrar(zona: "consola" | "app" | "plataforma" | "grupo", ro
 }
 
 /** El administrador del cliente y el de la plataforma deben tener segundo factor para administrar (RLS y funciones lo exigen). */
-export const exigeSegundoFactor = (rol: Rol | null | undefined): boolean => rol === "admin_tenant" || rol === "superadmin";
+export const exigeSegundoFactor = (rol: Rol | null | undefined): boolean => rol === "admin_tenant" || rol === "superadmin" || rol === "admin_grupo";

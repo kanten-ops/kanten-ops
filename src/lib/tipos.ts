@@ -1,7 +1,11 @@
 // Tipos de lo que devuelve el esquema api (supabase/migrations/20261217000100_planificacion_equipos_y_api.sql).
 // Si la migración cambia, hay que cambiar esto: es una copia a mano, sin generador de tipos.
 
-export type Rol = "operario" | "supervisor" | "dispatcher" | "admin_tenant" | "superadmin";
+/**
+ * «admin_grupo» es la cuenta que solo administra un grupo de empresas: no tiene rol en ninguna empresa, su token no lleva empresa ni rol y
+ * su perfil sale de api.grupo_perfil. Solo entra en la zona /grupo.
+ */
+export type Rol = "operario" | "supervisor" | "dispatcher" | "admin_tenant" | "superadmin" | "admin_grupo";
 
 export interface SedePerfil {
   id: string;
@@ -30,6 +34,8 @@ export interface Perfil {
   sedes: SedePerfil[];
   trabajadores: TrabajadorPerfil[];
   modulos: string[];
+  /** Solo con el rol admin_grupo: la organización que administra (con segundo factor). */
+  organizacion?: { id: string; nombre: string } | null;
 }
 
 export interface Trabajador {

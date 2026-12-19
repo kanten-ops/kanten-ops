@@ -2,9 +2,10 @@
 
 // Soporte: sesiones de soporte de la persona que administra la plataforma. Sin una sesión abierta no hay petición de datos de ninguna
 // empresa: la sesión la abre el administrador de la empresa, con motivo, ticket y un máximo de 8 horas, y se cierra sola o antes.
-// Aquí solo se ve el resumen de una empresa con sesión abierta; el servidor vuelve a comprobar la sesión en cada llamada.
+// Aquí solo se ve el resumen de una empresa con sesión abierta (api.soporte_resumen); el servidor vuelve a comprobar la sesión en cada
+// llamada y anota cada lectura en el registro de la empresa. El agente puede cerrar su propia sesión antes de que caduque.
 import { useCallback, useMemo, useState } from "react";
-import { LifeBuoyIcon } from "lucide-react";
+import { LifeBuoyIcon, XIcon } from "lucide-react";
 import Alerta from "@/componentes/ui/Alerta";
 import { Badge } from "@/componentes/ui/shadcn/badge";
 import { Button } from "@/componentes/ui/shadcn/button";
@@ -16,23 +17,22 @@ import { useSesionLista } from "@/lib/sesion";
 import { ROTULO_SESION, cuando, estadoSesion, mensajePlataforma, minutosRestantes, ordenarSesiones, puedePedirDatos } from "@/superadmin/logica";
 import { superadminApi } from "@/superadmin/api";
 import type { ResumenSoporte, SesionSoporte } from "@/superadmin/tipos";
-import { FuncionPendiente, TACTIL } from "./comun";
+import { TACTIL } from "./comun";
 
 export default function SoporteSuperadmin() {
-  const { cliente } = useSesionLista();
+  const { cliente, perfil } = useSesionLista();
   const ahora = useAhora() || 1;
   const [sesiones, setSesiones] = useState<SesionSoporte[] | null>(null);
-  const [ausente, setAusente] = useState(false);
   const [error, setError] = useState("");
-  const [abierta, setAbierta] = useState<{ sesion: SesionSoporte; resumen: ResumenSoporte | null; ausente: boolean } | null>(null);
+  const [aviso, setAviso] = useState("");
+  const [abierta, setAbierta] = useState<{ sesion: SesionSoporte; resumen: ResumenSoporte } | null>(null);
   const [pidiendo, setPidiendo] = useState<string | null>(null);
 
   const cargar = useCallback(async () => {
     try {
-      const r = await superadminApi.sesionesSoporte(cliente);
-      if (r.ok) { setSesiones(r.datos); setAusente(false); } else { setSesiones([]); setAusente(true); }
+      setSesiones(await superadminApi.sesionesSoporte(cliente));
       setError("");
-    } catch (e) { setError(aErrorApi(e).message); setSesiones((x) => x ?? []); }
+    } catch (e) { const x = aErrorApi(e); setError(mensajePlataforma(x.codigo, x.detalle, x.message)); setSesiones((v) => v ?? []); }
   }, [cliente]);
   useCargaDiferida(cargar);
 
@@ -41,14 +41,26 @@ export default function SoporteSuperadmin() {
   async function verResumen(s: SesionSoporte) {
     // La interfaz no pide nada si la sesión no está abierta: el servidor lo comprobaría igual, pero así ni se intenta.
     if (!puedePedirDatos(s, ahora)) return;
-    setPidiendo(s.id); setError("");
+    setPidiendo(s.id); setError(""); setAviso("");
     try {
-      const r = await superadminApi.resumenSoporte(cliente, s.id);
-      setAbierta({ sesion: s, resumen: r.ok ? r.datos : null, ausente: !r.ok });
+      setAbierta({ sesion: s, resumen: await superadminApi.resumenSoporte(cliente, s.id) });
     } catch (e) {
       const x = aErrorApi(e);
       setError(mensajePlataforma(x.codigo, x.detalle, x.message));
       setAbierta(null);
+    } finally { setPidiendo(null); }
+  }
+
+  async function cerrar(s: SesionSoporte) {
+    setPidiendo(s.id); setError(""); setAviso("");
+    try {
+      const r = await superadminApi.cerrarSesionSoporte(cliente, s.id);
+      setAviso(r.estado === "cerrada" ? "Sesión cerrada. Ya no se pueden pedir datos de esa empresa." : r.estado === "caducada" ? "La sesión ya había caducado." : "La sesión ya estaba cerrada.");
+      if (abierta?.sesion.id === s.id) setAbierta(null);
+      await cargar();
+    } catch (e) {
+      const x = aErrorApi(e);
+      setError(mensajePlataforma(x.codigo, x.detalle, x.message));
     } finally { setPidiendo(null); }
   }
 
@@ -59,10 +71,11 @@ export default function SoporteSuperadmin() {
         <Button variant="outline" className={TACTIL} onClick={() => void cargar()}>Actualizar</Button>
       </div>
       <Alerta tipo="info"><span data-testid="regla-soporte">Sin una sesión de soporte abierta, la plataforma no ve los datos de ninguna empresa. La abre el administrador de la empresa, indicando un motivo y un ticket, y dura como máximo 8 horas. Cada acceso queda en el registro de la empresa.</span></Alerta>
+      <p className="text-[14px] text-muted-foreground">Para que una empresa te abra una sesión, dale tu identificador de agente: <code className="break-all" data-testid="id-agente">{perfil.usuario}</code></p>
       {error ? <Alerta tipo="error">{error}</Alerta> : null}
+      {aviso ? <Alerta tipo="ok">{aviso}</Alerta> : null}
       {sesiones === null && !error ? <p role="status" className="text-muted-foreground">Cargando…</p> : null}
-      {ausente ? <FuncionPendiente funcion="api.soporte_sesiones" queHace="lista las sesiones de soporte abiertas, caducadas y cerradas para esta cuenta" /> : null}
-      {sesiones !== null && !ausente ? (
+      {sesiones !== null ? (
         <Card data-testid="sesiones-soporte">
           <CardHeader><CardTitle>Sesiones de soporte</CardTitle><CardDescription>Las abiertas primero. Solo una sesión abierta permite pedir el resumen de la empresa.</CardDescription></CardHeader>
           <CardContent>
@@ -79,6 +92,7 @@ export default function SoporteSuperadmin() {
                         {e === "abierta" ? <span className="text-[13px] text-muted-foreground tabular-nums">Quedan {minutosRestantes(s, ahora)} min</span> : null}
                         <span className="flex-1" />
                         <Button className={TACTIL} variant="outline" disabled={!puede || pidiendo !== null} onClick={() => void verResumen(s)} data-testid="ver-resumen-soporte" aria-describedby={puede ? undefined : `sin-acceso-${s.id}`}><LifeBuoyIcon /> Ver resumen de la empresa</Button>
+                        {puede ? <Button className={TACTIL} variant="outline" disabled={pidiendo !== null} onClick={() => void cerrar(s)} data-testid="cerrar-sesion-soporte"><XIcon /> Cerrar sesión</Button> : null}
                       </div>
                       <p className="text-[13px] text-muted-foreground">Ticket {s.ticket} · {s.motivo}</p>
                       <p className="text-[13px] text-muted-foreground">Desde {cuando(s.inicio)} hasta {cuando(s.fin)}{s.cerrada_en ? ` · cerrada el ${cuando(s.cerrada_en)}` : ""}</p>
@@ -91,8 +105,7 @@ export default function SoporteSuperadmin() {
           </CardContent>
         </Card>
       ) : null}
-      {abierta?.ausente ? <FuncionPendiente funcion="api.soporte_resumen" queHace="devuelve el resumen de una empresa mientras hay una sesión abierta" /> : null}
-      {abierta?.resumen ? (
+      {abierta ? (
         <Card data-testid="resumen-soporte">
           <CardHeader><CardTitle>{abierta.resumen.empresa}</CardTitle><CardDescription>Resumen con la sesión del ticket {abierta.sesion.ticket}. No incluye datos de personas.</CardDescription></CardHeader>
           <CardContent>

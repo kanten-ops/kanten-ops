@@ -4,24 +4,38 @@
 import { sumarDias } from "../lib/tiempo.ts";
 import type { EstadoPertenencia, FilaEmpresa, FilaFacturacion, FilaTotal, MotivoBaja, ResumenEmpresa } from "./tipos.ts";
 
-/** El servidor rechaza periodos de más de 62 días entre una fecha y otra. */
-export const MAX_DIAS_PERIODO = 62;
+/** El servidor acepta periodos de 7 a 63 días (entre una fecha y la otra, de 6 a 62 días de diferencia). */
+export const MIN_DIAS_PERIODO = 7;
+export const MAX_DIAS_PERIODO = 63;
+/** El periodo no puede empezar antes de 62 días atrás ni acabar después de mañana. */
+export const DIAS_ATRAS_MAX = 62;
 /** Debe coincidir con grupo.umbral_privacidad(). Solo sirve para el texto de ayuda: la supresión la decide el servidor. */
 export const UMBRAL_PRIVACIDAD = 3;
 
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const esUuid = (s: string): boolean => UUID.test(s.trim());
 
 /** Periodo por defecto: los últimos 30 días hasta hoy, ambos incluidos. */
 export const periodoPorDefecto = (hoy: string): { desde: string; hasta: string } => ({ desde: sumarDias(hoy, -29), hasta: hoy });
 
-/** Devuelve el texto del problema o null si el periodo vale. Las fechas llegan como «AAAA-MM-DD». */
-export function validarPeriodo(desde: string, hasta: string): string | null {
+const dias = (a: string, b: string): number => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+
+/**
+ * Devuelve el texto del problema o null si el periodo vale. Las fechas llegan como «AAAA-MM-DD». Con `hoy` también se comprueba que el
+ * periodo no empiece antes de 62 días atrás ni acabe después de mañana, que es lo que rechazaría el servidor.
+ */
+export function validarPeriodo(desde: string, hasta: string, hoy?: string): string | null {
   if (!FECHA.test(desde) || !FECHA.test(hasta)) return "Indica las dos fechas.";
   if (hasta < desde) return "La fecha final no puede ser anterior a la inicial.";
-  if (Date.parse(`${hasta}T00:00:00Z`) - Date.parse(`${desde}T00:00:00Z`) > MAX_DIAS_PERIODO * 86_400_000) return `El periodo no puede pasar de ${MAX_DIAS_PERIODO} días.`;
+  const n = dias(desde, hasta) + 1;
+  if (n < MIN_DIAS_PERIODO) return `El periodo debe durar al menos ${MIN_DIAS_PERIODO} días.`;
+  if (n > MAX_DIAS_PERIODO) return `El periodo no puede pasar de ${MAX_DIAS_PERIODO} días.`;
+  if (hoy && FECHA.test(hoy)) {
+    if (dias(desde, hoy) > DIAS_ATRAS_MAX) return `El periodo no puede empezar antes de ${DIAS_ATRAS_MAX} días atrás.`;
+    if (dias(hoy, hasta) > 1) return "El periodo no puede acabar después de mañana.";
+  }
   return null;
 }
 
@@ -127,6 +141,8 @@ const DETALLES: Record<string, string> = {
   limite_administradores: "Un grupo admite hasta 10 administradores.",
   ultimo_administrador: "No se puede retirar al último administrador del grupo.",
   invitacion_caducada: "La invitación ha caducado. Pide al grupo que envíe otra.",
+  consentimiento_requerido: "Hay que aceptar la versión vigente del texto de consentimiento. Recarga la pantalla y vuelve a intentarlo.",
+  limite_consultas: "Se hicieron demasiadas consultas en la última hora. Espera un poco antes de actualizar otra vez.",
 };
 export function mensajeGrupo(codigo: string | null, detalle: string | null, mensaje: string): string {
   if (detalle && DETALLES[detalle]) return DETALLES[detalle]!;
@@ -151,4 +167,53 @@ export function empresaEnFoco(guardada: string | null, filas: readonly { tenant_
 export function detalleEmpresa(tenantId: string | null, resumen: readonly ResumenEmpresa[], facturas: readonly FilaFacturacion[]): { resumen: ResumenEmpresa | null; factura: FilaFacturacion | null } {
   if (!tenantId) return { resumen: null, factura: null };
   return { resumen: resumen.find((r) => r.tenant_id === tenantId) ?? null, factura: facturas.find((f) => f.tenant_id === tenantId) ?? null };
+}
+
+// ---- Auditoría del grupo -------------------------------------------------------------------------------------------------------
+
+export const ROTULO_ACCION_GRUPO: Record<string, string> = {
+  crear_organizacion: "Se creó la organización", invitar_empresa: "Se invitó a una empresa", cancelar_invitacion: "Se canceló una invitación",
+  aceptar_invitacion: "Una empresa aceptó la invitación", rechazar_invitacion: "Una empresa rechazó la invitación", salir_del_grupo: "Una empresa salió del grupo",
+  baja_por_grupo: "El grupo dio de baja a una empresa", invitar_administrador: "Se invitó a un administrador", anadir_administrador: "Un administrador aceptó la invitación",
+  rechazar_administrador: "Una cuenta rechazó ser administradora", retirar_administrador: "Se retiró a un administrador", consulta_agregada: "Consulta de cifras agregadas",
+};
+export const rotuloAccionGrupo = (a: string): string => ROTULO_ACCION_GRUPO[a] ?? a;
+
+export const ROTULO_FUNCION_GRUPO: Record<string, string> = {
+  resumen_empresas: "el resumen por empresa", facturacion_consolidada: "la facturación de cada empresa", facturacion_totales: "los totales de facturación",
+};
+export const rotuloFuncionGrupo = (f: string | null): string => (f ? ROTULO_FUNCION_GRUPO[f] ?? f : "cifras agregadas");
+
+/** Una fila de «lo que el grupo consultó sobre tu empresa» en una frase. */
+export function frasePorConsulta(c: { organizacion: string; funcion: string | null; desde: string | null; hasta: string | null }): string {
+  const periodo = c.desde && c.hasta ? ` del ${fechaCorta(c.desde)} al ${fechaCorta(c.hasta)}` : "";
+  return `${c.organizacion} consultó ${rotuloFuncionGrupo(c.funcion)}${periodo}.`;
+}
+function fechaCorta(iso: string): string {
+  const d = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/** Resultado de verificar la cadena de hashes del grupo, en una frase. Una cadena rota se dice con la primera fila afectada. */
+export function textoVerificacion(v: { ok: boolean; filas_verificadas: number; primera_rota: number | null }): string {
+  if (v.ok) return v.filas_verificadas === 0 ? "Cadena de auditoría verificada: todavía no hay filas." : `Cadena de auditoría verificada: ${v.filas_verificadas} ${v.filas_verificadas === 1 ? "fila coherente" : "filas coherentes"} de principio a fin.`;
+  return `La cadena de auditoría no es coherente a partir de la fila ${v.primera_rota ?? "desconocida"}. Se verificaron ${v.filas_verificadas} filas antes de ese punto.`;
+}
+
+/** Paginación de la auditoría: número de páginas y filas que muestra la página (desde 1). */
+export function paginasDe(total: number, tamano: number): number { return Math.max(1, Math.ceil(total / tamano)); }
+export function rangoDePagina(pagina: number, tamano: number, total: number): { desde: number; hasta: number } {
+  if (total <= 0) return { desde: 0, hasta: 0 };
+  const desde = (pagina - 1) * tamano + 1;
+  return { desde, hasta: Math.min(total, pagina * tamano) };
+}
+
+/** Detalle de una fila de auditoría en texto corto: solo los campos que explican la fila, nunca un volcado. */
+export function detalleAuditoria(accion: string, d: Record<string, unknown> | null): string {
+  if (!d) return "";
+  const t = (k: string) => (typeof d[k] === "string" ? (d[k] as string) : null);
+  if (accion === "consulta_agregada") return frasePorConsulta({ organizacion: "El grupo", funcion: t("funcion"), desde: t("desde"), hasta: t("hasta") });
+  if (accion === "crear_organizacion") return t("nombre") ?? "";
+  if (accion === "aceptar_invitacion") return t("consentimiento") ? `Consentimiento ${t("consentimiento")}` : "";
+  return "";
 }

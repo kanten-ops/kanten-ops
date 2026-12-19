@@ -13,6 +13,7 @@ import DialogoReautenticar from "../componentes/acceso/DialogoReautenticar.tsx";
 import { useCargaDiferida } from "./efectos.ts";
 import { exigeSegundoFactor } from "./rutas.ts";
 import { rolDelToken } from "./rol-token.ts";
+import { debeProbarPerfilDeGrupo, pedirPerfilDeGrupo } from "../grupo/perfil.ts";
 import { guardarPerfil, leerPerfilCacheado, olvidarPerfil } from "../sinred/perfil-cache.ts";
 import { clienteSupabase, configuracionSupabase, type ClienteOps } from "./supabase.ts";
 import type { Perfil } from "./tipos.ts";
@@ -129,9 +130,16 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
       } catch (e) {
         const err = aErrorApi(e);
         if ((err.sinRed || sinRed()) && (await desdeCopia())) return;
-        // El superadministrador de plataforma no pertenece a ninguna empresa: su perfil sale de otra función.
-        if (err.codigo === "42501" && rolDelToken(data.session.access_token) === "superadmin") perfil = await perfilDePlataforma(cliente, data.session.user.id);
-        else throw e;
+        // El superadministrador de plataforma y la cuenta que solo administra un grupo no pertenecen a ninguna empresa: su perfil sale de otra función.
+        const rolToken = rolDelToken(data.session.access_token);
+        if (err.codigo === "42501" && rolToken === "superadmin") perfil = await perfilDePlataforma(cliente, data.session.user.id);
+        else if (debeProbarPerfilDeGrupo(err.codigo, rolToken)) {
+          // Una cuenta que solo administra un grupo no tiene rol en ninguna empresa: mi_perfil la rechaza y su perfil sale de grupo_perfil.
+          // Si tampoco administra un grupo, se conserva el error original de mi_perfil.
+          const deGrupo = await pedirPerfilDeGrupo(cliente);
+          if (!deGrupo) throw e;
+          perfil = deGrupo;
+        } else throw e;
       }
       setPerfilCacheado(false);
       void guardarPerfil(cliente, perfil).catch(() => {});

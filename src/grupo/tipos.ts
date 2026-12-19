@@ -17,12 +17,18 @@ export interface FilaEmpresa {
   baja_motivo: MotivoBaja | null;
 }
 
-/** api.grupo_invitaciones_recibidas: invitaciones vigentes dirigidas a la empresa de quien pregunta. */
+/**
+ * api.grupo_invitaciones_recibidas: invitaciones vigentes dirigidas a la empresa de quien pregunta, con lo que se compartiría y la
+ * versión del texto de consentimiento que hay que aceptar (api.grupo_aceptar_invitacion la exige).
+ */
 export interface InvitacionRecibida {
   pertenencia_id: string;
   organizacion: string;
+  empresa_fundadora: string;
   invitada_en: string;
   caduca_en: string;
+  datos_compartidos: string[];
+  consentimiento_version: string;
 }
 
 /** api.grupo_resumen_empresas: una fila por empresa activa. Con menos de tres personas activas hay datos_suprimidos y tres nulos. */
@@ -55,11 +61,62 @@ export interface FilaFacturacion {
 /** api.grupo_facturacion_totales: por moneda y modalidad, nunca mezcladas. */
 export interface FilaTotal { moneda: string; modalidad: string; empresas: number; total_centimos: number }
 
-/**
- * Lo que la interfaz necesita saber de la empresa en relación con el grupo y que hoy no tiene función propia
- * (api.grupo_mi_estado, pendiente en el servidor). Mientras no exista, la interfaz trabaja con «desconocido».
- */
+/** api.grupo_mi_estado: a qué grupo pertenece la empresa de quien pregunta. Nunca nombra a las demás empresas del grupo. */
 export interface EstadoGrupoEmpresa {
-  organizacion: { id: string; nombre: string } | null;
+  estado: "sin_grupo" | "activa";
+  organizacion: { id: string; nombre: string; empresa_fundadora: string } | null;
   activa_desde: string | null;
+  es_fundadora?: boolean;
+  consentimiento?: string | null;
+  invitaciones_pendientes: number;
+}
+
+/** api.grupo_consultas_sobre_mi_empresa: cada consulta agregada que un grupo hizo sobre la empresa. Sin autor. */
+export interface ConsultaSobreEmpresa { registrado_en: string; organizacion: string; funcion: string | null; desde: string | null; hasta: string | null }
+
+/** api.grupo_mi_organizacion: la organización del administrador de grupo. */
+export interface OrganizacionGrupo {
+  id: string;
+  nombre: string;
+  creada_en: string;
+  empresa_fundadora: string | null;
+  empresas_activas: number;
+  invitaciones_pendientes: number;
+  administradores: number;
+  invitaciones_administrador_pendientes: number;
+  consentimiento_vigente: string;
+  datos_compartidos: string[];
+  umbral_privacidad: number;
+}
+
+/** api.grupo_administradores: cuentas activas y con invitación vigente. Sin correos ni nombres. */
+export interface AdministradorGrupo { cuenta: string; estado: "activo" | "invitado"; desde: string; caduca_en: string | null; soy_yo: boolean }
+
+/** api.grupo_auditoria: una fila de la cadena de auditoría del grupo. Los hashes llegan en hexadecimal. */
+export interface FilaAuditoriaGrupo {
+  seq: number | null;
+  registrado_en: string;
+  tenant_id: string | null;
+  empresa: string | null;
+  origen: "grupo" | "empresa";
+  accion: string;
+  actor: string | null;
+  detalle: Record<string, unknown> | null;
+  hash: string | null;
+  prev_hash: string | null;
+}
+export interface VerificacionAuditoria { ok: boolean; filas_verificadas: number; primera_rota: number | null }
+export interface AuditoriaGrupo { verificacion: VerificacionAuditoria; total: number; filas: FilaAuditoriaGrupo[] }
+
+/** api.grupo_invitaciones_administrador: invitaciones para administrar un grupo dirigidas a la cuenta de quien pregunta. */
+export interface InvitacionAdministrador { invitacion_id: string; organizacion: string; invitada_en: string; caduca_en: string }
+
+/** api.grupo_perfil: perfil de una cuenta que administra un grupo, también la que no tiene empresa. */
+export interface RespuestaPerfilGrupo {
+  usuario: string;
+  rol: "admin_grupo";
+  mfa: boolean;
+  tenant: { id: string | null; nombre: string };
+  organizacion: { id: string; nombre: string } | null;
+  tiene_empresa: boolean;
 }

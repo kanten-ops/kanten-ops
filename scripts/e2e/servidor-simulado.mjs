@@ -65,7 +65,7 @@ function cargarUsuarios() {
   // Los administradores de las empresas del recorrido y de la demostración tienen el mismo factor de prueba. El de
   // «Otra Empresa Simulada» no: da de alta el suyo en el recorrido.
   for (const u of usuarios.values()) {
-    if (/^admin@(piloto|aurora|talleres|faro|brujula)\.test$/.test(u.email) || u.email === "plataforma@ops-demo.test") u.factores.push({ id: randomUUID(), tipo: "totp", estado: "verified", secreto: TOTP_ADMIN_A });
+    if (/^admin@(piloto|aurora|talleres|faro|brujula)\.test$/.test(u.email) || u.email === "plataforma@ops-demo.test" || u.email === "grupo@demo-grupo.test") u.factores.push({ id: randomUUID(), tipo: "totp", estado: "verified", secreto: TOTP_ADMIN_A });
   }
 }
 const porId = (id) => [...usuarios.values()].find((u) => u.id === id);

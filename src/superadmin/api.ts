@@ -1,19 +1,12 @@
-// Llamadas de la consola del superadministrador. Las funciones que ya existen se llaman tal cual; las que faltan en el servidor
-// (sesiones de soporte, resumen de soporte y auditoría de plataforma) devuelven «ausente» y la pantalla lo explica en vez de fallar.
-import { aErrorApi, llamar } from "../lib/api.ts";
+// Llamadas de la consola del superadministrador. Cada una es una sola llamada al esquema api: PostgREST solo expone api. Las sesiones de
+// soporte, el resumen de soporte, la auditoría de plataforma, la lista de empresas con su plan y la búsqueda de cuenta para el alta las
+// ofrece el servidor desde la migración 20270117000100; si una falta, el error se muestra tal cual en lugar de simular datos.
+import { llamar } from "../lib/api.ts";
 import type { ClienteOps } from "../lib/supabase.ts";
-import type { DatosAlta, EmpresaBasica, EmpresaGratis, FilaAuditoria, ResumenSoporte, SesionSoporte } from "./tipos.ts";
+import type { BusquedaCuenta, DatosAlta, EmpresaBasica, EmpresaGratis, FilaAuditoria, FilaEmpresaPlan, ResumenSoporte, SesionSoporte } from "./tipos.ts";
 
 type C = Pick<ClienteOps, "rpc">;
 const rpc = <R>(c: C, fn: string, args: Record<string, unknown> = {}) => llamar<R>(c as ClienteOps, fn, args);
-
-export const funcionAusente = (e: unknown): boolean => { const x = aErrorApi(e); return x.codigo === "PGRST202" || x.codigo === "42883"; };
-export type Resultado<T> = { ok: true; datos: T } | { ok: false; ausente: true } ;
-
-/** Llama a una función que quizá no exista todavía. Cualquier otro error se propaga. */
-async function opcional<T>(f: () => Promise<T>): Promise<Resultado<T>> {
-  try { return { ok: true, datos: await f() }; } catch (e) { if (funcionAusente(e)) return { ok: false, ausente: true }; throw e; }
-}
 
 export const superadminApi = {
   empresas: (c: C) => rpc<EmpresaBasica[]>(c, "plataforma_empresas"),
@@ -22,8 +15,14 @@ export const superadminApi = {
     p_nombre: d.nombre.trim(), p_admin: d.admin.trim(), p_version_tos: d.versionTos.trim(), p_referencia: d.referencia.trim(),
     p_identificador_fiscal: d.identificadorFiscal.trim(), p_modulos: d.modulos, p_pais: d.pais,
   }),
-  sesionesSoporte: (c: C) => opcional(() => rpc<SesionSoporte[]>(c, "soporte_sesiones")),
-  resumenSoporte: (c: C, sesion: string) => opcional(() => rpc<ResumenSoporte>(c, "soporte_resumen", { p_sesion: sesion })),
-  auditoria: (c: C, o: { tenant: string | null; desde: string; hasta: string; limite?: number }) =>
-    opcional(() => rpc<FilaAuditoria[]>(c, "plataforma_auditoria", { p_tenant: o.tenant, p_desde: o.desde, p_hasta: o.hasta, p_limite: o.limite ?? 200 })),
+  /** Todas las empresas con su plan y su estado, no solo las del plan Gratis. */
+  empresasConPlan: (c: C) => rpc<FilaEmpresaPlan[]>(c, "plataforma_empresas_plan"),
+  /** Busca una cuenta por su correo exacto para el alta. Solo el superadministrador; el servidor limita las búsquedas por hora. */
+  buscarCuenta: (c: C, correo: string) => rpc<BusquedaCuenta>(c, "plataforma_buscar_cuenta", { p_correo: correo.trim() }),
+  sesionesSoporte: (c: C) => rpc<SesionSoporte[]>(c, "soporte_sesiones"),
+  resumenSoporte: (c: C, sesion: string) => rpc<ResumenSoporte>(c, "soporte_resumen", { p_sesion: sesion }),
+  cerrarSesionSoporte: (c: C, sesion: string) => rpc<{ estado: string; sesion_id: string }>(c, "soporte_cerrar", { p_sesion: sesion }),
+  /** Acciones de plataforma y de soporte, paginadas en el servidor (de 1 a 500 filas y hasta 10000 de desplazamiento). */
+  auditoria: (c: C, o: { tenant: string | null; desde: string; hasta: string; limite: number; desplazamiento: number }) =>
+    rpc<FilaAuditoria[]>(c, "plataforma_auditoria", { p_tenant: o.tenant, p_desde: o.desde, p_hasta: o.hasta, p_limite: o.limite, p_desplazamiento: o.desplazamiento }),
 };

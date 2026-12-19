@@ -10,19 +10,25 @@ import Alerta from "@/componentes/ui/Alerta";
 import { Badge } from "@/componentes/ui/shadcn/badge";
 import { Button } from "@/componentes/ui/shadcn/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/componentes/ui/shadcn/card";
+import { Checkbox } from "@/componentes/ui/shadcn/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/componentes/ui/shadcn/dialog";
 import { Input } from "@/componentes/ui/shadcn/input";
 import { Label } from "@/componentes/ui/shadcn/label";
 import { aErrorApi } from "@/lib/api";
 import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
-import { grupoApi, sondearAdministradorDeGrupo } from "@/grupo/api";
-import { UMBRAL_PRIVACIDAD, diasParaCaducar, mensajeGrupo, puedeActuarComoEmpresa, puedeCrearGrupo } from "@/grupo/logica";
-import type { EstadoGrupoEmpresa, InvitacionRecibida } from "@/grupo/tipos";
+import { grupoApi, sondearOrganizacion } from "@/grupo/api";
+import { UMBRAL_PRIVACIDAD, diasParaCaducar, frasePorConsulta, mensajeGrupo, puedeActuarComoEmpresa, puedeCrearGrupo } from "@/grupo/logica";
+import type { ConsultaSobreEmpresa, EstadoGrupoEmpresa, InvitacionAdministrador, InvitacionRecibida } from "@/grupo/tipos";
 import { Confirmar, MensajesOperacion, TACTIL, useOperacion } from "./comun";
 
-interface Datos { invitaciones: InvitacionRecibida[]; estado: EstadoGrupoEmpresa | null; administraGrupo: boolean }
-type Accion = { tipo: "aceptar" | "rechazar"; inv: InvitacionRecibida } | { tipo: "salir" } | { tipo: "crear" } | null;
+interface Datos {
+  invitaciones: InvitacionRecibida[]; estado: EstadoGrupoEmpresa; administraGrupo: boolean;
+  invitacionesAdmin: InvitacionAdministrador[]; consultas: ConsultaSobreEmpresa[]; hayMasConsultas: boolean;
+}
+type Accion = { tipo: "aceptar" | "rechazar"; inv: InvitacionRecibida } | { tipo: "salir" } | { tipo: "crear" } | { tipo: "admin_aceptar" | "admin_rechazar"; inv: InvitacionAdministrador } | null;
+/** Consultas que se piden cada vez: el servidor admite hasta 200. */
+const CONSULTAS_POR_PAGINA = 20;
 
 const fecha = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
@@ -32,14 +38,19 @@ export default function PaginaGrupoEmpresa() {
   const [errorCarga, setErrorCarga] = useState("");
   const [accion, setAccion] = useState<Accion>(null);
   const [ahora, setAhora] = useState(0);
+  const [consiente, setConsiente] = useState(false);
+  const [cargandoMas, setCargandoMas] = useState(false);
   const op = useOperacion();
   const actua = puedeActuarComoEmpresa(perfil);
 
   const cargar = useCallback(async () => {
     if (!actua) return;
     try {
-      const [invitaciones, estado, sondeo] = await Promise.all([grupoApi.invitaciones(cliente), grupoApi.miEstado(cliente), sondearAdministradorDeGrupo(cliente)]);
-      setDatos({ invitaciones, estado, administraGrupo: sondeo.es });
+      const [invitaciones, estado, sondeo, invitacionesAdmin, consultas] = await Promise.all([
+        grupoApi.invitaciones(cliente), grupoApi.miEstado(cliente), sondearOrganizacion(cliente), grupoApi.invitacionesAdministrador(cliente),
+        grupoApi.consultasSobreMiEmpresa(cliente, CONSULTAS_POR_PAGINA, 0),
+      ]);
+      setDatos({ invitaciones, estado, administraGrupo: sondeo.es, invitacionesAdmin, consultas, hayMasConsultas: consultas.length === CONSULTAS_POR_PAGINA });
       setAhora(Date.now());
       setErrorCarga("");
     } catch (e) {
@@ -53,17 +64,41 @@ export default function PaginaGrupoEmpresa() {
   if (!perfil.mfa) return <Alerta tipo="aviso">Para aceptar invitaciones, crear un grupo o salir de él hace falta confirmar con el segundo factor.</Alerta>;
 
   const cerrar = () => { if (!op.ocupado) { setAccion(null); op.limpiar(); } };
+  const abrir = (a: NonNullable<Accion>) => { op.limpiar(); setConsiente(false); setAccion(a); };
   async function confirmar() {
     if (!accion) return;
     const a = accion;
     const hecho = await op.ejecutar(
-      () => a.tipo === "aceptar" ? grupoApi.aceptar(cliente, a.inv.pertenencia_id) : a.tipo === "rechazar" ? grupoApi.rechazar(cliente, a.inv.pertenencia_id) : grupoApi.salir(cliente),
-      a.tipo === "aceptar" ? "Tu empresa ya forma parte del grupo." : a.tipo === "rechazar" ? "Invitación rechazada. El grupo no puede volver a invitarte en 30 días." : "Tu empresa ha salido del grupo. El grupo ya no ve sus datos.",
+      () => {
+        switch (a.tipo) {
+          case "aceptar": return grupoApi.aceptar(cliente, a.inv.pertenencia_id, a.inv.consentimiento_version);
+          case "rechazar": return grupoApi.rechazar(cliente, a.inv.pertenencia_id);
+          case "admin_aceptar": return grupoApi.aceptarAdministrador(cliente, a.inv.invitacion_id);
+          case "admin_rechazar": return grupoApi.rechazarAdministrador(cliente, a.inv.invitacion_id);
+          default: return grupoApi.salir(cliente);
+        }
+      },
+      a.tipo === "aceptar" ? "Tu empresa ya forma parte del grupo."
+        : a.tipo === "rechazar" ? "Invitación rechazada. El grupo no puede volver a invitarte en 30 días."
+        : a.tipo === "admin_aceptar" ? "Ya administras ese grupo. Ábrelo desde el botón de esta pantalla."
+        : a.tipo === "admin_rechazar" ? "Invitación rechazada."
+        : "Tu empresa ha salido del grupo. El grupo ya no ve sus datos.",
     );
     if (hecho) { setAccion(null); await cargar(); }
   }
+  async function masConsultas() {
+    if (!datos) return;
+    setCargandoMas(true);
+    try {
+      const mas = await grupoApi.consultasSobreMiEmpresa(cliente, CONSULTAS_POR_PAGINA, datos.consultas.length);
+      setDatos({ ...datos, consultas: [...datos.consultas, ...mas], hayMasConsultas: mas.length === CONSULTAS_POR_PAGINA });
+    } catch (e) {
+      const x = aErrorApi(e);
+      setErrorCarga(mensajeGrupo(x.codigo, x.detalle, x.message));
+    } finally { setCargandoMas(false); }
+  }
 
-  const tieneGrupo = datos?.estado?.organizacion != null;
+  const tieneGrupo = datos?.estado.estado === "activa" && datos.estado.organizacion != null;
   return (
     <div className="flex min-w-0 flex-col gap-4" data-testid="pagina-grupo-empresa">
       <div className="flex flex-wrap items-center gap-3">
@@ -84,15 +119,13 @@ export default function PaginaGrupoEmpresa() {
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
               {tieneGrupo ? (
-                <p>Forma parte de <strong>{datos.estado!.organizacion!.nombre}</strong>{datos.estado!.activa_desde ? ` desde el ${fecha(datos.estado!.activa_desde)}` : ""}.</p>
-              ) : datos.estado === null ? (
-                <p className="text-muted-foreground">Esta pantalla todavía no puede decir a qué grupo pertenece tu empresa. Si formas parte de uno, puedes salir con el botón de abajo.</p>
+                <p data-testid="pertenencia-actual">Forma parte de <strong>{datos.estado.organizacion!.nombre}</strong>{datos.estado.activa_desde ? ` desde el ${fecha(datos.estado.activa_desde)}` : ""}{datos.estado.es_fundadora ? ", que fundó tu empresa" : `, que fundó ${datos.estado.organizacion!.empresa_fundadora}`}.</p>
               ) : (
-                <p>Tu empresa no pertenece a ningún grupo.</p>
+                <p data-testid="sin-pertenencia">Tu empresa no pertenece a ningún grupo.</p>
               )}
-              {tieneGrupo || datos.estado === null ? (
+              {tieneGrupo ? (
                 <div>
-                  <Button variant="outline" className={TACTIL} onClick={() => { op.limpiar(); setAccion({ tipo: "salir" }); }} data-testid="salir-grupo"><LogOutIcon /> Salir del grupo</Button>
+                  <Button variant="outline" className={TACTIL} onClick={() => abrir({ tipo: "salir" })} data-testid="salir-grupo"><LogOutIcon /> Salir del grupo</Button>
                 </div>
               ) : null}
             </CardContent>
@@ -112,10 +145,11 @@ export default function PaginaGrupoEmpresa() {
                       <li key={i.pertenencia_id} className="flex flex-wrap items-center gap-3 rounded-lg border p-3" data-testid="invitacion">
                         <div className="mr-auto flex flex-col gap-0.5">
                           <strong>{i.organizacion}</strong>
+                          <span className="text-[13px] text-muted-foreground">Fundada por {i.empresa_fundadora}</span>
                           <span className="text-[13px] text-muted-foreground">Recibida el {fecha(i.invitada_en)} · <Badge variant={dias <= 3 ? "destructive" : "outline"}>{dias === 0 ? "Caduca hoy" : `Caduca en ${dias} ${dias === 1 ? "día" : "días"}`}</Badge></span>
                         </div>
-                        <Button className={TACTIL} onClick={() => { op.limpiar(); setAccion({ tipo: "aceptar", inv: i }); }} data-testid="aceptar-invitacion">Aceptar</Button>
-                        <Button variant="outline" className={TACTIL} onClick={() => { op.limpiar(); setAccion({ tipo: "rechazar", inv: i }); }} data-testid="rechazar-invitacion">Rechazar</Button>
+                        <Button className={TACTIL} onClick={() => abrir({ tipo: "aceptar", inv: i })} data-testid="aceptar-invitacion">Aceptar</Button>
+                        <Button variant="outline" className={TACTIL} onClick={() => abrir({ tipo: "rechazar", inv: i })} data-testid="rechazar-invitacion">Rechazar</Button>
                       </li>
                     );
                   })}
@@ -132,11 +166,54 @@ export default function PaginaGrupoEmpresa() {
               </CardHeader>
               <CardContent>
                 {puedeCrearGrupo(perfil)
-                  ? <Button className={TACTIL} onClick={() => { op.limpiar(); setAccion({ tipo: "crear" }); }} data-testid="abrir-crear-grupo">Crear un grupo</Button>
+                  ? <Button className={TACTIL} onClick={() => abrir({ tipo: "crear" })} data-testid="abrir-crear-grupo">Crear un grupo</Button>
                   : <Alerta tipo="info">Crear un grupo necesita el módulo de grupo, incluido en el plan Completo. Aceptar la invitación de otra empresa no lo necesita. <Link className="underline" href="/facturacion">Ver facturación</Link></Alerta>}
               </CardContent>
             </Card>
           ) : null}
+
+          {datos.invitacionesAdmin.length > 0 ? (
+            <Card data-testid="invitaciones-administrador">
+              <CardHeader>
+                <CardTitle>Invitaciones para administrar un grupo</CardTitle>
+                <CardDescription>Aceptarla te hace administrador de ese grupo con tu cuenta y tu segundo factor. Una cuenta administra un solo grupo.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                  {datos.invitacionesAdmin.map((i) => (
+                    <li key={i.invitacion_id} className="flex flex-wrap items-center gap-3 rounded-lg border p-3" data-testid="invitacion-administrador">
+                      <div className="mr-auto flex flex-col gap-0.5">
+                        <strong>{i.organizacion}</strong>
+                        <span className="text-[13px] text-muted-foreground">Recibida el {fecha(i.invitada_en)} · caduca el {fecha(i.caduca_en)}</span>
+                      </div>
+                      <Button className={TACTIL} onClick={() => abrir({ tipo: "admin_aceptar", inv: i })} data-testid="aceptar-administrador">Aceptar</Button>
+                      <Button variant="outline" className={TACTIL} onClick={() => abrir({ tipo: "admin_rechazar", inv: i })} data-testid="rechazar-administrador">Rechazar</Button>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ) : null}
+
+          <Card data-testid="consultas-del-grupo">
+            <CardHeader>
+              <CardTitle>Lo que el grupo ha consultado sobre tu empresa</CardTitle>
+              <CardDescription>Cada vez que un grupo pide cifras agregadas de tu empresa queda aquí, también después de que salgas de él. No se anotan más de una vez cada diez minutos por consulta.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              {datos.consultas.length === 0 ? <p className="text-muted-foreground" data-testid="sin-consultas">Ningún grupo ha consultado cifras de tu empresa.</p> : (
+                <ul className="m-0 flex list-none flex-col gap-2 p-0" data-testid="lista-consultas">
+                  {datos.consultas.map((c, n) => (
+                    <li key={`${c.registrado_en}-${n}`} className="flex flex-wrap items-baseline gap-x-3 rounded-lg border p-3" data-testid="consulta-del-grupo">
+                      <span>{frasePorConsulta(c)}</span>
+                      <span className="ml-auto text-[13px] text-muted-foreground">{new Date(c.registrado_en).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Madrid" })}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {datos.hayMasConsultas ? <div><Button variant="outline" className={TACTIL} onClick={() => void masConsultas()} disabled={cargandoMas} data-testid="mas-consultas">Ver más consultas</Button></div> : null}
+            </CardContent>
+          </Card>
 
           <Card data-testid="que-ve-el-grupo">
             <CardHeader>
@@ -167,14 +244,31 @@ export default function PaginaGrupoEmpresa() {
         </>
       ) : null}
 
-      {accion && (accion.tipo === "aceptar" || accion.tipo === "rechazar") ? (
+      {accion?.tipo === "aceptar" ? (
         <Confirmar
-          titulo={accion.tipo === "aceptar" ? `Aceptar la invitación de ${accion.inv.organizacion}` : `Rechazar la invitación de ${accion.inv.organizacion}`}
-          descripcion={accion.tipo === "aceptar"
-            ? "El grupo verá las cifras agregadas de tu empresa, nunca datos de personas. Puedes salir cuando quieras."
-            : "El grupo no podrá volver a invitar a tu empresa durante 30 días."}
-          textoAccion={accion.tipo === "aceptar" ? "Aceptar y unirme" : "Rechazar invitación"} peligro={accion.tipo === "rechazar"}
-          ocupado={op.ocupado} error={op.error} onConfirmar={() => void confirmar()} onCerrar={cerrar} />
+          titulo={`Aceptar la invitación de ${accion.inv.organizacion}`}
+          descripcion={`Fundada por ${accion.inv.empresa_fundadora}. El grupo verá estas cifras agregadas de tu empresa y nunca datos de personas. Puedes salir cuando quieras.`}
+          textoAccion="Aceptar y unirme" ocupado={op.ocupado} error={op.error} deshabilitado={!consiente} onConfirmar={() => void confirmar()} onCerrar={cerrar}>
+          <div className="flex flex-col gap-3" data-testid="consentimiento-grupo">
+            <ul className="m-0 list-disc pl-5 text-[14px]">{accion.inv.datos_compartidos.map((d) => <li key={d}>{d}</li>)}</ul>
+            <div className="flex items-start gap-2">
+              <Checkbox id="consiente-grupo" className="mt-1 size-5" checked={consiente} onCheckedChange={(v) => setConsiente(v === true)} />
+              <Label htmlFor="consiente-grupo" className="min-h-11 flex-1 font-normal">Entiendo lo que se comparte y acepto el texto de consentimiento {accion.inv.consentimiento_version}.</Label>
+            </div>
+          </div>
+        </Confirmar>
+      ) : null}
+      {accion?.tipo === "rechazar" ? (
+        <Confirmar titulo={`Rechazar la invitación de ${accion.inv.organizacion}`} descripcion="El grupo no podrá volver a invitar a tu empresa durante 30 días."
+          textoAccion="Rechazar invitación" peligro ocupado={op.ocupado} error={op.error} onConfirmar={() => void confirmar()} onCerrar={cerrar} />
+      ) : null}
+      {accion?.tipo === "admin_aceptar" ? (
+        <Confirmar titulo={`Administrar ${accion.inv.organizacion}`} descripcion="Pasarás a ver las cifras agregadas de ese grupo, con tu segundo factor. Los datos de personas no se ven nunca."
+          textoAccion="Aceptar y administrar" ocupado={op.ocupado} error={op.error} onConfirmar={() => void confirmar()} onCerrar={cerrar} />
+      ) : null}
+      {accion?.tipo === "admin_rechazar" ? (
+        <Confirmar titulo={`Rechazar la invitación de ${accion.inv.organizacion}`} descripcion="No pasarás a administrar ese grupo. Puede invitarte otra vez."
+          textoAccion="Rechazar" peligro ocupado={op.ocupado} error={op.error} onConfirmar={() => void confirmar()} onCerrar={cerrar} />
       ) : null}
       {accion?.tipo === "salir" ? (
         <Confirmar titulo="Salir del grupo" descripcion="El grupo dejará de ver las cifras de tu empresa en este mismo momento. Para volver a entrar necesitarás una invitación nueva."

@@ -8,7 +8,7 @@ import EnlacePruebasMovil from "@/componentes/EnlacePruebasMovil";
 import { useApp } from "@/lib/app-trabajador";
 import { useSesionLista } from "@/lib/sesion";
 
-const ROL = { operario: "Operario", supervisor: "Supervisor", dispatcher: "Dispatcher", admin_tenant: "Administrador", superadmin: "Plataforma" } as const;
+const ROL = { operario: "Operario", supervisor: "Supervisor", dispatcher: "Dispatcher", admin_tenant: "Administrador", superadmin: "Plataforma", admin_grupo: "Administrador de grupo" } as const;
 
 export default function Cuenta() {
   const { perfil, cliente, cerrarSesion } = useSesionLista();

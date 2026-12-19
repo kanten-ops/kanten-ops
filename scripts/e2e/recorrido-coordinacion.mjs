@@ -46,6 +46,8 @@ try {
   await d.waitForURL("**/consola/coordinacion", { timeout: 30000 });
   await d.getByTestId("coordinacion-inicio").waitFor({ timeout: 30000 });
   ok(true, "Inicio: el dispatcher entra en su consola de coordinación");
+  // El inicio pinta primero «Cargando…»: se espera a las cifras antes de contarlas.
+  await d.getByTestId("cifras-coordinacion").waitFor({ timeout: 30000 });
   ok((await d.getByTestId("cifras-coordinacion").locator("a").count()) === 6, "Inicio: seis cifras del día, cada una con su enlace");
   const principal = d.locator('nav[aria-label="Principal"]');
   ok((await principal.getByRole("link", { name: "Coordinación", includeHidden: true }).count()) >= 1, "Menú: aparece Coordinación");

@@ -41,6 +41,9 @@ grant execute on function demo.id(text), demo.actuar(text, uuid, text, uuid[]), 
 
 insert into auth.users (id, email) values (demo.id('u-plataforma'), 'plataforma@ops-demo.test') on conflict (id) do nothing;
 insert into core.rol_usuario (user_id, tenant_id, rol) values (demo.id('u-plataforma'), null, 'superadmin');
+-- Cuenta que solo administra un grupo: sin rol en ninguna empresa. La fila de grupo.administrador la crea el recorrido del grupo una vez
+-- que existe la organización (en producción la crea la propia cuenta al aceptar una invitación).
+insert into auth.users (id, email) values (demo.id('u-admin-grupo'), 'grupo@demo-grupo.test') on conflict (id) do nothing;
 
 create function demo.nombre(i int) returns text language sql immutable as $$
   select (array['Lucía','Mateo','Carmen','Javier','Elena','Pablo','Marta','Sergio','Nuria','Álvaro','Irene','Hugo','Paula','Diego','Sara',

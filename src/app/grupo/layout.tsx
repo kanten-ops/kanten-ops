@@ -2,7 +2,8 @@
 
 // Zona del administrador de grupo. No es una consola de empresa: aquí no hay datos de ninguna empresa, solo las cifras agregadas que
 // ofrecen las funciones api.grupo_*. Entra cualquier cuenta de empresa con sesión y segundo factor; si la cuenta no administra ningún
-// grupo, la base lo rechaza y la pantalla lo dice. Es un marco propio y no el de la consola para que el grupo no parezca una empresa.
+// grupo, la base lo rechaza y la pantalla lo dice. Una cuenta que solo administra un grupo (rol admin_grupo, sin empresa) entra aquí y
+// en ningún otro sitio. Es un marco propio y no el de la consola para que el grupo no parezca una empresa.
 import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -26,11 +27,13 @@ export default function GrupoLayout({ children }: { children: ReactNode }) {
       <header className="mb-4 flex flex-wrap items-center gap-3">
         <LogoTipo className="h-7 w-auto" />
         <nav aria-label="Grupo" className="flex flex-wrap items-center gap-2">
-          <Button asChild variant="ghost" className="min-h-11"><Link href="/consola/grupo">Grupo de empresas</Link></Button>
+          {estado.perfil.rol === "admin_grupo"
+            ? <Button asChild variant="ghost" className="min-h-11"><Link href="/grupo">Vista de grupo</Link></Button>
+            : <Button asChild variant="ghost" className="min-h-11"><Link href="/consola/grupo">Grupo de empresas</Link></Button>}
         </nav>
         <span className="flex-1" />
         <span className="text-muted-foreground" data-testid="nombre-empresa-grupo">{estado.perfil.tenant.nombre}</span>
-        {estado.perfil.rol !== "operario" ? <Button asChild variant="outline" className="min-h-11"><Link href={destinoPorRol(estado.perfil.rol)}>Volver a la consola</Link></Button> : null}
+        {estado.perfil.rol !== "operario" && estado.perfil.rol !== "admin_grupo" ? <Button asChild variant="outline" className="min-h-11"><Link href={destinoPorRol(estado.perfil.rol)}>Volver a la consola</Link></Button> : null}
         <Button variant="outline" className="min-h-11" onClick={() => void cerrarSesion()}>Salir</Button>
       </header>
       <main id="contenido" className="flex flex-col gap-4">{children}</main>

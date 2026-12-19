@@ -4,7 +4,6 @@
 // la invitación solo crea una fila pendiente sin ningún acceso, y la empresa decide desde su propia consola.
 import { useMemo, useState, type FormEvent } from "react";
 import { MailPlusIcon, UserMinusIcon, UserPlusIcon } from "lucide-react";
-import Alerta from "@/componentes/ui/Alerta";
 import { Badge } from "@/componentes/ui/shadcn/badge";
 import { Button } from "@/componentes/ui/shadcn/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/componentes/ui/shadcn/card";
@@ -13,13 +12,13 @@ import { Label } from "@/componentes/ui/shadcn/label";
 import { useSesionLista } from "@/lib/sesion";
 import { grupoApi } from "@/grupo/api";
 import { ROTULO_BAJA, ROTULO_ESTADO, diasParaCaducar, esUuid, ordenarPertenencias } from "@/grupo/logica";
-import type { FilaEmpresa } from "@/grupo/tipos";
+import type { AdministradorGrupo, FilaEmpresa } from "@/grupo/tipos";
 import { Confirmar, MensajesOperacion, TACTIL, useOperacion } from "./comun";
 
 type Pendiente = { tipo: "cancelar"; fila: FilaEmpresa } | { tipo: "baja"; fila: FilaEmpresa } | { tipo: "retirar"; cuenta: string } | null;
 const fecha = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("es-ES") : "—");
 
-export default function GestionGrupo({ seccion, filas, onCambio }: { seccion: "empresas" | "administradores"; filas: FilaEmpresa[]; onCambio: () => Promise<void> }) {
+export default function GestionGrupo({ seccion, filas, administradores, onCambio }: { seccion: "empresas" | "administradores"; filas: FilaEmpresa[]; administradores: AdministradorGrupo[]; onCambio: () => Promise<void> }) {
   const { cliente } = useSesionLista();
   const op = useOperacion();
   const [pendiente, setPendiente] = useState<Pendiente>(null);
@@ -37,7 +36,7 @@ export default function GestionGrupo({ seccion, filas, onCambio }: { seccion: "e
   async function anadir(e: FormEvent) {
     e.preventDefault();
     if (!esUuid(cuenta)) return;
-    const ok = await op.ejecutar(() => grupoApi.anadirAdministrador(cliente, cuenta.trim()), "Administrador añadido. Verá el grupo con su segundo factor.");
+    const ok = await op.ejecutar(() => grupoApi.invitarAdministrador(cliente, cuenta.trim()), "Invitación enviada. La cuenta entra como administradora cuando la acepta con su segundo factor.");
     if (ok) { setCuenta(""); await onCambio(); }
   }
   async function confirmar() {
@@ -103,17 +102,33 @@ export default function GestionGrupo({ seccion, filas, onCambio }: { seccion: "e
         <Card data-testid="administradores-grupo">
           <CardHeader>
             <CardTitle>Administradores del grupo</CardTitle>
-            <CardDescription>Hasta 10 por grupo. Cada uno entra con su segundo factor y ve lo mismo que tú. Una cuenta administra un solo grupo.</CardDescription>
+            <CardDescription>Hasta 10 por grupo, contando las invitaciones pendientes. Cada uno entra con su segundo factor y ve lo mismo que tú. Una cuenta administra un solo grupo.</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
-            <Alerta tipo="info">La lista de administradores todavía no se puede mostrar: el servidor aún no tiene una función que la devuelva. Puedes añadir o retirar una cuenta si conoces su identificador.</Alerta>
+            {administradores.length === 0 ? <p className="text-muted-foreground">Sin administradores.</p> : (
+              <ul className="m-0 flex list-none flex-col gap-3 p-0" aria-label="Administradores y cuentas invitadas">
+                {administradores.map((a) => (
+                  <li key={`${a.estado}-${a.cuenta}`} className="flex flex-wrap items-center gap-3 rounded-lg border p-3" data-testid="administrador" data-estado={a.estado}>
+                    <div className="mr-auto flex min-w-0 flex-col gap-0.5">
+                      <code className="break-all text-[13px]">{a.cuenta}</code>
+                      <span className="text-[13px] text-muted-foreground">
+                        {a.estado === "activo" ? `Administra desde el ${fecha(a.desde)}` : `Invitada el ${fecha(a.desde)}${a.caduca_en ? ` · caduca el ${fecha(a.caduca_en)}` : ""}`}
+                      </span>
+                    </div>
+                    {a.soy_yo ? <Badge variant="secondary">Tú</Badge> : null}
+                    <Badge variant={a.estado === "activo" ? "secondary" : "outline"}>{a.estado === "activo" ? "Administrador" : "Invitación pendiente"}</Badge>
+                    {a.estado === "activo" && !a.soy_yo ? <Button variant="outline" className={TACTIL} onClick={() => { op.limpiar(); setPendiente({ tipo: "retirar", cuenta: a.cuenta }); }} data-testid="retirar-administrador"><UserMinusIcon /> Retirar</Button> : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="text-[13px] text-muted-foreground">La lista solo muestra identificadores de cuenta: ni correos ni nombres. Para invitar a alguien, pídele el identificador de su cuenta.</p>
             <form className="flex flex-wrap items-end gap-3" onSubmit={anadir}>
               <div className="flex min-w-[260px] flex-1 flex-col gap-1.5">
                 <Label htmlFor="g-cuenta-id">Identificador de la cuenta</Label>
                 <Input id="g-cuenta-id" value={cuenta} onChange={(e) => setCuenta(e.target.value)} className={TACTIL} spellCheck={false} autoComplete="off" placeholder="00000000-0000-0000-0000-000000000000" aria-invalid={cuenta !== "" && !esUuid(cuenta)} />
               </div>
-              <Button type="submit" className={TACTIL} disabled={op.ocupado || !esUuid(cuenta)} data-testid="anadir-administrador"><UserPlusIcon /> Añadir</Button>
-              <Button type="button" variant="outline" className={TACTIL} disabled={op.ocupado || !esUuid(cuenta)} onClick={() => { op.limpiar(); setPendiente({ tipo: "retirar", cuenta: cuenta.trim() }); }} data-testid="retirar-administrador"><UserMinusIcon /> Retirar</Button>
+              <Button type="submit" className={TACTIL} disabled={op.ocupado || !esUuid(cuenta)} data-testid="anadir-administrador"><UserPlusIcon /> Invitar</Button>
             </form>
           </CardContent>
         </Card>

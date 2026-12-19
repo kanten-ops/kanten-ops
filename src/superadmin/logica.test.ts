@@ -1,34 +1,36 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { contarPorEstado, estadoSesion, filtrarEmpresas, fusionarEmpresas, mensajePlataforma, minutosRestantes, ordenarSesiones, puedePedirDatos, rotuloAccion, validarAlta } from "./logica.ts";
-import type { DatosAlta, EmpresaBasica, EmpresaGratis, SesionSoporte } from "./tipos.ts";
+import { contarPorEstado, correoPlausible, estadoSesion, filtrarEmpresas, hayMasFilas, listaDePlan, mensajePlataforma, minutosRestantes, ordenarSesiones, puedePedirDatos, rotuloAccion, textoBusquedaCuenta, validarAlta } from "./logica.ts";
+import type { BusquedaCuenta, DatosAlta, FilaEmpresaPlan, SesionSoporte } from "./tipos.ts";
 
-const B = (id: string, nombre: string, sedes = 1): EmpresaBasica => ({ id, nombre, sedes: Array.from({ length: sedes }, (_, i) => ({ id: `${id}-s${i}`, nombre: `Sede ${i}` })) });
-const G = (id: string, o: Partial<EmpresaGratis> = {}): EmpresaGratis => ({ tenant_id: id, nombre: id, plan: "gratis", estado_gratis: "activa", motivo: null, ultima_actividad: "2026-12-18T10:00:00Z", trabajadores: 12, bytes_aprox: 0, fotos_bytes: 0, coste_estimado_eur_mes: 0, ...o });
+const P = (id: string, nombre: string, o: Partial<FilaEmpresaPlan> = {}): FilaEmpresaPlan => ({ tenant_id: id, nombre, pais: "ES", creada_en: "2026-01-10T10:00:00Z", sedes: 1, plan: "gratis", modalidad: null, estado: "activa", estado_gratis: "activa", motivo: null, estado_suscripcion: null, trabajadores: 12, ultima_actividad: "2026-12-18T10:00:00Z", ...o });
 const S = (o: Partial<SesionSoporte> = {}): SesionSoporte => ({ id: "s", tenant_id: "t", empresa: "Aurora", ticket: "SOP-1", motivo: "Revisar una importación fallida", inicio: "2026-12-19T09:00:00Z", fin: "2026-12-19T11:00:00Z", consentimiento_en: "2026-12-19T08:59:00Z", cerrada_en: null, agente_soy_yo: true, ...o });
 const AHORA = Date.parse("2026-12-19T10:00:00Z");
 const ALTA_OK: DatosAlta = { nombre: "Empresa", admin: "3f2a9c1e-5b7d-4e86-9a10-2c4d6e8f0a12", versionTos: "v1", referencia: "contrato-2026-01", identificadorFiscal: "B12345678", pais: "ES", modulos: [] };
 
-test("la lista une las empresas con lo que se sabe de su plan y no afirma lo que no sabe", () => {
-  const l = fusionarEmpresas(
-    [B("c", "Zeta"), B("a", "Árbol", 3), B("b", "Beta"), B("d", "Delta")],
-    [G("a", { estado_gratis: "durmiente", motivo: "inactividad", trabajadores: 4 }), G("b", { plan: "completo", estado_gratis: null }), G("c", { estado_gratis: "lista_espera" })],
-  );
+test("la lista muestra todas las empresas con su plan y su estado, ordenadas por nombre", () => {
+  const l = listaDePlan([
+    P("c", "Zeta", { estado: "lista_espera", estado_gratis: "lista_espera" }),
+    P("a", "Árbol", { sedes: 3, estado: "durmiente", estado_gratis: "durmiente", motivo: "inactividad", trabajadores: 4 }),
+    P("b", "Beta", { plan: "completo", modalidad: "anual", estado: "de_pago", estado_gratis: null, estado_suscripcion: "active", trabajadores: 40 }),
+    P("d", "Delta", { plan: null, estado: "sin_datos", estado_gratis: null, trabajadores: 0, ultima_actividad: null }),
+  ]);
   assert.deepEqual(l.map((x) => [x.nombre, x.estado]), [["Árbol", "durmiente"], ["Beta", "de_pago"], ["Delta", "sin_datos"], ["Zeta", "lista_espera"]]);
   assert.equal(l[0]!.sedes, 3);
-  assert.equal(l[0]!.trabajadores, 4);
-  assert.equal(l[2]!.trabajadores, null, "una empresa sin datos de plan no tiene un número de trabajadores inventado");
+  assert.equal(l[1]!.plan, "completo", "una empresa de pago muestra su plan, no solo las del plan Gratis");
+  assert.equal(l[1]!.modalidad, "anual");
+  assert.equal(l[1]!.estadoSuscripcion, "active");
   assert.equal(l[2]!.plan, null);
   assert.deepEqual(contarPorEstado(l), { activa: 0, prueba: 0, durmiente: 1, lista_espera: 1, de_pago: 1, sin_datos: 1 });
 });
 
-test("un estado del plan Gratis que no se conoce no se hace pasar por uno conocido", () => {
-  const l = fusionarEmpresas([B("a", "A")], [G("a", { estado_gratis: "otro_estado_nuevo" })]);
+test("un estado que la pantalla no conoce no se hace pasar por uno conocido", () => {
+  const l = listaDePlan([P("a", "A", { estado: "otro_estado_nuevo" as never })]);
   assert.equal(l[0]!.estado, "sin_datos");
 });
 
 test("el filtro ignora tildes y mayúsculas, busca por identificador y combina con el estado", () => {
-  const l = fusionarEmpresas([B("id-111", "Árbol Verde"), B("id-222", "Limpiezas Sol")], [G("id-111"), G("id-222", { estado_gratis: "durmiente" })]);
+  const l = listaDePlan([P("id-111", "Árbol Verde"), P("id-222", "Limpiezas Sol", { estado: "durmiente" })]);
   assert.deepEqual(filtrarEmpresas(l, "arbol", "").map((x) => x.id), ["id-111"]);
   assert.deepEqual(filtrarEmpresas(l, "ID-222", "").map((x) => x.id), ["id-222"]);
   assert.deepEqual(filtrarEmpresas(l, "", "durmiente").map((x) => x.id), ["id-222"]);
@@ -55,7 +57,8 @@ test("los errores del alta se explican", () => {
 test("una sesión de soporte solo está abierta dentro de su ventana y sin cierre anticipado", () => {
   assert.equal(estadoSesion(S(), AHORA), "abierta");
   assert.equal(estadoSesion(S({ fin: "2026-12-19T10:00:00Z" }), AHORA), "caducada", "el instante exacto del fin ya no está abierta");
-  assert.equal(estadoSesion(S({ inicio: "2026-12-19T10:00:01Z" }), AHORA), "futura");
+  assert.equal(estadoSesion(S({ inicio: "2026-12-19T10:00:25Z" }), AHORA), "abierta", "una sesión abierta hace un instante no es futura aunque el reloj de la pantalla vaya 30 s por detrás");
+  assert.equal(estadoSesion(S({ inicio: "2026-12-19T10:01:00Z" }), AHORA), "futura");
   assert.equal(estadoSesion(S({ cerrada_en: "2026-12-19T09:30:00Z" }), AHORA), "cerrada", "cerrada antes de caducar ya no da acceso");
   assert.equal(minutosRestantes(S(), AHORA), 60);
   assert.equal(minutosRestantes(S({ cerrada_en: "2026-12-19T09:30:00Z" }), AHORA), 0);
@@ -82,4 +85,33 @@ test("las acciones de auditoría tienen rótulo y una desconocida se muestra tal
   assert.equal(rotuloAccion("plataforma.alta_cliente"), "Alta de empresa");
   assert.equal(rotuloAccion("soporte.leer"), "Lectura con sesión de soporte");
   assert.equal(rotuloAccion("otra.cosa"), "otra.cosa");
+});
+
+test("la búsqueda de cuenta para el alta dice qué falta sin repetir el correo", () => {
+  const b = (o: Partial<BusquedaCuenta>): BusquedaCuenta => ({ existe: true, usuario: "u", confirmada: true, tiene_rol: false, libre_para_alta: true, ...o });
+  assert.equal(textoBusquedaCuenta(b({})).tipo, "ok");
+  assert.equal(textoBusquedaCuenta(b({ existe: false, usuario: null, confirmada: null, tiene_rol: null, libre_para_alta: false })).tipo, "info");
+  assert.match(textoBusquedaCuenta(b({ tiene_rol: true, libre_para_alta: false })).texto, /ya tiene un rol/);
+  assert.match(textoBusquedaCuenta(b({ confirmada: false, libre_para_alta: true })).texto, /no confirmó su correo/);
+  assert.match(textoBusquedaCuenta(b({ tiene_rol: true, confirmada: false, libre_para_alta: false })).texto, /ya tiene un rol/, "el rol pesa más que la confirmación");
+  for (const o of [{}, { existe: false }, { tiene_rol: true }]) assert.doesNotMatch(textoBusquedaCuenta(b(o)).texto, /@/);
+});
+
+test("solo se gasta una búsqueda de cuenta con algo que parece un correo", () => {
+  assert.equal(correoPlausible("admin@empresa.com"), true);
+  assert.equal(correoPlausible("  admin@empresa.com "), true);
+  for (const x of ["", "admin", "admin@", "@empresa.com", "admin@empresa", "a b@empresa.com"]) assert.equal(correoPlausible(x), false, x);
+});
+
+test("hay otra página de auditoría solo si la última vino llena", () => {
+  assert.equal(hayMasFilas(100, 100), true);
+  assert.equal(hayMasFilas(99, 100), false);
+  assert.equal(hayMasFilas(0, 100), false);
+});
+
+test("los errores de soporte se explican en castellano", () => {
+  assert.match(mensajePlataforma("42501", "consentimiento_del_cliente", "x"), /administrador de la empresa/);
+  assert.match(mensajePlataforma("42501", "soporte_no_abierto", "x"), /no está abierta/);
+  assert.match(mensajePlataforma("P0001", "limite_busquedas", "x"), /demasiadas búsquedas/);
+  assert.match(mensajePlataforma("22023", "duracion_no_valida", "x"), /1 a 8 horas/);
 });
