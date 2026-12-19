@@ -223,3 +223,25 @@ Pregunta del propietario: qué certificados se pueden y se necesita conseguir pa
 | Seguridad privada | Habilitación y normativa sectorial si se vende rondas como servicio de vigilancia | No es certificación de software. Seguimiento | Antes de vender rondas a empresas de seguridad privada | R |
 
 **Orden recomendado para proyectar.** Primero lo que casi no cuesta y se reutiliza para todo (fase 0 y 1 de la hoja de ruta). Después la ISO/IEC 27001 como certificado único que abre casi todos los mercados, con 27701 cuando los clientes pidan privacidad. SOC 2 y las normas locales solo cuando un cliente de ese mercado las pida. Nada de esto bloquea la construcción.
+
+## 7. Qué ISO son visibles para este producto (19-12-2026)
+
+Pregunta del propietario: qué ISO son viables para OpskrOn, si es posible la ISO 9001 y la ISO de seguridad industrial. Estos datos son de conocimiento general y no se leyeron en el texto de las normas, que no es de acceso libre (NV). El certificador confirma alcance y requisitos.
+
+| Norma | Qué es | Aplica a OpskrOn | Veredicto | Cuándo |
+|---|---|---|---|---|
+| ISO/IEC 27001 | Seguridad de la información | Sí, al servicio alojado y a las apps | La principal. Es posible y es la de más valor | Fase 2 |
+| ISO/IEC 27701 | Privacidad, extensión de la 27001 | Sí, como encargada del tratamiento | Posible tras la 27001 | Fase 3 |
+| ISO 9001 (la familia 9000 incluye la 9000 de vocabulario y la 9004 de mejora; solo la 9001 se certifica) | Gestión de la calidad de procesos | Sí: diseño y desarrollo, soporte, instalación y atención al cliente | Posible y asumible para una empresa pequeña; da orden de procesos y la piden algunos pliegos. Aprovecha lo ya documentado en pruebas y decisiones | Fase 3 o 4, o antes si un pliego la pide |
+| ISO 45001 (seguridad y salud en el trabajo, es la «de seguridad industrial» certificable) | Gestión de la seguridad y salud laboral de una organización | **No a OpskrOn como software.** Sí a sus clientes (limpieza, mantenimiento, vigilancia, que la piden en sus pliegos) | OpskrOn no necesita certificarla. Lo útil es que el producto ayude a un cliente a demostrar su 45001: rondas con evidencia, partes con firma, incidencias, control de activos y formación registrada. Si OpskrOn instala hardware en obra, sus instaladores sí deben cumplir la prevención de riesgos laborales vigente, sin certificado | Producto: mejoras de módulo. Certificado propio: no |
+| IEC 62443 | Ciberseguridad de sistemas de control industrial | No: OpskrOn no controla maquinaria ni procesos industriales | No aplicable | No |
+| ISO/IEC 20000-1 | Gestión de servicios de TI (soporte, incidentes, cambios, niveles de servicio) | Sí, como servicio alojado con soporte | Posible y encaja con la gracia de arranque y los niveles de soporte; menos demandada que la 27001 | Fase 4 |
+| ISO 22301 | Continuidad de negocio | Sí, parcialmente | Posible; la prioridad previa son las copias, la restauración probada y un segundo custodio de claves | Fase 4 |
+| ISO/IEC 42001 | Gestión de sistemas de IA | Solo por el asistente; OpskrOn no vende IA | Posible si un cliente lo pide; la política «IA que no evalúa personas» ya existe | Fase 4 |
+| ISO/IEC 27017 y 27018 | Controles en la nube y privacidad en la nube pública | Sí, apoyadas en la 27001 | Posibles como ampliación | Fase 3 |
+| ISO/IEC 29110 | Ciclo de vida de software para entidades muy pequeñas | Sí, hecha a la medida de empresas de menos de 25 personas | Posible y barata; reconocida sobre todo en América Latina; sirve de escalón antes de la 9001 | Opcional |
+| ISO 10002 | Gestión de quejas de clientes | Parcialmente | Cubierta por el procedimiento de soporte; no hace falta certificarla | No |
+| ISO 37001 | Antisoborno | Solo si se vende a administraciones públicas | Solo si un pliego la pide | Fase 4 |
+| ISO 14001 | Medio ambiente | No como software. El hardware (RAEE, baterías) se rige por normativa, no por certificado | No necesaria | No |
+
+**Respuestas cortas.** La ISO 9001 es posible. La de seguridad industrial en sentido estricto, la ISO 45001, no la necesita OpskrOn como proveedor de software, pero sí es una oportunidad de producto porque la piden los clientes de limpieza, mantenimiento y vigilancia. El orden para proyectar sigue siendo ISO 27001 primero.
