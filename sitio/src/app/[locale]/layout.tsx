@@ -50,7 +50,7 @@ export const viewport: Viewport = {
 };
 
 const ICONOS: Record<string, DatosCabecera["grupos"][number]["iconos"]> = {
-  producto: ["paquete", "toque", "calendario", "registro", "ruta", "maletin"],
+  producto: ["paquete", "toque", "calendario", "registro", "ruta", "maletin", "equipo", "info"],
   sectores: ["escoba", "llaveInglesa", "escudo", "maletin"],
   recursos: ["registro", "escudo", "info", "equipo"],
 };

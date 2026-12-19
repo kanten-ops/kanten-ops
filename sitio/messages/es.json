@@ -32,27 +32,37 @@
         {
           "titulo": "Fichaje",
           "desc": "QR, GPS, foto, PIN y llave del teléfono",
-          "href": "producto#fichaje"
+          "href": "producto/fichaje"
         },
         {
           "titulo": "Cuadrantes y ausencias",
           "desc": "Planificar, publicar y calcular saldos",
-          "href": "producto#cuadrantes"
+          "href": "producto/cuadrantes"
         },
         {
           "titulo": "Nómina y gestoría",
           "desc": "Variables, hojas firmadas y exportación",
-          "href": "producto#nomina"
+          "href": "producto/nomina"
         },
         {
           "titulo": "Rondas y activos",
           "desc": "Puntos de control, inventario y préstamos",
-          "href": "producto#rondas"
+          "href": "producto/rondas"
         },
         {
           "titulo": "Partes de visita",
           "desc": "Informe al cliente con fotos y firma",
-          "href": "producto#partes"
+          "href": "producto/partes"
+        },
+        {
+          "titulo": "Cómo se ficha",
+          "desc": "Móvil, quiosco, exteriores y PDA",
+          "href": "captura"
+        },
+        {
+          "titulo": "Servicios",
+          "desc": "Instalación, equipos y acceso",
+          "href": "servicios"
         }
       ]
     },
@@ -903,19 +913,68 @@
     "matrizGratisNota": "El plan Gratis incluye las funciones de Esencial para equipos de hasta 5 trabajadores y 1 centro.",
     "matrizLimitesTitulo": "Límites de uso",
     "matrizLimites": [
-      { "titulo": "Trabajadores activos", "valores": ["Hasta 5", "Sin tope", "Sin tope", "Sin tope"] },
-      { "titulo": "Centros", "valores": ["1", "Sin cargo por centro", "Sin cargo por centro", "Sin cargo por centro"] },
-      { "titulo": "Conservación máxima de las fotos de fichaje", "valores": ["90 días", "180 días", "12 meses", "24 meses"] },
-      { "titulo": "Preguntas al asistente por trabajador y mes", "valores": ["5", "30", "60", "120"] },
-      { "titulo": "Manuales y documentos propios por cuenta", "valores": ["100 MB", "2 GB", "5 GB", "20 GB"] }
+      {
+        "titulo": "Trabajadores activos",
+        "valores": [
+          "Hasta 5",
+          "Sin tope",
+          "Sin tope",
+          "Sin tope"
+        ]
+      },
+      {
+        "titulo": "Centros",
+        "valores": [
+          "1",
+          "Sin cargo por centro",
+          "Sin cargo por centro",
+          "Sin cargo por centro"
+        ]
+      },
+      {
+        "titulo": "Conservación máxima de las fotos de fichaje",
+        "valores": [
+          "90 días",
+          "180 días",
+          "12 meses",
+          "24 meses"
+        ]
+      },
+      {
+        "titulo": "Preguntas al asistente por trabajador y mes",
+        "valores": [
+          "5",
+          "30",
+          "60",
+          "120"
+        ]
+      },
+      {
+        "titulo": "Manuales y documentos propios por cuenta",
+        "valores": [
+          "100 MB",
+          "2 GB",
+          "5 GB",
+          "20 GB"
+        ]
+      }
     ],
     "matrizLimitesNota": "Son techos de uso justo, no cortes: te avisamos al llegar al 70, al 90 y al 100 % y te proponemos el plan siguiente, sin dejar de fichar. La conservación que configures nunca supera el máximo de tu plan.",
     "matrizPlanificado": "En desarrollo",
     "matrizGrupo": "Nivel de grupo: varias empresas bajo una misma organización",
     "matrizExtras": [
-      { "titulo": "Ofertas e intercambios de turno, y equipo con tareas, avisos y chat", "plan": "profesional" },
-      { "titulo": "Placas NFC, acceso reforzado y pases temporales", "plan": "completo" },
-      { "titulo": "Búsqueda externa del asistente, con límite diario", "plan": "completo" }
+      {
+        "titulo": "Ofertas e intercambios de turno, y equipo con tareas, avisos y chat",
+        "plan": "profesional"
+      },
+      {
+        "titulo": "Placas NFC, acceso reforzado y pases temporales",
+        "plan": "completo"
+      },
+      {
+        "titulo": "Búsqueda externa del asistente, con límite diario",
+        "plan": "completo"
+      }
     ],
     "comparativaTitulo": "¿Cómo se compara?",
     "comparativaTexto": "Hemos reunido las listas de precios que otros programas publican en su web, con la fuente y la fecha de consulta.",
@@ -1315,8 +1374,20 @@
     "leerMas": "Ver a fondo: {titulo}",
     "pruebalo": "Pruébalo aquí",
     "hub": {
-      "captura": { "titulo": "Cómo se ficha", "etiqueta": "Modelos de captura", "h1": "Cinco formas de fichar, según el sitio donde trabajas", "intro": "No todos los lugares tienen cobertura, ni todas las personas un móvil propio. Elige el modelo que encaja con cada sede y combina varios en la misma cuenta.", "descripcion": "Los cinco modelos de captura de {marca}: móvil personal, quiosco con NFC, exteriores con geocerca, puente de cuadrilla y PDA rugerizada." },
-      "servicio": { "titulo": "Servicios", "etiqueta": "Servicios", "h1": "Lo que rodea al producto: instalación, equipos y acceso", "intro": "Cómo empezar, qué equipos usar y de qué maneras se entra a la plataforma, con lo que existe hoy y lo que está en desarrollo, dicho con claridad.", "descripcion": "Instalación, hardware y vías de acceso de {marca}: autoservicio, guiada y completa, kioscos, placas y PDA, plan Gratis y códigos de invitación." }
+      "captura": {
+        "titulo": "Cómo se ficha",
+        "etiqueta": "Modelos de captura",
+        "h1": "Cinco formas de fichar, según el sitio donde trabajas",
+        "intro": "No todos los lugares tienen cobertura, ni todas las personas un móvil propio. Elige el modelo que encaja con cada sede y combina varios en la misma cuenta.",
+        "descripcion": "Los cinco modelos de captura de {marca}: móvil personal, quiosco con NFC, exteriores con geocerca, puente de cuadrilla y PDA rugerizada."
+      },
+      "servicio": {
+        "titulo": "Servicios",
+        "etiqueta": "Servicios",
+        "h1": "Lo que rodea al producto: instalación, equipos y acceso",
+        "intro": "Cómo empezar, qué equipos usar y de qué maneras se entra a la plataforma, con lo que existe hoy y lo que está en desarrollo, dicho con claridad.",
+        "descripcion": "Instalación, hardware y vías de acceso de {marca}: autoservicio, guiada y completa, kioscos, placas y PDA, plan Gratis y códigos de invitación."
+      }
     },
     "estadoNota": "Todo lo descrito aquí está construido y probado con recorridos automáticos y datos de ejemplo. La prueba en teléfonos y lectores reales está en curso, y lo que aún no funciona se rotula «En desarrollo».",
     "reproducir": "Reproducir el vídeo",
