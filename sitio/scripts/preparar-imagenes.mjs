@@ -20,6 +20,8 @@ const sharp = (() => { for (const b of [SITIO, "/home/user/ops-code/node_modules
 const E = (id, f, c) => [id, f, "escritorio", c];
 const M = (id, f, c) => [id, f, "movil", c];
 const I = (id, f) => [id, f, "ilustracion", null];
+// Fotografía de archivo con licencia: se recorta a 4:3 con el encuadre más interesante.
+const F = (id, f) => [id, f, "foto", null];
 export const LISTA = [
   E("cuadrante", "sitio/app/d_planificacion.png", [0, 0, 1440, 800]),
   E("ausencias", "sitio/app/d_ausencias.png", [0, 0, 1440, 800]),
@@ -49,13 +51,13 @@ export const LISTA = [
   M("m-sin-red", "offline/o01_sin_red_inicio.png", [0, 0, 390, 780]),
   M("m-qr", "fichaje/11_movil_qr_recibo.png", [0, 0, 390, 770]),
   ["informe-visita", "publico_visita/p01_informe_visita.png", "informe", [340, 60, 1530, 2300]],
-  I("sector-limpieza", "sitio/mag/limpieza.png"),
-  I("sector-mantenimiento", "sitio/mag/mantenimiento.png"),
-  I("sector-vigilancia", "sitio/mag/vigilancia.png"),
-  I("sector-profesionales", "sitio/mag/profesionales.png"),
+  F("sector-limpieza", "sitio/mag/limpieza.jpg"),
+  F("sector-mantenimiento", "sitio/mag/mantenimiento.jpg"),
+  F("sector-vigilancia", "sitio/mag/vigilancia.jpg"),
+  F("sector-profesionales", "sitio/mag/profesionales.jpg"),
 ];
 
-const ANCHOS = { escritorio: [800, 1600], movil: [390, 780], ilustracion: [640, 1280], informe: [640, 1200] };
+const ANCHOS = { escritorio: [800, 1600], movil: [390, 780], ilustracion: [640, 1280], foto: [640, 1280], informe: [640, 1200] };
 const destino = join(SITIO, "public", "img");
 mkdirSync(destino, { recursive: true });
 const manifiesto = {};
@@ -76,6 +78,7 @@ for (const [id, f, tipo, c] of LISTA) {
     base = base.extract(r);
     ancho = r.width; alto = r.height;
   }
+  if (tipo === "foto") { base = base.resize({ width: 1600, height: 1200, fit: "cover", position: "attention" }); ancho = 1600; alto = 1200; }
   const png = await base.png().toBuffer();
   for (const w of ANCHOS[tipo]) {
     for (const [ext, opc] of [["avif", { quality: 52, effort: 6, chromaSubsampling: "4:4:4" }], ["webp", { quality: 78, effort: 5 }]]) {

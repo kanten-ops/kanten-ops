@@ -20,6 +20,10 @@ El propietario pidió partir de plantillas gratuitas y completas y de herramient
 
 Portada centrada con una insignia, titular con una palabra de acento, dos botones y una línea de garantías; captura grande del producto con un degradado que la funde con el fondo; tira de marcas; beneficios en tarjetas apiladas junto a un título fijo; tres pasos unidos por líneas discontinuas; rejilla de características con iconos; marquesina de integraciones; acordeón de preguntas. Son patrones de composición, no código. En OpskrOn no se inventan marcas de clientes, testimonios ni cifras de equipo: esos bloques se sustituyen por hechos verificables del producto.
 
+## Lo que se hizo con ello (19-12-2026)
+
+La portada de `/es/` se recompuso con esos patrones y con código propio: insignia, titular con la frase de acento subrayada en lima, captura grande del producto en una ventana que se funde con el fondo, tres pasos unidos por una línea discontinua, tarjetas con elevación al pasar el ratón y etiquetas de sección. Las ilustraciones de sectores pasaron a fotografías reales (D-092). Pruebas superadas: tipado, 16 unitarias, términos vigilados, peso, extremo a extremo en modo privado y público.
+
 ## Lo que no se hizo
 
-No se leyó el código de ninguna de las plantillas. No se compró nada. No se probó Subframe, Figma ni 21st.dev para generar páginas, que consumen créditos del propietario.
+No se leyó el código de ninguna de las plantillas: el sistema impidió traer `leoMirandaa/shadcn-landing-page` a la sesión y no se obtuvo por otra vía. No se compró nada. No se probó Subframe, Figma ni 21st.dev para generar páginas, que consumen créditos del propietario. Las demás páginas del sitio (producto, sectores, precios y el resto) conservan el diseño anterior.

@@ -200,6 +200,22 @@
     "revision": "Última revisión del contenido: 17 de diciembre de 2026."
   },
   "inicio": {
+    "heroInsignia": "Gratis hasta 5 trabajadores y 1 centro, sin tarjeta",
+    "heroResalte": "quien trabaja fuera de la oficina",
+    "heroGarantias": ["Fichar con un toque, con o sin cobertura", "Registro que no se reescribe sin que se note", "Datos en la Unión Europea"],
+    "comoCeja": "Cómo funciona",
+    "comoTitulo": "Del primer fichaje al cierre del mes, sin papel",
+    "comoTexto": "Tres pasos que se repiten cada día en cada centro.",
+    "comoPasos": [
+      { "icono": "toque", "titulo": "Tu equipo ficha", "texto": "Con un toque en el móvil, un QR, un PIN o una placa NFC. Sin cobertura también: el fichaje se guarda cifrado y se envía al volver la señal." },
+      { "icono": "ubicacion", "titulo": "Tú ves el día", "texto": "Quién está en cada centro, qué turnos hay esta semana y qué huecos quedan por cubrir, en una sola consola." },
+      { "icono": "registro", "titulo": "Cierras sin papel", "texto": "La nómina se prepara con las horas ya contadas y el cliente recibe un informe de cada visita." }
+    ],
+    "recorridoCeja": "Módulos",
+    "sectoresCeja": "Sectores",
+    "sinRedCeja": "Sin cobertura",
+    "cadenaCeja": "Registro inalterable",
+    "sectoresFotos": "Fotografías de archivo con licencia de Freepik. No muestran clientes de la plataforma.",
     "titulo": "Inicio",
     "descripcion": "Fichaje con QR, GPS, foto o PIN, cuadrantes, ausencias, nómina, rondas, activos y partes de visita con informe al cliente. Gratis hasta 5 trabajadores.",
     "heroTitulo": "Control horario y partes de trabajo para quien trabaja fuera de la oficina",
@@ -722,7 +738,7 @@
         "id": "limpieza",
         "titulo": "Limpieza",
         "imagen": "sector-limpieza",
-        "alt": "Ilustración de un equipo de limpieza en el vestíbulo de un edificio",
+        "alt": "Equipo de limpieza trabajando en una oficina luminosa",
         "texto": "Un contrato de limpieza suele repartir muchas personas en pocos turnos y muchos centros. El problema diario es saber quién entró, quién falta y cubrir el hueco antes de que lo note el cliente.",
         "puntos": [
           "Fichaje por QR en cada centro, con foto si el cliente la pide.",
@@ -742,7 +758,7 @@
         "id": "mantenimiento",
         "titulo": "Mantenimiento",
         "imagen": "sector-mantenimiento",
-        "alt": "Ilustración de un técnico revisando una sala de bombas de piscina con una tableta",
+        "alt": "Técnico con casco y una tableta revisando un cuadro eléctrico",
         "texto": "Piscinas, jardines, ascensores o instalaciones: el técnico visita inmuebles de otros. Lo que paga el servicio es el parte, con lo que se hizo y lo que se encontró.",
         "puntos": [
           "Agenda de visitas recurrentes por inmueble y servicio.",
@@ -762,7 +778,7 @@
         "id": "vigilancia",
         "titulo": "Vigilancia",
         "imagen": "sector-vigilancia",
-        "alt": "Ilustración de un vigilante leyendo con el móvil una placa de control en un pasillo",
+        "alt": "Vigilante con linterna haciendo una ronda por un pasillo",
         "texto": "El vigilante recorre puntos de control en un orden y un tiempo, a veces sin cobertura. Quien contrata el servicio quiere un informe de cada ronda.",
         "puntos": [
           "Puntos de control con QR impreso, placa NFC o lectura manual con foto.",
@@ -782,7 +798,7 @@
         "id": "profesionales",
         "titulo": "Servicios profesionales",
         "imagen": "sector-profesionales",
-        "alt": "Ilustración de una consultora firmando un parte de visita en una tableta con un cliente",
+        "alt": "Dos profesionales revisando documentación de una visita",
         "texto": "Despachos y consultoras que facturan por horas o por visita necesitan saber a qué cliente se dedicó cada hora y cuánto cuesta atenderlo.",
         "puntos": [
           "Fichaje en la oficina del cliente o a distancia, con la política que decidas.",

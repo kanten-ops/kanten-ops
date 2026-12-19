@@ -11,7 +11,7 @@ import CadenaDemo from "../../componentes/CadenaDemo";
 import Repetir from "../../componentes/Repetir";
 import Configurador from "../../componentes/ConfiguradorCarga";
 import { LlamadaDemo } from "../../componentes/Bloques";
-import { Icono } from "../../componentes/Iconos";
+import { Icono, type NombreIcono } from "../../componentes/Iconos";
 import { alterar, encadenar } from "../../lib/cadena";
 import { marca, mensajes, ruta } from "../../lib/i18n";
 import { metaPagina } from "../../lib/seo";
@@ -31,29 +31,52 @@ export default async function Inicio({ params }: P) {
   const i = m.inicio;
   const original = encadenar(i.cadenaEventos);
   const alterada = alterar(original, 1, { hora: i.cadenaHoraAlterada });
+  const partes = i.heroTitulo.split(i.heroResalte);
 
   return (
     <>
-      <section className="hero" aria-labelledby="titulo-inicio">
-        <div className="contenedor hero-rejilla">
-          <div className="hero-texto-bloque">
-            <h1 id="titulo-inicio">{i.heroTitulo}</h1>
-            <p className="lead">{i.heroTexto}</p>
-            <div className="hero-ctas">
-              <Link className="btn btn-primario" href={ruta(locale, "demo")}>
-                {m.comun.cta}
-              </Link>
-              <Link className="btn btn-secundario" href={ruta(locale, "precios")}>
-                {m.comun.ctaSecundaria}
-              </Link>
-            </div>
+      <section className="portada" aria-labelledby="titulo-inicio">
+        <div className="portada-fondo" aria-hidden="true" />
+        <div className="contenedor portada-cuerpo">
+          <p className="insignia">
+            <span className="insignia-punto" aria-hidden="true" />
+            {i.heroInsignia}
+          </p>
+          <h1 id="titulo-inicio">
+            {partes[0]}
+            <span className="resalte">{i.heroResalte}</span>
+            {partes[1]}
+          </h1>
+          <p className="lead">{i.heroTexto}</p>
+          <div className="hero-ctas">
+            <Link className="btn btn-primario" href={ruta(locale, "demo")}>
+              {m.comun.cta}
+            </Link>
+            <Link className="btn btn-secundario" href={ruta(locale, "precios")}>
+              {m.comun.ctaSecundaria}
+            </Link>
           </div>
-          <div className="hero-escena">
-            <Captura nombre="cuadrante" alt={i.heroAlt} prioridad className="hero-panel" tamanos="(min-width: 1100px) 700px, 94vw" />
+          <ul className="garantias">
+            {i.heroGarantias.map((g) => (
+              <li key={g}>
+                <Icono nombre="check" aria-hidden="true" />
+                {g}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="contenedor portada-escena">
+          <div className="portada-marco">
+            <div className="ventana">
+              <div className="ventana-barra" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
+              <Captura nombre="cuadrante" alt={i.heroAlt} prioridad className="hero-panel" tamanos="(min-width: 1100px) 1080px, 94vw" />
+            </div>
             <Movil nombre="m-fichaje" alt={i.heroMovilAlt} prioridad className="hero-movil" />
           </div>
-        </div>
-        <div className="contenedor">
           <p className="nota hero-nota">{m.comun.capturaReal}.</p>
         </div>
       </section>
@@ -74,9 +97,34 @@ export default async function Inicio({ params }: P) {
         </div>
       </section>
 
+      <section className="seccion" aria-labelledby="como">
+        <div className="contenedor">
+          <div className="cabeza-seccion centro">
+            <p className="ceja">{i.comoCeja}</p>
+            <h2 id="como">{i.comoTitulo}</h2>
+            <p>{i.comoTexto}</p>
+          </div>
+          <ol className="pasos">
+            {i.comoPasos.map((p, n) => (
+              <li key={p.titulo} className="paso">
+                <span className="paso-icono">
+                  <Icono nombre={p.icono as NombreIcono} aria-hidden="true" />
+                  <b className="paso-n" aria-hidden="true">
+                    {n + 1}
+                  </b>
+                </span>
+                <h3>{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section className="seccion seccion-alterna" aria-labelledby="recorrido">
         <div className="contenedor">
           <div className="cabeza-seccion partida">
+            <p className="ceja">{i.recorridoCeja}</p>
             <h2 id="recorrido">{i.recorridoTitulo}</h2>
             <p>{i.recorridoTexto}</p>
           </div>
@@ -87,6 +135,7 @@ export default async function Inicio({ params }: P) {
       <section className="seccion" aria-labelledby="sectores">
         <div className="contenedor">
           <div className="cabeza-seccion partida">
+            <p className="ceja">{i.sectoresCeja}</p>
             <h2 id="sectores">{i.sectoresTitulo}</h2>
             <p>{i.sectoresTexto}</p>
           </div>
@@ -100,6 +149,7 @@ export default async function Inicio({ params }: P) {
               </Link>
             ))}
           </div>
+          <p className="nota nota-fotos">{i.sectoresFotos}</p>
         </div>
       </section>
 
@@ -107,6 +157,7 @@ export default async function Inicio({ params }: P) {
         <div className="contenedor">
           <div className="dos-col">
             <div>
+              <p className="ceja">{i.sinRedCeja}</p>
               <h2 id="sinred">{i.sinRedTitulo}</h2>
               <p className="lead">{i.sinRedTexto}</p>
               <p className="nota">{i.sinRedNota}</p>
@@ -174,6 +225,7 @@ export default async function Inicio({ params }: P) {
       <section className="seccion banda" aria-labelledby="cadena">
         <div className="contenedor">
           <div className="cabeza-seccion">
+            <p className="ceja">{i.cadenaCeja}</p>
             <h2 id="cadena">{i.cadenaTitulo}</h2>
             <p className="lead">{i.cadenaTexto}</p>
           </div>

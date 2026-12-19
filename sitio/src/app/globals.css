@@ -553,3 +553,34 @@ a.acceso { font-weight: 600; }
   .captura-escritorio img { width: 680px; max-width: none; height: auto !important; box-shadow: none; }
   .modulo-vistas > div, .recorrido-panel > .captura, .modulo > div { min-width: 0; }
 }
+
+/* ================= Capa visual 2 (19-12-2026): composición aprendida de las plantillas de aterrizaje ================= */
+/* Marca antigua en las capturas de escritorio: la franja superior de la aplicación aún muestra la marca anterior
+   hasta que se rehagan las capturas, así que se recorta (4,2 % del ancho) sin tocar el resto de la imagen. */
+.captura-escritorio picture { overflow: hidden; aspect-ratio: 1600 / 822; }
+.captura-escritorio img { margin-top: -4.2%; }
+.recorrido-panel .captura picture { aspect-ratio: 1600 / 822; }
+.recorrido-panel .captura img { height: auto; object-fit: initial; }
+/* Etiqueta de sección con punto, como en las plantillas de aterrizaje. */
+.ceja { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--primario-texto, var(--texto)); }
+.ceja::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primario); }
+.banda .ceja { color: var(--banda-acento, var(--lima)); }
+.banda .ceja::before { background: var(--lima); }
+.cabeza-seccion.centro .ceja { justify-content: center; }
+/* Datos del producto como tarjetas. */
+.hechos li { border: 1px solid var(--borde); border-radius: 18px; padding: 22px 22px 24px; background: var(--superficie); transition: border-color 0.25s var(--sale), transform 0.25s var(--sale); }
+.hechos li:hover { border-color: color-mix(in srgb, var(--primario) 50%, var(--borde)); transform: translateY(-2px); }
+/* Sectores: fotografía real en tarjeta. */
+.captura-foto img { border-radius: 14px; box-shadow: none; outline: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+.sector-tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: 20px; padding: 10px 10px 20px; gap: 6px; transition: transform 0.25s var(--sale), box-shadow 0.25s var(--sale), border-color 0.25s var(--sale); }
+.sector-tarjeta:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: color-mix(in srgb, var(--primario) 45%, var(--borde)); }
+.sector-tarjeta > :not(.captura) { margin-inline: 12px; }
+.sector-tarjeta h3 { margin-top: 12px; text-decoration: none !important; }
+.nota-fotos { margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) { .hechos li, .sector-tarjeta { transition: none; } .hechos li:hover, .sector-tarjeta:hover { transform: none; } }
+.cabeza-seccion.partida .ceja { grid-column: 1 / -1; }
+@media (max-width: 699px) {
+  /* Las capturas se ven a 680 px con desplazamiento lateral; el recorte de la franja superior va en píxeles. */
+  .captura-escritorio img { margin-top: calc(680px * -0.042); }
+  .insignia { border-radius: 18px; text-align: left; }
+}

@@ -280,43 +280,43 @@
     "origen": "publico_visita/p01_informe_visita.png"
   },
   "sector-limpieza": {
-    "tipo": "ilustracion",
-    "ancho": 2048,
-    "alto": 1536,
+    "tipo": "foto",
+    "ancho": 1600,
+    "alto": 1200,
     "anchos": [
       640,
       1280
     ],
-    "origen": "limpieza.png"
+    "origen": "limpieza.jpg"
   },
   "sector-mantenimiento": {
-    "tipo": "ilustracion",
-    "ancho": 2048,
-    "alto": 1536,
+    "tipo": "foto",
+    "ancho": 1600,
+    "alto": 1200,
     "anchos": [
       640,
       1280
     ],
-    "origen": "mantenimiento.png"
+    "origen": "mantenimiento.jpg"
   },
   "sector-vigilancia": {
-    "tipo": "ilustracion",
-    "ancho": 2048,
-    "alto": 1536,
+    "tipo": "foto",
+    "ancho": 1600,
+    "alto": 1200,
     "anchos": [
       640,
       1280
     ],
-    "origen": "vigilancia.png"
+    "origen": "vigilancia.jpg"
   },
   "sector-profesionales": {
-    "tipo": "ilustracion",
-    "ancho": 2048,
-    "alto": 1536,
+    "tipo": "foto",
+    "ancho": 1600,
+    "alto": 1200,
     "anchos": [
       640,
       1280
     ],
-    "origen": "profesionales.png"
+    "origen": "profesionales.jpg"
   }
 }

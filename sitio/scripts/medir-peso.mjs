@@ -3,6 +3,8 @@
 // referencia, en bruto y comprimido con gzip (lo que suele transferir un alojamiento estático).
 // Presupuesto propuesto en PLAN_SITIO_WEB.md 8.2: menos de 200 KB transferidos por página sin
 // contar tipografías. Falla si una página lo supera.
+// Los scripts con `nomodule` (los polyfills de Next, unos 38 KB) no se cuentan: los navegadores con soporte
+// de módulos no los descargan. Se muestran aparte como dato informativo (19-12-2026, D-091).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -21,6 +23,10 @@ console.log(`${"Página".padEnd(32)} ${"HTML gz".padStart(8)} ${"JS+CSS gz".padS
 for (const p of PAGINAS) {
   const html = readFileSync(join(OUT, p, "index.html"));
   const refs = new Set([...html.toString().matchAll(/(?:src|href)="(\/_next\/static\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]));
+  const sinModulo = new Set([...html.toString().matchAll(/<script[^>]*\bsrc="([^"]+)"[^>]*\bnoModule\b[^>]*>/g)].map((m) => m[1]));
+  for (const s of sinModulo) refs.delete(s);
+  let gzSinModulo = 0;
+  for (const s of sinModulo) if (existsSync(join(OUT, s))) gzSinModulo += gzipSync(readFileSync(join(OUT, s))).length;
   let bruto = html.length;
   let gzRec = 0;
   for (const r of refs) {
@@ -33,7 +39,7 @@ for (const p of PAGINAS) {
   const gzHtml = gzipSync(html).length;
   const total = gzHtml + gzRec;
   if (total / 1024 > PRESUPUESTO_KB) fallo = true;
-  console.log(`${p.padEnd(32)} ${kb(gzHtml).padStart(8)} ${kb(gzRec).padStart(10)} ${kb(total).padStart(9)} ${kb(bruto).padStart(8)}`);
+  console.log(`${p.padEnd(32)} ${kb(gzHtml).padStart(8)} ${kb(gzRec).padStart(10)} ${kb(total).padStart(9)} ${kb(bruto).padStart(8)}${gzSinModulo ? `   (+${kb(gzSinModulo)} nomodule, solo navegadores antiguos)` : ""}`);
 }
 // Informativo, fuera del presupuesto: imágenes que cada página referencia (variante AVIF del ancho
 // menor, que es la que se pide en móvil). Solo la primera lleva prioridad; el resto es carga diferida.
