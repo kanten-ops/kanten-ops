@@ -20,7 +20,8 @@
     "migas": "Estás en",
     "volverArriba": "Volver arriba",
     "empezarHref": "https://app.opskron.com/alta",
-    "ctaDemo": "Hablar con una persona"
+    "ctaDemo": "Hablar con una persona",
+    "volverA": "Volver a {titulo}"
   },
   "nav": {
     "producto": {
@@ -274,8 +275,9 @@
       }
     ],
     "recorridoTitulo": "Tres bloques sobre un mismo registro",
-    "recorridoTexto": "Cada bloque se suma al anterior y coincide con un plan. Son capturas reales de la consola y del móvil, con una empresa de limpieza ficticia. Pulsa una pestaña o deja que avance sola.",
+    "recorridoTexto": "Cada bloque se suma al anterior y coincide con un plan. Son capturas reales de la consola y del móvil, con datos de una empresa de limpieza de ejemplo. Pulsa una pestaña o deja que avance sola.",
     "recorridoAria": "Pantallas de la aplicación",
+    "recorridoPasoDe": "Pantalla {n} de {total}",
     "recorridoVer": "Ver este módulo",
     "recorridoPausa": "Pausar el recorrido automático",
     "recorridoSeguir": "Reanudar el recorrido automático",
@@ -480,6 +482,19 @@
         "texto": "Rondas, activos y partes de visita que dejan constancia ante quien contrata el servicio."
       }
     ],
+    "animadas": {
+      "ceja": "En movimiento",
+      "titulo": "Así trabaja cada módulo",
+      "texto": "Cuatro momentos de la jornada, con datos de ejemplo. Arrancan al llegar aquí y puedes verlos otra vez.",
+      "repetir": "Repetir animaciones",
+      "rotulo": "Datos de ejemplo. Lo que ves es una ilustración, no una captura de una empresa real.",
+      "tarjetas": [
+        { "id": "fichaje", "n": "01", "titulo": "Fichaje con prueba y recibo", "texto": "Se verifica con el método que cada sede acepta y devuelve un recibo con código.", "estado": "Entrada registrada, 08:59", "recibo": "Recibo", "codigo": "A7K2-9M", "modulo": "producto/fichaje" },
+        { "id": "horas", "n": "02", "titulo": "Horas con aprobación", "texto": "Pausas, horas extra y correcciones llegan a quien supervisa antes del cierre.", "filas": [ { "quien": "Persona A", "dato": "Pausa de 30 min", "estado": "Registrada" }, { "quien": "Persona B", "dato": "Horas extra +1 h", "estado": "Aprobada" }, { "quien": "Persona C", "dato": "Corrección de salida", "estado": "Aprobada" } ], "aprobadas": "Decididas 3 de 3", "modulo": "producto/pausas" },
+        { "id": "zona", "n": "03", "titulo": "Zona de trabajo", "texto": "La posición se toma solo al fichar y el servidor responde si estás dentro, fuera o es desconocida.", "estados": [ { "id": "dentro", "texto": "Dentro" }, { "id": "fuera", "texto": "Fuera" }, { "id": "desconocida", "texto": "Desconocida" } ], "pie": "Lectura de ejemplo al fichar: dentro de la zona", "modulo": "producto/fichaje" },
+        { "id": "cuadrante", "n": "04", "titulo": "Cuadrante por franja y día", "texto": "Cada franja se rellena por día y los huecos quedan marcados hasta que alguien los cubre.", "dias": ["L", "M", "X", "J", "V", "S", "D"], "franjas": ["Mañana", "Tarde", "Noche"], "hueco": "Por cubrir", "publicado": "Semana publicada", "modulo": "producto/cuadrantes" }
+      ]
+    },
     "configuradorTitulo": "Marca lo que necesitas y mira qué plan te toca",
     "configuradorTexto": "Cada módulo pertenece a un plan. Al marcar uno, el plan sube solo si hace falta, y el precio sale de la misma tabla que la página de precios.",
     "configurador": {
@@ -498,7 +513,29 @@
       "verPrecios": "Ver todos los precios",
       "probar": "Empezar con este plan",
       "vacio": "Marca al menos un módulo para ver el plan.",
-      "comoFunciona": "Cómo funciona"
+      "comoFunciona": "Cómo funciona",
+      "casosAria": "Casos de partida",
+      "modulosAria": "Módulos",
+      "base": "Base",
+      "activo": "Activo",
+      "activar": "Activar",
+      "incluido": "Incluido",
+      "desdePlan": "Desde el plan {plan}",
+      "baseTexto": "Va en todos los planes",
+      "resumenAria": "Resumen del plan",
+      "frases": {
+        "fichaje": "Fichar con QR, llave del teléfono, PIN o placa NFC, con recibo y código.",
+        "pausas": "Pausas con motivo desde el fichaje y horas netas de cada día.",
+        "asistente": "Un asistente que responde con los procedimientos de tu empresa.",
+        "sin-red": "El fichaje se guarda cifrado en el móvil y se envía al volver la conexión.",
+        "cuadrantes": "Rejilla semanal por centro, con huecos y avisos de descanso.",
+        "ausencias": "Vacaciones, permisos y bajas con su saldo y su aprobación.",
+        "nomina": "Las variables del mes de cada persona, listas para tu gestoría.",
+        "rondas": "Puntos de control con QR o NFC e informe con su huella.",
+        "activos": "Inventario con código QR, préstamos y partes de avería.",
+        "partes": "Visitas por cliente e inmueble, con informe final.",
+        "rentabilidad": "Horas imputadas a cada cliente y servicio, con coste y margen."
+      }
     },
     "ajustes": [
       {
@@ -1375,6 +1412,7 @@
     "desdePlan": "Desde el plan",
     "leerMas": "Ver a fondo: {titulo}",
     "pruebalo": "Pruébalo aquí",
+    "informeIndice": "Informe de ejemplo",
     "hub": {
       "captura": {
         "titulo": "Cómo se ficha",

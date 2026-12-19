@@ -1,9 +1,10 @@
 "use client";
 
-// Configurador de plan: el cliente marca los módulos que usará su equipo y ve qué plan le corresponde y
-// cuánto cuesta. No hay precios por módulo: cada módulo pertenece a un plan y el plan resultante es el más
-// alto de los módulos marcados. Los precios salen de src/datos/precios.json con la misma función `calcular`
-// que usa la página de precios, de modo que no puede haber dos cifras distintas.
+// Configurador de plan: una sola columna. Arriba, los casos de partida como pestañas; en medio, una tarjeta por
+// módulo (toda la tarjeta se pulsa); justo debajo, la barra de resumen con los trabajadores, el plan, el total y
+// los dos botones. No hay precios por módulo: cada módulo pertenece a un plan y el plan resultante es el más alto
+// de los módulos marcados. Los precios salen de src/datos/precios.json con la misma función `totalMensual` que usa
+// la página de precios, de modo que no puede haber dos cifras distintas.
 import { useId, useMemo, useState } from "react";
 import Link from "./Enlace";
 import { euros } from "../lib/precios";
@@ -11,7 +12,7 @@ import { totalMensual } from "../lib/calculo";
 
 /** Lo mínimo de cada plan que necesita el configurador: así no viaja el JSON de precios entero al navegador. */
 export type PlanConfigurador = { id: string; nombre: string; precioTrabajadorMes: number; minimoMes: number; incluye: string[]; trabajadoresMax?: number };
-export type ModuloConfigurador = { id: string; titulo: string; plan: string; href?: string };
+export type ModuloConfigurador = { id: string; titulo: string; plan: string; frase: string; href?: string };
 export type AjusteConfigurador = { id: string; titulo: string; texto: string; modulos: string[] };
 export type TextosConfigurador = {
   casoTitulo: string;
@@ -30,6 +31,15 @@ export type TextosConfigurador = {
   probar: string;
   vacio: string;
   comoFunciona: string;
+  casosAria: string;
+  modulosAria: string;
+  base: string;
+  activo: string;
+  activar: string;
+  incluido: string;
+  desdePlan: string;
+  baseTexto: string;
+  resumenAria: string;
 };
 
 const ORDEN = ["esencial", "profesional", "completo"] as const;
@@ -62,11 +72,12 @@ export default function Configurador({
   }, [marcados, modulos]);
 
   const plan = planes.find((p) => p.id === planId)!;
+  const nivel = ORDEN.indexOf(planId);
   const gratisMax = planes.find((p) => p.id === "gratis")?.trabajadoresMax ?? 5;
   const esGratis = planId === "esencial" && n <= gratisMax;
   const total = totalMensual(plan, n);
   const ajuste = total - plan.precioTrabajadorMes * n;
-  const exigentes = marcados.filter((m) => rango(modulos.find((x) => x.id === m)?.plan ?? "esencial") === ORDEN.indexOf(planId));
+  const exigentes = marcados.filter((m) => rango(modulos.find((x) => x.id === m)?.plan ?? "esencial") === nivel);
 
   const elegirCaso = (a: AjusteConfigurador) => {
     setCaso(a.id);
@@ -79,79 +90,81 @@ export default function Configurador({
 
   return (
     <div className="conf">
-      <div className="conf-izq">
-        <h3 className="conf-h">{t.casoTitulo}</h3>
-        <div className="conf-casos" role="group" aria-label={t.casoTitulo}>
-          {ajustes.map((a) => (
-            <button key={a.id} type="button" className="conf-caso" aria-pressed={caso === a.id} onClick={() => elegirCaso(a)}>
-              <b>{a.titulo}</b>
-              <span>{a.texto}</span>
-            </button>
-          ))}
-        </div>
-        <h3 className="conf-h">{t.modulosTitulo}</h3>
-        <ul className="conf-modulos">
-          {ORDEN.map((p) => (
-            <li key={p} className="conf-nivel" data-plan={p}>
-              <span className="conf-nivel-nombre">{planes.find((x) => x.id === p)!.nombre}</span>
-              <div className="conf-nivel-lista">
-                {modulos
-                  .filter((m) => m.plan.toLowerCase() === p)
-                  .map((m) => (
-                    <span key={m.id} className="conf-fila">
-                      <label className="conf-modulo" data-activo={marcados.includes(m.id) ? "1" : "0"}>
-                        <input type="checkbox" checked={marcados.includes(m.id)} onChange={() => alternar(m.id)} />
-                        <span className="conf-marca" aria-hidden="true" />
-                        {m.titulo}
-                      </label>
-                      {m.href ? (
-                        <a className="conf-info" href={m.href} aria-label={`${t.comoFunciona}: ${m.titulo}`} title={`${t.comoFunciona}: ${m.titulo}`}>
-                          ?
-                        </a>
-                      ) : null}
-                    </span>
-                  ))}
+      <div className="conf-casos" role="group" aria-label={t.casosAria}>
+        {ajustes.map((a) => (
+          <button key={a.id} type="button" className="conf-caso" aria-pressed={caso === a.id} onClick={() => elegirCaso(a)} title={a.texto}>
+            {a.titulo}
+          </button>
+        ))}
+      </div>
+      <p className="conf-caso-texto" aria-live="polite">
+        {ajustes.find((a) => a.id === caso)?.texto ?? t.nota}
+      </p>
+
+      <ul className="conf-rejilla" aria-label={t.modulosAria}>
+        {modulos.map((m) => {
+          const fija = rango(m.plan) === 0;
+          const marcado = marcados.includes(m.id);
+          const cubierto = !fija && !marcado && rango(m.plan) <= nivel;
+          const estado = fija ? "base" : marcado ? "activo" : cubierto ? "incluido" : "libre";
+          const etiqueta = { base: t.base, activo: t.activo, incluido: t.incluido, libre: t.activar }[estado];
+          return (
+            <li key={m.id} className="conf-card" data-estado={estado} data-plan={m.plan.toLowerCase()}>
+              {fija ? null : (
+                <input
+                  type="checkbox"
+                  className="conf-card-input"
+                  checked={marcado}
+                  onChange={() => alternar(m.id)}
+                  aria-labelledby={`${id}-${m.id}-t`}
+                  aria-describedby={`${id}-${m.id}-f`}
+                />
+              )}
+              <div className="conf-card-cabeza">
+                <h3 id={`${id}-${m.id}-t`}>{m.titulo}</h3>
+                <span className="conf-insignia" aria-hidden={fija ? undefined : "true"}>
+                  {etiqueta}
+                </span>
+              </div>
+              <p id={`${id}-${m.id}-f`} className="conf-card-frase">
+                {m.frase}
+              </p>
+              <div className="conf-card-pie">
+                <span>{fija ? t.baseTexto : t.desdePlan.replace("{plan}", m.plan)}</span>
+                {m.href ? (
+                  <a className="conf-info" href={m.href}>
+                    {t.comoFunciona}
+                    <span className="sr-only">: {m.titulo}</span>
+                  </a>
+                ) : null}
               </div>
             </li>
-          ))}
-        </ul>
-      </div>
+          );
+        })}
+      </ul>
 
-      <div className="conf-der" aria-live="polite">
-        <div className="conf-escalera" aria-hidden="true">
-          {ORDEN.map((p, k) => (
-            <i key={p} data-on={k <= ORDEN.indexOf(planId) ? "1" : "0"} />
-          ))}
-        </div>
-        <p className="conf-etiqueta">{t.resultado}</p>
-        <p className="conf-plan">{esGratis ? t.gratis : plan.nombre}</p>
-        <p className="conf-cifra">
-          {esGratis ? "0 €" : euros(plan.precioTrabajadorMes, 2)}
-          <small>{t.porTrabajador}</small>
-        </p>
-        <div className="campo-rango">
+      <div className="conf-barra banda" role="group" aria-label={t.resumenAria}>
+        <div className="conf-barra-n campo-rango">
           <label htmlFor={`${id}-n`}>
-            {t.trabajadores}: <b>{n}</b>
+            {t.trabajadores}: <output htmlFor={`${id}-n`}>{n}</output>
           </label>
           <input id={`${id}-n`} type="range" min={1} max={200} value={n} onChange={(e) => setN(Number(e.target.value))} />
         </div>
-        <p className="conf-total">
-          {esGratis ? t.gratisTexto : `${t.totalMes}: `}
-          {esGratis ? null : <b>{euros(total, 2)}</b>}
-        </p>
-        {!esGratis && ajuste > 0.001 ? <p className="nota">{t.minimo.replace("{minimo}", euros(plan.minimoMes, 0))}</p> : null}
-        {exigentes.length && planId !== "esencial" ? (
-          <p className="nota">
-            {t.exige} {exigentes.map((m) => modulos.find((x) => x.id === m)?.titulo).join(", ")}.
-          </p>
-        ) : null}
-        {marcados.length === 0 ? <p className="nota">{t.vacio}</p> : null}
-        <ul className="conf-incluye">
-          {plan.incluye.slice(0, 5).map((x) => (
-            <li key={x}>{x}</li>
-          ))}
-        </ul>
-        <div className="hero-ctas">
+        <div className="conf-barra-plan" aria-live="polite">
+          <span className="conf-escalera" aria-hidden="true">
+            {ORDEN.map((p, k) => (
+              <i key={p} data-on={k <= nivel ? "1" : "0"} />
+            ))}
+          </span>
+          <span className="conf-etiqueta">{t.resultado}</span>
+          <b className="conf-plan">{esGratis ? t.gratis : plan.nombre}</b>
+          <small>{esGratis ? t.gratisTexto : `${euros(plan.precioTrabajadorMes, 2)} ${t.porTrabajador}`}</small>
+        </div>
+        <div className="conf-barra-total" aria-live="polite">
+          <span className="conf-etiqueta">{t.totalMes}</span>
+          <b className="conf-cifra">{esGratis ? "0 €" : euros(total, 2)}</b>
+        </div>
+        <div className="conf-barra-acciones">
           <a className="btn btn-primario" href={`${hrefAlta}?plan=${esGratis ? "gratis" : planId}`}>
             {t.probar}
           </a>
@@ -159,6 +172,16 @@ export default function Configurador({
             {t.verPrecios}
           </Link>
         </div>
+      </div>
+
+      <div className="conf-pie">
+        {!esGratis && ajuste > 0.001 ? <p className="nota">{t.minimo.replace("{minimo}", euros(plan.minimoMes, 0))}</p> : null}
+        {exigentes.length && planId !== "esencial" ? (
+          <p className="nota">
+            {t.exige} {exigentes.map((m) => modulos.find((x) => x.id === m)?.titulo).join(", ")}.
+          </p>
+        ) : null}
+        {marcados.length === 0 ? <p className="nota">{t.vacio}</p> : null}
         <p className="nota">{t.nota}</p>
       </div>
     </div>

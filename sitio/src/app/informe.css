@@ -1,0 +1,41 @@
+/* Informe de ejemplo de rentabilidad (src/componentes/Informe.tsx). Panel oscuro fijo en los dos modos. */
+.inf { margin-top: 28px; padding: clamp(16px, 3vw, 32px); border-radius: var(--radio-lg); background: var(--banda); color: var(--sobre-banda); box-shadow: var(--sombra); min-width: 0; }
+.inf :focus-visible { outline: 3px solid var(--banda-foco); outline-offset: 3px; }
+.inf-cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.inf-vistas { display: flex; flex-wrap: wrap; gap: 8px; }
+.inf-vistas button, .inf-reset { font: inherit; font-weight: 600; font-size: 0.92rem; min-height: 44px; padding: 0 16px; border-radius: var(--radio-pill); border: 1.5px solid rgb(236 238 232 / 0.3); background: transparent; color: var(--sobre-banda); cursor: pointer; transition: background-color var(--dur-micro) var(--sale), border-color var(--dur-micro) var(--sale); }
+.inf-vistas button:hover, .inf-reset:hover { border-color: var(--sobre-banda); }
+.inf-vistas button[aria-pressed="true"] { background: var(--lima); border-color: var(--lima); color: #1D1D1B; }
+.inf-reset { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding-inline: 8px; }
+.inf-sub { margin: 14px 0 10px; color: var(--sobre-banda-2); font-size: 0.92rem; }
+.inf-flujo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(40px, 0.7fr) minmax(0, 1fr); gap: 0 6px; align-items: start; padding: 16px 12px; border: 1px solid var(--banda-filete); border-radius: var(--radio-md); background: rgb(0 0 0 / 0.22); }
+@media (min-width: 700px) { .inf-flujo { grid-template-columns: minmax(0, 220px) minmax(120px, 1fr) minmax(0, 220px); gap: 0 12px; padding: 20px 24px; } }
+.inf-col { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 44px; gap: 10px; align-content: start; min-width: 0; }
+.inf-svg { min-width: 0; }
+.inf-svg svg { display: block; overflow: visible; }
+.inf-nodo { width: 100%; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 10px; font: inherit; font-size: 0.8rem; font-weight: 700; text-align: left; border-radius: 8px; border: 1px solid var(--banda-filete); background: rgb(236 238 232 / 0.08); color: var(--sobre-banda); cursor: pointer; opacity: 0.62; transition: opacity 180ms ease, background-color 160ms ease, border-color 160ms ease; }
+.inf-nodo span { min-width: 0; overflow-wrap: anywhere; line-height: 1.15; }
+.inf-nodo small { flex: none; font-size: 0.68rem; font-weight: 600; color: var(--sobre-banda-2); font-family: var(--fuente-mono); }
+.inf-nodo[data-activo="1"] { opacity: 1; background: rgb(237 254 0 / 0.14); border-color: var(--banda-acento); }
+.inf-tramo { fill: none; stroke: rgb(236 238 232 / 0.26); stroke-linecap: round; cursor: pointer; transition: stroke 200ms ease, stroke-opacity 200ms ease; }
+.inf-tramo[data-activo="1"] { stroke: var(--banda-acento); stroke-opacity: 0.95; }
+.inf-pulso { fill: none; stroke: #FFFFFF; stroke-linecap: round; stroke-dasharray: 8 100; stroke-dashoffset: 8; opacity: 0; pointer-events: none; }
+html[data-mov] .inf-pulso { opacity: 0.95; animation: kn-flujo 1.6s linear 3; }
+@keyframes kn-flujo { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -100; } }
+.inf-lectura { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.85rem; color: var(--sobre-banda-2); min-height: 1.5em; }
+.inf-lectura b { color: var(--banda-acento); font-weight: 700; }
+.inf-kpis { margin: 16px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 800px) { .inf-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.inf-kpis > div { padding: 12px 14px; border: 1px solid var(--banda-filete); border-radius: var(--radio-md); background: rgb(236 238 232 / 0.05); min-width: 0; }
+.inf-kpis dt { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sobre-banda-2); }
+.inf-kpis dd { margin: 6px 0 0; font-family: var(--fuente-titulos); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--blanco); }
+.inf-kpis dd small { font-family: var(--fuente-cuerpo); font-size: 0.8rem; font-weight: 600; color: var(--sobre-banda-2); letter-spacing: 0; }
+.inf-medidor { display: block; height: 5px; margin-top: 8px; border-radius: 3px; background: rgb(236 238 232 / 0.18); overflow: hidden; }
+.inf-medidor i { display: block; height: 100%; background: var(--banda-acento); transform-origin: 0 50%; transition: transform 500ms var(--sale); }
+.inf-rotulo { margin: 14px 0 0; font-size: 0.82rem; color: var(--sobre-banda-2); }
+@media (prefers-reduced-motion: reduce) { .inf-nodo, .inf-tramo, .inf-medidor i { transition: none; } }
+@media (max-width: 699px) {
+  .inf-flujo { grid-template-columns: minmax(0, 1.25fr) minmax(40px, 0.5fr) minmax(0, 1.25fr); padding-inline: 8px; }
+  .inf-nodo { font-size: 0.72rem; padding: 0 8px; }
+  .inf-nodo small { display: none; }
+}

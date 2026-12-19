@@ -20,6 +20,11 @@ export default function ConfiguradorCarga(props: ComponentProps<typeof Configura
   return (
     <div ref={raiz} className="conf-hueco">
       {ver ? <Configurador {...props} /> : null}
+      <noscript>
+        <a className="btn btn-secundario" href={props.hrefPrecios}>
+          {props.t.verPrecios}
+        </a>
+      </noscript>
     </div>
   );
 }

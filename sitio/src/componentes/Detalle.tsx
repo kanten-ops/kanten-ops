@@ -6,6 +6,7 @@ import { CabezaPagina, LlamadaDemo } from "./Bloques";
 import { Icono } from "./Iconos";
 import MaquetaFichaje from "./MaquetaFichaje";
 import VideoSitio from "./VideoSitio";
+import Informe from "./Informe";
 import { JsonLd, faqLd } from "./DatosEstructurados";
 import { mensajes, ruta } from "../lib/i18n";
 import { carpetas, pagina, type PaginaDetalle } from "../lib/paginas";
@@ -28,6 +29,7 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
   const miga = { producto: d.migaProducto, captura: d.migaCaptura, servicio: d.migaServicio }[p.tipo];
   const indice = [
     ...(p.maqueta ? ([["prueba", d.pruebalo]] as const) : []),
+    ...(p.informe ? ([["informe", d.informeIndice]] as const) : []),
     ["como", d.como],
     ["incluye", d.incluye],
     ["roles", d.roles],
@@ -124,6 +126,16 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
                 <MaquetaFichaje t={m.inicio.maqueta} />
               </div>
             </div>
+          </div>
+        </section>
+      ) : null}
+
+      {p.informe ? (
+        <section className="det-sec" id="informe" aria-labelledby="h-informe">
+          <div className="contenedor">
+            <h2 id="h-informe">{p.informe.titulo}</h2>
+            <p className="det-problema">{p.informe.texto}</p>
+            <Informe t={p.informe} />
           </div>
         </section>
       ) : null}

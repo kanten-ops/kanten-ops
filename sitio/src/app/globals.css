@@ -487,21 +487,6 @@ html[data-mov] [data-rev][data-visible="1"] { opacity: 1; transform: none; }
 .hecho-valor small { font-family: var(--fuente-cuerpo); font-size: 1.1rem; letter-spacing: 0; margin-left: 6px; color: var(--texto-2); font-weight: 400; }
 .hecho-texto { color: var(--texto-2); font-size: 0.97rem; max-width: 30ch; }
 
-.recorrido-pestanas { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-bottom: 20px; align-items: flex-start; }
-.recorrido-pestana { font: inherit; font-weight: 600; font-size: 0.95rem; min-height: 44px; padding: 0 16px; border-radius: var(--radio-pill); border: 1.5px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; transition: background-color var(--dur-micro) var(--sale), border-color var(--dur-micro) var(--sale); }
-.recorrido-pestana:hover { border-color: var(--texto); }
-.recorrido-pestana[aria-selected="true"] { background: var(--primario); border-color: var(--primario); color: var(--sobre-primario); }
-.recorrido-pausa { margin-left: auto; }
-.recorrido-panel { display: grid; gap: 24px var(--hueco); align-items: start; animation: kn-entra 0.4s var(--sale) both; }
-.recorrido-texto { display: grid; gap: 10px; align-content: start; }
-.recorrido-texto h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); margin: 0; }
-.recorrido-texto p { color: var(--texto-2); margin: 0; }
-.recorrido-barra { display: block; height: 3px; background: var(--borde); margin-top: 14px; position: relative; overflow: hidden; }
-.recorrido-barra::after { content: ""; position: absolute; inset: 0; background: var(--primario); transform: scaleX(0); transform-origin: 0 50%; }
-.recorrido-barra[data-activa="1"]::after { animation: kn-crece 6s linear both; }
-.recorrido-panel .captura picture { aspect-ratio: 9 / 5; overflow: hidden; border-radius: var(--radio-imagen); }
-.recorrido-panel .captura img { object-fit: cover; object-position: top left; width: 100%; height: 100%; }
-@media (min-width: 1000px) { .recorrido-panel { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 
 .sector-tarjeta { display: grid; gap: 8px; text-decoration: none; color: inherit; align-content: start; }
 .sector-tarjeta h3 { margin: 8px 0 0; }
@@ -559,8 +544,6 @@ a.acceso { font-weight: 600; }
    hasta que se rehagan las capturas, así que se recorta (4,2 % del ancho) sin tocar el resto de la imagen. */
 .captura-escritorio picture { overflow: hidden; aspect-ratio: 1600 / 822; }
 .captura-escritorio img { margin-top: -4.2%; }
-.recorrido-panel .captura picture { aspect-ratio: 1600 / 822; }
-.recorrido-panel .captura img { height: auto; object-fit: initial; }
 /* Etiqueta de sección con punto, como en las plantillas de aterrizaje. */
 .ceja { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--primario-texto, var(--texto)); }
 .ceja::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primario); }
@@ -652,3 +635,9 @@ body { -webkit-tap-highlight-color: color-mix(in srgb, var(--primario) 18%, tran
 /* Pantallas grandes: el contenido crece en lugar de quedar como una columna estrecha. */
 @media (min-width: 1700px) { :root { --ancho: 1440px; } html { font-size: 106.25%; } }
 @media (min-width: 2200px) { :root { --ancho: 1680px; } html { font-size: 118.75%; } }
+
+/* Volver a la página anterior */
+.migas-fila { min-height: 0; }
+.volver { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; margin: 0 0 8px; border: 1px solid var(--borde); border-radius: 999px; background: var(--papel); color: var(--texto); font: inherit; font-size: var(--t-nota); font-weight: 600; cursor: pointer; }
+.volver:hover { border-color: var(--texto); }
+.volver:focus-visible { outline: 3px solid var(--foco, #2455B8); outline-offset: 2px; }

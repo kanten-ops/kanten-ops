@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { registrarPagina } from "../lib/rastro";
 
 // Activa el movimiento de la página sin tocar el contenido. Hace tres cosas, todas opcionales:
 //   1. marca la cabecera cuando la página se ha desplazado;
@@ -13,6 +14,11 @@ const UNA_VEZ = "[data-una-vez]";
 
 export default function Movimiento() {
   const ruta = usePathname();
+  // Rastro de navegación en memoria para el botón «Volver».
+  useEffect(() => {
+    registrarPagina(ruta, document.title.split(" · ")[0] ?? document.title);
+  }, [ruta]);
+
   useEffect(() => {
     const raiz = document.documentElement;
     const cabecera = document.querySelector<HTMLElement>(".cabecera");

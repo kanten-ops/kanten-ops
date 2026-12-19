@@ -51,6 +51,8 @@ export type PaginaDetalle = {
   video?: { src: string; poster: string; alt: string; pie: string };
   /** Maqueta interactiva con datos ficticios que se muestra en la página (de momento solo «fichaje»). */
   maqueta?: "fichaje";
+  /** Informe interactivo con datos de ejemplo (solo «rentabilidad» de momento). Ver src/componentes/Informe.tsx. */
+  informe?: import("../componentes/Informe").TextosInforme;
   /** Archivos del repositorio que respaldan el texto. No se publica. */
   _fuentes: string[];
 };

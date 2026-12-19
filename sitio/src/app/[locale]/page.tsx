@@ -10,6 +10,7 @@ import Recorrido from "../../componentes/Recorrido";
 import Contador from "../../componentes/Contador";
 import CadenaDemo from "../../componentes/CadenaDemo";
 import Repetir from "../../componentes/Repetir";
+import TarjetasAnimadas from "../../componentes/TarjetasAnimadas";
 import Configurador from "../../componentes/ConfiguradorCarga";
 import { LlamadaDemo } from "../../componentes/Bloques";
 import { Icono, type NombreIcono } from "../../componentes/Iconos";
@@ -129,7 +130,22 @@ export default async function Inicio({ params }: P) {
             <h2 id="recorrido">{i.recorridoTitulo}</h2>
             <p>{i.recorridoTexto}</p>
           </div>
-          <Recorrido pasos={i.recorrido} familias={i.familias} t={{ aria: i.recorridoAria, ver: i.recorridoVer, pausa: i.recorridoPausa, seguir: i.recorridoSeguir }} href={ruta(locale, "producto")} />
+          <Recorrido pasos={i.recorrido} familias={i.familias} t={{ aria: i.recorridoAria, ver: i.recorridoVer, pausa: i.recorridoPausa, seguir: i.recorridoSeguir, pasoDe: i.recorridoPasoDe }} href={ruta(locale, "producto")} />
+        </div>
+      </section>
+
+      <section className="seccion" aria-labelledby="animadas">
+        <div className="contenedor">
+          <div className="cabeza-seccion partida">
+            <p className="ceja">{i.animadas.ceja}</p>
+            <h2 id="animadas">{i.animadas.titulo}</h2>
+            <p>{i.animadas.texto}</p>
+          </div>
+          <TarjetasAnimadas
+            t={{ repetir: i.animadas.repetir, verModulo: i.recorridoVer, tarjetas: i.animadas.tarjetas }}
+            hrefModulo={(modulo) => ruta(locale, modulo)}
+          />
+          <p className="nota nota-fotos">{i.animadas.rotulo}</p>
         </div>
       </section>
 
@@ -265,7 +281,7 @@ export default async function Inicio({ params }: P) {
           </div>
           <Configurador
             planes={precios.planes.map((p) => ({ id: p.id, nombre: p.nombre, precioTrabajadorMes: p.precioTrabajadorMes, minimoMes: (precios.minimoMes as Record<string, number>)[p.id] ?? 0, incluye: p.incluye, ...("trabajadoresMax" in p ? { trabajadoresMax: p.trabajadoresMax } : {}) }))}
-            modulos={m.producto.modulos.map((x) => ({ id: x.id, titulo: x.titulo, plan: x.plan, href: ruta(locale, pagina("producto", x.id) ? `producto/${x.id}` : `producto#${x.id}`) }))}
+            modulos={m.producto.modulos.map((x) => ({ id: x.id, titulo: x.titulo, plan: x.plan, frase: (i.configurador.frases as Record<string, string>)[x.id] ?? x.titulo, href: ruta(locale, pagina("producto", x.id) ? `producto/${x.id}` : `producto#${x.id}`) }))}
             ajustes={i.ajustes}
             t={i.configurador}
             hrefPrecios={ruta(locale, "precios")}

@@ -199,6 +199,224 @@
     "producto/nomina"
   ],
   "imagen": { "nombre": "rentabilidad", "alt": "Rentabilidad por cliente con coste, ingreso y margen" },
+  "informe": {
+    "titulo": "Mira cómo se reparten las horas y el margen",
+    "texto": "Pasa el ratón, enfoca o pulsa un cliente, un servicio o un tramo para ver sus horas, su ingreso, su coste y su margen. Con permiso de importes, el informe real muestra estas mismas cifras con tus datos.",
+    "rotulo": "Datos de ejemplo. No pertenecen a ninguna empresa real.",
+    "aria": "Horas fichadas entre clientes, servicios y sedes",
+    "vistasAria": "Corte del informe",
+    "restablecer": "Restablecer vista",
+    "lectura": "Selección",
+    "horas": "Horas fichadas",
+    "ingreso": "Ingreso",
+    "coste": "Coste",
+    "margen": "Margen",
+    "unidadHoras": "h",
+    "tramos": "tramos",
+    "vistas": [
+      {
+        "id": "cliente",
+        "pestana": "Por cliente",
+        "subtitulo": "Horas del mes de cada cliente en cada servicio",
+        "izq": [
+          {
+            "id": "a",
+            "texto": "Cliente A"
+          },
+          {
+            "id": "b",
+            "texto": "Cliente B"
+          },
+          {
+            "id": "c",
+            "texto": "Cliente C"
+          },
+          {
+            "id": "d",
+            "texto": "Cliente D"
+          }
+        ],
+        "der": [
+          {
+            "id": "limpieza",
+            "texto": "Limpieza"
+          },
+          {
+            "id": "mantenimiento",
+            "texto": "Mantenimiento"
+          },
+          {
+            "id": "jardineria",
+            "texto": "Jardinería"
+          },
+          {
+            "id": "vigilancia",
+            "texto": "Vigilancia"
+          }
+        ],
+        "enlaces": [
+          {
+            "de": "a",
+            "a": "limpieza",
+            "horas": 120,
+            "tarifa": 19,
+            "coste": 14.5
+          },
+          {
+            "de": "a",
+            "a": "mantenimiento",
+            "horas": 40,
+            "tarifa": 28,
+            "coste": 21
+          },
+          {
+            "de": "b",
+            "a": "limpieza",
+            "horas": 90,
+            "tarifa": 18.5,
+            "coste": 14.5
+          },
+          {
+            "de": "b",
+            "a": "jardineria",
+            "horas": 30,
+            "tarifa": 24,
+            "coste": 20
+          },
+          {
+            "de": "c",
+            "a": "mantenimiento",
+            "horas": 70,
+            "tarifa": 29,
+            "coste": 24
+          },
+          {
+            "de": "c",
+            "a": "vigilancia",
+            "horas": 160,
+            "tarifa": 21,
+            "coste": 18
+          },
+          {
+            "de": "d",
+            "a": "vigilancia",
+            "horas": 100,
+            "tarifa": 20.5,
+            "coste": 18.5
+          },
+          {
+            "de": "d",
+            "a": "limpieza",
+            "horas": 50,
+            "tarifa": 17,
+            "coste": 15.5
+          }
+        ]
+      },
+      {
+        "id": "sede",
+        "pestana": "Por sede",
+        "subtitulo": "Horas del mes de cada servicio en cada sede",
+        "izq": [
+          {
+            "id": "limpieza",
+            "texto": "Limpieza"
+          },
+          {
+            "id": "mantenimiento",
+            "texto": "Mantenimiento"
+          },
+          {
+            "id": "jardineria",
+            "texto": "Jardinería"
+          },
+          {
+            "id": "vigilancia",
+            "texto": "Vigilancia"
+          }
+        ],
+        "der": [
+          {
+            "id": "norte",
+            "texto": "Sede Norte"
+          },
+          {
+            "id": "centro",
+            "texto": "Sede Centro"
+          },
+          {
+            "id": "sur",
+            "texto": "Sede Sur"
+          }
+        ],
+        "enlaces": [
+          {
+            "de": "limpieza",
+            "a": "norte",
+            "horas": 140,
+            "tarifa": 18.4,
+            "coste": 14.7
+          },
+          {
+            "de": "limpieza",
+            "a": "centro",
+            "horas": 70,
+            "tarifa": 18.4,
+            "coste": 14.7
+          },
+          {
+            "de": "limpieza",
+            "a": "sur",
+            "horas": 50,
+            "tarifa": 18.4,
+            "coste": 14.7
+          },
+          {
+            "de": "mantenimiento",
+            "a": "norte",
+            "horas": 40,
+            "tarifa": 28.6,
+            "coste": 22.9
+          },
+          {
+            "de": "mantenimiento",
+            "a": "centro",
+            "horas": 70,
+            "tarifa": 28.6,
+            "coste": 22.9
+          },
+          {
+            "de": "jardineria",
+            "a": "sur",
+            "horas": 30,
+            "tarifa": 24,
+            "coste": 20
+          },
+          {
+            "de": "vigilancia",
+            "a": "norte",
+            "horas": 100,
+            "tarifa": 20.8,
+            "coste": 18.2
+          },
+          {
+            "de": "vigilancia",
+            "a": "centro",
+            "horas": 60,
+            "tarifa": 20.8,
+            "coste": 18.2
+          },
+          {
+            "de": "vigilancia",
+            "a": "sur",
+            "horas": 100,
+            "tarifa": 20.8,
+            "coste": 18.2
+          }
+        ]
+      }
+    ]
+  },
   "_fuentes": [
     "sitio/messages/es.json (producto.modulos, rentabilidad)",
     "sitio/src/datos/precios.json (plan Completo)",

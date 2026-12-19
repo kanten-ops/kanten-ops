@@ -5,6 +5,7 @@ import { Logo } from "./Cabecera";
 import { marca, mensajes, ruta } from "../lib/i18n";
 import { titular } from "../lib/entidad";
 import { JsonLd, migasLd } from "./DatosEstructurados";
+import Volver from "./Volver";
 
 export function enlace(idioma: string, href: string) {
   const [camino, ancla] = href.split("#");
@@ -31,6 +32,9 @@ export function CabezaPagina({
     <section className="pagina-cabeza">
       <JsonLd datos={migasLd(idioma, m.comun.inicio, migas.map((x) => ({ texto: x.texto, ruta: x.href ? enlace(idioma, x.href) : undefined })))} />
       <div className="contenedor">
+        <div className="migas-fila">
+          <Volver texto={m.comun.volverA} />
+        </div>
         <nav className="migas" aria-label={m.comun.migas}>
           <ol>
             <li>
