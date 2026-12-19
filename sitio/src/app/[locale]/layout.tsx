@@ -52,7 +52,7 @@ export const viewport: Viewport = {
 const ICONOS: Record<string, DatosCabecera["grupos"][number]["iconos"]> = {
   producto: ["paquete", "toque", "calendario", "registro", "ruta", "maletin", "equipo", "info"],
   sectores: ["escoba", "llaveInglesa", "escudo", "maletin"],
-  recursos: ["registro", "escudo", "info", "equipo"],
+  recursos: ["registro", "escudo", "candado", "info", "equipo"],
 };
 
 export default async function LayoutIdioma({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
@@ -74,6 +74,9 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
       probarHref: ruta(locale, m.comun.probarHref),
       hablar: m.comun.ctaDemo,
       hablarHref: ruta(locale, "demo"),
+      accesoAntes: m.comun.accesoAntes,
+      accesoEnlace: m.comun.accesoEnlace,
+      accesoHref: ruta(locale, m.comun.accesoHref),
     },
     grupos: [
       { id: "producto", titulo: m.nav.producto.titulo, items: m.nav.producto.items, iconos: ICONOS.producto ?? [], columnas: true },

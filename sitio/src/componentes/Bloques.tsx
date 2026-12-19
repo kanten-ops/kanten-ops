@@ -6,6 +6,7 @@ import { marca, mensajes, ruta } from "../lib/i18n";
 import { titular } from "../lib/entidad";
 import { JsonLd, migasLd } from "./DatosEstructurados";
 import Volver from "./Volver";
+import NotaAcceso from "./NotaAcceso";
 
 export function enlace(idioma: string, href: string) {
   const [camino, ancla] = href.split("#");
@@ -75,6 +76,7 @@ export function LlamadaDemo({ idioma, titulo, texto, probar, probarTexto }: { id
             <Link className="enlace-discreto" href={ruta(idioma, "demo")}>
               {m.comun.ctaDemo}
             </Link>
+            <NotaAcceso idioma={idioma} />
           </div>
         </div>
       </div>

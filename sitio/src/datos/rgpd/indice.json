@@ -1,0 +1,1223 @@
+{
+  "version": "0.1",
+  "fecha": "2026-12-19",
+  "aviso": "Este modelo es orientativo y no constituye asesoramiento legal; conviene que lo revise una persona profesional antes de usarlo.",
+  "marcas": {
+    "V": "leído en la fuente oficial el 19-12-2026",
+    "R": "fuente secundaria o dato que afirma otro documento",
+    "NV": "sin verificar"
+  },
+  "rol_opskron": "{marca} es proveedor de herramientas de trazabilidad: la responsabilidad laboral y de protección de datos de cada empresa es de esa empresa.",
+  "fuentes": [
+    {
+      "id": "RGPD",
+      "nombre": "Reglamento (UE) 2016/679 (RGPD)",
+      "detalle": "Texto oficial del DOUE L 119, de 4.5.2016, alojado en boe.es (DOUE-L-2016-80807). Leídos, total o parcialmente: arts. 4.12, 5.1, 6.1, 9.1, 12 a 18, 20 a 22, 25, 28, 30, 32 a 35, 37, 44 y 46. No se comprobó la versión consolidada de EUR-Lex ni modificaciones posteriores.",
+      "marca": "V"
+    },
+    {
+      "id": "LOPDGDD",
+      "nombre": "Ley Orgánica 3/2018 (LOPDGDD), BOE-A-2018-16673",
+      "detalle": "Texto consolidado leído en la API de datos abiertos del BOE el 19-12-2026: arts. 11, 12, 13, 28, 29, 31, 32, 33, 87, 88, 89, 90 y 91.",
+      "marca": "V"
+    },
+    {
+      "id": "ET",
+      "nombre": "Estatuto de los Trabajadores, BOE-A-2015-11430",
+      "detalle": "Texto consolidado, actualizado el 18-12-2026 según los metadatos del BOE, leído el 19-12-2026: arts. 20, 20 bis, 34.9, 64.4.d y 64.5.f.",
+      "marca": "V"
+    },
+    {
+      "id": "RD723",
+      "nombre": "Real Decreto 723/2026, de 9 de septiembre, BOE-A-2026-19200",
+      "detalle": "Art. 3.2.k leído en el BOE el 19-12-2026. Publicado el 15-9-2026, con vigencia desde el 5-10-2026 según los metadatos del BOE.",
+      "marca": "V"
+    },
+    {
+      "id": "AEPD_LAB",
+      "nombre": "AEPD, «La protección de datos en las relaciones laborales» (guía actualizada en diciembre de 2025)",
+      "detalle": "Leída en aepd.es el 19-12-2026: apartado 8 (registro de jornada), apartado 4 (geolocalización), apartado de videovigilancia y apartado de decisiones automatizadas. Cita sentencias y dictámenes del Grupo del Artículo 29 que no se han leído por separado [R].",
+      "marca": "V"
+    },
+    {
+      "id": "AEPD_DPIA",
+      "nombre": "AEPD, «Listas de tipos de tratamientos de datos que requieren evaluación de impacto (art. 35.4 RGPD)»",
+      "detalle": "Lista de once criterios leída en aepd.es el 19-12-2026. La lista de tratamientos que no requieren evaluación (art. 35.5) no se ha leído.",
+      "marca": "V"
+    },
+    {
+      "id": "AEPD_BRECHAS",
+      "nombre": "AEPD, «Guía para la notificación de brechas de datos personales» (versión de junio de 2021)",
+      "detalle": "Leída en aepd.es el 19-12-2026. Puede existir una versión posterior que no se ha comprobado.",
+      "marca": "V"
+    },
+    {
+      "id": "AEPD_VIDEO",
+      "nombre": "AEPD, «Guía sobre el uso de videocámaras para seguridad y otras finalidades» (febrero de 2025)",
+      "detalle": "Leídos los apartados 2.3.5 (evaluación de impacto) y 4.1 el 19-12-2026.",
+      "marca": "V"
+    },
+    {
+      "id": "RD_REGISTRO",
+      "nombre": "Proyecto de real decreto de registro de jornada digital",
+      "detalle": "Estado según fuentes secundarias (prensa y webs especializadas), con corte a noviembre de 2026: sin aprobar. No consta ninguna publicación en el BOE a la fecha de revisión; el texto consolidado del art. 34.9 ET no cambia. No se ha leído La Moncloa.",
+      "marca": "R"
+    },
+    {
+      "id": "REPO",
+      "nombre": "Repositorio de {marca}: migraciones SQL de supabase/migrations, CLAUDE.md y documentos de docs/",
+      "detalle": "Lo que dicen los textos sobre el funcionamiento del producto se leyó en esas migraciones y documentos el 19-12-2026. Describe el diseño y el código, no un despliegue probado. Confírmalo con {marca} para la versión que contrates.",
+      "marca": "V"
+    }
+  ],
+  "documentos": [
+    {
+      "id": "registro-actividades",
+      "orden": 1,
+      "titulo": "Registro de actividades de tratamiento: control horario y partes de trabajo",
+      "descripcion": "Fichas del registro del artículo 30 del RGPD para el control horario y los partes de trabajo, listas para adaptar.",
+      "quien_lo_rellena": "La persona que gestiona la protección de datos en la empresa cliente (o quien administre la cuenta), con apoyo de su asesoría.",
+      "finalidad": "Dejar por escrito cómo trata tu empresa los datos del control horario y de los partes de trabajo, de modo que puedas enseñarlo a la AEPD si te lo pide.",
+      "cuando_se_usa": "Antes de empezar a fichar con {marca}, y cada vez que cambies una configuración que afecte a los datos (por ejemplo, activar la foto o la comprobación de lugar al fichar).",
+      "archivo_md": "01_registro_actividades_tratamiento.md",
+      "archivo_html": "01_registro_actividades_tratamiento.html",
+      "campos": [
+        {
+          "id": "empresa_nombre",
+          "etiqueta": "Razón social",
+          "ayuda": "Nombre completo de la empresa o de la persona autónoma que responde del tratamiento, tal como figura en el Registro Mercantil o en Hacienda.",
+          "ejemplo": "Limpiezas Aurora S.L."
+        },
+        {
+          "id": "empresa_cif",
+          "etiqueta": "NIF o CIF",
+          "ayuda": "Identificador fiscal del responsable.",
+          "ejemplo": "B00000000"
+        },
+        {
+          "id": "empresa_domicilio",
+          "etiqueta": "Domicilio",
+          "ayuda": "Domicilio social completo, con código postal y municipio.",
+          "ejemplo": "Calle de Ejemplo 12, 00000 Ciudad de Ejemplo"
+        },
+        {
+          "id": "empresa_contacto",
+          "etiqueta": "Contacto de privacidad",
+          "ayuda": "Correo o ventanilla donde las personas pueden escribir sobre sus datos.",
+          "ejemplo": "privacidad@limpiezasaurora.example"
+        },
+        {
+          "id": "dpd",
+          "etiqueta": "Delegado de protección de datos",
+          "ayuda": "Nombre y contacto del DPD, o la frase «No designado» con una línea que explique por qué no es obligatorio.",
+          "ejemplo": "No designado: la actividad principal no consiste en observar de forma habitual y sistemática a gran escala"
+        },
+        {
+          "id": "corresponsables",
+          "etiqueta": "Corresponsables",
+          "ayuda": "Otra empresa que decida contigo los fines y los medios del tratamiento. Si no hay, escribe «No hay».",
+          "ejemplo": "No hay"
+        },
+        {
+          "id": "fecha_alta",
+          "etiqueta": "Fecha de alta del registro",
+          "ayuda": "Día en que se creó esta ficha.",
+          "ejemplo": "2027-01-10"
+        },
+        {
+          "id": "fecha_revision",
+          "etiqueta": "Fecha de última revisión",
+          "ayuda": "Día de la última comprobación de que la ficha refleja la realidad.",
+          "ejemplo": "2027-01-10"
+        },
+        {
+          "id": "a1_nombre",
+          "etiqueta": "Actividad 1: nombre",
+          "ayuda": "Nombre corto y reconocible de la actividad.",
+          "ejemplo": "Control horario y registro de jornada"
+        },
+        {
+          "id": "a1_fines",
+          "etiqueta": "Actividad 1: fines",
+          "ayuda": "Para qué se usan los datos. Una frase por fin, sin mezclar fines distintos.",
+          "ejemplo": "Registrar el inicio y el fin de la jornada de cada persona trabajadora y conservar el registro a disposición de las personas trabajadoras, de sus representantes legales y de la Inspección de Trabajo y Seguridad Social."
+        },
+        {
+          "id": "a1_base",
+          "etiqueta": "Actividad 1: base jurídica",
+          "ayuda": "Artículo 6 del RGPD que sostiene el tratamiento. Para el registro de jornada, la AEPD señala la obligación legal y no el consentimiento.",
+          "ejemplo": "Obligación legal (art. 6.1.c RGPD): artículo 34.9 del Estatuto de los Trabajadores"
+        },
+        {
+          "id": "a1_interesados",
+          "etiqueta": "Actividad 1: categorías de personas",
+          "ayuda": "Quiénes son las personas cuyos datos tratas.",
+          "ejemplo": "Personas trabajadoras de la empresa, incluidas las suplencias temporales"
+        },
+        {
+          "id": "a1_datos",
+          "etiqueta": "Actividad 1: categorías de datos",
+          "ayuda": "Lista de datos, sin cantidades. Incluye los que genera el sistema.",
+          "ejemplo": "Identificador seudónimo, nombre y apellidos, centro de trabajo, fecha y hora de inicio y de fin de jornada, pausas, método de fichaje, correcciones con su motivo y su aprobación, avisos del sistema"
+        },
+        {
+          "id": "a1_destinatarios",
+          "etiqueta": "Actividad 1: destinatarios",
+          "ayuda": "Quién recibe o ve los datos, por categorías.",
+          "ejemplo": "La propia persona, sus representantes legales, la Inspección de Trabajo y Seguridad Social, juzgados y tribunales, la asesoría laboral"
+        },
+        {
+          "id": "a1_encargados",
+          "etiqueta": "Actividad 1: encargados",
+          "ayuda": "Proveedores que tratan los datos por tu cuenta, con el contrato que los vincula.",
+          "ejemplo": "{marca} (herramienta de registro), con contrato de encargo del artículo 28 RGPD; Asesoría Ejemplo S.L. (laboral)"
+        },
+        {
+          "id": "a1_transferencias",
+          "etiqueta": "Actividad 1: transferencias fuera del EEE",
+          "ayuda": "País y garantía, o «No hay». Confirma la región que figura en el anexo de subencargados del contrato de encargo.",
+          "ejemplo": "No hay transferencias fuera del Espacio Económico Europeo"
+        },
+        {
+          "id": "a1_plazo",
+          "etiqueta": "Actividad 1: plazo de supresión",
+          "ayuda": "Plazo por categoría de dato. El registro de jornada se conserva cuatro años.",
+          "ejemplo": "Registro de jornada: cuatro años desde cada fichaje. Después, bloqueo y supresión según la política de conservación"
+        },
+        {
+          "id": "a1_medidas",
+          "etiqueta": "Actividad 1: medidas de seguridad",
+          "ayuda": "Descripción general, no un inventario técnico. Remite al anexo de medidas del contrato de encargo.",
+          "ejemplo": "Acceso por roles, administración con segundo factor, datos identificativos cifrados, registro de eventos de solo inserción con cadena de huellas, dispositivos registrados y revocables"
+        },
+        {
+          "id": "a2_nombre",
+          "etiqueta": "Actividad 2: nombre",
+          "ayuda": "Nombre de la actividad de partes de trabajo.",
+          "ejemplo": "Partes de trabajo y órdenes de servicio"
+        },
+        {
+          "id": "a2_fines",
+          "etiqueta": "Actividad 2: fines",
+          "ayuda": "Para qué sirven los partes: organizar el trabajo, acreditar el servicio al cliente final, facturar.",
+          "ejemplo": "Asignar y documentar tareas en cada centro, acreditar el servicio prestado ante la clienta final y facturar las horas contratadas."
+        },
+        {
+          "id": "a2_base",
+          "etiqueta": "Actividad 2: base jurídica",
+          "ayuda": "Base elegida. La ejecución del contrato laboral y del contrato con la clienta final suele encajar, pero decide tú.",
+          "ejemplo": "Ejecución del contrato (art. 6.1.b RGPD) y, para la acreditación ante la clienta, interés legítimo (art. 6.1.f RGPD), con ponderación documentada"
+        },
+        {
+          "id": "a2_interesados",
+          "etiqueta": "Actividad 2: categorías de personas",
+          "ayuda": "Personas trabajadoras y, si firman o aparecen, personas de contacto de la clienta final.",
+          "ejemplo": "Personas trabajadoras; persona de contacto de la clienta final que firma el parte"
+        },
+        {
+          "id": "a2_datos",
+          "etiqueta": "Actividad 2: categorías de datos",
+          "ayuda": "Datos del parte: tarea, centro, hora, notas, firma, adjuntos.",
+          "ejemplo": "Identificador seudónimo, centro, tarea y horas, estado del parte, notas, firma manuscrita opcional, fotos opcionales del trabajo"
+        },
+        {
+          "id": "a2_destinatarios",
+          "etiqueta": "Actividad 2: destinatarios",
+          "ayuda": "Quién recibe los partes.",
+          "ejemplo": "Supervisión de la empresa, clienta final del centro, asesoría de facturación"
+        },
+        {
+          "id": "a2_encargados",
+          "etiqueta": "Actividad 2: encargados",
+          "ayuda": "Proveedores implicados.",
+          "ejemplo": "{marca}, con contrato de encargo del artículo 28 RGPD"
+        },
+        {
+          "id": "a2_transferencias",
+          "etiqueta": "Actividad 2: transferencias fuera del EEE",
+          "ayuda": "País y garantía, o «No hay».",
+          "ejemplo": "No hay transferencias fuera del Espacio Económico Europeo"
+        },
+        {
+          "id": "a2_plazo",
+          "etiqueta": "Actividad 2: plazo de supresión",
+          "ayuda": "Plazo por categoría. Decide el que justifique tu relación con la clienta final.",
+          "ejemplo": "Partes: cuatro años por coherencia con el registro de jornada. Fotos del trabajo: 30 días"
+        },
+        {
+          "id": "a2_medidas",
+          "etiqueta": "Actividad 2: medidas de seguridad",
+          "ayuda": "Descripción general.",
+          "ejemplo": "Las de la actividad 1, y firma y fotos guardadas con huella para detectar alteraciones"
+        },
+        {
+          "id": "geo_modo",
+          "etiqueta": "Comprobación de lugar: modo",
+          "ayuda": "Cómo has configurado la geocerca de cada centro: sin comprobación, solo aviso o exigencia.",
+          "ejemplo": "Solo aviso: si la persona ficha fuera de la zona, el sistema lo marca y el fichaje se guarda"
+        },
+        {
+          "id": "foto_dias",
+          "etiqueta": "Foto de evidencia: días de conservación",
+          "ayuda": "Días que conservas la foto asociada al fichaje.",
+          "ejemplo": "30"
+        }
+      ],
+      "fuentes": [
+        "RGPD",
+        "LOPDGDD",
+        "ET",
+        "AEPD_LAB",
+        "RD_REGISTRO",
+        "REPO"
+      ],
+      "dudas_para_abogado": [
+        "Si el identificador seudónimo que queda en el libro tras destruir la clave de la persona sigue siendo dato personal y cómo debe reflejarse en la ficha.",
+        "Qué papel ocupa {marca} en cada actividad: encargada en el registro de jornada y posible responsable propia en facturación, seguridad de la plataforma y métricas agregadas.",
+        "Qué base jurídica sostiene la foto de evidencia y la comprobación de lugar cuando el cliente las activa.",
+        "Si conviene una ficha distinta por centro cuando cambian la configuración o las personas destinatarias."
+      ]
+    },
+    {
+      "id": "informacion-trabajadores",
+      "orden": 2,
+      "titulo": "Información a las personas trabajadoras sobre el registro de jornada y el fichaje",
+      "descripcion": "Texto informativo en dos capas (corta y completa) para entregar a las personas trabajadoras antes de que fichen, más un modelo de comunicación a la representación legal.",
+      "quien_lo_rellena": "La empresa cliente: persona de recursos humanos o dirección, con apoyo de su asesoría laboral y de protección de datos.",
+      "finalidad": "Cumplir el deber de informar de los artículos 13 y 14 del RGPD y el aviso previo y expreso que exige el artículo 90 de la LOPDGDD cuando el fichaje comprueba el lugar.",
+      "cuando_se_usa": "Antes de que cada persona haga su primer fichaje y cada vez que cambie la configuración (nuevo método, foto, comprobación de lugar o plazo).",
+      "archivo_md": "02_informacion_registro_jornada_y_fichaje.md",
+      "archivo_html": "02_informacion_registro_jornada_y_fichaje.html",
+      "campos": [
+        {
+          "id": "empresa_nombre",
+          "etiqueta": "Razón social",
+          "ayuda": "Nombre completo del responsable del tratamiento.",
+          "ejemplo": "Limpiezas Aurora S.L."
+        },
+        {
+          "id": "empresa_cif",
+          "etiqueta": "NIF o CIF",
+          "ayuda": "Identificador fiscal.",
+          "ejemplo": "B00000000"
+        },
+        {
+          "id": "empresa_domicilio",
+          "etiqueta": "Domicilio",
+          "ayuda": "Domicilio social completo.",
+          "ejemplo": "Calle de Ejemplo 12, 00000 Ciudad de Ejemplo"
+        },
+        {
+          "id": "empresa_contacto",
+          "etiqueta": "Contacto de privacidad",
+          "ayuda": "Correo o ventanilla para consultas y derechos.",
+          "ejemplo": "privacidad@limpiezasaurora.example"
+        },
+        {
+          "id": "dpd_contacto",
+          "etiqueta": "Contacto del DPD",
+          "ayuda": "Contacto del delegado de protección de datos, o «No hay delegado designado».",
+          "ejemplo": "No hay delegado designado"
+        },
+        {
+          "id": "finalidades_extra",
+          "etiqueta": "Otras finalidades",
+          "ayuda": "Usos adicionales y compatibles que hagas del registro, por ejemplo calcular las horas para la nómina. Deja en blanco si no hay.",
+          "ejemplo": "calcular las horas trabajadas que se llevan a la nómina"
+        },
+        {
+          "id": "metodos_fichaje",
+          "etiqueta": "Métodos de fichaje",
+          "ayuda": "Cómo ficha la plantilla en tu empresa.",
+          "ejemplo": "la aplicación en el móvil, la tableta del centro con código personal o la placa NFC de la entrada"
+        },
+        {
+          "id": "alternativa_sin_movil",
+          "etiqueta": "Alternativa al móvil personal",
+          "ayuda": "Medio que ofreces a quien no quiera o no pueda usar su móvil personal. No se puede imponer un medio personal.",
+          "ejemplo": "la tableta de cada centro con código personal, sin coste para la persona"
+        },
+        {
+          "id": "geo_texto",
+          "etiqueta": "Comprobación de lugar",
+          "ayuda": "Explica cómo se comprueba el lugar, cuándo y qué se guarda. Borra el apartado 8 si no la usas.",
+          "ejemplo": "Al fichar con el móvil, la aplicación pide la posición una sola vez en ese instante, comprueba si estás dentro de la zona del centro y descarta la posición. Se guarda solo el resultado (dentro, fuera o sin confirmar), la distancia al centro y la precisión. No hay seguimiento continuo y fuera del fichaje no se pide tu ubicación."
+        },
+        {
+          "id": "geo_consecuencia",
+          "etiqueta": "Consecuencia de estar fuera",
+          "ayuda": "Qué ocurre si el resultado es «fuera» o «sin confirmar». Sé claro sobre si el fichaje se guarda y quién lo revisa.",
+          "ejemplo": "El fichaje se guarda marcado con un aviso. Una persona de supervisión lo revisa y, si procede, lo corrige con un motivo anotado. Ninguna decisión se toma de forma automática."
+        },
+        {
+          "id": "foto_texto",
+          "etiqueta": "Foto de evidencia",
+          "ayuda": "Qué foto se pide, de qué, para qué y cuántos días se conserva. Borra el apartado 9 si no la usas.",
+          "ejemplo": "En algunos fichajes la aplicación pide una foto del lugar de trabajo para acreditar el fichaje. No se usa reconocimiento facial. La foto se conserva 30 días y después se borra."
+        },
+        {
+          "id": "plazo_registro",
+          "etiqueta": "Plazo del registro",
+          "ayuda": "Cuánto se conserva el registro de jornada.",
+          "ejemplo": "cuatro años"
+        },
+        {
+          "id": "encargado_nombre",
+          "etiqueta": "Encargado del tratamiento",
+          "ayuda": "Proveedor que trata los datos por tu cuenta.",
+          "ejemplo": "{marca}, proveedor de la herramienta de registro"
+        },
+        {
+          "id": "destinatarios_texto",
+          "etiqueta": "Destinatarios",
+          "ayuda": "Quién puede ver o recibir los datos.",
+          "ejemplo": "tus responsables de supervisión, la asesoría laboral de la empresa, tus representantes legales, la Inspección de Trabajo y Seguridad Social y los juzgados y tribunales cuando lo exijan"
+        },
+        {
+          "id": "transferencias_texto",
+          "etiqueta": "Transferencias",
+          "ayuda": "Indica si los datos salen del Espacio Económico Europeo y con qué garantía.",
+          "ejemplo": "Los datos se tratan en servidores situados en la Unión Europea y no se transfieren fuera del Espacio Económico Europeo."
+        },
+        {
+          "id": "reglas_texto",
+          "etiqueta": "Reglas automáticas",
+          "ayuda": "Describe qué avisos genera el sistema y que no hay decisiones automáticas sobre condiciones de trabajo. Si usas el sistema para decidir turnos, tareas o salarios, descríbelo y consulta a tu asesoría.",
+          "ejemplo": "El sistema marca avisos cuando un fichaje parece incompleto, repetido o fuera de zona. Esos avisos no cambian tu jornada ni tu salario, no te sancionan y no puntúan a nadie. Una persona los revisa antes de que se corrija nada."
+        },
+        {
+          "id": "canal_derechos",
+          "etiqueta": "Canal para ejercer derechos",
+          "ayuda": "Medio sencillo y gratuito para pedir acceso, rectificación, etc.",
+          "ejemplo": "escribiendo a privacidad@limpiezasaurora.example o entregando la solicitud en recursos humanos"
+        },
+        {
+          "id": "fuente_datos_art14",
+          "etiqueta": "Origen de los datos (art. 14)",
+          "ayuda": "De dónde vienen los datos que no da la propia persona.",
+          "ejemplo": "los datos de alta los facilita la empresa desde tu contrato; los fichajes asistidos los registra una persona de supervisión a tu nombre"
+        },
+        {
+          "id": "rlt_nombre",
+          "etiqueta": "Representación legal",
+          "ayuda": "Nombre del comité de empresa, delegados de personal o sección sindical a quien se dirige la comunicación.",
+          "ejemplo": "Comité de empresa de Limpiezas Aurora S.L."
+        },
+        {
+          "id": "fecha_comunicacion",
+          "etiqueta": "Fecha de la comunicación",
+          "ayuda": "Día en que entregas la comunicación a la representación.",
+          "ejemplo": "2027-01-08"
+        },
+        {
+          "id": "enlace_capa_completa",
+          "etiqueta": "Dónde está la capa completa",
+          "ayuda": "Enlace, código QR o lugar físico donde la persona encuentra la capa completa en cualquier momento.",
+          "ejemplo": "el tablón de cada centro y https://intranet.limpiezasaurora.example/privacidad/jornada"
+        },
+        {
+          "id": "foto_resumen",
+          "etiqueta": "Frase sobre la foto",
+          "ayuda": "Una frase si activas la foto de evidencia; si no la usas, deja el campo vacío.",
+          "ejemplo": "Si se activa la foto de evidencia, también la fotografía asociada al fichaje."
+        },
+        {
+          "id": "fecha_vigencia",
+          "etiqueta": "Fecha de vigencia del texto",
+          "ayuda": "Día desde el que rige esta versión del texto.",
+          "ejemplo": "2027-01-15"
+        },
+        {
+          "id": "firma_cargo",
+          "etiqueta": "Cargo de quien firma",
+          "ayuda": "Cargo de la persona que firma la comunicación.",
+          "ejemplo": "Dirección de recursos humanos"
+        }
+      ],
+      "fuentes": [
+        "RGPD",
+        "LOPDGDD",
+        "ET",
+        "RD723",
+        "AEPD_LAB",
+        "RD_REGISTRO",
+        "REPO"
+      ],
+      "dudas_para_abogado": [
+        "Si el resultado de la geocerca al tocar la placa o al fichar con el móvil es geolocalización del artículo 90 LOPDGDD, aunque la posición se descarte al instante.",
+        "Si el nivel de garantía de cada fichaje y la cola de revisión del supervisor son una decisión automatizada o una elaboración de perfiles del artículo 22 RGPD, y qué debe decir entonces la ficha informativa (art. 3.2.k del Real Decreto 723/2026).",
+        "Qué formulación evita pedir consentimiento donde la base es otra, y cómo se informa a las suplencias de corta duración.",
+        "Cómo redactar el aviso para quien ficha con su móvil personal y el reparto de gastos de datos y batería."
+      ]
+    },
+    {
+      "id": "contrato-encargo",
+      "orden": 3,
+      "titulo": "Contrato de encargado del tratamiento entre la empresa cliente y el proveedor de la herramienta",
+      "descripcion": "Modelo de contrato del artículo 28 del RGPD entre la empresa cliente (responsable) y el proveedor del servicio (encargado), con anexos de medidas, subencargados, plazos de conservación y devolución o borrado.",
+      "quien_lo_rellena": "La empresa cliente y el proveedor del servicio, cada uno con su asesoría. El cliente rellena sus datos y el proveedor los suyos y el anexo de subencargados.",
+      "finalidad": "Dar forma escrita a la relación entre quien decide sobre los datos (la empresa cliente) y quien los trata por su cuenta (el proveedor), como exige el artículo 28 del RGPD.",
+      "cuando_se_usa": "Antes de cargar datos reales de personas en la herramienta. Revísalo cuando cambie el servicio, el proveedor de alojamiento o el listado de subencargados.",
+      "archivo_md": "03_contrato_encargado_tratamiento.md",
+      "archivo_html": "03_contrato_encargado_tratamiento.html",
+      "campos": [
+        {
+          "id": "ciudad_firma",
+          "etiqueta": "Ciudad de la firma",
+          "ayuda": "Lugar donde se firma el contrato.",
+          "ejemplo": "Ciudad de Ejemplo"
+        },
+        {
+          "id": "fecha_contrato",
+          "etiqueta": "Fecha del contrato",
+          "ayuda": "Día de la firma.",
+          "ejemplo": "2027-01-10"
+        },
+        {
+          "id": "empresa_nombre",
+          "etiqueta": "Responsable: razón social",
+          "ayuda": "Nombre completo de la empresa cliente.",
+          "ejemplo": "Limpiezas Aurora S.L."
+        },
+        {
+          "id": "empresa_cif",
+          "etiqueta": "Responsable: NIF o CIF",
+          "ayuda": "Identificador fiscal.",
+          "ejemplo": "B00000000"
+        },
+        {
+          "id": "empresa_domicilio",
+          "etiqueta": "Responsable: domicilio",
+          "ayuda": "Domicilio social.",
+          "ejemplo": "Calle de Ejemplo 12, 00000 Ciudad de Ejemplo"
+        },
+        {
+          "id": "empresa_representante",
+          "etiqueta": "Responsable: representante",
+          "ayuda": "Persona que firma y su cargo.",
+          "ejemplo": "Ana Ejemplo Pérez, administradora"
+        },
+        {
+          "id": "empresa_contacto",
+          "etiqueta": "Responsable: contacto de privacidad",
+          "ayuda": "Correo para comunicaciones sobre protección de datos y brechas.",
+          "ejemplo": "privacidad@limpiezasaurora.example"
+        },
+        {
+          "id": "proveedor_nombre",
+          "etiqueta": "Encargado: razón social",
+          "ayuda": "Nombre completo del proveedor del servicio, tal como figure en el contrato de servicio.",
+          "ejemplo": "Proveedor de Ejemplo S.L."
+        },
+        {
+          "id": "proveedor_cif",
+          "etiqueta": "Encargado: NIF o CIF",
+          "ayuda": "Identificador fiscal del proveedor.",
+          "ejemplo": "B11111111"
+        },
+        {
+          "id": "proveedor_domicilio",
+          "etiqueta": "Encargado: domicilio",
+          "ayuda": "Domicilio social del proveedor.",
+          "ejemplo": "Avenida de Muestra 5, 00000 Ciudad de Muestra"
+        },
+        {
+          "id": "proveedor_representante",
+          "etiqueta": "Encargado: representante",
+          "ayuda": "Persona que firma por el proveedor y su cargo.",
+          "ejemplo": "Luis Muestra Gómez, administrador"
+        },
+        {
+          "id": "proveedor_contacto",
+          "etiqueta": "Encargado: contacto de privacidad",
+          "ayuda": "Correo para comunicaciones sobre protección de datos y brechas.",
+          "ejemplo": "privacidad@proveedor.example"
+        },
+        {
+          "id": "contrato_principal",
+          "etiqueta": "Contrato de servicio principal",
+          "ayuda": "Documento que regula el servicio: términos de servicio o contrato de suscripción, con su fecha.",
+          "ejemplo": "los Términos de Servicio aceptados por la empresa el 2027-01-10"
+        },
+        {
+          "id": "servicio_descripcion",
+          "etiqueta": "Servicio contratado",
+          "ayuda": "Módulos y plan del servicio que implican tratamiento de datos.",
+          "ejemplo": "registro de jornada y fichaje, partes de trabajo y planificación de turnos del plan Profesional"
+        },
+        {
+          "id": "duracion",
+          "etiqueta": "Duración",
+          "ayuda": "Mientras dure el servicio, salvo que se pacte otro plazo.",
+          "ejemplo": "la vigencia del contrato de servicio principal y el periodo de devolución del anexo IV"
+        },
+        {
+          "id": "categorias_interesados",
+          "etiqueta": "Categorías de personas",
+          "ayuda": "Quién es titular de los datos que trata el proveedor.",
+          "ejemplo": "Personas trabajadoras de la empresa, incluidas las suplencias temporales; personas de contacto de clientas finales"
+        },
+        {
+          "id": "categorias_datos",
+          "etiqueta": "Categorías de datos",
+          "ayuda": "Datos que se cargan o se generan en el servicio.",
+          "ejemplo": "Identificador seudónimo, nombre y contacto, centro, turnos, fichajes, pausas, ausencias, partes de trabajo, firma y fotos opcionales, resultado de la comprobación de lugar, cuentas de acceso y registros de auditoría"
+        },
+        {
+          "id": "plazo_aviso_horas",
+          "etiqueta": "Plazo de aviso de brechas (horas)",
+          "ayuda": "Horas máximas para que el encargado avise al responsable de una brecha. La AEPD recomienda fijarlo en el contrato y que no supere las 72 horas del responsable.",
+          "ejemplo": "24"
+        },
+        {
+          "id": "plazo_devolucion_dias",
+          "etiqueta": "Plazo de devolución (días)",
+          "ayuda": "Días que tiene el proveedor para entregar la copia completa tras la petición del responsable.",
+          "ejemplo": "30"
+        },
+        {
+          "id": "plazo_borrado_dias",
+          "etiqueta": "Plazo de borrado (días)",
+          "ayuda": "Días, tras confirmar el responsable la recepción, para suprimir los datos de los sistemas activos.",
+          "ejemplo": "30"
+        },
+        {
+          "id": "plazo_copias_dias",
+          "etiqueta": "Plazo de purga de copias (días)",
+          "ayuda": "Días máximos en que desaparecen los datos de las copias de seguridad.",
+          "ejemplo": "90"
+        },
+        {
+          "id": "region_datos",
+          "etiqueta": "Región de tratamiento",
+          "ayuda": "Lugar donde se alojan los datos. El proveedor la confirma por escrito.",
+          "ejemplo": "Unión Europea"
+        },
+        {
+          "id": "sub1",
+          "etiqueta": "Subencargado 1",
+          "ayuda": "Nombre, función, país y garantía de transferencia, en una sola línea.",
+          "ejemplo": "Proveedor de base de datos, autenticación y almacenamiento de archivos: aloja todos los datos de la cuenta; región de la Unión Europea; sin transferencia fuera del EEE (ejemplo, el proveedor debe confirmarlo)"
+        },
+        {
+          "id": "sub2",
+          "etiqueta": "Subencargado 2",
+          "ayuda": "Igual que el anterior.",
+          "ejemplo": "Proveedor de alojamiento de la aplicación web: sirve la aplicación al navegador; sin almacenamiento de datos de fichaje; país y garantía por confirmar (ejemplo)"
+        },
+        {
+          "id": "sub3",
+          "etiqueta": "Subencargado 3",
+          "ayuda": "Igual que el anterior.",
+          "ejemplo": "Proveedor de envío de correo transaccional: invitaciones y avisos; país y garantía por confirmar (ejemplo)"
+        },
+        {
+          "id": "ley_fuero",
+          "etiqueta": "Ley y fuero",
+          "ayuda": "Ley aplicable y juzgados competentes, según el contrato principal.",
+          "ejemplo": "Ley española; juzgados de Ciudad de Ejemplo"
+        }
+      ],
+      "fuentes": [
+        "RGPD",
+        "LOPDGDD",
+        "ET",
+        "AEPD_BRECHAS",
+        "REPO"
+      ],
+      "dudas_para_abogado": [
+        "Qué es el proveedor en cada tratamiento: encargado del registro de jornada y posible responsable de facturación, seguridad de la plataforma y métricas agregadas (cláusula 14).",
+        "Si puede medir métricas técnicas agregadas sin pasar a ser responsable, con qué umbral de agregación y qué cláusula.",
+        "Si el identificador seudónimo que permanece en el libro de solo inserción tras destruir la clave sigue siendo dato personal y qué debe decir el anexo IV sobre supresión.",
+        "Qué contrato y qué mecanismo de transferencia exige cada subencargado y qué plazo contractual de aviso de brechas es compatible con las 72 horas del responsable.",
+        "Cómo se concilian la devolución al terminar el servicio, el plazo transitorio del Reglamento de Datos y los cuatro años del registro [NV, no leído]."
+      ]
+    },
+    {
+      "id": "evaluacion-impacto",
+      "orden": 4,
+      "titulo": "Evaluación de impacto: lista de decisión y esquema mínimo",
+      "descripcion": "Lista de decisión para saber si tu empresa necesita una evaluación de impacto (EIPD) por el uso de {marca}, con las preguntas de la AEPD sobre geolocalización y videovigilancia en el trabajo y un esquema mínimo si la necesitas.",
+      "quien_lo_rellena": "La persona que gestiona la protección de datos en la empresa cliente, con el delegado de protección de datos si existe, y con la dirección y la representación de las personas trabajadoras cuando proceda.",
+      "finalidad": "Decidir y dejar por escrito si el tratamiento de control horario y de partes de trabajo exige una evaluación de impacto antes de ponerlo en marcha, y, si la exige, tener el esquema mínimo para hacerla.",
+      "cuando_se_usa": "Antes de empezar a fichar con la herramienta y cada vez que cambie el riesgo, por ejemplo al activar la geolocalización, la foto o el cruce con otros sistemas.",
+      "archivo_md": "04_evaluacion_de_impacto_lista_de_decision.md",
+      "archivo_html": "04_evaluacion_de_impacto_lista_de_decision.html",
+      "campos": [
+        {
+          "id": "empresa_nombre",
+          "etiqueta": "Razón social",
+          "ayuda": "Responsable que hace el análisis.",
+          "ejemplo": "Limpiezas Aurora S.L."
+        },
+        {
+          "id": "tratamiento",
+          "etiqueta": "Tratamiento analizado",
+          "ayuda": "Qué tratamiento valoras y con qué configuración.",
+          "ejemplo": "Control horario con la aplicación móvil, tableta del centro y placa NFC; comprobación de lugar en modo aviso; foto opcional del lugar de trabajo"
+        },
+        {
+          "id": "n_personas",
+          "etiqueta": "Personas afectadas",
+          "ayuda": "Número aproximado de personas trabajadoras y de centros.",
+          "ejemplo": "42 personas en 6 centros"
+        },
+        {
+          "id": "fecha_analisis",
+          "etiqueta": "Fecha del análisis",
+          "ayuda": "Día en que haces la lista de decisión.",
+          "ejemplo": "2027-01-05"
+        },
+        {
+          "id": "responsable_analisis",
+          "etiqueta": "Quién la hace",
+          "ayuda": "Nombre y cargo de quien rellena y firma.",
+          "ejemplo": "Marta Ejemplo, dirección de recursos humanos"
+        },
+        {
+          "id": "c1",
+          "etiqueta": "Criterio 1",
+          "ayuda": "Perfilado o valoración de personas (rendimiento, personalidad, comportamiento). Responde Sí, No o Dudoso, con una frase.",
+          "ejemplo": "No: el sistema no valora ni puntúa a nadie"
+        },
+        {
+          "id": "c2",
+          "etiqueta": "Criterio 2",
+          "ayuda": "Decisiones automatizadas o que contribuyan en gran medida a ellas.",
+          "ejemplo": "Dudoso: en modo aviso el sistema marca fichajes para revisión, pero no decide; en modo exigir rechazaría un fichaje fuera de zona"
+        },
+        {
+          "id": "c3",
+          "etiqueta": "Criterio 3",
+          "ayuda": "Observación, monitorización, geolocalización o control sistemático y exhaustivo.",
+          "ejemplo": "Dudoso: hay un control del lugar solo al instante de fichar, sin seguimiento continuo"
+        },
+        {
+          "id": "c4",
+          "etiqueta": "Criterio 4",
+          "ayuda": "Categorías especiales de datos, infracciones penales o situación financiera.",
+          "ejemplo": "No: no se cargan datos de salud ni se trata ningún dato de esas categorías"
+        },
+        {
+          "id": "c5",
+          "etiqueta": "Criterio 5",
+          "ayuda": "Datos biométricos para identificar de forma única.",
+          "ejemplo": "No: no hay huella, rostro ni voz"
+        },
+        {
+          "id": "c6",
+          "etiqueta": "Criterio 6",
+          "ayuda": "Datos genéticos.",
+          "ejemplo": "No"
+        },
+        {
+          "id": "c7",
+          "etiqueta": "Criterio 7",
+          "ayuda": "Datos a gran escala (número de personas, volumen, duración, alcance geográfico).",
+          "ejemplo": "No: 42 personas en una provincia"
+        },
+        {
+          "id": "c8",
+          "etiqueta": "Criterio 8",
+          "ayuda": "Asociar o combinar bases de datos con fines distintos o de responsables distintos.",
+          "ejemplo": "No"
+        },
+        {
+          "id": "c9",
+          "etiqueta": "Criterio 9",
+          "ayuda": "Personas vulnerables o en riesgo de exclusión, menores de 14 años, personas con discapacidad.",
+          "ejemplo": "No"
+        },
+        {
+          "id": "c10",
+          "etiqueta": "Criterio 10",
+          "ayuda": "Nuevas tecnologías o uso innovador de tecnologías consolidadas.",
+          "ejemplo": "Dudoso: la herramienta es nueva para la empresa"
+        },
+        {
+          "id": "c11",
+          "etiqueta": "Criterio 11",
+          "ayuda": "Tratamientos que impidan ejercer derechos o utilizar un servicio o ejecutar un contrato.",
+          "ejemplo": "No"
+        },
+        {
+          "id": "g1",
+          "etiqueta": "Geolocalización: finalidad",
+          "ayuda": "¿La finalidad es registrar la hora de inicio y fin y no verificar la ubicación en cada momento?",
+          "ejemplo": "Sí: solo se comprueba la zona al fichar"
+        },
+        {
+          "id": "g2",
+          "etiqueta": "Geolocalización: información previa",
+          "ayuda": "¿Has informado antes, de forma expresa, clara e inequívoca, a las personas y a sus representantes de la existencia y las características del dispositivo y de sus derechos?",
+          "ejemplo": "Sí, con la capa corta y completa y la comunicación a la representación"
+        },
+        {
+          "id": "g3",
+          "etiqueta": "Geolocalización: proporcionalidad",
+          "ayuda": "¿Existen medios menos invasivos para alcanzar la misma finalidad?",
+          "ejemplo": "Se ofrece la tableta del centro sin comprobación de lugar a quien no use el móvil"
+        },
+        {
+          "id": "g4",
+          "etiqueta": "Geolocalización: fuera de la jornada",
+          "ayuda": "¿Queda garantizado que no se pide la posición fuera del fichaje y que no hay seguimiento continuo?",
+          "ejemplo": "Sí: la aplicación solo pide la posición en el instante de fichar"
+        },
+        {
+          "id": "g5",
+          "etiqueta": "Geolocalización: medios personales",
+          "ayuda": "¿Obligas a usar el móvil personal para geolocalizar?",
+          "ejemplo": "No: hay alternativa sin móvil personal"
+        },
+        {
+          "id": "g6",
+          "etiqueta": "Geolocalización: base jurídica",
+          "ayuda": "¿Tu base es el contrato y las facultades de control del artículo 20.3 del ET y no el consentimiento?",
+          "ejemplo": "Sí"
+        },
+        {
+          "id": "v1",
+          "etiqueta": "Cámaras: información previa",
+          "ayuda": "¿Tienes cámaras o grabación de sonidos en el centro? Si las tienes, ¿has informado antes, de forma expresa, clara y concisa, a las personas y a sus representantes?",
+          "ejemplo": "No hay cámaras con finalidad de control laboral"
+        },
+        {
+          "id": "v2",
+          "etiqueta": "Cámaras: lugares de descanso",
+          "ayuda": "¿Hay cámaras o grabación de sonidos en vestuarios, aseos, comedores o zonas de descanso? Esto está prohibido.",
+          "ejemplo": "No"
+        },
+        {
+          "id": "v3",
+          "etiqueta": "Cámaras: sonido",
+          "ayuda": "¿Grabas sonido? Solo se admite si hay riesgos relevantes para la seguridad y con proporcionalidad e intervención mínima.",
+          "ejemplo": "No"
+        },
+        {
+          "id": "v4",
+          "etiqueta": "Cámaras: plazo",
+          "ayuda": "¿Conservas las imágenes más de un mes, salvo que se necesiten para acreditar un acto contra personas, bienes o instalaciones?",
+          "ejemplo": "No aplica"
+        },
+        {
+          "id": "v5",
+          "etiqueta": "Cámaras: combinación con biometría",
+          "ayuda": "¿Combinas cámaras con reconocimiento facial o huella para controlar el acceso?",
+          "ejemplo": "No"
+        },
+        {
+          "id": "puntos_si",
+          "etiqueta": "Número de criterios en Sí",
+          "ayuda": "Cuenta los criterios del 1 al 11 respondidos con Sí.",
+          "ejemplo": "0"
+        },
+        {
+          "id": "puntos_dudoso",
+          "etiqueta": "Número de criterios dudosos",
+          "ayuda": "Cuenta los criterios respondidos con Dudoso.",
+          "ejemplo": "3"
+        },
+        {
+          "id": "decision",
+          "etiqueta": "Decisión",
+          "ayuda": "Hacer EIPD, no hacerla o hacerla por prudencia, con una frase de motivo.",
+          "ejemplo": "Hacer una evaluación de impacto sencilla con el esquema de la parte F, porque tres criterios siguen dudosos y la comprobación de zona afecta a todas las personas que fichan con el móvil. Si el delegado concluye que no es obligatoria, se guarda esa conclusión y su motivo"
+        },
+        {
+          "id": "fecha_revision",
+          "etiqueta": "Próxima revisión",
+          "ayuda": "Fecha o hecho que obliga a repetir el análisis.",
+          "ejemplo": "2027-07-05 o antes si cambia la configuración"
+        }
+      ],
+      "fuentes": [
+        "RGPD",
+        "LOPDGDD",
+        "AEPD_DPIA",
+        "AEPD_LAB",
+        "AEPD_VIDEO",
+        "REPO"
+      ],
+      "dudas_para_abogado": [
+        "Quién hace la evaluación cuando la herramienta es de un proveedor: el cliente, el proveedor o ambos, y si basta una plantilla común.",
+        "Si la comprobación de zona al fichar es observación o geolocalización sistemática y exhaustiva a efectos del criterio 3 de la AEPD.",
+        "Si el nivel de garantía del fichaje y la cola de revisión del supervisor cuentan como decisión automatizada (criterio 2) o perfilado (criterio 1).",
+        "Si la foto de evidencia al fichar, cuando muestra a una persona, convierte el tratamiento en más intrusivo y qué base y plazo la sostienen."
+      ]
+    },
+    {
+      "id": "brechas-seguridad",
+      "orden": 5,
+      "titulo": "Procedimiento y registro de brechas de seguridad",
+      "descripcion": "Procedimiento paso a paso para detectar, evaluar, notificar y documentar una brecha de datos personales, con un registro modelo y un ejemplo rellenado.",
+      "quien_lo_rellena": "La persona designada por la empresa cliente para gestionar incidentes, con la dirección y, si existe, el delegado de protección de datos.",
+      "finalidad": "Saber qué hacer en las primeras horas de un incidente, cumplir el plazo de 72 horas del artículo 33 del RGPD y dejar documentada cada brecha, también las que no se notifican.",
+      "cuando_se_usa": "Se prepara antes de empezar a usar la herramienta, se ensaya al menos una vez al año y se aplica en cuanto alguien sospeche que se han perdido, alterado o expuesto datos personales.",
+      "archivo_md": "05_procedimiento_y_registro_de_brechas.md",
+      "archivo_html": "05_procedimiento_y_registro_de_brechas.html",
+      "campos": [
+        {
+          "id": "empresa_nombre",
+          "etiqueta": "Razón social",
+          "ayuda": "Responsable que aprueba el procedimiento.",
+          "ejemplo": "Limpiezas Aurora S.L."
+        },
+        {
+          "id": "resp_brechas",
+          "etiqueta": "Persona responsable de incidentes",
+          "ayuda": "Nombre, cargo y teléfono de quien coordina la respuesta, con una suplencia.",
+          "ejemplo": "Marta Ejemplo, recursos humanos, 600 000 000; suplencia: Pedro Muestra, dirección"
+        },
+        {
+          "id": "dpd_contacto",
+          "etiqueta": "Delegado de protección de datos",
+          "ayuda": "Contacto del DPD o «No hay delegado».",
+          "ejemplo": "No hay delegado designado"
+        },
+        {
+          "id": "canal_interno",
+          "etiqueta": "Canal interno de aviso",
+          "ayuda": "Dónde y cómo avisa cualquier persona de la empresa.",
+          "ejemplo": "privacidad@limpiezasaurora.example y el teléfono de la persona responsable, las 24 horas"
+        },
+        {
+          "id": "contacto_proveedor",
+          "etiqueta": "Contacto de brechas del proveedor",
+          "ayuda": "Dirección o teléfono que el proveedor te da para brechas.",
+          "ejemplo": "privacidad@proveedor.example"
+        },
+        {
+          "id": "plazo_aviso_horas",
+          "etiqueta": "Plazo contractual de aviso del proveedor",
+          "ayuda": "Horas máximas del contrato de encargo. Debe caber dentro de las 72 horas.",
+          "ejemplo": "24"
+        },
+        {
+          "id": "fecha_aprobacion",
+          "etiqueta": "Fecha de aprobación",
+          "ayuda": "Día en que la dirección aprueba el procedimiento.",
+          "ejemplo": "2027-01-10"
+        },
+        {
+          "id": "fecha_prueba",
+          "etiqueta": "Fecha del último simulacro",
+          "ayuda": "Día del último ensayo del procedimiento.",
+          "ejemplo": "2027-01-20"
+        },
+        {
+          "id": "b_id",
+          "etiqueta": "Registro: número",
+          "ayuda": "Identificador secuencial de la brecha.",
+          "ejemplo": "B-2027-001"
+        },
+        {
+          "id": "b_conocimiento",
+          "etiqueta": "Registro: fecha y hora de conocimiento",
+          "ayuda": "Instante en que el responsable tiene constancia de que el incidente afecta a datos personales. Desde aquí corren las 72 horas.",
+          "ejemplo": "2027-03-02 09:15"
+        },
+        {
+          "id": "b_descripcion",
+          "etiqueta": "Registro: descripción",
+          "ayuda": "Qué ocurrió, cómo, cuándo y dónde, en pocas líneas.",
+          "ejemplo": "Una tableta del centro 4 se extravió con la sesión abierta durante unas horas. Estaba registrada y la aplicación pedía código personal para fichar."
+        },
+        {
+          "id": "b_datos",
+          "etiqueta": "Registro: datos afectados",
+          "ayuda": "Categorías de datos y registros implicados.",
+          "ejemplo": "Nombres de la plantilla del centro y fichajes de los últimos 7 días visibles en la pantalla de inicio"
+        },
+        {
+          "id": "b_personas",
+          "etiqueta": "Registro: personas afectadas",
+          "ayuda": "Categoría y número aproximado.",
+          "ejemplo": "Unas 8 personas trabajadoras del centro 4"
+        },
+        {
+          "id": "b_causa",
+          "etiqueta": "Registro: causa",
+          "ayuda": "Origen técnico u organizativo.",
+          "ejemplo": "Pérdida física del dispositivo"
+        },
+        {
+          "id": "b_riesgo",
+          "etiqueta": "Registro: valoración del riesgo",
+          "ayuda": "Resultado de valorar tipo de brecha, sensibilidad, volumen, facilidad de identificación, gravedad, número de personas y tus circunstancias.",
+          "ejemplo": "Bajo: datos de bajo impacto, sin categorías especiales, dispositivo revocado a la media hora, sin evidencia de acceso por terceros"
+        },
+        {
+          "id": "b_contencion",
+          "etiqueta": "Registro: contención",
+          "ayuda": "Medidas aplicadas para detener la brecha.",
+          "ejemplo": "Revocación inmediata del dispositivo con borrado de los datos de la aplicación y cierre de sesión"
+        },
+        {
+          "id": "b_notif_aepd",
+          "etiqueta": "Registro: notificación a la AEPD",
+          "ayuda": "Sí o No, fecha y número de registro. Si no, el motivo.",
+          "ejemplo": "No: se considera improbable un riesgo para los derechos de las personas, por la revocación inmediata y la escasa sensibilidad de los datos. Motivo documentado."
+        },
+        {
+          "id": "b_comun_personas",
+          "etiqueta": "Registro: comunicación a las personas",
+          "ayuda": "Sí o No, fecha y motivo.",
+          "ejemplo": "No: no hay alto riesgo. Se informó al comité de empresa por cortesía"
+        },
+        {
+          "id": "b_cierre",
+          "etiqueta": "Registro: cierre y mejoras",
+          "ayuda": "Fecha de cierre y cambios acordados.",
+          "ejemplo": "2027-03-04. Se acorta el cierre automático de sesión de la tableta"
+        }
+      ],
+      "fuentes": [
+        "RGPD",
+        "AEPD_BRECHAS",
+        "REPO"
+      ],
+      "dudas_para_abogado": [
+        "Qué plazo contractual de aviso del proveedor es compatible con las 72 horas del responsable y cómo se unifica con otras notificaciones a las que el proveedor esté sujeto, por ejemplo la del Reglamento de Ciberresiliencia (UE) 2024/2847, art. 14 [NV, no leído].",
+        "Cuándo una pérdida de un dispositivo revocado de inmediato supone riesgo improbable y qué evidencia técnica la respalda.",
+        "Si la guía de notificación de brechas de la AEPD de junio de 2021 tiene una versión posterior que cambie los plazos o el formulario [NV]."
+      ]
+    },
+    {
+      "id": "politica-conservacion",
+      "orden": 6,
+      "titulo": "Política de conservación por tipo de dato",
+      "descripcion": "Tabla de plazos de conservación por tipo de dato del control horario y los partes de trabajo, con las reglas de bloqueo y destrucción y un control de ejecución.",
+      "quien_lo_rellena": "La persona que gestiona la protección de datos en la empresa cliente, con la dirección y la asesoría laboral. Quien administre la cuenta configura después los plazos en la herramienta.",
+      "finalidad": "Fijar por escrito cuánto tiempo conservas cada tipo de dato y qué haces cuando vence el plazo, para cumplir el principio de limitación del plazo de conservación y poder informar de él a las personas.",
+      "cuando_se_usa": "Antes de cargar datos reales, al activar un módulo nuevo y al menos una vez al año.",
+      "archivo_md": "06_politica_de_conservacion_por_tipo_de_dato.md",
+      "archivo_html": "06_politica_de_conservacion_por_tipo_de_dato.html",
+      "campos": [
+        {
+          "id": "empresa_nombre",
+          "etiqueta": "Razón social",
+          "ayuda": "Responsable de la política.",
+          "ejemplo": "Limpiezas Aurora S.L."
+        },
+        {
+          "id": "fecha_aprobacion",
+          "etiqueta": "Fecha de aprobación",
+          "ayuda": "Día en que la dirección aprueba la política.",
+          "ejemplo": "2027-01-10"
+        },
+        {
+          "id": "ret_jornada",
+          "etiqueta": "Registro de jornada",
+          "ayuda": "Plazo de los fichajes de inicio y fin, pausas y correcciones. No lo bajes de cuatro años.",
+          "ejemplo": "4 años desde cada fichaje"
+        },
+        {
+          "id": "ret_geo",
+          "etiqueta": "Resultado de la comprobación de lugar",
+          "ayuda": "Plazo del resultado (dentro, fuera o sin confirmar), la distancia y la precisión. Va con el fichaje; si lo separas, justifica un plazo menor.",
+          "ejemplo": "El mismo que el registro de jornada"
+        },
+        {
+          "id": "ret_foto",
+          "etiqueta": "Foto de evidencia",
+          "ayuda": "Días que conservas la foto. La herramienta admite de 7 a 365 días. En el plan Gratis el tope es de 90 días.",
+          "ejemplo": "30 días"
+        },
+        {
+          "id": "ret_firma",
+          "etiqueta": "Firma manuscrita",
+          "ayuda": "La firma forma parte de la evidencia del fichaje. Su plazo es el del fichaje al que acompaña.",
+          "ejemplo": "El mismo que el registro de jornada"
+        },
+        {
+          "id": "ret_ausencias",
+          "etiqueta": "Ausencias y solicitudes",
+          "ayuda": "Plazo de los registros de ausencias. La herramienta propone cuatro años como mínimo.",
+          "ejemplo": "4 años desde el fin de la ausencia"
+        },
+        {
+          "id": "ret_justificantes",
+          "etiqueta": "Justificantes de ausencia",
+          "ayuda": "Documentos adjuntos a una ausencia, por ejemplo un parte médico. Conserva lo mínimo y decídelo con tu asesoría.",
+          "ejemplo": "Hasta el fin de la ausencia y 1 año, y después se borran"
+        },
+        {
+          "id": "ret_partes",
+          "etiqueta": "Partes de trabajo y planificación",
+          "ayuda": "Plazo de las órdenes, partes y turnos. Decide el que justifique tu relación con la clienta final y con la nómina.",
+          "ejemplo": "4 años desde el cierre del parte"
+        },
+        {
+          "id": "ret_chat",
+          "etiqueta": "Chat de equipo y mensajes",
+          "ayuda": "Si usas el chat, días por canal o mensajes directos. La herramienta admite de 1 a 3650 días por canal.",
+          "ejemplo": "90 días en canales y 30 días en mensajes directos"
+        },
+        {
+          "id": "ret_visitas",
+          "etiqueta": "Visitas y control de accesos",
+          "ayuda": "Si usas el módulo de visitas. La herramienta no fija el plazo: lo decides tú.",
+          "ejemplo": "30 días desde la visita (propuesta)"
+        },
+        {
+          "id": "ret_cuenta",
+          "etiqueta": "Cuentas de acceso",
+          "ayuda": "Correo y datos de acceso de cada persona. Tras la baja, un plazo breve para cerrar altas y bajas.",
+          "ejemplo": "Mientras dure la relación y 30 días después"
+        },
+        {
+          "id": "ret_logs",
+          "etiqueta": "Registros técnicos",
+          "ayuda": "Direcciones IP y registros de los proveedores. Pide el plazo al proveedor y anótalo.",
+          "ejemplo": "Según proveedor, por confirmar"
+        },
+        {
+          "id": "ret_copias",
+          "etiqueta": "Copias de seguridad",
+          "ayuda": "Plazo en que los datos borrados desaparecen de las copias. Pide el plazo al proveedor.",
+          "ejemplo": "90 días tras el borrado (propuesta)"
+        },
+        {
+          "id": "prescripcion",
+          "etiqueta": "Plazo de bloqueo",
+          "ayuda": "Años de bloqueo antes de destruir, según el plazo de prescripción de las responsabilidades que tu asesoría confirme.",
+          "ejemplo": "3 años (por confirmar con la asesoría)"
+        },
+        {
+          "id": "resp_ejecucion",
+          "etiqueta": "Persona que ejecuta",
+          "ayuda": "Quién controla y registra las supresiones.",
+          "ejemplo": "Marta Ejemplo, recursos humanos"
+        }
+      ],
+      "fuentes": [
+        "RGPD",
+        "LOPDGDD",
+        "ET",
+        "REPO"
+      ],
+      "dudas_para_abogado": [
+        "Si el identificador seudónimo del libro de solo inserción sigue siendo dato personal después de destruir la clave de la persona, y si el borrado criptográfico basta como supresión.",
+        "Qué plazos son defendibles para la posición, la dirección IP, el dispositivo y el navegador, distintos de los cuatro años del registro, y para el registro técnico agregado.",
+        "Cuál es el plazo de prescripción que debe usarse para el bloqueo de cada categoría.",
+        "Si el procedimiento de retirada de eventos antiguos del libro, aún sin ejecutar en la herramienta según el informe de noviembre de 2026, cumple el bloqueo del artículo 32 de la LOPDGDD."
+      ]
+    },
+    {
+      "id": "respuesta-derechos",
+      "orden": 7,
+      "titulo": "Modelo de respuesta a un ejercicio de derechos",
+      "descripcion": "Procedimiento, registro de solicitudes y cartas modelo para atender en plazo los derechos de acceso, rectificación, supresión, limitación, oposición, portabilidad y decisiones automatizadas de las personas trabajadoras.",
+      "quien_lo_rellena": "La persona de la empresa cliente que recibe las solicitudes (recursos humanos o privacidad), con el delegado de protección de datos si existe y con la asesoría laboral cuando afecte al registro de jornada.",
+      "finalidad": "Responder en plazo y con el contenido adecuado cuando una persona trabajadora pide ver, corregir, borrar, limitar u oponerse al tratamiento de sus datos del fichaje, y poder demostrar que lo hiciste.",
+      "cuando_se_usa": "Cada vez que recibas una solicitud, por cualquier medio, aunque no cite la ley ni use la palabra derecho.",
+      "archivo_md": "07_modelo_de_respuesta_a_ejercicio_de_derechos.md",
+      "archivo_html": "07_modelo_de_respuesta_a_ejercicio_de_derechos.html",
+      "campos": [
+        {
+          "id": "empresa_nombre",
+          "etiqueta": "Razón social",
+          "ayuda": "Responsable que responde.",
+          "ejemplo": "Limpiezas Aurora S.L."
+        },
+        {
+          "id": "empresa_contacto",
+          "etiqueta": "Contacto de privacidad",
+          "ayuda": "Canal donde se reciben las solicitudes.",
+          "ejemplo": "privacidad@limpiezasaurora.example"
+        },
+        {
+          "id": "resp_derechos",
+          "etiqueta": "Persona que tramita",
+          "ayuda": "Nombre y cargo de quien lleva la solicitud.",
+          "ejemplo": "Marta Ejemplo, recursos humanos"
+        },
+        {
+          "id": "s_ref",
+          "etiqueta": "Número de solicitud",
+          "ayuda": "Identificador del registro de solicitudes.",
+          "ejemplo": "D-2027-003"
+        },
+        {
+          "id": "s_nombre",
+          "etiqueta": "Persona solicitante",
+          "ayuda": "Nombre de quien ejerce el derecho. En el registro puedes usar solo un identificador interno.",
+          "ejemplo": "Julia Muestra"
+        },
+        {
+          "id": "s_fecha",
+          "etiqueta": "Fecha de recepción",
+          "ayuda": "Día en que la solicitud llega a cualquier canal de la empresa. Desde aquí corre el mes.",
+          "ejemplo": "2027-02-10"
+        },
+        {
+          "id": "s_derecho",
+          "etiqueta": "Derecho ejercido",
+          "ayuda": "Derecho de los artículos 15 a 22 que identificas, aunque la persona no lo nombre.",
+          "ejemplo": "Supresión (tras su baja) y acceso a sus fichajes"
+        },
+        {
+          "id": "s_limite",
+          "etiqueta": "Fecha límite de respuesta",
+          "ayuda": "Un mes desde la recepción. Si prorrogas, anota la nueva fecha y el aviso.",
+          "ejemplo": "2027-03-10"
+        },
+        {
+          "id": "s_identidad",
+          "etiqueta": "Comprobación de identidad",
+          "ayuda": "Cómo comprobaste quién era sin pedir datos innecesarios.",
+          "ejemplo": "La solicitud llegó desde su correo registrado en la empresa; no hizo falta documento"
+        },
+        {
+          "id": "s_datos",
+          "etiqueta": "Datos localizados",
+          "ayuda": "Qué datos tienes de esa persona y dónde (herramienta, nómina, archivo).",
+          "ejemplo": "Fichajes del 2025-03 al 2027-01, dos fotos de evidencia de los últimos 30 días, cuenta de acceso, ausencias del último año"
+        },
+        {
+          "id": "s_decision",
+          "etiqueta": "Decisión",
+          "ayuda": "Qué respondes y por qué: estimar, estimar parcialmente o denegar.",
+          "ejemplo": "Se entrega copia de los fichajes y de las ausencias. Se suprimen las fotos y la cuenta. El registro de jornada se bloquea cuatro años por obligación legal"
+        },
+        {
+          "id": "s_motivo",
+          "etiqueta": "Motivo de lo no atendido",
+          "ayuda": "Fundamento de lo que no se suprime o no se atiende.",
+          "ejemplo": "Obligación legal de conservar el registro de jornada cuatro años (art. 34.9 ET y art. 17.3.b RGPD)"
+        },
+        {
+          "id": "s_fecha_respuesta",
+          "etiqueta": "Fecha de respuesta",
+          "ayuda": "Día en que contestas.",
+          "ejemplo": "2027-02-24"
+        },
+        {
+          "id": "canal_reclamacion",
+          "etiqueta": "Vía de reclamación",
+          "ayuda": "Indica siempre que puede reclamar ante la AEPD y acudir a los tribunales.",
+          "ejemplo": "Agencia Española de Protección de Datos (www.aepd.es) y los tribunales"
+        },
+        {
+          "id": "plazo_bloqueo",
+          "etiqueta": "Plazo de bloqueo",
+          "ayuda": "Años de bloqueo previstos tras el plazo legal.",
+          "ejemplo": "3 años (por confirmar con la asesoría)"
+        }
+      ],
+      "fuentes": [
+        "RGPD",
+        "LOPDGDD",
+        "ET",
+        "REPO"
+      ],
+      "dudas_para_abogado": [
+        "Si basta destruir la clave de cifrado de una persona como supresión cuando su seudónimo permanece en el libro de solo inserción, o si hace falta bloquear antes o proponer otra alternativa.",
+        "Cuánto tiempo y con qué justificación debe bloquearse el registro de jornada tras los cuatro años.",
+        "Si el rechazo automático de un fichaje fuera de zona (modo exigir) es una decisión del artículo 22 del RGPD y qué revisión humana debe ofrecerse.",
+        "Si procede la portabilidad o la oposición en los partes de trabajo según la base jurídica que elija cada cliente."
+      ]
+    }
+  ]
+}

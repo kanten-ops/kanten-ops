@@ -1,4 +1,4 @@
-import { readdirSync, existsSync } from "node:fs";
+import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -14,6 +14,9 @@ const DETALLE = Object.entries(CARPETA_PUBLICA).flatMap(([tipo, carpeta]) => {
     .map((f) => `/es/${carpeta}/${f.replace(/\.json$/, "")}/`);
 });
 
+// Plantillas RGPD: una página por documento del índice src/datos/rgpd/indice.json.
+const RGPD = JSON.parse(readFileSync(join(raizDetalle, "..", "rgpd", "indice.json"), "utf8")).documentos.map((d) => `/es/recursos/rgpd/${d.id}/`);
+
 // Lista de páginas del prototipo que recorren las pruebas.
 export const PAGINAS = [
   "/es/",
@@ -28,8 +31,11 @@ export const PAGINAS = [
   "/es/preguntas-frecuentes/",
   "/es/demo/",
   "/es/recursos/",
+  "/es/recursos/rgpd/",
+  ...RGPD,
   "/es/legal/aviso-legal/",
   "/es/legal/privacidad/",
+  "/es/legal/privacidad-acceso/",
   "/es/legal/terminos/",
   "/es/legal/cookies/",
   ...DETALLE,

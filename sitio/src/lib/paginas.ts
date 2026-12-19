@@ -44,6 +44,8 @@ export type PaginaDetalle = {
   faq: { p: string; r: string }[];
   /** Ids de otras páginas (con su carpeta: «producto/cuadrantes») para el bloque «Sigue leyendo». */
   relacionados: string[];
+  /** Enlaces a recursos del sitio que no son páginas de detalle (por ejemplo las plantillas RGPD). `href` va sin idioma. */
+  recursos?: { titulo: string; texto: string; href: string }[];
   /** Capturas de datos ficticios ya preparadas (ver src/datos/imagenes.json). */
   imagen?: { nombre: string; alt: string };
   movil?: { nombre: string; alt: string };
@@ -51,6 +53,8 @@ export type PaginaDetalle = {
   video?: { src: string; poster: string; alt: string; pie: string };
   /** Maqueta interactiva con datos ficticios que se muestra en la página (de momento solo «fichaje»). */
   maqueta?: "fichaje";
+  /** Bloque propio de la página (de momento solo «hardware»: instalación en varias sedes con su calculadora). Ver src/componentes/HardwareBloque.tsx. */
+  bloque?: "hardware";
   /** Informe interactivo con datos de ejemplo (solo «rentabilidad» de momento). Ver src/componentes/Informe.tsx. */
   informe?: import("../componentes/Informe").TextosInforme;
   /** Archivos del repositorio que respaldan el texto. No se publica. */

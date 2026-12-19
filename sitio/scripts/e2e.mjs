@@ -529,6 +529,122 @@ try {
   }
   ok("/es/probar/ a 390 y 280 px: sin desplazamiento horizontal y con objetivos táctiles de 44 px");
 
+  // ---------- Plantillas RGPD, privacidad del acceso y hardware en varias sedes ----------
+  console.log("Plantillas RGPD y hardware");
+  const ctxR2 = await contexto(1280, 900);
+  const pg = await ctxR2.newPage();
+  await pg.goto(BASE + "/es/recursos/rgpd/", { waitUntil: "networkidle" });
+  if ((await pg.locator(".rg-tarjeta").count()) !== 7) fallo("el índice RGPD no muestra siete plantillas");
+  if (!/no constituye asesoramiento legal/.test(await pg.locator(".rg-aviso").innerText())) fallo("el índice RGPD no lleva el aviso de una línea");
+  const enlacesRgpd = await pg.locator('.rg-tarjeta a[download]').evaluateAll((l) => l.map((a) => a.getAttribute("href")));
+  if (enlacesRgpd.length !== 14) fallo(`el índice RGPD debe ofrecer 14 descargas (HTML y Markdown), hay ${enlacesRgpd.length}`);
+  const ctxD = await browser.newContext();
+  for (const h of enlacesRgpd) {
+    const r = await ctxD.request.get(BASE + h);
+    const cuerpo = await r.text();
+    if (r.status() !== 200 || cuerpo.length < 5000) fallo(`descarga RGPD rota: ${h} (${r.status()}, ${cuerpo.length} caracteres)`);
+    if (h.endsWith(".html") && !/<h1>/.test(cuerpo)) fallo(`la descarga ${h} no es un HTML con título`);
+    if (h.endsWith(".md") && !/^# /.test(cuerpo)) fallo(`la descarga ${h} no es Markdown con título`);
+  }
+  await ctxD.close();
+  const idsRgpd = (await pg.locator(".rg-tarjeta h3 a").evaluateAll((l) => l.map((a) => a.getAttribute("href")))).filter(Boolean);
+  for (const h of idsRgpd) {
+    await pg.goto(BASE + h, { waitUntil: "networkidle" });
+    const info = await pg.evaluate(() => ({
+      h2: [...document.querySelectorAll("main h2")].map((x) => x.textContent ?? ""),
+      campos: document.querySelectorAll(".rg-campos li").length,
+      resaltados: document.querySelectorAll(".rg-contenido .rg-campo").length,
+      marcas: document.querySelectorAll(".rg-marca").length,
+      hace: !!document.querySelector(".rg-caja.hace li, .rg-caja.hace p"),
+      tuyo: !!document.querySelector(".rg-caja.tuyo li, .rg-caja.tuyo p"),
+      descargas: [...document.querySelectorAll(".rg-descargas a[download]")].map((a) => a.getAttribute("href") ?? ""),
+      texto: document.body.innerText,
+    }));
+    const quien = info.h2.join("|");
+    for (const t of ["De un vistazo", "Cómo usar esta plantilla", "Campos que completas", "El modelo", "Ejemplo rellenado", "Qué sigue siendo tuyo", "Fuentes y marcas", "Dudas para consultar con tu abogado"]) if (!quien.includes(t)) fallo(`${h}: falta la sección «${t}»`);
+    if (!/Qué hace OpskrOn por ti/.test(quien)) fallo(`${h}: falta «Qué hace OpskrOn por ti»`);
+    if (info.campos < 10) fallo(`${h}: solo ${info.campos} campos`);
+    if (info.resaltados < 5) fallo(`${h}: los campos del modelo no se resaltan`);
+    if (info.marcas < 5) fallo(`${h}: faltan las marcas V, R o NV`);
+    if (!info.hace || !info.tuyo) fallo(`${h}: las cajas «Qué hace» y «Qué sigue siendo tuyo» están vacías`);
+    if (info.descargas.length !== 2 || !info.descargas.some((x) => x.endsWith(".html")) || !info.descargas.some((x) => x.endsWith(".md"))) fallo(`${h}: faltan las descargas HTML y Markdown`);
+    if (/\[object|undefined|\*\*/.test(info.texto)) fallo(`${h}: queda Markdown sin interpretar o un valor vacío`);
+    if (/ficticio/i.test(info.texto)) fallo(`${h}: dice «ficticio» en vez de «datos de ejemplo»`);
+  }
+  // Enlaces a las plantillas desde el menú, el pie y las páginas de seguridad y de fichaje.
+  await pg.goto(BASE + "/es/", { waitUntil: "networkidle" });
+  if (!(await pg.locator('footer a[href$="/es/recursos/rgpd/"]').count())) fallo("el pie no enlaza las plantillas RGPD");
+  if (!(await pg.locator('footer a[href$="/es/legal/privacidad-acceso/"]').count())) fallo("el pie no enlaza la privacidad del acceso");
+  if (!(await pg.locator('footer a[href$="/es/servicios/hardware/"]').count())) fallo("el pie no enlaza el hardware");
+  await pg.locator("#boton-recursos").focus();
+  await pg.keyboard.press("Enter");
+  if (!(await pg.locator('#panel-recursos a[href$="/es/recursos/rgpd/"]').isVisible())) fallo("el menú Recursos no enlaza las plantillas RGPD");
+  for (const ruta of ["/es/seguridad-privacidad/", "/es/producto/fichaje/", "/es/recursos/"]) {
+    await pg.goto(BASE + ruta, { waitUntil: "networkidle" });
+    if (!(await pg.locator('main a[href$="/es/recursos/rgpd/"]').count())) fallo(`${ruta}: falta el enlace a las plantillas RGPD`);
+  }
+  // Privacidad del acceso: enlazada junto a «Acceder» y «Empezar gratis».
+  for (const ruta of ["/es/", "/es/probar/", "/es/servicios/hardware/"]) {
+    await pg.goto(BASE + ruta, { waitUntil: "networkidle" });
+    if (!(await pg.locator('.acceso-nota a[href$="/es/legal/privacidad-acceso/"]').count())) fallo(`${ruta}: falta el aviso de privacidad del acceso junto a los botones`);
+  }
+  await pg.goto(BASE + "/es/legal/privacidad-acceso/", { waitUntil: "networkidle" });
+  if (!/segundo factor/.test(await pg.locator(".texto-legal").innerText()) || !(await pg.locator(".texto-legal li").count())) fallo("la privacidad del acceso no explica el segundo factor ni lleva fuentes");
+  await pg.goto(BASE + "/es/legal/cookies/", { waitUntil: "networkidle" });
+  if (await pg.locator('[role="dialog"], [class*="cookie-banner"], [id*="cookie"]').count()) fallo("hay un aviso de cookies aunque el sitio no usa ninguna");
+  ok("RGPD: índice con siete plantillas, 14 descargas, secciones, cajas, marcas, enlaces desde menú, pie, seguridad y fichaje; privacidad del acceso enlazada y sin banner de cookies");
+
+  // Hardware: la calculadora calcula en el navegador, sin red ni almacenamiento.
+  const ph = await ctxR2.newPage();
+  const peticionesHw = [];
+  let vigilarHw = false;
+  ph.on("request", (r) => {
+    if (vigilarHw && !r.url().startsWith(BASE) && !r.url().startsWith("data:")) peticionesHw.push(r.url());
+    if (vigilarHw && !["GET", "HEAD"].includes(r.method())) peticionesHw.push(`${r.method()} ${r.url()}`);
+  });
+  await ph.goto(BASE + "/es/servicios/hardware/", { waitUntil: "networkidle" });
+  vigilarHw = true;
+  const puntual = () => ph.locator('[data-prueba="hw-puntual"]').innerText();
+  const cuotaHw = () => ph.locator('[data-prueba="hw-cuota"]').innerText();
+  const norm = (t) => t.replace(/\u00a0/g, " ");
+  if (norm(await puntual()) !== "1075 €" || norm(await cuotaHw()) !== "130,00 €") fallo(`el ejemplo de la calculadora no da 1075 € y 130,00 € (${await puntual()}, ${await cuotaHw()})`);
+  await ph.getByLabel("Cómo quieres los equipos").selectOption("compra");
+  if (norm(await puntual()) !== "3025 €" || (await cuotaHw()) !== "Ninguna") fallo("comprando los equipos el ejemplo no da 3025 € y sin cuota");
+  await ph.getByLabel("Cómo quieres los equipos").selectOption("alquiler36");
+  if (norm(await cuotaHw()) !== "102,50 €") fallo(`a 36 meses la cuota de cinco tabletas debe ser 102,50 € (${await cuotaHw()})`);
+  await ph.getByLabel("Sedes", { exact: true }).fill("1");
+  await ph.getByLabel("Instalación", { exact: true }).selectOption("autoservicio");
+  if (!/Permanencia de 36 meses/.test(await ph.locator(".hw-resultado").innerText())) fallo("el alquiler no muestra la permanencia");
+  await ph.getByLabel("Tipo de equipo").selectOption("ninguno");
+  if ((await cuotaHw()) !== "Ninguna" || (await ph.getByLabel("Cómo quieres los equipos").isEnabled())) fallo("sin equipo no debe haber cuota ni modalidad editable");
+  await ph.getByLabel("Sedes", { exact: true }).fill("99999");
+  if (!/\d/.test(await puntual())) fallo("una cifra enorme rompe la calculadora");
+  const almacenHw = await ph.evaluate(() => ({ c: document.cookie, n: localStorage.length + sessionStorage.length }));
+  if (almacenHw.c || almacenHw.n) fallo(`la calculadora de hardware guarda datos: ${JSON.stringify(almacenHw)}`);
+  if (peticionesHw.length) fallo(`la calculadora de hardware hizo peticiones: ${peticionesHw.join(", ")}`);
+  for (const [ruta, texto] of [["/es/probar/", /Calcula el hardware/], ["/es/precios/", /Calcular el hardware de varias sedes/]]) {
+    await ph.goto(BASE + ruta, { waitUntil: "networkidle" });
+    const a = ph.locator('main a[href*="/es/servicios/hardware/#sedes"]');
+    if (!(await a.count()) || !texto.test(await a.first().innerText())) fallo(`${ruta}: falta el enlace a la calculadora de hardware`);
+  }
+  if (!SIN_CAPTURAS) {
+    await ph.goto(BASE + "/es/servicios/hardware/", { waitUntil: "networkidle" });
+    await ph.locator("#sedes").screenshot({ path: join(CAPTURAS, "1280_hardware_sedes.png") });
+  }
+  await ph.close();
+  await pg.close();
+  await ctxR2.close();
+  const ctxHM = await contexto(390, 844);
+  const phm = await ctxHM.newPage();
+  await phm.goto(BASE + "/es/servicios/hardware/#sedes", { waitUntil: "networkidle" });
+  const pequenosHw = await phm.evaluate(() =>
+    [...document.querySelectorAll(".hw-calc input, .hw-calc select, .hw-resultado a")].filter((e) => e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 43.5).map((e) => `${e.tagName.toLowerCase()} ${Math.round(e.getBoundingClientRect().height)}px`),
+  );
+  if (pequenosHw.length) fallo(`hardware a 390 px: objetivos táctiles menores de 44 px (${pequenosHw.join(", ")})`);
+  if (!SIN_CAPTURAS) await phm.locator("#sedes").screenshot({ path: join(CAPTURAS, "390_hardware_sedes.png") });
+  await ctxHM.close();
+  ok("hardware: calculadora con compra y alquiler, límites, sin red ni almacenamiento, enlaces desde /probar y /precios y campos táctiles");
+
   // ---------- Peticiones externas ----------
   if (externas.length) for (const e of new Set(externas)) fallo(`petición a un dominio de terceros: ${e}`);
   else ok("cero peticiones a dominios de terceros");

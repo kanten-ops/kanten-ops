@@ -63,7 +63,7 @@
     {
       "titulo": "Credenciales personales NFC",
       "estado": "planificado",
-      "texto": "Tarjetas o llaveros con el mismo tipo de chip que las placas, asignados a cada persona. No hay precio, plazo ni oferta cerrada: se presupuestarían aparte, como el resto del hardware."
+      "texto": "Tarjetas o llaveros con el mismo tipo de chip que las placas, asignados a cada persona. La tarjeta personal NFC cuesta 2,50 € y se compra aparte del plan, como el resto del hardware."
     }
   ],
   "roles": [
@@ -95,7 +95,7 @@
     },
     {
       "con": "servicio/hardware",
-      "texto": "Las credenciales NFC formarían parte del hardware que se presupuesta aparte. Ahí está lo que ya existe y lo que todavía está en preparación."
+      "texto": "Las credenciales NFC forman parte del hardware que se compra aparte del plan. Ahí están los precios de las tarjetas y de los equipos."
     }
   ],
   "comparacion": [
@@ -126,7 +126,7 @@
     },
     {
       "titulo": "Piensa en las credenciales como parte del hardware",
-      "texto": "Las tarjetas y los llaveros NFC se presupuestarían aparte del plan y no tienen precio publicado. Cuenta con ello si lo valoras como una opción futura."
+      "texto": "Las tarjetas NFC se compran aparte del plan, a 2,50 € la unidad. Cuenta con ello si lo valoras como una opción."
     }
   ],
   "sinRed": "El diseño parte de que en el sitio puede no haber red: el teléfono del supervisor guardaría cada evento cifrado y lo subiría al volver la conexión, como hace hoy la cola de fichajes del móvil. La lectura de la credencial por NFC no necesitaría conexión, y el servidor comprobaría los eventos al recibirlos. Mientras el supervisor no sube sus eventos, la consola no los ve. Es el comportamiento previsto y no un hecho probado, porque este modelo todavía no existe.",
@@ -156,7 +156,7 @@
     },
     {
       "p": "¿Cuánto costará?",
-      "r": "Todavía no hay precio ni plazo. Las credenciales NFC se presupuestarían aparte del plan, como el resto del hardware, y no damos cifras sin haberlo probado."
+      "r": "La tarjeta personal NFC cuesta 2,50 € y se compra aparte del plan, como el resto del hardware."
     },
     {
       "p": "¿Quién responde de un fichaje asistido?",

@@ -143,8 +143,8 @@ test("los textos legales llevan versión y fecha, y los campos vacíos del titul
   const { crearLegal } = await import("../src/lib/legal.ts");
   const e = leerJson("src/datos/entidad.json");
   const LEGAL = crearLegal(e);
-  assert.deepEqual(Object.keys(LEGAL).sort(), ["aviso-legal", "cookies", "privacidad", "terminos"]);
-  assert.match(leerJson("messages/es.json").legal.version, /Versión 1\.0, 17 de diciembre de 2026/);
+  assert.deepEqual(Object.keys(LEGAL).sort(), ["aviso-legal", "cookies", "privacidad", "privacidad-acceso", "terminos"]);
+  assert.match(leerJson("messages/es.json").legal.version, /Versión 1\.1, 19 de diciembre de 2026/);
   const aviso = JSON.stringify(LEGAL["aviso-legal"]);
   for (const campo of ["idFiscal", "domicilio", "registro", "representante", "correoContacto"]) {
     if (e[campo] === "") assert.ok(!aviso.includes(`"etiqueta":"${{ idFiscal: "Identificación fiscal", domicilio: "Domicilio", registro: "Datos registrales", representante: "Representante", correoContacto: "Correo de contacto" }[campo]}"`), `${campo} vacío no debe mostrarse`);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "../../../componentes/Enlace";
 import { CabezaPagina } from "../../../componentes/Bloques";
-import { mensajes } from "../../../lib/i18n";
+import { mensajes, ruta } from "../../../lib/i18n";
 import { metaPagina } from "../../../lib/seo";
 
 type P = { params: Promise<{ locale: string }> };
@@ -28,6 +29,17 @@ export default async function Recursos({ params }: P) {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+      <section className="seccion" aria-labelledby="rgpd">
+        <div className="contenedor">
+          <h2 id="rgpd">{r.rgpdTitulo}</h2>
+          <p style={{ color: "var(--texto-2)", maxWidth: "68ch" }}>{r.rgpdTexto}</p>
+          <p>
+            <Link className="enlace-flecha" href={ruta(locale, "recursos/rgpd")}>
+              {r.rgpdEnlace}
+            </Link>
+          </p>
         </div>
       </section>
       <section className="seccion seccion-alterna" aria-labelledby="mas">

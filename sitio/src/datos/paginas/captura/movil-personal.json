@@ -180,6 +180,18 @@
       "r": "Sí. El plan Gratis incluye las funciones del plan Esencial, que son el fichaje con QR, GPS, foto, PIN y llave del teléfono, para hasta 5 trabajadores activos y 1 centro. Las fotos de fichaje se conservan 90 días."
     }
   ],
+  "recursos": [
+    {
+      "titulo": "Plantillas RGPD para el fichaje",
+      "texto": "Siete modelos: registro de actividades, información a las personas trabajadoras, contrato de encargo, evaluación de impacto, brechas, conservación y derechos.",
+      "href": "recursos/rgpd"
+    },
+    {
+      "titulo": "Información a las personas trabajadoras",
+      "texto": "El texto que entregas antes del primer fichaje, en dos capas, con la comunicación a la representación legal.",
+      "href": "recursos/rgpd/informacion-trabajadores"
+    }
+  ],
   "relacionados": [
     "producto/fichaje",
     "captura/quiosco-nfc",

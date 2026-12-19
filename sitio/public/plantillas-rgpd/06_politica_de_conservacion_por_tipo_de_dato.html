@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de conservación por tipo de dato</title>
+<meta name="description" content="Tabla de plazos de conservación por tipo de dato del control horario y los partes de trabajo, con las reglas de bloqueo y destrucción y un control de ejecución.">
+<style>
+:root{--ink:#14202b;--mut:#51606e;--line:#cfd8e0;--acc:#0f5f57;--bg:#ffffff;--hace:#eaf6f3;--tuyo:#fff6e5;--tuyob:#e4b44c;--haceb:#4aa596;--camp:#fdeaa8;--ej:#dff0ff}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:1.7rem;line-height:1.2;margin:.2em 0 .5em;color:var(--acc)}
+h2{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:1.25rem;margin:2em 0 .6em;padding-bottom:.25em;border-bottom:2px solid var(--line);color:var(--ink)}
+h3{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:1.05rem;margin:1.6em 0 .5em;color:var(--acc)}
+p,li{font-size:1rem}
+table{border-collapse:collapse;width:100%;margin:.8em 0 1.2em;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#f1f5f8;font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:.85rem}
+.tabla-scroll{overflow-x:auto}
+.aviso{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:.9rem;border-left:4px solid var(--acc);background:#f1f5f8;padding:8px 12px;margin:0 0 1em;border-radius:3px}
+.campo{background:var(--camp);border-radius:3px;padding:0 3px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;white-space:nowrap}
+.ej{background:var(--ej);border-radius:3px;padding:0 2px}
+.marca{display:inline-block;font-family:system-ui,Arial,sans-serif;font-size:.68rem;font-weight:700;padding:0 5px;border-radius:9px;margin:0 2px 0 3px;vertical-align:1px;color:#fff;letter-spacing:.02em}
+.mv{background:#1a7f4b}.mr{background:#9a6b00}.mn{background:#a12b2b}
+.det{font-family:system-ui,Arial,sans-serif;font-size:.74rem;color:var(--mut)}
+.recuadros{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2em 0}
+.caja{border-radius:8px;padding:12px 16px;border:1.5px solid;break-inside:avoid}
+.caja h2{font-size:1.05rem;margin:0 0 .5em;padding:0;border:0}
+.caja.hace{background:var(--hace);border-color:var(--haceb)}
+.caja.tuyo{background:var(--tuyo);border-color:var(--tuyob)}
+.caja ul{margin:.3em 0 0;padding-left:1.1em}.caja li{margin:.3em 0;font-size:.95rem}
+.caja .rol{font-size:.9rem;font-style:italic;margin:0 0 .4em}
+.cab td:first-child{font-weight:700;width:11em;background:#f1f5f8;font-family:system-ui,Arial,sans-serif;font-size:.85rem}
+.acciones{font-family:system-ui,Arial,sans-serif;margin:0 0 16px}
+.acciones button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:.9rem;cursor:pointer}
+.leyenda{font-family:system-ui,Arial,sans-serif;font-size:.8rem;color:var(--mut)}
+blockquote{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:1.5em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:700px){.recuadros{grid-template-columns:1fr}table{font-size:.85rem}}
+@media print{
+ @page{size:A4;margin:16mm 15mm}
+ body{font-size:10.5pt;color:#000}
+ main{max-width:none;padding:0}
+ .acciones{display:none}
+ .campo{background:#fdeaa8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ej{background:#dff0ff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .marca,.caja{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h2{break-after:avoid}h3{break-after:avoid}
+ table,tr{break-inside:avoid}
+ .recuadros{grid-template-columns:1fr 1fr}
+ .tabla-scroll{overflow:visible}
+}
+</style>
+</head>
+<body>
+<main>
+<p class="acciones"><button type="button" onclick="window.print()">Imprimir o guardar como PDF</button></p>
+<h1>Política de conservación por tipo de dato</h1>
+<p class="aviso">Este modelo es orientativo y no constituye asesoramiento legal; conviene que lo revise una persona profesional antes de usarlo.</p>
+<div class="tabla-scroll"><table class="cab"><tr><td>Finalidad</td><td>Fijar por escrito cuánto tiempo conservas cada tipo de dato y qué haces cuando vence el plazo, para cumplir el principio de limitación del plazo de conservación y poder informar de él a las personas.</td></tr><tr><td>Quién lo rellena</td><td>La persona que gestiona la protección de datos en la empresa cliente, con la dirección y la asesoría laboral. Quien administre la cuenta configura después los plazos en la herramienta.</td></tr><tr><td>Cuándo se usa</td><td>Antes de cargar datos reales, al activar un módulo nuevo y al menos una vez al año.</td></tr><tr><td>Versión</td><td>0.1, 19 de diciembre de 2026</td></tr><tr><td>Marcas de fuente</td><td>V: leído en la fuente oficial el 19-12-2026. R: fuente secundaria o dato que afirma otro documento. NV: sin verificar.</td></tr></table></div></div>
+<h2>Cómo usar este modelo</h2>
+<p>Los datos personales se conservan de forma que se permita identificar a las personas solo durante el tiempo necesario para los fines del tratamiento <span class="marca mv">V</span><span class="det">art. 5.1.e RGPD</span>. Tienes que decir el plazo, o los criterios para fijarlo, a las personas a las que informas <span class="marca mv">V</span><span class="det">art. 13.2.a RGPD</span> y, cuando sea posible, anotarlo en tu registro de actividades <span class="marca mv">V</span><span class="det">art. 30.1.f RGPD</span>. Solo el registro de jornada tiene un plazo fijado por ley: cuatro años, a disposición de las personas trabajadoras, de sus representantes y de la Inspección de Trabajo y Seguridad Social <span class="marca mv">V</span><span class="det">art. 34.9 ET</span>. Para el resto de los datos decide tu empresa y debe poder justificarlo.</p>
+<p>Al vencer un plazo no se borra a ciegas. Primero se bloquean los datos: se identifican y se reservan con medidas técnicas y organizativas que impiden su tratamiento, incluida su visualización, salvo para ponerlos a disposición de jueces, tribunales, Ministerio Fiscal, administraciones competentes y autoridades de protección de datos, y solo durante el plazo de prescripción de las responsabilidades. Pasado ese plazo se destruyen <span class="marca mv">V</span><span class="det">art. 32.1 a 32.3 LOPDGDD</span>. Si el sistema no permite bloquear o exige un esfuerzo desproporcionado, se hace una copia segura con evidencia de su autenticidad, de la fecha del bloqueo y de la ausencia de manipulación <span class="marca mv">V</span><span class="det">art. 32.4 LOPDGDD</span>.</p>
+<p>Los plazos de la tabla marcados con «propuesta» son valores de partida que la herramienta ofrece por defecto o que son habituales. No son una exigencia legal y deben validarse en tu caso. El plazo de prescripción de las responsabilidades que se usa en el bloqueo no se ha verificado y debe confirmarlo tu asesoría.</p>
+<p>Los campos que debes completar van entre corchetes, por ejemplo <span class="campo">[empresa_nombre]</span>. Sustituye cada campo por tu dato. La tabla siguiente explica qué poner en cada uno y da un ejemplo con datos de ejemplo. Después del modelo encontrarás el mismo texto ya rellenado con esos ejemplos.</p>
+<h2>Campos</h2>
+<div class="tabla-scroll"><div class="tabla-scroll"><table><thead><tr><th>Campo</th><th>Qué poner</th><th>Ejemplo</th></tr></thead><tbody><tr><td><span class="campo">[empresa_nombre]</span><br>Razón social</td><td>Responsable de la política.</td><td><span class="ej">Limpiezas Aurora S.L.</span></td></tr><tr><td><span class="campo">[fecha_aprobacion]</span><br>Fecha de aprobación</td><td>Día en que la dirección aprueba la política.</td><td><span class="ej">2027-01-10</span></td></tr><tr><td><span class="campo">[ret_jornada]</span><br>Registro de jornada</td><td>Plazo de los fichajes de inicio y fin, pausas y correcciones. No lo bajes de cuatro años.</td><td><span class="ej">4 años desde cada fichaje</span></td></tr><tr><td><span class="campo">[ret_geo]</span><br>Resultado de la comprobación de lugar</td><td>Plazo del resultado (dentro, fuera o sin confirmar), la distancia y la precisión. Va con el fichaje; si lo separas, justifica un plazo menor.</td><td><span class="ej">El mismo que el registro de jornada</span></td></tr><tr><td><span class="campo">[ret_foto]</span><br>Foto de evidencia</td><td>Días que conservas la foto. La herramienta admite de 7 a 365 días. En el plan Gratis el tope es de 90 días.</td><td><span class="ej">30 días</span></td></tr><tr><td><span class="campo">[ret_firma]</span><br>Firma manuscrita</td><td>La firma forma parte de la evidencia del fichaje. Su plazo es el del fichaje al que acompaña.</td><td><span class="ej">El mismo que el registro de jornada</span></td></tr><tr><td><span class="campo">[ret_ausencias]</span><br>Ausencias y solicitudes</td><td>Plazo de los registros de ausencias. La herramienta propone cuatro años como mínimo.</td><td><span class="ej">4 años desde el fin de la ausencia</span></td></tr><tr><td><span class="campo">[ret_justificantes]</span><br>Justificantes de ausencia</td><td>Documentos adjuntos a una ausencia, por ejemplo un parte médico. Conserva lo mínimo y decídelo con tu asesoría.</td><td><span class="ej">Hasta el fin de la ausencia y 1 año, y después se borran</span></td></tr><tr><td><span class="campo">[ret_partes]</span><br>Partes de trabajo y planificación</td><td>Plazo de las órdenes, partes y turnos. Decide el que justifique tu relación con la clienta final y con la nómina.</td><td><span class="ej">4 años desde el cierre del parte</span></td></tr><tr><td><span class="campo">[ret_chat]</span><br>Chat de equipo y mensajes</td><td>Si usas el chat, días por canal o mensajes directos. La herramienta admite de 1 a 3650 días por canal.</td><td><span class="ej">90 días en canales y 30 días en mensajes directos</span></td></tr><tr><td><span class="campo">[ret_visitas]</span><br>Visitas y control de accesos</td><td>Si usas el módulo de visitas. La herramienta no fija el plazo: lo decides tú.</td><td><span class="ej">30 días desde la visita (propuesta)</span></td></tr><tr><td><span class="campo">[ret_cuenta]</span><br>Cuentas de acceso</td><td>Correo y datos de acceso de cada persona. Tras la baja, un plazo breve para cerrar altas y bajas.</td><td><span class="ej">Mientras dure la relación y 30 días después</span></td></tr><tr><td><span class="campo">[ret_logs]</span><br>Registros técnicos</td><td>Direcciones IP y registros de los proveedores. Pide el plazo al proveedor y anótalo.</td><td><span class="ej">Según proveedor, por confirmar</span></td></tr><tr><td><span class="campo">[ret_copias]</span><br>Copias de seguridad</td><td>Plazo en que los datos borrados desaparecen de las copias. Pide el plazo al proveedor.</td><td><span class="ej">90 días tras el borrado (propuesta)</span></td></tr><tr><td><span class="campo">[prescripcion]</span><br>Plazo de bloqueo</td><td>Años de bloqueo antes de destruir, según el plazo de prescripción de las responsabilidades que tu asesoría confirme.</td><td><span class="ej">3 años (por confirmar con la asesoría)</span></td></tr><tr><td><span class="campo">[resp_ejecucion]</span><br>Persona que ejecuta</td><td>Quién controla y registra las supresiones.</td><td><span class="ej">Marta Ejemplo, recursos humanos</span></td></tr></tbody></table></div></div>
+<h2>Modelo</h2>
+<h3>Parte A. Tabla de conservación</h3>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Tipo de dato</th>
+<th>Para qué</th>
+<th>Plazo</th>
+<th>Base o motivo del plazo</th>
+<th>Al vencer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registro de jornada: inicio, fin, pausas, correcciones</td>
+<td>Cumplir el registro diario de jornada</td>
+<td><span class="campo">[ret_jornada]</span></td>
+<td>Artículo 34.9 ET <span class="marca mv">V</span></td>
+<td>Bloqueo y después destrucción</td>
+</tr>
+<tr>
+<td>Resultado de la comprobación de lugar (si la usas)</td>
+<td>Comprobar que el fichaje se hace en el centro</td>
+<td><span class="campo">[ret_geo]</span></td>
+<td>Forma parte de la evidencia del fichaje <span class="marca mr">R</span></td>
+<td>Igual que el fichaje</td>
+</tr>
+<tr>
+<td>Posición bruta recibida al fichar</td>
+<td>Evaluar la zona en el instante del fichaje</td>
+<td>No se conserva: el servidor la usa y la descarta</td>
+<td>Minimización de datos <span class="marca mv">V</span><span class="det">migración 20261221000200</span></td>
+<td>No aplica</td>
+</tr>
+<tr>
+<td>Foto de evidencia (si la activas)</td>
+<td>Acreditar el fichaje con una imagen</td>
+<td><span class="campo">[ret_foto]</span></td>
+<td>Decisión del responsable, proporcionalidad <span class="marca mn">NV</span></td>
+<td>Borrado automático diario del archivo</td>
+</tr>
+<tr>
+<td>Firma manuscrita al fichar (si la activas)</td>
+<td>Acreditar el fichaje con firma</td>
+<td><span class="campo">[ret_firma]</span></td>
+<td>La herramienta no la purga aparte: es parte de la evidencia <span class="marca mv">V</span><span class="det">migración 20261221000200</span></td>
+<td>Igual que el fichaje</td>
+</tr>
+<tr>
+<td>Ausencias y solicitudes</td>
+<td>Gestionar saldos y turnos</td>
+<td><span class="campo">[ret_ausencias]</span></td>
+<td>Política de la herramienta, valor mínimo de 4 años <span class="marca mv">V</span><span class="det">migración 20261202000100</span></td>
+<td>Bloqueo y destrucción</td>
+</tr>
+<tr>
+<td>Justificantes de ausencia</td>
+<td>Acreditar una ausencia</td>
+<td><span class="campo">[ret_justificantes]</span></td>
+<td>Minimización: puede contener datos de salud <span class="marca mv">V</span><span class="det">art. 9.1 RGPD</span></td>
+<td>Borrado del adjunto</td>
+</tr>
+<tr>
+<td>Partes de trabajo y planificación</td>
+<td>Organizar y acreditar el servicio</td>
+<td><span class="campo">[ret_partes]</span></td>
+<td>Decisión del responsable <span class="marca mn">NV</span></td>
+<td>Bloqueo y destrucción</td>
+</tr>
+<tr>
+<td>Chat de equipo y mensajes (si lo usas)</td>
+<td>Comunicación interna</td>
+<td><span class="campo">[ret_chat]</span></td>
+<td>Decisión del responsable <span class="marca mv">V</span><span class="det">migración 20270101000100</span></td>
+<td>Borrado automático diario</td>
+</tr>
+<tr>
+<td>Visitas y control de accesos (si lo usas)</td>
+<td>Control de visitas</td>
+<td><span class="campo">[ret_visitas]</span></td>
+<td>Decisión del responsable <span class="marca mn">NV</span></td>
+<td>Borrado</td>
+</tr>
+<tr>
+<td>Cuentas de acceso</td>
+<td>Identificar a la persona en la herramienta</td>
+<td><span class="campo">[ret_cuenta]</span></td>
+<td>Duración de la relación <span class="marca mn">NV</span></td>
+<td>Baja de la cuenta</td>
+</tr>
+<tr>
+<td>Registros técnicos y de seguridad</td>
+<td>Seguridad del servicio</td>
+<td><span class="campo">[ret_logs]</span></td>
+<td>Plazo del proveedor <span class="marca mn">NV</span></td>
+<td>Según proveedor</td>
+</tr>
+<tr>
+<td>Copias de seguridad</td>
+<td>Recuperar tras un incidente</td>
+<td><span class="campo">[ret_copias]</span></td>
+<td>Plazo del proveedor <span class="marca mn">NV</span></td>
+<td>Rotación de copias</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Parte B. Bloqueo y destrucción</h3>
+<ol>
+<li>Al terminar un plazo, quien ejecuta (<span class="campo">[resp_ejecucion]</span>) marca el dato como bloqueado: solo accesible para atender requerimientos de jueces, tribunales, Fiscalía, administraciones y autoridades de protección de datos <span class="marca mv">V</span><span class="det">art. 32.2 LOPDGDD</span>.</li>
+<li>Los datos permanecen bloqueados <span class="campo">[prescripcion]</span>, que es el plazo de prescripción de las responsabilidades que tu asesoría haya confirmado. Después se destruyen <span class="marca mv">V</span><span class="det">art. 32.2 LOPDGDD</span>.</li>
+<li>Los datos bloqueados no se usan para ninguna otra finalidad <span class="marca mv">V</span><span class="det">art. 32.3 LOPDGDD</span>.</li>
+<li>Si el sistema no puede bloquear o hacerlo exige un esfuerzo desproporcionado, haz una copia segura con evidencia de autenticidad, fecha del bloqueo y ausencia de manipulación <span class="marca mv">V</span><span class="det">art. 32.4 LOPDGDD</span>.</li>
+<li>Cuando una persona pide la supresión y el dato forma parte del registro de jornada, la obligación legal de conservarlo prevalece sobre la supresión durante el plazo legal <span class="marca mv">V</span><span class="det">art. 17.3.b RGPD</span>, y se le explica así (documento 7).</li>
+<li>Si dejas de usar la herramienta, pide la copia completa antes de la baja y comprueba que conservas el registro de jornada el plazo que exige la ley (anexo IV del contrato de encargo).</li>
+</ol>
+<h3>Parte C. Control de ejecución</h3>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Categoría</th>
+<th>Acción (bloqueo, borrado, copia segura)</th>
+<th>Cuántos registros</th>
+<th>Persona</th>
+<th>Comprobación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(fecha)</td>
+<td>(categoría)</td>
+<td>(acción)</td>
+<td>(cantidad)</td>
+<td><span class="campo">[resp_ejecucion]</span></td>
+<td>(cómo se verificó)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aprobada por <span class="campo">[empresa_nombre]</span> el <span class="campo">[fecha_aprobacion]</span>. Revisión anual.</p>
+<h2>Ejemplo rellenado</h2>
+<p>Datos de ejemplo para entender el modelo. No son una recomendación ni una conclusión para tu caso.</p>
+<h3>Parte A. Tabla de conservación</h3>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Tipo de dato</th>
+<th>Para qué</th>
+<th>Plazo</th>
+<th>Base o motivo del plazo</th>
+<th>Al vencer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registro de jornada: inicio, fin, pausas, correcciones</td>
+<td>Cumplir el registro diario de jornada</td>
+<td><span class="ej">4 años desde cada fichaje</span></td>
+<td>Artículo 34.9 ET <span class="marca mv">V</span></td>
+<td>Bloqueo y después destrucción</td>
+</tr>
+<tr>
+<td>Resultado de la comprobación de lugar (si la usas)</td>
+<td>Comprobar que el fichaje se hace en el centro</td>
+<td><span class="ej">El mismo que el registro de jornada</span></td>
+<td>Forma parte de la evidencia del fichaje <span class="marca mr">R</span></td>
+<td>Igual que el fichaje</td>
+</tr>
+<tr>
+<td>Posición bruta recibida al fichar</td>
+<td>Evaluar la zona en el instante del fichaje</td>
+<td>No se conserva: el servidor la usa y la descarta</td>
+<td>Minimización de datos <span class="marca mv">V</span><span class="det">migración 20261221000200</span></td>
+<td>No aplica</td>
+</tr>
+<tr>
+<td>Foto de evidencia (si la activas)</td>
+<td>Acreditar el fichaje con una imagen</td>
+<td><span class="ej">30 días</span></td>
+<td>Decisión del responsable, proporcionalidad <span class="marca mn">NV</span></td>
+<td>Borrado automático diario del archivo</td>
+</tr>
+<tr>
+<td>Firma manuscrita al fichar (si la activas)</td>
+<td>Acreditar el fichaje con firma</td>
+<td><span class="ej">El mismo que el registro de jornada</span></td>
+<td>La herramienta no la purga aparte: es parte de la evidencia <span class="marca mv">V</span><span class="det">migración 20261221000200</span></td>
+<td>Igual que el fichaje</td>
+</tr>
+<tr>
+<td>Ausencias y solicitudes</td>
+<td>Gestionar saldos y turnos</td>
+<td><span class="ej">4 años desde el fin de la ausencia</span></td>
+<td>Política de la herramienta, valor mínimo de 4 años <span class="marca mv">V</span><span class="det">migración 20261202000100</span></td>
+<td>Bloqueo y destrucción</td>
+</tr>
+<tr>
+<td>Justificantes de ausencia</td>
+<td>Acreditar una ausencia</td>
+<td><span class="ej">Hasta el fin de la ausencia y 1 año, y después se borran</span></td>
+<td>Minimización: puede contener datos de salud <span class="marca mv">V</span><span class="det">art. 9.1 RGPD</span></td>
+<td>Borrado del adjunto</td>
+</tr>
+<tr>
+<td>Partes de trabajo y planificación</td>
+<td>Organizar y acreditar el servicio</td>
+<td><span class="ej">4 años desde el cierre del parte</span></td>
+<td>Decisión del responsable <span class="marca mn">NV</span></td>
+<td>Bloqueo y destrucción</td>
+</tr>
+<tr>
+<td>Chat de equipo y mensajes (si lo usas)</td>
+<td>Comunicación interna</td>
+<td><span class="ej">90 días en canales y 30 días en mensajes directos</span></td>
+<td>Decisión del responsable <span class="marca mv">V</span><span class="det">migración 20270101000100</span></td>
+<td>Borrado automático diario</td>
+</tr>
+<tr>
+<td>Visitas y control de accesos (si lo usas)</td>
+<td>Control de visitas</td>
+<td><span class="ej">30 días desde la visita (propuesta)</span></td>
+<td>Decisión del responsable <span class="marca mn">NV</span></td>
+<td>Borrado</td>
+</tr>
+<tr>
+<td>Cuentas de acceso</td>
+<td>Identificar a la persona en la herramienta</td>
+<td><span class="ej">Mientras dure la relación y 30 días después</span></td>
+<td>Duración de la relación <span class="marca mn">NV</span></td>
+<td>Baja de la cuenta</td>
+</tr>
+<tr>
+<td>Registros técnicos y de seguridad</td>
+<td>Seguridad del servicio</td>
+<td><span class="ej">Según proveedor, por confirmar</span></td>
+<td>Plazo del proveedor <span class="marca mn">NV</span></td>
+<td>Según proveedor</td>
+</tr>
+<tr>
+<td>Copias de seguridad</td>
+<td>Recuperar tras un incidente</td>
+<td><span class="ej">90 días tras el borrado (propuesta)</span></td>
+<td>Plazo del proveedor <span class="marca mn">NV</span></td>
+<td>Rotación de copias</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Parte B. Bloqueo y destrucción</h3>
+<ol>
+<li>Al terminar un plazo, quien ejecuta (<span class="ej">Marta Ejemplo, recursos humanos</span>) marca el dato como bloqueado: solo accesible para atender requerimientos de jueces, tribunales, Fiscalía, administraciones y autoridades de protección de datos <span class="marca mv">V</span><span class="det">art. 32.2 LOPDGDD</span>.</li>
+<li>Los datos permanecen bloqueados <span class="ej">3 años (por confirmar con la asesoría)</span>, que es el plazo de prescripción de las responsabilidades que tu asesoría haya confirmado. Después se destruyen <span class="marca mv">V</span><span class="det">art. 32.2 LOPDGDD</span>.</li>
+<li>Los datos bloqueados no se usan para ninguna otra finalidad <span class="marca mv">V</span><span class="det">art. 32.3 LOPDGDD</span>.</li>
+<li>Si el sistema no puede bloquear o hacerlo exige un esfuerzo desproporcionado, haz una copia segura con evidencia de autenticidad, fecha del bloqueo y ausencia de manipulación <span class="marca mv">V</span><span class="det">art. 32.4 LOPDGDD</span>.</li>
+<li>Cuando una persona pide la supresión y el dato forma parte del registro de jornada, la obligación legal de conservarlo prevalece sobre la supresión durante el plazo legal <span class="marca mv">V</span><span class="det">art. 17.3.b RGPD</span>, y se le explica así (documento 7).</li>
+<li>Si dejas de usar la herramienta, pide la copia completa antes de la baja y comprueba que conservas el registro de jornada el plazo que exige la ley (anexo IV del contrato de encargo).</li>
+</ol>
+<h3>Parte C. Control de ejecución</h3>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Categoría</th>
+<th>Acción (bloqueo, borrado, copia segura)</th>
+<th>Cuántos registros</th>
+<th>Persona</th>
+<th>Comprobación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(fecha)</td>
+<td>(categoría)</td>
+<td>(acción)</td>
+<td>(cantidad)</td>
+<td><span class="ej">Marta Ejemplo, recursos humanos</span></td>
+<td>(cómo se verificó)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aprobada por <span class="ej">Limpiezas Aurora S.L.</span> el <span class="ej">2027-01-10</span>. Revisión anual.</p>
+<div class="recuadros"><section class="caja hace"><h2>Qué hace OpskrOn por ti</h2><ul><li>Permite configurar la retención de la foto de evidencia por cliente y por centro, de 7 a 365 días. El plan Gratis aplica un tope de 90 días, y una tarea diaria borra las fotos vencidas <span class="marca mv">V</span><span class="det">migraciones 20261221000100, 20261221000200 y 20270105</span>.</li><li>Guarda el resultado de la comprobación de lugar (dentro, fuera o sin confirmar), la distancia y la precisión, pero no la posición bruta <span class="marca mv">V</span><span class="det">migración 20261221000200</span>.</li><li>Mantiene una política de ausencias con un mínimo de cuatro años y una retención configurable del chat de equipo por canal <span class="marca mv">V</span><span class="det">migraciones 20261202000100 y 20270101000100</span>.</li><li>El libro de eventos admite retirar eventos antiguos de un cliente con un punto de control verificable, sin romper la verificación del resto <span class="marca mv">V</span><span class="det">migración 20261127000100 e informe de la subetapa 1.2</span>.</li><li>Guarda tus datos identificativos cifrados con una clave por persona, de modo que destruir la clave de una persona deja los eventos sin enlace con ella <span class="marca mv">V</span><span class="det">migración 20261127000100</span>.</li></ul></section><section class="caja tuyo"><h2>Qué sigue siendo tuyo</h2><p class="rol">OpskrOn es proveedor de herramientas de trazabilidad: la responsabilidad laboral y de protección de datos de cada empresa es de esa empresa.</p><ul><li>Decidir cada plazo y justificarlo. Solo el del registro de jornada viene de la ley <span class="marca mv">V</span><span class="det">art. 34.9 ET</span>.</li><li>Configurar los plazos en la herramienta y comprobar que se aplican.</li><li>Confirmar con tu asesoría el plazo de prescripción de las responsabilidades que usas para el bloqueo.</li><li>Atender las solicitudes de supresión de las personas dentro del marco de esta política.</li><li>Pedir al proveedor el plazo de los registros técnicos y de las copias de seguridad y anotarlo.</li><li>Antes de dejar la herramienta, exportar y conservar el registro de jornada.</li></ul></section></div>
+<h2>Fuentes y marcas</h2>
+<div class="tabla-scroll"><div class="tabla-scroll"><table><thead><tr><th>Fuente</th><th>Qué se leyó</th><th>Marca</th></tr></thead><tbody><tr><td>Reglamento (UE) 2016/679 (RGPD)</td><td>Texto oficial del DOUE L 119, de 4.5.2016, alojado en boe.es (DOUE-L-2016-80807). Leídos, total o parcialmente: arts. 4.12, 5.1, 6.1, 9.1, 12 a 18, 20 a 22, 25, 28, 30, 32 a 35, 37, 44 y 46. No se comprobó la versión consolidada de EUR-Lex ni modificaciones posteriores.</td><td><span class="marca mv">V</span></td></tr><tr><td>Ley Orgánica 3/2018 (LOPDGDD), BOE-A-2018-16673</td><td>Texto consolidado leído en la API de datos abiertos del BOE el 19-12-2026: arts. 11, 12, 13, 28, 29, 31, 32, 33, 87, 88, 89, 90 y 91.</td><td><span class="marca mv">V</span></td></tr><tr><td>Estatuto de los Trabajadores, BOE-A-2015-11430</td><td>Texto consolidado, actualizado el 18-12-2026 según los metadatos del BOE, leído el 19-12-2026: arts. 20, 20 bis, 34.9, 64.4.d y 64.5.f.</td><td><span class="marca mv">V</span></td></tr><tr><td>Repositorio de OpskrOn: migraciones SQL de supabase/migrations, CLAUDE.md y documentos de docs/</td><td>Lo que dicen los textos sobre el funcionamiento del producto se leyó en esas migraciones y documentos el 19-12-2026. Describe el diseño y el código, no un despliegue probado. Confírmalo con OpskrOn para la versión que contrates.</td><td><span class="marca mv">V</span></td></tr></tbody></table></div></div>
+<h2>Dudas para tu abogado</h2><p>Puntos que este modelo no resuelve y que conviene consultar con una persona profesional del derecho.</p><ul><li>Si el identificador seudónimo del libro de solo inserción sigue siendo dato personal después de destruir la clave de la persona, y si el borrado criptográfico basta como supresión.</li><li>Qué plazos son defendibles para la posición, la dirección IP, el dispositivo y el navegador, distintos de los cuatro años del registro, y para el registro técnico agregado.</li><li>Cuál es el plazo de prescripción que debe usarse para el bloqueo de cada categoría.</li><li>Si el procedimiento de retirada de eventos antiguos del libro, aún sin ejecutar en la herramienta según el informe de noviembre de 2026, cumple el bloqueo del artículo 32 de la LOPDGDD.</li></ul>
+</main>
+</body>
+</html>

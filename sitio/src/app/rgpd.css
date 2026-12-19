@@ -1,0 +1,81 @@
+/* Plantillas RGPD: índice, página de cada plantilla y contenido leído de Markdown. */
+.rg-tarjetas { display: grid; gap: 20px; list-style: none; padding: 0; margin: 0; }
+.rg-tarjeta { gap: 10px; border: 1px solid var(--borde); border-radius: var(--radio-imagen); padding: 22px; background: var(--papel); }
+.rg-tarjeta .rg-num { font-family: var(--fuente-mono); font-size: var(--t-nota); color: var(--primario-texto); }
+.rg-tarjeta h3 { margin: 0; font-size: 1.2rem; }
+.rg-tarjeta h3 a { text-decoration: none; color: inherit; }
+.rg-tarjeta h3 a:hover { text-decoration: underline; }
+.rg-tarjeta p { margin: 0; color: var(--texto-2); }
+.rg-tarjeta .rg-quien { font-size: var(--t-nota); }
+.rg-tarjeta .rg-quien b { color: var(--texto); font-weight: 600; }
+.rg-tarjeta { display: flex; flex-direction: column; }
+.rg-acciones { display: grid; gap: 10px; margin-top: auto; padding-top: 10px; justify-items: start; }
+.rg-dl { font-size: var(--t-nota); color: var(--texto-2); }
+.rg-dl a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; }
+.det-sec.rg-sec { padding-block: clamp(28px, 4vw, 56px); }
+.rg-acciones a { min-height: 44px; display: inline-flex; align-items: center; }
+.rg-descargas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.rg-aviso { margin: 20px 0 0; max-width: 72ch; font-size: var(--t-nota); color: var(--texto-2); border-left: 3px solid var(--pend-texto); padding-left: 12px; }
+.rg-resumen { display: grid; gap: 12px; margin: 0; }
+.rg-resumen div { display: grid; gap: 2px; border: 1px solid var(--borde); border-radius: var(--radio-imagen); padding: 16px 18px; }
+.rg-resumen dt { font-size: var(--t-nota); font-weight: 600; color: var(--texto-2); }
+.rg-resumen dd { margin: 0; }
+.rg-campos { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid color-mix(in srgb, var(--texto) 30%, transparent); }
+.rg-campos li { display: grid; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--borde); }
+.rg-campos .rg-campo-nombre { font-weight: 600; }
+.rg-campos .rg-campo-id { display: block; font-family: var(--fuente-mono); font-size: 0.8rem; color: var(--texto-2); font-weight: 400; overflow-wrap: anywhere; }
+.rg-campos p { margin: 0; color: var(--texto-2); overflow-wrap: anywhere; }
+.rg-campos .rg-ej { color: var(--texto); }
+.rg-campos .rg-ej small { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-2); }
+.rg-contenido { max-width: 80ch; }
+.rg-contenido h3 { font-size: 1.2rem; margin: 2em 0 0.5em; }
+.rg-contenido h4 { font-size: 1.05rem; margin: 1.6em 0 0.4em; }
+.rg-contenido p, .rg-contenido li { overflow-wrap: anywhere; }
+.rg-contenido ul, .rg-contenido ol { padding-left: 1.3em; display: grid; gap: 6px; margin: 0.6em 0 1em; }
+.rg-contenido ul { list-style: disc; }
+.rg-contenido ol { list-style: decimal; }
+.rg-contenido .rg-tabla { margin: 1em 0 1.4em; }
+.rg-contenido table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.rg-contenido th, .rg-contenido td { border: 1px solid var(--borde); padding: 8px 10px; vertical-align: top; text-align: left; min-width: 120px; }
+.rg-contenido thead th { background: var(--papel-2); }
+.rg-contenido tbody th { font-weight: 600; background: var(--papel-2); }
+.rg-contenido hr { border: 0; border-top: 1px solid var(--borde); margin: 2em 0; }
+.rg-campo { background: var(--pend-fondo); color: var(--pend-texto); border-radius: 4px; padding: 0 4px; font-family: var(--fuente-mono); font-size: 0.88em; overflow-wrap: anywhere; }
+.rg-marca { display: inline-block; font-size: 0.78em; font-weight: 600; padding: 0 6px; border-radius: 4px; background: var(--info-fondo); color: var(--info-texto); vertical-align: baseline; overflow-wrap: anywhere; }
+.rg-marca[data-marca="NV"] { background: var(--alerta-fondo); color: var(--alerta-texto); }
+.rg-marca[data-marca="R"] { background: var(--pend-fondo); color: var(--pend-texto); }
+.rg-marca[data-marca="V"] { background: var(--ok-fondo); color: var(--ok-texto); }
+.rg-cita { margin: 0.6em 0; padding: 0; }
+.rg-cajas { display: grid; gap: 20px; }
+.rg-caja { border-radius: var(--radio-imagen); padding: 22px 24px; }
+.rg-caja h2 { font-size: 1.4rem; margin: 0 0 12px; max-width: none; }
+.rg-caja.hace { background: var(--ok-fondo); color: var(--ok-texto); }
+.rg-caja.tuyo { background: var(--pend-fondo); color: var(--pend-texto); }
+.rg-caja ul { padding-left: 1.2em; display: grid; gap: 8px; margin: 0.6em 0 0; list-style: disc; }
+.rg-caja p { margin: 0 0 0.6em; }
+.rg-caja .rg-marca { background: rgb(255 255 255 / 0.55); color: inherit; }
+.rg-fuentes { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.rg-fuentes li { display: grid; gap: 4px; border-top: 1px solid var(--borde); padding-top: 12px; }
+.rg-fuentes strong { overflow-wrap: anywhere; }
+.rg-fuentes p { margin: 0; color: var(--texto-2); font-size: var(--t-nota); overflow-wrap: anywhere; }
+.rg-lista { max-width: 76ch; display: grid; gap: 10px; padding-left: 1.2em; list-style: disc; margin: 0; }
+.rg-vecinas { display: grid; gap: 12px; }
+.rg-vecinas a { display: grid; gap: 4px; padding: 16px 18px; border: 1px solid var(--borde); border-radius: var(--radio-imagen); text-decoration: none; color: inherit; min-height: 64px; }
+.rg-vecinas a:hover { border-color: var(--texto); }
+.rg-vecinas small { font-size: var(--t-nota); color: var(--texto-2); font-weight: 600; }
+.rg-vecinas strong { font-family: var(--fuente-titulos); font-size: 1.1rem; }
+.rg-enlaces { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.rg-enlaces a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 700px) {
+  .rg-tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rg-resumen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rg-campos li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) minmax(0, 5fr); }
+  .rg-cajas { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .rg-vecinas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .rg-tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media print {
+  .cabecera, .pie, .det-indice, .rg-descargas, .rg-vecinas, .llamada, .saltar { display: none !important; }
+}

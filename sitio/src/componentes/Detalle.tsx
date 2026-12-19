@@ -8,6 +8,8 @@ import MaquetaFichaje from "./MaquetaFichaje";
 import VideoSitio from "./VideoSitio";
 import Informe from "./Informe";
 import { JsonLd, faqLd } from "./DatosEstructurados";
+import NotaAcceso from "./NotaAcceso";
+import HardwareBloque from "./HardwareBloque";
 import { mensajes, ruta } from "../lib/i18n";
 import { carpetas, pagina, type PaginaDetalle } from "../lib/paginas";
 
@@ -32,6 +34,7 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
     ...(p.informe ? ([["informe", d.informeIndice]] as const) : []),
     ["como", d.como],
     ["incluye", d.incluye],
+    ...(p.bloque === "hardware" ? ([["sedes", m.hardware.indice]] as const) : []),
     ["roles", d.roles],
     ["antes-ahora", d.comparacion],
     ["guias", d.guias],
@@ -71,6 +74,7 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
             {m.comun.ctaDemo}
           </Link>
         </div>
+        <NotaAcceso idioma={idioma} />
         <p className="nota" style={{ marginTop: 16, maxWidth: "70ch" }}>{d.estadoNota}</p>
       </CabezaPagina>
 
@@ -174,6 +178,8 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
           </div>
         </div>
       </section>
+
+      {p.bloque === "hardware" ? <HardwareBloque idioma={idioma} /> : null}
 
       <section className="det-sec" id="roles" aria-labelledby="h-roles">
         <div className="contenedor">
@@ -304,6 +310,22 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
                   </Link>
                 ) : null,
               )}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {p.recursos?.length ? (
+        <section className="det-sec" aria-labelledby="h-recursos">
+          <div className="contenedor">
+            <h2 id="h-recursos">{d.recursos}</h2>
+            <div className="det-rel">
+              {p.recursos.map((r) => (
+                <Link key={r.href} href={ruta(idioma, r.href)}>
+                  <strong>{r.titulo}</strong>
+                  <span>{r.texto}</span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>

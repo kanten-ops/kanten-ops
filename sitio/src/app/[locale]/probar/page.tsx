@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "../../detalle.css";
 import Probar, { type SectorProbar } from "../../../componentes/Probar";
 import { CabezaPagina } from "../../../componentes/Bloques";
+import Link from "../../../componentes/Enlace";
+import NotaAcceso from "../../../componentes/NotaAcceso";
 import { mensajes, ruta } from "../../../lib/i18n";
 import { metaPagina } from "../../../lib/seo";
 import { pagina } from "../../../lib/paginas";
@@ -32,6 +34,12 @@ export default async function ProbarPagina({ params }: P) {
         <p className="nota" style={{ marginTop: 12 }}>
           {t.nota}
         </p>
+        <p className="nota" style={{ marginTop: 8 }}>
+          <Link className="enlace-flecha" href={`${ruta(locale, "servicios/hardware")}#sedes`}>
+            {t.hardwareEnlace}
+          </Link>
+        </p>
+        <NotaAcceso idioma={locale} />
       </CabezaPagina>
       <section className="seccion" aria-label={t.h1} style={{ paddingTop: 0 }}>
         <div className="contenedor">

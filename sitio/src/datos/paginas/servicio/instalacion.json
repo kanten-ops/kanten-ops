@@ -76,7 +76,7 @@
     {
       "titulo": "Instalación presencial",
       "estado": "planificado",
-      "texto": "Una visita en el centro, con el alcance acordado por escrito y a presupuesto. Todavía no publicamos tarifa ni plazos."
+      "texto": "Una visita en el centro, con el alcance acordado por escrito y a presupuesto. La tarifa de partida es de 90 € por sede más 15 € por punto de control, y los plazos se acuerdan contigo."
     }
   ],
   "roles": [
@@ -104,7 +104,7 @@
     },
     {
       "con": "servicio/hardware",
-      "texto": "Si usas tableta, placas o terminales, el hardware se presupuesta aparte y la visita presencial es la opción pensada para colocarlo y probarlo."
+      "texto": "Si usas tableta, placas o terminales, el hardware tiene su lista de precios aparte y la visita presencial es la opción pensada para colocarlo y probarlo."
     },
     {
       "con": "producto/cuadrantes",
@@ -159,7 +159,7 @@
     "El alta de una empresa nueva por cuenta propia todavía no existe: hoy se hace a petición.",
     "El cobro en línea funciona hoy en modo de pruebas.",
     "La instalación guiada y la completa no se ofrecen con el pago mensual, que es autogestionado.",
-    "La instalación no incluye hardware: las placas, las tarjetas y los terminales se presupuestan aparte.",
+    "La instalación no incluye hardware: las placas, las tarjetas y los equipos tienen su lista de precios aparte.",
     "La instalación completa llega hasta 50 trabajadores. Para más, se pide presupuesto.",
     "La instalación no incluye asesoría legal ni laboral. El cumplimiento sigue siendo responsabilidad de tu negocio.",
     "No prometemos plazos."
@@ -191,7 +191,7 @@
     },
     {
       "p": "¿Qué incluye la visita presencial?",
-      "r": "Una visita en el centro con el alcance acordado por escrito. Es a presupuesto, y todavía no publicamos tarifa ni plazos."
+      "r": "Una visita en el centro con el alcance acordado por escrito. Es a presupuesto, con una tarifa de partida de 90 € por sede más 15 € por punto de control, con bonificación desde 3 sedes. Los plazos se acuerdan contigo."
     }
   ],
   "relacionados": [

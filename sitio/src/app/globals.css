@@ -425,6 +425,10 @@ thead th { font-size: var(--t-nota); color: var(--texto-2); }
 .banda-borrador svg { width: 24px; height: 24px; flex: none; }
 .texto-legal { max-width: 68ch; }
 .texto-legal h2 { font-size: 1.5rem; margin-top: 40px; }
+.texto-legal ul { padding-left: 1.3em; list-style: disc; display: grid; gap: 8px; margin: 0.8em 0; }
+.acceso-nota { margin: 14px 0 0; font-size: var(--t-nota); color: var(--texto-2); max-width: 60ch; flex-basis: 100%; }
+.acceso-nota a { text-decoration: underline; }
+.portada .acceso-nota, .hero-terciarias + .acceso-nota { text-align: center; margin-inline: auto; }
 
 /* Pie */
 .pie { background: var(--banda); color: var(--sobre-banda-2); padding: clamp(56px, 7vw, 96px) 0 32px; font-size: 0.97rem; }

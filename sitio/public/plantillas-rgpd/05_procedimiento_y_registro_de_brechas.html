@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Procedimiento y registro de brechas de seguridad</title>
+<meta name="description" content="Procedimiento paso a paso para detectar, evaluar, notificar y documentar una brecha de datos personales, con un registro modelo y un ejemplo rellenado.">
+<style>
+:root{--ink:#14202b;--mut:#51606e;--line:#cfd8e0;--acc:#0f5f57;--bg:#ffffff;--hace:#eaf6f3;--tuyo:#fff6e5;--tuyob:#e4b44c;--haceb:#4aa596;--camp:#fdeaa8;--ej:#dff0ff}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:1.7rem;line-height:1.2;margin:.2em 0 .5em;color:var(--acc)}
+h2{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:1.25rem;margin:2em 0 .6em;padding-bottom:.25em;border-bottom:2px solid var(--line);color:var(--ink)}
+h3{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:1.05rem;margin:1.6em 0 .5em;color:var(--acc)}
+p,li{font-size:1rem}
+table{border-collapse:collapse;width:100%;margin:.8em 0 1.2em;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#f1f5f8;font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:.85rem}
+.tabla-scroll{overflow-x:auto}
+.aviso{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:.9rem;border-left:4px solid var(--acc);background:#f1f5f8;padding:8px 12px;margin:0 0 1em;border-radius:3px}
+.campo{background:var(--camp);border-radius:3px;padding:0 3px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;white-space:nowrap}
+.ej{background:var(--ej);border-radius:3px;padding:0 2px}
+.marca{display:inline-block;font-family:system-ui,Arial,sans-serif;font-size:.68rem;font-weight:700;padding:0 5px;border-radius:9px;margin:0 2px 0 3px;vertical-align:1px;color:#fff;letter-spacing:.02em}
+.mv{background:#1a7f4b}.mr{background:#9a6b00}.mn{background:#a12b2b}
+.det{font-family:system-ui,Arial,sans-serif;font-size:.74rem;color:var(--mut)}
+.recuadros{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2em 0}
+.caja{border-radius:8px;padding:12px 16px;border:1.5px solid;break-inside:avoid}
+.caja h2{font-size:1.05rem;margin:0 0 .5em;padding:0;border:0}
+.caja.hace{background:var(--hace);border-color:var(--haceb)}
+.caja.tuyo{background:var(--tuyo);border-color:var(--tuyob)}
+.caja ul{margin:.3em 0 0;padding-left:1.1em}.caja li{margin:.3em 0;font-size:.95rem}
+.caja .rol{font-size:.9rem;font-style:italic;margin:0 0 .4em}
+.cab td:first-child{font-weight:700;width:11em;background:#f1f5f8;font-family:system-ui,Arial,sans-serif;font-size:.85rem}
+.acciones{font-family:system-ui,Arial,sans-serif;margin:0 0 16px}
+.acciones button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:.9rem;cursor:pointer}
+.leyenda{font-family:system-ui,Arial,sans-serif;font-size:.8rem;color:var(--mut)}
+blockquote{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:1.5em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:700px){.recuadros{grid-template-columns:1fr}table{font-size:.85rem}}
+@media print{
+ @page{size:A4;margin:16mm 15mm}
+ body{font-size:10.5pt;color:#000}
+ main{max-width:none;padding:0}
+ .acciones{display:none}
+ .campo{background:#fdeaa8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ej{background:#dff0ff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .marca,.caja{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h2{break-after:avoid}h3{break-after:avoid}
+ table,tr{break-inside:avoid}
+ .recuadros{grid-template-columns:1fr 1fr}
+ .tabla-scroll{overflow:visible}
+}
+</style>
+</head>
+<body>
+<main>
+<p class="acciones"><button type="button" onclick="window.print()">Imprimir o guardar como PDF</button></p>
+<h1>Procedimiento y registro de brechas de seguridad</h1>
+<p class="aviso">Este modelo es orientativo y no constituye asesoramiento legal; conviene que lo revise una persona profesional antes de usarlo.</p>
+<div class="tabla-scroll"><table class="cab"><tr><td>Finalidad</td><td>Saber qué hacer en las primeras horas de un incidente, cumplir el plazo de 72 horas del artículo 33 del RGPD y dejar documentada cada brecha, también las que no se notifican.</td></tr><tr><td>Quién lo rellena</td><td>La persona designada por la empresa cliente para gestionar incidentes, con la dirección y, si existe, el delegado de protección de datos.</td></tr><tr><td>Cuándo se usa</td><td>Se prepara antes de empezar a usar la herramienta, se ensaya al menos una vez al año y se aplica en cuanto alguien sospeche que se han perdido, alterado o expuesto datos personales.</td></tr><tr><td>Versión</td><td>0.1, 19 de diciembre de 2026</td></tr><tr><td>Marcas de fuente</td><td>V: leído en la fuente oficial el 19-12-2026. R: fuente secundaria o dato que afirma otro documento. NV: sin verificar.</td></tr></table></div></div>
+<h2>Cómo usar este modelo</h2>
+<p>Una brecha de seguridad de datos personales es toda violación de la seguridad que ocasiona la destrucción, la pérdida o la alteración accidental o ilícita de datos personales, o la comunicación o el acceso no autorizados a ellos <span class="marca mv">V</span><span class="det">art. 4.12 RGPD</span>. Cuando ocurre, el responsable notifica a la autoridad de control sin dilación indebida y, de ser posible, a más tardar 72 horas después de tener constancia, salvo que sea improbable que la brecha entrañe un riesgo para los derechos y las libertades de las personas. Si no llega a las 72 horas, la notificación indica los motivos del retraso <span class="marca mv">V</span><span class="det">art. 33.1 RGPD</span>. La AEPD aclara que las 72 horas incluyen fines de semana y festivos y que se cuentan desde que el responsable tiene constancia de que el incidente afectó a datos personales <span class="marca mv">V</span><span class="det">AEPD, guía de notificación de brechas</span>.</p>
+<p>El encargado notifica al responsable sin dilación indebida las brechas de las que tenga conocimiento <span class="marca mv">V</span><span class="det">art. 33.2 RGPD</span>. El RGPD no fija un plazo en horas, y la AEPD recomienda concretarlo en el contrato de encargo, ajustarlo al riesgo y no superar las 72 horas <span class="marca mv">V</span><span class="det">AEPD, guía de notificación de brechas, apdo. IV.B</span>. Si la brecha entraña un alto riesgo, además de a la autoridad hay que comunicarla a las personas afectadas sin dilación indebida <span class="marca mv">V</span><span class="det">art. 34.1 RGPD</span>. El responsable documenta cualquier brecha, incluidos los hechos, los efectos y las medidas correctivas <span class="marca mv">V</span><span class="det">art. 33.5 RGPD</span>.</p>
+<p>Los campos que debes completar van entre corchetes, por ejemplo <span class="campo">[empresa_nombre]</span>. Sustituye cada campo por tu dato. La tabla siguiente explica qué poner en cada uno y da un ejemplo con datos de ejemplo. Después del modelo encontrarás el mismo texto ya rellenado con esos ejemplos.</p>
+<h2>Campos</h2>
+<div class="tabla-scroll"><div class="tabla-scroll"><table><thead><tr><th>Campo</th><th>Qué poner</th><th>Ejemplo</th></tr></thead><tbody><tr><td><span class="campo">[empresa_nombre]</span><br>Razón social</td><td>Responsable que aprueba el procedimiento.</td><td><span class="ej">Limpiezas Aurora S.L.</span></td></tr><tr><td><span class="campo">[resp_brechas]</span><br>Persona responsable de incidentes</td><td>Nombre, cargo y teléfono de quien coordina la respuesta, con una suplencia.</td><td><span class="ej">Marta Ejemplo, recursos humanos, 600 000 000; suplencia: Pedro Muestra, dirección</span></td></tr><tr><td><span class="campo">[dpd_contacto]</span><br>Delegado de protección de datos</td><td>Contacto del DPD o «No hay delegado».</td><td><span class="ej">No hay delegado designado</span></td></tr><tr><td><span class="campo">[canal_interno]</span><br>Canal interno de aviso</td><td>Dónde y cómo avisa cualquier persona de la empresa.</td><td><span class="ej">privacidad@limpiezasaurora.example y el teléfono de la persona responsable, las 24 horas</span></td></tr><tr><td><span class="campo">[contacto_proveedor]</span><br>Contacto de brechas del proveedor</td><td>Dirección o teléfono que el proveedor te da para brechas.</td><td><span class="ej">privacidad@proveedor.example</span></td></tr><tr><td><span class="campo">[plazo_aviso_horas]</span><br>Plazo contractual de aviso del proveedor</td><td>Horas máximas del contrato de encargo. Debe caber dentro de las 72 horas.</td><td><span class="ej">24</span></td></tr><tr><td><span class="campo">[fecha_aprobacion]</span><br>Fecha de aprobación</td><td>Día en que la dirección aprueba el procedimiento.</td><td><span class="ej">2027-01-10</span></td></tr><tr><td><span class="campo">[fecha_prueba]</span><br>Fecha del último simulacro</td><td>Día del último ensayo del procedimiento.</td><td><span class="ej">2027-01-20</span></td></tr><tr><td><span class="campo">[b_id]</span><br>Registro: número</td><td>Identificador secuencial de la brecha.</td><td><span class="ej">B-2027-001</span></td></tr><tr><td><span class="campo">[b_conocimiento]</span><br>Registro: fecha y hora de conocimiento</td><td>Instante en que el responsable tiene constancia de que el incidente afecta a datos personales. Desde aquí corren las 72 horas.</td><td><span class="ej">2027-03-02 09:15</span></td></tr><tr><td><span class="campo">[b_descripcion]</span><br>Registro: descripción</td><td>Qué ocurrió, cómo, cuándo y dónde, en pocas líneas.</td><td><span class="ej">Una tableta del centro 4 se extravió con la sesión abierta durante unas horas. Estaba registrada y la aplicación pedía código personal para fichar.</span></td></tr><tr><td><span class="campo">[b_datos]</span><br>Registro: datos afectados</td><td>Categorías de datos y registros implicados.</td><td><span class="ej">Nombres de la plantilla del centro y fichajes de los últimos 7 días visibles en la pantalla de inicio</span></td></tr><tr><td><span class="campo">[b_personas]</span><br>Registro: personas afectadas</td><td>Categoría y número aproximado.</td><td><span class="ej">Unas 8 personas trabajadoras del centro 4</span></td></tr><tr><td><span class="campo">[b_causa]</span><br>Registro: causa</td><td>Origen técnico u organizativo.</td><td><span class="ej">Pérdida física del dispositivo</span></td></tr><tr><td><span class="campo">[b_riesgo]</span><br>Registro: valoración del riesgo</td><td>Resultado de valorar tipo de brecha, sensibilidad, volumen, facilidad de identificación, gravedad, número de personas y tus circunstancias.</td><td><span class="ej">Bajo: datos de bajo impacto, sin categorías especiales, dispositivo revocado a la media hora, sin evidencia de acceso por terceros</span></td></tr><tr><td><span class="campo">[b_contencion]</span><br>Registro: contención</td><td>Medidas aplicadas para detener la brecha.</td><td><span class="ej">Revocación inmediata del dispositivo con borrado de los datos de la aplicación y cierre de sesión</span></td></tr><tr><td><span class="campo">[b_notif_aepd]</span><br>Registro: notificación a la AEPD</td><td>Sí o No, fecha y número de registro. Si no, el motivo.</td><td><span class="ej">No: se considera improbable un riesgo para los derechos de las personas, por la revocación inmediata y la escasa sensibilidad de los datos. Motivo documentado.</span></td></tr><tr><td><span class="campo">[b_comun_personas]</span><br>Registro: comunicación a las personas</td><td>Sí o No, fecha y motivo.</td><td><span class="ej">No: no hay alto riesgo. Se informó al comité de empresa por cortesía</span></td></tr><tr><td><span class="campo">[b_cierre]</span><br>Registro: cierre y mejoras</td><td>Fecha de cierre y cambios acordados.</td><td><span class="ej">2027-03-04. Se acorta el cierre automático de sesión de la tableta</span></td></tr></tbody></table></div></div>
+<h2>Modelo</h2>
+<h3>Parte A. Quién hace qué</h3>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Persona</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsable del tratamiento</td>
+<td><span class="campo">[empresa_nombre]</span></td>
+<td>Decide si notifica a la AEPD y si comunica a las personas, y documenta la brecha</td>
+</tr>
+<tr>
+<td>Coordinación de incidentes</td>
+<td><span class="campo">[resp_brechas]</span></td>
+<td>Recibe los avisos, activa el procedimiento, lleva el registro</td>
+</tr>
+<tr>
+<td>Delegado de protección de datos</td>
+<td><span class="campo">[dpd_contacto]</span></td>
+<td>Asesora en la valoración y en las notificaciones</td>
+</tr>
+<tr>
+<td>Proveedor de la herramienta (encargado)</td>
+<td><span class="campo">[contacto_proveedor]</span></td>
+<td>Avisa al responsable en un máximo de <span class="campo">[plazo_aviso_horas]</span> horas desde que conoce la brecha y aporta información</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Parte B. Cómo se avisa</h3>
+<p>Cualquier persona de la empresa que detecte o sospeche una pérdida de dispositivo, un acceso indebido, un envío equivocado o un fallo del servicio que pueda afectar a datos personales avisa de inmediato por <span class="campo">[canal_interno]</span>. No hace falta tener certeza ni analizar la causa. Avisar tarde es peor que avisar de un incidente que resulte inocuo.</p>
+<h3>Parte C. Procedimiento paso a paso</h3>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Cuándo</th>
+<th>Qué se hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Detectar y avisar</td>
+<td>Hora 0</td>
+<td>Quien lo detecta avisa por el canal interno. La coordinación anota la fecha y hora en que tiene constancia de que el incidente afecta a datos personales, porque desde esa hora corren las 72 horas.</td>
+</tr>
+<tr>
+<td>2. Contener</td>
+<td>Primeras horas</td>
+<td>Se detiene la brecha: se revoca el dispositivo perdido, se cierran las sesiones, se cambian contraseñas y se retiran accesos. En OpskrOn, la administración puede revocar un dispositivo con efecto inmediato y, si procede, ordenar el borrado de los datos de la aplicación en él.</td>
+</tr>
+<tr>
+<td>3. Registrar</td>
+<td>Desde el inicio</td>
+<td>Se abre una ficha en el registro de brechas (parte D) con los hechos conocidos. Se guarda cada decisión y su motivo.</td>
+</tr>
+<tr>
+<td>4. Evaluar el riesgo</td>
+<td>Primeras 24 horas</td>
+<td>Se valora el riesgo para los derechos y libertades de las personas, no para la empresa. Factores de la AEPD: tipo de brecha, naturaleza, sensibilidad y volumen de los datos, facilidad de identificar a las personas, gravedad de las consecuencias, circunstancias del responsable y número de personas afectadas.</td>
+</tr>
+<tr>
+<td>5. Decidir si se notifica a la AEPD</td>
+<td>Antes de las 72 horas</td>
+<td>Se notifica salvo que sea improbable que la brecha entrañe riesgo. Si se decide no notificar, se documenta el motivo.</td>
+</tr>
+<tr>
+<td>6. Notificar a la AEPD</td>
+<td>Como máximo 72 horas desde la constancia</td>
+<td>Se usa el formulario de la sede electrónica de la AEPD. Si falta información, se hace una notificación inicial con lo disponible y se completa por modificación después.</td>
+</tr>
+<tr>
+<td>7. Comunicar a las personas</td>
+<td>Sin dilación indebida</td>
+<td>Se comunica si hay alto riesgo, en lenguaje claro y sencillo, con el contenido de la parte F. No hace falta si los datos eran ininteligibles para quien accedió por medidas de protección apropiadas, u otra excepción del artículo 34.3 RGPD.</td>
+</tr>
+<tr>
+<td>8. Documentar</td>
+<td>Siempre</td>
+<td>Se completa la ficha con hechos, efectos y medidas, incluso si no hubo notificación. La autoridad puede pedirla.</td>
+</tr>
+<tr>
+<td>9. Cerrar y mejorar</td>
+<td>Tras la contención</td>
+<td>Se registra el cierre, se aplican mejoras y, si cambian los datos tratados o los riesgos, se revisa el registro de actividades y la evaluación de impacto.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Detalles de plazos y formulario según la guía de la AEPD: la notificación puede ser completa o inicial, y tras una inicial se admite una modificación dentro de un máximo de 30 días desde la notificación inicial. La guía precisa que los plazos expresados en días se entienden como días hábiles <span class="marca mv">V</span><span class="det">AEPD, guía de notificación de brechas, apdo. IV.B y F</span>.</p>
+<h3>Parte D. Registro de brechas</h3>
+<p>Anota aquí todas las brechas, también las que no notificas. La autoridad puede pedir este documento para verificar el cumplimiento del artículo 33 <span class="marca mv">V</span><span class="det">art. 33.5 RGPD</span>.</p>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nº de registro</td>
+<td><span class="campo">[b_id]</span></td>
+</tr>
+<tr>
+<td>Fecha y hora de conocimiento</td>
+<td><span class="campo">[b_conocimiento]</span></td>
+</tr>
+<tr>
+<td>Descripción</td>
+<td><span class="campo">[b_descripcion]</span></td>
+</tr>
+<tr>
+<td>Datos afectados</td>
+<td><span class="campo">[b_datos]</span></td>
+</tr>
+<tr>
+<td>Personas afectadas</td>
+<td><span class="campo">[b_personas]</span></td>
+</tr>
+<tr>
+<td>Causa</td>
+<td><span class="campo">[b_causa]</span></td>
+</tr>
+<tr>
+<td>Valoración del riesgo</td>
+<td><span class="campo">[b_riesgo]</span></td>
+</tr>
+<tr>
+<td>Contención</td>
+<td><span class="campo">[b_contencion]</span></td>
+</tr>
+<tr>
+<td>Notificación a la AEPD</td>
+<td><span class="campo">[b_notif_aepd]</span></td>
+</tr>
+<tr>
+<td>Comunicación a las personas</td>
+<td><span class="campo">[b_comun_personas]</span></td>
+</tr>
+<tr>
+<td>Cierre y mejoras</td>
+<td><span class="campo">[b_cierre]</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Parte E. Contenido mínimo de la notificación a la AEPD</h3>
+<p>La notificación incluye, como mínimo y en la medida en que se conozca <span class="marca mv">V</span><span class="det">art. 33.3 RGPD</span>:</p>
+<ul>
+<li>La naturaleza de la violación, con las categorías y el número aproximado de personas y de registros afectados.</li>
+<li>El nombre y los datos de contacto del delegado de protección de datos o de otro punto de contacto.</li>
+<li>Las posibles consecuencias.</li>
+<li>Las medidas adoptadas o propuestas para remediar la brecha y mitigar sus efectos.</li>
+</ul>
+<p>Si no puedes facilitarlo todo a la vez, lo haces por fases y sin dilación indebida <span class="marca mv">V</span><span class="det">art. 33.4 RGPD</span>.</p>
+<h3>Parte F. Texto modelo de comunicación a las personas afectadas</h3>
+<p>Asunto: Aviso sobre un incidente de seguridad que afecta a tus datos</p>
+<p>Te escribimos para informarte de un incidente que ha afectado a datos personales tuyos en el sistema de fichaje de <span class="campo">[empresa_nombre]</span>. [Describe en lenguaje claro qué ocurrió, qué datos se vieron afectados y cuándo.] [Describe las posibles consecuencias para ti.] Hemos adoptado estas medidas: [medidas adoptadas o propuestas, incluidas las de mitigación]. Te recomendamos [pasos concretos si los hay, por ejemplo cambiar una contraseña]. Para cualquier duda puedes escribir a <span class="campo">[canal_interno]</span> o contactar con <span class="campo">[dpd_contacto]</span>.</p>
+<p>El contenido mínimo de esta comunicación es la naturaleza de la brecha en lenguaje claro y sencillo, el contacto, las posibles consecuencias y las medidas <span class="marca mv">V</span><span class="det">art. 34.2 RGPD</span>.</p>
+<h3>Parte G. Control del procedimiento</h3>
+<p>Procedimiento aprobado por <span class="campo">[empresa_nombre]</span> el <span class="campo">[fecha_aprobacion]</span>. Último simulacro: <span class="campo">[fecha_prueba]</span>. Repite el simulacro al menos una vez al año y cada vez que cambie la herramienta, el proveedor o la persona responsable.</p>
+<h2>Ejemplo rellenado</h2>
+<p>Datos de ejemplo para entender el modelo. No son una recomendación ni una conclusión para tu caso.</p>
+<h3>Parte A. Quién hace qué</h3>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Persona</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsable del tratamiento</td>
+<td><span class="ej">Limpiezas Aurora S.L.</span></td>
+<td>Decide si notifica a la AEPD y si comunica a las personas, y documenta la brecha</td>
+</tr>
+<tr>
+<td>Coordinación de incidentes</td>
+<td><span class="ej">Marta Ejemplo, recursos humanos, 600 000 000; suplencia: Pedro Muestra, dirección</span></td>
+<td>Recibe los avisos, activa el procedimiento, lleva el registro</td>
+</tr>
+<tr>
+<td>Delegado de protección de datos</td>
+<td><span class="ej">No hay delegado designado</span></td>
+<td>Asesora en la valoración y en las notificaciones</td>
+</tr>
+<tr>
+<td>Proveedor de la herramienta (encargado)</td>
+<td><span class="ej">privacidad@proveedor.example</span></td>
+<td>Avisa al responsable en un máximo de <span class="ej">24</span> horas desde que conoce la brecha y aporta información</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Parte B. Cómo se avisa</h3>
+<p>Cualquier persona de la empresa que detecte o sospeche una pérdida de dispositivo, un acceso indebido, un envío equivocado o un fallo del servicio que pueda afectar a datos personales avisa de inmediato por <span class="ej">privacidad@limpiezasaurora.example y el teléfono de la persona responsable, las 24 horas</span>. No hace falta tener certeza ni analizar la causa. Avisar tarde es peor que avisar de un incidente que resulte inocuo.</p>
+<h3>Parte C. Procedimiento paso a paso</h3>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Cuándo</th>
+<th>Qué se hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Detectar y avisar</td>
+<td>Hora 0</td>
+<td>Quien lo detecta avisa por el canal interno. La coordinación anota la fecha y hora en que tiene constancia de que el incidente afecta a datos personales, porque desde esa hora corren las 72 horas.</td>
+</tr>
+<tr>
+<td>2. Contener</td>
+<td>Primeras horas</td>
+<td>Se detiene la brecha: se revoca el dispositivo perdido, se cierran las sesiones, se cambian contraseñas y se retiran accesos. En OpskrOn, la administración puede revocar un dispositivo con efecto inmediato y, si procede, ordenar el borrado de los datos de la aplicación en él.</td>
+</tr>
+<tr>
+<td>3. Registrar</td>
+<td>Desde el inicio</td>
+<td>Se abre una ficha en el registro de brechas (parte D) con los hechos conocidos. Se guarda cada decisión y su motivo.</td>
+</tr>
+<tr>
+<td>4. Evaluar el riesgo</td>
+<td>Primeras 24 horas</td>
+<td>Se valora el riesgo para los derechos y libertades de las personas, no para la empresa. Factores de la AEPD: tipo de brecha, naturaleza, sensibilidad y volumen de los datos, facilidad de identificar a las personas, gravedad de las consecuencias, circunstancias del responsable y número de personas afectadas.</td>
+</tr>
+<tr>
+<td>5. Decidir si se notifica a la AEPD</td>
+<td>Antes de las 72 horas</td>
+<td>Se notifica salvo que sea improbable que la brecha entrañe riesgo. Si se decide no notificar, se documenta el motivo.</td>
+</tr>
+<tr>
+<td>6. Notificar a la AEPD</td>
+<td>Como máximo 72 horas desde la constancia</td>
+<td>Se usa el formulario de la sede electrónica de la AEPD. Si falta información, se hace una notificación inicial con lo disponible y se completa por modificación después.</td>
+</tr>
+<tr>
+<td>7. Comunicar a las personas</td>
+<td>Sin dilación indebida</td>
+<td>Se comunica si hay alto riesgo, en lenguaje claro y sencillo, con el contenido de la parte F. No hace falta si los datos eran ininteligibles para quien accedió por medidas de protección apropiadas, u otra excepción del artículo 34.3 RGPD.</td>
+</tr>
+<tr>
+<td>8. Documentar</td>
+<td>Siempre</td>
+<td>Se completa la ficha con hechos, efectos y medidas, incluso si no hubo notificación. La autoridad puede pedirla.</td>
+</tr>
+<tr>
+<td>9. Cerrar y mejorar</td>
+<td>Tras la contención</td>
+<td>Se registra el cierre, se aplican mejoras y, si cambian los datos tratados o los riesgos, se revisa el registro de actividades y la evaluación de impacto.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Detalles de plazos y formulario según la guía de la AEPD: la notificación puede ser completa o inicial, y tras una inicial se admite una modificación dentro de un máximo de 30 días desde la notificación inicial. La guía precisa que los plazos expresados en días se entienden como días hábiles <span class="marca mv">V</span><span class="det">AEPD, guía de notificación de brechas, apdo. IV.B y F</span>.</p>
+<h3>Parte D. Registro de brechas</h3>
+<p>Anota aquí todas las brechas, también las que no notificas. La autoridad puede pedir este documento para verificar el cumplimiento del artículo 33 <span class="marca mv">V</span><span class="det">art. 33.5 RGPD</span>.</p>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nº de registro</td>
+<td><span class="ej">B-2027-001</span></td>
+</tr>
+<tr>
+<td>Fecha y hora de conocimiento</td>
+<td><span class="ej">2027-03-02 09:15</span></td>
+</tr>
+<tr>
+<td>Descripción</td>
+<td><span class="ej">Una tableta del centro 4 se extravió con la sesión abierta durante unas horas. Estaba registrada y la aplicación pedía código personal para fichar.</span></td>
+</tr>
+<tr>
+<td>Datos afectados</td>
+<td><span class="ej">Nombres de la plantilla del centro y fichajes de los últimos 7 días visibles en la pantalla de inicio</span></td>
+</tr>
+<tr>
+<td>Personas afectadas</td>
+<td><span class="ej">Unas 8 personas trabajadoras del centro 4</span></td>
+</tr>
+<tr>
+<td>Causa</td>
+<td><span class="ej">Pérdida física del dispositivo</span></td>
+</tr>
+<tr>
+<td>Valoración del riesgo</td>
+<td><span class="ej">Bajo: datos de bajo impacto, sin categorías especiales, dispositivo revocado a la media hora, sin evidencia de acceso por terceros</span></td>
+</tr>
+<tr>
+<td>Contención</td>
+<td><span class="ej">Revocación inmediata del dispositivo con borrado de los datos de la aplicación y cierre de sesión</span></td>
+</tr>
+<tr>
+<td>Notificación a la AEPD</td>
+<td><span class="ej">No: se considera improbable un riesgo para los derechos de las personas, por la revocación inmediata y la escasa sensibilidad de los datos. Motivo documentado.</span></td>
+</tr>
+<tr>
+<td>Comunicación a las personas</td>
+<td><span class="ej">No: no hay alto riesgo. Se informó al comité de empresa por cortesía</span></td>
+</tr>
+<tr>
+<td>Cierre y mejoras</td>
+<td><span class="ej">2027-03-04. Se acorta el cierre automático de sesión de la tableta</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Parte E. Contenido mínimo de la notificación a la AEPD</h3>
+<p>La notificación incluye, como mínimo y en la medida en que se conozca <span class="marca mv">V</span><span class="det">art. 33.3 RGPD</span>:</p>
+<ul>
+<li>La naturaleza de la violación, con las categorías y el número aproximado de personas y de registros afectados.</li>
+<li>El nombre y los datos de contacto del delegado de protección de datos o de otro punto de contacto.</li>
+<li>Las posibles consecuencias.</li>
+<li>Las medidas adoptadas o propuestas para remediar la brecha y mitigar sus efectos.</li>
+</ul>
+<p>Si no puedes facilitarlo todo a la vez, lo haces por fases y sin dilación indebida <span class="marca mv">V</span><span class="det">art. 33.4 RGPD</span>.</p>
+<h3>Parte F. Texto modelo de comunicación a las personas afectadas</h3>
+<p>Asunto: Aviso sobre un incidente de seguridad que afecta a tus datos</p>
+<p>Te escribimos para informarte de un incidente que ha afectado a datos personales tuyos en el sistema de fichaje de <span class="ej">Limpiezas Aurora S.L.</span>. [Describe en lenguaje claro qué ocurrió, qué datos se vieron afectados y cuándo.] [Describe las posibles consecuencias para ti.] Hemos adoptado estas medidas: [medidas adoptadas o propuestas, incluidas las de mitigación]. Te recomendamos [pasos concretos si los hay, por ejemplo cambiar una contraseña]. Para cualquier duda puedes escribir a <span class="ej">privacidad@limpiezasaurora.example y el teléfono de la persona responsable, las 24 horas</span> o contactar con <span class="ej">No hay delegado designado</span>.</p>
+<p>El contenido mínimo de esta comunicación es la naturaleza de la brecha en lenguaje claro y sencillo, el contacto, las posibles consecuencias y las medidas <span class="marca mv">V</span><span class="det">art. 34.2 RGPD</span>.</p>
+<h3>Parte G. Control del procedimiento</h3>
+<p>Procedimiento aprobado por <span class="ej">Limpiezas Aurora S.L.</span> el <span class="ej">2027-01-10</span>. Último simulacro: <span class="ej">2027-01-20</span>. Repite el simulacro al menos una vez al año y cada vez que cambie la herramienta, el proveedor o la persona responsable.</p>
+<div class="recuadros"><section class="caja hace"><h2>Qué hace OpskrOn por ti</h2><ul><li>Avisa al responsable en el plazo que fije el contrato de encargo, sin dilación indebida, y aporta la información para notificar <span class="marca mv">V</span><span class="det">art. 33.2 RGPD</span>.</li><li>Permite a la administración revocar un dispositivo con efecto inmediato y ordenar el borrado de los datos de la aplicación en cuanto se reconecte. En un móvil personal solo se borran los datos de la aplicación <span class="marca mv">V</span><span class="det">CLAUDE.md, apartado 5, y migración 20261201</span>.</li><li>Anota los cambios de dispositivo y las acciones de administración en un registro de solo inserción, lo que ayuda a reconstruir los hechos <span class="marca mv">V</span><span class="det">migraciones 20261127 y 20261228</span>.</li><li>Guarda los datos identificativos cifrados y el libro con huellas, lo que facilita demostrar que los datos no se alteraron y puede apoyar la excepción del artículo 34.3 sobre medidas de protección <span class="marca mv">V</span><span class="det">migraciones</span>.</li></ul></section><section class="caja tuyo"><h2>Qué sigue siendo tuyo</h2><p class="rol">OpskrOn es proveedor de herramientas de trazabilidad: la responsabilidad laboral y de protección de datos de cada empresa es de esa empresa.</p><ul><li>Evaluar el riesgo y decidir si se notifica a la AEPD y si se comunica a las personas. Ni el proveedor ni la herramienta lo deciden por ti <span class="marca mv">V</span><span class="det">art. 33.1 y 34.1 RGPD</span>.</li><li>Cumplir el plazo de 72 horas desde que tengas constancia, fines de semana incluidos.</li><li>Mantener el registro de brechas, incluidas las no notificadas.</li><li>Designar una persona responsable con suplencia y ensayar el procedimiento.</li><li>Valorar otras obligaciones de aviso que puedan afectarte por tu sector, que este modelo no cubre <span class="marca mn">NV</span>.</li></ul></section></div>
+<h2>Fuentes y marcas</h2>
+<div class="tabla-scroll"><div class="tabla-scroll"><table><thead><tr><th>Fuente</th><th>Qué se leyó</th><th>Marca</th></tr></thead><tbody><tr><td>Reglamento (UE) 2016/679 (RGPD)</td><td>Texto oficial del DOUE L 119, de 4.5.2016, alojado en boe.es (DOUE-L-2016-80807). Leídos, total o parcialmente: arts. 4.12, 5.1, 6.1, 9.1, 12 a 18, 20 a 22, 25, 28, 30, 32 a 35, 37, 44 y 46. No se comprobó la versión consolidada de EUR-Lex ni modificaciones posteriores.</td><td><span class="marca mv">V</span></td></tr><tr><td>AEPD, «Guía para la notificación de brechas de datos personales» (versión de junio de 2021)</td><td>Leída en aepd.es el 19-12-2026. Puede existir una versión posterior que no se ha comprobado.</td><td><span class="marca mv">V</span></td></tr><tr><td>Repositorio de OpskrOn: migraciones SQL de supabase/migrations, CLAUDE.md y documentos de docs/</td><td>Lo que dicen los textos sobre el funcionamiento del producto se leyó en esas migraciones y documentos el 19-12-2026. Describe el diseño y el código, no un despliegue probado. Confírmalo con OpskrOn para la versión que contrates.</td><td><span class="marca mv">V</span></td></tr></tbody></table></div></div>
+<h2>Dudas para tu abogado</h2><p>Puntos que este modelo no resuelve y que conviene consultar con una persona profesional del derecho.</p><ul><li>Qué plazo contractual de aviso del proveedor es compatible con las 72 horas del responsable y cómo se unifica con otras notificaciones a las que el proveedor esté sujeto, por ejemplo la del Reglamento de Ciberresiliencia (UE) 2024/2847, art. 14 <span class="marca mn">NV</span><span class="det">no leído</span>.</li><li>Cuándo una pérdida de un dispositivo revocado de inmediato supone riesgo improbable y qué evidencia técnica la respalda.</li><li>Si la guía de notificación de brechas de la AEPD de junio de 2021 tiene una versión posterior que cambie los plazos o el formulario <span class="marca mn">NV</span>.</li></ul>
+</main>
+</body>
+</html>

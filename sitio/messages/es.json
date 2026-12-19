@@ -24,7 +24,10 @@
     "ctaProbar": "Probar ahora",
     "ctaProbarModulo": "Probar este módulo",
     "probarHref": "probar",
-    "volverA": "Volver a {titulo}"
+    "volverA": "Volver a {titulo}",
+    "accesoAntes": "Al acceder o crear tu cuenta se aplica la",
+    "accesoEnlace": "política de privacidad del acceso y del alta",
+    "accesoHref": "legal/privacidad-acceso"
   },
   "nav": {
     "producto": {
@@ -111,6 +114,11 @@
           "href": "seguridad-privacidad"
         },
         {
+          "titulo": "Plantillas RGPD",
+          "desc": "Siete modelos para el fichaje y la jornada",
+          "href": "recursos/rgpd"
+        },
+        {
           "titulo": "Preguntas frecuentes",
           "desc": "Respuestas directas",
           "href": "preguntas-frecuentes"
@@ -152,6 +160,10 @@
           {
             "texto": "Seguridad y privacidad",
             "href": "seguridad-privacidad"
+          },
+          {
+            "texto": "Hardware y varias sedes",
+            "href": "servicios/hardware"
           }
         ]
       },
@@ -188,6 +200,10 @@
             "href": "preguntas-frecuentes"
           },
           {
+            "texto": "Plantillas RGPD",
+            "href": "recursos/rgpd"
+          },
+          {
             "texto": "Glosario",
             "href": "recursos"
           }
@@ -203,6 +219,10 @@
           {
             "texto": "Privacidad",
             "href": "legal/privacidad"
+          },
+          {
+            "texto": "Privacidad del acceso y del alta",
+            "href": "legal/privacidad-acceso"
           },
           {
             "texto": "Términos del servicio",
@@ -939,6 +959,7 @@
     "porEmpresa": "por empresa y mes",
     "aMedidaTitulo": "A medida",
     "hardwareTitulo": "Hardware",
+    "hardwareEnlace": "Calcular el hardware de varias sedes",
     "calculadoraTitulo": "Calcula tu cuota",
     "calculadoraTexto": "Elige plan, modalidad y número de trabajadores. El cálculo aplica la facturación mínima y la instalación.",
     "plan": "Plan",
@@ -1178,8 +1199,12 @@
     "responsabilidad": "La empresa cliente decide qué datos de sus trabajadores se tratan y para qué, y es la responsable de ese tratamiento. {marca} presta la herramienta y trata los datos siguiendo sus instrucciones. Los detalles están en los términos del servicio y en la política de privacidad.",
     "enlaces": {
       "privacidad": "Política de privacidad",
+      "acceso": "Privacidad del acceso y del alta",
       "terminos": "Términos del servicio"
     },
+    "rgpdTitulo": "Documentos de protección de datos para tu empresa",
+    "rgpdTexto": "Para usar el registro de jornada y el fichaje con garantías, tu empresa necesita unos documentos propios: el registro de actividades, la información a las personas trabajadoras, el contrato de encargo y otros. Hemos preparado siete plantillas que explican quién rellena cada una, qué campos lleva, un ejemplo ya rellenado y qué hace {marca} por ti.",
+    "rgpdEnlace": "Ver las plantillas RGPD",
     "ctaTitulo": "¿Tienes preguntas de seguridad?",
     "ctaTexto": "Habla con una persona y las vemos con quien en tu empresa lleve la protección de datos.",
     "tituloMeta": "Seguridad y privacidad de los datos"
@@ -1262,6 +1287,7 @@
     "h1": "Construye tu demo",
     "intro": "Elige tu actividad, tu equipo y los módulos que quieres. La demo se monta ahora mismo en tu navegador con datos de ejemplo: ficha, aprueba horas y mira cómo cambian los totales y el precio. No hace falta registrarse.",
     "nota": "No se guarda nada, ni en tu navegador ni en un servidor. Al cerrar la página, la demo desaparece.",
+    "hardwareEnlace": "¿Equipas varias sedes con placas, tarjetas o terminales? Calcula el hardware",
     "actividadTitulo": "Tu actividad",
     "actividadAria": "Actividad",
     "equipoTitulo": "Tu equipo",
@@ -1553,11 +1579,14 @@
       }
     ],
     "masTitulo": "¿Falta alguna palabra?",
-    "masTexto": "Escríbenos y la añadimos."
+    "masTexto": "Escríbenos y la añadimos.",
+    "rgpdTitulo": "Plantillas RGPD",
+    "rgpdTexto": "Siete modelos para el fichaje y el registro de jornada: registro de actividades, información a las personas trabajadoras, contrato de encargo, evaluación de impacto, brechas, conservación y derechos.",
+    "rgpdEnlace": "Ver las plantillas RGPD"
   },
   "legal": {
     "etiqueta": "Legal",
-    "version": "Versión 1.0, 17 de diciembre de 2026",
+    "version": "Versión 1.1, 19 de diciembre de 2026",
     "pendienteDato": "",
     "paginas": {
       "aviso-legal": {
@@ -1567,6 +1596,10 @@
       "privacidad": {
         "titulo": "Política de privacidad",
         "descripcion": "Política de privacidad del sitio web de {marca}: qué datos trata, para qué, cuánto tiempo los conserva, a quién se comunican y cómo ejercer tus derechos."
+      },
+      "privacidad-acceso": {
+        "titulo": "Privacidad del acceso y del alta",
+        "descripcion": "Qué datos trata {marca} al crear la cuenta de una empresa y al iniciar sesión en la aplicación web, las apps y la tableta del centro, y cómo ejercer tus derechos."
       },
       "terminos": {
         "titulo": "Términos del servicio",
@@ -1616,6 +1649,8 @@
     "limites": "Lo que no hace",
     "faq": "Preguntas frecuentes",
     "relacionados": "Sigue leyendo",
+    "recursos": "Recursos para tu equipo",
+    "recursoAbrir": "Abrir",
     "aspecto": "Aspecto",
     "antes": "Sin {marca}",
     "ahora": "Con {marca}",
@@ -1636,5 +1671,184 @@
       "captura": "Modelos de captura",
       "servicio": "Servicios"
     }
+  },
+  "rgpd": {
+    "etiqueta": "Plantillas RGPD",
+    "titulo": "Plantillas RGPD para el control horario",
+    "descripcion": "Siete plantillas de protección de datos para el fichaje y el registro de jornada: qué rellenas, un ejemplo, qué hace {marca} por ti y qué sigue siendo tuyo.",
+    "h1": "Siete plantillas RGPD para el fichaje y el registro de jornada",
+    "intro": "Cada plantilla dice quién la rellena y qué campos lleva, trae un ejemplo ya rellenado y separa lo que hace {marca} por ti de lo que sigue siendo tuyo. Se leen aquí, se descargan en HTML para imprimir y en Markdown para editar.",
+    "tarjetaQuien": "Quién la rellena",
+    "verPlantilla": "Ver la plantilla",
+    "descargarHtml": "Descargar para imprimir (HTML)",
+    "descargarMd": "Descargar para editar (Markdown)",
+    "descargar": "Descargar:",
+    "descargaAyuda": "Las descargas son archivos estáticos: no piden datos ni necesitan cuenta.",
+    "numero": "Plantilla {n} de {total}",
+    "todas": "Todas las plantillas",
+    "indice": "En esta plantilla",
+    "ancla": {
+      "datos": "Resumen",
+      "uso": "Cómo usarla",
+      "campos": "Campos",
+      "modelo": "Modelo",
+      "ejemplo": "Ejemplo",
+      "hace": "Qué hace {marca} por ti",
+      "tuyo": "Qué sigue siendo tuyo",
+      "fuentes": "Fuentes",
+      "dudas": "Dudas"
+    },
+    "resumenTitulo": "De un vistazo",
+    "quien": "Quién la rellena",
+    "finalidad": "Para qué sirve",
+    "cuando": "Cuándo se usa",
+    "version": "Versión",
+    "versionValor": "{version}, {fecha}",
+    "usoTitulo": "Cómo usar esta plantilla",
+    "camposTitulo": "Campos que completas",
+    "camposTexto": "Cada campo aparece en el modelo entre corchetes. Sustitúyelo por tu dato. Debajo de cada uno tienes qué poner y un ejemplo.",
+    "campoCol": "Campo",
+    "ponerCol": "Qué poner",
+    "ejemploCol": "Ejemplo",
+    "modeloTitulo": "El modelo",
+    "modeloTexto": "Texto para copiar y adaptar. Los campos entre corchetes son los que completas.",
+    "ejemploTitulo": "Ejemplo rellenado",
+    "haceTitulo": "Qué hace {marca} por ti",
+    "tuyoTitulo": "Qué sigue siendo tuyo",
+    "fuentesTitulo": "Fuentes y marcas",
+    "fuentesTexto": "Cada dato lleva su marca. V: leído en la fuente oficial el 19-12-2026. R: fuente secundaria o dato que afirma otro documento. NV: sin verificar.",
+    "dudasTitulo": "Dudas para consultar con tu abogado",
+    "dudasTexto": "Puntos que esta plantilla no resuelve y que conviene revisar con una persona profesional del derecho.",
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "rolTitulo": "Quién es responsable de qué",
+    "marcasTitulo": "Cómo leer las marcas",
+    "marcasTexto": "Cada afirmación lleva una marca que dice cuánto se puede fiar de ella.",
+    "fuentesHubTitulo": "Fuentes consultadas",
+    "fuentesHubTexto": "Lo que se leyó y lo que no se comprobó, con su marca.",
+    "sitioTitulo": "¿Y este sitio y el acceso a la aplicación?",
+    "sitioTexto": "El propio sitio y el inicio de sesión también tienen su información de protección de datos, con las mismas marcas.",
+    "sitioEnlaces": [
+      {
+        "texto": "Política de privacidad del sitio",
+        "href": "legal/privacidad"
+      },
+      {
+        "texto": "Privacidad del acceso y del alta",
+        "href": "legal/privacidad-acceso"
+      },
+      {
+        "texto": "Cookies: este sitio no usa ninguna",
+        "href": "legal/cookies"
+      }
+    ],
+    "ctaTitulo": "¿Quieres ver cómo encaja con tu equipo?",
+    "ctaTexto": "Prueba la demo con datos de ejemplo, o habla con una persona para ver qué plantillas necesita tu caso.",
+    "docs": {
+      "registro-actividades": {
+        "corto": "Registro de actividades de tratamiento",
+        "meta": "Plantilla del registro de actividades del artículo 30 RGPD para el control horario y los partes de trabajo, con campos, ejemplo y qué hace {marca}."
+      },
+      "informacion-trabajadores": {
+        "corto": "Información al personal sobre el fichaje",
+        "meta": "Texto informativo en dos capas para las personas trabajadoras sobre el registro de jornada y el fichaje, más la comunicación a su representación legal."
+      },
+      "contrato-encargo": {
+        "corto": "Contrato de encargado del tratamiento",
+        "meta": "Modelo de contrato de encargo entre la empresa cliente y el proveedor, con cinco anexos de medidas, subencargados, plazos y avisos de brecha."
+      },
+      "evaluacion-impacto": {
+        "corto": "Evaluación de impacto: lista de decisión",
+        "meta": "Lista de decisión para saber si tu fichaje exige una evaluación de impacto, con los once criterios de la AEPD y un esquema mínimo si la necesitas."
+      },
+      "brechas-seguridad": {
+        "corto": "Procedimiento y registro de brechas",
+        "meta": "Procedimiento paso a paso y registro de brechas de seguridad, con el contenido mínimo de la notificación a la AEPD y el aviso a las personas afectadas."
+      },
+      "politica-conservacion": {
+        "corto": "Política de conservación de datos",
+        "meta": "Tabla de plazos de conservación por tipo de dato del fichaje y los partes, con bloqueo, destrucción y control de ejecución, lista para adaptar."
+      },
+      "respuesta-derechos": {
+        "corto": "Respuesta a derechos de las personas",
+        "meta": "Procedimiento, registro de solicitudes y cartas modelo para atender el acceso, la rectificación, la supresión y el resto de derechos de tus trabajadores."
+      }
+    }
+  },
+  "hardware": {
+    "etiqueta": "Varias sedes",
+    "indice": "Varias sedes",
+    "titulo": "Instalación en varias sedes",
+    "intro": "Una sola empresa, un solo contrato y un anexo por sede. El software se cobra por trabajador activo, como siempre. El hardware y la instalación se cobran por sede y por punto de control, y aquí los ves sumados.",
+    "tresTitulo": "Qué se vende, qué se alquila y qué traes tú",
+    "tres": [
+      {
+        "titulo": "Se vende",
+        "texto": "Placas NFC, tarjetas personales y soportes. Son tuyos desde la entrega y funcionan mientras el servicio los reconoce, porque las claves de las placas las custodia {marca}."
+      },
+      {
+        "titulo": "Se alquila",
+        "texto": "Tabletas de sede, terminales fijos y PDA, con 24 o 36 meses de permanencia, acta de entrega, reposición por avería y borrado remoto de los datos de la aplicación. Los equipos alquilados siguen siendo de {marca}."
+      },
+      {
+        "titulo": "Lo traes tú",
+        "texto": "Tu móvil personal y la tableta Android con NFC que ya tengas sirven sin coste. Siempre hay una alternativa para quien no quiera usar el suyo."
+      }
+    ],
+    "tablaTitulo": "Lista de precios",
+    "tablaTexto": "Precios de lista, sin IVA. Las placas y las tarjetas se compran. Los equipos se compran o se alquilan.",
+    "colArticulo": "Artículo",
+    "colCompra": "Compra",
+    "colAlquiler24": "Alquiler a 24 meses",
+    "colAlquiler36": "Alquiler a 36 meses",
+    "alMes": "al mes",
+    "soloCompra": "Solo compra",
+    "instalacionTexto": "Instalación presencial: {visita} por visita a cada sede más {punto} por punto de control, con un {pct1} menos desde {sedes1} sedes y un {pct2} menos desde {sedes2}. Si colocas tú las placas con la guía, la instalación no cuesta nada. El envío a cada sede cuesta {envio}.",
+    "rescateTexto": "Si un equipo alquilado no se devuelve, se cobra su precio de compra menos una parte por cada mes cumplido, con un mínimo del {suelo} de ese precio.",
+    "calcTitulo": "Calcula tu instalación",
+    "calcTexto": "Indica cuántas sedes, puntos de control, tarjetas y equipos necesitas. Verás el pago único y la cuota mensual, y lo que sumaría en 36 meses comprando o alquilando. Se calcula en tu navegador y no se guarda nada.",
+    "calc": {
+      "titulo": "Tu instalación",
+      "sedes": "Sedes",
+      "puntos": "Puntos de control por sede",
+      "tarjetas": "Tarjetas personales en total",
+      "placa": "Tipo de placa",
+      "equipo": "Tipo de equipo",
+      "equipoNinguno": "Ninguno: uso mis propios móviles y tabletas",
+      "equiposPorSede": "Equipos en cada sede",
+      "modalidad": "Cómo quieres los equipos",
+      "modalidades": {
+        "compra": "Comprarlos",
+        "alquiler24": "Alquilarlos, 24 meses",
+        "alquiler36": "Alquilarlos, 36 meses"
+      },
+      "instalacion": "Instalación",
+      "instalaciones": {
+        "autoservicio": "La hago yo con la guía",
+        "presencial": "Visita presencial en cada sede"
+      },
+      "puntual": "Pago único",
+      "cuota": "Cuota mensual de los equipos",
+      "sinCuota": "Ninguna",
+      "permanencia": "Permanencia de {meses} meses en los equipos alquilados.",
+      "desglose": "Desglose",
+      "concepto": "Concepto",
+      "cantidad": "Cantidad",
+      "unitario": "Precio unitario",
+      "total": "Total",
+      "alMes": "al mes",
+      "comparacionTitulo": "Lo que sumaría en 36 meses",
+      "comparacionCompra": "Comprando los equipos:",
+      "comparacionAlquiler": "Alquilando los equipos:",
+      "bonificacion": "Bonificación de instalación por número de sedes: {pct} %.",
+      "nota": "Precios de lista que pueden cambiar antes de que confirmes el pedido. El presupuesto definitivo lo ves antes de pagar.",
+      "presupuesto": "Pedir presupuesto con estas cifras"
+    },
+    "limiteTitulo": "Qué incluye y qué no",
+    "limite": [
+      "La cuota del alquiler incluye custodia, reposición por avería, borrado remoto de los datos de la aplicación y soporte del equipo. No incluye la instalación.",
+      "El software se cobra aparte, por trabajador activo, con los precios de la página de precios.",
+      "Las placas y las tarjetas se venden sin permanencia. El alquiler no tiene opción de compra por defecto, porque la custodia protege las claves y el borrado remoto."
+    ]
   }
 }

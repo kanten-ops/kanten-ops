@@ -271,6 +271,11 @@ export default async function Precios({ params }: P) {
               <div className="caja-nota">
                 <h3>{t.hardwareTitulo}</h3>
                 <p style={{ margin: 0, color: "var(--texto-2)" }}>{d.hardware}</p>
+                <p style={{ margin: "12px 0 0" }}>
+                  <Link className="enlace-flecha" href={`${ruta(locale, "servicios/hardware")}#sedes`}>
+                    {t.hardwareEnlace}
+                  </Link>
+                </p>
               </div>
             </div>
           </div>

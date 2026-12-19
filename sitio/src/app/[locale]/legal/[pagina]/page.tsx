@@ -31,7 +31,7 @@ export default async function Legal({ params }: P) {
         <div className="contenedor">
           <div className="texto-legal">
             <p className="nota">
-              <time dateTime="2026-12-17">{m.legal.version}</time>
+              <time dateTime="2026-12-19">{m.legal.version}</time>
             </p>
             {secciones.map((s) => (
               <section key={s.h}>
@@ -39,6 +39,13 @@ export default async function Legal({ params }: P) {
                 {s.p.map((t) => (
                   <p key={t}>{t}</p>
                 ))}
+                {s.lista && s.lista.length > 0 ? (
+                  <ul>
+                    {s.lista.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                ) : null}
                 {s.datos && s.datos.length > 0 ? (
                   <dl className="datos-titular">
                     {s.datos.map((x) => (

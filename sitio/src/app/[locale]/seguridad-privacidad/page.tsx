@@ -63,8 +63,24 @@ export default async function Seguridad({ params }: P) {
             </h2>
             <p>{t.responsabilidad}</p>
             <p style={{ margin: 0 }}>
-              <Link href={ruta(locale, "legal/privacidad")}>{t.enlaces.privacidad}</Link> · <Link href={ruta(locale, "legal/terminos")}>{t.enlaces.terminos}</Link>
+              <Link href={ruta(locale, "legal/privacidad")}>{t.enlaces.privacidad}</Link> · <Link href={ruta(locale, "legal/privacidad-acceso")}>{t.enlaces.acceso}</Link> · <Link href={ruta(locale, "legal/terminos")}>{t.enlaces.terminos}</Link>
             </p>
+          </div>
+        </div>
+      </section>
+      <section className="seccion seccion-alterna" aria-labelledby="rgpd">
+        <div className="contenedor">
+          <div className="llamada">
+            <div>
+              <h2 id="rgpd">{t.rgpdTitulo}</h2>
+              <p>{t.rgpdTexto}</p>
+            </div>
+            <div className="llamada-acciones">
+              <Link className="btn btn-primario" href={ruta(locale, "recursos/rgpd")}>
+                {t.rgpdEnlace}
+                <Icono nombre="flecha" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

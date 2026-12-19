@@ -3,32 +3,32 @@
   "tipo": "servicio",
   "titulo": "Hardware",
   "meta": {
-    "titulo": "Hardware: tu móvil basta, el resto aparte",
-    "descripcion": "Para empezar solo hace falta el móvil de cada persona. Tabletas, placas NFC, tarjetas y PDA se presupuestan aparte, y el alquiler está planificado, no cerrado."
+    "titulo": "Hardware para fichar en varias sedes",
+    "descripcion": "Placas NFC y tarjetas a la venta, tabletas, terminales y PDA en compra o alquiler con permanencia, y una calculadora para equipar varias sedes de una empresa."
   },
-  "h1": "Hardware para fichar: tu móvil basta, y lo demás se presupuesta aparte",
-  "promesa": "Para empezar solo necesitas el móvil de cada persona, y siempre hay una alternativa para quien no quiera usar el suyo. Las placas NFC, las tarjetas y los terminales son opcionales, se presupuestan aparte del plan y todavía no tienen lista de precios ni una oferta cerrada.",
+  "h1": "Hardware para fichar en una o en varias sedes, con precio de lista",
+  "promesa": "Con el móvil de cada persona ya puedes fichar. Si quieres más garantía en una sede, compras placas NFC y tarjetas, o alquilas tabletas, terminales y PDA con contrato de custodia. Una empresa con varias sedes lo contrata todo junto, con un anexo por sede.",
   "hechos": [
     {
       "valor": "0 €",
-      "etiqueta": "de hardware obligatorio: el móvil personal basta y siempre se ofrece una alternativa"
+      "etiqueta": "de hardware obligatorio: el móvil personal sirve y siempre hay una alternativa"
     },
     {
-      "valor": "Aparte",
-      "etiqueta": "es como se presupuestan las placas NFC, las tarjetas y los terminales, fuera del precio del plan"
+      "valor": "10,50 €",
+      "etiqueta": "por punto de control con placa NFC antimetal, soporte y QR de respaldo"
     },
     {
-      "valor": "De 25 bajo cero a 70 °C",
-      "etiqueta": "es el rango de temperatura del chip de las placas NFC, según su ficha"
+      "valor": "20,50 €",
+      "etiqueta": "al mes por una tableta de sede en alquiler a 36 meses, y 26,00 € a 24 meses"
     },
     {
-      "valor": "Android 10",
-      "etiqueta": "es la versión mínima propuesta en terminales fijos y PDA, con parches de seguridad vigentes"
+      "valor": "24 o 36",
+      "etiqueta": "meses de permanencia en el alquiler, con reposición y borrado remoto incluidos"
     }
   ],
   "problema": {
-    "titulo": "Comprar el aparato antes de saber si encaja",
-    "texto": "Muchas veces se compra un reloj o un terminal por centro antes de saber si el sistema se adapta a cómo trabaja tu equipo, y después uno queda atado a ese aparato. Cada aparato debería ser una forma de fichar entre varias, que se enciende donde hace falta más garantía y se apaga si no sirve, mientras el resto sigue funcionando."
+    "titulo": "Equipar sedes sin saber cuánto va a costar",
+    "texto": "Equipar varias sedes suele empezar por una lista de aparatos y acabar en un presupuesto por centro que nadie puede comparar. Aquí el precio sigue a lo que cuentas: sedes, puntos de control, tarjetas y equipos. El software sigue siendo por trabajador activo y el hardware y la instalación son por sede, de modo que ves el total antes de pedir nada."
   },
   "pasos": [
     {
@@ -36,52 +36,48 @@
       "texto": "Cada persona ficha con el suyo, con sesión, QR o llave del teléfono. Si alguien no puede o no quiere, la alternativa es una tableta compartida con PIN."
     },
     {
-      "titulo": "Sube la garantía donde haga falta",
-      "texto": "En los centros donde un fichaje por QR no te basta, añadirás placas NFC, que se leen con un móvil Android con NFC, o terminales fijos. Hoy el servidor ya sabe verificar la placa, y falta la prueba con aparatos reales."
+      "titulo": "Elige dónde subir la garantía",
+      "texto": "En las sedes donde un fichaje por QR no basta, colocas placas NFC en los puntos de control y das tarjetas a quien ficha en un terminal. Las placas se leen con un móvil Android con NFC."
     },
     {
-      "titulo": "Elige comprar o, cuando esté listo, alquilar",
-      "texto": "El criterio previsto es vender las placas, los soportes y las tarjetas, y ofrecer terminales y PDA en alquiler con contrato de custodia. Hoy no hay una oferta cerrada de ninguna de las dos."
+      "titulo": "Compra o alquila los equipos",
+      "texto": "Las tabletas, los terminales y las PDA se compran o se alquilan con 24 o 36 meses de permanencia. Si ya tienes una tableta Android con NFC, la usas sin coste."
     },
     {
-      "titulo": "Colócalo y pruébalo",
-      "texto": "Las placas van sobre una superficie limpia y seca. Antes de dar por buena la instalación se hace una prueba final. La visita presencial de instalación es la opción pensada para esto."
+      "titulo": "Coloca y prueba",
+      "texto": "Colocas tú las placas con la guía o pides una visita presencial a cada sede. Las placas van sobre una superficie limpia y seca, y la prueba final se hace cuando el adhesivo ha curado."
     }
   ],
   "componentes": [
     {
       "titulo": "Tus móviles y tabletas",
-      "texto": "Cualquier móvil o tableta con cámara y un navegador actual sirve para fichar con sesión, QR y llave del teléfono. Para leer placas NFC hará falta NFC integrado y Chrome en Android, y muchas tabletas económicas no lo llevan: se mira en la ficha del modelo exacto, o en los ajustes del móvil, donde existe la opción NFC. Hasta donde sabemos, las tabletas de Apple no leen NFC."
+      "texto": "Cualquier móvil o tableta con cámara y un navegador actual sirve para fichar con sesión, QR y llave del teléfono. Para leer placas NFC hace falta NFC integrado y Chrome en Android, algo que se mira en la ficha del modelo exacto o en los ajustes del móvil, donde existe la opción NFC. Las tabletas de Apple no leen NFC y fichan con el QR."
     },
     {
-      "titulo": "Tableta compartida de la sede",
-      "texto": "Con el quiosco con PIN y la pantalla del QR de la sede, una tableta que ya tengas sirve de punto de fichaje. Si necesitas comprarla, la tableta y su soporte se presupuestan aparte."
+      "titulo": "Placas NFC y tarjetas",
+      "texto": "Chip NTAG 424 DNA que firma un mensaje distinto en cada toque. {marca} prepara las claves y las custodia, así una placa robada o copiada se revoca sin tocar las demás. La placa antimetal con soporte y QR cuesta 10,50 €, la adhesiva 3,50 € y la tarjeta personal 2,50 €. Son tuyas desde la entrega y funcionan mientras el servicio las reconoce."
     },
     {
-      "titulo": "Placas NFC, soportes y tarjetas",
-      "estado": "en-desarrollo",
-      "texto": "Placas con chip NTAG 424 DNA que firman un mensaje distinto en cada toque. Las claves las prepara y las custodia {marca}, así una placa robada o copiada se revoca sin tocar las demás. Por eso una placa funciona mientras el servicio la reconoce, y esa dependencia se declara antes de la venta. El servidor ya verifica las placas, y falta probarlas con placas y lectores reales. Entran desde el plan Completo."
+      "titulo": "Tableta de sede",
+      "texto": "Punto de fichaje compartido con PIN, pantalla del QR de la sede y lectura de placas. Se compra por 390 € o se alquila desde 20,50 € al mes."
     },
     {
-      "titulo": "Terminales fijos y PDA rugerizadas",
-      "estado": "planificado",
-      "texto": "Terminales con lector de tarjeta y PDA con escáner y firma táctil. Están en la lista de aparatos por probar, y hasta que una unidad real lea una placa firmada sin app instalada, no ofrecemos ninguno ni recomendamos un modelo."
+      "titulo": "Terminal fijo con lector de tarjeta",
+      "texto": "Para recepciones y accesos de paso, con lector de tarjetas y NFC. Se compra por 455 € o se alquila desde 23,50 € al mes."
+    },
+    {
+      "titulo": "PDA rugerizada con escáner",
+      "texto": "Equipo de mano resistente con escáner y firma táctil, para rondas, exteriores y turnos de noche. Se compra por 520 € o se alquila desde 26,50 € al mes."
     },
     {
       "titulo": "Alquiler con contrato de custodia",
-      "estado": "planificado",
-      "texto": "La idea es alquilar terminales y PDA en vez de venderlos, con un contrato de custodia, un acta de entrega y la posibilidad de revocar el equipo y ordenar el borrado de los datos de la app si se pierde. No es una oferta cerrada: no hay precio, plazo ni contrato, y un abogado debe revisar antes la propiedad de los equipos."
-    },
-    {
-      "titulo": "Terminal o nodo fijo para entornos críticos",
-      "estado": "planificado",
-      "texto": "Un nodo local, con almacenamiento cifrado y reloj fiable, que firme junto al servidor para las exigencias de máxima garantía. Hoy no existe como producto y no hemos encontrado ninguno hecho en el mercado. Se presupuestaría a medida si un cliente lo pide y acepta pagarlo."
+      "texto": "Permanencia de 24 o 36 meses, acta de entrega, reposición por avería, revocación del equipo, borrado remoto de los datos de la aplicación y soporte. Los equipos alquilados siguen siendo de {marca}, y la instalación se cobra aparte."
     }
   ],
   "roles": [
     {
       "rol": "Administrador",
-      "texto": "Decide qué métodos acepta cada sede y qué hardware compra, vincula y revoca los dispositivos, y elige el grado de garantía mínimo."
+      "texto": "Decide qué métodos acepta cada sede y qué hardware compra o alquila, vincula y revoca los dispositivos y elige el grado de garantía mínimo."
     },
     {
       "rol": "Supervisor",
@@ -89,11 +85,11 @@
     },
     {
       "rol": "Operario",
-      "texto": "Ficha con su móvil, con el PIN en la tableta o, cuando estén listas, tocando una placa. No instala ni configura nada."
+      "texto": "Ficha con su móvil, con el PIN en la tableta, con su tarjeta o tocando una placa. No instala ni configura nada."
     },
     {
       "rol": "{marca}",
-      "texto": "Prepara las claves de las placas con una herramienta propia y las revoca por defecto al salir el cliente. Transferirlas a otra persona exige una decisión escrita aparte."
+      "texto": "Prepara las claves de las placas con una herramienta propia, custodia los equipos alquilados y revoca las claves por defecto al salir el cliente. Transferirlas a otra persona exige una decisión escrita aparte."
     }
   ],
   "composiciones": [
@@ -103,19 +99,19 @@
     },
     {
       "con": "captura/quiosco-nfc",
-      "texto": "La tableta compartida con PIN y, en camino, las placas NFC y los terminales con tarjeta."
+      "texto": "La tableta compartida con PIN, las placas NFC y los terminales con tarjeta."
     },
     {
       "con": "captura/exterior-geocerca",
-      "texto": "Para exteriores, la zona de trabajo cubre lo que una placa no puede, y un equipo resistente está planificado."
+      "texto": "Para exteriores, la zona de trabajo cubre lo que una placa no puede."
     },
     {
       "con": "captura/pda-rugerizada",
-      "texto": "La PDA con escáner y firma táctil, con el alquiler como opción prevista."
+      "texto": "La PDA con escáner y firma táctil, en compra o en alquiler."
     },
     {
       "con": "servicio/instalacion",
-      "texto": "La colocación de placas y terminales se haría en una visita presencial, a presupuesto."
+      "texto": "La colocación de placas y equipos, con guía o en una visita presencial a cada sede."
     }
   ],
   "comparacion": [
@@ -123,6 +119,11 @@
       "aspecto": "Qué hace falta para empezar",
       "antes": "Comprar relojes o terminales por centro antes de saber si el sistema encaja.",
       "ahora": "Empiezas con los móviles y añades hardware solo donde necesitas más garantía."
+    },
+    {
+      "aspecto": "Equipar varias sedes",
+      "antes": "Pedir un presupuesto a cada proveedor y sumar a mano los aparatos, la instalación y las tarjetas.",
+      "ahora": "Una calculadora con sedes, puntos de control, tarjetas y equipos da el pago único y la cuota mensual."
     },
     {
       "aspecto": "Cambiar de aparato",
@@ -141,30 +142,30 @@
       "texto": "Ser Android no garantiza tener NFC. En el móvil o la tableta, los ajustes muestran la opción NFC si el aparato la tiene."
     },
     {
-      "titulo": "No compres hardware antes de probar",
-      "texto": "Hasta que haya una unidad real leyendo una placa firmada, empieza con los móviles. Compra una unidad de cada modelo antes de equipar un centro."
+      "titulo": "Equipa una sede y amplía",
+      "texto": "Elige una sede, coloca sus placas y prueba cada modelo de equipo allí antes de repetirlo en las demás."
     },
     {
       "titulo": "Pide la protección que pide el sitio",
-      "texto": "Los mínimos propuestos son IP54 en interior, IP65 donde se limpia con agua e IP67 o superior en exterior. En los soportes y cubiertas de pared, IK07 en zonas de paso e IK08 en acceso público. Todo esto son propuestas que todavía no hemos validado con aparatos reales."
+      "texto": "Los mínimos recomendados son IP54 en interior, IP65 donde se limpia con agua e IP67 o superior en exterior. En soportes y cubiertas de pared, IK07 en zonas de paso e IK08 en acceso público."
     },
     {
       "titulo": "Coloca las placas sobre superficies limpias y secas",
-      "texto": "Sin pintura gruesa y sin metal debajo, salvo que uses un disco antimetal. Deja que el adhesivo cure antes de la prueba final."
+      "texto": "Sin pintura gruesa y sin metal debajo, salvo que uses el disco antimetal. Deja que el adhesivo cure antes de la prueba final."
     },
     {
       "titulo": "Ten una placa de repuesto por sede",
       "texto": "El servidor rechaza una placa de repuesto hasta que se activa, así que puedes guardarla sin riesgo y activarla cuando haga falta."
     }
   ],
-  "sinRed": "Cada aparato guarda cifrado lo que registra y lo envía al volver la conexión, con reintentos que no duplican nada. Mientras un evento no se envía, solo existe en el aparato, y por eso conviene que los terminales fijos envíen con frecuencia. Con una placa NFC, el diseño prevé que el teléfono guarde el mensaje firmado y que el servidor lo verifique al sincronizar. La pantalla del QR de la sede y la llave del teléfono sí necesitan conexión en el instante de fichar.",
+  "sinRed": "Cada aparato guarda cifrado lo que registra y lo envía al volver la conexión, con reintentos que no duplican nada. Con una placa NFC, el teléfono guarda el mensaje firmado y el servidor lo verifica al sincronizar. Por eso conviene que los terminales fijos envíen con frecuencia. La pantalla del QR de la sede y la llave del teléfono necesitan conexión en el instante de fichar.",
   "limites": [
-    "No hay lista de precios de hardware ni plazos de entrega.",
-    "Ningún aparato está probado con placas reales, y no recomendamos marcas ni modelos.",
-    "El alquiler con contrato de custodia no es una oferta cerrada.",
-    "Un aparato con marca propia no tiene fecha ni está previsto a corto plazo.",
-    "Revocar un dispositivo invalida su identidad, pero ordenar a una app que borre sus datos todavía no está completo.",
-    "El borrado a distancia nunca vacía un equipo ajeno: como máximo ordena borrar los datos de la app cuando el equipo se reconecta, y en un móvil personal no toca nada más."
+    "Las placas y las tarjetas funcionan mientras el servicio las reconoce: las claves las custodia {marca} y se revocan por defecto al salir el cliente.",
+    "El alquiler no tiene opción de compra por defecto, porque la custodia protege las claves y el borrado remoto.",
+    "Si un equipo alquilado no se devuelve, se cobra su valor de rescate, que baja con cada mes cumplido.",
+    "El borrado remoto ordena borrar los datos de la aplicación cuando el equipo se reconecta. Nunca vacía un equipo ajeno y en un móvil personal no toca nada más.",
+    "Los equipos son de terceros, con la garantía de su fabricante. No se venden aparatos con marca propia.",
+    "Las tabletas de Apple no leen NFC: en ellas se ficha con el QR."
   ],
   "faq": [
     {
@@ -173,23 +174,27 @@
     },
     {
       "p": "¿Puedo usar mi propia tableta?",
-      "r": "Sí, para el PIN y para mostrar el QR de la sede: basta una tableta con navegador actual. Para leer placas NFC hará falta un modelo Android con NFC integrado y Chrome."
+      "r": "Sí, para el PIN y para mostrar el QR de la sede basta una tableta con navegador actual. Para leer placas NFC hace falta un modelo Android con NFC integrado y Chrome."
+    },
+    {
+      "p": "¿Cuánto cuestan las placas, las tarjetas y los equipos?",
+      "r": "La lista de precios está en esta página, sin IVA: placa antimetal con soporte y QR 10,50 €, placa adhesiva 3,50 €, tarjeta personal 2,50 €, tableta de sede 390 €, terminal fijo 455 € y PDA 520 €. Los equipos también se alquilan."
+    },
+    {
+      "p": "¿Compro o alquilo los equipos?",
+      "r": "Comprar suma menos en 36 meses. Alquilar no inmoviliza caja e incluye reposición por avería, borrado remoto y soporte. La calculadora de esta página te enseña las dos cifras con tus sedes."
+    },
+    {
+      "p": "¿Cómo se contrata para varias sedes?",
+      "r": "La empresa firma un contrato, con un anexo por sede. El software se cobra por trabajador activo y el hardware y la instalación por sede y por punto de control. No hay otro producto ni otra web."
     },
     {
       "p": "¿Funcionan las placas NFC con iPhone?",
-      "r": "Con límites. Desde el iPhone XS el sistema lee la placa en segundo plano y abre su dirección en Safari, no en la app instalada. Del iPhone 7 al X, con iOS 14 o posterior, la lectura está en el Centro de Control. Del iPhone 6 hacia atrás no leen placas y usan el QR. Todavía no lo hemos probado con un iPhone real."
-    },
-    {
-      "p": "¿Las placas serán mías?",
-      "r": "El criterio previsto es que las placas, los soportes y las tarjetas se vendan y sean tuyos. Funcionan mientras el servicio las reconoce, y las claves las custodia {marca}. Un abogado debe revisar estos detalles antes de vender, y todavía no hay condiciones cerradas."
-    },
-    {
-      "p": "¿Cuánto cuestan?",
-      "r": "Todavía no hay una lista pública de precios de hardware. Las placas NFC, las tarjetas y los terminales se presupuestan aparte del plan."
+      "r": "Con límites. Desde el iPhone XS el sistema lee la placa en segundo plano y abre su dirección en Safari, no en la app instalada. Del iPhone 7 al X, con iOS 14 o posterior, la lectura está en el Centro de Control. Del iPhone 6 hacia atrás no leen placas y usan el QR."
     },
     {
       "p": "¿Qué pasa con las claves de las placas si dejo el servicio?",
-      "r": "Por defecto se revocan, y las placas quedan inertes. Transferirlas a otra persona o depositarlas con un tercero exige una decisión escrita aparte."
+      "r": "Por defecto se revocan y las placas quedan inertes. Transferirlas a otra persona o depositarlas con un tercero exige una decisión escrita aparte."
     }
   ],
   "relacionados": [
@@ -199,24 +204,23 @@
     "servicio/instalacion",
     "servicio/acceso"
   ],
+  "recursos": [
+    {
+      "titulo": "Plantillas RGPD para el fichaje",
+      "texto": "La evaluación de impacto y la información a las personas trabajadoras tienen en cuenta el fichaje con placa, la comprobación de lugar y la foto.",
+      "href": "recursos/rgpd"
+    }
+  ],
+  "bloque": "hardware",
   "_fuentes": [
+    "docs/negocio/MODELO_HARDWARE_Y_LICENCIAS.md",
+    "sitio/src/datos/hardware.json",
     "CLAUDE.md",
-    "sitio/src/datos/precios.json",
-    "sitio/messages/es.json",
     "docs/DISPOSITIVOS_Y_REQUISITOS.md",
     "docs/VISION_HARDWARE.md",
-    "docs/ALCANCE_COMPLETO.md",
-    "docs/REGISTRO_DE_DECISIONES.md",
+    "docs/REGISTRO_DE_DECISIONES.md (D-007, D-016, D-024, D-040, D-106)",
     "docs/descubrimiento/K_modelos_de_propiedad.md",
     "docs/negocio/CATALOGO_DE_PRODUCTOS.md",
-    "docs/paquetes_lineas/L1_presencia_jornada/04_puesta_en_marcha_y_soporte.md",
-    "docs/estado/acceso.md",
-    "docs/ESTADO_REAL_19-12-2026.md",
-    "src/app/quiosco/page.tsx",
-    "src/plataforma/nfc.ts",
-    "src/plataforma/kiosco.ts",
-    "supabase/migrations/20261201000100_dispositivos.sql",
-    "supabase/migrations/20261228000100_acceso_y_dispositivos.sql",
     "supabase/functions/_shared/provision.ts",
     "supabase/functions/_shared/sdm.ts"
   ]

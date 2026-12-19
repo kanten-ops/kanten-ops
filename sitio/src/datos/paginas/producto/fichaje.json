@@ -184,6 +184,18 @@
     "pie": "Vídeo de ambiente generado con inteligencia artificial para ilustrar el fichaje con placa. No muestra a clientes ni a personas reales."
   },
   "maqueta": "fichaje",
+  "recursos": [
+    {
+      "titulo": "Plantillas RGPD para el fichaje",
+      "texto": "Siete modelos: registro de actividades, información a las personas trabajadoras, contrato de encargo, evaluación de impacto, brechas, conservación y derechos.",
+      "href": "recursos/rgpd"
+    },
+    {
+      "titulo": "Información a las personas trabajadoras",
+      "texto": "El texto que entregas antes del primer fichaje, en dos capas, con la comunicación a la representación legal.",
+      "href": "recursos/rgpd/informacion-trabajadores"
+    }
+  ],
   "relacionados": [
     "producto/pausas",
     "producto/cuadrantes",

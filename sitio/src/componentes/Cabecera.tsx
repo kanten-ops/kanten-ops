@@ -12,7 +12,7 @@ type Grupo = { id: string; titulo: string; items: Item[]; iconos: NombreIcono[];
 export type DatosCabecera = {
   idioma: string;
   marca: { nombre: string; sufijo: string };
-  textos: { abrirMenu: string; cerrarMenu: string; menuPrincipal: string; cta: string; empezarHref: string; inicio: string; acceder: string; accederHref: string; probar: string; probarHref: string; hablar: string; hablarHref: string };
+  textos: { abrirMenu: string; cerrarMenu: string; menuPrincipal: string; cta: string; empezarHref: string; inicio: string; acceder: string; accederHref: string; probar: string; probarHref: string; hablar: string; hablarHref: string; accesoAntes: string; accesoEnlace: string; accesoHref: string };
   grupos: Grupo[];
   precios: { titulo: string; href: string };
 };
@@ -190,6 +190,13 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
           <Link className="enlace-simple enlace-discreto" href={textos.hablarHref} onClick={() => setMovil(false)}>
             {textos.hablar}
           </Link>
+          <p className="acceso-nota">
+            {textos.accesoAntes}{" "}
+            <Link href={textos.accesoHref} onClick={() => setMovil(false)}>
+              {textos.accesoEnlace}
+            </Link>
+            .
+          </p>
         </div>
       </nav>
     </header>

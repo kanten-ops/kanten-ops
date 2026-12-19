@@ -4,12 +4,12 @@
   "titulo": "PDA rugerizada",
   "meta": {
     "titulo": "PDA rugerizada para fichar, rondas y firma táctil",
-    "descripcion": "Una PDA resistente para equipos con guantes, agua o golpes: ficha, recorre rondas y firma en pantalla. El escáner integrado y el alquiler están en preparación."
+    "descripcion": "Una PDA resistente para equipos con guantes, agua o golpes: ficha, recorre rondas y firma en pantalla. Se compra o se alquila con precio de lista."
   },
   "h1": "Una PDA rugerizada para fichar, recorrer rondas y firmar donde el móvil no aguanta",
-  "promesa": "Para equipos que trabajan con guantes, polvo, agua o golpes, una PDA resistente puede sustituir al móvil personal. Hoy la app ya ficha, lee QR y recoge firmas en un Android; el modo kiosco, el escáner integrado y el alquiler con contrato de custodia están en desarrollo o planificados.",
+  "promesa": "Para equipos que trabajan con guantes, polvo, agua o golpes, una PDA resistente puede sustituir al móvil personal. Hoy la app ya ficha, lee QR y recoge firmas en un Android; el modo kiosco y el escáner integrado están en desarrollo o planificados, y la PDA se compra o se alquila con contrato de custodia.",
   "hechos": [
-    { "valor": "Nivel 3", "etiqueta": "Crítico: PDA, con opción de alquiler bajo contrato de custodia, que todavía no es una oferta cerrada" },
+    { "valor": "Nivel 3", "etiqueta": "Crítico: PDA, que se compra o se alquila bajo contrato de custodia" },
     { "valor": "Grado 4", "etiqueta": "es el grado de garantía previsto en el diseño del modelo" },
     { "valor": "Android 10", "etiqueta": "es la versión mínima propuesta, con parches de seguridad vigentes" },
     { "valor": "IP65 o IP67", "etiqueta": "es la protección mínima propuesta: IP65 donde se limpia con agua e IP67 o superior en exterior" }
@@ -63,7 +63,7 @@
     {
       "titulo": "Alquiler con contrato de custodia",
       "estado": "planificado",
-      "texto": "Está previsto ofrecer PDA y terminales en alquiler, con contrato de custodia y acta de entrega. No hay precio, plazo ni contrato cerrados. Lo explicamos en la página de hardware."
+      "texto": "La PDA se alquila desde 26,50 € al mes, con 24 o 36 meses de permanencia, contrato de custodia y acta de entrega, y también se compra por 520 €. La lista de precios está en la página de hardware."
     }
   ],
   "roles": [
@@ -99,7 +99,7 @@
     },
     {
       "con": "servicio/hardware",
-      "texto": "Qué hardware existe hoy, qué se presupuesta aparte y qué está en preparación, incluido el alquiler."
+      "texto": "Qué hardware existe, qué se compra, qué se alquila y cuánto cuesta cada cosa."
     }
   ],
   "comparacion": [
@@ -144,7 +144,7 @@
     "El escáner integrado de la PDA no se usa todavía: la app lee con la cámara.",
     "La lectura de placas NFC no se ha probado con placas reales.",
     "Las pruebas hechas hasta ahora son con navegadores y servidores de ensayo. Falta probar la app en equipos Android reales.",
-    "No hay precio de alquiler ni de venta de PDA, y no hay contrato de custodia cerrado."
+    "El alquiler no incluye opción de compra por defecto y la instalación se cobra aparte."
   ],
   "faq": [
     {
@@ -153,7 +153,7 @@
     },
     {
       "p": "¿Puedo alquilar la PDA?",
-      "r": "Está planificado y no es una oferta cerrada. La idea es alquilar los equipos con contrato de custodia y acta de entrega. No hay precio, plazo ni contrato, y un abogado debe revisar antes la propiedad de los equipos."
+      "r": "Sí. Se alquila desde 26,50 € al mes con 24 o 36 meses de permanencia, con contrato de custodia y acta de entrega, y también se compra por 520 €. Los equipos alquilados siguen siendo de {marca}."
     },
     {
       "p": "¿Funciona con guantes?",

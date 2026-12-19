@@ -1,0 +1,36 @@
+/* Hardware en varias sedes: lista de precios y calculadora. */
+.hw-tres { display: grid; gap: 16px; margin-bottom: clamp(28px, 4vw, 48px); }
+.hw-tres article { background: var(--papel-2); border-radius: var(--radio-imagen); padding: 22px; display: grid; gap: 8px; align-content: start; }
+.hw-tres h3 { margin: 0; }
+.hw-tres p { margin: 0; color: var(--texto-2); }
+.hw-lista h3, .hw-sedes h3 { margin: 0 0 8px; }
+.hw-precios { width: 100%; border-collapse: collapse; min-width: 560px; }
+.hw-precios th, .hw-precios td, .hw-desglose th, .hw-desglose td { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
+.hw-precios thead th, .hw-desglose thead th { font-size: var(--t-nota); color: var(--texto-2); font-weight: 600; }
+.hw-precios tbody th, .hw-desglose tbody th { font-weight: 600; max-width: 40ch; }
+.hw-precios td, .hw-desglose td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hw-precios small, .hw-desglose small { color: var(--texto-2); font-weight: 400; }
+.hw-precios .hw-sub { display: block; font-weight: 400; color: var(--texto-2); font-size: var(--t-nota); margin-top: 2px; }
+.hw-notas { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; max-width: 76ch; }
+.hw-notas li { color: var(--texto-2); display: flex; gap: 10px; }
+.hw-notas li::before { content: "·"; font-weight: 900; color: var(--pend-texto); }
+.hw-calc { display: grid; gap: 24px; border-radius: var(--radio-imagen); background: var(--superficie); box-shadow: var(--sombra); padding: 24px; margin-top: 28px; }
+.hw-entradas h3, .hw-desglose h3 { margin: 0 0 14px; }
+.hw-rejilla { display: grid; gap: 16px; }
+.hw-campo label { display: block; font-weight: 600; margin-bottom: 6px; }
+.hw-campo input, .hw-campo select { width: 100%; font: inherit; color: var(--texto); background: var(--fondo); border: 1.5px solid var(--campo-borde); border-radius: var(--radio-control); padding: 11px 12px; min-height: 48px; }
+.hw-campo input:disabled, .hw-campo select:disabled { opacity: 0.55; }
+.hw-resultado { align-content: start; }
+.hw-resultado .hw-comp { margin-top: 8px; line-height: 1.7; }
+.hw-resultado .hw-comp b { color: var(--blanco); }
+.hw-presupuesto { margin-top: 14px; justify-self: start; }
+.hw-desglose { min-width: 0; }
+.hw-desglose table { width: 100%; border-collapse: collapse; min-width: 480px; }
+@media (min-width: 720px) {
+  .hw-tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hw-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .hw-calc { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding: 36px; gap: 32px 40px; }
+  .hw-desglose { grid-column: 1 / -1; }
+}

@@ -107,7 +107,7 @@
     },
     {
       "con": "servicio/hardware",
-      "texto": "Las tabletas, los soportes y las placas se presupuestan aparte del plan. Ahí se explica qué hardware existe hoy y cuál está en preparación."
+      "texto": "Las tabletas, los soportes y las placas tienen su lista de precios aparte del plan, con compra o alquiler de los equipos. Ahí se explica qué hardware existe y cómo se contrata."
     }
   ],
   "comparacion": [
@@ -173,11 +173,23 @@
     },
     {
       "p": "¿Cuánto cuesta el quiosco?",
-      "r": "Fichar con PIN va en el plan Esencial y también en el plan Gratis. La tableta la pones tú o se presupuesta aparte, y todavía no publicamos precios de hardware. Las placas NFC entran desde el plan Completo."
+      "r": "Fichar con PIN va en el plan Esencial y también en el plan Gratis. La tableta la pones tú, o la compras por 390 € o la alquilas desde 20,50 € al mes, y la placa NFC antimetal con soporte cuesta 10,50 €. Las placas NFC entran desde el plan Completo."
     },
     {
       "p": "¿Necesita cuenta cada persona?",
       "r": "No. Cada persona de la lista de la sede tiene su PIN. La cuenta con correo y contraseña es opcional y sirve para usar la app en el móvil."
+    }
+  ],
+  "recursos": [
+    {
+      "titulo": "Plantillas RGPD para el fichaje",
+      "texto": "Siete modelos: registro de actividades, información a las personas trabajadoras, contrato de encargo, evaluación de impacto, brechas, conservación y derechos.",
+      "href": "recursos/rgpd"
+    },
+    {
+      "titulo": "Información a las personas trabajadoras",
+      "texto": "El texto que entregas antes del primer fichaje, en dos capas, con la comunicación a la representación legal.",
+      "href": "recursos/rgpd/informacion-trabajadores"
     }
   ],
   "relacionados": [

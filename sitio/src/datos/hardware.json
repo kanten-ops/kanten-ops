@@ -1,0 +1,64 @@
+{
+  "moneda": "€",
+  "iva": "Precios sin IVA",
+  "permanencias": [24, 36],
+  "valorRescate": { "suelo": 0.25, "meses": 36 },
+  "articulos": [
+    {
+      "id": "placa-antimetal",
+      "tipo": "placa",
+      "nombre": "Placa NFC antimetal con soporte y QR de respaldo",
+      "texto": "Disco antimetal con chip NTAG 424 DNA, soporte de pared y etiqueta QR impresa de respaldo. Las claves las prepara {marca}.",
+      "venta": 10.5
+    },
+    {
+      "id": "placa-adhesiva",
+      "tipo": "placa",
+      "nombre": "Placa NFC adhesiva con QR de respaldo",
+      "texto": "Pegatina con chip NTAG 424 DNA para superficies que no sean de metal, con etiqueta QR impresa de respaldo.",
+      "venta": 3.5
+    },
+    {
+      "id": "tarjeta",
+      "tipo": "tarjeta",
+      "nombre": "Tarjeta personal NFC",
+      "texto": "Tarjeta de PVC con chip, para quien ficha con tarjeta en un terminal de la sede.",
+      "venta": 2.5
+    },
+    {
+      "id": "tableta",
+      "tipo": "equipo",
+      "nombre": "Tableta Android con NFC para la sede",
+      "texto": "Punto de fichaje compartido con PIN, pantalla del QR de la sede y lectura de placas. Si ya tienes una con NFC, no hace falta.",
+      "venta": 390,
+      "alquiler": { "24": 26, "36": 20.5 }
+    },
+    {
+      "id": "terminal",
+      "tipo": "equipo",
+      "nombre": "Terminal fijo con lector de tarjeta",
+      "texto": "Terminal de pared o de mostrador con lector de tarjetas y NFC, para recepciones y accesos de paso.",
+      "venta": 455,
+      "alquiler": { "24": 29.5, "36": 23.5 }
+    },
+    {
+      "id": "pda",
+      "tipo": "equipo",
+      "nombre": "PDA rugerizada con escáner",
+      "texto": "Equipo de mano resistente con escáner y firma táctil, para rondas, exteriores y turnos de noche.",
+      "venta": 520,
+      "alquiler": { "24": 33.5, "36": 26.5 }
+    }
+  ],
+  "instalacion": {
+    "visitaSede": 90,
+    "puntoControl": 15,
+    "envioSede": 8,
+    "descuentoSedes": [
+      { "desde": 3, "descuento": 0.1 },
+      { "desde": 10, "descuento": 0.15 }
+    ]
+  },
+  "limites": { "sedes": 200, "puntosPorSede": 50, "tarjetas": 5000, "equiposPorSede": 10 },
+  "ejemplo": { "sedes": 5, "puntosPorSede": 4, "tarjetas": 60, "placa": "placa-antimetal", "equipo": "tableta", "equiposPorSede": 1, "modalidad": "alquiler24", "instalacion": "presencial" }
+}

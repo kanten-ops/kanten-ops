@@ -18,6 +18,7 @@ import { alterar, encadenar } from "../../lib/cadena";
 import { marca, mensajes, ruta } from "../../lib/i18n";
 import { metaPagina } from "../../lib/seo";
 import { precios } from "../../lib/precios";
+import NotaAcceso from "../../componentes/NotaAcceso";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -67,6 +68,7 @@ export default async function Inicio({ params }: P) {
               {m.comun.ctaSecundaria}
             </Link>
           </p>
+          <NotaAcceso idioma={locale} />
           <ul className="garantias">
             {i.heroGarantias.map((g) => (
               <li key={g}>
