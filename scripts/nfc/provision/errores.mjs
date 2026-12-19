@@ -9,6 +9,7 @@ export const SALIDA = Object.freeze({
   LECTOR: 3,
   RETIRADA: 4,
   PROTOCOLO: 5,
+  SERVIDOR: 6,
 });
 
 export class ErrorProvision extends Error {
@@ -54,6 +55,13 @@ export class ErrorEtiquetaRetirada extends ErrorProvision {
 export class ErrorProtocolo extends ErrorProvision {
   constructor(codigo, mensaje, extra) {
     super(codigo, mensaje, SALIDA.PROTOCOLO, extra);
+  }
+}
+
+/** El servidor de OpskrOn no atiende la orden: no hay conexión, la sesión no vale, la cuenta no tiene permiso o se superó un límite. */
+export class ErrorServidor extends ErrorProvision {
+  constructor(codigo, mensaje, extra) {
+    super(codigo, mensaje, SALIDA.SERVIDOR, extra);
   }
 }
 

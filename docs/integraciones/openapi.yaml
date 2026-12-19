@@ -1,0 +1,552 @@
+openapi: 3.1.0
+info:
+  title: API de lectura y webhooks de OpskrOn
+  version: 1.0.0
+  summary: Fichajes aprobados, ausencias y horas de nómina cerradas, para suites de recursos humanos, ERP y gestorías.
+  description: |
+    OpskrOn es la capa de evidencia de campo: guarda los fichajes, las correcciones aprobadas, las ausencias y el cierre de las variables de nómina.
+    Esta API deja que otro sistema los lea, y los webhooks avisan cuando algo cambia. No sustituye a la suite de recursos humanos ni a la gestoría:
+    se integra con ellas.
+
+    ## Qué devuelve y qué no
+    - **Sin nombres.** Las personas se identifican con `worker_ref` (referencia interna estable de OpskrOn) y con `codigo_empleado` (el que la empresa
+      puso en la ficha de nómina). La correspondencia con nombres la tiene la suite o la gestoría.
+    - **Fichajes aprobados.** Son las jornadas que deduce el libro inmutable aplicando las correcciones ya aprobadas. Por defecto solo las válidas
+      que computan; con `todos=true` llegan también las incompletas o repetidas, con su estado.
+    - **Horas.** Salen de los periodos de nómina **cerrados**, tal como se congelaron al cerrar, con la huella del cierre para contrastarlas.
+      Las unidades son minutos. OpskrOn calcula variables (horas, recargos, saldos, ausencias): no calcula la nómina legal.
+    - **Ausencias.** Categorías neutras (vacaciones, permiso retribuido, asuntos propios, ausencia justificada, baja), sin diagnóstico.
+    - **Fechas.** Las fechas de petición son civiles `AAAA-MM-DD`, interpretadas en la zona horaria de la sede de cada persona (por defecto Europe/Madrid).
+      Los instantes salen en UTC con la zona de la sede aparte.
+
+    ## Claves de API
+    Las crea el administrador de la empresa con segundo factor desde la consola (módulo «API con claves y webhooks»). Cada clave tiene nombre, alcances
+    (`fichajes`, `ausencias`, `horas`), caducidad (1 a 730 días) y un límite de ritmo por minuto. Se muestra **una vez**; la base solo guarda su huella.
+    Se revoca al instante y cada alta, revocación y rotación consta en la cadena de auditoría de la empresa. Cada llamada autenticada se registra
+    (ruta, resultado, número de filas) y el administrador puede consultarlo.
+
+    La clave se envía como `Authorization: Bearer opk_<8 hex>_<64 hex>`. La clave decide la empresa: no hay ningún parámetro de empresa y una clave
+    nunca ve datos de otra.
+
+    ## Límite de ritmo
+    Ventana fija de un minuto por clave. Cada respuesta lleva `X-RateLimit-Limit`, `X-RateLimit-Remaining` y `X-RateLimit-Reset` (segundos hasta el
+    reinicio). Al pasarse, 429 con `Retry-After`. Un parámetro mal formado se rechaza antes de contar la llamada.
+
+    ## Paginación
+    Las listas devuelven `siguiente`: un cursor opaco que se pasa tal cual como `cursor` en la petición siguiente, con los mismos filtros. Cuando es
+    `null` no hay más. En `/v1/fichajes` la página es de **personas** (`limite` personas), no de jornadas.
+
+    ## Webhooks
+    Los eventos salen firmados. Véase la sección `webhooks` de este documento y los ejemplos de verificación más abajo.
+
+    ### Verificar la firma (Node.js)
+    ```js
+    import { createHmac, timingSafeEqual } from "node:crypto";
+    function verificar(cabecera, cuerpoCrudo, secreto, ahoraS = Date.now() / 1000) {
+      const partes = Object.fromEntries(cabecera.split(",").map((p) => p.split(/=(.*)/s).slice(0, 2)));
+      const firmas = cabecera.split(",").filter((p) => p.startsWith("v1=")).map((p) => p.slice(3));
+      if (Math.abs(ahoraS - Number(partes.t)) > 300) return false; // rechaza repeticiones antiguas
+      const esperada = createHmac("sha256", secreto).update(`${partes.t}.${cuerpoCrudo}`).digest("hex");
+      return firmas.some((f) => f.length === esperada.length && timingSafeEqual(Buffer.from(f), Buffer.from(esperada)));
+    }
+    ```
+
+    ### Verificar la firma (Python)
+    ```python
+    import hmac, hashlib, time
+    def verificar(cabecera, cuerpo_crudo, secreto, ahora=None):
+        partes = [p.strip() for p in cabecera.split(",")]
+        t = next(int(p[2:]) for p in partes if p.startswith("t="))
+        firmas = [p[3:] for p in partes if p.startswith("v1=")]
+        if abs((ahora or time.time()) - t) > 300:
+            return False
+        esperada = hmac.new(secreto.encode(), f"{t}.{cuerpo_crudo}".encode(), hashlib.sha256).hexdigest()
+        return any(hmac.compare_digest(f, esperada) for f in firmas)
+    ```
+    Se firma el **cuerpo crudo** recibido, byte a byte, sin volver a serializarlo.
+  contact:
+    name: OpskrOn
+  license:
+    name: Propietaria
+    identifier: LicenseRef-Propietaria
+servers:
+  - url: https://{proyecto}.supabase.co/functions/v1/api-publica
+    description: Función de borde de la API. El proyecto lo da OpskrOn al contratar el módulo.
+    variables:
+      proyecto:
+        default: proyecto-de-la-empresa
+security:
+  - claveApi: []
+tags:
+  - name: Estado
+  - name: Fichajes
+  - name: Ausencias
+  - name: Horas
+paths:
+  /v1/estado:
+    get:
+      tags: [Estado]
+      operationId: estadoDeLaClave
+      summary: Comprueba la clave
+      description: Devuelve el nombre, los alcances, el límite y la caducidad de la clave. No consulta datos de la empresa; sirve para probar la conexión.
+      responses:
+        "200":
+          description: La clave es válida.
+          headers:
+            X-RateLimit-Limit: { $ref: "#/components/headers/RitmoLimite" }
+            X-RateLimit-Remaining: { $ref: "#/components/headers/RitmoRestante" }
+            X-RateLimit-Reset: { $ref: "#/components/headers/RitmoReinicio" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [clave]
+                properties:
+                  clave: { $ref: "#/components/schemas/Clave" }
+        "401": { $ref: "#/components/responses/NoAutorizado" }
+        "403": { $ref: "#/components/responses/Prohibido" }
+        "429": { $ref: "#/components/responses/DemasiadasPeticiones" }
+  /v1/periodos:
+    get:
+      tags: [Horas]
+      operationId: listarPeriodosCerrados
+      summary: Periodos de nómina cerrados
+      description: Los periodos cerrados con su última versión y la huella del cierre. Requiere el alcance `horas`.
+      parameters:
+        - { $ref: "#/components/parameters/Limite" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: Lista de periodos cerrados, ordenada por identificador.
+          headers:
+            X-RateLimit-Limit: { $ref: "#/components/headers/RitmoLimite" }
+            X-RateLimit-Remaining: { $ref: "#/components/headers/RitmoRestante" }
+            X-RateLimit-Reset: { $ref: "#/components/headers/RitmoReinicio" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [datos, siguiente]
+                properties:
+                  datos: { type: array, items: { $ref: "#/components/schemas/Periodo" } }
+                  siguiente: { $ref: "#/components/schemas/Siguiente" }
+        "400": { $ref: "#/components/responses/ParametroInvalido" }
+        "401": { $ref: "#/components/responses/NoAutorizado" }
+        "403": { $ref: "#/components/responses/Prohibido" }
+        "429": { $ref: "#/components/responses/DemasiadasPeticiones" }
+  /v1/horas:
+    get:
+      tags: [Horas]
+      operationId: listarHoras
+      summary: Variables de nómina de periodos cerrados
+      description: |
+        Una línea por persona y periodo cerrado, tal como quedó congelada al cerrar. Indica `periodo`, o `desde` y `hasta` (máximo 366 días; entran los
+        periodos que se solapan). Requiere el alcance `horas`. Las unidades de tiempo son minutos; las ausencias, días.
+      parameters:
+        - { name: periodo, in: query, schema: { type: string, format: uuid }, description: Identificador del periodo (de `/v1/periodos`). }
+        - { $ref: "#/components/parameters/Desde" }
+        - { $ref: "#/components/parameters/Hasta" }
+        - { $ref: "#/components/parameters/Persona" }
+        - { $ref: "#/components/parameters/Limite" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: Líneas del cierre, ordenadas por periodo y persona.
+          headers:
+            X-RateLimit-Limit: { $ref: "#/components/headers/RitmoLimite" }
+            X-RateLimit-Remaining: { $ref: "#/components/headers/RitmoRestante" }
+            X-RateLimit-Reset: { $ref: "#/components/headers/RitmoReinicio" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [datos, siguiente]
+                properties:
+                  datos: { type: array, items: { $ref: "#/components/schemas/LineaHoras" } }
+                  siguiente: { $ref: "#/components/schemas/Siguiente" }
+        "400": { $ref: "#/components/responses/ParametroInvalido" }
+        "401": { $ref: "#/components/responses/NoAutorizado" }
+        "403": { $ref: "#/components/responses/Prohibido" }
+        "429": { $ref: "#/components/responses/DemasiadasPeticiones" }
+  /v1/fichajes:
+    get:
+      tags: [Fichajes]
+      operationId: listarFichajes
+      summary: Jornadas (fichajes aprobados)
+      description: |
+        Las jornadas de entrada y salida que deduce el libro, con las correcciones aprobadas aplicadas. Por defecto, solo las válidas que computan.
+        Máximo 62 días por petición. Requiere el alcance `fichajes`.
+      parameters:
+        - { $ref: "#/components/parameters/DesdeObligatorio" }
+        - { $ref: "#/components/parameters/HastaObligatorio" }
+        - { $ref: "#/components/parameters/Persona" }
+        - name: todos
+          in: query
+          schema: { type: boolean, default: false }
+          description: Incluye también las jornadas incompletas, repetidas o sin cerrar, con su `estado` y `computa`.
+        - { $ref: "#/components/parameters/Limite" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: Jornadas de hasta `limite` personas.
+          headers:
+            X-RateLimit-Limit: { $ref: "#/components/headers/RitmoLimite" }
+            X-RateLimit-Remaining: { $ref: "#/components/headers/RitmoRestante" }
+            X-RateLimit-Reset: { $ref: "#/components/headers/RitmoReinicio" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [datos, siguiente]
+                properties:
+                  datos: { type: array, items: { $ref: "#/components/schemas/Jornada" } }
+                  siguiente: { $ref: "#/components/schemas/Siguiente" }
+        "400": { $ref: "#/components/responses/ParametroInvalido" }
+        "401": { $ref: "#/components/responses/NoAutorizado" }
+        "403": { $ref: "#/components/responses/Prohibido" }
+        "429": { $ref: "#/components/responses/DemasiadasPeticiones" }
+  /v1/ausencias:
+    get:
+      tags: [Ausencias]
+      operationId: listarAusencias
+      summary: Ausencias vigentes
+      description: |
+        Las ausencias aprobadas y las bajas registradas por la empresa que no se cancelaron, que se solapan con el rango. Con `todas=true`, todas con su
+        estado (declarada, aprobada, rechazada, cancelada). Máximo 366 días por petición. Requiere el alcance `ausencias`.
+      parameters:
+        - { $ref: "#/components/parameters/DesdeObligatorio" }
+        - { $ref: "#/components/parameters/HastaObligatorio" }
+        - name: todas
+          in: query
+          schema: { type: boolean, default: false }
+          description: Incluye también las pendientes, rechazadas y canceladas.
+        - { $ref: "#/components/parameters/Persona" }
+        - { $ref: "#/components/parameters/Limite" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: Ausencias, ordenadas por identificador.
+          headers:
+            X-RateLimit-Limit: { $ref: "#/components/headers/RitmoLimite" }
+            X-RateLimit-Remaining: { $ref: "#/components/headers/RitmoRestante" }
+            X-RateLimit-Reset: { $ref: "#/components/headers/RitmoReinicio" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [datos, siguiente]
+                properties:
+                  datos: { type: array, items: { $ref: "#/components/schemas/Ausencia" } }
+                  siguiente: { $ref: "#/components/schemas/Siguiente" }
+        "400": { $ref: "#/components/responses/ParametroInvalido" }
+        "401": { $ref: "#/components/responses/NoAutorizado" }
+        "403": { $ref: "#/components/responses/Prohibido" }
+        "429": { $ref: "#/components/responses/DemasiadasPeticiones" }
+webhooks:
+  periodo.cerrado:
+    post:
+      summary: Se cerró un periodo de nómina
+      description: Se cierra (o se vuelve a cerrar tras reabrirlo) un periodo. Lee las líneas con `/v1/horas?periodo=...` y contrasta la `huella`.
+      requestBody: { $ref: "#/components/requestBodies/EventoPeriodoCerrado" }
+      responses: { "2XX": { description: Recibido. Cualquier otra respuesta se reintenta. } }
+  periodo.reabierto:
+    post:
+      summary: Se reabrió un periodo cerrado
+      description: Lo leído de ese periodo deja de valer hasta el siguiente cierre.
+      requestBody: { $ref: "#/components/requestBodies/EventoPeriodoReabierto" }
+      responses: { "2XX": { description: Recibido. } }
+  ausencia.aprobada:
+    post:
+      summary: Se aprobó una ausencia
+      requestBody: { $ref: "#/components/requestBodies/EventoAusencia" }
+      responses: { "2XX": { description: Recibido. } }
+  ausencia.cancelada:
+    post:
+      summary: Se canceló una ausencia
+      requestBody: { $ref: "#/components/requestBodies/EventoAusencia" }
+      responses: { "2XX": { description: Recibido. } }
+  fichaje.corregido:
+    post:
+      summary: Se aprobó la corrección de un fichaje
+      description: Vuelve a leer las jornadas de esa persona (`/v1/fichajes?worker_ref=...`).
+      requestBody: { $ref: "#/components/requestBodies/EventoCorreccion" }
+      responses: { "2XX": { description: Recibido. } }
+components:
+  securitySchemes:
+    claveApi:
+      type: http
+      scheme: bearer
+      bearerFormat: opk_<8 hex>_<64 hex>
+      description: Clave de API creada por el administrador de la empresa. Se muestra una vez al crearla.
+  headers:
+    RitmoLimite:
+      description: Llamadas permitidas por minuto a esta clave.
+      schema: { type: integer }
+    RitmoRestante:
+      description: Llamadas que quedan en la ventana actual.
+      schema: { type: integer }
+    RitmoReinicio:
+      description: Segundos hasta que se reinicia la ventana.
+      schema: { type: integer }
+  parameters:
+    DesdeObligatorio:
+      name: desde
+      in: query
+      required: true
+      schema: { type: string, format: date }
+      description: Primer día, `AAAA-MM-DD`, en la zona horaria de la sede.
+    HastaObligatorio:
+      name: hasta
+      in: query
+      required: true
+      schema: { type: string, format: date }
+      description: Último día incluido, `AAAA-MM-DD`.
+    Desde:
+      name: desde
+      in: query
+      schema: { type: string, format: date }
+      description: Primer día, `AAAA-MM-DD`.
+    Hasta:
+      name: hasta
+      in: query
+      schema: { type: string, format: date }
+      description: Último día incluido, `AAAA-MM-DD`.
+    Persona:
+      name: worker_ref
+      in: query
+      schema: { type: string, format: uuid }
+      description: Limita a una persona. Si no es de la empresa de la clave, la respuesta es la misma que la de una persona sin datos.
+    Limite:
+      name: limite
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      description: Elementos por página (personas en `/v1/fichajes`).
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string, pattern: "^[A-Za-z0-9_-]{1,200}$" }
+      description: El `siguiente` de la página anterior, con los mismos filtros.
+  responses:
+    ParametroInvalido:
+      description: Un parámetro falta, está mal formado o fuera de rango. El mensaje dice cuál.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    NoAutorizado:
+      description: Falta la clave o no es válida, está revocada o caducó. `codigo` distingue `clave_invalida`, `clave_revocada` y `clave_caducada`.
+      headers:
+        WWW-Authenticate: { schema: { type: string } }
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Prohibido:
+      description: La clave no tiene el alcance pedido (`sin_alcance`) o la empresa no tiene contratado el módulo (`modulo_no_contratado`).
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    DemasiadasPeticiones:
+      description: Se superó el límite de llamadas por minuto de la clave (`ritmo_excedido`).
+      headers:
+        Retry-After: { schema: { type: integer }, description: Segundos hasta poder volver a llamar. }
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+  requestBodies:
+    EventoPeriodoCerrado:
+      required: true
+      content: { application/json: { schema: { $ref: "#/components/schemas/EventoPeriodoCerrado" } } }
+    EventoPeriodoReabierto:
+      required: true
+      content: { application/json: { schema: { $ref: "#/components/schemas/EventoPeriodoReabierto" } } }
+    EventoAusencia:
+      required: true
+      content: { application/json: { schema: { $ref: "#/components/schemas/EventoAusencia" } } }
+    EventoCorreccion:
+      required: true
+      content: { application/json: { schema: { $ref: "#/components/schemas/EventoCorreccion" } } }
+  schemas:
+    Siguiente:
+      type: [string, "null"]
+      description: Cursor de la página siguiente; `null` si no hay más.
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [codigo, mensaje]
+          properties:
+            codigo:
+              type: string
+              enum: [clave_invalida, clave_revocada, clave_caducada, modulo_no_contratado, sin_alcance, ritmo_excedido, parametro_invalido, ruta_desconocida, metodo_no_permitido, error_interno]
+            mensaje: { type: string }
+    Clave:
+      type: object
+      required: [nombre, prefijo, alcances, limite_por_minuto, caduca_en]
+      properties:
+        nombre: { type: string }
+        prefijo: { type: string, pattern: "^opk_[0-9a-f]{8}$" }
+        alcances:
+          type: array
+          items: { type: string, enum: [fichajes, ausencias, horas] }
+        limite_por_minuto: { type: integer }
+        caduca_en: { type: string, format: date-time }
+    Periodo:
+      type: object
+      required: [periodo_id, etiqueta, desde, hasta, version, cierre_id, cerrado_en, huella, lineas]
+      properties:
+        periodo_id: { type: string, format: uuid }
+        etiqueta: { type: string }
+        desde: { type: string, format: date }
+        hasta: { type: string, format: date }
+        version: { type: integer, description: Número de cierre; sube cada vez que se reabre y se vuelve a cerrar. }
+        cierre_id: { type: string, format: uuid }
+        cerrado_en: { type: string, format: date-time }
+        huella: { type: string, pattern: "^[0-9a-f]{64}$", description: Huella SHA-256 del cierre. }
+        lineas: { type: integer }
+    LineaHoras:
+      type: object
+      required: [periodo_id, desde, hasta, version, cierre_id, huella_cierre, worker_ref, codigo_empleado, sede_id, unidades, minutos, huella_linea]
+      properties:
+        periodo_id: { type: string, format: uuid }
+        desde: { type: string, format: date }
+        hasta: { type: string, format: date }
+        version: { type: integer }
+        cierre_id: { type: string, format: uuid }
+        huella_cierre: { type: string, pattern: "^[0-9a-f]{64}$" }
+        worker_ref: { type: string, format: uuid }
+        codigo_empleado: { type: [string, "null"], description: El de la ficha de nómina. }
+        sede_id: { type: [string, "null"], format: uuid }
+        unidades: { type: string, const: minutos }
+        minutos:
+          type: object
+          required: [trabajados, ordinarios, extra, nocturnos, festivos, extra_pagar, extra_recuperar]
+          properties:
+            trabajados: { type: integer }
+            ordinarios: { type: integer }
+            extra: { type: integer }
+            nocturnos: { type: integer }
+            festivos: { type: integer }
+            extra_pagar: { type: integer }
+            extra_recuperar: { type: integer }
+        dias_trabajados: { type: number }
+        retraso_min: { type: number }
+        descuento_retraso_min: { type: number }
+        salida_anticipada_min: { type: number }
+        descuento_salida_min: { type: number }
+        turnos_sin_fichaje: { type: number }
+        ausencias_dias:
+          type: object
+          additionalProperties: { type: number }
+          description: Días por categoría de ausencia.
+        pluses:
+          type: object
+          additionalProperties:
+            type: object
+            properties: { cantidad: { type: number }, unidad: { type: string } }
+        recargos:
+          type: object
+          additionalProperties:
+            type: object
+            properties: { nombre: { type: string }, minutos: { type: number }, porcentaje: { type: number } }
+        huella_linea: { type: string, pattern: "^[0-9a-f]{64}$" }
+    Jornada:
+      type: object
+      required: [worker_ref, codigo_empleado, sede_id, entrada_event_id, salida_event_id, inicio, fin, duracion_s, estado, computa, marcas, zona_horaria]
+      properties:
+        worker_ref: { type: string, format: uuid }
+        codigo_empleado: { type: [string, "null"] }
+        sede_id: { type: [string, "null"], format: uuid }
+        entrada_event_id: { type: [string, "null"], format: uuid, description: Identificador del evento de entrada en el libro inmutable. }
+        salida_event_id: { type: [string, "null"], format: uuid }
+        inicio: { type: [string, "null"], format: date-time }
+        fin: { type: [string, "null"], format: date-time }
+        duracion_s: { type: [integer, "null"] }
+        estado: { type: string, description: "`valida` y otros estados de jornada incompleta o repetida." }
+        computa: { type: boolean }
+        marcas: { type: array, items: { type: string } }
+        zona_horaria: { type: string }
+    Ausencia:
+      type: object
+      required: [ausencia_id, worker_ref, codigo_empleado, sede_id, categoria, clase, desde, hasta, dias, estado, creada_en]
+      properties:
+        ausencia_id: { type: string, format: uuid }
+        worker_ref: { type: string, format: uuid }
+        codigo_empleado: { type: [string, "null"] }
+        sede_id: { type: [string, "null"], format: uuid }
+        categoria: { type: string, enum: [vacaciones, permiso_retribuido, asuntos_propios, ausencia_justificada, baja] }
+        tipo: { type: [string, "null"], description: Tipo propio de la empresa, si lo definió. }
+        clase: { type: string, enum: [solicitada, registrada] }
+        desde: { type: string, format: date }
+        hasta: { type: string, format: date }
+        dias: { type: number }
+        estado: { type: string, enum: [declarada, aprobada, rechazada, cancelada] }
+        creada_en: { type: string, format: date-time }
+    EventoBase:
+      type: object
+      required: [id, evento, creado_en, datos]
+      properties:
+        id: { type: string, format: uuid, description: Identificador de la entrega, también en la cabecera `X-OpskrOn-Entrega`. Puede llegar más de una vez: úsalo para no duplicar. }
+        evento: { type: string }
+        creado_en: { type: string, format: date-time }
+    EventoPeriodoCerrado:
+      allOf:
+        - { $ref: "#/components/schemas/EventoBase" }
+        - type: object
+          properties:
+            evento: { const: periodo.cerrado }
+            datos:
+              type: object
+              required: [periodo_id, cierre_id, version, etiqueta, desde, hasta, lineas, huella, forzado, cerrado_en]
+              properties:
+                periodo_id: { type: string, format: uuid }
+                cierre_id: { type: string, format: uuid }
+                version: { type: integer }
+                etiqueta: { type: string }
+                desde: { type: string, format: date }
+                hasta: { type: string, format: date }
+                lineas: { type: integer }
+                huella: { type: string, pattern: "^[0-9a-f]{64}$" }
+                forzado: { type: boolean }
+                cerrado_en: { type: string, format: date-time }
+    EventoPeriodoReabierto:
+      allOf:
+        - { $ref: "#/components/schemas/EventoBase" }
+        - type: object
+          properties:
+            evento: { const: periodo.reabierto }
+            datos:
+              type: object
+              required: [periodo_id, cierre_id, etiqueta, desde, hasta, reabierto_en]
+              properties:
+                periodo_id: { type: string, format: uuid }
+                cierre_id: { type: string, format: uuid }
+                etiqueta: { type: string }
+                desde: { type: string, format: date }
+                hasta: { type: string, format: date }
+                reabierto_en: { type: string, format: date-time }
+    EventoAusencia:
+      allOf:
+        - { $ref: "#/components/schemas/EventoBase" }
+        - type: object
+          properties:
+            evento: { enum: [ausencia.aprobada, ausencia.cancelada] }
+            datos:
+              type: object
+              required: [ausencia_id, worker_ref, categoria, desde, hasta, dias, estado, en]
+              properties:
+                ausencia_id: { type: string, format: uuid }
+                worker_ref: { type: string, format: uuid }
+                categoria: { type: string }
+                desde: { type: string, format: date }
+                hasta: { type: string, format: date }
+                dias: { type: number }
+                estado: { enum: [aprobada, cancelada] }
+                en: { type: string, format: date-time }
+    EventoCorreccion:
+      allOf:
+        - { $ref: "#/components/schemas/EventoBase" }
+        - type: object
+          properties:
+            evento: { const: fichaje.corregido }
+            datos:
+              type: object
+              required: [correccion_id, worker_ref, tipo, motivo, aprobada_en]
+              properties:
+                correccion_id: { type: string, format: uuid }
+                worker_ref: { type: string, format: uuid }
+                tipo: { type: string, enum: [anadir_entrada, anadir_salida, cambiar_hora, anular] }
+                motivo: { type: string }
+                aprobada_en: { type: string, format: date-time }

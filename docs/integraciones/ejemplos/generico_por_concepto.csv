@@ -1,0 +1,23 @@
+﻿Código empleado;Nombre;Centro de coste;Sede;Código concepto;Concepto;Cantidad
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;100;Horas trabajadas;160,08
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;101;Horas ordinarias;158
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;102;Horas extra;2,08
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;103;Horas extra a pagar;2,08
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;105;Horas nocturnas;8
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;106;Horas festivas;6
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;107;Días trabajados;21
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;108;Retraso (min);20
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;109;Descuento por retraso (min);20
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;110;Vacaciones (días);2
+E-002;Íñigo Muñoz-Peña;CC-10;Sede de ejemplo;100;Horas trabajadas;120
+E-002;Íñigo Muñoz-Peña;CC-10;Sede de ejemplo;101;Horas ordinarias;120
+E-002;Íñigo Muñoz-Peña;CC-10;Sede de ejemplo;107;Días trabajados;18
+E-002;Íñigo Muñoz-Peña;CC-10;Sede de ejemplo;110;Vacaciones (días);0,5
+E-002;Íñigo Muñoz-Peña;CC-10;Sede de ejemplo;114;Baja (días);1,5
+E-003;"Pérez, Ana (""Nuria"")";CC-10;Sede de ejemplo;100;Horas trabajadas;79,92
+E-003;"Pérez, Ana (""Nuria"")";CC-10;Sede de ejemplo;101;Horas ordinarias;79,33
+E-003;"Pérez, Ana (""Nuria"")";CC-10;Sede de ejemplo;102;Horas extra;0,58
+E-003;"Pérez, Ana (""Nuria"")";CC-10;Sede de ejemplo;103;Horas extra a pagar;0,58
+E-003;"Pérez, Ana (""Nuria"")";CC-10;Sede de ejemplo;105;Horas nocturnas;1,5
+E-003;"Pérez, Ana (""Nuria"")";CC-10;Sede de ejemplo;106;Horas festivas;0,75
+E-003;"Pérez, Ana (""Nuria"")";CC-10;Sede de ejemplo;107;Días trabajados;12

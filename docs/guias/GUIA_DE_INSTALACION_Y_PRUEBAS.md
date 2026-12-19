@@ -116,7 +116,7 @@ node scripts/nfc/simulador.mjs --maestra 00000000000000000000000000000000 --uid 
 
 ### C.2 Con el lector real
 
-**Estado: el adaptador al lector está construido y probado contra una etiqueta simulada (`scripts/nfc/provision/`, con `LEEME.md` para el instalador). La primera etiqueta real es la prueba que falta: sigue el orden de abajo y anota el resultado en la hoja de registro. Si el lector falla en los pasos 1 o 3, queda descartado para provisión.**
+**Estado: el adaptador al lector está construido y probado contra una etiqueta simulada (`scripts/nfc/provision/`, con `LEEME.md` para el instalador), en dos modos: el local, con la clave maestra del cliente en el ordenador, y el remoto, donde el servidor entrega las claves de cada etiqueta (apartado C.3). La primera etiqueta real es la prueba que falta: sigue el orden de abajo y anota el resultado en la hoja de registro. Si el lector falla en los pasos 1 o 3, queda descartado para provisión.**
 
 Prueba de aceptación del lector, con una placa de fábrica y los lectores en este orden: D-Logic µFR Nano y ACR1552U.
 
@@ -139,6 +139,30 @@ Si los cinco pasos pasan con el mismo lector y la misma placa, el lector queda a
 7. La placa pasa a «Activa» en la consola.
 
 **Reglas de seguridad de la provisión** (modelo C, 5.4): el ordenador de provisión es de uso exclusivo, con disco cifrado y sesión del administrador; las claves nunca se guardan en el ordenador; al terminar se registra lote, UID, sede, zona, tipo, fecha y operario; las placas de repuesto quedan en estado «En reserva» y el servidor las rechaza hasta que se activan.
+
+### C.3 Provisión remota: etiquetas compradas en el país del cliente, sin clave maestra en el ordenador
+
+Es la forma de trabajar con un cliente fuera de España, por ejemplo en Colombia, sin enviar hardware. La persona instaladora compra las etiquetas NTAG 424 DNA allí, conecta un lector PC/SC a su ordenador e inicia sesión como instaladora autorizada de la empresa. La herramienta pide al servidor, etiqueta por etiqueta y con el UID que acaba de leer, las claves que esa etiqueta necesita. Las claves salen de la clave maestra de la empresa, que no abandona el servidor, y no existe en ningún ordenador de provisión. El procedimiento paso a paso para el instalador, con todos los comandos y mensajes, está en la sección «Provisión remota» de `scripts/nfc/provision/LEEME.md`. Aquí va lo que hace falta preparar y comprobar.
+
+**Antes de la primera etiqueta, quien administra la empresa (con segundo factor):**
+
+1. Comprueba que la empresa tiene contratado el módulo «Placas NFC» y que el periodo de gracia no ha vencido.
+2. Si instala otra persona, la habilita como instaladora por el tiempo que dure el trabajo (de una hora a treinta días) con la función `instalador_habilitar` de la API. Al terminar, la revoca con `instalador_revocar`: corta al instante cualquier concesión que tuviera abierta. El administrador que instala él mismo no necesita habilitación, pero sí un segundo factor verificado en las últimas cuatro horas.
+3. Da a la persona instaladora el identificador de la sede (o de la persona, para una tarjeta) y la dirección y la clave pública del proyecto. Ninguno de los tres es secreto. La contraseña y los códigos de la aplicación autenticadora los escribe cada persona en su terminal y no se comparten.
+4. Con `instaladores` y `provisiones` consulta quién está habilitado y qué etiquetas se han preparado, cuándo y por quién. En la cadena de auditoría de la empresa quedan además la habilitación, cada concesión, cada entrega de claves y cada confirmación, con la cuenta de quien actuó seudonimizada.
+
+**Lo que se prueba, y cómo** (el equipo, sin hardware):
+
+| Qué | Dónde | Resultado |
+|---|---|---|
+| Reglas del servidor: sin sesión, rol equivocado, UID que no coincide, otra empresa, caducidad, exceso de ritmo, etiqueta ya registrada, claves no guardadas en ninguna tabla | `supabase/tests/database/30_provision_remota_nfc.test.sql` con `scripts/db-test.sh` | 275 comprobaciones |
+| La herramienta contra una etiqueta simulada a nivel de órdenes del chip y un doble del servidor | `scripts/nfc-provision-remota.test.mjs` (dentro de `npm test`) | 24 pruebas |
+| La lógica de la función de borde | `supabase/functions/_shared/provision_remota.test.ts` (dentro de `npm test`) | 11 pruebas |
+| Recorrido completo: la herramienta real, la base real con todas sus migraciones y la lógica de la función de borde en un servidor local | `scripts/e2e-nfc/recorrido-provision-remota.mjs`, con el entorno local en marcha (`scripts/entorno-local.sh arriba`) | 76 comprobaciones |
+
+**Lo que sigue sin probar** y que la primera campaña con hardware debe comprobar: una NTAG 424 DNA de verdad y un lector físico; la función ejecutada bajo Deno en el proyecto de Supabase con una sesión real de Auth (los recorridos usan un Auth simulado); la pregunta de contraseña y de código en una terminal interactiva real; y los límites de ritmo con volumen real.
+
+**Dirección grabada en las etiquetas.** El servidor la toma del secreto `OPS_NFC_URL_BASE` de la función `fichaje-nfc` (una dirección `https` sin barra final). Mientras no esté definido usa la de ensayo, `https://placa.opskron.invalid/n`, que no abre ninguna página y la herramienta lo anota en el resultado. **Antes de grabar ninguna etiqueta que vaya a quedar instalada hay que fijar ese secreto con la dirección definitiva, porque la dirección queda grabada en la etiqueta.** Qué dominio es el definitivo es una decisión del propietario; la herramienta no la toma.
 
 ## Parte D. Registrar placas y tarjetas en la consola
 
@@ -354,9 +378,9 @@ No escribas claves, códigos de verificación ni la clave maestra en esta hoja.
 
 Esto no es para el propietario. Es lo que deben comprobar quien tenga acceso a la consola de gestión antes de la campaña con aparatos. Los scripts están en `scripts/ensayo/` y solo valen para el proyecto de ensayo con datos ficticios (referencia `dzpgjnicbxcvqwywfngt`).
 
-1. **Comparar migraciones.** `python3 scripts/ensayo/aplicar_con_humo.py comparar` dice cuántas migraciones del repositorio faltan en el servicio. `aplicar` las aplica una a una, confirma antes por nombre que el proyecto es `opskron-ensayo` y ejecuta una prueba de humo de solo lectura por migración (esquemas, tablas con RLS activa, funciones). La campaña exige la migración `20270120000100_fichaje_nfc.sql` y la función `fichaje-nfc` (D-107).
+1. **Comparar migraciones.** `python3 scripts/ensayo/aplicar_con_humo.py comparar` dice cuántas migraciones del repositorio faltan en el servicio. `aplicar` las aplica una a una, confirma antes por nombre que el proyecto es `opskron-ensayo` y ejecuta una prueba de humo de solo lectura por migración (esquemas, tablas con RLS activa, funciones). La campaña exige la migración `20270120000100_fichaje_nfc.sql` y la función `fichaje-nfc` (D-107). La provisión remota (D-109) añade la migración `20270127000100_provision_remota_nfc.sql` y una versión nueva de la misma función.
 2. **Desplegar la función de borde.** `scripts/ensayo/desplegar-funciones.sh fichaje-nfc` la empaqueta y despliega con la verificación de JWT activa.
-3. **Secretos.** `OPS_KEK_SDM` es la clave que abre las claves maestras de las etiquetas. **No ejecutar `scripts/ensayo/secretos.py` otra vez una vez provisionada alguna placa**: genera una `OPS_KEK_SDM` nueva y todas las claves maestras envueltas con la anterior dejan de abrirse, y con ellas todas las placas. Los valores no se imprimen ni se pegan en ningún chat.
+3. **Secretos.** `OPS_NFC_URL_BASE` (opcional, no es secreta en sentido estricto) es la dirección que se graba en las etiquetas; sin ella se usa la de ensayo no funcional. `OPS_KEK_SDM` es la clave que abre las claves maestras de las etiquetas. **No ejecutar `scripts/ensayo/secretos.py` otra vez una vez provisionada alguna placa**: genera una `OPS_KEK_SDM` nueva y todas las claves maestras envueltas con la anterior dejan de abrirse, y con ellas todas las placas. Los valores no se imprimen ni se pegan en ningún chat.
 4. **No usar `reconstruir.py vaciar` con placas provisionadas.** Borra esquemas, roles y usuarios de prueba: las placas registradas dejan de existir en el servidor.
 5. **Activar el módulo `placas_nfc`** para la empresa de ensayo con un superadministrador, que hoy no existe en el ensayo, o por la compra de prueba en Stripe.
 6. **Auth.** `mailer_autoconfirm = true` sigue activo porque no hay correo configurado: no abrir el alta a personas reales hasta cambiarlo (D-107).

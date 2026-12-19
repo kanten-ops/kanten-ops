@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { abiertoPorDefecto, agrupar, atajoDe, buscar, destinoActivoApp, ENTRADAS_CONSOLA, entradaActiva, entradasConsola, enMasApp, GRUPOS_CONSOLA, masApp, normalizar } from "./navegacion.ts";
 
-const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes", "equipo", "rondas", "rentabilidad", "pausas"];
+const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes", "equipo", "rondas", "rentabilidad", "pausas", "api_webhooks"];
 const hrefs = (l: { href: string }[]) => l.map((e) => e.href);
 
 const ENTRADAS_DISPATCHER = ENTRADAS_CONSOLA.filter((e) => e.roles?.length === 1 && e.roles[0] === "dispatcher");

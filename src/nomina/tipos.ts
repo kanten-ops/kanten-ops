@@ -100,14 +100,34 @@ export type FormatoCantidad = "horas_decimal" | "horas_hhmm" | "minutos" | "nume
 export interface ColumnaFija { campo: string; titulo: string }
 export interface Concepto { campo: string; titulo: string; codigo?: string; formato?: FormatoCantidad }
 
+/** Orígenes de perfil. `plantilla_gestoria` es el de un formato copiado de un archivo de ejemplo que entregó la gestoría. */
+export type OrigenPerfil =
+  | "generico" | "a3innuva" | "a3nom" | "sage" | "contasol" | "nominasol" | "holded" | "factorial" | "sesame" | "plantilla_gestoria" | "otro";
+export type FormatoFechaPerfil = "iso" | "dd/mm/yyyy" | "dd-mm-yyyy" | "ddmmyyyy" | "yyyymmdd";
+
+/**
+ * Columna de una plantilla de columnas (migración 20270135000100). Cuando el perfil la trae, manda sobre `columnas_fijas` y el orden
+ * por defecto: la salida sigue exactamente el orden de la plantilla.
+ *  - fija: dato de identificación o de periodo (`codigo_empleado`, `nombre`, `centro_coste`, `sede`, `worker_ref`, `periodo`,
+ *    `periodo_desde`, `periodo_hasta`, `periodo_anio`, `periodo_mes`).
+ *  - const: texto fijo en todas las filas (por ejemplo el código de empresa que da la gestoría).
+ *  - concepto: valor de una variable, en disposición «por_empleado» (una columna por concepto).
+ *  - largo: en disposición «por_concepto», el código, la descripción o la cantidad del concepto de la fila.
+ */
+export type ColumnaPlantilla =
+  | { tipo: "fija"; campo: string; titulo: string }
+  | { tipo: "const"; valor: string; titulo: string }
+  | { tipo: "concepto"; campo: string; titulo: string; formato?: FormatoCantidad }
+  | { tipo: "largo"; campo: "codigo" | "descripcion" | "cantidad"; titulo: string; formato?: FormatoCantidad };
+
 export interface PerfilExport {
   id: string;
   nombre: string;
-  plantilla_origen: "generico" | "a3innuva" | "a3nom" | "sage" | "contasol" | "otro";
+  plantilla_origen: OrigenPerfil;
   formato: "xlsx" | "csv" | "ambos";
   separador: "," | ";" | "\t" | "|";
   decimal_sep: "," | ".";
-  codificacion: "utf-8" | "utf-8-bom";
+  codificacion: "utf-8" | "utf-8-bom" | "latin1";
   con_cabecera: boolean;
   filas: "por_empleado" | "por_concepto";
   columnas_fijas: ColumnaFija[];
@@ -117,6 +137,18 @@ export interface PerfilExport {
   notas: string | null;
   activo: boolean;
   verificacion?: VerificacionFabricante;
+  /** Plantilla de columnas ordenada; si es null se usa el orden por defecto (fijas y después conceptos). */
+  columnas?: ColumnaPlantilla[] | null;
+  /** Formato de las fechas del CSV y del Excel (por defecto ISO, año-mes-día). */
+  fecha_formato?: FormatoFechaPerfil;
+  /** Fin de línea del CSV (por defecto CRLF, el de Windows). */
+  fin_linea?: "crlf" | "lf";
+  /** Cuándo se entrecomillan los textos del CSV. */
+  comillas?: "cuando_necesario" | "siempre" | "nunca";
+  /** Decimales de las cantidades (0 a 4, por defecto 2). */
+  decimales?: number;
+  /** Añade al final una fila con el total de cada columna de cantidad (solo en disposición por empleado). */
+  fila_totales?: boolean;
 }
 
 /** Lo que se leyó de la documentación pública del fabricante (migración 20261226000100). */

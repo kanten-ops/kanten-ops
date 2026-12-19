@@ -160,8 +160,9 @@ select is(
 select is(
   (select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'dispositivos' and has_function_privilege('ops_borde', p.oid, 'execute')),
-  'borde_canjear_alta,borde_clave,borde_confirmar_borrado,borde_estado,borde_ingerir,borde_provision_claves,borde_provision_confirmar',
-  'el rol de borde ejecuta exactamente sus siete funciones');
+  -- Las siete de la subetapa 1.3 y las seis de la provisión remota (migración 20270127000100, D-109).
+  'borde_canjear_alta,borde_clave,borde_confirmar_borrado,borde_estado,borde_ingerir,borde_provision_anular,borde_provision_cerrar,borde_provision_claves,borde_provision_claves_etapa,borde_provision_comprobar,borde_provision_confirmar,borde_provision_solicitar,borde_provision_verificar',
+  'el rol de borde ejecuta exactamente sus trece funciones');
 select is(
   (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname in ('dispositivos', 'ledger') and (has_function_privilege('anon', p.oid, 'execute')

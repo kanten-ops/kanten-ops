@@ -151,10 +151,30 @@ El hardware y la licencia son cosas distintas. Aunque el cliente pague el softwa
 * **Compatibilidad.** Ningún modelo de tableta se ha probado con una placa real (D-024). Hasta entonces, el cliente trae la suya y OpskrOn no la revende, o la vende con la comprobación hecha en una unidad de cada modelo.
 * **Entidad jurídica.** No existe todavía. Nadie puede firmar un contrato de venta ni de alquiler con OpskrOn hasta que exista.
 
+## 9. Regla de propuesta dual (decisión del propietario, 19-12-2026)
+
+OpskrOn ofrece las dos cosas, venta y alquiler, y en cada negociación propone primero la opción que deja más valor ajustado al riesgo y después la otra como alternativa. El propietario aclara que no se decide solo por ganancia: pesan también la seguridad de la empresa, la logística y las finanzas. Esta sección fija cómo se decide. Los porcentajes de riesgo son supuestos (NV) hasta tener historial propio.
+
+**Valor ajustado de una opción a 36 meses.** `contribución neta − pérdida esperada por impago − coste del capital inmovilizado − coste logístico esperado`. La contribución neta es lo que ingresa OpskrOn menos lo que cuesta la compra, el soporte, el envío y la reserva de avería (las fórmulas de la sección 4). La pérdida esperada por impago es la probabilidad de impago por la exposición pendiente. El coste del capital ya va dentro de la cuota del alquiler, así que solo se resta en la venta financiada.
+
+**Ejemplo con una tableta (NV en probabilidades).** Venta al contado: 390 menos 300 de coste son 90 euros, sin capital inmovilizado y sin riesgo de cobro. Alquiler a 24 meses: la cuota de 26 euros deja 132 euros después de financiación, reserva y soporte; con una probabilidad supuesta del 4 % de impago sobre una exposición media de 150 euros, la pérdida esperada es de 6 euros y el valor ajustado queda en 126. Con esos supuestos el alquiler va primero y la venta se ofrece como alternativa. Si el cliente es más arriesgado, por ejemplo un 15 % de probabilidad, la pérdida esperada sube a 22,50 y el valor ajustado a 109,50; sigue por encima de la venta, pero con menos margen, y el límite de capital decide.
+
+**Puertas que mandan sobre el valor.** Si alguna se cumple, la opción afectada no se propone primero aunque rinda más:
+1. El capital inmovilizado en equipos alquilados ya llegó al límite de doce meses de ingreso recurrente (sección 4.4): se propone primero la venta o la compra con plan de servicio.
+2. No hay solvencia comprobable del cliente, o es una persona sin actividad acreditada: se propone venta al contado o prepago, no alquiler.
+3. No existe la entidad jurídica o el contrato de alquiler y custodia revisado por el abogado: no se ofrece alquiler.
+4. El modelo de equipo no se probó con una placa real: no se vende ni se alquila ese modelo, el cliente trae el suyo (sección 8).
+5. El destino exige envío al extranjero (por ejemplo Colombia): no se envía hardware, se usa la provisión remota y el cliente compra el equipo en su país.
+6. El cliente es consumidor: se aplican las normas de consumo (información completa, desistimiento y garantía legal) y el orden de la propuesta no puede ocultar la opción más barata. Ambas opciones se muestran en la misma oferta con el coste total a 36 meses de cada una, como en el ejemplo de 5 sedes de la sección 4.5 (NV, lo confirma el abogado).
+
+**Seguridad empresarial.** El alquiler mantiene el equipo, las claves y la revocación bajo control de OpskrOn, retiene al cliente por la permanencia y concentra el riesgo de pérdida y de impago. La venta transfiere el riesgo y el equipo, y libera capital, pero no deja control sobre el aparato. Por eso, a igual valor ajustado, se propone primero el alquiler si el límite de capital lo permite y la venta si el cliente no ofrece garantías.
+
+**Qué hace falta para aplicarla.** Un historial propio de impagos y averías para sustituir los supuestos, una política de crédito (qué documentos se piden al cliente), el contrato de alquiler revisado y la hoja de cálculo de oferta con las dos opciones. La calculadora del sitio ya muestra compra y alquiler; falta añadirle el orden de propuesta y las puertas, y eso es trabajo interno, no un texto público.
+
 ## Qué sigue sin respuesta del propietario
 
 1. Confirmar márgenes (150 % y 30 %), permanencias (24 y 36 meses), el 25 % de margen del alquiler y el valor de rescate, o cambiarlos en `sitio/src/datos/hardware.json`.
-2. Decidir si se ofrece la opción de compra al valor de rescate y la compra con plan de servicio (recomendaciones 3 y 4).
+2. Decidir si se ofrece la opción de compra al valor de rescate y la compra con plan de servicio (recomendaciones 3 y 4). Resuelto en parte el 19-12-2026: se ofrecen venta y alquiler en toda negociación, con la regla de la sección 9.
 3. Decidir el límite de capital en alquiler y la vía de financiación (renting bancario).
 4. Decidir si se vende o no la tableta mientras no se haya probado un modelo con una placa real.
 5. Elegir gestoría y confirmar el tratamiento fiscal de la venta, del alquiler y del prepago.

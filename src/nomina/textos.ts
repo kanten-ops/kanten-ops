@@ -54,10 +54,13 @@ export const CAMPOS_FIJOS: { campo: string; titulo: string }[] = [
   { campo: "periodo", titulo: "Periodo (etiqueta)" },
   { campo: "periodo_desde", titulo: "Periodo, desde" },
   { campo: "periodo_hasta", titulo: "Periodo, hasta" },
+  { campo: "periodo_anio", titulo: "Periodo, año" },
+  { campo: "periodo_mes", titulo: "Periodo, mes" },
 ];
 
 export const ORIGEN_PERFIL: Record<string, string> = {
-  generico: "Genérico", a3innuva: "a3innuva Nómina", a3nom: "A3Nom", sage: "Sage", contasol: "ContaSol", otro: "Otro",
+  generico: "Genérico", a3innuva: "a3innuva Nómina", a3nom: "A3Nom", sage: "Sage", contasol: "ContaSol", nominasol: "NominaSOL",
+  holded: "Holded", factorial: "Factorial", sesame: "Sesame", plantilla_gestoria: "Plantilla de la gestoría", otro: "Otro",
 };
 
 /** Minutos como «8 h 05 min». */

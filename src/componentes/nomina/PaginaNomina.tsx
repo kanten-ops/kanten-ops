@@ -13,7 +13,7 @@ import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { sumarDias } from "@/lib/tiempo";
 import { nomina } from "@/nomina/api-nomina";
-import { descargar, generarArchivo, sha256Hex } from "@/nomina/exportar";
+import { descargar, generarArchivo, problemasDelPerfil, sha256Hex } from "@/nomina/exportar";
 import { CATEGORIA_AUSENCIA } from "@/lib/textos-planificacion";
 import { ENLACE_PENDIENTE, ETIQUETA_PENDIENTE, fechaCorta, horasMin } from "@/nomina/textos";
 import type { ConfigNomina, EnvioGestoria, InformeNomina, LineaInforme, PerfilExport, PeriodoNomina, Validacion } from "@/nomina/tipos";
@@ -287,7 +287,13 @@ function ExportarPerfil({ perfiles, inf, cfg, periodoId, onEnvio, onError, dialo
   async function bajar(ext: "xlsx" | "csv") {
     if (!elegido || !inf) return;
     setOcupado(true);
-    try { descargar(await generarArchivo(elegido, inf, ext)); } catch (e) { onError((e as Error).message); }
+    try {
+      const prob = problemasDelPerfil(elegido);
+      if (prob.length > 0) { onError(prob.join(" ")); setOcupado(false); return; }
+      const a = await generarArchivo(elegido, inf, ext);
+      descargar(a);
+      if (a.sustituidos) onError(`Atención: ${a.sustituidos} carácter(es) no caben en Latin-1 y salieron como «?». Revisa el archivo o cambia la codificación del perfil.`);
+    } catch (e) { onError((e as Error).message); }
     setOcupado(false);
   }
   if (perfiles.length === 0) return <p className="suave">Cargando perfiles…</p>;
@@ -321,6 +327,8 @@ function DialogoEnvio({ perfil, inf, destinoInicial, periodoId, onCerrar, onHech
     e.preventDefault();
     setOcupado(true);
     try {
+      const prob = problemasDelPerfil(perfil);
+      if (prob.length > 0) throw new Error(prob.join(" "));
       const a = await generarArchivo(perfil, inf, ext);
       const huella = await sha256Hex(a.bytes);
       const r = await nomina.registrarEnvio(cliente, { periodo: periodoId, perfil: perfil.id, formato: ext, destinatario: destino.trim() || null, nombre: a.nombre, sha256: huella, filas: a.filas });

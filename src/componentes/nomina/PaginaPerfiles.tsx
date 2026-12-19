@@ -1,14 +1,15 @@
 "use client";
 
 // Perfiles de exportación a la gestoría: columnas, códigos de concepto, separador y decimal editables
-// por empresa. Los perfiles de a3innuva, A3Nom, Sage y ContaSol son plantillas sin verificar: OpskrOn
-// no conoce todavía su formato de importación real y no lo inventa.
+// por empresa. Los perfiles de programas concretos son plantillas sin verificar: ningún fabricante publica el diseño
+// de su archivo de importación y OpskrOn no lo inventa (usa el asistente con un archivo de ejemplo de la gestoría).
 import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";
 import { IcoMas } from "@/componentes/Iconos";
 import Aviso from "@/componentes/ui/Aviso";
 import Dialogo from "@/componentes/ui/Dialogo";
 import ModuloNoContratado from "@/componentes/ui/ModuloNoContratado";
+import AsistenteFormato from "@/componentes/nomina/AsistenteFormato";
 import { useCargaDiferida } from "@/lib/efectos";
 import { useSesionLista } from "@/lib/sesion";
 import { nomina } from "@/nomina/api-nomina";
@@ -21,6 +22,7 @@ export default function PaginaPerfiles() {
   const { cliente, perfil } = useSesionLista();
   const [lista, setLista] = useState<PerfilExport[] | null>(null);
   const [edit, setEdit] = useState<Partial<PerfilExport> | null>(null);
+  const [asistente, setAsistente] = useState(false);
   const [error, setError] = useState("");
   const cargar = useCallback(async () => { try { setLista(await nomina.perfiles(cliente)); setError(""); } catch (e) { setError((e as Error).message); } }, [cliente]);
   useCargaDiferida(cargar);
@@ -30,6 +32,7 @@ export default function PaginaPerfiles() {
     <>
       <div className="cabecera-pagina"><h1>Perfiles de exportación</h1><div className="espacio" />
         <Link className="btn" href="/consola/nomina">Volver a Nómina</Link>
+        <button className="btn" onClick={() => setAsistente(true)} data-testid="abrir-asistente-formato">Asistente de formato</button>
         <button className="btn btn-primario" onClick={() => setEdit({ nombre: "", plantilla_origen: "otro", formato: "ambos", separador: ";", decimal_sep: ",", codificacion: "utf-8-bom", con_cabecera: true, filas: "por_empleado", columnas_fijas: [{ campo: "codigo_empleado", titulo: "Código" }, { campo: "nombre", titulo: "Nombre" }], conceptos: [{ campo: "trabajadas", titulo: "Horas trabajadas", codigo: "", formato: "horas_decimal" }], titulos_largo: { concepto: "Código concepto", descripcion: "Concepto", cantidad: "Cantidad" }, verificado: false, notas: null, activo: true })}><IcoMas width={16} height={16} /> Nuevo perfil</button></div>
       <p className="suave">Cada gestoría pide sus columnas. Los dos perfiles genéricos funcionan sin saber nada del programa que use; las plantillas de programas concretos están sin verificar y se ajustan a mano.</p>
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
@@ -54,6 +57,7 @@ export default function PaginaPerfiles() {
                 <button className="btn btn-s btn-peligro" onClick={() => void nomina.borrarPerfil(cliente, p.id).then(cargar).catch((e: Error) => setError(e.message))}>Borrar</button></td></tr>
           ))}</tbody></table>
       )}
+      {asistente ? <AsistenteFormato onCerrar={() => setAsistente(false)} onGuardado={async () => { setAsistente(false); await cargar(); }} /> : null}
       {edit ? <DialogoPerfil perfil={edit} onCerrar={() => setEdit(null)} onGuardado={async () => { setEdit(null); await cargar(); }} /> : null}
     </>
   );
@@ -84,7 +88,7 @@ function DialogoPerfil({ perfil, onCerrar, onGuardado }: { perfil: Partial<Perfi
           <div className="campo"><label htmlFor="pf-l">Disposición</label><select id="pf-l" value={p.filas} onChange={(e) => setP({ ...p, filas: e.target.value as PerfilExport["filas"] })}><option value="por_empleado">Una fila por persona, una columna por concepto</option><option value="por_concepto">Una fila por persona y concepto (código y cantidad)</option></select></div>
           <div className="campo"><label htmlFor="pf-s">Separador del CSV</label><select id="pf-s" value={p.separador} onChange={(e) => setP({ ...p, separador: e.target.value as PerfilExport["separador"] })}><option value=";">Punto y coma</option><option value=",">Coma</option><option value={"\t"}>Tabulador</option><option value="|">Barra vertical</option></select></div>
           <div className="campo"><label htmlFor="pf-d">Decimal del CSV</label><select id="pf-d" value={p.decimal_sep} onChange={(e) => setP({ ...p, decimal_sep: e.target.value as "," | "." })}><option value=",">Coma (1,5)</option><option value=".">Punto (1.5)</option></select></div>
-          <div className="campo"><label htmlFor="pf-c">Codificación del CSV</label><select id="pf-c" value={p.codificacion} onChange={(e) => setP({ ...p, codificacion: e.target.value as PerfilExport["codificacion"] })}><option value="utf-8-bom">UTF-8 con marca (Excel en español)</option><option value="utf-8">UTF-8</option></select></div>
+          <div className="campo"><label htmlFor="pf-c">Codificación del CSV</label><select id="pf-c" value={p.codificacion} onChange={(e) => setP({ ...p, codificacion: e.target.value as PerfilExport["codificacion"] })}><option value="utf-8-bom">UTF-8 con marca (Excel en español)</option><option value="utf-8">UTF-8</option><option value="latin1">Latin-1 (programas antiguos)</option></select></div>
           <label className="fila" style={{ alignSelf: "end" }}><input type="checkbox" checked={p.con_cabecera ?? true} onChange={(e) => setP({ ...p, con_cabecera: e.target.checked })} /> Primera fila con los títulos</label>
         </div>
         <fieldset className="pila-s" style={{ border: 0, padding: 0, margin: 0 }}><legend className="etiqueta">Columnas de identificación</legend>

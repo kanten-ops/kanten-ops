@@ -3,7 +3,9 @@
 // está «cableado»: lo que cambia entre a3innuva, A3Nom, Sage o ContaSol son las columnas, los códigos
 // de concepto y el separador del perfil, que la empresa edita.
 import { escribirXlsx, type FormatoColumna } from "../lib/xlsx.ts";
-import type { Concepto, FormatoCantidad, InformeNomina, LineaInforme, PerfilExport } from "./tipos.ts";
+import { codificarTexto } from "./formatos/codificacion.ts";
+import { formatearFecha, partesFecha } from "./formatos/fechas.ts";
+import type { ColumnaPlantilla, Concepto, FormatoCantidad, InformeNomina, LineaInforme, PerfilExport } from "./tipos.ts";
 
 export type Celda = string | number | null;
 export interface Tabla {
@@ -50,18 +52,20 @@ function hhmm(min: number): string {
   return `${s}${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
 }
 
-/** Valor de una celda de cantidad según el formato del concepto. */
-export function formatearCantidad(valor: number, unidad: "min" | "num", formato: FormatoCantidad): number | string {
-  if (unidad === "num") return Math.round(valor * 100) / 100;
+/** Valor de una celda de cantidad según el formato del concepto. `decimales` redondea a ese número de decimales (por defecto 2). */
+export function formatearCantidad(valor: number, unidad: "min" | "num", formato: FormatoCantidad, decimales = 2): number | string {
+  const k = 10 ** decimales;
+  const redondear = (x: number) => Math.round(x * k) / k;
+  if (unidad === "num") return redondear(valor);
   switch (formato) {
     case "horas_hhmm": return hhmm(valor);
     case "minutos": return Math.round(valor);
-    case "numero": return Math.round(valor * 100) / 100;
-    default: return Math.round((valor / 60) * 100) / 100;
+    case "numero": return redondear(valor);
+    default: return redondear(valor / 60);
   }
 }
 
-function fija(l: LineaInforme, campo: string, inf: InformeNomina): Celda {
+function fija(l: LineaInforme, campo: string, inf: InformeNomina, ff: PerfilExport["fecha_formato"]): Celda {
   switch (campo) {
     case "codigo_empleado": return l.variables.ficha.codigo_empleado;
     case "nombre": return l.nombre;
@@ -69,8 +73,10 @@ function fija(l: LineaInforme, campo: string, inf: InformeNomina): Celda {
     case "sede": return l.sede;
     case "worker_ref": return l.worker_ref;
     case "periodo": return inf.periodo.etiqueta;
-    case "periodo_desde": return inf.periodo.desde;
-    case "periodo_hasta": return inf.periodo.hasta;
+    case "periodo_desde": return formatearFecha(inf.periodo.desde, ff);
+    case "periodo_hasta": return formatearFecha(inf.periodo.hasta, ff);
+    case "periodo_anio": return partesFecha(inf.periodo.desde).a;
+    case "periodo_mes": return partesFecha(inf.periodo.desde).m;
     default: return null;
   }
 }
@@ -84,50 +90,114 @@ function celdaTexto(c: Celda): Celda {
   return typeof c === "string" ? textoSeguro(c) : c;
 }
 
-/** Construye la tabla del perfil: una fila por empleado, o una por empleado y concepto (formato largo). */
-export function construirTabla(perfil: PerfilExport, inf: InformeNomina): Tabla {
-  const fijas = perfil.columnas_fijas;
+/** Plantilla de columnas equivalente a los ajustes clásicos del perfil (fijas y después conceptos, o el formato largo). */
+export function columnasPorDefecto(perfil: PerfilExport): ColumnaPlantilla[] {
+  const fijas: ColumnaPlantilla[] = perfil.columnas_fijas.map((f) =>
+    f.campo.startsWith("const:") ? { tipo: "const", valor: f.campo.slice(6), titulo: f.titulo } : { tipo: "fija", campo: f.campo, titulo: f.titulo });
   if (perfil.filas === "por_concepto") {
     const t = perfil.titulos_largo;
-    const cabecera = [...fijas.map((f) => f.titulo), t.concepto ?? "Código concepto", t.descripcion ?? "Concepto", t.cantidad ?? "Cantidad"];
-    const filas: Celda[][] = [];
-    for (const l of inf.lineas) {
-      for (const c of perfil.conceptos) {
-        const { valor, unidad } = cantidadCampo(l, c.campo);
-        if (valor === 0) continue;
-        filas.push([...fijas.map((f) => celdaTexto(fija(l, f.campo, inf))), c.codigo ?? "", c.titulo,
-          formatearCantidad(valor, unidad, c.formato ?? "horas_decimal")]);
-      }
-    }
-    return { cabecera, filas, formatos: [...fijas.map(() => "texto" as const), "texto", "texto", "numero"] };
+    return [...fijas,
+      { tipo: "largo", campo: "codigo", titulo: t.concepto ?? "Código concepto" },
+      { tipo: "largo", campo: "descripcion", titulo: t.descripcion ?? "Concepto" },
+      { tipo: "largo", campo: "cantidad", titulo: t.cantidad ?? "Cantidad" }];
   }
-  const cabecera = [...fijas.map((f) => f.titulo), ...perfil.conceptos.map((c: Concepto) => c.titulo)];
-  const filas = inf.lineas.map((l) => [
-    ...fijas.map((f) => celdaTexto(fija(l, f.campo, inf))),
-    ...perfil.conceptos.map((c) => {
-      const { valor, unidad } = cantidadCampo(l, c.campo);
-      return formatearCantidad(valor, unidad, c.formato ?? "horas_decimal");
-    }),
-  ]);
-  return { cabecera, filas, formatos: [...fijas.map(() => "texto" as const), ...perfil.conceptos.map((c) => c.formato ?? "horas_decimal")] };
+  return [...fijas, ...perfil.conceptos.map((c: Concepto): ColumnaPlantilla => ({ tipo: "concepto", campo: c.campo, titulo: c.titulo, formato: c.formato ?? "horas_decimal" }))];
 }
 
-function citar(s: string, sep: string): string {
+/** Problemas que impiden o ensucian una exportación con este perfil: se muestran antes de descargar. */
+export function problemasDelPerfil(perfil: PerfilExport): string[] {
+  const p: string[] = [];
+  const cols = perfil.columnas ?? columnasPorDefecto(perfil);
+  if (cols.length === 0) p.push("El perfil no tiene ninguna columna.");
+  if (perfil.filas === "por_concepto") {
+    if (perfil.conceptos.length === 0) p.push("El perfil no tiene conceptos que exportar.");
+    if (cols.some((c) => c.tipo === "concepto")) p.push("En «una fila por persona y concepto» no caben columnas de tipo concepto.");
+    const sinCodigo = perfil.conceptos.filter((c) => !(c.codigo ?? "").trim());
+    if (cols.some((c) => c.tipo === "largo" && c.campo === "codigo") && sinCodigo.length > 0) {
+      p.push(`Faltan los códigos de concepto de: ${sinCodigo.map((c) => c.titulo).join(", ")}.`);
+    }
+  } else if (cols.some((c) => c.tipo === "largo")) {
+    p.push("En «una fila por persona» no caben columnas de tipo código, descripción o cantidad de concepto.");
+  }
+  if (perfil.comillas === "nunca" && perfil.separador === ",") p.push("Con la coma como separador no conviene quitar las comillas: un texto con coma rompería la fila.");
+  return p;
+}
+
+/** Construye la tabla del perfil: una fila por empleado, o una por empleado y concepto (formato largo). */
+export function construirTabla(perfil: PerfilExport, inf: InformeNomina): Tabla {
+  const cols = perfil.columnas ?? columnasPorDefecto(perfil);
+  const ff = perfil.fecha_formato ?? "iso";
+  const dec = perfil.decimales ?? 2;
+  const largo = perfil.filas === "por_concepto";
+  const cabecera = cols.map((c) => c.titulo);
+  const formatoDe = (c: ColumnaPlantilla): Tabla["formatos"][number] =>
+    c.tipo === "concepto" ? (c.formato ?? "horas_decimal") : c.tipo === "largo" && c.campo === "cantidad" ? "numero" : "texto";
+  const formatos = cols.map(formatoDe);
+  const filas: Celda[][] = [];
+  const texto = (c: ColumnaPlantilla, l: LineaInforme): Celda =>
+    c.tipo === "fija" ? celdaTexto(fija(l, c.campo, inf, ff)) : c.tipo === "const" ? celdaTexto(c.valor) : null;
+  if (largo) {
+    for (const l of inf.lineas) {
+      for (const k of perfil.conceptos) {
+        const { valor, unidad } = cantidadCampo(l, k.campo);
+        if (valor === 0) continue;
+        filas.push(cols.map((c) => {
+          if (c.tipo !== "largo") return texto(c, l);
+          if (c.campo === "codigo") return k.codigo ?? "";
+          if (c.campo === "descripcion") return k.titulo;
+          return formatearCantidad(valor, unidad, k.formato ?? c.formato ?? "horas_decimal", dec);
+        }));
+      }
+    }
+    return { cabecera, filas, formatos };
+  }
+  for (const l of inf.lineas) {
+    filas.push(cols.map((c) => {
+      if (c.tipo !== "concepto") return texto(c, l);
+      const { valor, unidad } = cantidadCampo(l, c.campo);
+      return formatearCantidad(valor, unidad, c.formato ?? "horas_decimal", dec);
+    }));
+  }
+  if (perfil.fila_totales && filas.length > 0) {
+    // El total se suma sobre el valor sin redondear de cada persona y se redondea una sola vez, como la suma de la base.
+    const primeraTexto = cols.findIndex((c) => c.tipo !== "concepto");
+    filas.push(cols.map((c, i) => {
+      if (c.tipo !== "concepto") return i === primeraTexto ? "Total" : null;
+      let suma = 0;
+      let unidad: "min" | "num" = "num";
+      for (const l of inf.lineas) { const r = cantidadCampo(l, c.campo); suma += r.valor; unidad = r.unidad; }
+      return formatearCantidad(suma, unidad, c.formato ?? "horas_decimal", dec);
+    }));
+  }
+  return { cabecera, filas, formatos };
+}
+
+/** Texto de una celda para el CSV, con el separador, el decimal y las comillas del perfil. */
+function celdaCsv(c: Celda, perfil: Pick<PerfilExport, "separador" | "decimal_sep" | "decimales" | "comillas">, formato?: Tabla["formatos"][number]): string {
+  const sep = perfil.separador;
+  if (c === null) return "";
+  if (typeof c === "number") {
+    const t = perfil.decimales === undefined || formato === "minutos" ? String(c) : c.toFixed(perfil.decimales);
+    return perfil.decimal_sep === "," ? t.replace(".", ",") : t;
+  }
+  return citar(c, sep, perfil.comillas ?? "cuando_necesario");
+}
+
+function citar(s: string, sep: string, modo: "cuando_necesario" | "siempre" | "nunca" = "cuando_necesario"): string {
+  if (modo === "siempre") return `"${s.replace(/"/g, '""')}"`;
+  if (modo === "nunca") return s.split(sep).join(" ").replace(/["\r\n]+/g, " ");
   return s.includes(sep) || /["\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/** CSV con el separador y el decimal del perfil, saltos CRLF y, si se pide, marca de orden de bytes UTF-8. */
-export function aCsv(t: Tabla, perfil: Pick<PerfilExport, "separador" | "decimal_sep" | "codificacion" | "con_cabecera">): string {
+/** CSV con el separador y el decimal del perfil y, si se pide, marca de orden de bytes UTF-8. Latin-1 se codifica en `generarArchivo`. */
+export function aCsv(t: Tabla, perfil: Pick<PerfilExport, "separador" | "decimal_sep" | "codificacion" | "con_cabecera"> &
+  Partial<Pick<PerfilExport, "fin_linea" | "comillas" | "decimales">>): string {
   const sep = perfil.separador;
-  const texto = (c: Celda): string => {
-    if (c === null) return "";
-    if (typeof c === "number") return perfil.decimal_sep === "," ? String(c).replace(".", ",") : String(c);
-    return citar(c, sep);
-  };
+  const eol = perfil.fin_linea === "lf" ? "\n" : "\r\n";
   const lineas: string[] = [];
-  if (perfil.con_cabecera) lineas.push(t.cabecera.map((c) => citar(c, sep)).join(sep));
-  for (const f of t.filas) lineas.push(f.map(texto).join(sep));
-  return (perfil.codificacion === "utf-8-bom" ? "\uFEFF" : "") + lineas.join("\r\n") + "\r\n";
+  if (perfil.con_cabecera) lineas.push(t.cabecera.map((c) => citar(c, sep, perfil.comillas)).join(sep));
+  for (const f of t.filas) lineas.push(f.map((c, i) => celdaCsv(c, perfil, t.formatos[i])).join(sep));
+  return (perfil.codificacion === "utf-8-bom" ? "\uFEFF" : "") + lineas.join(eol) + eol;
 }
 
 /** Excel con una hoja. Los números son números (no texto), con dos decimales cuando hace falta. */
@@ -150,13 +220,18 @@ export function nombreArchivo(inf: InformeNomina, perfil: Pick<PerfilExport, "no
   return `nomina_${inf.periodo.desde}_${inf.periodo.hasta}_${limpio(perfil.nombre) || "perfil"}${inf.provisional ? "_provisional" : ""}.${ext}`;
 }
 
-export interface Archivo { nombre: string; bytes: Uint8Array; mime: string; filas: number }
+export interface Archivo { nombre: string; bytes: Uint8Array; mime: string; filas: number; sustituidos?: number }
 
 /** Genera el archivo del perfil en el formato pedido. */
 export async function generarArchivo(perfil: PerfilExport, inf: InformeNomina, ext: "xlsx" | "csv"): Promise<Archivo> {
   const t = construirTabla(perfil, inf);
   if (ext === "csv") {
-    return { nombre: nombreArchivo(inf, perfil, "csv"), bytes: new TextEncoder().encode(aCsv(t, perfil)), mime: "text/csv;charset=utf-8", filas: t.filas.length };
+    const texto = aCsv(t, perfil);
+    const c = perfil.codificacion === "latin1" ? codificarTexto(texto, "latin1") : { bytes: new TextEncoder().encode(texto), sustituidos: 0 };
+    return {
+      nombre: nombreArchivo(inf, perfil, "csv"), bytes: c.bytes, filas: t.filas.length, sustituidos: c.sustituidos,
+      mime: `text/csv;charset=${perfil.codificacion === "latin1" ? "iso-8859-1" : "utf-8"}`,
+    };
   }
   return {
     nombre: nombreArchivo(inf, perfil, "xlsx"), bytes: await aXlsx(t, perfil, perfil.nombre),

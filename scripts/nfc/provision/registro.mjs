@@ -7,7 +7,7 @@ import { dirname } from "node:path";
 export const VERSION_DEL_REGISTRO = 1;
 
 /** Campos que se admiten en una línea del registro. Lo que no esté aquí se descarta, de modo que un descuido no pueda colar un secreto. */
-const CAMPOS = ["orden", "resultado", "codigo", "mensaje", "uid", "epoca", "epoca_anterior", "version_clave", "contador_verificacion", "url_plantilla", "lector", "lote", "operario", "pasos", "simulado"];
+const CAMPOS = ["orden", "resultado", "codigo", "mensaje", "uid", "epoca", "epoca_anterior", "version_clave", "contador_verificacion", "url_plantilla", "lector", "lote", "operario", "pasos", "simulado", "modo", "concesion"];
 
 /**
  * Añade una línea al registro.

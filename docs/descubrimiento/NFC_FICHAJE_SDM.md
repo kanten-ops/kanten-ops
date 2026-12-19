@@ -115,4 +115,50 @@ Nada de esto se probó con una NTAG 424 DNA ni con un lector físico. Cada punto
 6. **Respuesta vacía de un lector que pierde la etiqueta.** Algunos lectores devuelven una respuesta vacía en lugar de un error. Se trata igual que una retirada. Se vio con el lector virtual; con uno real puede ser distinto.
 7. **Lectura de 256 bytes con una sola orden ISO.** Se asume que el lector admite una respuesta de 256 bytes (Le a cero). Si no, la lectura de verificación falla con un mensaje de lectura y hay que partirla.
 8. **No se hace**: UID aleatorio y modo LRP (irreversibles, decisión aparte), comprobación de la firma de originalidad, actualización del contenedor de capacidades.
-9. **Dónde vive la clave maestra durante la provisión.** El diseño de producción (`provision.ts`) pide al servidor las claves de cada etiqueta y la maestra no sale de él. Esta herramienta la lee del entorno del ordenador de provisión, como pidió el propietario. Quién la entrega y por qué canal es una decisión suya pendiente, y la interfaz de `fuente-claves.mjs` permite sustituirla por una fuente que pida las claves al servicio de confianza.
+9. **Dónde vive la clave maestra durante la provisión.** El diseño de producción (`provision.ts`) pide al servidor las claves de cada etiqueta y la maestra no sale de él. El modo local de esta herramienta la lee del entorno del ordenador de provisión, como pidió el propietario. Quién la entrega y por qué canal es una decisión suya pendiente. La sustitución por una fuente que pide las claves al servidor se construyó el 19-12-2026 como modo remoto (sección 8): con él, la clave maestra del cliente no pasa por ningún ordenador de provisión.
+
+## 8. Provisión remota (19-12-2026, D-109)
+
+Esta sección es la nota de descubrimiento previa a construir el modo remoto de la herramienta de provisión: el instalador de cualquier país prepara las etiquetas con su lector y su ordenador, y el servidor le da las claves de cada etiqueta sin que la clave maestra del cliente salga de él. La motivó que OpskrOn vende también en Colombia y no enviará hardware al extranjero por su coste, y que la clave maestra no debe entregarse a ningún ordenador de provisión.
+
+### 8.1 Qué había ya y se reutilizó
+
+| Existente | Uso |
+|---|---|
+| `dispositivos.k_placa`, `k_meta`, `maestra`, `asegurar_maestra`, `importar_maestra` y la clave de envoltura `ops.kek_sdm` (migración 20261201000100) | La derivación ops-sdm-v1 y la clave maestra envuelta por empresa. No se tocó. |
+| `dispositivos.verificar_sdm` | El servidor comprueba con él el mensaje que emite la etiqueta antes de activarla. |
+| `dispositivos.borde_provision_claves` y `borde_provision_confirmar` (1.3) | La ruta anterior: entrega las diez claves de una vez a un administrador con segundo factor, sin límite de ritmo ni concesión. Se deja como está y se anota su retirada como pendiente. |
+| `fich.borde_registrar_etiqueta` (20270120000100) | Su alta se extrajo a una función núcleo (`fich.registrar_etiqueta_nucleo`) que ahora comparten las dos rutas. Sus tres comprobaciones previas no cambiaron. |
+| `ledger.registrar_auditoria` y `ledger.seudonimo_autor` | La cadena de auditoría y la seudonimización de quien actúa. |
+| `acceso.factores_de`, `acceso.sesion_id` y el rol `ops_borde` | El segundo factor de la sesión y el rol de confianza que ya usa `fichaje-nfc`. |
+| La función de borde `fichaje-nfc` | Ahora atiende también `/provision/*`. |
+| `scripts/nfc/provision/` (sección 7) | La secuencia de provisión, la etiqueta simulada y el registro sin claves. El modo remoto añade la fuente de claves y el cliente del servidor. |
+
+### 8.2 Candidatos y decisión
+
+* **Supabase Auth con segundo factor** (el de la plataforma): se adopta para la identidad y la sesión del instalador. No se escribe un sistema de sesión propio.
+* **Un rol nuevo de instalador en `core.rol`**: se descartó. Habría obligado a tocar las políticas de todas las tablas que enumeran roles. Se construyó en su lugar una habilitación temporal por cuenta (`dispositivos.habilitacion_instalador`), con caducidad y revocación, que además permite dar el permiso solo por el tiempo de una instalación.
+* **Servicios de gestión de claves en la nube o módulos de seguridad físicos**: no se evaluaron para esto [NV]. La clave maestra por empresa ya está envuelta con una clave que solo existe en el entorno de la función de borde, y el requisito es que no salga de ahí. Un módulo de seguridad dedicado sería una mejora posterior y no cambia la interfaz entre herramienta y servidor.
+* **Servicios comerciales de personalización de etiquetas** (los que graban claves y direcciones antes de enviar las etiquetas): no se leyeron sus condiciones [NV]. No resuelven el caso de partida, que es no enviar hardware.
+
+Decisión: **construir** el protocolo y las tablas con piezas del propio repositorio. No se incorpora código de terceros ni dependencias nuevas. La licencia de lo ya usado es la de la sección 2.
+
+### 8.3 Protocolo
+
+1. La herramienta inicia sesión (contraseña y segundo factor de la plataforma) y lee el UID de la etiqueta apoyada.
+2. `POST /provision/solicitar` con el UID y el destino (placa de una sede o tarjeta de una persona). El servidor comprueba cuenta, rol o habilitación, segundo factor reciente, módulo contratado y límites; registra la etiqueta en provisión; decide la época y la dirección; y devuelve una concesión de diez minutos atada a la cuenta, a la sesión y al UID, con los ajustes que hay que grabar. No lleva claves.
+3. `POST /provision/claves` por etapa («anteriores» solo al reprovisionar, «nuevas»). El servidor comprueba que la concesión es de esa cuenta y esa sesión, que no caducó y que el UID coincide, entrega las cinco claves y marca la etapa como entregada. No hay segunda entrega.
+4. La herramienta graba, y `POST /provision/verificar` comprueba el mensaje de la etiqueta con las claves nuevas sin activarla. `POST /provision/cerrar` la activa. `POST /provision/anular` cierra la concesión si algo falla.
+5. Todo rechazo queda en una tabla de solo inserción y el primero de cada ráfaga también en la cadena de auditoría. Ninguna clave se guarda en ninguna tabla ni en la auditoría.
+
+### 8.4 Qué se comprobó y con qué
+
+Los números figuran en D-109. Se comprobó con pgTAP contra la base real (reglas, aislamiento entre dos empresas, inmutabilidad y ausencia de claves en cualquier tabla), con pruebas de la función de borde y de la herramienta contra un doble del servidor, y con un recorrido que usa la herramienta real, la base real con todas las migraciones y la lógica de `fichaje-nfc` en un servidor local, sobre etiquetas simuladas a nivel de órdenes del chip.
+
+### 8.5 Lo que no se comprobó
+
+* Ninguna NTAG 424 DNA ni lector físico: todo lo de la sección 7.6 sigue vigente.
+* La función de borde ejecutada bajo Deno en Supabase con una sesión real de Auth. Los recorridos usan un Auth simulado y la misma lógica ejecutada en Node.
+* El comportamiento de los límites con volumen real y la pregunta de contraseña en una terminal interactiva real.
+* No hubo revisión independiente del diseño.
+* El dominio grabado en las etiquetas: mientras no se defina `OPS_NFC_URL_BASE` el servidor usa la dirección de ensayo, que no abre ninguna página. Qué dominio se graba es una decisión del propietario y no se debe grabar ninguna etiqueta de producción sin fijarla.

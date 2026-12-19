@@ -1,0 +1,5 @@
+﻿Código empleado;Nombre;Centro de coste;Sede;Horas trabajadas;Horas ordinarias;Horas extra;Horas extra a pagar;Horas extra a recuperar;Horas nocturnas;Horas festivas;Días trabajados;Retraso (min);Descuento por retraso (min);Vacaciones (días);Permiso retribuido (días);Asuntos propios (días);Ausencia justificada (días);Baja (días)
+E-001;Ana Prueba Rubio;CC-10;Sede de ejemplo;160,08;158;2,08;2,08;0;8;6;21;20;20;2;0;0;0;0
+E-002;Íñigo Muñoz-Peña;CC-10;Sede de ejemplo;120;120;0;0;0;0;0;18;0;0;0,5;0;0;0;1,5
+E-003;"Pérez, Ana (""Nuria"")";CC-10;Sede de ejemplo;79,92;79,33;0,58;0,58;0;1,5;0,75;12;0;0;0;0;0;0;0
+Total;;;;360;357,33;2,67;2,67;0;9,5;6,75;51;20;20;2,5;0;0;0;1,5

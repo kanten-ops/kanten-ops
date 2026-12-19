@@ -2,7 +2,7 @@
 
 Esta carpeta contiene el programa que prepara una placa o una tarjeta NFC para fichar con OpskrOn. Preparar una etiqueta significa dos cosas: grabarle las cinco claves propias de esa etiqueta, que salen de la clave maestra del cliente, y activar el mensaje que cambia en cada toque y que el servidor sabe comprobar. Una etiqueta sin preparar no ficha. Una etiqueta preparada con las claves de otro cliente tampoco.
 
-Lo escribe y lo mantiene el equipo de OpskrOn. Quien instala no necesita saber de criptografía: necesita un ordenador, un lector USB, las etiquetas y la clave maestra del cliente. Esta guía explica qué hacer y qué significa cada mensaje.
+Lo escribe y lo mantiene el equipo de OpskrOn. Quien instala no necesita saber de criptografía. La herramienta tiene dos modos. En el **modo remoto** (`--remoto`), que es el que se usa con clientes de cualquier país, el instalador compra las etiquetas donde esté, inicia sesión como instalador autorizado de la empresa y el servidor le entrega las claves de cada etiqueta, una por una. La clave maestra del cliente no sale nunca del servidor y no existe en el ordenador del instalador. En el **modo local**, que es el de siempre, quien instala tiene la clave maestra del cliente en la memoria del programa mientras trabaja. Esta guía explica los dos modos, qué hacer y qué significa cada mensaje. El procedimiento remoto está en la sección «Provisión remota» y el local en «Preparar una etiqueta real».
 
 ## Lo que está comprobado y lo que no
 
@@ -22,7 +22,7 @@ No se probó con un ACS ACR1552U ni con un D-Logic µFR Nano, ni con una NTAG 42
 | Node.js 22 o posterior | Se comprueba con `node --version`. |
 | Lector USB con PC/SC | Los candidatos son el ACS ACR1552U y el D-Logic µFR Nano. Cada fabricante da su controlador. En Linux se instala además `pcscd`. |
 | Etiquetas NTAG 424 DNA de fábrica | Las claves de fábrica son las cinco a cero. No pidas al proveedor que las cambie (decisión D-078). |
-| La clave maestra del cliente | 32 cifras hexadecimales. Quién la entrega y por qué canal es una decisión pendiente del propietario. No se escribe en un chat ni en un correo. |
+| La clave maestra del cliente | Solo en modo local: 32 cifras hexadecimales. Quién la entrega y por qué canal es una decisión pendiente del propietario. No se escribe en un chat ni en un correo. En modo remoto no hace falta ni debe tenerla nadie fuera del servidor. |
 | El repositorio de OpskrOn | Con sus dependencias instaladas (`npm ci` en la carpeta principal). |
 
 ## Instalación, una sola vez
@@ -122,9 +122,121 @@ node scripts/nfc/provision/aprovisionar.mjs verificar --epoca 1
 
 Lee la etiqueta como un teléfono y dice si el servidor aceptaría su mensaje. No la modifica, pero sube su contador en uno.
 
+## Provisión remota (sin clave maestra en tu ordenador)
+
+Esta es la forma de trabajar cuando el instalador y OpskrOn no están en el mismo país. Nadie envía hardware: el instalador compra las etiquetas NTAG 424 DNA donde esté, las prepara con su propio lector y su ordenador, y el servidor decide y entrega lo que cada etiqueta necesita. Las claves de cada etiqueta salen de la clave maestra de la empresa, que solo existe dentro del servidor. El instalador recibe únicamente las cinco claves de la etiqueta que tiene apoyada, para su UID, una sola vez por etapa y con una caducidad de diez minutos.
+
+### Lo que decide el servidor y lo que hace la herramienta
+
+El servidor fija la dirección que se graba en la etiqueta, el identificador de la etiqueta, la época de las claves y los ajustes del mensaje dinámico. La herramienta compara los ajustes que le dicta el servidor con los que ella sabe grabar y, si no coinciden, se detiene sin tocar la etiqueta y avisa de que hay que actualizarla. Por eso en modo remoto no se admiten `--base`, `--ref`, `--epoca` ni `--epoca-anterior`: no las decide el instalador. El servidor registra además la etiqueta en la consola de la empresa, con su sede o con la persona a la que pertenece, y deja constancia de quién la preparó y cuándo.
+
+### Qué necesitas en modo remoto
+
+| Cosa | Detalle |
+|---|---|
+| Una cuenta de la empresa con segundo factor | La cuenta del administrador de la empresa sirve tal cual. Para que otra persona instale, el administrador la habilita como instaladora (siguiente apartado). Ambas necesitan una aplicación autenticadora dada de alta en su cuenta. |
+| La dirección del servidor | La del proyecto, por ejemplo `https://xxxx.supabase.co`. Debe ser `https`. Solo se admite `http` en la propia máquina, para desarrollo. |
+| La clave pública del proyecto | La que se llama «anon» o «publishable». No es un secreto, pero el servidor la pide. |
+| Tu correo | El de tu cuenta de instalador. |
+| El identificador de la sede o de la persona | Te lo facilita el administrador de la empresa. Una placa pertenece a una sede (y, si quieres, a una zona de ella). Una tarjeta pertenece a una persona de la empresa. |
+| Lector y etiquetas | Los mismos que en modo local. Sigue valiendo todo lo de «Instalación, una sola vez». No hace falta `OPS_SDM_MAESTRA`. |
+
+La dirección del servidor, la clave pública y el correo pueden ir en las variables `OPS_SERVIDOR_URL`, `OPS_CLAVE_API` y `OPS_INSTALADOR_CORREO` para no repetirlos. Ninguno es secreto. La contraseña y el código de la aplicación autenticadora **no** se pasan nunca por la línea de órdenes ni por el entorno: la herramienta los pide por la terminal cuando los necesita, sin mostrarlos, y rechaza `--contrasena`, `--password`, `--codigo`, `--totp` y `--token`. Si la entrada no es una terminal interactiva, la herramienta se niega a seguir.
+
+### Quién puede instalar
+
+1. **El administrador de la empresa**, con el segundo factor verificado en las últimas cuatro horas, siempre puede.
+2. **Cualquier otra persona de la empresa**, solo si el administrador la ha habilitado como instaladora. La habilitación dura entre una hora y treinta días, hay una sola vigente por cuenta, se revoca al instante y deja su motivo en la cadena de auditoría. Al revocarla se anulan las concesiones que esa cuenta tuviera abiertas. Hoy el administrador la crea y la revoca con las funciones `instalador_habilitar` e `instalador_revocar` de la API, y consulta quién está habilitado y qué ha preparado con `instaladores` y `provisiones`. La pantalla de la consola para hacerlo sin llamar a la API está anotada como pendiente interno.
+3. **Nadie más**: ni el superadmin de la plataforma, ni una cuenta sin segundo factor, ni una cuenta de otra empresa. Una empresa cuyo periodo de gracia venció tampoco admite etiquetas nuevas hasta que el administrador confirme el acta.
+
+El ordenador de provisión no necesita estar registrado como dispositivo: la herramienta no ficha, solo prepara etiquetas, y lo que la protege es la cuenta y su segundo factor, no el ordenador. Aun así, usa un ordenador de confianza y cierra la sesión al terminar.
+
+### Una placa
+
+```
+node scripts/nfc/provision/aprovisionar.mjs provisionar --remoto \
+  --servidor https://xxxx.supabase.co --clave-api <clave pública> --correo tu@empresa.example \
+  --tipo placa --sede <id de la sede> --nombre "Entrada principal" --lote LOTE-1 --operario "tu nombre"
+```
+
+La herramienta te pide la contraseña y el código de tu aplicación autenticadora, y después te pide apoyar la etiqueta. En cuanto lee su UID, lo envía al servidor y obtiene una concesión de diez minutos para esa etiqueta. A partir de ahí hace lo mismo que en modo local, con las claves que le va dando el servidor, y al final el servidor comprueba el mensaje que emite la etiqueta con las claves nuevas y la activa en la consola. Solo entonces dice **PROVISIONADA y verificada** y que el servidor la ha activado.
+
+Con `--zona <id>` la placa queda en una zona concreta de la sede. Con `--reserva` queda «en reserva», como repuesto, y el servidor la rechaza para fichar hasta que se active desde la consola.
+
+### Varias placas seguidas
+
+Añade `--cuantas 20`. La herramienta pide el inicio de sesión una sola vez y trata cada etiqueta con su propia concesión. Con `--nombre` los nombres se numeran. El servidor admite como mucho tres concesiones abiertas a la vez por cuenta, así que no hay que preparar varias etiquetas en paralelo: la herramienta las hace una tras otra.
+
+### Una tarjeta de una persona
+
+```
+node scripts/nfc/provision/aprovisionar.mjs provisionar --remoto … --tipo tarjeta --trabajador <id de la persona>
+```
+
+Una persona tiene una sola tarjeta viva. Para darle otra porque la anterior se perdió o se estropeó, añade `--sustituye <id de la tarjeta anterior>`: la nueva queda activa y la anterior, revocada, en la misma operación.
+
+### Reprovisionar una etiqueta ya registrada
+
+Si una etiqueta ya está registrada y activa, la herramienta no la vuelve a preparar y lo dice, para que nadie la pise por error. Si de verdad hay que rehacerla (porque se dañó o cambia de sitio), añade `--reprovisionar`. El servidor pasa la etiqueta a la época siguiente y entrega dos juegos de claves: los anteriores, una vez, para abrir la etiqueta, y los nuevos, una vez, para grabarlos. Las lecturas hechas con las claves anteriores dejan de valer en cuanto la etiqueta se activa de nuevo. Una etiqueta admite 255 provisiones en toda su vida.
+
+### Comprobar una etiqueta
+
+```
+node scripts/nfc/provision/aprovisionar.mjs verificar --remoto --servidor … --clave-api … --correo …
+```
+
+La herramienta lee la etiqueta como un teléfono y el servidor dice si aceptaría su mensaje, sin activarla ni cambiarla. Sube su contador en uno, como en modo local.
+
+### Si la etiqueta se aparta o se acaba el tiempo
+
+Si apartas la etiqueta a mitad, la herramienta espera a que la apoyes otra vez y reanuda con la misma concesión, sin pedir de nuevo las claves de una etapa que ya recibió. Si pasan diez minutos, la concesión caduca. Repite la misma orden con la misma etiqueta: el servidor emite una nueva y la herramienta, que mira la versión de cada clave en la etiqueta, salta lo que ya estaba hecho. Las claves de una etapa que el servidor ya entregó no se vuelven a entregar con la misma concesión, y la herramienta no las guarda en disco; por eso la reanudación se apoya en una concesión nueva.
+
+### Límites que impone el servidor
+
+| Límite | Valor |
+|---|---|
+| Vida de una concesión | 10 minutos |
+| Concesiones abiertas a la vez por cuenta | 3 |
+| Concesiones por cuenta y hora | 150 |
+| Concesiones por empresa y día | 1000 |
+| Concesiones por etiqueta y día | 8 |
+| Concesiones sin terminar por cuenta y hora | 20 |
+| Antigüedad máxima del segundo factor | 4 horas |
+
+Al superarlos el servidor contesta con un aviso de espera (HTTP 429) y la herramienta lo traduce a minutos. Los rechazos quedan registrados, y el primero de cada ráfaga queda además en la cadena de auditoría.
+
+### Errores propios del modo remoto
+
+La herramienta sale con el código **6** cuando el rechazo viene del servidor. El mensaje explica el motivo en español y, cuando hace falta, qué hacer. Los más habituales:
+
+| Motivo | Qué significa | Qué hacer |
+|---|---|---|
+| `sin_permiso` | Tu cuenta no está habilitada, o la habilitación venció o se revocó. | Pide al administrador que te habilite. |
+| `pide_segundo_factor` o `segundo_factor_antiguo` | La sesión no tiene segundo factor, o es de hace más de cuatro horas. | Vuelve a ejecutar la herramienta y escribe un código nuevo. |
+| `modulo_no_contratado` | La empresa no tiene el módulo de placas NFC. | Pídelo a OpskrOn. |
+| `gracia_vencida` | El periodo de gracia venció. | El administrador debe confirmar el acta de aceptación. |
+| `etiqueta_ya_registrada` | La etiqueta ya está registrada y activa. | Si hace falta rehacerla, usa `--reprovisionar`. |
+| `uid_no_registrable` | La etiqueta no se puede registrar porque ya está en uso. | Aparta la etiqueta. El mensaje es el mismo que si perteneciera a otra empresa, a propósito. |
+| `ya_tiene_tarjeta` | Esa persona ya tiene una tarjeta viva. | Usa `--sustituye`. |
+| `uid_no_coincide` | La etiqueta que hay en el lector no es la de la concesión. | Aparta las demás y repite. |
+| `etapa_ya_entregada` | El servidor ya entregó esas claves. | Repite la orden con la misma etiqueta: se emite una concesión nueva. |
+| `concesion_caducada` | Pasaron diez minutos. | Repite la orden con la misma etiqueta. |
+| `demasiadas_concesiones_abiertas`, `exceso_de_ritmo` | Superaste un límite. | Espera los minutos que indica el mensaje. |
+| `servidor_no_responde` o `servidor_no_disponible` | No hay conexión con el servidor, o no pudo atender. | No se grabó nada por este motivo. Repite cuando haya conexión. |
+| `servidor_sin_tls` | La dirección del servidor no es `https`. | Usa la dirección `https` del proyecto. |
+| `ajustes_no_soportados` | Los ajustes que dicta el servidor no son los que esta herramienta sabe grabar. | La herramienta se detiene sin tocar nada. Actualiza el repositorio y avisa al equipo. |
+
+### Qué guarda y qué no guarda esta forma de trabajar
+
+El servidor no guarda ninguna clave en ninguna tabla, ni en la auditoría, ni en sus registros: las deriva, las entrega y las olvida, y de cada entrega solo anota que ocurrió y cuándo. Las respuestas con claves llevan `cache-control: no-store`. La herramienta tampoco las escribe en pantalla, ni en el archivo de registro, ni en disco: solo las tiene en memoria mientras prepara esa etiqueta. El archivo de registro, en modo remoto, anota además el identificador de la concesión.
+
+### Lo que sigue sin comprobarse con hardware
+
+Todo lo anterior está probado con etiquetas simuladas a nivel de órdenes del chip, contra la base de datos real con todas sus migraciones y contra la lógica de la función de borde ejecutada en un servidor local. No está probado con una NTAG 424 DNA de verdad, con un lector físico, con la función desplegada y ejecutada bajo Deno en Supabase, ni con la pregunta de la contraseña en una terminal interactiva real. La primera etiqueta física es la primera prueba de todo eso, y sigue valiendo lo dicho al principio sobre empezar con etiquetas de ensayo que se puedan destruir.
+
 ## Si algo falla
 
-Cada mensaje de error empieza con un código entre paréntesis. El programa termina con un número de salida que distingue el tipo de problema (0 correcto, 1 uso o entorno, 2 etiqueta, 3 lector, 4 etiqueta retirada o ausente, 5 respuesta inesperada o verificación fallida).
+Cada mensaje de error empieza con un código entre paréntesis. El programa termina con un número de salida que distingue el tipo de problema (0 correcto, 1 uso o entorno, 2 etiqueta, 3 lector, 4 etiqueta retirada o ausente, 5 respuesta inesperada o verificación fallida, 6 rechazo o fallo del servidor en modo remoto).
 
 | Mensaje | Qué significa | Qué hacer |
 |---|---|---|
@@ -160,7 +272,7 @@ Cada intento deja una línea en `registro-provision.jsonl` (o en el archivo que 
 
 ## Qué no hace el programa
 
-No activa el UID aleatorio ni el modo LRP del chip: son cambios irreversibles que cambian cómo se verifica y requieren una decisión aparte. No lee ni comprueba la firma de originalidad de NXP. No actualiza el contenedor de capacidades (CC) de la etiqueta, que solo importa a aplicaciones que quieran escribirla. No habla con el servidor: verifica con el mismo código que el servidor, pero en tu ordenador. El alta de la etiqueta en la consola (Parte D de la guía de instalación) se hace aparte.
+No activa el UID aleatorio ni el modo LRP del chip: son cambios irreversibles que cambian cómo se verifica y requieren una decisión aparte. No lee ni comprueba la firma de originalidad de NXP. No actualiza el contenedor de capacidades (CC) de la etiqueta, que solo importa a aplicaciones que quieran escribirla. En modo local no habla con el servidor: verifica con el mismo código que el servidor, pero en tu ordenador, y el alta de la etiqueta en la consola (Parte D de la guía de instalación) se hace aparte. En modo remoto el alta la hace el servidor al activar la etiqueta, y lo único que la herramienta no hace es decidir por su cuenta la dirección, la época o los ajustes.
 
 ## Para quien mantiene el programa
 
@@ -175,8 +287,12 @@ No activa el UID aleatorio ni el modo LRP del chip: son cambios irreversibles qu
 | `tarjeta-simulada.mjs` y `simulacion.mjs` | La etiqueta y los lectores simulados, y los escenarios. |
 | `puente-vpcd.mjs` y `integracion-pcsc.mjs` | Prueba con pcscd y un lector virtual. Exige `pcscd` y `vsmartcard-vpcd` (GPL, solo como programa externo de prueba). |
 | `contraste_ev2.py` | Implementación independiente del canal seguro en Python, para contrastar. |
+| `cliente-remoto.mjs` | Cliente del servidor en modo remoto: comprobación de TLS, inicio de sesión con contraseña y segundo factor, renovación de la sesión y traducción de cada rechazo a un mensaje en español. No muestra los tokens. |
+| `fuente-remota.mjs` | La fuente de claves del modo remoto: pide la concesión con el UID leído, guarda las claves de cada etapa solo en memoria y una vez, compara el descriptor de ajustes del servidor y anula la concesión si algo falla. |
+| `entrada.mjs` | Pregunta contraseña y código por la terminal, sin eco, y se niega si no es interactiva. |
+| `servidor-remoto-simulado.mjs` | Doble del servidor en memoria, con la clave maestra dentro, para las pruebas de la herramienta. No es el servidor real. |
 | `registro.mjs`, `errores.mjs`, `package.json` | Registro sin claves, errores con su código de salida y la dependencia nativa aparte. |
 
-Las pruebas son `scripts/nfc-provision.test.mjs` y forman parte de `npm test`. La de pcscd con el lector virtual solo corre con `OPS_PRUEBA_PCSC_VIRTUAL=1`, con `pcscd` en marcha y `npm install` hecho en esta carpeta. En un contenedor sin polkit, `pcscd` arranca con `--disable-polkit`.
+Las pruebas son `scripts/nfc-provision.test.mjs` (modo local) y `scripts/nfc-provision-remota.test.mjs` (modo remoto, contra el doble del servidor) y forman parte de `npm test`. El modo remoto se recorre además contra la base real y la lógica de la función de borde con `scripts/e2e-nfc/recorrido-provision-remota.mjs` (con el entorno local en marcha: `scripts/entorno-local.sh arriba`). Las reglas que decide el servidor las prueba `supabase/tests/database/30_provision_remota_nfc.test.sql`. La de pcscd con el lector virtual solo corre con `OPS_PRUEBA_PCSC_VIRTUAL=1`, con `pcscd` en marcha y `npm install` hecho en esta carpeta. En un contenedor sin polkit, `pcscd` arranca con `--disable-polkit`.
 
 Si al probar con el chip real aparece un rechazo que la simulación no explicaba, lo más probable es una suposición que la hoja técnica no aclara. Las candidatas están listadas en `docs/descubrimiento/NFC_FICHAJE_SDM.md`, sección 7.6, con la prueba que decide cada una.

@@ -13,6 +13,30 @@ export const FICHERO_NDEF = 0x02;
 export const CLAVE_META = 1;
 export const CLAVE_MAC = 2;
 
+/**
+ * Descriptor de la configuración que esta herramienta sabe aplicar (esquema ops-sdm-v1), en el formato con que el servidor describe la suya
+ * (dispositivos.provision_ajustes). Con --remoto la herramienta compara los dos y se detiene si no coinciden: así una herramienta antigua no
+ * graba una configuración que el servidor ya no verifica. Los valores salen de las constantes de este archivo.
+ */
+export const DESCRIPTOR_SDM = Object.freeze({
+  esquema: "ops-sdm-v1",
+  fichero_ndef: FICHERO_NDEF,
+  comunicacion: "claro",
+  lectura: "libre",
+  escritura: "clave_0",
+  cambio: "clave_0",
+  picc: Object.freeze({ clave: CLAVE_META, cifrado: true, uid: true, contador: true, ascii: true }),
+  mac: Object.freeze({ clave: CLAVE_MAC, entrada: "vacia" }),
+  contador_de_lectura: "sin_acceso",
+  claves: 5,
+  version_de_clave: "epoca",
+});
+
+const canonico = (v) => (v !== null && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonico(v[k])}`).join(",")}}` : JSON.stringify(v));
+
+/** True si el descriptor que da el servidor es exactamente el que esta herramienta aplica. */
+export const ajustesCompatibles = (descriptor) => descriptor !== null && typeof descriptor === "object" && canonico(descriptor) === canonico(DESCRIPTOR_SDM);
+
 const u24 = (n) => {
   if (!Number.isInteger(n) || n < 0 || n > 0xffffff) throw new RangeError(`Desplazamiento fuera de rango: ${n}`);
   return [n & 0xff, (n >>> 8) & 0xff, (n >>> 16) & 0xff];

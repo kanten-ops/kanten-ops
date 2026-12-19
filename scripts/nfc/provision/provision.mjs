@@ -28,12 +28,22 @@ import { hex, iguales } from "../../../supabase/functions/_shared/sdm.ts";
  * @param {number | null} [p.epocaAnterior] época con la que está provisionada la etiqueta si se reprovisiona; null si es de fábrica
  * @param {boolean} [p.reconfigurar] si la etiqueta ya está provisionada con estas claves pero con otra configuración, la rehace
  * @param {(paso: { paso: string, texto: string, datos?: Record<string, unknown> }) => void} [p.alPaso]
+ * @param {(etiqueta: { uid: string }) => Promise<{ base: string, ref: string | null, epoca: number, epocaAnterior: number | null }>} [p.preparar]
+ *   Modo remoto: en lugar de recibir la dirección y las épocas, las pide al servidor cuando ya se sabe el UID de la etiqueta. Con `preparar`, `base`,
+ *   `ref`, `epoca` y `epocaAnterior` no se pasan.
  */
-export async function provisionar({ tarjeta, fuente, base, ref = null, epoca, epocaAnterior = null, reconfigurar = false, alPaso = () => {}, generarAleatorio }) {
-  const vNueva = versionDeEpoca(epoca);
-  const vVieja = epocaAnterior === null ? 0 : versionDeEpoca(epocaAnterior);
-  if (epocaAnterior !== null && epocaAnterior === epoca) throw new ErrorUso("epoca_repetida", "La época anterior y la nueva son la misma: para reprovisionar hay que subir la época.");
-  const plantilla = construirNdef({ base, ref });
+export async function provisionar({ tarjeta, fuente, base, ref = null, epoca, epocaAnterior = null, reconfigurar = false, alPaso = () => {}, generarAleatorio, preparar }) {
+  let vNueva;
+  let vVieja;
+  let plantilla;
+  const resolver = (p) => {
+    ({ base, ref, epoca, epocaAnterior } = { ref: null, epocaAnterior: null, ...p });
+    vNueva = versionDeEpoca(epoca);
+    vVieja = epocaAnterior === null ? 0 : versionDeEpoca(epocaAnterior);
+    if (epocaAnterior !== null && epocaAnterior === epoca) throw new ErrorUso("epoca_repetida", "La época anterior y la nueva son la misma: para reprovisionar hay que subir la época.");
+    plantilla = construirNdef({ base, ref });
+  };
+  if (!preparar) resolver({ base, ref, epoca, epocaAnterior });
   const pasos = [];
   const paso = (id, texto, datos) => {
     pasos.push({ paso: id, texto });
@@ -55,6 +65,7 @@ export async function provisionar({ tarjeta, fuente, base, ref = null, epoca, ep
   if (version.hw.tipo !== 0x04) throw new ErrorEtiqueta("no_es_ntag424", `El circuito de la etiqueta no es de la familia NTAG (tipo ${version.hw.tipo}). Comprueba que usas una NTAG 424 DNA.`);
   const uid = version.uid;
   paso("reconocer", `NTAG 424 DNA reconocida, UID ${hex(uid).toUpperCase()}.`, { uid: hex(uid) });
+  if (preparar) resolver(await preparar({ uid: hex(uid) }));
 
   const nuevas = await fuente.claves(uid, epoca);
   const anteriores = epocaAnterior === null ? CLAVES_DE_FABRICA : await fuente.claves(uid, epocaAnterior);

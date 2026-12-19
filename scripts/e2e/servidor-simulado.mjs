@@ -10,6 +10,8 @@
 //   /functions/v1/asistente  El MISMO núcleo del asistente (supabase/functions/_shared/asistente.ts) con un DOBLE
 //               del modelo: busca en la base de conocimiento y contesta citando el primer procedimiento. No
 //               llama a ningún modelo real. Lee con el JWT de la persona y registra con el rol de servicio.
+//   /functions/v1/fichaje-nfc/*  La MISMA lógica de la función «fichaje-nfc» (fichar con etiqueta, registrar etiquetas y provisión remota,
+//               supabase/functions/_shared/fichaje_nfc.ts y provision_remota.ts) con la base real llamada como el rol ops_borde. Ver funcion-fichaje-nfc.mjs.
 //   /functions/v1/cobro/*    Los MISMOS manejadores de cobro (supabase/functions/_shared/cobro) contra la base
 //               local, con un Stripe SIMULADO en memoria y una página de pago simulada (/stripe-simulado/pagar).
 //               El «pago» entrega al receptor un evento firmado, como haría Stripe.
@@ -30,6 +32,7 @@ import { abrirPortal, crearCheckout, estadoCobro, recibirWebhook } from "../../s
 import { crearDbCobro } from "../../supabase/functions/_shared/cobro/db.ts";
 import { firmarCuerpo } from "../../supabase/functions/_shared/cobro/firma_webhook.ts";
 import { todasLasLineas } from "../../supabase/functions/_shared/cobro/catalogo.ts";
+import { crearFuncionNfc, URL_BASE_LOCAL } from "./funcion-fichaje-nfc.mjs";
 
 const DB = process.env.E2E_DB ?? "app_ops";
 const PG_PUERTO = process.env.E2E_PG_PORT ?? "55432";
@@ -362,6 +365,8 @@ async function paginaPago(req, res, url) {
   res.end();
 }
 
+const funcionNfc = crearFuncionNfc({ db: DB, pgPuerto: PG_PUERTO, psql: PSQL, usuarioDelToken, urlBase: process.env.E2E_NFC_URL_BASE ?? URL_BASE_LOCAL, cabeceras: CORS });
+
 cargarUsuarios();
 const conf = join(tmpdir(), `postgrest-${DB}.conf`);
 writeFileSync(conf, [
@@ -380,6 +385,7 @@ createServer(async (req, res) => {
     if (url.pathname.startsWith("/auth/v1/")) return await auth(req, res, url);
     if (url.pathname.startsWith("/rest/v1/")) return proxy(req, res, url);
     if (url.pathname === "/functions/v1/asistente") return await asistente(req, res);
+    if (url.pathname.startsWith("/functions/v1/fichaje-nfc/")) return await funcionNfc(req, res, url.pathname.replace(/^\/functions\/v1\/fichaje-nfc/, ""));
     if (url.pathname.startsWith("/functions/v1/cobro")) return await cobro(req, res, url);
     if (url.pathname === "/stripe-simulado/pagar") return await paginaPago(req, res, url);
     if (url.pathname === "/salud") return responder(res, 200, { ok: true });
