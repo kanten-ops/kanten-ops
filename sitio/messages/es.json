@@ -910,7 +910,7 @@
       { "titulo": "Manuales y documentos propios por cuenta", "valores": ["100 MB", "2 GB", "5 GB", "20 GB"] }
     ],
     "matrizLimitesNota": "Son techos de uso justo, no cortes: te avisamos al llegar al 70, al 90 y al 100 % y te proponemos el plan siguiente, sin dejar de fichar. La conservación que configures nunca supera el máximo de tu plan.",
-    "matrizPlanificado": "Planificado",
+    "matrizPlanificado": "En desarrollo",
     "matrizGrupo": "Nivel de grupo: varias empresas bajo una misma organización",
     "matrizExtras": [
       { "titulo": "Ofertas e intercambios de turno, y equipo con tareas, avisos y chat", "plan": "profesional" },

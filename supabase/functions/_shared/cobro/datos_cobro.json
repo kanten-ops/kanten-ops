@@ -254,6 +254,10 @@
           "modo": "encendido"
         },
         {
+          "modulo": "grupo",
+          "modo": "encendido"
+        },
+        {
           "modulo": "dispositivo_registrado_obligatorio",
           "modo": "disponible"
         }
