@@ -7,9 +7,9 @@ Marcas de fuente que usan los documentos: V leido en el texto oficial, R fuente 
 
 ORDEN DE LECTURA
 1. 01_PAQUETE_PARA_EL_ABOGADO.md (10 minutos). Empiece aqui.
-2. 02_PREGUNTAS_NUEVAS.md (que se le pregunta, por prioridad).
-3. 03_CAPACIDADES_A_REVISAR.md (que hace el producto de verdad y que riesgo se ve).
-4. 04_DOSSIER_PREGUNTAS_25-11-2026 (.md y .html): las 64 preguntas base y la ficha de respuesta del anexo A.
+2. 02_PREGUNTAS_NUEVAS.md (36 preguntas nuevas, N67 a N102, por prioridad).
+3. 03_CAPACIDADES_A_REVISAR.md (33 funciones: que hace el producto de verdad y que riesgo se ve).
+4. 04_DOSSIER_PREGUNTAS_25-11-2026 (.md y .html): las 66 preguntas base y la ficha de respuesta del anexo A.
 5. 05_ESTADO_REAL_19-12-2026.md (que esta construido y que esta verificado).
 6. 06 a 09: extracto de decisiones, textos legales del sitio, textos de la app e indice de plantillas RGPD.
 7. Despues, solo los archivos de su especialidad:

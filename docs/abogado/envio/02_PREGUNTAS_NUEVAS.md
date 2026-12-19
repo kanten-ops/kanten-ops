@@ -2,21 +2,21 @@
 
 Versión 0.1, 19 de diciembre de 2026. Complementa `docs/PREGUNTAS_PARA_ABOGADOS.md` (dossier v0.1). **No es asesoramiento legal**: formula preguntas y no contiene ninguna conclusión jurídica. Todo lo que aparece como «norma aplicable» es una pista para el especialista y es [NV] salvo que lleve otra marca.
 
-**Marcas.** V: leído por quien redacta este archivo en texto oficial el 19-12-2026 (boe.es, artículos 10.1 de la Ley 34/2002, 89 y 90 de la LOPDGDD y 3 del texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios). R: lo afirma un documento del repositorio que dice haberlo leído, sin que esta redacción lo haya repetido. NV: sin verificar. Ninguna cifra de dinero de este archivo es una oferta: son propuestas del propietario, no aprobadas por ningún abogado.
+**Marcas.** V: leído por quien redacta este archivo en texto oficial el 19-12-2026 (boe.es, artículos 10.1 de la Ley 34/2002, 89 y 90 de la LOPDGDD y 3 del texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios). R: lo afirma un documento del repositorio que dice haberlo leído, sin que esta redacción lo haya repetido. NV: sin verificar. Para N101 se leyeron el 19-12-2026 dos páginas de la Comisión Europea (el aviso de noticias del 11-09-2026 y la página de política del Reglamento de Ciberresiliencia): de ellas salen las fechas y los plazos de notificación, marcados V. El texto del Reglamento (UE) 2024/2847 en EUR-Lex no se pudo leer (la herramienta de lectura devolvió la página vacía), de modo que los números de artículo son R o NV. Ninguna cifra de dinero de este archivo es una oferta: son propuestas del propietario, no aprobadas por ningún abogado.
 
-**Numeración.** El dossier declara 66 preguntas en su resumen, pero sus tablas contienen 64 filas (30 de P1, 28 de P2 y 6 de P3 en lugar de 31, 28 y 7). Las preguntas nuevas empiezan en **N67** para no chocar con las dos que faltan. Conviene que el propietario confirme si faltan dos filas o si el resumen está desfasado.
+**Numeración.** El dossier del 25 de noviembre declaraba 66 preguntas en su resumen, pero sus tablas contenían 64 filas (30 de P1, 28 de P2 y 6 de P3 en lugar de 31, 28 y 7). Los identificadores de cada serie eran consecutivos y ningún otro documento cita una pregunta que no esté en las tablas, así que no hay forma de saber cuáles eran las dos filas que faltaban. El 19-12-2026 se añadieron al dossier D19 (P1, datos de ausencias, nómina y documentos por persona) y T12 (P2, firma y acuse de lectura de hojas y documentos de nómina), y ahora el dossier tiene 66 filas (31 de P1, 29 de P2 y 6 de P3). Las preguntas nuevas siguen desde **N67** y llegan a **N102**.
 
 **Prioridades.** P1 bloquea una decisión que ya está construida o la venta de una función. P2 es importante y puede esperar a su fase. P3 es útil. «Ola» sigue el orden del dossier: ola 1 (ahora: datos, mercantil y marca), ola 2 (laboralista, antes de datos reales de personas), ola 3 (producto y equipos, antes del piloto) y ola 4 (seguridad privada y otros países).
 
-## 1. Estado de las 64 preguntas del dossier tras lo construido
+## 1. Estado de las 66 preguntas del dossier tras lo construido
 
-Ninguna queda **resuelta**: una pregunta solo se cierra con una ficha firmada por el especialista (dossier, sección 5.3). Lo construido cambia la premisa de algunas.
+Ninguna queda **resuelta**: una pregunta solo se cierra con una ficha firmada por el especialista (dossier, sección 5.3). Lo construido cambia la premisa de algunas. D19 y T12 se añadieron al dossier el 19-12-2026 y no tienen estado anterior.
 
 | Estado | Qué significa | Preguntas |
 |---|---|---|
-| Sin cambio | Lo construido no toca la pregunta | D5, D14, D15, D16, T1, T2, T3, T6, T8, T9, T10, T11, M4, M8, M9, M10, M11, M12, M13, M14, M16, S2, S3, S4, E2, E3, E4, E5, E6, E7, E8, X1, X2, X3, X4 |
+| Sin cambio | Lo construido no toca la pregunta | D5, D14, D15, D16, T1, T2, T3, T6, T8, T9, T10, T11, M4, M8, M9, M10, M11, M12, M13, M14, M16, S2, S3, S4, E2, E3, E4, E6, E7, E8, X1, X2, X3, X4 |
 | Confirmada por lo construido | Existe ya el mecanismo sobre el que se preguntaba y la pregunta sigue en pie con más hechos | D4, D10, D12, D18, S1 |
-| Ampliada | Lo construido añade casos que el especialista debe considerar al contestar | D1, D2, D6, D13, T4, T5, T7, M3, M5, M7, M15, E1 |
+| Ampliada | Lo construido añade casos que el especialista debe considerar al contestar | D1, D2, D6, D13, T4, T5, T7, M3, M5, M7, M15, E1, E5 |
 | Cambiada | La premisa del dossier ya no es exacta y la pregunta debe leerse con el texto de la tabla 1.1 | D3, D7, D8, D9, D11, D17, M1, M2, M6, PI1, PI2, PI3 |
 | Resuelta | Cerrada por un dictamen firmado | Ninguna |
 
@@ -37,7 +37,7 @@ Ninguna queda **resuelta**: una pregunta solo se cierra con una ficha firmada po
 | T4 | El modo «exigir» y la clasificación de fichajes por grado de garantía son reglas automatizadas que decidirían jornada. Ver N86 | `docs/REGISTRO_DE_DECISIONES.md`, D-FICH-07 y D-NFC-03 |
 | T5 | Se añade el nivel de grupo y el acceso de soporte como cambios que afectan a sistemas de control. Ver N88 | `docs/diseno/NIVEL_DE_GRUPO.md` |
 | T7 | La tarjeta personal NFC se lee en la tableta de la sede con la sesión de un supervisor o administrador, lo que se parece al fichaje asistido. Ver N87 | `docs/REGISTRO_DE_DECISIONES.md`, D-NFC-03 |
-| M1 | La sociedad sigue sin constituir, pero ya están construidos el alta pública, la aceptación de Términos y el cobro con Stripe en modo de prueba. Ver N89 | `docs/ESTADO_REAL_19-12-2026.md`, fila «Legal y cumplimiento» |
+| M1 | La sociedad sigue sin constituir, pero ya están construidos el alta pública, la aceptación de Términos y el cobro con Stripe en modo de prueba. Ver N89 y N102 | `docs/ESTADO_REAL_19-12-2026.md`, fila «Legal y cumplimiento» |
 | M2 | El dossier preguntaba qué hacer «antes de publicar el sitio». El sitio ya está publicado en `opskron.com` (D-103 y estado del 19-12-2026) y el aviso legal solo muestra la denominación comercial porque los datos del titular están vacíos. El artículo 10.1 de la Ley 34/2002 [V] exige que el prestador ponga a disposición permanente su denominación o nombre, domicilio, correo electrónico, datos registrales si los hay y NIF | `sitio/src/datos/entidad.json`; `docs/abogado/envio/` (textos extraídos) |
 | M3 | Ya hay Términos escritos con una cláusula breve de responsabilidad; se revisa, no se redacta desde cero. Ver N92 | `sitio/src/lib/legal.ts` |
 | M5 | D-106 propone el alquiler con permanencia, acta de entrega y valor de rescate. Ver N94 | `docs/negocio/MODELO_HARDWARE_Y_LICENCIAS.md`, sección 4.2 |
@@ -45,6 +45,7 @@ Ninguna queda **resuelta**: una pregunta solo se cierra con una ficha firmada po
 | M7 | Se añade el prepago de 60 meses y el compromiso de exportación de datos. Ver N93 | `docs/negocio/MODELO_HARDWARE_Y_LICENCIAS.md`, sección 7 |
 | M15 | Las placas compradas por el cliente funcionan mientras el servicio las reconoce. Ver N100 | `docs/negocio/MODELO_HARDWARE_Y_LICENCIAS.md`, sección 7 |
 | E1 | D-106 introduce la venta con margen, el alquiler con custodia y el préstamo de piloto como tres casos distintos a efectos de residuos | `docs/negocio/MODELO_HARDWARE_Y_LICENCIAS.md` |
+| E5 | La obligación de notificar vulnerabilidades explotadas e incidentes graves se aplica desde el 11-09-2026 y alcanza también a productos que ya estaban en el mercado [V, página de la Comisión]. La pregunta se amplía a la app nativa, al hardware que se revende o se alquila y al papel de distribuidora o importadora. Ver N101 | `docs/negocio/CERTIFICACIONES_Y_NORMAS.md`, ficha 3.11 |
 | PI1 | Hay una lectura técnica de TMview del 19-12-2026: sin resultados para OPSKRON y presencia de la raíz KRON en las clases 9 y 42 (KRONJOP, OEPM M4326352; KRONOS en la UE). Es una lectura [R], no un informe de anterioridades. Ver N98 | `docs/marca/COMPROBACION_OPSKRON_19-12-2026.md` |
 | PI2 | El nombre y el dominio vigentes son OpskrOn y `opskron.com`, comprado por el propietario en Bluehost; `kantenops.com` redirige con un 308. Ver N99 | `docs/ESTADO_Y_PENDIENTES.md`, sección «Publicación en producción con OpskrOn» |
 | PI3 | El sitio ya usa el nombre públicamente sin solicitud presentada | `docs/marca/COMPROBACION_OPSKRON_19-12-2026.md` |
@@ -100,6 +101,24 @@ Dos incoherencias internas que no son preguntas legales pero conviene conocer an
 | N95 | P2, ola 1 | El contrato marco único con un anexo por sede, cuando las sedes son sociedades distintas de un mismo grupo, ¿quién firma, quién es responsable y cómo se factura y comunica la información entre ellas? | `docs/negocio/MODELO_HARDWARE_Y_LICENCIAS.md`, sección 5; `docs/diseno/NIVEL_DE_GRUPO.md` | Contrato marco | Estructura y partes |
 | N96 | P2, ola 1 | El sitio publica una comparativa de precios con los nombres de otros proveedores, su fuente y su fecha de consulta. ¿Se ajusta a la publicidad comparativa lícita y qué cautelas de lenguaje y de actualización exige? | `sitio/src/lib/legal.ts`, sección «Comparativa de precios» del aviso legal | Mantener o retirar la comparativa | Sí o no y texto |
 | N97 | P3, ola 1 | La demo pública funciona en el navegador con datos de ejemplo y no envía nada; hay fotografías de archivo con licencia gratuita cuyos términos exactos están sin verificar (D-092) y un vídeo de ambiente rotulado como generado con IA. ¿Qué rótulos y licencias se exigen? | `docs/REGISTRO_DE_DECISIONES.md`, D-092; `docs/ESTADO_Y_PENDIENTES.md`, estado del 19-12-2026 | Pie de imágenes del sitio | Lista de rótulos y verificación de licencias |
+| N102 | **P1**, ola 1 | Mientras no exista la sociedad, ¿qué titular provisional puede contratar con los clientes, cobrar con Stripe, facturar y figurar en el aviso legal y en el contrato de encargo? Concreta N89. Hay que fijar quién es esa persona o entidad (los datos están por rellenar, ver la ficha de debajo), con qué consecuencias de responsabilidad personal, fiscales (alta censal, IVA, facturación) y de protección de datos (responsable de la cuenta y de la facturación, encargada del tratamiento de los datos de trabajo), y cómo pasan después a la sociedad los contratos, las suscripciones de Stripe, el dominio y la marca (cesión o subrogación, consentimiento de los clientes, cláusula de cesión en los Términos). ¿Debe limitarse el alta a un número de clientes, o mantenerse sin cobro real, hasta que exista la sociedad? Norma aplicable: por identificar por el especialista [NV]; el art. 10.1 de la Ley 34/2002 [V] exige que el aviso legal lleve los datos del prestador | `docs/REGISTRO_DE_DECISIONES.md`, D-MARCA-3; `sitio/src/datos/entidad.json`; `docs/ESTADO_Y_PENDIENTES.md`, sección «Titular legal»; N89 | Quién contrata, cobra y factura; apertura del cobro real; texto del aviso legal y del encargo | Opción recomendada de titular provisional con sus consecuencias, texto de la cesión posterior a la sociedad y condiciones para abrir el alta y el cobro |
+
+**Ficha del titular provisional (para N102).** Los campos los rellena el propietario, no un agente ni el abogado, y se envían al especialista por el canal que este indique. Hasta entonces quedan vacíos. Corresponden a los campos de `sitio/src/datos/entidad.json`, que hoy están vacíos.
+
+| Campo | Valor |
+|---|---|
+| Nombre y apellidos o denominación social (`razonSocial`) | [por rellenar] |
+| NIF o identificador fiscal (`idFiscal`) | [por rellenar] |
+| Domicilio (`domicilio`) | [por rellenar] |
+| Datos registrales, si los hay (`registro`) | [por rellenar] |
+| Correo de contacto (`correoContacto`) | [por rellenar] |
+| Correo de privacidad (`correoPrivacidad`) | [por rellenar] |
+| Representante (`representante`) | [por rellenar] |
+| Figura elegida (persona física con actividad económica, sociedad en constitución u otra) | [por rellenar] |
+| Situación censal y fiscal (alta en Hacienda, régimen de IVA, epígrafe) | [por rellenar] |
+| Titular de la cuenta de Stripe y de la cuenta bancaria de cobro | [por rellenar] |
+| Titular de `opskron.com` y de la marca hasta la constitución (ver N99) | [por rellenar] |
+| Fecha prevista de constitución de la sociedad | [por rellenar] |
 
 ### 2.4 Propiedad industrial y marca
 
@@ -113,17 +132,18 @@ Dos incoherencias internas que no son preguntas legales pero conviene conocer an
 | ID | Prioridad y ola | Pregunta y contexto | Origen | Decisión que bloquea | Respuesta esperada |
 |---|---|---|---|---|---|
 | N100 | P2, ola 3 | El cliente es dueño de las placas, tarjetas y soportes que compra, pero las claves las custodia OpskrOn y se revocan por defecto al salir el cliente, de modo que la placa queda inerte. ¿Qué información previa, garantía y reclamación puede surgir y qué debe decir la oferta? | `docs/negocio/MODELO_HARDWARE_Y_LICENCIAS.md`, secciones 1 y 7 | Oferta de venta de placas | Texto de información previa y garantía |
+| N101 | **P1**, ola 3 (conviene adelantarla: la obligación ya se aplica) | El Reglamento (UE) 2024/2847 de Ciberresiliencia obliga a los fabricantes a notificar las vulnerabilidades activamente explotadas y los incidentes graves desde el 11-09-2026, con alerta temprana a las 24 horas, notificación a las 72 y un informe final a los 14 días de disponer de una corrección o al mes en caso de incidente, a través de la plataforma única de la ENISA; la obligación alcanza a los productos con elementos digitales ya comercializados, y el resto de obligaciones se aplica desde el 11-12-2027 [V, páginas de la Comisión Europea leídas el 19-12-2026]. ¿Es OpskrOn fabricante de la app nativa distribuida en tiendas, de la PWA con su servidor y del hardware que revende, alquila o presta con su aplicación instalada en Modo Kiosco (PDA y tabletas de terceros, lectores)? ¿Una placa NFC pasiva es un producto con elementos digitales? Si solo es distribuidora o importadora, ¿qué obligaciones tiene y cuándo asume las del fabricante, por ejemplo al poner su marca o al modificar el producto? ¿Queda el servicio alojado fuera o dentro como solución de tratamiento de datos en remoto? ¿Qué procedimiento, qué persona de contacto y qué documentación debe existir ya, y cómo se unifica con el aviso de brechas del RGPD (D11) y con la cláusula de aviso al cliente? Ninguna de estas calificaciones consta en las páginas leídas, y los números de artículo (art. 14 para la notificación, arts. 3 y 21 para las definiciones) son R o NV | `docs/negocio/CERTIFICACIONES_Y_NORMAS.md`, ficha 3.11; `docs/abogado/clausulas/README.md`, sección 6; dossier D11 y E5 | Procedimiento de vulnerabilidades e incidentes; elección entre revender hardware ajeno y poner marca propia (E2); texto de la oferta de hardware | Calificación por producto (app, PWA y servidor, hardware revendido, alquilado y con marca propia), obligaciones inmediatas desde hoy y evidencia que conservar |
 
 ## 3. Resumen
 
 | Prioridad | Cantidad | IDs |
 |---|---|---|
-| P1 | 17 | N67, N68, N70, N71, N73, N74, N75, N76, N77, N86, N89, N90, N91, N93, N94, N98, N99 |
+| P1 | 19 | N67, N68, N70, N71, N73, N74, N75, N76, N77, N86, N89, N90, N91, N93, N94, N98, N99, N101, N102 |
 | P2 | 14 | N69, N72, N78, N79, N80, N81, N82, N83, N87, N88, N92, N95, N96, N100 |
 | P3 | 3 | N84, N85, N97 |
-| Total | 34 | N67 a N100 |
+| Total | 36 | N67 a N102 |
 
-Por especialista: protección de datos 19 (N67 a N85), laboral 3 (N86 a N88), mercantil 9 (N89 a N97), propiedad industrial 2 (N98 y N99) y producto y equipos 1 (N100).
+Por especialista: protección de datos 19 (N67 a N85), laboral 3 (N86 a N88), mercantil 10 (N89 a N97 y N102), propiedad industrial 2 (N98 y N99) y producto y equipos 2 (N100 y N101).
 
 ## 4. Qué no se pregunta
 

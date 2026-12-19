@@ -55,7 +55,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <li><strong>Ola 3, antes del piloto:</strong> producto y equipos, porque un préstamo de piloto cuenta como comercialización a efectos de residuos [V según <code>K_modelos_de_propiedad.md</code>].</li>
 <li><strong>Ola 4:</strong> seguridad privada, antes de vender rondas (L2) o seguridad y emergencias (L6), que no entran en la fase 1; y abogados locales, antes de abrir otros países.</li>
 </ol>
-<p><strong>Qué se obtiene.</strong> Sesenta y seis preguntas ordenadas por prioridad, 31 de P1, 28 de P2 y 7 de P3. P1 bloquea una aprobación o una decisión de diseño de su fase, P2 es importante y puede esperar a su fase, y P3 es útil. De las catorce aprobaciones de la fase 1, cinco dependen en lo esencial de un dictamen, seis dependen en parte y tres no dependen (anexo B). Ninguna respuesta se da por buena hasta que consta en una ficha escrita, fechada y firmada por el especialista (sección 5 y anexo A).</p>
+<p><strong>Qué se obtiene.</strong> Sesenta y seis preguntas ordenadas por prioridad, 31 de P1, 29 de P2 y 6 de P3. Las tablas del 25 de noviembre contenían 64 filas (30 de P1, 28 de P2 y 6 de P3) y no hay forma de saber cuáles eran las dos que faltaban, porque los identificadores de cada serie son consecutivos y ningún otro documento las cita. El 19 de diciembre de 2026 se añadieron D19 (P1) y T12 (P2), elegidas por ser las dos lagunas más importantes que se detectaron al contrastar el dossier con lo construido, de modo que el resumen y las tablas coinciden. P1 bloquea una aprobación o una decisión de diseño de su fase, P2 es importante y puede esperar a su fase, y P3 es útil. De las catorce aprobaciones de la fase 1, cinco dependen en lo esencial de un dictamen, seis dependen en parte y tres no dependen (anexo B). Ninguna respuesta se da por buena hasta que consta en una ficha escrita, fechada y firmada por el especialista (sección 5 y anexo A).</p>
 <h2>2. Mapa de especialistas</h2>
 <p>Las aprobaciones se numeran como en la sección 11 de <code>docs/PLAN_FASE_1.md</code>. Las fases usan estas etiquetas: antes de datos reales (subetapa 1.6), antes del piloto (subetapa 1.8), antes de producción, antes de publicar el sitio web, antes de otros países y antes de L2 o L6.</p>
 <table>
@@ -273,6 +273,14 @@ td.id, td:first-child code { white-space: nowrap; }
 <td>Diseño de paneles</td>
 <td>Matriz sí o no por rol</td>
 </tr>
+<tr>
+<td>D19</td>
+<td><strong>P1</strong>, antes de datos reales</td>
+<td>¿Qué régimen tienen los datos de ausencias, vacaciones y bajas, los saldos, las variables de nómina y los documentos por persona (nóminas, finiquitos y hojas de horas en PDF) que el producto ya trata? El libro de ausencias es una cadena propia con categorías neutras (vacaciones, permiso retribuido, asuntos propios, ausencia justificada y baja), sin diagnóstico ni justificante, y con retención por defecto de cuatro años que el propio registro marca como <span class="b nv">NV</span> <span class="b r">R</span>. Pero «baja» revela por sí sola una situación de salud, y cada PDF de nómina se guarda en la base, con su huella SHA-256 y acuse de lectura, sin borrado posible y solo con anulación <span class="b r">R</span>. ¿Son datos de categorías especiales del art. 9 RGPD o equivalen a ellos, qué excepción del art. 9.2 sostiene el tratamiento de la empresa cliente <span class="b nv">NV</span>, qué ve cada rol (el supervisor no ve nóminas), qué plazo de conservación corresponde a cada documento y cómo se concilia un PDF que no se borra con la supresión y el bloqueo (D1, D2)? ¿Es OpskrOn encargada también de la exportación de variables a la gestoría que elige el cliente?</td>
+<td><code>docs/REGISTRO_DE_DECISIONES.md</code>, D-041, D-057, D-REJ-6, D-NOM-1, D-NOM-8, D-NOM-11</td>
+<td>Esquema de <code>nomina.documento</code> y de la cadena de ausencias; tabla de retención; aprob. 11</td>
+<td>Sí o no sobre el art. 9, excepción aplicable, matriz de acceso por rol, plazo por tipo de documento y, si el PDF inmutable no es admisible, qué diseño lo sustituye</td>
+</tr>
 </tbody>
 </table>
 <h3>3.2 Derecho laboral</h3>
@@ -375,6 +383,14 @@ td.id, td:first-child code { white-space: nowrap; }
 <td>L4 §6 y §8; CL §11</td>
 <td>Plantillas estándar de L4</td>
 <td>Respuesta por punto</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>P2, antes de vender los módulos de firma y de nómina</td>
+<td>¿Qué valor tiene como prueba la firma electrónica simple de una hoja de horas por la persona trabajadora (con firma masiva de varias hojas, cada una con su sello), el acuse de lectura de una nómina o de un finiquito y el recordatorio automático hasta un número de veces? ¿Sirven para acreditar la conformidad con las horas, la entrega de la nómina o la recepción del finiquito ante la Inspección o un juzgado, o solo como constancia de lectura? Pistas para el especialista, todas <span class="b nv">NV</span>: art. 29 del Estatuto sobre el recibo de salarios, art. 49.2 sobre el finiquito, art. 25 del eIDAS sobre la firma electrónica simple y art. 326 de la LEC. ¿Qué frases deben evitar los módulos <code>firma_hojas</code>, <code>cierre_nomina</code> y <code>documentos_empleado</code>?</td>
+<td><code>docs/REGISTRO_DE_DECISIONES.md</code>, D-NOM-1, D-NOM-8, D-NOM-11, D-NOM-17; M11</td>
+<td>Tipo de firma de los módulos; lenguaje comercial; si hace falta firma avanzada o cualificada</td>
+<td>Por documento: constancia, prueba o prueba reforzada; tipo de firma exigible; frases permitidas y prohibidas</td>
 </tr>
 </tbody>
 </table>
@@ -948,7 +964,7 @@ td.id, td:first-child code { white-space: nowrap; }
 <td>11</td>
 <td>Encargo al abogado y al laboralista</td>
 <td>Sí</td>
-<td>D1 a D8, T1 a T6</td>
+<td>D1 a D8, D19, T1 a T6</td>
 </tr>
 <tr>
 <td>12</td>
@@ -973,4 +989,4 @@ td.id, td:first-child code { white-space: nowrap; }
 <p>Resultado: cinco aprobaciones dependen de un dictamen en lo esencial (8, 10, 11, 12 y 13), seis dependen en parte (3, 4, 5, 6, 7 y 14) y tres no dependen (1, 2 y 9).</p>
 <h2>Qué se verificó hoy y qué no</h2>
 <p>Se leyeron el 25 de noviembre de 2026 en boe.es: el Estatuto de los Trabajadores consolidado (arts. 20.3, 34.9, 64.4.d y 64.5.f), el Real Decreto 723/2026 (BOE-A-2026-19200, art. 3.2.k), el Real Decreto-ley 39/2026 (BOE-A-2026-24121, en su texto, sin mención del registro de jornada), la Ley 5/2014 (arts. 5.1.g, 7.1 y 41.1.e), la LOPDGDD (arts. 32, 87 y 90), la Ley 34/2002 (arts. 10 y 22.2) y el Real Decreto 110/2015 (art. 3.h). Se leyeron en eur-lex.europa.eu el RGPD (arts. 4.5, 17, 22, 28 y 33, considerando 26), el Reglamento de Datos (arts. 25 y 50), el Reglamento de Ciberresiliencia (arts. 14 y de aplicación), el eIDAS en su texto original (art. 41), el Reglamento de IA (art. 5.1.f y anexo III), el Reglamento 2026/1744 (considerando sobre fechas), la Directiva 2024/2853 (aplicación y considerando sobre software), el Reglamento 2023/1542 (art. 11) y la Directiva 2014/53/UE (definición de equipo radioeléctrico).</p>
-<p><strong>No se leyó:</strong> el estado actual del real decreto de registro digital en BOE y La Moncloa, la Ley 7/1998, el art. 326 de la LEC, el RD 171/2004 y el RD 188/2016 completos, el art. 139 de la LGSS y el art. 22 de la LISOS, la guía de la AEPD sobre biometría ni la sentencia que la anularía, las notas de la AEPD citadas en la nota de IA, las directrices del CEPD sobre cadenas de bloques, la transposición española de la Directiva 2024/2853, ninguna norma de Colombia, Chile ni Estados Unidos, ningún registro de marcas, y la revisión del eIDAS de 2024. Las marcas <span class="b r">R</span> de las tablas conservan lo que afirman los documentos de origen y esta lectura no las ha confirmado.</p></section></body></html>
+<p><strong>No se leyó:</strong> el estado actual del real decreto de registro digital en BOE y La Moncloa, la Ley 7/1998, el art. 326 de la LEC, el RD 171/2004 y el RD 188/2016 completos, el art. 139 de la LGSS y el art. 22 de la LISOS, la guía de la AEPD sobre biometría ni la sentencia que la anularía, las notas de la AEPD citadas en la nota de IA, las directrices del CEPD sobre cadenas de bloques, la transposición española de la Directiva 2024/2853, ninguna norma de Colombia, Chile ni Estados Unidos, ningún registro de marcas, y la revisión del eIDAS de 2024. Las marcas <span class="b r">R</span> de las tablas conservan lo que afirman los documentos de origen y esta lectura no las ha confirmado. Las filas D19 y T12, añadidas el 19 de diciembre de 2026, no se apoyan en la lectura de ningún texto oficial: sus normas (arts. 9 del RGPD, 29 y 49.2 del Estatuto, 25 del eIDAS y 326 de la LEC) son pistas <span class="b nv">NV</span> y los hechos del producto se toman del registro de decisiones <span class="b r">R</span>.</p></section></body></html>

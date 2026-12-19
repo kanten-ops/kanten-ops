@@ -4,7 +4,7 @@ Versión 0.1, 19 de diciembre de 2026. **Borrador para revisión del abogado. No
 
 ## 1. Orden de revisión
 
-El orden sigue lo que bloquea una decisión ya construida y, dentro de eso, lo que más depende de otras cláusulas. Las columnas de preguntas remiten a `docs/abogado/PREGUNTAS_NUEVAS.md` (N67 a N100) y al dossier `docs/PREGUNTAS_PARA_ABOGADOS.md` (D, T, M, PI, S, E, X).
+El orden sigue lo que bloquea una decisión ya construida y, dentro de eso, lo que más depende de otras cláusulas. Las columnas de preguntas remiten a `docs/abogado/PREGUNTAS_NUEVAS.md` (N67 a N102) y al dossier `docs/PREGUNTAS_PARA_ABOGADOS.md` (D, T, M, PI, S, E, X).
 
 | Orden | Archivo | Qué resuelve | Bloquea | Preguntas ligadas | Especialista |
 |---|---|---|---|---|---|
@@ -82,5 +82,5 @@ Con la ficha del anexo A del dossier (respuesta, fundamento con norma y artícul
 * Las cifras de dinero, plazos y porcentajes de los textos son propuestas del equipo o ejemplos tomados de otros proveedores. Ninguna es una decisión del propietario ni una oferta. Van entre corchetes cuando el equipo no tiene base para fijarlas.
 * Ningún texto se ha probado con un cliente real ni en un tribunal. El producto está construido al 68 por ciento y verificado al 38 por ciento según la estimación del equipo (`docs/ESTADO_REAL_19-12-2026.md`); lo que cada cláusula describe del producto es lo que dicen el código y las migraciones, no un despliegue probado.
 * La sociedad no está constituida y los datos del titular están vacíos: todos los textos usan «OpskrOn» y «el Proveedor» como marcador.
-* Pregunta nueva que surge de esta carpeta y no está en `PREGUNTAS_NUEVAS.md` (propuesta N101, P1): si OpskrOn ya es «fabricante» de un producto con elementos digitales a efectos del Reglamento de Ciberresiliencia, cuyas obligaciones de notificación se aplican desde el 11 de septiembre de 2026 (V, https://commission.europa.eu/news-and-media/news/safer-and-more-secure-digital-products-2026-09-11_en). Ver `docs/negocio/CERTIFICACIONES_Y_NORMAS.md`, ficha 3.11.
+* Pregunta nueva que surgió de esta carpeta: si OpskrOn ya es «fabricante» de un producto con elementos digitales a efectos del Reglamento de Ciberresiliencia, cuyas obligaciones de notificación se aplican desde el 11 de septiembre de 2026 (V, https://commission.europa.eu/news-and-media/news/safer-and-more-secure-digital-products-2026-09-11_en). Ya está recogida como N101 (P1) en `docs/abogado/PREGUNTAS_NUEVAS.md`. Ver `docs/negocio/CERTIFICACIONES_Y_NORMAS.md`, ficha 3.11.
 * El derecho aplicable se da por español. Kenjo y Sesame usan el derecho de su sede; sirven de estructura, no de fundamento.
