@@ -1,0 +1,231 @@
+{
+  "id": "nomina",
+  "tipo": "producto",
+  "plan": "Profesional",
+  "titulo": "Nómina y gestoría",
+  "meta": {
+    "titulo": "Cierre de nómina y hojas de horas firmadas",
+    "descripcion": "Cierra el periodo, congela las variables de cada persona, recoge hojas de horas firmadas en el móvil y exporta a tu gestoría, que hace la nómina legal."
+  },
+  "h1": "Cierre de nómina y variables listas para tu gestoría",
+  "promesa": "Revisas los pendientes, cierras el periodo y obtienes las horas, las ausencias y los pluses de cada persona listos para exportar, con las hojas de horas firmadas en el móvil. La nómina legal la sigue haciendo tu gestoría o tu programa de nómina.",
+  "hechos": [
+    {
+      "valor": "14",
+      "etiqueta": "conceptos de cantidad fijos para exportar, como horas ordinarias, extra, nocturnas, festivas o días trabajados, más uno por cada tipo de ausencia, plus y recargo"
+    },
+    {
+      "valor": "7",
+      "etiqueta": "tipos de pendiente que el cierre revisa antes de congelar el periodo, cada uno con una ayuda que dice dónde se arregla"
+    },
+    {
+      "valor": "0 %",
+      "etiqueta": "es el recargo con el que parte cada tipo: nocturno, festivo y extra los fijas tú, sin porcentajes inventados"
+    },
+    {
+      "valor": "2026 y 2027",
+      "etiqueta": "años con el calendario oficial de fiestas por comunidad autónoma, tomado de las resoluciones del BOE"
+    }
+  ],
+  "problema": {
+    "titulo": "Cerrar el mes con prisas, a mano y sin saber qué se envió",
+    "texto": "Cerrar el mes suele significar reunir fichajes, ausencias y pluses de varias fuentes, descubrir cuando ya es tarde que falta una salida o una ficha, rehacer un Excel para la gestoría y pedir firmas en papel. Cada corrección posterior obliga a repetirlo y nadie sabe con certeza qué cifras se enviaron. Con un periodo que revisa los pendientes antes de cerrarse, congela las variables y guarda una huella de lo cerrado, el envío a la gestoría se parece más a descargar un archivo que a reconstruir el mes."
+  },
+  "pasos": [
+    {
+      "titulo": "Crea el periodo y completa las fichas",
+      "texto": "Un periodo puede abarcar de un día a varios meses, hasta 366 días. Cada persona necesita su ficha de nómina con los datos que tú exijas, como el código de empleado y el centro de coste."
+    },
+    {
+      "titulo": "Resuelve los pendientes",
+      "texto": "La revisión guiada separa lo que hay que resolver, como fichas incompletas, jornadas sin resolver, correcciones de fichaje y ausencias sin decidir, de lo que solo es un aviso, como turnos sin fichaje, horas extra sin decidir u hojas sin firmar. Cada pendiente trae una ayuda que dice dónde se arregla, y los más habituales llevan el enlace directo."
+    },
+    {
+      "titulo": "Cierra el periodo",
+      "texto": "El cierre congela las variables de cada persona y anota su huella en el libro de auditoría de tu cuenta. Si más tarde hay que corregir algo, reabres con un motivo y el siguiente cierre es la versión siguiente, con el anterior y el motivo registrados."
+    },
+    {
+      "titulo": "Recoge las firmas",
+      "texto": "Generas hojas de horas por persona, semana o mes. La persona las abre en el móvil, revisa día a día lo que se computa y firma con el dedo, o las rechaza con un motivo. Puedes seguir quién las ha visto y firmado, y la persona puede firmar varias de una vez."
+    },
+    {
+      "titulo": "Exporta a la gestoría",
+      "texto": "Eliges un perfil, descargas el archivo en Excel o CSV y {marca} anota su huella. Si indicas un destinatario, el aviso queda en la cola de avisos de tu cuenta, porque {marca} no envía el correo por sí misma."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Variables del periodo",
+      "texto": "Horas ordinarias, extra, nocturnas y festivas, días trabajados, retrasos y salidas anticipadas frente al turno, turnos sin fichaje, ausencias por categoría, pluses y recargos. Se calculan desde el libro de fichajes y el cuadrante publicado, y al cerrar quedan congeladas con su huella."
+    },
+    {
+      "titulo": "Políticas, horas extra y bolsa de horas",
+      "texto": "Fijas la jornada ordinaria, si las horas extra se cuentan por día o por semana, la franja nocturna, los recargos, las tolerancias y el descuento por retraso. Por persona decides si las extra se pagan o se recuperan, y las que se recuperan pasan a una bolsa de horas que se gasta con descanso compensatorio y saldo comprobado."
+    },
+    {
+      "titulo": "Perfiles de exportación",
+      "texto": "Cada perfil define las columnas de identificación, los conceptos con su código y formato, el separador, los decimales, la codificación y si hay una fila por persona o por concepto. Tienes dos perfiles genéricos y puedes crear los tuyos."
+    },
+    {
+      "titulo": "Plantillas de partida por programa de nómina",
+      "texto": "Hay plantillas pensadas para varios programas de nómina de uso habitual, pero ninguna está verificada contra el programa real, porque sus fabricantes no publican el diseño del archivo de importación. Contrasta el formato con tu gestoría y ajusta columnas y códigos antes de usarlas.",
+      "estado": "en-desarrollo"
+    },
+    {
+      "titulo": "Hojas de horas firmables",
+      "texto": "La hoja guarda su contenido con una huella, y al firmar el servidor comprueba que sigue intacto, anota la firma en la cadena de auditoría y la bloquea. Solo firma la propia persona, ni el supervisor ni el administrador, y una verificación recalcula contenido, firma, sello y cadena para detectar cualquier alteración."
+    },
+    {
+      "titulo": "Documentos por persona y finiquito parcial",
+      "texto": "Subes en bloque los PDF de nóminas y se emparejan con cada persona por el código de empleado del nombre del archivo, con acuse de lectura. También publicas contratos y comunicados con firma ordenada, y el finiquito parcial reúne las variables y los saldos del tramo con conceptos a favor y a cargo, sin calcular importes."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Recibe sus hojas de horas en el móvil, comprueba lo computado día a día y las firma con el dedo o las rechaza explicando por qué. Lee sus documentos con acuse de lectura y nadie puede firmar por él."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Ve las variables de las personas de sus sedes y gestiona sus hojas de horas con el seguimiento de quién las ha visto y firmado. No ve las nóminas en PDF de nadie."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Con el segundo factor activado, crea periodos, decide las horas extra, cierra y reabre, configura políticas, recargos y perfiles, genera el archivo para la gestoría y publica los documentos."
+    },
+    {
+      "rol": "Tu gestoría",
+      "texto": "Recibe el archivo en Excel o CSV por el canal que ya usáis, sin necesidad de tener cuenta en {marca}, y sigue haciendo la nómina legal con su programa."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "producto/fichaje",
+      "texto": "Las horas fichadas, con sus correcciones, son la base de las variables de cada periodo, y un turno sin fichaje queda señalado antes de cerrar."
+    },
+    {
+      "con": "producto/cuadrantes",
+      "texto": "El turno publicado sirve de referencia para el retraso, la salida anticipada y los turnos sin fichaje, y al cerrar un periodo se bloquean los cambios de turnos y ausencias de esas fechas."
+    },
+    {
+      "con": "producto/ausencias",
+      "texto": "Las ausencias aprobadas pasan a las variables por categoría, una solicitud sin decidir se señala antes de cerrar y el finiquito parcial recoge el saldo de vacaciones."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Reunir los datos",
+      "antes": "Se copian horas de varias hojas y de los fichajes, y se suman las ausencias a mano.",
+      "ahora": "Las variables se calculan desde el libro de fichajes, el cuadrante y las ausencias, y las revisas en una sola pantalla."
+    },
+    {
+      "aspecto": "Detectar lo que falta",
+      "antes": "El error aparece cuando la gestoría devuelve el archivo o cuando la persona reclama.",
+      "ahora": "La revisión guiada señala fichas incompletas, jornadas sin resolver y solicitudes sin decidir antes de cerrar."
+    },
+    {
+      "aspecto": "Saber qué se envió",
+      "antes": "Un Excel sin versión, del que no consta si coincide con lo que se pagó.",
+      "ahora": "Un cierre congelado con huella, un archivo con su huella anotada y una reapertura que exige motivo y deja las dos versiones."
+    },
+    {
+      "aspecto": "Firma de las hojas",
+      "antes": "Hojas impresas, firmadas y escaneadas, con recordatorios por mensaje.",
+      "ahora": "Una hoja que se firma con el dedo en el móvil, con seguimiento, recordatorios visibles en la app y firma de varias a la vez."
+    },
+    {
+      "aspecto": "Entrega de documentos",
+      "antes": "PDF enviados por correo sin saber quién los abrió.",
+      "ahora": "Un PDF por persona, con acuse de lectura y firma ordenada cuando hace falta, y las nóminas no las ve ningún supervisor."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Completa las fichas antes del primer cierre",
+      "texto": "Decide qué datos exige cada ficha, como el código de empleado y el centro de coste, y rellénalos antes de crear el primer periodo, porque una ficha incompleta cuenta entre lo que hay que resolver antes de cerrar. De partida solo se exige el código de empleado."
+    },
+    {
+      "titulo": "Pide a tu gestoría un archivo real de ejemplo",
+      "texto": "Antes de la primera exportación, enséñale el archivo de prueba, ajusta columnas, códigos y separador en el perfil y márcalo como verificado solo cuando ella lo confirme."
+    },
+    {
+      "titulo": "Decide las horas extra pronto",
+      "texto": "Elige si por defecto se pagan, se recuperan o se deciden caso a caso, y resuelve las que quedan sin decidir antes de cerrar, porque las que se recuperan pasan a la bolsa de horas en el cierre."
+    },
+    {
+      "titulo": "Decide cuánto exige el cierre",
+      "texto": "Puedes configurar que no se cierre con asuntos por resolver salvo que expliques el motivo, o permitir el cierre con las advertencias anotadas. Empieza permitiéndolo mientras afinas las fichas y endurécelo cuando el proceso esté rodado."
+    },
+    {
+      "titulo": "Envía las hojas con margen",
+      "texto": "Genera las hojas al terminar el periodo y deja unos días antes de cerrar, porque los recordatorios de firma salen cada cierto número de días y un máximo de veces que ajustas."
+    }
+  ],
+  "sinRed": "El fichaje, las ausencias y las tareas de turno tienen su propio camino sin red, que explican las páginas de esos módulos. El cierre, la exportación y la firma de hojas y documentos necesitan conexión, porque el servidor comprueba que el contenido no cambió y anota la firma en el libro. Una hoja pendiente de firma sigue esperando a la persona en cuanto vuelve la red.",
+  "limites": [
+    "No calcula salarios, retenciones, cotizaciones ni indemnizaciones: la nómina legal la hace tu gestoría o tu programa de nómina.",
+    "El finiquito parcial recoge variables y saldos y deja añadir conceptos con importe opcional; no es una liquidación fiscal ni de seguridad social, y los importes los valora tu gestoría.",
+    "{marca} no envía correo: el archivo se genera y se descarga en tu navegador, y los avisos a la gestoría y los recordatorios de firma quedan en la cola de avisos hasta que el correo esté conectado.",
+    "No hay un conector directo con ningún programa de nómina: el intercambio es por archivo, y ninguna plantilla de programa está verificada.",
+    "La firma es manuscrita sobre pantalla con el sello del libro de {marca}; no usa firma electrónica avanzada ni sello de tiempo de un tercero, y su valor frente a una inspección o un juzgado no lo ha revisado todavía un abogado.",
+    "Los recargos, las tolerancias y los descuentos parten de cero o desactivados: los fijas tú según tu convenio, y {marca} no los certifica.",
+    "El calendario oficial se carga solo para 2026 y 2027, y las fiestas locales y las insulares de Canarias y del Arán se añaden a mano. Un PDF escaneado sin texto no se puede usar para crear una plantilla de contrato."
+  ],
+  "faq": [
+    {
+      "p": "¿Hace la nómina y la presenta?",
+      "r": "No. Calcula y congela las variables de cada persona, como horas, ausencias y pluses, y las exporta para que tu gestoría o tu programa de nómina haga la nómina, las retenciones y la presentación."
+    },
+    {
+      "p": "¿Con qué programas de nómina funciona?",
+      "r": "Exporta un Excel o un CSV con las columnas, los códigos de concepto y el separador que defines en un perfil, así que sirve a cualquier programa que acepte importar un archivo de ese tipo. No hay un conector verificado con un programa concreto, de modo que prueba el archivo con tu gestoría antes del primer envío."
+    },
+    {
+      "p": "¿Puedo corregir un periodo ya cerrado?",
+      "r": "Sí, un administrador con segundo factor lo reabre indicando un motivo. Lo que el cierre pasó a la bolsa de horas se revierte, el periodo vuelve a calcularse en vivo y el siguiente cierre es la versión siguiente, de modo que el anterior y el motivo quedan registrados."
+    },
+    {
+      "p": "¿Quién puede firmar las hojas de horas?",
+      "r": "Solo la propia persona, desde su cuenta. Ni un supervisor ni un administrador pueden firmar por ella, y una hoja firmada queda bloqueada, de modo que cualquier cambio posterior se detecta al verificarla."
+    },
+    {
+      "p": "¿Qué pasa si quedan cosas sin resolver al cerrar?",
+      "r": "Depende de cómo lo configures. Si tu cuenta no exige resolverlas, el periodo se cierra y las advertencias quedan anotadas en el cierre; si lo exige, cerrar igualmente pide un motivo de al menos diez caracteres que también se guarda."
+    },
+    {
+      "p": "¿Las horas extra se pagan o se compensan?",
+      "r": "Lo decides por persona y periodo, o fijas un valor por defecto. Las que se pagan salen en la variable de extra a pagar, y las que se recuperan pasan a la bolsa de horas al cerrar, de donde se descuentan cuando la persona toma el descanso."
+    },
+    {
+      "p": "¿En qué plan está incluido y sirve a un equipo pequeño?",
+      "r": "Está en el plan Profesional, y por tanto también en Completo, no en Gratis ni en Esencial. Autónomos, equipos pequeños y organizaciones grandes lo contratan igual, y los precios por trabajador activo y mes están en la página de precios."
+    }
+  ],
+  "relacionados": [
+    "producto/fichaje",
+    "producto/cuadrantes",
+    "producto/ausencias"
+  ],
+  "imagen": {
+    "nombre": "nomina-variables",
+    "alt": "Variables de nómina por persona con exportación"
+  },
+  "movil": {
+    "nombre": "m-hoja-firma",
+    "alt": "Firma manuscrita de una hoja de horas en el móvil"
+  },
+  "_fuentes": [
+    "sitio/messages/es.json (producto.modulos)",
+    "sitio/src/datos/precios.json",
+    "src/nomina/tipos.ts, textos.ts, exportar.ts, api-nomina.ts, finiquito.ts, emparejar.ts, calendarios.ts, hoja-pdf.ts, documento-pdf.ts, extraer-texto.ts",
+    "src/componentes/nomina/PaginaNomina.tsx, HojasApp.tsx, PaginaHojas.tsx, PaginaDocumentos.tsx, PaginaFiniquito.tsx, PaginaPerfiles.tsx, AjustesAmpliados.tsx",
+    "src/avisos/envio-correo.ts (los avisos solo se encolan)",
+    "supabase/migrations/20261225000100_nomina_y_firma.sql (config, validación, cierre, bolsa, perfiles, hojas, nomina_registrar_envio)",
+    "supabase/migrations/20261226000100_nomina_ampliaciones.sql (documentos, plantillas, firma ordenada, finiquito, calendario BOE, verificación de perfiles)",
+    "supabase/migrations/20270105000100_precios_por_trabajador.sql (módulos por plan)",
+    "docs/REGISTRO_DE_DECISIONES.md (D-NOM-1 a D-NOM-17, D-PRE-12)",
+    "docs/ESTADO_REAL_19-12-2026.md (correo transaccional sin conectar)",
+    "docs/descubrimiento/P_software_ausencias_y_nomina.md",
+    "CLAUDE.md §10 y §11"
+  ]
+}

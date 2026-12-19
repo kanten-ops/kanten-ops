@@ -20,7 +20,7 @@ const variasLineas = (t: string) =>
     .trim();
 
 export function construirCorreo(contacto: string, d: DatosCorreo, t: TextosCorreo): { href: string; asunto: string; cuerpo: string } {
-  const empresa = unaLinea(d.empresa);
+  const empresa = unaLinea(d.empresa) || unaLinea(d.nombre);
   const asunto = t.asunto.replace("{empresa}", empresa).slice(0, 150);
   const partes = [
     `${t.lineas.nombre}: ${unaLinea(d.nombre)}`,

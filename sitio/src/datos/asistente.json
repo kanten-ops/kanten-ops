@@ -1,0 +1,88 @@
+{
+  "boton": "Asistente",
+  "botonAria": "Abrir el asistente automático",
+  "titulo": "Asistente de {marca}",
+  "subtitulo": "Automático. No guarda la conversación.",
+  "cerrar": "Cerrar el asistente",
+  "reiniciar": "Empezar de nuevo",
+  "escribe": "Escribe tu pregunta",
+  "enviar": "Enviar",
+  "escribiendo": "Escribiendo",
+  "conversacion": "Conversación con el asistente",
+  "opciones": "Respuestas rápidas",
+  "saludo": "Hola, soy el asistente automático de {marca}. Respondo con lo que dice esta web y te ayudo a elegir plan. No soy una persona, pero si prefieres hablar con una, te digo cómo. ¿Qué necesitas?",
+  "chipsInicio": [
+    { "id": "plan", "texto": "Elegir mi plan" },
+    { "id": "precio", "texto": "Ver precios" },
+    { "id": "duda", "texto": "Tengo una duda" },
+    { "id": "persona", "texto": "Hablar con una persona" }
+  ],
+  "chipsFin": { "precios": "Ver los planes", "contacto": "Pedir mi cuenta o una demo", "otra": "Otra pregunta", "faq": "Ver todas las preguntas", "seguridad": "Ver seguridad y privacidad", "producto": "Ver el producto" },
+  "plan": {
+    "sector": "Vamos a ello. ¿En qué tipo de empresa trabajas?",
+    "tamano": "¿Cuántas personas ficharían en tu equipo? Puedes elegir un tramo o escribir un número.",
+    "centros": "¿Y cuántos centros o sedes tienes?",
+    "necesidades": "¿Qué quieres resolver? Marca todo lo que te sirva y pulsa «Listo».",
+    "ningunaNecesidad": "Marca al menos una cosa y pulsa «Listo».",
+    "listo": "Listo",
+    "sectores": [
+      { "id": "limpieza", "texto": "Limpieza" },
+      { "id": "mantenimiento", "texto": "Mantenimiento" },
+      { "id": "vigilancia", "texto": "Vigilancia" },
+      { "id": "profesionales", "texto": "Servicios profesionales" },
+      { "id": "otro", "texto": "Otro sector" }
+    ],
+    "tramos": [
+      { "id": "5", "texto": "1 a 5", "n": 5 },
+      { "id": "12", "texto": "6 a 20", "n": 12 },
+      { "id": "40", "texto": "21 a 60", "n": 40 },
+      { "id": "100", "texto": "Más de 60", "n": 100 }
+    ],
+    "centrosOpciones": [
+      { "id": "uno", "texto": "Uno" },
+      { "id": "varios", "texto": "De 2 a 5" },
+      { "id": "muchos", "texto": "Más de 5" }
+    ],
+    "necesidadesOpciones": [
+      { "id": "fichar", "texto": "Fichar y registrar la jornada", "nivel": "esencial" },
+      { "id": "cuadrantes", "texto": "Cuadrantes y ausencias", "nivel": "profesional" },
+      { "id": "nomina", "texto": "Preparar la nómina", "nivel": "profesional" },
+      { "id": "rondas", "texto": "Rondas y partes de visita", "nivel": "completo" },
+      { "id": "activos", "texto": "Activos y rentabilidad", "nivel": "completo" }
+    ],
+    "recomGratis": "Para unas {n} personas y un centro, el plan Gratis te cubre: hasta {gratisMax} trabajadores, {gratisCentros} centro y las funciones del plan Esencial, sin tarjeta y sin fecha de caducidad. Cuando crezcas, el plan Esencial cuesta {esencial} por trabajador y mes, con un mínimo de {minEsencial} al mes, sin IVA.",
+    "recomPago": "Para unas {n} personas te encaja el plan {plan}. Con pago mensual salen unos {total} al mes ({porTrabajador} por trabajador), sin IVA. Con pago anual pagas {pagados} meses de {cubiertos}: unos {anualMes} al mes. {permanencia}",
+    "permanencia": "El pago mensual tiene un contrato mínimo de {meses} meses.",
+    "notaRecom": "Es una estimación con los precios de la web. No incluye hardware, complementos ni instalación guiada. Si tu caso es especial, lo estudia una persona."
+  },
+  "respuestas": {
+    "saludo": "¡Hola! Cuéntame qué buscas y te ayudo.",
+    "gracias": "De nada. Si te surge otra cosa, aquí sigo.",
+    "adios": "Hasta pronto. Si quieres volver a empezar, pulsa «Empezar de nuevo».",
+    "precio": "Los planes se cobran por trabajador activo y mes, sin IVA: Esencial {esencial}, Profesional {profesional} y Completo {completo}, con un mínimo mensual de {minEsencial}, {minProfesional} y {minCompleto}. El plan Gratis cubre hasta {gratisMax} trabajadores y {gratisCentros} centro. Con el pago anual pagas {pagados} meses de {cubiertos}.",
+    "gratis": "Sí. El plan Gratis admite hasta {gratisMax} trabajadores activos y {gratisCentros} centro, con las funciones del plan Esencial, sin tarjeta y sin fecha de caducidad. Para abrir tu cuenta, déjanos tus datos en el formulario de contacto.",
+    "descuento": "Te lo digo claro: no tengo descuentos que ofrecerte por aquí y no voy a prometerte uno. Lo que sí está publicado y es oficial es el plan Gratis, el pago anual, en el que pagas {pagados} meses de {cubiertos} y la instalación guiada va incluida, y el trienal, con un {descuentoTrienal} % de descuento y las instalaciones guiada y completa incluidas. Si tu equipo es grande o tu caso es especial, lo estudia una persona.",
+    "persona": "Claro. Puedes pedir una demo o hablar con una persona desde el formulario de contacto. Cuéntales cuántas personas sois y qué quieres resolver, y llegarán con la respuesta preparada.",
+    "demo": "Con gusto. Desde el formulario de contacto pides una demo y la preparan con tu caso: cuántas personas sois, en qué sector y qué quieres resolver.",
+    "seguridad": "Los datos de las empresas de España y Europa se alojan en centros de datos de la Unión Europea, y cada empresa solo ve sus propios datos. Cada fichaje queda en un registro que no se reescribe sin que se note. Lo detallamos en la página de seguridad y privacidad.",
+    "sinred": "Fichar sin cobertura funciona: el fichaje se guarda cifrado en el móvil, con su recibo, y se envía solo cuando vuelve la conexión. Sin red, la app dice «guardado, pendiente de envío» y no dice «validado» hasta que el servidor lo comprueba.",
+    "duda": "Dime tu duda con tus palabras o elige un tema.",
+    "faqIntro": "Esto es lo que dice la web sobre eso:",
+    "fallback": "No estoy seguro de haberte entendido, y prefiero no inventar. Puedes reformularlo, elegir un tema o hablar con una persona.",
+    "fueraDeMomento": "Eso ya lo hemos visto. Si quieres, empezamos de nuevo."
+  },
+  "intenciones": [
+    { "id": "persona", "palabras": ["persona", "humano", "agente", "asesor", "comercial", "llamar", "llamada", "contactar", "hablar con", "telefono"] },
+    { "id": "demo", "palabras": ["demo", "demostracion", "reunion", "presentacion", "verlo en directo"] },
+    { "id": "descuento", "palabras": ["descuento", "rebaja", "negociar", "mas barato", "promocion", "oferta", "cupon", "regatear", "mejor precio"] },
+    { "id": "gratis", "palabras": ["gratis", "gratuito", "sin coste", "sin tarjeta", "free", "probar"] },
+    { "id": "plan", "palabras": ["elegir plan", "que plan", "cual me conviene", "recomienda", "recomendar", "me recomiendas", "que necesito", "plan ideal"] },
+    { "id": "precio", "palabras": ["precio", "precios", "cuesta", "cuanto", "tarifa", "tarifas", "coste", "costo", "pagar", "planes"] },
+    { "id": "seguridad", "palabras": ["seguridad", "privacidad", "rgpd", "datos", "cifrado", "proteccion", "europa", "inalterable"] },
+    { "id": "sinred", "palabras": ["sin red", "sin cobertura", "offline", "sin internet", "sin senal", "sotano", "garaje"] },
+    { "id": "gracias", "palabras": ["gracias", "genial", "perfecto", "estupendo", "vale gracias"] },
+    { "id": "adios", "palabras": ["adios", "hasta luego", "chao", "nos vemos"] },
+    { "id": "saludo", "palabras": ["hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "hey", "que tal"] }
+  ],
+  "vacias": ["para", "como", "pero", "porque", "cuando", "donde", "puede", "pueden", "tiene", "tienen", "este", "esta", "esto", "estos", "estas", "sobre", "entre", "desde", "hasta", "algo", "mucho", "muchos", "quiero", "quisiera", "puedo", "necesito", "tengo", "cual", "cuales", "que", "una", "unos", "unas", "con", "sin", "los", "las", "del", "por"]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "partes",
+  "tipo": "producto",
+  "plan": "Completo",
+  "titulo": "Partes de visita",
+  "meta": {
+    "titulo": "Partes de visita con fotos y firma",
+    "descripcion": "Programa visitas a inmuebles de clientes, que el técnico las haga con su ruta, tareas, fotos y firma, y entrega un informe que se puede verificar."
+  },
+  "h1": "Partes de visita con ruta, fotos, firma del cliente e informe verificable",
+  "promesa": "Programas las visitas a tus clientes, el técnico recorre su ruta del día con el móvil, hace la lista de tareas con fotos de antes y de después y recoge la firma del cliente, y tú entregas un informe en una página y en PDF cuya huella permite comprobar que nadie lo ha tocado.",
+  "hechos": [
+    {
+      "valor": "9 días",
+      "etiqueta": "de ruta quedan guardados en el móvil, desde ayer hasta dentro de siete días, para trabajar sin cobertura"
+    },
+    {
+      "valor": "1 a 5",
+      "etiqueta": "grado de garantía de la llegada del técnico, según cómo se comprobó"
+    },
+    {
+      "valor": "2 enlaces",
+      "etiqueta": "de solo lectura para el cliente: el informe de cada visita y el historial de todas sus visitas"
+    },
+    {
+      "valor": "PDF",
+      "etiqueta": "descargable desde la página del informe, con la misma huella que se muestra en pantalla"
+    }
+  ],
+  "problema": {
+    "titulo": "Demostrar lo que hiciste en un inmueble en el que el cliente no estaba",
+    "texto": "Quien visita piscinas, jardines, comunidades o instalaciones de otros trabaja casi siempre sin que el cliente esté delante, y tiene que poder demostrar después qué hizo y cuándo. Un parte en papel o unas fotos enviadas por mensajería no prueban a qué hora llegó el técnico, no obligan a hacer las comprobaciones ni a tomar las lecturas, y a final de mes alguien tiene que reunirlo todo para contestar a la pregunta de qué se hizo en cada inmueble."
+  },
+  "pasos": [
+    {
+      "titulo": "Da de alta clientes, inmuebles y servicios",
+      "texto": "Registras al cliente final, sus inmuebles con la dirección, la posición y el radio de la zona, y los servicios que le prestas. Cada servicio define su lista de tareas, las lecturas que hay que tomar con su unidad y su rango, cuántas fotos de antes y de después hacen falta y si la firma del cliente es obligatoria."
+    },
+    {
+      "titulo": "Programa las visitas",
+      "texto": "Creas una visita puntual o una programación recurrente, semanal cada cierto número de semanas en los días que elijas, o mensual en un día del mes, y la asignas a un técnico de la sede del inmueble. Cada visita aparece en la ruta del técnico en su día."
+    },
+    {
+      "titulo": "El técnico recorre su ruta",
+      "texto": "Ve las visitas del día ordenadas por cercanía o por hora, con la distancia de cada tramo, y abre la dirección en su aplicación de mapas. En el inmueble pulsa «Llegué», marca las tareas, anota las lecturas y hace las fotos de antes y de después, y puede añadir incidencias con foto y marcarlas como urgentes."
+    },
+    {
+      "titulo": "Cierra con la firma del cliente",
+      "texto": "Antes de cerrar, el técnico puede escribir una nota, recoger un comentario del cliente y pedirle que firme con el dedo en la pantalla. La aplicación no deja cerrar si faltan las fotos mínimas, las lecturas obligatorias o la firma obligatoria, y al cerrar genera el informe."
+    },
+    {
+      "titulo": "Entrega el informe al cliente",
+      "texto": "Desde la consola copias el enlace del informe de una visita, o el del portal del cliente con todo su historial, y se lo compartes. El cliente lo abre sin contraseña, ve las tareas, las fotos, las lecturas, las incidencias y la firma, comprueba que el documento es íntegro y puede descargar el PDF."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Clientes, inmuebles y servicios",
+      "texto": "Cada cliente tiene sus inmuebles y cada inmueble su sede, su dirección, su posición y un radio de comprobación. Los servicios son plantillas de trabajo con tareas, lecturas con rango, fotos mínimas de antes y de después y firma obligatoria o no. Puedes archivar lo que ya no uses sin perder las visitas pasadas."
+    },
+    {
+      "titulo": "Programación y ruta del día",
+      "texto": "Las programaciones recurrentes generan las visitas por ti, y las puntuales se crean con una fecha y una hora. En el móvil, la ruta se ordena por cercanía, partiendo de tu ubicación si la pides o de la primera visita, o por hora, y los tramos se miden en línea recta, sin necesidad de red ni de un servicio de mapas."
+    },
+    {
+      "titulo": "Visita en el móvil",
+      "texto": "La visita se hace por secciones: fotos de antes, tareas, lecturas y mediciones con aviso si salen de su rango, fotos de después, incidencias y cierre. Cada foto se puede descartar y repetir mientras la visita está en curso, y la visita cerrada queda como solo lectura."
+    },
+    {
+      "titulo": "Llegada comprobada",
+      "texto": "Al pulsar «Llegué» se anota la hora y si el teléfono está dentro de la zona del inmueble. La llegada recibe un grado de garantía de uno a cinco: uno si la declara el teléfono, dos si el servidor evalúa la posición y está dentro, y de tres a cinco si además la firma la llave del teléfono con huella o rostro. La empresa puede exigir esa llave y puede decidir si guarda la posición, que por defecto no se guarda."
+    },
+    {
+      "titulo": "Informe con huella, enlace y PDF",
+      "texto": "Al cerrar la visita se guarda una copia fija del contenido y su huella SHA256 se anota en el libro inalterable de tu empresa. La página pública muestra si el documento es íntegro, y el PDF lleva la misma huella y un QR con la dirección del informe. El informe lleva tu marca, con nombre, color, teléfono, web y logotipo."
+    },
+    {
+      "titulo": "Portal del cliente con su historial",
+      "texto": "Cada cliente puede tener un enlace de solo lectura con sus próximas visitas, las realizadas, el número de tareas hechas y de incidencias y un acceso al informe de cada una. No pide contraseña, se comparte solo con el cliente y se anula generando otro."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Técnico",
+      "texto": "Ve su ruta del día, abre cada visita, hace las tareas y las lecturas, saca las fotos, declara incidencias, recoge la firma del cliente y cierra. Solo ve las visitas que le han asignado."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Da de alta clientes, inmuebles y servicios de su sede, programa y asigna visitas, revisa el detalle de cada una, verifica su integridad y gestiona los enlaces del informe y del portal."
+    },
+    {
+      "rol": "Dispatcher",
+      "texto": "Programa y asigna visitas en todas las sedes y gestiona los enlaces de los informes, que es lo que necesita quien coordina la agenda del día."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Con segundo factor, hace todo lo anterior y fija las reglas de la empresa: si se exigen las firmas, si se exigen las fotos de antes y de después para cerrar, si se muestra el nombre del técnico, si se guarda la posición de la llegada y si se exige la llave del teléfono, además de la marca del informe."
+    },
+    {
+      "rol": "Cliente final",
+      "texto": "Abre el enlace de una visita o el portal con su historial, sin cuenta ni contraseña. Ve lo que hizo el técnico, con fotos, lecturas, incidencias y la firma, comprueba la integridad del informe y descarga el PDF. No puede cambiar nada."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "Rentabilidad por cliente",
+      "texto": "En rentabilidad puedes traer de una vez los clientes que ya tienes en visitas, y así medir las horas de personal y el margen de cada uno sin volver a teclearlos. Las horas salen de los fichajes y de los turnos, no de las visitas."
+    },
+    {
+      "con": "Fichaje",
+      "texto": "La comprobación de la zona usa el mismo motor que el fichaje, y la llave del teléfono que refuerza la llegada es la misma que se usa para fichar. Una prueba de la llave que ya se usó en una llegada no se reutiliza después para fichar."
+    },
+    {
+      "con": "Control de activos",
+      "texto": "El técnico puede llevarse del almacén lo que necesita para la visita, con su firma. Hoy no hay un enlace automático entre el préstamo y la visita, así que se combinan por la sede y por las mismas personas."
+    },
+    {
+      "con": "Trabajo sin red",
+      "texto": "Las visitas usan la misma cola cifrada que el resto de módulos de campo: se hacen enteras sin cobertura y se envían en orden cuando vuelve la red."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Constancia de la llegada",
+      "antes": "Una llamada o un mensaje diciendo que ya estás, sin forma de comprobarlo después.",
+      "ahora": "Hora de llegada, resultado de la zona y un grado de garantía que el informe muestra tal cual."
+    },
+    {
+      "aspecto": "Lo que se hizo en el inmueble",
+      "antes": "Lo que cada técnico recuerda y apunta, con tareas que se dan por hechas.",
+      "ahora": "Una lista de tareas marcadas, lecturas con su rango y un mínimo de fotos de antes y de después que la aplicación exige antes de cerrar."
+    },
+    {
+      "aspecto": "Informe para el cliente",
+      "antes": "Montar a mano un documento con fotos sueltas, que cada técnico presenta a su manera.",
+      "ahora": "Un informe con la misma estructura y tu marca, en una página y en PDF, con una huella que permite verificarlo."
+    },
+    {
+      "aspecto": "Historial de un cliente",
+      "antes": "Pedirlo a la oficina, que reúne los partes de varios meses.",
+      "ahora": "Un portal con las próximas visitas y las realizadas, y el informe de cada una a un clic."
+    },
+    {
+      "aspecto": "Trabajar sin cobertura en un sótano o un jardín",
+      "antes": "Se apunta en papel y se pasa a limpio más tarde.",
+      "ahora": "La visita se completa entera en el móvil, con fotos y firma, y se envía sola al volver la red."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Define cada servicio una sola vez, con lo que quieres poder demostrar",
+      "texto": "Pon en el servicio las tareas que no deben olvidarse, las lecturas que importan, con su rango, y el mínimo de fotos de antes y de después. Después todas las visitas de ese servicio piden lo mismo, sin que cada técnico lo decida."
+    },
+    {
+      "titulo": "Marca como obligatorias solo las lecturas imprescindibles",
+      "texto": "Una lectura obligatoria impide cerrar la visita hasta que se toma. Reserva esa obligación para lo que de verdad necesitas en el informe, y deja el resto como opcional."
+    },
+    {
+      "titulo": "Piensa antes de exigir la llave del teléfono",
+      "texto": "Exigirla da más garantía a la llegada, pero un técnico sin cobertura no podría registrarla. Si trabajas en sitios sin red, déjala como opcional y acepta que esas llegadas consten con garantía uno o dos."
+    },
+    {
+      "titulo": "Comparte el portal en lugar de enlaces sueltos",
+      "texto": "El enlace del portal reúne todas las visitas de un cliente, así que le sirve para consultar cuando quiera y tú no tienes que enviarle un enlace por visita."
+    },
+    {
+      "titulo": "Decide qué enseña el informe antes de compartirlo",
+      "texto": "Por defecto el informe muestra el primer nombre del técnico, el nombre del cliente y la dirección del inmueble. Si prefieres no mostrar al técnico, lo desactivas en los ajustes."
+    }
+  ],
+  "sinRed": "La visita entera se puede hacer sin cobertura: la llegada, las tareas, las lecturas, las fotos, las incidencias, la firma y el cierre se guardan cifrados en el teléfono y se envían en orden cuando vuelve la red, y reenviar no duplica nada. La ruta de ayer a dentro de siete días se guarda en el móvil cada vez que se abre con conexión, con un aviso de la hora de esa copia, así que para trabajar sin cobertura hay que haberla abierto antes. Sin red, la llegada consta como declarada por el teléfono y el informe lo dice con su grado de garantía.",
+  "limites": [
+    "La llegada sin red la declara el teléfono y el servidor no la ha podido comprobar en ese momento. Un técnico con el teléfono manipulado podría falsearla, y por eso el informe muestra su grado de garantía.",
+    "No hay seguimiento del técnico: la posición se toma solo cuando pulsa «Llegué» y, si lo pide, al ordenar la ruta desde su ubicación.",
+    "El cliente final no tiene cuenta. Abre un enlace de solo lectura que tú creas y que anulas generando otro.",
+    "La firma del cliente se recoge en la pantalla del móvil del técnico: no se envía una solicitud de firma a distancia.",
+    "El informe público lleva el nombre del cliente, la dirección del inmueble y, si no lo desactivas, el primer nombre del técnico.",
+    "La ruta se ordena por distancia en línea recta, sin tener en cuenta el tráfico ni las carreteras.",
+    "La aplicación no envía el informe por correo ni lo factura: tú compartes el enlace.",
+    "Cerrar una visita no exige haber marcado todas las tareas: el informe indica cuántas se hicieron de las previstas. Lo que sí exige son las fotos, las lecturas y la firma que hayas configurado."
+  ],
+  "faq": [
+    {
+      "p": "¿Mi cliente necesita crear una cuenta para ver el informe?",
+      "r": "No. Le compartes un enlace, que abre el informe de una visita o el historial de todas las suyas, sin contraseña. Si quieres retirar el acceso, generas otro enlace y el anterior deja de valer."
+    },
+    {
+      "p": "¿Cómo se comprueba que el técnico estuvo en el inmueble?",
+      "r": "Al pulsar «Llegué» se anota la hora y se comprueba la posición del teléfono frente a la zona del inmueble. El informe muestra el resultado y un grado de garantía de uno a cinco, que sube si el servidor la evalúa y más aún si la firma la llave del teléfono. No es una prueba absoluta: con el teléfono sin red la llegada es declarada, y el informe lo dice."
+    },
+    {
+      "p": "¿Se guarda la posición del técnico?",
+      "r": "Por defecto no. Se toma en el instante de pulsar «Llegué», el servidor decide si estaba dentro o fuera y descarta la posición. Solo si tu empresa activa la opción de guardarla se conserva la de esa llegada, y no hay seguimiento continuo."
+    },
+    {
+      "p": "¿Se puede hacer una visita sin cobertura?",
+      "r": "Sí, entera: llegada, tareas, lecturas, fotos, incidencias, firma y cierre. Se guarda cifrada en el teléfono y se envía sola al volver la red. Eso sí, la visita y la ruta tienen que haberse abierto antes con conexión."
+    },
+    {
+      "p": "¿Obliga a completar todas las tareas?",
+      "r": "No. La aplicación exige solo lo que configuras en el servicio y en los ajustes: las fotos mínimas de antes y de después, las lecturas obligatorias y la firma del cliente. Las tareas no completadas quedan reflejadas en el informe como tareas sin hacer."
+    },
+    {
+      "p": "¿Puedo poner mi marca en el informe?",
+      "r": "Sí. En los ajustes indicas el nombre que sale en el informe, el color, el teléfono, la web y el logotipo, y esa marca aparece en la página pública y en el PDF."
+    },
+    {
+      "p": "¿Cómo sé que el informe no se ha modificado después de cerrarlo?",
+      "r": "Al cerrar la visita se guarda una copia fija y su huella SHA256 se anota en el libro inalterable de tu empresa. La página del informe recalcula la huella al abrirse y muestra si es íntegra o si ha sido alterada, y desde la consola también puedes verificarla."
+    }
+  ],
+  "relacionados": [
+    "producto/rentabilidad",
+    "producto/activos",
+    "producto/fichaje",
+    "producto/sin-red"
+  ],
+  "imagen": {
+    "nombre": "visitas-agenda",
+    "alt": "Agenda de visitas por inmueble, servicio y técnico"
+  },
+  "movil": {
+    "nombre": "m-visita-ruta",
+    "alt": "Ruta del día de un técnico en el móvil"
+  },
+  "_fuentes": [
+    "sitio/messages/es.json (producto.modulos, partes)",
+    "sitio/src/datos/precios.json (plan Completo)",
+    "docs/REGISTRO_DE_DECISIONES.md (D-ACT-1 a D-ACT-21, D-HOR-1)",
+    "src/activos/tipos.ts (visitas, informe y portal públicos)",
+    "src/visitas/ruta.ts",
+    "src/visitas/local.ts",
+    "src/visitas/posicion.ts",
+    "src/visitas/publico.ts",
+    "src/componentes/visitas/AppVisitas.tsx",
+    "src/componentes/visitas/EjecutarVisita.tsx",
+    "src/componentes/visitas/ConsolaVisitas.tsx",
+    "src/componentes/visitas/ConsolaClientes.tsx",
+    "src/componentes/visitas/DetalleVisitaConsola.tsx",
+    "src/componentes/visitas/AjustesVisitas.tsx",
+    "src/componentes/visitas/InformeVista.tsx",
+    "src/app/v/page.tsx",
+    "src/componentes/horas/PaginaServicios.tsx (traer clientes de visitas)",
+    "supabase/migrations/20261224000100_activos_y_visitas.sql",
+    "supabase/migrations/20261224000200_activos_y_visitas_2.sql",
+    "supabase/migrations/20261224000300_activos_importacion_idempotente_y_publico.sql",
+    "CLAUDE.md (sección 2, posición solo en el instante)"
+  ]
+}

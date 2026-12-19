@@ -8,10 +8,11 @@
   },
   "scripts": {
     "marca": "node scripts/sincronizar-marca.mjs",
+    "paginas": "node scripts/indexar-paginas.mjs",
     "capturas": "node scripts/generar-capturas.mjs",
-    "predev": "node scripts/sincronizar-marca.mjs",
+    "predev": "node scripts/sincronizar-marca.mjs && node scripts/indexar-paginas.mjs",
     "dev": "next dev --webpack",
-    "prebuild": "node scripts/sincronizar-marca.mjs",
+    "prebuild": "node scripts/sincronizar-marca.mjs && node scripts/indexar-paginas.mjs",
     "build": "next build --webpack",
     "postbuild": "node scripts/generar-indexacion.mjs && node scripts/limpiar-intermedios.mjs",
     "serve": "node scripts/servir.mjs",

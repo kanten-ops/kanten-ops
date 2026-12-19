@@ -1,0 +1,236 @@
+{
+  "id": "sin-red",
+  "tipo": "producto",
+  "plan": "Esencial",
+  "titulo": "Trabajo sin red",
+  "meta": {
+    "titulo": "Trabajo sin red: fichar y pedir sin cobertura",
+    "descripcion": "Lo que fichas y lo que pides se guarda cifrado en el móvil y se envía al volver la conexión, sin duplicados y con un recibo de cada paso."
+  },
+  "h1": "Trabajo sin red: ficha y pide sin cobertura y envía al volver",
+  "promesa": "La aplicación guarda cifrado en el móvil lo que fichas y lo que pides, y lo envía cuando vuelve la conexión sin duplicar nada. Mientras tanto sigues viendo tus turnos, tus saldos y los manuales que descargaste.",
+  "hechos": [
+    { "valor": "45 días", "etiqueta": "de turnos por delante que el móvil guarda cifrados para consultarlos sin conexión" },
+    { "valor": "63", "etiqueta": "procedimientos de la biblioteca incluida que se leen sin red" },
+    { "valor": "20 h", "etiqueta": "durante las que el móvil decide por sí solo si estás dentro de la jornada o en pausa" },
+    { "valor": "5 min", "etiqueta": "es la espera máxima entre reintentos de envío, que se van espaciando para no saturar la conexión" }
+  ],
+  "problema": {
+    "titulo": "La cobertura falla justo donde se trabaja",
+    "texto": "Los sótanos, las naves, los ascensores, las fincas y los edificios de muros gruesos tienen poca señal o ninguna, y es allí donde hay que fichar, marcar una tarea o pedir un cambio de turno. Si la aplicación exige conexión para cada gesto, la persona espera, repite el toque o lo apunta en otro sitio, y el servidor recibe después duplicados, retrasos o nada. Hace falta que el gesto cuente en el momento y que el envío posterior sea seguro aunque la respuesta se pierda por el camino."
+  },
+  "pasos": [
+    {
+      "titulo": "Haces el gesto como siempre",
+      "texto": "Fichas, pausas, marcas una tarea o pides una ausencia aunque no haya cobertura. La aplicación valida lo básico en el momento, de modo que un dato mal formado falla delante de ti y no días después, cuando ya no puedes corregirlo."
+    },
+    {
+      "titulo": "Se guarda cifrado en el móvil",
+      "texto": "Cada gesto se guarda cifrado con una clave propia del dispositivo y se numera en el orden en que ocurrió. Lleva un identificador creado en el propio móvil y, en el caso de los fichajes, queda enlazado con el anterior fichaje de ese mismo teléfono, de manera que el servidor puede comprobar la serie al recibirla."
+    },
+    {
+      "titulo": "Ves en qué estado está",
+      "texto": "Recibes un recibo corto, por ejemplo «Guardado en tu móvil, pendiente de envío», con un código de seis caracteres. La pantalla de inicio avisa de que no hay conexión y de que lo que haces se enviará al volver, e indica la hora de los datos que estás viendo."
+    },
+    {
+      "titulo": "Se envía al volver la red",
+      "texto": "Al recuperar la conexión, la aplicación envía lo pendiente en el mismo orden en que lo hiciste. Si el servidor ya tenía un envío porque la respuesta se perdió, lo reconoce por su identificador y lo cuenta como entregado en lugar de duplicarlo, y si hay un fallo pasajero espera cada vez más, hasta cinco minutos, antes de volver a intentarlo."
+    },
+    {
+      "titulo": "El servidor decide y te lo explica",
+      "texto": "El servidor valida cada envío con las reglas del momento en que lo recibe. Si lo rechaza, por ejemplo una solicitud de ausencia para fechas que ya pasaron, la aplicación lo conserva con una explicación en castellano hasta que lo leas, y un rechazo no bloquea lo que viene detrás."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Cola cifrada de fichajes y pausas",
+      "texto": "Cada evento se compone una vez, se cifra y no se modifica nunca: solo cambia su estado de envío. Si cierras la aplicación a mitad de un envío, el evento vuelve a pendiente al reabrirla y el servidor, si ya lo tenía, lo reconoce como repetido. El ritmo de envío se limita a 50 eventos por minuto, por debajo de lo que admite el servidor."
+    },
+    {
+      "titulo": "Recibo corto y estado de sincronización",
+      "texto": "Cada fichaje tiene un recibo con un código de seis caracteres, sin letras ni cifras que se confundan al leerlo en voz alta, y un estado: pendiente de envío, enviado a las tal hora, no aceptado por el servidor o en revisión. «En revisión» significa que el servidor lo guardó aparte para que una persona lo mire, y tampoco bloquea los siguientes."
+    },
+    {
+      "titulo": "Solicitudes y ofertas de turno en cola",
+      "texto": "Pedir una ausencia, ofrecer un turno y aceptar una oferta se guardan en el móvil y se envían de uno en uno. El servidor recuerda la clave de cada envío, de manera que reintentar tras perder la respuesta no crea una segunda solicitud, y la pantalla muestra lo pendiente superpuesto a lo ya confirmado."
+    },
+    {
+      "titulo": "Operaciones del turno sin red",
+      "texto": "Marcar una tarea, comentar el turno y adjuntar un archivo se guardan igual. Si marcas dos veces la misma tarea sin red, solo cuenta la última marca, y un archivo ya subido no se vuelve a subir si el envío se corta a mitad."
+    },
+    {
+      "titulo": "Lectura de lo ya descargado",
+      "texto": "Sin red se abre la aplicación con la copia local del perfil y se ven la planificación, los saldos, las solicitudes, las ofertas de turno y la biblioteca de manuales, siempre con la hora de la última actualización. Al volver la conexión, la sesión se renueva sola."
+    },
+    {
+      "titulo": "Aplicación nativa para iPhone y Android",
+      "texto": "Guardaría los datos en una base cifrada del propio teléfono en lugar de en el navegador. Está en desarrollo: la versión de Android compila, pero todavía no se ha probado en un teléfono real, de modo que hoy el trabajo sin red se ofrece con la aplicación instalable desde el navegador.",
+      "estado": "en-desarrollo"
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Ficha, pausa, marca tareas y pide ausencias o cambios de turno sin cobertura. Ve el aviso de falta de conexión, lo que queda pendiente y el código de cada recibo, y si el servidor rechaza algo, lo ve con una explicación clara."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "La tableta de una sede funciona con la sesión de un supervisor, y cada persona ficha en ella con su PIN. La tableta guarda el fichaje cifrado. El servidor comprueba el PIN al recibirlo: un PIN erróneo se rechaza entonces y no entra en el registro, de modo que sin red no se sabe al instante si se acertó."
+    },
+    {
+      "rol": "Administrador de la cuenta",
+      "texto": "Con segundo factor de acceso, entra a la consola con conexión: la copia local del perfil solo existe para los roles que no lo exigen. Los fichajes llegan al registro por orden de recepción, con la hora que declaró el móvil y la hora en que el servidor los recibió."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "Fichaje",
+      "texto": "Es el uso principal. El fichaje se guarda con su recibo y su código aunque no haya señal, y se envía solo al volver la conexión. Qué métodos de fichaje aceptan trabajar sin red depende de cada uno, y se explica en la página de Fichaje."
+    },
+    {
+      "con": "Pausas e incidencias",
+      "texto": "Pausar y reanudar usan la misma cola. Cuando llega el fichaje que faltaba, la incidencia de entrada o de salida pendiente se resuelve sola, con constancia de que fue automático."
+    },
+    {
+      "con": "Cuadrantes y ausencias",
+      "texto": "Los turnos de los próximos 45 días se consultan sin red, y las solicitudes de ausencia, las ofertas de cambio y su aceptación se encolan y se envían después con su explicación si el servidor las rechaza."
+    },
+    {
+      "con": "Rondas, activos y partes de visita",
+      "texto": "Las lecturas de una ronda y la ejecución de una visita, con fotos, lecturas, incidencia y firma, se guardan en una bandeja cifrada del móvil y se envían en orden. En las visitas, la ruta del día se conserva en el teléfono unos nueve días."
+    },
+    {
+      "con": "Base de conocimiento y asistente",
+      "texto": "La biblioteca de procedimientos se descarga una vez y se lee sin red. El asistente, en cambio, necesita conexión."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Fichar sin cobertura",
+      "antes": "Se espera a tener señal para fichar, o se apunta en un papel y se pasa después, con el riesgo de olvidarlo.",
+      "ahora": "Se ficha en el momento: el móvil guarda el fichaje con su hora y su código y lo envía solo al volver la conexión."
+    },
+    {
+      "aspecto": "Reintentar un envío",
+      "antes": "Si falla, la persona repite el toque y el sistema puede recibir dos veces lo mismo.",
+      "ahora": "Cada gesto lleva un identificador propio: el servidor reconoce el reenvío y lo cuenta una sola vez."
+    },
+    {
+      "aspecto": "Saber si llegó",
+      "antes": "No se sabe si el fichaje llegó hasta que alguien lo comprueba, a veces al cerrar el mes.",
+      "ahora": "El recibo dice si está pendiente, a qué hora se envió, si el servidor no lo aceptó o si está en revisión."
+    },
+    {
+      "aspecto": "Consultar turnos y manuales",
+      "antes": "Sin señal no se ve la planificación ni el procedimiento que hacía falta.",
+      "ahora": "Se ve lo último descargado, con la hora de la última actualización a la vista."
+    },
+    {
+      "aspecto": "Enterarse de un rechazo",
+      "antes": "Un rechazo se descubre días después y sin explicación.",
+      "ahora": "La aplicación conserva el rechazo con su motivo explicado, y el resto de envíos sigue su curso."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Abre la aplicación con conexión al empezar el día",
+      "texto": "Así se renuevan los turnos, los saldos, las reglas de pausa y la configuración de fichaje que el móvil usará después sin red. Abrirla en el centro sin señal funciona, pero con los datos de la última vez."
+    },
+    {
+      "titulo": "Mira el recibo cuando fichas sin cobertura",
+      "texto": "El recibo dice «pendiente de envío» hasta que el servidor confirma. Cuando cambia a «enviado a las…», el fichaje ya consta en el registro, y no hace falta repetirlo."
+    },
+    {
+      "titulo": "No repitas un fichaje que figura como guardado",
+      "texto": "Reenviar el mismo evento no duplica nada, pero dos toques distintos son dos eventos. Un segundo toque seguido se marca como repetido al calcular la jornada, y evitarlo ahorra trabajo a quien revisa."
+    },
+    {
+      "titulo": "Si ves «no aceptado», habla con quien gestiona",
+      "texto": "Repetir el fichaje no arregla un rechazo, porque el servidor volvería a aplicar la misma regla. La aplicación lo indica con un aviso para que lo consultes con tu supervisor."
+    },
+    {
+      "titulo": "En centros con poca señal, elige métodos que funcionen sin red",
+      "texto": "Quien administra la cuenta decide qué métodos acepta cada centro. El QR que cambia cada pocos minutos pide conexión en el momento de canjearlo, mientras que fichar con la sesión de la aplicación o con el PIN de la tableta se guarda y se envía después."
+    }
+  ],
+  "sinRed": "Casi todo lo que cuenta esta página ocurre sin conexión. Necesitan red estas acciones: abrir la aplicación por primera vez en un móvil, canjear el QR de fichaje que cambia cada pocos minutos, ver lo que te asignan en la base de conocimiento, preguntar al asistente, comentar un aviso de pausa y entrar a la consola con segundo factor.",
+  "limites": [
+    "Sin una sesión previa en ese móvil no se puede abrir la aplicación sin red: la primera vez hace falta conexión.",
+    "El código QR de fichaje que cambia cada pocos minutos se canjea con conexión, y sin red no se admite.",
+    "La copia local del perfil no existe para el administrador con segundo factor, así que la consola no se abre con una copia local.",
+    "La hora de un fichaje hecho sin red es la que declara el reloj del móvil, sin una referencia de tiempo externa que la avale. El servidor guarda además la hora en que lo recibe.",
+    "Lo pendiente vive en el aparato donde se hizo: si el móvil se pierde o se borra antes de que vuelva la red, ese envío no se recupera.",
+    "Una solicitud hecha sin red puede rechazarse al llegar, porque el servidor aplica las reglas del momento en que la recibe, por ejemplo si las fechas ya pasaron.",
+    "El trabajo sin red se ha comprobado con la red cortada en un navegador de escritorio y con pruebas automáticas. La prueba en teléfonos iPhone y Android reales sigue pendiente."
+  ],
+  "faq": [
+    {
+      "p": "¿Qué pasa si pulso dos veces porque no vi la confirmación?",
+      "r": "Reenviar el mismo evento no crea un segundo fichaje, pero dos toques son dos eventos distintos. Por eso la aplicación enseña el recibo en cuanto guarda el fichaje: si pone «Guardado en tu móvil», no hace falta repetirlo. Un toque repetido a los pocos segundos se marca como repetido al calcular la jornada."
+    },
+    {
+      "p": "¿Cuánto tiempo puedo estar sin conexión?",
+      "r": "La cola del móvil no tiene un plazo de caducidad: lo pendiente se conserva hasta que el servidor responde. Hay matices, porque los turnos guardados cubren unos 45 días, el estado de la jornada se calcula con lo hecho en las últimas 20 horas y algunos módulos, como las rondas, fijan su propia ventana para aceptar lecturas hechas sin red."
+    },
+    {
+      "p": "¿Se pierde algo si cierro la aplicación o se apaga el móvil?",
+      "r": "No. Lo pendiente está guardado cifrado en el teléfono y, si un envío quedó a medias, vuelve a pendiente al reabrir la aplicación. El servidor reconoce lo que ya había recibido por su identificador."
+    },
+    {
+      "p": "¿Qué guarda el móvil y qué pasa al cerrar sesión?",
+      "r": "Guarda cifrados tu perfil, tus turnos, tus saldos, tus solicitudes y lo pendiente de enviar. Al cerrar sesión se borran las copias de lo que ves, y lo que está pendiente de enviar se conserva para no perder fichajes."
+    },
+    {
+      "p": "¿Qué métodos de fichaje funcionan sin red?",
+      "r": "La sesión de la aplicación y el PIN de la tableta se guardan y se envían después. El QR que cambia cada pocos minutos necesita conexión en el momento de canjearlo. Para el resto de métodos, la página de Fichaje explica qué pide cada uno."
+    },
+    {
+      "p": "¿Tengo que instalar algo para que funcione sin red?",
+      "r": "Hay que haber abierto la aplicación antes con conexión en ese móvil: al instalarse, guarda sus pantallas y la copia de tus datos. La versión nativa para iPhone y Android está en desarrollo, y mientras tanto se usa la aplicación instalable desde el navegador."
+    },
+    {
+      "p": "¿Dónde veo lo que está pendiente?",
+      "r": "En la pantalla de inicio, que avisa de que no hay conexión y de que lo que haces se enviará al volver, y en Fichaje, con la lista de recibos del día. Las solicitudes y las ofertas de turno muestran la marca «Pendiente de envío» hasta que el servidor las acepta."
+    }
+  ],
+  "relacionados": [
+    "producto/fichaje",
+    "producto/pausas",
+    "producto/cuadrantes",
+    "producto/ausencias",
+    "producto/rondas",
+    "producto/activos",
+    "producto/asistente"
+  ],
+  "movil": {
+    "nombre": "m-sin-red",
+    "alt": "Pantalla de inicio con el aviso de falta de conexión"
+  },
+  "_fuentes": [
+    "src/cola/cola-eventos.ts",
+    "src/cola/contenido.ts",
+    "src/cola/recibo.ts",
+    "src/cola/transporte.ts",
+    "src/cola/cola-operaciones.ts",
+    "src/cola/ejecutor-turno.ts",
+    "src/cola/cola-app.ts",
+    "src/sinred/mutaciones.ts",
+    "src/sinred/envio.ts",
+    "src/sinred/explicaciones.ts",
+    "src/sinred/instantanea.ts",
+    "src/sinred/perfil-cache.ts",
+    "src/sinred/almacenes.ts",
+    "src/pausas/estado.ts",
+    "src/conocimiento/almacen-local.ts",
+    "src/conocimiento/servicio.ts",
+    "src/app/app/layout.tsx",
+    "src/app/app/fichaje/page.tsx",
+    "src/app/sw.ts",
+    "src/lib/app-trabajador.tsx",
+    "docs/REGISTRO_DE_DECISIONES.md (D-030, D-FICH-03, D-FICH-06, D-ALTA-08, D-ALTA-09, D-ALTA-16, D-ALTA-19, D-REJ-19, D-ACT-9, D-ACT-20, D-RON-2, D-RON-12, D-RON-18, D-EQ-3, D-NAT-1, D-PAU-13)",
+    "docs/ESTADO_REAL_19-12-2026.md",
+    "sitio/messages/es.json (producto.modulos.sin-red)",
+    "sitio/src/datos/precios.json",
+    "sitio/src/datos/imagenes.json"
+  ]
+}

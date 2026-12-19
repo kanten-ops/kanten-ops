@@ -8,7 +8,7 @@ import { useEffect } from "react";
 //   3. arranca, al entrar en pantalla, las demostraciones de una sola pasada ([data-una-vez]).
 // Sin JavaScript, o con movimiento reducido, el contenido se ve completo y quieto: los estados
 // ocultos y las animaciones solo existen con html[data-mov].
-const REVELADOS = ".hito-cabeza, .cabeza-seccion, .captura, .titulo-suelto";
+const REVELADOS = ".hito-cabeza, .cabeza-seccion, .captura, .titulo-suelto, .det-sec h2, .det-pasos li, .det-comp, .det-rol, .det-fila, .det-guia, .det-hechos li";
 const UNA_VEZ = "[data-una-vez]";
 
 export default function Movimiento() {

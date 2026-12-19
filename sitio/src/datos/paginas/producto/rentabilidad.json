@@ -1,0 +1,217 @@
+{
+  "id": "rentabilidad",
+  "tipo": "producto",
+  "plan": "Completo",
+  "titulo": "Rentabilidad por cliente",
+  "meta": {
+    "titulo": "Rentabilidad por cliente: horas, coste y margen",
+    "descripcion": "Imputa las horas fichadas y los turnos a cada cliente y servicio, compara con lo contratado y calcula coste, ingreso y margen, con permisos por rol."
+  },
+  "h1": "Rentabilidad por cliente: las horas, el coste y el margen de cada servicio",
+  "promesa": "Imputas las horas fichadas y los turnos publicados al cliente y al servicio que corresponden, cargas el coste por hora y la tarifa, y la aplicación calcula el margen, avisa de las desviaciones frente a lo contratado y te deja exportar el informe a Excel y PDF.",
+  "hechos": [
+    { "valor": "4 cortes", "etiqueta": "del informe de horas: por cliente, por servicio, por sede y por mes, con una vista de coste frente a ventas y otra por persona para quien tenga permiso" },
+    { "valor": "5 avisos", "etiqueta": "de desviación: por encima, por debajo, sin horas contratadas, aún sin datos y sin imputar a ningún servicio" },
+    { "valor": "Solo el administrador", "etiqueta": "ve costes y márgenes por defecto, tú decides si también los ven supervisores y dispatchers, y el operario nunca los ve" },
+    { "valor": "Excel y PDF", "etiqueta": "exportan lo que ves: sin permiso de importes, el archivo no lleva ni una cifra de dinero" }
+  ],
+  "problema": {
+    "titulo": "Se vende por horas, pero el coste se reparte entre fichajes y hojas sueltas",
+    "texto": "Muchos servicios se venden por horas o por un importe mensual fijo, mientras que el coste real de personal queda repartido entre los fichajes, los cuadrantes y alguna hoja de cálculo. Sin cruzarlos, no se sabe si un cliente consume más horas de las contratadas, si otro deja margen o cuántas horas no se han cargado a ningún servicio, y las respuestas llegan tarde, cuando el mes ya está cerrado y facturado."
+  },
+  "pasos": [
+    {
+      "titulo": "Da de alta clientes y servicios",
+      "texto": "Un servicio es el contrato con un cliente: pertenece a una sede, tiene una vigencia y las horas contratadas al mes, y puede llevar su propio umbral de desviación. Si ya usas partes de visita, un botón trae de una vez los clientes que tienes allí."
+    },
+    {
+      "titulo": "Vincula los turnos a los servicios",
+      "texto": "Un turno va a un servicio a través de su proyecto de planificación o por una asignación directa que haces desde la pantalla de imputación. Cada fichaje toma el servicio del turno al que está ligado, y un fichaje sin turno sale como sin imputar, sin repartirlo por adivinación."
+    },
+    {
+      "titulo": "Carga costes, tarifas y facturado",
+      "texto": "Indicas el coste por hora de cada persona con la fecha desde la que vale, y para cada servicio una tarifa por hora o un importe fijo mensual. Si quieres comparar el coste con lo vendido, cargas también lo facturado de cada mes. Todo se guarda por versiones, de modo que un cambio de coste no reescribe un mes ya cerrado."
+    },
+    {
+      "titulo": "Consulta el informe",
+      "texto": "Eliges el periodo, la sede, el cliente y el servicio, y ves las horas contratadas, planificadas y trabajadas con su desviación. Si tienes permiso, ves también el coste, el ingreso y el margen. Los avisos señalan los servicios fuera de su umbral y las horas sin imputar."
+    },
+    {
+      "titulo": "Corrige y exporta",
+      "texto": "Si una hora está en el servicio equivocado, la reasignas, la añades o la quitas indicando el motivo, y esa corrección es otro registro, de modo que el libro de fichajes no se toca y se puede deshacer. Después exportas el informe a Excel o PDF."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Clientes y servicios con contrato",
+      "texto": "Cada cliente tiene uno o varios servicios, cada servicio con su sede, su vigencia, sus horas contratadas al mes, su umbral de desviación y, si quieres, un proyecto de planificación asociado. Un mismo proyecto no puede apuntar a dos servicios, para que la imputación nunca sea ambigua."
+    },
+    {
+      "titulo": "Imputación y correcciones de horas",
+      "texto": "La pantalla de imputación muestra las horas de cada persona por día y servicio, sea de fichaje, de turno o de corrección, y los turnos del periodo con el servicio al que van. Las correcciones llevan un motivo obligatorio, se pueden revertir una sola vez y no modifican nunca el registro de fichajes."
+    },
+    {
+      "titulo": "Costes, tarifas y facturado",
+      "texto": "El coste por hora de cada persona, la tarifa de cada servicio y el facturado de cada mes se guardan por versiones con su fecha de vigencia. La tarifa puede ser un precio por hora o un importe fijo mensual, que se reparte por días dentro del mes, de modo que un periodo parcial recibe su parte proporcional."
+    },
+    {
+      "titulo": "Informe de rentabilidad y exportación",
+      "texto": "El informe agrupa por cliente, servicio, sede y mes, con una vista de coste frente a ventas y, para quien tenga permiso, un detalle por persona. Se exporta a Excel, con hojas de resumen, servicios, cliente, sede y mes, y a PDF, siempre con lo que tu rol puede ver."
+    },
+    {
+      "titulo": "Avisos de desviación y de horas sin imputar",
+      "texto": "La desviación compara las horas trabajadas con las contratadas hasta hoy, y no con las de todo el periodo, para no dar por baja a un servicio cuyo mes aún no ha terminado. El umbral es el de tu empresa o el de cada servicio. Se avisa también de las horas sin imputar, de las personas sin coste por hora y de los servicios sin tarifa."
+    },
+    {
+      "titulo": "Quién ve el dinero",
+      "texto": "El administrador siempre ve los importes, con segundo factor, y decide si también los ven los supervisores y los dispatchers, y si ven el coste de cada persona. El operario nunca. El supervisor, aun con permiso, solo ve sus sedes, y quien ve el coste por persona debe ver también los márgenes. Sin permiso, el servidor no calcula ni devuelve ningún importe."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Administrador",
+      "texto": "Con segundo factor, ve siempre los importes, da de alta clientes y servicios, carga costes, tarifas y facturado, y fija los ajustes: moneda, base de las horas, umbral de desviación y qué roles ven márgenes y costes por persona."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Ve el informe de sus sedes, gestiona clientes y servicios, asigna turnos a servicios, corrige horas y, si el administrador se lo permite, ve los importes de sus sedes."
+    },
+    {
+      "rol": "Dispatcher",
+      "texto": "Ve el informe de horas y la pantalla de imputación, para localizar las horas sin imputar antes de cerrar el mes. Las correcciones y la asignación de turnos a servicios las hacen el administrador o el supervisor, y el dispatcher solo ve los importes si el administrador lo permite."
+    },
+    {
+      "rol": "Operario",
+      "texto": "No ve este módulo ni ningún importe: el sistema impide que un operario figure entre quienes pueden verlos."
+    },
+    {
+      "rol": "Cliente final",
+      "texto": "No ve nada de este módulo, que es de uso interno. Lo que se comparte con el cliente es el informe de cada visita o de cada ronda."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "Fichaje",
+      "texto": "Las horas trabajadas salen de los tramos de jornada que ya registra el fichaje, sin que nadie los teclee de nuevo, y cada tramo se imputa a un único servicio."
+    },
+    {
+      "con": "Cuadrantes",
+      "texto": "Los turnos publicados dan las horas planificadas y, a través de su proyecto, el servicio al que pertenecen. Si trabajas con turnos y no fichas, puedes elegir que la base de las horas sean los turnos ya terminados."
+    },
+    {
+      "con": "Partes de visita",
+      "texto": "Traes de una vez los clientes que ya tienes en visitas y los conviertes en clientes con sus servicios, para medir su rentabilidad sin volver a escribirlos."
+    },
+    {
+      "con": "Nómina",
+      "texto": "Conviven sin mezclarse: el coste por hora lo cargas tú, y la nómina sigue su propio cierre mensual. Rentabilidad no aplica los recargos de convenio al coste."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Saber cuántas horas lleva cada cliente",
+      "antes": "Copiar las horas de los fichajes a una hoja de cálculo cada mes y repartirlas a ojo.",
+      "ahora": "Cada turno va a un servicio y cada fichaje toma el servicio de su turno, de modo que el reparto sale solo y lo que no encaja aparece como sin imputar."
+    },
+    {
+      "aspecto": "Detectar una desviación",
+      "antes": "Al cerrar el mes, cuando ya no se puede corregir el servicio.",
+      "ahora": "Al consultar, comparando las horas trabajadas con las contratadas hasta hoy, con un umbral que tú fijas."
+    },
+    {
+      "aspecto": "El coste de una hora",
+      "antes": "Un coste medio para todos que no distingue a quién trabajó.",
+      "ahora": "El coste por hora de cada persona con su fecha de vigencia, y un aviso cuando falta alguno, para no suponer un coste cero."
+    },
+    {
+      "aspecto": "Quién ve los márgenes",
+      "antes": "Una hoja que circula por correo con los costes y los márgenes de todos los clientes.",
+      "ahora": "Permisos por rol, impuestos en el servidor, y exportaciones que no llevan importes si no tienes permiso."
+    },
+    {
+      "aspecto": "Corregir una imputación",
+      "antes": "Sobrescribir una celda sin dejar rastro de quién la cambió ni por qué.",
+      "ahora": "Una corrección con motivo obligatorio, que se puede deshacer, sin tocar el registro de fichajes."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Carga el coste por hora de todos antes de mirar márgenes",
+      "texto": "Las horas de una persona sin coste cargado se suman aparte y el servicio se marca como coste incompleto. Un margen con costes que faltan parece mejor de lo que es, así que complétalos antes de sacar conclusiones."
+    },
+    {
+      "titulo": "Asocia el proyecto de planificación al servicio",
+      "texto": "Si los turnos se crean dentro de un proyecto vinculado a un servicio, los nuevos turnos entran solos en ese servicio. La asignación directa de un turno, que manda sobre el proyecto, déjala para las excepciones."
+    },
+    {
+      "titulo": "Revisa lo que está sin imputar cada semana",
+      "texto": "Las horas sin imputar no tienen ingreso con el que compararse y no muestran margen. Corregirlas cada semana evita que se acumulen al cierre del mes."
+    },
+    {
+      "titulo": "Ajusta el umbral por servicio",
+      "texto": "Un umbral único puede ser demasiado estricto para un servicio con mucha variación y demasiado laxo para otro de horas fijas. Ponlo en los ajustes y afínalo en los servicios que lo necesiten."
+    },
+    {
+      "titulo": "Carga lo facturado cada mes si quieres comparar con ventas",
+      "texto": "El coste sobre ventas solo se calcula en los meses con facturado cargado. Si falta un mes, la aplicación no lo calcula en lugar de suponer cero."
+    }
+  ],
+  "limites": [
+    "No factura ni se conecta con tu programa de facturación. El facturado lo cargas tú y no se contrasta con ninguna factura.",
+    "El coste es el coste por hora que cargas para cada persona: no aplica recargos de convenio, nocturnidad ni horas extra al coste.",
+    "Un turno de noche cuenta entero en el día en que empieza, y un turno que cruza el fin de mes cuenta en el mes en que empieza.",
+    "Una moneda por empresa, sin conversión entre monedas.",
+    "No valida el parte de horas por un responsable ni incluye cronómetro, y la persona no rellena su propio parte de horas en este módulo.",
+    "La carga masiva de costes desde un Excel todavía no tiene pantalla: los costes se cargan persona a persona.",
+    "Las alertas se calculan al consultar el informe y no se envían por correo.",
+    "Es un informe interno de consola: necesita conexión y no se comparte con el cliente final."
+  ],
+  "faq": [
+    {
+      "p": "¿Necesito que mi equipo fiche para usarlo?",
+      "r": "No necesariamente. La base de las horas es un ajuste: puedes usar los fichajes, los turnos ya terminados, o los fichajes y, donde no haya un fichaje ligado al turno, el turno terminado con su descanso descontado. Las horas planificadas se calculan siempre aparte para compararlas."
+    },
+    {
+      "p": "¿Cómo se calcula el ingreso y el margen?",
+      "r": "El ingreso sale de la tarifa del servicio: el precio por hora por las horas trabajadas, o el importe fijo mensual repartido por días. El margen es el ingreso menos el coste de las horas, y el porcentaje de margen se calcula sobre el ingreso. Si un servicio no tiene tarifa, su ingreso cuenta como cero y el informe lo avisa."
+    },
+    {
+      "p": "¿Quién puede ver los márgenes y el coste de cada persona?",
+      "r": "El administrador siempre, con segundo factor. Los supervisores y dispatchers solo si el administrador lo activa en los ajustes, y el supervisor únicamente en sus sedes. El operario nunca. Si alguien sin permiso consulta el informe, el servidor no calcula ni devuelve ningún importe."
+    },
+    {
+      "p": "¿Qué pasa con las horas que no encajan en ningún servicio?",
+      "r": "Salen como sin imputar y se destacan en el informe con un aviso. No se reparten por adivinación: las asignas tú, ligando el turno a un servicio o corrigiendo la imputación, y no muestran margen hasta entonces."
+    },
+    {
+      "p": "¿Puedo corregir una imputación sin alterar los fichajes?",
+      "r": "Sí. Reasignar, añadir o quitar horas crea un registro de corrección con su motivo, de entre cinco y trescientos caracteres, y el libro de fichajes no se toca. Una corrección se puede deshacer una sola vez, y queda anotado quién la hizo."
+    },
+    {
+      "p": "¿Qué lleva el archivo exportado?",
+      "r": "El Excel incluye las hojas de resumen, servicios, por cliente, por sede y por mes, y una hoja de coste y ventas si tienes permiso de importes. El PDF trae el resumen, las tablas por cliente, por servicio y por sede, el cuadro de coste frente a ventas y el detalle por persona, cuando tu permiso los incluye. Ambos llevan solo lo que tu rol puede ver, y sin permiso de importes no hay ninguna columna de dinero."
+    }
+  ],
+  "relacionados": [
+    "producto/fichaje",
+    "producto/cuadrantes",
+    "producto/partes",
+    "producto/nomina"
+  ],
+  "imagen": { "nombre": "rentabilidad", "alt": "Rentabilidad por cliente con coste, ingreso y margen" },
+  "_fuentes": [
+    "sitio/messages/es.json (producto.modulos, rentabilidad)",
+    "sitio/src/datos/precios.json (plan Completo)",
+    "docs/REGISTRO_DE_DECISIONES.md (D-HOR-1 a D-HOR-17)",
+    "src/horas/tipos.ts",
+    "src/horas/calculo.ts",
+    "src/horas/exportar.ts",
+    "src/horas/api.ts",
+    "src/componentes/horas/PaginaRentabilidad.tsx",
+    "src/componentes/horas/PaginaServicios.tsx",
+    "src/componentes/horas/PaginaImputacion.tsx",
+    "src/componentes/horas/PaginaAjustes.tsx",
+    "src/lib/navegacion.ts",
+    "supabase/migrations/20270104000100_horas_por_cliente.sql"
+  ]
+}

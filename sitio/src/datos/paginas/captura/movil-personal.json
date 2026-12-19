@@ -1,0 +1,224 @@
+{
+  "id": "movil-personal",
+  "tipo": "captura",
+  "titulo": "Móvil personal",
+  "meta": {
+    "titulo": "Fichar con el móvil personal, QR y llave",
+    "descripcion": "Tu equipo ficha con su propio móvil, sin comprar hardware: sesión de la app, QR de la sede o llave del teléfono, con zona de trabajo y también sin cobertura."
+  },
+  "h1": "Fichar con el móvil de cada persona, sin comprar hardware",
+  "promesa": "Cada persona ficha con su propio teléfono: con un toque en la app, escaneando el QR que muestra una tableta de la sede o con la huella o el rostro del teléfono. La sede decide qué pruebas pide y {marca} toma la posición solo en el instante de fichar.",
+  "hechos": [
+    {
+      "valor": "3",
+      "etiqueta": "formas de fichar con el móvil hoy: sesión de la app, QR de la sede y llave del teléfono"
+    },
+    {
+      "valor": "30 s",
+      "etiqueta": "es lo que dura por defecto cada QR de la sede, y se ajusta de 10 a 300 segundos"
+    },
+    {
+      "valor": "Solo al fichar",
+      "etiqueta": "es el momento en que se toma la posición: no hay seguimiento continuo"
+    },
+    {
+      "valor": "Nivel 1",
+      "etiqueta": "Liviano: se usa el móvil que ya tiene cada persona, sin coste de hardware"
+    }
+  ],
+  "problema": {
+    "titulo": "Un equipo repartido y ningún aparato que comprar",
+    "texto": "Quien trabaja en varios centros, con turnos que cambian y sin un reloj de fichar en la puerta, acaba apuntando la hora en un papel, en un mensaje o de memoria al final del día. Comprar y mantener un terminal por centro no siempre compensa, sobre todo si tu equipo es pequeño o si el sitio es una vivienda, una obra o un jardín. El móvil que cada persona ya lleva encima resuelve el aparato, y lo que queda por resolver es cómo demostrar que quien ficha es quien dice y está donde dice."
+  },
+  "pasos": [
+    {
+      "titulo": "La persona abre la app y toca fichar",
+      "texto": "Con un toque en la sesión de la app queda guardado el fichaje, y el móvil enseña un recibo con un código corto de seis caracteres. Si no hay cobertura, el fichaje espera cifrado en el teléfono hasta poder enviarse."
+    },
+    {
+      "titulo": "Si la sede lo pide, añade una prueba",
+      "texto": "Puede escanear el QR que muestra una tableta de la sede, que el servidor cambia cada pocos segundos para que una foto del código no sirva, o desbloquear la llave del teléfono con la huella o el rostro. La sede también puede pedir una foto o una firma en pantalla."
+    },
+    {
+      "titulo": "La zona comprueba que está en el sitio",
+      "texto": "En el instante de fichar, el móvil toma la posición y la compara con la zona de la sede. El servidor responde «dentro», «fuera» o «desconocida», guarda ese resultado con la distancia al borde de la zona y no guarda la coordenada."
+    },
+    {
+      "titulo": "El servidor asigna un grado y lo registra",
+      "texto": "Según el método, el servidor da un grado de garantía de 1 a 5: la sesión suma 1, el QR suma 2, la llave suma 3 o 4, y estar dentro de la zona suma uno más. Si el grado queda por debajo del mínimo de la sede, rechaza el fichaje y lo deja aparte con su motivo; lo aceptado entra en el libro de eventos."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Fichaje con la sesión de la app",
+      "texto": "El botón grande de entrada o salida. Funciona sin red y es el método con menos prueba, de grado 1. Basta donde solo necesitas saber quién fichó y cuándo, y se combina con la zona o la foto cuando necesitas más."
+    },
+    {
+      "titulo": "QR de la sede que cambia",
+      "texto": "Una tableta de la sede muestra un código firmado por el servidor que caduca a los 30 segundos por defecto y se usa una vez. La persona lo escanea con la cámara de la app y obtiene grado 2. Hace falta conexión un momento, porque el servidor comprueba el código al escanearlo."
+    },
+    {
+      "titulo": "Llave del teléfono",
+      "texto": "Con la huella o el rostro, el teléfono firma una prueba y a {marca} solo llegan esa firma y la clave pública: ninguna huella ni imagen del rostro sale del aparato. Da grado 3, o 4 cuando el teléfono verifica a la persona, y puede reforzar otro método con un grado más. Pide conexión en el instante de fichar."
+    },
+    {
+      "titulo": "Zona de la sede",
+      "texto": "La sede dibuja una zona en el mapa, un círculo o un polígono, y elige entre no usarla, avisar o exigirla. El permiso de ubicación se pide al tocar fichar y nunca al abrir la app. Estar dentro de la zona suma un grado al fichaje."
+    },
+    {
+      "titulo": "Foto y firma opcionales",
+      "texto": "La sede decide si pide foto en todos los fichajes, en un porcentaje al azar o en ninguno, y si rechaza el fichaje cuando falta; con la firma manuscrita ocurre lo mismo. La foto se reduce de tamaño y se conserva los días que configures, de 7 a 365."
+    },
+    {
+      "titulo": "Dispositivo vinculado",
+      "texto": "El administrador puede pedir que cada persona fiche desde un móvil vinculado a su cuenta. Cuando un fichaje por QR llega desde un móvil sin vincular, la empresa elige entre permitirlo, aceptarlo bajando un grado y dejándolo marcado, o rechazarlo."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Abre la app, ve su turno y ficha con el método que le toque. Ve el recibo de cada fichaje y si ya se envió al servidor o sigue pendiente."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Ve en la consola los fichajes de sus sedes con su evidencia: método, grado, resultado de la zona, avisos, foto y firma. Atiende las incidencias del día, como un fichaje fuera de zona o una entrada sin fichar."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Decide, para toda la empresa o para una sede, qué métodos se aceptan, el grado mínimo, la rotación del QR, la zona, la foto, la firma y la vinculación de dispositivos. Cada cambio publica una versión nueva y no altera lo ya registrado."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "producto/fichaje",
+      "texto": "El móvil personal es una de las formas de fichar del módulo de fichaje. Aquí eliges con qué pruebas ficha cada persona, y en el módulo ves la política completa de la sede."
+    },
+    {
+      "con": "captura/quiosco-nfc",
+      "texto": "Quien no tiene móvil o no quiere usar el suyo ficha en una tableta compartida con PIN, y esa misma tableta puede mostrar el QR de la sede."
+    },
+    {
+      "con": "captura/exterior-geocerca",
+      "texto": "En exteriores, la zona de trabajo es lo que da peso al fichaje con el móvil, porque no hay pared donde poner una placa."
+    },
+    {
+      "con": "producto/pausas",
+      "texto": "Las pausas y las incidencias del día salen del mismo fichaje: quien pausa desde la app deja su motivo, y la consola avisa de lo que requiere atención."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Cómo se anota la hora",
+      "antes": "Cada persona apunta la hora en un papel o la manda por mensaje al supervisor, y alguien lo pasa a una hoja al acabar la semana.",
+      "ahora": "Cada fichaje se guarda cifrado en el móvil al instante, con su recibo, y se envía al servidor en cuanto hay conexión. Allí entra en un libro de eventos que no se reescribe sin que se note."
+    },
+    {
+      "aspecto": "Dónde estaba la persona",
+      "antes": "Se confía en que estaba en el sitio, o se le pide una foto por mensaje.",
+      "ahora": "El móvil compara su posición con la zona en el instante de fichar y el servidor guarda dentro, fuera o desconocida, sin seguimiento posterior."
+    },
+    {
+      "aspecto": "Quién fichó",
+      "antes": "Con un código impreso o un grupo de mensajería, cualquiera puede fichar por otro sin que se vea.",
+      "ahora": "El QR cambia cada pocos segundos, la llave pide huella o rostro y la foto opcional queda con el fichaje. No lo impide del todo, pero lo dificulta y lo señala para revisarlo."
+    },
+    {
+      "aspecto": "Aparatos que mantener",
+      "antes": "Un reloj o un terminal por centro, que se compra, se instala y se averia.",
+      "ahora": "Se usa el móvil que ya existe. Si más adelante necesitas más garantía, puedes sumar una tableta con PIN o, cuando estén listas, placas NFC."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Empieza con la sesión y sube el grado donde haga falta",
+      "texto": "Para la mayoría de los centros basta la sesión de la app con la zona en modo «avisar». Sube a QR o a llave solo en los centros donde hayas visto fichajes dudosos, y deja el grado mínimo de cada sede en lo que de verdad necesitas."
+    },
+    {
+      "titulo": "Prueba la zona en modo «avisar» antes de exigirla",
+      "texto": "Con «avisar» el fichaje entra aunque la posición sea dudosa, y la consola te enseña cuántos salen fuera. Cuando el círculo o el polígono encaje con el edificio, pasa a «exigir»."
+    },
+    {
+      "titulo": "Explica a tu equipo qué se registra",
+      "texto": "Cuéntales que la posición se toma solo al fichar, que no hay seguimiento y que la foto y la firma son opcionales según la sede. El cumplimiento laboral y de protección de datos sigue siendo responsabilidad de tu negocio."
+    },
+    {
+      "titulo": "Coloca la tableta del QR en un punto vigilado",
+      "texto": "Ponla donde la vea quien supervisa, con alimentación continua para que no se apague a mitad del turno, y sin que el código se vea desde la calle."
+    }
+  ],
+  "sinRed": "Con la sesión de la app puedes fichar sin cobertura: el fichaje se guarda cifrado en el móvil con su recibo y la app dice «pendiente de envío» hasta que el servidor lo recibe. Al volver la señal se envía solo, con reintentos que no duplican nada, y entonces el servidor comprueba la zona y el grado. La zona guardada en el móvil sirve para avisarte antes de fichar aunque no haya red. El QR de la sede y la llave del teléfono son distintos: necesitan conexión en ese momento, porque el servidor comprueba el código o la prueba. Si la sede exige un grado que la sesión no alcanza, el servidor rechazará ese fichaje al recibirlo y la app te explicará por qué.",
+  "limites": [
+    "No impide que alguien fiche por otro ni que preste su móvil: lo dificulta con el QR cambiante, la llave y la foto, y lo señala para revisión.",
+    "No hace seguimiento de la posición. Si no hay posición en el instante de fichar, no hay otra.",
+    "No guarda huellas ni rostros: la verificación ocurre dentro del teléfono y solo llega el resultado.",
+    "La app nativa para iPhone y Android está en desarrollo y todavía no está en las tiendas. Hoy se usa desde el navegador, donde también se puede instalar en la pantalla de inicio.",
+    "Las pruebas hechas hasta ahora son con navegadores y servidores de ensayo. Falta probarlo con teléfonos reales de distintas marcas."
+  ],
+  "faq": [
+    {
+      "p": "¿Hace falta instalar algo en el móvil?",
+      "r": "Hoy se usa la app del trabajador desde el navegador, con un acceso que puedes instalar en la pantalla de inicio. La app nativa para iPhone y Android está en desarrollo y todavía no está en las tiendas."
+    },
+    {
+      "p": "¿Funciona en iPhone y en Android?",
+      "r": "Está pensado para los dos: el fichaje con sesión, con QR y con la llave del teléfono usa el navegador y la cámara. Todavía falta probarlo con teléfonos reales de distintas marcas, y la lectura de placas NFC tiene límites en iPhone que explicamos en la página del quiosco."
+    },
+    {
+      "p": "¿Qué pasa si una persona no tiene móvil o no quiere usar el suyo?",
+      "r": "El móvil personal no es obligatorio y se ofrece siempre una alternativa: la tableta compartida de la sede, donde se ficha con PIN."
+    },
+    {
+      "p": "¿Guardáis mi ubicación?",
+      "r": "No. La app toma la posición una vez, al tocar fichar. El servidor calcula si estabas dentro, fuera o no se pudo saber, y guarda ese resultado con la distancia al borde de la zona. Si la persona no da el permiso, ficha sin posición, salvo que la sede exija estar dentro de la zona."
+    },
+    {
+      "p": "¿Qué grado de garantía necesito?",
+      "r": "Depende de cuánto te preocupe que alguien fiche por otro. Por defecto basta la sesión, que es grado 1. Puedes subir el mínimo para toda la empresa o para una sede, y el servidor rechaza los fichajes que no lo alcancen. Empieza bajo y sube donde veas fichajes dudosos."
+    },
+    {
+      "p": "¿Puedo usarlo con el plan Gratis?",
+      "r": "Sí. El plan Gratis incluye las funciones del plan Esencial, que son el fichaje con QR, GPS, foto, PIN y llave del teléfono, para hasta 5 trabajadores activos y 1 centro. Las fotos de fichaje se conservan 90 días."
+    }
+  ],
+  "relacionados": [
+    "producto/fichaje",
+    "captura/quiosco-nfc",
+    "captura/exterior-geocerca",
+    "servicio/acceso",
+    "producto/pausas"
+  ],
+  "imagen": {
+    "nombre": "fichaje-politica",
+    "alt": "Política de fichaje de una sede con métodos aceptados, foto, firma y rotación del código QR"
+  },
+  "movil": {
+    "nombre": "m-qr",
+    "alt": "Pantalla del móvil al fichar con el QR de la sede, con el recibo del fichaje"
+  },
+  "_fuentes": [
+    "CLAUDE.md",
+    "sitio/messages/es.json",
+    "sitio/src/datos/precios.json",
+    "docs/DISPOSITIVOS_Y_REQUISITOS.md",
+    "docs/VISION_HARDWARE.md",
+    "docs/ALCANCE_COMPLETO.md",
+    "docs/REGISTRO_DE_DECISIONES.md",
+    "docs/ESTADO_REAL_19-12-2026.md",
+    "docs/estado/fichaje.md",
+    "docs/paquetes_lineas/L1_presencia_jornada/02_producto_y_roles.md",
+    "src/fichaje/tipos.ts",
+    "src/fichaje/evidencia.ts",
+    "src/fichaje/captura.ts",
+    "src/fichaje/passkey.ts",
+    "src/app/app/fichaje/page.tsx",
+    "src/app/quiosco/qr/page.tsx",
+    "src/app/consola/fichaje/page.tsx",
+    "src/lib/app-trabajador.tsx",
+    "src/plataforma/ubicacion.ts",
+    "src/cola/cola-eventos.ts",
+    "src/cola/recibo.ts",
+    "src/acceso/flujo.ts",
+    "supabase/migrations/20261221000100_metodos_de_fichaje.sql",
+    "supabase/migrations/20261228000100_acceso_y_dispositivos.sql"
+  ]
+}

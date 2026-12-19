@@ -199,7 +199,7 @@ try {
     const xml = await sitemapR.text();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const esperadas = PAGINAS.map((p) => `${URL_PRUEBA}${p}`);
-    if (locs.length !== 13 || esperadas.some((u) => !locs.includes(u)) || new Set(locs).size !== locs.length) fallo(`el sitemap no lista exactamente las 13 páginas: ${locs.length} (${locs.join(", ")})`);
+    if (locs.length !== esperadas.length || esperadas.some((u) => !locs.includes(u)) || new Set(locs).size !== locs.length) fallo(`el sitemap no lista exactamente las ${esperadas.length} páginas: ${locs.length} (${locs.join(", ")})`);
     for (const c of CAMINOS) {
       const u = `${URL_PRUEBA}/es/${c}`;
       if (!xml.includes(`hreflang="es" href="${u}"`) || !xml.includes(`hreflang="x-default" href="${u}"`)) fallo(`el sitemap no da las alternativas de ${u}`);
@@ -211,7 +211,7 @@ try {
     const png = bytes.subarray(0, 8).toString("hex") === "89504e470d0a1a0a";
     if (og.status() !== 200 || !png || bytes.readUInt32BE(16) !== 1200 || bytes.readUInt32BE(20) !== 630) fallo("og.png no es un PNG de 1200x630");
     for (const r of [robotsR, sitemapR, raizR, og]) if (r.headers()["x-robots-tag"]) fallo(`${r.url()} envía X-Robots-Tag en modo público`);
-    ok("público: robots.txt permite indexar y apunta al sitemap, sitemap con 13 páginas y alternativas, raíz sin noindex, og.png propia 1200x630");
+    ok("público: robots.txt permite indexar y apunta al sitemap, sitemap con todas las páginas y alternativas, raíz sin noindex, og.png propia 1200x630");
   } else {
     if (!/^Disallow: *\/ *$/m.test(robotsT)) fallo("robots.txt del prototipo privado debe prohibir indexar");
     if (sitemapR.status() === 200) fallo("el prototipo privado no debe publicar sitemap.xml");
@@ -285,7 +285,7 @@ try {
     const resumen = pf.locator('[data-prueba="resumen-errores"]');
     if (!(await resumen.isVisible())) fallo("enviar vacío no muestra el resumen de errores");
     const invalidos = await pf.locator('[aria-invalid="true"]').count();
-    if (invalidos < 6) fallo(`se esperaban al menos 6 campos marcados como inválidos, hay ${invalidos}`);
+    if (invalidos < 5) fallo(`se esperaban al menos 5 campos marcados como inválidos, hay ${invalidos}`);
     const focoEnResumen = await pf
       .waitForFunction(() => document.activeElement?.getAttribute("data-prueba") === "resumen-errores", null, { timeout: 3000 })
       .then(() => true, () => false);
@@ -298,11 +298,9 @@ try {
     await pf.selectOption("#campo-centros", { index: 3 });
     await pf.fill("#campo-mensaje", "Primera línea\nSegunda línea & más");
     await pf.check("#campo-privacidad");
-    await pf.getByRole("button", { name: BOTON }).click();
-    if (!(await pf.locator("#error-correo").innerText()).includes("profesional")) fallo("no rechaza un correo de servicio gratuito");
-    await pf.fill("#campo-correo", "persona@empresa-ficticia.es");
     vigilar = true; // desde aquí, cualquier petición del navegador cuenta como un envío
     await pf.getByRole("button", { name: BOTON }).click();
+    if ((await pf.locator("#error-correo").count()) > 0) fallo("rechaza un correo personal: cualquiera puede contratar (D-093)");
     {
       const listo = pf.locator('[data-prueba="correo-listo"]');
       if (!(await listo.isVisible())) fallo("un formulario válido no muestra el correo preparado");
@@ -313,7 +311,7 @@ try {
         const asunto = decodeURIComponent(cabecera.split("?subject=")[1] ?? "");
         const cuerpo = decodeURIComponent(cuerpoCod ?? "");
         if (!asunto.includes("Limpiezas de Ejemplo")) fallo(`el asunto no lleva la empresa: ${asunto}`);
-        for (const x of ["Nombre: Persona Ficticia", "Correo: persona@empresa-ficticia.es", "Empresa: Limpiezas de Ejemplo", "Sector: ", "Trabajadores: ", "Primera línea", "Segunda línea & más"]) {
+        for (const x of ["Nombre: Persona Ficticia", "Correo: persona@gmail.com", "Empresa: Limpiezas de Ejemplo", "Sector: ", "Trabajadores: ", "Primera línea", "Segunda línea & más"]) {
           if (!cuerpo.includes(x)) fallo(`el cuerpo del mailto no incluye «${x}»`);
         }
         if ((await pf.locator('[data-prueba="direccion-contacto"]').innerText()) !== CONTACTO) fallo("la dirección de contacto visible no es la configurada");

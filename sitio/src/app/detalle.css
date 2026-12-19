@@ -1,0 +1,75 @@
+/* Páginas de detalle: producto, modelos de captura y servicios. */
+.det-indice { position: sticky; top: 64px; z-index: 40; background: color-mix(in srgb, var(--papel) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borde); }
+.det-indice ul { list-style: none; display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; scrollbar-width: none; margin: 0; }
+.det-indice ul::-webkit-scrollbar { display: none; }
+.det-indice a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; white-space: nowrap; font-size: var(--t-nota); font-weight: 600; text-decoration: none; color: var(--texto-2); }
+.det-indice a:hover { color: var(--texto); background: var(--papel-2); }
+.det-sec { padding-block: clamp(48px, 7vw, 96px); scroll-margin-top: 120px; }
+.det-sec + .det-sec { border-top: 1px solid var(--borde); }
+.det-sec > .contenedor > h2 { max-width: 22ch; margin-bottom: clamp(24px, 4vw, 44px); }
+.det-hechos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; list-style: none; padding: 0; }
+.det-hechos li { border: 1px solid var(--borde); border-radius: var(--radio-imagen); padding: 16px 18px; background: var(--papel); }
+.det-hechos b { display: block; font-family: var(--fuente-titulos); font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); letter-spacing: -0.03em; line-height: 1.1; }
+.det-hechos span { display: block; margin-top: 6px; font-size: var(--t-nota); color: var(--texto-2); }
+.det-vistas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px var(--hueco); align-items: start; margin-top: clamp(24px, 4vw, 48px); }
+.det-vistas > div { min-width: 0; }
+.det-vistas .movil-marco { justify-self: center; }
+.det-problema { max-width: 68ch; font-size: var(--t-lead); color: var(--texto-2); }
+.det-pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: paso; }
+.det-pasos li { counter-increment: paso; border: 1px solid var(--borde); border-radius: var(--radio-imagen); padding: 22px 22px 22px 22px; display: grid; gap: 6px; background: var(--papel); }
+.det-pasos li::before { content: counter(paso, decimal-leading-zero); font-family: var(--fuente-mono); font-size: var(--t-nota); color: var(--primario-texto); }
+.det-pasos h3, .det-comp h3, .det-guia h3 { margin: 0; }
+.det-pasos p, .det-comp p, .det-guia p, .det-rol p { margin: 0; color: var(--texto-2); }
+.det-comp-lista { display: grid; gap: 16px; }
+.det-comp { border-top: 1px solid color-mix(in srgb, var(--texto) 30%, transparent); padding-top: 18px; display: grid; gap: 8px; align-content: start; }
+.det-comp .pildora { justify-self: start; }
+.det-roles { display: grid; gap: 16px; }
+.det-rol { background: var(--papel-2); border-radius: var(--radio-imagen); padding: 22px; display: grid; gap: 8px; align-content: start; }
+.det-rol h3 { margin: 0; font-size: var(--t-h3); }
+.det-combina { display: grid; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.det-combina a { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--borde); border-radius: var(--radio-imagen); text-decoration: none; color: inherit; min-height: 64px; }
+.det-combina a:hover { border-color: var(--texto); }
+.det-combina strong { font-family: var(--fuente-titulos); font-size: 1.15rem; }
+.det-combina span { color: var(--texto-2); }
+.det-tabla { display: grid; gap: 12px; }
+.det-fila { display: grid; gap: 8px; border: 1px solid var(--borde); border-radius: var(--radio-imagen); padding: 18px 20px; }
+.det-fila h3 { margin: 0; font-size: 1.05rem; }
+.det-fila p { margin: 0; }
+.det-fila .antes { color: var(--texto-2); }
+.det-fila .ahora { color: var(--ok-texto); background: var(--ok-fondo); border-radius: var(--radio-control); padding: 10px 12px; }
+.det-fila small { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; opacity: 0.8; }
+.det-guias { display: grid; gap: 16px; }
+.det-guia { display: grid; gap: 6px; align-content: start; border-left: 3px solid var(--primario-texto); padding-left: 16px; }
+.det-nota { background: var(--info-fondo); color: var(--info-texto); border-radius: var(--radio-imagen); padding: 20px 22px; max-width: 76ch; }
+.det-nota p { margin: 0; }
+.det-limites { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 76ch; }
+.det-limites li { display: flex; gap: 10px; }
+.det-limites li::before { content: "·"; font-weight: 900; color: var(--pend-texto); }
+.det-rel { display: grid; gap: 16px; }
+.det-rel a { display: grid; gap: 6px; border-top: 1px solid color-mix(in srgb, var(--texto) 30%, transparent); padding-top: 16px; text-decoration: none; color: inherit; }
+.det-rel a:hover strong { text-decoration: underline; }
+.det-rel strong { font-family: var(--fuente-titulos); font-size: 1.2rem; }
+.det-rel span { color: var(--texto-2); font-size: var(--t-nota); }
+@media (min-width: 700px) {
+  .det-hechos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .det-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .det-comp-lista, .det-guias, .det-rel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .det-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .det-fila { grid-template-columns: 180px 1fr 1fr; align-items: start; gap: 16px; }
+}
+@media (min-width: 1000px) {
+  .det-vistas.con-movil { grid-template-columns: minmax(0, 1fr) 240px; }
+  .det-comp-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .det-rel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Vídeo de ambiente */
+.video-sitio { position: relative; margin: 0; }
+.video-sitio video { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 560px; object-fit: cover; border-radius: var(--radio-imagen); background: #1D1D1B; display: block; }
+.video-boton { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: rgb(18 18 17 / 0.62); color: #fff; font-size: 0.9rem; cursor: pointer; backdrop-filter: blur(6px); }
+.video-boton:hover { background: rgb(18 18 17 / 0.85); }
+.video-sitio figcaption { margin-top: 8px; }
+
+.det-combina-texto { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--borde); border-radius: var(--radio-imagen); min-height: 64px; }
+.det-combina-texto strong { font-family: var(--fuente-titulos); font-size: 1.15rem; }
+.det-combina-texto span { color: var(--texto-2); }

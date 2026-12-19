@@ -1,0 +1,230 @@
+{
+  "id": "pausas",
+  "tipo": "producto",
+  "plan": "Esencial",
+  "titulo": "Pausas e incidencias",
+  "meta": {
+    "titulo": "Pausas e incidencias del día en el fichaje",
+    "descripcion": "Pausa y reanuda desde el fichaje, calcula las horas netas y reúne las incidencias del día con constancia de quién las justifica o resuelve."
+  },
+  "h1": "Pausas en el fichaje, con horas netas e incidencias del día",
+  "promesa": "El trabajador pausa y reanuda con un toque, eligiendo un motivo, y la consola calcula las horas netas y reúne cada día lo que pide atención. Cada decisión sobre una incidencia queda registrada con quién la tomó y cuándo.",
+  "hechos": [
+    { "valor": "4", "etiqueta": "motivos de pausa: descanso, comida, gestión y otro, cada uno con su máximo y su carácter pagado o no" },
+    { "valor": "6", "etiqueta": "tipos de incidencia que el servidor detecta a partir del registro de fichajes" },
+    { "valor": "3", "etiqueta": "niveles de ajuste: plataforma, tu cuenta y cada centro, con versiones que no reescriben el pasado" },
+    { "valor": "62 días", "etiqueta": "es el periodo máximo de un informe de horas netas, que se descarga en Excel o en CSV" }
+  ],
+  "problema": {
+    "titulo": "Las horas del mes no cuentan lo que pasó en la jornada",
+    "texto": "Cuando las pausas se apuntan de memoria, en un papel o en un mensaje, resulta difícil saber a final de mes cuántas horas trabajó cada persona de verdad y cuánto duró cada descanso. Los olvidos de salida, los fichajes repetidos y las pausas que se alargan se descubren tarde, cuando ya cuesta reconstruir qué ocurrió y quién puede confirmarlo. Y quien revisa las horas rara vez deja constancia de por qué dio por buena una incongruencia, de modo que la misma duda vuelve a aparecer el mes siguiente."
+  },
+  "pasos": [
+    {
+      "titulo": "Eliges las reglas",
+      "texto": "Quien administra la cuenta decide qué motivos se permiten, cuánto dura como máximo cada pausa, si es pagada, cuántas caben en una jornada y desde cuántas horas se pide un descanso mínimo. Se parte de una configuración estándar que se puede modificar para toda la cuenta o solo para un centro, y cada cambio crea una versión nueva que rige desde el momento en que se publica."
+    },
+    {
+      "titulo": "El trabajador pausa y reanuda",
+      "texto": "Dentro de la jornada, el botón de pausa del fichaje pide el motivo cuando hay varios permitidos y registra el instante con el mismo método y la misma zona que la entrada, sin foto ni firma para que siga siendo un solo toque. La pantalla muestra los minutos que lleva la pausa frente a su máximo, con el formato «12 min de 45», y avisa cuando se pasa."
+    },
+    {
+      "titulo": "El servidor calcula las horas",
+      "texto": "Cada pausa son dos eventos más del mismo registro de presencia, con la cadena de huellas calculada en el servidor, de modo que añadir pausas no cambia cómo se calcula la jornada. Con esos eventos el servidor obtiene las horas netas, que son las brutas menos las pausas no pagadas, y detecta las incidencias."
+    },
+    {
+      "titulo": "Quien gestiona revisa el día",
+      "texto": "En la consola, las incidencias del día aparecen agrupadas por centro. Quien gestiona las justifica, las resuelve o las reabre dejando un comentario, y puede hacerlo sobre varias a la vez. Las de entrada o salida pendiente se resuelven solas cuando llega el fichaje que faltaba, por ejemplo el que estaba guardado en un móvil sin cobertura."
+    },
+    {
+      "titulo": "Sacas el informe del periodo",
+      "texto": "Para cualquier periodo de hasta 62 días, el informe da por persona las horas brutas, las pausas pagadas y no pagadas, las horas netas, las planificadas y el balance entre unas y otras, y se descarga en Excel con cuatro hojas o en CSV."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Botón de pausa en el fichaje",
+      "texto": "Se pausa y se reanuda desde la pantalla de fichaje del móvil, con motivo, contador de minutos frente al máximo y aviso al pasarse. Si fichas la salida con una pausa abierta, la pausa se cierra con ella y cuenta entera. Funciona sin conexión: el móvil calcula si estás dentro o en pausa con lo que tiene guardado y el servidor lo vuelve a comprobar al recibirlo."
+    },
+    {
+      "titulo": "Configuración en tres niveles",
+      "texto": "Motivos permitidos, máximo por motivo, si la pausa es pagada y si cuenta como descanso, motivo obligatorio, máximo de pausas por jornada, descanso mínimo, tolerancias de entrada y salida y minutos para avisar al responsable. Son datos versionados: una versión nueva rige desde que se publica y lo ya registrado conserva la regla que valía cuando ocurrió."
+    },
+    {
+      "titulo": "Incidencias del día",
+      "texto": "El servidor detecta seis tipos: no fichó la entrada a tiempo, olvidó la salida, pausa excedida, fichaje fuera de zona, jornada sin el descanso mínimo y fichaje duplicado. Las calcula a partir del registro y de los cuadrantes cuando se abre el panel, y evaluar dos veces el mismo día no las duplica."
+    },
+    {
+      "titulo": "Justificar y resolver con constancia",
+      "texto": "Cada incidencia pasa por los estados abierta, justificada y resuelta, y cada movimiento exige un comentario de al menos tres caracteres, salvo los automáticos. Quedan guardados quién decidió, cuándo y con qué texto, y la decisión nunca altera el registro de fichajes ni la incidencia tal como se detectó."
+    },
+    {
+      "titulo": "Informe de horas netas y balance",
+      "texto": "Por persona y por día, con filtro por centro, hasta 62 días y 400 personas por consulta. Distingue pausas pagadas y no pagadas, muestra el balance frente a las horas planificadas y se exporta a Excel, con hojas de resumen, por día y de pausas, y a CSV con el resumen."
+    },
+    {
+      "titulo": "Avisos escalonados por correo",
+      "texto": "El sistema prepara primero un aviso a la persona y, si la incidencia sigue abierta pasados los minutos que configures, otro a los correos del responsable. Hoy los avisos se preparan y se ven dentro de la aplicación, pero el envío por correo todavía no está conectado.",
+      "estado": "en-desarrollo"
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Ve el botón de pausa en Fichaje, elige el motivo y sigue cuántos minutos lleva frente al máximo. En «Avisos de tu jornada» ve con una frase clara las incidencias abiertas que le afectan y puede comentar cada una para explicar qué ocurrió. El comentario llega a quien gestiona y no cierra la incidencia, y para enviarlo hace falta conexión."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Revisa las incidencias del día, las justifica, las resuelve o las reabre, una a una o en bloque, y abre los ajustes de pausas para fijar los valores de su centro. La configuración de toda la cuenta la publica el administrador."
+    },
+    {
+      "rol": "Dispatcher o centro de llamadas",
+      "texto": "Ve las incidencias y el informe para saber qué ocurre en el día, pero no las resuelve ni las justifica: esa decisión corresponde a quien gestiona el centro."
+    },
+    {
+      "rol": "Administrador de la cuenta",
+      "texto": "Publica las reglas de pausas de toda la cuenta, con segundo factor de acceso, decide sobre las incidencias como un supervisor, indica los correos del responsable y descarga el informe. Quien trabaja por su cuenta ocupa este papel y el del operario a la vez."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "Fichaje",
+      "texto": "La pausa es parte del fichaje: usa el mismo método, la misma zona y el mismo grado de garantía que la entrada, y se guarda en el mismo registro. Por eso la pausa respeta el nivel de garantía mínimo que hayas fijado para fichar y deja el mismo rastro en el registro que una entrada o una salida."
+    },
+    {
+      "con": "Cuadrantes",
+      "texto": "Los turnos planificados permiten detectar quién no fichó la entrada a tiempo y calcular el balance entre horas netas y planificadas. Sin cuadrantes, el informe sigue dando horas netas, pero el balance no tiene con qué compararse."
+    },
+    {
+      "con": "Nómina",
+      "texto": "Las horas netas del informe sirven para revisar y exportar. Conectarlas con el cierre de nómina está previsto, pero todavía no está hecho: hoy el cierre calcula desde la jornada sin descontar las pausas no pagadas."
+    },
+    {
+      "con": "Trabajo sin red",
+      "texto": "Pausar y reanudar se guardan cifrados en el móvil y se envían al volver la conexión con el resto de fichajes. El servidor valida entonces cada pausa y, si algo no encaja, el recibo del móvil lo explica."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Apuntar una pausa",
+      "antes": "La pausa se apunta de memoria, en un papel o en un mensaje, y el descuento se estima al cerrar el mes.",
+      "ahora": "Se registra con un toque, con motivo, hora y zona, y el servidor calcula la duración y si es pagada según las reglas vigentes en ese momento."
+    },
+    {
+      "aspecto": "Calcular las horas netas",
+      "antes": "Se restan a mano las pausas de cada hoja de horas, persona por persona.",
+      "ahora": "El informe da por persona y día las horas brutas, las pausas pagadas y no pagadas, las horas netas y el balance frente a lo planificado."
+    },
+    {
+      "aspecto": "Descubrir olvidos y duplicados",
+      "antes": "Un olvido de salida o un fichaje repetido se encuentra al revisar las horas, días después de que ocurriera.",
+      "ahora": "El servidor los detecta a partir del registro y los reúne en el panel del día, con su detalle y su centro."
+    },
+    {
+      "aspecto": "Justificar una incongruencia",
+      "antes": "La explicación vive en una conversación o en la memoria de quien revisa.",
+      "ahora": "Cada incidencia guarda quién la justificó o la resolvió, cuándo y con qué comentario, sin tocar el registro de fichajes."
+    },
+    {
+      "aspecto": "Cambiar una regla",
+      "antes": "Se cambia el criterio y nadie sabe desde qué día rige ni qué pasó con lo anterior.",
+      "ahora": "Cada cambio es una versión nueva con su fecha de vigencia, y lo registrado antes conserva la regla que valía entonces."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Empieza con la configuración estándar",
+      "texto": "Los valores de partida son un descanso de hasta 20 minutos sin pagar, una comida de hasta 60 sin pagar, una gestión de hasta 30 pagada, el motivo «otro» desactivado, hasta seis pausas por jornada y un descanso mínimo de 15 minutos desde las seis horas de jornada. Úsalos unas semanas y ajusta solo lo que no encaje con tu convenio o con tu forma de trabajar."
+    },
+    {
+      "titulo": "Ajusta por centro solo cuando haga falta",
+      "texto": "Un centro con turnos de noche o con una comida más larga puede tener sus propios valores sin tocar los de los demás. Lo que no fijes en el centro lo hereda de tu cuenta, y la pantalla de ajustes indica de qué nivel viene cada valor."
+    },
+    {
+      "titulo": "Pide el motivo si vas a distinguir tipos de pausa",
+      "texto": "Con el motivo obligatorio nadie pausa sin decir por qué, y el informe puede separar descanso, comida y gestión. Si el motivo es opcional, las pausas sin motivo no se podrán repartir después entre esos tipos."
+    },
+    {
+      "titulo": "Revisa las incidencias a diario y comenta lo que comprobaste",
+      "texto": "Un comentario concreto, como «el cliente confirmó que la salida fue a las seis», sirve más que una palabra suelta cuando alguien vuelva a leer la incidencia. Resolver en bloque es útil para fichajes duplicados evidentes, pero conviene revisar una a una las pausas excedidas."
+    },
+    {
+      "titulo": "Explica a tu equipo que el máximo avisa y no bloquea",
+      "texto": "Pasarse del máximo no impide pausar ni reanudar, para que ninguna pausa real quede sin registrar: genera una incidencia y la aplicación avisa a la persona. Conviene decirlo antes de empezar, para que nadie deje una pausa sin cerrar por miedo a pasarse."
+    }
+  ],
+  "sinRed": "Pausar y reanudar funcionan sin conexión: la pantalla calcula si estás dentro de la jornada o en pausa con lo guardado en el móvil, y el evento se envía al volver la red. El servidor vuelve a comprobar cada pausa al recibirla y puede rechazarla, por ejemplo si ya constaba una pausa abierta, y en ese caso el recibo del móvil lo explica. Comentar un aviso, justificar o resolver incidencias y descargar el informe sí necesitan conexión.",
+  "limites": [
+    "El máximo de una pausa avisa y genera una incidencia, pero no impide pausar ni reanudar.",
+    "Todavía no hay un flujo para corregir una pausa ya registrada: una pausa que se deja abierta se cierra con la salida y cuenta entera, y justificar la incidencia no cambia su duración.",
+    "El cierre de nómina de {marca} no descuenta aún las pausas no pagadas: las horas netas del informe sirven para revisar y exportar.",
+    "Los avisos de convenio son orientativos, no certifican cumplimiento legal y nunca bloquean un fichaje.",
+    "Los avisos escalonados no se envían todavía por correo: quedan preparados y se ven en la aplicación.",
+    "Las incidencias se calculan en el servidor al abrir el panel del día. El cálculo periódico en segundo plano está previsto, pero aún no se ha comprobado en funcionamiento real.",
+    "El informe llega hasta 62 días y 400 personas por consulta: con más personas, hay que filtrar por centro."
+  ],
+  "faq": [
+    {
+      "p": "¿Qué diferencia hay entre una pausa pagada y una no pagada?",
+      "r": "Una pausa pagada no se descuenta de las horas netas y una no pagada sí. Cada motivo trae su valor en la configuración estándar, donde la gestión es pagada y el descanso y la comida no lo son, y además cada motivo indica si cuenta para el descanso mínimo de la jornada. Quien administra la cuenta puede cambiar ambas cosas, y el cambio rige desde que se publica."
+    },
+    {
+      "p": "¿Qué pasa si me olvido de reanudar y ficho la salida?",
+      "r": "La salida cierra la pausa abierta y la pausa cuenta entera, así que si no es pagada se descuenta por completo. Si supera su máximo, aparece una incidencia de pausa excedida que quien gestiona puede justificar o resolver con un comentario, aunque la duración registrada no cambia."
+    },
+    {
+      "p": "¿Puedo pausar sin conexión?",
+      "r": "Sí. El móvil guarda la pausa cifrada, enseña el estado correcto en pantalla y la envía al volver la red. Al recibirla, el servidor aplica sus reglas, y si la rechaza, por ejemplo porque tu cuenta no permite ese motivo, el recibo te dice el motivo del rechazo."
+    },
+    {
+      "p": "¿Esto cumple mi convenio o la ley?",
+      "r": "{marca} no certifica el cumplimiento legal. La configuración estándar trae un aviso orientativo sobre el descanso de al menos 15 minutos en jornadas continuadas de más de seis horas, con la advertencia de que tu convenio puede mejorarlo. Los valores de tu cuenta los decides tú, y los avisos nunca bloquean un fichaje."
+    },
+    {
+      "p": "¿Quién puede ver y resolver las incidencias?",
+      "r": "Las ven el administrador, los supervisores y el dispatcher, y cada persona ve además las suyas en la aplicación. Solo el administrador y los supervisores las justifican, las resuelven o las reabren, y la persona afectada puede comentarlas sin cerrarlas."
+    },
+    {
+      "p": "¿Está incluido en el plan Gratis o en Esencial?",
+      "r": "Las pausas y las incidencias del día forman parte del plan Esencial. El plan Gratis incluye las funciones de Esencial para equipos de hasta cinco trabajadores activos y un centro."
+    },
+    {
+      "p": "¿Las horas netas llegan solas a la nómina?",
+      "r": "Todavía no. El informe de horas netas se descarga para revisarlo o pasarlo a quien lleve la gestoría, pero el cierre de nómina calcula desde la jornada sin descontar pausas hasta que se conecten."
+    }
+  ],
+  "relacionados": [
+    "producto/fichaje",
+    "producto/cuadrantes",
+    "producto/nomina",
+    "producto/sin-red"
+  ],
+  "imagen": {
+    "nombre": "incidencias",
+    "alt": "Incidencias del día agrupadas por sede"
+  },
+  "movil": {
+    "nombre": "m-pausa",
+    "alt": "Botón de pausa en el fichaje del móvil"
+  },
+  "_fuentes": [
+    "src/pausas/tipos.ts",
+    "src/pausas/estado.ts",
+    "src/pausas/textos.ts",
+    "src/pausas/exportar.ts",
+    "src/pausas/api.ts",
+    "src/pausas/pausas.test.ts",
+    "src/componentes/pausas/AvisosPausas.tsx",
+    "src/componentes/pausas/ConsolaIncidenciasDia.tsx",
+    "src/componentes/pausas/ConsolaInformePausas.tsx",
+    "src/componentes/pausas/ConsolaAjustesPausas.tsx",
+    "src/app/app/fichaje/page.tsx",
+    "src/lib/navegacion.ts",
+    "supabase/migrations/20270103000100_pausas_e_incidencias.sql",
+    "docs/REGISTRO_DE_DECISIONES.md (D-PAU-1 a D-PAU-23)",
+    "docs/ESTADO_REAL_19-12-2026.md",
+    "sitio/messages/es.json (producto.modulos.pausas)",
+    "sitio/src/datos/precios.json",
+    "sitio/src/datos/imagenes.json"
+  ]
+}

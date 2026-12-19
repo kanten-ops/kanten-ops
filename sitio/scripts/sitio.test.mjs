@@ -167,19 +167,19 @@ test("vercel.json despliega el modo público y coincide con vercel.publico.json,
   assert.deepEqual(desplegado, pub);
 });
 
-test("robots.txt y sitemap.xml del modo público: 13 páginas, alternativas y dirección base", () => {
-  assert.equal(PAGINAS.length, 13);
+test("robots.txt y sitemap.xml del modo público: todas las páginas, alternativas y dirección base", () => {
+  assert.ok(PAGINAS.length >= 13);
   const robots = generarRobots("https://ejemplo.invalid");
   assert.match(robots, /Allow: \//);
   assert.doesNotMatch(robots, /Disallow: \//);
   assert.match(robots, /Sitemap: https:\/\/ejemplo\.invalid\/sitemap\.xml/);
   const xml = generarSitemap("https://ejemplo.invalid");
-  assert.equal((xml.match(/<loc>/g) ?? []).length, 13);
+  assert.equal((xml.match(/<loc>/g) ?? []).length, PAGINAS.length);
   for (const p of PAGINAS) assert.ok(xml.includes(`<loc>https://ejemplo.invalid${p}</loc>`), `falta ${p}`);
-  assert.equal((xml.match(/hreflang="es"/g) ?? []).length, 13);
-  assert.equal((xml.match(/hreflang="x-default"/g) ?? []).length, 13);
+  assert.equal((xml.match(/hreflang="es"/g) ?? []).length, PAGINAS.length);
+  assert.equal((xml.match(/hreflang="x-default"/g) ?? []).length, PAGINAS.length);
   assert.doesNotMatch(generarRaiz("https://ejemplo.invalid", "Nombre"), /noindex/i);
-  assert.equal(CAMINOS.length, 13);
+  assert.equal(CAMINOS.length, PAGINAS.length);
 });
 
 test("los idiomas del sitemap coinciden con los de src/lib/i18n.ts", () => {

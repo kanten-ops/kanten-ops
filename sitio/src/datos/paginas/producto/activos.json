@@ -1,0 +1,231 @@
+{
+  "id": "activos",
+  "tipo": "producto",
+  "plan": "Completo",
+  "titulo": "Control de activos",
+  "meta": {
+    "titulo": "Control de activos con QR y préstamos",
+    "descripcion": "Inventario de herramientas, maquinaria y consumibles con etiqueta QR, préstamos con firma, reservas y partes de avería con historial inalterable."
+  },
+  "h1": "Control de activos con código QR, préstamos firmados y partes de avería",
+  "promesa": "Das de alta tus herramientas, maquinaria y consumibles, les pegas una etiqueta con QR y, desde ese momento, cada salida, devolución, reserva o avería queda anotada con quién, cuándo y con qué firma, en un historial que no se puede borrar.",
+  "hechos": [
+    {
+      "valor": "7",
+      "etiqueta": "estados para cada elemento: bueno, regular, avería, dañado, mantenimiento, perdido y baja"
+    },
+    {
+      "valor": "2 firmas",
+      "etiqueta": "por defecto en cada salida, devolución o entrada: la de quien entrega y la de quien recibe, y puedes dejar de exigirlas"
+    },
+    {
+      "valor": "3 hojas",
+      "etiqueta": "de Excel se importan y se exportan: inventario, movimientos y préstamos, y seguimiento mensual"
+    },
+    {
+      "valor": "6",
+      "etiqueta": "tipos de parte de incidencia: avería, daño, pérdida, robo, deterioro por uso y otro"
+    }
+  ],
+  "problema": {
+    "titulo": "El material se pierde en los traspasos",
+    "texto": "La herramienta que alguien se llevó a una obra sin apuntarlo, el equipo que volvió roto sin que nadie lo dijera o la caja de consumibles que se acabó sin aviso son problemas de traspaso, no de inventario. Un cuaderno o una hoja de cálculo dicen lo que había el día que alguien los actualizó, pero no quién tiene cada cosa ahora ni en qué estado la devolvió, y cuando hay una discusión sobre un daño falta la prueba de quién recibió qué."
+  },
+  "pasos": [
+    {
+      "titulo": "Da de alta el inventario",
+      "texto": "Creas los elementos a mano o importas tu hoja de Excel, con su categoría, ubicación en el almacén, marca, modelo, número de serie, cantidad, estado y un aviso de poca existencia para los consumibles. Antes de importar, la pantalla te dice cuántos elementos ya existen y cuántos son nuevos, y volver a importar el mismo archivo no duplica nada."
+    },
+    {
+      "titulo": "Imprime y pega las etiquetas",
+      "texto": "Generas un PDF con una etiqueta por elemento, con su QR y su código, que empieza por AC seguido de seis cifras. Si una etiqueta se estropea, el código impreso se puede teclear a mano en el móvil."
+    },
+    {
+      "titulo": "Registra cada movimiento con el móvil",
+      "texto": "Quien saca o devuelve algo escanea la etiqueta y registra la salida con la cantidad, el destino, quién lo autoriza y la fecha prevista de devolución, o la devolución con el estado en que vuelve. Si la empresa lo exige, firman en la pantalla quien entrega y quien recibe."
+    },
+    {
+      "titulo": "Abre un parte cuando algo falla",
+      "texto": "Cualquiera puede abrir un parte de incidencia sobre un elemento, con el tipo, si es urgente, qué ocurrió, dónde y cuándo, una acción sugerida, una foto y su firma. El responsable acusa recibo, y al resolverlo anota qué se hizo, el coste y el estado en que queda el elemento."
+    },
+    {
+      "titulo": "Revisa en la consola y exporta",
+      "texto": "La consola resume referencias, unidades, préstamos abiertos y vencidos y partes abiertos y urgentes, y permite consultar el seguimiento mensual del estado de cada elemento. Cuando lo necesites, exportas el inventario a Excel, CSV o PDF."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Inventario por sede con etiquetas QR",
+      "texto": "Cada sede tiene su inventario, con categorías, ubicaciones anidadas, estado, cantidad disponible y cantidad prestada, y alertas de poca existencia. Las etiquetas llevan una dirección dentro de la aplicación, de modo que escanear una etiqueta con la cuenta de otra empresa no enseña nada."
+    },
+    {
+      "titulo": "Préstamos, devoluciones y reservas",
+      "texto": "Una salida puede ser para una persona de tu plantilla o para un externo con nombre, con destino, autorización y fecha prevista, y los préstamos que pasan de fecha se marcan como vencidos. Las reservas bloquean unidades para una ventana de tiempo, la base comprueba que no se reserven más unidades de las que hay, y entregar lo reservado es una salida normal con sus firmas."
+    },
+    {
+      "titulo": "Partes de incidencia",
+      "texto": "Un parte lleva el tipo, la urgencia, la descripción, la foto y la firma de quien lo reporta. Tiene tres estados, abierta, en revisión y resuelta, un acuse de recibo con firma del responsable y una resolución con su coste, y cambia el estado del elemento al cerrarse."
+    },
+    {
+      "titulo": "Historial inalterable por elemento",
+      "texto": "Cada movimiento forma una cadena propia con su huella y se anota en el libro de auditoría de tu empresa, de modo que no se puede borrar ni cambiar. Desde la consola puedes verificar la cadena de un elemento, ver las firmas de cada movimiento y bajar su hoja en PDF."
+    },
+    {
+      "titulo": "Seguimiento mensual",
+      "texto": "Para cada mes ves el estado con que empezó y terminó cada elemento, si requiere una acción, cuál es y si ya se atendió, con un campo de observaciones. Sirve para revisar el material de forma periódica sin recorrer el almacén con una hoja en la mano."
+    },
+    {
+      "titulo": "Importar, exportar y hojas para imprimir",
+      "texto": "Importas el inventario, los movimientos y el seguimiento desde un Excel de tres hojas, con una simulación previa que dice qué se importa y qué se omite y por qué. Exportas a Excel, CSV y PDF, y tienes hojas en blanco de entrada, salida, avería y combinada para imprimir si un día no hay móvil."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Escanea una etiqueta, ve lo que tiene prestado, saca y devuelve material de su sede, hace reservas a su nombre y abre partes de avería. Registra entradas, salidas y devoluciones, pero no cambia el estado de un elemento ni resuelve partes."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Gestiona el inventario de su sede: altas, estados, ubicaciones, importación y exportación. Registra movimientos, acusa y resuelve los partes y revisa los préstamos vencidos y el seguimiento mensual."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Con segundo factor, hace lo mismo en todas las sedes y decide en los ajustes si se exigen las firmas de quien entrega y de quien recibe en cada movimiento."
+    },
+    {
+      "rol": "Cliente final",
+      "texto": "No ve este módulo: el inventario es interno y no hay enlace para clientes. Lo que tu cliente sí puede recibir, si contratas partes de visita, es el informe de cada visita."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "Fichaje y plantilla",
+      "texto": "Quien se lleva una herramienta es una persona de tu plantilla, o un externo con nombre, y el operario solo ve y registra lo de las sedes a las que pertenece."
+    },
+    {
+      "con": "Partes de visita",
+      "texto": "Un técnico que sale a una visita se puede llevar del almacén lo que necesita, con su firma. Hoy no existe un enlace automático entre el préstamo y la visita: se combinan por la sede y por las mismas personas, y cada módulo conserva su historial."
+    },
+    {
+      "con": "Trabajo sin red",
+      "texto": "Los movimientos y los partes usan la misma cola cifrada que el resto de módulos de campo, de modo que un almacén o una obra sin cobertura se registran igual y se envían al volver la red."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Saber quién tiene qué",
+      "antes": "Un cuaderno o una hoja compartida que solo dice lo que había el día que alguien la actualizó.",
+      "ahora": "Cada préstamo abierto indica quién lo tiene, para qué y hasta cuándo, y los que pasan de fecha aparecen como vencidos."
+    },
+    {
+      "aspecto": "Prueba de entrega y de devolución",
+      "antes": "Una palabra dada, o una firma en un papel que luego se pierde.",
+      "ahora": "La firma de quien entrega y de quien recibe queda guardada con el movimiento, junto con el estado en que vuelve el elemento."
+    },
+    {
+      "aspecto": "Averías y daños",
+      "antes": "Un aviso de palabra que depende de que alguien se acuerde de pasarlo.",
+      "ahora": "Un parte con foto, urgencia y descripción, que el responsable acusa y resuelve, con el coste y el estado final."
+    },
+    {
+      "aspecto": "Inventario",
+      "antes": "Hojas de cálculo sueltas, con distintos formatos según quién las mantenga.",
+      "ahora": "Un inventario por sede que se importa y se exporta en Excel, con códigos propios y etiquetas con QR."
+    },
+    {
+      "aspecto": "Una discusión sobre un daño",
+      "antes": "Cada parte recuerda una versión distinta y no hay forma de comprobarla.",
+      "ahora": "Un historial en el que cada movimiento tiene su huella y su anotación en el libro, y que se puede verificar."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Empieza por lo que más se pierde",
+      "texto": "No hace falta inventariar todo el primer día. Da de alta las herramientas caras o las que más salen de la sede, pega sus etiquetas y amplía el inventario cuando el equipo ya tenga el hábito de escanear."
+    },
+    {
+      "titulo": "Pon una cantidad mínima en los consumibles",
+      "texto": "Con un aviso de poca existencia, la consola marca los elementos que se acaban sin que nadie tenga que contarlos."
+    },
+    {
+      "titulo": "Indica siempre la fecha prevista de devolución",
+      "texto": "Sin fecha, un préstamo nunca vence. Con ella, la consola avisa de los que se pasan y de cuántos días de retraso llevan."
+    },
+    {
+      "titulo": "Reserva el material que necesitas para un día concreto",
+      "texto": "Una reserva bloquea las unidades para esa ventana de tiempo, de modo que otro préstamo no se las lleve, y entregarla desde la consola o desde el móvil la convierte en una salida con sus firmas."
+    },
+    {
+      "titulo": "Importa en orden y revisa la simulación",
+      "texto": "Si traes tu Excel, importa primero el inventario, después los movimientos y por último el seguimiento, y lee la simulación antes de confirmar. Lo ambiguo o lo que no se encuentra se omite con su motivo, en lugar de adivinarse."
+    }
+  ],
+  "sinRed": "En el móvil, las entradas, salidas, devoluciones, reservas y partes se guardan cifrados y se envían en orden al volver la red, y repetir un envío no duplica el movimiento porque lo identifica un código que genera el propio teléfono. La lista de elementos de la sede se guarda en el móvil la última vez que se abrió con conexión y se muestra con un aviso de que viene de una copia, así que para trabajar sin cobertura hay que haberla abierto antes. Las fotos y las firmas viajan con la operación.",
+  "limites": [
+    "No es un sistema de mantenimiento preventivo ni calcula amortizaciones o valor contable: registra existencias, estado, movimientos y partes.",
+    "No hay un enlace automático entre un préstamo y una visita o una orden de trabajo.",
+    "El dispatcher no registra movimientos de almacén: el módulo está pensado para operarios, supervisores y administradores.",
+    "Una etiqueta con QR identifica un elemento, no a la persona que la escanea: quién actúa lo dice su sesión y su firma.",
+    "Los movimientos importados desde una hoja antigua son historia: no cambian las existencias ni los estados, salvo los préstamos sin devolver, que quedan abiertos, y no llevan firmas inventadas.",
+    "La importación busca una hoja de inventario con columnas como «Descripción del elemento» y «Estado»; con otros formatos hay que adaptar el archivo antes de importar.",
+    "Si dejas de exigir las firmas, los movimientos se registran sin ellas y no pueden demostrarse después con una firma."
+  ],
+  "faq": [
+    {
+      "p": "¿Puedo traer mi inventario actual desde Excel?",
+      "r": "Sí. La importación lee la hoja de inventario con sus columnas de categoría, descripción, marca, estado, cantidad, ubicación y observaciones, y simula antes de importar. Reconoce lo que ya existe por el código o por el nombre, de modo que importar dos veces el mismo archivo no duplica nada, y con la casilla de actualizar puedes cambiar lo que ya estaba."
+    },
+    {
+      "p": "¿Tengo que etiquetar todo con un QR?",
+      "r": "No. Cada elemento tiene un código propio, que empieza por AC seguido de seis cifras, y se puede teclear a mano. El QR solo acelera el trabajo, y puedes ir etiquetando poco a poco. Los consumibles se controlan por cantidad, sin una etiqueta por unidad."
+    },
+    {
+      "p": "¿Las firmas son obligatorias?",
+      "r": "Por defecto sí: se pide la de quien entrega y la de quien recibe en cada movimiento. El administrador puede dejar de exigirlas en los ajustes si en tu caso no hacen falta, sabiendo que esos movimientos quedarán sin firma."
+    },
+    {
+      "p": "¿Qué pasa con un préstamo que no se devuelve?",
+      "r": "Aparece como vencido en cuanto pasa la fecha prevista, con los días de retraso, y sigue contando como material fuera del almacén. Si no se recupera, la devolución puede registrarse como pérdida, que abre el parte correspondiente."
+    },
+    {
+      "p": "¿Puedo reservar una herramienta para la semana que viene?",
+      "r": "Sí. La reserva indica la cantidad, el periodo y para qué obra o tarea, y la base de datos comprueba que no se reserven más unidades de las que hay en ese periodo contando también los préstamos abiertos. Si nadie la recoge, se marca como no recogida."
+    },
+    {
+      "p": "¿Cómo sé que el historial no se ha manipulado?",
+      "r": "Cada movimiento lleva la huella del anterior, y se anota en el libro de auditoría de tu empresa. Desde la consola puedes verificar la cadena de un elemento: si se alterase un movimiento, la verificación lo señalaría."
+    }
+  ],
+  "relacionados": [
+    "producto/partes",
+    "producto/fichaje",
+    "producto/sin-red",
+    "producto/rondas"
+  ],
+  "imagen": {
+    "nombre": "activos-inventario",
+    "alt": "Inventario de activos con estado y ubicación"
+  },
+  "_fuentes": [
+    "sitio/messages/es.json (producto.modulos, activos)",
+    "sitio/src/datos/precios.json (plan Completo)",
+    "docs/REGISTRO_DE_DECISIONES.md (D-ACT-1 a D-ACT-21)",
+    "src/activos/tipos.ts",
+    "src/activos/inventario.ts",
+    "src/activos/qr.ts",
+    "src/activos/pdf.ts",
+    "src/activos/almacen.ts",
+    "src/activos/bandeja.ts",
+    "src/componentes/activos/ConsolaActivos.tsx",
+    "src/componentes/activos/AppActivos.tsx",
+    "src/componentes/activos/DetalleActivo.tsx",
+    "src/componentes/activos/Formularios.tsx",
+    "src/componentes/activos/Reservas.tsx",
+    "src/componentes/activos/EscanerQr.tsx",
+    "src/componentes/visitas/AjustesVisitas.tsx (regla de exigir firmas)",
+    "src/lib/navegacion.ts",
+    "supabase/migrations/20261224000100_activos_y_visitas.sql",
+    "supabase/migrations/20261224000200_activos_y_visitas_2.sql",
+    "supabase/migrations/20261224000300_activos_importacion_idempotente_y_publico.sql"
+  ]
+}

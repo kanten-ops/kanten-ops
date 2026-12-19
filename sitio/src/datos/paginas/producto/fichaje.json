@@ -1,0 +1,207 @@
+{
+  "id": "fichaje",
+  "tipo": "producto",
+  "plan": "Esencial",
+  "titulo": "Fichaje",
+  "meta": {
+    "titulo": "Fichaje con QR, posición puntual, foto y recibo",
+    "descripcion": "Control horario de campo: fichas con QR, llave del teléfono, PIN o placa, y cada fichaje queda con recibo en un libro que no se puede reescribir."
+  },
+  "h1": "Fichaje con QR, posición puntual y recibo en el momento",
+  "promesa": "Tu equipo ficha desde el móvil, desde una tableta compartida o con una placa NFC, y cada registro queda guardado con su recibo y en un libro cuyo historial no se puede reescribir.",
+  "hechos": [
+    {
+      "valor": "5",
+      "etiqueta": "formas de fichar: QR, llave del teléfono, PIN, placa NFC y sesión de la app"
+    },
+    {
+      "valor": "1 vez",
+      "etiqueta": "se toma la posición, solo al fichar, sin seguimiento continuo"
+    },
+    {
+      "valor": "0",
+      "etiqueta": "coordenadas exactas guardadas: el servidor responde dentro, fuera o desconocida"
+    },
+    {
+      "valor": "Gratis",
+      "etiqueta": "el fichaje básico está incluido en el plan Gratis"
+    }
+  ],
+  "problema": {
+    "titulo": "Fichar en varios sitios, sin cobertura y sin discusiones",
+    "texto": "Cuando un equipo reparte su jornada entre varias sedes, la hoja de papel o la foto enviada por mensajería deja dudas: quién estaba, a qué hora, si el registro se tocó después. Fichar con un QR que cambia cada pocos minutos, con una posición comprobada solo en ese instante y con un recibo que la persona se lleva en el móvil quita la discusión de raíz, porque cada fichaje es un dato que ya no se puede modificar sin dejar rastro."
+  },
+  "pasos": [
+    {
+      "titulo": "Elige cómo ficha cada persona",
+      "texto": "Desde la consola decides qué métodos acepta tu equipo: QR de la sede, llave del teléfono, PIN en una tableta compartida o placa NFC. Puedes mezclarlos según la sede."
+    },
+    {
+      "titulo": "La persona ficha en dos toques",
+      "texto": "Abre la app, escanea el QR de la sede o apoya el teléfono en la placa. La aplicación comprueba el método y toma la posición una sola vez."
+    },
+    {
+      "titulo": "El servidor valida y sella",
+      "texto": "El servidor responde si la persona está dentro, fuera o si la zona no se pudo comprobar, descarta la coordenada exacta y guarda el fichaje encadenado al anterior."
+    },
+    {
+      "titulo": "Recibo en el móvil",
+      "texto": "En cuanto se guarda, la persona ve un recibo con código. Si no hay red, el fichaje queda cifrado en el móvil y se envía al volver la conexión, sin duplicarse."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "QR de sede que cambia",
+      "texto": "El código de la sede se renueva cada pocos minutos, de modo que una foto del QR enviada a un compañero no sirve para fichar por él."
+    },
+    {
+      "titulo": "Llave del teléfono",
+      "texto": "La persona ficha con la llave que ya tiene en el móvil, ligada a su dispositivo, sin contraseñas que compartir."
+    },
+    {
+      "titulo": "Quiosco con PIN",
+      "texto": "Para quien no tiene móvil personal, una tableta compartida en la sede permite fichar con un PIN."
+    },
+    {
+      "titulo": "Placa NFC",
+      "texto": "Una placa fija en la entrada permite fichar apoyando el teléfono, con una tarjeta o llave físicas para quien las prefiera.",
+      "estado": "en-desarrollo"
+    },
+    {
+      "titulo": "Foto y firma opcionales",
+      "texto": "Puedes pedir una foto o una firma manuscrita en el fichaje, con la conservación que configures para cada una."
+    },
+    {
+      "titulo": "Recibo y libro de solo inserción",
+      "texto": "Cada fichaje genera un recibo con código y queda en un libro de solo inserción, con huella que permite comprobar que nadie lo alteró."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Ficha en la sede con el método que le toque, ve su recibo y su resumen del día, y sigue fichando aunque no haya conexión."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Ve quién ha fichado, quién falta y qué fichajes quedaron fuera de zona, y puede justificar o resolver cada incidencia."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Elige los métodos de cada sede, decide si se exige foto o firma, configura la conservación y descarga el informe con la huella del libro."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "producto/pausas",
+      "texto": "Con pausas, el mismo fichaje registra los descansos con su motivo y la consola calcula las horas netas."
+    },
+    {
+      "con": "producto/cuadrantes",
+      "texto": "Con cuadrantes, el fichaje se compara con el turno publicado y la consola avisa de entradas no fichadas y de retrasos."
+    },
+    {
+      "con": "producto/nomina",
+      "texto": "Con nómina, las horas fichadas pasan a las variables del mes, que exportas a la gestoría."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Registro",
+      "antes": "Hoja en papel o foto por mensajería, fácil de olvidar o de retocar.",
+      "ahora": "Fichaje en el móvil con recibo, guardado en un libro del que no se puede borrar ni reescribir."
+    },
+    {
+      "aspecto": "Dónde estaba la persona",
+      "antes": "Se confía en la palabra o se pide ubicación continua.",
+      "ahora": "Una sola comprobación en el instante de fichar; el servidor guarda dentro, fuera o desconocida y descarta la coordenada exacta."
+    },
+    {
+      "aspecto": "Fichar por otro",
+      "antes": "Una foto del QR fijo basta.",
+      "ahora": "El QR cambia cada pocos minutos y la llave del teléfono va ligada al dispositivo."
+    },
+    {
+      "aspecto": "Sin cobertura",
+      "antes": "Se anota a mano y se pasa después.",
+      "ahora": "El fichaje queda cifrado en el móvil y se envía al volver la red, con reintentos que no repiten registros."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Empieza con un solo método por sede",
+      "texto": "Elige el que mejor encaje con cada lugar, por ejemplo QR en oficinas y placa NFC en una entrada de obra, y añade otros cuando el equipo ya fiche con soltura."
+    },
+    {
+      "titulo": "Pide foto solo donde importe",
+      "texto": "La foto añade evidencia pero también datos personales: actívala en las sedes donde haga falta y fija una conservación corta."
+    },
+    {
+      "titulo": "Define bien la zona de cada sede",
+      "texto": "Una zona demasiado ajustada genera avisos de fuera de zona sin motivo; una demasiado amplia deja de servir. Ajusta tras unos días de uso real."
+    },
+    {
+      "titulo": "Prueba el modo sin red antes de necesitarlo",
+      "texto": "Haz que una persona fiche en modo avión y comprueba que el recibo y el envío posterior se comportan como esperas."
+    }
+  ],
+  "sinRed": "El fichaje se guarda cifrado en el móvil y se envía al recuperar la conexión, con reintentos idempotentes: si la red falla a mitad de camino, el mismo fichaje no se registra dos veces. La persona ve en pantalla que queda pendiente de enviar.",
+  "limites": [
+    "No hace seguimiento continuo de la posición: solo se toma en el instante de fichar.",
+    "No identifica a nadie por la voz ni deduce estados de ánimo.",
+    "Los avisos de descanso o de convenio son orientativos y no certifican cumplimiento legal.",
+    "Un fichaje guardado no se edita: si hay un error, se registra una corrección que queda a la vista junto al original."
+  ],
+  "faq": [
+    {
+      "p": "¿Qué pasa si una persona no tiene móvil?",
+      "r": "Puede fichar con un PIN en una tableta compartida de la sede, o con una tarjeta o llave física en una placa NFC, sin necesidad de móvil personal."
+    },
+    {
+      "p": "¿Se sigue la ubicación de mi equipo durante el día?",
+      "r": "No. La posición se toma una sola vez, en el instante del fichaje, y el servidor guarda únicamente dentro, fuera o desconocida; la coordenada exacta se descarta."
+    },
+    {
+      "p": "¿Pueden fichar por otra persona con una foto del QR?",
+      "r": "El QR de la sede cambia cada pocos minutos, así que una foto deja de servir enseguida, y la llave del teléfono va ligada a cada dispositivo."
+    },
+    {
+      "p": "¿Qué ocurre si me equivoco al fichar?",
+      "r": "El fichaje no se borra ni se reescribe. Se registra una corrección que queda enlazada al original, con quién la hizo y cuándo."
+    },
+    {
+      "p": "¿Funciona sin conexión?",
+      "r": "Sí. Se guarda cifrado en el móvil y se envía cuando vuelve la red, sin duplicados."
+    },
+    {
+      "p": "¿Está incluido en el plan Gratis?",
+      "r": "El fichaje básico es parte del plan Gratis. La foto, con retención más larga, y otras funciones de gestión dependen del plan que elijas."
+    }
+  ],
+  "video": {
+    "src": "/video/fichaje_entrada.mp4",
+    "poster": "/video/fichaje_entrada.jpg",
+    "alt": "Una persona del equipo de limpieza ficha apoyando el teléfono en una placa junto a la puerta de servicio y entra con su carro",
+    "pie": "Vídeo de ambiente generado con inteligencia artificial para ilustrar el fichaje con placa. No muestra a clientes ni a personas reales."
+  },
+  "maqueta": "fichaje",
+  "relacionados": [
+    "producto/pausas",
+    "producto/cuadrantes",
+    "producto/nomina",
+    "captura/movil-personal",
+    "captura/quiosco-nfc"
+  ],
+  "imagen": {
+    "nombre": "fichaje-politica",
+    "alt": "Consola con la política de fichaje de una sede: métodos aceptados, foto, firma y conservación"
+  },
+  "movil": {
+    "nombre": "m-fichaje",
+    "alt": "Pantalla del móvil con el fichaje y su recibo"
+  },
+  "_fuentes": [
+    "sitio/messages/es.json",
+    "docs/REGISTRO_DE_DECISIONES.md (D-089)",
+    "CLAUDE.md §2, §5 y §8"
+  ]
+}

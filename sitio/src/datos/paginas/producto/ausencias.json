@@ -1,0 +1,219 @@
+{
+  "id": "ausencias",
+  "tipo": "producto",
+  "plan": "Profesional",
+  "titulo": "Ausencias y saldos",
+  "meta": {
+    "titulo": "Ausencias, vacaciones y saldos de días",
+    "descripcion": "Vacaciones, permisos y bajas con saldo por persona: se piden desde el móvil, quien supervisa aprueba y el saldo sale de apuntes que no se reescriben."
+  },
+  "h1": "Ausencias y vacaciones con saldo por persona y aprobación en el móvil",
+  "promesa": "Cada persona pide sus vacaciones y permisos desde el móvil, quien supervisa aprueba o rechaza desde una lista de pendientes, el servidor comprueba el saldo al aprobar y ese saldo se calcula a partir de apuntes que nadie reescribe. Tú defines los tipos, el devengo y los festivos de tu organización.",
+  "hechos": [
+    {
+      "valor": "15",
+      "etiqueta": "tipos de permiso de partida, entre vacaciones, permisos retribuidos, formación, baja y no disponible, que puedes editar o ampliar"
+    },
+    {
+      "valor": "4",
+      "etiqueta": "franjas posibles según el tipo: día completo, solo la mañana, solo la tarde o unas horas"
+    },
+    {
+      "valor": "3",
+      "etiqueta": "clases de ausencia: la que se solicita y se aprueba, la indisponibilidad que declara el trabajador y la que registra la propia organización"
+    },
+    {
+      "valor": "1 libro",
+      "etiqueta": "de apuntes de solo inserción y con huella encadenada, del que sale cada saldo"
+    }
+  ],
+  "problema": {
+    "titulo": "Las vacaciones se cuentan en un sitio y se aprueban en otro",
+    "texto": "Cuando vacaciones, permisos y bajas viven en un calendario compartido, un cuaderno o los mensajes, el saldo de cada persona depende de quién anotó el último cambio. Se pide por mensaje, se aprueba de palabra y no hay forma sencilla de saber cuántos días quedan sin recorrer todo lo anotado, ni de ver si una petición choca con turnos ya publicados. Con un saldo que sale de apuntes y una solicitud que llega ya con su tipo, su franja y su aviso de choque, quien decide tiene delante lo que necesita."
+  },
+  "pasos": [
+    {
+      "titulo": "Defines tipos, devengo y festivos",
+      "texto": "Partes de un catálogo de tipos de permiso que editas, de planes que acreditan días cada mes o cada año, con tramos de antigüedad, tope y arrastre, y de los festivos de tu organización o de cada sede."
+    },
+    {
+      "titulo": "La persona pide desde el móvil",
+      "texto": "Elige el tipo y las fechas, indica si es un día completo, media jornada o unas horas cuando el tipo lo admite, y puede repetir la petición cada cierto número de semanas. Al enviarla ve el saldo que le quedaría."
+    },
+    {
+      "titulo": "Quien supervisa decide",
+      "texto": "La solicitud llega a la lista de pendientes de su sede. Al aprobar, se descuenta del saldo con un apunte, y si el saldo no alcanza el servidor no deja aprobarla. Nadie puede aprobar su propia solicitud."
+    },
+    {
+      "titulo": "Saldo y planificación se actualizan",
+      "texto": "El saldo de la persona y el de la sede se recalculan, la ausencia aparece en el cuadrante y los contadores y las variables de nómina la cuentan por tipo. Si choca con turnos ya publicados, la persona lo ve al enviar la solicitud."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Catálogo de tipos de permiso",
+      "texto": "Cada tipo dice si descuenta de un saldo, si es retribuido, si admite medio día u horas, si pide justificante y con qué categoría sale en la exportación. Los quince de partida son un punto de partida editable: sus nombres no fijan cuántos días corresponden a cada permiso, eso lo decide tu convenio."
+    },
+    {
+      "titulo": "Saldos por persona y por sede",
+      "texto": "Para cada bolsa de días se ve lo acreditado, lo tomado, lo planificado y lo pendiente de aprobar. El administrador puede ajustar un saldo, siempre con un motivo que queda apuntado, y el supervisor consulta el de su sede."
+    },
+    {
+      "titulo": "Planes de devengo",
+      "texto": "Un plan acredita días cada mes o cada año, con tramos de antigüedad, un tope y un arrastre al año siguiente con caducidad opcional. Se lanza desde la consola con los botones de devengar, cerrar el año y caducar arrastres, y repetir el devengo no acredita dos veces el mismo periodo."
+    },
+    {
+      "titulo": "Festivos y días laborables",
+      "texto": "Los festivos pueden ser de toda la organización o de una sede, completos o de medio día, y no descuentan vacaciones. Un botón carga los festivos nacionales de un año como punto de partida; los autonómicos y los locales se añaden a mano."
+    },
+    {
+      "titulo": "Solicitud con medio día, horas y repetición",
+      "texto": "La persona elige entre día completo, mañana, tarde o unas horas según lo que admita el tipo, y puede repetir la petición cada pocas semanas, durante un máximo de un año. Las fechas que no se pueden crear, por solaparse con otra ausencia o caer en un periodo cerrado, se omiten y se le dicen."
+    },
+    {
+      "titulo": "Baja, justificante y cancelación desde la consola",
+      "texto": "El servidor ya distingue las ausencias que registra la propia organización, como una baja, y tiene sitio para guardar justificantes con su huella, pero la consola todavía no tiene pantalla para registrarlas, para subir el justificante ni para cancelar una ausencia concedida.",
+      "estado": "en-desarrollo"
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Pide vacaciones, asuntos propios, permisos y avisos de no disponible, ve su saldo de vacaciones en la pantalla de inicio y consulta sus solicitudes en espera y tratadas, además de su saldo de cada bolsa en Mis horas y saldos."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Aprueba o rechaza las solicitudes de las personas de sus sedes, ve los saldos de su sede y la ausencia aprobada en la rejilla junto a los turnos de la persona. No decide sobre sus propias solicitudes."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Con el segundo factor activado, define el catálogo de tipos, los planes de devengo y los festivos, ajusta saldos con motivo, lanza el devengo y el cierre de año, y es la única persona que puede pedir una ausencia con fecha pasada."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "producto/cuadrantes",
+      "texto": "La ausencia aparece en la rejilla, el planificador y la copia de semana no asignan a quien está ausente y la lista de huecos propone a quién dar el turno que se queda libre."
+    },
+    {
+      "con": "producto/nomina",
+      "texto": "Las ausencias aprobadas pasan a las variables del periodo por categoría, las solicitudes sin decidir impiden cerrar sin resolverlas si tu cuenta lo exige, y el finiquito parcial recoge el saldo de vacaciones."
+    },
+    {
+      "con": "producto/fichaje",
+      "texto": "Las horas de ausencia se cuentan junto a las fichadas en los contadores de cada persona, de modo que una semana con vacaciones no aparece como un desfase de horas."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Pedir",
+      "antes": "Un mensaje, un correo o un papel que se pierde entre otros.",
+      "ahora": "Una solicitud con tipo, fechas, franja y nota, que queda en la lista del supervisor y en las solicitudes de la persona."
+    },
+    {
+      "aspecto": "Saldo",
+      "antes": "Una hoja de cálculo actualizada a mano, con versiones que no coinciden.",
+      "ahora": "La suma de los apuntes de devengo, reserva y ajuste de un libro de solo inserción cuya cadena de huellas se puede recalcular."
+    },
+    {
+      "aspecto": "Aprobar",
+      "antes": "De palabra o por chat, sin rastro de quién decidió.",
+      "ahora": "Una decisión registrada con quién y cuándo, y la autoaprobación se rechaza."
+    },
+    {
+      "aspecto": "Choques con turnos",
+      "antes": "Se descubren al ver el cuadrante, cuando ya está publicado.",
+      "ahora": "Al pedir, la persona ve si la ausencia choca con turnos publicados, y la rejilla la muestra junto a los turnos de esa persona."
+    },
+    {
+      "aspecto": "Festivos y días no laborables",
+      "antes": "Se restan a mano al contar los días.",
+      "ahora": "Los festivos cargados y los días que el contrato marca como no laborables no descuentan."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Empieza por el contrato y los festivos",
+      "texto": "Fija el contrato de cada persona, con sus días laborables, y carga los festivos antes de aprobar las primeras vacaciones. Sin contrato, el cómputo cuenta todos los días del calendario."
+    },
+    {
+      "titulo": "Lanza el devengo al empezar cada mes",
+      "texto": "El botón de devengar no repite un periodo ya acreditado, así que puedes pulsarlo sin miedo a duplicar. Al terminar el año, cierra el año para fijar los arrastres y caduca los que hayan vencido."
+    },
+    {
+      "titulo": "Ajusta saldos con un motivo claro",
+      "texto": "Los ajustes manuales exigen motivo y quedan apuntados. Úsalos para regularizar el saldo inicial al empezar o para corregir un error, y evita que sirvan de atajo para conceder días."
+    },
+    {
+      "titulo": "Mira el cuadrante al aprobar",
+      "texto": "Antes de aprobar, abre la rejilla de esa semana para ver qué turnos de la persona quedan afectados, porque aprobar una ausencia no cambia el cuadrante por sí sola: te toca reasignar los turnos desde la lista de huecos."
+    }
+  ],
+  "sinRed": "La app del trabajador guarda cifrados la última lista de solicitudes y el último saldo descargados, y los muestra con la hora de la copia. Desde la pantalla Solicitudes, una petición de vacaciones, asuntos propios, permiso retribuido o no disponible se guarda en el móvil y se envía sola al volver la red, con una clave que evita duplicados, y si el servidor la rechaza la persona ve el motivo. El formulario completo con medio día, horas y repetición, y toda la consola, necesitan conexión.",
+  "limites": [
+    "No dice cuántos días ni qué permisos corresponden: eso depende de tu convenio y de tu contrato, y los tipos y los planes de devengo son una configuración que editas tú.",
+    "El devengo, el cierre de año y la caducidad de arrastres se lanzan desde la consola; hoy no se ejecutan solos cada mes.",
+    "No hay pantalla para registrar bajas o ausencias justificadas desde la consola, ni para subir un justificante o cancelar una ausencia ya concedida. Hoy el justificante se entrega a quien supervisa.",
+    "Una petición repetida genera una ausencia por fecha y se decide fecha por fecha desde la lista de solicitudes.",
+    "El botón de festivos carga solo los nacionales de un año. El calendario oficial por comunidad autónoma se importa en los ajustes de nómina y sirve para sus recargos, no para los saldos de ausencias.",
+    "El perfil de dispatcher no ve las ausencias ni los saldos.",
+    "El aviso de choque con turnos publicados lo ve quien pide la ausencia; la lista de pendientes de la consola todavía no lo enseña, y aprobar una ausencia no reasigna los turnos por sí sola."
+  ],
+  "faq": [
+    {
+      "p": "¿Cuántos días de vacaciones le corresponden a cada persona?",
+      "r": "Los que fijen su contrato y tu convenio, y tú los configuras en un plan de devengo con sus tramos de antigüedad. {marca} calcula el saldo con lo que configures y no certifica que esa cifra cumpla el convenio, así que contrasta los planes con tu gestoría."
+    },
+    {
+      "p": "¿Descuentan los fines de semana y los festivos?",
+      "r": "No, siempre que la persona tenga contrato con sus días laborables y hayas cargado los festivos. Si una persona no tiene contrato de horas, el cómputo cuenta todos los días del calendario, de modo que conviene fijarlo antes de aprobar nada."
+    },
+    {
+      "p": "¿Puedo aprobar mi propia solicitud?",
+      "r": "No. El servidor rechaza la autoaprobación y deja constancia del intento, de modo que otra persona con permiso para decidir tiene que hacerlo."
+    },
+    {
+      "p": "¿Qué ocurre si la persona no tiene saldo suficiente?",
+      "r": "Al aprobar, el servidor comprueba el saldo del tipo y, si no alcanza, no deja aprobar y devuelve el saldo disponible. Si quieres conceder días que no tiene, ajusta primero el saldo con un motivo."
+    },
+    {
+      "p": "¿Se pueden pedir vacaciones por medio día?",
+      "r": "En el catálogo de partida, vacaciones es solo de día completo, mientras que asuntos propios y varios permisos admiten mañana, tarde u horas. Si tu convenio lo permite, edita el tipo de vacaciones para admitir medio día."
+    },
+    {
+      "p": "¿Se puede pedir una ausencia sin conexión?",
+      "r": "Sí, desde la pantalla Solicitudes, para vacaciones, asuntos propios, permiso retribuido y no disponible. Se guarda en el móvil y se envía al volver la red. El formulario con todos los tipos necesita conexión."
+    },
+    {
+      "p": "¿En qué plan está incluido?",
+      "r": "En el plan Profesional, y por tanto también en Completo; los planes Gratis y Esencial no incluyen ausencias con saldo. Autónomos, equipos pequeños y organizaciones grandes lo contratan igual, y los precios están en la página de precios."
+    }
+  ],
+  "relacionados": [
+    "producto/cuadrantes",
+    "producto/nomina",
+    "producto/fichaje"
+  ],
+  "imagen": {
+    "nombre": "ausencias",
+    "alt": "Saldos de vacaciones por persona"
+  },
+  "movil": {
+    "nombre": "m-solicitudes",
+    "alt": "Pantalla de solicitudes del trabajador en el móvil"
+  },
+  "_fuentes": [
+    "sitio/messages/es.json (producto.modulos)",
+    "sitio/src/datos/precios.json",
+    "src/planificacion/tipos.ts, reemplazos.ts, solver/restricciones.ts",
+    "src/app/consola/ausencias/page.tsx, src/app/consola/solicitudes/page.tsx",
+    "src/app/app/turno/ausencias/page.tsx, src/app/app/solicitudes/page.tsx, src/app/app/turno/contadores/page.tsx, src/app/app/page.tsx",
+    "src/sinred/mutaciones.ts, src/sinred/instantanea.ts, src/lib/app-trabajador.tsx",
+    "src/nomina/finiquito.ts (saldo de vacaciones en el finiquito)",
+    "supabase/migrations/20261223000100_planificacion_completa.sql (sembrar_tipos, solicitar_ausencia_tipo, decidir_ausencia, devengar_periodo, cerrar_anio_saldos, cargar_festivos, factor_dia)",
+    "supabase/migrations/20261202000100_flujos_l1.sql (libro de ausencias de solo inserción, saldo, adjuntos)",
+    "supabase/migrations/20261216000100_modulos_y_alta_cliente.sql, supabase/migrations/20270105000100_precios_por_trabajador.sql (módulo y plan)",
+    "docs/descubrimiento/P_software_ausencias_y_nomina.md",
+    "CLAUDE.md §10 y §11"
+  ]
+}

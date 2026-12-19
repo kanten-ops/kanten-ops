@@ -1,0 +1,229 @@
+{
+  "id": "cuadrantes",
+  "tipo": "producto",
+  "plan": "Profesional",
+  "titulo": "Cuadrantes",
+  "meta": {
+    "titulo": "Cuadrantes de turnos con avisos de descanso",
+    "descripcion": "Planifica la semana por sede en una rejilla, detecta huecos, recibe avisos orientativos de descanso y publica versiones con huella que no se puede reescribir."
+  },
+  "h1": "Cuadrantes de turnos con avisos de descanso y publicación versionada",
+  "promesa": "Planificas la semana de cada sede en una rejilla, ves de un vistazo dónde falta o sobra gente y publicas una versión numerada que tu equipo consulta en el móvil, incluso sin conexión. Los avisos de descanso te orientan mientras planificas, pero la decisión sigue siendo tuya.",
+  "hechos": [
+    {
+      "valor": "6",
+      "etiqueta": "avisos orientativos al planificar: solape, descanso entre jornadas, jornada máxima, horas de la semana, descanso semanal y trabajo nocturno"
+    },
+    {
+      "valor": "15 min",
+      "etiqueta": "es el tramo con el que se mide si faltan o sobran personas frente a la necesidad de cada franja"
+    },
+    {
+      "valor": "1 huella",
+      "etiqueta": "por cada versión publicada, encadenada a la anterior para poder comprobar que nadie la alteró"
+    },
+    {
+      "valor": "45 días",
+      "etiqueta": "de turnos publicados que la app del trabajador guarda cifrados en el móvil para consultarlos sin red"
+    }
+  ],
+  "problema": {
+    "titulo": "Planificar a mano deja huecos que se descubren tarde",
+    "texto": "Cuando la semana se arma en una hoja de cálculo o en un chat, nadie comprueba a la vez quién descansa lo suficiente, quién ya tiene cubierta su jornada y qué franja se queda sin gente, de modo que los problemas aparecen el mismo día del turno. Además, cada cambio de última hora circula por mensajes sueltos y, pasado un tiempo, no queda claro qué versión se comunicó ni a quién. Con un cuadrante por sede, las comprobaciones salen mientras planificas y cada publicación deja constancia de lo que se envió."
+  },
+  "pasos": [
+    {
+      "titulo": "Parte de lo que ya tienes",
+      "texto": "Copia una semana anterior, aplica una plantilla de semana o una rotación, o pide una propuesta al planificador. Todo cae en un borrador que tu equipo todavía no ve."
+    },
+    {
+      "titulo": "Ajusta la rejilla",
+      "texto": "Arrastras los turnos entre personas y días, o abres una celda para fijar horario, puesto, descanso, proyecto y lista de tareas. Una fila de necesidades te dice si en cada día falta o sobra gente."
+    },
+    {
+      "titulo": "Revisa los avisos",
+      "texto": "Mientras editas, el panel de avisos señala solapes, descansos cortos, jornadas largas, semanas que pasan de horas y trabajo nocturno según los límites que hayas fijado. Son orientativos: no impiden guardar ni publicar."
+    },
+    {
+      "titulo": "Publica la semana o solo unos días",
+      "texto": "Al publicar se crea la versión siguiente con su huella, y lo que queda fuera de los días elegidos conserva lo que ya estaba publicado. Si tienes activados los avisos, {marca} deja en la cola uno por cada persona afectada que tenga correo."
+    },
+    {
+      "titulo": "Cada persona ve lo suyo",
+      "texto": "En la app, el trabajador consulta su semana, abre el detalle de un turno con tareas, comentarios y archivos, y pide o ofrece turnos. Quien supervisa decide cada petición."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Rejilla semanal y línea de tiempo",
+      "texto": "Dos vistas del mismo borrador, que puedes filtrar por equipo, puesto o nombre. En la rejilla se arrastra con el ratón o con el teclado, y la línea de tiempo apila los turnos que se solapan y los mueve ajustándolos a intervalos."
+    },
+    {
+      "titulo": "Plantillas, copia de semana y rotaciones",
+      "texto": "Guarda una semana como plantilla, copia otra anterior o define una rotación de varias semanas para un equipo. Si alguien tiene una ausencia, por defecto su turno queda sin asignar en lugar de pisarla, y el resultado te dice qué se omitió y por qué."
+    },
+    {
+      "titulo": "Necesidades y previsión de actividad",
+      "texto": "Fija cuántas personas hacen falta por franja y puesto, o calcula una previsión con los fichajes cerrados de las últimas semanas, o con los turnos publicados si aún no hay fichajes. La previsión indica su confianza y tú decides si la aplicas como necesidades de la semana."
+    },
+    {
+      "titulo": "Propuesta del planificador y huecos por cubrir",
+      "texto": "El planificador reparte los turnos sin asignar respetando descansos, jornada máxima, ausencias y horas de contrato, y la lista de huecos explica a quién se puede dar cada turno y qué regla se resentiría. El cálculo se hace en tu navegador con reglas, no con inteligencia artificial, y nunca publica por su cuenta."
+    },
+    {
+      "titulo": "Ofertas, intercambios y turnos abiertos",
+      "texto": "El trabajador cede o cambia un turno con un compañero, o pide un turno abierto, y un responsable lo aprueba o lo rechaza desde el panel de pendientes. El servidor comprueba el descanso al decidir, la app avisa a quien pide un turno abierto que no respetaría su descanso, y quien es parte del cambio no puede aprobarlo."
+    },
+    {
+      "titulo": "Aviso por correo al publicar",
+      "texto": "{marca} prepara para cada persona afectada el detalle de turnos nuevos, cambiados y retirados y lo deja en la cola de avisos. El envío real del correo todavía no está conectado, así que hoy la persona ve el cambio al abrir la app.",
+      "estado": "en-desarrollo"
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Ve su semana publicada y abre cada turno para marcar tareas, comentar y subir archivos de hasta 10 MB. Pide turnos abiertos, ofrece o acepta cambios con compañeros y consulta sus horas, su bolsa de horas y su saldo de ausencias."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Planifica las sedes que tiene asignadas: edita el borrador, publica, decide las peticiones de turnos abiertos y los cambios aceptados, y consulta los contadores y el informe de horas de esas sedes."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Planifica en todas las sedes, siempre con el segundo factor activado, y es quien fija los límites de descanso y jornada, las horas de contrato de cada persona y el cierre de horas de la sede."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "producto/fichaje",
+      "texto": "El fichaje puede ligarse al turno, de modo que los contadores comparan horas planificadas, fichadas y de ausencia, y la nómina detecta retrasos, salidas anticipadas y turnos sin fichaje."
+    },
+    {
+      "con": "producto/ausencias",
+      "texto": "Las ausencias aparecen en la rejilla junto a los turnos de cada persona, el planificador y la copia de semana no asignan a quien está ausente y, si una persona pide una ausencia que choca con turnos ya publicados, ve el aviso al enviarla."
+    },
+    {
+      "con": "producto/nomina",
+      "texto": "Cuando un periodo de nómina se cierra, se bloquean los cambios de turnos y ausencias de esas fechas, y las variables del mes se calculan frente al turno publicado."
+    },
+    {
+      "con": "producto/rentabilidad",
+      "texto": "Si asocias un proyecto a un turno, las horas planificadas se imputan al servicio contratado, y puedes compararlas después con las horas trabajadas."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Armar la semana",
+      "antes": "Se copia la hoja de la semana anterior y se retoca a mano, sin saber qué se dejó fuera.",
+      "ahora": "Copia, plantilla, rotación o propuesta del planificador sobre un borrador que nadie ve hasta que lo publicas."
+    },
+    {
+      "aspecto": "Descansos y jornadas",
+      "antes": "Se comprueban de memoria o al revisar la nómina, cuando ya no se pueden corregir.",
+      "ahora": "El panel de avisos los señala al planificar y al editar cada turno, con los límites que fija tu equipo."
+    },
+    {
+      "aspecto": "Huecos",
+      "antes": "Se descubren el día del turno, cuando alguien no aparece.",
+      "ahora": "Una fila de necesidades marca qué días faltan o sobran personas y la lista de huecos sugiere a quién dar cada turno."
+    },
+    {
+      "aspecto": "Comunicar cambios",
+      "antes": "Mensajes sueltos y capturas de pantalla, sin saber qué versión vio cada persona.",
+      "ahora": "Una versión numerada con huella, que la app muestra con la hora de su última actualización."
+    },
+    {
+      "aspecto": "Cambios entre compañeros",
+      "antes": "Acuerdos por mensaje que el responsable conoce tarde o no conoce.",
+      "ahora": "Oferta y aceptación dentro de la app, y aprobación de un responsable con una comprobación del descanso en el servidor al decidir."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Fija primero los límites y los contratos",
+      "texto": "Antes de planificar, carga las horas semanales de cada persona en los contadores y revisa los límites de descanso. Los valores de partida son orientativos, con 12 h de descanso entre jornadas, 9 h de jornada, 40 h a la semana y 36 h de descanso semanal, así que sustitúyelos por los de tu convenio."
+    },
+    {
+      "titulo": "Publica por días cuando solo cambie una parte",
+      "texto": "Si el martes se corrige un turno de la semana que viene, publica solo esos días y deja lo demás como estaba, para que la gente reciba cambios que de verdad le afectan."
+    },
+    {
+      "titulo": "Usa la propuesta como borrador, no como veredicto",
+      "texto": "Cambia la semilla para ver otra propuesta, revisa los turnos que no pudo cubrir y los motivos, y ajusta a mano antes de aceptarla. Aceptar solo escribe en el borrador."
+    },
+    {
+      "titulo": "Define las necesidades antes de pedir la previsión",
+      "texto": "La previsión se apoya en las últimas semanas y, con pocas, su confianza baja y lo dice. Aplícala como punto de partida y corrige a mano los festivos y las franjas poco habituales."
+    }
+  ],
+  "sinRed": "La app del trabajador guarda cifrado en el móvil el último cuadrante publicado, de tres días atrás a 45 por delante, y muestra la hora de la última actualización cuando enseña una copia. Las tareas marcadas, los comentarios, los archivos de un turno, las ofertas de turno y las aceptaciones se guardan en el móvil y se envían solos al volver la red, con una clave que evita duplicados. Pedir un turno abierto y toda la planificación desde la consola necesitan conexión.",
+  "limites": [
+    "Los avisos de descanso y de convenio son orientativos y no certifican cumplimiento legal; no impiden guardar ni publicar.",
+    "No trae cargados los límites de ningún convenio: los valores de partida los sustituyes tú, y solo el administrador con segundo factor puede cambiarlos.",
+    "El planificador tiene en cuenta las competencias de puesto y las preferencias de día de cada persona cuando existen, pero todavía no hay una pantalla para introducirlas.",
+    "La propuesta automática no es inteligencia artificial y no evalúa a las personas: reparte turnos con reglas y la decisión final es de quien planifica.",
+    "El cuadrante no se exporta a PDF; lo que sale en CSV y Excel es el informe de horas por persona y semana.",
+    "El perfil de dispatcher no gestiona ofertas, intercambios ni ausencias.",
+    "Hoy el cambio publicado llega a la persona al abrir la app: el correo de aviso se deja en la cola, pero no se envía todavía."
+  ],
+  "faq": [
+    {
+      "p": "¿Los avisos de descanso certifican que cumplo el convenio?",
+      "r": "No. Son orientativos y parten de valores habituales que puedes sustituir por los de tu convenio, de modo que sirven para detectar problemas mientras planificas, no para acreditar cumplimiento. Para eso conviene contrastar con tu gestoría o tu asesor laboral."
+    },
+    {
+      "p": "¿Qué ve el trabajador cuando publico?",
+      "r": "Ve la versión vigente de su semana en la app, con el puesto, el proyecto, las tareas y las notas de cada turno. Mientras no publiques, el borrador solo lo ve quien planifica."
+    },
+    {
+      "p": "¿Puedo publicar solo algunos días de la semana?",
+      "r": "Sí. Eliges los días y se crea una versión nueva en la que el resto conserva exactamente lo que ya estaba publicado o sigue sin publicarse."
+    },
+    {
+      "p": "¿Cómo decide el planificador a quién asigna cada turno?",
+      "r": "Prueba combinaciones con reglas y se queda con la que rompe menos: evita asignar a quien tiene una ausencia o ya está en otro turno, respeta el descanso y la jornada máxima, y acerca a cada persona a sus horas de contrato. Con la misma semilla y los mismos datos da siempre la misma propuesta."
+    },
+    {
+      "p": "¿Qué pasa si alguien tiene una ausencia en un turno ya planificado?",
+      "r": "Al copiar una semana, por defecto ese turno queda sin asignar. En la lista de huecos aparece con el motivo de ausencia y con candidatos ordenados, y quien pide la ausencia ve en ese momento si choca con turnos publicados."
+    },
+    {
+      "p": "¿Puedo usarlo siendo autónomo o con un equipo pequeño?",
+      "r": "Sí, no hay un tamaño mínimo. Los cuadrantes forman parte del plan Profesional y no están en los planes Gratis y Esencial; los precios por trabajador activo y mes están en la página de precios."
+    },
+    {
+      "p": "¿Cómo sé si una persona va bien de horas frente a su contrato?",
+      "r": "Los contadores comparan por semana las horas planificadas, fichadas y de ausencia con el objetivo del contrato, y muestran la bolsa de horas. Si el contrato es anualizado, reparten el objetivo por semanas y dicen cuánto queda por planificar."
+    }
+  ],
+  "relacionados": [
+    "producto/fichaje",
+    "producto/ausencias",
+    "producto/nomina",
+    "producto/rentabilidad"
+  ],
+  "imagen": {
+    "nombre": "cuadrante",
+    "alt": "Cuadrante semanal con turnos por persona y puesto"
+  },
+  "movil": {
+    "nombre": "m-turnos",
+    "alt": "Planificación semanal en el móvil de una trabajadora"
+  },
+  "_fuentes": [
+    "sitio/messages/es.json (producto.modulos)",
+    "sitio/src/datos/precios.json",
+    "src/planificacion/tipos.ts, alertas.ts, cobertura.ts, reemplazos.ts, exportar.ts, linea-tiempo.ts, solver/",
+    "src/app/consola/planificacion/page.tsx, src/app/consola/plantillas/page.tsx, src/app/consola/contadores/page.tsx, src/app/consola/informes/page.tsx",
+    "src/componentes/planificacion/ (DialogoPropuesta, DialogoHuecos, DialogoPrevision, DialogoCopiarSemana, DialogoPlantillas, PanelPendientes)",
+    "src/app/app/planificacion/page.tsx, src/app/app/turno/page.tsx, src/app/app/turno/abiertos/page.tsx, src/app/app/intercambios/page.tsx",
+    "src/sinred/instantanea.ts, src/sinred/mutaciones.ts, src/cola/cola-operaciones.ts, src/avisos/envio-correo.ts",
+    "supabase/migrations/20261223000100_planificacion_completa.sql (publicar_version, ofertas, plantillas, contadores)",
+    "supabase/migrations/20261227000100_planificacion_ampliada.sql (reglas laborales, alertas, previsión, avisos al publicar)",
+    "supabase/migrations/20261216000100_modulos_y_alta_cliente.sql, supabase/migrations/20270105000100_precios_por_trabajador.sql (módulos por plan)",
+    "supabase/migrations/20270104000100_horas_por_cliente.sql (imputación de turnos por proyecto)",
+    "docs/ESTADO_REAL_19-12-2026.md (correo transaccional sin conectar)",
+    "CLAUDE.md §10 y §11"
+  ]
+}

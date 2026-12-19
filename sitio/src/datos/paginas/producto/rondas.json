@@ -1,0 +1,252 @@
+{
+  "id": "rondas",
+  "tipo": "producto",
+  "plan": "Completo",
+  "titulo": "Rondas de vigilancia",
+  "meta": {
+    "titulo": "Rondas de vigilancia con QR e informe",
+    "descripcion": "Puntos de control con QR o placa NFC, rondas programadas, alertas en vivo e informes que tu cliente puede verificar, con o sin cobertura."
+  },
+  "h1": "Rondas de vigilancia con puntos de control y un informe que se puede verificar",
+  "promesa": "Defines los puntos, programas las rondas y el vigilante las recorre con el móvil, con o sin cobertura. Tú ves el avance y las alertas mientras ocurren, y tu cliente recibe al final un informe cuya huella se puede comprobar.",
+  "hechos": [
+    {
+      "valor": "4",
+      "etiqueta": "formas de leer un punto: placa NFC, QR dinámico, QR impreso y lectura manual con foto"
+    },
+    {
+      "valor": "1 a 5",
+      "etiqueta": "grado de garantía que se anota en cada lectura, según cómo se leyó y si el teléfono estaba dentro de la zona del punto"
+    },
+    {
+      "valor": "15 segundos",
+      "etiqueta": "es lo que tarda en refrescarse el seguimiento de la consola mientras lo tienes abierto"
+    },
+    {
+      "valor": "93 días",
+      "etiqueta": "es el periodo máximo de un informe, que se baja en PDF y Excel y se verifica contra el libro inalterable de tu empresa"
+    }
+  ],
+  "problema": {
+    "titulo": "Una ronda en papel se puede rellenar al final del turno",
+    "texto": "Cuando la prueba de que alguien pasó por un punto es una hoja con horas escritas a mano, nadie distingue una ronda hecha de una ronda apuntada después, y el supervisor se entera de lo que falló cuando ya ha pasado. Tampoco hay una forma cómoda de enseñar a quien contrata el servicio que se cumplió lo pactado, más allá de una carpeta de hojas escaneadas. Además, muchos puntos de vigilancia están en sótanos, naves o recintos sin cobertura, y una herramienta que exige conexión falla justo cuando hace falta."
+  },
+  "pasos": [
+    {
+      "titulo": "Define los puntos de control",
+      "texto": "Das de alta cada punto de la sede con su nombre, el método con el que se lee, la zona donde debe estar el teléfono, las instrucciones y las comprobaciones que el vigilante tiene que marcar. Los QR impresos salen en un PDF de etiquetas listas para pegar, y el QR dinámico se muestra en una tableta o un monitor junto al punto."
+    },
+    {
+      "titulo": "Arma la ruta y prográmala",
+      "texto": "Ordenas los puntos en una ruta, decides si el orden es obligatorio y qué puntos son opcionales, y fijas tiempos mínimos y máximos entre uno y otro. Después la programas cada cierto número de minutos dentro de una franja o a horas fijas, en los días que elijas, y la asignas a una persona, a un puesto, a quien tenga turno a esa hora o la dejas abierta para que la tome quien esté en la sede."
+    },
+    {
+      "titulo": "El vigilante la recorre con el móvil",
+      "texto": "Abre su ronda, lee cada punto con la cámara o con la placa, marca las comprobaciones y añade foto, nota o firma cuando el punto lo pide. Si no puede llegar a un punto, lo salta indicando el motivo, y si algo va mal abre una incidencia con foto y urgencia. Todo se guarda cifrado en el teléfono y se envía solo cuando hay red."
+    },
+    {
+      "titulo": "Sigue el avance y atiende las alertas",
+      "texto": "La consola se actualiza cada quince segundos mientras la tienes abierta y marca las rondas retrasadas, los puntos sin leer, las lecturas fuera de orden o de zona y las lecturas rechazadas. Reconoces cada alerta y la cierras con un comentario, y las incidencias pasan de abiertas a reconocidas y resueltas."
+    },
+    {
+      "titulo": "Cierra con un informe verificable",
+      "texto": "Generas el informe de una ronda, de un puesto o de un periodo, lo bajas en PDF o Excel y, si quieres, creas un enlace de solo lectura para tu cliente que puedes cambiar o revocar cuando quieras. Al generarlo se guarda una copia fija y su huella se anota en el libro inalterable, de modo que un cambio posterior se detecta al verificarlo."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Puntos de control y etiquetas",
+      "texto": "Cada punto lleva un código propio, su método de lectura, el radio de la zona, instrucciones y comprobaciones obligatorias u opcionales. Puedes exigir foto, firma o nota, fijar un grado mínimo de garantía y marcar los puntos críticos. Si se pierde una etiqueta impresa, la sustituyes y la anterior deja de valer. El QR dinámico cambia cada dos minutos por defecto y solo vale una vez por punto y ventana."
+    },
+    {
+      "titulo": "Rutas, calendario y rondas puntuales",
+      "texto": "Una ruta ordena los puntos, con orden estricto u orden libre, puntos opcionales y tiempos mínimo y máximo entre lecturas. La programación repite la ruta por intervalos o a horas fijas, en los días de la semana que elijas, y cada ronda generada guarda una copia de la ruta, de modo que cambiarla después no altera las ya creadas. También puedes crear una ronda puntual, reasignarla, prorrogarla o cancelarla indicando el motivo."
+    },
+    {
+      "titulo": "Ronda en el móvil",
+      "texto": "El vigilante ve el siguiente punto y cómo se lee, escanea el QR con la cámara o teclea el código si la cámara no está permitida, y puede hacer una lectura manual con foto cuando la empresa lo permite. Marca las comprobaciones, añade nota, foto o firma, salta un punto con motivo o abre una incidencia. Al leer el último punto, la ronda se cierra sola como completada."
+    },
+    {
+      "titulo": "Seguimiento en vivo y alertas",
+      "texto": "La consola muestra las rondas de las últimas doce horas y las próximas doce, con su situación, el punto siguiente y los obligatorios pendientes. Hay trece tipos de alerta, entre ellos ronda no iniciada, omitida, iniciada tarde o incompleta, punto no leído, punto fuera de orden, tiempo por debajo del mínimo o por encima del máximo, lectura fuera de zona y lectura rechazada. Cada alerta se puede reconocer y cerrar con un comentario."
+    },
+    {
+      "titulo": "Informes con huella y enlace para el cliente",
+      "texto": "El informe resume el cumplimiento, los puntos leídos, las lecturas fuera de orden o de zona, las rechazadas y las incidencias, y detalla cada ronda punto por punto con su hora, método y grado de garantía. Se baja en PDF, con la marca de tu empresa y, si has creado el enlace, un QR para verificarlo, y en Excel con cinco hojas. Verificar recalcula la huella del informe y la de cada lectura citada y la compara con el libro."
+    },
+    {
+      "titulo": "Placas NFC",
+      "texto": "Con el módulo de placas NFC, cada punto puede leerse acercando el teléfono a una placa NTAG 424 DNA, que firma cada toque y no se copia fotografiándola. La lectura está programada y comprobada con simulaciones, pero todavía no la hemos probado con teléfonos y placas reales, y por eso la damos como en desarrollo. Mientras tanto, los otros tres métodos funcionan.",
+      "estado": "en-desarrollo"
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Vigilante u operario",
+      "texto": "Ve en su móvil las rondas que le tocan y las abiertas de su sede, necesita tener su ficha de trabajador, lee los puntos, marca comprobaciones, salta un punto con motivo, abre incidencias y cierra la ronda. No cambia puntos, rutas ni informes."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Da de alta los puntos, las rutas y las programaciones de su sede, asigna, reasigna, prorroga o cancela rondas, sigue el seguimiento, atiende alertas e incidencias y genera informes y enlaces para su sede."
+    },
+    {
+      "rol": "Dispatcher",
+      "texto": "Hace lo mismo para todas las sedes: programa y asigna rondas, sigue las alertas y gestiona informes y enlaces."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Con segundo factor, gestiona todo lo anterior y fija las reglas de la empresa: si la zona se avisa o se exige, el grado mínimo, si se rechazan las lecturas fuera de orden, las tolerancias de inicio y fin, los destinatarios de los avisos, la marca del informe y qué se enseña en el enlace público."
+    },
+    {
+      "rol": "Cliente final",
+      "texto": "Abre el enlace de solo lectura que tú le das, sin cuenta ni contraseña, y ve el resumen, cada ronda con sus puntos, horas, métodos e incidencias y el sello de verificación contra el libro. Los nombres de las personas no aparecen salvo que tú lo actives, y las fotos de incidencias salen según tu ajuste. No ve las rondas en directo."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "Cuadrantes",
+      "texto": "Si programas una ronda para quien tenga turno, la persona asignada sale del cuadrante a la hora de inicio, y no tienes que repartir las rondas a mano cada semana."
+    },
+    {
+      "con": "Fichaje",
+      "texto": "La ronda comprueba la zona con el mismo motor que el fichaje, las placas NFC activas se dan de alta una sola vez en los métodos de fichaje y quien hace las rondas es la misma ficha de trabajador que ficha su jornada."
+    },
+    {
+      "con": "Panel en vivo",
+      "texto": "El panel incluye los elementos «Rondas en curso» y «Alertas de rondas», y una plantilla de vigilancia que los pone primero, junto con quién está presente y el estado de los terminales."
+    },
+    {
+      "con": "Trabajo sin red",
+      "texto": "Las rondas usan la misma cola cifrada que el resto de módulos de campo, de modo que lo que se hace sin cobertura se envía en orden al volver la red, sin duplicarse."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Prueba de que se pasó por el punto",
+      "antes": "Una hoja con horas escritas a mano, que se puede rellenar después y que nadie puede contrastar.",
+      "ahora": "Cada lectura guarda su hora, el método, el grado de garantía, el resultado de la zona y una huella, y las lecturas fuera de orden o de zona quedan marcadas."
+    },
+    {
+      "aspecto": "Saber cómo va una ronda",
+      "antes": "Llamar al vigilante o esperar a que acabe el turno para revisar la hoja.",
+      "ahora": "Seguimiento que se refresca cada quince segundos, con las rondas retrasadas y los puntos sin leer a la vista."
+    },
+    {
+      "aspecto": "Avisar de una anomalía",
+      "antes": "Se anota en la hoja o se cuenta de palabra, sin foto y sin un responsable que la recoja.",
+      "ahora": "Incidencia con tipo, urgencia y foto que llega al supervisor, con su estado de abierta, reconocida o resuelta."
+    },
+    {
+      "aspecto": "Informe para quien contrata el servicio",
+      "antes": "Reunir las hojas del mes, escanearlas y redactar un resumen.",
+      "ahora": "Informe en PDF o Excel con cumplimiento y detalle por punto, y un enlace de solo lectura que puedes revocar."
+    },
+    {
+      "aspecto": "Un recinto sin cobertura",
+      "antes": "Se apunta en papel y se pasa a limpio al salir.",
+      "ahora": "La ronda se hace entera en el móvil, se guarda cifrada y se envía sola cuando vuelve la red."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Empieza con QR impreso y sube la garantía donde importe",
+      "texto": "Un QR impreso se puede fotografiar y por eso tiene garantía 2, pero basta para empezar. Reserva el QR dinámico o la placa NFC para los puntos críticos y fija ahí un grado mínimo, de modo que una lectura de menor garantía se rechace."
+    },
+    {
+      "titulo": "Deja la zona en «avisar» las primeras semanas",
+      "texto": "Por defecto la comprobación de zona solo avisa, con una precisión máxima de cien metros. Revisa con tus vigilantes qué puntos dan lecturas fuera de zona por culpa de la cobertura del GPS antes de pasar a «exigir», que rechaza esas lecturas."
+    },
+    {
+      "titulo": "Usa tiempos mínimos entre puntos",
+      "texto": "Un tiempo mínimo entre dos puntos detecta una ronda hecha a la carrera, y uno máximo detecta una parada demasiado larga. Ajústalos tras unas rondas de prueba para que no salten alertas por la distancia real entre puntos."
+    },
+    {
+      "titulo": "Sustituye la etiqueta si se extravía",
+      "texto": "Genera una etiqueta nueva desde el punto: la versión anterior deja de valer, así que nadie puede seguir leyendo un QR que ya no está donde debe."
+    },
+    {
+      "titulo": "Comparte el enlace solo mientras haga falta",
+      "texto": "Crea el enlace del informe para quien lo necesite y revócalo cuando acabe el periodo o el contrato. Revisa antes qué enseña: por defecto no salen los nombres, y las fotos de incidencias sí."
+    }
+  ],
+  "sinRed": "Si el móvil se queda sin cobertura, la ronda sigue: cada lectura, salto, incidencia y cierre se aplica al instante en el teléfono, se guarda cifrado y se envía en orden cuando vuelve la red, y reenviar no duplica nada porque cada operación lleva su propio identificador. La ronda tiene que haberse abierto antes una vez con conexión. El teléfono no verifica la placa NFC: la guarda tal cual y la comprueba el servidor al sincronizar, que puede rechazarla entonces. Si una ronda se cerró por vencimiento mientras no había red, las lecturas que llegan después, dentro de un plazo de doce horas que puedes ajustar, la reabren y la recalculan, y quedan marcadas como sincronizadas tarde.",
+  "limites": [
+    "No sigue la posición del vigilante durante el recorrido: solo toma la posición en el instante de leer cada punto, y el servidor guarda el resultado, dentro, fuera o desconocida, y la distancia, nunca las coordenadas.",
+    "Una lectura demuestra que esa cuenta leyó el código o la placa de ese punto, no quién sostenía el teléfono. El grado de garantía dice cuánto cuesta falsificarla, no que sea imposible.",
+    "No es una central de alarmas: las alertas aparecen en la consola y no llaman a nadie ni activan una respuesta externa.",
+    "Cada alerta nueva queda anotada como aviso para los destinatarios que indiques, pero el envío por correo todavía no está conectado.",
+    "Las alertas se calculan cuando alguien abre el seguimiento o su agenda de rondas. El cálculo programado en segundo plano, sin nadie mirando, está en desarrollo.",
+    "Un informe cubre como máximo 93 días y 1.500 rondas, y las fotos se reducen a un máximo de 700 KB.",
+    "El cliente final no tiene cuenta ni ve las rondas en directo: solo abre informes ya generados, por un enlace que tú controlas.",
+    "Una lectura hecha con una placa NFC o con un QR dinámico que el servidor no puede verificar, por ejemplo una placa revocada, se rechaza al sincronizar y queda en el informe como lectura rechazada."
+  ],
+  "faq": [
+    {
+      "p": "¿Necesito placas NFC para empezar?",
+      "r": "No. Puedes empezar con QR impreso, con QR dinámico en una pantalla junto al punto o con lectura manual con foto. La placa NFC es opcional, forma parte del módulo de placas NFC del plan Completo y su lectura está en desarrollo, porque todavía no se ha probado con teléfonos y placas reales."
+    },
+    {
+      "p": "¿Qué significa el grado de garantía de una lectura?",
+      "r": "Es una nota de uno a cinco sobre lo difícil que es falsificar esa lectura. La placa NFC firmada vale cuatro, el QR dinámico tres, el QR impreso dos y la lectura manual con foto uno, y se suma uno si la posición del teléfono cae dentro de la zona del punto, con un tope de cinco. Puedes exigir un grado mínimo por punto o para toda la empresa."
+    },
+    {
+      "p": "¿Puede un vigilante hacer trampas fotografiando el QR de un punto?",
+      "r": "Con el QR impreso podría, y por eso su garantía es solo dos. El QR dinámico cambia cada dos minutos por defecto y solo vale una vez por ventana, y la placa NFC firma cada toque. Ninguna medida es infalible, pero cada lectura queda con su método y su grado, y las fuera de orden, de zona o demasiado rápidas salen marcadas en el informe."
+    },
+    {
+      "p": "¿La aplicación sigue la posición del vigilante durante la ronda?",
+      "r": "No. Solo toma la posición en el instante de leer cada punto, con una antigüedad máxima de cinco segundos, y el servidor guarda únicamente si estaba dentro, fuera o no se pudo saber, junto con la distancia. No se guarda ninguna coordenada y no hay seguimiento entre punto y punto."
+    },
+    {
+      "p": "¿Qué pasa si se va la cobertura en mitad de la ronda?",
+      "r": "La ronda continúa. Cada lectura se guarda cifrada en el teléfono y se envía en orden al volver la red. Si leíste una placa NFC, el servidor la comprueba entonces y puede rechazarla, por ejemplo si estaba revocada, y esa lectura rechazada queda anotada en el informe."
+    },
+    {
+      "p": "¿Mi cliente puede ver las rondas mientras ocurren?",
+      "r": "No. Tu cliente abre un informe ya generado a través de un enlace de solo lectura, sin cuenta ni contraseña. Tú decides si el enlace enseña los nombres de las personas y las fotos de incidencias, y puedes cambiarlo o revocarlo cuando quieras."
+    },
+    {
+      "p": "¿Cómo sé que el informe no se ha retocado?",
+      "r": "Al generarlo se guarda una copia fija y su huella SHA256 se anota en el libro inalterable de tu empresa. Verificar recalcula la huella del informe y la de cada lectura citada: si alguien cambia el contenido o una lectura, la verificación lo detecta. No impide que alguien edite un PDF descargado, pero si has creado el enlace, el QR del PDF lleva a la verificación del original."
+    }
+  ],
+  "relacionados": [
+    "producto/fichaje",
+    "producto/cuadrantes",
+    "producto/sin-red",
+    "producto/partes"
+  ],
+  "imagen": {
+    "nombre": "rondas-informe",
+    "alt": "Informe de ronda con cumplimiento, lecturas y verificación"
+  },
+  "movil": {
+    "nombre": "m-ronda-firma",
+    "alt": "Lectura de un punto de control en el móvil con firma"
+  },
+  "_fuentes": [
+    "sitio/messages/es.json (producto.modulos, rondas)",
+    "sitio/src/datos/precios.json (plan Completo)",
+    "docs/REGISTRO_DE_DECISIONES.md (D-RON-1 a D-RON-22)",
+    "docs/ESTADO_REAL_19-12-2026.md (sin lectura NFC ni prueba en móvil real)",
+    "src/rondas/tipos.ts",
+    "src/rondas/textos.ts",
+    "src/rondas/local.ts",
+    "src/rondas/nfc.ts",
+    "src/rondas/qr.ts",
+    "src/rondas/informe.ts",
+    "src/rondas/api.ts",
+    "src/plataforma/nfc.ts",
+    "src/componentes/rondas/EjecutarRonda.tsx",
+    "src/componentes/rondas/EscanerPunto.tsx",
+    "src/componentes/rondas/PantallaQr.tsx",
+    "src/componentes/rondas/ConsolaSeguimiento.tsx",
+    "src/componentes/rondas/ConsolaPuntos.tsx",
+    "src/componentes/rondas/ConsolaInformes.tsx",
+    "src/componentes/rondas/InformePublicoRondas.tsx",
+    "src/paneles/definiciones.ts",
+    "supabase/migrations/20261231000100_rondas.sql",
+    "supabase/migrations/20270102000100_rondas_mantenimiento_y_alertas.sql",
+    "CLAUDE.md (sección 2, posición solo en el instante)"
+  ]
+}

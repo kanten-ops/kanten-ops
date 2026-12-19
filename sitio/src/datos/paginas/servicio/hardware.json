@@ -1,0 +1,223 @@
+{
+  "id": "hardware",
+  "tipo": "servicio",
+  "titulo": "Hardware",
+  "meta": {
+    "titulo": "Hardware: tu móvil basta, el resto aparte",
+    "descripcion": "Para empezar solo hace falta el móvil de cada persona. Tabletas, placas NFC, tarjetas y PDA se presupuestan aparte, y el alquiler está planificado, no cerrado."
+  },
+  "h1": "Hardware para fichar: tu móvil basta, y lo demás se presupuesta aparte",
+  "promesa": "Para empezar solo necesitas el móvil de cada persona, y siempre hay una alternativa para quien no quiera usar el suyo. Las placas NFC, las tarjetas y los terminales son opcionales, se presupuestan aparte del plan y todavía no tienen lista de precios ni una oferta cerrada.",
+  "hechos": [
+    {
+      "valor": "0 €",
+      "etiqueta": "de hardware obligatorio: el móvil personal basta y siempre se ofrece una alternativa"
+    },
+    {
+      "valor": "Aparte",
+      "etiqueta": "es como se presupuestan las placas NFC, las tarjetas y los terminales, fuera del precio del plan"
+    },
+    {
+      "valor": "De 25 bajo cero a 70 °C",
+      "etiqueta": "es el rango de temperatura del chip de las placas NFC, según su ficha"
+    },
+    {
+      "valor": "Android 10",
+      "etiqueta": "es la versión mínima propuesta en terminales fijos y PDA, con parches de seguridad vigentes"
+    }
+  ],
+  "problema": {
+    "titulo": "Comprar el aparato antes de saber si encaja",
+    "texto": "Muchas veces se compra un reloj o un terminal por centro antes de saber si el sistema se adapta a cómo trabaja tu equipo, y después uno queda atado a ese aparato. Cada aparato debería ser una forma de fichar entre varias, que se enciende donde hace falta más garantía y se apaga si no sirve, mientras el resto sigue funcionando."
+  },
+  "pasos": [
+    {
+      "titulo": "Empieza con los móviles",
+      "texto": "Cada persona ficha con el suyo, con sesión, QR o llave del teléfono. Si alguien no puede o no quiere, la alternativa es una tableta compartida con PIN."
+    },
+    {
+      "titulo": "Sube la garantía donde haga falta",
+      "texto": "En los centros donde un fichaje por QR no te basta, añadirás placas NFC, que se leen con un móvil Android con NFC, o terminales fijos. Hoy el servidor ya sabe verificar la placa, y falta la prueba con aparatos reales."
+    },
+    {
+      "titulo": "Elige comprar o, cuando esté listo, alquilar",
+      "texto": "El criterio previsto es vender las placas, los soportes y las tarjetas, y ofrecer terminales y PDA en alquiler con contrato de custodia. Hoy no hay una oferta cerrada de ninguna de las dos."
+    },
+    {
+      "titulo": "Colócalo y pruébalo",
+      "texto": "Las placas van sobre una superficie limpia y seca. Antes de dar por buena la instalación se hace una prueba final. La visita presencial de instalación es la opción pensada para esto."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Tus móviles y tabletas",
+      "texto": "Cualquier móvil o tableta con cámara y un navegador actual sirve para fichar con sesión, QR y llave del teléfono. Para leer placas NFC hará falta NFC integrado y Chrome en Android, y muchas tabletas económicas no lo llevan: se mira en la ficha del modelo exacto, o en los ajustes del móvil, donde existe la opción NFC. Hasta donde sabemos, las tabletas de Apple no leen NFC."
+    },
+    {
+      "titulo": "Tableta compartida de la sede",
+      "texto": "Con el quiosco con PIN y la pantalla del QR de la sede, una tableta que ya tengas sirve de punto de fichaje. Si necesitas comprarla, la tableta y su soporte se presupuestan aparte."
+    },
+    {
+      "titulo": "Placas NFC, soportes y tarjetas",
+      "estado": "en-desarrollo",
+      "texto": "Placas con chip NTAG 424 DNA que firman un mensaje distinto en cada toque. Las claves las prepara y las custodia {marca}, así una placa robada o copiada se revoca sin tocar las demás. Por eso una placa funciona mientras el servicio la reconoce, y esa dependencia se declara antes de la venta. El servidor ya verifica las placas, y falta probarlas con placas y lectores reales. Entran desde el plan Completo."
+    },
+    {
+      "titulo": "Terminales fijos y PDA rugerizadas",
+      "estado": "planificado",
+      "texto": "Terminales con lector de tarjeta y PDA con escáner y firma táctil. Están en la lista de aparatos por probar, y hasta que una unidad real lea una placa firmada sin app instalada, no ofrecemos ninguno ni recomendamos un modelo."
+    },
+    {
+      "titulo": "Alquiler con contrato de custodia",
+      "estado": "planificado",
+      "texto": "La idea es alquilar terminales y PDA en vez de venderlos, con un contrato de custodia, un acta de entrega y la posibilidad de revocar el equipo y ordenar el borrado de los datos de la app si se pierde. No es una oferta cerrada: no hay precio, plazo ni contrato, y un abogado debe revisar antes la propiedad de los equipos."
+    },
+    {
+      "titulo": "Terminal o nodo fijo para entornos críticos",
+      "estado": "planificado",
+      "texto": "Un nodo local, con almacenamiento cifrado y reloj fiable, que firme junto al servidor para las exigencias de máxima garantía. Hoy no existe como producto y no hemos encontrado ninguno hecho en el mercado. Se presupuestaría a medida si un cliente lo pide y acepta pagarlo."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Administrador",
+      "texto": "Decide qué métodos acepta cada sede y qué hardware compra, vincula y revoca los dispositivos, y elige el grado de garantía mínimo."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Prepara la tableta de la sede, entrega los PIN y comprueba que cada aparato funciona antes de dar por abierto el centro."
+    },
+    {
+      "rol": "Operario",
+      "texto": "Ficha con su móvil, con el PIN en la tableta o, cuando estén listas, tocando una placa. No instala ni configura nada."
+    },
+    {
+      "rol": "{marca}",
+      "texto": "Prepara las claves de las placas con una herramienta propia y las revoca por defecto al salir el cliente. Transferirlas a otra persona exige una decisión escrita aparte."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "captura/movil-personal",
+      "texto": "El camino sin hardware: cada persona ficha con su móvil, con sesión, QR o llave del teléfono."
+    },
+    {
+      "con": "captura/quiosco-nfc",
+      "texto": "La tableta compartida con PIN y, en camino, las placas NFC y los terminales con tarjeta."
+    },
+    {
+      "con": "captura/exterior-geocerca",
+      "texto": "Para exteriores, la zona de trabajo cubre lo que una placa no puede, y un equipo resistente está planificado."
+    },
+    {
+      "con": "captura/pda-rugerizada",
+      "texto": "La PDA con escáner y firma táctil, con el alquiler como opción prevista."
+    },
+    {
+      "con": "servicio/instalacion",
+      "texto": "La colocación de placas y terminales se haría en una visita presencial, a presupuesto."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Qué hace falta para empezar",
+      "antes": "Comprar relojes o terminales por centro antes de saber si el sistema encaja.",
+      "ahora": "Empiezas con los móviles y añades hardware solo donde necesitas más garantía."
+    },
+    {
+      "aspecto": "Cambiar de aparato",
+      "antes": "Cada reloj trae su propio programa y te ata a su fabricante.",
+      "ahora": "Cada aparato es una forma de fichar que entra por la misma interfaz. Si uno no sirve, se apaga esa forma y el resto sigue funcionando."
+    },
+    {
+      "aspecto": "Si se pierde un equipo",
+      "antes": "Se cambian las claves a mano, o se asume el riesgo.",
+      "ahora": "Se revoca el dispositivo desde la consola y su identidad deja de valer."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Mira el NFC en la ficha del modelo exacto",
+      "texto": "Ser Android no garantiza tener NFC. En el móvil o la tableta, los ajustes muestran la opción NFC si el aparato la tiene."
+    },
+    {
+      "titulo": "No compres hardware antes de probar",
+      "texto": "Hasta que haya una unidad real leyendo una placa firmada, empieza con los móviles. Compra una unidad de cada modelo antes de equipar un centro."
+    },
+    {
+      "titulo": "Pide la protección que pide el sitio",
+      "texto": "Los mínimos propuestos son IP54 en interior, IP65 donde se limpia con agua e IP67 o superior en exterior. En los soportes y cubiertas de pared, IK07 en zonas de paso e IK08 en acceso público. Todo esto son propuestas que todavía no hemos validado con aparatos reales."
+    },
+    {
+      "titulo": "Coloca las placas sobre superficies limpias y secas",
+      "texto": "Sin pintura gruesa y sin metal debajo, salvo que uses un disco antimetal. Deja que el adhesivo cure antes de la prueba final."
+    },
+    {
+      "titulo": "Ten una placa de repuesto por sede",
+      "texto": "El servidor rechaza una placa de repuesto hasta que se activa, así que puedes guardarla sin riesgo y activarla cuando haga falta."
+    }
+  ],
+  "sinRed": "Cada aparato guarda cifrado lo que registra y lo envía al volver la conexión, con reintentos que no duplican nada. Mientras un evento no se envía, solo existe en el aparato, y por eso conviene que los terminales fijos envíen con frecuencia. Con una placa NFC, el diseño prevé que el teléfono guarde el mensaje firmado y que el servidor lo verifique al sincronizar. La pantalla del QR de la sede y la llave del teléfono sí necesitan conexión en el instante de fichar.",
+  "limites": [
+    "No hay lista de precios de hardware ni plazos de entrega.",
+    "Ningún aparato está probado con placas reales, y no recomendamos marcas ni modelos.",
+    "El alquiler con contrato de custodia no es una oferta cerrada.",
+    "Un aparato con marca propia no tiene fecha ni está previsto a corto plazo.",
+    "Revocar un dispositivo invalida su identidad, pero ordenar a una app que borre sus datos todavía no está completo.",
+    "El borrado a distancia nunca vacía un equipo ajeno: como máximo ordena borrar los datos de la app cuando el equipo se reconecta, y en un móvil personal no toca nada más."
+  ],
+  "faq": [
+    {
+      "p": "¿Necesito comprar algo para empezar?",
+      "r": "No. Con el móvil de cada persona puedes fichar con sesión, QR o llave del teléfono. El móvil personal no es obligatorio y siempre se ofrece una alternativa."
+    },
+    {
+      "p": "¿Puedo usar mi propia tableta?",
+      "r": "Sí, para el PIN y para mostrar el QR de la sede: basta una tableta con navegador actual. Para leer placas NFC hará falta un modelo Android con NFC integrado y Chrome."
+    },
+    {
+      "p": "¿Funcionan las placas NFC con iPhone?",
+      "r": "Con límites. Desde el iPhone XS el sistema lee la placa en segundo plano y abre su dirección en Safari, no en la app instalada. Del iPhone 7 al X, con iOS 14 o posterior, la lectura está en el Centro de Control. Del iPhone 6 hacia atrás no leen placas y usan el QR. Todavía no lo hemos probado con un iPhone real."
+    },
+    {
+      "p": "¿Las placas serán mías?",
+      "r": "El criterio previsto es que las placas, los soportes y las tarjetas se vendan y sean tuyos. Funcionan mientras el servicio las reconoce, y las claves las custodia {marca}. Un abogado debe revisar estos detalles antes de vender, y todavía no hay condiciones cerradas."
+    },
+    {
+      "p": "¿Cuánto cuestan?",
+      "r": "Todavía no hay una lista pública de precios de hardware. Las placas NFC, las tarjetas y los terminales se presupuestan aparte del plan."
+    },
+    {
+      "p": "¿Qué pasa con las claves de las placas si dejo el servicio?",
+      "r": "Por defecto se revocan, y las placas quedan inertes. Transferirlas a otra persona o depositarlas con un tercero exige una decisión escrita aparte."
+    }
+  ],
+  "relacionados": [
+    "captura/movil-personal",
+    "captura/quiosco-nfc",
+    "captura/pda-rugerizada",
+    "servicio/instalacion",
+    "servicio/acceso"
+  ],
+  "_fuentes": [
+    "CLAUDE.md",
+    "sitio/src/datos/precios.json",
+    "sitio/messages/es.json",
+    "docs/DISPOSITIVOS_Y_REQUISITOS.md",
+    "docs/VISION_HARDWARE.md",
+    "docs/ALCANCE_COMPLETO.md",
+    "docs/REGISTRO_DE_DECISIONES.md",
+    "docs/descubrimiento/K_modelos_de_propiedad.md",
+    "docs/negocio/CATALOGO_DE_PRODUCTOS.md",
+    "docs/paquetes_lineas/L1_presencia_jornada/04_puesta_en_marcha_y_soporte.md",
+    "docs/estado/acceso.md",
+    "docs/ESTADO_REAL_19-12-2026.md",
+    "src/app/quiosco/page.tsx",
+    "src/plataforma/nfc.ts",
+    "src/plataforma/kiosco.ts",
+    "supabase/migrations/20261201000100_dispositivos.sql",
+    "supabase/migrations/20261228000100_acceso_y_dispositivos.sql",
+    "supabase/functions/_shared/provision.ts",
+    "supabase/functions/_shared/sdm.ts"
+  ]
+}

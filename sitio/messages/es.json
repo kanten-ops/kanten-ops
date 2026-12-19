@@ -1,6 +1,6 @@
 {
   "meta": {
-    "descripcionSitio": "Fichaje con QR, GPS, foto o PIN, cuadrantes, ausencias, nómina, rondas, activos y partes de visita para empresas de servicios de campo. Gratis hasta 5 trabajadores.",
+    "descripcionSitio": "Fichaje con QR, GPS, foto o PIN, cuadrantes, ausencias, nómina, rondas, activos y partes de visita para quien trabaja en servicios de campo, sea un autónomo, un equipo pequeño o una empresa con muchos centros. Gratis hasta 5 trabajadores.",
     "idioma": "es_ES",
     "imagenAlt": "Logotipo de {marca} sobre fondo oscuro"
   },
@@ -112,7 +112,7 @@
     }
   },
   "pie": {
-    "resumen": "{descriptor}. Hecho para empresas que trabajan fuera de la oficina.",
+    "resumen": "{descriptor}. Hecho para quien trabaja fuera de la oficina, solo o con un equipo.",
     "columnas": [
       {
         "titulo": "Producto",
@@ -202,14 +202,30 @@
   "inicio": {
     "heroInsignia": "Gratis hasta 5 trabajadores y 1 centro, sin tarjeta",
     "heroResalte": "quien trabaja fuera de la oficina",
-    "heroGarantias": ["Fichar con un toque, con o sin cobertura", "Registro que no se reescribe sin que se note", "Datos en la Unión Europea"],
+    "heroGarantias": [
+      "Fichar con un toque, con o sin cobertura",
+      "Registro que no se reescribe sin que se note",
+      "Datos en la Unión Europea"
+    ],
     "comoCeja": "Cómo funciona",
     "comoTitulo": "Del primer fichaje al cierre del mes, sin papel",
     "comoTexto": "Tres pasos que se repiten cada día en cada centro.",
     "comoPasos": [
-      { "icono": "toque", "titulo": "Tu equipo ficha", "texto": "Con un toque en el móvil, un QR, un PIN o una placa NFC. Sin cobertura también: el fichaje se guarda cifrado y se envía al volver la señal." },
-      { "icono": "ubicacion", "titulo": "Tú ves el día", "texto": "Quién está en cada centro, qué turnos hay esta semana y qué huecos quedan por cubrir, en una sola consola." },
-      { "icono": "registro", "titulo": "Cierras sin papel", "texto": "La nómina se prepara con las horas ya contadas y el cliente recibe un informe de cada visita." }
+      {
+        "icono": "toque",
+        "titulo": "Tu equipo ficha",
+        "texto": "Con un toque en el móvil, un QR, un PIN o una placa NFC. Sin cobertura también: el fichaje se guarda cifrado y se envía al volver la señal."
+      },
+      {
+        "icono": "ubicacion",
+        "titulo": "Tú ves el día",
+        "texto": "Quién está en cada centro, qué turnos hay esta semana y qué huecos quedan por cubrir, en una sola consola."
+      },
+      {
+        "icono": "registro",
+        "titulo": "Cierras sin papel",
+        "texto": "La nómina se prepara con las horas ya contadas y el cliente recibe un informe de cada visita."
+      }
     ],
     "recorridoCeja": "Módulos",
     "sectoresCeja": "Sectores",
@@ -326,7 +342,7 @@
       }
     ],
     "sectoresTitulo": "Pensado para servicios de campo",
-    "sectoresTexto": "Empresas con equipos repartidos en varios centros, clientes que piden pruebas y turnos que cambian cada semana.",
+    "sectoresTexto": "Autónomos, equipos pequeños y empresas con personas repartidas en varios centros, clientes que piden pruebas y turnos que cambian cada semana.",
     "sectoresVer": "Ver el sector",
     "sinRedTitulo": "Fichar sin cobertura también funciona",
     "sinRedTexto": "En un sótano, un garaje o una nave no siempre hay señal. El fichaje se guarda cifrado en el móvil, con su recibo, y se envía solo cuando vuelve la conexión. Prueba la maqueta: ficha una entrada y activa «Simular sin red».",
@@ -727,7 +743,7 @@
   },
   "sectores": {
     "titulo": "Sectores",
-    "descripcion": "Cómo usan {marca} las empresas de limpieza, mantenimiento, vigilancia y servicios profesionales: fichaje, cuadrantes, rondas, partes y horas por cliente.",
+    "descripcion": "Cómo usa {marca} quien trabaja en limpieza, mantenimiento, vigilancia y servicios profesionales: fichaje, cuadrantes, rondas, partes y horas por cliente.",
     "etiqueta": "Sectores",
     "h1": "Cuatro oficios, la misma necesidad de demostrar el trabajo",
     "intro": "Los módulos se combinan según el servicio. Esto es lo que suele hacer cada sector con la aplicación.",
@@ -1118,8 +1134,8 @@
     "formTexto": "Los campos con asterisco son obligatorios.",
     "campos": {
       "nombre": "Nombre y apellidos",
-      "correo": "Correo profesional",
-      "empresa": "Empresa",
+      "correo": "Correo electrónico",
+      "empresa": "Empresa o negocio (opcional)",
       "sector": "Sector",
       "sectorOpciones": [
         "Limpieza",
@@ -1146,8 +1162,8 @@
       "resumen": "Revisa estos campos antes de continuar:",
       "nombre": "Escribe tu nombre.",
       "correo": "Escribe un correo con formato válido.",
-      "correoPersonal": "Usa un correo profesional de tu empresa, no uno personal.",
-      "empresa": "Escribe el nombre de tu empresa.",
+      "correoPersonal": "Escribe un correo al que podamos responderte.",
+      "empresa": "Escribe el nombre de tu negocio o déjalo en blanco.",
       "sector": "Elige un sector.",
       "centros": "Elige el número de trabajadores.",
       "mensaje": "El mensaje es demasiado largo. Máximo 1000 caracteres.",
@@ -1267,6 +1283,52 @@
         "titulo": "Cookies",
         "descripcion": "Política de cookies de {marca}: este sitio no instala cookies ni usa herramientas de analítica o seguimiento, y no carga recursos de otros dominios."
       }
+    }
+  },
+  "detalle": {
+    "desdePlan": "Desde el plan",
+    "leerMas": "Ver a fondo: {titulo}",
+    "pruebalo": "Pruébalo aquí",
+    "hub": {
+      "captura": { "titulo": "Cómo se ficha", "etiqueta": "Modelos de captura", "h1": "Cinco formas de fichar, según el sitio donde trabajas", "intro": "No todos los lugares tienen cobertura, ni todas las personas un móvil propio. Elige el modelo que encaja con cada sede y combina varios en la misma cuenta.", "descripcion": "Los cinco modelos de captura de {marca}: móvil personal, quiosco con NFC, exteriores con geocerca, puente de cuadrilla y PDA rugerizada." },
+      "servicio": { "titulo": "Servicios", "etiqueta": "Servicios", "h1": "Lo que rodea al producto: instalación, equipos y acceso", "intro": "Cómo empezar, qué equipos usar y de qué maneras se entra a la plataforma, con lo que existe hoy y lo que está en desarrollo, dicho con claridad.", "descripcion": "Instalación, hardware y vías de acceso de {marca}: autoservicio, guiada y completa, kioscos, placas y PDA, plan Gratis y códigos de invitación." }
+    },
+    "estadoNota": "Todo lo descrito aquí está construido y probado con recorridos automáticos y datos ficticios. La prueba en teléfonos y lectores reales está en curso, y lo que aún no funciona se rotula «En desarrollo».",
+    "reproducir": "Reproducir el vídeo",
+    "pausar": "Pausar el vídeo",
+    "pruebaTexto": "Esta maqueta funciona en tu navegador con datos inventados: ficha, simula que se corta la red y mira cómo el recibo queda pendiente hasta que vuelve la conexión. No se guarda nada.",
+    "indice": "En esta página",
+    "hechosEtiqueta": "Datos clave",
+    "problema": "De dónde se parte",
+    "como": "Cómo funciona",
+    "incluye": "Qué incluye",
+    "roles": "Qué hace cada persona",
+    "composiciones": "Combínalo con",
+    "comparacion": "Antes y ahora",
+    "guias": "Recomendaciones de uso",
+    "sinRed": "Qué pasa sin conexión",
+    "limites": "Lo que no hace",
+    "faq": "Preguntas frecuentes",
+    "relacionados": "Sigue leyendo",
+    "aspecto": "Aspecto",
+    "antes": "Sin {marca}",
+    "ahora": "Con {marca}",
+    "estados": {
+      "en-desarrollo": "En desarrollo",
+      "planificado": "Planificado"
+    },
+    "consola": "Consola",
+    "movil": "Móvil",
+    "verPrecios": "Ver precios",
+    "migaProducto": "Producto",
+    "migaCaptura": "Cómo se ficha",
+    "migaServicio": "Servicios",
+    "ctaTitulo": "Pruébalo con tu equipo",
+    "ctaTexto": "Empieza con el plan Gratis o pide una demostración y te enseñamos esta función con datos de ejemplo.",
+    "tituloSeccion": {
+      "producto": "Producto",
+      "captura": "Modelos de captura",
+      "servicio": "Servicios"
     }
   }
 }

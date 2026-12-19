@@ -1,0 +1,225 @@
+{
+  "id": "instalacion",
+  "tipo": "servicio",
+  "titulo": "Instalación",
+  "meta": {
+    "titulo": "Instalación: autoservicio, guiada o completa",
+    "descripcion": "Cuatro formas de empezar: autoservicio gratis, guiada por 149 €, completa por 399 € o con visita en el centro a presupuesto. Precios sin IVA y qué incluye cada una."
+  },
+  "h1": "Instalación en autoservicio, guiada, completa o con visita en el centro",
+  "promesa": "Tú eliges cuánta ayuda quieres para empezar: cargar a tu gente por Excel tú mismo, que alguien configure contigo tus sedes y tus turnos, o recibir una visita en el centro. Los precios son los de la lista, sin IVA, y el cobro en línea funciona hoy solo en modo de pruebas.",
+  "hechos": [
+    {
+      "valor": "0 €",
+      "etiqueta": "cuesta la instalación en autoservicio, con importación por Excel y códigos de invitación"
+    },
+    {
+      "valor": "149 €",
+      "etiqueta": "cuesta la guiada, hasta 20 trabajadores, y 2 € más por cada trabajador adicional, sin IVA"
+    },
+    {
+      "valor": "399 €",
+      "etiqueta": "cuesta la completa, hasta 50 trabajadores, sin IVA"
+    },
+    {
+      "valor": "Incluida",
+      "etiqueta": "la guiada con el pago anual, y la guiada y la completa con el pago trienal"
+    }
+  ],
+  "problema": {
+    "titulo": "Empezar cuesta más que contratar",
+    "texto": "Antes de que alguien fiche hay que crear las sedes, cargar a las personas, decidir qué métodos acepta cada centro y enseñar a la gente a usar la app. Un negocio pequeño puede hacerlo por su cuenta, y una empresa con varios centros suele querer compañía. Lo que no conviene es que la ayuda sea obligatoria ni que el precio sorprenda a mitad del proceso."
+  },
+  "pasos": [
+    {
+      "titulo": "Reúne los datos de partida",
+      "texto": "Las sedes y sus zonas, la lista de personas en un archivo con nombre, correo, teléfono, puesto, equipo y sede, y, si vas a planificar turnos, quién debe estar en cada sede cada día de la semana."
+    },
+    {
+      "titulo": "Elige cuánta ayuda quieres",
+      "texto": "Autoservicio si lo haces tú, guiada si quieres que alguien configure contigo sedes y turnos, completa si además quieres traer historial y más formación, o presencial si necesitas una visita en el centro."
+    },
+    {
+      "titulo": "Carga a las personas",
+      "texto": "Subes el archivo CSV o Excel, asignas las columnas, revisas las filas y entran todas de una vez. La aplicación detecta duplicados y te devuelve las filas rechazadas, y después genera códigos de invitación con QR para imprimir."
+    },
+    {
+      "titulo": "Prueba y abre al equipo",
+      "texto": "Haz fichajes de prueba en cada sede con una o dos personas antes de repartir todos los códigos. Cada persona crea su cuenta con el suyo y empieza a fichar."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Autoservicio: importación y códigos",
+      "texto": "Gratis. Importación de personas por CSV o Excel, con hasta 5.000 filas y 15 MB por archivo, propuesta automática de columnas, reparto entre sedes e informe de filas rechazadas. Después, invitaciones con código y QR imprimible para que cada persona cree su cuenta."
+    },
+    {
+      "titulo": "Autoservicio: alta en línea y guías del primer día",
+      "estado": "en-desarrollo",
+      "texto": "Crear tu empresa tú mismo desde el sitio todavía no existe: hoy el alta de una empresa nueva se hace a petición. Las guías del primer día dentro de la app tampoco están terminadas."
+    },
+    {
+      "titulo": "Instalación guiada, 149 €",
+      "estado": "en-desarrollo",
+      "texto": "Configuración de sedes y turnos, carga de la plantilla y una hora de formación a distancia, para hasta 20 trabajadores y con 2 € más por cada trabajador adicional. Va incluida con el pago anual y con el trienal, y no se ofrece con el pago mensual. Se contrata desde Facturación, que hoy funciona en modo de pruebas."
+    },
+    {
+      "titulo": "Instalación completa, 399 €",
+      "estado": "en-desarrollo",
+      "texto": "Todo lo de la guiada, con importación de historial, tres sesiones de formación y una revisión a los 30 días, para hasta 50 trabajadores. Va incluida con el pago trienal y se paga aparte con el anual. Para más de 50 trabajadores se pide presupuesto."
+    },
+    {
+      "titulo": "Importación de historial",
+      "estado": "planificado",
+      "texto": "Forma parte de la instalación completa. El importador de la aplicación carga hoy personas y sedes, y no registros de jornada antiguos, de modo que el alcance de esta importación se acordaría contigo antes de contratarla."
+    },
+    {
+      "titulo": "Instalación presencial",
+      "estado": "planificado",
+      "texto": "Una visita en el centro, con el alcance acordado por escrito y a presupuesto. Todavía no publicamos tarifa ni plazos."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Administrador",
+      "texto": "Decide el nivel de instalación, sube el archivo de personas, revisa las filas rechazadas y reparte los códigos. Para generar invitaciones necesita su segundo factor."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Ve a las personas de sus sedes y acompaña la primera semana: aprueba móviles nuevos y atiende a quien no consigue entrar."
+    },
+    {
+      "rol": "Operario",
+      "texto": "Recibe un código impreso o un enlace y crea su cuenta con su correo y una contraseña de al menos 10 caracteres. Solo necesita ese código una vez."
+    },
+    {
+      "rol": "Quien te acompaña en la instalación",
+      "texto": "En la guiada y la completa, prepara contigo las sedes, los turnos y la carga de la plantilla, y da la formación a distancia."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "servicio/acceso",
+      "texto": "Tras la carga, cada persona entra con su código de invitación. Allí se explica cómo se empieza, con el plan Gratis o con uno de pago."
+    },
+    {
+      "con": "servicio/hardware",
+      "texto": "Si usas tableta, placas o terminales, el hardware se presupuesta aparte y la visita presencial es la opción pensada para colocarlo y probarlo."
+    },
+    {
+      "con": "producto/cuadrantes",
+      "texto": "La instalación guiada incluye configurar los turnos. Los cuadrantes son del plan Profesional."
+    },
+    {
+      "con": "producto/fichaje",
+      "texto": "Antes de abrir al equipo, decides qué métodos acepta cada sede y qué prueba pide el fichaje."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Alta de la plantilla",
+      "antes": "Se crea una cuenta por persona y se le manda la contraseña por mensaje.",
+      "ahora": "Importas un archivo, revisas las filas y repartes códigos de un solo uso que cada persona canjea para crear su propia cuenta."
+    },
+    {
+      "aspecto": "Coste de empezar",
+      "antes": "Se pide un presupuesto sin saber qué incluye.",
+      "ahora": "Cuatro niveles con el precio publicado, uno de ellos gratis, y lo que incluye cada uno."
+    },
+    {
+      "aspecto": "Formación",
+      "antes": "Un manual en PDF que casi nadie abre.",
+      "ahora": "Una hora de formación a distancia en la guiada, y tres sesiones más una revisión a los 30 días en la completa."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Empieza con una sede",
+      "texto": "Prueba con una sede y pocas personas antes de cargar a todas. Así ves qué métodos y qué zonas funcionan en tu caso."
+    },
+    {
+      "titulo": "Prepara el archivo con la sede de cada persona",
+      "texto": "Una columna de sede por persona evita elegirla fila a fila. Si el archivo no la trae, puedes elegir una sede por defecto o repartir las filas."
+    },
+    {
+      "titulo": "Informa a tu equipo antes de empezar",
+      "texto": "Cuéntales qué se registra y para qué, y consulta con su representación legal si tu negocio la tiene. El cumplimiento laboral y de protección de datos sigue siendo responsabilidad de tu negocio."
+    },
+    {
+      "titulo": "Trata cada código como una contraseña",
+      "texto": "Cada código se muestra una sola vez, caduca y vale una vez. No lo mandes por canales abiertos y anula los que no se usen."
+    },
+    {
+      "titulo": "Elige el pago según la ayuda que quieras",
+      "texto": "Con el pago anual la instalación guiada va incluida, y con el trienal van incluidas la guiada y la completa. Con el pago mensual solo hay autoservicio."
+    }
+  ],
+  "sinRed": "La instalación se hace con conexión: importar personas, generar códigos y crear cuentas necesita el servidor. Canjear un código también necesita conexión, y la pantalla avisa de que no hay conexión si falta, sin crear nada. Una vez cargadas las personas, cada una puede fichar sin cobertura con la sesión de la app, y su fichaje se envía cuando vuelve la señal.",
+  "limites": [
+    "El alta de una empresa nueva por cuenta propia todavía no existe: hoy se hace a petición.",
+    "El cobro en línea funciona hoy en modo de pruebas.",
+    "La instalación guiada y la completa no se ofrecen con el pago mensual, que es autogestionado.",
+    "La instalación no incluye hardware: las placas, las tarjetas y los terminales se presupuestan aparte.",
+    "La instalación completa llega hasta 50 trabajadores. Para más, se pide presupuesto.",
+    "La instalación no incluye asesoría legal ni laboral. El cumplimiento sigue siendo responsabilidad de tu negocio.",
+    "No prometemos plazos."
+  ],
+  "faq": [
+    {
+      "p": "¿Es obligatorio pagar una instalación?",
+      "r": "No. El autoservicio es gratis y te sirve si cargas tú a tu gente con el importador y los códigos de invitación. La guiada, la completa y la presencial son opcionales."
+    },
+    {
+      "p": "¿Qué incluye exactamente la instalación guiada?",
+      "r": "La configuración de las sedes y los turnos, la carga de la plantilla y una hora de formación a distancia. Cuesta 149 € para hasta 20 trabajadores, y 2 € más por cada trabajador adicional, sin IVA."
+    },
+    {
+      "p": "¿Cuánto cuesta la guiada con 30 personas?",
+      "r": "149 € de la guiada más 2 € por cada una de las 10 personas por encima de las 20 incluidas, es decir, 169 € sin IVA."
+    },
+    {
+      "p": "Pago al año, ¿llevo la instalación incluida?",
+      "r": "La guiada sí. La completa se paga aparte, por 399 €, hasta 50 trabajadores. Con el pago trienal van incluidas las dos."
+    },
+    {
+      "p": "¿Puedo contratar la instalación con el pago mensual?",
+      "r": "No. La modalidad mensual es autogestionada y sin instalación de pago. Si quieres ayuda, el pago anual o el trienal la incluyen."
+    },
+    {
+      "p": "Soy una sola persona, ¿me sirve?",
+      "r": "El autoservicio sí, sin mínimo. La guiada parte de un precio fijo de 149 € que cubre hasta 20 trabajadores, de modo que para una o dos personas no suele compensar."
+    },
+    {
+      "p": "¿Qué incluye la visita presencial?",
+      "r": "Una visita en el centro con el alcance acordado por escrito. Es a presupuesto, y todavía no publicamos tarifa ni plazos."
+    }
+  ],
+  "relacionados": [
+    "servicio/acceso",
+    "servicio/hardware",
+    "producto/fichaje",
+    "captura/movil-personal"
+  ],
+  "_fuentes": [
+    "CLAUDE.md",
+    "sitio/src/datos/precios.json",
+    "sitio/messages/es.json",
+    "supabase/functions/_shared/cobro/datos_cobro.json",
+    "supabase/functions/_shared/cobro/catalogo.ts",
+    "docs/DISPOSITIVOS_Y_REQUISITOS.md",
+    "docs/ESTADO_REAL_19-12-2026.md",
+    "docs/estado/altas_y_sin_red.md",
+    "docs/negocio/CATALOGO_DE_PRODUCTOS.md",
+    "src/altas/lector.ts",
+    "src/altas/mapeo.ts",
+    "src/altas/codigos.ts",
+    "src/altas/textos.ts",
+    "src/app/consola/altas/page.tsx",
+    "src/componentes/altas/CanjeCodigo.tsx",
+    "src/componentes/altas/PanelInvitaciones.tsx",
+    "src/app/facturacion/page.tsx",
+    "supabase/migrations/20261222000100_altas_e_invitaciones.sql",
+    "supabase/migrations/20270105000100_precios_por_trabajador.sql",
+    "supabase/migrations/20270108000100_instalacion_incluida_con_pago_anual.sql"
+  ]
+}

@@ -31,7 +31,6 @@ export type TextosFormulario = {
 type Campo = "nombre" | "correo" | "empresa" | "sector" | "centros" | "mensaje" | "privacidad";
 const ORDEN: Campo[] = ["nombre", "correo", "empresa", "sector", "centros", "mensaje", "privacidad"];
 // Servicios de correo gratuitos habituales: se pide un correo profesional.
-const GRATUITOS = new Set(["gmail.com", "hotmail.com", "outlook.com", "yahoo.com", "yahoo.es", "icloud.com", "live.com", "hotmail.es", "outlook.es", "protonmail.com", "gmx.com", "aol.com"]);
 const FORMATO_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function validar(d: Record<string, string | boolean>, e: TextosFormulario["errores"]) {
@@ -40,8 +39,7 @@ export function validar(d: Record<string, string | boolean>, e: TextosFormulario
   if (texto("nombre").length < 2) errores.nombre = e.nombre;
   const correo = texto("correo").toLowerCase();
   if (!FORMATO_CORREO.test(correo)) errores.correo = e.correo;
-  else if (GRATUITOS.has(correo.split("@")[1] ?? "")) errores.correo = e.correoPersonal;
-  if (texto("empresa").length < 2) errores.empresa = e.empresa;
+  if (texto("empresa").length === 1 || texto("empresa").length > 120) errores.empresa = e.empresa;
   if (!texto("sector")) errores.sector = e.sector;
   if (!texto("centros")) errores.centros = e.centros;
   if (texto("mensaje").length > 1000) errores.mensaje = e.mensaje;
@@ -235,7 +233,7 @@ export default function FormularioDemo({ t, modo = "maqueta", contacto = null }:
           {req}
           {reqSr}
         </label>
-        <input type="text" autoComplete="organization" required {...props("empresa")} />
+        <input type="text" autoComplete="organization" {...props("empresa")} />
         {error("empresa")}
       </div>
       <div className="fila-2">

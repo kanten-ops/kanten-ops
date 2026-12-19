@@ -1,0 +1,185 @@
+{
+  "id": "puente-cuadrilla",
+  "tipo": "captura",
+  "titulo": "Puente de cuadrilla",
+  "meta": {
+    "titulo": "Puente de cuadrilla (planificado)",
+    "descripcion": "Modelo planificado: un supervisor registra a su cuadrilla con su teléfono, por NFC local o Bluetooth, y sube los fichajes al servidor. Aún no está construido."
+  },
+  "h1": "Un supervisor que recoge los fichajes de su cuadrilla por NFC local o Bluetooth",
+  "promesa": "Pensado para cuadrillas donde algunas personas no llevan móvil: el supervisor registra a su gente con su teléfono y sube los fichajes al servidor cuando tiene conexión. Está planificado y no construido, y antes de ofrecerlo necesita una revisión laboral.",
+  "hechos": [
+    {
+      "valor": "Planificado",
+      "etiqueta": "es su estado: no está construido y no se puede contratar"
+    },
+    {
+      "valor": "Grado 3",
+      "etiqueta": "es el grado de garantía previsto en el diseño del modelo"
+    },
+    {
+      "valor": "Nivel 1 o 2",
+      "etiqueta": "Liviano si basta el móvil del supervisor, o Industrial si se añaden credenciales NFC. Es una propuesta sin cerrar"
+    }
+  ],
+  "problema": {
+    "titulo": "Una cuadrilla donde no todos tienen móvil",
+    "texto": "En una cuadrilla que trabaja en el exterior, no todo el mundo tiene un móvil con batería y datos, o con ganas de usarlo para fichar. Si la única vía es que cada persona fiche por su cuenta, esas personas quedan fuera del registro o dependen de un papel. La idea del puente es que el supervisor, que sí lleva teléfono, recoja allí mismo la presencia de su gente. Hay una duda normativa de por medio, y por eso es un modelo que todavía no ofrecemos."
+  },
+  "pasos": [
+    {
+      "titulo": "El administrador activa el puente en una sede",
+      "texto": "Sería una opción de la política de la sede. El catálogo de métodos ya reconoce «puente de cuadrilla» como un método posible, aunque hoy el servidor lo rechaza al fichar porque la vía no está construida."
+    },
+    {
+      "titulo": "Cada persona lleva una credencial",
+      "texto": "Una tarjeta o un llavero NFC con su identificación, que el supervisor acerca a su teléfono."
+    },
+    {
+      "titulo": "El supervisor recoge la presencia",
+      "texto": "Con su app, acercaría la credencial de cada persona de la cuadrilla, o recibiría el fichaje por Bluetooth cuando el sistema lo permita. La app guardaría cada evento cifrado en el teléfono."
+    },
+    {
+      "titulo": "Los eventos suben al libro",
+      "texto": "Cuando el supervisor tiene conexión, los eventos se envían con el supervisor como emisor y con grado 3, y quedan en el mismo libro que el resto de fichajes."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Lectura de credenciales por NFC local",
+      "estado": "planificado",
+      "texto": "El teléfono del supervisor lee la credencial de cada persona, sin necesidad de conexión en ese momento. Es el camino previsto para iPhone, porque en iPhone no existe el Bluetooth del navegador."
+    },
+    {
+      "titulo": "Recogida por Bluetooth",
+      "estado": "planificado",
+      "texto": "Un enlace local entre el teléfono de la persona y el del supervisor. Solo es posible donde el navegador o la app nativa lo permitan, y por eso no será la vía general."
+    },
+    {
+      "titulo": "Lista de eventos pendientes de subir",
+      "estado": "planificado",
+      "texto": "Una vista del supervisor con los eventos que ha recogido y todavía no ha enviado, para que sepa qué falta antes de salir de la zona sin cobertura."
+    },
+    {
+      "titulo": "Credenciales personales NFC",
+      "estado": "planificado",
+      "texto": "Tarjetas o llaveros con el mismo tipo de chip que las placas, asignados a cada persona. No hay precio, plazo ni oferta cerrada: se presupuestarían aparte, como el resto del hardware."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario sin móvil",
+      "texto": "Acercaría su credencial al teléfono del supervisor y vería en el momento si el fichaje quedó guardado."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Sería quien registra a su cuadrilla. Su nombre quedaría como emisor del evento, para que se sepa que el fichaje fue asistido."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Decidiría si activa el puente, en qué sedes y con qué grado mínimo. Antes de activarlo, conviene consultar con tu asesor laboral si encaja con tus obligaciones de registro de la jornada."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "captura/quiosco-nfc",
+      "texto": "Para quien no tiene móvil, la tableta compartida con PIN ya existe y es la alternativa que puedes usar hoy."
+    },
+    {
+      "con": "captura/movil-personal",
+      "texto": "Los miembros de la cuadrilla que sí llevan móvil seguirían fichando con el suyo, y el puente cubriría solo a quienes no."
+    },
+    {
+      "con": "producto/fichaje",
+      "texto": "Los eventos recogidos por el puente irían al mismo libro y a la misma consola que el resto de métodos de fichaje."
+    },
+    {
+      "con": "servicio/hardware",
+      "texto": "Las credenciales NFC formarían parte del hardware que se presupuesta aparte. Ahí está lo que ya existe y lo que todavía está en preparación."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Quién anota la presencia",
+      "antes": "El supervisor apunta en un cuaderno la hora de cada persona y luego la pasa a una hoja.",
+      "ahora": "Previsto: el supervisor registra a cada persona con su credencial, y los eventos suben cifrados con el supervisor como emisor."
+    },
+    {
+      "aspecto": "Sin cobertura",
+      "antes": "Hasta que hay señal no hay registro, y la hoja viaja en papel.",
+      "ahora": "Previsto: el teléfono del supervisor guarda los eventos cifrados y los sube al volver la conexión."
+    },
+    {
+      "aspecto": "Qué queda a la vista",
+      "antes": "Quien no ficha por sí mismo aparece solo si alguien se acuerda de anotarlo.",
+      "ahora": "Previsto: cada evento recogido aparece como pendiente de subir en la vista del supervisor, y en el libro con el método «puente de cuadrilla» y su grado."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Consulta antes con tu asesor laboral",
+      "texto": "El fichaje asistido plantea una duda sin resolver: si una persona puede registrar la jornada de otra. Revísalo con quien lleve tus obligaciones laborales antes de pensar en activarlo cuando exista."
+    },
+    {
+      "titulo": "Mientras tanto, usa la tableta con PIN",
+      "texto": "Si parte de tu cuadrilla no tiene móvil, una tableta compartida en el punto de encuentro permite fichar con PIN hoy, sin esperar a este modelo."
+    },
+    {
+      "titulo": "Piensa en las credenciales como parte del hardware",
+      "texto": "Las tarjetas y los llaveros NFC se presupuestarían aparte del plan y no tienen precio publicado. Cuenta con ello si lo valoras como una opción futura."
+    }
+  ],
+  "sinRed": "El diseño parte de que en el sitio puede no haber red: el teléfono del supervisor guardaría cada evento cifrado y lo subiría al volver la conexión, como hace hoy la cola de fichajes del móvil. La lectura de la credencial por NFC no necesitaría conexión, y el servidor comprobaría los eventos al recibirlos. Mientras el supervisor no sube sus eventos, la consola no los ve. Es el comportamiento previsto y no un hecho probado, porque este modelo todavía no existe.",
+  "limites": [
+    "No está construido: hoy el servidor rechaza este método al fichar.",
+    "Tiene una reserva normativa sin resolver, sobre si el registro de la jornada puede hacerlo otra persona en nombre del trabajador. No se ofrecerá como modelo estándar hasta que lo revise un laboralista.",
+    "El Bluetooth del navegador no existe en iPhone, de modo que en iPhone el camino sería la lectura NFC de la credencial.",
+    "No protege contra un supervisor que registre de más: por eso su nombre queda como emisor, para poder auditarlo.",
+    "No hay precio ni plazo, y no damos cifras mientras el modelo no esté probado con aparatos reales."
+  ],
+  "faq": [
+    {
+      "p": "¿Se puede contratar ya el puente de cuadrilla?",
+      "r": "No. Está planificado y no construido. Lo describimos para que sepas qué hay en el camino y qué hacer mientras llega."
+    },
+    {
+      "p": "¿Por qué tiene una reserva laboral?",
+      "r": "Porque el fichaje lo hace otra persona, el supervisor, y no la propia persona trabajadora. Hay una duda sobre si el registro de la jornada admite eso, y debe revisarla un laboralista antes de ofrecerlo como modelo estándar."
+    },
+    {
+      "p": "¿Qué hago hoy si parte de mi cuadrilla no tiene móvil?",
+      "r": "Puedes poner una tableta compartida en el punto de encuentro, donde cada persona ficha con su PIN, y el servidor lo registra en el mismo libro. Está explicado en la página del quiosco."
+    },
+    {
+      "p": "¿Funcionará en iPhone?",
+      "r": "El camino previsto en iPhone es la lectura NFC de la credencial, porque el Bluetooth del navegador no existe en iPhone. No lo hemos probado con ningún aparato real."
+    },
+    {
+      "p": "¿Cuánto costará?",
+      "r": "Todavía no hay precio ni plazo. Las credenciales NFC se presupuestarían aparte del plan, como el resto del hardware, y no damos cifras sin haberlo probado."
+    },
+    {
+      "p": "¿Quién responde de un fichaje asistido?",
+      "r": "{marca} es un proveedor de herramientas de trazabilidad: la responsabilidad laboral y legal de cómo se registra la jornada sigue siendo de la empresa cliente."
+    }
+  ],
+  "relacionados": [
+    "captura/quiosco-nfc",
+    "captura/movil-personal",
+    "producto/fichaje",
+    "servicio/hardware"
+  ],
+  "_fuentes": [
+    "CLAUDE.md",
+    "docs/VISION_HARDWARE.md",
+    "docs/DISPOSITIVOS_Y_REQUISITOS.md",
+    "docs/ALCANCE_COMPLETO.md",
+    "docs/negocio/CATALOGO_DE_PRODUCTOS.md",
+    "docs/paquetes_lineas/L1_presencia_jornada/02_producto_y_roles.md",
+    "docs/paquetes_lineas/L1_presencia_jornada/05_plan_pruebas.md",
+    "docs/PLAN_FASE_1.md",
+    "docs/descubrimiento/K_modelos_de_propiedad.md",
+    "src/fichaje/tipos.ts",
+    "supabase/migrations/20261221000100_metodos_de_fichaje.sql"
+  ]
+}

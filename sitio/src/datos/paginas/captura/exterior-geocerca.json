@@ -1,0 +1,200 @@
+{
+  "id": "exterior-geocerca",
+  "tipo": "captura",
+  "titulo": "Exteriores con zona de trabajo",
+  "meta": {
+    "titulo": "Fichar en exteriores con zona y sin cobertura",
+    "descripcion": "Donde no hay pared para una placa, la prueba es el sitio: una zona dibujada en el mapa que se comprueba al fichar, con aviso en el móvil aunque no haya red."
+  },
+  "h1": "Fichar en exteriores con una zona de trabajo que se comprueba al fichar",
+  "promesa": "Donde no hay pared para una placa ni mostrador para una tableta, la prueba es el propio sitio: la persona ficha con su móvil y {marca} comprueba, en ese instante, que está dentro de la zona que has dibujado. La zona viaja en el móvil, de modo que el aviso funciona aunque no haya cobertura.",
+  "hechos": [
+    {
+      "valor": "De 20 m a 5 km",
+      "etiqueta": "de radio puede tener una zona circular, y el polígono admite hasta 200 puntos"
+    },
+    {
+      "valor": "150 m",
+      "etiqueta": "es la precisión máxima del GPS que se admite por defecto, y se ajusta de 20 a 1.000 metros"
+    },
+    {
+      "valor": "Solo al fichar",
+      "etiqueta": "es el momento en que se toma la posición, y la coordenada no se guarda"
+    },
+    {
+      "valor": "Nivel 1 o 3",
+      "etiqueta": "Liviano con el móvil de cada persona, o Crítico con una PDA, que todavía está en desarrollo"
+    }
+  ],
+  "problema": {
+    "titulo": "Sin puerta donde poner un lector",
+    "texto": "En una obra, un jardín, una urbanización o un reparto de zonas no hay una puerta donde instalar un terminal. El trabajo es al aire libre, con lluvia, polvo y guantes, y la persona se mueve dentro de un perímetro. Lo que más pesa es poder decir que el fichaje se hizo en el lugar, y hacerlo sin seguir a nadie durante la jornada."
+  },
+  "pasos": [
+    {
+      "titulo": "Dibuja la zona en el mapa",
+      "texto": "En la consola, cada sede tiene una zona que dibujas sobre un mapa, como un círculo o como un polígono. Cada cambio crea una versión nueva y se conservan las anteriores."
+    },
+    {
+      "titulo": "Elige cómo se usa",
+      "texto": "Puedes no usarla, avisar cuando alguien fiche fuera o exigir estar dentro. Con «avisar», el fichaje entra con un aviso. Con «exigir», un fichaje fuera de la zona o con la posición sin confirmar se rechaza."
+    },
+    {
+      "titulo": "La persona ficha en el sitio",
+      "texto": "Al tocar fichar, el móvil pide la posición una sola vez, la compara con la zona que tiene guardada y te avisa antes de enviar si estás fuera. Si la sede exige la zona, el móvil no deja fichar sin confirmar que estás dentro."
+    },
+    {
+      "titulo": "El servidor decide",
+      "texto": "El fichaje viaja con la posición cifrada. El servidor calcula «dentro», «fuera» o «desconocida» según la precisión del GPS, guarda el resultado con la distancia al borde de la zona y descarta la coordenada."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Zona dibujada en el mapa",
+      "texto": "Círculo de 20 metros a 5 kilómetros de radio, o polígono de hasta 200 puntos y 5 kilómetros de extensión. Está versionada: las zonas anteriores no se pierden."
+    },
+    {
+      "titulo": "Modos apagada, avisar y exigir",
+      "texto": "Cada sede elige si la zona se ignora, si solo genera un aviso o si es obligatoria. Cuando la precisión del GPS supera el máximo que admite la sede, el resultado es «desconocida» y no «fuera»."
+    },
+    {
+      "titulo": "Aviso con la zona guardada en el móvil",
+      "texto": "El móvil guarda la configuración de fichaje, con la zona, la última vez que tuvo conexión. Así puede avisarte antes de fichar aunque estés sin cobertura. La decisión final la toma el servidor al recibir el fichaje."
+    },
+    {
+      "titulo": "Llave del teléfono dentro de la zona",
+      "texto": "La llave del teléfono da grado 3, o 4 si el teléfono verifica a la persona con huella o rostro, y estar dentro de la zona suma uno más. Es la combinación más fuerte que ofrece hoy el móvil personal. Necesita conexión en el instante de fichar."
+    },
+    {
+      "titulo": "Equipo resistente para exteriores",
+      "estado": "planificado",
+      "texto": "Un terminal o una tableta con protección contra agua y polvo de al menos IP67, batería para el turno y un soporte antigolpes, para llevar al sitio. Son requisitos propuestos que todavía no hemos validado con aparatos reales, y no ofrecemos ningún equipo."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Ficha donde trabaja. Si la sede avisa o exige la zona, ve antes de enviar si está dentro, fuera o si no se pudo saber."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Ve en la consola el resultado de la zona de cada fichaje y su distancia al borde, y atiende los avisos de fichaje fuera de zona."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Dibuja y versiona la zona, elige el modo y la precisión máxima, y decide si exige estar dentro."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "captura/movil-personal",
+      "texto": "La zona de trabajo es una prueba más del fichaje con el móvil personal. Aquí está explicada para el caso en que no hay otra."
+    },
+    {
+      "con": "producto/rondas",
+      "texto": "Las rondas al aire libre usan puntos de control con QR impreso, placa NFC o lectura manual con foto."
+    },
+    {
+      "con": "producto/partes",
+      "texto": "En los partes de visita, la ruta del día se hace en el móvil y la llegada al inmueble se comprueba con la posición."
+    },
+    {
+      "con": "captura/pda-rugerizada",
+      "texto": "Si tu equipo trabaja con guantes o en zonas duras, una PDA resistente sustituiría al móvil personal."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Cómo sabes que estuvo",
+      "antes": "Se pide una foto por mensaje o se confía en la palabra del equipo.",
+      "ahora": "El servidor registra dentro, fuera o desconocida con la distancia al borde de la zona, y lo deja junto al fichaje."
+    },
+    {
+      "aspecto": "Seguimiento de la persona",
+      "antes": "Para saber dónde estaba alguien se le pedía compartir su ubicación durante toda la jornada.",
+      "ahora": "La posición se toma en un solo instante, al fichar, y la coordenada no se guarda."
+    },
+    {
+      "aspecto": "Fichar sin cobertura",
+      "antes": "Hay que esperar a tener señal para anotar, o apuntar a mano.",
+      "ahora": "Se ficha y se guarda cifrado en el móvil. Cuando vuelve la señal se envía, y el servidor comprueba entonces la zona."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Dibuja la zona con margen",
+      "texto": "El GPS tiene un margen de error. Si la zona queda justo sobre el borde del recinto, habrá fichajes «fuera» o «desconocida» aunque la persona esté dentro. Deja unos metros de margen y comprueba la precisión real de tus móviles en el sitio."
+    },
+    {
+      "titulo": "Empieza en «avisar»",
+      "texto": "Con «avisar» el fichaje entra aunque la posición sea dudosa y la consola te enseña cuántos salen fuera. Pasa a «exigir» cuando la zona encaje con el recinto y tu equipo sepa qué hacer."
+    },
+    {
+      "titulo": "Ajusta la precisión máxima al terreno",
+      "texto": "El valor por defecto es de 150 metros. Si lo bajas, más fichajes darán «desconocida»; si lo subes, la zona pierde fuerza. Cámbialo solo después de ver datos reales."
+    },
+    {
+      "titulo": "Elige equipos con la protección adecuada",
+      "texto": "Los mínimos propuestos son IP54 en interior, IP65 donde se limpia con agua e IP67 o superior en exterior, y un componente que cubra el sol y el frío del lugar. Todavía no los hemos validado con aparatos reales."
+    }
+  ],
+  "sinRed": "La posición viene del GPS del teléfono. Con la sesión de la app puedes fichar sin cobertura: el móvil usa la zona que tiene guardada para avisarte, guarda el fichaje y la posición cifrados y los envía cuando vuelve la conexión. Si la sede exige la zona, el móvil ya impide fichar fuera sin esperar al servidor. Al recibir el fichaje, el servidor repite el cálculo con la posición que viajó con él, guarda solo el resultado y el teléfono borra la posición cuando el servidor contesta. El QR de la sede y la llave del teléfono necesitan conexión en el instante de fichar.",
+  "limites": [
+    "No sigue a nadie durante la jornada: si no hay fichaje, no hay posición.",
+    "La zona no demuestra quién sostiene el teléfono. Si alguien presta el suyo en el sitio, la zona dirá «dentro».",
+    "Un GPS con poca precisión da «desconocida», y con la zona exigida ese fichaje no entra.",
+    "El equipo resistente para exteriores todavía no es un producto: hoy se ficha con el móvil de cada persona.",
+    "Las pruebas hechas hasta ahora son con navegadores y servidores de ensayo. Falta probar la zona con teléfonos reales y GPS reales."
+  ],
+  "faq": [
+    {
+      "p": "¿Qué significa «desconocida»?",
+      "r": "Que el servidor no pudo decidir: no había posición o la precisión del GPS era peor que la que admite la sede, que por defecto es de 150 metros. Con la zona en «avisar» el fichaje entra con un aviso, y con «exigir» se rechaza."
+    },
+    {
+      "p": "¿Puedo fichar sin dar permiso de ubicación?",
+      "r": "Depende de la sede. Si la zona está apagada o solo avisa, se ficha igualmente, sin posición. Si la sede exige estar dentro, no se puede fichar sin confirmar la posición. El permiso se pide al tocar fichar y nunca al abrir la app."
+    },
+    {
+      "p": "¿Qué tamaño puede tener la zona?",
+      "r": "Un círculo de 20 metros a 5 kilómetros de radio, o un polígono de hasta 200 puntos y 5 kilómetros de extensión."
+    },
+    {
+      "p": "¿Hace falta un equipo especial?",
+      "r": "Hoy no: sirve el móvil de cada persona. Un equipo resistente con protección IP67 o superior está planificado, y todavía no hay ninguno que ofrezcamos."
+    },
+    {
+      "p": "¿Se guarda el recorrido de la persona?",
+      "r": "No. Solo se toma la posición en el instante de fichar, y el servidor guarda si estabas dentro, fuera o no se pudo saber, con la distancia al borde. No hay seguimiento continuo ni en segundo plano."
+    },
+    {
+      "p": "¿Qué plan necesito?",
+      "r": "La zona y el fichaje con el móvil van en el plan Esencial, y también en el plan Gratis, que admite hasta 5 trabajadores activos y 1 centro. Las rondas y los partes de visita son del plan Completo."
+    }
+  ],
+  "relacionados": [
+    "captura/movil-personal",
+    "captura/pda-rugerizada",
+    "producto/fichaje",
+    "producto/rondas",
+    "producto/partes"
+  ],
+  "_fuentes": [
+    "CLAUDE.md",
+    "sitio/messages/es.json",
+    "sitio/src/datos/precios.json",
+    "docs/DISPOSITIVOS_Y_REQUISITOS.md",
+    "docs/VISION_HARDWARE.md",
+    "docs/REGISTRO_DE_DECISIONES.md",
+    "docs/estado/fichaje.md",
+    "docs/ESTADO_REAL_19-12-2026.md",
+    "src/lib/geocerca.ts",
+    "src/fichaje/geometria.ts",
+    "src/fichaje/tipos.ts",
+    "src/plataforma/ubicacion.ts",
+    "src/lib/app-trabajador.tsx",
+    "src/app/consola/fichaje/page.tsx",
+    "src/cola/cola-eventos.ts",
+    "supabase/migrations/20261221000100_metodos_de_fichaje.sql"
+  ]
+}

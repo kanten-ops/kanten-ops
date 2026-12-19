@@ -1,0 +1,235 @@
+{
+  "id": "acceso",
+  "tipo": "servicio",
+  "titulo": "Cómo empezar",
+  "meta": {
+    "titulo": "Cómo empezar: plan Gratis, de pago o invitación",
+    "descripcion": "Empieza con el plan Gratis, contrata un plan de pago o entra con la invitación de quien paga la cuenta. Qué existe hoy y qué falta."
+  },
+  "h1": "Cómo se empieza: plan Gratis, plan de pago o código de invitación",
+  "promesa": "Se empieza de una de tres formas: con el plan Gratis, contratando un plan de pago o con el código que te da quien paga la cuenta: tu empresa, tu organización o una persona. Lo que todavía no existe es el alta pública y automática de una cuenta nueva: se está construyendo y, mientras tanto, el alta de una empresa se hace a petición.",
+  "hechos": [
+    {
+      "valor": "0 €",
+      "etiqueta": "cuesta el plan Gratis: hasta 5 trabajadores activos y 1 centro, sin tarjeta"
+    },
+    {
+      "valor": "12 caracteres",
+      "etiqueta": "tiene un código de invitación, entre letras y números, repartidos en tres grupos de cuatro"
+    },
+    {
+      "valor": "De 1 a 90 días",
+      "etiqueta": "es lo que puede durar un código de invitación, con 14 días por defecto"
+    },
+    {
+      "valor": "Segundo factor",
+      "etiqueta": "es lo que pide la cuenta de administración: la llave del teléfono o una aplicación de autenticación"
+    }
+  ],
+  "problema": {
+    "titulo": "Dos formas de entrar, y las dos importan",
+    "texto": "Una cuenta nueva plantea dos preguntas distintas. La primera es cómo entra quien crea el negocio y decide si paga; la segunda, cómo entran las demás personas, que no deberían tener que decidir nada. Si cualquiera pudiera crearse una cuenta dentro de una empresa ajena, o si a cada persona hubiera que mandarle una contraseña por mensaje, el registro de la jornada perdería su valor."
+  },
+  "pasos": [
+    {
+      "titulo": "Elige cómo empiezas",
+      "texto": "Si trabajas solo, tienes un equipo pequeño o quieres probar, empieza por el plan Gratis. Si ya sabes lo que necesitas, mira los planes Esencial, Profesional y Completo. Si tu negocio ya usa {marca}, pide a tu administrador un código de invitación."
+    },
+    {
+      "titulo": "Pide el alta de tu negocio",
+      "texto": "Hoy {marca} da de alta la empresa y a su primer administrador a petición, con una referencia de pedido o contrato, y la empresa empieza en el plan Gratis. El alta pública y automática está en desarrollo. La petición se hace desde la página «Pedir una demo»."
+    },
+    {
+      "titulo": "Entra y asegura la cuenta",
+      "texto": "El administrador entra con correo y contraseña y activa un segundo factor. Cada móvil nuevo queda vinculado a la cuenta y, si la empresa lo exige, espera una aprobación antes de entrar."
+    },
+    {
+      "titulo": "Da de alta a tu gente",
+      "texto": "Importa un archivo con las personas o créalas una a una, y genera códigos de invitación con QR. Cada persona crea su propia cuenta con el suyo."
+    },
+    {
+      "titulo": "Cambia de plan cuando haga falta",
+      "texto": "En Facturación, el administrador ve cuántos trabajadores activos tiene, compara planes y modalidades y pasa a un plan de pago. Esa pantalla funciona hoy contra un cobro en modo de pruebas."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Plan Gratis",
+      "texto": "Hasta 5 trabajadores activos y 1 centro, con las funciones del plan Esencial, las fotos de fichaje conservadas 90 días y un asistente básico sobre tu base de conocimiento. No pide tarjeta ni tiene fecha de caducidad. Si superas el límite no se pierde nada: para dar de alta a más personas pasas a un plan de pago."
+    },
+    {
+      "titulo": "Alta pública de una cuenta nueva",
+      "estado": "en-desarrollo",
+      "texto": "Crear tu cuenta, componer el paquete, pagar y recibir tu empresa lista para usar, todo desde el sitio, todavía no existe. El configurador del sitio te dice qué plan te corresponde, pero su botón lleva a pedir una demo y no a contratar."
+    },
+    {
+      "titulo": "Contratar un plan de pago",
+      "estado": "en-desarrollo",
+      "texto": "Desde Facturación, el administrador de una empresa ya dada de alta elige plan, modalidad y complementos, ve el cálculo con la facturación mínima y la instalación, y paga. Puede cambiar de plan, abrir el portal de la suscripción y cancelarla, y el número de trabajadores se ajusta con las altas y las bajas. Hoy el cobro funciona en modo de pruebas."
+    },
+    {
+      "titulo": "Código de invitación",
+      "texto": "Quien paga la cuenta (una empresa, una organización o una persona) te da un código de 12 letras y números, impreso con QR o en un enlace. Lo escribes en «Tengo un código de invitación», ves el nombre de tu empresa y de tu sede, y creas tu cuenta con tu correo y una contraseña de al menos 10 caracteres. Sirve para operario, supervisor y dispatcher, se muestra una sola vez y vale una sola vez."
+    },
+    {
+      "titulo": "Recuperar un acceso perdido",
+      "texto": "El administrador genera un código de recuperación que vale entre 1 y 72 horas. Al canjearlo, la persona fija una contraseña nueva y se cierran las demás sesiones de su cuenta."
+    },
+    {
+      "titulo": "Invitación del primer administrador",
+      "estado": "en-desarrollo",
+      "texto": "Para el administrador de una empresa nueva no hay todavía pantalla ni código propio: {marca} crea la empresa y asigna el rol de administrador a una cuenta ya existente, con operaciones de plataforma auditadas. Los códigos de invitación sirven para operario, supervisor y dispatcher, no para administrador."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Persona invitada",
+      "texto": "Recibe un código, lo escribe, ve a qué empresa y sede pertenece y crea su cuenta. Después entra con su correo y su contraseña y empieza a fichar."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Ve y atiende a las personas de sus sedes: aprueba o rechaza los móviles nuevos, con su segundo factor reciente, y ayuda a quien se queda sin acceso."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Importa personas, genera, consulta y anula códigos pendientes, configura la vinculación de dispositivos y el nivel de acceso por perfil, y contrata o cambia el plan."
+    },
+    {
+      "rol": "Plataforma de {marca}",
+      "texto": "Da de alta empresas y a su primer administrador con una referencia de contrato. Cada alta queda auditada, y dar de alta no da acceso a los datos de la empresa: para eso hace falta una sesión de soporte con consentimiento."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "servicio/instalacion",
+      "texto": "Después del alta, la instalación decide cuánta ayuda quieres para cargar a tu gente y configurar tus sedes."
+    },
+    {
+      "con": "servicio/hardware",
+      "texto": "Para empezar no necesitas hardware. Si más adelante quieres placas o terminales, se presupuestan aparte."
+    },
+    {
+      "con": "producto/fichaje",
+      "texto": "Con el plan Gratis ya tienes el fichaje del plan Esencial. Aquí ves los métodos y la política de cada sede."
+    },
+    {
+      "con": "captura/movil-personal",
+      "texto": "Cada persona ficha con el móvil con el que creó su cuenta, sin comprar hardware."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Crear las cuentas",
+      "antes": "Se crea una cuenta por persona y se le manda la contraseña por mensaje.",
+      "ahora": "Códigos de un solo uso que cada persona canjea para crear su propia cuenta. El código se muestra una sola vez, y el servidor guarda solo su huella."
+    },
+    {
+      "aspecto": "Perder el acceso",
+      "antes": "Se restablecen contraseñas a mano, sin saber bien quién lo pide.",
+      "ahora": "Un código de recuperación que caduca, pensado para esa persona, y que queda registrado en la auditoría."
+    },
+    {
+      "aspecto": "Saber cuánto cuesta",
+      "antes": "Se pide un presupuesto y se espera.",
+      "ahora": "Precios publicados por trabajador activo, con una calculadora en el sitio y, en Facturación, el cambio de plan. El cobro está en pruebas."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Pide los códigos con una validez corta",
+      "texto": "Por defecto duran 14 días y puedes ajustarlos de 1 a 90. Cuanto menos tiempo duren, menos riesgo hay de que alguien use uno que no era para él."
+    },
+    {
+      "titulo": "Reparte los códigos por un canal que controles",
+      "texto": "Impresos con QR en mano o por un mensaje directo. Anula los que no se hayan usado cuando cambie el equipo."
+    },
+    {
+      "titulo": "Activa el segundo factor desde el primer día",
+      "texto": "La cuenta de administración lo pide siempre. Registra la llave del teléfono o una aplicación de autenticación antes de dar acceso a nadie."
+    },
+    {
+      "titulo": "Empieza la vinculación de móviles en «avisar»",
+      "texto": "En «avisar», cada móvil se vincula y los nuevos piden aprobación, sin dejar a nadie fuera. Pasa a «exigir» cuando todos estén vinculados."
+    },
+    {
+      "titulo": "Cuenta a tu gente qué es un trabajador activo",
+      "texto": "El precio y el límite del plan Gratis cuentan a las personas dadas de alta que no están de baja. Da de baja a quien deje de trabajar con vosotros."
+    }
+  ],
+  "sinRed": "Crear una cuenta, canjear un código, entrar por primera vez y vincular un móvil nuevo necesitan conexión, porque los comprueba el servidor: sin ella la pantalla avisa de que no hay conexión y no crea nada. Una vez dentro, la app abre sin red con la sesión anterior, con una copia cifrada de tu perfil, tus turnos y tus saldos. Las cuentas de administración no entran a la consola con una copia local.",
+  "limites": [
+    "El alta pública de una cuenta nueva no existe todavía: la empresa se da de alta a petición.",
+    "El cobro en línea solo está probado en modo de pruebas.",
+    "El plan Gratis tiene un cupo global de empresas activas: si se llena, las altas nuevas pasan a una lista de espera o a una prueba temporal.",
+    "En el plan Gratis, si pasan 60 días sin fichajes ni entrada del administrador, la empresa pasa a estado «durmiente», con un aviso antes y sin borrar nada. Se reactiva al entrar. El plazo es un valor por defecto que fija la plataforma.",
+    "Una cuenta de administración no entra en la consola sin segundo factor.",
+    "La app nativa para iPhone y Android todavía no está en las tiendas: hoy se usa desde el navegador."
+  ],
+  "faq": [
+    {
+      "p": "¿Puedo crear mi cuenta yo mismo ahora?",
+      "r": "Todavía no. El alta pública y automática está en desarrollo. Hoy el alta de una empresa se hace a petición, desde la página «Pedir una demo»."
+    },
+    {
+      "p": "Me ha invitado mi empresa, ¿qué hago?",
+      "r": "Abre la pantalla de entrada, elige «Tengo un código de invitación» y escribe el código de 12 letras y números. Verás el nombre de tu empresa y de tu sede. Crea tu cuenta con tu correo y una contraseña de al menos 10 caracteres, y ya puedes entrar."
+    },
+    {
+      "p": "Mi código ha caducado o ya se usó, ¿qué hago?",
+      "r": "Pide uno nuevo a tu administrador, que puede anular el anterior y generar otro. Si fallas varias veces seguidas, espera unos minutos antes de volver a intentarlo."
+    },
+    {
+      "p": "¿Necesito tarjeta para el plan Gratis?",
+      "r": "No. El plan Gratis no pide tarjeta ni suscripción, y no tiene fecha de caducidad."
+    },
+    {
+      "p": "¿Puede usarlo un autónomo?",
+      "r": "Sí. El plan Gratis admite hasta 5 trabajadores activos y 1 centro, y los planes de pago se calculan por trabajador activo, con una facturación mínima de 15 € al mes en Esencial y de 29 € en Profesional y Completo."
+    },
+    {
+      "p": "¿Qué plan de pago me conviene?",
+      "r": "Esencial, desde 1,49 € por trabajador y mes, es el fichaje y el registro de la jornada. Profesional, desde 3,20 €, añade planificación, ausencias y nómina. Completo, desde 5,20 €, añade rondas, activos, partes de visita, rentabilidad y placas NFC. Los precios son sin IVA."
+    },
+    {
+      "p": "¿Cómo entra el primer administrador de una empresa?",
+      "r": "Hoy lo da de alta {marca} a petición, con una cuenta ya creada y una referencia de pedido o contrato. No hay todavía una pantalla ni un código propio para ese primer administrador."
+    }
+  ],
+  "relacionados": [
+    "servicio/instalacion",
+    "servicio/hardware",
+    "producto/fichaje",
+    "captura/movil-personal"
+  ],
+  "_fuentes": [
+    "CLAUDE.md",
+    "sitio/src/datos/precios.json",
+    "sitio/messages/es.json",
+    "sitio/src/datos/entidad.json",
+    "docs/ESTADO_REAL_19-12-2026.md",
+    "docs/ALCANCE_COMPLETO.md",
+    "docs/REGISTRO_DE_DECISIONES.md",
+    "docs/estado/altas_y_sin_red.md",
+    "docs/estado/acceso.md",
+    "docs/descubrimiento/modulos_y_alta_de_clientes.md",
+    "src/app/acceso/page.tsx",
+    "src/app/acceso/invitacion/page.tsx",
+    "src/componentes/altas/CanjeCodigo.tsx",
+    "src/componentes/altas/PanelInvitaciones.tsx",
+    "src/componentes/acceso/PaginaAcceso.tsx",
+    "src/acceso/flujo.ts",
+    "src/acceso/api-acceso.ts",
+    "src/altas/codigos.ts",
+    "src/altas/textos.ts",
+    "src/sinred/perfil-cache.ts",
+    "src/app/facturacion/page.tsx",
+    "src/app/plataforma/gratis/page.tsx",
+    "supabase/migrations/20261216000100_modulos_y_alta_cliente.sql",
+    "supabase/migrations/20261222000100_altas_e_invitaciones.sql",
+    "supabase/migrations/20261228000100_acceso_y_dispositivos.sql",
+    "supabase/migrations/20270105000100_precios_por_trabajador.sql",
+    "supabase/migrations/20270106000100_gratis_protecciones_y_permanencia.sql",
+    "supabase/functions/alta-invitacion/index.ts",
+    "supabase/functions/_shared/cobro/catalogo.ts"
+  ]
+}

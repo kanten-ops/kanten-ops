@@ -4,6 +4,8 @@ import "../globals.css";
 import Cabecera, { type DatosCabecera } from "../../componentes/Cabecera";
 import { Pie } from "../../componentes/Bloques";
 import Movimiento from "../../componentes/Movimiento";
+import AsistenteCarga from "../../componentes/AsistenteCarga";
+import textosAsistente from "../../datos/asistente.json";
 import { idiomas, marca, mensajes } from "../../lib/i18n";
 import { PUBLICO } from "../../lib/modo";
 import { datosEntidad } from "../../lib/entidad";
@@ -40,6 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
     { media: "(prefers-color-scheme: dark)", color: "#121211" },
@@ -99,6 +102,7 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
           {children}
         </main>
         <Pie idioma={locale} />
+        <AsistenteCarga idioma={locale} etiqueta={textosAsistente.boton} aria={textosAsistente.botonAria} />
       </body>
     </html>
   );

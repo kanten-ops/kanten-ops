@@ -1,0 +1,239 @@
+{
+  "id": "asistente",
+  "tipo": "producto",
+  "plan": "Esencial",
+  "titulo": "Base de conocimiento y asistente",
+  "meta": {
+    "titulo": "Base de conocimiento y asistente con fuentes",
+    "descripcion": "Procedimientos de limpieza, mantenimiento y seguridad que se leen sin red, contenido propio y un asistente que cita siempre la fuente y no cambia nada por su cuenta."
+  },
+  "h1": "Base de conocimiento y asistente que responde citando la fuente",
+  "promesa": "Tu equipo escribe sus propios procedimientos y la aplicación suma una biblioteca de 63 para consultar también sin red. El asistente responde con ellos y con los datos de quien pregunta, cita de dónde saca cada respuesta y solo propone: nada cambia hasta que una persona lo hace.",
+  "hechos": [
+    {
+      "valor": "63",
+      "etiqueta": "procedimientos en la biblioteca incluida, repartidos en seis sectores y disponibles sin conexión"
+    },
+    {
+      "valor": "4",
+      "etiqueta": "tipos de fuente que cita el asistente: procedimientos, turnos, fichajes y saldos"
+    },
+    {
+      "valor": "4",
+      "etiqueta": "tipos de acción que propone y nunca ejecuta: solicitar una ausencia, ofrecer un turno, proponer una corrección y crear un procedimiento propio"
+    },
+    {
+      "valor": "5",
+      "etiqueta": "preguntas al mes por trabajador incluidas en el plan Gratis"
+    }
+  ],
+  "problema": {
+    "titulo": "Lo que se sabe hacer no está donde hace falta",
+    "texto": "Los procedimientos de trabajo y de seguridad suelen estar repartidos entre manuales en PDF, mensajes y la memoria de quien lleva más tiempo, y en el centro, sin cobertura, nadie los encuentra cuando se necesitan. Quien duda sobre cómo colocar una escalera, qué producto mezclar o qué turno tiene la semana que viene acaba preguntando a un compañero o a su responsable, y la respuesta no deja rastro ni indica de dónde sale."
+  },
+  "pasos": [
+    {
+      "titulo": "Reúnes lo que ya sabes",
+      "texto": "Quien administra la cuenta crea procedimientos propios, con título, resumen, pasos, materiales y avisos de seguridad, o adapta uno de la biblioteca con «Adaptar a mi empresa», que crea una copia en borrador para editarla antes de publicarla."
+    },
+    {
+      "titulo": "Lo asignas a quien le toca",
+      "texto": "Cada procedimiento se asigna a toda la cuenta, a un centro, a un puesto o a una tarea, y puede marcarse como obligatorio. La persona lo encuentra en «Asignados a mí» y, si prefiere buscar, también en la biblioteca."
+    },
+    {
+      "titulo": "Se descarga para leerlo sin red",
+      "texto": "La biblioteca incluida se prepara en el móvil una sola vez, y lo propio de la cuenta se guarda al leerlo con conexión. En el centro, sin señal, se busca por palabras, se leen los pasos y, si quieres, el móvil los lee en voz alta."
+    },
+    {
+      "titulo": "Preguntas al asistente",
+      "texto": "Escribes una pregunta, por ejemplo cómo colocar una escalera de mano o cuántos días de vacaciones te quedan. El asistente busca en la biblioteca y en el contenido de tu cuenta, consulta si hace falta tus turnos, tus fichajes y tus saldos, y responde con una cita a cada fuente."
+    },
+    {
+      "titulo": "Decides tú",
+      "texto": "Si lo que pides implica un cambio, el asistente lo deja como propuesta con su descripción y tú la confirmas o la rechazas. Confirmarla no la ejecuta: la completas desde la pantalla que corresponda, y las propuestas sin decidir caducan."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Biblioteca de procedimientos incluida",
+      "texto": "Son 63 procedimientos de limpieza (12), mantenimiento (13), seguridad (10), piscinas (10), fincas y jardines (10) y oficinas (8). Cada uno es un resumen redactado en español por {marca} a partir de fuentes públicas del INSST, el HSE y la OSHA, con su organismo, su licencia, la fecha de consulta y el enlace al original. Hay ocho vídeos enlazados, nunca copiados, y doce procedimientos llevan una ilustración generada con IA que se rotula como tal."
+    },
+    {
+      "titulo": "Contenido propio y asignaciones",
+      "texto": "El administrador, con segundo factor de acceso, crea, copia, edita, publica, archiva y borra procedimientos de su cuenta, y los asigna a toda la cuenta, a un centro, a un puesto o a una tarea, con la marca de obligatorio. Cada procedimiento guarda su versión y su estado, que puede ser borrador, publicado o archivado."
+    },
+    {
+      "titulo": "Lectura sin red y en voz alta",
+      "texto": "La búsqueda ignora mayúsculas y acentos, y funciona con lo descargado en el móvil. La lectura en voz alta de los pasos, los materiales y los avisos la hace el navegador o el sistema del teléfono, así que ningún texto sale del dispositivo, y no se clona ninguna voz."
+    },
+    {
+      "titulo": "Asistente con fuentes",
+      "texto": "Responde en español y en pocas líneas, citando el procedimiento, el turno, el fichaje o el saldo de donde saca cada dato. Las fuentes que muestra salen de lo que consultó de verdad, no de lo que el modelo diga, y si no encuentra nada que respalde la respuesta lo indica. Funciona con un modelo de lenguaje de un proveedor externo."
+    },
+    {
+      "titulo": "Búsqueda fuera de la base, solo en el plan Completo",
+      "texto": "Cuando tu base no tiene la respuesta, el asistente podría ofrecer una búsqueda externa con fuentes y vídeos enlazados. Es opcional y la activa el administrador, que elige proveedor, límites diarios y mensuales y las categorías de riesgo, como electricidad, gas o trabajos en altura, en las que nunca se busca fuera. Antes de enviar nada se retiran nombres, teléfonos, correos y códigos. La función está en desarrollo y no está disponible todavía.",
+      "estado": "en-desarrollo"
+    },
+    {
+      "titulo": "Dictado de notas a texto",
+      "texto": "Un botón de pulsar y hablar que convierte la voz en un borrador editable, que la persona lee, corrige y confirma antes de guardarlo. El audio se descartaría al terminar la transcripción. Está previsto, pero no se ha construido.",
+      "estado": "planificado"
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Busca y lee procedimientos, también sin red, mira los que le han asignado, escucha la lectura en voz alta y pregunta al asistente, que solo consulta sus propios turnos, fichajes y saldos. Confirma o rechaza lo que el asistente propone."
+    },
+    {
+      "rol": "Supervisor y dispatcher",
+      "texto": "Usan la biblioteca y el asistente igual que el operario. El asistente les responde con sus propios datos y no sirve para consultar los de otras personas, porque cada consulta se hace con la sesión de quien pregunta y mandan sus permisos."
+    },
+    {
+      "rol": "Administrador de la cuenta",
+      "texto": "Con segundo factor de acceso, escribe, adapta, publica y asigna el contenido propio, configura el correo de avisos y, cuando exista, la búsqueda externa. Quien trabaja por su cuenta cumple este papel y el de operario a la vez."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "Cuadrantes y ausencias",
+      "texto": "El asistente conoce tus turnos y tus saldos, de modo que puede decirte qué turno tienes mañana o cuántos días de vacaciones te quedan. Si le pides una ausencia o un cambio de turno, prepara la propuesta y tú la completas desde la pantalla de solicitudes."
+    },
+    {
+      "con": "Fichaje",
+      "texto": "El asistente lee tus fichajes de entrada y salida tal como constan en el registro, solo en lectura. Puede proponer una corrección, pero nunca modifica el registro ni decide sobre ti."
+    },
+    {
+      "con": "Trabajo sin red",
+      "texto": "La biblioteca y lo propio que ya abriste se leen sin conexión. Lo que te asignan y el asistente necesitan red, y cuando falta el asistente te lo dice y la biblioteca sigue disponible."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Encontrar un procedimiento",
+      "antes": "Se busca entre carpetas, PDF o mensajes, y casi siempre con conexión.",
+      "ahora": "Se busca por palabras en la aplicación, sin distinguir mayúsculas ni acentos, y también funciona sin red."
+    },
+    {
+      "aspecto": "Saber qué procedimiento le toca a cada puesto",
+      "antes": "Se reenvía un documento por mensaje y cada persona lo guarda donde puede.",
+      "ahora": "Se asigna a un centro, un puesto o una tarea, aparece en «Asignados a mí» y puede marcarse como obligatorio."
+    },
+    {
+      "aspecto": "Resolver una duda en el trabajo",
+      "antes": "Se pregunta a un compañero o al responsable, sin cita y sin dejar rastro.",
+      "ahora": "El asistente responde con una cita a cada fuente, y cada pregunta y respuesta se registra por cuenta."
+    },
+    {
+      "aspecto": "Consultar turnos o saldos",
+      "antes": "Se abre otra pantalla o se pregunta a quien planifica.",
+      "ahora": "Se pregunta con palabras normales y el asistente consulta tus datos con tu propia sesión."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Empieza adaptando, no escribiendo desde cero",
+      "texto": "Busca en la biblioteca el procedimiento más parecido a tu tarea y pulsa «Adaptar a mi empresa». Cambia lo que tu centro hace distinto, revisa los avisos de seguridad y publícalo cuando lo hayas leído entero."
+    },
+    {
+      "titulo": "Escribe pasos cortos y avisos con su nivel",
+      "texto": "El asistente y la lectura en voz alta usan los pasos y los avisos tal como los escribes. Conviene un paso por línea, con un verbo al principio, y los avisos de seguridad con su nivel: crítico, atención o nota."
+    },
+    {
+      "titulo": "Asigna por tarea o por puesto y marca lo imprescindible como obligatorio",
+      "texto": "Un procedimiento asignado a la tarea concreta aparece justo a quien la hace. Reserva la marca de obligatorio para lo que no admite excepciones, para que no pierda fuerza."
+    },
+    {
+      "titulo": "Pregunta por una tarea concreta",
+      "texto": "Una pregunta como «cómo coloco una escalera de mano» recibe mejor respuesta que «seguridad en altura». Si la respuesta llega con pocas fuentes o con ninguna, tómala con más cautela y consúltala con tu responsable."
+    },
+    {
+      "titulo": "En seguridad, manda la norma",
+      "texto": "Los resúmenes de la biblioteca no son el texto oficial. Ante una duda, prevalecen la normativa vigente y las instrucciones de tu responsable, y ante una emergencia hay que llamar al 112."
+    }
+  ],
+  "sinRed": "La biblioteca incluida y el contenido propio que ya abriste con conexión se buscan y se leen sin red, y la lectura en voz alta la hace el propio teléfono. Lo que te asignan, el contenido propio que aún no has abierto y el asistente necesitan conexión: sin ella, el asistente te lo dice y la biblioteca sigue disponible.",
+  "limites": [
+    "El asistente puede equivocarse. Sus respuestas de seguridad son un apoyo y no sustituyen la normativa vigente, las instrucciones de tu responsable ni el 112 en una emergencia.",
+    "Los resúmenes de la biblioteca son redacciones propias de {marca} a partir de fuentes públicas, no los textos oficiales de los organismos.",
+    "El asistente no cambia datos ni toca el registro de fichajes, y no toma decisiones sobre las personas ni valora su rendimiento o su comportamiento: si se lo piden, lo dice.",
+    "Solo consulta los datos de quien pregunta, es decir, sus turnos, sus fichajes y sus saldos.",
+    "Sin conexión no hay asistente ni lo que te han asignado.",
+    "El contenido propio se escribe como procedimiento, con pasos, materiales y avisos. Desde la pantalla de administración todavía no se suben PDF ni se adjuntan imágenes o vídeos propios.",
+    "La búsqueda externa y el dictado de notas no están disponibles todavía.",
+    "En el plan Gratis hay un cupo mensual de preguntas al asistente, que la aplicación indica cuando se agota, y no incluye búsqueda externa.",
+    "El registro de preguntas y respuestas de la cuenta existe en la base de datos con acceso del administrador, pero todavía no tiene pantalla propia en la consola."
+  ],
+  "faq": [
+    {
+      "p": "¿De dónde salen los 63 procedimientos de la biblioteca?",
+      "r": "Son resúmenes que redacta {marca} en español a partir de páginas públicas del INSST, el HSE y la OSHA, cuya licencia se leyó para cada organismo. Cada procedimiento muestra su organismo, su licencia, la fecha en que se consultó y el enlace al original. Los vídeos se enlazan sin copiarse, y las doce ilustraciones generadas con IA llevan un rótulo que lo indica."
+    },
+    {
+      "p": "¿Puede el asistente cambiar mis turnos, mis fichajes o mis ausencias?",
+      "r": "No. Sus herramientas de datos solo leen, y lo único que puede hacer es dejar una propuesta pendiente de tu decisión. Si la confirmas, la completas tú desde la pantalla correspondiente, y si no decides, la propuesta caduca. El asistente tampoco modifica nunca el registro de fichajes."
+    },
+    {
+      "p": "¿Quién ve mis preguntas y qué datos usa el asistente?",
+      "r": "Cada pregunta y cada respuesta se registran por cuenta, con sus fuentes, durante un año por defecto. Tú ves las tuyas y el administrador, con segundo factor, puede ver las de toda la cuenta. Para responder, la pregunta y los datos que consulta viajan al servicio del modelo de lenguaje que {marca} usa como proveedor, y hoy {marca} no entrena ningún modelo con los datos de las cuentas."
+    },
+    {
+      "p": "¿Qué pasa si el asistente se equivoca o no encuentra una fuente?",
+      "r": "Si no encuentra un procedimiento ni un dato tuyo que respalde la respuesta, lo dice y te recomienda comprobarlo con tu responsable. Aun con fuentes, puede equivocarse, y por eso cada respuesta lleva el aviso correspondiente. En temas de seguridad, manda la normativa vigente."
+    },
+    {
+      "p": "¿Puedo usar el asistente en el plan Gratis?",
+      "r": "Sí, con un asistente básico sobre tu base de conocimiento y un cupo mensual de preguntas, que por defecto es de cinco por trabajador. Buscar y leer procedimientos no gasta ese cupo. La búsqueda externa solo está prevista para el plan Completo."
+    },
+    {
+      "p": "¿Puedo subir mis manuales en PDF?",
+      "r": "Hoy no. El contenido propio se escribe como procedimiento, con título, resumen, pasos, materiales y avisos, o se adapta uno de la biblioteca. Esa estructura es la que permite buscar, leer en voz alta, asignar y citar cada paso."
+    },
+    {
+      "p": "¿Quién puede crear y asignar procedimientos?",
+      "r": "Solo el administrador de la cuenta, con segundo factor de acceso. El resto de personas los busca, los lee y pregunta al asistente."
+    }
+  ],
+  "relacionados": [
+    "producto/sin-red",
+    "producto/cuadrantes",
+    "producto/ausencias",
+    "producto/fichaje"
+  ],
+  "imagen": {
+    "nombre": "asistente",
+    "alt": "Asistente respondiendo con fuentes a una pregunta sobre limpiar un suelo mojado"
+  },
+  "_fuentes": [
+    "src/conocimiento/tipos.ts",
+    "src/conocimiento/servicio.ts",
+    "src/conocimiento/almacen-local.ts",
+    "src/conocimiento/busqueda-local.ts",
+    "src/conocimiento/voz.ts",
+    "src/conocimiento/textos.ts",
+    "src/conocimiento/api-supabase.ts",
+    "src/asistente/cliente-asistente.ts",
+    "src/ia-externa/cliente.ts",
+    "src/ia-externa/textos.ts",
+    "src/componentes/conocimiento/AdminConocimiento.tsx",
+    "src/componentes/asistente/ChatAsistente.tsx",
+    "src/lib/navegacion.ts",
+    "supabase/functions/_shared/asistente.ts",
+    "supabase/functions/asistente/index.ts",
+    "supabase/functions/_shared/ia_externa_nucleo.ts",
+    "supabase/functions/_shared/ia_externa_riesgo.ts",
+    "supabase/migrations/20261218000100_conocimiento_y_asistente.sql",
+    "supabase/migrations/20261220000100_modulos_conocimiento_asistente_y_fijar_modulo.sql",
+    "supabase/migrations/20261229000100_asistente_externo.sql",
+    "supabase/migrations/20270106000100_gratis_protecciones_y_permanencia.sql",
+    "docs/REGISTRO_DE_DECISIONES.md (D-KB-1 a D-KB-5, D-ASI-1, D-IA-1 a D-IA-13, D-PRE-14)",
+    "docs/ESTADO_Y_PENDIENTES.md",
+    "docs/ESTADO_REAL_19-12-2026.md",
+    "docs/NOTA_DISENO_CAPA_IA.md",
+    "CLAUDE.md (sección 11)",
+    "sitio/messages/es.json (producto.modulos.asistente)",
+    "sitio/src/datos/precios.json",
+    "sitio/src/datos/imagenes.json"
+  ]
+}

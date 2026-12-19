@@ -1,0 +1,216 @@
+{
+  "id": "quiosco-nfc",
+  "tipo": "captura",
+  "titulo": "Quiosco de interior",
+  "meta": {
+    "titulo": "Quiosco con PIN y NFC para fichar sin móvil",
+    "descripcion": "Una tableta compartida en la entrada para fichar con PIN sin usar el móvil, también sin red. Las placas y tarjetas NFC, que suben el grado, están en desarrollo."
+  },
+  "h1": "Un quiosco en la entrada para fichar sin móvil, con PIN y, en camino, con NFC",
+  "promesa": "Una tableta compartida en la entrada deja fichar a quien no tiene móvil o no quiere usar el suyo: elige su nombre, toca entrada o salida y teclea su PIN. Las placas y las tarjetas NFC, que suben el grado de garantía, todavía están en desarrollo.",
+  "hechos": [
+    {
+      "valor": "De 4 a 8",
+      "etiqueta": "cifras tiene el PIN, que configura la empresa, con 4 por defecto"
+    },
+    {
+      "valor": "5 intentos",
+      "etiqueta": "y 15 minutos de bloqueo por defecto ante un PIN erróneo, con ambos valores ajustables"
+    },
+    {
+      "valor": "Nivel 2",
+      "etiqueta": "Industrial: kiosco fijo con NFC. La tableta con PIN ya funciona, y el NFC está en desarrollo"
+    },
+    {
+      "valor": "Grado 1",
+      "etiqueta": "es lo que da el PIN. La placa NFC apunta a grado 4 en el diseño del modelo"
+    }
+  ],
+  "problema": {
+    "titulo": "No todo el mundo ficha con su móvil",
+    "texto": "Hay personas que no llevan móvil al trabajo, que no quieren usar el suyo para fichar o que trabajan en un centro donde no se puede tener encima. Un reloj de fichar clásico lo resuelve, pero se compra, se instala y no habla con el resto del sistema. Lo que hace falta es un punto fijo en la entrada que registre en el mismo libro que el móvil, que siga funcionando si el centro se queda sin cobertura y que no obligue a nadie a usar su teléfono."
+  },
+  "pasos": [
+    {
+      "titulo": "Prepara la tableta",
+      "texto": "Entra con la cuenta de un supervisor de la sede en una tableta, abre el modo quiosco y déjala en un punto vigilado y con alimentación continua. La tableta descarga la lista de personas de la sede para poder seguir sin red."
+    },
+    {
+      "titulo": "Da un PIN a cada persona",
+      "texto": "Desde la consola de fichaje generas el PIN de cada persona. Se muestra una sola vez y se entrega en mano. Si alguien lo olvida, se reinicia y se genera otro, porque nunca se puede volver a ver."
+    },
+    {
+      "titulo": "La persona ficha",
+      "texto": "Busca su nombre en la lista, toca entrada o salida y teclea su PIN. Si la sede lo pide, se hace una foto o se firma en pantalla. Pasados unos segundos, la pantalla vuelve sola a la lista."
+    },
+    {
+      "titulo": "El servidor comprueba el PIN",
+      "texto": "El fichaje se guarda cifrado en la tableta y se envía. El servidor comprueba el PIN al recibirlo: si es correcto, el fichaje entra en el libro; si no, se rechaza, no entra y suma al contador de intentos de esa persona."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Tableta compartida con PIN",
+      "texto": "La persona se elige en la pantalla, marca entrada o salida y teclea su PIN. Con la foto activada en la sede, la tableta hace una foto en cada fichaje por PIN, y con la firma activada pide firmar. Es el grado 1: sirve para saber quién ficha y cuándo, y deja la foto como indicio."
+    },
+    {
+      "titulo": "Pantalla del QR de la sede",
+      "texto": "La misma tableta, o una segunda, puede mostrar el QR que cambia cada pocos segundos para quienes fichan con su móvil. Pide cada código al servidor, así que necesita conexión para mostrar códigos nuevos."
+    },
+    {
+      "titulo": "Placa NFC en la pared",
+      "estado": "en-desarrollo",
+      "texto": "Una placa con chip NTAG 424 DNA firma un mensaje distinto cada vez que alguien la toca, con un contador que impide repetirlo. El servidor ya verifica ese mensaje y existe la herramienta que prepara las claves de cada placa, pero falta probarlo con placas y teléfonos reales y conectar el fichaje con placa en la app del trabajador. Hoy la lectura de placas se usa en las rondas. Las placas NFC entran desde el plan Completo."
+    },
+    {
+      "titulo": "Terminal fijo con lector de tarjeta",
+      "estado": "planificado",
+      "texto": "Un terminal en la pared con lector de tarjeta o RFID y una clave propia registrada en el servidor. Está diseñado y no construido, y no hemos elegido modelos: falta probar aparatos reales antes de ofrecer ninguno."
+    },
+    {
+      "titulo": "Tableta registrada con clave propia",
+      "estado": "en-desarrollo",
+      "texto": "Hoy la tableta funciona con la sesión de un supervisor de la sede. El servidor ya sabe registrar aparatos con una clave propia, revocarlos y ordenar el borrado de sus datos, pero la pantalla para dar de alta tabletas compartidas todavía no existe."
+    },
+    {
+      "titulo": "Modo kiosco de Android",
+      "estado": "en-desarrollo",
+      "texto": "La app puede dejar la pantalla inmersiva en Android para que la tableta enseñe solo el quiosco, pero viene apagada y no bloquea del todo el aparato: quien sepa salir, saldrá. En un iPad se usa el Acceso guiado del propio sistema."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario",
+      "texto": "Elige su nombre, toca entrada o salida y teclea su PIN. No necesita usar su móvil."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Deja la tableta preparada con su sesión, genera y reinicia los PIN, y ve en la consola los fichajes del quiosco con su evidencia y las personas con el PIN bloqueado."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Decide si el PIN está entre los métodos aceptados, su longitud, el número de intentos y el tiempo de bloqueo, y si el quiosco pide foto o firma."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "captura/movil-personal",
+      "texto": "Quien tiene móvil ficha con él y la tableta solo muestra el QR. Quien no lo tiene ficha con PIN, y los dos casos escriben en el mismo libro."
+    },
+    {
+      "con": "captura/pda-rugerizada",
+      "texto": "Donde el entorno es duro, con guantes, agua o golpes, una PDA resistente sustituye a la tableta."
+    },
+    {
+      "con": "producto/rondas",
+      "texto": "Las placas NFC también sirven como puntos de control de las rondas del plan Completo."
+    },
+    {
+      "con": "servicio/hardware",
+      "texto": "Las tabletas, los soportes y las placas se presupuestan aparte del plan. Ahí se explica qué hardware existe hoy y cuál está en preparación."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Cómo ficha quien no tiene móvil",
+      "antes": "Firma en una hoja a la entrada, que luego alguien pasa a limpio.",
+      "ahora": "Elige su nombre y teclea su PIN en la tableta. El fichaje queda con su hora, su recibo y, si la sede lo pide, su foto."
+    },
+    {
+      "aspecto": "Qué pasa si el PIN es de otro",
+      "antes": "Nadie lo ve: se firma por un compañero y se descubre tarde o nunca.",
+      "ahora": "Los intentos erróneos bloquean el PIN, la foto opcional queda con el fichaje y la consola señala los duplicados y los fichajes raros. No lo impide del todo, pero deja rastro."
+    },
+    {
+      "aspecto": "Qué pasa si falta la conexión",
+      "antes": "Un reloj conectado deja de registrar, o hay que pasar la hoja después.",
+      "ahora": "La tableta guarda cifrado cada fichaje y lo envía al volver la conexión, sin duplicarlo."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Reparte los PIN en mano",
+      "texto": "El PIN se ve una sola vez al crearlo. Entrégalo en persona y pide que no se comparta. Si se olvida, reinícialo en la consola."
+    },
+    {
+      "titulo": "Coloca la tableta en un punto vigilado",
+      "texto": "Cerca de la entrada, a la vista de quien supervisa y con alimentación continua para que no se apague a mitad del turno."
+    },
+    {
+      "titulo": "Elige un PIN largo si tu equipo lo tolera",
+      "texto": "Con 4 cifras hay 10.000 combinaciones y con 6 hay un millón. El bloqueo por intentos ya protege, pero un PIN más largo cuesta poco."
+    },
+    {
+      "titulo": "Activa la foto si te preocupa el PIN prestado",
+      "texto": "En la tableta, con la foto activada, se hace una imagen en cada fichaje por PIN. Avisa a tu equipo antes de activarla y define cuánto tiempo se conserva."
+    }
+  ],
+  "sinRed": "La tableta guarda la lista de personas de la sede la última vez que tuvo conexión y cada fichaje por PIN se guarda cifrado en ella. Al volver la conexión los envía, y el servidor comprueba entonces el PIN: uno erróneo se rechaza en ese momento, no entra en el libro y suma al contador de intentos. Eso significa que, durante un corte, la tableta no puede decirle a nadie si tecleó bien su PIN. La pantalla del QR de la sede, en cambio, pide cada código al servidor y no puede mostrar códigos nuevos sin conexión. Cuando la placa NFC esté lista, el diseño prevé que el teléfono guarde el mensaje firmado de la placa y que el servidor lo verifique al sincronizar.",
+  "limites": [
+    "El PIN es la prueba más débil: grado 1. Quien conozca el PIN de otro puede fichar por él. La foto opcional y los avisos lo señalan, pero no lo impiden.",
+    "La placa NFC y la tarjeta están en desarrollo y todavía no se han probado con placas ni lectores reales.",
+    "La tableta aún no tiene clave propia: funciona con la sesión de un supervisor de la sede. Si la tableta se pierde, hay que revocar esa sesión.",
+    "El modo kiosco de Android no bloquea del todo el aparato.",
+    "Hasta donde sabemos, las tabletas de Apple no leen NFC. Sirven para el PIN y para mostrar el QR.",
+    "En iPhone, desde el XS el sistema lee la placa en segundo plano y abre su dirección en Safari, no en la app instalada. Una app nativa mejoraría esto, y no está lista."
+  ],
+  "faq": [
+    {
+      "p": "¿Qué dispositivo me sirve como quiosco?",
+      "r": "Una tableta o un móvil con un navegador actual y, si quieres foto, con cámara. Para el PIN no necesitas NFC. Para leer placas NFC hará falta un modelo Android con NFC integrado y Chrome, y muchas tabletas económicas no lo llevan: se mira en la ficha del modelo exacto. Todavía no recomendamos ningún modelo, porque no hemos probado aparatos reales."
+    },
+    {
+      "p": "¿Puede fichar alguien con el PIN de otro?",
+      "r": "Puede, si lo conoce, y por eso el PIN es grado 1. Lo dificultan el bloqueo tras varios intentos erróneos, la foto opcional en cada fichaje y los avisos de la consola, que señalan duplicados y fichajes raros. Si necesitas más garantía, sube a QR, llave o, cuando esté lista, placa NFC."
+    },
+    {
+      "p": "¿Qué pasa si se va la conexión?",
+      "r": "La tableta sigue aceptando fichajes: los guarda cifrados y los envía al volver la conexión. El PIN lo comprueba el servidor al recibirlos, así que durante el corte nadie sabe al instante si tecleó bien."
+    },
+    {
+      "p": "¿Ya se puede fichar con una placa NFC?",
+      "r": "Todavía no. El servidor ya sabe verificar el mensaje firmado de una placa y la lectura funciona en las rondas, pero falta probarlo con placas y teléfonos reales y conectar el fichaje con placa en la app del trabajador."
+    },
+    {
+      "p": "¿Cuánto cuesta el quiosco?",
+      "r": "Fichar con PIN va en el plan Esencial y también en el plan Gratis. La tableta la pones tú o se presupuesta aparte, y todavía no publicamos precios de hardware. Las placas NFC entran desde el plan Completo."
+    },
+    {
+      "p": "¿Necesita cuenta cada persona?",
+      "r": "No. Cada persona de la lista de la sede tiene su PIN. La cuenta con correo y contraseña es opcional y sirve para usar la app en el móvil."
+    }
+  ],
+  "relacionados": [
+    "captura/movil-personal",
+    "captura/pda-rugerizada",
+    "producto/fichaje",
+    "servicio/hardware",
+    "producto/rondas"
+  ],
+  "_fuentes": [
+    "CLAUDE.md",
+    "sitio/messages/es.json",
+    "sitio/src/datos/precios.json",
+    "docs/DISPOSITIVOS_Y_REQUISITOS.md",
+    "docs/VISION_HARDWARE.md",
+    "docs/ALCANCE_COMPLETO.md",
+    "docs/REGISTRO_DE_DECISIONES.md",
+    "docs/ESTADO_REAL_19-12-2026.md",
+    "docs/estado/fichaje.md",
+    "docs/estado/acceso.md",
+    "docs/paquetes_lineas/L1_presencia_jornada/02_producto_y_roles.md",
+    "src/app/quiosco/page.tsx",
+    "src/app/quiosco/qr/page.tsx",
+    "src/app/consola/fichaje/page.tsx",
+    "src/componentes/fichaje/TecladoPin.tsx",
+    "src/fichaje/tipos.ts",
+    "src/plataforma/kiosco.ts",
+    "src/plataforma/nfc.ts",
+    "src/plataforma/capacidades.ts",
+    "src/rondas/nfc.ts",
+    "supabase/migrations/20261221000100_metodos_de_fichaje.sql",
+    "supabase/migrations/20261201000100_dispositivos.sql",
+    "supabase/functions/_shared/sdm.ts",
+    "supabase/functions/_shared/provision.ts"
+  ]
+}

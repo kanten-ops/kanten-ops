@@ -1,0 +1,199 @@
+{
+  "id": "pda-rugerizada",
+  "tipo": "captura",
+  "titulo": "PDA rugerizada",
+  "meta": {
+    "titulo": "PDA rugerizada para fichar, rondas y firma táctil",
+    "descripcion": "Una PDA resistente para equipos con guantes, agua o golpes: ficha, recorre rondas y firma en pantalla. El escáner integrado y el alquiler están en preparación."
+  },
+  "h1": "Una PDA rugerizada para fichar, recorrer rondas y firmar donde el móvil no aguanta",
+  "promesa": "Para equipos que trabajan con guantes, polvo, agua o golpes, una PDA resistente puede sustituir al móvil personal. Hoy la app ya ficha, lee QR y recoge firmas en un Android; el modo kiosco, el escáner integrado y el alquiler con contrato de custodia están en desarrollo o planificados.",
+  "hechos": [
+    { "valor": "Nivel 3", "etiqueta": "Crítico: PDA, con opción de alquiler bajo contrato de custodia, que todavía no es una oferta cerrada" },
+    { "valor": "Grado 4", "etiqueta": "es el grado de garantía previsto en el diseño del modelo" },
+    { "valor": "Android 10", "etiqueta": "es la versión mínima propuesta, con parches de seguridad vigentes" },
+    { "valor": "IP65 o IP67", "etiqueta": "es la protección mínima propuesta: IP65 donde se limpia con agua e IP67 o superior en exterior" }
+  ],
+  "problema": {
+    "titulo": "Un móvil que no está hecho para esto",
+    "texto": "Un móvil personal o una tableta económica sufren en la vigilancia nocturna, en una nave o a la intemperie: pantallas que no responden con guantes, baterías que no llegan al final del turno, golpes y agua. Además, quien trabaja así suele necesitar leer códigos, firmar un parte y recorrer puntos de control sin sacar su teléfono personal. Una PDA resistente resuelve el aparato, pero solo compensa si el software la trata como una forma más de fichar y no ata el sistema a una marca."
+  },
+  "pasos": [
+    {
+      "titulo": "Elige un equipo que cumpla los mínimos",
+      "texto": "Android 10 o superior con parches vigentes, batería que cubra el turno y sustituible si es de mano, protección IP65 o IP67 según el sitio, y NFC integrado si vas a leer placas. Todavía no recomendamos un modelo concreto, porque no hemos probado ninguno."
+    },
+    {
+      "titulo": "Entra y vincula el equipo",
+      "texto": "Se entra con la cuenta de la persona que lo usa o de su supervisor. El equipo queda vinculado a esa cuenta y, según la política de acceso de la empresa, puede esperar una aprobación."
+    },
+    {
+      "titulo": "Úsalo en el trabajo",
+      "texto": "Se ficha con sesión, QR o llave, se recorren las rondas leyendo QR y se firma en la pantalla táctil. Lo que se hace sin red queda cifrado en el equipo."
+    },
+    {
+      "titulo": "Revócalo si se pierde",
+      "texto": "Si la PDA se pierde o la persona deja el puesto, el administrador revoca el equipo desde la consola de acceso y dispositivos."
+    }
+  ],
+  "componentes": [
+    {
+      "titulo": "Fichaje y rondas desde un Android",
+      "texto": "La app funciona en un Android con un navegador actual: se ficha con sesión, QR o llave del teléfono, y se recorren las rondas del plan Completo leyendo QR con la cámara. Cada lectura queda registrada con su hora, su punto y su método."
+    },
+    {
+      "titulo": "Firma táctil",
+      "texto": "La firma manuscrita se dibuja con el dedo o con un lápiz en la pantalla. Sirve en el fichaje, si la sede la pide, en las hojas de horas de nómina y en la firma del cliente de las visitas, y queda guardada con el registro."
+    },
+    {
+      "titulo": "Escáner integrado de la PDA",
+      "estado": "planificado",
+      "texto": "Las PDA con un lector de códigos propio podrían leer sin usar la cámara. Hoy la app lee códigos con la cámara, y usar el escáner del equipo está planificado."
+    },
+    {
+      "titulo": "Modo kiosco de Android",
+      "estado": "en-desarrollo",
+      "texto": "La app puede dejar la pantalla inmersiva para que el equipo muestre solo la app, pero viene apagada y no bloquea del todo el aparato: quien sepa salir, saldrá. Un bloqueo completo exigiría preparar el equipo con una herramienta de gestión que todavía no existe."
+    },
+    {
+      "titulo": "Revocar y borrar a distancia",
+      "estado": "en-desarrollo",
+      "texto": "Revocar un equipo vinculado ya se hace desde la consola. La orden de que la app borre sus datos al reconectar existe en el servidor, pero la app todavía no la ejecuta y la consola todavía no la ofrece."
+    },
+    {
+      "titulo": "Alquiler con contrato de custodia",
+      "estado": "planificado",
+      "texto": "Está previsto ofrecer PDA y terminales en alquiler, con contrato de custodia y acta de entrega. No hay precio, plazo ni contrato cerrados. Lo explicamos en la página de hardware."
+    }
+  ],
+  "roles": [
+    {
+      "rol": "Operario o vigilante",
+      "texto": "Ficha, recorre la ronda y firma desde el mismo equipo, sin sacar su teléfono personal."
+    },
+    {
+      "rol": "Supervisor",
+      "texto": "Ve en la consola los fichajes y las lecturas de ronda, y los avisos de puntos que nadie ha leído."
+    },
+    {
+      "rol": "Administrador",
+      "texto": "Vincula y revoca los equipos, decide el nivel de acceso por perfil y si exige dispositivo vinculado."
+    },
+    {
+      "rol": "Cliente final",
+      "texto": "Si contratas rondas, recibe el informe en PDF o Excel y un enlace de solo lectura que puedes revocar."
+    }
+  ],
+  "composiciones": [
+    {
+      "con": "producto/rondas",
+      "texto": "La PDA es el equipo natural de las rondas: se recorre la ruta leyendo puntos de control y cada lectura queda registrada."
+    },
+    {
+      "con": "captura/quiosco-nfc",
+      "texto": "En un centro con entrada fija, la tableta con PIN cubre a quien no lleva equipo propio, y la PDA queda para quien se mueve."
+    },
+    {
+      "con": "producto/partes",
+      "texto": "En las visitas a clientes, la firma táctil y las fotos de antes y después se hacen en el mismo equipo."
+    },
+    {
+      "con": "servicio/hardware",
+      "texto": "Qué hardware existe hoy, qué se presupuesta aparte y qué está en preparación, incluido el alquiler."
+    }
+  ],
+  "comparacion": [
+    {
+      "aspecto": "Firmar un parte",
+      "antes": "Se firma en papel y luego alguien lo escanea o lo pasa a mano.",
+      "ahora": "Se firma en la pantalla y la firma queda guardada con el registro."
+    },
+    {
+      "aspecto": "Recorrer puntos de control",
+      "antes": "Se marca una hoja a mano en cada punto, y no se sabe a qué hora se hizo de verdad.",
+      "ahora": "Se leen QR o placas, y cada lectura queda con su hora, su punto y su método, también si no había red."
+    },
+    {
+      "aspecto": "Perder el equipo",
+      "antes": "Un equipo perdido sigue teniendo acceso hasta que alguien cambia las contraseñas.",
+      "ahora": "El administrador lo revoca desde la consola y el servidor deja de dar por buena su vinculación."
+    }
+  ],
+  "guias": [
+    {
+      "titulo": "Compra por requisitos, no por marca",
+      "texto": "Pide Android 10 o superior con parches vigentes, batería para todo el turno, la protección adecuada al sitio y NFC si vas a leer placas. Los requisitos son propuestas que todavía no hemos validado con aparatos reales."
+    },
+    {
+      "titulo": "Comprueba si la batería se puede cambiar",
+      "texto": "Algunas PDA de gama baja llevan la batería sellada, lo que limita su vida útil. En terminales de mano conviene una batería sustituible."
+    },
+    {
+      "titulo": "Prueba una unidad antes de comprar varias",
+      "texto": "Comprueba con una sola que la cámara, el NFC, el navegador y la firma funcionan con tus guantes y con tu luz, antes de equipar a todo el equipo."
+    },
+    {
+      "titulo": "No prometas un bloqueo total a tu equipo",
+      "texto": "El modo kiosco de la app no impide salir a quien sepa hacerlo. Si necesitas un bloqueo completo, tendrá que venir de la gestión del propio aparato."
+    }
+  ],
+  "sinRed": "Todo lo que se hace en la PDA se guarda cifrado en el equipo y se envía al volver la conexión, con reintentos que no duplican registros: fichajes con sesión, lecturas de ronda y firmas. El QR de la sede y la llave del teléfono necesitan conexión en el instante de fichar. Mientras un evento no se envía, solo existe en el equipo, de modo que conviene dejar que se envíe antes de apagarlo del todo y no dejarlo guardado durante días con cosas pendientes.",
+  "limites": [
+    "Ningún modelo de PDA está probado todavía, y no recomendamos marcas ni modelos.",
+    "El modo kiosco de Android no bloquea del todo el equipo.",
+    "El escáner integrado de la PDA no se usa todavía: la app lee con la cámara.",
+    "La lectura de placas NFC no se ha probado con placas reales.",
+    "Las pruebas hechas hasta ahora son con navegadores y servidores de ensayo. Falta probar la app en equipos Android reales.",
+    "No hay precio de alquiler ni de venta de PDA, y no hay contrato de custodia cerrado."
+  ],
+  "faq": [
+    {
+      "p": "¿Qué PDA me compro?",
+      "r": "Todavía no recomendamos ninguna: no hemos probado equipos reales. Pide Android 10 o superior con parches vigentes, batería para el turno, la protección que pida tu sitio y NFC si vas a leer placas, y prueba una unidad antes de comprar varias."
+    },
+    {
+      "p": "¿Puedo alquilar la PDA?",
+      "r": "Está planificado y no es una oferta cerrada. La idea es alquilar los equipos con contrato de custodia y acta de entrega. No hay precio, plazo ni contrato, y un abogado debe revisar antes la propiedad de los equipos."
+    },
+    {
+      "p": "¿Funciona con guantes?",
+      "r": "Depende de la pantalla del modelo y no lo hemos probado. Pruébalo con una unidad y con tus guantes antes de comprar varias."
+    },
+    {
+      "p": "¿La firma táctil tiene validez legal?",
+      "r": "{marca} guarda la firma dibujada con el registro, pero no certifica su validez ante un tribunal ni la Inspección. Consúltalo con tu asesor si necesitas un nivel de firma concreto."
+    },
+    {
+      "p": "¿Qué plan necesito?",
+      "r": "Fichar va en el plan Esencial y también en el plan Gratis. Las hojas de horas firmables son del plan Profesional, y las rondas y los partes de visita son del plan Completo."
+    },
+    {
+      "p": "¿Qué hago si se pierde una PDA?",
+      "r": "El administrador la revoca desde la consola de acceso y dispositivos. La orden de que la app borre sus datos al reconectar está en el servidor, pero todavía no la ejecuta la app."
+    }
+  ],
+  "relacionados": ["producto/rondas", "captura/quiosco-nfc", "captura/exterior-geocerca", "servicio/hardware", "producto/partes"],
+  "_fuentes": [
+    "CLAUDE.md",
+    "sitio/messages/es.json",
+    "sitio/src/datos/precios.json",
+    "docs/DISPOSITIVOS_Y_REQUISITOS.md",
+    "docs/VISION_HARDWARE.md",
+    "docs/ALCANCE_COMPLETO.md",
+    "docs/negocio/CATALOGO_DE_PRODUCTOS.md",
+    "docs/paquetes_lineas/L1_presencia_jornada/02_producto_y_roles.md",
+    "docs/descubrimiento/K_modelos_de_propiedad.md",
+    "docs/estado/acceso.md",
+    "docs/ESTADO_REAL_19-12-2026.md",
+    "docs/GUIA_APP_EN_TU_MOVIL.md",
+    "src/plataforma/kiosco.ts",
+    "src/plataforma/capacidades.ts",
+    "src/plataforma/nfc.ts",
+    "src/componentes/fichaje/FirmaPad.tsx",
+    "src/componentes/fichaje/EscanerQr.tsx",
+    "src/componentes/acceso/PaginaAcceso.tsx",
+    "src/acceso/api-acceso.ts",
+    "supabase/migrations/20261228000100_acceso_y_dispositivos.sql",
+    "supabase/migrations/20261201000100_dispositivos.sql"
+  ]
+}

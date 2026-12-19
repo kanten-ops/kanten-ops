@@ -6,6 +6,7 @@ import { CabezaPagina, LlamadaDemo } from "../../../componentes/Bloques";
 import { Icono } from "../../../componentes/Iconos";
 import { mensajes, ruta } from "../../../lib/i18n";
 import { metaPagina } from "../../../lib/seo";
+import { pagina } from "../../../lib/paginas";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -46,6 +47,13 @@ export default async function Producto({ params }: P) {
                   </li>
                 ))}
               </ul>
+              {pagina("producto", x.id) ? (
+                <p>
+                  <Link className="enlace-flecha" href={ruta(locale, `producto/${x.id}`)}>
+                    {m.detalle.leerMas.replace("{titulo}", x.titulo)}
+                  </Link>
+                </p>
+              ) : null}
             </div>
             <div className={`modulo-vistas${x.imagen && x.movil ? " con-movil" : ""}`}>
               {x.imagen ? (
