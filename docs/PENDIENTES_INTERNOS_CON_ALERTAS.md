@@ -126,6 +126,31 @@ Lo que dejó sin cerrar la construcción de D-110 a D-112. Nada de esto frena co
 | 62 | 🔶 Preguntas al abogado: acuerdo de tratamiento con las gestorías y suites que reciben datos por API o webhook, datos personales en las cargas (identificador de trabajador y horas), y si la categoría `baja` de ausencias puede viajar por la API o debe excluirse | Propietario con abogado | Sin añadir a `docs/abogado/PREGUNTAS_NUEVAS.md` |
 | 63 | ⚪ Ejercitar en un navegador el asistente de formato y la pantalla de Integraciones (solo se compilaron y se comprobaron los tipos), y construir el servidor MCP de solo lectura de D-048, que no existe en el código y que puede apoyarse en esta API | Equipo | Sin hacer |
 
+## Pendientes de gasto, con la puerta que los activa, 19-12-2026
+
+Presupuesto completo, fuentes y marcas en `docs/negocio/PRESUPUESTO_DE_INVERSIONES.md`; equipos, kits y stock en `docs/guias/INVENTARIO_COMPLETO_DE_IMPLANTACION.md`. **Ningún gasto se hace sin la aprobación del propietario.** Cifras en euros sin IVA, mínimo y recomendado, y casi todas son rangos de comparadores o estimaciones (R y NV), no presupuestos. Puertas: G1 abrir a personas ajenas con datos reales; G2 primer cobro; G3 primer envío de hardware; G4 primera cuenta mediana; G5 escalar o certificar; G6 primer cliente en Colombia. Los criterios verificables de cada puerta están en la sección 3 del presupuesto. El propietario reúne cada importe con la antelación que indica el presupuesto, no antes.
+
+| N.º | Pendiente de gasto | Puerta que lo activa | Cifra, mínimo y recomendado |
+|---|---|---|---|
+| 64 | 🚨 Contratar al revisor humano técnico independiente del libro, la criptografía y las funciones con privilegios (es el pendiente 25 con su coste) | G1 | De 700 a 3.000 € más IVA |
+| 65 | 🚨 Llaves FIDO2 (dos por persona, el propietario y su sustituto) y gestor de contraseñas, para cerrar los pendientes 26 y 27 | G1 | Llaves de 60 a 281 €; gestor de 0 a 65 € al año |
+| 66 | 🚨 Proyecto de producción de Supabase en plan Pro con copias diarias y restauración probada (pendientes 9, 28 y 33); la recuperación a un punto en el tiempo se añade en G2 | G1; recuperación en G2 | De 22,50 a 27 € al mes; con recuperación, 117 € al mes |
+| 67 | 🚨 Seguro de responsabilidad civil profesional, tecnológica y ciberriesgo (parte de seguro del pendiente 8). Pedir presupuesto unas tres semanas antes y con fecha de retroactividad desde la primera actividad real | G1 | De 300 a 1.800 € al año |
+| 68 | 🚨 Abogado, olas 1 y 2 en las preguntas de mayor consecuencia (pendiente 5), y asesor fiscal para fijar el titular y el IVA. D19 bloquea abrir con ausencias y nóminas reales; T12 bloquea vender firma y nómina | G1 | Abogado de 2.600 a 8.250 €; asesor de 300 a 800 € |
+| 69 | 🚨 Titular: alta de autónomo (tarifa plana, unos 88,64 € al mes durante 12 meses) o sociedad limitada (unos 1.500 € de trámites más 3.000 € de capital que no se gastan), con gestoría de 35 a 200 € al mes. Es el pendiente 1 con su coste | G1, o G2 si el abogado confirma que el piloto sin cobro no obliga al alta | De 0 a 1.500 € una vez; de 124 a 289 € al mes |
+| 70 | 🚨 Prueba de intrusión humana externa con alcance congelado, producción separada y pendientes 16, 31 y 34 cerrados (parte de pentest del pendiente 8). Reservar fecha con seis a ocho semanas. Si el propietario decide abrir el piloto solo después de ella, pasa a G1 | G2 | De 3.500 a 7.500 € más IVA |
+| 71 | 🚨 Redacción definitiva de Términos, contrato de encargo, cláusulas y actas por el abogado | G2 | De 800 a 2.250 € más IVA |
+| 72 | 🔶 Planes de pago de Vercel, Sentry, correo transaccional y facturación compatible con la factura verificable, más comisiones de Stripe (de 2,3 a 3 % de lo cobrado) | G2 | De 18 a 100 € al mes, más Stripe |
+| 73 | 🔶 Presentar la marca en la OEPM (clases 9, 35 y 42, 293,56 €, V) tras el dictamen de anterioridades (pendiente 46 y preguntas N98 y N99) y antes de imprimirla en lotes de placas | G2 | De 294 a 1.176 € |
+| 74 | 🔶 Cuentas de las tiendas: Apple Developer, 99 $ al año, si el piloto incluye iPhone con placa; Google Play, 25 $ una vez, y su prueba cerrada de 12 testers durante 14 días, que puede coincidir con el piloto. Decidir si se abren como individual o esperan a la sociedad | G1 | 89 € al año y 22,50 € una vez |
+| 75 | 🔶 Paquete 1 de hardware, «arrancar a probar con personas reales», con la aprobación escrita de IC (pendiente 3) | G0 y G1 | De 1.094 a 3.322 € de listado |
+| 76 | 🔶 Abogado, ola 3 (residuos, marcado CE, ciberresiliencia), seguro de producto o responsabilidad civil general y multirriesgo del almacén (pendientes 44, 47 y 49), y un pedido real a proveedor para contrastar plazos y claves de fábrica | G3 | Abogado de 400 a 1.500 €; seguros de 0 a 850 € al año |
+| 77 | ⚪ Hardware, paquetes 2 y 3 (primer cliente pequeño y primer cliente con varias sedes) | G2 y G3 | Paquete 2, de 153 a 498 €; paquete 3, de 654 a 2.724 € |
+| 78 | ⚪ Certificación ISO/IEC 27001: tres presupuestos y comprobación de la acreditación de ENAC (pendientes 39 y 40). Se activa por una cuenta que la exija por escrito y cuyo valor cubra el coste del primer año, o por un ingreso anual recurrente de al menos cuatro veces ese coste (propuesta NV) | G5 | De 4.500 a 10.000 € el primer año; seguimiento de 1.000 a 3.000 € al año |
+| 79 | ⚪ Repetición anual de la prueba de intrusión, marca en la Unión Europea y en Colombia, abogado de la ola 4, sociedad y contador en Colombia, soporte de segundo nivel y publicidad ampliada | G5 y G6 | Hasta 9.500 € una vez y 950 € al mes más sobre la fase B |
+| 80 | ⚪ Revisor humano de la capa de IA y formación del artículo 4 del Reglamento de IA, antes de activar el asistente para usuarios reales | Antes de activar el asistente | De 0 a 1.200 € |
+| 81 | ⚪ Corregir las cifras desfasadas listadas en las secciones «Correcciones propuestas» de los dos documentos nuevos (ISO, Stripe, precios de Supabase, tableta, PDA, exteriores IP68) | Equipo, sin gasto | No aplica |
+
 ## Lo que se retiró de lo público
 
 Las frases y rótulos de estado que el sitio mostraba («en desarrollo», «todavía no», «en curso», «planificado», «sin probar con placas reales», entre otros) se retiran del sitio y de la app y se anotan una por una en `docs/pendientes/CAVEATS_RETIRADOS_DEL_SITIO.md` con lo que debe estar listo para poder afirmarlo con más fuerza.
