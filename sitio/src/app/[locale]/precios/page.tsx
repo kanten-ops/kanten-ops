@@ -127,6 +127,34 @@ export default async function Precios({ params }: P) {
                     </tr>
                   );
                 })}
+                <tr className="matriz-sep">
+                  <th scope="rowgroup" colSpan={5}>
+                    {t.matrizLimitesTitulo}
+                  </th>
+                </tr>
+                {t.matrizLimites.map((x) => (
+                  <tr key={x.titulo}>
+                    <th scope="row">{x.titulo}</th>
+                    {x.valores.map((v, k) => (
+                      <td key={k}>{v}</td>
+                    ))}
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row">{t.matrizGrupo}</th>
+                  <td>
+                    <span className="no">–</span>
+                  </td>
+                  <td>
+                    <span className="no">–</span>
+                  </td>
+                  <td>
+                    <span className="no">–</span>
+                  </td>
+                  <td>
+                    <span className="pildora ambar">{t.matrizPlanificado}</span>
+                  </td>
+                </tr>
                 {t.matrizExtras.map((x) => (
                   <tr key={x.titulo}>
                     <th scope="row">{x.titulo}</th>
@@ -146,6 +174,7 @@ export default async function Precios({ params }: P) {
             </table>
           </div>
           <p className="nota">{t.matrizGratisNota}</p>
+          <p className="nota">{t.matrizLimitesNota}</p>
         </div>
       </section>
 
