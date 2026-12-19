@@ -63,8 +63,9 @@ const DETALLES: Record<string, string> = {
   soporte_no_abierto: "La sesión de soporte no está abierta: caducó, la cerraron o no es tuya.",
   consentimiento_del_cliente: "La sesión de soporte la abre el administrador de la empresa, con segundo factor. La plataforma no se la abre a sí misma.",
   duracion_no_valida: "Una sesión de soporte dura de 1 a 8 horas.",
-  agente_no_valido: "Ese identificador no es el de un agente de soporte de la plataforma.",
+  agente_no_valido: "Ese agente ya no es un agente de soporte de la plataforma.",
   limite_sesiones: "La empresa ya abrió 20 sesiones de soporte en 24 horas. Espera antes de abrir otra.",
+  limite_cambios_agente: "Se cambió demasiadas veces tu registro de agente en la última hora. Espera un poco antes de otro cambio.",
 };
 export function mensajePlataforma(codigo: string | null, detalle: string | null, mensaje: string): string {
   if (detalle && DETALLES[detalle]) return DETALLES[detalle]!;
@@ -120,3 +121,15 @@ export const correoPlausible = (s: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]
 
 /** Paginación de la auditoría de plataforma: el servidor devuelve filas sueltas, de modo que hay otra página si la última vino llena. */
 export const hayMasFilas = (recibidas: number, tamano: number): boolean => recibidas >= tamano;
+
+// ---- Registro del agente de soporte --------------------------------------------------------------------------------------------------
+export const NOMBRE_AGENTE_MIN = 2;
+export const NOMBRE_AGENTE_MAX = 60;
+/** Los mismos caracteres que rechaza el servidor (plataforma.texto_limpio): controles, espacios raros y marcas invisibles. */
+const RARO = /[\u0000-\u001F\u007F-\u00A0\u00AD\u061C\u1680\u180E\u2000-\u200F\u2028-\u202F\u205F-\u206F\u3000\uFEFF\uFFF9-\uFFFB]/;
+/** Problema del nombre visible del agente, o null si vale. El servidor repite la comprobación. */
+export function validarNombreAgente(nombre: string): string | null {
+  const v = nombre.replace(/^ +| +$/g, "");
+  if (v.length < NOMBRE_AGENTE_MIN || v.length > NOMBRE_AGENTE_MAX || RARO.test(v)) return `El nombre visible debe tener de ${NOMBRE_AGENTE_MIN} a ${NOMBRE_AGENTE_MAX} caracteres, en una sola línea.`;
+  return null;
+}

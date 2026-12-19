@@ -60,3 +60,6 @@ select pg_temp.id('tenant-a'), m, true from unnest(array['base_conocimiento', 'a
 -- Saldo de vacaciones de Ana y de Luis: 22 días cada uno.
 select l4.apuntar(pg_temp.id('tenant-a'), w.worker_ref, w.sede_id, 'devengo', 'vacaciones', 22, null, null)
   from core.trabajador w where w.id in (pg_temp.id('t-ana'), pg_temp.id('t-luis'));
+
+-- Las personas con cuenta ya han leído la información sobre datos (ver lectura-informacion.sql).
+\ir lectura-informacion.sql

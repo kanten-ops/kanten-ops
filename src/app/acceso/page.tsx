@@ -13,6 +13,7 @@ import { aErrorApi } from "@/lib/api";
 import { destinoPorRol } from "@/lib/rutas";
 import { useSesion } from "@/lib/sesion";
 import { LogoTipo } from "@/componentes/marca/Logo";
+import CapaCorta from "@/componentes/privacidad/CapaCorta";
 
 function Marca() {
   return (
@@ -63,6 +64,8 @@ export default function Acceso() {
         {estado.fase === "segundo_factor" && cliente && estado.paso === "factor" ? (
           <SegundoFactor cliente={cliente} acceso={estado.acceso} onListo={() => void recargar()} onSalir={() => void cerrarSesion()} />
         ) : null}
+        {/* La información sobre datos está siempre a la vista en la pantalla de entrada, también cuando la persona aún no ha iniciado sesión. */}
+        {estado.fase === "sin_sesion" || estado.fase === "segundo_factor" || estado.fase === "error" ? <CapaCorta variante="acceso" /> : null}
         <EnlacePruebasMovil />
       </div>
     </main>

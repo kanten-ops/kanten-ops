@@ -151,7 +151,7 @@ export default function PrimerosPasos() {
         <Tarjeta id="invitar" hecho={paso("invitar").hecho} bloqueado={!paso("personas").hecho}>
           {paso("personas").hecho ? (
             <div className="pila">
-              <p className="suave">Cada persona recibe un código de 12 caracteres, crea su acceso con él y fichará desde su móvil. No paga nada: el cobro es por trabajador activo de tu cuenta.</p>
+              <p className="suave">Cada persona recibe un código de 12 caracteres, crea su acceso con él y fichará desde su móvil. No paga nada: el cobro es por trabajador activo de tu cuenta. Antes de su primer fichaje verá cómo se usan sus datos y podrá pedirte, desde la app, el acceso o la corrección de sus datos; esas solicitudes te llegan en Privacidad y derechos.</p>
               {sinCuenta.length === 0 ? <p className="suave">Todas las personas ya tienen cuenta o invitación vigente.</p> : (
                 <ul className="pila-s" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                   {sinCuenta.map((t) => (

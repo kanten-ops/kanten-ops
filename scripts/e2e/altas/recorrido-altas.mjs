@@ -139,6 +139,11 @@ try {
   await pm.getByLabel("Repite la contraseña").fill("Mi-clave-segura-2026");
   await pm.getByRole("button", { name: "Crear mi cuenta" }).click();
   await pm.waitForURL("**/app", { timeout: 20000 });
+  // Primer inicio de sesión: antes de nada se muestra «Cómo se usan tus datos». Es una lectura, no un consentimiento (scripts/e2e/recorrido-privacidad.mjs lo comprueba a fondo).
+  await pm.getByTestId("informacion-datos").waitFor();
+  ok((await pm.getByTestId("saludo").count()) === 0, "una persona nueva ve la información sobre sus datos antes de la app");
+  await foto(pm, "A10b_movil_informacion_datos");
+  await pm.getByTestId("confirmar-lectura").click();
   await pm.getByTestId("saludo").waitFor();
   await foto(pm, "A11_movil_cuenta_creada_inicio");
   ok(sql(`select count(*) from auth.users where email = '${correoNuevo}'`) === "1", "la cuenta existe");

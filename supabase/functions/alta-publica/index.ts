@@ -7,11 +7,11 @@ import 'npm:ws@8.18.3';
 //
 // Recorrido: la persona crea su acceso con supabase.auth.signUp (Auth le envía el correo de confirmación), lo confirma con el
 // enlace o el código de seis cifras, y con su sesión llama aquí (POST, Authorization: Bearer <token>) para crear su empresa.
-// Cuerpo: {nombre, tipo_cuenta: autonomo|equipo|empresa, identificador_fiscal, pais, acepta_tos: true}.
+// Cuerpo: {nombre, tipo_cuenta: autonomo|equipo|empresa, identificador_fiscal, pais, acepta_tos: true, acepta_encargo: true}.
 //
 // Con JWT de usuario (supabase/config.toml: verify_jwt = true) y además se verifica el token con Auth para leer
 // email_confirmed_at. Secretos del entorno de la función (los pone Supabase; nunca en el repositorio ni en el cliente):
-// SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY. Opcional: OPS_TOS_VERSION (versión de las condiciones que se registra al aceptarlas).
+// SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY. Opcionales: OPS_TOS_VERSION y OPS_ENCARGO_VERSION (versiones de las condiciones y del contrato de encargo que se registran al aceptarlos).
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { CABECERAS_CORS, manejarAltaPublica, type DependenciasAltaPublica } from '../_shared/alta_publica.ts';
@@ -20,6 +20,7 @@ const url = Deno.env.get('SUPABASE_URL') ?? '';
 const clave = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const admin = url && clave ? createClient(url, clave, { auth: { persistSession: false, autoRefreshToken: false }, db: { schema: 'api' } }) : null;
 const versionTos = Deno.env.get('OPS_TOS_VERSION') || 'borrador-1';
+const versionEncargo = Deno.env.get('OPS_ENCARGO_VERSION') || 'borrador-1';
 
 const json = (status: number, cuerpo: unknown) =>
   new Response(JSON.stringify(cuerpo), { status, headers: { ...CABECERAS_CORS, 'Content-Type': 'application/json' } });
@@ -39,6 +40,7 @@ Deno.serve(async (req) => {
   const dep: DependenciasAltaPublica = {
     origen,
     versionTos,
+    versionEncargo,
     rpc: async (nombre, args) => {
       const r = await admin.rpc(nombre, args);
       return { data: r.data, error: r.error ? { message: r.error.message } : null };

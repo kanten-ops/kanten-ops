@@ -82,6 +82,7 @@ export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
   { href: "/consola/sedes", texto: "Sedes y zonas", icono: "sede", grupo: "Ajustes", palabras: "centros ubicaciones geocerca" },
   { href: "/consola/acceso", texto: "Acceso y dispositivos", icono: "candado", grupo: "Ajustes", roles: GESTORES, palabras: "seguridad segundo factor totp llave dispositivos móvil aprobar niveles reautenticación" },
   { href: "/consola/grupo", texto: "Grupo de empresas", icono: "equipo", grupo: "Ajustes", atajo: "z", roles: ["admin_tenant"], palabras: "organización invitación invitar aceptar rechazar salir varias empresas consolidada agregada vista de grupo" },
+  { href: "/consola/privacidad", texto: "Privacidad y derechos", icono: "candado", grupo: "Ajustes", palabras: "rgpd datos personales protección de datos derechos acceso rectificación supresión solicitudes información lectura encargado responsable" },
   { href: "/consola/soporte", texto: "Soporte de OpskrOn", icono: "candado", grupo: "Ajustes", roles: ["admin_tenant"], palabras: "ayuda sesión de soporte abrir cerrar agente plataforma ticket consentimiento acceso" },
   { href: "/consola/galeria", texto: "Galería de componentes", icono: "libro", grupo: "Ajustes", atajo: "y", roles: ["admin_tenant"], palabras: "diseño componentes piezas widgets gráficos tablas ejemplos shadcn" },
   { href: "/facturacion", texto: "Facturación", icono: "tarjeta", grupo: "Ajustes", roles: ["admin_tenant"], palabras: "plan suscripción pagos módulos trabajadores precio instalación complementos gratis" },
@@ -95,7 +96,7 @@ export function entradasConsola(c: ContextoMenu): EntradaMenu[] {
 }
 
 /** Con pocas entradas el menú se enseña entero; con muchas, solo la sección activa. La persona puede plegar y desplegar el resto. */
-export const MAX_ENTRADAS_ABIERTO = 19;
+export const MAX_ENTRADAS_ABIERTO = 20;
 export const abiertoPorDefecto = (entradas: readonly EntradaMenu[]): boolean => entradas.length <= MAX_ENTRADAS_ABIERTO;
 
 export interface GrupoMenu { grupo: string; entradas: EntradaMenu[] }
@@ -173,6 +174,8 @@ export const GRUPOS_MAS_APP: readonly { grupo: string; destinos: readonly Destin
   { grupo: "Mi cuenta", destinos: [
     { href: "/app/cuenta", texto: "Cuenta", icono: "usuario" },
     { href: "/app/cuenta/dispositivos", texto: "Mis dispositivos", icono: "candado" },
+    { href: "/app/datos", texto: "Cómo se usan mis datos", icono: "libro" },
+    { href: "/app/cuenta/derechos", texto: "Mis derechos", icono: "usuario" },
   ] },
 ];
 

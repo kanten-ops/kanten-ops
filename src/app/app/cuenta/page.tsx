@@ -6,6 +6,7 @@ import CambiarRol from "@/componentes/altas/CambiarRol";
 import Aviso from "@/componentes/ui/Aviso";
 import EnlacePruebasMovil from "@/componentes/EnlacePruebasMovil";
 import { useApp } from "@/lib/app-trabajador";
+import { ENLACES } from "@/privacidad/textos";
 import { useSesionLista } from "@/lib/sesion";
 
 const ROL = { operario: "Operario", supervisor: "Supervisor", dispatcher: "Dispatcher", admin_tenant: "Administrador", superadmin: "Plataforma", admin_grupo: "Administrador de grupo" } as const;
@@ -47,6 +48,15 @@ export default function Cuenta() {
         <p data-testid="estado-cola">{conRed ? "Con conexión." : "Sin conexión."} Pendientes de envío: <strong>{contadores?.pendientes ?? 0}</strong> · Enviados: {contadores?.enviados ?? 0}</p>
         <button className="btn" onClick={() => void sincronizar(true)}>Enviar ahora</button>
         <button className="btn" onClick={descargar}>Descargar mi copia</button>
+      </section>
+      <section className="tarjeta pila" aria-labelledby="h-datos" data-testid="seccion-mis-datos">
+        <h2 id="h-datos">Mis datos y mis derechos</h2>
+        <p>Tu empresa es la responsable de los datos de tu trabajo. Aquí ves cómo se usan y puedes pedirle acceso, corrección o borrado.</p>
+        <div className="fila-envuelta">
+          <Link className="btn" href={ENLACES.misDatos} data-testid="ir-mis-datos">Cómo se usan mis datos</Link>
+          <Link className="btn" href={ENLACES.misDerechos} data-testid="ir-ejercer-derechos">Mis derechos</Link>
+          <a className="btn" href={ENLACES.politica} target="_blank" rel="noreferrer" data-testid="ir-politica">Política de privacidad</a>
+        </div>
       </section>
       <section className="tarjeta pila" aria-labelledby="h-acc">
         <h2 id="h-acc">Acceso</h2>

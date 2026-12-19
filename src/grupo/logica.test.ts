@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { detalleAuditoria, diasParaCaducar, detalleEmpresa, empresaEnFoco, esUuid, horasTexto, importe, frasePorConsulta, mensajeGrupo, ordenarPertenencias, paginasDe, periodoPorDefecto, puedeActuarComoEmpresa, puedeCrearGrupo, rangoDePagina, rotuloAccionGrupo, sumaPorTipo, textoVerificacion, totalesDeFilas, totalesGrupo, unirPorTipo, validarPeriodo } from "./logica.ts";
+import { detalleAuditoria, esCancelable, puedeVerInvitacionesAdministrador, diasParaCaducar, detalleEmpresa, empresaEnFoco, esUuid, horasTexto, importe, frasePorConsulta, mensajeGrupo, ordenarPertenencias, paginasDe, periodoPorDefecto, puedeActuarComoEmpresa, puedeCrearGrupo, rangoDePagina, rotuloAccionGrupo, sumaPorTipo, textoVerificacion, totalesDeFilas, totalesGrupo, unirPorTipo, validarPeriodo } from "./logica.ts";
 import type { FilaEmpresa, FilaFacturacion, ResumenEmpresa } from "./tipos.ts";
 
 const R = (o: Partial<ResumenEmpresa> & { tenant_id: string }): ResumenEmpresa => ({
@@ -167,4 +167,25 @@ test("los identificadores se validan como UUID y la empresa en foco se recupera"
   assert.equal(d.resumen?.tenant_id, "b");
   assert.equal(d.factura?.tenant_id, "b");
   assert.deepEqual(detalleEmpresa(null, [], []), { resumen: null, factura: null });
+});
+
+test("solo se cancela una invitación de administrador pendiente que trae su identificador", () => {
+  assert.equal(esCancelable({ estado: "invitado", invitacion_id: "i-1" }), true);
+  assert.equal(esCancelable({ estado: "invitado", invitacion_id: null }), false);
+  assert.equal(esCancelable({ estado: "activo", invitacion_id: null }), false, "un administrador activo se retira, no se cancela");
+  assert.equal(esCancelable({ estado: "activo", invitacion_id: "i-1" }), false);
+});
+
+test("las invitaciones de administrador se piden con segundo factor y no las pide el superadministrador", () => {
+  assert.equal(puedeVerInvitacionesAdministrador({ rol: "admin_grupo", mfa: true }), true, "la cuenta sin empresa con solo una invitación");
+  assert.equal(puedeVerInvitacionesAdministrador({ rol: "admin_tenant", mfa: true }), true);
+  assert.equal(puedeVerInvitacionesAdministrador({ rol: "admin_grupo", mfa: false }), false, "sin segundo factor la base contesta 42501: ni se intenta");
+  assert.equal(puedeVerInvitacionesAdministrador({ rol: "superadmin", mfa: true }), false);
+});
+
+test("la cancelación de una invitación de administrador y el consentimiento del administrador se rotulan en la auditoría", () => {
+  assert.equal(rotuloAccionGrupo("cancelar_invitacion_administrador"), "Se canceló la invitación a un administrador");
+  assert.equal(detalleAuditoria("anadir_administrador", { consentimiento: "grupo-v1", cuenta: "x" }), "Consentimiento grupo-v1");
+  assert.equal(detalleAuditoria("anadir_administrador", { cuenta: "x" }), "");
+  assert.match(mensajeGrupo("22023", "consentimiento_requerido", "x"), /texto de consentimiento/);
 });

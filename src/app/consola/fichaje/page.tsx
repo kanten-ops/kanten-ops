@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCargaDiferida } from "@/lib/efectos";
 import Aviso from "@/componentes/ui/Aviso";
+import ConsolaEtiquetasNfc from "@/componentes/fichaje/ConsolaEtiquetasNfc";
 import Mapa, { type Anillo, type ModoMapa } from "@/componentes/fichaje/Mapa";
 import { configFichaje, fichajesConEvidencia, fijarGeocerca, fijarPin, pinesDeSede, politicaFichaje, publicarPolitica, fotosVencidas } from "@/fichaje/api-fichaje";
 import { sha256Hex } from "@/fichaje/evidencia";
@@ -13,10 +14,10 @@ import { useDatosConsola } from "@/lib/datos-consola";
 import { useSesionLista } from "@/lib/sesion";
 import { configuracionSupabase } from "@/lib/supabase";
 
-type Pestana = "politica" | "geocerca" | "pin" | "fichajes";
+type Pestana = "politica" | "geocerca" | "pin" | "etiquetas" | "fichajes";
 const METODOS = ["sesion_app", "qr_dinamico", "pin_kiosco", "passkey", "nfc_sdm", "tarjeta_terminal"] as const;
 const CLAVES_SEDE = ["metodos_permitidos", "g_minimo", "qr_rotacion_s", "qr_usos_max", "foto_fichaje_pct", "foto_exigir", "firma_fichaje", "firma_exigir", "geocerca_precision_max_m"];
-const GRADOS = ["1 · Sesión o PIN", "2 · QR de la sede", "3 · Llave del teléfono", "4 · Llave con huella o rostro", "5 · Varios refuerzos"];
+const GRADOS = ["1 · Sesión o PIN", "2 · QR de la sede", "3 · Placa o tarjeta NFC, o llave del teléfono", "4 · Llave con huella o rostro, o NFC dentro de la zona", "5 · Varios refuerzos"];
 const MODOS = { off: "Sin control de ubicación", avisar: "Avisar si se ficha fuera", exigir: "Exigir estar dentro para fichar" } as const;
 
 export default function Fichaje() {
@@ -35,7 +36,7 @@ export default function Fichaje() {
         {sede ? <><a className="btn btn-s" href="/quiosco" target="_blank" rel="noreferrer">Abrir quiosco con PIN</a><a className="btn btn-s" href="/quiosco/qr" target="_blank" rel="noreferrer">Abrir pantalla del QR</a></> : null}
       </div>
       <div role="tablist" aria-label="Métodos de fichaje" className="fila-envuelta">
-        {([["fichajes", "Fichajes y evidencias"], ["politica", "Política de métodos"], ["geocerca", "Geocerca"], ["pin", "PIN y llaves"]] as const).map(([k, t]) => (
+        {([["fichajes", "Fichajes y evidencias"], ["politica", "Política de métodos"], ["geocerca", "Geocerca"], ["pin", "PIN y llaves"], ["etiquetas", "Placas y tarjetas NFC"]] as const).map(([k, t]) => (
           <button key={k} role="tab" aria-selected={pestana === k} className={`btn ${pestana === k ? "btn-primario" : ""}`} onClick={() => setPestana(k)} data-testid={`pestana-${k}`}>{t}</button>
         ))}
       </div>
@@ -45,6 +46,7 @@ export default function Fichaje() {
           {pestana === "politica" ? <Politica sedeId={sede.id} nombreSede={sede.nombre} esAdmin={esAdmin} /> : null}
           {pestana === "geocerca" ? <Geocerca key={sede.id} sedeId={sede.id} esAdmin={esAdmin} centroSede={sede.latitud !== null && sede.longitud !== null ? [sede.longitud, sede.latitud] : null} radioSede={sede.radio_geocerca_m} /> : null}
           {pestana === "pin" ? <Pines sedeId={sede.id} /> : null}
+          {pestana === "etiquetas" ? <ConsolaEtiquetasNfc key={sede.id} sedeId={sede.id} esAdmin={esAdmin} /> : null}
         </>
       )}
     </>
@@ -115,7 +117,7 @@ function Politica({ sedeId, nombreSede, esAdmin }: { sedeId: string; nombreSede:
                 </label>
               ))}
             </div>
-            <p className="suave pequeno">El QR dinámico y la llave del teléfono funcionan con conexión en el instante de fichar. El PIN y la sesión funcionan sin red. NFC y tarjeta entran por sus terminales registrados.</p>
+            <p className="suave pequeno">El QR dinámico y la llave del teléfono funcionan con conexión en el instante de fichar. El PIN, la sesión, la placa NFC y la tarjeta funcionan sin red: el servidor comprueba la etiqueta al recibir el fichaje. La placa se lee con el móvil de cada persona y la tarjeta con la tableta de la sede. Las etiquetas se registran en la pestaña de placas y tarjetas NFC.</p>
           </fieldset>
           <div className="rejilla-formulario">
             <label className="pila-s"><span className="etiqueta">Grado de garantía mínimo</span>

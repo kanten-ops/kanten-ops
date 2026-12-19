@@ -12,6 +12,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Aviso from "@/componentes/ui/Aviso";
 import { LogoTipo } from "@/componentes/marca/Logo";
+import CapaCorta from "@/componentes/privacidad/CapaCorta";
+import { ALTA_ACEPTACIONES as ACEPTA, ENLACES } from "@/privacidad/textos";
 import { miAcceso } from "@/acceso/api-acceso";
 import {
   codigoDeSeisCifras, correoValido, ERRORES_ALTA, ETIQUETA_IDENTIFICADOR, guardarIntencion, leerIntencion, leerIntencionGuardada, llamarAltaPublica,
@@ -24,8 +26,6 @@ import { configuracionSupabase } from "@/lib/supabase";
 import { useSesion } from "@/lib/sesion";
 
 type Paso = "cargando" | "cuenta" | "codigo" | "empresa" | "listo";
-
-const SITIO = (process.env.NEXT_PUBLIC_OPS_SITIO_URL ?? "").replace(/\/+$/, "");
 
 export default function PaginaAlta() {
   return (
@@ -111,6 +111,7 @@ function Alta() {
             <button className="btn btn-primario" type="button" onClick={() => router.replace("/acceso")}>Configurar mi segundo factor</button>
           </section>
         ) : null}
+        {paso === "cuenta" || paso === "codigo" || paso === "empresa" ? <CapaCorta variante="alta" /> : null}
         <p className="pequeno suave">
           ¿Ya tienes cuenta? <Link href="/acceso">Entrar</Link> · ¿Tu empresa te dio un código? <Link href="/acceso/invitacion">Usar mi código</Link>
         </p>
@@ -233,17 +234,19 @@ function FormularioEmpresa({ cliente, correo, onHecho }: { cliente: NonNullable<
   const [ident, setIdent] = useState("");
   const [pais, setPais] = useState("ES");
   const [tos, setTos] = useState(false);
+  const [encargo, setEncargo] = useState(false);
   const [fallo, setFallo] = useState("");
   const [ocupado, setOcupado] = useState(false);
 
   async function crear(e: FormEvent) {
     e.preventDefault();
     setFallo("");
-    const datos: DatosEmpresa = { nombre, tipo_cuenta: tipo, identificador_fiscal: ident, pais, acepta_tos: tos };
+    const datos: DatosEmpresa = { nombre, tipo_cuenta: tipo, identificador_fiscal: ident, pais, acepta_tos: tos, acepta_encargo: encargo };
     const p = problemaDeEmpresa(datos);
     if (p === "nombre") return setFallo(ERRORES_ALTA.nombre_no_valido!);
     if (p === "identificador") return setFallo(ERRORES_ALTA.identificador_no_valido!);
     if (p === "tos") return setFallo(ERRORES_ALTA.tos_sin_aceptar!);
+    if (p === "encargo") return setFallo(ERRORES_ALTA.encargo_sin_aceptar!);
     const cfg = configuracionSupabase();
     const { data } = await cliente.auth.getSession();
     if (!cfg || !data.session) return setFallo(ERRORES_ALTA.sin_sesion!);
@@ -286,9 +289,25 @@ function FormularioEmpresa({ cliente, correo, onHecho }: { cliente: NonNullable<
         </select>
       </div>
       <label className="fila" style={{ alignItems: "flex-start", gap: 10 }}>
-        <input type="checkbox" checked={tos} onChange={(e) => setTos(e.target.checked)} style={{ marginTop: 4 }} />
-        <span>He leído y acepto las <a href={`${SITIO}/es/legal/terminos`} target="_blank" rel="noreferrer">condiciones del servicio</a> y la <a href={`${SITIO}/es/legal/privacidad`} target="_blank" rel="noreferrer">política de privacidad</a>. Entiendo que quien gestiona a las personas de su equipo es mi empresa.</span>
+        <input type="checkbox" checked={tos} onChange={(e) => setTos(e.target.checked)} style={{ marginTop: 4 }} data-testid="acepta-tos" />
+        <span>
+          He leído y acepto las <a href={ENLACES.terminos} target="_blank" rel="noreferrer">condiciones del servicio</a> y la <a href={ENLACES.politica} target="_blank" rel="noreferrer">política de privacidad</a>.
+        </span>
       </label>
+      <label className="fila" style={{ alignItems: "flex-start", gap: 10 }}>
+        <input type="checkbox" checked={encargo} onChange={(e) => setEncargo(e.target.checked)} style={{ marginTop: 4 }} data-testid="acepta-encargo" />
+        <span>
+          Acepto el <a href={ENLACES.encargo} target="_blank" rel="noreferrer">contrato de encargo del tratamiento</a>: mi empresa es la responsable de los datos de sus personas trabajadoras y OpskrOn las trata por su cuenta.
+        </span>
+      </label>
+      <details data-testid="resumen-encargo">
+        <summary>{ACEPTA.resumenEncargoTitulo}</summary>
+        <ul className="pila-s pequeno" style={{ margin: "8px 0 0", paddingLeft: 20 }}>
+          {ACEPTA.resumenEncargo.map((l) => <li key={l}>{l}</li>)}
+        </ul>
+        <p className="pequeno suave">{ACEPTA.resumenEncargoNota}</p>
+      </details>
+      <p className="pequeno suave" style={{ margin: 0 }}>{ACEPTA.aclaracion}</p>
       {fallo ? <Aviso tipo="error">{fallo}</Aviso> : null}
       <button className="btn btn-primario" type="submit" disabled={ocupado}>{ocupado ? "Creando tu empresa…" : "Crear mi empresa"}</button>
     </form>

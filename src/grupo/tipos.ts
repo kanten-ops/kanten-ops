@@ -90,7 +90,11 @@ export interface OrganizacionGrupo {
 }
 
 /** api.grupo_administradores: cuentas activas y con invitación vigente. Sin correos ni nombres. */
-export interface AdministradorGrupo { cuenta: string; estado: "activo" | "invitado"; desde: string; caduca_en: string | null; soy_yo: boolean }
+export interface AdministradorGrupo {
+  cuenta: string; estado: "activo" | "invitado"; desde: string; caduca_en: string | null; soy_yo: boolean;
+  /** Solo en las filas «invitado»: lo que necesita api.grupo_cancelar_invitacion_administrador. */
+  invitacion_id: string | null;
+}
 
 /** api.grupo_auditoria: una fila de la cadena de auditoría del grupo. Los hashes llegan en hexadecimal. */
 export interface FilaAuditoriaGrupo {
@@ -108,8 +112,13 @@ export interface FilaAuditoriaGrupo {
 export interface VerificacionAuditoria { ok: boolean; filas_verificadas: number; primera_rota: number | null }
 export interface AuditoriaGrupo { verificacion: VerificacionAuditoria; total: number; filas: FilaAuditoriaGrupo[] }
 
-/** api.grupo_invitaciones_administrador: invitaciones para administrar un grupo dirigidas a la cuenta de quien pregunta. */
-export interface InvitacionAdministrador { invitacion_id: string; organizacion: string; invitada_en: string; caduca_en: string }
+/**
+ * api.grupo_invitaciones_administrador: invitaciones para administrar un grupo dirigidas a la cuenta de quien pregunta. Trae lo que el grupo
+ * verá de cada empresa y la versión del texto de consentimiento que api.grupo_aceptar_administrador exige. No nombra a ninguna empresa.
+ */
+export interface InvitacionAdministrador {
+  invitacion_id: string; organizacion: string; invitada_en: string; caduca_en: string; datos_compartidos: string[]; consentimiento_version: string;
+}
 
 /** api.grupo_perfil: perfil de una cuenta que administra un grupo, también la que no tiene empresa. */
 export interface RespuestaPerfilGrupo {
@@ -118,5 +127,9 @@ export interface RespuestaPerfilGrupo {
   mfa: boolean;
   tenant: { id: string | null; nombre: string };
   organizacion: { id: string; nombre: string } | null;
+  /** Falso para la cuenta que todavía solo tiene una invitación de administrador pendiente. */
+  es_administrador: boolean;
+  /** Invitaciones de administrador vigentes de la cuenta; 0 sin segundo factor (no se cuentan hasta que lo confirme). */
+  invitaciones_pendientes: number;
   tiene_empresa: boolean;
 }

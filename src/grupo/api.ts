@@ -28,6 +28,8 @@ export const grupoApi = {
   /** Invita a una cuenta: entra como administrador solo cuando ella acepta, con su segundo factor. */
   invitarAdministrador: (c: C, cuenta: string) => rpc<{ estado: string; invitacion_id: string }>(c, "grupo_anadir_administrador", { p_user: cuenta }),
   retirarAdministrador: (c: C, cuenta: string) => rpc<{ estado: string; filas: number }>(c, "grupo_retirar_administrador", { p_user: cuenta }),
+  /** Cancela una invitación de administrador pendiente (la que muestra api.grupo_administradores). Queda en la auditoría del grupo. */
+  cancelarInvitacionAdministrador: (c: C, invitacion: string) => rpc<{ estado: string; invitacion_id: string }>(c, "grupo_cancelar_invitacion_administrador", { p_invitacion: invitacion }),
   // Administrador de la empresa, con segundo factor
   crearOrganizacion: (c: C, nombre: string) => rpc<{ estado: string; organizacion_id: string; nombre: string }>(c, "grupo_crear_organizacion", { p_nombre: nombre }),
   invitaciones: (c: C) => rpc<InvitacionRecibida[]>(c, "grupo_invitaciones_recibidas"),
@@ -43,7 +45,9 @@ export const grupoApi = {
     rpc<ConsultaSobreEmpresa[]>(c, "grupo_consultas_sobre_mi_empresa", { p_limite: limite, p_desplazamiento: desplazamiento }),
   // Cuenta que acepta administrar un grupo (segundo factor)
   invitacionesAdministrador: (c: C) => rpc<InvitacionAdministrador[]>(c, "grupo_invitaciones_administrador"),
-  aceptarAdministrador: (c: C, invitacion: string) => rpc<{ estado: string }>(c, "grupo_aceptar_administrador", { p_invitacion: invitacion }),
+  /** Aceptar exige la versión vigente del texto de consentimiento, la que trae la propia invitación. */
+  aceptarAdministrador: (c: C, invitacion: string, consentimiento: string) =>
+    rpc<{ estado: string; consentimiento: string }>(c, "grupo_aceptar_administrador", { p_invitacion: invitacion, p_consentimiento: consentimiento }),
   rechazarAdministrador: (c: C, invitacion: string) => rpc<{ estado: string }>(c, "grupo_rechazar_administrador", { p_invitacion: invitacion }),
 };
 

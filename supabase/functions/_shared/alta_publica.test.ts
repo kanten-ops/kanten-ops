@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { manejarAltaPublica, identificadorValido, nombreValido, type DependenciasAltaPublica, type UsuarioVerificado } from './alta_publica.ts';
+import { manejarAltaPublica, identificadorValido, nombreValido, separarVersionAceptada, versionAceptada, type DependenciasAltaPublica, type UsuarioVerificado } from './alta_publica.ts';
 
 interface Llamada { nombre: string; args: Record<string, unknown> }
 
@@ -9,6 +9,7 @@ function dep(opts: { usuario?: UsuarioVerificado | null; respuesta?: unknown; er
   const d: DependenciasAltaPublica = {
     origen: '203.0.113.7',
     versionTos: 'borrador-test',
+    versionEncargo: 'encargo-test',
     usuario: async () => (opts.usuario === undefined ? { id: 'u-1', correo_verificado: true } : opts.usuario),
     rpc: async (nombre, args) => {
       llamadas.push({ nombre, args });
@@ -19,7 +20,7 @@ function dep(opts: { usuario?: UsuarioVerificado | null; respuesta?: unknown; er
   };
   return { d, llamadas };
 }
-const cuerpoBueno = { nombre: 'Mi Empresa', tipo_cuenta: 'empresa', identificador_fiscal: 'B12345674', pais: 'es', acepta_tos: true };
+const cuerpoBueno = { nombre: 'Mi Empresa', tipo_cuenta: 'empresa', identificador_fiscal: 'B12345674', pais: 'es', acepta_tos: true, acepta_encargo: true };
 
 test('sin token no se hace nada', async () => {
   const { d, llamadas } = dep();
@@ -51,7 +52,7 @@ test('alta correcta: el usuario sale del token, la versión de las condiciones l
   assert.equal(llamadas.length, 1);
   assert.equal(llamadas[0]!.nombre, 'alta_publica_crear');
   assert.deepEqual(llamadas[0]!.args, {
-    p_user: 'u-1', p_nombre: 'Mi Empresa', p_tipo: 'empresa', p_identificador: 'B12345674', p_pais: 'ES', p_version_tos: 'borrador-test', p_origen: '203.0.113.7',
+    p_user: 'u-1', p_nombre: 'Mi Empresa', p_tipo: 'empresa', p_identificador: 'B12345674', p_pais: 'ES', p_version_tos: 'borrador-test+encargo.encargo-test', p_origen: '203.0.113.7',
   });
   assert.ok(!JSON.stringify(llamadas[0]!.args).includes('otra-empresa'), 'el tenant_id del cuerpo no llega a la base');
 });
@@ -63,6 +64,29 @@ test('hay que aceptar las condiciones', async () => {
     assert.equal(r.status, 400);
     assert.equal(r.cuerpo.motivo, 'tos_sin_aceptar');
   }
+  assert.equal(llamadas.length, 0);
+});
+
+test('hay que aceptar también el contrato de encargo, aparte de las condiciones', async () => {
+  const { d, llamadas } = dep();
+  for (const acepta of [false, 'true', undefined, 1, null]) {
+    const r = await manejarAltaPublica('t', { ...cuerpoBueno, acepta_encargo: acepta }, d);
+    assert.equal(r.status, 400);
+    assert.equal(r.cuerpo.motivo, 'encargo_sin_aceptar');
+  }
+  assert.equal(llamadas.length, 0);
+});
+
+test('la versión que se anota junta las dos aceptaciones, la fija el servidor y cabe en la columna', async () => {
+  assert.equal(versionAceptada('borrador-1', 'borrador-1'), 'borrador-1+encargo.borrador-1');
+  assert.deepEqual(separarVersionAceptada('borrador-1+encargo.0.1'), { tos: 'borrador-1', encargo: '0.1' });
+  assert.deepEqual(separarVersionAceptada('borrador-1'), { tos: 'borrador-1', encargo: null }, 'una anotación antigua no trae encargo');
+  assert.equal(versionAceptada('a'.repeat(40), 'b'.repeat(40)), null, 'no se recorta: si no cabe, no se anota');
+  assert.equal(versionAceptada('', 'x'), null);
+  const { d, llamadas } = dep();
+  d.versionEncargo = 'e'.repeat(60);
+  const r = await manejarAltaPublica('t', cuerpoBueno, d);
+  assert.equal(r.status, 503, 'con una versión que no cabe el alta no sigue con una anotación recortada');
   assert.equal(llamadas.length, 0);
 });
 

@@ -64,9 +64,9 @@ test("los atajos son únicos y llevan a su entrada", () => {
 
 test("la app tiene cuatro destinos fijos y todo lo demás cuelga de «Más», filtrado por módulo", () => {
   const todo = masApp(TODOS).flatMap((g) => g.destinos.map((d) => d.href)).sort();
-  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/chat", "/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos", "/app/documentos", "/app/formularios", "/app/hojas", "/app/panel", "/app/rondas", "/app/tablon", "/app/tareas", "/app/visitas"]);
+  assert.deepEqual(todo, ["/app/activos", "/app/asistente", "/app/chat", "/app/conocimiento", "/app/cuenta", "/app/cuenta/derechos", "/app/cuenta/dispositivos", "/app/datos", "/app/documentos", "/app/formularios", "/app/hojas", "/app/panel", "/app/rondas", "/app/tablon", "/app/tareas", "/app/visitas"]);
   const basico = masApp([]).flatMap((g) => g.destinos.map((d) => d.href)).sort();
-  assert.deepEqual(basico, ["/app/conocimiento", "/app/cuenta", "/app/cuenta/dispositivos", "/app/panel"]);
+  assert.deepEqual(basico, ["/app/conocimiento", "/app/cuenta", "/app/cuenta/derechos", "/app/cuenta/dispositivos", "/app/datos", "/app/panel"]);
   assert.ok(!masApp([]).some((g) => g.grupo === "Documentos" || g.grupo === "Operaciones" || g.grupo === "Equipo"));
 });
 
@@ -200,4 +200,15 @@ test("al dispatcher no se le ofrecen pantallas que la base le niega: contadores,
     const v = hrefs(entradasConsola({ rol, modulos: [] }));
     for (const h of ["/consola/contadores", "/consola/ausencias", "/consola/solicitudes"]) assert.ok(v.includes(h), `${rol} pierde ${h}`);
   }
+});
+
+test("Privacidad y derechos está en los ajustes de la consola para todos los roles y «Cómo se usan mis datos» y «Mis derechos» cuelgan de Mi cuenta en la app", () => {
+  for (const rol of ["admin_tenant", "supervisor", "dispatcher"] as const) {
+    const e = entradasConsola({ rol, modulos: [] }).find((x) => x.href === "/consola/privacidad");
+    assert.equal(e?.grupo, "Ajustes", rol);
+  }
+  const cuenta = masApp([]).find((g) => g.grupo === "Mi cuenta")!;
+  assert.deepEqual(cuenta.destinos.map((d) => d.href), ["/app/cuenta", "/app/cuenta/dispositivos", "/app/datos", "/app/cuenta/derechos"]);
+  assert.equal(enMasApp("/app/datos", []), true);
+  assert.equal(enMasApp("/app/cuenta/derechos", []), true);
 });

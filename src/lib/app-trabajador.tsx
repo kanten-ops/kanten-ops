@@ -40,6 +40,8 @@ export interface OpcionesFichaje {
   metodo?: MetodoFichaje;
   eventId?: string;
   qrCanje?: string;
+  /** Mensaje de la placa NFC leída («PICCData:MAC»): va dentro del evento y lo verifica el servidor al sincronizar. */
+  sdm?: string;
   passkeyPrueba?: { id: string; verificacionUsuario: boolean };
   foto?: { base64: string; sha256: string; bytes: number } | null;
   firma?: { base64: string; sha256: string; bytes: number } | null;
@@ -392,6 +394,7 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
         event_type: tipo,
         declared_metodo: metodo,
         declared_g_level: nivel,
+        ...(opciones.sdm ? { sdm: opciones.sdm } : {}),
       }, tipo === "entrada" || tipo === "salida" ? turnoRef : null, evidencia, eventId);
       if (tipo === "entrada" || tipo === "salida") setTurnoActivo(tipo === "entrada" ? turnoRef : null);
       if (tipo === "pausa_inicio" && opciones.pausa) {

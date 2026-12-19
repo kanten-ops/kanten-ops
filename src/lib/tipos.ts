@@ -3,7 +3,8 @@
 
 /**
  * «admin_grupo» es la cuenta que solo administra un grupo de empresas: no tiene rol en ninguna empresa, su token no lleva empresa ni rol y
- * su perfil sale de api.grupo_perfil. Solo entra en la zona /grupo.
+ * su perfil sale de api.grupo_perfil. Solo entra en la zona /grupo. También lo tiene la cuenta sin empresa que todavía solo tiene una
+ * invitación de administrador pendiente: entra para verla y aceptarla o rechazarla, y sin organización no ve nada más.
  */
 export type Rol = "operario" | "supervisor" | "dispatcher" | "admin_tenant" | "superadmin" | "admin_grupo";
 

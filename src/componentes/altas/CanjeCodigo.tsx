@@ -11,6 +11,7 @@ import { aErrorApi } from "@/lib/api";
 import { configuracionSupabase } from "@/lib/supabase";
 import { useSesion } from "@/lib/sesion";
 import { LogoTipo } from "@/componentes/marca/Logo";
+import CapaCorta from "@/componentes/privacidad/CapaCorta";
 
 function Marca() {
   return (
@@ -118,6 +119,7 @@ export function CanjearInvitacion({ codigoInicial }: { codigoInicial: string }) 
             <button className="btn btn-primario" type="submit" disabled={ocupado}>{ocupado ? "Creando…" : "Crear mi cuenta"}</button>
           </form>
         )}
+        {!hecho ? <CapaCorta variante="invitacion" /> : null}
       </div>
     </main>
   );

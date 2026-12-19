@@ -56,11 +56,11 @@ select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.prona
             where n.nspname = 'api' and p.proname like 'grupo\_%' and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('public', p.oid, 'execute'))),
   0::bigint, 'anon y public no ejecutan ningún envoltorio de la API de grupo');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-            where n.nspname = 'grupo' and has_function_privilege('authenticated', p.oid, 'execute')), 26::bigint,
-  'authenticated ejecuta veintiséis funciones de grupo: las de cliente, las dos que usan las políticas y las seis de 20270117 (estado, organización, administradores, auditoría, consultas y perfil)');
+            where n.nspname = 'grupo' and has_function_privilege('authenticated', p.oid, 'execute')), 27::bigint,
+  'authenticated ejecuta veintisiete funciones de grupo: las de cliente, las dos que usan las políticas, las seis de 20270117 (estado, organización, administradores, auditoría, consultas y perfil) y cancelar_invitacion_administrador de 20270118');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-            where n.nspname = 'api' and p.proname like 'grupo\_%' and has_function_privilege('authenticated', p.oid, 'execute')), 24::bigint,
-  'y veinticuatro envoltorios en la API');
+            where n.nspname = 'api' and p.proname like 'grupo\_%' and has_function_privilege('authenticated', p.oid, 'execute')), 25::bigint,
+  'y veinticinco envoltorios en la API');
 -- Ninguna función de cliente recibe una organización, salvo la comprobación que usan las políticas (es_admin_de), que solo contesta si la
 -- cuenta de la sesión administra esa organización. Solo invitar_empresa recibe un tenant, y es la empresa a la que se invita.
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
@@ -121,11 +121,11 @@ select throws_ok(format('select api.grupo_anadir_administrador(%L)', tests.id('u
 select throws_ok(format('select api.grupo_anadir_administrador(%L)', tests.id('user-superadmin')), '22023', null, 'un superadministrador de plataforma no puede ser administrador de grupo');
 select throws_ok(format('select api.grupo_anadir_administrador(%L)', gen_random_uuid()), '22023', null, 'una cuenta que no existe se rechaza');
 select tests.actuar_grupo('ga1');
-select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador())) ->> 'estado', 'administrador', 'ga1 acepta y pasa a ser administrador');
+select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador()), 'grupo-v1') ->> 'estado', 'administrador', 'ga1 acepta y pasa a ser administrador');
 select tests.actuar('admin_tenant', 'c');
 select is(api.grupo_anadir_administrador(tests.id('user-ga2')) ->> 'estado', 'invitada', 'C invita a ga2 al Grupo Dos');
 select tests.actuar_grupo('ga2');
-select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador())) ->> 'estado', 'administrador', 'ga2 acepta');
+select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador()), 'grupo-v1') ->> 'estado', 'administrador', 'ga2 acepta');
 select tests.actuar('admin_tenant', 'c');
 select throws_ok(format('select api.grupo_anadir_administrador(%L)', tests.id('user-ga1')), '22023', null, 'ga1 ya administra el Grupo Uno y no se le invita al Dos, con el mismo error que si no existiera');
 
@@ -505,7 +505,7 @@ select tests.actuar_grupo('ga1');
 select throws_ok(format('select api.grupo_retirar_administrador(%L)', tests.id('user-libre')), '22023', null, 'no se retira a quien no es administrador');
 select is(api.grupo_anadir_administrador(tests.id('user-ga1b')) ->> 'estado', 'invitada', 'ga1 invita a ga1b');
 select tests.actuar_grupo('ga1b');
-select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador())) ->> 'estado', 'administrador', 'ga1b acepta');
+select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador()), 'grupo-v1') ->> 'estado', 'administrador', 'ga1b acepta');
 select tests.actuar_grupo('ga1');
 select is((select count(*) from grupo.administrador), 3::bigint, 'el Grupo Uno tiene tres administradores');
 select is(api.grupo_retirar_administrador(tests.id('user-ga1b')) ->> 'estado', 'retirado', 'ga1 retira a ga1b');

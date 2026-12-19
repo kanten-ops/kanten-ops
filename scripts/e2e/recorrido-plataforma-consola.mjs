@@ -5,7 +5,8 @@
 // rechaza, la búsqueda de cuenta por correo rellena el alta sin enseñar datos de la cuenta, la lista da el plan y el estado de todas las
 // empresas, el administrador de una empresa abre una sesión de soporte (con segundo factor, motivo y ticket) y la plataforma ve su
 // resumen y la cierra, la auditoría registra todo eso, y la consola de una empresa sigue cerrada para la plataforma sin una sesión
-// de soporte. El alta deja filas en tablas de solo inserción: para repetirlo hay que volver a levantar el entorno.
+// de soporte. Desde 20270118000100 la empresa elige al agente en una lista (nombre visible e identificador) que el agente alimenta
+// registrándose en su pantalla, y sus sesiones se listan desde el servidor, abiertas y cerradas y paginadas, sin recordar nada en el navegador. El alta deja filas en tablas de solo inserción: para repetirlo hay que volver a levantar el entorno.
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -115,7 +116,13 @@ try {
   await p.getByTestId("sin-sesiones").waitFor({ timeout: 30000 });
   ok(true, "Soporte: sin sesiones abiertas por ninguna empresa, lo dice");
   const AGENTE = await p.getByTestId("id-agente").innerText();
-  ok(AGENTE === SUPER_ID, "Soporte: enseña el identificador del agente para dárselo a la empresa");
+  ok(AGENTE === SUPER_ID, "Soporte: enseña el identificador del agente");
+  await p.getByTestId("estado-registro-agente").waitFor({ timeout: 30000 });
+  ok((await p.getByTestId("estado-registro-agente").innerText()).includes("Todavía no estás registrado"), "Soporte: sin registro, el agente lo ve y sabe que ninguna empresa puede elegirlo");
+  await p.getByLabel("Nombre visible para las empresas").fill("M");
+  await p.getByTestId("guardar-agente").click();
+  await p.getByRole("alert").filter({ hasText: "El nombre visible debe tener" }).waitFor({ timeout: 30000 });
+  ok(sql("select count(*) from plataforma.agente_soporte") === "0", "Soporte: un nombre demasiado corto no se registra");
   await foto(p, "03_soporte_sin_sesiones");
   const ce = await nav.newContext({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 2, locale: "es-ES", timezoneId: "Europe/Madrid", reducedMotion: "reduce" });
   const e = await ce.newPage();
@@ -125,20 +132,41 @@ try {
   await e.getByTestId("abrir-sesion-enviar").click();
   ok((await e.getByRole("alert").count()) >= 3, "Soporte (empresa): un formulario vacío señala lo que falta y no abre nada");
   ok(sql("select count(*) from core.sesion_soporte") === "0", "Soporte (empresa): no se abrió ninguna sesión con el formulario vacío");
-  await e.getByLabel("Identificador del agente de soporte").fill(CUENTA_2);
+  // Sin ningún agente registrado, la empresa no tiene a quién elegir y no hay un campo donde escribir un identificador.
+  await e.getByTestId("sin-agentes").waitFor({ timeout: 30000 });
+  ok((await e.getByLabel("Agente de soporte").locator("option").count()) === 1 && (await e.getByLabel("Identificador del agente de soporte").count()) === 0, "Soporte (empresa): sin agentes registrados no se ofrece ninguno y no se escribe un identificador");
+  await foto(e, "03a0_empresa_sin_agentes");
+  // El agente se registra con su nombre visible en su pantalla; la empresa lo ve en la lista sin ningún dato más.
+  await p.getByLabel("Nombre visible para las empresas").fill("Marta Soporte (ejemplo)");
+  await p.getByTestId("guardar-agente").click();
+  await p.getByText("Registro guardado. Las empresas te ven").waitFor({ timeout: 30000 });
+  ok(sql(`select count(*) from plataforma.agente_soporte where user_id = '${SUPER_ID}' and nombre_visible = 'Marta Soporte (ejemplo)' and disponible`) === "1", "Soporte: el registro del agente queda en una tabla de solo inserción");
+  await foto(p, "03_soporte_registro_agente");
+  await e.reload();
+  await e.getByTestId("abrir-sesion-soporte").waitFor({ timeout: 30000 });
+  await e.getByLabel("Agente de soporte").locator("option", { hasText: "Marta Soporte (ejemplo)" }).waitFor({ state: "attached", timeout: 30000 });
+  ok((await e.getByLabel("Agente de soporte").locator("option").count()) === 2, "Soporte (empresa): la lista ofrece solo al agente registrado");
+  ok(!(await e.getByLabel("Agente de soporte").innerText()).includes("@"), "Soporte (empresa): la lista no enseña correos, solo el nombre visible");
+  await e.getByLabel("Agente de soporte").selectOption({ label: "Marta Soporte (ejemplo)" });
   await e.getByLabel("Ticket").fill("SOP-E2E-1");
   await e.getByLabel("Motivo").fill("Revisar una importación de personas que falló");
-  await e.getByTestId("abrir-sesion-enviar").click();
-  await e.getByText(/Ese identificador no es el de un agente de soporte/).waitFor({ timeout: 30000 });
-  ok(sql("select count(*) from core.sesion_soporte") === "0", "Soporte (empresa): un agente que no es de la plataforma se rechaza");
-  await e.getByLabel("Identificador del agente de soporte").fill(AGENTE);
   await e.getByLabel("Duración").selectOption("3");
   await e.getByTestId("abrir-sesion-enviar").click();
   await e.getByTestId("aviso-soporte").waitFor({ timeout: 30000 });
   ok(sql("select count(*) from core.sesion_soporte where ticket = 'SOP-E2E-1' and fin - inicio = interval '3 hours'") === "1", "Soporte (empresa): la sesión se abre con el ticket, el motivo y la duración elegida");
   ok(sql("select count(*) from ledger.auditoria_admin where accion = 'soporte.abrir'") === "1", "Soporte (empresa): la apertura queda en la cadena de auditoría de la empresa");
   ok(await e.getByTestId("sesion-abierta").first().getAttribute("data-estado") === "abierta", "Soporte (empresa): la sesión aparece abierta con su botón de cerrar");
+  ok((await e.getByTestId("agente-de-la-sesion").first().innerText()).includes("Marta Soporte (ejemplo)"), "Soporte (empresa): la sesión dice con qué agente se abrió");
   await foto(e, "03a_empresa_sesion_abierta");
+  // Las sesiones salen del servidor y no del navegador: otro navegador, sin nada guardado, las ve igual.
+  const ce2 = await nav.newContext({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 2, locale: "es-ES", timezoneId: "Europe/Madrid", reducedMotion: "reduce" });
+  const e2 = await ce2.newPage();
+  await entrarEmpresa(e2, "admin@talleres.test");
+  await e2.goto(`${BASE}/consola/soporte`);
+  await e2.getByTestId("sesion-abierta").first().waitFor({ timeout: 30000 });
+  ok((await e2.getByTestId("sesion-abierta").first().getAttribute("data-estado")) === "abierta" && (await e2.getByTestId("sesion-abierta").first().innerText()).includes("SOP-E2E-1"), "Soporte (empresa): desde otro navegador la sesión abierta también está en la lista");
+  ok((await e.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("ops.soporte")))).length === 0, "Soporte (empresa): la pantalla no guarda sesiones en el navegador");
+  await ce2.close();
   await p.reload();
   await p.getByTestId("sesion-soporte").first().waitFor({ timeout: 30000 });
   ok((await p.getByTestId("sesion-soporte").first().getAttribute("data-estado")) === "abierta", "Soporte: la plataforma ve la sesión abierta por la empresa");
@@ -152,10 +180,26 @@ try {
   await e.getByTestId("cerrar-sesion").click();
   await e.getByText("Sesión cerrada. La plataforma ya no ve los datos de tu empresa.").waitFor({ timeout: 30000 });
   ok(sql("select count(*) from core.sesion_soporte_cierre") === "1", "Soporte (empresa): cerrar la sesión deja su cierre registrado");
+  ok((await e.getByTestId("sesion-abierta").first().getAttribute("data-estado")) === "cerrada" && (await e.getByTestId("sesion-abierta").first().innerText()).includes("cerrada por la empresa"), "Soporte (empresa): la lista dice que la sesión está cerrada y quién la cerró");
   await foto(e, "03b_empresa_sesion_cerrada");
   await p.reload();
   await p.getByTestId("sesion-soporte").first().waitFor({ timeout: 30000 });
   ok((await p.getByTestId("sesion-soporte").first().getAttribute("data-estado")) === "cerrada" && await p.getByTestId("ver-resumen-soporte").isDisabled(), "Soporte: con la sesión cerrada, la plataforma ya no puede pedir el resumen");
+  // Paginación: con más de diez sesiones la lista se reparte en páginas y solo se pueden pedir las abiertas.
+  sql(`set session_replication_role = replica; insert into core.sesion_soporte (tenant_id, agente, ticket, motivo, consentimiento_por, inicio, consentimiento_en, fin)
+         select t.id, '${SUPER_ID}', 'SOP-HIST-' || g, 'Sesión histórica de relleno para probar la paginación', u.id, now() - make_interval(mins => 300 + g * 10), now() - make_interval(mins => 300 + g * 10), now() - make_interval(mins => 240 + g * 10)
+           from generate_series(1, 12) g, core.tenant t, auth.users u where t.nombre like 'Talleres Norte%' and u.email = 'admin@talleres.test'`);
+  await e.reload();
+  await e.getByTestId("sesiones-rango").waitFor({ timeout: 30000 });
+  ok(/Página 1 de 2 · 13 sesiones/.test(await e.getByTestId("sesiones-rango").innerText()) && (await e.getByTestId("sesion-abierta").count()) === 10, "Soporte (empresa): con 13 sesiones, la primera página trae diez y dice «Página 1 de 2»");
+  ok(await e.getByTestId("sesiones-anterior").isDisabled(), "Soporte (empresa): en la primera página no se puede retroceder");
+  await e.getByTestId("sesiones-siguiente").click();
+  await e.getByText(/Página 2 de 2/).waitFor({ timeout: 30000 });
+  ok((await e.getByTestId("sesion-abierta").count()) === 3 && await e.getByTestId("sesiones-siguiente").isDisabled(), "Soporte (empresa): la segunda página trae las tres restantes y no hay una tercera");
+  await foto(e, "03c_empresa_sesiones_paginadas");
+  await e.getByLabel("Mostrar solo las sesiones abiertas").click();
+  await e.getByTestId("sin-sesiones-abiertas").waitFor({ timeout: 30000 });
+  ok(true, "Soporte (empresa): «solo abiertas» dice que no hay ninguna tras cerrar la suya");
   await ce.close();
 
   // 3b. Auditoría: lo anterior queda registrado

@@ -20,13 +20,14 @@ import { useSesionLista } from "@/lib/sesion";
 import { grupoApi, sondearOrganizacion } from "@/grupo/api";
 import { UMBRAL_PRIVACIDAD, diasParaCaducar, frasePorConsulta, mensajeGrupo, puedeActuarComoEmpresa, puedeCrearGrupo } from "@/grupo/logica";
 import type { ConsultaSobreEmpresa, EstadoGrupoEmpresa, InvitacionAdministrador, InvitacionRecibida } from "@/grupo/tipos";
+import InvitacionesAdministrador from "./InvitacionesAdministrador";
 import { Confirmar, MensajesOperacion, TACTIL, useOperacion } from "./comun";
 
 interface Datos {
   invitaciones: InvitacionRecibida[]; estado: EstadoGrupoEmpresa; administraGrupo: boolean;
   invitacionesAdmin: InvitacionAdministrador[]; consultas: ConsultaSobreEmpresa[]; hayMasConsultas: boolean;
 }
-type Accion = { tipo: "aceptar" | "rechazar"; inv: InvitacionRecibida } | { tipo: "salir" } | { tipo: "crear" } | { tipo: "admin_aceptar" | "admin_rechazar"; inv: InvitacionAdministrador } | null;
+type Accion = { tipo: "aceptar" | "rechazar"; inv: InvitacionRecibida } | { tipo: "salir" } | { tipo: "crear" } | null;
 /** Consultas que se piden cada vez: el servidor admite hasta 200. */
 const CONSULTAS_POR_PAGINA = 20;
 
@@ -73,15 +74,11 @@ export default function PaginaGrupoEmpresa() {
         switch (a.tipo) {
           case "aceptar": return grupoApi.aceptar(cliente, a.inv.pertenencia_id, a.inv.consentimiento_version);
           case "rechazar": return grupoApi.rechazar(cliente, a.inv.pertenencia_id);
-          case "admin_aceptar": return grupoApi.aceptarAdministrador(cliente, a.inv.invitacion_id);
-          case "admin_rechazar": return grupoApi.rechazarAdministrador(cliente, a.inv.invitacion_id);
           default: return grupoApi.salir(cliente);
         }
       },
       a.tipo === "aceptar" ? "Tu empresa ya forma parte del grupo."
         : a.tipo === "rechazar" ? "Invitación rechazada. El grupo no puede volver a invitarte en 30 días."
-        : a.tipo === "admin_aceptar" ? "Ya administras ese grupo. Ábrelo desde el botón de esta pantalla."
-        : a.tipo === "admin_rechazar" ? "Invitación rechazada."
         : "Tu empresa ha salido del grupo. El grupo ya no ve sus datos.",
     );
     if (hecho) { setAccion(null); await cargar(); }
@@ -172,28 +169,7 @@ export default function PaginaGrupoEmpresa() {
             </Card>
           ) : null}
 
-          {datos.invitacionesAdmin.length > 0 ? (
-            <Card data-testid="invitaciones-administrador">
-              <CardHeader>
-                <CardTitle>Invitaciones para administrar un grupo</CardTitle>
-                <CardDescription>Aceptarla te hace administrador de ese grupo con tu cuenta y tu segundo factor. Una cuenta administra un solo grupo.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                  {datos.invitacionesAdmin.map((i) => (
-                    <li key={i.invitacion_id} className="flex flex-wrap items-center gap-3 rounded-lg border p-3" data-testid="invitacion-administrador">
-                      <div className="mr-auto flex flex-col gap-0.5">
-                        <strong>{i.organizacion}</strong>
-                        <span className="text-[13px] text-muted-foreground">Recibida el {fecha(i.invitada_en)} · caduca el {fecha(i.caduca_en)}</span>
-                      </div>
-                      <Button className={TACTIL} onClick={() => abrir({ tipo: "admin_aceptar", inv: i })} data-testid="aceptar-administrador">Aceptar</Button>
-                      <Button variant="outline" className={TACTIL} onClick={() => abrir({ tipo: "admin_rechazar", inv: i })} data-testid="rechazar-administrador">Rechazar</Button>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ) : null}
+          <InvitacionesAdministrador invitaciones={datos.invitacionesAdmin} onCambio={cargar} />
 
           <Card data-testid="consultas-del-grupo">
             <CardHeader>
@@ -261,14 +237,6 @@ export default function PaginaGrupoEmpresa() {
       {accion?.tipo === "rechazar" ? (
         <Confirmar titulo={`Rechazar la invitación de ${accion.inv.organizacion}`} descripcion="El grupo no podrá volver a invitar a tu empresa durante 30 días."
           textoAccion="Rechazar invitación" peligro ocupado={op.ocupado} error={op.error} onConfirmar={() => void confirmar()} onCerrar={cerrar} />
-      ) : null}
-      {accion?.tipo === "admin_aceptar" ? (
-        <Confirmar titulo={`Administrar ${accion.inv.organizacion}`} descripcion="Pasarás a ver las cifras agregadas de ese grupo, con tu segundo factor. Los datos de personas no se ven nunca."
-          textoAccion="Aceptar y administrar" ocupado={op.ocupado} error={op.error} onConfirmar={() => void confirmar()} onCerrar={cerrar} />
-      ) : null}
-      {accion?.tipo === "admin_rechazar" ? (
-        <Confirmar titulo={`Rechazar la invitación de ${accion.inv.organizacion}`} descripcion="No pasarás a administrar ese grupo. Puede invitarte otra vez."
-          textoAccion="Rechazar" peligro ocupado={op.ocupado} error={op.error} onConfirmar={() => void confirmar()} onCerrar={cerrar} />
       ) : null}
       {accion?.tipo === "salir" ? (
         <Confirmar titulo="Salir del grupo" descripcion="El grupo dejará de ver las cifras de tu empresa en este mismo momento. Para volver a entrar necesitarás una invitación nueva."

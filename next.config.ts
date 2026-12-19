@@ -40,7 +40,7 @@ function configuracionPwa() {
     reloadOnOnline: false,
     // Las pantallas de la app del trabajador se guardan al instalar el service worker: así se abre la
     // app sin red aunque la persona solo las haya visitado navegando dentro de la propia app.
-    additionalPrecacheEntries: ["/~offline", "/acceso", "/app", "/app/planificacion", "/app/fichaje", "/app/solicitudes", "/app/intercambios", "/app/cuenta"]
+    additionalPrecacheEntries: ["/~offline", "/acceso", "/app", "/app/planificacion", "/app/fichaje", "/app/solicitudes", "/app/intercambios", "/app/cuenta", "/app/datos", "/privacidad"]
       .map((url) => ({ url, revision: randomUUID() })),
   });
   const nextConfig: NextConfig = {

@@ -115,3 +115,28 @@ test("los errores de soporte se explican en castellano", () => {
   assert.match(mensajePlataforma("P0001", "limite_busquedas", "x"), /demasiadas búsquedas/);
   assert.match(mensajePlataforma("22023", "duracion_no_valida", "x"), /1 a 8 horas/);
 });
+
+test("el nombre visible del agente es de 2 a 60 caracteres y de una sola línea", async () => {
+  const { validarNombreAgente, mensajePlataforma } = await import("./logica.ts");
+  assert.equal(validarNombreAgente("Marta Soporte"), null);
+  assert.equal(validarNombreAgente("  Ma  "), null, "los espacios de los bordes no cuentan");
+  assert.notEqual(validarNombreAgente("M"), null);
+  assert.notEqual(validarNombreAgente(" M "), null);
+  assert.equal(validarNombreAgente("x".repeat(60)), null);
+  assert.notEqual(validarNombreAgente("x".repeat(61)), null);
+  assert.notEqual(validarNombreAgente("Marta\nSoporte"), null, "el servidor rechaza los saltos de línea");
+  assert.notEqual(validarNombreAgente("Marta\u202eSoporte"), null, "y los caracteres de dirección");
+  assert.match(mensajePlataforma("P0001", "limite_cambios_agente", "x"), /registro de agente/);
+});
+
+test("registrar al agente llama a las funciones del servidor sin enviar la cuenta: sale del token", async () => {
+  const { superadminApi } = await import("./api.ts");
+  const llamadas: { fn: string; args: Record<string, unknown> }[] = [];
+  const c = { rpc: async (fn: string, args: Record<string, unknown>) => { llamadas.push({ fn, args }); return { data: null, error: null }; } } as never;
+  await superadminApi.agenteActual(c);
+  await superadminApi.registrarAgente(c, "  Marta Soporte ", false);
+  assert.deepEqual(llamadas, [
+    { fn: "plataforma_agente_actual", args: {} },
+    { fn: "plataforma_agente_registrar", args: { p_nombre: "Marta Soporte", p_disponible: false } },
+  ]);
+});

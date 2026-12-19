@@ -102,3 +102,21 @@ test("M5: el mensaje de placa (sdm) se admite con el formato cerrado de la últi
   assert.throws(() => componerContenido(datosEvento({ declared_metodo: "nfc_sdm" }), aparato), ErrorEventoInvalido, "nfc_sdm sin mensaje");
   assert.throws(() => componerContenido(datosEvento({ sdm }), aparato), ErrorEventoInvalido, "mensaje con otro método");
 });
+
+test("la tarjeta personal (tarjeta_terminal) lleva su mensaje igual que la placa, y sin él no vale", () => {
+  const aparato = {
+    event_id: uuidV7(),
+    device_id: uuidV4(),
+    device_seq: 1,
+    device_prev_hash: "0".repeat(64),
+    boot_id: uuidV4(),
+    t_mono: 1,
+    t_wall: "2026-12-01T09:00:00.000Z",
+  };
+  const sdm = `${"ab".repeat(16)}:${"cd".repeat(8)}`;
+  const texto = componerContenido(datosEvento({ declared_metodo: "tarjeta_terminal", declared_g_level: 3, sdm }), aparato);
+  assert.equal(JSON.parse(texto).sdm, sdm);
+  assert.equal(JSON.parse(texto).declared_metodo, "tarjeta_terminal");
+  assert.throws(() => componerContenido(datosEvento({ declared_metodo: "tarjeta_terminal" }), aparato), ErrorEventoInvalido, "tarjeta sin mensaje");
+  assert.throws(() => componerContenido(datosEvento({ declared_metodo: "pin_kiosco", sdm }), aparato), ErrorEventoInvalido, "mensaje con el PIN");
+});

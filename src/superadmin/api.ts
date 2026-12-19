@@ -3,7 +3,7 @@
 // ofrece el servidor desde la migración 20270117000100; si una falta, el error se muestra tal cual en lugar de simular datos.
 import { llamar } from "../lib/api.ts";
 import type { ClienteOps } from "../lib/supabase.ts";
-import type { BusquedaCuenta, DatosAlta, EmpresaBasica, EmpresaGratis, FilaAuditoria, FilaEmpresaPlan, ResumenSoporte, SesionSoporte } from "./tipos.ts";
+import type { AgenteRegistrado, BusquedaCuenta, DatosAlta, EmpresaBasica, EmpresaGratis, FilaAuditoria, FilaEmpresaPlan, ResumenSoporte, SesionSoporte } from "./tipos.ts";
 
 type C = Pick<ClienteOps, "rpc">;
 const rpc = <R>(c: C, fn: string, args: Record<string, unknown> = {}) => llamar<R>(c as ClienteOps, fn, args);
@@ -20,6 +20,10 @@ export const superadminApi = {
   /** Busca una cuenta por su correo exacto para el alta. Solo el superadministrador; el servidor limita las búsquedas por hora. */
   buscarCuenta: (c: C, correo: string) => rpc<BusquedaCuenta>(c, "plataforma_buscar_cuenta", { p_correo: correo.trim() }),
   sesionesSoporte: (c: C) => rpc<SesionSoporte[]>(c, "soporte_sesiones"),
+  /** El registro vigente del agente de la sesión; nulo si todavía no se ha registrado. */
+  agenteActual: (c: C) => rpc<AgenteRegistrado | null>(c, "plataforma_agente_actual"),
+  /** Fija el nombre visible y la disponibilidad del agente. Cada cambio queda en un registro de solo inserción. */
+  registrarAgente: (c: C, nombre: string, disponible: boolean) => rpc<AgenteRegistrado>(c, "plataforma_agente_registrar", { p_nombre: nombre.trim(), p_disponible: disponible }),
   resumenSoporte: (c: C, sesion: string) => rpc<ResumenSoporte>(c, "soporte_resumen", { p_sesion: sesion }),
   cerrarSesionSoporte: (c: C, sesion: string) => rpc<{ estado: string; sesion_id: string }>(c, "soporte_cerrar", { p_sesion: sesion }),
   /** Acciones de plataforma y de soporte, paginadas en el servidor (de 1 a 500 filas y hasta 10000 de desplazamiento). */

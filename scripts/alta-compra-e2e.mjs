@@ -86,7 +86,7 @@ const TOKENS = {
 
 // ---- Alta pública: el manejador real con la función real de la base como service_role ----------------
 const depAlta = (origen) => ({
-  origen, versionTos: 'borrador-e2e',
+  origen, versionTos: 'borrador-e2e', versionEncargo: 'encargo-e2e',
   usuario: async (t) => (TOKENS[t] ? { id: TOKENS[t].id, correo_verificado: TOKENS[t].correo_verificado } : null),
   rpc: async (nombre, args) => {
     const params = Object.values(args).map(lit).join(', ');
@@ -97,7 +97,7 @@ const depAlta = (origen) => ({
   },
 });
 const alta = (token, cuerpo, origen = '198.51.100.10') => manejarAltaPublica(token, cuerpo, depAlta(origen));
-const datosAna = { nombre: 'Servicios Ana E2E S.L.', tipo_cuenta: 'empresa', identificador_fiscal: 'B-76.543.210', pais: 'ES', acepta_tos: true };
+const datosAna = { nombre: 'Servicios Ana E2E S.L.', tipo_cuenta: 'empresa', identificador_fiscal: 'B-76.543.210', pais: 'ES', acepta_tos: true, acepta_encargo: true };
 
 let customer, subId;
 const secretosOk = { STRIPE_SECRET_KEY: CLAVE_STRIPE, STRIPE_WEBHOOK_SECRET: SECRETO_WH, OPS_APP_URL: 'http://localhost:3000', STRIPE_PORTAL_CONFIG: PORTAL };
@@ -114,6 +114,8 @@ try {
   ok((await q('select count(*) from core.tenant')) === '0', 'y no se creó ninguna empresa');
   r = await alta('T-ANA', { ...datosAna, acepta_tos: false });
   ok(r.status === 400 && r.cuerpo.motivo === 'tos_sin_aceptar', 'sin aceptar las condiciones no hay alta (400)');
+  r = await alta('T-ANA', { ...datosAna, acepta_encargo: false });
+  ok(r.status === 400 && r.cuerpo.motivo === 'encargo_sin_aceptar', 'sin aceptar el contrato de encargo no hay alta (400)');
   r = await alta('T-ANA', { ...datosAna, tenant_id: randomUUID(), user_id: U.bea });
   ok(r.status === 200 && r.cuerpo.ok === true && r.cuerpo.plan === 'gratis' && r.cuerpo.estado_gratis === 'activa', 'la cuenta verificada da de alta su empresa en el plan Gratis (un tenant_id o user_id del cuerpo se ignora)', JSON.stringify(r));
   tenantAna = await q(`select tenant_id from core.rol_usuario where user_id = '${U.ana}'`);
@@ -121,7 +123,7 @@ try {
   ok((await q(`select count(*) from core.rol_usuario where user_id = '${U.bea}'`)) === '0', 'el user_id del cuerpo no dio rol a nadie');
   ok((await q(`select rol::text from core.rol_usuario where user_id = '${U.ana}'`)) === 'admin_tenant', 'con rol de administrador (que exige segundo factor)');
   ok((await q(`select plan || '/' || estado_gratis || '/' || mercado from cobro.plan_tenant where tenant_id = '${tenantAna}'`)) === 'gratis/activa/es_europa', 'el plan es Gratis, activo, en el mercado de su país');
-  ok((await q(`select version from core.aceptacion_tos where tenant_id = '${tenantAna}'`)) === 'borrador-e2e', 'la versión de las condiciones la puso el servidor');
+  ok((await q(`select version from core.aceptacion_tos where tenant_id = '${tenantAna}'`)) === 'borrador-e2e+encargo.encargo-e2e', 'la versión de las condiciones y del contrato de encargo la puso el servidor');
   r = await alta('T-ANA', { ...datosAna, nombre: 'Otro nombre' }, '198.51.100.99');
   ok(r.status === 200 && r.cuerpo.ya_creada === true && (await q('select count(*) from core.tenant')) === '1', 'repetir el alta devuelve la misma empresa y no crea otra');
   r = await alta('T-BEA', { ...datosAna, nombre: 'Copia de Ana', identificador_fiscal: 'b76543210' });

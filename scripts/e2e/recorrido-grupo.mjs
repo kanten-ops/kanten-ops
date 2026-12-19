@@ -6,7 +6,10 @@
 // esto. El recorrido deja filas en grupo.* (que es de solo inserción): para repetirlo hay que volver a levantar el entorno.
 // Cubre también lo que ofrecen api.grupo_mi_estado, grupo_consultas_sobre_mi_empresa, grupo_mi_organizacion, grupo_administradores,
 // grupo_auditoria y grupo_perfil: pertenencia real, consultas del grupo sobre la empresa, administradores con invitación, auditoría
-// paginada con su cadena verificada y una cuenta que solo administra un grupo (sin empresa) que entra en /grupo y en nada más.
+// paginada con su cadena verificada y una cuenta que solo administra un grupo (sin empresa) que entra en /grupo y en nada más. Cubre
+// también los huecos cerrados en 20270118000100: una cuenta sin empresa con solo una invitación de administrador pendiente entra, la ve
+// (sin ningún dato de ninguna empresa), tiene que aceptar el consentimiento grupo-v1 y pasa a administrar; el grupo cancela una invitación
+// de administrador pendiente con rastro en su auditoría; y la pantalla no guarda nada del grupo en el navegador.
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -129,6 +132,10 @@ try {
   const texto = await a.locator("body").innerText();
   ok(!/@/.test(texto), "Vista de grupo: ninguna dirección de correo ni dato de contacto en pantalla");
 
+  // Cambiar la empresa en foco no guarda nada en el navegador.
+  await a.getByTestId("empresa-en-foco").selectOption({ index: 1 });
+  ok((await a.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("ops.grupo")))).length === 0, "Vista de grupo: la empresa en foco no se guarda en el navegador");
+
   // 4b. La empresa ve que el grupo consultó sus cifras
   await t.reload();
   await t.getByTestId("lista-consultas").waitFor({ timeout: 30000 });
@@ -146,6 +153,7 @@ try {
   await a.getByText("Invitación enviada. La cuenta entra como administradora").waitFor({ timeout: 30000 });
   await a.getByTestId("administrador").nth(1).waitFor();
   ok((await a.getByTestId("administrador").nth(1).getAttribute("data-estado")) === "invitado", "Administradores: la cuenta invitada aparece pendiente, sin acceso todavía");
+  ok((await a.getByTestId("cancelar-invitacion-administrador").count()) === 1, "Administradores: la invitación pendiente se puede cancelar");
   await foto(a, "04c_administradores");
   const cf = await ctx(false);
   const f = await cf.newPage();
@@ -154,9 +162,13 @@ try {
   await f.getByTestId("invitacion-administrador").waitFor({ timeout: 30000 });
   await foto(f, "04d_invitacion_administrador");
   await f.getByTestId("aceptar-administrador").click();
+  ok((await f.getByTestId("consentimiento-grupo").innerText()).includes("Número de trabajadores activos"), "Administradores: la invitación lista los datos que el grupo verá");
+  ok(await f.getByTestId("confirmar-grupo-accion").isDisabled(), "Administradores: sin marcar el consentimiento no se puede aceptar");
+  await f.getByLabel(/acepto el texto de consentimiento/).check();
   await f.getByTestId("confirmar-grupo-accion").click();
   await f.getByText("Ya administras ese grupo").waitFor({ timeout: 30000 });
   ok(sql(`select count(*) from grupo.administrador where user_id = '${FARO_ADMIN}'`) === "1", "Administradores: al aceptar con su segundo factor, la cuenta pasa a administrar el grupo");
+  ok(sql(`select consentimiento from grupo.invitacion_admin where user_id = '${FARO_ADMIN}' and estado = 'aceptada'`) === "grupo-v1", "Administradores: la invitación guarda la versión del consentimiento");
   await f.getByTestId("abrir-vista-grupo").click();
   await f.getByTestId("vista-grupo").waitFor({ timeout: 30000 });
   await cf.close();
@@ -178,6 +190,53 @@ try {
   await a.getByText(/página 2 de 2/).waitFor({ timeout: 30000 });
   ok((await a.getByTestId("fila-auditoria-grupo").count()) > 0 && (await a.getByTestId("fila-auditoria-grupo").count()) <= 25 && await a.getByTestId("auditoria-siguiente").isDisabled(), "Auditoría: la segunda página trae el resto y no hay una tercera");
   await foto(a, "04f_auditoria_pagina_2");
+
+  // 4g. Cancelar una invitación de administrador pendiente: queda en la auditoría encadenada y la cuenta ya no la ve
+  const BRUJULA_ADMIN = sql("select id from auth.users where email = 'admin@brujula.test'");
+  await a.getByRole("tab", { name: "Administradores" }).click();
+  await a.getByLabel("Identificador de la cuenta").fill(BRUJULA_ADMIN);
+  await a.getByTestId("anadir-administrador").click();
+  await a.getByText("Invitación enviada. La cuenta entra como administradora").waitFor({ timeout: 30000 });
+  await a.getByTestId("cancelar-invitacion-administrador").waitFor({ timeout: 30000 });
+  ok(sql(`select count(*) from grupo.invitacion_admin where user_id = '${BRUJULA_ADMIN}' and estado = 'pendiente'`) === "1", "Cancelar: la invitación pendiente existe");
+  await a.getByTestId("cancelar-invitacion-administrador").click();
+  ok(await a.getByTestId("confirmar-grupo").isVisible(), "Cancelar: pide confirmar y explica que queda en la auditoría");
+  await a.getByTestId("confirmar-grupo-accion").click();
+  await a.getByText("Invitación de administrador cancelada").waitFor({ timeout: 30000 });
+  ok(sql(`select count(*) from grupo.invitacion_admin where user_id = '${BRUJULA_ADMIN}' and estado = 'cancelada' and cancelada_por is not null and resuelta_en is not null`) === "1", "Cancelar: la invitación pasa a cancelada con su autor seudonimizado");
+  ok(sql(`select count(*) from grupo.auditoria where organizacion_id = '${ORG}' and accion = 'cancelar_invitacion_administrador' and hash is not null`) === "1", "Cancelar: queda en la auditoría encadenada del grupo");
+  await a.waitForFunction(() => document.querySelectorAll('[data-testid="cancelar-invitacion-administrador"]').length === 0, null, { timeout: 30000 });
+  ok((await a.getByTestId("administrador").count()) === 2, "Cancelar: la lista de administradores ya no ofrece cancelarla ni la muestra pendiente");
+  await foto(a, "04g_invitacion_administrador_cancelada");
+
+  // 4h. Una cuenta sin empresa con solo una invitación de administrador: entra, la ve sin ningún dato de empresa y acepta con el consentimiento
+  const INVITADO = sql("select id from auth.users where email = 'invitado@demo-grupo.test'");
+  ok(sql(`select count(*) from core.rol_usuario where user_id = '${INVITADO}'`) === "0", "Invitada: la cuenta no tiene rol en ninguna empresa");
+  await a.getByLabel("Identificador de la cuenta").fill(INVITADO);
+  await a.getByTestId("anadir-administrador").click();
+  await a.getByText("Invitación enviada. La cuenta entra como administradora").waitFor({ timeout: 30000 });
+  const ci = await ctx(false);
+  const inv = await ci.newPage();
+  await entrar(inv, "invitado@demo-grupo.test", true);
+  await inv.getByTestId("invitacion-sin-grupo").waitFor({ timeout: 60000 });
+  ok(/\/grupo$/.test(inv.url()), "Invitada: abre sesión y aterriza en /grupo (antes la base le contestaba 42501 y no podía entrar)");
+  ok((await inv.getByTestId("invitacion-administrador").innerText()).includes("Grupo Demo (ejemplo)"), "Invitada: ve la invitación con el nombre de la organización");
+  ok((await inv.getByTestId("vista-grupo").count()) === 0 && (await inv.getByTestId("organizacion-grupo").count()) === 0, "Invitada: todavía no ve ninguna cifra del grupo");
+  const textoInv = await inv.locator("body").innerText();
+  ok(!/Aurora|Talleres|Faro|Brújula|Piloto/.test(textoInv) && !/@/.test(textoInv), "Invitada: ni un nombre de empresa ni un correo en pantalla");
+  await foto(inv, "04h_invitada_sin_grupo");
+  const comoInvitada = (c) => execFileSync(PSQL, ["-X", "-q", "-A", "-t", "-h", "localhost", "-p", process.env.E2E_PG_PORT ?? "55432", "-U", "postgres", "-d", process.env.E2E_DB ?? "app_ops", "-c",
+    `begin; set local role authenticated; select set_config('request.jwt.claims', '{"sub":"${INVITADO}","role":"authenticated","aal":"aal2"}', true) as c; ${c}; rollback;`], { encoding: "utf8" }).trim().split("\n").pop();
+  for (const vista of ["sedes", "trabajadores", "ausencias"]) ok(comoInvitada(`select count(*) from api.${vista}`) === "0", `Invitada: api.${vista} no devuelve ninguna fila`);
+  await inv.getByTestId("aceptar-administrador").click();
+  ok(await inv.getByTestId("confirmar-grupo-accion").isDisabled(), "Invitada: sin marcar el consentimiento no se puede aceptar");
+  await inv.getByLabel(/acepto el texto de consentimiento/).check();
+  await inv.getByTestId("confirmar-grupo-accion").click();
+  await inv.getByTestId("vista-grupo").waitFor({ timeout: 60000 });
+  ok(sql(`select count(*) from grupo.administrador where user_id = '${INVITADO}'`) === "1" && sql(`select consentimiento from grupo.invitacion_admin where user_id = '${INVITADO}' and estado = 'aceptada'`) === "grupo-v1", "Invitada: al aceptar con el consentimiento pasa a administrar y la invitación guarda grupo-v1");
+  ok((await inv.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("ops.grupo") || k.startsWith("ops.soporte")))).length === 0, "Invitada: el navegador no guarda datos del grupo");
+  await foto(inv, "04i_invitada_ya_administra");
+  await ci.close();
 
   // 5. Talleres sale y el grupo deja de verla en el mismo momento
   await t.reload();

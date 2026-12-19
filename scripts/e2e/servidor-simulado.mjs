@@ -65,7 +65,14 @@ function cargarUsuarios() {
   // Los administradores de las empresas del recorrido y de la demostración tienen el mismo factor de prueba. El de
   // «Otra Empresa Simulada» no: da de alta el suyo en el recorrido.
   for (const u of usuarios.values()) {
-    if (/^admin@(piloto|aurora|talleres|faro|brujula)\.test$/.test(u.email) || u.email === "plataforma@ops-demo.test" || u.email === "grupo@demo-grupo.test") u.factores.push({ id: randomUUID(), tipo: "totp", estado: "verified", secreto: TOTP_ADMIN_A });
+    if (/^admin@(piloto|aurora|talleres|faro|brujula)\.test$/.test(u.email) || u.email === "plataforma@ops-demo.test" || /^(grupo|invitado)@demo-grupo\.test$/.test(u.email)) u.factores.push({ id: randomUUID(), tipo: "totp", estado: "verified", secreto: TOTP_ADMIN_A });
+  }
+}
+// Cuentas creadas en la base después del arranque (un recorrido que da de alta a una persona nueva): se añaden sin tocar las que ya hay.
+function sincronizarUsuarios() {
+  for (const fila of sql("select id || '|' || email from auth.users").split("\n").filter(Boolean)) {
+    const [id, email] = fila.split("|");
+    if (!usuarios.has(email)) usuarios.set(email, { id, email, factores: [] });
   }
 }
 const porId = (id) => [...usuarios.values()].find((u) => u.id === id);
@@ -130,7 +137,9 @@ async function auth(req, res, url) {
     const tipo = url.searchParams.get("grant_type");
     const cuerpo = await leerJson(req);
     if (tipo === "password") {
-      const u = usuarios.get(String(cuerpo.email ?? "").toLowerCase());
+      const correo = String(cuerpo.email ?? "").toLowerCase();
+      if (!usuarios.has(correo)) sincronizarUsuarios();
+      const u = usuarios.get(correo);
       if (!u || cuerpo.password !== CONTRASENA) return responder(res, 400, { code: 400, error_code: "invalid_credentials", msg: "Invalid login credentials" });
       return responder(res, 200, emitirSesion(u, "aal1"));
     }

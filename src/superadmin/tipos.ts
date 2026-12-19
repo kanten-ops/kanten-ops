@@ -41,6 +41,12 @@ export interface SesionSoporte {
 }
 export type EstadoSesion = "abierta" | "caducada" | "cerrada" | "futura";
 
+/**
+ * api.plataforma_agente_actual / api.plataforma_agente_registrar: el nombre visible con el que las empresas ven al agente de soporte y si está
+ * disponible. Las empresas solo ven nombre visible e identificador (api.soporte_agentes), y solo de los disponibles.
+ */
+export interface AgenteRegistrado { usuario: string; nombre_visible: string; disponible: boolean; registrado_en: string }
+
 /** api.soporte_resumen(p_sesion). Solo responde con la sesión abierta; no lleva datos de personas. */
 export interface ResumenSoporte { empresa: string; sedes: number; trabajadores_activos: number; modulos_activos: string[]; ultima_actividad: string | null }
 

@@ -17,7 +17,7 @@ begin
     select n.nspname || '.' || p.proname as nombre, p.prosrc
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace
      where n.nspname in ('api', 'app', 'core', 'ledger', 'fich', 'plataforma', 'cobro', 'dispositivos', 'horario', 'ron', 'pausas', 'equipo',
-                         'nomina', 'asistente', 'avisos', 'conocimiento', 'activos', 'rondas', 'visitas', 'acceso', 'altas', 'horas', 'grupo')
+                         'nomina', 'asistente', 'avisos', 'conocimiento', 'activos', 'rondas', 'visitas', 'acceso', 'altas', 'horas', 'grupo', 'privacidad')
        and p.prolang = (select oid from pg_language where lanname = 'plpgsql')
   loop
     s := regexp_replace(regexp_replace(f.prosrc, '/\*.*?\*/', ' ', 'g'), '--[^\n]*', ' ', 'g');

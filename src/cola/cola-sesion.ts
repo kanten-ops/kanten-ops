@@ -12,6 +12,7 @@ import { uuidV4 } from "./identificadores.ts";
 import { compromisoPosicion } from "../fichaje/evidencia.ts";
 import type { Recibo } from "./recibo.ts";
 import { crearTransporteFetch } from "./transporte.ts";
+import { enrutarPorEtiqueta } from "./transporte-nfc.ts";
 
 const META = "app_meta";
 const VINCULOS = "fichaje_vinculo";
@@ -102,17 +103,16 @@ async function montar(o: OpcionesColaFichaje): Promise<ColaFichaje> {
     const { foto, firma, ...resto } = ev;
     return { ...resto, ...(foto ? { foto: await subirUna(foto) } : {}), ...(firma ? { firma: await subirUna(firma) } : {}) };
   };
-  const inner = crearTransporteFetch({
-    url: `${o.urlBase}/rest/v1/rpc/fichar`,
-    claveApi: o.claveApi,
-    token: o.token,
-    perfil: "api",
-    componerCuerpo: async (ev) => {
-      const v = await almacen.obtener<{ turno_ref: string }>(VINCULOS, ev.event_id);
-      const e = await leerEvidencia(ev.event_id);
-      return { p_contenido: ev.contenido, p_turno_ref: v?.turno_ref ?? null, p_evidencia: e ? await subirFoto(e) : {} };
-    },
-  });
+  const componerCuerpo = async (ev: { event_id: string; contenido: string }) => {
+    const v = await almacen.obtener<{ turno_ref: string }>(VINCULOS, ev.event_id);
+    const e = await leerEvidencia(ev.event_id);
+    return { p_contenido: ev.contenido, p_turno_ref: v?.turno_ref ?? null, p_evidencia: e ? await subirFoto(e) : {} };
+  };
+  // Un fichaje con etiqueta NFC (placa o tarjeta) lo verifica el servicio de confianza: mismo cuerpo, otra dirección (función «fichaje-nfc»).
+  const inner = enrutarPorEtiqueta(
+    crearTransporteFetch({ url: `${o.urlBase}/rest/v1/rpc/fichar`, claveApi: o.claveApi, token: o.token, perfil: "api", componerCuerpo }),
+    crearTransporteFetch({ url: `${o.urlBase}/functions/v1/fichaje-nfc/fichar`, claveApi: o.claveApi, token: o.token, perfil: null, componerCuerpo }),
+  );
   // La evidencia (posición, PIN, foto) se borra del teléfono en cuanto el servidor da respuesta definitiva.
   const transporte: typeof inner = {
     async enviar(lote) {

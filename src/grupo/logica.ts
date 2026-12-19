@@ -175,7 +175,7 @@ export const ROTULO_ACCION_GRUPO: Record<string, string> = {
   crear_organizacion: "Se creó la organización", invitar_empresa: "Se invitó a una empresa", cancelar_invitacion: "Se canceló una invitación",
   aceptar_invitacion: "Una empresa aceptó la invitación", rechazar_invitacion: "Una empresa rechazó la invitación", salir_del_grupo: "Una empresa salió del grupo",
   baja_por_grupo: "El grupo dio de baja a una empresa", invitar_administrador: "Se invitó a un administrador", anadir_administrador: "Un administrador aceptó la invitación",
-  rechazar_administrador: "Una cuenta rechazó ser administradora", retirar_administrador: "Se retiró a un administrador", consulta_agregada: "Consulta de cifras agregadas",
+  rechazar_administrador: "Una cuenta rechazó ser administradora", cancelar_invitacion_administrador: "Se canceló la invitación a un administrador", retirar_administrador: "Se retiró a un administrador", consulta_agregada: "Consulta de cifras agregadas",
 };
 export const rotuloAccionGrupo = (a: string): string => ROTULO_ACCION_GRUPO[a] ?? a;
 
@@ -214,6 +214,17 @@ export function detalleAuditoria(accion: string, d: Record<string, unknown> | nu
   const t = (k: string) => (typeof d[k] === "string" ? (d[k] as string) : null);
   if (accion === "consulta_agregada") return frasePorConsulta({ organizacion: "El grupo", funcion: t("funcion"), desde: t("desde"), hasta: t("hasta") });
   if (accion === "crear_organizacion") return t("nombre") ?? "";
-  if (accion === "aceptar_invitacion") return t("consentimiento") ? `Consentimiento ${t("consentimiento")}` : "";
+  if (accion === "aceptar_invitacion" || accion === "anadir_administrador") return t("consentimiento") ? `Consentimiento ${t("consentimiento")}` : "";
   return "";
 }
+
+// ---- Cuenta que solo tiene una invitación de administrador ------------------------------------------------------------------------
+
+/**
+ * ¿Tiene sentido pedir las invitaciones de administrador de esta sesión? Las contesta el servidor a cualquier cuenta con segundo factor, de
+ * empresa o no; sin él la base contesta 42501, y la pantalla no lo intenta.
+ */
+export const puedeVerInvitacionesAdministrador = (p: { rol: string; mfa: boolean }): boolean => p.mfa && p.rol !== "superadmin";
+
+/** Una invitación de administrador pendiente se puede cancelar si el servidor dio su identificador (solo lo da a su propio grupo). */
+export const esCancelable = (a: { estado: string; invitacion_id: string | null }): boolean => a.estado === "invitado" && !!a.invitacion_id;

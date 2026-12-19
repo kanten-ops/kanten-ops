@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IcoToque } from "@/componentes/Iconos";
+import { useNfcDisponible } from "@/componentes/fichaje/useNfc";
 import Aviso from "@/componentes/ui/Aviso";
 import AvisosPausas from "@/componentes/pausas/AvisosPausas";
 import ControlPausa, { type AccionPausa } from "@/componentes/pausas/ControlPausa";
@@ -11,6 +12,7 @@ import EscanerQr from "@/componentes/fichaje/EscanerQr";
 import { canjearQr, misPasskeys } from "@/fichaje/api-fichaje";
 import type { FotoCapturada } from "@/fichaje/captura";
 import { fotoRequerida } from "@/fichaje/evidencia";
+import { escucharNfc } from "@/rondas/nfc";
 import { registrarPasskey, soportaPasskey, usarPasskey } from "@/fichaje/passkey";
 import { TEXTO_METODO, TEXTO_MOTIVO, type MetodoFichaje } from "@/fichaje/tipos";
 import { esEventoDePausa, type TipoEvento } from "@/pausas/estado";
@@ -39,10 +41,15 @@ export default function Fichaje() {
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [ultimo, setUltimo] = useState<ResultadoFichaje | null>(null);
-  const metodos = useMemo(() => (config?.metodos ?? ["sesion_app"]).filter((m): m is MetodoFichaje => ["sesion_app", "qr_dinamico", "passkey"].includes(m)), [config]);
+  // La placa NFC se ofrece solo si este teléfono o navegador puede leerla (Chrome en Android o la app nativa).
+  const nfcOk = useNfcDisponible();
+  const metodos = useMemo(() => (config?.metodos ?? ["sesion_app"]).filter((m): m is MetodoFichaje => ["sesion_app", "qr_dinamico", "passkey", ...(nfcOk ? ["nfc_sdm"] : [])].includes(m)), [config, nfcOk]);
   const [metodoElegido, setMetodoElegido] = useState<MetodoFichaje | null>(null);
   const metodo: MetodoFichaje = metodoElegido && metodos.includes(metodoElegido) ? metodoElegido : (metodos[0] ?? "sesion_app");
   const [escaneando, setEscaneando] = useState(false);
+  const [leyendoNfc, setLeyendoNfc] = useState(false);
+  const pararNfc = useRef<(() => void) | null>(null);
+  useEffect(() => () => { pararNfc.current?.(); }, []);
   const [pendiente, setPendiente] = useState<{ opciones: OpcionesFichaje; eventId: string; paso: "foto" | "firma"; foto?: FotoCapturada | "omitir" | null } | null>(null);
   const [llaves, setLlaves] = useState<number | null>(null);
   const [reforzar, setReforzar] = useState(false);
@@ -138,6 +145,42 @@ export default function Fichaje() {
     }
   }
 
+  // Placa NFC de la sede: se acerca el móvil, se guarda el mensaje dentro del evento y el servidor lo verifica al sincronizar (también si ahora no hay red).
+  async function empezarLecturaNfc(accion?: Accion) {
+    accionRef.current = accion ?? accionPorDefecto();
+    setError("");
+    setNota("");
+    pararNfc.current?.();
+    setLeyendoNfc(true);
+    try {
+      pararNfc.current = await escucharNfc(
+        (sdm) => { pararNfc.current?.(); pararNfc.current = null; setLeyendoNfc(false); void alLeerPlaca(sdm); },
+        (m) => setError(m),
+      );
+    } catch (e) {
+      setLeyendoNfc(false);
+      setError((e as Error).message);
+    }
+  }
+
+  function cancelarLecturaNfc() {
+    pararNfc.current?.();
+    pararNfc.current = null;
+    setLeyendoNfc(false);
+  }
+
+  async function alLeerPlaca(sdm: string) {
+    setEnviando(true);
+    setError("");
+    try {
+      await finalizar(await conLlaveDeRefuerzo({ metodo: "nfc_sdm", sdm }));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setEnviando(false);
+    }
+  }
+
   async function conLlave(accion?: Accion) {
     accionRef.current = accion ?? accionPorDefecto();
     setEnviando(true);
@@ -171,6 +214,7 @@ export default function Fichaje() {
   function alPausar(a: AccionPausa) {
     const accion: Accion = { tipo: a.tipo, motivo: a.motivo };
     if (metodo === "qr_dinamico") { accionRef.current = accion; setError(""); setEscaneando(true); }
+    else if (metodo === "nfc_sdm") void empezarLecturaNfc(accion);
     else if (metodo === "passkey") void conLlave(accion);
     else void pulsar(undefined, accion);
   }
@@ -211,7 +255,7 @@ export default function Fichaje() {
           <div role="radiogroup" aria-labelledby="h-metodo" className="fila-envuelta">
             {metodos.map((m) => (
               <label key={m} className="fila" style={{ padding: "8px 12px", border: `1.5px solid ${metodo === m ? "var(--acento)" : "var(--linea)"}`, borderRadius: 10, background: metodo === m ? "var(--acento-suave)" : "#fff" }}>
-                <input type="radio" name="metodo" checked={metodo === m} onChange={() => { setMetodoElegido(m); setEscaneando(false); }} data-testid={`metodo-${m}`} />
+                <input type="radio" name="metodo" checked={metodo === m} onChange={() => { setMetodoElegido(m); setEscaneando(false); cancelarLecturaNfc(); }} data-testid={`metodo-${m}`} />
                 {TEXTO_METODO[m]}
               </label>
             ))}
@@ -228,6 +272,12 @@ export default function Fichaje() {
           <EscanerQr onLeido={(x) => void alLeerQr(x)} onError={(m) => { setEscaneando(false); setError(m); }} />
           <button className="btn" onClick={() => setEscaneando(false)}>Cancelar</button>
         </section>
+      ) : leyendoNfc ? (
+        <section className="tarjeta pila" aria-label="Leer la placa NFC de la sede" data-testid="esperando-nfc">
+          <h2>Acerca el móvil a la placa de la sede</h2>
+          <p className="suave">Apoya la parte de arriba del teléfono sobre la placa y espera a que vibre. No hace falta conexión: la lectura se guarda y el servidor la comprueba al enviarla.</p>
+          <button className="btn" onClick={cancelarLecturaNfc} data-testid="cancelar-nfc">Cancelar</button>
+        </section>
       ) : pendiente && pendiente.paso === "foto" ? (
         <>
           <CamaraFoto titulo="Foto del fichaje" onCancelar={() => { setPendiente(null); setEnviando(false); }} onError={setError}
@@ -243,6 +293,12 @@ export default function Fichaje() {
           <IcoToque />
           {dentro ? "Escanear QR para fichar salida" : "Escanear QR para fichar entrada"}
           <small>Se comprueba en el servidor con conexión un momento.</small>
+        </button>
+      ) : metodo === "nfc_sdm" ? (
+        <button className={`boton-fichar${dentro ? " salida" : ""}`} onClick={() => void empezarLecturaNfc()} disabled={enviando || !colaLista || bloqueada} data-testid="boton-nfc">
+          <IcoToque />
+          {dentro ? "Acercar el móvil a la placa para fichar salida" : "Acercar el móvil a la placa para fichar entrada"}
+          <small>Funciona sin red: el servidor comprueba la placa al enviarla.</small>
         </button>
       ) : metodo === "passkey" ? (
         (llaves ?? 0) > 0 ? (
@@ -265,7 +321,7 @@ export default function Fichaje() {
           <small>{enviando ? "Guardando…" : "Un toque. Se guarda en el móvil."}</small>
         </button>
       )}
-      {pausas.activo && pausas.estado.enPausa && !pendiente && !escaneando ? <Aviso tipo="info">Estás en pausa. Si fichas la salida ahora, la pausa se cierra con ella.</Aviso> : null}
+      {pausas.activo && pausas.estado.enPausa && !pendiente && !escaneando && !leyendoNfc ? <Aviso tipo="info">Estás en pausa. Si fichas la salida ahora, la pausa se cierra con ella.</Aviso> : null}
       {nota ? <Aviso tipo="info">{nota}</Aviso> : null}
       {bloqueada ? <Aviso tipo="aviso">Esta sede exige estar dentro de su zona para fichar.</Aviso> : null}
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
@@ -281,7 +337,7 @@ export default function Fichaje() {
             <strong>{rotuloEvento(ultimo.recibo.event_type)} registrada</strong><br />
             <span data-testid="recibo-texto">{recibos.find((r) => r.event_id === ultimo.recibo.event_id) ? textoRecibo(recibos.find((r) => r.event_id === ultimo.recibo.event_id)!) : textoRecibo(ultimo.recibo)}</span>
             <br /><span className="pequeno">Código <strong>{ultimo.recibo.codigo}</strong>{ultimo.geocerca ? ` · ubicación: ${ultimo.geocerca}` : ""}</span>
-            {recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.estado === "rechazado" ? (
+            {["rechazado", "retenido"].includes(recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.estado ?? "") ? (
               <><br /><strong data-testid="motivo-rechazo">{TEXTO_MOTIVO[recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.motivo ?? ""] ?? TEXTO_MOTIVO_PAUSA[recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.motivo ?? ""] ?? recibos.find((r) => r.event_id === ultimo.recibo.event_id)?.motivo}</strong></>
             ) : null}
           </div>

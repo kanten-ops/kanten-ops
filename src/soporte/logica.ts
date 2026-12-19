@@ -1,5 +1,5 @@
-// Lógica pura de la pantalla de soporte de la empresa: el administrador abre y cierra sesiones de soporte (api.soporte_abrir y
-// api.soporte_cerrar). Sin DOM ni React, para probarla con node:test. El servidor repite todas estas comprobaciones: aquí solo se avisa antes.
+// Lógica pura de la pantalla de soporte de la empresa: el administrador elige un agente, abre y cierra sesiones de soporte (api.soporte_agentes,
+// api.soporte_abrir, api.soporte_cerrar) y las lista (api.soporte_sesiones_empresa). Sin DOM ni React, para probarla con node:test. El servidor repite todas estas comprobaciones: aquí solo se avisa antes.
 // El consentimiento es de la empresa (D-100): la plataforma no se abre una sesión a sí misma.
 
 export const MOTIVO_MIN = 10;
@@ -23,7 +23,7 @@ const textoValido = (t: string, min: number, max: number): boolean => { const v 
 /** Problemas del formulario, por campo. Vacío si se puede enviar. */
 export function validarApertura(d: DatosApertura): Partial<Record<keyof DatosApertura, string>> {
   const e: Partial<Record<keyof DatosApertura, string>> = {};
-  if (!UUID.test(d.agente.trim())) e.agente = "Indica el identificador del agente de soporte: 36 caracteres con guiones.";
+  if (!UUID.test(d.agente.trim())) e.agente = "Elige el agente de soporte.";
   if (!textoValido(d.ticket, TICKET_MIN, TICKET_MAX)) e.ticket = `El ticket debe tener entre ${TICKET_MIN} y ${TICKET_MAX} caracteres, en una sola línea.`;
   if (!textoValido(d.motivo, MOTIVO_MIN, MOTIVO_MAX)) e.motivo = `Cuenta el motivo en ${MOTIVO_MIN} a ${MOTIVO_MAX} caracteres, en una sola línea.`;
   if (!Number.isInteger(d.horas) || d.horas < HORAS_MIN || d.horas > HORAS_MAX) e.horas = `La sesión dura de ${HORAS_MIN} a ${HORAS_MAX} horas.`;
@@ -33,7 +33,7 @@ export function validarApertura(d: DatosApertura): Partial<Record<keyof DatosApe
 const DETALLES: Record<string, string> = {
   consentimiento_del_cliente: "Solo el administrador de la empresa, con segundo factor, puede abrir una sesión de soporte.",
   duracion_no_valida: `Una sesión de soporte dura de ${HORAS_MIN} a ${HORAS_MAX} horas.`,
-  agente_no_valido: "Ese identificador no es el de un agente de soporte de la plataforma. Pídele el correcto desde su pantalla de Soporte.",
+  agente_no_valido: "Ese agente ya no es un agente de soporte de la plataforma. Actualiza la lista y elige otro.",
   limite_sesiones: "Tu empresa ya abrió 20 sesiones de soporte en 24 horas. Espera antes de abrir otra.",
 };
 export function mensajeSoporte(codigo: string | null, detalle: string | null, mensaje: string): string {
@@ -42,47 +42,53 @@ export function mensajeSoporte(codigo: string | null, detalle: string | null, me
   return mensaje;
 }
 
-// ---- Sesiones abiertas desde este navegador --------------------------------------------------------------------------------------
-// El servidor no ofrece todavía una función que liste las sesiones de la propia empresa: la pantalla recuerda en este navegador las que
-// abrió desde él para poder cerrarlas. Es una comodidad de quien las abrió, no un registro: el registro es la cadena de auditoría de la empresa.
+// ---- Sesiones de la empresa, tal como las lista el servidor --------------------------------------------------------------------------
+// api.soporte_sesiones_empresa las da, abiertas y cerradas, de la más reciente a la más antigua y paginadas. Nada se recuerda en el navegador:
+// el registro es el del servidor (core.sesion_soporte, de solo inserción) y la cadena de auditoría de la empresa.
 
-export interface SesionRecordada { id: string; ticket: string; motivo: string; inicio: string; fin: string; cerradaEn: string | null }
-export type EstadoRecordada = "abierta" | "caducada" | "cerrada";
-
-export const claveSesiones = (tenantId: string): string => `ops.soporte.sesiones.${tenantId}`;
-
-const esRecordada = (x: unknown): x is SesionRecordada => {
-  if (!x || typeof x !== "object") return false;
-  const o = x as Record<string, unknown>;
-  return typeof o.id === "string" && UUID.test(o.id) && typeof o.ticket === "string" && typeof o.motivo === "string"
-    && typeof o.inicio === "string" && !Number.isNaN(Date.parse(o.inicio)) && typeof o.fin === "string" && !Number.isNaN(Date.parse(o.fin))
-    && (o.cerradaEn === null || typeof o.cerradaEn === "string");
-};
-
-/** Lee la lista guardada. Un texto roto, que falte o que no sea una lista da una lista vacía; las filas no válidas se descartan. */
-export function leerRecordadas(texto: string | null): SesionRecordada[] {
-  if (!texto) return [];
-  try {
-    const v: unknown = JSON.parse(texto);
-    return Array.isArray(v) ? v.filter(esRecordada) : [];
-  } catch { return []; }
+/** Una fila de api.soporte_sesiones_empresa. No lleva ninguna cuenta de personas de la empresa: solo si la abrió quien pregunta. */
+export interface SesionEmpresa {
+  id: string;
+  agente_id: string;
+  /** Nombre visible del agente; nulo si todavía no se ha registrado. */
+  agente_nombre: string | null;
+  ticket: string;
+  motivo: string;
+  inicio: string;
+  fin: string;
+  estado: EstadoSesionEmpresa;
+  cerrada_en: string | null;
+  cerrada_por: "empresa" | "agente" | null;
+  abierta_por_mi: boolean;
 }
+export type EstadoSesionEmpresa = "abierta" | "caducada" | "cerrada" | "futura";
+export interface PaginaSesiones { total: number; filas: SesionEmpresa[] }
 
-/** Añade una sesión recién abierta y conserva solo las de los últimos dos días (las más recientes primero, hasta 40). */
-export function anadirRecordada(lista: readonly SesionRecordada[], nueva: SesionRecordada, ahora: number): SesionRecordada[] {
-  const limite = ahora - 2 * 86_400_000;
-  return [nueva, ...lista.filter((s) => s.id !== nueva.id)].filter((s) => Date.parse(s.fin) >= limite).sort((a, b) => b.inicio.localeCompare(a.inicio)).slice(0, 40);
+/** api.soporte_agentes: solo el nombre visible y el identificador de cada agente registrado y disponible. */
+export interface AgenteSoporte { id: string; nombre_visible: string }
+
+/** Sesiones por página que pide la pantalla (el servidor admite hasta 200). */
+export const SESIONES_POR_PAGINA = 10;
+
+export const paginasDeSesiones = (total: number, tamano: number = SESIONES_POR_PAGINA): number => Math.max(1, Math.ceil(total / tamano));
+
+/** La hora de la pantalla se refresca cada 30 s y va por detrás del reloj del servidor: una sesión recién abierta no es «futura». */
+export const TOLERANCIA_RELOJ_MS = 30_000;
+/** Estado de una sesión con el reloj de la pantalla: una sesión que estaba abierta al cargar caduca sola sin volver a pedir nada. */
+export function estadoSesion(s: Pick<SesionEmpresa, "inicio" | "fin" | "cerrada_en">, ahora: number): EstadoSesionEmpresa {
+  if (s.cerrada_en) return "cerrada";
+  if (ahora >= Date.parse(s.fin)) return "caducada";
+  if (ahora + TOLERANCIA_RELOJ_MS < Date.parse(s.inicio)) return "futura";
+  return "abierta";
 }
+export const ROTULO_ESTADO_SESION: Record<EstadoSesionEmpresa, string> = { abierta: "Abierta", caducada: "Caducada", cerrada: "Cerrada", futura: "Aún no empieza" };
 
-export function estadoRecordada(s: Pick<SesionRecordada, "fin" | "cerradaEn">, ahora: number): EstadoRecordada {
-  if (s.cerradaEn) return "cerrada";
-  return ahora >= Date.parse(s.fin) ? "caducada" : "abierta";
-}
-export const ROTULO_RECORDADA: Record<EstadoRecordada, string> = { abierta: "Abierta", caducada: "Caducada", cerrada: "Cerrada" };
+export const minutosQueQuedan = (s: Pick<SesionEmpresa, "inicio" | "fin" | "cerrada_en">, ahora: number): number =>
+  estadoSesion(s, ahora) === "abierta" ? Math.max(0, Math.ceil((Date.parse(s.fin) - ahora) / 60_000)) : 0;
 
-export const minutosQueQuedan = (s: Pick<SesionRecordada, "fin" | "cerradaEn">, ahora: number): number =>
-  estadoRecordada(s, ahora) === "abierta" ? Math.max(0, Math.ceil((Date.parse(s.fin) - ahora) / 60_000)) : 0;
+/** Quién cerró la sesión, en una frase corta. */
+export const quienCerro = (s: Pick<SesionEmpresa, "cerrada_en" | "cerrada_por">): string =>
+  !s.cerrada_en ? "" : s.cerrada_por === "agente" ? "cerrada por el agente" : "cerrada por la empresa";
 
-/** Marca como cerrada una sesión de la lista. Las que no están no cambian. */
-export const marcarCerrada = (lista: readonly SesionRecordada[], id: string, cuando: string): SesionRecordada[] =>
-  lista.map((s) => (s.id === id && !s.cerradaEn ? { ...s, cerradaEn: cuando } : s));
+/** El agente al que se le abre la sesión debe ser uno de los que ofrece el servidor. Con la lista vacía no se puede abrir ninguna. */
+export const agenteOfrecido = (lista: readonly AgenteSoporte[], id: string): boolean => lista.some((a) => a.id === id);

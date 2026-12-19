@@ -35,6 +35,6 @@ export function rutaFoto(tenantId: string, sedeId: string, eventId: string): str
 
 /** Grado de garantía que el teléfono declara; el servidor lo recalcula con la misma regla (fich.grado). */
 export function gradoLocal(metodo: string, verificacionUsuario: boolean, refuerzo: boolean, dentro: boolean): number {
-  const base = metodo === "sesion_app" ? 1 : metodo === "pin_kiosco" ? 1 : metodo === "qr_dinamico" ? 2 : metodo === "passkey" ? (verificacionUsuario ? 4 : 3) : 0;
+  const base = metodo === "sesion_app" ? 1 : metodo === "pin_kiosco" ? 1 : metodo === "qr_dinamico" ? 2 : metodo === "nfc_sdm" || metodo === "tarjeta_terminal" ? 3 : metodo === "passkey" ? (verificacionUsuario ? 4 : 3) : 0;
   return Math.min(5, base + (refuerzo ? 1 : 0) + (dentro ? 1 : 0));
 }

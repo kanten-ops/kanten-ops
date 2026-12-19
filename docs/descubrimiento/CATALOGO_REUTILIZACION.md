@@ -332,3 +332,16 @@ Licencias leídas de los archivos LICENSE. Este bloque cumple la fila «Sistema 
 | MapLibre GL JS | BSD-3-Clause | Reutilizado (ya estaba en el repositorio por el bloque de fichaje) | Mapa de sedes del panel. |
 | `shadcn-ui/ui` bloque `dashboard-01` | MIT | Solo estudiado como referencia de composición | La composición de tarjetas de indicadores, gráfica y tabla del panel se inspira en él; el código del panel es propio. |
 | Bizneo y Kronjop (capturas de `ESTUDIO_CAPTURAS_COMPETENCIA.md`) | Productos comerciales | Solo referencia funcional, sin copiar nada | Sirvieron para decidir qué piezas faltan (galería, sección «Piezas que aún no existen»). |
+
+## Fichaje con placa y tarjeta NFC (D-NFC-01 a D-NFC-08, 19-12-2026)
+
+Nota completa: `docs/descubrimiento/NFC_FICHAJE_SDM.md`.
+
+| Proyecto | Licencia (leída del LICENSE) | Uso | Dónde |
+|---|---|---|---|
+| `nfc-developer/sdm-backend` | MIT | Solo contraste: sus vectores comprueban el verificador; no se copió código | `supabase/tests/vectors/sdm_v1.json` |
+| NXP AN12196 y AN10922 | Documentación técnica | Construido desde la especificación: simulador de etiquetas y diversificación de claves; vector `sun1` incluido | `scripts/nfc/simulador.mjs`, `scripts/nfc/contraste.py`, `scripts/nfc-simulador.test.mjs` |
+| `ntag424` de npm | AGPL | Descartado: ni se incorpora ni se estudia | |
+| `ntag424-pcsc` | MIT | Candidato para la herramienta de provisión con lector USB del propietario; este bloque usa una placa simulada | |
+| Plugin NFC de Capgo | MPL-2.0 | Sin modificar, para leer etiquetas y número de serie en la app nativa | `src/plataforma/nfc.ts` |
+| `GoogleChrome/web-nfc` | Apache-2.0 | Solo estudiado: comportamiento de `NDEFReader` | `src/plataforma/nfc.ts`, doble de prueba del recorrido |

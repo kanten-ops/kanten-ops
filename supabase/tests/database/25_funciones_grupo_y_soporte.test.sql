@@ -142,7 +142,7 @@ select is(api.grupo_mi_estado() -> 'organizacion', 'null'::jsonb, 'y no hay orga
 select is(api.grupo_crear_organizacion('Grupo Uno') ->> 'estado', 'creada', 'A crea el Grupo Uno');
 select is(api.grupo_anadir_administrador(tests.id('user-ga1')) ->> 'estado', 'invitada', 'invita a la cuenta ga1');
 select tests.actuar_grupo('ga1');
-select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador())) ->> 'estado', 'administrador', 'ga1 acepta');
+select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador()), 'grupo-v1') ->> 'estado', 'administrador', 'ga1 acepta');
 select is(api.grupo_invitar_empresa(tests.id('tenant-b')) ->> 'estado', 'invitada', 'ga1 invita a B');
 select tests.actuar('admin_tenant', 'b');
 select is(api.grupo_mi_estado() ->> 'estado', 'sin_grupo', 'con la invitación pendiente B sigue sin grupo');
@@ -152,7 +152,7 @@ select tests.actuar('admin_tenant', 'c');
 select is(api.grupo_crear_organizacion('Grupo Dos') ->> 'estado', 'creada', 'C crea el Grupo Dos');
 select is(api.grupo_anadir_administrador(tests.id('user-ga2')) ->> 'estado', 'invitada', 'e invita a ga2');
 select tests.actuar_grupo('ga2');
-select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador())) ->> 'estado', 'administrador', 'ga2 acepta');
+select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador()), 'grupo-v1') ->> 'estado', 'administrador', 'ga2 acepta');
 select is(api.grupo_invitar_empresa(tests.id('tenant-d')) ->> 'estado', 'invitada', 'ga2 invita a D');
 select tests.actuar('admin_tenant', 'd');
 select is(api.grupo_aceptar_invitacion((select pertenencia_id from api.grupo_invitaciones_recibidas()), 'grupo-v1') ->> 'estado', 'activa', 'D acepta');
@@ -377,8 +377,8 @@ select is(api.grupo_perfil() -> 'organizacion', 'null'::jsonb, 'y no da la organ
 select is(api.grupo_perfil() #>> '{tenant,nombre}', 'Grupo', 'ni su nombre');
 select tests.actuar_grupo('ga1', 'aal2', jsonb_build_object('exp', 1));
 select throws_ok($$select api.grupo_perfil()$$, '42501', null, 'con el token caducado no hay perfil');
-select tests.actuar_grupo('libre');
-select throws_ok($$select api.grupo_perfil()$$, '42501', null, 'una cuenta que no administra ningún grupo no tiene perfil de grupo');
+select tests.actuar_grupo('ga1b');
+select throws_ok($$select api.grupo_perfil()$$, '42501', null, 'una cuenta que ni administra un grupo ni tiene una invitación vigente no tiene perfil de grupo');
 select tests.actuar_super();
 select throws_ok($$select api.grupo_perfil()$$, '42501', null, 'ni el superadministrador');
 select tests.anonimo();

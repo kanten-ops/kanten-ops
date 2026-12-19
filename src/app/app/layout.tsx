@@ -9,6 +9,7 @@ import { Icono } from "@/componentes/navegacion/iconos";
 import AvisoBandeja from "@/componentes/activos/AvisoBandeja";
 import { ProveedorBandeja } from "@/componentes/activos/ProveedorBandeja";
 import { ProveedorEquipo, useEquipoOpcional } from "@/componentes/equipo/ProveedorEquipo";
+import PuertaInformacion from "@/componentes/privacidad/PuertaInformacion";
 import { insigniaEquipo } from "@/equipo/logica";
 import { ProveedorApp, useApp } from "@/lib/app-trabajador";
 import { horaCorta } from "@/lib/formato-sinred";
@@ -73,7 +74,7 @@ function Cascaron({ children }: { children: ReactNode }) {
         </div>
       ) : null}
       <AvisoBandeja />
-      <main className="movil-cuerpo">{children}</main>
+      <main className="movil-cuerpo"><PuertaInformacion>{children}</PuertaInformacion></main>
       <nav className="movil-pestanas" aria-label="Principal">
         {DESTINOS_FIJOS_APP.map((d) => (
           <EnlaceApp key={d.href} href={d.href} className="pestana" aria-current={activo === d.href || (d.href === "/app" && ruta === "/app") ? "page" : undefined}>

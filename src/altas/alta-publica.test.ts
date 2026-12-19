@@ -5,7 +5,7 @@ import {
   progreso, siguientePaso, tomarPrimerDia, textoErrorAlta, type DatosEmpresa, type PrimerDia,
 } from "./alta-publica.ts";
 
-const buenos: DatosEmpresa = { nombre: "Limpiezas Prueba", tipo_cuenta: "empresa", identificador_fiscal: "B-12.345.674", pais: "ES", acepta_tos: true };
+const buenos: DatosEmpresa = { nombre: "Limpiezas Prueba", tipo_cuenta: "empresa", identificador_fiscal: "B-12.345.674", pais: "ES", acepta_tos: true, acepta_encargo: true };
 
 function almacenFalso() {
   const m = new Map<string, string>();
@@ -21,6 +21,7 @@ test("correo y datos de la empresa", () => {
   assert.equal(problemaDeEmpresa({ ...buenos, nombre: "Con\u202Einversión" }), "nombre");
   assert.equal(problemaDeEmpresa({ ...buenos, identificador_fiscal: "1234" }), "identificador");
   assert.equal(problemaDeEmpresa({ ...buenos, acepta_tos: false }), "tos");
+  assert.equal(problemaDeEmpresa({ ...buenos, acepta_encargo: false }), "encargo", "el contrato de encargo se acepta aparte de las condiciones");
 });
 
 test("la intención de compra solo acepta identificadores y se recorta", () => {
@@ -64,7 +65,7 @@ test("el alta envía el token, no fija ningún identificador de empresa y traduc
   const h = visto!.init.headers as Record<string, string>;
   assert.equal(h.authorization, "Bearer TOKEN");
   const cuerpo = JSON.parse(String(visto!.init.body));
-  assert.deepEqual(Object.keys(cuerpo).sort(), ["acepta_tos", "identificador_fiscal", "nombre", "pais", "tipo_cuenta"]);
+  assert.deepEqual(Object.keys(cuerpo).sort(), ["acepta_encargo", "acepta_tos", "identificador_fiscal", "nombre", "pais", "tipo_cuenta"]);
   const sinRed = (async () => { throw new TypeError("fetch failed"); }) as unknown as typeof fetch;
   assert.deepEqual(await llamarAltaPublica("T", buenos, { url: "https://p", claveAnonima: "a" }, sinRed), { ok: false, motivo: "sin_red" });
   const caido = (async () => new Response("<html>502</html>", { status: 502 })) as unknown as typeof fetch;

@@ -41,8 +41,9 @@ export interface DatosEvento {
   rules_version?: number;
   /**
    * Mensaje SUN de una placa NTAG 424 DNA: PICCData cifrado y MAC truncado, en hexadecimal minúsculo
-   * (32 y 16 caracteres separados por «:»). Va siempre con declared_metodo «nfc_sdm», como exige
-   * dispositivos.borde_ingerir; el teléfono no lo descifra, solo lo transporta firmado.
+   * (32 y 16 caracteres separados por «:»). Va siempre con declared_metodo «nfc_sdm» (placa de la sede leída por el teléfono) o
+   * «tarjeta_terminal» (tarjeta personal leída por la tableta de la sede), como exigen dispositivos.borde_ingerir y fich.fichar_interno;
+   * el teléfono no lo descifra, solo lo transporta dentro del evento. Lo verifica el servidor al sincronizar.
    */
   sdm?: string;
 }
@@ -119,7 +120,7 @@ export function componerContenido(datos: DatosEvento, aparato: CamposAparato): s
   if (todo.sdm !== undefined) {
     exigir(typeof todo.sdm === "string" && /^[0-9a-f]{32}:[0-9a-f]{16}$/.test(todo.sdm), "sdm debe ser PICCData y MAC en hexadecimal (32:16)");
   }
-  exigir((todo.declared_metodo === "nfc_sdm") === (todo.sdm !== undefined), "El método nfc_sdm y el mensaje de placa van siempre juntos");
+  exigir((todo.declared_metodo === "nfc_sdm" || todo.declared_metodo === "tarjeta_terminal") === (todo.sdm !== undefined), "Los métodos nfc_sdm y tarjeta_terminal y el mensaje de etiqueta van siempre juntos");
   if (todo.trust_reasons !== undefined) {
     const r = todo.trust_reasons;
     exigir(Array.isArray(r) && r.length <= 20 && r.every((x) => typeof x === "string" && /^[a-z0-9_.]{1,64}$/.test(x)), "trust_reasons no es válido");

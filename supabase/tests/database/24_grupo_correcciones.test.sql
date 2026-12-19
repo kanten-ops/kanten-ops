@@ -78,7 +78,7 @@ select tests.actuar('admin_tenant', 'a');
 select is(api.grupo_crear_organizacion('Grupo Uno') ->> 'estado', 'creada', 'A crea el Grupo Uno');
 select is(api.grupo_anadir_administrador(tests.id('user-ga1')) ->> 'estado', 'invitada', 'invita a ga1');
 select tests.actuar_grupo('ga1');
-select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador())) ->> 'estado', 'administrador', 'ga1 acepta');
+select is(api.grupo_aceptar_administrador((select invitacion_id from api.grupo_invitaciones_administrador()), 'grupo-v1') ->> 'estado', 'administrador', 'ga1 acepta');
 select is(api.grupo_invitar_empresa(tests.id('tenant-b')) ->> 'estado', 'invitada', 'ga1 invita a B');
 reset role;
 select is((select consentimiento from grupo.pertenencia where organizacion_id = tests.org('Grupo Uno') and tenant_id = tests.id('tenant-a')), 'grupo-v1',
@@ -228,7 +228,7 @@ select tests.actuar_grupo('ga1b', 'aal1');
 select throws_ok(format('select api.grupo_aceptar_administrador(%L)', tests.u('inv-ga1b')), '42501', null, 'la cuenta invitada sin segundo factor no acepta');
 select tests.actuar_grupo('ga1b');
 select is((select count(*) from api.grupo_invitaciones_administrador()), 1::bigint, 'la cuenta invitada ve su invitación');
-select is(api.grupo_aceptar_administrador(tests.u('inv-ga1b')) ->> 'estado', 'administrador', 'y la acepta');
+select is(api.grupo_aceptar_administrador(tests.u('inv-ga1b'), 'grupo-v1') ->> 'estado', 'administrador', 'y la acepta');
 select throws_ok(format('select api.grupo_aceptar_administrador(%L)', tests.u('inv-ga1b')), '22023', null, 'una invitación aceptada no se acepta otra vez');
 select is((select count(*) from api.grupo_empresas()), 4::bigint, 'ga1b ya opera sobre el grupo y ve su historial de pertenencias');
 -- Revalidación: una cuenta que pasa a ser de plataforma pierde el acceso en la siguiente llamada.

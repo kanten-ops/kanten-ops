@@ -44,6 +44,9 @@ insert into core.rol_usuario (user_id, tenant_id, rol) values (demo.id('u-plataf
 -- Cuenta que solo administra un grupo: sin rol en ninguna empresa. La fila de grupo.administrador la crea el recorrido del grupo una vez
 -- que existe la organización (en producción la crea la propia cuenta al aceptar una invitación).
 insert into auth.users (id, email) values (demo.id('u-admin-grupo'), 'grupo@demo-grupo.test') on conflict (id) do nothing;
+-- Cuenta sin rol de empresa cuya única relación con un grupo es una invitación de administrador pendiente: entra, ve la invitación y la
+-- acepta o rechaza sin recibir ningún dato de ninguna empresa. La invitación la envía el recorrido del grupo desde su pantalla.
+insert into auth.users (id, email) values (demo.id('u-invitado-grupo'), 'invitado@demo-grupo.test') on conflict (id) do nothing;
 
 create function demo.nombre(i int) returns text language sql immutable as $$
   select (array['Lucía','Mateo','Carmen','Javier','Elena','Pablo','Marta','Sergio','Nuria','Álvaro','Irene','Hugo','Paula','Diego','Sara',
@@ -309,3 +312,6 @@ begin
 end $$;
 
 drop schema demo cascade;
+
+-- Las personas con cuenta ya han leído la información sobre datos (ver lectura-informacion.sql).
+\ir lectura-informacion.sql

@@ -37,6 +37,8 @@ export default defineConfig([
     // Punto de entrada de la función de borde de la llave del teléfono (Deno). Su lógica está en _shared/passkey.ts.
     "supabase/functions/fichaje-passkey/**",
     "supabase/functions/fichaje-foto/**",
+    // Punto de entrada de la función de borde del fichaje con etiqueta NFC (Deno). Su lógica está en _shared/fichaje_nfc.ts.
+    "supabase/functions/fichaje-nfc/**",
     "scripts/e2e-fichaje/deno-lanzador.ts",
     "scripts/e2e-ia/deno-lanzador.ts",
     // Punto de entrada de la función de borde del archivo público de visitas (Deno). Su lógica está en _shared/archivo_publico.ts.

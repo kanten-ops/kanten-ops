@@ -73,3 +73,6 @@ select pg_temp.id('tenant-a'), w.worker_ref, w.sede_id,
   from core.trabajador w where w.tenant_id = pg_temp.id('tenant-a');
 insert into horario.festivo (tenant_id, sede_id, fecha, nombre, medio_dia, fuente)
 values (pg_temp.id('tenant-a'), null, current_date + 20, 'Fiesta local (ejemplo)', false, 'cliente');
+
+-- Las personas con cuenta ya han leído la información sobre datos (ver ../lectura-informacion.sql).
+\ir ../lectura-informacion.sql

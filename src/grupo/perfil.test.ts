@@ -6,7 +6,7 @@ import { destinoPorRol, exigeSegundoFactor, puedeEntrar } from "../lib/rutas.ts"
 import type { RespuestaPerfilGrupo } from "./tipos.ts";
 
 const R = (o: Partial<RespuestaPerfilGrupo> = {}): RespuestaPerfilGrupo => ({
-  usuario: "u-1", rol: "admin_grupo", mfa: true, tenant: { id: null, nombre: "Grupo Demo" }, organizacion: { id: "o-1", nombre: "Grupo Demo" }, tiene_empresa: false, ...o,
+  usuario: "u-1", rol: "admin_grupo", mfa: true, tenant: { id: null, nombre: "Grupo Demo" }, organizacion: { id: "o-1", nombre: "Grupo Demo" }, es_administrador: true, invitaciones_pendientes: 0, tiene_empresa: false, ...o,
 });
 
 test("solo se prueba el perfil de grupo tras un 42501 y si el token no es del superadministrador", () => {
@@ -47,4 +47,15 @@ test("pedirPerfilDeGrupo: devuelve el perfil, null si no administra ningún grup
   assert.deepEqual(llamadas, ["grupo_perfil"]);
   assert.equal(await pedirPerfilDeGrupo(mk(() => ({ error: { message: "Solo un administrador de grupo", code: "42501" } }))), null);
   await assert.rejects(() => pedirPerfilDeGrupo(mk(() => ({ error: { message: "caído", code: "XX000" } }))), /caído/);
+});
+
+test("una cuenta con solo una invitación de administrador tiene perfil de grupo, sin organización y sin ningún dato de empresa", () => {
+  const p = perfilDeGrupo(R({ es_administrador: false, invitaciones_pendientes: 1, organizacion: null, tenant: { id: null, nombre: "Grupo" } }));
+  assert.equal(p.rol, "admin_grupo");
+  assert.equal(p.organizacion, null, "todavía no administra ninguna organización");
+  assert.equal(p.tenant.id, "");
+  assert.equal(p.tenant.nombre, "Grupo");
+  assert.deepEqual([p.sedes, p.trabajadores, p.modulos], [[], [], []]);
+  assert.equal(destinoPorRol(p.rol), "/grupo");
+  for (const z of ["consola", "app", "plataforma"] as const) assert.equal(puedeEntrar(z, p.rol, false), false, z);
 });

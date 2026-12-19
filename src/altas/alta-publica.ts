@@ -36,9 +36,11 @@ export interface DatosEmpresa {
   identificador_fiscal: string;
   pais: string;
   acepta_tos: boolean;
+  /** Contrato de encargo del tratamiento: se acepta aparte de las condiciones, porque la empresa es la responsable y OpskrOn su encargada. */
+  acepta_encargo: boolean;
 }
 
-export type ProblemaEmpresa = "nombre" | "identificador" | "tos" | null;
+export type ProblemaEmpresa = "nombre" | "identificador" | "tos" | "encargo" | null;
 
 export function problemaDeEmpresa(d: DatosEmpresa): ProblemaEmpresa {
   const nombre = d.nombre.replace(/^ +| +$/g, "");
@@ -46,6 +48,7 @@ export function problemaDeEmpresa(d: DatosEmpresa): ProblemaEmpresa {
   const id = d.identificador_fiscal.toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (id.length < 5 || id.length > 22) return "identificador";
   if (!d.acepta_tos) return "tos";
+  if (!d.acepta_encargo) return "encargo";
   return null;
 }
 
@@ -85,6 +88,7 @@ export const ERRORES_ALTA: Record<string, string> = {
   pais_no_valido: "Elige un país de la lista.",
   datos_no_validos: "Revisa los datos: alguno no es válido.",
   tos_sin_aceptar: "Para crear la empresa hay que aceptar las condiciones del servicio.",
+  encargo_sin_aceptar: "Para crear la empresa hay que aceptar también el contrato de encargo del tratamiento de datos.",
   cuenta_con_rol: "Esta cuenta ya pertenece a una empresa. Entra desde la pantalla de acceso.",
   identificador_repetido: "Ya hay una empresa con el plan Gratis que usa ese identificador fiscal. Si es la tuya, entra con su cuenta; si no, escríbenos y lo revisamos.",
   demasiados_intentos: "Demasiados intentos desde esta conexión. Espera unos minutos y vuelve a probar.",

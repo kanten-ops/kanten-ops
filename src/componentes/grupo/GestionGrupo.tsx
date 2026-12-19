@@ -11,11 +11,11 @@ import { Input } from "@/componentes/ui/shadcn/input";
 import { Label } from "@/componentes/ui/shadcn/label";
 import { useSesionLista } from "@/lib/sesion";
 import { grupoApi } from "@/grupo/api";
-import { ROTULO_BAJA, ROTULO_ESTADO, diasParaCaducar, esUuid, ordenarPertenencias } from "@/grupo/logica";
+import { ROTULO_BAJA, ROTULO_ESTADO, diasParaCaducar, esCancelable, esUuid, ordenarPertenencias } from "@/grupo/logica";
 import type { AdministradorGrupo, FilaEmpresa } from "@/grupo/tipos";
 import { Confirmar, MensajesOperacion, TACTIL, useOperacion } from "./comun";
 
-type Pendiente = { tipo: "cancelar"; fila: FilaEmpresa } | { tipo: "baja"; fila: FilaEmpresa } | { tipo: "retirar"; cuenta: string } | null;
+type Pendiente = { tipo: "cancelar"; fila: FilaEmpresa } | { tipo: "baja"; fila: FilaEmpresa } | { tipo: "retirar"; cuenta: string } | { tipo: "cancelar_admin"; invitacion: string; cuenta: string } | null;
 const fecha = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("es-ES") : "—");
 
 export default function GestionGrupo({ seccion, filas, administradores, onCambio }: { seccion: "empresas" | "administradores"; filas: FilaEmpresa[]; administradores: AdministradorGrupo[]; onCambio: () => Promise<void> }) {
@@ -43,8 +43,12 @@ export default function GestionGrupo({ seccion, filas, administradores, onCambio
     const p = pendiente;
     if (!p) return;
     const ok = await op.ejecutar(
-      () => p.tipo === "cancelar" ? grupoApi.cancelarInvitacion(cliente, p.fila.pertenencia_id) : p.tipo === "baja" ? grupoApi.darDeBaja(cliente, p.fila.pertenencia_id) : grupoApi.retirarAdministrador(cliente, p.cuenta),
-      p.tipo === "cancelar" ? "Invitación cancelada." : p.tipo === "baja" ? "La empresa ya no forma parte del grupo y el grupo dejó de ver sus datos." : "Administrador retirado.",
+      () => p.tipo === "cancelar" ? grupoApi.cancelarInvitacion(cliente, p.fila.pertenencia_id)
+        : p.tipo === "baja" ? grupoApi.darDeBaja(cliente, p.fila.pertenencia_id)
+        : p.tipo === "cancelar_admin" ? grupoApi.cancelarInvitacionAdministrador(cliente, p.invitacion)
+        : grupoApi.retirarAdministrador(cliente, p.cuenta),
+      p.tipo === "cancelar" ? "Invitación cancelada." : p.tipo === "baja" ? "La empresa ya no forma parte del grupo y el grupo dejó de ver sus datos."
+        : p.tipo === "cancelar_admin" ? "Invitación de administrador cancelada. Queda anotada en la auditoría del grupo." : "Administrador retirado.",
     );
     if (ok) { setPendiente(null); await onCambio(); }
   }
@@ -118,6 +122,7 @@ export default function GestionGrupo({ seccion, filas, administradores, onCambio
                     {a.soy_yo ? <Badge variant="secondary">Tú</Badge> : null}
                     <Badge variant={a.estado === "activo" ? "secondary" : "outline"}>{a.estado === "activo" ? "Administrador" : "Invitación pendiente"}</Badge>
                     {a.estado === "activo" && !a.soy_yo ? <Button variant="outline" className={TACTIL} onClick={() => { op.limpiar(); setPendiente({ tipo: "retirar", cuenta: a.cuenta }); }} data-testid="retirar-administrador"><UserMinusIcon /> Retirar</Button> : null}
+                    {esCancelable(a) ? <Button variant="outline" className={TACTIL} onClick={() => { op.limpiar(); setPendiente({ tipo: "cancelar_admin", invitacion: a.invitacion_id!, cuenta: a.cuenta }); }} data-testid="cancelar-invitacion-administrador">Cancelar invitación</Button> : null}
                   </li>
                 ))}
               </ul>
@@ -134,11 +139,17 @@ export default function GestionGrupo({ seccion, filas, administradores, onCambio
         </Card>
       )}
 
-      {pendiente && pendiente.tipo !== "retirar" ? (
+      {pendiente && (pendiente.tipo === "cancelar" || pendiente.tipo === "baja") ? (
         <Confirmar
           titulo={pendiente.tipo === "cancelar" ? "Cancelar la invitación" : `Dar de baja a ${pendiente.fila.empresa ?? "la empresa"}`}
           descripcion={pendiente.tipo === "cancelar" ? "La empresa ya no podrá aceptarla. Puedes enviar otra cuando quieras." : "El grupo dejará de ver las cifras de esta empresa en este mismo momento. Volver a unirla exige una invitación nueva y que ella la acepte."}
           textoAccion={pendiente.tipo === "cancelar" ? "Cancelar invitación" : "Dar de baja"} peligro ocupado={op.ocupado} error={op.error} onConfirmar={() => void confirmar()} onCerrar={cerrar} />
+      ) : null}
+      {pendiente?.tipo === "cancelar_admin" ? (
+        <Confirmar titulo="Cancelar la invitación de administrador" descripcion="La cuenta ya no podrá aceptarla y dejará de verla. Puedes invitarla otra vez cuando quieras. La cancelación queda anotada en la auditoría del grupo."
+          textoAccion="Cancelar invitación" peligro ocupado={op.ocupado} error={op.error} onConfirmar={() => void confirmar()} onCerrar={cerrar}>
+          <code className="break-all rounded bg-muted px-2 py-1 text-[13px]">{pendiente.cuenta}</code>
+        </Confirmar>
       ) : null}
       {pendiente?.tipo === "retirar" ? (
         <Confirmar titulo="Retirar a un administrador" descripcion="La cuenta dejará de ver el grupo. No se puede retirar al último administrador."

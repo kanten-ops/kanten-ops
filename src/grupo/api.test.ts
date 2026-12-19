@@ -1,4 +1,4 @@
-// La interfaz del grupo llama a las funciones del servidor con los nombres y los parámetros de la migración 20270117000100 y la 20270116000100.
+// La interfaz del grupo llama a las funciones del servidor con los nombres y los parámetros de las migraciones 20270116000100, 20270117000100 y 20270118000100.
 // Se prueba con un cliente falso que anota la llamada: si una función cambia de nombre o de parámetro, esta prueba lo dice.
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -38,15 +38,17 @@ test("aceptar una invitación envía la versión del consentimiento, y los admin
   const { c, llamadas } = cliente(() => ({ data: {} }));
   await grupoApi.aceptar(c, "pert-1", "grupo-v1");
   await grupoApi.invitarAdministrador(c, "cuenta-1");
-  await grupoApi.aceptarAdministrador(c, "inv-1");
+  await grupoApi.aceptarAdministrador(c, "inv-1", "grupo-v1");
   await grupoApi.rechazarAdministrador(c, "inv-2");
   await grupoApi.retirarAdministrador(c, "cuenta-2");
+  await grupoApi.cancelarInvitacionAdministrador(c, "inv-3");
   assert.deepEqual(llamadas, [
     { fn: "grupo_aceptar_invitacion", args: { p_pertenencia: "pert-1", p_consentimiento: "grupo-v1" } },
     { fn: "grupo_anadir_administrador", args: { p_user: "cuenta-1" } },
-    { fn: "grupo_aceptar_administrador", args: { p_invitacion: "inv-1" } },
+    { fn: "grupo_aceptar_administrador", args: { p_invitacion: "inv-1", p_consentimiento: "grupo-v1" } },
     { fn: "grupo_rechazar_administrador", args: { p_invitacion: "inv-2" } },
     { fn: "grupo_retirar_administrador", args: { p_user: "cuenta-2" } },
+    { fn: "grupo_cancelar_invitacion_administrador", args: { p_invitacion: "inv-3" } },
   ]);
 });
 
@@ -62,4 +64,10 @@ test("sondearOrganizacion: administrador de grupo sí, 42501 no, y cualquier otr
 
 test("un servidor sin la función de estado ya no se disimula: el error llega a la pantalla", async () => {
   await assert.rejects(() => grupoApi.miEstado(cliente(() => ({ error: { message: "no existe", code: "PGRST202" } })).c), /no existe/);
+});
+
+test("las invitaciones de administrador se piden sin ningún parámetro: la cuenta sale del token", async () => {
+  const { c, llamadas } = cliente(() => ({ data: [] }));
+  await grupoApi.invitacionesAdministrador(c);
+  assert.deepEqual(llamadas, [{ fn: "grupo_invitaciones_administrador", args: {} }]);
 });

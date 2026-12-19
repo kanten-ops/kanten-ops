@@ -7,8 +7,9 @@
 //    verificado contra Auth), nunca del cuerpo: aunque el cuerpo traiga un user_id o un tenant_id, se ignoran.
 //  - Nada se crea sin correo verificado: se comprueba aquí contra Auth y otra vez dentro de la base
 //    (api.alta_publica_crear lee auth.users.email_confirmed_at), de modo que un fallo de esta capa no basta para saltarlo.
-//  - La versión de las condiciones de servicio la fija el servidor (OPS_TOS_VERSION), no el navegador: el cuerpo solo dice
-//    que las acepta.
+//  - La versión de las condiciones de servicio y la del contrato de encargo del tratamiento las fija el servidor (OPS_TOS_VERSION y
+//    OPS_ENCARGO_VERSION), no el navegador: el cuerpo solo dice que acepta las dos, cada una por separado. Se registran juntas en la
+//    misma fila de solo inserción de core.aceptacion_tos (tenant, versión y quién las aceptó): ver versionAceptada.
 //  - Los límites de abuso (fallos por origen, altas por origen y día, altas por hora, interruptor) los aplica la base.
 //  - Ninguna respuesta incluye datos de otras empresas ni identificadores internos.
 
@@ -29,6 +30,28 @@ export interface DependenciasAltaPublica {
   origen: string;
   /** Versión vigente de las condiciones de servicio. */
   versionTos: string;
+  /** Versión vigente del contrato de encargo del tratamiento (la empresa es la responsable y OpskrOn la encargada). */
+  versionEncargo: string;
+}
+
+const PREFIJO_ENCARGO = '+encargo.';
+
+/**
+ * Lo que se anota en core.aceptacion_tos.version: «<condiciones>+encargo.<contrato>». Una sola fila inmutable dice qué texto de cada
+ * documento aceptó la empresa, sin migración nueva. La columna admite hasta 50 caracteres: si no caben, se rechaza en lugar de recortar.
+ */
+export function versionAceptada(tos: string, encargo: string): string | null {
+  const t = tos.trim();
+  const e = encargo.trim();
+  if (!t || !e || t.includes(PREFIJO_ENCARGO)) return null;
+  const v = `${t}${PREFIJO_ENCARGO}${e}`;
+  return v.length <= 50 ? v : null;
+}
+
+/** Inversa de versionAceptada. Una versión antigua, anotada solo con las condiciones, no trae contrato de encargo. */
+export function separarVersionAceptada(v: string): { tos: string; encargo: string | null } {
+  const i = v.indexOf(PREFIJO_ENCARGO);
+  return i < 0 ? { tos: v, encargo: null } : { tos: v.slice(0, i), encargo: v.slice(i + PREFIJO_ENCARGO.length) };
 }
 
 export interface Respuesta { status: number; cuerpo: Record<string, unknown> }
@@ -72,6 +95,10 @@ export async function manejarAltaPublica(token: string | null, cuerpo: unknown, 
 
   const c = (cuerpo && typeof cuerpo === 'object' ? cuerpo : {}) as Record<string, unknown>;
   if (c.acepta_tos !== true) return fallo(400, 'tos_sin_aceptar');
+  // El contrato de encargo se acepta aparte de las condiciones: no se da por aceptado con ellas.
+  if (c.acepta_encargo !== true) return fallo(400, 'encargo_sin_aceptar');
+  const version = versionAceptada(dep.versionTos, dep.versionEncargo);
+  if (version === null) return fallo(503, 'sin_servicio');
   if (!nombreValido(c.nombre)) return fallo(400, 'nombre_no_valido');
   if (!identificadorValido(c.identificador_fiscal)) return fallo(400, 'identificador_no_valido');
   const tipo = String(c.tipo_cuenta ?? '');
@@ -87,7 +114,7 @@ export async function manejarAltaPublica(token: string | null, cuerpo: unknown, 
       p_tipo: tipo,
       p_identificador: String(c.identificador_fiscal),
       p_pais: pais,
-      p_version_tos: dep.versionTos,
+      p_version_tos: version,
       p_origen: dep.origen,
     });
   } catch {

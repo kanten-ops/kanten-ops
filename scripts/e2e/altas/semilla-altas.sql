@@ -38,3 +38,6 @@ begin
   perform api.publicar(v_cuad);
 end $$;
 reset role;
+
+-- Las personas con cuenta ya han leído la información sobre datos (ver ../lectura-informacion.sql).
+\ir ../lectura-informacion.sql

@@ -25,23 +25,24 @@ import { fechaLocal } from "@/lib/tiempo";
 import { ROTULO_TIPO } from "@/pausas/textos";
 import { ROTULO_ALERTA } from "@/rondas/textos";
 import { grupoApi, sondearOrganizacion } from "@/grupo/api";
-import { UMBRAL_PRIVACIDAD, detalleEmpresa, empresaEnFoco, horasTexto, mensajeGrupo, periodoPorDefecto, sumaPorTipo, totalesGrupo, validarPeriodo } from "@/grupo/logica";
-import type { AdministradorGrupo, FilaEmpresa, FilaFacturacion, FilaTotal, OrganizacionGrupo, ResumenEmpresa } from "@/grupo/tipos";
+import { UMBRAL_PRIVACIDAD, detalleEmpresa, empresaEnFoco, horasTexto, mensajeGrupo, periodoPorDefecto, puedeVerInvitacionesAdministrador, sumaPorTipo, totalesGrupo, validarPeriodo } from "@/grupo/logica";
+import type { AdministradorGrupo, FilaEmpresa, FilaFacturacion, FilaTotal, InvitacionAdministrador, OrganizacionGrupo, ResumenEmpresa } from "@/grupo/tipos";
 import AuditoriaGrupo from "./AuditoriaGrupo";
 import FacturacionGrupo from "./FacturacionGrupo";
 import GestionGrupo from "./GestionGrupo";
+import InvitacionesAdministrador from "./InvitacionesAdministrador";
 import { TACTIL } from "./comun";
 
-const CLAVE_FOCO = "ops.grupo.empresa-en-foco";
 const rotuloIncidencia = (t: string) => (ROTULO_TIPO as Record<string, string>)[t] ?? t;
 const rotuloAlerta = (t: string) => ROTULO_ALERTA[t] ?? t;
 
 interface Datos { organizacion: OrganizacionGrupo; filas: FilaEmpresa[]; resumen: ResumenEmpresa[]; facturas: FilaFacturacion[]; totales: FilaTotal[]; administradores: AdministradorGrupo[] }
 
 export default function VistaGrupo() {
-  const { cliente } = useSesionLista();
+  const { cliente, perfil } = useSesionLista();
   const [datos, setDatos] = useState<Datos | null>(null);
   const [esAdmin, setEsAdmin] = useState<boolean | null>(null);
+  const [invitaciones, setInvitaciones] = useState<InvitacionAdministrador[]>([]);
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
   const [hoy] = useState(() => fechaLocal(new Date().toISOString(), "Europe/Madrid"));
@@ -57,14 +58,19 @@ export default function VistaGrupo() {
       // La organización la da api.grupo_mi_organizacion: solo contesta a un administrador de grupo con segundo factor.
       const sondeo = await sondearOrganizacion(cliente);
       setEsAdmin(sondeo.es);
-      if (!sondeo.es || !sondeo.organizacion) { setCargando(false); return; }
+      if (!sondeo.es || !sondeo.organizacion) {
+        // Una cuenta que todavía no administra ningún grupo puede tener una invitación pendiente: la ve aquí, sin ningún dato de ninguna empresa.
+        setDatos(null);
+        setInvitaciones(puedeVerInvitacionesAdministrador(perfil) ? await grupoApi.invitacionesAdministrador(cliente) : []);
+        setCargando(false);
+        return;
+      }
+      setInvitaciones([]);
       const [filas, resumen, facturas, totales, administradores] = await Promise.all([
         grupoApi.empresas(cliente), grupoApi.resumen(cliente, p.desde, p.hasta), grupoApi.facturacion(cliente), grupoApi.totales(cliente), grupoApi.administradores(cliente),
       ]);
       setDatos({ organizacion: sondeo.organizacion, filas, resumen, facturas, totales, administradores });
-      let guardada: string | null = null;
-      try { guardada = localStorage.getItem(CLAVE_FOCO); } catch { /* sin almacenamiento: no pasa nada */ }
-      setFoco((actual) => empresaEnFoco(actual ?? guardada, resumen));
+      setFoco((actual) => empresaEnFoco(actual, resumen));
       setError("");
     } catch (e) {
       const x = aErrorApi(e);
@@ -72,17 +78,24 @@ export default function VistaGrupo() {
     } finally {
       setCargando(false);
     }
-  }, [cliente, hoy]);
+  }, [cliente, hoy, perfil]);
   const cargaInicial = useCallback(() => cargar(periodoInicial), [cargar, periodoInicial]);
   useCargaDiferida(cargaInicial);
 
-  const fijarFoco = (id: string) => {
-    setFoco(id);
-    try { localStorage.setItem(CLAVE_FOCO, id); } catch { /* sin almacenamiento */ }
-  };
+  // La empresa en foco vive solo en esta pantalla: no se guarda nada en el navegador.
+  const fijarFoco = (id: string) => setFoco(id);
   const totales = useMemo(() => totalesGrupo(datos?.resumen ?? []), [datos]);
   const enFoco = detalleEmpresa(foco, datos?.resumen ?? [], datos?.facturas ?? []);
 
+  if (esAdmin === false && invitaciones.length > 0) {
+    return (
+      <div className="flex max-w-[720px] flex-col gap-3" data-testid="invitacion-sin-grupo">
+        <h1 className="text-[22px] font-bold">Vista de grupo</h1>
+        <Alerta tipo="info">Todavía no administras ningún grupo, pero tienes {invitaciones.length === 1 ? "una invitación" : `${invitaciones.length} invitaciones`} para hacerlo. Acéptala para ver las cifras agregadas del grupo; hasta entonces no ves nada de ninguna empresa.</Alerta>
+        <InvitacionesAdministrador invitaciones={invitaciones} onCambio={() => cargar(periodo)} />
+      </div>
+    );
+  }
   if (esAdmin === false) {
     return (
       <div className="flex max-w-[640px] flex-col gap-3" data-testid="no-administra-grupo">
