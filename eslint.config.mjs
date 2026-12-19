@@ -27,6 +27,8 @@ export default defineConfig([
     // Punto de entrada de la función de borde del asistente (Deno, importaciones npm:). Su lógica
     // está en supabase/functions/_shared/asistente.ts, que sí se analiza.
     "supabase/functions/asistente/**",
+    // Punto de entrada de la función de borde del alta pública (Deno, importaciones npm:). Su lógica está en _shared/alta_publica.ts.
+    "supabase/functions/alta-publica/**",
     // Función de borde del asistente externo y sus adaptadores del Vercel AI SDK (Deno, importaciones npm:). Su lógica
     // está en _shared/ia_externa_*.ts, que sí se analiza; los adaptadores se prueban bajo Deno con un proveedor simulado.
     "supabase/functions/asistente-externo/**",

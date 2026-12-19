@@ -12,6 +12,7 @@ import {
   calcularPedido, DATOS, ErrorPedido, formatoDinero, listaVigente, mercado as mercadoDe, modalidad as modalidadDe, plan as planDe,
   PLAN_GRATIS, type Pedido,
 } from "../../../supabase/functions/_shared/cobro/catalogo.ts";
+import { guardarIntencion, leerIntencion, leerIntencionGuardada, type IntencionCompra } from "@/altas/alta-publica";
 import { estadoLegible, fechaLegible, nombreComplemento, nombreLinea, nombreModalidad, nombreModulo, nombrePlan, T } from "./textos";
 
 const planInstalacion = (id: string) => (DATOS.instalacion.find((i) => i.id === id)?.nombre ?? id).toLowerCase();
@@ -28,7 +29,12 @@ export default function PaginaFacturacion() {
 
 function Contenido() {
   const { cliente } = useSesionLista();
-  const cancelado = useSearchParams().get("cancelado") === "1";
+  const params = useSearchParams();
+  const cancelado = params.get("cancelado") === "1";
+  // Lo que la persona eligió en el configurador del sitio o en el alta: llega por la dirección o, si se perdió en el camino, del
+  // navegador. Solo precarga el selector; el cálculo y el cobro siguen siendo los de siempre.
+  const consulta = params.toString();
+  const intencion = useMemo(() => leerIntencion(consulta) ?? leerIntencionGuardada(), [consulta]);
   const [estado, setEstado] = useState<EstadoCobro | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -61,7 +67,7 @@ function Contenido() {
       {cancelado ? <Aviso tipo="info">{T.cancelado}</Aviso> : null}
       {!estado.cobro_configurado ? <Aviso tipo="aviso">{T.sinConfigurar}</Aviso> : null}
       <PlanActual estado={estado} suscripcion={vigente} alCambiar={cargar} />
-      <Selector estado={estado} suscripcion={vigente} alCambiar={cargar} />
+      <Selector estado={estado} suscripcion={vigente} alCambiar={cargar} intencion={intencion} />
     </>
   );
 }
@@ -217,16 +223,25 @@ function pedidoSeguro(p: Parameters<typeof calcularPedido>[0] | null): Pedido | 
   }
 }
 
-function Selector({ estado, suscripcion, alCambiar }: { estado: EstadoCobro; suscripcion: SuscripcionEstado | null; alCambiar: () => Promise<void> }) {
+/** Una intención solo precarga lo que existe en el catálogo: un plan, una modalidad o un complemento inventados se ignoran. */
+function inicialDeIntencion(i: IntencionCompra | null) {
+  const planOk = i && DATOS.planes.some((x) => x.de_pago && x.id === i.plan) ? i.plan : null;
+  const modOk = planOk && DATOS.modalidades.some((x) => x.id === i!.modalidad && x.planes.includes(planOk)) ? i!.modalidad : null;
+  const compl = planOk ? i!.complementos.filter((c) => DATOS.complementos.some((x) => x.id === c)) : [];
+  return { plan: planOk, modalidad: modOk, complementos: compl };
+}
+
+function Selector({ estado, suscripcion, alCambiar, intencion }: { estado: EstadoCobro; suscripcion: SuscripcionEstado | null; alCambiar: () => Promise<void>; intencion: IntencionCompra | null }) {
   const { cliente } = useSesionLista();
   const lista = listaVigente(estado.mercado);
   const m = mercadoDe(estado.mercado);
   const moneda = m?.moneda ?? "eur";
   const prepago = suscripcion?.origen === "prepago";
-  const [plan, setPlan] = useState<string>(suscripcion?.plan ?? "profesional");
-  const [mod, setMod] = useState<string>(suscripcion?.modalidad ?? "anual");
+  const previa = suscripcion ? { plan: null, modalidad: null, complementos: [] as string[] } : inicialDeIntencion(intencion);
+  const [plan, setPlan] = useState<string>(suscripcion?.plan ?? previa.plan ?? "profesional");
+  const [mod, setMod] = useState<string>(suscripcion?.modalidad ?? previa.modalidad ?? "anual");
   const [instalacion, setInstalacion] = useState<string>("autoservicio");
-  const [compl, setCompl] = useState<string[]>(suscripcion?.complementos ?? []);
+  const [compl, setCompl] = useState<string[]>(suscripcion?.complementos ?? previa.complementos);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
@@ -254,6 +269,8 @@ function Selector({ estado, suscripcion, alCambiar }: { estado: EstadoCobro; sus
         setEnviando(false);
       } else {
         const r = await abrirCheckout(cliente, { plan: pedido.plan, modalidad: pedido.modalidad, complementos: pedido.complementos, instalacion: pedido.instalacion ?? undefined });
+        // La intención ya se convirtió en un pedido: no vuelve a precargarse.
+        guardarIntencion(null);
         window.location.assign(r.url);
       }
     } catch (e) {

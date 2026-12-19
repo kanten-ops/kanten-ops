@@ -162,7 +162,7 @@ insert into tests.k select 'rot', id::text from api.rotaciones where nombre = 'Z
 select is((select string_agg(desfase::text, ',' order by desfase) from api.rotacion_asignados where rotacion_id = tests.u('rot')), '0,1',
   'los miembros del equipo entran escalonados');
 select is((select count(*) from api.rotacion_pasos where rotacion_id = tests.u('rot')), 2::bigint, 'dos pasos');
-select throws_ok(format($$select api.guardar_rotacion(null, %L, 'Mala', current_date + 3, array[%L::uuid])$$, tests.id('sede-a1'), tests.u('ps-a')), '23514', null,
+select throws_ok(format($$select api.guardar_rotacion(null, %L, 'Mala', %L::date, array[%L::uuid])$$, tests.id('sede-a1'), (select lunes from fechas) + 2, tests.u('ps-a')), '23514', null,
   'el ancla de una rotación es un lunes');
 select throws_ok(format($$select api.guardar_rotacion(null, %L, 'Vacía', %L, '{}')$$, tests.id('sede-a1'), (select lunes from fechas)), '22023', null, 'una rotación necesita pasos');
 

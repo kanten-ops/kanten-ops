@@ -201,9 +201,9 @@ select lives_ok($$select api.act_guardar_cliente(tests.id('cli-1'), 'Casa Ejempl
 select lives_ok($$select api.act_guardar_inmueble(tests.id('inm-1'), tests.id('cli-1'), tests.id('sede-a1'), 'Casa Ejemplo', 'Calle Prueba 1', 37.3839, -5.958, 150, null)$$, 'inmueble');
 select lives_ok($$select api.act_guardar_servicio(tests.id('srv-1'), 'Mantenimiento de piscina', '["Limpiar la superficie","Aspirar el suelo de la piscina","Cesta del skimmer vacía"]'::jsonb,
   '[{"etiqueta":"pH","unidad":"","min":7.0,"max":7.6,"obligatoria":true}]'::jsonb, 1, 1, false)$$, 'servicio con tareas y lecturas');
-select tests.guardar('prog', (api.act_programar(tests.id('prog-1'), tests.id('inm-1'), tests.id('srv-1'), tests.wr('tr-a1'), 'semanal', 1, array[1,2,3,4,5,6,7], null, '09:00', current_date, current_date + 10) ->> 'visitas_nuevas'));
+select tests.guardar('prog', (api.act_programar(tests.id('prog-1'), tests.id('inm-1'), tests.id('srv-1'), tests.wr('tr-a1'), 'semanal', 1, array[1,2,3,4,5,6,7], null, '09:00', (now() at time zone 'Europe/Madrid')::date, (now() at time zone 'Europe/Madrid')::date + 10) ->> 'visitas_nuevas'));
 select is(tests.v('prog')::int, 11, 'la programación semanal diaria crea once visitas');
-select is((api.act_programar(tests.id('prog-1'), tests.id('inm-1'), tests.id('srv-1'), tests.wr('tr-a1'), 'semanal', 1, array[1,2,3,4,5,6,7], null, '09:00', current_date, current_date + 10) ->> 'visitas_nuevas')::int, 0,
+select is((api.act_programar(tests.id('prog-1'), tests.id('inm-1'), tests.id('srv-1'), tests.wr('tr-a1'), 'semanal', 1, array[1,2,3,4,5,6,7], null, '09:00', (now() at time zone 'Europe/Madrid')::date, (now() at time zone 'Europe/Madrid')::date + 10) ->> 'visitas_nuevas')::int, 0,
   'regenerar no duplica');
 select lives_ok($$select api.act_visita_puntual(tests.id('v-punt'), tests.id('inm-1'), tests.id('srv-1'), tests.wr('tr-a1'), current_date + 30, '10:00')$$, 'visita puntual');
 select lives_ok($$select api.act_guardar_cliente(tests.id('cli-2'), 'Otro cliente', null, null, null, null)$$, 'otro cliente');
@@ -215,11 +215,11 @@ select ok(length(tests.v('portal')) >= 24, 'el portal tiene un enlace largo');
 -- Operario A2 no ve visitas de A1; A1 ve las suyas.
 select tests.actuar_operario2();
 select is((select count(*) from api.act_visitas), 0::bigint, 'otro operario no ve visitas ajenas');
-select is((api.act_mis_visitas(current_date, current_date + 5)), '[]'::jsonb, 'ni las lista');
+select is((api.act_mis_visitas((now() at time zone 'Europe/Madrid')::date, (now() at time zone 'Europe/Madrid')::date + 5)), '[]'::jsonb, 'ni las lista');
 select throws_ok($$select api.act_visita_llegar(tests.id('v-otro'), now(), 'dentro', 10)$$, '42501', 'Esta visita no es tuya', 'ni las ejecuta');
 select tests.actuar('operario', 'a');
-select ok((select jsonb_array_length(api.act_mis_visitas(current_date, current_date + 5))) >= 6, 'el operario ve sus visitas');
-select tests.guardar('visita', (select (e ->> 'id') from jsonb_array_elements(api.act_mis_visitas(current_date, current_date)) e where e -> 'inmueble' ->> 'nombre' = 'Casa Ejemplo' limit 1));
+select ok((select jsonb_array_length(api.act_mis_visitas((now() at time zone 'Europe/Madrid')::date, (now() at time zone 'Europe/Madrid')::date + 5))) >= 6, 'el operario ve sus visitas');
+select tests.guardar('visita', (select (e ->> 'id') from jsonb_array_elements(api.act_mis_visitas((now() at time zone 'Europe/Madrid')::date, (now() at time zone 'Europe/Madrid')::date)) e where e -> 'inmueble' ->> 'nombre' = 'Casa Ejemplo' limit 1));
 select throws_ok($$select api.act_visita_tarea(tests.v('visita')::uuid, 'x', true)$$, '22023', 'La visita no está en curso', 'sin llegada no se marcan tareas');
 select is((api.act_visita_llegar(tests.v('visita')::uuid, now() - interval '2 minutes', 'dentro', 12) ->> 'geocerca'), 'dentro', 'llegada con geocerca dentro');
 select is((api.act_visita_llegar(tests.v('visita')::uuid, now(), 'fuera', 12) ->> 'repetido')::boolean, true, 'la llegada es idempotente y no se cambia');

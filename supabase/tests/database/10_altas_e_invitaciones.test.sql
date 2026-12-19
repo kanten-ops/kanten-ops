@@ -12,11 +12,12 @@ update core.modulo_tenant set activo = false where tenant_id = tests.id('tenant-
 -- ===========================================================================================
 select is((select string_agg(c.relname, ',' order by c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace
             where n.nspname = 'altas' and c.relkind = 'r'),
-  'ficha,huella,importacion,intento,invitacion,mutacion_cliente,recuperacion,rol_posible', 'altas tiene sus ocho tablas');
+  'alta_publica,ficha,huella,importacion,intento,invitacion,mutacion_cliente,politica_alta_publica,primer_dia,recuperacion,rol_posible',
+  'altas tiene sus once tablas (las ocho de las altas por código y las tres del alta pública y el primer día, migración 20270114000100)');
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
-            where ((n.nspname = 'altas' and c.relname <> 'intento')) and c.relkind = 'r'
+            where ((n.nspname = 'altas' and c.relname not in ('intento', 'politica_alta_publica'))) and c.relkind = 'r'
               and not exists (select 1 from pg_attribute a where a.attrelid = c.oid and a.attname = 'tenant_id' and not a.attisdropped)),
-  0::bigint, 'toda tabla de altas (salvo el limitador de intentos) lleva tenant_id');
+  0::bigint, 'toda tabla de altas (salvo el limitador de intentos y la política del alta pública, que es de plataforma) lleva tenant_id');
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
             where n.nspname = 'altas' and c.relkind = 'r' and not c.relrowsecurity), 0::bigint, 'toda tabla de altas tiene RLS');
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace

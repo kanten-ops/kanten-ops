@@ -7,6 +7,7 @@ import Aviso from "@/componentes/ui/Aviso";
 import EnlacePruebasMovil from "@/componentes/EnlacePruebasMovil";
 import { canjearCodigo, presentarDispositivo, registrarLlaveAcceso, soportaLlave, usarLlaveAcceso } from "@/acceso/cliente-acceso";
 import { codigoGuardado, pedirComoNuevo } from "@/acceso/flujo";
+import { tomarPrimerDia } from "@/altas/alta-publica";
 import type { MiAcceso } from "@/acceso/tipos";
 import { aErrorApi } from "@/lib/api";
 import { destinoPorRol } from "@/lib/rutas";
@@ -26,7 +27,8 @@ export default function Acceso() {
   const router = useRouter();
 
   useEffect(() => {
-    if (estado.fase === "lista") router.replace(destinoPorRol(estado.perfil.rol));
+    // Quien acaba de dar de alta su empresa llega a la guía del primer día; el resto, a la pantalla de su rol.
+    if (estado.fase === "lista") router.replace(estado.perfil.rol === "admin_tenant" && tomarPrimerDia() ? "/primeros-pasos" : destinoPorRol(estado.perfil.rol));
   }, [estado, router]);
 
   return (
@@ -101,6 +103,7 @@ function FormularioEntrada({ cliente }: { cliente: NonNullable<ReturnType<typeof
       </div>
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
       <button className="btn btn-primario" type="submit" disabled={enviando}>{enviando ? "Entrando…" : "Entrar"}</button>
+      <Link className="btn btn-s" href="/alta" data-testid="crear-cuenta">Crear una cuenta nueva</Link>
       <Link className="btn btn-s" href="/acceso/invitacion">Tengo un código de invitación</Link>
       <Link className="btn btn-s" href="/acceso/invitacion/recuperar">He perdido mi acceso</Link>
     </form>

@@ -1,0 +1,250 @@
+{
+  "modo": "prueba",
+  "mercado": "es_europa",
+  "moneda": "eur",
+  "productos": {
+    "ops_plan_esencial": "ops_plan_esencial",
+    "ops_plan_profesional": "ops_plan_profesional",
+    "ops_plan_completo": "ops_plan_completo",
+    "ops_ajuste_minimo": "ops_ajuste_minimo",
+    "ops_compl_api_webhooks": "ops_compl_api_webhooks",
+    "ops_compl_conector_gestoria": "ops_compl_conector_gestoria",
+    "ops_compl_firma_avanzada": "ops_compl_firma_avanzada",
+    "ops_instalacion_guiada": "ops_instalacion_guiada",
+    "ops_instalacion_completa": "ops_instalacion_completa"
+  },
+  "precios": {
+    "ops_esencial_trabajador_mensual": {
+      "id": "price_1UoI23P7xXNvGqbJCox6xP7g",
+      "producto": "ops_plan_esencial",
+      "centimos": 149,
+      "moneda": "eur",
+      "intervalo": "month",
+      "fuente": "propietario"
+    },
+    "ops_profesional_trabajador_mensual": {
+      "id": "price_1UoI23P7xXNvGqbJ7ABuGzz4",
+      "producto": "ops_plan_profesional",
+      "centimos": 320,
+      "moneda": "eur",
+      "intervalo": "month",
+      "fuente": "propietario"
+    },
+    "ops_completo_trabajador_mensual": {
+      "id": "price_1UoI23P7xXNvGqbJqHuHkDpv",
+      "producto": "ops_plan_completo",
+      "centimos": 520,
+      "moneda": "eur",
+      "intervalo": "month",
+      "fuente": "propietario"
+    },
+    "ops_ajuste_minimo_mensual": {
+      "id": "price_1UoI24P7xXNvGqbJJxxgqMDu",
+      "producto": "ops_ajuste_minimo",
+      "centimos": 1,
+      "moneda": "eur",
+      "intervalo": "month",
+      "fuente": "propietario"
+    },
+    "ops_compl_api_webhooks_mensual": {
+      "id": "price_1UoI24P7xXNvGqbJxin3AcBD",
+      "producto": "ops_compl_api_webhooks",
+      "centimos": 1900,
+      "moneda": "eur",
+      "intervalo": "month",
+      "fuente": "provisional"
+    },
+    "ops_compl_conector_gestoria_mensual": {
+      "id": "price_1UoI24P7xXNvGqbJyDquQ04a",
+      "producto": "ops_compl_conector_gestoria",
+      "centimos": 900,
+      "moneda": "eur",
+      "intervalo": "month",
+      "fuente": "provisional"
+    },
+    "ops_compl_firma_avanzada_mensual": {
+      "id": "price_1UoI24P7xXNvGqbJuWzxvzHd",
+      "producto": "ops_compl_firma_avanzada",
+      "centimos": 900,
+      "moneda": "eur",
+      "intervalo": "month",
+      "fuente": "provisional"
+    },
+    "ops_esencial_trabajador_anual": {
+      "id": "price_1UoI25P7xXNvGqbJFwQjNUf9",
+      "producto": "ops_plan_esencial",
+      "centimos": 1490,
+      "moneda": "eur",
+      "intervalo": "year",
+      "fuente": "propietario"
+    },
+    "ops_profesional_trabajador_anual": {
+      "id": "price_1UoI25P7xXNvGqbJOqsp5vAW",
+      "producto": "ops_plan_profesional",
+      "centimos": 3200,
+      "moneda": "eur",
+      "intervalo": "year",
+      "fuente": "propietario"
+    },
+    "ops_completo_trabajador_anual": {
+      "id": "price_1UoI25P7xXNvGqbJrTCnptI4",
+      "producto": "ops_plan_completo",
+      "centimos": 5200,
+      "moneda": "eur",
+      "intervalo": "year",
+      "fuente": "propietario"
+    },
+    "ops_ajuste_minimo_anual": {
+      "id": "price_1UoI25P7xXNvGqbJEeqEuI7e",
+      "producto": "ops_ajuste_minimo",
+      "centimos": 1,
+      "moneda": "eur",
+      "intervalo": "year",
+      "fuente": "propietario"
+    },
+    "ops_compl_api_webhooks_anual": {
+      "id": "price_1UoI26P7xXNvGqbJMfkRpysX",
+      "producto": "ops_compl_api_webhooks",
+      "centimos": 19000,
+      "moneda": "eur",
+      "intervalo": "year",
+      "fuente": "provisional"
+    },
+    "ops_compl_conector_gestoria_anual": {
+      "id": "price_1UoI26P7xXNvGqbJ4z5QAC9n",
+      "producto": "ops_compl_conector_gestoria",
+      "centimos": 9000,
+      "moneda": "eur",
+      "intervalo": "year",
+      "fuente": "provisional"
+    },
+    "ops_compl_firma_avanzada_anual": {
+      "id": "price_1UoI26P7xXNvGqbJcNTR5E0h",
+      "producto": "ops_compl_firma_avanzada",
+      "centimos": 9000,
+      "moneda": "eur",
+      "intervalo": "year",
+      "fuente": "provisional"
+    },
+    "ops_esencial_trabajador_trienal": {
+      "id": "price_1UoI26P7xXNvGqbJ2ipH8IDg",
+      "producto": "ops_plan_esencial",
+      "centimos": 4023,
+      "moneda": "eur",
+      "intervalo": null,
+      "fuente": "propietario"
+    },
+    "ops_profesional_trabajador_trienal": {
+      "id": "price_1UoI27P7xXNvGqbJKDG3wQmv",
+      "producto": "ops_plan_profesional",
+      "centimos": 8640,
+      "moneda": "eur",
+      "intervalo": null,
+      "fuente": "propietario"
+    },
+    "ops_completo_trabajador_trienal": {
+      "id": "price_1UoI27P7xXNvGqbJSpAVHdJO",
+      "producto": "ops_plan_completo",
+      "centimos": 14040,
+      "moneda": "eur",
+      "intervalo": null,
+      "fuente": "propietario"
+    },
+    "ops_ajuste_minimo_trienal": {
+      "id": "price_1UoI27P7xXNvGqbJHiebazEn",
+      "producto": "ops_ajuste_minimo",
+      "centimos": 1,
+      "moneda": "eur",
+      "intervalo": null,
+      "fuente": "propietario"
+    },
+    "ops_compl_api_webhooks_trienal": {
+      "id": "price_1UoI27P7xXNvGqbJxqjE2kV2",
+      "producto": "ops_compl_api_webhooks",
+      "centimos": 51300,
+      "moneda": "eur",
+      "intervalo": null,
+      "fuente": "provisional"
+    },
+    "ops_compl_conector_gestoria_trienal": {
+      "id": "price_1UoI28P7xXNvGqbJT0KbUgFO",
+      "producto": "ops_compl_conector_gestoria",
+      "centimos": 24300,
+      "moneda": "eur",
+      "intervalo": null,
+      "fuente": "provisional"
+    },
+    "ops_compl_firma_avanzada_trienal": {
+      "id": "price_1UoI28P7xXNvGqbJ9UR8owP5",
+      "producto": "ops_compl_firma_avanzada",
+      "centimos": 24300,
+      "moneda": "eur",
+      "intervalo": null,
+      "fuente": "provisional"
+    },
+    "ops_instalacion_guiada_base": {
+      "id": "price_1UoI28P7xXNvGqbJTsGHpn1V",
+      "producto": "ops_instalacion_guiada",
+      "centimos": 14900,
+      "moneda": "eur",
+      "intervalo": null,
+      "fuente": "propietario"
+    },
+    "ops_instalacion_guiada_trabajador_extra": {
+      "id": "price_1UoI28P7xXNvGqbJxeNwIEXl",
+      "producto": "ops_instalacion_guiada",
+      "centimos": 200,
+      "moneda": "eur",
+      "intervalo": null,
+      "fuente": "propietario"
+    },
+    "ops_instalacion_completa_base": {
+      "id": "price_1UoI29P7xXNvGqbJl7JaTUxM",
+      "producto": "ops_instalacion_completa",
+      "centimos": 39900,
+      "moneda": "eur",
+      "intervalo": null,
+      "fuente": "propietario"
+    }
+  },
+  "portal": {
+    "id": "bpc_1UoI29P7xXNvGqbJrSRfalva",
+    "es_predeterminada": false
+  },
+  "acciones": [
+    "producto creado ops_plan_esencial",
+    "producto creado ops_plan_profesional",
+    "producto creado ops_plan_completo",
+    "producto creado ops_ajuste_minimo",
+    "producto creado ops_compl_api_webhooks",
+    "producto creado ops_compl_conector_gestoria",
+    "producto creado ops_compl_firma_avanzada",
+    "producto creado ops_instalacion_guiada",
+    "producto creado ops_instalacion_completa",
+    "precio creado ops_esencial_trabajador_mensual -> price_1UoI23P7xXNvGqbJCox6xP7g",
+    "precio creado ops_profesional_trabajador_mensual -> price_1UoI23P7xXNvGqbJ7ABuGzz4",
+    "precio creado ops_completo_trabajador_mensual -> price_1UoI23P7xXNvGqbJqHuHkDpv",
+    "precio creado ops_ajuste_minimo_mensual -> price_1UoI24P7xXNvGqbJJxxgqMDu",
+    "precio creado ops_compl_api_webhooks_mensual -> price_1UoI24P7xXNvGqbJxin3AcBD",
+    "precio creado ops_compl_conector_gestoria_mensual -> price_1UoI24P7xXNvGqbJyDquQ04a",
+    "precio creado ops_compl_firma_avanzada_mensual -> price_1UoI24P7xXNvGqbJuWzxvzHd",
+    "precio creado ops_esencial_trabajador_anual -> price_1UoI25P7xXNvGqbJFwQjNUf9",
+    "precio creado ops_profesional_trabajador_anual -> price_1UoI25P7xXNvGqbJOqsp5vAW",
+    "precio creado ops_completo_trabajador_anual -> price_1UoI25P7xXNvGqbJrTCnptI4",
+    "precio creado ops_ajuste_minimo_anual -> price_1UoI25P7xXNvGqbJEeqEuI7e",
+    "precio creado ops_compl_api_webhooks_anual -> price_1UoI26P7xXNvGqbJMfkRpysX",
+    "precio creado ops_compl_conector_gestoria_anual -> price_1UoI26P7xXNvGqbJ4z5QAC9n",
+    "precio creado ops_compl_firma_avanzada_anual -> price_1UoI26P7xXNvGqbJcNTR5E0h",
+    "precio creado ops_esencial_trabajador_trienal -> price_1UoI26P7xXNvGqbJ2ipH8IDg",
+    "precio creado ops_profesional_trabajador_trienal -> price_1UoI27P7xXNvGqbJKDG3wQmv",
+    "precio creado ops_completo_trabajador_trienal -> price_1UoI27P7xXNvGqbJSpAVHdJO",
+    "precio creado ops_ajuste_minimo_trienal -> price_1UoI27P7xXNvGqbJHiebazEn",
+    "precio creado ops_compl_api_webhooks_trienal -> price_1UoI27P7xXNvGqbJxqjE2kV2",
+    "precio creado ops_compl_conector_gestoria_trienal -> price_1UoI28P7xXNvGqbJT0KbUgFO",
+    "precio creado ops_compl_firma_avanzada_trienal -> price_1UoI28P7xXNvGqbJ9UR8owP5",
+    "precio creado ops_instalacion_guiada_base -> price_1UoI28P7xXNvGqbJTsGHpn1V",
+    "precio creado ops_instalacion_guiada_trabajador_extra -> price_1UoI28P7xXNvGqbJxeNwIEXl",
+    "precio creado ops_instalacion_completa_base -> price_1UoI29P7xXNvGqbJl7JaTUxM",
+    "configuración de portal creada bpc_1UoI29P7xXNvGqbJrSRfalva"
+  ]
+}

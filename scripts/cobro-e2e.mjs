@@ -7,10 +7,9 @@
 //    cobro-webhook (supabase/functions/_shared/cobro/manejadores.ts) detrás de un servidor HTTP
 //    local con las mismas rutas. Lo único que no es el código de despliegue es el envoltorio Deno y
 //    la verificación del token de Supabase Auth, que aquí se sustituye por tokens de prueba.
-//  ESTADO: adaptado al modelo por trabajador y plan SIN HABERSE EJECUTADO contra Stripe (en el entorno de construcción no hay
-//  clave de prueba: el bloque PRECIOS no usa Stripe). Hay que correrlo una vez con la clave de prueba del propietario después
-//  de ejecutar scripts/stripe-catalogo.mjs. Las comprobaciones de base de datos y de manejadores sí se prueban con node --test
-//  y pgTAP.
+//  ESTADO: ejecutado contra la API de pruebas de Stripe el 19-12-2026 con el catálogo por trabajador creado por scripts/stripe-catalogo.mjs:
+//  56 comprobaciones, todas aprobadas. El alta pública y el recorrido de compra de una empresa recién creada están en
+//  scripts/alta-compra-e2e.sh. Necesita una PostgreSQL en PGHOST/PGPORT (55432 por defecto) y, en este entorno, NODE_USE_ENV_PROXY=1.
 //  - Stripe: la API real de pruebas (crear sesión de Checkout, cliente, suscripción, portal).
 //    Una sesión de Checkout no se puede pagar sin navegador, así que la suscripción real se crea
 //    por API con la tarjeta de prueba tok_visa, con los mismos precios del pedido.

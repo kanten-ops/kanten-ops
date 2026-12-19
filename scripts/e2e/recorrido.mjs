@@ -102,7 +102,11 @@ const llamarApi = async (token, nombre, cuerpo) => {
 
 const navegador = await chromium.launch({ args: ["--no-sandbox"] });
 const hoy = hoyMadrid();
-const manana = sumar(hoy, 1);
+// La rejilla muestra una semana de lunes a domingo: un día «cercano» que cayera en la semana siguiente (viernes, sábado o domingo) no está en pantalla.
+// Se toma entonces el mismo desplazamiento hacia atrás, para que el recorrido se pueda ejecutar cualquier día de la semana.
+const diaDeLaSemana = (f) => ((new Date(`${f}T00:00:00Z`).getUTCDay() + 6) % 7) + 1;
+const cercano = (f, n) => (diaDeLaSemana(f) + n <= 7 ? sumar(f, n) : sumar(f, -n));
+const manana = cercano(hoy, 1);
 let fallo = null;
 let paginaActual = null;
 
@@ -212,7 +216,7 @@ try {
   await admin.locator(`[data-testid=celda][data-clave="${refMarta}"][data-fecha="${manana}"] [data-testid=turno]`).waitFor();
   ok((await admin.locator(`[data-testid=celda][data-clave="sin-asignar"] [data-testid=turno]`).count()) === 0, "Rejilla: arrastrar el turno sin asignar a una persona se lo asigna");
   // Dejar uno sin asignar para la publicación.
-  await crearTurno(admin, "sin-asignar", sumar(hoy, 2), { puesto: "Limpieza", ini: "07:00", fin: "11:00" });
+  await crearTurno(admin, "sin-asignar", cercano(hoy, 2), { puesto: "Limpieza", ini: "07:00", fin: "11:00" });
   // Un aviso de descanso: Luis ya trabaja hoy 14-22; otro turno suyo de 20 a 23 se solapa.
   await crearTurno(admin, refLuis, hoy, { puesto: "Limpieza", ini: "20:00", fin: "23:00" });
   await admin.getByText(/aviso\(s\) de descanso/).waitFor();
@@ -296,7 +300,7 @@ try {
   ok(sql("select count(*) from asistente.registro r join core.tenant t on t.id = r.tenant_id where t.nombre = 'Otra Empresa Simulada'") === "0", "Módulos: y no registra nada de B");
   await b.goto(`${BASE}/facturacion`);
   await b.getByTestId("nombre-empresa").waitFor();
-  await b.getByLabel("Centros de trabajo").waitFor();
+  await b.getByText("Centros", { exact: true }).first().waitFor();
   ok((await b.getByRole("navigation", { name: "Principal" }).count()) === 1, "Facturación: /facturacion usa el marco de la consola (menú lateral y cabecera de empresa)");
   await ctxB.close();
 

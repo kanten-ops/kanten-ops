@@ -41,7 +41,7 @@ select is((select plantilla from api.panel_config), 'limpieza', 'y la de A no ca
 
 -- Resumen: a Ana (tr-a1, sede A1) se le registra una entrada abierta ahora; tr-a3 (sede A2) no ficha.
 select tests.actuar('operario', 'a');
-select is(tests.f('tr-a1', 'entrada', now() - interval '1 hour') ->> 'estado', 'creado', 'Ana ficha su entrada');
+select is(tests.f('tr-a1', 'entrada', greatest(now() - interval '1 hour', ((now() at time zone 'Europe/Madrid')::date::timestamp at time zone 'Europe/Madrid') + interval '1 second')) ->> 'estado', 'creado', 'Ana ficha su entrada');
 reset role;
 select tests.turno('tr-a1', now() - interval '10 minutes', now() + interval '2 hours');
 select tests.actuar('admin_tenant', 'a');

@@ -2,6 +2,8 @@
 # Pruebas de base de datos: levanta un PostgreSQL temporal, carga el entorno simulado de
 # Supabase, aplica las migraciones en orden y ejecuta las pruebas pgTAP con pg_prove.
 # Uso: scripts/db-test.sh [archivo.test.sql ...]   (sin argumentos, ejecuta todas)
+# DB_TEST_HORA="2026-12-18 23:30:00" fija la hora UTC del servidor con libfaketime (paquete faketime), para
+# reproducir los casos en que la fecha de Madrid difiere de la UTC. Sin la variable se usa el reloj real.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -26,7 +28,13 @@ cleanup() {
 trap cleanup EXIT
 
 run_pg "'$BIN/initdb' -D '$WORK/data' -U postgres -A trust --no-sync >/dev/null"
-run_pg "'$BIN/pg_ctl' -D '$WORK/data' -w -o \"-k $WORK -p $PORT -c listen_addresses='' -c fsync=off\" -l '$WORK/log' start >/dev/null"
+FT=""
+if [ -n "${DB_TEST_HORA:-}" ]; then
+  LIBFT="$(ls /usr/lib/*/faketime/libfaketime.so.1 2>/dev/null | head -1)"
+  [ -n "$LIBFT" ] || { echo "Falta libfaketime (paquete faketime) para DB_TEST_HORA." >&2; exit 2; }
+  FT="LD_PRELOAD='$LIBFT' FAKETIME='@$DB_TEST_HORA' FAKETIME_DONT_RESET=1 TZ=UTC"
+fi
+run_pg "$FT '$BIN/pg_ctl' -D '$WORK/data' -w -o \"-k $WORK -p $PORT -c listen_addresses='' -c fsync=off\" -l '$WORK/log' start >/dev/null"
 
 PSQL=("$BIN/psql" -X -q -v ON_ERROR_STOP=1 -h "$WORK" -p "$PORT" -U postgres)
 "${PSQL[@]}" -d postgres -c "create database ops_test" >/dev/null

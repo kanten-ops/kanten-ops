@@ -51,11 +51,12 @@ try {
   const ctx = await contextoEscritorio(nav);
   const page = await ctx.newPage();
   await entrar(page, "plataforma@piloto.test", { mfa: true });
-  await page.waitForURL("**/plataforma/importar", { timeout: 20000 });
-  ok(true, "la superadministradora entra con su segundo factor y llega a la importación de plataforma");
+  await page.waitForURL("**/plataforma/empresas", { timeout: 20000 });
+  ok(true, "la superadministradora entra con su segundo factor y llega a la lista de empresas de la plataforma");
   await page.goto(`${BASE}/consola/personas`);
-  await page.waitForURL("**/plataforma/importar", { timeout: 15000 });
+  await page.waitForURL("**/plataforma/empresas", { timeout: 15000 });
   ok(true, "y no puede abrir la consola de ninguna empresa: vuelve a su zona");
+  await page.goto(`${BASE}/plataforma/importar`);
   await page.getByTestId("archivo-altas").setInputFiles(CSV);
   await page.getByTestId("tabla-mapeo").waitFor();
   ok((await page.getByLabel("Sede por defecto").count()) === 0, "en la plataforma no hay «sede por defecto»: el destino lo decide el reparto");

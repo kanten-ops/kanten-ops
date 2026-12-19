@@ -18,6 +18,11 @@
     "sbom": "cyclonedx-npm --omit dev --output-format JSON --output-file sbom.cdx.json",
     "licenses": "node scripts/check-licenses.mjs",
     "verifica:fichaje": "bash scripts/verifica-fichaje.sh",
+    "entorno:arriba": "bash scripts/entorno-local.sh arriba",
+    "entorno:abajo": "bash scripts/entorno-local.sh abajo",
+    "entorno:estado": "bash scripts/entorno-local.sh estado",
+    "db:test": "bash scripts/db-test.sh",
+    "db:test:fecha": "bash scripts/db-test-fecha.sh",
     "test": "node --test \"scripts/*.test.mjs\" \"src/**/*.test.ts\" \"supabase/functions/_shared/*.test.ts\" \"supabase/functions/_shared/cobro/*.test.ts\""
   },
   "dependencies": {

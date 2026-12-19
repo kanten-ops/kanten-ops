@@ -16,6 +16,29 @@ major_version = 17
 [auth]
 enabled = true
 site_url = "http://127.0.0.1:3000"
+# Alta pública (D-093): las contraseñas de cuentas nuevas piden al menos 10 caracteres, como el alta por código.
+minimum_password_length = 10
+
+# El alta pública exige correo confirmado antes de crear nada. La base lo comprueba además (auth.users.email_confirmed_at),
+# de modo que esta opción es la comodidad y el control de abuso de Auth, no la única barrera.
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true
+secure_password_change = true
+max_frequency = "60s"
+otp_length = 6
+otp_expiry = 3600
+
+[auth.email.template.confirmation]
+subject = "Confirma tu correo en OpskrOn"
+content_path = "./supabase/templates/confirmacion.html"
+
+# Topes de Auth por origen (se suman a los de la base en api.alta_publica_crear). email_sent exige servidor SMTP propio.
+[auth.rate_limit]
+email_sent = 30
+sign_in_sign_ups = 15
+token_verifications = 30
 
 # Ata el claim firmado del JWT (tenant_id y rol) que usa todo el aislamiento entre clientes.
 [auth.hook.custom_access_token]
@@ -34,3 +57,7 @@ verify_jwt = false
 # autenticación es el código); la clave de servicio la lee la función de su entorno.
 [functions.alta-invitacion]
 verify_jwt = false
+
+# Alta pública autoservicio: la persona llega con su token de usuario (correo ya confirmado) y la función crea su empresa.
+[functions.alta-publica]
+verify_jwt = true

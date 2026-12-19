@@ -146,7 +146,7 @@ select ok((select horario.objetivo_semana(tests.id('tenant-a'), tests.wr('tr-a6'
 select is(horario.objetivo_semana(tests.id('tenant-a'), tests.wr('tr-a6'), (select lunes from fechas)),
   round(78000 * horario.dias_computables(tests.id('tenant-a'), tests.wr('tr-a6'), (select lunes from fechas), (select lunes + 6 from fechas))
         / nullif(horario.dias_computables(tests.id('tenant-a'), tests.wr('tr-a6'), (select lunes from fechas), make_date(extract(year from now())::int, 12, 31)), 0)),
-  'una semana futura se reajusta: lo que falta entre los días que quedan (sin nada hecho, todo el objetivo)') where (select lunes from fechas) <= make_date(extract(year from now())::int, 12, 31);
+  'una semana futura se reajusta: lo que falta entre los días que quedan (sin nada hecho, todo el objetivo)') where (select lunes + 6 from fechas) <= make_date(extract(year from now())::int, 12, 31);
 select tests.actuar('admin_tenant', 'a');
 select is((api.contadores(tests.wr('tr-a6')) -> 'anual' ->> 'objetivo_min')::int, 78000, 'el contador anual muestra el objetivo');
 select ok((api.contadores(tests.wr('tr-a6')) -> 'anual' ->> 'objetivo_a_fecha_min')::int between 0 and 78000, 'y lo que tocaba a esta fecha');

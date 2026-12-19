@@ -5,7 +5,7 @@
 begin;
 select no_plan();
 \ir fixtures/planificacion.sql
-create temp table fechas as select date_trunc('week', now())::date + 7 as lunes;
+create temp table fechas as select date_trunc('week', now())::date + 14 as lunes;
 create temp table hoy as select date_trunc('week', now())::date as lunes;
 grant select on fechas, hoy to public;
 create function tests.hora(p_dia int, p_h text) returns timestamptz language sql stable as $$

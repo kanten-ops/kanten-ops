@@ -29,13 +29,20 @@ export const GRUPOS_CONSOLA = ["Panel", "Planificación", "Personas", "Operacion
 const GESTORES: readonly Rol[] = ["admin_tenant", "supervisor"];
 const ASIGNADORES: readonly Rol[] = ["admin_tenant", "supervisor", "dispatcher"];
 
+const DISPATCHER: readonly Rol[] = ["dispatcher"];
+
 export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
+  { href: "/consola/coordinacion", texto: "Coordinación", icono: "inicio", grupo: "Panel", roles: DISPATCHER, palabras: "inicio dispatcher urgente ahora presentes alertas resumen del día" },
+  { href: "/consola/coordinacion/turnos", texto: "Turnos de hoy", icono: "calendario", grupo: "Panel", roles: DISPATCHER, palabras: "quién trabaja cobertura sin cubrir turnos abiertos hoy sedes" },
+  { href: "/consola/coordinacion/incidencias", texto: "Incidencias abiertas", icono: "nota", grupo: "Panel", roles: DISPATCHER, palabras: "alertas rondas partes reconocer cerrar fichaje urgencias avisos" },
+  { href: "/consola/coordinacion/rondas", texto: "Rondas y partes", icono: "candado", grupo: "Panel", roles: DISPATCHER, palabras: "rondas en curso visitas partes asignar retrasadas vigilancia" },
+  { href: "/consola/coordinacion/mensajes", texto: "Mensajes", icono: "chat", grupo: "Panel", roles: DISPATCHER, modulo: "equipo", palabras: "chat canales directos hablar equipo" },
   { href: "/consola/panel", texto: "Panel en vivo", icono: "inicio", grupo: "Panel", atajo: "x", palabras: "inicio resumen indicadores presentes gráficos widgets mapa sedes plantilla" },
   { href: "/consola/planificacion", texto: "Planificación", icono: "calendario", grupo: "Planificación", atajo: "p", palabras: "cuadrante turnos rejilla horario semana" },
   { href: "/consola/plantillas", texto: "Plantillas y rotaciones", icono: "nota", grupo: "Planificación", atajo: "l", palabras: "rotación proyectos turnos tipo" },
-  { href: "/consola/contadores", texto: "Contadores de horas", icono: "reloj", grupo: "Planificación", atajo: "c", palabras: "bolsa anualización contrato horas" },
-  { href: "/consola/ausencias", texto: "Ausencias y saldos", icono: "personas", grupo: "Planificación", atajo: "a", palabras: "vacaciones permisos festivos saldo" },
-  { href: "/consola/solicitudes", texto: "Solicitudes", icono: "solicitud", grupo: "Planificación", atajo: "s", palabras: "intercambios pendientes aprobar" },
+  { href: "/consola/contadores", texto: "Contadores de horas", icono: "reloj", grupo: "Planificación", atajo: "c", roles: GESTORES, palabras: "bolsa anualización contrato horas" },
+  { href: "/consola/ausencias", texto: "Ausencias y saldos", icono: "personas", grupo: "Planificación", atajo: "a", roles: GESTORES, palabras: "vacaciones permisos festivos saldo" },
+  { href: "/consola/solicitudes", texto: "Solicitudes", icono: "solicitud", grupo: "Planificación", atajo: "s", roles: GESTORES, palabras: "intercambios pendientes aprobar" },
   { href: "/consola/informes", texto: "Informe y cierre", icono: "candado", grupo: "Planificación", atajo: "i", palabras: "periodo cierre horas excel csv" },
   { href: "/consola/personas", texto: "Personas", icono: "personas", grupo: "Personas", atajo: "e", palabras: "trabajadores empleados fichas" },
   { href: "/consola/equipos", texto: "Equipos", icono: "equipo", grupo: "Personas", palabras: "cuadrillas grupos" },
@@ -74,6 +81,7 @@ export const ENTRADAS_CONSOLA: readonly EntradaMenu[] = [
   { href: "/consola/asistente/externo", texto: "Asistente externo", icono: "chat", grupo: "Conocimiento y asistente", modulo: "asistente_ia", roles: ["admin_tenant"], palabras: "ia busqueda fuera internet proveedor clave limites advertencia riesgo" },
   { href: "/consola/sedes", texto: "Sedes y zonas", icono: "sede", grupo: "Ajustes", palabras: "centros ubicaciones geocerca" },
   { href: "/consola/acceso", texto: "Acceso y dispositivos", icono: "candado", grupo: "Ajustes", roles: GESTORES, palabras: "seguridad segundo factor totp llave dispositivos móvil aprobar niveles reautenticación" },
+  { href: "/consola/grupo", texto: "Grupo de empresas", icono: "equipo", grupo: "Ajustes", atajo: "z", roles: ["admin_tenant"], palabras: "organización invitación invitar aceptar rechazar salir varias empresas consolidada agregada vista de grupo" },
   { href: "/consola/galeria", texto: "Galería de componentes", icono: "libro", grupo: "Ajustes", atajo: "y", roles: ["admin_tenant"], palabras: "diseño componentes piezas widgets gráficos tablas ejemplos shadcn" },
   { href: "/facturacion", texto: "Facturación", icono: "tarjeta", grupo: "Ajustes", roles: ["admin_tenant"], palabras: "plan suscripción pagos módulos trabajadores precio instalación complementos gratis" },
 ];
@@ -86,7 +94,7 @@ export function entradasConsola(c: ContextoMenu): EntradaMenu[] {
 }
 
 /** Con pocas entradas el menú se enseña entero; con muchas, solo la sección activa. La persona puede plegar y desplegar el resto. */
-export const MAX_ENTRADAS_ABIERTO = 17;
+export const MAX_ENTRADAS_ABIERTO = 18;
 export const abiertoPorDefecto = (entradas: readonly EntradaMenu[]): boolean => entradas.length <= MAX_ENTRADAS_ABIERTO;
 
 export interface GrupoMenu { grupo: string; entradas: EntradaMenu[] }

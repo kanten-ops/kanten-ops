@@ -56,11 +56,11 @@ select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.prona
             where n.nspname = 'api' and p.proname like 'grupo\_%' and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('public', p.oid, 'execute'))),
   0::bigint, 'anon y public no ejecutan ningún envoltorio de la API de grupo');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-            where n.nspname = 'grupo' and has_function_privilege('authenticated', p.oid, 'execute')), 20::bigint,
-  'authenticated ejecuta veinte funciones de grupo: las de cliente y las dos que usan las políticas');
+            where n.nspname = 'grupo' and has_function_privilege('authenticated', p.oid, 'execute')), 26::bigint,
+  'authenticated ejecuta veintiséis funciones de grupo: las de cliente, las dos que usan las políticas y las seis de 20270117 (estado, organización, administradores, auditoría, consultas y perfil)');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-            where n.nspname = 'api' and p.proname like 'grupo\_%' and has_function_privilege('authenticated', p.oid, 'execute')), 18::bigint,
-  'y dieciocho envoltorios en la API');
+            where n.nspname = 'api' and p.proname like 'grupo\_%' and has_function_privilege('authenticated', p.oid, 'execute')), 24::bigint,
+  'y veinticuatro envoltorios en la API');
 -- Ninguna función de cliente recibe una organización, salvo la comprobación que usan las políticas (es_admin_de), que solo contesta si la
 -- cuenta de la sesión administra esa organización. Solo invitar_empresa recibe un tenant, y es la empresa a la que se invita.
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace

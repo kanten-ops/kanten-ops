@@ -221,14 +221,14 @@ select is(equipo.repetir_tarea(tests.id('tenant-a'), tests.id('t-rep')), null::u
 -- Series por calendario: se generan una vez por fecha.
 select tests.actuar('admin_tenant', 'a');
 select is(api.equipo_guardar_serie(jsonb_build_object('id', tests.id('serie1'), 'titulo', 'Ronda diaria de aseos', 'sede_id', tests.id('sede-a1'), 'tipo', 'lista', 'recurrencia', 'diaria',
-    'desde', current_date, 'hasta', current_date + 5, 'hora_limite', '20:00', 'items', jsonb_build_array('Revisar', 'Reponer'),
+    'desde', (now() at time zone 'Europe/Madrid')::date, 'hasta', (now() at time zone 'Europe/Madrid')::date + 5, 'hora_limite', '20:00', 'items', jsonb_build_array('Revisar', 'Reponer'),
     'destinos', jsonb_build_array(jsonb_build_object('tipo', 'persona', 'ref', tests.wr('tr-a1'))))) ->> 'tareas_nuevas', '6', 'una serie diaria de seis días genera seis tareas');
-select is(api.equipo_generar_series(current_date + 5), 0, 'generar otra vez no repite fechas');
+select is(api.equipo_generar_series((now() at time zone 'Europe/Madrid')::date + 5), 0, 'generar otra vez no repite fechas');
 select is((select count(*) from equipo.tarea where serie_id = tests.id('serie1')), 6::bigint, 'hay seis');
 select is((select count(distinct fecha_serie) from equipo.tarea where serie_id = tests.id('serie1')), 6::bigint, 'de seis fechas distintas');
 select is(api.equipo_guardar_serie(jsonb_build_object('id', tests.id('serie2'), 'titulo', 'Lunes y jueves', 'sede_id', tests.id('sede-a1'), 'recurrencia', 'semanal', 'dias_semana', jsonb_build_array(1, 4),
-    'desde', (select lunes from fechas), 'hasta', (select lunes + 13 from fechas), 'destinos', jsonb_build_array(jsonb_build_object('tipo', 'persona', 'ref', tests.wr('tr-a1'))))) ->> 'tareas_nuevas', '4',
-  'una serie semanal de lunes y jueves en dos semanas genera cuatro');
+    'desde', (now() at time zone 'Europe/Madrid')::date + 1, 'hasta', (now() at time zone 'Europe/Madrid')::date + 14, 'destinos', jsonb_build_array(jsonb_build_object('tipo', 'persona', 'ref', tests.wr('tr-a1'))))) ->> 'tareas_nuevas', '4',
+  'una serie semanal de lunes y jueves en dos semanas genera cuatro (catorce días seguidos tienen siempre dos lunes y dos jueves)');
 
 -- Misión con avance.
 select is((select (avance ->> 'total')::int from api.equipo_misiones where id = tests.id('mision1')), 1, 'la misión tiene su tarea');

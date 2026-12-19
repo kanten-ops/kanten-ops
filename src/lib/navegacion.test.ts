@@ -5,11 +5,13 @@ import { abiertoPorDefecto, agrupar, atajoDe, buscar, destinoActivoApp, ENTRADAS
 const TODOS = ["visitas", "activos", "cierre_nomina", "firma_hojas", "documentos_empleado", "asistente_ia", "cuadrantes", "equipo", "rondas", "rentabilidad", "pausas"];
 const hrefs = (l: { href: string }[]) => l.map((e) => e.href);
 
-test("el administrador con todos los módulos ve todas las entradas y ninguna se pierde respecto al menú anterior", () => {
+const ENTRADAS_DISPATCHER = ENTRADAS_CONSOLA.filter((e) => e.roles?.length === 1 && e.roles[0] === "dispatcher");
+
+test("el administrador con todos los módulos ve todas las entradas salvo las propias del dispatcher y ninguna se pierde respecto al menú anterior", () => {
   const v = entradasConsola({ rol: "admin_tenant", modulos: TODOS });
-  assert.equal(v.length, ENTRADAS_CONSOLA.length);
+  assert.equal(v.length, ENTRADAS_CONSOLA.length - ENTRADAS_DISPATCHER.length);
   const antes = ["planificacion", "solicitudes", "fichaje", "plantillas", "contadores", "ausencias", "informes", "conocimiento", "asistente", "asistente/correo", "asistente/externo", "visitas", "clientes", "activos", "nomina", "nomina/finiquitos", "hojas", "documentos", "sedes", "personas", "equipos", "puestos", "altas"].map((x) => `/consola/${x}`);
-  for (const h of [...antes, "/facturacion"]) assert.ok(hrefs(v).includes(h), `falta ${h}`);
+  for (const h of [...antes, "/facturacion", "/consola/grupo"]) assert.ok(hrefs(v).includes(h), `falta ${h}`);
 });
 
 test("con solo los básicos no aparecen módulos ni lo exclusivo del administrador", () => {
@@ -171,4 +173,31 @@ test("las pausas y sus incidencias solo salen con el módulo, con atajos propios
   const d = hrefs(entradasConsola({ rol: "dispatcher", modulos: TODOS }));
   assert.ok(d.includes("/consola/incidencias") && d.includes("/consola/pausas") && !d.includes("/consola/pausas/ajustes"));
   assert.equal(entradaActiva("/consola/pausas/ajustes", con)?.href, "/consola/pausas/ajustes");
+});
+
+test("la coordinación es del dispatcher: cinco entradas, el chat solo con el módulo, y nadie más las ve", () => {
+  assert.equal(ENTRADAS_DISPATCHER.length, 5);
+  const con = hrefs(entradasConsola({ rol: "dispatcher", modulos: ["equipo"] })).filter((h) => h.startsWith("/consola/coordinacion"));
+  assert.deepEqual(con, ["/consola/coordinacion", "/consola/coordinacion/turnos", "/consola/coordinacion/incidencias", "/consola/coordinacion/rondas", "/consola/coordinacion/mensajes"]);
+  const sin = hrefs(entradasConsola({ rol: "dispatcher", modulos: [] })).filter((h) => h.startsWith("/consola/coordinacion"));
+  assert.ok(!sin.includes("/consola/coordinacion/mensajes") && sin.length === 4);
+  for (const rol of ["admin_tenant", "supervisor", "operario"] as const) {
+    assert.ok(!hrefs(entradasConsola({ rol, modulos: TODOS })).some((h) => h.startsWith("/consola/coordinacion")), rol);
+  }
+  assert.equal(entradaActiva("/consola/coordinacion/turnos", entradasConsola({ rol: "dispatcher", modulos: [] }))?.href, "/consola/coordinacion/turnos");
+  assert.equal(entradaActiva("/consola/coordinacion", entradasConsola({ rol: "dispatcher", modulos: [] }))?.href, "/consola/coordinacion");
+});
+
+test("el grupo de empresas lo ve solo el administrador, sin exigir el módulo para aceptar una invitación", () => {
+  assert.ok(hrefs(entradasConsola({ rol: "admin_tenant", modulos: [] })).includes("/consola/grupo"));
+  for (const rol of ["supervisor", "dispatcher", "operario"] as const) assert.ok(!hrefs(entradasConsola({ rol, modulos: TODOS })).includes("/consola/grupo"), rol);
+});
+
+test("al dispatcher no se le ofrecen pantallas que la base le niega: contadores, ausencias e intercambios", () => {
+  const d = hrefs(entradasConsola({ rol: "dispatcher", modulos: TODOS }));
+  for (const h of ["/consola/contadores", "/consola/ausencias", "/consola/solicitudes"]) assert.ok(!d.includes(h), `sobra ${h}`);
+  for (const rol of ["admin_tenant", "supervisor"] as const) {
+    const v = hrefs(entradasConsola({ rol, modulos: [] }));
+    for (const h of ["/consola/contadores", "/consola/ausencias", "/consola/solicitudes"]) assert.ok(v.includes(h), `${rol} pierde ${h}`);
+  }
 });

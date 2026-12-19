@@ -32,7 +32,9 @@ create table if not exists auth.users (
   email text,
   raw_user_meta_data jsonb not null default '{}'::jsonb,
   -- Supabase real lo actualiza al iniciar sesión; el cobro lo lee para saber si el administrador sigue activo.
-  last_sign_in_at timestamptz
+  last_sign_in_at timestamptz,
+  -- Supabase real lo rellena al confirmar el correo; el alta pública exige que esté.
+  email_confirmed_at timestamptz
 );
 
 create or replace function auth.jwt() returns jsonb

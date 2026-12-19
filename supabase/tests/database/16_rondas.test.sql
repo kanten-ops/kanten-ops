@@ -427,8 +427,8 @@ select throws_ok($$select api.ron_seguimiento()$$, '42501', null, 'el operario n
 select tests.actuar('supervisor', 'a');
 select is((api.ron_generar_informe(tests.id('inf-1'), 'ronda', null, null, tests.id('ro-1'), null, null, null)) ->> 'repetido', 'false', 'el supervisor genera el informe de una ronda');
 select is((api.ron_generar_informe(tests.id('inf-1'), 'ronda', null, null, tests.id('ro-1'), null, null, null)) ->> 'repetido', 'true', 'repetirlo no lo duplica');
-select is((api.ron_generar_informe(tests.id('inf-2'), 'puesto', tests.id('sede-a1'), tests.id('r-1'), null, current_date - 1, current_date, 'Informe del puesto')) ->> 'repetido', 'false', 'informe por puesto');
-select is((api.ron_generar_informe(tests.id('inf-3'), 'periodo', tests.id('sede-a1'), null, null, current_date - 1, current_date, null)) ->> 'repetido', 'false', 'informe de periodo');
+select is((api.ron_generar_informe(tests.id('inf-2'), 'puesto', tests.id('sede-a1'), tests.id('r-1'), null, (now() at time zone 'Europe/Madrid')::date - 1, (now() at time zone 'Europe/Madrid')::date, 'Informe del puesto')) ->> 'repetido', 'false', 'informe por puesto');
+select is((api.ron_generar_informe(tests.id('inf-3'), 'periodo', tests.id('sede-a1'), null, null, (now() at time zone 'Europe/Madrid')::date - 1, (now() at time zone 'Europe/Madrid')::date, null)) ->> 'repetido', 'false', 'informe de periodo');
 select throws_ok($$select api.ron_generar_informe(gen_random_uuid(), 'periodo', null, null, null, current_date - 1, current_date, null)$$, '42501', null, 'un informe de toda la empresa no lo genera un supervisor');
 select throws_ok($$select api.ron_generar_informe(gen_random_uuid(), 'periodo', tests.id('sede-a1'), null, null, current_date - 200, current_date, null)$$, '22023', null, 'periodo de más de 93 días no');
 select is(((api.ron_informe(tests.id('inf-1'))) -> 'verificacion' ->> 'integro')::boolean, true, 'el informe verifica contra el libro y las lecturas');
