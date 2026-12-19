@@ -6,6 +6,8 @@ out-app/
 build/
 # Excepción: esta carpeta guarda fuentes de la marca, no salida de compilación.
 !docs/presentacion/identidad/assets/build/
+__pycache__/
+*.pyc
 *.tsbuildinfo
 next-env.d.ts
 
