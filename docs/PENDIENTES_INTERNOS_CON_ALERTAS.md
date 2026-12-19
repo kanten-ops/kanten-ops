@@ -181,6 +181,18 @@ Salen de `docs/negocio/REQUISITOS_DE_ENTRADA_Y_DEFINICION_DE_TERMINADO.md`, que 
 | 103 | 🔶 B-4 de la revisión del 19-12-2026: retención de `integ.acceso`. La tabla es de solo inserción y crece con cada petición a la API, sin tope temporal. Propuesta: particionarla por mes (`partition by range (creado_en)`), conservar 13 meses y retirar las particiones antiguas con `detach` y archivo (los disparadores de solo inserción impiden `delete` pero no separar una partición), con un agregado diario por clave y ruta que sobreviva a la retirada. Decidir el plazo con el abogado (ver N103) | Equipo | Sin hacer, aplazado a propósito (no frena construir ni el piloto de ensayo) |
 | 104 | 🔶 B-11 de la revisión del 19-12-2026: minimización RGPD de `motivo` y `categoria` en la API de ausencias y en el webhook `ausencia.aprobada`, que hoy viajan tal como el cliente los escribió. Propuesta: no enviar `motivo` en ningún caso; enviar `categoria` solo si el administrador la marca como exportable en su configuración, y excluir `baja` (salud) por defecto con un interruptor explícito y registrado. Pregunta N103 al abogado. Además queda anotar la custodia y la rotación de `OPS_WEBHOOK_KEK` (quién la guarda y cada cuánto se rota, con la opción de volver a cifrar los secretos con la clave nueva) | Equipo, con la respuesta del abogado | Sin hacer, aplazado a propósito |
 
+## Defectos de los paneles vistos con datos sintéticos, 19-12-2026
+
+Los encontró la siembra de actividad del ensayo (`docs/guias/SEMILLA_DE_ACTIVIDAD_DEL_ENSAYO.md`). Se corrigen en una migración correctiva con sus pruebas.
+
+| N.º | Pendiente | Tipo |
+|---|---|---|
+| 105 | 🚨 «Presentes ahora» cuenta a quien dejó la salida sin fichar hace dos días: `l1.tramos` devuelve el último tramo abierto de la ventana ampliada de 2 días sin comprobar su inicio | Defecto de cálculo |
+| 106 | 🚨 Tras una jornada sin salida no se puede cerrar una pausa al día siguiente: `pausas.tramos_pausa` asocia las pausas a la entrada vieja y el fin de pausa se rechaza con `sin_pausa_abierta` | Defecto de cálculo |
+| 107 | 🚨 Al volver a fichar entrada, la incidencia «sin salida» se cierra sola con el texto falso «la jornada ya tiene salida»; esas horas no computan y la administración ya no ve la incidencia | Defecto de cálculo |
+| 108 | 🔶 Reevaluar con `pausas.evaluar` una hora pasada cierra incidencias posteriores (solo con llamadas con horas pasadas) | Defecto menor |
+| 109 | ⚪ La evaluación deja correos en `avisos.cola` dirigidos a cuentas de prueba; ningún proceso del repositorio los envía. Confirmar antes de abrir a personas reales que la cola no se vacía hacia un SMTP real con datos del ensayo | Comprobación |
+
 ## Lo que se retiró de lo público
 
 Las frases y rótulos de estado que el sitio mostraba («en desarrollo», «todavía no», «en curso», «planificado», «sin probar con placas reales», entre otros) se retiran del sitio y de la app y se anotan una por una en `docs/pendientes/CAVEATS_RETIRADOS_DEL_SITIO.md` con lo que debe estar listo para poder afirmarlo con más fuerza.
