@@ -1,0 +1,27 @@
+OPSKRON: DOCUMENTACION PARA EL ABOGADO
+Version 0.1, 19 de diciembre de 2026.
+
+Este conjunto es material de trabajo, no asesoramiento legal. Son diseno y borradores: no hay datos reales de personas, ningun secreto ni ninguna clave. Los textos legales del sitio y de la app no los ha leido ningun abogado.
+
+Marcas de fuente que usan los documentos: V leido en el texto oficial, R fuente secundaria o dato que afirma otro documento, NV sin verificar.
+
+ORDEN DE LECTURA
+1. 01_PAQUETE_PARA_EL_ABOGADO.md (10 minutos). Empiece aqui.
+2. 02_PREGUNTAS_NUEVAS.md (que se le pregunta, por prioridad).
+3. 03_CAPACIDADES_A_REVISAR.md (que hace el producto de verdad y que riesgo se ve).
+4. 04_DOSSIER_PREGUNTAS_25-11-2026 (.md y .html): las 64 preguntas base y la ficha de respuesta del anexo A.
+5. 05_ESTADO_REAL_19-12-2026.md (que esta construido y que esta verificado).
+6. 06 a 09: extracto de decisiones, textos legales del sitio, textos de la app e indice de plantillas RGPD.
+7. Despues, solo los archivos de su especialidad:
+   - Proteccion de datos: 10 a 18, 20, 28, 29, 30, 31, 35 y 43 (plantillas RGPD, grupo, NFC, cobro, IA, paneles).
+   - Mercantil y contratos: 12, 19 a 24 y 29.
+   - Marca: 24 (seccion 6) y 25 a 27.
+   - Laboral: 11, 18, 29 a 38.
+   - Producto y equipos: 22, 39, 40 y 41.
+   - Seguridad privada: 41, 42 y 43.
+   - Abogado local: 44 y el dossier (04).
+
+Donde existe version .html de un documento, lleva el mismo numero que el .md. La lista completa con la ola y el destinatario de cada archivo esta en DOCUMENTOS_A_ENVIAR.md (carpeta superior, no se envia).
+
+COMO CONTESTAR
+Una ficha por pregunta con la plantilla del anexo A del dossier (04): respuesta, fundamento con norma y articulo, condiciones y riesgo residual, que cambia en los documentos y fecha de revision. Si una pregunta excede su especialidad, indiquelo y remitala. Un "depende" con su porque se prefiere a una certeza sin fundamento.

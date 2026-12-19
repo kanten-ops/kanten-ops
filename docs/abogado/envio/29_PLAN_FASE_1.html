@@ -1,0 +1,1465 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Plan de la fase 1 de OpskrOn</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+ .cover-note{font-size:8.5pt;color:#44595E} table{font-size:8pt} h2{page-break-after:avoid}</style></head><body><section><p class="note">OpskrOn</p><h1>Plan de la fase 1 de OpskrOn</h1>
+<p>Versión 0.1, borrador para aprobación del propietario, 24 de noviembre de 2026. La fase 1 corresponde a la etapa E1 del plan de verificación y escalamiento, la rebanada completa. Este documento propone y no ejecuta: según la sección 9 de <code>CLAUDE.md</code>, no se escribe código ni se crea ningún proyecto hasta que el propietario apruebe el plan. Marcas: <span class="b v">V</span> leído en la fuente, <span class="b r">R</span> fuente secundaria, <span class="b nv">NV</span> sin verificar o propuesta de este plan, y <span class="b pd">por definir</span> decisión pendiente. Todo lo que este plan propone es <span class="b nv">NV</span> aunque la frase no lo repita. No incluye precios ni cifras de dinero, y no es asesoramiento legal.</p>
+<h2>1. Resumen de una página</h2>
+<p><strong>Qué se construye.</strong> La primera planta del producto, terminada de punta a punta: un núcleo donde cada cliente ve solo sus datos, un libro de eventos que solo admite añadir y cuya integridad se puede comprobar, un registro de móviles con revocación inmediata, un verificador del mensaje que emite la placa NFC, y la línea L1 de presencia y jornada con la placa y un móvil Android (el modelo C). Funciona sin red, produce un informe de presencia con el nivel de garantía de cada fichaje y una exportación que el cliente lleva a su propia nómina. Incluye un panel mínimo para supervisor y dispatcher y la recogida de datos del piloto con consentimiento.</p>
+<p><strong>Qué se consigue.</strong> Un piloto con tres a cinco clientes controlados que pueden fichar de verdad, sin red, con evidencia que un tercero técnico verifica fuera de OpskrOn. La puerta de salida es medible: las 105 pruebas de L1 que entran en esta fase pasan o quedan documentadas como abiertas, el aislamiento entre clientes no deja ni una fila cruzada, el libro rechaza toda modificación y la cadena se verifica tras restaurar una copia.</p>
+<p><strong>Qué NO se consigue.</strong> No hay rondas, órdenes, turnos ni visitantes (L2 a L6), ni otros modelos de captura, ni capa de IA, ni otros sectores o países, ni cobro, ni nómina. El piloto no sustituye el registro legal de jornada del cliente: corre en paralelo a su método actual y con trabajadores voluntarios, porque la alternativa obligatoria al móvil personal se difiere a E2.</p>
+<p><strong>Mi crítica.</strong> El alcance pedido es grande para una primera fase. Propongo nueve recortes (sección 2.3), entre ellos no construir la puntuación numérica de confianza hasta que un abogado dictamine, dibujar la geocerca como círculo y no como polígono, no usar tiempo real ni mapas, y aplazar 17 de las 122 pruebas. Propongo también dividir el trabajo en nueve subetapas (1.0 a 1.8) con una puerta medible cada una, y adelantar el experimento de sincronización sin red, porque es la mayor incógnita técnica y bloquea el resto.</p>
+<p><strong>Lo que necesito de usted.</strong> Catorce aprobaciones, numeradas en la sección 11 y pedidas una por una. Las más urgentes son aprobar este plan, contratar a una persona técnica que revise lo crítico (sin ella no se entra en E1), crear la organización del repositorio y, tras comprobar el coste, el proyecto de Supabase en la organización existente.</p>
+<p><strong>Qué puede salir mal.</strong> Que no aparezca el revisor técnico, que no exista entidad jurídica ni dominio antes de grabar placas, que el iPhone pese más de lo esperado entre los trabajadores, y que el motor de sincronización falle en Safari. La sección 10 dice cómo se mide cada uno.</p>
+<p>Los términos técnicos se explican en el anexo B.</p>
+<h2>2. Alcance de la fase 1</h2>
+<h3>2.1 Qué entra</h3>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Qué se construye</th>
+<th>Por qué entra</th>
+<th>Pruebas principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Núcleo multi-tenant</td>
+<td>Cliente (tenant), sedes, zonas, trabajadores, cuentas y cinco roles. El <code>tenant_id</code> sale solo del claim firmado de la sesión, leído por una única función auxiliar. RLS en cada tabla, con prueba de aislamiento entre dos tenants</td>
+<td>Sin aislamiento no se puede tener datos reales de nadie (CLAUDE.md, sección 4)</td>
+<td>L1-S-14 a S-18, S-29</td>
+</tr>
+<tr>
+<td>Libro inmutable</td>
+<td>Cadena SHA-256 por tenant calculada en el servidor, solo inserción, UPDATE, DELETE y TRUNCATE revocados y rechazados por trigger, verificador de la cadena, lotes con árbol de Merkle</td>
+<td>Es la promesa central del producto</td>
+<td>L1-S-19 a S-22, O-04, R-05, R-09</td>
+</tr>
+<tr>
+<td>Sellado RFC 3161 básico</td>
+<td>Cada lote envía su raíz a una autoridad de sellado externa. Se propone como adelanto de E1 y como subetapa separable (1.2b)</td>
+<td>Sin un tercero que ancle el tiempo, la cadena solo prueba coherencia interna [R, panorama competitivo]</td>
+<td>L1-S-36</td>
+</tr>
+<tr>
+<td>Dispositivos y kill switch</td>
+<td>Alta con código de un solo uso, clave propia del dispositivo, estados pendiente, activo y revocado, revocación con rechazo inmediato en servidor y orden de borrado local</td>
+<td>Es el control contra el móvil robado o prestado</td>
+<td>L1-S-23 a S-25, F-31</td>
+</tr>
+<tr>
+<td>Verificador de la placa</td>
+<td>Comprobación en el servidor del mensaje SDM de la NTAG 424 DNA, reimplementada desde las notas de NXP, sin copiar código AGPL ni GPL</td>
+<td>Sin verificador la placa es una pegatina</td>
+<td>L1-S-01 a S-06, S-08, S-39</td>
+</tr>
+<tr>
+<td>L1 con modelo C</td>
+<td>Fichar entrada y salida con placa y móvil Android, emparejado de jornada, alertas, correcciones por adición, política de tres niveles como datos versionados, trabajadores temporales con caducidad, texto informativo</td>
+<td>Es el caso de uso que se valida con clientes</td>
+<td>L1-F, L1-O, L1-S restantes</td>
+</tr>
+<tr>
+<td>Sin red</td>
+<td>Cola local cifrada, envío idempotente, ancla de tiempo y calidad del tiempo. Experimento de tres días entre PowerSync y cola propia antes de elegir</td>
+<td>Es el diferencial y la mayor incógnita técnica</td>
+<td>L1-O-01 a O-14, experimento 1.4</td>
+</tr>
+<tr>
+<td>Informe y exportación</td>
+<td>Informe de presencia con nivel de garantía y motivos, CSV del periodo, paquete verificable con verificador independiente. OpskrOn suma eventos y no calcula nómina</td>
+<td>El cliente necesita llevarlo a su gestoría</td>
+<td>L1-F-24, F-25, R-07</td>
+</tr>
+<tr>
+<td>Panel mínimo</td>
+<td>Supervisor: quién está dentro, cola de revisión y correcciones. Dispatcher: cobertura de solo lectura. Administrador: dispositivos, trabajadores y exportación</td>
+<td>Sin panel, el supervisor no puede resolver una entrada sin salida</td>
+<td>L1-F-32, U-04, R-06</td>
+</tr>
+<tr>
+<td>Datos del piloto</td>
+<td>Etiquetas y rasgos técnicos con consentimiento, sin contenido bruto (sección 2.5)</td>
+<td>Conserva la opción de evaluar y mejorar más adelante</td>
+<td>Revisión de registros, CA-L1-15</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Qué queda fuera</h3>
+<p>Quedan fuera L2 a L6, los modelos de captura distintos del C, el hardware a medida, la capa de IA y su pasarela (la nota de diseño la sitúa después y solo se adelanta el registro de datos), otros sectores y países, el cobro y la facturación, la consola de superadministración, notificaciones por correo o push, y el contenedor nativo para iPhone. La lectura en voz alta y el dictado de voz tampoco entran: la nota de diseño sitúa el dictado en E2 y L1 no lee instrucciones al operario.</p>
+<h3>2.3 Críticas al alcance y recortes propuestos</h3>
+<p>El alcance pedido cabe en una fase solo si se recorta lo que no sostiene la promesa de evidencia. Estos son los recortes que propongo, con su razón. Necesitan su aprobación (aprobación 8).</p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Recorte</th>
+<th>Razón</th>
+<th>Efecto en las pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Sin puntuación numérica de confianza.</strong> El evento lleva su nivel de garantía y una lista de motivos legibles, nunca un número ni un orden entre trabajadores. La tasa de revisiones se mide por zona y dispositivo</td>
+<td>La nota de IA exige un dictamen jurídico antes del peldaño A0, porque una puntuación sobre personas puede acercarse al alto riesgo del anexo III del Reglamento de IA [V, nota de diseño de IA]. El propietario confirmó la política de IA que no evalúa personas</td>
+<td>L1-F-14 pasa de «banda» a «nivel y motivos». L1-S-34 se mantiene</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Geocerca circular</strong>, con centro y radio, y no polígono</td>
+<td>Evita mapas, MapLibre y editor de polígonos en E1. El polígono se guarda en el modelo para E2</td>
+<td>Sin cambio: L1-O-12 funciona igual</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Sin Realtime ni mapas.</strong> El panel se refresca por consulta periódica</td>
+<td>Supabase Realtime con RLS y canal por tenant exige pruebas de carga que no aportan al piloto [R, informe A]</td>
+<td>L1-R-06 se mide con consulta</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Editor de política mínimo.</strong> Los tres niveles existen como datos, con un formulario simple. Sin vista previa de impacto ni UI por sede</td>
+<td>L1-F-20 y F-21 son P1 y se cubren con el motor. La vista previa es comodidad</td>
+<td>Se aplaza L1-F-19</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Sin tabla <code>empresa</code>.</strong> Un tenant por empresa responsable</td>
+<td>Evita decidir la multiempresa, decisión abierta nº 9 de L1</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Sin consola de superadministración ni cobro.</strong> Las operaciones de plataforma van por funciones auditadas y guiones</td>
+<td>Refine y Stripe son posteriores al MVP [R, informe E]</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Sin otros métodos de presencia en la práctica</strong>, pero con la interfaz común y una segunda implementación mínima, el QR fijo (modelo A, nivel G1)</td>
+<td>Una interfaz con una sola implementación no demuestra que sea intercambiable. Es barato y da una vía a quien tiene iPhone. <strong>Es una adición que usted decide</strong></td>
+<td>Si se aprueba, L1-S-10 entra como prueba documentada de riesgo abierto</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>El piloto corre en paralelo al registro actual del cliente.</strong> La alternativa obligatoria al móvil personal (decisión 6 de L1) y el modelo D se difieren a E2</td>
+<td>El estatuto exige alternativa si no se puede imponer el móvil personal [R, informe de L1]. Resolverlo en E1 duplica el alcance</td>
+<td>Se aplazan L1-D-08 a D-11 y L1-O-17</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Aplazar 17 de las 122 pruebas</strong> y las funciones que las motivan (sección 5.3)</td>
+<td>Dependen de modelos, terminales o funciones que quedan fuera</td>
+<td>Se documentan en la tabla de la sección 5.3</td>
+</tr>
+</tbody>
+</table>
+<p>Otras dos críticas no son recortes sino avisos. Primero, el panel de supervisor necesita un «esperado» para comparar con lo presente (L1-F-32), y los cuadrantes son L4. Propongo que en E1 el esperado sea una lista simple por sede y día de la semana, dentro de la política. Segundo, la verificación independiente del paquete para la Inspección (L1-F-25) exige publicar y probar un verificador que hoy no existe, y publicarlo con licencia permisiva o mantenerlo cerrado es una decisión pendiente de la nota K (verificador abierto o cerrado).</p>
+<h3>2.4 Qué es el piloto</h3>
+<p>Es una prueba controlada de tres a cinco clientes, con trabajadores voluntarios y consentimiento, con datos reales solo después de que el abogado revise el texto informativo y el contrato de encargo (aprobación 11). El criterio comercial del plan de negocio, que dos de tres clientes superen el 80 por ciento de adopción semanal y que al menos uno pague, es <span class="b nv">NV</span> y se mide aparte de los criterios técnicos. Antes de entrar en E1 siguen vigentes las puertas de la etapa E0: hipótesis V1 a V5 favorables, entidad y contratos mínimos, y plan de base de datos aprobado.</p>
+<h3>2.5 Datos del piloto</h3>
+<p>Se aplica la sección 8 de la nota de IA, reducida a lo que L1 produce. No se guarda contenido bruto de nadie fuera del libro.</p>
+<table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>Origen</th>
+<th>Para qué</th>
+<th>Retención</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resultado de la revisión del supervisor (confirmado, falso positivo, motivo)</td>
+<td>Cola de revisión</td>
+<td>Evaluar reglas de integridad más adelante</td>
+<td>Como el evento</td>
+</tr>
+<tr>
+<td>Motivos, versión de reglas, calidad del tiempo, nivel de garantía, dispositivo y navegador</td>
+<td>Libro</td>
+<td>Reproducir y auditar</td>
+<td>Como el evento</td>
+</tr>
+<tr>
+<td>Tasa de lecturas fallidas por plataforma y marca de móvil</td>
+<td>Registro técnico agregado</td>
+<td>Decidir el contenedor nativo</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>Tiempos de confirmación y de sincronización</td>
+<td>Registro técnico agregado</td>
+<td>Calibrar umbrales de L1-R</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+</tbody>
+</table>
+<p>El consentimiento del trabajador es una base frágil por el desequilibrio laboral [V, AEPD según la nota de IA], de modo que la base principal es el tratamiento del cliente con información previa, y el uso adicional para evaluar o mejorar exige una cláusula del abogado. Al arranque no se entrena con datos de clientes (anexo A).</p>
+<h2>3. Nota de descubrimiento de la fase</h2>
+<p>Esta nota cumple la regla de descubrimiento antes de construir (CLAUDE.md, sección 9). Resume lo que ya existe, la licencia leída y la decisión. Los detalles y las fuentes están en los informes enlazados. Las licencias marcadas <span class="b v">V</span> se leyeron en el archivo LICENSE o en el registro del paquete durante el descubrimiento previo, no se han releído hoy, y toda fecha de actividad es <span class="b nv">NV</span> porque la API de GitHub no estaba disponible.</p>
+<table>
+<thead>
+<tr>
+<th>Capacidad</th>
+<th>Qué existe</th>
+<th>Licencia</th>
+<th>Decisión</th>
+<th>Informe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pruebas de aislamiento</td>
+<td>pgTAP y <code>supabase test db</code>, helpers de Basejump, Advisors de Supabase</td>
+<td>PostgreSQL <span class="b v">V</span>, MIT <span class="b v">V</span>, MIT <span class="b v">V</span>, PostgreSQL <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> las tres primeras, <strong>adaptar</strong> copiando los helpers de Basejump. <strong>Construir</strong> el generador de pruebas por tabla</td>
+<td><a href="descubrimiento/D_seguridad_calidad_devops.md">D</a></td>
+</tr>
+<tr>
+<td>Autenticación y claims</td>
+<td>Supabase Auth con el Custom Access Token Hook. Kits SaaS como Basejump, Makerkit Lite y BoxyHQ</td>
+<td>Servicio de Supabase. MIT y Apache-2.0 <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> el hook. Los kits solo como referencia de esquema</td>
+<td><a href="descubrimiento/E_plataforma_servicios_futuros.md">E</a></td>
+</tr>
+<tr>
+<td>Libro inmutable</td>
+<td>Cadena SHA-256 en SQL con pgcrypto. immudb, Trillian, Tessera, Rekor</td>
+<td>Sin dependencia. BSL 1.1 <span class="b v">V</span>, Apache-2.0 <span class="b v">V</span></td>
+<td><strong>Construir</strong> en SQL. <strong>Descartar</strong> immudb por BSL y el resto por encaje</td>
+<td><a href="descubrimiento/B_offline_nfc_ledger.md">B</a></td>
+</tr>
+<tr>
+<td>Sellado de tiempo</td>
+<td>RFC 3161 con FreeTSA, o un prestador cualificado eIDAS. pkijs para el cliente. OpenTimestamps</td>
+<td>Servicio, cuyas condiciones no se leyeron <span class="b nv">NV</span>. BSD-3-Clause <span class="b v">V</span>. LGPL-3.0 <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> FreeTSA solo para pruebas y piloto, con segunda autoridad. <strong>Adaptar</strong> pkijs. Prestador cualificado como opción de pago</td>
+<td><a href="descubrimiento/B_offline_nfc_ledger.md">B</a></td>
+</tr>
+<tr>
+<td>Colas y tareas</td>
+<td>pgmq y pg_cron, integrados en Supabase</td>
+<td>Licencia PostgreSQL y permisiva <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> para sellado, verificación periódica y alertas</td>
+<td><a href="descubrimiento/B_offline_nfc_ledger.md">B</a></td>
+</tr>
+<tr>
+<td>Verificador SDM</td>
+<td>hamza-arshad/ntag424-dna-verify, nfc-developer/sdm-backend. Los paquetes <code>ntag424</code> de npm y Sphragis. Librería <code>aes-cmac</code></td>
+<td>Apache-2.0 <span class="b v">V</span>, MIT <span class="b v">V</span>. AGPL-3.0 <span class="b v">V</span>, GPL-3.0 <span class="b v">V</span>. MIT <span class="b v">V</span></td>
+<td><strong>Construir</strong> la lógica desde AN12196 y AN10922. <strong>Adaptar</strong> las dos permisivas como referencia para contrastar resultados. <strong>Descartar</strong> las dos copyleft: ni se copian ni se abren durante la escritura. Revisar <code>aes-cmac</code> antes de adoptarla</td>
+<td><a href="descubrimiento/B_offline_nfc_ledger.md">B</a>, <a href="descubrimiento/FUENTES_NXP.md">fuentes NXP</a></td>
+</tr>
+<tr>
+<td>Provisión de placas</td>
+<td>ntag424-pcsc con pyscard. libnfc. nfc-pcsc</td>
+<td>MIT <span class="b v">V</span> (beta, probada solo con simulador <span class="b v">V</span>), LGPL-2.1 <span class="b v">V</span>. LGPL-3.0 <span class="b v">V</span>. MIT <span class="b v">V</span></td>
+<td><strong>Adaptar</strong> ntag424-pcsc tras probarlo con lector y placas reales. <strong>Adoptar</strong> pyscard como dependencia. <strong>Descartar</strong> libnfc. <strong>Evitar</strong> nfc-pcsc por abandono</td>
+<td><a href="descubrimiento/B_offline_nfc_ledger.md">B</a></td>
+</tr>
+<tr>
+<td>Sincronización sin red</td>
+<td>PowerSync, Dexie con cola propia, ElectricSQL, RxDB, WatermelonDB, Zero, Dexie Cloud</td>
+<td>Apache-2.0 en repositorios <span class="b v">V</span> y FSL en páginas comerciales <span class="b r">R</span>. Apache-2.0 <span class="b v">V</span>. Apache-2.0 <span class="b v">V</span>. Núcleo Apache-2.0 <span class="b v">V</span>. MIT <span class="b v">V</span></td>
+<td><strong>Experimento</strong> de tres días entre PowerSync y cola propia sobre Dexie. <strong>Descartar</strong> WatermelonDB para PWA, Zero, Replicache, Dexie Cloud y Automerge. <strong>Vigilar</strong> Electric y RxDB</td>
+<td><a href="descubrimiento/B_offline_nfc_ledger.md">B</a></td>
+</tr>
+<tr>
+<td>PWA y criptografía local</td>
+<td>Serwist, WebCrypto con claves no exportables, <code>navigator.storage.persist()</code></td>
+<td>MIT <span class="b v">V</span>. Estándar</td>
+<td><strong>Adoptar</strong></td>
+<td><a href="descubrimiento/B_offline_nfc_ledger.md">B</a></td>
+</tr>
+<tr>
+<td>Interfaz del panel</td>
+<td>shadcn/ui con <code>dashboard-01</code>, TanStack Table, Recharts, next-intl, pdfmake</td>
+<td>MIT <span class="b v">V</span> todas. Vigencia de pdfmake sin leer <span class="b nv">NV</span></td>
+<td><strong>Adoptar</strong>. Marca blanca y mapas <strong>aplazar</strong></td>
+<td><a href="descubrimiento/A_dashboards_ui.md">A</a></td>
+</tr>
+<tr>
+<td>Pruebas y seguridad</td>
+<td>Playwright, Lighthouse CI, gitleaks, OSV-Scanner, Semgrep CE, zizmor, license-report, CycloneDX, ZAP, Strix</td>
+<td>Apache-2.0, MIT y Apache-2.0 <span class="b v">V</span>. Motor de Semgrep LGPL-2.1 <span class="b v">V</span> y reglas con licencia propia a revisar <span class="b v">V</span></td>
+<td><strong>Adoptar</strong>. Strix como ronda informativa con tope. Carga con pgbench y guiones propios, no k6 (AGPL) hasta consulta legal</td>
+<td><a href="descubrimiento/D_seguridad_calidad_devops.md">D</a></td>
+</tr>
+<tr>
+<td>Errores y registros</td>
+<td>Sentry con filtros de privacidad</td>
+<td>SDK MIT <span class="b v">V</span>. Autoalojado FSL <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> el servicio en región UE, con revisión legal previa al piloto</td>
+<td><a href="descubrimiento/D_seguridad_calidad_devops.md">D</a></td>
+</tr>
+<tr>
+<td>Propiedad del hardware y datos</td>
+<td>Modelo mixto</td>
+<td>No aplica</td>
+<td>Se adopta como preferencia confirmada (anexo A)</td>
+<td><a href="descubrimiento/K_modelos_de_propiedad.md">K</a></td>
+</tr>
+<tr>
+<td>Hardware de lectura</td>
+<td>NTAG 424 DNA en pegatina y disco antimetal. Lectores uTrust 3700 F, ACR122U y ACR1252U</td>
+<td>Chip verificado contra NXP <span class="b v">V</span>. Compatibilidad de lectores sin verificar <span class="b nv">NV</span></td>
+<td><strong>Comprar</strong> lote mínimo y probar dos lectores antes de pedir más</td>
+<td><a href="estudios_sector/hardware_estudio_exhaustivo.md">Estudio de hardware</a></td>
+</tr>
+</tbody>
+</table>
+<p>Qué hay que <strong>construir</strong> porque no existe hecho: el libro y su verificador, el generador de pruebas de aislamiento por tabla, el verificador SDM y la herramienta de provisión con claves diversificadas, el registro inmutable de acciones de administración, la tabla de módulos por tenant y la lógica de política versionada. El informe L (software libre para IA) no aporta nada a esta fase porque la pasarela de IA queda fuera.</p>
+<p><strong>Límites de la nota.</strong> La compatibilidad real de cada lector con NTAG 424 DNA, el soporte de Web NFC en Samsung Internet, el comportamiento de iPhone y la licencia exacta del servicio PowerSync no están respaldados por fuentes primarias. Se resuelven en 1.3 y 1.4.</p>
+<h2>4. Arquitectura de la base de datos</h2>
+<h3>4.1 Un proyecto de Supabase en la organización existente</h3>
+<p>La organización de Supabase del propietario tiene plan Pro y ocho proyectos de otros usos, ninguno de OpskrOn [V, consulta de hoy con la herramienta de Supabase]. Siete están en <code>eu-west-1</code> y uno en <code>eu-west-2</code>. El proyecto de OpskrOn no existe. Crear uno cuesta dinero y exige aprobación expresa del propietario, y esa aprobación (la número 3) solo se pide después de comprobar el coste. La lista de herramientas de Supabase de esta sesión no incluye una consulta de coste <span class="b v">V</span>, de modo que el coste se comprueba en el panel de la organización o en la página de precios de Supabase y el propietario lo confirma por escrito antes de crear nada.</p>
+<p><strong>Propuesta.</strong> Un solo proyecto ahora, que actúa como desarrollo e integración y contiene solo datos sintéticos. Las pruebas de cada cambio corren en una base local efímera (la CLI de Supabase en la integración continua), que no cuesta nada en la nube. El proyecto de producción es un segundo proyecto que se crea en la subetapa 1.8, con su propia aprobación (la número 12) y su comprobación de coste. La razón es crítica: el libro tiene retención legal de cuatro años [V, art. 34.9 ET], y datos reales de trabajadores no deben convivir con restauraciones, borrados y experimentos de desarrollo. Como las migraciones viven en git, recrear el esquema en producción es una operación repetible. La alternativa es usar Supabase Branching sobre un único proyecto, con ramas persistentes para desarrollo y producción. Existe en la documentación oficial <span class="b v">V</span>, pero su coste por rama en el plan no se leyó <span class="b nv">NV</span>. Si el propietario prefiere un solo proyecto, el plan sigue siendo válido con Branching, y la pérdida es aislamiento entre datos reales y de pruebas.</p>
+<h3>4.2 Región</h3>
+<p>La región debe estar en la UE. <code>eu-west-2</code> corresponde a Londres <span class="b r">R</span>, que está fuera de la UE, de modo que no se usa. Entre las regiones de la UE, <code>eu-west-1</code> (Irlanda <span class="b r">R</span>) coincide con siete de los proyectos actuales y <code>eu-central-1</code> (Fráncfort <span class="b r">R</span>) es otra candidata. La elección final es del propietario junto con la comprobación de coste, y el alojamiento de la PWA y de las funciones de borde debe ir también en la UE. El plan de Vercel (uso comercial, región) no está verificado <span class="b nv">NV</span>.</p>
+<h3>4.3 Esquemas por capas</h3>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 606" role="img" aria-labelledby="t d" font-family="Inter, Helvetica Neue, Arial, sans-serif"><title id="t">Capas de la base de datos de la fase 1</title><desc id="d">Un proyecto de Supabase con los esquemas app, core, ledger, l1 y secure. Los clientes escriben solo mediante funciones del esquema api. El esquema ledger no tiene acceso directo y sus cabeceras se copian fuera del proyecto junto con un sello RFC 3161.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B7A6F"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23F0C"/></marker></defs><rect width="1000" height="606" fill="#fff"/><text x="20" y="28" font-size="15" fill="#0B7A6F" font-weight="700" text-anchor="start">Un proyecto, cinco esquemas, y toda escritura por funciones</text><text x="20" y="52" font-size="12" fill="#44595E" font-weight="700" text-anchor="start">Quién llama</text><rect x="20" y="62" width="180" height="56" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="30" y="86" font-size="12" fill="#12262B" font-weight="700" text-anchor="start">PWA del trabajador</text><text x="30" y="104" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">Android, con o sin red</text><rect x="210" y="62" width="180" height="56" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="220" y="86" font-size="12" fill="#12262B" font-weight="700" text-anchor="start">Panel web</text><text x="220" y="104" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">supervisor, dispatcher, admin</text><rect x="400" y="62" width="180" height="56" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="410" y="86" font-size="12" fill="#12262B" font-weight="700" text-anchor="start">Herramienta de provisión</text><text x="410" y="104" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">escritorio con lector USB</text><rect x="590" y="62" width="180" height="56" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="600" y="86" font-size="12" fill="#12262B" font-weight="700" text-anchor="start">Verificador exterior</text><text x="600" y="104" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">lee un paquete exportado</text><rect x="20" y="160" width="750" height="64" rx="9" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/><text x="32" y="182" font-size="13" fill="#0B7A6F" font-weight="700" text-anchor="start">Esquema api: funciones SECURITY DEFINER con ruta de búsqueda fija</text><text x="32" y="200" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">Validan entrada, claim, estado del dispositivo y firma, y calculan el hash. Única vía de escritura.</text><text x="32" y="216" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">Lectura directa con RLS solo sobre core y l1. El libro se lee únicamente por funciones.</text><line x1="110" y1="118" x2="110" y2="160" stroke="#0B7A6F" stroke-width="2" marker-end="url(#g)"/><line x1="300" y1="118" x2="300" y2="160" stroke="#0B7A6F" stroke-width="2" marker-end="url(#g)"/><line x1="490" y1="118" x2="490" y2="160" stroke="#0B7A6F" stroke-width="2" marker-end="url(#g)"/><line x1="680" y1="118" x2="680" y2="160" stroke="#0B7A6F" stroke-width="2" marker-end="url(#g)"/><text x="560" y="148" font-size="10.5" fill="#0B7A6F" font-weight="700" text-anchor="start">escritura</text><rect x="20" y="254" width="180" height="240" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="30" y="278" font-size="15" fill="#12262B" font-weight="700" text-anchor="start">core</text><text x="30" y="295" font-size="11" fill="#2455B8" font-weight="700" text-anchor="start">Lectura con RLS</text><text x="30" y="318" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">tenant, sede, zona</text><text x="30" y="336" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">trabajador, trabajador_pii</text><text x="30" y="354" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">rol_usuario, dispositivo</text><text x="30" y="372" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">clave_dispositivo</text><text x="30" y="390" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">codigo_alta, politica_*</text><text x="30" y="408" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">texto_informativo</text><text x="30" y="426" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">modulo_tenant, aceptacion_tos</text><text x="30" y="444" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">acceso_lectura</text><text x="30" y="462" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">sesion_soporte</text><line x1="110" y1="224" x2="110" y2="254" stroke="#0B7A6F" stroke-width="2" marker-end="url(#g)"/><rect x="210" y="254" width="180" height="240" rx="9" fill="#F6F9F9" stroke="#A3262A" stroke-width="2"/><text x="220" y="278" font-size="15" fill="#12262B" font-weight="700" text-anchor="start">ledger</text><text x="220" y="295" font-size="11" fill="#A3262A" font-weight="700" text-anchor="start">Sin acceso directo</text><text x="220" y="318" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">evento (por mes, solo inserción)</text><text x="220" y="336" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">contador_visto, ancla_tiempo</text><text x="220" y="354" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">lote_sellado</text><text x="220" y="372" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">cabecera_externa</text><text x="220" y="390" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">auditoria_admin (cadena propia)</text><text x="220" y="408" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">aceptacion_texto</text><text x="220" y="426" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start"></text><text x="220" y="444" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">UPDATE, DELETE y TRUNCATE</text><text x="220" y="462" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">revocados y rechazados</text><line x1="300" y1="224" x2="300" y2="254" stroke="#0B7A6F" stroke-width="2" marker-end="url(#g)"/><rect x="400" y="254" width="180" height="240" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="410" y="278" font-size="15" fill="#12262B" font-weight="700" text-anchor="start">l1</text><text x="410" y="295" font-size="11" fill="#2455B8" font-weight="700" text-anchor="start">Lectura con RLS</text><text x="410" y="318" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">placa, pase_temporal</text><text x="410" y="336" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">evento_posicion (borrable)</text><text x="410" y="354" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">solicitud_correccion</text><text x="410" y="372" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">jornada (derivada en servidor)</text><text x="410" y="390" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">alerta, exportacion</text><text x="410" y="408" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start"></text><text x="410" y="426" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">l2, l3 y siguientes</text><text x="410" y="444" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">siguen este patrón</text><line x1="490" y1="224" x2="490" y2="254" stroke="#0B7A6F" stroke-width="2" marker-end="url(#g)"/><rect x="590" y="254" width="180" height="240" rx="9" fill="#F6F9F9" stroke="#B23F0C" stroke-width="2"/><text x="600" y="278" font-size="15" fill="#12262B" font-weight="700" text-anchor="start">secure</text><text x="600" y="295" font-size="11" fill="#B23F0C" font-weight="700" text-anchor="start">Solo funciones</text><text x="600" y="318" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">clave_maestra_tenant</text><text x="600" y="336" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">clave_firma_servidor</text><text x="600" y="354" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">clave_placa_derivada</text><text x="600" y="372" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start"></text><text x="600" y="390" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">Ningún rol de cliente</text><text x="600" y="408" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">tiene permisos</text><line x1="680" y1="224" x2="680" y2="254" stroke="#0B7A6F" stroke-width="2" marker-end="url(#g)"/><path d="M300,494 L300,516 L890,516 L890,494" fill="none" stroke="#0B7A6F" stroke-width="2" marker-end="url(#g)"/><text x="330" y="510" font-size="10.5" fill="#0B7A6F" font-weight="700" text-anchor="start">cabeceras, raíces de lote y volcados salen del proyecto</text><rect x="20" y="532" width="750" height="56" rx="9" fill="#FBE7DA" stroke="#B23F0C" stroke-width="2"/><text x="32" y="555" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">Esquema app: app.current_tenant_id() lee el claim firmado del JWT</text><text x="32" y="574" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">Única función que decide a qué cliente pertenece una petición. Todas las políticas RLS la usan.</text><text x="800" y="52" font-size="12" fill="#44595E" font-weight="700" text-anchor="start">Entornos y región</text><text x="800" y="76" font-size="11" fill="#12262B" font-weight="700" text-anchor="start">Región de la UE.</text><text x="800" y="93" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">Local y CI: base efímera.</text><text x="800" y="110" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">Desarrollo: este proyecto.</text><text x="800" y="127" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">Producción: segundo proyecto</text><text x="800" y="144" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">en 1.8, con otra aprobación.</text><text x="800" y="238" font-size="12" fill="#44595E" font-weight="700" text-anchor="start">Fuera del proyecto</text><rect x="800" y="254" width="180" height="70" rx="9" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="2"/><text x="810" y="276" font-size="11.5" fill="#12262B" font-weight="700" text-anchor="start">Autoridad de sellado</text><text x="810" y="294" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">RFC 3161, más una segunda</text><text x="810" y="308" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">de respaldo (1.2b)</text><rect x="800" y="334" width="180" height="70" rx="9" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="2"/><text x="810" y="356" font-size="11.5" fill="#12262B" font-weight="700" text-anchor="start">Copia externa de cabeceras</text><text x="810" y="374" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">de la cadena, otra cuenta</text><text x="810" y="388" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">y proveedor, en la UE</text><rect x="800" y="414" width="180" height="80" rx="9" fill="#F6F9F9" stroke="#0B7A6F" stroke-width="2"/><text x="810" y="436" font-size="11.5" fill="#12262B" font-weight="700" text-anchor="start">Volcado cifrado externo</text><text x="810" y="454" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">de la base, otro proveedor</text><text x="810" y="468" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">en la UE, clave con dos</text><text x="810" y="482" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">titulares</text></svg><figcaption>Capas de la base de datos de la fase 1</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Esquema</th>
+<th>Contenido</th>
+<th>Quién accede</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app</code></td>
+<td>Funciones auxiliares: <code>app.current_tenant_id()</code> y la lectura del rol y del ámbito. Es la única vía al claim</td>
+<td>Todas las políticas</td>
+</tr>
+<tr>
+<td><code>core</code></td>
+<td>Cliente, sedes, zonas, trabajadores y sus datos personales, cuentas y roles, dispositivos, política, módulos, aceptación de condiciones</td>
+<td>Lectura con RLS para los clientes autenticados</td>
+</tr>
+<tr>
+<td><code>ledger</code></td>
+<td>Evento, contadores vistos, ancla de tiempo, lote sellado, cabeceras externas, auditoría de administración, aceptación del texto informativo</td>
+<td>Sin acceso directo desde la API: solo funciones</td>
+</tr>
+<tr>
+<td><code>l1</code></td>
+<td>Placas, pases temporales, posición del evento, correcciones, jornada derivada, alertas, exportaciones</td>
+<td>Lectura con RLS. Escritura por funciones</td>
+</tr>
+<tr>
+<td><code>secure</code></td>
+<td>Claves maestras derivadas y material criptográfico de placas y de firma del servidor</td>
+<td>Ningún rol de cliente. Solo funciones <code>SECURITY DEFINER</code></td>
+</tr>
+</tbody>
+</table>
+<p>Los esquemas por línea siguen el patrón de <code>l1</code> (<code>l2</code>, <code>l3</code> y así), de modo que añadir una línea no toca <code>core</code> ni <code>ledger</code>. La capa a la que pertenece el motor inmutable, decisión abierta de CLAUDE.md, se resuelve en la sección 7.</p>
+<h3>4.4 Tablas principales</h3>
+<p>El vocabulario es neutro: sede, zona, trabajador, evento. Toda tabla de negocio lleva <code>tenant_id</code>. Se parte del modelo conceptual de <code>03_datos_y_seguridad.md</code> de L1 con el recorte de la tabla <code>empresa</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Esquema</th>
+<th>Tablas</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core</code></td>
+<td><code>tenant</code>, <code>sede</code>, <code>zona</code>, <code>trabajador</code>, <code>trabajador_pii</code>, <code>rol_usuario</code>, <code>dispositivo</code>, <code>clave_dispositivo</code>, <code>codigo_alta</code>, <code>politica_plantilla</code>, <code>politica_tenant</code>, <code>politica_sede</code>, <code>texto_informativo</code>, <code>modulo_tenant</code>, <code>aceptacion_tos</code>, <code>acceso_lectura</code>, <code>sesion_soporte</code>, <code>registro_seguridad</code></td>
+<td><code>trabajador</code> solo lleva un seudónimo. Los datos personales viven cifrados en <code>trabajador_pii</code> con clave por trabajador</td>
+</tr>
+<tr>
+<td><code>ledger</code></td>
+<td><code>evento</code> (particionada por mes, solo inserción), <code>contador_visto</code>, <code>ancla_tiempo</code>, <code>lote_sellado</code>, <code>cabecera_externa</code>, <code>auditoria_admin</code>, <code>aceptacion_texto</code></td>
+<td>Todas de solo inserción, con REVOKE y trigger</td>
+</tr>
+<tr>
+<td><code>l1</code></td>
+<td><code>placa</code>, <code>pase_temporal</code>, <code>evento_posicion</code>, <code>solicitud_correccion</code>, <code>jornada</code>, <code>alerta</code>, <code>exportacion</code></td>
+<td><code>evento_posicion</code> es borrable a los 90 días <span class="b nv">NV</span>. <code>jornada</code> se deriva en el servidor</td>
+</tr>
+<tr>
+<td><code>secure</code></td>
+<td><code>clave_maestra_tenant</code>, <code>clave_firma_servidor</code>, <code>clave_placa_derivada</code></td>
+<td>Sin permisos para roles de API</td>
+</tr>
+</tbody>
+</table>
+<h3>4.5 Escritura por funciones del servidor</h3>
+<p>Ningún cliente inserta ni actualiza tablas directamente. Cada escritura pasa por una función con ruta de búsqueda fija que valida el esquema de entrada, comprueba el claim, el estado del dispositivo y la firma, y calcula el hash en el servidor. Las funciones de ingestión de eventos aplican límites de tamaño y ritmo por dispositivo (L1-S-32). El cliente envía un <code>event_id</code> como clave de idempotencia y nunca el <code>tenant_id</code> como dato de confianza. Una persona técnica revisa cada función <code>SECURITY DEFINER</code> (sección 8).</p>
+<h3>4.6 Migraciones, entornos y copias de seguridad</h3>
+<p><strong>Migraciones.</strong> Cada cambio de esquema es un archivo versionado en git, con sus políticas RLS y su prueba pgTAP en el mismo cambio. Solo avanzan hacia delante. No se toca producción desde el panel de Supabase ni con SQL suelto: las herramientas de los agentes pueden aplicar migraciones en desarrollo, y producción recibe solo las que pasa la integración continua con aprobación humana (puertas 12 y 13).</p>
+<p><strong>Entornos.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Entorno</th>
+<th>Dónde</th>
+<th>Datos</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local</td>
+<td>CLI de Supabase en el ordenador de desarrollo</td>
+<td>Sintéticos</td>
+<td>Desarrollo y pruebas rápidas</td>
+</tr>
+<tr>
+<td>Integración continua</td>
+<td>Base efímera por cambio</td>
+<td>Sintéticos de dos tenants</td>
+<td>Nivel A de pruebas</td>
+</tr>
+<tr>
+<td>Desarrollo</td>
+<td>Proyecto de Supabase de la aprobación 3</td>
+<td>Sintéticos</td>
+<td>Pruebas completas del nivel B, previsualizaciones</td>
+</tr>
+<tr>
+<td>Producción</td>
+<td>Segundo proyecto, aprobación 12</td>
+<td>Reales con consentimiento</td>
+<td>Piloto</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Copias de seguridad.</strong> Supabase hace copias diarias, con siete días de retención en el plan Pro [V, documentación de Supabase leída durante el descubrimiento]. No incluyen los objetos de Storage y eliminar el proyecto elimina también sus copias <span class="b v">V</span>. Como la retención legal es de cuatro años, se añade un volcado cifrado programado a otro proveedor y cuenta en la UE (destino <span class="b pd">por definir</span>), con la clave de cifrado en poder de dos personas, y una copia externa de las cabeceras de la cadena. La recuperación a un instante (PITR) queda en observación hasta el primer cliente de pago <span class="b nv">NV</span>. El ensayo de restauración con verificación del libro se hace al cerrar 1.2 y de nuevo en 1.8 (L1-S-22, L1-R-09).</p>
+<h2>5. Estrategia de pruebas en dos niveles</h2>
+<h3>5.1 Nivel A: pruebas rápidas en cada cambio</h3>
+<p>Corren en la integración continua en cada cambio y deciden si se puede fusionar. Son deterministas: dan el mismo resultado cada vez. Las herramientas con IA, como Strix o la revisión asistida, aportan señal y no bloquean solas.</p>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Qué comprueba</th>
+<th>Herramienta</th>
+<th>Bloquea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Formato, tipos y análisis de estilo</td>
+<td>TypeScript, ESLint</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Secretos en el cambio y en el historial</td>
+<td>gitleaks</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Vulnerabilidades altas o críticas con arreglo y licencias prohibidas (AGPL, SSPL, GPL, sin licencia)</td>
+<td>OSV-Scanner, license-report con lista de permitidas</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Análisis estático y seguridad de los propios workflows</td>
+<td>Semgrep CE (severidad alta), zizmor, acciones fijadas por SHA</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Pruebas unitarias: vectores del verificador SDM, serialización canónica, hash, emparejado de jornada, reglas de política</td>
+<td>Ejecutor del proyecto</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>pgTAP de aislamiento: toda tabla de negocio con RLS y política, dos tenants, cinco roles, claim ausente, caducado o ajeno, <code>tenant_id</code> forjado. Advisors de Supabase sin hallazgos nuevos</td>
+<td><code>supabase test db</code>, Advisors</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>pgTAP del libro: UPDATE, DELETE y TRUNCATE rechazados para todos los roles, hash calculado en servidor, secuencia sin huecos</td>
+<td><code>supabase test db</code></td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table>
+<p>La puerta para fusionar es: A1 a A7 en verde, revisión humana obligatoria en cambios de RLS, libro, criptografía y autenticación (<code>CODEOWNERS</code> y ramas protegidas), y plan aprobado más decisión registrada (puertas 12 y 13 del informe D). El <strong>objetivo de duración</strong> es <span class="b pd">por definir</span>: se mide la primera ejecución completa en 1.0, y si resulta largo se paraleliza. No se acepta quitar una puerta para acortarlo.</p>
+<h3>5.2 Nivel B: pruebas completas antes de cada subetapa y de E1</h3>
+<p>Corren sobre el entorno de desarrollo con datos sintéticos, antes de cerrar cada subetapa y antes de proponer la entrada al piloto. Guardan evidencia en las hojas de resultados del plan de L1, sección 10.</p>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Qué comprueba</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>Extremo a extremo con red: fichar, corregir, revocar, exportar</td>
+<td>Playwright</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Extremo a extremo sin red: modo avión, reinicio, corte durante la subida, duplicados</td>
+<td>Playwright con fallos de red inyectados y un simulador de dispositivos</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Carga y rendimiento: 500 eventos tras una semana sin red, 500 tenants sintéticos, contención de la cadena, panel con 12 meses, peso de la PWA</td>
+<td>pgbench y guiones propios, Lighthouse CI</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Seguridad dinámica: ZAP contra la previsualización, ronda de Strix informativa con tope y datos sintéticos, y los ataques de L1-S</td>
+<td>ZAP, Strix, guiones</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Dispositivos reales y placas físicas</td>
+<td>Móviles Android reales, un iPhone, lectores y placas</td>
+</tr>
+<tr>
+<td>B6</td>
+<td><strong>Manipulación del libro y restauración de copia</strong>: alterar una fila como propietario y comprobar que la verificación lo detecta, y restaurar una copia y comprobar la cadena</td>
+<td>Guion propio y verificador</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>Usabilidad y accesibilidad con trabajadores de una sede piloto</td>
+<td>Sesiones con consentimiento, sin grabar caras</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>Revisión técnica humana y legal de lo crítico</td>
+<td>Lista de comprobación de la sección 8</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 Las 122 pruebas de L1 mapeadas</h3>
+<p>De las 122, <strong>105 entran en la fase 1 y 17 se aplazan.</strong> El mapa dice cuáles se automatizan, cuáles son manuales y quién responde. «Agentes» escriben y ejecutan lo automatizado. «Propietario» y «persona de confianza» ejecutan lo que exige manos y dispositivos. «Revisor» es la persona técnica de la aprobación 6.</p>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>En fase 1</th>
+<th>Automatizadas</th>
+<th>Manuales con dispositivos o placas</th>
+<th>Manuales con personas</th>
+<th>Aplazadas</th>
+<th>Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F funcionales (34)</td>
+<td>30</td>
+<td>28: F-01 a F-06, F-09 a F-18, F-20 a F-24, F-26 a F-28, F-31 a F-34</td>
+<td>F-29</td>
+<td>F-25 (el Revisor ejecuta el verificador fuera de OpskrOn)</td>
+<td>F-07, F-08, F-19, F-30</td>
+<td>Agentes. Revisor en F-25</td>
+</tr>
+<tr>
+<td>O sin red (17)</td>
+<td>14</td>
+<td>12: O-01, O-03, O-04, O-05, O-07 a O-14</td>
+<td>O-02, O-06 (reinicio real)</td>
+<td></td>
+<td>O-15, O-16, O-17</td>
+<td>Agentes. Propietario en O-02 y O-06</td>
+</tr>
+<tr>
+<td>S seguridad (41)</td>
+<td>36</td>
+<td>31: S-01 a S-06, S-08, S-09, S-13 a S-26, S-29 a S-34, S-36, S-37, S-39</td>
+<td>S-07, S-12, S-38, S-40, S-41</td>
+<td></td>
+<td>S-10, S-11, S-27, S-28, S-35</td>
+<td>Agentes. Revisor firma S-01 a S-06 y S-14 a S-22</td>
+</tr>
+<tr>
+<td>U usabilidad (10)</td>
+<td>9</td>
+<td></td>
+<td></td>
+<td>9: U-01 a U-04, U-06 a U-10 (U-06 mezcla análisis automático y revisión)</td>
+<td>U-05</td>
+<td>Propietario con el cliente piloto</td>
+</tr>
+<tr>
+<td>D dispositivos (11)</td>
+<td>7</td>
+<td></td>
+<td>7: D-01 a D-07</td>
+<td></td>
+<td>D-08 a D-11</td>
+<td>Propietario y persona de confianza</td>
+</tr>
+<tr>
+<td>R rendimiento (9)</td>
+<td>9</td>
+<td>7: R-03 a R-09</td>
+<td>2: R-01, R-02 (medidos en móviles reales)</td>
+<td></td>
+<td></td>
+<td>Agentes. Propietario en R-01 y R-02</td>
+</tr>
+<tr>
+<td><strong>Total (122)</strong></td>
+<td><strong>105</strong></td>
+<td><strong>78</strong></td>
+<td><strong>17</strong></td>
+<td><strong>10</strong></td>
+<td><strong>17</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Se aplazan por depender de funciones recortadas (F-07 y F-08 de desplazamiento y pausas, F-19 vista previa, F-30 modelo G con reserva normativa), de otros modelos de captura (S-11, D-08 a D-11, O-17), de analíticas de comportamiento que esperan a E2 y al dictamen (S-27, S-28, S-35), de la copia local del portal y de la corrección sin red (O-15, O-16) y del asistente de arranque (U-05). <strong>S-10</strong> (QR fijo fotografiado) solo entra si se aprueba el recorte 7. Los resultados esperados «Detecta» y «Parcial» de S se miden como en el plan de L1: una prueba «Detecta» que no detecta es un fallo de producto.</p>
+<h3>5.4 Trazabilidad de bloques de prueba a subetapas</h3>
+<p>● el bloque se introduce en esa subetapa. ○ se repite.</p>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>1.0</th>
+<th>1.1</th>
+<th>1.2</th>
+<th>1.3</th>
+<th>1.4</th>
+<th>1.5</th>
+<th>1.6</th>
+<th>1.7</th>
+<th>1.8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 a A4</td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+</tr>
+<tr>
+<td>A5 unitarias</td>
+<td></td>
+<td></td>
+<td>●</td>
+<td>○</td>
+<td></td>
+<td>○</td>
+<td>○</td>
+<td></td>
+<td>○</td>
+</tr>
+<tr>
+<td>A6 RLS</td>
+<td></td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+</tr>
+<tr>
+<td>A7 libro</td>
+<td></td>
+<td></td>
+<td>●</td>
+<td>○</td>
+<td></td>
+<td>○</td>
+<td>○</td>
+<td></td>
+<td>○</td>
+</tr>
+<tr>
+<td>B1 E2E con red</td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+</tr>
+<tr>
+<td>B2 E2E sin red</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td>○</td>
+<td></td>
+<td></td>
+<td>○</td>
+</tr>
+<tr>
+<td>B3 carga</td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+<td></td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+</tr>
+<tr>
+<td>B4 seguridad dinámica</td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+<td>○</td>
+<td>○</td>
+<td></td>
+<td>○</td>
+</tr>
+<tr>
+<td>B5 dispositivos reales</td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+<td></td>
+<td>○</td>
+</tr>
+<tr>
+<td>B6 libro y restauración</td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+<td>○</td>
+<td></td>
+<td>○</td>
+</tr>
+<tr>
+<td>B7 usabilidad</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+</tr>
+<tr>
+<td>B8 revisión humana</td>
+<td></td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td></td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+</tr>
+</tbody>
+</table>
+<p>Asignación de las 105 pruebas a la subetapa donde deben pasar por primera vez:</p>
+<table>
+<thead>
+<tr>
+<th>Subetapa</th>
+<th>Pruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>S-37</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>S-14, S-15, S-16, S-17, S-18, S-29</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>O-04, S-19, S-20, S-21, S-22, S-32, S-36 (si se aprueba 1.2b), R-05, R-09</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>S-01 a S-06, S-08, S-23 a S-26, S-39, F-28, F-29, F-31</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>Criterios propios del experimento (sección 6)</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>F-01 a F-06, F-09 a F-18, F-20 a F-22, F-27, F-33, F-34, O-01 a O-03, O-05 a O-14, S-07, S-09, S-12, S-13, S-31, S-33, S-34, S-38, S-40, S-41, D-01 a D-07, R-01 a R-03, U-01, U-02, U-03, U-09</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>F-23 a F-26, S-30, R-07, U-08, U-10</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>F-32, R-06, U-04, U-06, U-07</td>
+</tr>
+<tr>
+<td>1.8</td>
+<td>R-04, R-08 y repetición completa de todo lo anterior</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Subetapas, entregables y puertas</h2>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" role="img" aria-labelledby="t d" font-family="Inter, Helvetica Neue, Arial, sans-serif"><title id="t">Subetapas de la fase 1 y sus puertas</title><desc id="d">Nueve subetapas de la 1.0 a la 1.8. El experimento sin red 1.4 puede empezar al cerrar 1.1 en paralelo a 1.2 y 1.3, y la subetapa 1.5 exige que 1.3 y 1.4 estén cumplidas. Cada una tiene una puerta medible y una lista de aprobaciones del propietario.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44595E"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B7A6F"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23F0C"/></marker></defs><rect width="1000" height="630" fill="#fff"/><text x="20" y="28" font-size="15" fill="#0B7A6F" font-weight="700" text-anchor="start">Nueve subetapas, cada una con su puerta medible</text><rect x="20" y="60" width="215" height="170" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="32" y="84" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">1.0 Repositorio y CI</text><text x="32" y="106" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">Organización, ramas protegidas,</text><text x="32" y="122" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">pruebas rápidas A1 a A4,</text><text x="32" y="138" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">archivo de decisiones</text><line x1="32" y1="152" x2="223" y2="152" stroke="#CBD8D9" stroke-width="1"/><text x="32" y="170" font-size="11" fill="#0B7A6F" font-weight="700" text-anchor="start">Puerta: un cambio con secreto,</text><text x="32" y="185" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">AGPL y error de tipos falla</text><text x="32" y="200" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">en la integración continua</text><text x="223" y="222" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="end">Aprobaciones A2 A14</text><rect x="265" y="60" width="215" height="170" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="277" y="84" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">1.1 Núcleo y RLS</text><text x="277" y="106" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">Claims firmados, cinco roles,</text><text x="277" y="122" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">MFA de administradores,</text><text x="277" y="138" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">generador de pruebas</text><line x1="277" y1="152" x2="468" y2="152" stroke="#CBD8D9" stroke-width="1"/><text x="277" y="170" font-size="11" fill="#0B7A6F" font-weight="700" text-anchor="start">Puerta: cero filas cruzadas con</text><text x="277" y="185" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">2 tenants y 5 roles. El</text><text x="277" y="200" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">revisor firma</text><text x="468" y="222" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="end">Aprobaciones A3 A6</text><rect x="510" y="60" width="215" height="170" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="522" y="84" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">1.2 Libro inmutable</text><text x="522" y="106" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">Cadena SHA-256, triggers,</text><text x="522" y="122" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">verificador, lotes Merkle.</text><text x="522" y="138" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">1.2b: sello RFC 3161</text><line x1="522" y1="152" x2="713" y2="152" stroke="#CBD8D9" stroke-width="1"/><text x="522" y="170" font-size="11" fill="#0B7A6F" font-weight="700" text-anchor="start">Puerta: cero modificaciones.</text><text x="522" y="185" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">Manipulación detectada y</text><text x="522" y="200" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">restauración verificada</text><text x="713" y="222" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="end">Aprobaciones A7 A9</text><rect x="755" y="60" width="215" height="170" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="767" y="84" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">1.3 Dispositivos y SDM</text><text x="767" y="106" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">Alta, clave no exportable,</text><text x="767" y="122" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">kill switch, verificador SDM,</text><text x="767" y="138" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">provisión de placas</text><line x1="767" y1="152" x2="958" y2="152" stroke="#CBD8D9" stroke-width="1"/><text x="767" y="170" font-size="11" fill="#0B7A6F" font-weight="700" text-anchor="start">Puerta: vectores de NXP pasan,</text><text x="767" y="185" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">placas reales verificadas.</text><text x="767" y="200" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">El revisor firma</text><text x="958" y="222" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="end">Aprobaciones A5 A10</text><rect x="20" y="380" width="215" height="170" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="32" y="404" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">1.5 Fichaje y jornada</text><text x="32" y="426" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">Modelo C, cola cifrada, ancla</text><text x="32" y="442" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">de tiempo, correcciones,</text><text x="32" y="458" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">política de tres niveles</text><line x1="32" y1="472" x2="223" y2="472" stroke="#CBD8D9" stroke-width="1"/><text x="32" y="490" font-size="11" fill="#0B7A6F" font-weight="700" text-anchor="start">Puerta: 59 pruebas, cero</text><text x="32" y="505" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">pérdidas en 200 ciclos,</text><text x="32" y="520" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">toque en 1 s de mediana</text><text x="223" y="542" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="end">Aprobaciones A8</text><rect x="265" y="380" width="215" height="170" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="277" y="404" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">1.6 Informe y exportación</text><text x="277" y="426" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">Informe con nivel, CSV, paquete</text><text x="277" y="442" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">verificable, portal del</text><text x="277" y="458" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">trabajador, auditor</text><line x1="277" y1="472" x2="468" y2="472" stroke="#CBD8D9" stroke-width="1"/><text x="277" y="490" font-size="11" fill="#0B7A6F" font-weight="700" text-anchor="start">Puerta: un tercero verifica el</text><text x="277" y="505" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">paquete fuera de OpskrOn</text><text x="277" y="520" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">y 80% entiende el texto</text><text x="468" y="542" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="end">Aprobaciones A11</text><rect x="510" y="380" width="215" height="170" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="522" y="404" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">1.7 Panel mínimo</text><text x="522" y="426" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">Supervisor, dispatcher y</text><text x="522" y="442" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">pantallas de administración</text><text x="522" y="458" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">imprescindibles</text><line x1="522" y1="472" x2="713" y2="472" stroke="#CBD8D9" stroke-width="1"/><text x="522" y="490" font-size="11" fill="#0B7A6F" font-weight="700" text-anchor="start">Puerta: alerta resuelta en</text><text x="522" y="505" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">menos de 2 minutos y sin</text><text x="522" y="520" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">fallos graves de accesibilidad</text><rect x="755" y="380" width="215" height="170" rx="9" fill="#F6F9F9" stroke="#2455B8" stroke-width="2"/><text x="767" y="404" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">1.8 Piloto y puerta E1</text><text x="767" y="426" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">Producción, copias, nivel B</text><text x="767" y="442" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">completo, kit del cliente,</text><text x="767" y="458" font-size="11.5" fill="#44595E" font-weight="400" text-anchor="start">actas de préstamo</text><line x1="767" y1="472" x2="958" y2="472" stroke="#CBD8D9" stroke-width="1"/><text x="767" y="490" font-size="11" fill="#0B7A6F" font-weight="700" text-anchor="start">Puerta de E1: 105 pruebas,</text><text x="767" y="505" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">criterios de banco, revisor</text><text x="767" y="520" font-size="11" fill="#0B7A6F" font-weight="400" text-anchor="start">y abogado firman</text><text x="958" y="542" font-size="10.5" fill="#B23F0C" font-weight="700" text-anchor="end">Aprobaciones A12 A13</text><line x1="235" y1="145" x2="265" y2="145" stroke="#44595E" stroke-width="2" marker-end="url(#a)"/><line x1="480" y1="145" x2="510" y2="145" stroke="#44595E" stroke-width="2" marker-end="url(#a)"/><line x1="725" y1="145" x2="755" y2="145" stroke="#44595E" stroke-width="2" marker-end="url(#a)"/><line x1="235" y1="465" x2="265" y2="465" stroke="#44595E" stroke-width="2" marker-end="url(#a)"/><line x1="480" y1="465" x2="510" y2="465" stroke="#44595E" stroke-width="2" marker-end="url(#a)"/><line x1="725" y1="465" x2="755" y2="465" stroke="#44595E" stroke-width="2" marker-end="url(#a)"/><rect x="20" y="262" width="950" height="64" rx="9" fill="#FBE7DA" stroke="#B23F0C" stroke-width="2" stroke-dasharray="6 4"/><text x="34" y="287" font-size="13" fill="#12262B" font-weight="700" text-anchor="start">1.4  Experimento sin red, tres días: PowerSync frente a cola propia (Android, iPhone instalado, iPhone sin instalar)</text><text x="34" y="307" font-size="11.5" fill="#B23F0C" font-weight="700" text-anchor="start">Puede empezar al cerrar 1.1, en paralelo a 1.2 y 1.3. Puerta: informe con la decisión.  Aprobación A4</text><path d="M372,230 L372,262" fill="none" stroke="#B23F0C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#o)"/><text x="382" y="250" font-size="10.5" fill="#B23F0C" font-weight="400" text-anchor="start">puede empezar tras 1.1</text><line x1="862" y1="230" x2="862" y2="262" stroke="#44595E" stroke-width="2" marker-end="url(#a)"/><text x="872" y="250" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">1.5 exige 1.3 y 1.4</text><path d="M127,326 L127,380" fill="none" stroke="#44595E" stroke-width="2" marker-end="url(#a)"/><text x="137" y="358" font-size="10.5" fill="#44595E" font-weight="400" text-anchor="start">puertas de 1.3 y de 1.4 cumplidas</text><text x="20" y="592" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">Aprobaciones A# = número en la sección 11. Cada subetapa repite el nivel A en cada cambio y el nivel B antes de cerrarse.</text><text x="20" y="610" font-size="11" fill="#44595E" font-weight="400" text-anchor="start">Tamaños relativos [NV]: 1.0 pequeño, 1.1 mediano, 1.2 grande, 1.3 grande, 1.4 pequeño, 1.5 grande, 1.6 mediano, 1.7 mediano, 1.8 mediano.</text></svg><figcaption>Subetapas de la fase 1 y sus puertas</figcaption></figure>
+<p>Propongo nueve subetapas, no ocho, porque el flujo de L1 (1.5 y 1.6) y el experimento sin red (1.4) merecen puertas separadas. Los tamaños son relativos y <span class="b nv">NV</span>: pequeña, mediana o grande. No doy fechas, porque el inicio depende de las aprobaciones, y la duración real se calibra con lo que mida 1.0 y 1.1. Ninguna subetapa empieza sin la puerta de la anterior, con la excepción de 1.4.</p>
+<p><strong>1.0 Repositorio e integración continua. Tamaño: pequeño.</strong>
+Entregables: organización <code>kanten-ops</code> en GitHub (aprobación 2) y repositorio con ramas protegidas y <code>CODEOWNERS</code>, integración continua con los bloques A1 a A4, archivo de decisiones de arquitectura (hoy no hay un archivo de historial en el repositorio [V, búsqueda]), inventario de licencias y SBOM, esqueleto Next.js como PWA con Serwist y next-intl en castellano, y compra del hardware en curso.
+Puerta: un cambio de prueba que introduce un secreto, una dependencia AGPL y un error de tipos falla en la integración continua con el mensaje esperado (L1-S-37), y se registra la duración del nivel A.</p>
+<p><strong>1.1 Núcleo multi-tenant y RLS. Tamaño: mediano.</strong>
+Entregables: proyecto de desarrollo (aprobación 3), esquemas <code>app</code>, <code>core</code> y <code>secure</code>, hook de claims con <code>tenant_id</code>, rol y ámbito, cinco roles, MFA para administradores, sesión de soporte con motivo y consentimiento, y el generador de pruebas de aislamiento por tabla.
+Puerta: cero filas cruzadas en cada tabla con los cinco roles y dos tenants (L1-S-14 a S-18, S-29), Advisors sin hallazgos nuevos, y el revisor ha leído hook, función auxiliar y políticas y firma.</p>
+<p><strong>1.2 Libro inmutable. Tamaño: grande.</strong>
+Entregables: <code>ledger</code> completo, función de ingestión con bloqueo por tenant, cadena por tenant y cadena firmada por dispositivo, triggers y REVOKE, verificador de la cadena, lotes con árbol de Merkle, copia externa de cabeceras y registro inmutable de administración. <strong>1.2b (opcional, aprobación 7):</strong> cliente RFC 3161 y sellado por lote con una autoridad externa más una segunda de respaldo.
+Puerta: cero modificaciones aceptadas, una alteración hecha como propietario en el entorno de pruebas se detecta, la restauración de una copia verifica la cadena (L1-S-19 a S-22), duplicados cero (L1-O-04), y la contención se mide (L1-R-05, R-09). El sellado cumple L1-S-36.</p>
+<p><strong>1.3 Dispositivos, verificador y provisión. Tamaño: grande.</strong>
+Entregables: alta con código de un solo uso, clave ECDSA P-256 no exportable, revocación y modos del kill switch, verificador SDM en el servidor con vectores de NXP, derivación de claves por UID, estados y épocas de placa, y herramienta de provisión con lector USB que obtiene claves derivadas del servidor sin guardar la maestra.
+Puerta: los vectores de AN12196 y AN10922 pasan, el verificador coincide con las dos implementaciones permisivas de contraste, las placas reales se provisionan y se verifican, al menos un lector ejecuta el flujo completo, y el revisor firma verificador y derivación (L1-S-01 a S-06, S-08, S-23 a S-26, S-39).</p>
+<p><strong>1.4 Experimento sin red. Tamaño: pequeño, tres días.</strong> Puede empezar al cerrar 1.1, en paralelo a 1.2 y 1.3, porque es la mayor incógnita y bloquea 1.5.
+Protocolo (aprobación 4): en Android con Chrome, en iPhone con la PWA instalada y en iPhone sin instalar, crear 50 eventos sin red, recargar, cerrar y reabrir, y subir sin duplicados ni pérdidas. Además, dos pestañas, borrar datos del sitio, reinicio del móvil, cifrado de la cola con clave no exportable y su coste, y subida mediante la función de ingestión de 1.2. Se compara PowerSync con la cola propia sobre Dexie con el mismo protocolo.
+Criterios de decisión: cero pérdidas y cero duplicados en las tres plataformas, recuperación tras recarga, coste de cifrado aceptable, licencia del servicio PowerSync confirmada por escrito con copia del LICENSE, y <strong>carga operativa</strong>: PowerSync exige un servicio adicional fuera de Supabase <span class="b r">R</span>, algo que un equipo sin personal técnico debe valorar. Hipótesis <span class="b nv">NV</span>: L1 baja poco (política, sedes, su propio registro) y sube eventos de solo inserción, de modo que la cola propia puede bastar en E1, y PowerSync ganaría valor con L2 a L4. Si Android pasa y iPhone falla, se adopta para Android y iPhone queda degradado hasta E2.
+Puerta: informe del experimento con la decisión, registrada en el archivo de decisiones.</p>
+<p><strong>1.5 Flujos de L1: fichaje y jornada. Tamaño: grande.</strong>
+Entregables: interfaz común de métodos de presencia con el modelo C (y el QR fijo si se aprueba), lectura de la placa, cola local cifrada, ancla de tiempo, emparejado de jornada en el servidor, alertas, correcciones por adición con segunda aprobación, política de tres niveles como datos versionados con suelos de plataforma, trabajadores temporales con caducidad y autorizante, texto informativo con aceptación, geocerca circular evaluada en local, y registro de rechazos.
+Puerta: las 59 pruebas asignadas a 1.5 pasan, con las P1 sin excepción y las P2 pasadas o abiertas con su razón, cero pérdidas en 200 ciclos sin red, mediana de toque a confirmación de un segundo o menos (CA-L1-02, CA-L1-03, CA-L1-04).</p>
+<p><strong>1.6 Informe, exportación, portal y texto. Tamaño: mediano.</strong>
+Entregables: informe de presencia con nivel de garantía y motivos, CSV del periodo con hash anotado en el libro, paquete verificable y verificador independiente, portal del trabajador (su registro y su copia), acceso de auditor temporal de solo lectura con caducidad, y enlaces de descarga con caducidad.
+Puerta: el revisor valida un paquete con el verificador fuera de OpskrOn (CA-L1-11), L1-F-23 a F-26 y S-30 pasan, y la comprensión del texto informativo alcanza el 80 por ciento en las sesiones (L1-U-08).</p>
+<p><strong>1.7 Panel mínimo. Tamaño: mediano.</strong>
+Entregables: supervisor (quién está dentro, cola de revisión, resolución de alertas), dispatcher (cobertura de solo lectura con «esperado» por sede y día) y administrador (dispositivos y revocación, trabajadores, CSV y temporales, exportaciones, plantilla de política limitada).
+Puerta: L1-F-32, R-06, U-04, U-06 y U-07 pasan, un supervisor resuelve una alerta en menos de dos minutos en las sesiones, sin fallos graves de accesibilidad.</p>
+<p><strong>1.8 Preparación del piloto y puerta de E1. Tamaño: mediano.</strong>
+Entregables: proyecto de producción (aprobación 12), copias externas y ensayo de restauración, ronda completa del nivel B, prueba de carga con 500 tenants, hojas de aceptación firmadas, kit del cliente (texto informativo, información a la representación, lista de subencargados), actas de préstamo del hardware, y recogida de datos configurada.
+Puerta de E1: las 105 pruebas pasan o quedan documentadas como abiertas con su razón, los criterios CA-L1-01 a CA-L1-08 y CA-L1-11 cumplidos en banco, el revisor ha firmado todo lo crítico, el abogado ha revisado el texto y el encargo (aprobación 11), y existen entidad, dominio y política de claves (aprobación 10). CA-L1-09, CA-L1-10 y CA-L1-12 a CA-L1-16 se miden durante el piloto.</p>
+<h2>7. Decisiones abiertas y propuestas</h2>
+<p>Cada fila es una propuesta <span class="b nv">NV</span> con una puerta medible. Las que cambian el texto de <code>CLAUDE.md</code> o del Blueprint se registran en el archivo de decisiones y requieren la aprobación 9.</p>
+<table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Propuesta</th>
+<th>Puerta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Orden de la cadena con eventos sin red en varios dispositivos</strong> (CLAUDE.md, sección 12)</td>
+<td>El orden del libro es el de recepción en el servidor, con secuencia sin huecos por tenant. La captura se refleja en <code>t_wall</code>, <code>t_mono</code>, <code>boot_id</code> y <code>time_quality</code>, y el informe ordena por hora estimada. Un evento antiguo ocupa la siguiente secuencia. Cada dispositivo firma además una cadena propia con su secuencia, que detecta huecos y reordenaciones en el dispositivo</td>
+<td>Pruebas con vectores compartidos cliente y servidor y una prueba por propiedades con varios dispositivos simulados que entregan en orden aleatorio: la cadena del tenant se recalcula igual desde cero y los huecos del dispositivo se marcan. L1-O-13, L1-S-21</td>
+</tr>
+<tr>
+<td><strong>Cadena por tenant o por dispositivo</strong> (decisión 4 de las transversales)</td>
+<td>Ambas, con funciones distintas. La del tenant es la autoritativa y nunca es global entre tenants. La del dispositivo detecta pérdidas offline. Truncar la cola final no se detecta sin ancla externa, y por eso existe el sellado y la copia de cabeceras</td>
+<td>Mismo que la fila anterior, más L1-S-36 si hay sellado</td>
+</tr>
+<tr>
+<td><strong>PWA pura o contenedor nativo</strong> (CLAUDE.md y decisión 2)</td>
+<td>PWA pura en E1, con Android y Chrome como plataforma completa. Contenedor nativo para iPhone y atestación en E2, como ya dice el plan de verificación. WatermelonDB, que en PWA corre sobre LokiJS sin mantenimiento, se descarta del cliente. Esto enmienda la sección 3 de <code>CLAUDE.md</code></td>
+<td>Criterio numérico del piloto: proporción de iPhone entre los trabajadores y tasa de lecturas fallidas por plataforma (L1-D-01 a D-07). El umbral para activar el contenedor es <span class="b pd">por definir</span> con los datos de V5</td>
+</tr>
+<tr>
+<td><strong>HMAC ligado a hardware en navegador</strong> (CLAUDE.md, sección 12)</td>
+<td>No es alcanzable en PWA, que no tiene atestación. Se sustituye por ECDSA P-256 con clave WebCrypto no exportable, registrada con código de un solo uso, con <code>attestation_level = ninguna</code> declarado. WebAuthn solo para el acceso de administradores. La clave ligada a hardware llega con el contenedor nativo. Sigue siendo MAC simétrico, y no firma, el mensaje de la placa (CMAC)</td>
+<td>Pruebas de que la clave no se puede exportar, de alta, de revocación y de firma inválida tras revocación (L1-S-23 a S-25), y de detección de copia del perfil (L1-S-38, parcial)</td>
+</tr>
+<tr>
+<td><strong>Capa del motor inmutable</strong> (CLAUDE.md, sección 12)</td>
+<td>El motor vive en un esquema propio, <code>ledger</code>, que por nombre de marca pertenece a Veritas, y Core solo lo llama por funciones. Así el código no depende de la discusión de marca</td>
+<td>El propietario aprueba el nombre. Las pruebas A7 no cambian</td>
+</tr>
+<tr>
+<td><strong>Contadores de la placa</strong> (decisión 3)</td>
+<td>Se rechazan los contadores ya vistos. Los no vistos y menores que el máximo se retienen y se revisan, porque dos móviles que tocan la misma placa sin red sincronizan en orden arbitrario y esto es normal. Los saltos hacia delante no penalizan. No se activa el límite de lecturas. Época de clave por placa. Si la tasa de revisiones resulta alta, se evalúa aceptar con marca cuando la hora anclada sea coherente con el orden del contador, tras el piloto</td>
+<td>L1-S-01 a S-03, S-39 y O-13. La excepción al mínimo de NXP se registra con sus controles compensatorios y la firma el revisor</td>
+</tr>
+<tr>
+<td><strong>Dominio grabado en la placa y custodia de claves</strong> (decisión 6)</td>
+<td>No se graba ningún lote de producción antes de que existan la entidad, un dominio dedicado registrado por varios años y la política de custodia escrita. Las placas del piloto usan un subdominio y una época de clave propios, reprovisionables, y se identifican como de piloto. La clave maestra por tenant se custodia en un almacén cifrado fuera de la base del libro (lugar <span class="b pd">por definir</span>), con dos titulares y copia sellada</td>
+<td>Aprobación 10. Prueba de reprovisión de una placa con cambio de época y de rechazo de la antigua</td>
+</tr>
+<tr>
+<td><strong>Borrado de datos personales frente al libro</strong> (decisión 1)</td>
+<td>El libro lleva solo <code>worker_ref</code>. Los datos personales viven en <code>trabajador_pii</code> con clave por trabajador y se borran destruyendo la clave. La posición se guarda aparte con sal y solo su compromiso entra en el libro</td>
+<td>Prueba en el entorno de desarrollo: destruir la clave de un trabajador y comprobar que la cadena sigue verificando. Dictamen del abogado antes de datos reales (aprobación 11)</td>
+</tr>
+<tr>
+<td><strong>Motor de sincronización sin red</strong> (decisión 7)</td>
+<td>Se decide con el experimento 1.4 y sus criterios, incluida la carga operativa</td>
+<td>Informe 1.4</td>
+</tr>
+<tr>
+<td><strong>Ley 5/2014 de Seguridad Privada</strong> (decisión 5)</td>
+<td>No afecta a L1. Se vigila al diseñar L2 y L6</td>
+<td>Ninguna en esta fase</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Seguridad por diseño</h2>
+<h3>8.1 Amenazas principales y controles</h3>
+<p>El modelo completo de amenazas de L1 (T-L1-01 a T-L1-27) está en <code>03_datos_y_seguridad.md</code>. Esta tabla resume las que condicionan la fase y añade las de la propia construcción.</p>
+<table>
+<thead>
+<tr>
+<th>Amenaza</th>
+<th>Control de diseño</th>
+<th>Prueba o puerta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuga entre clientes por RLS mal escrita o <code>tenant_id</code> forjado (T-L1-16, T-L1-17)</td>
+<td>Claim emitido por el servidor, función única, RLS en toda tabla, pruebas generadas</td>
+<td>L1-S-14 a S-18, puerta A6</td>
+</tr>
+<tr>
+<td>Alteración del libro por alguien interno (T-L1-15)</td>
+<td>Sin permisos de escritura, trigger, doble control en producción, sello y copia externa de cabeceras, verificación periódica</td>
+<td>L1-S-19 a S-22, B6</td>
+</tr>
+<tr>
+<td>Repetición, clonado o manipulación del mensaje de la placa (T-L1-02, 07, 09, 10)</td>
+<td>MAC y contador verificados en servidor, claves diversificadas, época, sin límite de lecturas</td>
+<td>L1-S-01 a S-06, S-39</td>
+</tr>
+<tr>
+<td>Móvil robado o prestado (T-L1-11, T-L1-18)</td>
+<td>Clave no exportable, alta con código, revocación, retención de eventos previos</td>
+<td>L1-S-23 a S-25, S-38</td>
+</tr>
+<tr>
+<td>Reloj manipulado sin red (T-L1-06)</td>
+<td>Contador monótono, <code>boot_id</code>, ancla firmada, cuarentena por antigüedad</td>
+<td>L1-O-05 a O-08, S-13</td>
+</tr>
+<tr>
+<td>Edición de horas por un supervisor (T-L1-13)</td>
+<td>Corrección solo por adición con motivo, segunda aprobación, nadie revisa lo propio</td>
+<td>L1-F-11 a F-13</td>
+</tr>
+<tr>
+<td>Vigilancia excesiva y puntuación injusta (T-L1-19, T-L1-23)</td>
+<td>Posición solo al fichar, sin ranking ni puntuación numérica, revisión humana, política de IA que no evalúa personas</td>
+<td>L1-F-34, S-31, S-34</td>
+</tr>
+<tr>
+<td>Dependencia comprometida (T-L1-26)</td>
+<td>Versiones fijadas, análisis en cada cambio, SBOM</td>
+<td>L1-S-37</td>
+</tr>
+<tr>
+<td><strong>Un agente de IA con credenciales de producción escribe donde no debe</strong></td>
+<td>Los agentes no tienen acceso a producción. Las migraciones llegan por git y por integración continua con aprobación humana. El claim <code>service_role</code> nunca llega al cliente</td>
+<td>Puerta 12, revisión de permisos de las herramientas</td>
+</tr>
+<tr>
+<td><strong>Pérdida de las claves maestras de placas</strong></td>
+<td>Custodia con dos titulares, copia sellada, ensayo de recuperación antes del primer lote</td>
+<td>Aprobación 10</td>
+</tr>
+<tr>
+<td><strong>Cuenta del propietario o de la organización comprometida</strong></td>
+<td>MFA en todas las cuentas de la organización de Supabase y de GitHub, ramas protegidas, secretos fuera del repositorio</td>
+<td>Puerta A2 y lista de comprobación de 1.0</td>
+</tr>
+<tr>
+<td><strong>Abuso del kill switch por un administrador</strong></td>
+<td>Registro inmutable con autor y motivo, dos modos definidos, derecho propio e independiente de OpskrOn a revocar y a revertir (modelo K)</td>
+<td>L1-S-24 y revisión</td>
+</tr>
+<tr>
+<td><strong>Persistentes hasta G5</strong>: fichar por un compañero, préstamo voluntario del móvil, colusión con un supervisor</td>
+<td>La criptografía no los resuelve. Defensa por detección, auditoría y separación de funciones</td>
+<td>Documentadas como abiertas</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 Qué revisa una persona técnica humana</h3>
+<p>Los agentes escriben, prueban y avisan, pero no pueden aprobar ni firmar sus propios cambios, y no hay forma de saber que una prueba escrita por el mismo agente que escribe el código mide lo correcto sin una persona. Hace falta una persona con perfil técnico, que sea independiente de los agentes y tenga criterio en Postgres, Supabase y criptografía web. Es <strong>puerta de entrada a E1</strong> según el plan de verificación. Su alcance propuesto:</p>
+<ol>
+<li>Hook de claims, función <code>app.current_tenant_id()</code> y todas las políticas RLS.</li>
+<li>Cada función <code>SECURITY DEFINER</code>, su ruta de búsqueda fija y sus permisos.</li>
+<li>Función de ingestión del libro, triggers, REVOKE y verificador de la cadena.</li>
+<li>Verificador SDM, derivación de claves, épocas, y la excepción de contadores.</li>
+<li>Alta de dispositivos, verificación de firmas y revocación.</li>
+<li>Exportación, paquete y verificador independiente.</li>
+<li>Gestión de secretos, configuración de la integración continua y permisos de las herramientas de los agentes.</li>
+<li>Resultado del experimento 1.4 y de cada ensayo de manipulación y restauración.</li>
+</ol>
+<p>Cada revisión deja una nota escrita en el archivo de decisiones. La dedicación y el formato de contratación son <span class="b pd">por definir</span> y se concretan con la aprobación 6. Una ronda de prueba de penetración externa se exige antes de vender el nivel Crítico, no en E1 [R, informe D].</p>
+<h2>9. Qué hacen los agentes y qué hacen las personas</h2>
+<table>
+<thead>
+<tr>
+<th>Quién</th>
+<th>Hace</th>
+<th>No hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agentes de desarrollo</td>
+<td>Escriben el código, las migraciones y las pruebas automáticas, preparan guiones, informes y documentación, y revisan licencias</td>
+<td>Aprobar planes, tocar producción, firmar riesgos, validar en campo, elegir umbrales con datos reales</td>
+</tr>
+<tr>
+<td>Agentes de revisión</td>
+<td>Segunda lectura de cada cambio y análisis de licencias y seguridad como señal adicional</td>
+<td>Aprobar solos un cambio</td>
+</tr>
+<tr>
+<td><strong>Propietario</strong></td>
+<td>Aprueba cada fase y cada gasto, conoce el campo, ejecuta pruebas con dispositivos y con trabajadores, habla con los clientes piloto</td>
+<td>Revisar criptografía ni RLS por sí solo</td>
+</tr>
+<tr>
+<td><strong>Revisor técnico</strong></td>
+<td>Aprueba lo crítico (sección 8.2), firma las pruebas S y la puerta de E1</td>
+<td>Escribir el producto</td>
+</tr>
+<tr>
+<td><strong>Abogado</strong> (datos y contratos)</td>
+<td>Contrato de encargo, texto informativo, supresión frente al libro, cláusula de uso para mejora, propiedad, marca, titularidad del código escrito con agentes</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Laboralista</strong></td>
+<td>Registro de jornada, el real decreto de registro digital, el fichaje asistido y la validez de un informe con nivel de garantía</td>
+<td></td>
+</tr>
+<tr>
+<td>Persona de confianza</td>
+<td>Instala placas y prueba en un segundo centro</td>
+<td></td>
+</tr>
+<tr>
+<td>Cliente piloto</td>
+<td>Acepta el contrato, informa a sus trabajadores y a su representación, designa a sus administradores</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Los agentes trabajan en paralelo y su salida se revisa antes de usarla (CLAUDE.md, sección 9). El agente que escribe el verificador SDM trabaja solo con las notas de NXP y los vectores, y no abre el código de los proyectos AGPL ni GPL.</p>
+<h2>10. Riesgos y cómo se miden</h2>
+<p>Probabilidad e impacto son estimaciones <span class="b nv">NV</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Prob.</th>
+<th>Impacto</th>
+<th>Cómo se mide</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No se contrata revisor técnico</td>
+<td>Media</td>
+<td>Bloquea E1</td>
+<td>Aprobación 6 pendiente al cerrar 1.0</td>
+<td>No se abre 1.2. Se reduce el alcance a lo que no es crítico</td>
+</tr>
+<tr>
+<td>Sin entidad jurídica, dominio ni custodia antes de grabar placas</td>
+<td>Alta</td>
+<td>Bloquea producción</td>
+<td>Aprobación 10 pendiente al empezar 1.3</td>
+<td>Piloto con subdominio y época propios</td>
+</tr>
+<tr>
+<td>Web NFC falla en marcas o versiones de móvil</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Lecturas al primer intento menores del 95 por ciento en D-01 a D-05</td>
+<td>Documentar móviles admitidos, QR como respaldo</td>
+</tr>
+<tr>
+<td>El iPhone pesa más de lo esperado</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Proporción de iPhone en el piloto</td>
+<td>Contenedor nativo en E2</td>
+</tr>
+<tr>
+<td>El motor de sincronización falla en Safari o añade demasiada carga operativa</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Criterios de 1.4</td>
+<td>Cola propia sobre Dexie, iPhone degradado</td>
+</tr>
+<tr>
+<td>La contención de la cadena por tenant limita al tenant grande</td>
+<td>Baja</td>
+<td>Medio</td>
+<td>L1-R-05</td>
+<td>Cola de inserción por lotes</td>
+</tr>
+<tr>
+<td>El abogado exige cambiar el diseño de supresión</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Dictamen antes de datos reales</td>
+<td>Más del diseño en <code>trabajador_pii</code></td>
+</tr>
+<tr>
+<td>Se amplía el alcance durante la obra</td>
+<td>Alta</td>
+<td>Alto</td>
+<td>Pruebas P1 pasadas por subetapa frente a las previstas</td>
+<td>Regla: no entra una función sin que salga otra</td>
+</tr>
+<tr>
+<td>Los agentes pasan sus propias pruebas por escribirlas ellos</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Vectores de NXP y pruebas firmadas por el revisor</td>
+<td>Conjunto de pruebas bloqueado</td>
+</tr>
+<tr>
+<td>Lectores o placas incompatibles</td>
+<td>Media</td>
+<td>Medio</td>
+<td>Prueba de aceptación de 1.3</td>
+<td>Probar dos lectores antes de comprar más</td>
+</tr>
+<tr>
+<td>Licencia de PowerSync o de Semgrep distinta de la leída</td>
+<td>Baja</td>
+<td>Medio</td>
+<td>Confirmación escrita en 1.4, revisión del inventario</td>
+<td>Plan B</td>
+</tr>
+<tr>
+<td>Coste de la nube mayor del previsto</td>
+<td>Media</td>
+<td>Medio</td>
+<td>Comprobación previa y alertas de gasto en producción <span class="b pd">por definir</span></td>
+<td>Reducir entornos</td>
+</tr>
+<tr>
+<td>Adopción baja en el piloto</td>
+<td>Media</td>
+<td>Alto</td>
+<td>CA-L1-14 por semana</td>
+<td>Revisar la hipótesis en E0</td>
+</tr>
+<tr>
+<td>Cambia el real decreto de registro digital</td>
+<td>Media</td>
+<td>Medio</td>
+<td>Seguimiento por el laboralista</td>
+<td>Revisar L1 y el informe</td>
+</tr>
+<tr>
+<td>Sobrecarga de aprobaciones para el propietario</td>
+<td>Alta</td>
+<td>Medio</td>
+<td>Número de aprobaciones abiertas</td>
+<td>Agrupar, con resumen por puerta</td>
+</tr>
+</tbody>
+</table>
+<p>Un riesgo fuera de esta fase pero urgente: la facturación certificada para el 1 de enero de 2027 [R, informe E] es una decisión con la gestoría, independiente del desarrollo, y no se resuelve aquí.</p>
+<h2>11. Aprobaciones que necesita el propietario</h2>
+<p>Se piden una por una, cada una con su momento. Ninguna se da por concedida por aprobar otra.</p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Qué se aprueba</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Este plan</strong> y la regla de que nada se construye fuera de él</td>
+<td>Ahora</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Crear la organización <code>kanten-ops</code> en GitHub, conceder acceso al repositorio y comprobar que el nombre está libre <span class="b nv">NV</span></td>
+<td>Antes de 1.0</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Crear el proyecto de Supabase</strong> de desarrollo en la organización existente, en una región de la UE, <strong>tras comprobar el coste</strong> y confirmarlo por escrito</td>
+<td>Antes de 1.1</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>El experimento de tres días</strong> entre PowerSync y cola propia, con un Android con NFC, un iPhone y su cuenta de servicio</td>
+<td>Al cerrar 1.1</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Adquirir hardware de piloto</strong>: lote mínimo de pegatinas y discos antimetal NTAG 424 DNA, dos lectores de provisión distintos, un Android con NFC de gama baja y otro de media, y un iPhone para pruebas. Sin comprar cubiertas ni soportes. Petición de presupuesto de etiqueta antimanipulación sin compromiso</td>
+<td>Al empezar 1.2</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Contratar la revisión técnica humana</strong>, con perfil, alcance (sección 8.2) y dedicación</td>
+<td>Antes de 1.1</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>El sellado de tiempo RFC 3161</strong> como adelanto (subetapa 1.2b), con FreeTSA y una segunda autoridad solo para pruebas y piloto, y decisión posterior sobre un prestador cualificado</td>
+<td>Al empezar 1.2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Los nueve recortes de la sección 2.3, incluida la adición del QR fijo</td>
+<td>Con el plan</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Las enmiendas a <code>CLAUDE.md</code> y las decisiones de la sección 7: cadena doble, ECDSA en lugar de HMAC en navegador, no usar WatermelonDB, esquema <code>ledger</code>, contadores con excepción registrada</td>
+<td>Antes de 1.2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Entidad jurídica, dominio dedicado de las placas y política de custodia de claves, antes de grabar un lote de producción</td>
+<td>Antes de 1.3 con placas finales, y obligatoria antes de producción</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Encargo al abogado (contrato de encargo, texto informativo, supresión, cláusula de datos) y al laboralista, antes de datos reales</td>
+<td>Antes de 1.6</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Crear el proyecto de producción</strong> de Supabase, tras comprobar el coste</td>
+<td>En 1.8</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Elegir clientes piloto, firmar sus contratos y actas de préstamo, y abrir la recogida de datos con consentimiento</td>
+<td>En 1.8</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Herramientas con coste: alojamiento de la PWA en la UE, Sentry, servicio de dispositivos reales, tope de gasto de Strix y destino de las copias externas</td>
+<td>Antes de 1.0 en lo imprescindible, el resto cuando haga falta</td>
+</tr>
+</tbody>
+</table>
+<h2>12. Anexo A. Decisiones del propietario del 24 de noviembre de 2026</h2>
+<p>El propietario decidió por delegación, con una preferencia expresa por un modelo mixto. Este plan las registra con el estado que les corresponde. Antes de implementar, se anotan en el archivo de decisiones (CLAUDE.md, sección 9).</p>
+<table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Estado</th>
+<th>Qué falta</th>
+<th>Efecto en la fase 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Política de IA que no evalúa personas: puntuaciones sobre eventos, sin agregado por trabajador ni ordenación</td>
+<td><strong>Confirmada por el propietario</strong></td>
+<td>El dictamen del abogado sobre las reglas de integridad antes de cualquier función de puntuación</td>
+<td>Recorte 1 de la sección 2.3</td>
+</tr>
+<tr>
+<td>Voz solo como dictado y en E2 (peldaño V1 de la nota de IA)</td>
+<td><strong>Confirmada</strong></td>
+<td>Elegir dónde corre el modelo y la pasarela, fuera de la fase 1</td>
+<td>Ninguno: no entra en la fase 1</td>
+</tr>
+<tr>
+<td>Recogida de datos del piloto con consentimiento</td>
+<td><strong>Confirmada</strong></td>
+<td>Cláusula del abogado para evaluar y mejorar. El consentimiento del trabajador es base frágil</td>
+<td>Sección 2.5 y aprobación 13</td>
+</tr>
+<tr>
+<td>Modelo mixto de propiedad: placas, soportes y tarjetas se venden, terminales y PDAs en alquiler con contrato de custodia, piloto en préstamo con acta</td>
+<td><strong>Confirmada como preferencia</strong> por delegación</td>
+<td>Redacción de contratos y régimen de garantía por el abogado</td>
+<td>Actas de préstamo del piloto en 1.8</td>
+</tr>
+<tr>
+<td>Empezar revendiendo hardware certificado y pasar a marca propia por etapas, con revisión de un abogado</td>
+<td><strong>Recomendación pendiente de abogado</strong></td>
+<td>Obligaciones de fabricante, residuos, baterías y ciberresiliencia si se marca hardware</td>
+<td>Ninguno en la fase 1, que revende</td>
+</tr>
+<tr>
+<td>OpskrOn custodia las claves con revocación al salir el cliente</td>
+<td><strong>Confirmada</strong>, con redacción <strong>pendiente de abogado</strong></td>
+<td>Política de custodia y opción de transferencia o depósito</td>
+<td>Aprobación 10 y sección 7</td>
+</tr>
+<tr>
+<td>Sin entrenar con datos de clientes al arranque</td>
+<td><strong>Confirmada</strong>, con cláusula futura <strong>pendiente de abogado</strong></td>
+<td>Anonimización demostrable si algún día se cambia</td>
+<td>Sección 2.5</td>
+</tr>
+<tr>
+<td>Repositorio: se prefiere la organización <code>kanten-ops</code> frente a la cuenta personal</td>
+<td><strong>Preferencia confirmada</strong></td>
+<td>La creación es una aprobación aparte, y el nombre debe comprobarse</td>
+<td>Aprobación 2</td>
+</tr>
+</tbody>
+</table>
+<h2>Anexo B. Glosario para quien no programa</h2>
+<table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tenant</td>
+<td>Un cliente de OpskrOn, con sus datos separados de los demás</td>
+</tr>
+<tr>
+<td>RLS</td>
+<td>Reglas dentro de la base de datos que impiden que un cliente lea o escriba datos de otro, aunque la aplicación se equivoque</td>
+</tr>
+<tr>
+<td>JWT y claim</td>
+<td>El pase firmado que recibe cada sesión. El claim es el dato del pase que dice a qué cliente pertenece. Como lo firma el servidor, nadie puede cambiarlo</td>
+</tr>
+<tr>
+<td>SHA-256 y cadena</td>
+<td>Una huella de cada evento. Cada evento guarda la huella del anterior, de modo que cambiar uno rompe todos los siguientes</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Una regla automática de la base de datos. Aquí rechaza cualquier intento de modificar o borrar un evento</td>
+</tr>
+<tr>
+<td>Árbol de Merkle</td>
+<td>Un modo de resumir miles de huellas en una sola, que luego se sella</td>
+</tr>
+<tr>
+<td>RFC 3161</td>
+<td>Un estándar para que un tercero firme que una huella existía en un momento dado</td>
+</tr>
+<tr>
+<td>SDM, CMAC y contador</td>
+<td>El mensaje que genera la placa NFC en cada toque. El CMAC es una firma con clave compartida y el contador sube con cada lectura</td>
+</tr>
+<tr>
+<td>Migración</td>
+<td>Un archivo versionado que cambia la estructura de la base de datos de forma repetible</td>
+</tr>
+<tr>
+<td>PWA</td>
+<td>Una aplicación web que se instala en el móvil sin tienda de aplicaciones</td>
+</tr>
+<tr>
+<td>PowerSync y Dexie</td>
+<td>Dos maneras de guardar datos en el móvil sin red y enviarlos al volver. PowerSync es un servicio, Dexie es una librería sobre la que se escribe una cola propia</td>
+</tr>
+<tr>
+<td>pgTAP</td>
+<td>Herramienta para escribir pruebas dentro de la base de datos</td>
+</tr>
+<tr>
+<td>Integración continua</td>
+<td>Un robot que ejecuta las pruebas rápidas en cada cambio</td>
+</tr>
+<tr>
+<td>Playwright</td>
+<td>Herramienta que maneja un navegador para probar la aplicación como lo haría una persona</td>
+</tr>
+<tr>
+<td>Kill switch</td>
+<td>Orden de revocar un móvil y borrar sus datos locales</td>
+</tr>
+<tr>
+<td>Nivel de garantía (G1 a G5)</td>
+<td>Cuánto respalda un fichaje su presencia real, de menos a más</td>
+</tr>
+<tr>
+<td>Revisión humana obligatoria</td>
+<td>Una persona con tiempo y autoridad revisa lo señalado, y ninguna consecuencia laboral sale solo de una regla automática</td>
+</tr>
+</tbody>
+</table>
+<h2>Límites de este plan</h2>
+<p>Es un diseño sin código ni datos reales. Los tamaños, umbrales y probabilidades son propuestas <span class="b nv">NV</span>. Las licencias <span class="b v">V</span> proceden del descubrimiento previo y no se han releído hoy. La compatibilidad de lectores, el comportamiento de iPhone y las condiciones de FreeTSA no están verificados. La clasificación jurídica de la puntuación, la supresión frente al libro y la validez probatoria de un informe con nivel de garantía necesitan al abogado y al laboralista. El estado de la región, el plan y los proyectos de Supabase se consultó hoy con la herramienta de Supabase, y los nombres de región como Irlanda, Londres o Fráncfort son <span class="b r">R</span>.</p></section></body></html>

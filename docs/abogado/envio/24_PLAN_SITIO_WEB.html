@@ -1,0 +1,990 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Plan del sitio web público de OpskrOn</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+</style></head><body><section><h1>Plan del sitio web público de OpskrOn</h1>
+<p>Versión 0.1, borrador para aprobación del propietario, 24 de noviembre de 2026. Incluye la nota de descubrimiento. Este plan no construye ni publica nada: no se ha comprado ni registrado ningún dominio, no se ha creado ningún proyecto ni cuenta y no se ha escrito código. Según la sección 9 de <code>CLAUDE.md</code>, el plan se propone, se aprueba y solo entonces se ejecuta. <strong>No es asesoramiento legal.</strong></p>
+<p><strong>Cómo leer la confianza de los datos.</strong> <span class="b v">V</span> significa leído en la fuente durante esta preparación. <span class="b r">R</span> significa fuente secundaria. <span class="b nv">NV</span> significa sin verificar o propuesta propia. <span class="b pd">por definir</span> marca una decisión o una cifra pendiente. Los datos sin marca describen el diseño de OpskrOn, que sigue en papel, y no un hecho del mundo.</p>
+<h2>1. Resumen de una página</h2>
+<p><strong>Qué es este sitio.</strong> Es la web pública de OpskrOn: un escaparate honesto que explica qué será el servicio, cómo se obtiene la evidencia de presencia y de trabajo de campo, qué límites tiene y cómo participar en un piloto. Hoy todo OpskrOn está en diseño y documentación, sin código, sin producto y sin clientes de pago, y el sitio lo dirá en su primera pantalla. Habla de lo que será y del piloto, nunca de lo que ya existe.</p>
+<p><strong>A quién habla.</strong> Primero a gerentes y supervisores de pymes de servicios de campo, con las empresas de limpieza de varios centros como primer caso. Después al comprador del cliente final, que puede exigir prueba de presencia, y a abogados y asesores que revisarán el producto antes de recomendarlo.</p>
+<p><strong>Qué no es.</strong> No es el panel de clientes, que es el panel mínimo de la fase 1 y vive en otra aplicación con inicio de sesión. No es una tienda: no vende en línea. No es un manual del producto ni un espacio de soporte. No es un catálogo de hardware ni una lista de precios.</p>
+<p><strong>Qué se propone.</strong> Un sitio estático, rápido y accesible, en español, con el idioma preparado para ampliarse, que no envía datos a terceros al cargar y no usa analítica de visitantes al arrancar. El objetivo no es tráfico sino conversaciones: captar los primeros pilotos mediante un formulario de contacto mínimo. Se construye con el nombre provisional leído de <code>marca.config.json</code>, primero como prototipo privado, y se publica solo cuando se cumplan diez puertas medibles (sección 9).</p>
+<p><strong>Qué conviene retrasar, y por qué.</strong> Tres cosas.</p>
+<ul>
+<li>La <strong>publicación pública</strong>, hasta resolver el nombre, el dominio y la existencia de la sociedad. El aviso legal exige denominación, domicilio y NIF del prestador [V, Ley 34/2002, artículo 10], y la sociedad todavía no existe. Publicar antes obliga a retirar o rehacer el sitio si el nombre cambia, y puede llamar la atención de titulares de nombres parecidos <span class="b nv">NV</span>.</li>
+<li>Las páginas de <strong>sectores, hardware y sobre la empresa</strong>, porque describirían lo que aún no se ha validado, probado o constituido.</li>
+<li><strong>Cualquier inversión en el sitio antes de las conversaciones de verificación</strong> del plan de verificación (E0). Si esas conversaciones no confirman el dolor, el sitio habla a nadie. Un prototipo privado sirve ya como apoyo en esas conversaciones.</li>
+</ul>
+<p><strong>Qué se pide al propietario.</strong> Cinco aprobaciones numeradas, una por una (sección 12): aprobar el plan, aprobar el nombre para publicar, decidir el dominio, aprobar el alojamiento y su coste antes de contratar, y aprobar las páginas legales tras la revisión. Y una respuesta previa: si fue el propietario quien registró kantenops.com el 15 de noviembre de 2026.</p>
+<p><strong>Riesgos principales.</strong> Nombre en riesgo de colisión, sociedad sin constituir, promesas que el producto aún no sostiene, datos personales del formulario, dependencias de terceros y un sitio que quede desactualizado.</p>
+<h2>2. Objetivos y audiencia</h2>
+<h3>2.1 Objetivos medibles, por definir</h3>
+<p>El sitio existe para abrir conversaciones, no para vender. Los objetivos se miden en solicitudes y conversaciones. Las metas numéricas quedan <span class="b pd">por definir</span> hasta saber cuántas conversaciones puede atender el propietario.</p>
+<table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Indicador</th>
+<th>Meta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Captar los primeros pilotos</td>
+<td>Solicitudes de piloto recibidas por el formulario que encajan con el perfil (servicios de campo, varios centros)</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>Abrir conversaciones de descubrimiento</td>
+<td>Conversaciones mantenidas con personas que llegaron por el sitio</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>Calidad de las solicitudes</td>
+<td>Proporción de solicitudes que encajan con el perfil</td>
+<td><span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>Entender qué es y qué no es</td>
+<td>Lectores del perfil que, tras 30 segundos en Inicio, explican correctamente qué es y qué no es (prueba con cinco personas)</td>
+<td>Propuesta: cuatro de cinco <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Capacidad de respuesta</td>
+<td>Tiempo hasta la primera respuesta del propietario</td>
+<td>Propuesta: dos días laborables <span class="b nv">NV</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fuera de objetivo:</strong> ventas en línea, volumen de visitas, posicionamiento en buscadores y captación de suscriptores. No hay analítica de visitantes al arrancar. La medición sale del propio formulario, que incluye una pregunta opcional sobre cómo conoció el sitio, y de un registro manual del propietario. Es una medición pobre a propósito: cada herramienta de analítica añade trabajo legal y una dependencia, y con decenas de visitas no aporta nada que el propietario no sepa leyendo las solicitudes.</p>
+<h3>2.2 Audiencia</h3>
+<table>
+<thead>
+<tr>
+<th>Audiencia</th>
+<th>Qué busca</th>
+<th>Qué necesita ver</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gerentes y supervisores de pymes de servicios de campo, con limpieza multicentro primero</td>
+<td>Saber si esto les sirve y qué tendrían que hacer</td>
+<td>Una explicación sin jerga, el recorrido de un toque de placa, el aviso de estado, el programa de pilotos</td>
+<td>Primer segmento del plan</td>
+</tr>
+<tr>
+<td>Comprador del cliente final (responsable de contratos de servicios)</td>
+<td>Saber si puede exigir o valorar esta evidencia a sus contratas</td>
+<td>Qué prueba y qué no prueba el informe de presencia, con el nivel de garantía</td>
+<td>Hipótesis: quién compra no está validado (V3 del plan de verificación)</td>
+</tr>
+<tr>
+<td>Abogados y asesores (laboralistas, gestorías, delegados de protección de datos)</td>
+<td>Comprobar que el producto no promete lo que no puede</td>
+<td>Seguridad y privacidad explicadas en llano, con límites declarados y responsabilidades del cliente</td>
+<td>Audiencia que valida y recomienda</td>
+</tr>
+</tbody>
+</table>
+<p>El vocabulario sale del campo y del glosario de una página ya escrito: fichaje, parte, ronda, centro, turno, cuadrante. El esquema del producto es neutro (sede, zona, trabajador, evento), pero el sitio habla el idioma de quien lo lee.</p>
+<h2>3. Reglas de contenido</h2>
+<p>Estas reglas valen para cada texto, imagen y metadato del sitio. Se aplican con una lista de términos vigilados que las pruebas buscan en cada compilación (sección 10) y con un registro de afirmaciones que enlaza cada frase factual con su fuente y su marca.</p>
+<ol>
+<li><strong>No se anuncia «IA» como línea ni como promesa de resultado.</strong> La nota de diseño de la capa de IA fija que no se vende IA y que nunca se promete un resultado «con IA»: se describe el resultado. Si alguna función del sitio usara IA de cara al visitante, se declararía, pero el sitio no incluye ninguna.</li>
+<li><strong>No se afirma que la marca esté registrada ni protegida.</strong> Sin símbolos ® ni ™, sin «marca registrada», sin «protegido por». No se ha consultado ningún registro oficial y el encargo al agente de propiedad industrial sigue pendiente.</li>
+<li><strong>No se promete lo que no existe.</strong> Sin clientes, sin producto, sin certificaciones. Los textos usan el futuro y expresiones como «será», «se prevé» y «diseñado». Una banda de estado en Inicio dice que el servicio está en diseño. No hay capturas de un producto que no existe: las maquetas llevan el rótulo «Maqueta ilustrativa».</li>
+<li><strong>No se afirma cumplimiento legal ni certificación.</strong> Prohibido: «cumple el RGPD», «cumple la ley de registro de jornada», «homologado», «certificado», «con validez legal», «ISO 27001». Permitido: «complemento de su evaluación de riesgos» y «el cumplimiento es responsabilidad de la empresa cliente».</li>
+<li><strong>Frase de alcance. Propuesta pendiente de aprobación del propietario <span class="b nv">NV</span>:</strong> «OpskrOn registra y protege la evidencia de que alguien estuvo en un lugar y realizó una tarea, y hace más difícil falsearla. No verifica la calidad del trabajo, no certifica el cumplimiento de ninguna norma y no sustituye la responsabilidad de la empresa que presta el servicio.» Hasta su aprobación no se publica. Una observación crítica: «protege» y «registra» describen el diseño, no un hecho. Conviene que la frase vaya precedida del aviso de estado o que se redacte en futuro («registrará»). Es una decisión del propietario con el abogado.</li>
+<li><strong>Sin precios públicos al arranque</strong>, salvo decisión del propietario. El aviso legal exige informar con claridad del precio solo cuando el servicio haga referencia a precios [V, artículo 10.1.f]. Tampoco hay cifras de ahorro ni de rendimiento.</li>
+<li><strong>Sin fotos de clientes ni datos reales.</strong> Ni logotipos, ni testimonios, ni casos con nombre. Los ejemplos de informe usan datos ficticios y lo dicen. Las imágenes creadas con IA llevan el pie «Imagen de ejemplo creada con IA», pero al arrancar se prefieren los diagramas propios: ya se descartaron imágenes con códigos QR o lectores inventados por el modelo, y una foto de un producto que no existe induce a error.</li>
+<li><strong>Lenguaje sobre evidencia.</strong> Se dice «evidencia de presencia con un nivel de garantía», «el registro es íntegro, no consta alteración posterior» y «objetivos de entrega medidos y publicados». No se dice «inmutable», «infalsificable», «a prueba de fraude», «sin fraude», «libro cualificado», «el primero», «el único» ni «nadie ofrece esto». El panorama competitivo muestra que el funcionamiento sin red, el NFC y el libro encadenado ya los anuncian otros, de modo que no se presentan como exclusivos.</li>
+<li><strong>Límites visibles.</strong> El sitio dice que persisten el compañero que ficha por otro, el préstamo voluntario del móvil y la colusión; que un iPhone no alcanza el mismo nivel que un Android con Chrome mientras no exista contenedor nativo; que el registro no garantiza su aceptación ante un tribunal o la Inspección; y que el trabajador debe tener una alternativa real al móvil personal.</li>
+<li><strong>Sin competidores nombrados, sin cifras de mercado.</strong> Las cifras de fuentes secundarias del plan no se publican.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Permitido</th>
+<th>No permitido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Evidencia de presencia con un nivel de garantía»</td>
+<td>«Prueba legal», «fichaje infalsificable»</td>
+</tr>
+<tr>
+<td>«El registro es íntegro: no consta alteración posterior»</td>
+<td>«Registro inmutable a prueba de manipulación»</td>
+</tr>
+<tr>
+<td>«Diseñado para funcionar sin conexión»</td>
+<td>«Funciona en cualquier sitio»</td>
+</tr>
+<tr>
+<td>«Buscamos las primeras empresas para un piloto»</td>
+<td>«Ya confían en nosotros», «líder»</td>
+</tr>
+<tr>
+<td>«El cumplimiento es responsabilidad de la empresa cliente»</td>
+<td>«Le garantiza el cumplimiento»</td>
+</tr>
+<tr>
+<td>«No usa biometría por defecto»</td>
+<td>«Sin sesgos», «cumple el Reglamento de IA»</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Mapa del sitio y contenido por página</h2>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+<title>Mapa del sitio público propuesto de OpskrOn</title>
+<desc>Inicio enlaza a cinco páginas de arranque. Cuatro páginas quedan para después de validar con clientes. Las páginas legales se enlazan desde el pie.</desc>
+<rect width="1200" height="740" fill="#FFFFFF"/>
+<g fill="none" stroke="#44595E" stroke-width="2">
+<path d="M600 100 V145 H130 V190"/><path d="M600 100 V145 H365 V190"/><path d="M600 100 V190"/><path d="M600 100 V145 H835 V190"/><path d="M600 100 V145 H1070 V190"/>
+</g>
+<rect x="450" y="30" width="300" height="70" rx="12" fill="#0B7A6F"/>
+<text x="600" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">Inicio</text>
+<text x="600" y="85" text-anchor="middle" font-size="13" fill="#FFFFFF">Qué es, para quién y estado real</text>
+<g>
+<rect x="25" y="190" width="210" height="96" rx="12" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/>
+<text x="130" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Producto y líneas</text>
+<text x="130" y="252" text-anchor="middle" font-size="12.5" fill="#44595E">L1 a L5 y nota sobre L6</text>
+<rect x="260" y="190" width="210" height="96" rx="12" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/>
+<text x="365" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Cómo funciona</text>
+<text x="365" y="252" text-anchor="middle" font-size="12.5" fill="#44595E">Captura, evidencia, niveles</text>
+<rect x="495" y="190" width="210" height="96" rx="12" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/>
+<text x="600" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Seguridad y privacidad</text>
+<text x="600" y="252" text-anchor="middle" font-size="12.5" fill="#44595E">En llano y con límites</text>
+<rect x="730" y="190" width="210" height="96" rx="12" fill="#FBE7DA" stroke="#B23F0C" stroke-width="3"/>
+<text x="835" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Programa de pilotos</text>
+<text x="835" y="252" text-anchor="middle" font-size="12.5" fill="#44595E">Formulario de contacto</text>
+<rect x="965" y="190" width="210" height="96" rx="12" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/>
+<text x="1070" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Recursos y glosario</text>
+<text x="1070" y="252" text-anchor="middle" font-size="12.5" fill="#44595E">Glosario de una página</text>
+</g>
+<text x="600" y="340" text-anchor="middle" font-size="14" font-style="italic" fill="#44595E">Más adelante, solo tras validar con clientes reales y resolver las puertas</text>
+<g stroke-dasharray="8 6">
+<rect x="95" y="360" width="250" height="90" rx="12" fill="#FFFFFF" stroke="#44595E" stroke-width="2"/>
+<rect x="375" y="360" width="250" height="90" rx="12" fill="#FFFFFF" stroke="#44595E" stroke-width="2"/>
+<rect x="655" y="360" width="250" height="90" rx="12" fill="#FFFFFF" stroke="#44595E" stroke-width="2"/>
+<rect x="935" y="360" width="190" height="90" rx="12" fill="#FFFFFF" stroke="#44595E" stroke-width="2"/>
+</g>
+<g font-size="15" font-weight="700" fill="#12262B" text-anchor="middle">
+<text x="220" y="398">Sectores</text><text x="500" y="398">Para quién</text><text x="780" y="398">Hardware y servicio</text><text x="1030" y="398">Sobre la empresa</text></g>
+<g font-size="12.5" fill="#44595E" text-anchor="middle">
+<text x="220" y="422">Solo con casos validados</text><text x="500" y="422">Al arranque, dentro de Inicio</text><text x="780" y="422">Cuando exista y se haya probado</text><text x="1030" y="422">Cuando haya sociedad</text></g>
+<rect x="25" y="500" width="1150" height="130" rx="14" fill="#EAF0F0" stroke="#CBD8D9" stroke-width="2"/>
+<text x="600" y="530" text-anchor="middle" font-size="15" font-weight="700" fill="#12262B">Páginas legales, enlazadas desde el pie de todas las páginas</text>
+<g fill="#FFFFFF" stroke="#0B7A6F" stroke-width="2">
+<rect x="50" y="552" width="250" height="56" rx="10"/><rect x="330" y="552" width="250" height="56" rx="10"/><rect x="620" y="552" width="250" height="56" rx="10"/><rect x="900" y="552" width="250" height="56" rx="10"/></g>
+<g font-size="14" font-weight="700" fill="#12262B" text-anchor="middle">
+<text x="175" y="586">Aviso legal</text><text x="455" y="586">Política de privacidad</text><text x="745" y="586">Política de cookies</text><text x="1025" y="586">Condiciones del piloto</text></g>
+<g font-size="13" fill="#12262B">
+<rect x="25" y="660" width="36" height="20" rx="5" fill="#EAF0F0" stroke="#0B7A6F" stroke-width="2"/><text x="72" y="675">Página de arranque</text>
+<rect x="250" y="660" width="36" height="20" rx="5" fill="#FFFFFF" stroke="#44595E" stroke-width="2" stroke-dasharray="6 4"/><text x="297" y="675">Más adelante</text>
+<rect x="420" y="660" width="36" height="20" rx="5" fill="#FBE7DA" stroke="#B23F0C" stroke-width="3"/><text x="467" y="675">Pide una acción: contacto</text>
+</g>
+<text x="25" y="712" font-size="12.5" fill="#44595E">Español primero, con el idioma como prefijo de la dirección. Ninguna dirección contiene el nombre de la marca.</text>
+</svg>
+<figcaption>Mapa del sitio público propuesto de OpskrOn</figcaption></figure>
+<p>El mapa distingue lo que se construye al arrancar de lo que se retrasa. Al arrancar hay seis páginas de contenido y cuatro legales. Las direcciones no contienen el nombre de la marca y llevan el idioma como prefijo, de modo que un cambio de nombre no rompe enlaces.</p>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Etapa</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inicio</td>
+<td>Arranque</td>
+<td>Es el escaparate y lleva el aviso de estado</td>
+</tr>
+<tr>
+<td>Producto y líneas</td>
+<td>Arranque</td>
+<td>Explica qué se podrá contratar, sin precios</td>
+</tr>
+<tr>
+<td>Cómo funciona</td>
+<td>Arranque</td>
+<td>Es lo que más convence al comprador y al asesor</td>
+</tr>
+<tr>
+<td>Seguridad y privacidad</td>
+<td>Arranque</td>
+<td>Es lo que lee el abogado y fija los límites</td>
+</tr>
+<tr>
+<td>Programa de pilotos</td>
+<td>Arranque</td>
+<td>Es la única acción que el sitio pide</td>
+</tr>
+<tr>
+<td>Recursos y glosario</td>
+<td>Arranque, mínimo</td>
+<td>El glosario de una página ya está escrito</td>
+</tr>
+<tr>
+<td>Páginas legales (cuatro)</td>
+<td>Arranque, con revisión</td>
+<td>Son obligatorias antes de publicar</td>
+</tr>
+<tr>
+<td>Sectores</td>
+<td>Después</td>
+<td>Los casos de otros sectores son hipótesis sin cliente</td>
+</tr>
+<tr>
+<td>Para quién</td>
+<td>Después</td>
+<td>Al arrancar se funde con Inicio y con Pilotos</td>
+</tr>
+<tr>
+<td>Hardware y servicio</td>
+<td>Después</td>
+<td>No hay hardware fabricado ni probado en campo</td>
+</tr>
+<tr>
+<td>Sobre la empresa</td>
+<td>Después</td>
+<td>No hay sociedad ni equipo que presentar</td>
+</tr>
+</tbody>
+</table>
+<p>Cada esquema indica qué dice la página, qué la respalda y qué acción pide. «Qué prueba» se entiende con honestidad: el sitio no prueba que el producto funcione, porque no existe. Prueba que el diseño está escrito, revisado y con sus límites declarados.</p>
+<h3>4.1 Inicio</h3>
+<p><strong>Qué dice.</strong> Una frase de propuesta («evidencia verificable de presencia y de trabajo de campo»), el problema en tres líneas de campo, el recorrido de un toque de placa en cuatro pasos, la banda de estado («en diseño, buscamos pilotos») y el bloque de lo que OpskrOn no es, con la frase de alcance si se aprueba.
+<strong>Qué prueba.</strong> El diagrama del recorrido del evento, que ya existe en la descripción ampliada, y la lista de límites. No hay cifras ni logotipos.
+<strong>Qué pide.</strong> Una sola acción, «Ver el programa de pilotos», y un enlace secundario a «Cómo funciona».</p>
+<h3>4.2 Producto y las seis líneas</h3>
+<p><strong>Qué dice.</strong> Que el servicio se organiza en líneas activables por cliente: L1 presencia y jornada, L2 rondas, L3 órdenes y mantenimiento, L4 turnos y cuadrantes y L5 visitantes y accesos, cada una con una frase, un ejemplo de campo y su estado («diseñada, sin implementar»). Dice que el primer piloto se centra en L1. Sobre L6, seguridad y emergencias, se propone una nota en lugar de una ficha: está desactivada por defecto, no entra en los pilotos, no es una central de alarmas y no llama al 112. La razón es que L6 roza una actividad que la Ley 5/2014 reserva a empresas autorizadas, y publicitarla sin la puerta de activación cumplida invita a malentendidos. Es una decisión del propietario (sección 12, D3).
+<strong>Qué prueba.</strong> Los paquetes de línea escritos, con su estado de «ninguna prueba ejecutada» a la vista, si el propietario lo aprueba.
+<strong>Qué pide.</strong> Leer «Cómo funciona» y, para quien reconozca su caso, ir a Pilotos.</p>
+<h3>4.3 Cómo funciona</h3>
+<p><strong>Qué dice.</strong> Tres bloques. La captura: el trabajador toca una placa, escanea un código o pasa una tarjeta, con la idea de que el móvil personal no es el único camino. La evidencia: cada evento se registra con hora, lugar, dispositivo y un nivel de garantía de G1 a G5 con sus motivos, en un libro de solo añadir donde cualquier alteración posterior se puede detectar. Los niveles de garantía, con la tabla de lo que cubren y de lo que dejan abierto. Una tabla honesta de qué ocurre sin red.
+<strong>Qué prueba.</strong> El diseño del evento y el comportamiento del chip NTAG 424 DNA, contrastado con la hoja técnica y la nota de aplicación del fabricante [V, según la descripción ampliada]. Siguen sin respaldo el comportamiento del navegador ante un contador agotado y el de iPhone ante la placa, y la página lo dice.
+<strong>Qué pide.</strong> Seguir a Seguridad y privacidad o a Pilotos.</p>
+<h3>4.4 Sectores</h3>
+<p><strong>Qué dice.</strong> Que la limpieza multicentro es el primer caso de validación y no el límite del producto, con una frase sobre vigilancia y rondas, mantenimiento reglamentario, suplencias urgentes y obra con subcontratas como casos que se quieren validar. El caso de ascensores se presenta como hipótesis <span class="b nv">NV</span>.
+<strong>Qué prueba.</strong> Nada todavía: ningún cliente ha validado esos casos. Por eso la página se retrasa.
+<strong>Qué pide.</strong> Contar el propio caso por el formulario de pilotos.</p>
+<h3>4.5 Para quién</h3>
+<p><strong>Qué dice.</strong> Tres perfiles: la empresa de servicios, su cliente final y su asesor, cada uno con la pregunta que se hace y el sitio donde está la respuesta. Al arrancar no es página: son tres párrafos de Inicio.
+<strong>Qué prueba.</strong> Que el producto separa quién usa, quién paga y quién revisa, algo que el plan de verificación aún debe confirmar con compradores reales.
+<strong>Qué pide.</strong> Escribir desde el punto de vista de cada perfil.</p>
+<h3>4.6 Seguridad y privacidad</h3>
+<p><strong>Qué dice.</strong> En llano y con límites: cómo se separan los datos de cada cliente, cómo se registran los dispositivos y cómo se revocan, qué se guarda y qué no (sin biometría por defecto, sin seguimiento continuo de la posición, posición solo en el instante del evento), qué se hace con las claves y quién es responsable de qué. El cliente es responsable del tratamiento y OpskrOn encargada, el cliente informa a sus trabajadores y a su representación, y ofrece una alternativa al móvil personal. Termina con «Lo que OpskrOn no puede garantizar».
+<strong>Qué prueba.</strong> El mapa de amenazas y las capas de seguridad del diseño. No hay auditoría externa, ni prueba de intrusión, ni certificación, y la página lo dice con esas palabras. ISO 27001 y ENS se planifican y no se anuncian antes de tenerlos.
+<strong>Qué pide.</strong> Escribir para recibir la ficha técnica en una conversación, o solicitar un piloto.</p>
+<h3>4.7 Hardware y servicio</h3>
+<p><strong>Qué dice.</strong> Qué se prevé: placas NFC que se venden, terminales y PDAs solo bajo petición y con custodia, instalación y soporte, y una nota de que la garantía de hardware y el nivel de servicio no tienen cifras todavía. Explica que una placa vendida funciona solo mientras el servicio la reconoce.
+<strong>Qué prueba.</strong> El paquete del modelo C y la nota de modelos de propiedad. Nada está fabricado ni probado en campo.
+<strong>Qué pide.</strong> Nada nuevo. Se retrasa hasta que exista una prueba de banco con un lector real.</p>
+<h3>4.8 Programa de pilotos con formulario</h3>
+<p><strong>Qué dice.</strong> A quién busca (empresas de servicios de campo, primero limpieza con varios centros), qué probarán (L1 con placas NFC y móviles Android), qué se les pedirá (un responsable, tiempo, información previa a sus trabajadores y una alternativa al móvil personal), qué no se promete y cómo es el proceso: contacto, conversación, acuerdo de piloto escrito, instalación y medición. Las condiciones económicas y la duración están <span class="b pd">por definir</span>.
+<strong>Qué prueba.</strong> El plan de piloto escrito: tres a cinco clientes de diez a cuarenta centros durante ocho a doce semanas [NV, propuesta del plan], que el sitio presenta como orientación y no como compromiso.
+<strong>Qué pide.</strong> Rellenar el formulario de contacto (sección 8.4). Es la acción principal del sitio.</p>
+<h3>4.9 Recursos y glosario</h3>
+<p><strong>Qué dice.</strong> El glosario de una página, con las palabras del campo, la oferta, la tecnología y las normas, y la explicación de las marcas de confianza si se decide mostrarlas. Más adelante, guías breves.
+<strong>Qué prueba.</strong> Que el vocabulario es coherente con el resto de la documentación.
+<strong>Qué pide.</strong> Volver a Cómo funciona o a Pilotos. No pide datos ni ofrece boletín.</p>
+<h3>4.10 Sobre la empresa</h3>
+<p><strong>Qué dice.</strong> Quién está detrás, con nombre, domicilio y datos mercantiles. Hoy no hay sociedad ni equipo que presentar. Se retrasa hasta que exista; mientras tanto, el aviso legal cubre la identificación del prestador.
+<strong>Qué prueba.</strong> Los datos del Registro Mercantil, cuando existan.
+<strong>Qué pide.</strong> Contactar.</p>
+<h3>4.11 Páginas legales</h3>
+<p><strong>Qué dicen.</strong> Aviso legal, política de privacidad, política de cookies y condiciones del programa piloto (sección 5). Se enlazan desde el pie de todas las páginas.
+<strong>Qué prueban.</strong> Que el prestador está identificado y que la recogida de datos está explicada.
+<strong>Qué piden.</strong> Nada: se leen. Las revisa un abogado antes de publicarse.</p>
+<h2>5. Páginas legales mínimas y qué debe revisar un abogado</h2>
+<p><strong>Esto no es asesoramiento legal.</strong> Se leyeron en la fuente dos textos. La Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico, se leyó en boe.es, texto consolidado con última actualización publicada el 23/01/2025 <span class="b v">V</span>. La guía sobre el uso de las cookies de la AEPD, versión de mayo de 2024, se leyó en aepd.es <span class="b v">V</span>. El texto del RGPD y de la LOPDGDD no se leyó en esta preparación y se marca <span class="b nv">NV</span>.</p>
+<h3>5.1 Aviso legal y datos del prestador</h3>
+<p>La ley obliga al prestador a disponer de medios para que destinatarios y órganos competentes accedan de forma permanente, fácil, directa y gratuita a su nombre o denominación social, su domicilio o el de un establecimiento permanente en España, su correo electrónico y otro dato de contacto directo; los datos de inscripción en el Registro Mercantil; los datos de autorización administrativa si su actividad la exige; su NIF; y, si el servicio hace referencia a precios, el precio claro y con impuestos [V, artículo 10.1]. La obligación se cumple con incluir esos datos en el propio sitio [V, artículo 10.2]. La ley se aplica a prestadores establecidos en España [V, artículo 2.1]. Hoy no hay sociedad, de modo que el aviso legal no se puede completar: es la razón principal para no publicar todavía. Las comunicaciones comerciales por vía electrónica deben ser claramente identificables y quien las hace también [V, artículo 20.1], y está prohibido enviar comunicaciones promocionales por correo electrónico que no se hubieran solicitado o autorizado expresamente [V, artículo 21.1]. Por eso el sitio no ofrece boletín al arrancar y solo responde a quien escribe.</p>
+<h3>5.2 Política de privacidad (RGPD)</h3>
+<p>El formulario recoge datos personales de un contacto profesional: nombre, correo, empresa y mensaje. La política debe explicar, según el RGPD [NV, no leído aquí], quién es el responsable, para qué se usan los datos, con qué base jurídica, durante cuánto tiempo, a quién se comunican (el alojamiento y el servicio de correo son encargados) y cómo se ejercen los derechos, así como cualquier transferencia fuera de la UE. El abogado decide la base jurídica del formulario y el texto de información por capas.</p>
+<h3>5.3 Política de cookies y consentimiento</h3>
+<p>El artículo 22.2 permite almacenar o recuperar datos en el equipo del visitante solo con su consentimiento tras información clara y completa, salvo el almacenamiento o acceso técnico estrictamente necesario para transmitir una comunicación o para prestar un servicio expresamente solicitado <span class="b v">V</span>. La guía de la AEPD añade tres datos que importan aquí <span class="b v">V</span>. Las cookies de análisis o medición no están exentas del consentimiento, aunque el grupo de trabajo europeo las consideró de bajo riesgo si son de primera parte, tratan datos agregados con finalidad estadística, se informa de su uso y se ofrece la posibilidad de negarse. Si se usa un botón para aceptar, debe haber otro para rechazar con textos como «Rechazar cookies», en la primera capa. Las cookies de preferencias elegidas por el usuario, como el idioma, pueden quedar exentas si se limitan a ese fin.</p>
+<p>El diseño evita el problema: el sitio no usa cookies de terceros ni analítica con cookies, y el selector de idioma no guarda nada en el equipo. Si el abogado confirma que no hay almacenamiento ni acceso al equipo, la política se reduce a declararlo y no hace falta banner. Si se añadiera analítica o cualquier recurso de terceros que lo exigiera, se necesitaría un gestor de consentimiento (sección 7). Si la medición sin cookies cae fuera del artículo 22.2 lo decide el abogado <span class="b nv">NV</span>.</p>
+<h3>5.4 Condiciones del programa piloto</h3>
+<p>Es el texto que explica qué es el piloto, no los Términos de Servicio del producto, que se firman con cada cliente. Debe cubrir: objeto y duración <span class="b pd">por definir</span>, qué aporta cada parte, tratamiento de datos de prueba y encargo de tratamiento, información previa a trabajadores y alternativa al móvil personal, confidencialidad, ausencia de garantías sobre funciones en diseño, límite de responsabilidad, propiedad de equipos y de claves según la nota de modelos de propiedad, y cómo se sale. La página pública resume y remite al acuerdo escrito que se firma con cada piloto.</p>
+<h3>5.5 Qué debe revisar el abogado</h3>
+<ol>
+<li>Si el sitio es un servicio de la sociedad de la información sujeto a la ley y qué datos del prestador deben figurar mientras no haya sociedad.</li>
+<li>Aviso legal completo, con los datos mercantiles.</li>
+<li>Base jurídica y texto informativo del formulario, plazo de conservación de las solicitudes y respuesta a quien escribe.</li>
+<li>Contratos de encargo con el alojamiento y con el servicio de correo, y cualquier transferencia fuera de la UE de logs, correo o red de distribución.</li>
+<li>Si la medición sin cookies, o la ausencia de analítica, deja el sitio fuera del artículo 22.2, y la política de cookies resultante.</li>
+<li>Todas las afirmaciones comerciales, empezando por la frase de alcance, las expresiones sobre evidencia y niveles de garantía y el aviso de estado.</li>
+<li>Las condiciones del piloto y su coordinación con el acuerdo de piloto.</li>
+<li>Si resulta exigible algún requisito de accesibilidad para este tipo de sitio <span class="b nv">NV</span>; el objetivo técnico se fija en la sección 8.</li>
+<li>El uso del nombre y los avisos sobre marca, junto con el agente de propiedad industrial.</li>
+</ol>
+<h2>6. Marca y dominio</h2>
+<p>Nada de esta sección se ha comprado ni registrado. Las consultas de dominio se repitieron hoy, 24 de noviembre de 2026, contra el servicio RDAP de Verisign y solo leen <span class="b v">V</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Estado leído</th>
+<th>Riesgo</th>
+<th>Puerta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ops.com</td>
+<td>Registrado desde el 19 de marzo de 1996, vence el 20 de marzo de 2027, servidores de GoDaddy, última modificación el 28 de febrero de 2026, titular no visible <span class="b v">V</span></td>
+<td>Un titular con el dominio exacto desde hace treinta años puede tener marca o nombre comercial <span class="b nv">NV</span>. Un acercamiento directo puede encarecer una compra <span class="b nv">NV</span></td>
+<td>El agente identifica al titular y valora una compra por intermediario. No se contacta directamente. No se depende de este dominio</td>
+</tr>
+<tr>
+<td>kantenops.com</td>
+<td>Registrado el 15 de noviembre de 2026, vence el 15 de noviembre de 2028, servidores de Bluehost <span class="b v">V</span>. Si lo registró el propietario o un tercero <strong>está por aclarar</strong></td>
+<td>Si es de un tercero, alguien lo registró justo antes de este trabajo y hay que saber quién es antes de invertir en el nombre. Si es del propietario, a título personal habrá que cederlo a la sociedad</td>
+<td>Responder la pregunta D1. Si es de un tercero, actuación según el agente</td>
+</tr>
+<tr>
+<td>kanten-ops.com</td>
+<td>No consta registrado: el servicio responde 404 <span class="b v">V</span></td>
+<td>Un 404 no garantiza que siga libre ni impide una reserva en un registrador. El guion se confunde al dictar el correo <span class="b nv">NV</span></td>
+<td>Opción de reserva. No se compra mientras el nombre esté en duda</td>
+</tr>
+<tr>
+<td>Otras extensiones (.es, .io, .app y variantes)</td>
+<td>No comprobables desde este entorno [V, fallo de acceso]</td>
+<td>Sin evaluar</td>
+<td>Comprobar con un registrador, por ejemplo la consulta de .es en Red.es <span class="b nv">NV</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>El nombre.</strong> El nombre OpskrOn y los de las capas son provisionales. La búsqueda preliminar no pudo consultar ningún registro oficial de marcas. El informe del agente es el que decide, no esta nota.</p>
+<p><strong>Cómo se construye con un nombre que puede cambiar.</strong> El sitio lee el nombre, el sufijo, el descriptor y las capas del archivo <code>docs/presentacion/identidad/assets/build/marca.config.json</code>, y los colores y tipografías de <code>tokens.json</code>, que ya declara el nombre como provisional. Ningún texto, imagen de metadatos ni dirección de correo contiene el nombre escrito a mano: se rellenan en la compilación. Cambiar de nombre significa cambiar un archivo y recompilar. El dominio y el correo de contacto son variables de entorno, no texto. Las direcciones del sitio no contienen la marca.</p>
+<p><strong>Puertas de publicación relativas a marca y dominio.</strong></p>
+<ol>
+<li>El informe de anterioridades está recibido y el propietario ha decidido por escrito, con el riesgo a la vista, seguir con el nombre o cambiarlo (A2).</li>
+<li>El dominio está decidido y su titular es la sociedad, o se ha previsto la cesión (A3).</li>
+<li>La sociedad existe y los datos del aviso legal están completos.</li>
+</ol>
+<p>Si el propietario decide publicar sin cumplir alguna, debe quedar escrito como decisión asumida con su riesgo, y esta nota recomienda no hacerlo con la primera.</p>
+<p><strong>Qué se decide con el agente de propiedad industrial.</strong> El informe de anterioridades de los signos y territorios del encargo ya redactado; el riesgo de cada coincidencia; si se protege solo el nombre principal o también las submarcas; qué hacer con ops.com y kantenops.com; quién es titular de la marca y cuándo se cede; si el sitio puede usar el nombre antes de presentar solicitud; y el texto de los avisos de marca en el pie. Mientras tanto, no se encarga logotipo definitivo, papelería ni material de marca, y el sitio usa la identidad provisional.</p>
+<h2>7. Descubrimiento: lo que ya existe</h2>
+<p>Según <code>CLAUDE.md</code>, antes de construir se registra lo que existe, su licencia leída del archivo LICENSE y una decisión de adoptar, adaptar o construir. Las licencias se leyeron en raw.githubusercontent.com el 24 de noviembre de 2026 <span class="b v">V</span>. La API de GitHub devolvió 403, por lo que faltan fechas de actividad. La documentación de next-intl no fue accesible desde este entorno. Política: solo licencias permisivas en lo que se publica; AGPL, GPL y BSL se estudian y no se incorporan.</p>
+<table>
+<thead>
+<tr>
+<th>Capacidad</th>
+<th>Pieza</th>
+<th>Licencia</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marco web y generación estática</td>
+<td>Next.js</td>
+<td>MIT <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> con exportación estática, que la documentación oficial describe y que no admite redirecciones, cabeceras ni la optimización de imágenes por defecto <span class="b v">V</span>. Coincide con el stack del producto</td>
+</tr>
+<tr>
+<td>Alternativas de marco</td>
+<td>Astro, Eleventy, Hugo</td>
+<td>MIT <span class="b v">V</span>, MIT <span class="b v">V</span>, Apache-2.0 <span class="b v">V</span></td>
+<td><strong>Estudiar</strong> como plan B si la medición del prototipo no cumple el presupuesto de peso</td>
+</tr>
+<tr>
+<td>Estilos</td>
+<td>Tailwind CSS</td>
+<td>MIT <span class="b v">V</span></td>
+<td><strong>Adoptar</strong></td>
+</tr>
+<tr>
+<td>Componentes de interfaz</td>
+<td>shadcn/ui, con Radix</td>
+<td>MIT <span class="b v">V</span>, MIT <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> solo los componentes usados (botón, campos, acordeón)</td>
+</tr>
+<tr>
+<td>Iconos</td>
+<td>Lucide</td>
+<td>ISC <span class="b v">V</span></td>
+<td><strong>Adoptar</strong></td>
+</tr>
+<tr>
+<td>Componentes de 21st.dev</td>
+<td>Catálogo de terceros</td>
+<td>Licencia por autor, sin campo único</td>
+<td><strong>No incorporar</strong> salvo licencia declarada y registrada</td>
+</tr>
+<tr>
+<td>Tipografías</td>
+<td>Space Grotesk e Inter</td>
+<td>SIL OFL 1.1 [V, según <code>tokens.json</code>]</td>
+<td><strong>Adoptar</strong>, alojadas en el propio sitio con Fontsource (MIT <span class="b v">V</span>), sin cargar nada de servidores de fuentes de terceros</td>
+</tr>
+<tr>
+<td>Idiomas</td>
+<td>next-intl</td>
+<td>MIT <span class="b v">V</span></td>
+<td><strong>Adoptar</strong>. Su compatibilidad con la exportación estática queda por comprobar en el prototipo <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Correo</td>
+<td>React Email, SDK de Resend</td>
+<td>MIT <span class="b v">V</span>, MIT <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> detrás de una interfaz. El servicio de Resend, su región y su contrato de encargo quedan por verificar <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Protección contra abusos</td>
+<td>ALTCHA, prueba de trabajo autoalojada</td>
+<td>MIT <span class="b v">V</span></td>
+<td><strong>Adoptar</strong>. No llama a servicios de terceros. Se completa con un campo trampa, tiempo mínimo y límite de envíos, que se <strong>construye</strong> por ser trivial</td>
+</tr>
+<tr>
+<td>Analítica sin cookies</td>
+<td>Umami</td>
+<td>MIT <span class="b v">V</span></td>
+<td><strong>Aplazar</strong>. Exige servidor y base de datos propios. No se instala al arrancar</td>
+</tr>
+<tr>
+<td></td>
+<td>Plausible, Matomo</td>
+<td>AGPL-3.0 <span class="b v">V</span>, GPL-3.0 <span class="b v">V</span></td>
+<td><strong>Solo estudio</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>GoatCounter</td>
+<td>EUPL 1.2 modificada <span class="b v">V</span>, con copyleft</td>
+<td><strong>Solo estudio</strong>; como herramienta externa exigiría aval legal</td>
+</tr>
+<tr>
+<td>Gestor de consentimiento</td>
+<td>CookieConsent de Orest Bida, Klaro</td>
+<td>MIT <span class="b v">V</span>, BSD-3-Clause <span class="b v">V</span></td>
+<td><strong>Adoptar solo si hiciera falta</strong>. Un banner propio se descarta por las exigencias de la AEPD</td>
+</tr>
+<tr>
+<td>Alojamiento y red de distribución</td>
+<td>Proveedores de alojamiento estático con residencia en la UE</td>
+<td>Servicios, no se leyó licencia</td>
+<td><strong>Pendiente de aprobación</strong> (A4). Criterios en la sección 8.5. Ningún proveedor se ha contactado ni contratado</td>
+</tr>
+<tr>
+<td>Constructores de sitios como servicio</td>
+<td>Servicios de terceros</td>
+<td>No evaluados a fondo</td>
+<td><strong>Descartar</strong> para este sitio: dejan fuera de control los recursos que se cargan <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>Pruebas</td>
+<td>Playwright, Lighthouse CI, html-validate</td>
+<td>Apache-2.0 <span class="b v">V</span>, Apache-2.0 <span class="b v">V</span>, MIT <span class="b v">V</span></td>
+<td><strong>Adoptar</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>axe-core</td>
+<td>MPL-2.0 <span class="b v">V</span></td>
+<td><strong>Adoptar solo como herramienta de pruebas</strong>, sin incluirlo en lo publicado. Es copyleft por archivo: queda para aval</td>
+</tr>
+<tr>
+<td></td>
+<td>Pa11y</td>
+<td>LGPL-3.0 <span class="b v">V</span></td>
+<td><strong>Solo estudio</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Nu Html Checker</td>
+<td>Licencia tipo MIT <span class="b v">V</span></td>
+<td><strong>Adoptar</strong> como validador</td>
+</tr>
+<tr>
+<td>Imagen para compartir en redes</td>
+<td>Generadores como satori</td>
+<td>MPL-2.0 <span class="b v">V</span></td>
+<td><strong>Descartar</strong>. Una imagen estática hecha a mano basta</td>
+</tr>
+<tr>
+<td>Diagramas</td>
+<td>Los diagramas SVG del repositorio</td>
+<td>Propios</td>
+<td><strong>Adoptar y reutilizar</strong>, más el mapa de esta nota</td>
+</tr>
+</tbody>
+</table>
+<p>Tres notas críticas. Primera, el sitio no necesita un marco con servidor, y Next.js exportado a estático es suficiente pero no es el más ligero: si la medición muestra más peso del presupuesto, se pasa a Astro sin cambiar el contenido, porque los textos viven en archivos de contenido. Segunda, la analítica con licencia AGPL no se incorpora aunque los informes la recomienden: se estudia. Tercera, ningún proveedor de correo o alojamiento está verificado en cuanto a región y contrato de encargo, y es el punto que más depende de datos que hoy no se tienen.</p>
+<h2>8. Opciones técnicas y recomendación</h2>
+<h3>8.1 Opciones comparadas</h3>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>A favor</th>
+<th>En contra</th>
+<th>Veredicto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next.js con exportación estática</td>
+<td>Mismo stack que el producto, mismo equipo de herramientas, next-intl para idiomas</td>
+<td>Más JavaScript que un generador mínimo <span class="b nv">NV</span>. Sin cabeceras ni redirecciones propias: las pone el alojamiento <span class="b v">V</span></td>
+<td><strong>Recomendada</strong></td>
+</tr>
+<tr>
+<td>Astro</td>
+<td>Menos JavaScript por defecto <span class="b r">R</span></td>
+<td>Otra herramienta que mantener</td>
+<td>Plan B</td>
+</tr>
+<tr>
+<td>Eleventy o Hugo</td>
+<td>Muy ligeros</td>
+<td>Otro lenguaje de plantillas, sin los componentes del producto</td>
+<td>Plan C</td>
+</tr>
+<tr>
+<td>Constructor de sitios de terceros</td>
+<td>Rápido de empezar</td>
+<td>Recursos y datos fuera de control, dependencia <span class="b nv">NV</span></td>
+<td>Descartada</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 Requisitos de la solución</h3>
+<ul>
+<li><strong>Estático y rápido.</strong> Páginas generadas en la compilación, sin servidor en la ruta de lectura. El peso y el rendimiento objetivo están <span class="b pd">por definir</span>. Propuesta de partida <span class="b nv">NV</span>: sin imágenes pesadas, menos de 200 KB de transferencia por página sin contar las tipografías, tipografías en WOFF2 con subconjunto de caracteres, resultados «buenos» en los tres indicadores de experiencia de carga que publica Google (carga del elemento principal, respuesta a la interacción y estabilidad visual) y puntuación de Lighthouse de al menos 90 en móvil.</li>
+<li><strong>Accesible.</strong> Objetivo propuesto: WCAG 2.2 nivel AA [NV, por definir]. Los contrastes mínimos de <code>tokens.json</code> ya fijan 4,5 para texto normal, 3,0 para texto grande y 3,0 para elementos no textuales <span class="b v">V</span>. Navegación completa con teclado, foco visible, textos alternativos, etiquetas de formulario, errores anunciados y página legible a 320 píxeles de ancho sin desplazamiento horizontal <span class="b nv">NV</span>.</li>
+<li><strong>Español primero y preparado para otros idiomas.</strong> Textos en archivos de contenido por idioma y dirección con prefijo <code>/es/</code>. No se publica ningún otro idioma hasta revisar la traducción, porque la traducción de textos legales y de límites exige revisión jurídica por país. Las etiquetas <code>hreflang</code> se añaden con el segundo idioma.</li>
+<li><strong>Sin datos a terceros al cargar.</strong> Cero peticiones a dominios ajenos al propio: tipografías, iconos, vídeos, mapas y botones sociales se alojan en el sitio o no se usan. Se verifica con una prueba automática que registra cada petición.</li>
+<li><strong>SEO básico y datos estructurados.</strong> Título y descripción únicos por página, dirección canónica, mapa del sitio y archivo de robots, y etiquetas para compartir. Datos estructurados mínimos: organización, sitio y migas de pan. Organización solo cuando exista la sociedad, porque describe una entidad real. <strong>No</strong> se marca el servicio como aplicación de software mientras no exista el producto, porque lo describiría como existente. El prototipo privado lleva <code>noindex</code>, y quitarlo es una puerta (P10).</li>
+</ul>
+<h3>8.3 Cabeceras y seguridad</h3>
+<p>Como la exportación estática de Next.js no gestiona cabeceras <span class="b v">V</span>, las pone el alojamiento: política estricta de contenido que solo permita recursos propios, HTTPS obligatorio, bloqueo de incrustación, política de referencias restrictiva y sin permisos de dispositivo. La lista concreta se fija con la persona técnica en la etapa 1.</p>
+<h3>8.4 Formulario de contacto</h3>
+<ul>
+<li><strong>Datos mínimos:</strong> nombre, correo profesional, empresa, número de centros en rangos y un mensaje opcional. Una pregunta opcional sobre cómo conoció el sitio. No se pide teléfono, ni DNI, ni datos de trabajadores, y el formulario avisa de que no se escriban.</li>
+<li><strong>Qué ocurre con los datos.</strong> El mensaje llega a un buzón del propietario. No se guarda en una base de datos propia. Solo se anota un registro técnico mínimo sin la dirección IP completa, si el abogado lo acepta. Plazo de borrado <span class="b pd">por definir</span>.</li>
+<li><strong>Protección contra abusos:</strong> campo trampa, tiempo mínimo de rellenado, prueba de trabajo ALTCHA, límite de envíos por periodo, validación y límites de tamaño en el servidor y comprobación del origen.</li>
+<li><strong>Sin respuesta automática al correo escrito.</strong> Cualquiera puede teclear la dirección de un tercero y convertir el formulario en un emisor de correo no solicitado, lo que además toca el artículo 21 <span class="b v">V</span>. Al enviar, la pantalla confirma recepción y las respuestas las escribe una persona.</li>
+<li><strong>Dónde se ejecuta.</strong> Un formulario necesita un trozo de servidor. Opciones: una función en el proyecto de Supabase del producto, coherente con el stack, o una función del propio alojamiento. Ninguna se crea ahora. Se decide en E2 junto con el alojamiento, porque ambas introducen un encargado de tratamiento. <strong>Mientras no exista, el prototipo muestra el formulario sin enviar nada</strong> y no se recoge ningún dato real.</li>
+<li><strong>Solución provisional opcional.</strong> Un correo visible con enlace de contacto elimina el servidor y el riesgo de spam a cambio de menos solicitudes. Es una opción razonable para el primer mes y una decisión del propietario (D4).</li>
+</ul>
+<h3>8.5 Criterios para el alojamiento</h3>
+<ol>
+<li>Alojamiento de archivos estáticos con servidores para visitantes de la UE o garantías contractuales equivalentes, a confirmar por el abogado.</li>
+<li>Cabeceras personalizables y HTTPS automático.</li>
+<li>Vista previa privada protegida con contraseña para la etapa 1.</li>
+<li>Registros con retención corta y sin la IP completa <span class="b nv">NV</span>.</li>
+<li>Coste fijo conocido, aprobado por el propietario antes de contratar (A4). Esta nota no cita precios.</li>
+<li>Salida fácil: un sitio estático es portable, y la cuenta se abre a nombre de la sociedad o se prevé su cesión.</li>
+</ol>
+<h2>9. Puertas de calidad antes de publicar</h2>
+<p>Cada puerta es una comprobación con resultado sí o no. Una sola puerta incumplida bloquea la publicación.</p>
+<table>
+<thead>
+<tr>
+<th>Puerta</th>
+<th>Comprobación medible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 Marca y dominio</td>
+<td>Informe de anterioridades recibido y decisión escrita del propietario sobre el nombre (A2) y el dominio (A3), o decisión asumida con su riesgo anotado</td>
+</tr>
+<tr>
+<td>P2 Sociedad</td>
+<td>Los datos del artículo 10 de la ley (denominación, domicilio, correo, Registro Mercantil, NIF) completos en el aviso legal <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>P3 Revisión legal</td>
+<td>Aviso, privacidad, cookies y condiciones del piloto revisados por un abogado, con informe escrito y cambios aplicados (A5)</td>
+</tr>
+<tr>
+<td>P4 Contenido</td>
+<td>Cero coincidencias de la lista de términos vigilados. Cada afirmación factual en el registro con fuente y marca. Frase de alcance aprobada o descartada. Revisión del propietario página por página</td>
+</tr>
+<tr>
+<td>P5 Accesibilidad</td>
+<td>Cero fallos críticos o graves de axe en todas las páginas, recorrido completo con teclado, contraste según <code>tokens.json</code> y revisión manual con un lector de pantalla. El nivel exacto de WCAG queda por definir</td>
+</tr>
+<tr>
+<td>P6 Rendimiento</td>
+<td>Resultados de Lighthouse en móvil y escritorio por encima de los umbrales fijados, con tres ejecuciones, y peso por página dentro del presupuesto <span class="b pd">por definir</span></td>
+</tr>
+<tr>
+<td>P7 Privacidad técnica</td>
+<td>Cero peticiones a dominios de terceros, cero cookies salvo las estrictamente necesarias y declaradas, cabeceras de seguridad presentes</td>
+</tr>
+<tr>
+<td>P8 Formulario</td>
+<td>Envío real recibido en el buzón, bloqueo de abuso comprobado con envíos automáticos, borrado programado verificado y ausencia de respuesta automática</td>
+</tr>
+<tr>
+<td>P9 Alojamiento</td>
+<td>Criterios de la sección 8.5 cumplidos y coste aprobado por escrito antes de contratar (A4)</td>
+</tr>
+<tr>
+<td>P10 Aprobación y operación</td>
+<td>Aprobación final del propietario por escrito, persona designada para responder solicitudes en el plazo fijado, plan de retirada del sitio probado y <code>noindex</code> retirado solo en este momento</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Pruebas</h2>
+<p><strong>Rápidas, en cada cambio.</strong> Deben ejecutarse en minutos <span class="b pd">por definir</span>: validación del HTML, comprobación de tipos y de estilo, compilación completa, búsqueda de enlaces rotos, búsqueda de los términos vigilados (por ejemplo «inmutable», «certificado», «cumple», «garantizado», «marca registrada», «primero», «único», «a prueba de», «sin fraude», los símbolos ® y ™ y el símbolo del euro), comprobación de que ninguna página pide recursos a dominios ajenos, comprobación del peso de cada página contra el presupuesto, axe sobre las páginas clave y pruebas del formulario con un servidor simulado.</p>
+<p><strong>Completas, antes de publicar.</strong> Lighthouse en móvil y escritorio con tres ejecuciones, axe en todas las páginas y revisión manual con teclado y lector de pantalla, comprobación de contraste, lectura a 320 píxeles de ancho y con ampliación de texto, formulario de extremo a extremo contra el buzón real, envío automático de un lote de solicitudes para comprobar el bloqueo [por definir el tamaño], revisión de cabeceras en el alojamiento, comprobación de <code>robots</code>, mapa del sitio y etiquetas para compartir, verificación de que el prototipo está <code>noindex</code> y de que la versión publicada no lo está, revisión de cada afirmación del registro y la prueba de comprensión con cinco lectores del perfil.</p>
+<h2>11. Etapas, entregables y reparto</h2>
+<figure class="fig dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+<title>Etapas del sitio web y aprobaciones del propietario</title>
+<desc>Cuatro etapas, de contenido a publicación, con sus entregables, quién actúa y las cinco aprobaciones numeradas del propietario.</desc>
+<rect width="1200" height="600" fill="#FFFFFF"/>
+<g font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+<rect x="15" y="20" width="270" height="64" rx="12" fill="#0B7A6F"/><text x="150" y="48">E0</text><text x="150" y="70" font-size="14">Contenido y estructura</text>
+<rect x="315" y="20" width="270" height="64" rx="12" fill="#0B7A6F"/><text x="450" y="48">E1</text><text x="450" y="70" font-size="14">Prototipo privado</text>
+<rect x="615" y="20" width="270" height="64" rx="12" fill="#B23F0C"/><text x="750" y="48">E2</text><text x="750" y="70" font-size="14">Revisión legal y de marca</text>
+<rect x="915" y="20" width="270" height="64" rx="12" fill="#2455B8"/><text x="1050" y="48">E3</text><text x="1050" y="70" font-size="14">Publicación</text></g>
+<g fill="none" stroke="#44595E" stroke-width="3"><path d="M288 52 H312"/><path d="M588 52 H612"/><path d="M888 52 H912"/></g>
+<g fill="#EAF0F0" stroke="#CBD8D9" stroke-width="2">
+<rect x="15" y="104" width="270" height="270" rx="12"/><rect x="315" y="104" width="270" height="270" rx="12"/><rect x="615" y="104" width="270" height="270" rx="12"/><rect x="915" y="104" width="270" height="270" rx="12"/></g>
+<g font-size="13.5" fill="#12262B">
+<text x="30" y="134" font-weight="700">Entregables</text>
+<text x="30" y="162">Plan aprobado (A1)</text><text x="30" y="186">Texto de cada página</text><text x="30" y="210">Registro de afirmaciones</text><text x="30" y="234">Lista de términos vigilados</text><text x="30" y="258">Borrador de textos legales</text>
+<text x="30" y="298" font-weight="700">Quién actúa</text><text x="30" y="324">Agentes redactan y el</text><text x="30" y="344">propietario revisa</text>
+<text x="330" y="134" font-weight="700">Entregables</text>
+<text x="330" y="162">Sitio con nombre provisional</text><text x="330" y="186">Acceso protegido, sin indexar</text><text x="330" y="210">Formulario sin envío real</text><text x="330" y="234">Pruebas rápidas y completas</text><text x="330" y="258">Cero peticiones a terceros</text>
+<text x="330" y="298" font-weight="700">Quién actúa</text><text x="330" y="324">Agentes construyen; revisa</text><text x="330" y="344">una persona técnica</text>
+<text x="630" y="134" font-weight="700">Entregables</text>
+<text x="630" y="162">Informe de anterioridades</text><text x="630" y="186">Decisión de nombre y dominio</text><text x="630" y="210">Textos legales revisados</text><text x="630" y="234">Alojamiento y coste aprobados</text><text x="630" y="258">Datos de la sociedad completos</text>
+<text x="630" y="298" font-weight="700">Quién actúa</text><text x="630" y="324">Abogado, agente de marca</text><text x="630" y="344">y propietario</text>
+<text x="930" y="134" font-weight="700">Entregables</text>
+<text x="930" y="162">Puertas P1 a P10 cumplidas</text><text x="930" y="186">Aprobación final por escrito</text><text x="930" y="210">Despliegue e indexación</text><text x="930" y="234">Plan de operación activo</text><text x="930" y="258">Plan de retirada probado</text>
+<text x="930" y="298" font-weight="700">Quién actúa</text><text x="930" y="324">Agentes, con orden escrita</text><text x="930" y="344">del propietario</text></g>
+<text x="15" y="414" font-size="15" font-weight="700" fill="#12262B">Aprobaciones del propietario, una por una</text>
+<g>
+<rect x="15" y="430" width="224" height="88" rx="12" fill="#FFFFFF" stroke="#0B7A6F" stroke-width="3"/>
+<rect x="255" y="430" width="224" height="88" rx="12" fill="#FFFFFF" stroke="#B23F0C" stroke-width="3"/>
+<rect x="495" y="430" width="224" height="88" rx="12" fill="#FFFFFF" stroke="#B23F0C" stroke-width="3"/>
+<rect x="735" y="430" width="224" height="88" rx="12" fill="#FFFFFF" stroke="#B23F0C" stroke-width="3"/>
+<rect x="975" y="430" width="210" height="88" rx="12" fill="#FFFFFF" stroke="#2455B8" stroke-width="3"/></g>
+<g font-size="20" font-weight="700" fill="#12262B"><text x="30" y="462">A1</text><text x="270" y="462">A2</text><text x="510" y="462">A3</text><text x="750" y="462">A4</text><text x="990" y="462">A5</text></g>
+<g font-size="13.5" fill="#12262B"><text x="30" y="488">Aprobar este plan</text><text x="30" y="506" font-size="12" fill="#44595E">antes de E1</text>
+<text x="270" y="488">Aprobar el nombre</text><text x="270" y="506" font-size="12" fill="#44595E">para publicar, tras el informe</text>
+<text x="510" y="488">Decidir el dominio</text><text x="510" y="506" font-size="12" fill="#44595E">con el agente de marca</text>
+<text x="750" y="488">Aprobar alojamiento y coste</text><text x="750" y="506" font-size="12" fill="#44595E">antes de contratar nada</text>
+<text x="990" y="488">Aprobar páginas legales</text><text x="990" y="506" font-size="12" fill="#44595E">tras la revisión del abogado</text></g>
+<text x="15" y="560" font-size="12.5" fill="#44595E">Ninguna etapa se abre sin cumplir la puerta de la anterior. Los plazos están por definir y no se fijan fechas.</text>
+</svg>
+<figcaption>Etapas del sitio web y aprobaciones del propietario</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Entregables</th>
+<th>Puerta de entrada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0 Contenido y estructura</td>
+<td>Plan aprobado, textos de cada página, registro de afirmaciones, lista de términos vigilados y borrador de textos legales</td>
+<td>A1</td>
+</tr>
+<tr>
+<td>E1 Prototipo privado</td>
+<td>Sitio con el nombre provisional, acceso protegido y <code>noindex</code>, formulario sin envío real y pruebas funcionando</td>
+<td>E0 completa</td>
+</tr>
+<tr>
+<td>E2 Revisión legal y de marca</td>
+<td>Informe de anterioridades, decisión de nombre y dominio, textos legales revisados, alojamiento y coste aprobados, datos de la sociedad</td>
+<td>E1 completa</td>
+</tr>
+<tr>
+<td>E3 Publicación</td>
+<td>Puertas P1 a P10 cumplidas, aprobación final, despliegue y plan de operación</td>
+<td>E2 completa</td>
+</tr>
+</tbody>
+</table>
+<p>Las etapas E0 y E1 no cuestan nada más que trabajo y no dependen del nombre, el dominio ni la sociedad. E2 depende de terceros y puede alargarse. No se fijan fechas ni plazos <span class="b pd">por definir</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Propietario</td>
+<td>Responde a D1, aprueba (A1 a A5), revisa cada página, habla con las personas del campo y es titular de las decisiones sobre nombre, dominio y alcance</td>
+</tr>
+<tr>
+<td>Agentes</td>
+<td>Redactan textos y registro de afirmaciones, construyen el prototipo, ejecutan las pruebas y mantienen las notas de descubrimiento. No publican, ni compran, ni contratan</td>
+</tr>
+<tr>
+<td>Abogado</td>
+<td>Revisa las páginas legales y las afirmaciones, y responde a la lista de la sección 5.5</td>
+</tr>
+<tr>
+<td>Agente de propiedad industrial</td>
+<td>Informe de anterioridades, estrategia de marca y recomendación sobre dominios</td>
+</tr>
+<tr>
+<td>Persona técnica</td>
+<td>Revisa alojamiento, cabeceras, formulario y el despliegue. Hoy no existe y el plan de verificación ya la señala como carencia</td>
+</tr>
+<tr>
+<td>Diseñador</td>
+<td>Intervención puntual para revisar legibilidad y accesibilidad del prototipo. No rediseña la identidad: la identidad definitiva espera a la resolución del nombre</td>
+</tr>
+</tbody>
+</table>
+<h2>12. Riesgos y decisiones abiertas</h2>
+<h3>12.1 Riesgos</h3>
+<table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Por qué importa</th>
+<th>Mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre en riesgo de colisión</td>
+<td>Publicar sobre un nombre que se cambie obliga a retirar el sitio y puede alertar a titulares parecidos <span class="b nv">NV</span></td>
+<td>Nada se publica antes de P1. El sitio se compila desde un archivo de configuración</td>
+</tr>
+<tr>
+<td>Sociedad sin constituir</td>
+<td>El aviso legal no se puede completar y la titularidad de marca y dominio queda en personas físicas</td>
+<td>P2. Cesión prevista si hay registro previo</td>
+</tr>
+<tr>
+<td>Prometer lo que no existe</td>
+<td>Defrauda al lector y compromete al propietario</td>
+<td>Reglas de contenido, banda de estado, registro de afirmaciones y términos vigilados</td>
+</tr>
+<tr>
+<td>Afirmar cumplimiento legal</td>
+<td>El cliente podría confiar en una garantía que no existe</td>
+<td>Regla 4 y revisión del abogado</td>
+</tr>
+<tr>
+<td>Datos personales del formulario</td>
+<td>Un buzón con datos de contacto es un tratamiento con obligaciones</td>
+<td>Datos mínimos, sin respuesta automática, borrado programado, política revisada</td>
+</tr>
+<tr>
+<td>Dependencias de terceros</td>
+<td>Cada recurso externo envía la IP del visitante a un tercero <span class="b nv">NV</span></td>
+<td>Cero peticiones externas como puerta P7</td>
+</tr>
+<tr>
+<td>Spam y abuso</td>
+<td>Un formulario abierto atrae correo basura</td>
+<td>Protección en capas (sección 8.4)</td>
+</tr>
+<tr>
+<td>Sitio desactualizado</td>
+<td>Una web con afirmaciones viejas es peor que no tenerla</td>
+<td>Fecha de revisión en el pie, revisión con cada cambio del producto y plan de retirada</td>
+</tr>
+<tr>
+<td>Demanda sin validar</td>
+<td>Si V1 a V5 no se confirman, el sitio no tiene a quién hablarle</td>
+<td>No invertir más allá de E1 hasta tener las conversaciones de verificación</td>
+</tr>
+<tr>
+<td>Divergencia con el resto de documentos</td>
+<td>El sitio, la presentación y la descripción pueden contradecirse</td>
+<td>Una sola fuente de textos: la descripción ampliada, con registro de afirmaciones</td>
+</tr>
+</tbody>
+</table>
+<h3>12.2 Aprobaciones numeradas, una por una</h3>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Aprobación</th>
+<th>Cuándo</th>
+<th>Qué se aprueba exactamente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Aprobar este plan</td>
+<td>Antes de empezar E0 y E1</td>
+<td>El alcance reducido, el orden de etapas, las reglas de contenido y las diez puertas. Autoriza el prototipo privado y nada más</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Aprobar el nombre para publicar</td>
+<td>Tras el informe de anterioridades</td>
+<td>Que el nombre se publica, con el riesgo que el informe describa. Si no, se cambia el archivo de configuración</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Decidir el dominio</td>
+<td>Con el agente de marca y tras responder D1</td>
+<td>Qué dominio se usa y a nombre de quién</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Aprobar el alojamiento y su coste</td>
+<td>Antes de contratar nada</td>
+<td>Proveedor, región, contrato de encargo y coste</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Aprobar las páginas legales</td>
+<td>Tras la revisión del abogado</td>
+<td>Aviso, privacidad, cookies y condiciones del piloto en su versión final</td>
+</tr>
+</tbody>
+</table>
+<h3>12.3 Otras decisiones abiertas</h3>
+<ul>
+<li><strong>D1.</strong> ¿Registró el propietario kantenops.com el 15 de noviembre de 2026? Es la pregunta más urgente de la sección 6.</li>
+<li><strong>D2.</strong> Frase de alcance: aprobar, reformular en futuro o descartar.</li>
+<li><strong>D3.</strong> Nota sobre L6 en el sitio: mostrarla como se propone, mostrar la línea completa u omitirla.</li>
+<li><strong>D4.</strong> Formulario: correo visible solo durante el primer periodo, o formulario con función en servidor.</li>
+<li><strong>D5.</strong> Sin analítica de visitantes al arrancar: confirmar. Recomendación: sí.</li>
+<li><strong>D6.</strong> Solo español al arranque: confirmar. Recomendación: sí.</li>
+<li><strong>D7.</strong> Precios públicos: no al arrancar, salvo decisión del propietario.</li>
+<li><strong>D8.</strong> Imágenes de ejemplo creadas con IA: ninguna al arrancar salvo decisión expresa.</li>
+<li><strong>D9.</strong> Qué se muestra del estado: confirmar que la banda de estado dice sin rodeos que no hay producto ni clientes.</li>
+<li><strong>D10.</strong> Publicar solo tras constituir la sociedad. Recomendación: sí.</li>
+</ul>
+<h2>13. Anexo: borradores de texto para revisión</h2>
+<p><strong>BORRADOR PARA REVISIÓN DEL PROPIETARIO. No sustituye la revisión legal.</strong> Todo el texto es propuesta <span class="b nv">NV</span>. Los nombres se rellenan desde <code>marca.config.json</code> y aquí aparecen con el nombre provisional.</p>
+<h3>13.1 Inicio</h3>
+<p><strong>Banda de estado.</strong> OpskrOn está en fase de diseño. Todavía no hay producto en funcionamiento ni clientes. Buscamos las primeras empresas con las que probarlo.</p>
+<p><strong>Título.</strong> Evidencia verificable de presencia y de trabajo de campo.</p>
+<p><strong>Subtítulo.</strong> OpskrOn será un servicio para empresas que trabajan fuera de la oficina y necesitan demostrar que alguien estuvo en un sitio y cumplió una tarea.</p>
+<p><strong>El problema.</strong> El trabajo de campo sucede lejos de un ordenador fijo. Un parte en papel se pierde. Un fichaje basado solo en la posición del móvil falla en interiores y se puede simular. Quien presta el servicio, su cliente y quien revisa necesitan algo más fiable que un papel firmado a posteriori.</p>
+<p><strong>Cómo será.</strong></p>
+<ol>
+<li>La persona toca una placa en la pared, escanea un código o pasa una tarjeta por un terminal.</li>
+<li>El dispositivo guarda el evento. Si no hay cobertura, lo conserva cifrado y lo envía al volver la red.</li>
+<li>El servidor valida el evento y lo añade a un registro donde solo se puede añadir, de modo que cualquier alteración posterior se puede detectar.</li>
+<li>La empresa ve cada evento con un nivel de garantía y los motivos de ese nivel.</li>
+</ol>
+<p><strong>Qué verá la empresa.</strong> Cada registro dice cuánto respaldo tiene y por qué. Un nivel alto no declara la verdad de un hecho: dice con qué factores se obtuvo.</p>
+<p><strong>Lo que OpskrOn no es.</strong> No es un sistema de nómina ni de contabilidad. No es una central de alarmas. No hace seguimiento continuo de la posición ni usa biometría por defecto. No sustituye a su asesor. [Propuesta pendiente de aprobación] OpskrOn registrará la evidencia de que alguien estuvo en un lugar y realizó una tarea, y hará más difícil falsearla. No verifica la calidad del trabajo, no certifica el cumplimiento de ninguna norma y no sustituye la responsabilidad de la empresa que presta el servicio.</p>
+<p><strong>Límites.</strong> Ningún sistema impide que un compañero fiche por otro o que alguien preste su móvil. OpskrOn lo dificulta y lo señala para revisión, pero no lo elimina. En iPhone el nivel será inferior al de un Android con Chrome mientras no exista una aplicación instalable. Su aceptación como prueba ante un tribunal o la Inspección no depende de OpskrOn.</p>
+<p><strong>Acción.</strong> Ver el programa de pilotos.</p>
+<p><strong>Pie.</strong> Documento en construcción. Última revisión: [fecha]. Aviso legal, privacidad y cookies.</p>
+<h3>13.2 Programa de pilotos</h3>
+<p><strong>Título.</strong> Programa de pilotos.</p>
+<p><strong>Qué es.</strong> Una prueba real, con pocas empresas, antes de ofrecer el servicio de forma general. Aprenderemos juntos qué funciona en su día a día y qué no.</p>
+<p><strong>A quién buscamos.</strong> Empresas de servicios de campo, empezando por limpieza con varios centros. Orientativamente, entre diez y cuarenta centros <span class="b pd">por definir</span>.</p>
+<p><strong>Qué probaremos.</strong> El registro de presencia y jornada con placas NFC leídas por móviles Android. Para quien use iPhone se prevén otras vías, con un nivel de garantía inferior que le explicaremos.</p>
+<p><strong>Qué le pedimos.</strong> Una persona responsable en su empresa, tiempo para las conversaciones y para revisar los resultados, información previa a sus trabajadores y a su representación, y una alternativa real y sin coste al móvil personal para quien no quiera usarlo. El cumplimiento laboral y de protección de datos es responsabilidad de su empresa.</p>
+<p><strong>Qué no prometemos.</strong> Que el producto esté terminado: está en diseño. Que el registro sea aceptado como prueba por un tribunal o la Inspección. Que nadie pueda ficharse de forma fraudulenta. Ni hardware, precios o garantías definitivas.</p>
+<p><strong>Cómo es el proceso.</strong> Contacto, conversación para ver si encaja, acuerdo de piloto por escrito, instalación y medición. Las condiciones económicas y la duración se acuerdan por escrito con cada empresa. Esta página no publica precios.</p>
+<p><strong>Formulario.</strong> Nombre. Correo profesional. Empresa. Número de centros (rangos). Mensaje (opcional). ¿Cómo conoció esta página? (opcional). Casilla para confirmar que ha leído la política de privacidad [forma exacta, por definir con el abogado]. Aviso: no escriba datos personales de sus trabajadores.</p>
+<p><strong>Información de privacidad, primera capa.</strong> Usaremos sus datos solo para responder a su solicitud. Responsable: [denominación social]. Más información en la política de privacidad. Plazo de conservación: <span class="b pd">por definir</span>.</p>
+<p><strong>Mensaje al enviar.</strong> Hemos recibido su solicitud. Le responderá una persona, normalmente en [plazo por definir]. No enviaremos mensajes automáticos ni comunicaciones comerciales que no haya pedido.</p>
+<h2>Anexo B. Fuentes leídas y límites de verificación</h2>
+<table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ley 34/2002 en boe.es, artículos 2, 10, 20, 21 y 22</td>
+<td>Leída, texto consolidado con actualización del 23/01/2025 <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Guía de cookies de la AEPD, mayo de 2024, en aepd.es</td>
+<td>Leída en el PDF <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>LICENSE de Next.js, Astro, Eleventy, Hugo, Tailwind CSS, shadcn/ui, next-intl, React Email, SDK de Resend, CookieConsent, Klaro, Umami, Plausible, Matomo, GoatCounter, ALTCHA, axe-core, Pa11y, Lighthouse CI, Playwright, Nu Html Checker, html-validate, Fontsource, Radix, Lucide, satori y Jekyll</td>
+<td>Leídos en raw.githubusercontent.com <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>Exportación estática de Next.js en nextjs.org</td>
+<td>Leída <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>RDAP de Verisign para ops.com, kantenops.com y kanten-ops.com</td>
+<td>Consultado el 24 de noviembre de 2026 <span class="b v">V</span></td>
+</tr>
+<tr>
+<td>next-intl.dev</td>
+<td>No accesible desde este entorno; compatibilidad con exportación estática sin verificar <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>RGPD, LOPDGDD, textos de accesibilidad aplicables y condiciones de proveedores de alojamiento y correo</td>
+<td>No leídos <span class="b nv">NV</span></td>
+</tr>
+<tr>
+<td>API de GitHub</td>
+<td>403: faltan fechas de actividad de los repositorios</td>
+</tr>
+<tr>
+<td>Registros oficiales de marcas</td>
+<td>No consultados. El informe profesional es el que decide</td>
+</tr>
+</tbody>
+</table>
+<p>Los umbrales de rendimiento, los plazos y las metas numéricas son propuestas sin calibrar. Las normas y los textos legales deben revisarlos un abogado.</p></section></body></html>

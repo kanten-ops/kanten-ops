@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluación de impacto: lista de decisión y esquema mínimo</title>
+<meta name="description" content="Lista de decisión para saber si tu empresa necesita una evaluación de impacto (EIPD) por el uso de OpskrOn, con las preguntas de la AEPD sobre geolocalización y videovigilancia en el trabajo y un esquema mínimo si la necesitas.">
+<style>
+:root{--ink:#14202b;--mut:#51606e;--line:#cfd8e0;--acc:#0f5f57;--bg:#ffffff;--hace:#eaf6f3;--tuyo:#fff6e5;--tuyob:#e4b44c;--haceb:#4aa596;--camp:#fdeaa8;--ej:#dff0ff}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:1.7rem;line-height:1.2;margin:.2em 0 .5em;color:var(--acc)}
+h2{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:1.25rem;margin:2em 0 .6em;padding-bottom:.25em;border-bottom:2px solid var(--line);color:var(--ink)}
+h3{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:1.05rem;margin:1.6em 0 .5em;color:var(--acc)}
+p,li{font-size:1rem}
+table{border-collapse:collapse;width:100%;margin:.8em 0 1.2em;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#f1f5f8;font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:.85rem}
+.tabla-scroll{overflow-x:auto}
+.aviso{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:.9rem;border-left:4px solid var(--acc);background:#f1f5f8;padding:8px 12px;margin:0 0 1em;border-radius:3px}
+.campo{background:var(--camp);border-radius:3px;padding:0 3px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;white-space:nowrap}
+.ej{background:var(--ej);border-radius:3px;padding:0 2px}
+.marca{display:inline-block;font-family:system-ui,Arial,sans-serif;font-size:.68rem;font-weight:700;padding:0 5px;border-radius:9px;margin:0 2px 0 3px;vertical-align:1px;color:#fff;letter-spacing:.02em}
+.mv{background:#1a7f4b}.mr{background:#9a6b00}.mn{background:#a12b2b}
+.det{font-family:system-ui,Arial,sans-serif;font-size:.74rem;color:var(--mut)}
+.recuadros{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2em 0}
+.caja{border-radius:8px;padding:12px 16px;border:1.5px solid;break-inside:avoid}
+.caja h2{font-size:1.05rem;margin:0 0 .5em;padding:0;border:0}
+.caja.hace{background:var(--hace);border-color:var(--haceb)}
+.caja.tuyo{background:var(--tuyo);border-color:var(--tuyob)}
+.caja ul{margin:.3em 0 0;padding-left:1.1em}.caja li{margin:.3em 0;font-size:.95rem}
+.caja .rol{font-size:.9rem;font-style:italic;margin:0 0 .4em}
+.cab td:first-child{font-weight:700;width:11em;background:#f1f5f8;font-family:system-ui,Arial,sans-serif;font-size:.85rem}
+.acciones{font-family:system-ui,Arial,sans-serif;margin:0 0 16px}
+.acciones button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:.9rem;cursor:pointer}
+.leyenda{font-family:system-ui,Arial,sans-serif;font-size:.8rem;color:var(--mut)}
+blockquote{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:1.5em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:700px){.recuadros{grid-template-columns:1fr}table{font-size:.85rem}}
+@media print{
+ @page{size:A4;margin:16mm 15mm}
+ body{font-size:10.5pt;color:#000}
+ main{max-width:none;padding:0}
+ .acciones{display:none}
+ .campo{background:#fdeaa8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ej{background:#dff0ff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .marca,.caja{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h2{break-after:avoid}h3{break-after:avoid}
+ table,tr{break-inside:avoid}
+ .recuadros{grid-template-columns:1fr 1fr}
+ .tabla-scroll{overflow:visible}
+}
+</style>
+</head>
+<body>
+<main>
+<p class="acciones"><button type="button" onclick="window.print()">Imprimir o guardar como PDF</button></p>
+<h1>Evaluación de impacto: lista de decisión y esquema mínimo</h1>
+<p class="aviso">Este modelo es orientativo y no constituye asesoramiento legal; conviene que lo revise una persona profesional antes de usarlo.</p>
+<div class="tabla-scroll"><table class="cab"><tr><td>Finalidad</td><td>Decidir y dejar por escrito si el tratamiento de control horario y de partes de trabajo exige una evaluación de impacto antes de ponerlo en marcha, y, si la exige, tener el esquema mínimo para hacerla.</td></tr><tr><td>Quién lo rellena</td><td>La persona que gestiona la protección de datos en la empresa cliente, con el delegado de protección de datos si existe, y con la dirección y la representación de las personas trabajadoras cuando proceda.</td></tr><tr><td>Cuándo se usa</td><td>Antes de empezar a fichar con la herramienta y cada vez que cambie el riesgo, por ejemplo al activar la geolocalización, la foto o el cruce con otros sistemas.</td></tr><tr><td>Versión</td><td>0.1, 19 de diciembre de 2026</td></tr><tr><td>Marcas de fuente</td><td>V: leído en la fuente oficial el 19-12-2026. R: fuente secundaria o dato que afirma otro documento. NV: sin verificar.</td></tr></table></div></div>
+<h2>Cómo usar este modelo</h2>
+<p>El RGPD exige hacer una evaluación de impacto antes del tratamiento cuando sea probable que este entrañe un alto riesgo para los derechos y libertades de las personas, en particular si usa nuevas tecnologías <span class="marca mv">V</span><span class="det">art. 35.1 RGPD</span>. La exige en particular para la evaluación sistemática y exhaustiva de aspectos personales basada en tratamiento automatizado con efectos significativos, el tratamiento a gran escala de categorías especiales de datos y la observación sistemática a gran escala de una zona de acceso público <span class="marca mv">V</span><span class="det">art. 35.3 RGPD</span>. Si hay delegado de protección de datos, se recaba su asesoramiento <span class="marca mv">V</span><span class="det">art. 35.2 RGPD</span>.</p>
+<p>La AEPD publicó una lista de tipos de tratamiento que requieren evaluación de impacto, con once criterios. En la mayoría de los casos hace falta cuando el tratamiento cumple dos o más, y cuantos más reúna, mayor es la certeza <span class="marca mv">V</span><span class="det">AEPD, lista del art. 35.4 RGPD</span>. La lista es orientativa y no exhaustiva. La AEPD también señala que en el registro de jornada, según el número de personas y el formato empleado (por ejemplo, con datos biométricos), podría ser necesaria una evaluación de impacto <span class="marca mv">V</span><span class="det">AEPD, guía de relaciones laborales, apdo. 8</span>, y que antes de implantar geolocalización debe hacerse cuando la tecnología es nueva o desconocida para el responsable <span class="marca mv">V</span><span class="det">apdo. 4</span>.</p>
+<p>Esta lista de decisión te ayuda a puntuar, a decidir y a dejar la decisión por escrito. Aunque concluyas que no es obligatoria, conviene guardar la decisión y su motivo, porque el responsable debe poder demostrar que ha valorado el riesgo <span class="marca mv">V</span><span class="det">art. 28.1 LOPDGDD</span>. Los ejemplos del apartado de ejemplo son ilustrativos y no son la conclusión correcta para tu caso.</p>
+<p>Los campos que debes completar van entre corchetes, por ejemplo <span class="campo">[empresa_nombre]</span>. Sustituye cada campo por tu dato. La tabla siguiente explica qué poner en cada uno y da un ejemplo con datos ficticios. Después del modelo encontrarás el mismo texto ya rellenado con esos ejemplos.</p>
+<h2>Campos</h2>
+<div class="tabla-scroll"><div class="tabla-scroll"><table><thead><tr><th>Campo</th><th>Qué poner</th><th>Ejemplo</th></tr></thead><tbody><tr><td><span class="campo">[empresa_nombre]</span><br>Razón social</td><td>Responsable que hace el análisis.</td><td><span class="ej">Limpiezas Aurora S.L.</span></td></tr><tr><td><span class="campo">[tratamiento]</span><br>Tratamiento analizado</td><td>Qué tratamiento valoras y con qué configuración.</td><td><span class="ej">Control horario con la aplicación móvil, tableta del centro y placa NFC; comprobación de lugar en modo aviso; foto opcional del lugar de trabajo</span></td></tr><tr><td><span class="campo">[n_personas]</span><br>Personas afectadas</td><td>Número aproximado de personas trabajadoras y de centros.</td><td><span class="ej">42 personas en 6 centros</span></td></tr><tr><td><span class="campo">[fecha_analisis]</span><br>Fecha del análisis</td><td>Día en que haces la lista de decisión.</td><td><span class="ej">2027-01-05</span></td></tr><tr><td><span class="campo">[responsable_analisis]</span><br>Quién la hace</td><td>Nombre y cargo de quien rellena y firma.</td><td><span class="ej">Marta Ejemplo, dirección de recursos humanos</span></td></tr><tr><td><span class="campo">[c1]</span><br>Criterio 1</td><td>Perfilado o valoración de personas (rendimiento, personalidad, comportamiento). Responde Sí, No o Dudoso, con una frase.</td><td><span class="ej">No: el sistema no valora ni puntúa a nadie</span></td></tr><tr><td><span class="campo">[c2]</span><br>Criterio 2</td><td>Decisiones automatizadas o que contribuyan en gran medida a ellas.</td><td><span class="ej">Dudoso: en modo aviso el sistema marca fichajes para revisión, pero no decide; en modo exigir rechazaría un fichaje fuera de zona</span></td></tr><tr><td><span class="campo">[c3]</span><br>Criterio 3</td><td>Observación, monitorización, geolocalización o control sistemático y exhaustivo.</td><td><span class="ej">Dudoso: hay un control del lugar solo al instante de fichar, sin seguimiento continuo</span></td></tr><tr><td><span class="campo">[c4]</span><br>Criterio 4</td><td>Categorías especiales de datos, infracciones penales o situación financiera.</td><td><span class="ej">No: no se cargan datos de salud ni se trata ningún dato de esas categorías</span></td></tr><tr><td><span class="campo">[c5]</span><br>Criterio 5</td><td>Datos biométricos para identificar de forma única.</td><td><span class="ej">No: no hay huella, rostro ni voz</span></td></tr><tr><td><span class="campo">[c6]</span><br>Criterio 6</td><td>Datos genéticos.</td><td><span class="ej">No</span></td></tr><tr><td><span class="campo">[c7]</span><br>Criterio 7</td><td>Datos a gran escala (número de personas, volumen, duración, alcance geográfico).</td><td><span class="ej">No: 42 personas en una provincia</span></td></tr><tr><td><span class="campo">[c8]</span><br>Criterio 8</td><td>Asociar o combinar bases de datos con fines distintos o de responsables distintos.</td><td><span class="ej">No</span></td></tr><tr><td><span class="campo">[c9]</span><br>Criterio 9</td><td>Personas vulnerables o en riesgo de exclusión, menores de 14 años, personas con discapacidad.</td><td><span class="ej">No</span></td></tr><tr><td><span class="campo">[c10]</span><br>Criterio 10</td><td>Nuevas tecnologías o uso innovador de tecnologías consolidadas.</td><td><span class="ej">Dudoso: la herramienta es nueva para la empresa</span></td></tr><tr><td><span class="campo">[c11]</span><br>Criterio 11</td><td>Tratamientos que impidan ejercer derechos o utilizar un servicio o ejecutar un contrato.</td><td><span class="ej">No</span></td></tr><tr><td><span class="campo">[g1]</span><br>Geolocalización: finalidad</td><td>¿La finalidad es registrar la hora de inicio y fin y no verificar la ubicación en cada momento?</td><td><span class="ej">Sí: solo se comprueba la zona al fichar</span></td></tr><tr><td><span class="campo">[g2]</span><br>Geolocalización: información previa</td><td>¿Has informado antes, de forma expresa, clara e inequívoca, a las personas y a sus representantes de la existencia y las características del dispositivo y de sus derechos?</td><td><span class="ej">Sí, con la capa corta y completa y la comunicación a la representación</span></td></tr><tr><td><span class="campo">[g3]</span><br>Geolocalización: proporcionalidad</td><td>¿Existen medios menos invasivos para alcanzar la misma finalidad?</td><td><span class="ej">Se ofrece la tableta del centro sin comprobación de lugar a quien no use el móvil</span></td></tr><tr><td><span class="campo">[g4]</span><br>Geolocalización: fuera de la jornada</td><td>¿Queda garantizado que no se pide la posición fuera del fichaje y que no hay seguimiento continuo?</td><td><span class="ej">Sí: la aplicación solo pide la posición en el instante de fichar</span></td></tr><tr><td><span class="campo">[g5]</span><br>Geolocalización: medios personales</td><td>¿Obligas a usar el móvil personal para geolocalizar?</td><td><span class="ej">No: hay alternativa sin móvil personal</span></td></tr><tr><td><span class="campo">[g6]</span><br>Geolocalización: base jurídica</td><td>¿Tu base es el contrato y las facultades de control del artículo 20.3 del ET y no el consentimiento?</td><td><span class="ej">Sí</span></td></tr><tr><td><span class="campo">[v1]</span><br>Cámaras: información previa</td><td>¿Tienes cámaras o grabación de sonidos en el centro? Si las tienes, ¿has informado antes, de forma expresa, clara y concisa, a las personas y a sus representantes?</td><td><span class="ej">No hay cámaras con finalidad de control laboral</span></td></tr><tr><td><span class="campo">[v2]</span><br>Cámaras: lugares de descanso</td><td>¿Hay cámaras o grabación de sonidos en vestuarios, aseos, comedores o zonas de descanso? Esto está prohibido.</td><td><span class="ej">No</span></td></tr><tr><td><span class="campo">[v3]</span><br>Cámaras: sonido</td><td>¿Grabas sonido? Solo se admite si hay riesgos relevantes para la seguridad y con proporcionalidad e intervención mínima.</td><td><span class="ej">No</span></td></tr><tr><td><span class="campo">[v4]</span><br>Cámaras: plazo</td><td>¿Conservas las imágenes más de un mes, salvo que se necesiten para acreditar un acto contra personas, bienes o instalaciones?</td><td><span class="ej">No aplica</span></td></tr><tr><td><span class="campo">[v5]</span><br>Cámaras: combinación con biometría</td><td>¿Combinas cámaras con reconocimiento facial o huella para controlar el acceso?</td><td><span class="ej">No</span></td></tr><tr><td><span class="campo">[puntos_si]</span><br>Número de criterios en Sí</td><td>Cuenta los criterios del 1 al 11 respondidos con Sí.</td><td><span class="ej">0</span></td></tr><tr><td><span class="campo">[puntos_dudoso]</span><br>Número de criterios dudosos</td><td>Cuenta los criterios respondidos con Dudoso.</td><td><span class="ej">3</span></td></tr><tr><td><span class="campo">[decision]</span><br>Decisión</td><td>Hacer EIPD, no hacerla o hacerla por prudencia, con una frase de motivo.</td><td><span class="ej">Hacer una evaluación de impacto sencilla con el esquema de la parte F, porque tres criterios siguen dudosos y la comprobación de zona afecta a todas las personas que fichan con el móvil. Si el delegado concluye que no es obligatoria, se guarda esa conclusión y su motivo</span></td></tr><tr><td><span class="campo">[fecha_revision]</span><br>Próxima revisión</td><td>Fecha o hecho que obliga a repetir el análisis.</td><td><span class="ej">2027-07-05 o antes si cambia la configuración</span></td></tr></tbody></table></div></div>
+<h2>Modelo</h2>
+<h3>Parte A. Datos del análisis</h3>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsable</td>
+<td><span class="campo">[empresa_nombre]</span></td>
+</tr>
+<tr>
+<td>Tratamiento analizado</td>
+<td><span class="campo">[tratamiento]</span></td>
+</tr>
+<tr>
+<td>Personas afectadas</td>
+<td><span class="campo">[n_personas]</span></td>
+</tr>
+<tr>
+<td>Fecha</td>
+<td><span class="campo">[fecha_analisis]</span></td>
+</tr>
+<tr>
+<td>Persona que lo hace</td>
+<td><span class="campo">[responsable_analisis]</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Parte B. Los once criterios de la lista de la AEPD</h3>
+<p>Marca Sí, No o Dudoso y escribe una frase de motivo.</p>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Criterio de la AEPD (resumen)</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Perfilado o valoración de personas, incluidos desempeño en el trabajo, personalidad y comportamiento</td>
+<td><span class="campo">[c1]</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Decisiones automatizadas o que contribuyen en gran medida a ellas</td>
+<td><span class="campo">[c2]</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Observación, monitorización, supervisión, geolocalización o control sistemático y exhaustivo</td>
+<td><span class="campo">[c3]</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Categorías especiales de datos (artículo 9), condenas o infracciones penales o situación financiera</td>
+<td><span class="campo">[c4]</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Datos biométricos para identificar de manera única</td>
+<td><span class="campo">[c5]</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Datos genéticos para cualquier fin</td>
+<td><span class="campo">[c6]</span></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Datos a gran escala</td>
+<td><span class="campo">[c7]</span></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Asociación, combinación o enlace de bases de datos de tratamientos con fines o responsables distintos</td>
+<td><span class="campo">[c8]</span></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Datos de personas vulnerables o en riesgo de exclusión, incluidos menores de 14 años y personas con discapacidad</td>
+<td><span class="campo">[c9]</span></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Nuevas tecnologías o uso innovador de tecnologías consolidadas</td>
+<td><span class="campo">[c10]</span></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Tratamientos que impiden ejercer derechos, usar un servicio o ejecutar un contrato</td>
+<td><span class="campo">[c11]</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cómo leer el resultado. Dos o más criterios marcados exigen en la mayoría de los casos una evaluación de impacto, salvo que el tratamiento figure en la lista de tratamientos que no la requieren <span class="marca mv">V</span><span class="det">AEPD, lista del art. 35.4</span>. Un criterio dudoso cuenta como marcado hasta que lo resuelvas con tu delegado de protección de datos o tu asesoría.</p>
+<p>Criterios en Sí: <span class="campo">[puntos_si]</span>. Criterios dudosos: <span class="campo">[puntos_dudoso]</span>.</p>
+<h3>Parte C. Preguntas de la AEPD sobre geolocalización en el trabajo</h3>
+<p>Basadas en la guía de la AEPD sobre protección de datos en las relaciones laborales, apartado 4, y en el artículo 90 de la LOPDGDD. Responde cada una con Sí o No y una frase. Un No en la información previa, la proporcionalidad o los medios personales indica que debes corregir antes de seguir.</p>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Pregunta</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>¿La finalidad es el registro horario (hora de inicio y fin) y no verificar la ubicación de la persona en cada momento?</td>
+<td><span class="campo">[g1]</span></td>
+</tr>
+<tr>
+<td>G2</td>
+<td>¿Has informado previamente, de forma expresa, clara e inequívoca, a las personas y a sus representantes de la existencia y las características del dispositivo y de sus derechos de acceso, rectificación, limitación y supresión?</td>
+<td><span class="campo">[g2]</span></td>
+</tr>
+<tr>
+<td>G3</td>
+<td>¿Has valorado si hay medios menos invasivos para lograr la misma finalidad (proporcionalidad)?</td>
+<td><span class="campo">[g3]</span></td>
+</tr>
+<tr>
+<td>G4</td>
+<td>¿Queda garantizado que no se pide la posición fuera del tiempo de trabajo y que no hay observación continua?</td>
+<td><span class="campo">[g4]</span></td>
+</tr>
+<tr>
+<td>G5</td>
+<td>¿Evitas obligar a la persona a aportar medios personales, como su móvil, para la geolocalización?</td>
+<td><span class="campo">[g5]</span></td>
+</tr>
+<tr>
+<td>G6</td>
+<td>¿Tu base jurídica es el contrato y las facultades de control del empleador y no el consentimiento?</td>
+<td><span class="campo">[g6]</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Recuerda que, si la tecnología es nueva o desconocida para tu empresa, la AEPD indica que debe hacerse una evaluación de impacto antes de implantarla y valorar después si cumple los principios de proporcionalidad y subsidiariedad <span class="marca mv">V</span><span class="det">AEPD, apdo. 4</span>.</p>
+<h3>Parte D. Preguntas de la AEPD sobre videovigilancia en el trabajo</h3>
+<p>Basadas en el artículo 89 de la LOPDGDD, en la guía de relaciones laborales y en la guía de videocámaras de la AEPD. OpskrOn no usa cámaras de vigilancia. Responde solo si tu empresa las tiene.</p>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Pregunta</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>¿Has informado previamente, de forma expresa, clara y concisa, a las personas y a sus representantes del uso de cámaras con fines de control laboral?</td>
+<td><span class="campo">[v1]</span></td>
+</tr>
+<tr>
+<td>V2</td>
+<td>¿Hay cámaras o grabación de sonidos en vestuarios, aseos, comedores o zonas de descanso?</td>
+<td><span class="campo">[v2]</span></td>
+</tr>
+<tr>
+<td>V3</td>
+<td>¿Grabas sonidos? Solo se admiten si son relevantes los riesgos para las instalaciones, bienes y personas, con proporcionalidad e intervención mínima.</td>
+<td><span class="campo">[v3]</span></td>
+</tr>
+<tr>
+<td>V4</td>
+<td>¿Conservas las imágenes más de un mes, salvo que debas conservarlas para acreditar actos contra personas, bienes o instalaciones?</td>
+<td><span class="campo">[v4]</span></td>
+</tr>
+<tr>
+<td>V5</td>
+<td>¿Combinas las cámaras con reconocimiento facial o huella para controlar el acceso?</td>
+<td><span class="campo">[v5]</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>La guía de videocámaras indica que podría ser necesaria una evaluación de impacto cuando la videovigilancia se complementa con reconocimiento facial o huella dactilar <span class="marca mv">V</span><span class="det">AEPD, guía de videocámaras, apdo. 2.3.5</span>.</p>
+<h3>Parte E. Decisión</h3>
+<p>Decisión: <span class="campo">[decision]</span>.</p>
+<p>Próxima revisión: <span class="campo">[fecha_revision]</span>.</p>
+<p>Firma de la persona responsable y, si existe, informe del delegado de protección de datos.</p>
+<h3>Parte F. Esquema mínimo si la evaluación es necesaria</h3>
+<p>El artículo 35.7 del RGPD fija el contenido mínimo. Úsalo como índice y desarróllalo con tu delegado de protección de datos y tu asesoría.</p>
+<ol>
+<li>Descripción sistemática del tratamiento y de sus fines, con el interés legítimo si lo invocas. Incluye qué datos, de quién, con qué herramienta, qué configuración (métodos de fichaje, comprobación de lugar, foto, firma) y quién accede.</li>
+<li>Necesidad y proporcionalidad respecto de la finalidad. Explica por qué el sistema elegido es el menos invasivo que cumple el registro de jornada y qué alternativas has descartado.</li>
+<li>Riesgos para los derechos y libertades de las personas: acceso indebido, uso para fines distintos, control excesivo, errores en el registro, pérdida de datos y rechazos automáticos injustos.</li>
+<li>Medidas para afrontar los riesgos: garantías, seguridad y mecanismos que demuestren el cumplimiento, como el contrato de encargo, la información previa, la consulta a la representación y la política de conservación.</li>
+<li>Opinión de las personas afectadas o de sus representantes cuando proceda <span class="marca mv">V</span><span class="det">art. 35.9 RGPD</span>.</li>
+<li>Revisión cuando cambie el riesgo <span class="marca mv">V</span><span class="det">art. 35.11 RGPD</span>.</li>
+</ol>
+<h2>Ejemplo rellenado</h2>
+<p>Datos ficticios para entender el modelo. No son una recomendación ni una conclusión para tu caso.</p>
+<h3>Parte A. Datos del análisis</h3>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsable</td>
+<td><span class="ej">Limpiezas Aurora S.L.</span></td>
+</tr>
+<tr>
+<td>Tratamiento analizado</td>
+<td><span class="ej">Control horario con la aplicación móvil, tableta del centro y placa NFC; comprobación de lugar en modo aviso; foto opcional del lugar de trabajo</span></td>
+</tr>
+<tr>
+<td>Personas afectadas</td>
+<td><span class="ej">42 personas en 6 centros</span></td>
+</tr>
+<tr>
+<td>Fecha</td>
+<td><span class="ej">2027-01-05</span></td>
+</tr>
+<tr>
+<td>Persona que lo hace</td>
+<td><span class="ej">Marta Ejemplo, dirección de recursos humanos</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Parte B. Los once criterios de la lista de la AEPD</h3>
+<p>Marca Sí, No o Dudoso y escribe una frase de motivo.</p>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Criterio de la AEPD (resumen)</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Perfilado o valoración de personas, incluidos desempeño en el trabajo, personalidad y comportamiento</td>
+<td><span class="ej">No: el sistema no valora ni puntúa a nadie</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Decisiones automatizadas o que contribuyen en gran medida a ellas</td>
+<td><span class="ej">Dudoso: en modo aviso el sistema marca fichajes para revisión, pero no decide; en modo exigir rechazaría un fichaje fuera de zona</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Observación, monitorización, supervisión, geolocalización o control sistemático y exhaustivo</td>
+<td><span class="ej">Dudoso: hay un control del lugar solo al instante de fichar, sin seguimiento continuo</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Categorías especiales de datos (artículo 9), condenas o infracciones penales o situación financiera</td>
+<td><span class="ej">No: no se cargan datos de salud ni se trata ningún dato de esas categorías</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Datos biométricos para identificar de manera única</td>
+<td><span class="ej">No: no hay huella, rostro ni voz</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Datos genéticos para cualquier fin</td>
+<td><span class="ej">No</span></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Datos a gran escala</td>
+<td><span class="ej">No: 42 personas en una provincia</span></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Asociación, combinación o enlace de bases de datos de tratamientos con fines o responsables distintos</td>
+<td><span class="ej">No</span></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Datos de personas vulnerables o en riesgo de exclusión, incluidos menores de 14 años y personas con discapacidad</td>
+<td><span class="ej">No</span></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Nuevas tecnologías o uso innovador de tecnologías consolidadas</td>
+<td><span class="ej">Dudoso: la herramienta es nueva para la empresa</span></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Tratamientos que impiden ejercer derechos, usar un servicio o ejecutar un contrato</td>
+<td><span class="ej">No</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cómo leer el resultado. Dos o más criterios marcados exigen en la mayoría de los casos una evaluación de impacto, salvo que el tratamiento figure en la lista de tratamientos que no la requieren <span class="marca mv">V</span><span class="det">AEPD, lista del art. 35.4</span>. Un criterio dudoso cuenta como marcado hasta que lo resuelvas con tu delegado de protección de datos o tu asesoría.</p>
+<p>Criterios en Sí: <span class="ej">0</span>. Criterios dudosos: <span class="ej">3</span>.</p>
+<h3>Parte C. Preguntas de la AEPD sobre geolocalización en el trabajo</h3>
+<p>Basadas en la guía de la AEPD sobre protección de datos en las relaciones laborales, apartado 4, y en el artículo 90 de la LOPDGDD. Responde cada una con Sí o No y una frase. Un No en la información previa, la proporcionalidad o los medios personales indica que debes corregir antes de seguir.</p>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Pregunta</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>¿La finalidad es el registro horario (hora de inicio y fin) y no verificar la ubicación de la persona en cada momento?</td>
+<td><span class="ej">Sí: solo se comprueba la zona al fichar</span></td>
+</tr>
+<tr>
+<td>G2</td>
+<td>¿Has informado previamente, de forma expresa, clara e inequívoca, a las personas y a sus representantes de la existencia y las características del dispositivo y de sus derechos de acceso, rectificación, limitación y supresión?</td>
+<td><span class="ej">Sí, con la capa corta y completa y la comunicación a la representación</span></td>
+</tr>
+<tr>
+<td>G3</td>
+<td>¿Has valorado si hay medios menos invasivos para lograr la misma finalidad (proporcionalidad)?</td>
+<td><span class="ej">Se ofrece la tableta del centro sin comprobación de lugar a quien no use el móvil</span></td>
+</tr>
+<tr>
+<td>G4</td>
+<td>¿Queda garantizado que no se pide la posición fuera del tiempo de trabajo y que no hay observación continua?</td>
+<td><span class="ej">Sí: la aplicación solo pide la posición en el instante de fichar</span></td>
+</tr>
+<tr>
+<td>G5</td>
+<td>¿Evitas obligar a la persona a aportar medios personales, como su móvil, para la geolocalización?</td>
+<td><span class="ej">No: hay alternativa sin móvil personal</span></td>
+</tr>
+<tr>
+<td>G6</td>
+<td>¿Tu base jurídica es el contrato y las facultades de control del empleador y no el consentimiento?</td>
+<td><span class="ej">Sí</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Recuerda que, si la tecnología es nueva o desconocida para tu empresa, la AEPD indica que debe hacerse una evaluación de impacto antes de implantarla y valorar después si cumple los principios de proporcionalidad y subsidiariedad <span class="marca mv">V</span><span class="det">AEPD, apdo. 4</span>.</p>
+<h3>Parte D. Preguntas de la AEPD sobre videovigilancia en el trabajo</h3>
+<p>Basadas en el artículo 89 de la LOPDGDD, en la guía de relaciones laborales y en la guía de videocámaras de la AEPD. OpskrOn no usa cámaras de vigilancia. Responde solo si tu empresa las tiene.</p>
+<div class="tabla-scroll"><table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Pregunta</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>¿Has informado previamente, de forma expresa, clara y concisa, a las personas y a sus representantes del uso de cámaras con fines de control laboral?</td>
+<td><span class="ej">No hay cámaras con finalidad de control laboral</span></td>
+</tr>
+<tr>
+<td>V2</td>
+<td>¿Hay cámaras o grabación de sonidos en vestuarios, aseos, comedores o zonas de descanso?</td>
+<td><span class="ej">No</span></td>
+</tr>
+<tr>
+<td>V3</td>
+<td>¿Grabas sonidos? Solo se admiten si son relevantes los riesgos para las instalaciones, bienes y personas, con proporcionalidad e intervención mínima.</td>
+<td><span class="ej">No</span></td>
+</tr>
+<tr>
+<td>V4</td>
+<td>¿Conservas las imágenes más de un mes, salvo que debas conservarlas para acreditar actos contra personas, bienes o instalaciones?</td>
+<td><span class="ej">No aplica</span></td>
+</tr>
+<tr>
+<td>V5</td>
+<td>¿Combinas las cámaras con reconocimiento facial o huella para controlar el acceso?</td>
+<td><span class="ej">No</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>La guía de videocámaras indica que podría ser necesaria una evaluación de impacto cuando la videovigilancia se complementa con reconocimiento facial o huella dactilar <span class="marca mv">V</span><span class="det">AEPD, guía de videocámaras, apdo. 2.3.5</span>.</p>
+<h3>Parte E. Decisión</h3>
+<p>Decisión: <span class="ej">Hacer una evaluación de impacto sencilla con el esquema de la parte F, porque tres criterios siguen dudosos y la comprobación de zona afecta a todas las personas que fichan con el móvil. Si el delegado concluye que no es obligatoria, se guarda esa conclusión y su motivo</span>.</p>
+<p>Próxima revisión: <span class="ej">2027-07-05 o antes si cambia la configuración</span>.</p>
+<p>Firma de la persona responsable y, si existe, informe del delegado de protección de datos.</p>
+<h3>Parte F. Esquema mínimo si la evaluación es necesaria</h3>
+<p>El artículo 35.7 del RGPD fija el contenido mínimo. Úsalo como índice y desarróllalo con tu delegado de protección de datos y tu asesoría.</p>
+<ol>
+<li>Descripción sistemática del tratamiento y de sus fines, con el interés legítimo si lo invocas. Incluye qué datos, de quién, con qué herramienta, qué configuración (métodos de fichaje, comprobación de lugar, foto, firma) y quién accede.</li>
+<li>Necesidad y proporcionalidad respecto de la finalidad. Explica por qué el sistema elegido es el menos invasivo que cumple el registro de jornada y qué alternativas has descartado.</li>
+<li>Riesgos para los derechos y libertades de las personas: acceso indebido, uso para fines distintos, control excesivo, errores en el registro, pérdida de datos y rechazos automáticos injustos.</li>
+<li>Medidas para afrontar los riesgos: garantías, seguridad y mecanismos que demuestren el cumplimiento, como el contrato de encargo, la información previa, la consulta a la representación y la política de conservación.</li>
+<li>Opinión de las personas afectadas o de sus representantes cuando proceda <span class="marca mv">V</span><span class="det">art. 35.9 RGPD</span>.</li>
+<li>Revisión cuando cambie el riesgo <span class="marca mv">V</span><span class="det">art. 35.11 RGPD</span>.</li>
+</ol>
+<div class="recuadros"><section class="caja hace"><h2>Qué hace OpskrOn por ti</h2><ul><li>Configura el tratamiento de modo que muchas respuestas sean favorables: no hay biometría, no hay perfilado ni puntuación de personas, la posición se toma solo al fichar y se descarta, y no hay seguimiento continuo <span class="marca mv">V</span><span class="det">CLAUDE.md y migraciones</span>.</li><li>Te da la ficha técnica de lo que guarda el servicio, que sirve de base para la descripción sistemática del esquema (parte F, punto 1).</li><li>Te da los datos de la seguridad del servicio (anexo II del contrato de encargo) para el punto 4 del esquema.</li><li>Te ayuda a hacer la evaluación como encargada: aporta la información que necesites y asiste en las obligaciones de los artículos 32 a 36 del RGPD <span class="marca mv">V</span><span class="det">art. 28.3.f RGPD</span>.</li></ul></section><section class="caja tuyo"><h2>Qué sigue siendo tuyo</h2><p class="rol">OpskrOn es proveedor de herramientas de trazabilidad: la responsabilidad laboral y de protección de datos de cada empresa es de esa empresa.</p><ul><li>Decidir si necesitas una evaluación de impacto y hacerla. La obligación es del responsable <span class="marca mv">V</span><span class="det">art. 35.1 RGPD</span>.</li><li>Responder con sinceridad según tu configuración real: la herramienta ofrece modos distintos, como avisar o exigir la zona, y tu elección cambia las respuestas.</li><li>Consultar al delegado de protección de datos si lo has designado <span class="marca mv">V</span><span class="det">art. 35.2 RGPD</span>.</li><li>Recabar la opinión de las personas afectadas o de sus representantes cuando proceda <span class="marca mv">V</span><span class="det">art. 35.9 RGPD</span>.</li><li>Repetir el análisis cuando cambies la configuración o el volumen.</li></ul></section></div>
+<h2>Fuentes y marcas</h2>
+<div class="tabla-scroll"><div class="tabla-scroll"><table><thead><tr><th>Fuente</th><th>Qué se leyó</th><th>Marca</th></tr></thead><tbody><tr><td>Reglamento (UE) 2016/679 (RGPD)</td><td>Texto oficial del DOUE L 119, de 4.5.2016, alojado en boe.es (DOUE-L-2016-80807). Leídos, total o parcialmente: arts. 4.12, 5.1, 6.1, 9.1, 12 a 18, 20 a 22, 25, 28, 30, 32 a 35, 37, 44 y 46. No se comprobó la versión consolidada de EUR-Lex ni modificaciones posteriores.</td><td><span class="marca mv">V</span></td></tr><tr><td>Ley Orgánica 3/2018 (LOPDGDD), BOE-A-2018-16673</td><td>Texto consolidado leído en la API de datos abiertos del BOE el 19-12-2026: arts. 11, 12, 13, 28, 29, 31, 32, 33, 87, 88, 89, 90 y 91.</td><td><span class="marca mv">V</span></td></tr><tr><td>AEPD, «Listas de tipos de tratamientos de datos que requieren evaluación de impacto (art. 35.4 RGPD)»</td><td>Lista de once criterios leída en aepd.es el 19-12-2026. La lista de tratamientos que no requieren evaluación (art. 35.5) no se ha leído.</td><td><span class="marca mv">V</span></td></tr><tr><td>AEPD, «La protección de datos en las relaciones laborales» (guía actualizada en diciembre de 2025)</td><td>Leída en aepd.es el 19-12-2026: apartado 8 (registro de jornada), apartado 4 (geolocalización), apartado de videovigilancia y apartado de decisiones automatizadas. Cita sentencias y dictámenes del Grupo del Artículo 29 que no se han leído por separado <span class="marca mr">R</span>.</td><td><span class="marca mv">V</span></td></tr><tr><td>AEPD, «Guía sobre el uso de videocámaras para seguridad y otras finalidades» (febrero de 2025)</td><td>Leídos los apartados 2.3.5 (evaluación de impacto) y 4.1 el 19-12-2026.</td><td><span class="marca mv">V</span></td></tr><tr><td>Repositorio de OpskrOn: migraciones SQL de supabase/migrations, CLAUDE.md y documentos de docs/</td><td>Lo que dicen los textos sobre el funcionamiento del producto se leyó en esas migraciones y documentos el 19-12-2026. Describe el diseño y el código, no un despliegue probado. Confírmalo con OpskrOn para la versión que contrates.</td><td><span class="marca mv">V</span></td></tr></tbody></table></div></div>
+<h2>Dudas para tu abogado</h2><p>Puntos que este modelo no resuelve y que conviene consultar con una persona profesional del derecho.</p><ul><li>Quién hace la evaluación cuando la herramienta es de un proveedor: el cliente, el proveedor o ambos, y si basta una plantilla común.</li><li>Si la comprobación de zona al fichar es observación o geolocalización sistemática y exhaustiva a efectos del criterio 3 de la AEPD.</li><li>Si el nivel de garantía del fichaje y la cola de revisión del supervisor cuentan como decisión automatizada (criterio 2) o perfilado (criterio 1).</li><li>Si la foto de evidencia al fichar, cuando muestra a una persona, convierte el tratamiento en más intrusivo y qué base y plazo la sostienen.</li></ul>
+</main>
+</body>
+</html>

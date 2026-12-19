@@ -1,0 +1,237 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Plan de verificación y mapa de escalamiento</title><style>
+@page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #12262B; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; margin: 0; page-break-after: avoid; }
+h1 { font-size: 22pt; color: #0B7A6F; margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #0B7A6F; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #0B7A6F; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+a { color: #0B7A6F; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }
+th, td { border: 0.6pt solid #9FB2B5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #EAF0F0; font-weight: 700; }
+tr { page-break-inside: avoid; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; background: #EAF0F0; padding: 0 2pt; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #B23F0C; background: #FBE7DA; }
+.part { page-break-before: always; }
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .top { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #44595E; }
+.cover h1 { font-size: 34pt; color: #12262B; margin: 8pt 0 6pt; }
+.cover .sub { font-size: 14pt; color: #2C4348; max-width: 150mm; }
+.cover img { width: 100%; height: 90mm; object-fit: cover; border-radius: 4pt; }
+.cover .meta { font-size: 9pt; color: #44595E; border-top: 1pt solid #CBD8D9; padding-top: 6pt; }
+.toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; counter-reset: p; }
+.toc li { font-size: 11pt; padding: 5pt 0; border-bottom: 0.6pt solid #CBD8D9; }
+.toc li span { color: #44595E; font-size: 9pt; display: block; }
+.fig { margin: 8pt 0 10pt; page-break-inside: avoid; }
+.fig img { width: 100%; height: auto; border-radius: 3pt; display: block; }
+.fig.dg svg { width: 100%; height: auto; border: 0.6pt solid #CBD8D9; border-radius: 3pt; background: #fff; }
+.fig figcaption { font-size: 8pt; color: #44595E; margin-top: 3pt; }
+.fig .ia { font-style: italic; }
+.b { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 0 3pt; border-radius: 2pt; vertical-align: 1pt; border: 0.6pt solid; }
+.b.v { color: #0B7A6F; border-color: #0B7A6F; }
+.b.r { color: #9A5B00; border-color: #9A5B00; }
+.b.nv { color: #B23F0C; border-color: #B23F0C; }
+.b.pd { color: #2455B8; border-color: #2455B8; font-size: 6.5pt; }
+.legend { font-size: 8.5pt; border: 0.6pt solid #CBD8D9; padding: 6pt 8pt; margin: 8pt 0; background: #F6F9F9; }
+.note { font-size: 8.5pt; color: #44595E; }
+.sheet { page-break-before: always; }
+.id { white-space: nowrap; }
+td.id, td:first-child code { white-space: nowrap; }
+</style></head><body><section><p class="note">OpskrOn</p><h1>Plan de verificación y mapa de escalamiento</h1>
+<p>Versión 0.1, borrador para revisión, 24 de noviembre de 2026. Quedan fuera nómina, finanzas y contabilidad. Marcas: <span class="b v">V</span> leído en fuente, <span class="b r">R</span> secundaria, <span class="b nv">NV</span> sin verificar o propuesta. Las pruebas de validación salen del informe de auditoría de mercado, sin sus partes financieras.</p>
+<h2>1. Dónde estamos, sin adornos</h2>
+<p>Hay un diseño amplio y cuidado, y no hay nada más. Es como tener los planos de una torre y ningún cimiento. Eso no es un fracaso, es el punto de partida normal de un producto de campo, pero el riesgo real aparece si se siguen añadiendo plantas en papel antes de comprobar el terreno.</p>
+<table>
+<thead>
+<tr>
+<th>Está sólido</th>
+<th>No existe todavía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diseño de seis líneas y ocho modelos de captura</td>
+<td>Una sola línea de código</td>
+</tr>
+<tr>
+<td>Seguridad pensada por capas y límites declarados</td>
+<td>Un solo cliente de pago ni un piloto</td>
+</tr>
+<tr>
+<td>Mapa legal y de normas, con lo que hay que revisar</td>
+<td>Entidad jurídica, contratos y marca despejada</td>
+</tr>
+<tr>
+<td>Chip NTAG 424 DNA reverificado contra NXP <span class="b v">V</span></td>
+<td>Ninguna de las 563 pruebas ejecutada</td>
+</tr>
+<tr>
+<td>Catálogo de lo que ya existe para no reinventar</td>
+<td>Una persona con perfil técnico que apruebe lo crítico</td>
+</tr>
+</tbody>
+</table>
+<h2>2. La idea: construir por plantas, con una rebanada completa</h2>
+<p>No se trata de hacer algo mínimo ni de prometer. Se trata de <strong>estrechar el alcance y no la calidad</strong>. La primera rebanada es una línea, un tipo de cliente y un modelo de captura, terminada de punta a punta, segura y probada.</p>
+<ul>
+<li><strong>Sector:</strong> el de los clientes que ya piden esto al propietario, que debemos confirmar. Si no hay otro, la limpieza con muchos centros pequeños, que es el primer caso de validación acordado.</li>
+<li><strong>Línea:</strong> L1 Presencia y jornada, con L2 Rondas solo si lo piden los clientes reales.</li>
+<li><strong>Captura:</strong> placa NFC con móvil Android, el modelo C, que ya tiene paquete completo.</li>
+<li><strong>Dentro:</strong> aislamiento entre clientes, libro de eventos íntegro, dispositivos registrados, funcionamiento sin red e informe de presencia con su nivel de garantía.</li>
+<li><strong>Fuera por ahora:</strong> L3 a L6, los otros modelos de captura, hardware a medida, otros sectores y otros países.</li>
+</ul>
+<h2>3. Verificar antes de construir (de cuatro a seis semanas)</h2>
+<p>Lo que más reduce el riesgo es hablar con quien compra y probar con las manos. Las hipótesis, de las más baratas a las menos:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hipótesis</th>
+<th>Prueba más barata</th>
+<th>Señal de que sigue en pie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>Existe un dolor real de prueba de presencia o de trabajo</td>
+<td>Conversar con los clientes que ya se lo piden al propietario y con otros del mismo tipo, preguntando por casos concretos del último año, no por intención</td>
+<td>Casos concretos con consecuencia real, no opiniones</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>El cliente final o el pliego lo exige</td>
+<td>Revisar licitaciones y pliegos del sector buscando control de presencia o de ronda</td>
+<td>Una proporción relevante lo exige o lo puntúa</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>Sabemos quién compra</td>
+<td>Preguntar quién firmó y quién paga el sistema actual de fichaje o de partes</td>
+<td>Un patrón claro</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>Los sistemas actuales no cubren el caso</td>
+<td>Pedir fichas y demostraciones como cliente a los sistemas que ya usan, y anotar los huecos</td>
+<td>Huecos documentados que el cliente reconoce</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>El NFC con móvil propio es aceptable</td>
+<td>Probar con unos diez trabajadores y etiquetas baratas, midiendo cuántos usan Android y cuántos lo aceptan</td>
+<td>Mayoría Android y aceptación</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>Se instala en poco tiempo</td>
+<td>Instalar unos diez centros de una persona de confianza y cronometrar</td>
+<td>Instalación sencilla sin visita técnica en la mayoría</td>
+</tr>
+<tr>
+<td>V7</td>
+<td>La evidencia pesa ante terceros</td>
+<td>Consultar con abogados laborales si un informe con nivel de garantía cambia el peso probatorio</td>
+<td>Opinión escrita favorable o matizada</td>
+</tr>
+</tbody>
+</table>
+<p>Quién hace qué: el propietario habla con la gente y observa el campo, que es lo que nadie más puede hacer. Los agentes preparan guiones, formularios y la comparativa de sistemas. Los especialistas externos opinan sobre lo legal.</p>
+<p><strong>Qué cambiaría el plan</strong> (criterios de parada, a calibrar): si casi nadie pierde nada hoy por falta de prueba, si la mayoría de los trabajadores usa iPhone y no acepta otra cosa, si el comprador real resulta ser otro y no tenemos acceso a él, o si los sistemas actuales ya cubren lo esencial con un coste que nadie quiere cambiar.</p>
+<h2>4. Mapa de escalamiento por etapas</h2>
+<p>Cada etapa se abre solo cuando se cumple la puerta de la anterior. Los umbrales están por definir con los datos de la verificación.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Qué se hace</th>
+<th>Puerta para entrar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0 Verificación</td>
+<td>V1 a V7 y decisiones de empresa y marca</td>
+<td>Ahora</td>
+</tr>
+<tr>
+<td>E1 Rebanada completa</td>
+<td>Núcleo, libro, L1 con modelo C en Android, panel mínimo. Piloto con tres a cinco clientes controlados y datos reales solo con consentimiento</td>
+<td>V1 a V5 favorables, persona técnica que apruebe, entidad y contratos mínimos, plan de la base de datos aprobado</td>
+</tr>
+<tr>
+<td>E2 Profundizar</td>
+<td>L2 Rondas, informe para el cliente final, iPhone con contenedor nativo o terminales para quien no use móvil, modelos D y H</td>
+<td>Los pilotos de E1 usan el producto cada semana y piden esto</td>
+</tr>
+<tr>
+<td>E3 Más líneas</td>
+<td>L3, L4 y L5, en el orden que pida la demanda real</td>
+<td>Clientes de E2 que renuevan y piden la siguiente línea</td>
+</tr>
+<tr>
+<td>E4 Más sectores</td>
+<td>Sectores clasificados como simples o complejos del mapa de 55, empezando por los que ya piden. Sectores muy regulados, como ascensores, solo con un socio del sector</td>
+<td>Una receta de implantación repetible y soporte que no se desborda</td>
+</tr>
+<tr>
+<td>E5 Madurez</td>
+<td>Segundo país, certificaciones de seguridad, hardware como servicio, L6 con su puerta de activación</td>
+<td>Operación estable, revisión legal por país, pentest externo y seguro</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Propuesta pendiente de aprobación del propietario.</strong> El estudio del panorama competitivo (24 de noviembre de 2026) observa que el libro verificable por terceros solo se sostiene con un sellado externo de tiempo, y que la hoja de ruta técnica de la descripción ampliada deja el sellado y el contenedor nativo en la fase 4. Se propone adelantar un sellado básico de tiempo del libro a E1 o E2, y confirmar el contenedor nativo para iPhone en E2, donde este plan ya lo sitúa. Es una propuesta y no una decisión tomada: hasta que el propietario la apruebe, no cambia ninguna hoja de ruta, y la descripción ampliada (sección 14.2) y el plan de negocio la recogen con la misma reserva.</p>
+<h2>5. Los cinco ejes de crecimiento</h2>
+<table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Cómo se amplía</th>
+<th>Señal que lo activa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Líneas</td>
+<td>L1, luego L2, L3, L4 y L5, y L6 al final</td>
+<td>Un cliente real pide la siguiente y la usa</td>
+</tr>
+<tr>
+<td>Sectores</td>
+<td>Del primer sector a los vecinos con la misma operación</td>
+<td>Casos repetidos y una plantilla que funciona</td>
+</tr>
+<tr>
+<td>Captura y hardware</td>
+<td>Del modelo C a D, H y los demás</td>
+<td>Trabajadores sin móvil o con iPhone</td>
+</tr>
+<tr>
+<td>Países</td>
+<td>España, luego otros países de Europa y América con variantes</td>
+<td>Un cliente con operación fuera y revisión legal local</td>
+</tr>
+<tr>
+<td>Madurez</td>
+<td>Pruebas, seguridad, certificaciones, equipo</td>
+<td>Cada puerta de E1 a E5</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Qué no se hace ahora</h2>
+<p>Las líneas L3 a L6, los otros siete modelos de captura, los ascensores y sectores muy regulados, las imágenes nuevas, la identidad definitiva y cualquier promesa comercial de funciones que no existen.</p>
+<h2>7. Qué necesito del propietario</h2>
+<ol>
+<li><strong>Los clientes que ya piden esto:</strong> de qué sector son, cuántos centros y trabajadores tienen y qué pidieron con sus palabras. Es lo que más cambia todo.</li>
+<li><strong>Cinco a diez conversaciones</strong> con personas que compran o usan el sistema actual, con las preguntas de descubrimiento del marco de dimensiones, apartado 6.</li>
+<li><strong>Un móvil Android con NFC y unas etiquetas</strong> para la prueba física V5, y una persona de confianza donde probar V6.</li>
+</ol>
+<h2>8. Límites de este plan</h2>
+<p>Es un borrador sin datos reales: ningún umbral está calibrado y la verificación todavía no ha empezado. La demanda de los clientes del propietario es cualitativa. Las normas y los plazos que se citan en otros documentos deben revisarlos un abogado.</p></section></body></html>
