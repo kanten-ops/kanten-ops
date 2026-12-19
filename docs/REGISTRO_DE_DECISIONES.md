@@ -815,3 +815,7 @@ Se ampliaron, por petición aprobada del propietario, los servidores de bancos d
 
 **D-101. Las funciones de trabajo periódico usan el día de la zona de la sede, no la fecha UTC** (19-12-2026) [V, migración `20270115000100_fecha_madrid.sql`; ocho funciones; reproducido con reloj fijo a las 23:30 UTC]. Se corrigieron además 39 políticas que llamaban a `auth.uid()` sin envolver (aviso 0003 del asesor). La suite completa exige un reloj entre el 10-11-2026 y el 14-01-2027 y deja de ser válida con fechas fijas a partir del 15-01-2027: hay que pasar esas pruebas a fechas relativas.
 
+
+**D-102. Escritura de la marca y roles externos (19-12-2026).** La marca se escribe OpskrOn en todo texto, código y logotipo, con la lectura Ops (aviso), kr (crónica, bitácora) y On (en marcha). Los roles externos que se pueden invitar no se fijan por preferencia: los decide la lógica del producto y del plan, de modo que el administrador que paga invita y cada rol existe solo si el módulo que lo usa está activo en su plan. Razón: el propietario delegó esta decisión en la lógica del servicio el 19-12-2026.
+
+**D-103. Orden de las acciones en el sitio (19-12-2026).** La acción principal del sitio es empezar y probar con datos de ejemplo; hablar con una persona es secundaria. Hasta que el alta esté desplegada en `app.opskron.com`, el sitio publicado no puede prometer «Empezar gratis» como si funcionara. La oferta de fichaje con NFC se mantiene rotulada «en desarrollo» mientras no se pruebe con placas y lectores reales.
