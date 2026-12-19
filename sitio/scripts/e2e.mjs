@@ -139,7 +139,7 @@ try {
       if (info.canonica || Object.keys(info.og).length) fallo(`${ruta}: el prototipo privado no debe llevar canónica ni Open Graph`);
     }
     const minusculas = info.texto.toLowerCase();
-    if (CON_MAQUETA.includes(ruta) && !minusculas.includes("maqueta interactiva")) fallo(`${ruta}: falta el rótulo «Maqueta interactiva»`);
+    if (CON_MAQUETA.includes(ruta) && !minusculas.includes("demo interactiva")) fallo(`${ruta}: falta el rótulo «Demo interactiva»`);
     if (ruta === "/es/precios/" && (!minusculas.includes("sin iva") || !minusculas.includes("1,49") || !minusculas.includes("3,20") || !minusculas.includes("5,20") || !minusculas.includes("hasta 5 trabajadores"))) fallo(`${ruta}: faltan los precios aprobados o la nota «sin IVA»`);
     if (ruta === "/es/comparativa/" && !/consultado el 17 de diciembre de 2026/i.test(info.texto)) fallo(`${ruta}: la comparativa no indica la fecha de consulta`);
     if (info.mailtos) fallo(`${ruta}: hay enlaces mailto: antes de enviar el formulario`);
@@ -254,7 +254,7 @@ try {
   await pm.locator(".interruptor").click();
   const recibo3 = await pm.locator(".recibo").innerText();
   if (!/enviado a las \d\d:\d\d/.test(recibo3)) fallo(`al volver la red el recibo debería indicar el envío: ${recibo3}`);
-  if (!(await pm.locator(".rotulo-maqueta").first().innerText()).toLowerCase().includes("maqueta interactiva")) fallo("falta el rótulo «Maqueta interactiva»");
+  if (!(await pm.locator(".rotulo-maqueta").first().innerText()).toLowerCase().includes("demo interactiva")) fallo("falta el rótulo «Demo interactiva»");
   ok("maqueta: entrada → salida, sin red → pendiente, vuelve la red → enviado, código corto y rótulo");
   await pm.close();
 

@@ -10,9 +10,9 @@
     "ctaSecundaria": "Ver precios",
     "acceder": "Acceder",
     "accederHref": "https://app.opskron.com",
-    "maqueta": "Maqueta interactiva",
-    "datosFicticios": "Datos ficticios",
-    "capturaReal": "Captura de la aplicación con datos ficticios",
+    "maqueta": "Demo interactiva",
+    "datosFicticios": "Datos de ejemplo",
+    "capturaReal": "Captura de la aplicación con datos de ejemplo",
     "abrirMenu": "Abrir menú",
     "cerrarMenu": "Cerrar menú",
     "menuPrincipal": "Menú principal",
@@ -195,7 +195,7 @@
         ]
       }
     ],
-    "aviso": "Las pantallas de este sitio son capturas de la aplicación con datos ficticios. El cumplimiento laboral y de protección de datos de cada empresa sigue siendo responsabilidad de esa empresa.",
+    "aviso": "Las pantallas de este sitio son capturas de la aplicación con datos de ejemplo. El cumplimiento laboral y de protección de datos de cada empresa sigue siendo responsabilidad de esa empresa.",
     "copia": "© 2026 {titular}",
     "revision": "Última revisión del contenido: 17 de diciembre de 2026."
   },
@@ -347,7 +347,7 @@
     "sinRedTitulo": "Fichar sin cobertura también funciona",
     "sinRedTexto": "En un sótano, un garaje o una nave no siempre hay señal. El fichaje se guarda cifrado en el móvil, con su recibo, y se envía solo cuando vuelve la conexión. Prueba la maqueta: ficha una entrada y activa «Simular sin red».",
     "maqueta": {
-      "rotulo": "Maqueta interactiva con datos ficticios",
+      "rotulo": "Demo interactiva",
       "saludo": "Hola, Lucía (trabajadora ficticia)",
       "sede": "Centro de ejemplo, vestíbulo norte",
       "conRed": "Con red",
@@ -379,7 +379,7 @@
     "sinRedPendiente": "pendiente de envío",
     "sinRedEnviado": "enviado 10:22",
     "sinRedRecibido": "recibido 10:22",
-    "sinRedRotulo": "Ilustración con datos ficticios",
+    "sinRedRotulo": "Ilustración de ejemplo",
     "sinRedPuntos": [
       {
         "punto": "Punto 3",
@@ -403,7 +403,7 @@
     "sinRedResumen": "Tres lecturas enviadas, ninguna duplicada",
     "cadenaTitulo": "Un registro que no se reescribe sin que se note",
     "cadenaTexto": "Cada evento guarda la huella del anterior, calculada en el servidor con SHA-256. Si alguien cambiara un evento antiguo, las huellas posteriores dejarían de coincidir. Pulsa el botón y míralo.",
-    "cadenaRotulo": "Ilustración con datos ficticios",
+    "cadenaRotulo": "Ilustración de ejemplo",
     "cadenaEventos": [
       {
         "tipo": "Entrada",
@@ -1293,10 +1293,10 @@
       "captura": { "titulo": "Cómo se ficha", "etiqueta": "Modelos de captura", "h1": "Cinco formas de fichar, según el sitio donde trabajas", "intro": "No todos los lugares tienen cobertura, ni todas las personas un móvil propio. Elige el modelo que encaja con cada sede y combina varios en la misma cuenta.", "descripcion": "Los cinco modelos de captura de {marca}: móvil personal, quiosco con NFC, exteriores con geocerca, puente de cuadrilla y PDA rugerizada." },
       "servicio": { "titulo": "Servicios", "etiqueta": "Servicios", "h1": "Lo que rodea al producto: instalación, equipos y acceso", "intro": "Cómo empezar, qué equipos usar y de qué maneras se entra a la plataforma, con lo que existe hoy y lo que está en desarrollo, dicho con claridad.", "descripcion": "Instalación, hardware y vías de acceso de {marca}: autoservicio, guiada y completa, kioscos, placas y PDA, plan Gratis y códigos de invitación." }
     },
-    "estadoNota": "Todo lo descrito aquí está construido y probado con recorridos automáticos y datos ficticios. La prueba en teléfonos y lectores reales está en curso, y lo que aún no funciona se rotula «En desarrollo».",
+    "estadoNota": "Todo lo descrito aquí está construido y probado con recorridos automáticos y datos de ejemplo. La prueba en teléfonos y lectores reales está en curso, y lo que aún no funciona se rotula «En desarrollo».",
     "reproducir": "Reproducir el vídeo",
     "pausar": "Pausar el vídeo",
-    "pruebaTexto": "Esta maqueta funciona en tu navegador con datos inventados: ficha, simula que se corta la red y mira cómo el recibo queda pendiente hasta que vuelve la conexión. No se guarda nada.",
+    "pruebaTexto": "Esta demo funciona en tu navegador con datos de ejemplo: ficha, simula que se corta la red y mira cómo el recibo queda pendiente hasta que vuelve la conexión. No se guarda nada.",
     "indice": "En esta página",
     "hechosEtiqueta": "Datos clave",
     "problema": "De dónde se parte",
