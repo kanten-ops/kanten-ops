@@ -349,3 +349,52 @@ El entorno de navegador ya se levanta con un comando, `scripts/entorno-local.sh 
 Construido y verificado el fichaje con placa fija de la sede (el teléfono de cada persona) y con tarjeta personal (la tableta de la sede), con servidor, consola, app, quiosco, cola sin red, simulador de etiquetas y recorrido de navegador. Decisiones D-NFC-01 a D-NFC-08 en `docs/REGISTRO_DE_DECISIONES.md` y nota de descubrimiento en `docs/descubrimiento/NFC_FICHAJE_SDM.md`. Migración `20270120000100_fichaje_nfc.sql` y prueba `supabase/tests/database/27_fichaje_nfc.test.sql`.
 
 Pendiente del equipo: ejecutar la función `supabase/functions/fichaje-nfc` bajo Deno cuando haya entorno (se probó su lógica y no el arranque de Deno); llevar el umbral de salto de contador y la antigüedad máxima de lectura a la política de cada cliente; incluir `scripts/e2e-nfc/recorrido.mjs` en `scripts/verifica-fichaje.sh`. Pendiente del propietario: la herramienta de provisión con lector USB y las etiquetas físicas cuando él lo decida; la decisión de retención de `fich.nfc_retenido` queda para la ronda con el abogado.
+
+## Estado al 19-12-2026 (cierre del día)
+
+Esta sección manda sobre las anteriores cuando se contradicen. Fuentes: `docs/INFORME_A_GERENCIA_19-12-2026.md`, `docs/ESTADO_REAL_19-12-2026.md` y el registro de decisiones hasta D-106. Lo aprendido para trabajar mejor está en `docs/APRENDIZAJES.md`.
+
+**Estado real.** Rama `claude/eager-dijkstra-a4k5is`, último commit `c871970`. OpskrOn es el nombre y el logotipo oficial (O inicial y final en negrita, con los trazos del propietario, D-102). El sitio `opskron.com` está en producción hasta el commit `4fddefb`, con demo propia `/probar` y el orden de acciones «Probar ahora, Empezar gratis, Hablar con una persona» (D-103). Está comiteado, probado y **sin publicar** lo de la tarde: plantillas RGPD, políticas legales completas y calculadora de hardware con precios (D-106). La aplicación (PWA y Android) tiene fichaje con NFC verificado en servidor (D-NFC-01 a 08), nivel de grupo (D-095 a D-098 y D-104), soporte de plataforma (D-100), alta pública y compra con Stripe de pruebas (D-099), RGPD en el acceso y derechos de las personas. Pruebas al cierre según el informe a gerencia: 723 de aplicación (722 pasan, 1 omitida), 6.548 de base de datos, 109 del sitio y recorridos de navegador en verde, todo contra entornos simulados. Construido frente a verificado: según `docs/ESTADO_REAL_19-12-2026.md` unos dos tercios y poco más de un tercio, estimación del equipo sobre el commit `7ebaf21`, anterior a las pruebas de la tarde. APK de depuración de 20,3 MB entregado, nunca probado en un teléfono.
+
+**Qué no se ha comprobado.** Nada en teléfono real (iPhone ni Android), ninguna lectura NFC con lector y etiquetas físicas, la función de borde `fichaje-nfc` bajo Deno, nada contra el servicio alojado de las migraciones nuevas, otros navegadores que Chromium, ni las tiendas de aplicaciones.
+
+**Pendiente en orden de bloqueo.**
+
+1. Aplicar al Supabase alojado (`opskron-ensayo`) las migraciones 20270113 a 20270125 y desplegar las funciones `alta-publica`, `fichaje-nfc` y `cobro` con `OPS_TOS_VERSION` y `STRIPE_PORTAL_CONFIG`; configurar Site URL y SMTP de Auth. Bloquea abrir el alta.
+2. Desplegar la app con el alta en `app.opskron.com` y comprobar el recorrido de compra de extremo a extremo con tarjetas de prueba de Stripe.
+3. Publicar `/es/legal/encargo` y lo comiteado de la tarde, con orden del propietario.
+4. Rellenar el titular del sitio en `sitio/src/datos/entidad.json` (razón social, NIF, domicilio, registro, correo de privacidad; artículo 10 de la LSSI). Depende del propietario y su asesor: la sociedad no existe (D-MARCA-3) y sin ella no se activa el cobro real.
+5. Revisión del abogado con `docs/PREGUNTAS_PARA_ABOGADOS.md`. El informe a gerencia cita `docs/abogado/PAQUETE_PARA_EL_ABOGADO.md`, que no está en este repositorio: hay que subirlo o corregir la referencia.
+6. Pruebas con aparatos y teléfonos reales (NTAG 424 con lector, `NDEFReader` en Android, Deno, iPhone). Las compra el propietario cuando decida.
+7. Confirmar o ajustar los precios de hardware y el prepago de 60 meses, que son propuesta del equipo.
+8. Pasar a fechas relativas las pruebas de base de datos con fechas fijas: la suite deja de valer desde el 15-01-2027 y las de grupo hacia el 10-02-2027.
+9. Aplicar en la base los topes por plan de D-094; hoy solo existe el valor 5 de Gratis.
+10. Migrar a la base visual nueva las unas 91 pantallas restantes y la pantalla de inicio por perfil; completar la campaña de verificación por perfil (superadministrador sin recorrido, dispatcher casi sin él).
+11. Operación: Sentry (SDK sin instalar), notificaciones push, correo transaccional, copias de seguridad comprobadas, rotación de la clave JWT y de las claves de servicio del ensayo antes de cualquier dato real.
+12. Corregir el error de ESLint de `sitio/src/componentes/Asistente.tsx` (setState dentro de un efecto).
+13. Sitio: páginas «Quién responde de qué» y «Estado del servicio», recapturar las capturas con la marca nueva, revisar en móviles y navegadores reales, y las mejoras del estudio Rewire y Cosmic.
+14. Medir el coste real por cuenta en el primer piloto simulado y mantener la hoja de economía unitaria.
+15. Documentación: confirmar si falta D-105 en el registro y actualizar `docs/ALCANCE_COMPLETO.md`, que está desfasado.
+
+**Decisiones del propietario pendientes (dinero y negocio).** Recargar créditos de Firecrawl y comprar o no la plantilla Cosmic (recomendación: no). Qué hacer con el MX de Google para el correo. Titular legal y sociedad. Cuándo comprar hardware. Publicar en producción lo comiteado.
+
+**Mensaje de arranque para la próxima conversación.**
+
+> Eres la dirección del proyecto OpskrOn en `/home/user/kanten-ops`, rama `claude/eager-dijkstra-a4k5is`. Trabaja en español, con frases claras y sin jerga. Lee `CLAUDE.md`, `docs/APRENDIZAJES.md`, la sección «Estado al 19-12-2026 (cierre del día)» de `docs/ESTADO_Y_PENDIENTES.md`, `docs/ESTADO_REAL_19-12-2026.md` y el registro de decisiones desde D-093. Haz `git pull` y `git status` antes de tocar nada. Aplica el modo continuo (D-019 y D-064): decide y registra lo técnico, lo de precio y lo de alcance sin trasladárselo al propietario. Límites que no se cruzan: sin cobros reales, sin datos reales de personas, sin unir a `main` ni publicar sin orden, sin comprar hardware ni decidir qué ofrece el negocio, sin secretos por el chat y sin push forzado. Siguiente paso recomendado: el pendiente 1, llevar las migraciones y las funciones de borde al Supabase de ensayo y comprobar el alta y la compra con Stripe de pruebas, después los puntos 8 y 9. Reparte el trabajo con alcance disjunto por agente, un solo compilador a la vez, y comitea por rutas tras verificar. Termina cada respuesta con lo que sigue pendiente del propietario.
+
+## Estado al 19-12-2026 (ensayo alojado al día con el repositorio)
+
+Decisión D-107. Esta sección manda sobre el pendiente 1 de «cierre del día», que queda resuelto salvo lo que se dice abajo.
+
+**Hecho y verificado [V].** El proyecto `opskron-ensayo` (`dzpgjnicbxcvqwywfngt`, confirmado por nombre; la organización tiene otro proyecto que no se tocó) tiene ya las 40 migraciones del repositorio. Las ocho que faltaban (`20270113` a `20270125`) se aplicaron en orden con `scripts/ensayo/aplicar_con_humo.py`, cada una con su prueba de humo de solo lectura, y todas dieron OK: 311 tablas propias, todas con RLS, 277 políticas, 477 funciones de `api`. Las funciones `alta-publica` y `fichaje-nfc` se desplegaron por primera vez y `cobro` se redesplegó; las trece funciones están activas. Secretos nuevos: `OPS_TOS_VERSION` y `OPS_ENCARGO_VERSION` (valor provisional `borrador-2026-12-19`) y `STRIPE_PORTAL_CONFIG`; `OPS_KEK_SDM` ya existía. En Auth, `site_url` y las redirecciones ya estaban bien y se subió a 6 la longitud del código de correo, que era 8 mientras la pantalla de alta pide seis cifras. Recorrido con cuenta de prueba contra el servicio alojado: alta pública de una empresa ficticia, claims del gancho de Auth, segundo factor, funciones de privacidad, grupo, NFC y cobro, y Checkout de Stripe en modo de prueba (`cs_test_`). `scripts/alta-compra-e2e.sh` pasa sus 57 comprobaciones.
+
+**No comprobado [NV].** El pago con la 4242 en el Checkout alojado desde Chromium sin interfaz (Stripe contestó con un error genérico), y con él que el evento llegue al `cobro-webhook` alojado y encienda módulos: hace falta un pago a mano. El registro de una placa con clave maestra derivada (la empresa de prueba no tiene `placas_nfc`; no hay superadministrador en el ensayo). Correos reales de Auth. Teléfono, lector y etiquetas físicas.
+
+**Pendiente del equipo.**
+* SMTP de Auth sin configurar: `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_admin_email` y `smtp_sender_name` están vacíos y el servicio usa su remitente integrado, que solo escribe a miembros del equipo y con tope bajo (`rate_limit_email_sent = 2`). Depende del buzón `contacto@opskron.com` (o de un proveedor transaccional que decida el propietario), de SPF, DKIM y DMARC en el DNS, y de plantillas de correo en español (el asunto sigue en inglés). Con SMTP hecho, `mailer_autoconfirm` pasa a `false`; hoy es `true` y con eso cualquier correo cuenta como verificado, de modo que el alta no debe abrirse a personas reales todavía.
+* Protección contra contraseñas filtradas desactivada (`auth_leaked_password_protection`): es un ajuste del plan de Supabase, no una migración.
+* Aviso de rendimiento nuevo `multiple_permissive_policies` en `fich.nfc_retenido`, por las políticas de lectura y de soporte; es de diseño y se puede unir en una sola si molesta.
+* Datos de prueba en el ensayo (no se borran): cuenta `ensayo-agente-…@example.com`, empresa `6776b177-39a6-4b4f-bb17-315053ae0f3e`, una solicitud de privacidad y cuatro sesiones de Checkout sin pagar en Stripe de pruebas.
+* Siguen sin rotar la clave de servicio, la secreta y la clave JWT del ensayo.
+
+**Pendiente del propietario.** Pagar con la tarjeta de prueba 4242 4242 4242 4242 en una sesión de Checkout desde `app.opskron.com` (o decidir que se haga con un navegador normal) para ver el webhook alojado; elegir el correo del remitente y crear el buzón.
