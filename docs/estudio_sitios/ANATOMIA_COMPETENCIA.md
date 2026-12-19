@@ -13,9 +13,13 @@ Este documento responde a una crítica concreta del propietario: el sitio actual
 | Bizneo | Mapa en español (89 direcciones) | V |
 | Factorial | Mapa del sitio (254 direcciones) | V |
 | Sesame HR | Índice de 17 mapas y el mapa de páginas (unas 64 direcciones de producto, sector y empresa) | V |
-| Jibble | El mapa del sitio devuelve error 404; no se leyó su estructura | NV |
+| Jibble | La portada completa con sus preguntas frecuentes (el mapa del sitio y la página de precios no se pueden leer: el primero da error 404 y el segundo redirige a la portada) | V |
+| Skello, páginas citadas por el propietario | Preparación de nóminas, firma electrónica, tiempos y ausencias, centro de ayuda (12 colecciones) y registro de novedades de Notion (172 entradas) | V |
+| Bizneo | Página de precios entera con la matriz de funciones por plan | V |
+| Fichap | Mapa del sitio (347 direcciones) y portada completa con su navegación | V |
+| visitpro | La visita compartida que citó el propietario | V |
 
-Quedan sin leer, y se leerán antes de escribir el contenido: las otras cuatro páginas de Skello que citó el propietario (nóminas, firma electrónica, tiempos y ausencias, centro de ayuda), el registro de novedades de Skello en Notion, los precios de Bizneo, Fichap y la visita de visitpro. Además faltan la lista de cincuenta direcciones y las capturas de diseño de sitios que el propietario dice haber entregado, porque no existen en el repositorio.
+Sigue sin leerse la página de planes de Skello, la parte de precios de Jibble y las páginas interiores de Fichap. Además faltan la lista de cincuenta direcciones y las capturas de diseño de sitios que el propietario dice haber entregado, porque no existen en el repositorio.
 
 ## 2. Lo que muestran los mapas del sitio
 
@@ -27,7 +31,7 @@ Quedan sin leer, y se leerán antes de escribir el contenido: las otras cuatro p
 | Factorial | 254 | unas 45 de producto y sector, y 69 fichas de integración con aplicaciones |
 | Sesame HR | unas 64 de producto, más 16 mapas de contenido | módulos, sectores, tamaños, roles, partners, y aparte guías, plantillas descargables, calendarios laborales, diccionario laboral, casos e integraciones |
 
-Tres conclusiones se repiten en todos. Primero, cada función tiene su propia página y su propia dirección, no una sección dentro de otra. Segundo, existen entradas por sector, por tamaño de empresa y por rol, de modo que la misma función se explica desde varios ángulos. Tercero, el contenido que atrae búsquedas (guías, plantillas, calendarios, diccionario, comparativas, integraciones) pesa más en número de páginas que el producto mismo.
+Tres conclusiones se repiten en casi todos. Primero, cada función tiene su propia página y su propia dirección, no una sección dentro de otra; la excepción es Fichap, el competidor más cercano por el tipo de cliente, que condensa su producto en una portada con anclas y gasta sus 347 direcciones sobre todo en artículos de blog y versiones por país. Segundo, existen entradas por sector, por tamaño de empresa y por rol, de modo que la misma función se explica desde varios ángulos. Tercero, el contenido que atrae búsquedas (guías, plantillas, calendarios, diccionario, comparativas, integraciones) pesa más en número de páginas que el producto mismo.
 
 ## 3. Anatomía de las páginas
 
@@ -91,3 +95,37 @@ El archivo único de textos actual (`messages/es.json`, unas mil líneas) no esc
 - Las 200 a 250 páginas necesitan texto que describa con exactitud lo que el producto hace; cada afirmación se contrasta con el código antes de publicarse, y lo que aún no funciona se rotula «en desarrollo» o se omite.
 - Las comparativas exigen leer cada precio y función en la fuente del competidor, con fecha de lectura.
 - No se publica nada nuevo en el dominio sin la orden del propietario.
+
+## 7. Lo leído en la segunda pasada (19-12-2026), con lo que cambia para OpskrOn
+
+### Skello, nóminas, firma electrónica y tiempos y ausencias (V)
+
+La página de nóminas se organiza en tres pasos: completar los datos que faltan, dejar que el sistema calcule las variables y enviar todo a la gestoría con un clic, con informe por organización, centro o empleado y exportación a Excel o CSV. La de firma electrónica tiene tres pasos (enviar, firmar, encontrar), usa Yousign bajo el reglamento eIDAS, deja que la persona firme desde un enlace de correo sin instalar nada, manda recordatorios cada dos días hasta tres veces y conserva el documento mientras la función siga activa. La de tiempos y ausencias abre tres subfunciones (ausencias y vacaciones, contadores de saldos, compensación de horas extra) y repite el patrón de pestañas por rol. Dos datos de empaquetado: la firma está incluida en las ofertas «Planificación Max», «Fichaje Max» y «Duo Max», de modo que Skello vende por producto y por nivel, y cada página pregunta en el botón por una demostración y por una prueba gratuita de 14 días.
+
+### Centro de ayuda y novedades de Skello (V)
+
+El centro de ayuda reúne unos 210 artículos en 12 colecciones (primeros pasos, inicialización, planificación, tiempo y nóminas, integraciones, contratación, preguntas frecuentes y otras). El registro de novedades lista 172 entradas con tres etiquetas, novedad, mejora y «pequeños deseos», esta última para peticiones de clientes. Entre las entradas recientes figuran la consulta de fotos y firmas de fichaje (agosto de 2026), la planificación automática (diciembre de 2026), las reglas de tolerancia y las integraciones con cajas registradoras, nómina y control biométrico. Conclusión: la competencia ya ofrece foto y firma en el fichaje, de modo que ese terreno no se puede negar al producto.
+
+### Bizneo, precios (V)
+
+Anuncia «planes desde 6 €», sin cifras visibles por plan: cada nivel (Standard y Pro) lleva el botón «Contactar», y una matriz de decenas de funciones diferencia los dos. Vende por suites de módulos (tiempo, equipo, talento, reclutamiento, desarrollo, finanzas), promete una implantación de dos a cuatro semanas, ofrece demostración gratuita y prueba de 15 días, y entrega el archivo con todos los datos si el cliente se va. En su matriz aparecen funciones que OpskrOn debe tener o descartar con razón: fichaje sin conexión, tarjeta NFC, integración con biométricos de Suprema y ZKTeco, geolocalización restrictiva, intercambio de turnos, histograma de cobertura y horas especiales con recargos combinados.
+
+### Fichap (V)
+
+Es el competidor más cercano: se presenta como «software de control horario y gestión de personal para equipos operativos» en planta, campo y varias sedes, con más de 500.000 personas, más de 1.000 empresas y presencia en España, México, Brasil y mercado inglés. Sus cinco soluciones son control horario (FaceID, GPS y QR, también sin conexión), gestión de tiempos, permisos y vacaciones, motor de reglas con flujos visuales y órdenes de trabajo; añade módulos opcionales de novedades, documentos y recibos, expediente digital, organigrama, marca blanca y un modelo de riesgo de rotación. Cita certificaciones ISO 9001, ISO 27001 y SOC 2 Tipo II, que no se han contrastado (NV). Su ventaja de contenido son los artículos de blog por país, por ejemplo sobre la ley de 40 horas en México. Lo que no muestra en su portada son rondas, activos, visitas ni actas de servicio con prueba para el cliente final, que es donde OpskrOn puede diferenciarse.
+
+### Jibble (V la portada, NV el modelo de negocio)
+
+Se ofrece «gratis para siempre y con usuarios ilimitados» e incluye reconocimiento facial, foto en cada fichaje, geovallas, GPS, NFC, PIN, quiosco y modo sin conexión; la propia página no explica cómo se financia y su página de precios no se pudo leer, de modo que la pregunta del propietario sobre cómo lo sostiene no tiene aún respuesta verificada. Su página tiene una calculadora de ahorro con controles deslizantes, una franja por sector (obra, fábrica, campo) y una pregunta sobre por qué no hace más que controlar el tiempo, que defiende el enfoque de hacer una sola cosa bien.
+
+### visitpro, la visita compartida (V)
+
+Es una página pública de una sola visita de mantenimiento semanal de una piscina: cabecera con el nombre del cliente y la fecha, marca del prestador, tareas completadas (5 de 5) con su lista, galería de fotos de antes y después, sello «verificado» y enlace compartible sin inicio de sesión (el buscador no la indexa). Es exactamente el tipo de «acta de servicio» que OpskrOn puede ofrecer al cliente de sus clientes: una dirección por visita, con las fotos, las tareas y la verificación inmutable del registro.
+
+### Qué cambia en el plan
+
+1. Hace falta una página de **acta o informe de visita compartible**, con fotos antes y después, tareas y sello de verificación, y debe aparecer en el sitio como módulo propio.
+2. El **fichaje con foto y firma** pasa a la lista de funciones a mostrar y construir, con la salvedad de que el consentimiento y la retención los configura cada empresa.
+3. El sitio necesita una **página de empaquetado por módulo y nivel**, con una matriz que diga qué incluye cada módulo y cada nivel, como la de Bizneo pero con los precios visibles.
+4. Un **centro de ayuda** de unos 200 artículos y un registro de novedades con la etiqueta «pequeños deseos» dan al cliente la sensación de producto vivo.
+5. Frente a Fichap, el mensaje de OpskrOn es el trabajo completo de campo (rondas, activos, visitas, actas), no solo el fichaje.
