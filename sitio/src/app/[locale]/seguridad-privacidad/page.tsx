@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "../../../componentes/Enlace";
 import { CabezaPagina, LlamadaDemo } from "../../../componentes/Bloques";
+import { contacto } from "../../../lib/contacto";
 import { Icono, type NombreIcono } from "../../../componentes/Iconos";
 import { mensajes, ruta } from "../../../lib/i18n";
 import { metaPagina } from "../../../lib/seo";
@@ -64,6 +65,35 @@ export default async function Seguridad({ params }: P) {
             <p>{t.responsabilidad}</p>
             <p style={{ margin: 0 }}>
               <Link href={ruta(locale, "legal/privacidad")}>{t.enlaces.privacidad}</Link> · <Link href={ruta(locale, "legal/privacidad-acceso")}>{t.enlaces.acceso}</Link> · <Link href={ruta(locale, "legal/terminos")}>{t.enlaces.terminos}</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="seccion" aria-labelledby="jornada">
+        <div className="contenedor">
+          <div className="llamada">
+            <div>
+              <h2 id="jornada">{t.jornadaTitulo}</h2>
+              <p>{t.jornadaTexto}</p>
+            </div>
+            <div className="llamada-acciones">
+              <Link className="btn btn-secundario" href={ruta(locale, "seguridad-privacidad/registro-de-jornada")}>
+                {t.jornadaEnlace}
+                <Icono nombre="flecha" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="seccion seccion-alterna" aria-labelledby="vulnerabilidades" data-prueba="aviso-vulnerabilidades">
+        <div className="contenedor">
+          <div className="caja-nota" style={{ maxWidth: 820 }}>
+            <h2 id="vulnerabilidades" style={{ fontSize: "1.5rem" }}>
+              {t.avisoVuln}
+            </h2>
+            <p>{t.avisoVulnTexto.replace("{correo}", contacto.correos.seguridad)}</p>
+            <p style={{ margin: 0 }}>
+              <a href={`mailto:${contacto.correos.seguridad}`}>{contacto.correos.seguridad}</a> · <a href="/.well-known/security.txt">{t.avisoVulnEnlace}</a>
             </p>
           </div>
         </div>

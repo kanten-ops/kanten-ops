@@ -64,7 +64,7 @@
     },
     {
       "titulo": "Visita en el móvil",
-      "texto": "La visita se hace por secciones: fotos de antes, tareas, lecturas y mediciones con aviso si salen de su rango, fotos de después, incidencias y cierre. Cada foto se puede descartar y repetir mientras la visita está en curso, y la visita cerrada queda como solo lectura."
+      "texto": "La visita se hace por secciones: fotos de antes, tareas, lecturas y mediciones con aviso si salen de su rango, fotos de después, incidencias y cierre. Cada foto se puede descartar y repetir mientras la visita está abierta, y la visita cerrada queda como solo lectura."
     },
     {
       "titulo": "Llegada comprobada",

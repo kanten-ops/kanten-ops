@@ -10,10 +10,22 @@
   "h1": "Rentabilidad por cliente: las horas, el coste y el margen de cada servicio",
   "promesa": "Imputas las horas fichadas y los turnos publicados al cliente y al servicio que corresponden, cargas el coste por hora y la tarifa, y la aplicación calcula el margen, avisa de las desviaciones frente a lo contratado y te deja exportar el informe a Excel y PDF.",
   "hechos": [
-    { "valor": "4 cortes", "etiqueta": "del informe de horas: por cliente, por servicio, por sede y por mes, con una vista de coste frente a ventas y otra por persona para quien tenga permiso" },
-    { "valor": "5 avisos", "etiqueta": "de desviación: por encima, por debajo, sin horas contratadas, aún sin datos y sin imputar a ningún servicio" },
-    { "valor": "Solo el administrador", "etiqueta": "ve costes y márgenes por defecto, tú decides si también los ven supervisores y dispatchers, y el operario nunca los ve" },
-    { "valor": "Excel y PDF", "etiqueta": "exportan lo que ves: sin permiso de importes, el archivo no lleva ni una cifra de dinero" }
+    {
+      "valor": "4 cortes",
+      "etiqueta": "del informe de horas: por cliente, por servicio, por sede y por mes, con una vista de coste frente a ventas y otra por persona para quien tenga permiso"
+    },
+    {
+      "valor": "5 avisos",
+      "etiqueta": "de desviación: por encima, por debajo, sin horas contratadas, aún sin datos y sin imputar a ningún servicio"
+    },
+    {
+      "valor": "Solo el administrador",
+      "etiqueta": "ve costes y márgenes por defecto, tú decides si también los ven supervisores y dispatchers, y el operario nunca los ve"
+    },
+    {
+      "valor": "Excel y PDF",
+      "etiqueta": "exportan lo que ves: sin permiso de importes, el archivo no lleva ni una cifra de dinero"
+    }
   ],
   "problema": {
     "titulo": "Se vende por horas, pero el coste se reparte entre fichajes y hojas sueltas",
@@ -60,7 +72,7 @@
     },
     {
       "titulo": "Avisos de desviación y de horas sin imputar",
-      "texto": "La desviación compara las horas trabajadas con las contratadas hasta hoy, y no con las de todo el periodo, para no dar por baja a un servicio cuyo mes aún no ha terminado. El umbral es el de tu empresa o el de cada servicio. Se avisa también de las horas sin imputar, de las personas sin coste por hora y de los servicios sin tarifa."
+      "texto": "La desviación compara las horas trabajadas con las contratadas hasta hoy, y no con las de todo el periodo, para no dar por baja a un servicio cuyo mes sigue abierto. El umbral es el de tu empresa o el de cada servicio. Se avisa también de las horas sin imputar, de las personas sin coste por hora y de los servicios sin tarifa."
     },
     {
       "titulo": "Quién ve el dinero",
@@ -162,7 +174,6 @@
     "Un turno de noche cuenta entero en el día en que empieza, y un turno que cruza el fin de mes cuenta en el mes en que empieza.",
     "Una moneda por empresa, sin conversión entre monedas.",
     "No valida el parte de horas por un responsable ni incluye cronómetro, y la persona no rellena su propio parte de horas en este módulo.",
-    "La carga masiva de costes desde un Excel todavía no tiene pantalla: los costes se cargan persona a persona.",
     "Las alertas se calculan al consultar el informe y no se envían por correo.",
     "Es un informe interno de consola: necesita conexión y no se comparte con el cliente final."
   ],
@@ -198,7 +209,10 @@
     "producto/partes",
     "producto/nomina"
   ],
-  "imagen": { "nombre": "rentabilidad", "alt": "Rentabilidad por cliente con coste, ingreso y margen" },
+  "imagen": {
+    "nombre": "rentabilidad",
+    "alt": "Rentabilidad por cliente con coste, ingreso y margen"
+  },
   "informe": {
     "titulo": "Mira cómo se reparten las horas y el margen",
     "texto": "Pasa el ratón, enfoca o pulsa un cliente, un servicio o un tramo para ver sus horas, su ingreso, su coste y su margen. Con permiso de importes, el informe real muestra estas mismas cifras con tus datos.",

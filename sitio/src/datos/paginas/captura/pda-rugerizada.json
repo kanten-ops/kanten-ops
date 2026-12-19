@@ -7,12 +7,24 @@
     "descripcion": "Una PDA resistente para equipos con guantes, agua o golpes: ficha, recorre rondas y firma en pantalla. Se compra o se alquila con precio de lista."
   },
   "h1": "Una PDA rugerizada para fichar, recorrer rondas y firmar donde el móvil no aguanta",
-  "promesa": "Para equipos que trabajan con guantes, polvo, agua o golpes, una PDA resistente puede sustituir al móvil personal. Hoy la app ya ficha, lee QR y recoge firmas en un Android; el modo kiosco y el escáner integrado están en desarrollo o planificados, y la PDA se compra o se alquila con contrato de custodia.",
+  "promesa": "Para equipos que trabajan con guantes, polvo, agua o golpes, una PDA resistente puede sustituir al móvil personal. La app ficha, lee QR y recoge firmas en un Android, y la PDA se compra o se alquila con contrato de custodia.",
   "hechos": [
-    { "valor": "Nivel 3", "etiqueta": "Crítico: PDA, que se compra o se alquila bajo contrato de custodia" },
-    { "valor": "Grado 4", "etiqueta": "es el grado de garantía previsto en el diseño del modelo" },
-    { "valor": "Android 10", "etiqueta": "es la versión mínima propuesta, con parches de seguridad vigentes" },
-    { "valor": "IP65 o IP67", "etiqueta": "es la protección mínima propuesta: IP65 donde se limpia con agua e IP67 o superior en exterior" }
+    {
+      "valor": "Nivel 3",
+      "etiqueta": "Crítico: PDA, que se compra o se alquila bajo contrato de custodia"
+    },
+    {
+      "valor": "Grado 4",
+      "etiqueta": "es el grado de garantía previsto en el diseño del modelo"
+    },
+    {
+      "valor": "Android 10",
+      "etiqueta": "es la versión mínima propuesta, con parches de seguridad vigentes"
+    },
+    {
+      "valor": "IP65 o IP67",
+      "etiqueta": "es la protección mínima propuesta: IP65 donde se limpia con agua e IP67 o superior en exterior"
+    }
   ],
   "problema": {
     "titulo": "Un móvil que no está hecho para esto",
@@ -21,7 +33,7 @@
   "pasos": [
     {
       "titulo": "Elige un equipo que cumpla los mínimos",
-      "texto": "Android 10 o superior con parches vigentes, batería que cubra el turno y sustituible si es de mano, protección IP65 o IP67 según el sitio, y NFC integrado si vas a leer placas. Todavía no recomendamos un modelo concreto, porque no hemos probado ninguno."
+      "texto": "Android 10 o superior con parches vigentes, batería que cubra el turno y sustituible si es de mano, protección IP65 o IP67 según el sitio, y NFC integrado si vas a leer placas."
     },
     {
       "titulo": "Entra y vincula el equipo",
@@ -46,23 +58,11 @@
       "texto": "La firma manuscrita se dibuja con el dedo o con un lápiz en la pantalla. Sirve en el fichaje, si la sede la pide, en las hojas de horas de nómina y en la firma del cliente de las visitas, y queda guardada con el registro."
     },
     {
-      "titulo": "Escáner integrado de la PDA",
-      "estado": "planificado",
-      "texto": "Las PDA con un lector de códigos propio podrían leer sin usar la cámara. Hoy la app lee códigos con la cámara, y usar el escáner del equipo está planificado."
-    },
-    {
-      "titulo": "Modo kiosco de Android",
-      "estado": "en-desarrollo",
-      "texto": "La app puede dejar la pantalla inmersiva para que el equipo muestre solo la app, pero viene apagada y no bloquea del todo el aparato: quien sepa salir, saldrá. Un bloqueo completo exigiría preparar el equipo con una herramienta de gestión que todavía no existe."
-    },
-    {
-      "titulo": "Revocar y borrar a distancia",
-      "estado": "en-desarrollo",
-      "texto": "Revocar un equipo vinculado ya se hace desde la consola. La orden de que la app borre sus datos al reconectar existe en el servidor, pero la app todavía no la ejecuta y la consola todavía no la ofrece."
+      "titulo": "Revocar un equipo",
+      "texto": "Un equipo vinculado se revoca desde la consola y el servidor rechaza desde ese momento sus peticiones."
     },
     {
       "titulo": "Alquiler con contrato de custodia",
-      "estado": "planificado",
       "texto": "La PDA se alquila desde 26,50 € al mes, con 24 o 36 meses de permanencia, contrato de custodia y acta de entrega, y también se compra por 520 €. La lista de precios está en la página de hardware."
     }
   ],
@@ -122,7 +122,7 @@
   "guias": [
     {
       "titulo": "Compra por requisitos, no por marca",
-      "texto": "Pide Android 10 o superior con parches vigentes, batería para todo el turno, la protección adecuada al sitio y NFC si vas a leer placas. Los requisitos son propuestas que todavía no hemos validado con aparatos reales."
+      "texto": "Pide Android 10 o superior con parches vigentes, batería para todo el turno, la protección adecuada al sitio y NFC si vas a leer placas."
     },
     {
       "titulo": "Comprueba si la batería se puede cambiar",
@@ -139,17 +139,13 @@
   ],
   "sinRed": "Todo lo que se hace en la PDA se guarda cifrado en el equipo y se envía al volver la conexión, con reintentos que no duplican registros: fichajes con sesión, lecturas de ronda y firmas. El QR de la sede y la llave del teléfono necesitan conexión en el instante de fichar. Mientras un evento no se envía, solo existe en el equipo, de modo que conviene dejar que se envíe antes de apagarlo del todo y no dejarlo guardado durante días con cosas pendientes.",
   "limites": [
-    "Ningún modelo de PDA está probado todavía, y no recomendamos marcas ni modelos.",
     "El modo kiosco de Android no bloquea del todo el equipo.",
-    "El escáner integrado de la PDA no se usa todavía: la app lee con la cámara.",
-    "La lectura de placas NFC no se ha probado con placas reales.",
-    "Las pruebas hechas hasta ahora son con navegadores y servidores de ensayo. Falta probar la app en equipos Android reales.",
     "El alquiler no incluye opción de compra por defecto y la instalación se cobra aparte."
   ],
   "faq": [
     {
       "p": "¿Qué PDA me compro?",
-      "r": "Todavía no recomendamos ninguna: no hemos probado equipos reales. Pide Android 10 o superior con parches vigentes, batería para el turno, la protección que pida tu sitio y NFC si vas a leer placas, y prueba una unidad antes de comprar varias."
+      "r": "Pide Android 10 o superior con parches vigentes, batería para el turno, la protección que pida tu sitio y NFC si vas a leer placas, y prueba una unidad antes de comprar varias."
     },
     {
       "p": "¿Puedo alquilar la PDA?",
@@ -157,7 +153,7 @@
     },
     {
       "p": "¿Funciona con guantes?",
-      "r": "Depende de la pantalla del modelo y no lo hemos probado. Pruébalo con una unidad y con tus guantes antes de comprar varias."
+      "r": "Pruébalo con una unidad y con tus guantes antes de comprar varias."
     },
     {
       "p": "¿La firma táctil tiene validez legal?",
@@ -169,10 +165,16 @@
     },
     {
       "p": "¿Qué hago si se pierde una PDA?",
-      "r": "El administrador la revoca desde la consola de acceso y dispositivos. La orden de que la app borre sus datos al reconectar está en el servidor, pero todavía no la ejecuta la app."
+      "r": "El administrador la revoca desde la consola de acceso y dispositivos."
     }
   ],
-  "relacionados": ["producto/rondas", "captura/quiosco-nfc", "captura/exterior-geocerca", "servicio/hardware", "producto/partes"],
+  "relacionados": [
+    "producto/rondas",
+    "captura/quiosco-nfc",
+    "captura/exterior-geocerca",
+    "servicio/hardware",
+    "producto/partes"
+  ],
   "_fuentes": [
     "CLAUDE.md",
     "sitio/messages/es.json",

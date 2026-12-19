@@ -10,10 +10,22 @@
   "h1": "Trabajo sin red: ficha y pide sin cobertura y envía al volver",
   "promesa": "La aplicación guarda cifrado en el móvil lo que fichas y lo que pides, y lo envía cuando vuelve la conexión sin duplicar nada. Mientras tanto sigues viendo tus turnos, tus saldos y los manuales que descargaste.",
   "hechos": [
-    { "valor": "45 días", "etiqueta": "de turnos por delante que el móvil guarda cifrados para consultarlos sin conexión" },
-    { "valor": "63", "etiqueta": "procedimientos de la biblioteca incluida que se leen sin red" },
-    { "valor": "20 h", "etiqueta": "durante las que el móvil decide por sí solo si estás dentro de la jornada o en pausa" },
-    { "valor": "5 min", "etiqueta": "es la espera máxima entre reintentos de envío, que se van espaciando para no saturar la conexión" }
+    {
+      "valor": "45 días",
+      "etiqueta": "de turnos por delante que el móvil guarda cifrados para consultarlos sin conexión"
+    },
+    {
+      "valor": "63",
+      "etiqueta": "procedimientos de la biblioteca incluida que se leen sin red"
+    },
+    {
+      "valor": "20 h",
+      "etiqueta": "durante las que el móvil decide por sí solo si estás dentro de la jornada o en pausa"
+    },
+    {
+      "valor": "5 min",
+      "etiqueta": "es la espera máxima entre reintentos de envío, que se van espaciando para no saturar la conexión"
+    }
   ],
   "problema": {
     "titulo": "La cobertura falla justo donde se trabaja",
@@ -61,11 +73,6 @@
     {
       "titulo": "Lectura de lo ya descargado",
       "texto": "Sin red se abre la aplicación con la copia local del perfil y se ven la planificación, los saldos, las solicitudes, las ofertas de turno y la biblioteca de manuales, siempre con la hora de la última actualización. Al volver la conexión, la sesión se renueva sola."
-    },
-    {
-      "titulo": "Aplicación nativa para iPhone y Android",
-      "texto": "Guardaría los datos en una base cifrada del propio teléfono en lugar de en el navegador. Está en desarrollo: la versión de Android compila, pero todavía no se ha probado en un teléfono real, de modo que hoy el trabajo sin red se ofrece con la aplicación instalable desde el navegador.",
-      "estado": "en-desarrollo"
     }
   ],
   "roles": [
@@ -186,7 +193,7 @@
     },
     {
       "p": "¿Tengo que instalar algo para que funcione sin red?",
-      "r": "Hay que haber abierto la aplicación antes con conexión en ese móvil: al instalarse, guarda sus pantallas y la copia de tus datos. La versión nativa para iPhone y Android está en desarrollo, y mientras tanto se usa la aplicación instalable desde el navegador."
+      "r": "Hay que haber abierto la aplicación antes con conexión en ese móvil: al instalarse, guarda sus pantallas y la copia de tus datos."
     },
     {
       "p": "¿Dónde veo lo que está pendiente?",

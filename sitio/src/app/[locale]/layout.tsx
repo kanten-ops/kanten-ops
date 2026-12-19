@@ -10,6 +10,7 @@ import textosAsistente from "../../datos/asistente.json";
 import { idiomas, marca, mensajes, ruta } from "../../lib/i18n";
 import { PUBLICO } from "../../lib/modo";
 import { datosEntidad } from "../../lib/entidad";
+import { pendiente } from "../../lib/legal";
 import { baseMetadatos } from "../../lib/seo";
 import { urlSitioPublico } from "../../lib/modo";
 
@@ -93,7 +94,7 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
     ? JSON.stringify({
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "Organization", "@id": `${base}/#organizacion`, name: marca.completo, legalName: datosEntidad.razonSocial || undefined, url: `${base}/`, logo: `${base}/apple-touch-icon.png` },
+          { "@type": "Organization", "@id": `${base}/#organizacion`, name: marca.completo, legalName: pendiente(datosEntidad.razonSocial) ? undefined : datosEntidad.razonSocial, url: `${base}/`, logo: `${base}/apple-touch-icon.png` },
           { "@type": "WebSite", "@id": `${base}/#sitio`, name: marca.completo, url: `${base}/${locale}/`, inLanguage: locale, description: m.meta.descripcionSitio, publisher: { "@id": `${base}/#organizacion` } },
         ],
       })

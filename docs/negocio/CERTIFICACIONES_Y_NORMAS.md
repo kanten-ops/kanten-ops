@@ -4,6 +4,8 @@ Versión 0.1, 19 de diciembre de 2026. Responde a la pregunta del propietario so
 
 **Marcas.** V: leído en la fuente indicada el 19-12-2026 (código, documento del repositorio o página pública). R: extracto de buscador, fuente secundaria o dato que afirma otro documento. NV: sin verificar, o estimación del equipo.
 
+**Actualización del 19-12-2026 (tarde).** El sistema de gestión de seguridad de la información que la sección 2 daba por inexistente se ha redactado como borrador en `docs/seguridad/iso27001/` (alcance, políticas, activos y riesgos, declaración de aplicabilidad de los 93 controles, procedimientos y registros, plan de implantación y paquete de confianza para clientes). Sigue sin aprobarse ni operarse, y esta nota no cambia ninguna afirmación del documento: no hay certificaciones. Las fichas y la hoja de ruta de abajo son el análisis previo.
+
 **Regla que ya rige.** Hasta tener una certificación no se afirma, ni se sugiere, en ningún texto público (`docs/PLAN_SITIO_WEB.md`, línea 60: prohibido «certificado», «homologado» e «ISO 27001») [R, documento del repositorio]. El repositorio ya decía que ISO 27001, ENS y SOC 2 se describen y se planifican, y que se piden solo cuando un cliente concreto las exija (`docs/negocio/ORGANIGRAMA_DE_RECURSOS.md`, línea 153) [R]. Este documento no cambia esa regla.
 
 ## 1. Lectura rápida
@@ -245,3 +247,15 @@ Pregunta del propietario: qué ISO son viables para OpskrOn, si es posible la IS
 | ISO 14001 | Medio ambiente | No como software. El hardware (RAEE, baterías) se rige por normativa, no por certificado | No necesaria | No |
 
 **Respuestas cortas.** La ISO 9001 es posible. La de seguridad industrial en sentido estricto, la ISO 45001, no la necesita OpskrOn como proveedor de software, pero sí es una oportunidad de producto porque la piden los clientes de limpieza, mantenimiento y vigilancia. El orden para proyectar sigue siendo ISO 27001 primero.
+
+## 8. Certificar antes del primer cliente: corrección de un argumento (19-12-2026)
+
+El propietario cuestionó la frase «certificar sin clientes es justamente lo que abre la primera venta». Tiene razón en lo esencial: el argumento daba por hecho que el comprador espera, y en la práctica no suele esperar. Todo lo que sigue es conocimiento general del equipo, no leído en las normas ni en un certificador (NV), y lo confirma el certificador al presupuestar.
+
+**Qué pasa de verdad con un comprador que exige la ISO 27001.** Su compra tiene fecha y la certificación de un proveedor nuevo tarda entre seis y doce meses desde que el sistema de gestión empieza a operar. Un comprador que la pone como condición para cerrar compra, casi siempre, a un proveedor que ya la tiene. Algunos aceptan un compromiso con fecha, por ejemplo un auditor contratado y la auditoría de fase 1 programada, pero eso depende de cada comprador y no se puede prometer.
+
+**Qué piden en realidad la mayoría de las cuentas.** Los clientes del mercado de OpskrOn (limpieza, mantenimiento, vigilancia, servicios de campo) casi nunca exigen el certificado. Piden evidencia de seguridad: un cuestionario respondido, el contrato de encargo del tratamiento firmado, la lista de subencargados, las políticas, la prueba de copias y restauración y, en cuentas medianas, el informe de una prueba de penetración. Con eso se cierra la mayoría de las ventas pequeñas y medianas.
+
+**Qué compra certificar antes del primer cliente.** Es posible, pero el sistema no tendría meses de operación real que auditar (registros, auditoría interna, revisión de la dirección) y el coste del certificador y del tiempo no tendría ingresos detrás. Es una apuesta del propietario, no una consecuencia lógica de la falta de clientes.
+
+**Lo que se puede hacer sin gastar en certificador.** Dejar el sistema de gestión redactado y operando (lo prepara el agente de la ISO 27001), tener un cuestionario de seguridad respondido de antemano y listo para enviar, y fijar un criterio claro: se contrata al certificador cuando una cuenta concreta lo exija y su valor cubra el coste, o cuando las ventas permitan pagarlo. La prueba de penetración externa sí conviene antes, porque la piden más cuentas que el certificado y el propietario decide cuándo gastarla.

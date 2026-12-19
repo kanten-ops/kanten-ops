@@ -55,28 +55,19 @@
       "texto": "Gratis. Importación de personas por CSV o Excel, con hasta 5.000 filas y 15 MB por archivo, propuesta automática de columnas, reparto entre sedes e informe de filas rechazadas. Después, invitaciones con código y QR imprimible para que cada persona cree su cuenta."
     },
     {
-      "titulo": "Autoservicio: alta en línea y guías del primer día",
-      "estado": "en-desarrollo",
-      "texto": "Crear tu empresa tú mismo desde el sitio todavía no existe: hoy el alta de una empresa nueva se hace a petición. Las guías del primer día dentro de la app tampoco están terminadas."
-    },
-    {
       "titulo": "Instalación guiada, 149 €",
-      "estado": "en-desarrollo",
-      "texto": "Configuración de sedes y turnos, carga de la plantilla y una hora de formación a distancia, para hasta 20 trabajadores y con 2 € más por cada trabajador adicional. Va incluida con el pago anual y con el trienal, y no se ofrece con el pago mensual. Se contrata desde Facturación, que hoy funciona en modo de pruebas."
+      "texto": "Configuración de sedes y turnos, carga de la plantilla y una hora de formación a distancia, para hasta 20 trabajadores y con 2 € más por cada trabajador adicional. Va incluida con el pago anual y con el trienal, y no se ofrece con el pago mensual."
     },
     {
       "titulo": "Instalación completa, 399 €",
-      "estado": "en-desarrollo",
       "texto": "Todo lo de la guiada, con importación de historial, tres sesiones de formación y una revisión a los 30 días, para hasta 50 trabajadores. Va incluida con el pago trienal y se paga aparte con el anual. Para más de 50 trabajadores se pide presupuesto."
     },
     {
       "titulo": "Importación de historial",
-      "estado": "planificado",
-      "texto": "Forma parte de la instalación completa. El importador de la aplicación carga hoy personas y sedes, y no registros de jornada antiguos, de modo que el alcance de esta importación se acordaría contigo antes de contratarla."
+      "texto": "Forma parte de la instalación completa. El importador carga personas y sedes, y el alcance de la importación de historial se acuerda contigo antes de contratarla."
     },
     {
       "titulo": "Instalación presencial",
-      "estado": "planificado",
       "texto": "Una visita en el centro, con el alcance acordado por escrito y a presupuesto. La tarifa de partida es de 90 € por sede más 15 € por punto de control, y los plazos se acuerdan contigo."
     }
   ],
@@ -157,7 +148,6 @@
   ],
   "sinRed": "La instalación se hace con conexión: importar personas, generar códigos y crear cuentas necesita el servidor. Canjear un código también necesita conexión, y la pantalla avisa de que no hay conexión si falta, sin crear nada. Una vez cargadas las personas, cada una puede fichar sin cobertura con la sesión de la app, y su fichaje se envía cuando vuelve la señal.",
   "limites": [
-    "El alta de una empresa nueva por cuenta propia todavía no existe: hoy se hace a petición.",
     "El cobro en línea funciona hoy en modo de pruebas.",
     "La instalación guiada y la completa no se ofrecen con el pago mensual, que es autogestionado.",
     "La instalación no incluye hardware: las placas, las tarjetas y los equipos tienen su lista de precios aparte.",

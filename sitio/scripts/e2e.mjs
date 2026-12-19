@@ -3,8 +3,8 @@
 // dependencia del sitio). Corre en los dos modos según OPS_PUBLICO (y OPS_CONTACTO en el público):
 //   OPS_PUBLICO sin definir   modo privado: el mismo sitio, con noindex y robots.txt que prohíbe indexar.
 //   OPS_PUBLICO=1             modo público: sin noindex, robots.txt y sitemap.xml, metadatos Open Graph.
-//   En ambos, el formulario de demo abre un mailto (con OPS_CONTACTO) o avisa de que el correo
-//   todavía no está disponible (sin él).
+//   En ambos, el formulario de demo abre un mailto al correo de ventas de src/datos/contacto.json (o al de OPS_CONTACTO,
+//   que lo sobrescribe en las pruebas) y la agenda abre el correo de ventas o WhatsApp con el mensaje ya redactado.
 // Comprueba en ambos:
 //   1. Ninguna petición sale a un dominio que no sea el propio.
 //   2. No hay enlaces internos rotos ni anclas que no existan.
@@ -41,9 +41,11 @@ const { chromium } = cargarPlaywright();
 const CAPTURAS = process.env.CAPTURAS_DIR ?? join(tmpdir(), "ops-sitio-capturas");
 const SIN_CAPTURAS = process.env.SIN_CAPTURAS === "1";
 mkdirSync(CAPTURAS, { recursive: true });
-const MODO = PUBLICO ? `público (${CONTACTO ? "con contacto" : "sin contacto"})` : "modo privado (noindex)";
+const contactoJson = JSON.parse(readFileSync(new URL("../src/datos/contacto.json", import.meta.url), "utf8"));
+const DESTINO = CONTACTO ?? contactoJson.correos.ventas;
+const MODO = PUBLICO ? `público (destino ${CONTACTO ? "OPS_CONTACTO" : "contacto.json"})` : "modo privado (noindex)";
 const URL_PRUEBA = (process.env.OPS_URL_SITIO ?? "").replace(/\/+$/, "") || "https://prueba.invalid";
-const EXTERNOS_PERMITIDOS = new Set(["app.opskron.com", "kronjop.com", "www.sesamehr.es", "www.jibble.io"]); // acceso a la app y fuentes de la comparativa
+const EXTERNOS_PERMITIDOS = new Set(["app.opskron.com", "kronjop.com", "www.sesamehr.es", "www.jibble.io", "wa.me"]); // acceso a la app, fuentes de la comparativa y el enlace de WhatsApp (solo se abre al pulsarlo)
 const marcaCompleta = JSON.parse(readFileSync(new URL("../src/generado/marca.json", import.meta.url), "utf8")).completo;
 const hardware = JSON.parse(readFileSync(new URL("../src/datos/hardware.json", import.meta.url), "utf8"));
 const mensajesEs = JSON.parse(readFileSync(new URL("../messages/es.json", import.meta.url), "utf8"));
@@ -53,7 +55,7 @@ const FECHA_NOTA = `${dia} de ${MESES[mes - 1]} de ${anio}`;
 const NOTA_ESPERADA = mensajesEs.hardware.notaPrecios.replace("{fecha}", FECHA_NOTA).replace(/\{marca\}/g, marcaCompleta);
 const PRECIOS_HW = [...new Set(hardware.articulos.flatMap((a) => [a.venta, ...Object.values(a.alquiler ?? {})]))].map((v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",")));
 const REGEX_PRECIO_HW = new RegExp(`(?<![\\d,.])(?:${PRECIOS_HW.map((p) => p.replace(",", "\\,")).join("|")})(?:,00)?[\\s\u00a0]?€`);
-const CON_NOTA_HW = ["/es/servicios/hardware/", "/es/servicios/instalacion/", "/es/captura/pda-rugerizada/", "/es/captura/puente-cuadrilla/", "/es/captura/quiosco-nfc/", "/es/precios/"];
+const CON_NOTA_HW = ["/es/servicios/hardware/", "/es/servicios/instalacion/", "/es/captura/pda-rugerizada/", "/es/captura/quiosco-nfc/", "/es/precios/"];
 if (!existsSync(OUT)) {
   console.error(`No hay exportación en ${OUT}. Compila antes en este modo.`);
   process.exit(2);
@@ -111,7 +113,11 @@ try {
       texto: document.body.innerText,
       notasHw: [...document.querySelectorAll("[data-nota-hardware]")].map((n) => ({ texto: n.textContent.replace(/\s+/g, " ").trim(), visible: n.getBoundingClientRect().width > 0 && getComputedStyle(n).visibility !== "hidden" })),
       ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((x) => x.textContent ?? ""),
-      mailtos: document.querySelectorAll('a[href^="mailto:"]').length,
+      mailtos: [...document.querySelectorAll('a[href^="mailto:"]')].map((a) => a.getAttribute("href")),
+      telefonos: [...document.querySelectorAll('a[href^="tel:"]')].map((a) => a.getAttribute("href")),
+      whatsapps: [...document.querySelectorAll('a[href^="https://wa.me/"]')].map((a) => ({ href: a.getAttribute("href"), rel: a.getAttribute("rel") ?? "" })),
+      pieContacto: !!document.querySelector('footer [data-contacto="pie"] a[href^="https://wa.me/"]'),
+      hrefsContacto: [...document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]')].map((a) => a.getAttribute("href")),
       cookies: document.cookie,
       almacen: localStorage.length + sessionStorage.length,
       sinDimensiones: [...document.querySelectorAll("main img")].filter((i) => !i.getAttribute("width") || !i.getAttribute("height")).length,
@@ -130,6 +136,7 @@ try {
     if (info.titulo.length > 60) fallo(`${ruta}: título de ${info.titulo.length} caracteres (máximo 60)`);
     if (info.descripcion.length < 60 || info.descripcion.length > 165) fallo(`${ruta}: descripción de ${info.descripcion.length} caracteres (entre 60 y 165)`);
     if (/provisional|en construcción|prototipo|piloto|sin indexar/i.test(info.texto)) fallo(`${ruta}: queda un texto de prototipo, piloto o construcción`);
+    if (/en desarrollo|todavía no|aún no|en curso|planificado\b|siguiente fase|por definir|no probad|sin probar/i.test(info.texto)) fallo(`${ruta}: la web pública expone un pendiente («${(info.texto.match(/en desarrollo|todavía no|aún no|en curso|planificado\b|siguiente fase|por definir|no probad|sin probar/i) ?? [""])[0]}»)`);
     if (info.sinDimensiones) fallo(`${ruta}: ${info.sinDimensiones} imágenes sin width y height (saltos de diseño)`);
     if (resp?.headers()["x-robots-tag"] && PUBLICO) fallo(`${ruta}: el servidor envía X-Robots-Tag en modo público`);
     if (PUBLICO) {
@@ -164,7 +171,15 @@ try {
     }
     if (!muestraHw && !CON_NOTA_HW.includes(ruta) && info.notasHw.length) fallo(`${ruta}: lleva la nota de precios de hardware sin mostrar ningún precio`);
     if (/carrito|añadir al carrito|comprar ahora|pagar ahora|pago inmediato/i.test(info.texto)) fallo(`${ruta}: ofrece carrito o pago inmediato de hardware`);
-    if (info.mailtos) fallo(`${ruta}: hay enlaces mailto: antes de enviar el formulario`);
+    // Los canales de contacto son enlaces normales a las direcciones de contacto.json y a wa.me: no abren nada hasta pulsarlos.
+    const permitidos = [...Object.values(contactoJson.correos), DESTINO];
+    for (const h of info.mailtos) if (!permitidos.includes(h.replace(/^mailto:/, "").split("?")[0])) fallo(`${ruta}: mailto: a una dirección que no es de contacto.json (${h})`);
+    for (const t of info.telefonos) if (t !== `tel:${contactoJson.telefono.tel}`) fallo(`${ruta}: enlace de llamada inesperado ${t}`);
+    for (const w of info.whatsapps) {
+      if (!w.href.startsWith(`https://wa.me/${contactoJson.whatsapp.internacional}`)) fallo(`${ruta}: WhatsApp a otro número (${w.href})`);
+      if (!/noopener/.test(w.rel)) fallo(`${ruta}: el enlace de WhatsApp no lleva rel=noopener`);
+    }
+    if (!info.pieContacto) fallo(`${ruta}: el pie no lleva el bloque «Contacta con nosotros» con WhatsApp`);
     if (info.cookies) fallo(`${ruta}: hay cookies (${info.cookies})`);
     if (info.almacen) fallo(`${ruta}: guarda datos en el almacenamiento del navegador`);
     if (info.sinAlt) fallo(`${ruta}: ${info.sinAlt} imágenes sin alt`);
@@ -172,6 +187,8 @@ try {
     for (const h of info.hrefs) {
       if (h.startsWith("#")) {
         if (h.length > 1 && !info.ids.includes(h.slice(1))) fallo(`${ruta}: ancla rota ${h}`);
+      } else if (/^(mailto|tel):/.test(h)) {
+        // Se comprueban arriba: solo las direcciones de contacto.json.
       } else {
         const u = new URL(h, BASE + ruta);
         if (u.host === PROPIO) enlaces.add(u.pathname + u.hash);
@@ -290,19 +307,9 @@ try {
   await pf.goto(BASE + "/es/demo/", { waitUntil: "networkidle" });
   const antes = pf.url();
   const BOTON = "Abrir mi correo";
-  if (!CONTACTO) {
-    // Sin OPS_CONTACTO: aviso visible, botón desactivado y ningún mailto en la página.
-    const aviso = pf.locator('[data-prueba="contacto-pendiente"]');
-    if (!(await aviso.isVisible()) || !(await aviso.innerText()).includes("El correo de contacto todavía no está disponible")) fallo("falta el aviso de contacto no disponible");
-    if (!(await pf.getByRole("button", { name: BOTON }).isDisabled())) fallo("el botón no está desactivado sin canal de contacto");
-    await pf.locator("#campo-nombre").fill("Persona Ficticia");
-    await pf.locator("#campo-nombre").press("Enter"); // intentar enviar con el teclado
-    await pf.waitForTimeout(300);
-    if (await pf.locator('[data-prueba="correo-listo"], [data-prueba="exito"]').count()) fallo("sin canal de contacto el formulario no debe dar por enviado nada");
-    if (await pf.locator('a[href^="mailto:"]').count()) fallo("hay un mailto: sin contacto configurado");
-    if (!SIN_CAPTURAS) await pf.locator('[data-prueba="formulario"]').screenshot({ path: join(CAPTURAS, "1280_formulario_sin_contacto.png") });
-    ok("sin contacto: aviso de contacto no disponible, botón desactivado, sin mailto");
-  } else {
+  {
+    // Con el correo de ventas de contacto.json (o el de OPS_CONTACTO): el formulario valida y prepara el mailto.
+    if (await pf.locator('[data-prueba="contacto-pendiente"]').count()) fallo("aparece el aviso de contacto pendiente aunque contacto.json trae el correo de ventas");
     await pf.getByRole("button", { name: BOTON }).click();
     const resumen = pf.locator('[data-prueba="resumen-errores"]');
     if (!(await resumen.isVisible())) fallo("enviar vacío no muestra el resumen de errores");
@@ -328,7 +335,7 @@ try {
       if (!(await listo.isVisible())) fallo("un formulario válido no muestra el correo preparado");
       else {
         const href = (await pf.locator('[data-prueba="enlace-mailto"]').getAttribute("href")) ?? "";
-        if (!href.startsWith(`mailto:${CONTACTO}?subject=`)) fallo(`el enlace no es un mailto: a ${CONTACTO}: ${href}`);
+        if (!href.startsWith(`mailto:${DESTINO}?subject=`)) fallo(`el enlace no es un mailto: a ${DESTINO}: ${href}`);
         const [cabecera, cuerpoCod] = href.split("&body=");
         const asunto = decodeURIComponent(cabecera.split("?subject=")[1] ?? "");
         const cuerpo = decodeURIComponent(cuerpoCod ?? "");
@@ -336,7 +343,7 @@ try {
         for (const x of ["Nombre: Persona Ficticia", "Correo: persona@gmail.com", "Empresa: Limpiezas de Ejemplo", "Sector: ", "Trabajadores: ", "Primera línea", "Segunda línea & más"]) {
           if (!cuerpo.includes(x)) fallo(`el cuerpo del mailto no incluye «${x}»`);
         }
-        if ((await pf.locator('[data-prueba="direccion-contacto"]').innerText()) !== CONTACTO) fallo("la dirección de contacto visible no es la configurada");
+        if ((await pf.locator('[data-prueba="direccion-contacto"]').innerText()) !== DESTINO) fallo("la dirección de contacto visible no es la configurada");
         const textoListo = await listo.innerText();
         if (!/copia el mensaje/.test(textoListo)) fallo("falta el aviso de qué hacer si no se abre el correo");
         if (/no se envía nada/i.test(textoListo)) fallo("el modo público no debe decir «no se envía nada»");
@@ -826,6 +833,236 @@ try {
   }
   await ctxAM.close();
   ok("animaciones a 390 px: botón visible de 44 px");
+
+  // ---------- Fichaje: anillo de marcas y proximidad continua ----------
+  console.log("Fichaje (anillo) y proximidad (color continuo)");
+  {
+    const ctxF = await contexto(1280, 900);
+    const pz = await ctxF.newPage();
+    await pz.goto(BASE + "/es/", { waitUntil: "networkidle" });
+    await pz.evaluate(() => { document.querySelector("#demo-modulos").dataset.cicloMs = "600000"; });
+    await pz.locator("#demo-modulos").scrollIntoViewIfNeeded();
+    await pz.waitForFunction(() => document.querySelector("#demo-modulos").hasAttribute("data-visible"), null, { timeout: 5000 });
+    const enT = (art, t) => pz.evaluate(([a, ms]) => document.querySelector(`article[aria-labelledby="${a}"]`).getAnimations({ subtree: true }).forEach((x) => { x.pause(); x.currentTime = ms; }), [art, t]);
+    const rgb = (c) => (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+    // Anillo: 36 marcas que se encienden en secuencia; rostro dibujado (sin foto); al completarse, el círculo se llena con el visto.
+    const anillo = await pz.evaluate(() => {
+      const a = document.querySelector('article[aria-labelledby="tj-fichaje"]');
+      return { marcas: a.querySelectorAll(".tj-marca").length, rostro: !!a.querySelector(".tj-cara path"), foto: a.querySelectorAll("img, image, canvas, video").length, rotulo: a.querySelector(".tj-etiqueta")?.textContent.trim() };
+    });
+    if (anillo.marcas !== 36 || !anillo.rostro || anillo.foto) fallo(`fichaje: el anillo debe tener 36 marcas y un rostro dibujado sin foto (${JSON.stringify(anillo)})`);
+    if (anillo.rotulo !== "Foto de evidencia opcional") fallo(`fichaje: falta el rótulo visible «Foto de evidencia opcional» (${anillo.rotulo})`);
+    const encendidas = async (t) => { await enT("tj-fichaje", t); return pz.evaluate(() => [...document.querySelectorAll('article[aria-labelledby="tj-fichaje"] .tj-marca')].filter((m) => getComputedStyle(m).backgroundColor === "rgb(47, 107, 8)").length); };
+    const n1 = await encendidas(900), n2 = await encendidas(1500), n3 = await encendidas(2500);
+    if (!(n1 > 0 && n1 < n2 && n2 < 36 && n3 === 36)) fallo(`fichaje: las marcas no se encienden en secuencia (${n1}, ${n2}, ${n3} de 36)`);
+    const estadoAnillo = async (t) => { await enT("tj-fichaje", t); return pz.evaluate(() => { const a = document.querySelector('article[aria-labelledby="tj-fichaje"]'); const o = (q) => Number(getComputedStyle(a.querySelector(q)).opacity); return { cara: o(".tj-cara"), visto: o(".tj-visto"), estado: o(".tj-estado"), recibo: o(".tj-recibo") }; }); };
+    const e0 = await estadoAnillo(1200), e1 = await estadoAnillo(4800);
+    if (!(e0.cara > 0.9 && e0.visto < 0.05 && e0.estado < 0.05)) fallo(`fichaje: durante el anillo se ve el rostro y aún no el visto (${JSON.stringify(e0)})`);
+    if (!(e1.cara < 0.05 && e1.visto > 0.95 && e1.estado > 0.95 && e1.recibo > 0.95)) fallo(`fichaje: al completarse el anillo se ve el visto, la entrada registrada y el recibo (${JSON.stringify(e1)})`);
+    const textoFichaje = await pz.locator('article[aria-labelledby="tj-fichaje"]').innerText();
+    if (!/Entrada registrada, 08:59/.test(textoFichaje) || !/Recibo/.test(textoFichaje) || /reconoce|identifica a/i.test(textoFichaje)) fallo("fichaje: falta «Entrada registrada, 08:59» y el recibo, o afirma reconocer personas");
+    // Proximidad: la distancia baja de 120 a 8 m sin saltos y el color pasa de rojo a verde por naranja y amarillo, de forma continua.
+    const muestras = [];
+    for (let t = 400; t <= 8800; t += 200) {
+      await enT("tj-zona", t);
+      muestras.push(await pz.evaluate(() => {
+        const a = document.querySelector('article[aria-labelledby="tj-zona"]');
+        const c = (q, p) => getComputedStyle(a.querySelector(q))[p];
+        const visible = [...a.querySelectorAll(".tj-tramo")].filter((x) => Number(getComputedStyle(x).opacity) > 0.5).map((x) => x.textContent.trim());
+        return { dm: Number(getComputedStyle(a.querySelector(".tj-dist")).getPropertyValue("--dm")), punto: c(".tj-punto", "backgroundColor"), trazo: c(".tj-via", "stroke"), pastilla: c(".tj-prox-pastilla", "backgroundColor"), medidor: c(".tj-pista-prox i", "backgroundColor"), anillo: c(".tj-zona-aro", "stroke"), escala: getComputedStyle(a.querySelector(".tj-pista-prox i")).transform, etiquetas: visible, pos: a.querySelector(".tj-punto").getBoundingClientRect().left };
+      }));
+    }
+    const dms = muestras.map((m) => m.dm);
+    if (dms[0] < 118 || dms.at(-1) > 9) fallo(`proximidad: la distancia no va de unos 120 m a 8 m (${dms[0]} → ${dms.at(-1)})`);
+    for (let k = 1; k < dms.length; k++) if (dms[k] > dms[k - 1] || dms[k - 1] - dms[k] > 4.5) fallo(`proximidad: la distancia salta o sube entre muestras (${dms[k - 1]} → ${dms[k]})`);
+    const dist = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
+    for (const clave of ["punto", "trazo", "pastilla", "medidor", "anillo"]) {
+      for (let k = 1; k < muestras.length; k++) if (dist(muestras[k][clave], muestras[k - 1][clave]) > 34) fallo(`proximidad: el color de «${clave}» salta entre muestras (${muestras[k - 1][clave]} → ${muestras[k][clave]})`);
+      const distintos = new Set(muestras.map((m) => m[clave])).size;
+      if (distintos < 20) fallo(`proximidad: el color de «${clave}» cambia por saltos (solo ${distintos} valores distintos en ${muestras.length} muestras)`);
+    }
+    const [r0, g0] = rgb(muestras[0].punto), [r1, g1] = rgb(muestras.at(-1).punto);
+    if (!(r0 > 180 && g0 < 80 && g1 > 120 && r1 < 80)) fallo(`proximidad: el punto no pasa de rojo a verde (${muestras[0].punto} → ${muestras.at(-1).punto})`);
+    const amarillo = muestras.some((m) => { const [r, g, b] = rgb(m.punto); return r > 200 && g > 170 && b < 60; });
+    const naranja = muestras.some((m) => { const [r, g, b] = rgb(m.punto); return r > 220 && g > 100 && g < 150 && b < 60; });
+    if (!amarillo || !naranja) fallo("proximidad: el color no pasa por naranja y amarillo");
+    const movimiento = muestras.map((m) => m.pos);
+    for (let k = 1; k < movimiento.length; k++) if (Math.abs(movimiento[k] - movimiento[k - 1]) > 12) fallo(`proximidad: el punto salta de posición (${movimiento[k - 1]} → ${movimiento[k]})`);
+    if (!(movimiento.at(-1) - movimiento[0] > 60)) fallo("proximidad: el punto no recorre la trayectoria");
+    const secuencia = [...new Set(muestras.map((m) => m.etiquetas.join("")))].filter(Boolean);
+    if (secuencia.join(",") !== "Fuera,Lejos,Cerca,Dentro") fallo(`proximidad: las etiquetas no van Fuera, Lejos, Cerca y Dentro (${secuencia.join(",")})`);
+    if (muestras.some((m) => m.etiquetas.length > 1)) fallo("proximidad: dos etiquetas a la vez");
+    const textoZona = await pz.locator('article[aria-labelledby="tj-zona"] .tj-escena').innerText();
+    if (!/Si ficharas en este punto, el servidor respondería así\. La posición solo se toma al fichar\./.test(textoZona)) fallo("proximidad: falta el pie «Si ficharas en este punto…»");
+    if (/seguimiento|tiempo real|en directo|rastre/i.test(textoZona)) fallo("proximidad: sugiere seguimiento continuo");
+    // Contraste AA del texto de cada etiqueta sobre el fondo real de la pastilla en cada muestra.
+    const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+    const peor = Math.min(...muestras.map((m) => cr([29, 29, 27], rgb(m.pastilla))));
+    if (peor < 4.5) fallo(`proximidad: el contraste del texto de la etiqueta baja de 4,5:1 (${peor.toFixed(2)})`);
+    ok(`fichaje: anillo de 36 marcas en secuencia (${n1}, ${n2}, ${n3}) y círculo con visto; proximidad: ${muestras.length} muestras, distancia ${dms[0]} → ${dms.at(-1)} m, color continuo, etiquetas Fuera, Lejos, Cerca y Dentro, contraste mínimo ${peor.toFixed(1)}:1`);
+    await ctxF.close();
+    // Movimiento reducido: sin animación, el estado final (anillo completo, visto, Dentro a 8 m en verde).
+    const ctxQ = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+    const pq2 = await ctxQ.newPage();
+    await pq2.goto(BASE + "/es/", { waitUntil: "networkidle" });
+    const fin = await pq2.evaluate(() => {
+      const f = document.querySelector('article[aria-labelledby="tj-fichaje"]');
+      const z = document.querySelector('article[aria-labelledby="tj-zona"]');
+      const o = (el, q) => Number(getComputedStyle(el.querySelector(q)).opacity);
+      return { marcas: [...f.querySelectorAll(".tj-marca")].every((m) => getComputedStyle(m).backgroundColor === "rgb(47, 107, 8)"), visto: o(f, ".tj-visto"), cara: o(f, ".tj-cara"), dentro: o(z, ".tj-tramo-4"), fuera: o(z, ".tj-tramo-1"), dm: getComputedStyle(z.querySelector(".tj-dist")).getPropertyValue("--dm"), punto: getComputedStyle(z.querySelector(".tj-punto")).backgroundColor, animando: document.querySelectorAll("#demo-modulos *").length && [...document.querySelector("#demo-modulos").getAnimations({ subtree: true })].filter((a) => a instanceof CSSAnimation).length };
+    });
+    if (!(fin.marcas && fin.visto > 0.95 && fin.cara < 0.05 && fin.dentro > 0.95 && fin.fuera < 0.05 && fin.dm.trim() === "8" && fin.punto === "rgb(46, 158, 60)" && fin.animando === 0)) fallo(`movimiento reducido: no se ve el estado final quieto (${JSON.stringify(fin)})`);
+    else ok("movimiento reducido: anillo completo con el visto y proximidad en «Dentro, 8 m», sin animaciones");
+    await ctxQ.close();
+  }
+
+  // ---------- Contacto, agenda, contrato de encargo, casos de precio, estado por función y registro de jornada ----------
+  console.log("Contacto, agenda y páginas nuevas");
+  {
+    const ctxC = await contexto(1280, 900);
+    const pc = await ctxC.newPage();
+    const peticionesC = [];
+    let vigilarC = false;
+    pc.on("request", (r) => { if (vigilarC && !["GET", "HEAD"].includes(r.method())) peticionesC.push(`${r.method()} ${r.url()}`); });
+    await pc.addInitScript(() => { window.__abiertos = []; window.open = (u) => { window.__abiertos.push(String(u)); return null; }; });
+    await pc.goto(BASE + "/es/demo/", { waitUntil: "networkidle" });
+    // Bloque «Contacta con nosotros».
+    const bloque = pc.locator('.contacto[data-contacto="completo"]');
+    const hrefsBloque = await bloque.locator("a.contacto-enlace").evaluateAll((l) => l.map((a) => ({ href: a.getAttribute("href"), texto: a.innerText.replace(/\s+/g, " ").trim() })));
+    const por = (k) => hrefsBloque.find((x) => x.href.includes(k));
+    const wa = hrefsBloque.find((x) => x.href.startsWith("https://wa.me/"));
+    if (!wa || !wa.href.startsWith("https://wa.me/34607909202?text=") || !/WhatsApp \+34 607 90 92 02/.test(wa.texto)) fallo(`contacto: WhatsApp mal armado (${JSON.stringify(wa)})`);
+    else if (!/Hola, me interesa .+ y me gustaría hablar con una persona\./.test(decodeURIComponent(wa.href.split("?text=")[1]))) fallo("contacto: el enlace de WhatsApp no lleva el saludo precargado");
+    for (const d of ["ventas@opskron.com", "soporte@opskron.com", "info@opskron.com"]) if (!por(`mailto:${d}`)) fallo(`contacto: falta el correo ${d}`);
+    if (!por("tel:+34607909202")) fallo("contacto: falta la llamada");
+    const textoBloque = await bloque.innerText();
+    if (!/Consultas comerciales/.test(textoBloque) || !/Soporte para clientes/.test(textoBloque) || !/Información general/.test(textoBloque)) fallo("contacto: faltan las etiquetas de ventas, soporte e información general");
+    if (/\b\d{1,2}[:.]\d{2}\s*(h|horas)?\b|lunes|viernes|de \d+ a \d+/i.test(textoBloque.replace(/\+34 607 90 92 02/g, ""))) fallo("contacto: sin horario en el JSON no debe mostrarse ninguna hora");
+    if (!/Te respondemos el siguiente día hábil/.test(textoBloque)) fallo("contacto: falta «Te respondemos el siguiente día hábil»");
+    if (!(await bloque.locator('a[href$="/es/legal/privacidad/"]').count()) || !/Nada sale de esta página hasta que pulsas un enlace/.test(textoBloque)) fallo("contacto: falta el texto de privacidad y su enlace");
+    const otro = pc.locator('[data-prueba="otro-modelo"]');
+    if (!(await otro.isVisible()) || !/¿Te interesa otro modelo de contratación\?/.test(await otro.innerText()) || !/Licencia sin pagos recurrentes, instalación a medida, varias empresas o hardware por proyecto: contacta con nosotros y agendamos\./.test(await otro.innerText())) fallo("contacto: falta el aviso destacado de otro modelo de contratación");
+    if (!(await otro.locator('a[href$="/es/demo/#agendar"]').count())) fallo("contacto: el aviso no enlaza a la agenda");
+    // Agenda: valida, arma el mensaje y abre el correo de ventas o WhatsApp, sin peticiones ni almacenamiento.
+    const ag = pc.locator('[data-prueba="formulario-agenda"]');
+    vigilarC = true;
+    await ag.getByRole("button", { name: "Preparar correo a ventas" }).click();
+    if (!(await pc.locator('[data-prueba="agenda-errores"]').isVisible())) fallo("agenda: enviar vacío no muestra los errores");
+    await pc.fill("#agenda-nombre", "Persona de Ejemplo");
+    await pc.fill("#agenda-empresa", "Limpiezas de Ejemplo");
+    await pc.selectOption("#agenda-interes", "otro-modelo");
+    await pc.selectOption("#agenda-canal", "llamada");
+    await pc.fill("#agenda-fecha-0", "2027-01-05");
+    await pc.fill("#agenda-hora-0", "10:30");
+    await pc.fill("#agenda-fecha-1", "2027-01-07");
+    await pc.fill("#agenda-hora-1", "16:00");
+    if (!/Se abre tu aplicación de correo o de WhatsApp|se abre tu aplicación de correo o de WhatsApp/.test(await ag.innerText())) fallo("agenda: no dice que se abre tu aplicación de correo o de WhatsApp");
+    await ag.getByRole("button", { name: "Preparar mensaje de WhatsApp" }).click();
+    const abiertos = await pc.evaluate(() => window.__abiertos);
+    if (abiertos.length !== 1 || !abiertos[0].startsWith("https://wa.me/34607909202?text=")) fallo(`agenda: WhatsApp no se abre con wa.me (${JSON.stringify(abiertos)})`);
+    else {
+      const msgWa = decodeURIComponent(abiertos[0].split("?text=")[1]);
+      for (const x of ["Nombre: Persona de Ejemplo", "Empresa: Limpiezas de Ejemplo", "Me interesa: Otro modelo de contratación", "Canal preferido: Llamada", "1. martes 5 de enero de 2027 a las 10:30", "2. jueves 7 de enero de 2027 a las 16:00"]) if (!msgWa.includes(x)) fallo(`agenda: el mensaje de WhatsApp no incluye «${x}»`);
+    }
+    const listoWa = pc.locator('[data-prueba="agenda-lista"]');
+    if (!(await listoWa.isVisible()) || !/No se envía nada hasta que lo mandes tú/.test(await listoWa.innerText())) fallo("agenda: tras preparar el mensaje debe decir que no se envía nada hasta que lo mandes tú");
+    await listoWa.getByRole("button", { name: "Cambiar los datos" }).click();
+    await pc.fill("#agenda-nombre", "Persona de Ejemplo");
+    await pc.selectOption("#agenda-interes", "otro-modelo");
+    await pc.fill("#agenda-fecha-0", "2027-01-05");
+    await pc.fill("#agenda-hora-0", "10:30");
+    await ag.getByRole("button", { name: "Preparar correo a ventas" }).click();
+    const hrefAg = (await pc.locator('[data-prueba="agenda-enlace"]').getAttribute("href")) ?? "";
+    if (!hrefAg.startsWith(`mailto:${DESTINO}?subject=`)) fallo(`agenda: el correo no va a ${DESTINO} (${hrefAg})`);
+    else {
+      const cuerpoAg = decodeURIComponent(hrefAg.split("&body=")[1] ?? "");
+      if (!cuerpoAg.includes("Nombre: Persona de Ejemplo") || !cuerpoAg.includes("1. martes 5 de enero de 2027 a las 10:30")) fallo("agenda: el mailto no lleva el mensaje redactado");
+    }
+    const sosp = peticionesC.filter((x) => !/\bmailto:/.test(x));
+    if (sosp.length) fallo(`agenda: hizo peticiones ${sosp.join(", ")}`);
+    const almC = await pc.evaluate(() => ({ c: document.cookie, n: localStorage.length + sessionStorage.length }));
+    if (almC.c || almC.n) fallo(`agenda: guarda datos en el navegador ${JSON.stringify(almC)}`);
+    if (!SIN_CAPTURAS) { await pc.goto(BASE + "/es/demo/", { waitUntil: "networkidle" }); await pc.locator("#agendar").screenshot({ path: join(CAPTURAS, "1280_agenda.png") }); await pc.locator(".contacto-zona").screenshot({ path: join(CAPTURAS, "1280_contacto.png") }); }
+    ok("contacto: WhatsApp con saludo, tres correos, llamada, sin horas, aviso de otro modelo; agenda arma el mensaje (WhatsApp y mailto) sin peticiones ni almacenamiento");
+
+    // Llamada final de las secciones y pie: contacto en una línea y en el pie.
+    await pc.goto(BASE + "/es/precios/", { waitUntil: "networkidle" });
+    const linea = pc.locator('.contacto-linea[data-contacto="linea"]');
+    if (!(await linea.count()) || !/WhatsApp \+34 607 90 92 02/.test(await linea.first().innerText()) || !(await linea.first().locator('a[href$="/es/demo/#agendar"]').count())) fallo("precios: la llamada final no lleva el contacto y la agenda");
+    if (!/Te respondemos el siguiente día hábil/.test(await pc.locator('footer [data-contacto="pie"]').innerText())) fallo("el pie no dice «Te respondemos el siguiente día hábil»");
+    // Casos de precio con cifras exactas (portada y precios).
+    for (const ruta of ["/es/precios/", "/es/"]) {
+      await pc.goto(BASE + ruta, { waitUntil: "networkidle" });
+      const casos = await pc.locator('[data-prueba="casos-precio"] .caso-precio').evaluateAll((l) => l.map((c) => ({ id: c.dataset.caso, mes: c.querySelector('[data-prueba="caso-mes"]').innerText.replace(/\s+/g, " "), anio: c.querySelector('[data-prueba="caso-anio"]').innerText.replace(/\s+/g, " "), texto: c.innerText.replace(/\s+/g, " ") })));
+      const esperado = { limpieza: ["130,00 €", "1300,00 €"], vigilancia: ["208,00 €", "2080,00 €"], mantenimiento: ["62,40 €", "624,00 €"], autonomo: ["29,00 €", "290,00 €"] };
+      for (const [id, [mes, anio]] of Object.entries(esperado)) {
+        const c = casos.find((x) => x.id === id);
+        if (!c) { fallo(`${ruta}: falta el caso ${id}`); continue; }
+        const n = (t) => t.replace(/\u00a0/g, " ");
+        if (!n(c.mes).includes(mes) || !n(c.anio).includes(anio) || !/Sin IVA/.test(c.mes) || !/diez meses de doce/.test(c.texto)) fallo(`${ruta}: ${id} no da ${mes} al mes y ${anio} al año sin IVA (${c.mes} | ${c.anio})`);
+      }
+      if (!/mínimo de facturación del plan/.test(casos.find((x) => x.id === "autonomo")?.texto ?? "")) fallo(`${ruta}: el autónomo no explica el mínimo del plan`);
+      const modulosPlan = await pc.locator('[data-prueba="casos-precio"] .casos-plan').count();
+      if (modulosPlan !== 3) fallo(`${ruta}: falta «qué módulo entra en qué plan» (${modulosPlan} planes)`);
+      if (!(await pc.locator('[data-prueba="casos-precio"] a[href*="/es/servicios/hardware/#sedes"]').count())) fallo(`${ruta}: falta el enlace a la calculadora de hardware`);
+    }
+    ok("casos de precio en portada y precios: 130, 208, 62,40 y 29 € al mes, 1300, 2080, 624 y 290 € al año, sin IVA, con módulos por plan y enlace al hardware");
+
+    // Aviso de vulnerabilidades y security.txt; no hay tabla pública de estado ni hoja de ruta de normas.
+    await pc.goto(BASE + "/es/producto/", { waitUntil: "networkidle" });
+    if (await pc.locator('[data-prueba="estado-funcion"], #estado').count()) fallo("producto: no debe haber una tabla pública de estado por función");
+    await pc.goto(BASE + "/es/seguridad-privacidad/", { waitUntil: "networkidle" });
+    if (await pc.locator('[data-prueba="hoja-ruta-normas"], [data-prueba="estado-funcion"]').count() || /certificaci/i.test(await pc.locator("main").innerText())) fallo("seguridad: no debe haber hoja de ruta de normas ni mención a certificaciones");
+    const vuln = pc.locator('[data-prueba="aviso-vulnerabilidades"]');
+    if (!(await vuln.locator('a[href="mailto:seguridad@opskron.com"]').count()) || !(await vuln.locator('a[href="/.well-known/security.txt"]').count())) fallo("seguridad: falta el aviso de vulnerabilidades con seguridad@opskron.com y security.txt");
+    if (!(await pc.locator('main a[href$="/es/seguridad-privacidad/registro-de-jornada/"]').count())) fallo("seguridad: falta el enlace al registro de jornada");
+    const rSec = await ctxC.request.get(BASE + "/.well-known/security.txt");
+    const tSec = await rSec.text();
+    if (rSec.status() !== 200 || !/^Contact: mailto:seguridad@opskron\.com$/m.test(tSec) || !/^Expires: /m.test(tSec) || !/text\/plain/.test(rSec.headers()["content-type"] ?? "")) fallo(`security.txt no se sirve bien (${rSec.status()}, ${rSec.headers()["content-type"]})`);
+    ok("seguridad: aviso de vulnerabilidades con seguridad@opskron.com y security.txt servido como texto; sin tabla de estado ni hoja de ruta de normas");
+
+    // Contrato de encargo y datos del titular pendientes.
+    await pc.goto(BASE + "/es/legal/encargo/", { waitUntil: "networkidle" });
+    const encargo = await pc.locator(".texto-legal").innerText();
+    if (!/Versión borrador-2026-12-19/.test(await pc.locator('[data-prueba="version-legal"]').innerText())) fallo("encargo: no muestra la versión borrador-2026-12-19");
+    if (!/Borrador sujeto a revisión jurídica/.test(await pc.locator('[data-prueba="aviso-borrador"]').innerText())) fallo("encargo: falta el aviso de una línea");
+    for (let n = 1; n <= 15; n++) if (!new RegExp(`(^|\\n)${n}\\. `).test(encargo)) fallo(`encargo: falta la cláusula ${n}`);
+    for (const a of ["I", "II", "III", "IV", "V"]) if (!new RegExp(`Anexo ${a}\\.`).test(encargo)) fallo(`encargo: falta el anexo ${a}`);
+    if ((encargo.match(/\[por completar antes de la apertura comercial\]/g) ?? []).length < 8) fallo("encargo: los campos del proveedor no se marcan «por completar»");
+    if (!/\[empresa_nombre\]/.test(encargo)) fallo("encargo: faltan los campos de la empresa cliente");
+    for (const ruta of ["/es/legal/aviso-legal/", "/es/legal/privacidad/"]) {
+      await pc.goto(BASE + ruta, { waitUntil: "networkidle" });
+      const t = await pc.locator(".texto-legal").innerText();
+      const etiquetas = ["Denominación social", "Identificación fiscal", "Domicilio", "Datos registrales", "Correo de privacidad", "Correo de contacto"];
+      const filasPend = await pc.locator(".datos-titular > div").evaluateAll((l) => l.map((d) => ({ et: d.querySelector("dt").textContent, v: d.querySelector("dd").textContent })));
+      for (const et of etiquetas) if (!filasPend.some((f) => f.et === et && f.v === "[por completar antes de la apertura comercial]")) fallo(`${ruta}: la línea «${et}» no sale como «[por completar antes de la apertura comercial]»`);
+      void t;
+    }
+    await pc.goto(BASE + "/es/", { waitUntil: "networkidle" });
+    if (!(await pc.locator('footer a[href$="/es/legal/encargo/"]').count())) fallo("el pie no enlaza el contrato de encargo");
+    ok("encargo: versión borrador-2026-12-19, aviso, 15 cláusulas y 5 anexos con el proveedor por completar; aviso legal y privacidad muestran los datos pendientes; enlace en el pie");
+
+    // FAQ y registro de jornada.
+    await pc.goto(BASE + "/es/preguntas-frecuentes/", { waitUntil: "networkidle" });
+    const faq = await pc.locator(".faq").innerText();
+    if (!/¿Cuenta un autónomo como trabajador activo\?/.test(faq) || !/¿Cómo se sale de la permanencia\?/.test(faq)) fallo("faq: faltan las dos preguntas nuevas");
+    if (/plan gratis/i.test(await pc.title())) fallo("faq: el título sigue hablando solo del plan gratis");
+    await pc.goto(BASE + "/es/seguridad-privacidad/registro-de-jornada/", { waitUntil: "networkidle" });
+    const jornada = await pc.locator("main").innerText();
+    for (const x of [/Qué guarda/, /Cuánto tiempo se conserva/, /Quién responde/, /Cuatro años/, /son orientativos/, /34\.9/, /Marca V/]) if (!x.test(jornada)) fallo(`registro de jornada: falta ${x}`);
+    if (!(await pc.locator('a[href$="/es/legal/encargo/"]').count())) fallo("registro de jornada: falta el enlace al contrato de encargo");
+    ok("FAQ con autónomo y permanencia, y página del registro de jornada con plazos, responsable y avisos orientativos");
+    await ctxC.close();
+    // 390 px: el bloque de contacto, la agenda y las tablas nuevas no desbordan y los controles son táctiles.
+    const ctxCM = await contexto(390, 844);
+    const pcm = await ctxCM.newPage();
+    await pcm.goto(BASE + "/es/demo/", { waitUntil: "networkidle" });
+    const pequenosC = await pcm.evaluate(() => [...document.querySelectorAll(".contacto-enlace, .contacto-respuesta a, .contacto-privacidad a, .agenda-botones button, #agendar input, #agendar select, .otro-modelo a")].filter((e) => e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 43.5).map((e) => `${e.tagName.toLowerCase()} ${Math.round(e.getBoundingClientRect().height)}px`));
+    if (pequenosC.length) fallo(`demo a 390 px: controles de contacto menores de 44 px (${pequenosC.join(", ")})`);
+    if (!SIN_CAPTURAS) { await pcm.locator("#agendar").screenshot({ path: join(CAPTURAS, "390_agenda.png") }); await pcm.locator(".contacto-zona").screenshot({ path: join(CAPTURAS, "390_contacto.png") }); }
+    await ctxCM.close();
+  }
 
   // ---------- Peticiones externas ----------
   if (externas.length) for (const e of new Set(externas)) fallo(`petición a un dominio de terceros: ${e}`);

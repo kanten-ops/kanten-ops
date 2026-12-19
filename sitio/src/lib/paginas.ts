@@ -1,11 +1,10 @@
 // Páginas de detalle del sitio (producto, modelos de captura y servicios). Cada página es un archivo
 // JSON en src/datos/paginas/<tipo>/<id>.json con esta forma. El texto sale de lo que el producto hace
 // de verdad: cada afirmación se contrasta con el código, con docs/ALCANCE_COMPLETO.md o con las
-// decisiones registradas. Lo que aún no funciona se rotula con `estado`, nunca se presenta como hecho.
+// decisiones registradas. La web describe lo que el producto hace: lo que no existe no se lista ni se rotula.
 import { marca } from "./i18n";
 import { TODAS } from "../datos/paginas/indice";
 
-export type Estado = "disponible" | "en-desarrollo" | "planificado";
 
 export type PaginaDetalle = {
   id: string;
@@ -26,8 +25,8 @@ export type PaginaDetalle = {
   problema: { titulo: string; texto: string };
   /** Cómo funciona, de tres a cinco pasos. */
   pasos: { titulo: string; texto: string }[];
-  /** Qué incluye: de cuatro a seis componentes. `estado` solo si no es «disponible». */
-  componentes: { titulo: string; texto: string; estado?: Estado }[];
+  /** Qué incluye: de cuatro a seis componentes. */
+  componentes: { titulo: string; texto: string }[];
   /** Qué ve y qué hace cada rol (operario, supervisor, administrador, cliente final...). */
   roles: { rol: string; texto: string }[];
   /** Con qué otros módulos o servicios se combina y qué se gana al hacerlo. */

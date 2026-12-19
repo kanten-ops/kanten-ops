@@ -151,17 +151,16 @@
     "No impide que alguien fiche por otro ni que preste su móvil: lo dificulta con el QR cambiante, la llave y la foto, y lo señala para revisión.",
     "No hace seguimiento de la posición. Si no hay posición en el instante de fichar, no hay otra.",
     "No guarda huellas ni rostros: la verificación ocurre dentro del teléfono y solo llega el resultado.",
-    "La app nativa para iPhone y Android está en desarrollo y todavía no está en las tiendas. Hoy se usa desde el navegador, donde también se puede instalar en la pantalla de inicio.",
-    "Las pruebas hechas hasta ahora son con navegadores y servidores de ensayo. Falta probarlo con teléfonos reales de distintas marcas."
+    "Hoy se usa desde el navegador, donde también se puede instalar en la pantalla de inicio."
   ],
   "faq": [
     {
       "p": "¿Hace falta instalar algo en el móvil?",
-      "r": "Hoy se usa la app del trabajador desde el navegador, con un acceso que puedes instalar en la pantalla de inicio. La app nativa para iPhone y Android está en desarrollo y todavía no está en las tiendas."
+      "r": "Hoy se usa la app del trabajador desde el navegador, con un acceso que puedes instalar en la pantalla de inicio."
     },
     {
       "p": "¿Funciona en iPhone y en Android?",
-      "r": "Está pensado para los dos: el fichaje con sesión, con QR y con la llave del teléfono usa el navegador y la cámara. Todavía falta probarlo con teléfonos reales de distintas marcas, y la lectura de placas NFC tiene límites en iPhone que explicamos en la página del quiosco."
+      "r": "Está pensado para los dos: el fichaje con sesión, con QR y con la llave del teléfono usa el navegador y la cámara."
     },
     {
       "p": "¿Qué pasa si una persona no tiene móvil o no quiere usar el suyo?",

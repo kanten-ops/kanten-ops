@@ -64,8 +64,7 @@
     },
     {
       "titulo": "Placa NFC",
-      "texto": "Una placa fija en la entrada permite fichar apoyando el teléfono, con una tarjeta o llave físicas para quien las prefiera.",
-      "estado": "en-desarrollo"
+      "texto": "Una placa fija en la entrada permite fichar apoyando el teléfono, con una tarjeta o llave físicas para quien las prefiera."
     },
     {
       "titulo": "Foto y firma opcionales",

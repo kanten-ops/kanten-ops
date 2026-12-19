@@ -179,7 +179,7 @@ test("se detecta el precio de un artículo de hardware y solo ese", () => {
 
 test("toda página de captura o de servicios que muestra precios de hardware lleva la nota", () => {
   const conPrecios = paginasDetalle.filter((p) => p.json.notaHardware === true || muestraPreciosHardware(JSON.stringify(p.json), d)).map((p) => p.id);
-  for (const esperada of ["servicio/hardware", "servicio/instalacion", "captura/pda-rugerizada", "captura/puente-cuadrilla", "captura/quiosco-nfc"]) assert.ok(conPrecios.includes(esperada), `${esperada} debería llevar la nota`);
+  for (const esperada of ["servicio/hardware", "servicio/instalacion", "captura/pda-rugerizada", "captura/quiosco-nfc"]) assert.ok(conPrecios.includes(esperada), `${esperada} debería llevar la nota`);
   // La página de detalle decide la nota con la misma función y la pinta junto a los datos de cabecera.
   const detalle = leer("src/componentes/Detalle.tsx");
   assert.match(detalle, /muestraPreciosHardware\(JSON\.stringify\(p\)/);

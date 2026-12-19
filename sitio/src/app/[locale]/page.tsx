@@ -18,6 +18,7 @@ import { marca, mensajes, ruta } from "../../lib/i18n";
 import { metaPagina } from "../../lib/seo";
 import { precios } from "../../lib/precios";
 import NotaAcceso from "../../componentes/NotaAcceso";
+import CasosDePrecio from "../../componentes/CasosDePrecio";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -306,6 +307,8 @@ export default async function Inicio({ params }: P) {
           </p>
         </div>
       </section>
+
+      <CasosDePrecio idioma={locale} />
 
       <section className="seccion" aria-labelledby="precios">
         <div className="contenedor">

@@ -1,11 +1,8 @@
 import entidad from "../datos/entidad.json" with { type: "json" };
-import { CONTACTO, leerContacto } from "./modo";
+import { pendiente } from "./legal";
 
 export type Entidad = typeof entidad;
 export const datosEntidad: Entidad = entidad;
 
-/** Titular que se muestra en el pie y en los textos legales. */
-export const titular = entidad.razonSocial || entidad.nombreComercial;
-
-/** Correo de contacto del sitio: el de la compilación (OPS_CONTACTO) y, si falta, el de entidad.json. */
-export const correoContacto: string | null = CONTACTO ?? leerContacto(entidad.correoContacto);
+/** Titular que se muestra en el pie y en los textos legales: la razón social si está completa y, si no, el nombre comercial. */
+export const titular = pendiente(entidad.razonSocial) ? entidad.nombreComercial : entidad.razonSocial;

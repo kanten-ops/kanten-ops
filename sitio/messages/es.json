@@ -227,6 +227,10 @@
             "href": "legal/privacidad-acceso"
           },
           {
+            "texto": "Contrato de encargo del tratamiento",
+            "href": "legal/encargo"
+          },
+          {
             "texto": "Términos del servicio",
             "href": "legal/terminos"
           },
@@ -333,7 +337,7 @@
         "id": "ausencias",
         "pestana": "Ausencias",
         "titulo": "Saldos de vacaciones y permisos al día",
-        "texto": "Cada persona tiene su saldo, con lo acreditado, lo tomado y lo planificado. Las solicitudes se aprueban desde la consola.",
+        "texto": "Cada persona tiene su saldo, con lo acreditado, lo tomado y lo ya programado. Las solicitudes se aprueban desde la consola.",
         "imagen": "ausencias",
         "alt": "Pantalla de ausencias con el saldo de vacaciones de cada persona",
         "familia": "planificacion"
@@ -400,7 +404,7 @@
       "ficharEntrada": "Fichar entrada",
       "ficharSalida": "Fichar salida",
       "posicion": "Posición tomada solo al fichar",
-      "sinFichajes": "Aún no hay fichajes. Toca el botón para probar.",
+      "sinFichajes": "No hay fichajes. Toca el botón para probar.",
       "recibo": "Recibo",
       "guardado": "Guardado en tu móvil",
       "enviado": "enviado a las",
@@ -525,36 +529,41 @@
           "estado": "Entrada registrada, 08:59",
           "recibo": "Recibo",
           "codigo": "A7K2-9M",
-          "pie": "Sin reconocimiento facial ni identificación biométrica.",
-          "alt": "Una persona, dibujada como una silueta, aparece encuadrada en un marco de cámara. Se hace una foto de evidencia opcional y el marco se cierra. Después aparecen la entrada registrada a las 08:59 y el recibo con el código A7K2-9M. No hay reconocimiento facial ni identificación biométrica.",
+          "pie": "El anillo representa la captura y la comprobación del fichaje. Sin reconocimiento facial ni identificación biométrica.",
+          "alt": "Un círculo grande con un anillo de marcas que se van encendiendo una tras otra, como el escaneo de la pantalla de un teléfono. Dentro, un rostro dibujado y sencillo se encuadra. Al completarse el anillo, el círculo se llena con una marca de verificación y aparecen la entrada registrada a las 08:59 y el recibo con el código A7K2-9M. La foto de evidencia es opcional. El anillo representa la captura y la comprobación del fichaje. No hay reconocimiento facial ni identificación biométrica.",
           "modulo": "producto/fichaje"
         },
         {
           "id": "zona",
           "n": "02",
           "titulo": "Proximidad a la zona de trabajo",
-          "texto": "Cada lectura se toma al tocar para fichar y el servidor responde fuera, cerca o dentro.",
+          "texto": "Cada lectura se toma al tocar para fichar y el servidor responde según la distancia a la zona de trabajo.",
           "lectura": "Lectura al fichar",
           "distancia": "Distancia a la zona",
           "tramos": [
             {
               "id": "fuera",
               "texto": "Fuera",
-              "metros": "120 m"
+              "metros": "más de 90 m"
+            },
+            {
+              "id": "lejos",
+              "texto": "Lejos",
+              "metros": "de 90 a 50 m"
             },
             {
               "id": "cerca",
               "texto": "Cerca",
-              "metros": "45 m"
+              "metros": "de 50 a 25 m"
             },
             {
               "id": "dentro",
               "texto": "Dentro",
-              "metros": "8 m"
+              "metros": "menos de 25 m"
             }
           ],
-          "pie": "La posición solo se toma en el instante de fichar. No hay seguimiento continuo.",
-          "alt": "Tres lecturas puntuales, cada una al tocar para fichar. En la primera la persona está fuera, a 120 metros de la zona de trabajo. En la segunda está cerca, a 45 metros. En la tercera está dentro, a 8 metros. La posición solo se toma en el instante de fichar y no se sigue de forma continua.",
+          "pie": "Si ficharas en este punto, el servidor respondería así. La posición solo se toma al fichar.",
+          "alt": "Un punto avanza despacio por una trayectoria dibujada hacia la zona de trabajo, de unos 120 metros a 8 metros, en unos ocho segundos. El medidor de distancia baja de forma suave y el color del indicador cambia poco a poco de rojo a naranja, amarillo y verde, siempre con su etiqueta de texto y su icono: fuera, lejos, cerca y dentro. Son lecturas puntuales: lo que respondería el servidor si se fichara en cada punto. La posición solo se toma al fichar y no hay seguimiento continuo.",
           "modulo": "producto/fichaje"
         },
         {
@@ -680,7 +689,7 @@
           "firma": "Firma del cliente",
           "estados": [
             {
-              "texto": "Parte en curso"
+              "texto": "Parte abierto"
             },
             {
               "texto": "Firmado por el cliente"
@@ -913,7 +922,7 @@
         "texto": "Vacaciones, permisos y bajas con su saldo. El trabajador pide desde el móvil y quien supervisa aprueba o rechaza.",
         "puntos": [
           "Tipos de permiso propios, con devengo y festivos de cada centro.",
-          "Saldo de cada persona con lo acreditado, lo tomado y lo planificado.",
+          "Saldo de cada persona con lo acreditado, lo tomado y lo ya programado.",
           "El saldo se ve también en la pantalla de inicio del trabajador."
         ],
         "imagen": "ausencias",
@@ -1054,7 +1063,7 @@
     "etiqueta": "Sectores",
     "h1": "Cuatro oficios, la misma necesidad de demostrar el trabajo",
     "intro": "Los módulos se combinan según el servicio. Esto es lo que suele hacer cada sector con la aplicación.",
-    "aviso": "Son descripciones de uso. Todavía no publicamos casos de clientes.",
+    "aviso": "Son descripciones de uso, sin casos de clientes publicados.",
     "modulosEtiqueta": "Módulos que más usa",
     "lista": [
       {
@@ -1158,19 +1167,38 @@
     "usos": {
       "gratis": {
         "texto": "Fichar con QR, GPS, foto o PIN y llevar el registro de la jornada de un equipo de hasta cinco personas, con el asistente básico.",
-        "modulos": ["fichaje", "pausas", "sin-red", "asistente"]
+        "modulos": [
+          "fichaje",
+          "pausas",
+          "sin-red",
+          "asistente"
+        ]
       },
       "esencial": {
         "texto": "Dar de alta a todo el equipo, fichar en cada sede con las pruebas que pidas, anotar pausas e incidencias y sacar los informes de jornada.",
-        "modulos": ["fichaje", "pausas", "sin-red", "asistente"]
+        "modulos": [
+          "fichaje",
+          "pausas",
+          "sin-red",
+          "asistente"
+        ]
       },
       "profesional": {
         "texto": "Planificar la semana en cuadrantes, controlar ausencias y saldos, ofrecer e intercambiar turnos y preparar la nómina para tu gestoría.",
-        "modulos": ["cuadrantes", "ausencias", "nomina"]
+        "modulos": [
+          "cuadrantes",
+          "ausencias",
+          "nomina"
+        ]
       },
       "completo": {
         "texto": "Hacer rondas con puntos de control, controlar activos, entregar partes de visita al cliente y ver la rentabilidad de cada cliente y servicio.",
-        "modulos": ["rondas", "activos", "partes", "rentabilidad"]
+        "modulos": [
+          "rondas",
+          "activos",
+          "partes",
+          "rentabilidad"
+        ]
       }
     },
     "gratisPrecio": "0 €",
@@ -1277,8 +1305,6 @@
       }
     ],
     "matrizLimitesNota": "Son techos de uso justo, no cortes: te avisamos al llegar al 70, al 90 y al 100 % y te proponemos el plan siguiente, sin dejar de fichar. La conservación que configures nunca supera el máximo de tu plan.",
-    "matrizPlanificado": "En desarrollo",
-    "matrizGrupo": "Nivel de grupo: varias empresas bajo una misma organización",
     "matrizExtras": [
       {
         "titulo": "Ofertas e intercambios de turno, y equipo con tareas, avisos y chat",
@@ -1296,7 +1322,78 @@
     "comparativaTitulo": "¿Cómo se compara?",
     "comparativaTexto": "Hemos reunido las listas de precios que otros programas publican en su web, con la fuente y la fecha de consulta.",
     "comparativaVer": "Ver la comparativa",
-    "tituloMeta": "Precios por trabajador, gratis hasta 5"
+    "tituloMeta": "Precios por trabajador, gratis hasta 5",
+    "casosTitulo": "Qué módulo entra en qué plan y cuánto cuesta cada caso",
+    "casosTexto": "Cada módulo pertenece a un plan y cada plan incluye los anteriores. Estos cuatro casos están calculados con los precios publicados y el pago anual, que equivale a diez meses de doce. Todas las cifras son sin IVA: el IVA se suma aparte.",
+    "casosModulosTitulo": "Módulos por plan",
+    "casosPlanIncluye": "Incluye todo lo de {plan}, más:",
+    "casosPlanSolo": "Incluye:",
+    "casosMes": "{total} al mes",
+    "casosMesDetalle": "Pago mensual: {n} × {precio}",
+    "casosMesMinimo": "Pago mensual: {n} × {precio} = {subtotal}, que sube al mínimo de facturación del plan",
+    "casosAnio": "{total} al año",
+    "casosAnioDetalle": "Pago anual: diez meses de doce, o sea {mes} al mes",
+    "casosIva": "Sin IVA",
+    "casosPlan": "Plan {plan}",
+    "casosPersonas": "{n} personas",
+    "casosUna": "1 persona",
+    "casosEsencial": "Si solo necesitas fichar, el plan Esencial tiene un mínimo de {minimo} al mes.",
+    "casosVerPrecios": "Ver todos los precios",
+    "casosHardware": "¿Necesitas equipos? Calcula el hardware, la instalación y las sedes en la calculadora.",
+    "casosAutonomoNota": "Un autónomo cuenta como un trabajador activo y paga el mínimo de facturación del plan.",
+    "casos": [
+      {
+        "id": "limpieza",
+        "titulo": "Empresa de limpieza",
+        "detalle": "25 operarias en 6 centros",
+        "trabajadores": 25,
+        "plan": "completo",
+        "modulos": [
+          "fichaje",
+          "cuadrantes",
+          "partes"
+        ],
+        "razon": "Ficha con QR en cada centro, planifica la semana y entrega partes de visita al cliente."
+      },
+      {
+        "id": "vigilancia",
+        "titulo": "Empresa de vigilancia",
+        "detalle": "40 vigilantes con rondas",
+        "trabajadores": 40,
+        "plan": "completo",
+        "modulos": [
+          "fichaje",
+          "cuadrantes",
+          "rondas"
+        ],
+        "razon": "Ficha, planifica los turnos y registra las rondas por puntos de control."
+      },
+      {
+        "id": "mantenimiento",
+        "titulo": "Mantenimiento técnico",
+        "detalle": "12 técnicos",
+        "trabajadores": 12,
+        "plan": "completo",
+        "modulos": [
+          "fichaje",
+          "activos",
+          "partes"
+        ],
+        "razon": "Ficha, controla los activos que se prestan y entrega partes de visita."
+      },
+      {
+        "id": "autonomo",
+        "titulo": "Autónomo",
+        "detalle": "1 persona",
+        "trabajadores": 1,
+        "plan": "completo",
+        "modulos": [
+          "fichaje",
+          "partes"
+        ],
+        "razon": "Ficha y entrega partes de visita. Un solo trabajador paga el mínimo de facturación del plan."
+      }
+    ]
   },
   "comparativa": {
     "titulo": "Comparativa de precios",
@@ -1382,7 +1479,7 @@
     "descripcion": "Qué hace {marca} para proteger los datos: registro con cadena SHA-256 calculada en el servidor, aislamiento por empresa, dispositivos registrados y datos en la UE",
     "etiqueta": "Seguridad y privacidad",
     "h1": "Lo que hace el producto con tus datos, explicado sin adornos",
-    "intro": "Aquí describimos medidas que la aplicación aplica hoy. No presumimos de certificaciones que no tenemos.",
+    "intro": "Aquí describimos, sin adornos, las medidas que aplica la aplicación y lo que no hace.",
     "medidasTitulo": "Medidas del producto",
     "principios": [
       {
@@ -1437,11 +1534,17 @@
     "rgpdEnlace": "Ver las plantillas RGPD",
     "ctaTitulo": "¿Tienes preguntas de seguridad?",
     "ctaTexto": "Habla con una persona y las vemos con quien en tu empresa lleve la protección de datos.",
-    "tituloMeta": "Seguridad y privacidad de los datos"
+    "tituloMeta": "Seguridad y privacidad de los datos",
+    "jornadaTitulo": "Registro de jornada en España",
+    "jornadaTexto": "Qué guarda {marca} del registro de jornada, cuánto tiempo, quién responde y qué avisos son solo orientativos.",
+    "jornadaEnlace": "Ver cómo se trata el registro de jornada",
+    "avisoVuln": "Avisos de vulnerabilidades",
+    "avisoVulnTexto": "Si encuentras un fallo de seguridad, escribe a {correo}. También publicamos esa dirección en el archivo security.txt, que es la forma habitual de avisarlo. Indica qué has visto y cómo repetirlo, y no accedas a datos de otras personas.",
+    "avisoVulnEnlace": "Archivo security.txt"
   },
   "faq": {
     "titulo": "Preguntas frecuentes",
-    "descripcion": "Respuestas sobre el plan gratuito, el fichaje, la nómina, el trabajo sin red, la seguridad y la contratación de {marca}.",
+    "descripcion": "Respuestas sobre precios y permanencia, el plan gratuito, el fichaje, la nómina, el trabajo sin red, la seguridad y la contratación de {marca}.",
     "etiqueta": "Ayuda",
     "h1": "Preguntas frecuentes",
     "intro": "Si no encuentras lo que buscas, habla con una persona y lo vemos juntos.",
@@ -1459,12 +1562,20 @@
         "r": "Cada persona dada de alta que no está de baja. La aplicación los cuenta en tu base de datos y puedes darlos de baja cuando una persona deja la empresa."
       },
       {
+        "p": "¿Cuenta un autónomo como trabajador activo?",
+        "r": "Sí. Una persona autónoma que se da de alta para fichar cuenta como un trabajador activo. En los planes de pago se aplica el mínimo de facturación del plan: 15 € al mes en Esencial y 29 € en Profesional y en Completo, sin IVA. El plan Gratis admite hasta 5 trabajadores activos sin coste."
+      },
+      {
         "p": "¿Cuánto cuesta en total?",
         "r": "Depende del plan, la modalidad y el número de personas. Esencial cuesta 1,49 € por trabajador y mes, Profesional 3,20 € y Completo 5,20 €, sin IVA, con una facturación mínima de 15 € o 29 € al mes. La calculadora de la página de precios te da la cifra exacta."
       },
       {
         "p": "¿Hay permanencia?",
         "r": "En la modalidad mensual sí: 6 meses en Esencial y Profesional y 12 meses en Completo. La modalidad anual se paga por adelantado, diez meses por doce, y la trienal con un 25 % de descuento sobre doce meses."
+      },
+      {
+        "p": "¿Cómo se sale de la permanencia?",
+        "r": "Según el contrato. Los términos del servicio dicen que la empresa puede dejar de usar la aplicación en cualquier momento, respetando la permanencia y los pagos ya hechos. Las condiciones concretas de cada modalidad son las del contrato que firmes: léelas en los términos del servicio o habla con una persona antes de contratar."
       },
       {
         "p": "¿Cuánto cuesta la instalación?",
@@ -1499,15 +1610,19 @@
         "r": "En centros de datos de la Unión Europea. Cada empresa solo ve sus propios datos."
       },
       {
-        "p": "¿Tenéis certificaciones de seguridad?",
-        "r": "Todavía no. Explicamos en la página de seguridad lo que hace la aplicación y lo que no, para que lo valore quien lleve la protección de datos en tu empresa."
+        "p": "¿Qué guarda del registro de jornada y quién responde?",
+        "r": "Guarda el inicio y el fin de la jornada, las pausas y las correcciones con su motivo, y de forma opcional foto y firma. La empresa cliente es la responsable de esos datos y decide cuánto tiempo se conservan; el Estatuto de los Trabajadores fija cuatro años para el registro de jornada. {marca} actúa como encargada del tratamiento. La página sobre el registro de jornada lo explica con sus fuentes."
+      },
+      {
+        "p": "¿Qué medidas de seguridad tiene?",
+        "r": "Los datos de cada empresa están aislados a nivel de base de datos y se alojan en la Unión Europea. El registro de eventos es de solo inserción, con una huella SHA-256 encadenada que calcula el servidor. Los datos identificativos se cifran con una clave propia de cada persona, los administradores entran con segundo factor, los dispositivos se registran y se pueden revocar, y las acciones de administración quedan anotadas en un registro de auditoría. La página de seguridad lo explica sin adornos."
       },
       {
         "p": "¿En qué idiomas está?",
         "r": "La aplicación y este sitio están en español."
       }
     ],
-    "tituloMeta": "Preguntas frecuentes sobre el plan gratis"
+    "tituloMeta": "Preguntas frecuentes sobre precios y datos"
   },
   "probar": {
     "titulo": "Probar ahora",
@@ -1529,7 +1644,7 @@
     "base": "Base",
     "activo": "Añadido",
     "incluido": "Incluido en el plan",
-    "libre": "Añadir",
+    "libre": "L",
     "desdePlan": "Desde el plan {plan}",
     "baseTexto": "Va en todos los planes",
     "comoFunciona": "Cómo funciona",
@@ -1558,11 +1673,16 @@
     "kpiSedes": "Sedes con personal",
     "kpiHoras": "Horas por aprobar",
     "feedTitulo": "Fichajes entrando",
-    "feedVacio": "Todavía no hay fichajes.",
+    "feedVacio": "No hay fichajes.",
     "entrada": "Entrada",
     "salida": "Salida",
     "punto": "Punto de control",
-    "metodos": { "qr": "QR de la sede", "pin": "PIN", "llave": "Llave del teléfono", "nfc": "Placa NFC" },
+    "metodos": {
+      "qr": "QR de la sede",
+      "pin": "PIN",
+      "llave": "Llave del teléfono",
+      "nfc": "Placa NFC"
+    },
     "sedesTitulo": "Presentes por sede",
     "sedeCol": "Sede",
     "presentesCol": "Presentes",
@@ -1592,11 +1712,34 @@
     "horasVacio": "No queda nada por aprobar.",
     "cuadranteTitulo": "Cuadrante de la semana",
     "cuadranteTexto": "Los huecos sin cubrir aparecen en ámbar. Cúbrelos y baja el contador.",
-    "dias": ["L", "M", "X", "J", "V", "S", "D"],
-    "diasAria": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
-    "turnos": ["M", "T", "N"],
-    "turnosAria": ["mañana", "tarde", "noche"],
-    "libre": "L",
+    "dias": [
+      "L",
+      "M",
+      "X",
+      "J",
+      "V",
+      "S",
+      "D"
+    ],
+    "diasAria": [
+      "lunes",
+      "martes",
+      "miércoles",
+      "jueves",
+      "viernes",
+      "sábado",
+      "domingo"
+    ],
+    "turnos": [
+      "M",
+      "T",
+      "N"
+    ],
+    "turnosAria": [
+      "mañana",
+      "tarde",
+      "noche"
+    ],
     "libreAria": "libre",
     "leyenda": "M mañana, T tarde, N noche, L libre",
     "filaHuecos": "Sin cubrir",
@@ -1622,31 +1765,143 @@
     "sectores": [
       {
         "id": "limpieza",
-        "sedes": ["Oficinas Centro", "Colegio Norte", "Clínica Sur", "Centro Comercial", "Residencia Este", "Polideportivo", "Hotel Mar", "Biblioteca", "Nave Logística", "Edificio Plaza"],
-        "clientes": ["Cliente A", "Cliente B", "Cliente C", "Cliente D"],
-        "servicios": ["Limpieza diaria", "Cristales", "Limpieza de fondo", "Desinfección"],
-        "puntos": ["Portería", "Planta 1", "Planta 2", "Aseos", "Almacén", "Salida de emergencia"]
+        "sedes": [
+          "Oficinas Centro",
+          "Colegio Norte",
+          "Clínica Sur",
+          "Centro Comercial",
+          "Residencia Este",
+          "Polideportivo",
+          "Hotel Mar",
+          "Biblioteca",
+          "Nave Logística",
+          "Edificio Plaza"
+        ],
+        "clientes": [
+          "Cliente A",
+          "Cliente B",
+          "Cliente C",
+          "Cliente D"
+        ],
+        "servicios": [
+          "Limpieza diaria",
+          "Cristales",
+          "Limpieza de fondo",
+          "Desinfección"
+        ],
+        "puntos": [
+          "Portería",
+          "Planta 1",
+          "Planta 2",
+          "Aseos",
+          "Almacén",
+          "Salida de emergencia"
+        ]
       },
       {
         "id": "mantenimiento",
-        "sedes": ["Urbanización Los Pinos", "Hotel Costa", "Residencial Sur", "Club Náutico", "Edificio Aurora", "Camping Lago", "Colegio Mayor", "Parque Norte", "Torre Mercado", "Villas del Este"],
-        "clientes": ["Comunidad A", "Comunidad B", "Cliente C", "Cliente D"],
-        "servicios": ["Revisión mensual", "Piscinas", "Jardinería", "Climatización"],
-        "puntos": ["Cuarto de máquinas", "Cuadro eléctrico", "Depuradora", "Cubierta", "Garaje", "Ascensor"]
+        "sedes": [
+          "Urbanización Los Pinos",
+          "Hotel Costa",
+          "Residencial Sur",
+          "Club Náutico",
+          "Edificio Aurora",
+          "Camping Lago",
+          "Colegio Mayor",
+          "Parque Norte",
+          "Torre Mercado",
+          "Villas del Este"
+        ],
+        "clientes": [
+          "Comunidad A",
+          "Comunidad B",
+          "Cliente C",
+          "Cliente D"
+        ],
+        "servicios": [
+          "Revisión mensual",
+          "Piscinas",
+          "Jardinería",
+          "Climatización"
+        ],
+        "puntos": [
+          "Cuarto de máquinas",
+          "Cuadro eléctrico",
+          "Depuradora",
+          "Cubierta",
+          "Garaje",
+          "Ascensor"
+        ]
       },
       {
         "id": "vigilancia",
-        "sedes": ["Nave 1", "Nave 2", "Polígono Oeste", "Almacén Central", "Obra Torre", "Centro Logístico", "Aparcamiento Sur", "Planta Industrial", "Muelle Norte", "Sede Corporativa"],
-        "clientes": ["Cliente A", "Cliente B", "Cliente C", "Cliente D"],
-        "servicios": ["Control de accesos", "Ronda nocturna", "Vigilancia fija", "Recepción"],
-        "puntos": ["Entrada principal", "Muelle de carga", "Perímetro norte", "Sala de control", "Aparcamiento", "Cierre de nave"]
+        "sedes": [
+          "Nave 1",
+          "Nave 2",
+          "Polígono Oeste",
+          "Almacén Central",
+          "Obra Torre",
+          "Centro Logístico",
+          "Aparcamiento Sur",
+          "Planta Industrial",
+          "Muelle Norte",
+          "Sede Corporativa"
+        ],
+        "clientes": [
+          "Cliente A",
+          "Cliente B",
+          "Cliente C",
+          "Cliente D"
+        ],
+        "servicios": [
+          "Control de accesos",
+          "Ronda nocturna",
+          "Vigilancia fija",
+          "Recepción"
+        ],
+        "puntos": [
+          "Entrada principal",
+          "Muelle de carga",
+          "Perímetro norte",
+          "Sala de control",
+          "Aparcamiento",
+          "Cierre de nave"
+        ]
       },
       {
         "id": "profesionales",
-        "sedes": ["Despacho Centro", "Oficina Norte", "Delegación Sur", "Cliente Industrial", "Obra Mirador", "Clínica Este", "Colegio Oeste", "Taller Central", "Local Plaza", "Sede Puerto"],
-        "clientes": ["Cliente A", "Cliente B", "Cliente C", "Cliente D"],
-        "servicios": ["Visitas técnicas", "Auditoría", "Consultoría", "Formación"],
-        "puntos": ["Recepción", "Sala de reuniones", "Archivo", "Sala de equipos", "Terraza", "Salida"]
+        "sedes": [
+          "Despacho Centro",
+          "Oficina Norte",
+          "Delegación Sur",
+          "Cliente Industrial",
+          "Obra Mirador",
+          "Clínica Este",
+          "Colegio Oeste",
+          "Taller Central",
+          "Local Plaza",
+          "Sede Puerto"
+        ],
+        "clientes": [
+          "Cliente A",
+          "Cliente B",
+          "Cliente C",
+          "Cliente D"
+        ],
+        "servicios": [
+          "Visitas técnicas",
+          "Auditoría",
+          "Consultoría",
+          "Formación"
+        ],
+        "puntos": [
+          "Recepción",
+          "Sala de reuniones",
+          "Archivo",
+          "Sala de equipos",
+          "Terraza",
+          "Salida"
+        ]
       }
     ]
   },
@@ -1736,8 +1991,8 @@
       },
       "cierre": "Solicitud preparada desde el sitio web.",
       "enviar": "Abrir mi correo",
-      "pendienteTitulo": "El correo de contacto todavía no está disponible",
-      "pendienteTexto": "Estamos terminando de configurarlo. Vuelve en unos días y podrás pedir la demo desde esta página.",
+      "pendienteTitulo": "Falta configurar el correo de contacto",
+      "pendienteTexto": "Mientras tanto puedes escribirnos por WhatsApp o usar el resto de canales de contacto de esta página.",
       "avisoPrivacidad": "Si no se abre tu programa de correo, copia el mensaje y envíalo a la dirección indicada.",
       "listoTitulo": "Tu solicitud está lista para enviar",
       "listoTexto": "Se ha abierto tu programa de correo con el mensaje redactado. Si no se abrió, usa el botón o copia el texto.",
@@ -1746,7 +2001,9 @@
       "textoMensaje": "Texto del mensaje",
       "volver": "Cambiar los datos"
     },
-    "tituloMeta": "Habla con una persona de control horario y partes"
+    "tituloMeta": "Habla con una persona de control horario y partes",
+    "agendaTitulo": "Agendar una conversación",
+    "contactoTitulo": "Contacta con nosotros"
   },
   "recursos": {
     "titulo": "Glosario",
@@ -1838,6 +2095,12 @@
       "cookies": {
         "titulo": "Cookies",
         "descripcion": "Política de cookies de {marca}: este sitio no instala cookies ni usa herramientas de analítica o seguimiento, y no carga recursos de otros dominios."
+      },
+      "encargo": {
+        "titulo": "Contrato de encargo del tratamiento",
+        "descripcion": "Borrador del contrato de encargo del tratamiento de datos entre la empresa cliente y {marca}, con cinco anexos de medidas, subencargados, plazos y brechas.",
+        "version": "Versión borrador-2026-12-19",
+        "aviso": "Borrador sujeto a revisión jurídica: no se firma tal como está."
       }
     }
   },
@@ -1850,19 +2113,18 @@
       "captura": {
         "titulo": "Cómo se ficha",
         "etiqueta": "Modelos de captura",
-        "h1": "Cinco formas de fichar, según el sitio donde trabajas",
+        "h1": "Cuatro formas de fichar, según el sitio donde trabajas",
         "intro": "No todos los lugares tienen cobertura, ni todas las personas un móvil propio. Elige el modelo que encaja con cada sede y combina varios en la misma cuenta.",
-        "descripcion": "Los cinco modelos de captura de {marca}: móvil personal, quiosco con NFC, exteriores con geocerca, puente de cuadrilla y PDA rugerizada."
+        "descripcion": "Los cuatro modelos de captura de {marca}: móvil personal, quiosco con NFC, exteriores con geocerca y PDA rugerizada."
       },
       "servicio": {
         "titulo": "Servicios",
         "etiqueta": "Servicios",
         "h1": "Lo que rodea al producto: instalación, equipos y acceso",
-        "intro": "Cómo empezar, qué equipos usar y de qué maneras se entra a la plataforma, con lo que existe hoy y lo que está en desarrollo, dicho con claridad.",
+        "intro": "Cómo empezar, qué equipos usar y de qué maneras se entra a la plataforma, dicho con claridad.",
         "descripcion": "Instalación, hardware y vías de acceso de {marca}: autoservicio, guiada y completa, kioscos, placas y PDA, plan Gratis y códigos de invitación."
       }
     },
-    "estadoNota": "Todo lo descrito aquí está construido y probado con recorridos automáticos y datos de ejemplo. La prueba en teléfonos y lectores reales está en curso, y lo que aún no funciona se rotula «En desarrollo».",
     "reproducir": "Reproducir el vídeo",
     "pausar": "Pausar el vídeo",
     "pruebaTexto": "Esta demo funciona en tu navegador con datos de ejemplo: ficha, simula que se corta la red y mira cómo el recibo queda pendiente hasta que vuelve la conexión. No se guarda nada.",
@@ -1884,10 +2146,6 @@
     "aspecto": "Aspecto",
     "antes": "Sin {marca}",
     "ahora": "Con {marca}",
-    "estados": {
-      "en-desarrollo": "En desarrollo",
-      "planificado": "Planificado"
-    },
     "consola": "Consola",
     "movil": "Móvil",
     "verPrecios": "Ver precios",
@@ -2082,5 +2340,161 @@
       "El software se cobra aparte, por trabajador activo, con los precios de la página de precios.",
       "Las placas y las tarjetas se venden sin permanencia. El alquiler no tiene opción de compra por defecto, porque la custodia protege las claves y el borrado remoto."
     ]
+  },
+  "contacto": {
+    "titulo": "Contacta con nosotros",
+    "intro": "Elige el canal que prefieras. Cada uno es un enlace normal: no se envía nada hasta que lo pulsas y se abre tu aplicación.",
+    "whatsapp": "WhatsApp {numero}",
+    "whatsappAyuda": "Se abre WhatsApp con un saludo ya escrito.",
+    "saludoWhatsapp": "Hola, me interesa {marca} y me gustaría hablar con una persona.",
+    "ventas": "Consultas comerciales",
+    "soporte": "Soporte para clientes",
+    "info": "Información general",
+    "asuntoVentas": "Consulta comercial sobre {marca}",
+    "llamada": "Llamar al {numero}",
+    "llamadaAyuda": "Se abre la aplicación de llamadas de tu dispositivo.",
+    "respuesta": "Te respondemos el siguiente día hábil.",
+    "horarioEtiqueta": "Horario de atención",
+    "agenda": "Agendar una conversación",
+    "privacidad": "Nada sale de esta página hasta que pulsas un enlace y se abre tu aplicación de correo, de WhatsApp o de llamadas. No guardamos lo que escribes aquí.",
+    "privacidadEnlace": "Política de privacidad",
+    "otroModelo": {
+      "titulo": "¿Te interesa otro modelo de contratación?",
+      "texto": "Licencia sin pagos recurrentes, instalación a medida, varias empresas o hardware por proyecto: contacta con nosotros y agendamos.",
+      "enlace": "Agendar una conversación"
+    }
+  },
+  "agenda": {
+    "titulo": "Agendar una conversación",
+    "intro": "Cuéntanos qué te interesa y cuándo te viene bien. Al enviar se abre tu aplicación de correo o de WhatsApp con el mensaje ya redactado, y lo envías tú. Este formulario no envía nada por sí mismo y no guarda nada.",
+    "campos": {
+      "nombre": "Tu nombre",
+      "empresa": "Empresa (opcional)",
+      "interes": "Qué te interesa",
+      "canal": "Canal preferido",
+      "franjas": "Franjas que te vienen bien",
+      "fecha": "fecha",
+      "hora": "hora",
+      "franja": "Franja",
+      "seleccionar": "Selecciona una opción",
+      "obligatorio": "obligatorio"
+    },
+    "intereses": {
+      "demo": "Ver la aplicación con mi caso",
+      "precio": "Precio para mi plantilla",
+      "hardware": "Hardware e instalación",
+      "otro-modelo": "Otro modelo de contratación",
+      "otro": "Otra consulta"
+    },
+    "canales": {
+      "videollamada": "Videollamada",
+      "llamada": "Llamada",
+      "whatsapp": "WhatsApp"
+    },
+    "zonaHoraria": "Indica al menos una franja. Las horas son de España peninsular.",
+    "botonCorreo": "Preparar correo a ventas",
+    "botonWhatsapp": "Preparar mensaje de WhatsApp",
+    "aviso": "Al pulsar un botón se abre tu aplicación de correo o de WhatsApp con el mensaje redactado. Hasta que lo envíes desde esa aplicación, nada sale de tu navegador.",
+    "errores": {
+      "resumen": "Revisa estos campos",
+      "nombre": "Escribe tu nombre.",
+      "interes": "Elige qué te interesa.",
+      "franjas": "Indica al menos una franja con fecha y hora."
+    },
+    "listoTitulo": "Mensaje preparado",
+    "listoTexto": "Se ha abierto tu aplicación con el mensaje redactado. Si no se abrió, usa el botón o copia el texto. No se envía nada hasta que lo mandes tú.",
+    "abrir": "Abrir de nuevo mi aplicación",
+    "textoMensaje": "Texto del mensaje",
+    "volver": "Cambiar los datos",
+    "privacidad": "Los datos de este formulario no se guardan ni se envían desde esta página. Más información en la",
+    "textoEnlacePrivacidad": "política de privacidad",
+    "mensaje": {
+      "asunto": "Quiero agendar una conversación ({persona})",
+      "saludo": "Hola, quiero agendar una conversación sobre {marca}.",
+      "lineas": {
+        "nombre": "Nombre",
+        "empresa": "Empresa",
+        "interes": "Me interesa",
+        "canal": "Canal preferido",
+        "franjas": "Franjas que me vienen bien",
+        "zona": "Las horas son de España peninsular."
+      },
+      "conectivo": "a las",
+      "cierre": "Mensaje preparado desde el formulario de agenda del sitio web.",
+      "sinEmpresa": "sin indicar"
+    }
+  },
+  "jornada": {
+    "tituloMeta": "Registro de jornada: qué guarda y quién responde",
+    "descripcion": "Qué guarda {marca} del registro de jornada en España, cuánto tiempo, quién responde y por qué los avisos de convenio son solo orientativos.",
+    "etiqueta": "Registro de jornada",
+    "h1": "Registro de jornada: qué guarda, cuánto tiempo y quién responde",
+    "intro": "Explicado con las fuentes que hemos leído. Describe lo que hace la herramienta; no certifica el cumplimiento de ninguna norma ni sustituye a la asesoría laboral de tu empresa.",
+    "migas": "Registro de jornada",
+    "guardaTitulo": "Qué guarda {marca}",
+    "guarda": [
+      "El inicio y el fin de cada jornada, las pausas y las correcciones, con su autor y su motivo.",
+      "El resultado de la comprobación de lugar si la sede la usa: dentro, fuera o sin confirmar, con la distancia a la zona y la precisión de la lectura.",
+      "La posición se toma solo en el instante de fichar, se usa para esa comprobación y se descarta. No hay seguimiento continuo.",
+      "Una foto de evidencia y una firma manuscrita, solo si la empresa las activa. No se usa reconocimiento facial.",
+      "Ausencias, turnos y partes de trabajo, si la empresa usa esos módulos."
+    ],
+    "tiempoTitulo": "Cuánto tiempo se conserva",
+    "tiempoTexto": "Los plazos los decide la empresa cliente en su política de conservación y los configura en la herramienta. Estos son los que proponen las plantillas y los que admite la aplicación.",
+    "tiempoColumnas": {
+      "dato": "Dato",
+      "plazo": "Plazo",
+      "motivo": "Motivo"
+    },
+    "tiempo": [
+      {
+        "dato": "Registro de jornada: inicio, fin, pausas y correcciones",
+        "plazo": "Cuatro años desde cada fichaje",
+        "motivo": "Artículo 34.9 del Estatuto de los Trabajadores. Al vencer, los datos se bloquean mientras puedan derivarse responsabilidades y después se destruyen."
+      },
+      {
+        "dato": "Posición recibida al fichar",
+        "plazo": "No se conserva",
+        "motivo": "El servidor la usa para comprobar la zona y la descarta."
+      },
+      {
+        "dato": "Foto de evidencia, si se activa",
+        "plazo": "30 días por defecto; la empresa elige entre 7 y 365. El plan Gratis tiene un tope de 90 días",
+        "motivo": "Decisión de la empresa, con un borrado automático diario del archivo."
+      },
+      {
+        "dato": "Firma manuscrita al fichar, si se activa",
+        "plazo": "Igual que el registro de jornada",
+        "motivo": "Forma parte de la evidencia del fichaje."
+      }
+    ],
+    "quienTitulo": "Quién responde",
+    "quien": [
+      "La empresa cliente es la responsable del tratamiento de los datos de su plantilla: decide qué se registra, para qué y cuánto tiempo, informa a las personas y atiende sus derechos.",
+      "{marca} actúa como encargada del tratamiento, por cuenta de la empresa y siguiendo sus instrucciones. El contrato de encargo, en borrador, está publicado.",
+      "Las personas trabajadoras dirigen a su empresa las peticiones sobre sus datos de trabajo."
+    ],
+    "contratoEnlace": "Ver el borrador del contrato de encargo",
+    "avisosTitulo": "Los avisos de convenio son orientativos",
+    "avisos": "La aplicación avisa de descansos, horas y reglas de convenio para que una persona las revise. Esos avisos son orientativos: no certifican el cumplimiento de ninguna norma, no sancionan ni cambian la jornada, y no garantizan que la Inspección o un tribunal acepten el registro como prueba.",
+    "empresaTitulo": "Lo que sigue haciendo la empresa",
+    "empresa": [
+      "Organizar el registro de jornada por negociación colectiva, acuerdo de empresa o decisión propia previa consulta con la representación legal de las personas trabajadoras (artículo 34.9 del Estatuto de los Trabajadores).",
+      "Informar a cada persona de qué datos se tratan y para qué antes de su primer fichaje, y de forma previa, expresa, clara e inequívoca cuando el fichaje comprueba el lugar (artículo 90 de la LOPDGDD).",
+      "Ofrecer una alternativa al móvil personal, como la tableta del centro con código personal, a quien no quiera o no pueda usar el suyo."
+    ],
+    "plantillasEnlace": "Ver las plantillas RGPD",
+    "fuentesTitulo": "Fuentes y marcas",
+    "fuentesTexto": "Cada fuente lleva su marca: V, leída en el texto oficial; R, fuente secundaria; NV, sin verificar.",
+    "fuentes": [
+      "Estatuto de los Trabajadores, artículo 34.9 (registro de jornada, consulta a la representación legal y conservación durante cuatro años): texto consolidado del BOE, actualizado el 18-12-2026, leído el 19-12-2026. Marca V.",
+      "Ley Orgánica 3/2018 (LOPDGDD), artículos 87 a 90 (derechos digitales en el ámbito laboral, con la geolocalización en el artículo 90): texto consolidado del BOE, leído el 19-12-2026. Marca V.",
+      "Reglamento (UE) 2016/679 (RGPD), artículos 13 y 28: texto oficial del DOUE alojado en boe.es, leído el 19-12-2026. Marca V.",
+      "Lo que guarda y cuánto conserva la herramienta: leído en el código y las migraciones de la aplicación el 19-12-2026. Describe el diseño y el código, no un despliegue en un entorno real. Marca V.",
+      "Proyecto de real decreto de registro de jornada digital: sin aprobar según fuentes secundarias con corte a noviembre de 2026, y el artículo 34.9 consolidado no lo recoge. Marca R.",
+      "Plazos de conservación de la foto y de los partes: decisiones de la empresa, sin contraste con una fuente externa. Marca NV."
+    ],
+    "ctaTitulo": "¿Dudas sobre el registro de jornada?",
+    "ctaTexto": "Habla con una persona y lo vemos con quien en tu empresa lleve la asesoría laboral y la protección de datos."
   }
 }

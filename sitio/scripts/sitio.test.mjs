@@ -139,17 +139,33 @@ test("la comparativa cita fuente https y fecha en cada fila y sus precios coinci
   }
 });
 
-test("los textos legales llevan versión y fecha, y los campos vacíos del titular no inventan datos", async () => {
-  const { crearLegal } = await import("../src/lib/legal.ts");
+test("los textos legales llevan versión y fecha, y los datos del titular pendientes se muestran como «por completar» en vez de omitirse", async () => {
+  const { crearLegal, TEXTO_PENDIENTE, pendiente } = await import("../src/lib/legal.ts");
   const e = leerJson("src/datos/entidad.json");
   const LEGAL = crearLegal(e);
-  assert.deepEqual(Object.keys(LEGAL).sort(), ["aviso-legal", "cookies", "privacidad", "privacidad-acceso", "terminos"]);
+  assert.deepEqual(Object.keys(LEGAL).sort(), ["aviso-legal", "cookies", "encargo", "privacidad", "privacidad-acceso", "terminos"]);
   assert.match(leerJson("messages/es.json").legal.version, /Versión 1\.1, 19 de diciembre de 2026/);
-  const aviso = JSON.stringify(LEGAL["aviso-legal"]);
-  for (const campo of ["idFiscal", "domicilio", "registro", "representante", "correoContacto"]) {
-    if (e[campo] === "") assert.ok(!aviso.includes(`"etiqueta":"${{ idFiscal: "Identificación fiscal", domicilio: "Domicilio", registro: "Datos registrales", representante: "Representante", correoContacto: "Correo de contacto" }[campo]}"`), `${campo} vacío no debe mostrarse`);
+  assert.equal(TEXTO_PENDIENTE, "[por completar antes de la apertura comercial]");
+  // El archivo del titular marca de forma explícita cada dato obligatorio que falta.
+  for (const campo of ["razonSocial", "idFiscal", "domicilio", "registro", "correoContacto", "correoPrivacidad"]) assert.ok(typeof e[campo] === "string" && e[campo] !== "", `${campo}: debe estar rellenado o llevar «por completar»`);
+  const etiquetas = { razonSocial: "Denominación social", idFiscal: "Identificación fiscal", domicilio: "Domicilio", registro: "Datos registrales", correoPrivacidad: "Correo de privacidad", correoContacto: "Correo de contacto" };
+  for (const pagina of ["aviso-legal", "privacidad", "privacidad-acceso"]) {
+    const datos = LEGAL[pagina].flatMap((x) => x.datos ?? []);
+    for (const [campo, etiqueta] of Object.entries(etiquetas)) {
+      const fila = datos.find((d) => d.etiqueta === etiqueta);
+      assert.ok(fila, `${pagina}: falta la línea «${etiqueta}» (no se omite aunque esté pendiente)`);
+      assert.equal(fila.valor, pendiente(e[campo]) ? TEXTO_PENDIENTE : e[campo], `${pagina}: ${etiqueta}`);
+    }
   }
-  assert.doesNotMatch(aviso, /\b[A-Z]\d{8}\b|pendiente de|lorem/i);
+  // Con los datos completos se muestran los reales, y un dato pendiente nunca se rellena con texto inventado.
+  const lleno = crearLegal({ ...e, razonSocial: "Sociedad de Ejemplo S.L.", idFiscal: "B00000000", domicilio: "Calle de Ejemplo 1", registro: "Registro de Ejemplo", correoContacto: "info@ejemplo.test", correoPrivacidad: "privacidad@ejemplo.test" });
+  const datosLleno = lleno["aviso-legal"].flatMap((x) => x.datos ?? []);
+  assert.equal(datosLleno.find((d) => d.etiqueta === "Identificación fiscal").valor, "B00000000");
+  assert.ok(!datosLleno.some((d) => /por completar/i.test(d.valor)), "con los datos completos no queda ninguna línea pendiente");
+  assert.doesNotMatch(JSON.stringify(LEGAL["aviso-legal"]), /lorem|pendiente de rellenar/i);
+  assert.equal(pendiente(""), true);
+  assert.equal(pendiente("Por completar"), true);
+  assert.equal(pendiente("B00000000"), false);
   assert.match(JSON.stringify(LEGAL.terminos), /6 meses en los planes Esencial y Profesional y de 12 meses en el plan Completo/);
 });
 

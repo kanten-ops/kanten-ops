@@ -67,11 +67,6 @@
       "texto": "Cada perfil define las columnas de identificación, los conceptos con su código y formato, el separador, los decimales, la codificación y si hay una fila por persona o por concepto. Tienes dos perfiles genéricos y puedes crear los tuyos."
     },
     {
-      "titulo": "Plantillas de partida por programa de nómina",
-      "texto": "Hay plantillas pensadas para varios programas de nómina de uso habitual, pero ninguna está verificada contra el programa real, porque sus fabricantes no publican el diseño del archivo de importación. Contrasta el formato con tu gestoría y ajusta columnas y códigos antes de usarlas.",
-      "estado": "en-desarrollo"
-    },
-    {
       "titulo": "Hojas de horas firmables",
       "texto": "La hoja guarda su contenido con una huella, y al firmar el servidor comprueba que sigue intacto, anota la firma en la cadena de auditoría y la bloquea. Solo firma la propia persona, ni el supervisor ni el administrador, y una verificación recalcula contenido, firma, sello y cadena para detectar cualquier alteración."
     },
@@ -167,7 +162,7 @@
     "El finiquito parcial recoge variables y saldos y deja añadir conceptos con importe opcional; no es una liquidación fiscal ni de seguridad social, y los importes los valora tu gestoría.",
     "{marca} no envía correo: el archivo se genera y se descarga en tu navegador, y los avisos a la gestoría y los recordatorios de firma quedan en la cola de avisos hasta que el correo esté conectado.",
     "No hay un conector directo con ningún programa de nómina: el intercambio es por archivo, y ninguna plantilla de programa está verificada.",
-    "La firma es manuscrita sobre pantalla con el sello del libro de {marca}; no usa firma electrónica avanzada ni sello de tiempo de un tercero, y su valor frente a una inspección o un juzgado no lo ha revisado todavía un abogado.",
+    "La firma es manuscrita sobre pantalla con el sello del libro de {marca}; no usa firma electrónica avanzada ni sello de tiempo de un tercero, y no garantiza su aceptación frente a una inspección o un juzgado.",
     "Los recargos, las tolerancias y los descuentos parten de cero o desactivados: los fijas tú según tu convenio, y {marca} no los certifica.",
     "El calendario oficial se carga solo para 2026 y 2027, y las fiestas locales y las insulares de Canarias y del Arán se añaden a mano. Un PDF escaneado sin texto no se puede usar para crear una plantilla de contrato."
   ],

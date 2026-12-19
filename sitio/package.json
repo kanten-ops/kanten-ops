@@ -19,6 +19,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "licenses": "node scripts/comprobar-licencias.mjs",
+    "pendientes": "node scripts/pendientes.mjs",
     "test:terminos": "node scripts/terminos-vigilados.mjs",
     "test:peso": "node scripts/medir-peso.mjs",
     "test:unit": "node --test \"scripts/*.test.mjs\"",

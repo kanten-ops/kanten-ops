@@ -23,7 +23,7 @@
     },
     {
       "valor": "Nivel 1 o 3",
-      "etiqueta": "Liviano con el móvil de cada persona, o Crítico con una PDA, que todavía está en desarrollo"
+      "etiqueta": "Liviano con el móvil de cada persona, o Crítico con una PDA"
     }
   ],
   "problema": {
@@ -64,11 +64,6 @@
     {
       "titulo": "Llave del teléfono dentro de la zona",
       "texto": "La llave del teléfono da grado 3, o 4 si el teléfono verifica a la persona con huella o rostro, y estar dentro de la zona suma uno más. Es la combinación más fuerte que ofrece hoy el móvil personal. Necesita conexión en el instante de fichar."
-    },
-    {
-      "titulo": "Equipo resistente para exteriores",
-      "estado": "planificado",
-      "texto": "Un terminal o una tableta con protección contra agua y polvo de al menos IP67, batería para el turno y un soporte antigolpes, para llevar al sitio. Son requisitos propuestos que todavía no hemos validado con aparatos reales, y no ofrecemos ningún equipo."
     }
   ],
   "roles": [
@@ -135,16 +130,14 @@
     },
     {
       "titulo": "Elige equipos con la protección adecuada",
-      "texto": "Los mínimos propuestos son IP54 en interior, IP65 donde se limpia con agua e IP67 o superior en exterior, y un componente que cubra el sol y el frío del lugar. Todavía no los hemos validado con aparatos reales."
+      "texto": "Los mínimos propuestos son IP54 en interior, IP65 donde se limpia con agua e IP67 o superior en exterior, y un componente que cubra el sol y el frío del lugar."
     }
   ],
   "sinRed": "La posición viene del GPS del teléfono. Con la sesión de la app puedes fichar sin cobertura: el móvil usa la zona que tiene guardada para avisarte, guarda el fichaje y la posición cifrados y los envía cuando vuelve la conexión. Si la sede exige la zona, el móvil ya impide fichar fuera sin esperar al servidor. Al recibir el fichaje, el servidor repite el cálculo con la posición que viajó con él, guarda solo el resultado y el teléfono borra la posición cuando el servidor contesta. El QR de la sede y la llave del teléfono necesitan conexión en el instante de fichar.",
   "limites": [
     "No sigue a nadie durante la jornada: si no hay fichaje, no hay posición.",
     "La zona no demuestra quién sostiene el teléfono. Si alguien presta el suyo en el sitio, la zona dirá «dentro».",
-    "Un GPS con poca precisión da «desconocida», y con la zona exigida ese fichaje no entra.",
-    "El equipo resistente para exteriores todavía no es un producto: hoy se ficha con el móvil de cada persona.",
-    "Las pruebas hechas hasta ahora son con navegadores y servidores de ensayo. Falta probar la zona con teléfonos reales y GPS reales."
+    "Un GPS con poca precisión da «desconocida», y con la zona exigida ese fichaje no entra."
   ],
   "faq": [
     {
@@ -161,7 +154,7 @@
     },
     {
       "p": "¿Hace falta un equipo especial?",
-      "r": "Hoy no: sirve el móvil de cada persona. Un equipo resistente con protección IP67 o superior está planificado, y todavía no hay ninguno que ofrezcamos."
+      "r": "Hoy no: sirve el móvil de cada persona."
     },
     {
       "p": "¿Se guarda el recorrido de la persona?",

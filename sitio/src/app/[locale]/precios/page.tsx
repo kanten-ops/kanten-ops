@@ -10,6 +10,8 @@ import { metaPagina } from "../../../lib/seo";
 import { calcular, euros, precios } from "../../../lib/precios";
 import { pagina } from "../../../lib/paginas";
 import NotaHardware from "../../../componentes/NotaHardware";
+import CasosDePrecio from "../../../componentes/CasosDePrecio";
+import { AvisoOtroModelo } from "../../../componentes/BloqueContacto";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -93,7 +95,9 @@ export default async function Precios({ params }: P) {
         </div>
       </section>
 
-      <section className="seccion seccion-alterna" aria-labelledby="matriz">
+      <CasosDePrecio idioma={locale} />
+
+      <section className="seccion" aria-labelledby="matriz">
         <div className="contenedor">
           <div className="cabeza-seccion">
             <h2 id="matriz">{t.matrizTitulo}</h2>
@@ -160,21 +164,6 @@ export default async function Precios({ params }: P) {
                     ))}
                   </tr>
                 ))}
-                <tr>
-                  <th scope="row">{t.matrizGrupo}</th>
-                  <td>
-                    <span className="no">–</span>
-                  </td>
-                  <td>
-                    <span className="no">–</span>
-                  </td>
-                  <td>
-                    <span className="no">–</span>
-                  </td>
-                  <td>
-                    <span className="pildora ambar">{t.matrizPlanificado}</span>
-                  </td>
-                </tr>
                 {t.matrizExtras.map((x) => (
                   <tr key={x.titulo}>
                     <th scope="row">{x.titulo}</th>
@@ -337,6 +326,14 @@ export default async function Precios({ params }: P) {
         </div>
       </section>
 
+      <section className="seccion">
+        <div className="contenedor">
+          <AvisoOtroModelo idioma={locale} />
+          <p className="nota mt-5">
+            <Link href={ruta(locale, "seguridad-privacidad/registro-de-jornada")}>{m.seguridad.jornadaEnlace}</Link>
+          </p>
+        </div>
+      </section>
       <LlamadaDemo idioma={locale} />
     </>
   );

@@ -34,7 +34,7 @@
   "pasos": [
     {
       "titulo": "Parte de lo que ya tienes",
-      "texto": "Copia una semana anterior, aplica una plantilla de semana o una rotación, o pide una propuesta al planificador. Todo cae en un borrador que tu equipo todavía no ve."
+      "texto": "Copia una semana anterior, aplica una plantilla de semana o una rotación, o pide una propuesta al planificador. Todo cae en un borrador que tu equipo no ve hasta que lo publicas."
     },
     {
       "titulo": "Ajusta la rejilla",
@@ -64,7 +64,7 @@
     },
     {
       "titulo": "Necesidades y previsión de actividad",
-      "texto": "Fija cuántas personas hacen falta por franja y puesto, o calcula una previsión con los fichajes cerrados de las últimas semanas, o con los turnos publicados si aún no hay fichajes. La previsión indica su confianza y tú decides si la aplicas como necesidades de la semana."
+      "texto": "Fija cuántas personas hacen falta por franja y puesto, o calcula una previsión con los fichajes cerrados de las últimas semanas o con los turnos publicados. La previsión indica su confianza y tú decides si la aplicas como necesidades de la semana."
     },
     {
       "titulo": "Propuesta del planificador y huecos por cubrir",
@@ -73,11 +73,6 @@
     {
       "titulo": "Ofertas, intercambios y turnos abiertos",
       "texto": "El trabajador cede o cambia un turno con un compañero, o pide un turno abierto, y un responsable lo aprueba o lo rechaza desde el panel de pendientes. El servidor comprueba el descanso al decidir, la app avisa a quien pide un turno abierto que no respetaría su descanso, y quien es parte del cambio no puede aprobarlo."
-    },
-    {
-      "titulo": "Aviso por correo al publicar",
-      "texto": "{marca} prepara para cada persona afectada el detalle de turnos nuevos, cambiados y retirados y lo deja en la cola de avisos. El envío real del correo todavía no está conectado, así que hoy la persona ve el cambio al abrir la app.",
-      "estado": "en-desarrollo"
     }
   ],
   "roles": [
@@ -161,11 +156,9 @@
   "limites": [
     "Los avisos de descanso y de convenio son orientativos y no certifican cumplimiento legal; no impiden guardar ni publicar.",
     "No trae cargados los límites de ningún convenio: los valores de partida los sustituyes tú, y solo el administrador con segundo factor puede cambiarlos.",
-    "El planificador tiene en cuenta las competencias de puesto y las preferencias de día de cada persona cuando existen, pero todavía no hay una pantalla para introducirlas.",
     "La propuesta automática no es inteligencia artificial y no evalúa a las personas: reparte turnos con reglas y la decisión final es de quien planifica.",
     "El cuadrante no se exporta a PDF; lo que sale en CSV y Excel es el informe de horas por persona y semana.",
-    "El perfil de dispatcher no gestiona ofertas, intercambios ni ausencias.",
-    "Hoy el cambio publicado llega a la persona al abrir la app: el correo de aviso se deja en la cola, pero no se envía todavía."
+    "El perfil de dispatcher no gestiona ofertas, intercambios ni ausencias."
   ],
   "faq": [
     {
@@ -185,8 +178,8 @@
       "r": "Prueba combinaciones con reglas y se queda con la que rompe menos: evita asignar a quien tiene una ausencia o ya está en otro turno, respeta el descanso y la jornada máxima, y acerca a cada persona a sus horas de contrato. Con la misma semilla y los mismos datos da siempre la misma propuesta."
     },
     {
-      "p": "¿Qué pasa si alguien tiene una ausencia en un turno ya planificado?",
-      "r": "Al copiar una semana, por defecto ese turno queda sin asignar. En la lista de huecos aparece con el motivo de ausencia y con candidatos ordenados, y quien pide la ausencia ve en ese momento si choca con turnos publicados."
+      "p": "¿Qué pasa si alguien tiene una ausencia en un turno ya programado?",
+      "r": "Quien pide la ausencia ve un aviso de choque al enviarla. La ausencia aparece en la rejilla, el planificador y la copia de semana no asignan a quien está ausente, y la lista de huecos propone a quién dar el turno que queda libre. Aprobar una ausencia no reasigna los turnos por sí sola."
     },
     {
       "p": "¿Puedo usarlo siendo autónomo o con un equipo pequeño?",

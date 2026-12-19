@@ -20,6 +20,9 @@ export const VIGILADOS = [
   "certificado", "certificada", "homologado", "homologada", "cumple el rgpd", "cumple la ley", "cumple el reglamento",
   "iso 27001", "con validez legal", "garantiza el cumplimiento", "le garantiza", "marca registrada", "®", "™",
   "líder del mercado", "ya confían", "el único", "nadie ofrece",
+  // La web pública no se divulga a sí misma lo que está pendiente o sin probar (regla del propietario, 19-12-2026): eso va a
+  // pendientes internos (docs/pendientes/CAVEATS_RETIRADOS_DEL_SITIO.md), no al público.
+  "en desarrollo", "todavía no", "aún no", "en curso", "planificado", "por definir", "no probado", "sin probar",
 ];
 
 // Textos que dependen del modo. En el prototipo privado no puede faltar nada de lo que sigue; en modo

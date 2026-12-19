@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CabezaPagina } from "../../../../componentes/Bloques";
+import { Icono } from "../../../../componentes/Iconos";
 import { idiomas, mensajes } from "../../../../lib/i18n";
 import { crearLegal } from "../../../../lib/legal";
 import { datosEntidad } from "../../../../lib/entidad";
@@ -31,8 +32,16 @@ export default async function Legal({ params }: P) {
         <div className="contenedor">
           <div className="texto-legal">
             <p className="nota">
-              <time dateTime="2026-12-19">{m.legal.version}</time>
+              <time dateTime="2026-12-19" data-prueba="version-legal">
+                {"version" in d ? d.version : m.legal.version}
+              </time>
             </p>
+            {"aviso" in d ? (
+              <p className="banda-borrador" role="note" data-prueba="aviso-borrador">
+                <Icono nombre="aviso" />
+                <span>{d.aviso}</span>
+              </p>
+            ) : null}
             {secciones.map((s) => (
               <section key={s.h}>
                 <h2>{s.h}</h2>

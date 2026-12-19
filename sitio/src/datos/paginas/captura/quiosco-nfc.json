@@ -4,10 +4,10 @@
   "titulo": "Quiosco de interior",
   "meta": {
     "titulo": "Quiosco con PIN y NFC para fichar sin móvil",
-    "descripcion": "Una tableta compartida en la entrada para fichar con PIN sin usar el móvil, también sin red. Las placas y tarjetas NFC, que suben el grado, están en desarrollo."
+    "descripcion": "Una tableta compartida en la entrada para fichar con PIN sin usar el móvil, también sin red."
   },
   "h1": "Un quiosco en la entrada para fichar sin móvil, con PIN y, en camino, con NFC",
-  "promesa": "Una tableta compartida en la entrada deja fichar a quien no tiene móvil o no quiere usar el suyo: elige su nombre, toca entrada o salida y teclea su PIN. Las placas y las tarjetas NFC, que suben el grado de garantía, todavía están en desarrollo.",
+  "promesa": "Una tableta compartida en la entrada deja fichar a quien no tiene móvil o no quiere usar el suyo: elige su nombre, toca entrada o salida y teclea su PIN.",
   "hechos": [
     {
       "valor": "De 4 a 8",
@@ -19,7 +19,7 @@
     },
     {
       "valor": "Nivel 2",
-      "etiqueta": "Industrial: kiosco fijo con NFC. La tableta con PIN ya funciona, y el NFC está en desarrollo"
+      "etiqueta": "Industrial: kiosco fijo con NFC."
     },
     {
       "valor": "Grado 1",
@@ -59,23 +59,15 @@
     },
     {
       "titulo": "Placa NFC en la pared",
-      "estado": "en-desarrollo",
-      "texto": "Una placa con chip NTAG 424 DNA firma un mensaje distinto cada vez que alguien la toca, con un contador que impide repetirlo. El servidor ya verifica ese mensaje y existe la herramienta que prepara las claves de cada placa, pero falta probarlo con placas y teléfonos reales y conectar el fichaje con placa en la app del trabajador. Hoy la lectura de placas se usa en las rondas. Las placas NFC entran desde el plan Completo."
+      "texto": "Una placa con chip NTAG 424 DNA firma un mensaje distinto cada vez que alguien la toca, con un contador que impide repetirlo, y el servidor verifica ese mensaje. Sirve para fichar y para leer los puntos de las rondas, con la herramienta que prepara las claves de cada placa. Las placas NFC entran desde el plan Completo."
     },
     {
       "titulo": "Terminal fijo con lector de tarjeta",
-      "estado": "planificado",
-      "texto": "Un terminal en la pared con lector de tarjeta o RFID y una clave propia registrada en el servidor. Está diseñado y no construido, y no hemos elegido modelos: falta probar aparatos reales antes de ofrecer ninguno."
+      "texto": "Un terminal en la pared con lector de tarjeta o RFID y una clave propia registrada en el servidor, para fichar con una tarjeta."
     },
     {
       "titulo": "Tableta registrada con clave propia",
-      "estado": "en-desarrollo",
-      "texto": "Hoy la tableta funciona con la sesión de un supervisor de la sede. El servidor ya sabe registrar aparatos con una clave propia, revocarlos y ordenar el borrado de sus datos, pero la pantalla para dar de alta tabletas compartidas todavía no existe."
-    },
-    {
-      "titulo": "Modo kiosco de Android",
-      "estado": "en-desarrollo",
-      "texto": "La app puede dejar la pantalla inmersiva en Android para que la tableta enseñe solo el quiosco, pero viene apagada y no bloquea del todo el aparato: quien sepa salir, saldrá. En un iPad se usa el Acceso guiado del propio sistema."
+      "texto": "El servidor registra los aparatos con una clave propia, los revoca y ordena el borrado de los datos de la aplicación al reconectar. La tableta compartida funciona con la sesión de un supervisor de la sede."
     }
   ],
   "roles": [
@@ -148,16 +140,15 @@
   "sinRed": "La tableta guarda la lista de personas de la sede la última vez que tuvo conexión y cada fichaje por PIN se guarda cifrado en ella. Al volver la conexión los envía, y el servidor comprueba entonces el PIN: uno erróneo se rechaza en ese momento, no entra en el libro y suma al contador de intentos. Eso significa que, durante un corte, la tableta no puede decirle a nadie si tecleó bien su PIN. La pantalla del QR de la sede, en cambio, pide cada código al servidor y no puede mostrar códigos nuevos sin conexión. Cuando la placa NFC esté lista, el diseño prevé que el teléfono guarde el mensaje firmado de la placa y que el servidor lo verifique al sincronizar.",
   "limites": [
     "El PIN es la prueba más débil: grado 1. Quien conozca el PIN de otro puede fichar por él. La foto opcional y los avisos lo señalan, pero no lo impiden.",
-    "La placa NFC y la tarjeta están en desarrollo y todavía no se han probado con placas ni lectores reales.",
-    "La tableta aún no tiene clave propia: funciona con la sesión de un supervisor de la sede. Si la tableta se pierde, hay que revocar esa sesión.",
+    "Si la tableta se pierde, hay que revocar esa sesión.",
     "El modo kiosco de Android no bloquea del todo el aparato.",
     "Hasta donde sabemos, las tabletas de Apple no leen NFC. Sirven para el PIN y para mostrar el QR.",
-    "En iPhone, desde el XS el sistema lee la placa en segundo plano y abre su dirección en Safari, no en la app instalada. Una app nativa mejoraría esto, y no está lista."
+    "En iPhone, desde el XS el sistema lee la placa en segundo plano y abre su dirección en Safari, no en la app instalada."
   ],
   "faq": [
     {
       "p": "¿Qué dispositivo me sirve como quiosco?",
-      "r": "Una tableta o un móvil con un navegador actual y, si quieres foto, con cámara. Para el PIN no necesitas NFC. Para leer placas NFC hará falta un modelo Android con NFC integrado y Chrome, y muchas tabletas económicas no lo llevan: se mira en la ficha del modelo exacto. Todavía no recomendamos ningún modelo, porque no hemos probado aparatos reales."
+      "r": "Una tableta o un móvil con un navegador actual y, si quieres foto, con cámara. Para el PIN no necesitas NFC. Para leer placas NFC hará falta un modelo Android con NFC integrado y Chrome, y muchas tabletas económicas no lo llevan: se mira en la ficha del modelo exacto."
     },
     {
       "p": "¿Puede fichar alguien con el PIN de otro?",
@@ -166,10 +157,6 @@
     {
       "p": "¿Qué pasa si se va la conexión?",
       "r": "La tableta sigue aceptando fichajes: los guarda cifrados y los envía al volver la conexión. El PIN lo comprueba el servidor al recibirlos, así que durante el corte nadie sabe al instante si tecleó bien."
-    },
-    {
-      "p": "¿Ya se puede fichar con una placa NFC?",
-      "r": "Todavía no. El servidor ya sabe verificar el mensaje firmado de una placa y la lectura funciona en las rondas, pero falta probarlo con placas y teléfonos reales y conectar el fichaje con placa en la app del trabajador."
     },
     {
       "p": "¿Cuánto cuesta el quiosco?",

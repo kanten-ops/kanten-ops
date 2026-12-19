@@ -1,0 +1,6 @@
+# Aviso de vulnerabilidades de OpskrOn (RFC 9116).
+# Si has encontrado un fallo de seguridad en este sitio o en la aplicación, escríbenos.
+# Indica qué has visto, cómo repetirlo y desde cuándo. No accedas a datos de otras personas ni los guardes.
+Contact: mailto:seguridad@opskron.com
+Expires: 2027-06-19T00:00:00.000Z
+Preferred-Languages: es, en

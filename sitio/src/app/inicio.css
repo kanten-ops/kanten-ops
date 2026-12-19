@@ -330,53 +330,100 @@ html[data-bucles] .sync[data-visible] .servidor li { animation: kn-llega 0.45s c
 .tj-fase[data-t="verde"] { background: #E3F0D8; color: #2F6B08; }
 .tj-estado, .tj-recibo { --t: 2.8s; }
 
-/* 01 Fichaje con foto de evidencia opcional: silueta dibujada, sin rasgos ni malla */
-.tj-camara { position: relative; width: 136px; height: 112px; margin: 0 auto; border-radius: 10px; overflow: hidden; background: #E9ECE3; }
-.tj-camara::after { content: ""; position: absolute; inset: 0; border: 3px solid #2F6B08; border-radius: 10px; }
-.tj-persona { position: absolute; left: 12px; bottom: 0; fill: #B7BEAB; }
+/* 01 Fichaje con foto de evidencia opcional: un círculo grande con un anillo de marcas radiales que se encienden en
+   secuencia, como el escaneo de la pantalla de un teléfono. Dentro, un rostro dibujado con código propio (siluetas y
+   trazos simples, sin malla ni puntos de referencia) se encuadra. Al completarse el anillo, el círculo se llena con la
+   marca de verificación. El anillo representa la captura y la comprobación del fichaje; no identifica a nadie.
+   Sin animación (sin JavaScript o con movimiento reducido) se ve el estado final: anillo completo y círculo con el visto. */
+.tj-camara { position: relative; width: 160px; height: 160px; margin: 0 auto; }
+.tj-aro { position: absolute; inset: 0; }
+.tj-marca { position: absolute; left: 50%; top: 50%; width: 3px; height: 10px; margin: -5px 0 0 -1.5px; border-radius: 2px; background: #2F6B08; transform: rotate(calc(var(--a) * 1deg)) translateY(-66px); }
+.tj-disco { position: absolute; inset: 27px; border-radius: 50%; overflow: hidden; background: #E9ECE3; display: grid; place-items: center; }
+.tj-cara { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.tj-cara-hombros, .tj-cara-cabeza { fill: #B7BEAB; }
+.tj-cara-pelo { fill: #8E967F; }
+.tj-cara-rasgo { fill: none; stroke: #1D1D1B; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tj-relleno { position: absolute; inset: 0; border-radius: 50%; background: #2F6B08; }
+.tj-visto { position: relative; fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .tj-esq { position: absolute; width: 20px; height: 20px; border: 0 solid #1D1D1B; }
-.tj-esq[data-c="tl"] { top: 12px; left: 12px; border-width: 3px 0 0 3px; --dx: 1; --dy: 1; }
-.tj-esq[data-c="tr"] { top: 12px; right: 12px; border-width: 3px 3px 0 0; --dx: -1; --dy: 1; }
-.tj-esq[data-c="bl"] { bottom: 12px; left: 12px; border-width: 0 0 3px 3px; --dx: 1; --dy: -1; }
-.tj-esq[data-c="br"] { bottom: 12px; right: 12px; border-width: 0 3px 3px 0; --dx: -1; --dy: -1; }
-.tj-destello { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; }
-@keyframes kn-cierra { from { transform: translate(calc(var(--dx) * -12px), calc(var(--dy) * -12px)); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.tj-esq[data-c="tl"] { top: 2px; left: 2px; border-width: 3px 0 0 3px; --dx: 1; --dy: 1; }
+.tj-esq[data-c="tr"] { top: 2px; right: 2px; border-width: 3px 3px 0 0; --dx: -1; --dy: 1; }
+.tj-esq[data-c="bl"] { bottom: 2px; left: 2px; border-width: 0 0 3px 3px; --dx: 1; --dy: -1; }
+.tj-esq[data-c="br"] { bottom: 2px; right: 2px; border-width: 0 3px 3px 0; --dx: -1; --dy: -1; }
+.tj-destello { position: absolute; inset: 0; border-radius: 50%; background: #FFFFFF; opacity: 0; }
+@keyframes kn-cierra { from { transform: translate(calc(var(--dx) * -8px), calc(var(--dy) * -8px)); opacity: 0.4; } to { transform: none; opacity: 1; } }
 @keyframes kn-flash { 0% { opacity: 0; } 25% { opacity: 0.85; } 100% { opacity: 0; } }
-html[data-bucles] [data-bucle]:not([data-visible]) :is(.tj-persona, .tj-estado, .tj-recibo, .tj-camara::after) { opacity: 0; }
-html[data-bucles] [data-bucle][data-visible] .tj-persona { animation: kn-entra 0.5s 0.1s both var(--sale); }
+@keyframes kn-marca { from { background: #D5D9CE; } to { background: #2F6B08; } }
+@keyframes kn-encuadra { from { transform: scale(0.78) translateY(5px); opacity: 0.35; } to { transform: none; opacity: 1; } }
+html[data-bucles] [data-bucle]:not([data-visible]) :is(.tj-estado, .tj-recibo) { opacity: 0; }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-marca { background: #D5D9CE; }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-cara { opacity: 1; transform: scale(0.78) translateY(5px); }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-relleno { transform: scale(0); }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-visto { opacity: 0; transform: scale(0.6); }
+html[data-bucles] [data-bucle][data-visible] .tj-marca { animation: kn-marca 0.28s calc(0.5s + var(--k) * 0.045s) both linear; }
+html[data-bucles] [data-bucle][data-visible] .tj-cara { animation: kn-encuadra 1.1s 0.15s both var(--sale), kn-sale 0.3s 2.35s both var(--sale); }
 html[data-bucles] [data-bucle][data-visible] .tj-esq { animation: kn-cierra 0.9s 1s both var(--sale); }
 html[data-bucles] [data-bucle][data-visible] .tj-destello { animation: kn-flash 0.5s 2.1s both linear; }
-html[data-bucles] [data-bucle][data-visible] .tj-camara::after { animation: kn-fin 0.3s 2.4s both; }
+html[data-bucles] [data-bucle][data-visible] .tj-relleno { animation: kn-aparece 0.4s 2.4s both var(--sale); }
+html[data-bucles] [data-bucle][data-visible] .tj-visto { animation: kn-aparece 0.4s 2.6s both var(--sale); }
 html[data-bucles] [data-bucle][data-visible] .tj-estado { animation: kn-entra 0.4s var(--t) both var(--sale); }
 html[data-bucles] [data-bucle][data-visible] .tj-recibo { animation: kn-llega 0.45s calc(var(--t) + 0.4s) both var(--sale); }
 html[data-bucles] [data-bucle][data-visible] .tj-recibo-fin { animation-delay: var(--t); }
 
-/* 02 Proximidad: tres lecturas puntuales al fichar (fuera, cerca, dentro) */
-.tj-mapa { position: relative; height: 112px; border-radius: 10px; overflow: hidden; background: linear-gradient(90deg, transparent 24%, var(--app-borde) 24.5%, var(--app-borde) 25.5%, transparent 26%), linear-gradient(transparent 49%, var(--app-borde) 49.5%, var(--app-borde) 50.5%, transparent 51%), #F1F3EC; }
-.tj-zona { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; border: 2px dashed #6A7062; }
-.tj-zr { position: absolute; inset: -2px; border-radius: 50%; border: 2px dashed; opacity: 0; }
-.tj-zr-fuera { border-color: #9A3609; background: rgb(154 54 9 / 0.12); }
-.tj-zr-cerca { border-color: #8A5200; background: rgb(166 106 0 / 0.14); }
-.tj-zr-dentro { border-color: #2F6B08; background: rgb(47 107 8 / 0.16); opacity: 1; }
-.tj-punto { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #1D1D1B; box-shadow: 0 0 0 4px rgb(29 29 27 / 0.18); color: #1D1D1B; }
+/* 02 Proximidad: un punto camina por una trayectoria dibujada hacia la zona de trabajo (8 a 10 s por ciclo) mientras la
+   distancia baja de 120 m a 8 m sin saltos. El color del punto, de la trayectoria, del anillo de la zona y del medidor
+   se interpola de forma continua entre rojo, naranja, amarillo y verde; cada tramo (Fuera, Lejos, Cerca, Dentro) lleva
+   además icono y palabra, y el texto es siempre tinta oscura sobre un fondo claro, así que no depende del color.
+   Todo avanza con la misma duración lineal (8,4 s desde los 0,4 s), de modo que distancia, posición y color van a la par. */
+.tj-mapa { position: relative; height: 112px; border-radius: 10px; overflow: hidden; background: linear-gradient(90deg, transparent 24%, var(--app-borde) 24.5%, var(--app-borde) 25.5%, transparent 26%, transparent 74%, var(--app-borde) 74.5%, var(--app-borde) 75.5%, transparent 76%), linear-gradient(0deg, transparent 49%, var(--app-borde) 49.5%, var(--app-borde) 50.5%, transparent 51%), #EDEFE8; display: flex; justify-content: center; }
+.tj-lienzo { position: relative; flex: none; width: 200px; height: 112px; }
+.tj-lienzo svg { position: absolute; inset: 0; overflow: visible; }
+.tj-zona-aro { fill: rgb(46 158 60 / 0.2); stroke: #2E9E3C; stroke-width: 3; stroke-dasharray: 5 4; }
+.tj-via-borde { fill: none; stroke: #1D1D1B; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tj-via { fill: none; stroke: #2E9E3C; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tj-punto { position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #2E9E3C; border: 3px solid #1D1D1B; box-shadow: 0 0 0 2px #FFFFFF; offset-path: path("M20 98C44 100 52 70 72 76C88 80 92 62 100 56"); offset-rotate: 0deg; offset-anchor: center; offset-distance: 100%; }
+.tj-prox-pastilla { justify-self: center; display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; border-radius: var(--radio-pill); background: #DCF1D4; color: #1D1D1B; border: 1.5px solid #1D1D1B; }
+.tj-prox-muestra { display: block; flex: none; width: 18px; height: 18px; border-radius: 50%; background: #2E9E3C; border: 2px solid #1D1D1B; }
+.tj-tramos { display: grid; justify-items: start; }
+.tj-tramo { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: #1D1D1B; opacity: 0; white-space: nowrap; }
+.tj-tramo-4 { opacity: 1; }
+.tj-tramo svg { width: 15px; height: 15px; flex: none; }
 .tj-medida { margin: 0; display: flex; justify-content: space-between; gap: 8px; font-size: 0.74rem; font-weight: 600; color: var(--app-texto-2); }
 .tj-dist::before { counter-reset: dm var(--dm); content: counter(dm) " m"; color: var(--app-tinta); font-family: var(--fuente-mono); font-weight: 700; }
-.tj-pista-prox i { transform: scaleX(0.07); background: #2F6B08; }
-@keyframes kn-prox-punto { 0%, 31.4% { left: 14%; top: 78%; } 34.3%, 65.7% { left: 34%; top: 62%; } 68.6%, 100% { left: 50%; top: 50%; } }
-@keyframes kn-prox-dist { 0%, 34% { --dm: 120; } 34.5%, 68% { --dm: 45; } 68.5%, 100% { --dm: 8; } }
-@keyframes kn-prox-medidor { 0%, 34% { transform: scaleX(1); background: #B4410E; } 34.5%, 68% { transform: scaleX(0.38); background: #A66A00; } 68.5%, 100% { transform: scaleX(0.07); background: #2F6B08; } }
-html[data-bucles] [data-bucle]:not([data-visible]) .tj-zr-dentro { opacity: 0; }
-html[data-bucles] [data-bucle]:not([data-visible]) .tj-zr-fuera { opacity: 1; }
-html[data-bucles] [data-bucle]:not([data-visible]) .tj-punto { left: 14%; top: 78%; }
+.tj-pista-prox { border: 1.5px solid #1D1D1B; height: 10px; background: #FFFFFF; }
+.tj-pista-prox i { transform: scaleX(0.0667); background: #2E9E3C; }
+@keyframes kn-prox-dist { from { --dm: 120; } to { --dm: 8; } }
+@keyframes kn-tramo { 0%, 99.9% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes kn-tramo-fin { from, to { opacity: 1; } }
+@keyframes kn-prox-medidor { from { transform: scaleX(1); } to { transform: scaleX(0.0667); } }
+@keyframes kn-prox-camino { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes kn-prox-traza { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes kn-prox-fondo { 0% { background-color: #D62F1F; } 33.3% { background-color: #EE7A10; } 66.7% { background-color: #F2C200; } 100% { background-color: #2E9E3C; } }
+@keyframes kn-prox-trazo { 0% { stroke: #D62F1F; } 33.3% { stroke: #EE7A10; } 66.7% { stroke: #F2C200; } 100% { stroke: #2E9E3C; } }
+@keyframes kn-prox-relleno { 0% { fill: rgb(214 47 31 / 0.2); stroke: #D62F1F; } 33.3% { fill: rgb(238 122 16 / 0.2); stroke: #EE7A10; } 66.7% { fill: rgb(242 194 0 / 0.24); stroke: #F2C200; } 100% { fill: rgb(46 158 60 / 0.2); stroke: #2E9E3C; } }
+@keyframes kn-prox-tinte { 0% { background-color: #FBDCD6; } 33.3% { background-color: #FDE5CC; } 66.7% { background-color: #FBF0B4; } 100% { background-color: #DCF1D4; } }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-punto { offset-distance: 0%; background: #D62F1F; }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-via { stroke-dashoffset: 100; stroke: #D62F1F; }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-zona-aro { fill: rgb(214 47 31 / 0.2); stroke: #D62F1F; }
 html[data-bucles] [data-bucle]:not([data-visible]) .tj-dist { --dm: 120; }
-html[data-bucles] [data-bucle]:not([data-visible]) .tj-pista-prox i { transform: scaleX(1); background: #B4410E; }
-html[data-bucles] [data-bucle][data-visible] .tj-zr-fuera { animation: kn-ventana-ini 2.4s both; }
-html[data-bucles] [data-bucle][data-visible] .tj-zr-cerca { animation: kn-ventana 2.4s 2.4s both; }
-html[data-bucles] [data-bucle][data-visible] .tj-zr-dentro { animation: kn-fin 0.4s 4.8s both; }
-html[data-bucles] [data-bucle][data-visible] .tj-punto { animation: kn-prox-punto 7s both var(--entra-sale); }
-html[data-bucles] [data-bucle][data-visible] .tj-punto .tj-toque { animation: kn-toque 0.9s var(--t) both ease-out; }
-html[data-bucles] [data-bucle][data-visible] .tj-dist { animation: kn-prox-dist 7s both; }
-html[data-bucles] [data-bucle][data-visible] .tj-pista-prox i { animation: kn-prox-medidor 7s both; }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-pista-prox i { transform: scaleX(1); background: #D62F1F; }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-prox-muestra { background: #D62F1F; }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-prox-pastilla { background-color: #FBDCD6; }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-tramo-1 { opacity: 1; }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-tramo-4 { opacity: 0; }
+html[data-bucles] [data-bucle][data-visible] .tj-punto { animation: kn-prox-camino 8.4s 0.4s both linear, kn-prox-fondo 8.4s 0.4s both linear; }
+html[data-bucles] [data-bucle][data-visible] .tj-via { animation: kn-prox-traza 8.4s 0.4s both linear, kn-prox-trazo 8.4s 0.4s both linear; }
+html[data-bucles] [data-bucle][data-visible] .tj-zona-aro { animation: kn-prox-relleno 8.4s 0.4s both linear; }
+html[data-bucles] [data-bucle][data-visible] .tj-dist { animation: kn-prox-dist 8.4s 0.4s both linear; }
+html[data-bucles] [data-bucle][data-visible] .tj-pista-prox i { animation: kn-prox-medidor 8.4s 0.4s both linear, kn-prox-fondo 8.4s 0.4s both linear; }
+html[data-bucles] [data-bucle][data-visible] .tj-prox-muestra { animation: kn-prox-fondo 8.4s 0.4s both linear; }
+html[data-bucles] [data-bucle][data-visible] .tj-prox-pastilla { animation: kn-prox-tinte 8.4s 0.4s both linear; }
+html[data-bucles] [data-bucle][data-visible] :is(.tj-tramo-2, .tj-tramo-3, .tj-tramo-4) { opacity: 0; }
+html[data-bucles] [data-bucle][data-visible] .tj-tramo-1 { animation: kn-tramo var(--w) forwards; }
+html[data-bucles] [data-bucle][data-visible] :is(.tj-tramo-2, .tj-tramo-3) { animation: kn-tramo var(--w) var(--t) forwards; }
+html[data-bucles] [data-bucle][data-visible] .tj-tramo-4 { animation: kn-tramo-fin 0.01s var(--t) forwards; }
+html[data-bucles] [data-bucle]:not([data-visible]) .tj-via-borde { stroke-dashoffset: 100; }
+html[data-bucles] [data-bucle][data-visible] .tj-via-borde { animation: kn-prox-traza 8.4s 0.4s both linear; }
 
 /* Fases apiladas (proximidad, activos, partes, periodo de gracia): primera al empezar, segunda en medio, tercera al final */
 html[data-bucles] [data-bucle]:not([data-visible]) .tj-fase-1 { opacity: 1; }

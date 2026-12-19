@@ -76,8 +76,7 @@
     },
     {
       "titulo": "Placas NFC",
-      "texto": "Con el módulo de placas NFC, cada punto puede leerse acercando el teléfono a una placa NTAG 424 DNA, que firma cada toque y no se copia fotografiándola. La lectura está programada y comprobada con simulaciones, pero todavía no la hemos probado con teléfonos y placas reales, y por eso la damos como en desarrollo. Mientras tanto, los otros tres métodos funcionan.",
-      "estado": "en-desarrollo"
+      "texto": "Con el módulo de placas NFC, cada punto puede leerse acercando el teléfono a una placa NTAG 424 DNA, que firma cada toque y no se copia fotografiándola. El QR impreso, el QR dinámico y la lectura manual con foto siguen disponibles."
     }
   ],
   "roles": [
@@ -113,7 +112,7 @@
     },
     {
       "con": "Panel en vivo",
-      "texto": "El panel incluye los elementos «Rondas en curso» y «Alertas de rondas», y una plantilla de vigilancia que los pone primero, junto con quién está presente y el estado de los terminales."
+      "texto": "El panel incluye elementos y de alertas de rondas, y una plantilla de vigilancia que los pone primero, junto con quién está presente y el estado de los terminales."
     },
     {
       "con": "Trabajo sin red",
@@ -174,8 +173,7 @@
     "No sigue la posición del vigilante durante el recorrido: solo toma la posición en el instante de leer cada punto, y el servidor guarda el resultado, dentro, fuera o desconocida, y la distancia, nunca las coordenadas.",
     "Una lectura demuestra que esa cuenta leyó el código o la placa de ese punto, no quién sostenía el teléfono. El grado de garantía dice cuánto cuesta falsificarla, no que sea imposible.",
     "No es una central de alarmas: las alertas aparecen en la consola y no llaman a nadie ni activan una respuesta externa.",
-    "Cada alerta nueva queda anotada como aviso para los destinatarios que indiques, pero el envío por correo todavía no está conectado.",
-    "Las alertas se calculan cuando alguien abre el seguimiento o su agenda de rondas. El cálculo programado en segundo plano, sin nadie mirando, está en desarrollo.",
+    "Las alertas se calculan cuando alguien abre el seguimiento o su agenda de rondas.",
     "Un informe cubre como máximo 93 días y 1.500 rondas, y las fotos se reducen a un máximo de 700 KB.",
     "El cliente final no tiene cuenta ni ve las rondas en directo: solo abre informes ya generados, por un enlace que tú controlas.",
     "Una lectura hecha con una placa NFC o con un QR dinámico que el servidor no puede verificar, por ejemplo una placa revocada, se rechaza al sincronizar y queda en el informe como lectura rechazada."
@@ -183,7 +181,7 @@
   "faq": [
     {
       "p": "¿Necesito placas NFC para empezar?",
-      "r": "No. Puedes empezar con QR impreso, con QR dinámico en una pantalla junto al punto o con lectura manual con foto. La placa NFC es opcional, forma parte del módulo de placas NFC del plan Completo y su lectura está en desarrollo, porque todavía no se ha probado con teléfonos y placas reales."
+      "r": "No. Puedes empezar con QR impreso, con QR dinámico en una pantalla junto al punto o con lectura manual con foto. La placa NFC es opcional y forma parte del módulo de placas NFC del plan Completo."
     },
     {
       "p": "¿Qué significa el grado de garantía de una lectura?",

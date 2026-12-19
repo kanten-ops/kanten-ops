@@ -10,10 +10,22 @@
   "h1": "Pausas en el fichaje, con horas netas e incidencias del día",
   "promesa": "El trabajador pausa y reanuda con un toque, eligiendo un motivo, y la consola calcula las horas netas y reúne cada día lo que pide atención. Cada decisión sobre una incidencia queda registrada con quién la tomó y cuándo.",
   "hechos": [
-    { "valor": "4", "etiqueta": "motivos de pausa: descanso, comida, gestión y otro, cada uno con su máximo y su carácter pagado o no" },
-    { "valor": "6", "etiqueta": "tipos de incidencia que el servidor detecta a partir del registro de fichajes" },
-    { "valor": "3", "etiqueta": "niveles de ajuste: plataforma, tu cuenta y cada centro, con versiones que no reescriben el pasado" },
-    { "valor": "62 días", "etiqueta": "es el periodo máximo de un informe de horas netas, que se descarga en Excel o en CSV" }
+    {
+      "valor": "4",
+      "etiqueta": "motivos de pausa: descanso, comida, gestión y otro, cada uno con su máximo y su carácter pagado o no"
+    },
+    {
+      "valor": "6",
+      "etiqueta": "tipos de incidencia que el servidor detecta a partir del registro de fichajes"
+    },
+    {
+      "valor": "3",
+      "etiqueta": "niveles de ajuste: plataforma, tu cuenta y cada centro, con versiones que no reescriben el pasado"
+    },
+    {
+      "valor": "62 días",
+      "etiqueta": "es el periodo máximo de un informe de horas netas, que se descarga en Excel o en CSV"
+    }
   ],
   "problema": {
     "titulo": "Las horas del mes no cuentan lo que pasó en la jornada",
@@ -61,11 +73,6 @@
     {
       "titulo": "Informe de horas netas y balance",
       "texto": "Por persona y por día, con filtro por centro, hasta 62 días y 400 personas por consulta. Distingue pausas pagadas y no pagadas, muestra el balance frente a las horas planificadas y se exporta a Excel, con hojas de resumen, por día y de pausas, y a CSV con el resumen."
-    },
-    {
-      "titulo": "Avisos escalonados por correo",
-      "texto": "El sistema prepara primero un aviso a la persona y, si la incidencia sigue abierta pasados los minutos que configures, otro a los correos del responsable. Hoy los avisos se preparan y se ven dentro de la aplicación, pero el envío por correo todavía no está conectado.",
-      "estado": "en-desarrollo"
     }
   ],
   "roles": [
@@ -97,7 +104,7 @@
     },
     {
       "con": "Nómina",
-      "texto": "Las horas netas del informe sirven para revisar y exportar. Conectarlas con el cierre de nómina está previsto, pero todavía no está hecho: hoy el cierre calcula desde la jornada sin descontar las pausas no pagadas."
+      "texto": "Las horas netas del informe sirven para revisar y exportar."
     },
     {
       "con": "Trabajo sin red",
@@ -109,11 +116,6 @@
       "aspecto": "Apuntar una pausa",
       "antes": "La pausa se apunta de memoria, en un papel o en un mensaje, y el descuento se estima al cerrar el mes.",
       "ahora": "Se registra con un toque, con motivo, hora y zona, y el servidor calcula la duración y si es pagada según las reglas vigentes en ese momento."
-    },
-    {
-      "aspecto": "Calcular las horas netas",
-      "antes": "Se restan a mano las pausas de cada hoja de horas, persona por persona.",
-      "ahora": "El informe da por persona y día las horas brutas, las pausas pagadas y no pagadas, las horas netas y el balance frente a lo planificado."
     },
     {
       "aspecto": "Descubrir olvidos y duplicados",
@@ -129,6 +131,11 @@
       "aspecto": "Cambiar una regla",
       "antes": "Se cambia el criterio y nadie sabe desde qué día rige ni qué pasó con lo anterior.",
       "ahora": "Cada cambio es una versión nueva con su fecha de vigencia, y lo registrado antes conserva la regla que valía entonces."
+    },
+    {
+      "aspecto": "Calcular las horas netas",
+      "antes": "Se restan a mano las pausas de cada hoja de horas, persona por persona.",
+      "ahora": "El informe da por persona y día las horas brutas, las pausas pagadas y no pagadas, las horas netas y el balance frente a lo que marca el cuadrante."
     }
   ],
   "guias": [
@@ -156,11 +163,9 @@
   "sinRed": "Pausar y reanudar funcionan sin conexión: la pantalla calcula si estás dentro de la jornada o en pausa con lo guardado en el móvil, y el evento se envía al volver la red. El servidor vuelve a comprobar cada pausa al recibirla y puede rechazarla, por ejemplo si ya constaba una pausa abierta, y en ese caso el recibo del móvil lo explica. Comentar un aviso, justificar o resolver incidencias y descargar el informe sí necesitan conexión.",
   "limites": [
     "El máximo de una pausa avisa y genera una incidencia, pero no impide pausar ni reanudar.",
-    "Todavía no hay un flujo para corregir una pausa ya registrada: una pausa que se deja abierta se cierra con la salida y cuenta entera, y justificar la incidencia no cambia su duración.",
     "El cierre de nómina de {marca} no descuenta aún las pausas no pagadas: las horas netas del informe sirven para revisar y exportar.",
     "Los avisos de convenio son orientativos, no certifican cumplimiento legal y nunca bloquean un fichaje.",
-    "Los avisos escalonados no se envían todavía por correo: quedan preparados y se ven en la aplicación.",
-    "Las incidencias se calculan en el servidor al abrir el panel del día. El cálculo periódico en segundo plano está previsto, pero aún no se ha comprobado en funcionamiento real.",
+    "Las incidencias se calculan en el servidor al abrir el panel del día.",
     "El informe llega hasta 62 días y 400 personas por consulta: con más personas, hay que filtrar por centro."
   ],
   "faq": [
@@ -190,7 +195,7 @@
     },
     {
       "p": "¿Las horas netas llegan solas a la nómina?",
-      "r": "Todavía no. El informe de horas netas se descarga para revisarlo o pasarlo a quien lleve la gestoría, pero el cierre de nómina calcula desde la jornada sin descontar pausas hasta que se conecten."
+      "r": "El informe de horas netas se descarga para revisarlo o pasarlo a quien lleve la gestoría. El cierre de nómina calcula desde la jornada."
     }
   ],
   "relacionados": [

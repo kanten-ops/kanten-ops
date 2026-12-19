@@ -42,7 +42,7 @@
     },
     {
       "titulo": "Se descarga para leerlo sin red",
-      "texto": "La biblioteca incluida se prepara en el móvil una sola vez, y lo propio de la cuenta se guarda al leerlo con conexión. En el centro, sin señal, se busca por palabras, se leen los pasos y, si quieres, el móvil los lee en voz alta."
+      "texto": "La biblioteca incluida se guarda en el móvil una sola vez, y lo propio de la cuenta se guarda al leerlo con conexión. En el centro, sin señal, se busca por palabras, se leen los pasos y, si quieres, el móvil los lee en voz alta."
     },
     {
       "titulo": "Preguntas al asistente",
@@ -69,16 +69,6 @@
     {
       "titulo": "Asistente con fuentes",
       "texto": "Responde en español y en pocas líneas, citando el procedimiento, el turno, el fichaje o el saldo de donde saca cada dato. Las fuentes que muestra salen de lo que consultó de verdad, no de lo que el modelo diga, y si no encuentra nada que respalde la respuesta lo indica. Funciona con un modelo de lenguaje de un proveedor externo."
-    },
-    {
-      "titulo": "Búsqueda fuera de la base, solo en el plan Completo",
-      "texto": "Cuando tu base no tiene la respuesta, el asistente podría ofrecer una búsqueda externa con fuentes y vídeos enlazados. Es opcional y la activa el administrador, que elige proveedor, límites diarios y mensuales y las categorías de riesgo, como electricidad, gas o trabajos en altura, en las que nunca se busca fuera. Antes de enviar nada se retiran nombres, teléfonos, correos y códigos. La función está en desarrollo y no está disponible todavía.",
-      "estado": "en-desarrollo"
-    },
-    {
-      "titulo": "Dictado de notas a texto",
-      "texto": "Un botón de pulsar y hablar que convierte la voz en un borrador editable, que la persona lee, corrige y confirma antes de guardarlo. El audio se descartaría al terminar la transcripción. Está previsto, pero no se ha construido.",
-      "estado": "planificado"
     }
   ],
   "roles": [
@@ -153,17 +143,15 @@
       "texto": "Los resúmenes de la biblioteca no son el texto oficial. Ante una duda, prevalecen la normativa vigente y las instrucciones de tu responsable, y ante una emergencia hay que llamar al 112."
     }
   ],
-  "sinRed": "La biblioteca incluida y el contenido propio que ya abriste con conexión se buscan y se leen sin red, y la lectura en voz alta la hace el propio teléfono. Lo que te asignan, el contenido propio que aún no has abierto y el asistente necesitan conexión: sin ella, el asistente te lo dice y la biblioteca sigue disponible.",
+  "sinRed": "La biblioteca incluida y el contenido propio que ya abriste con conexión se buscan y se leen sin red, y la lectura en voz alta la hace el propio teléfono. Lo que te asignan, el contenido propio que no has abierto antes y el asistente necesitan conexión: sin ella, el asistente te lo dice y la biblioteca sigue disponible.",
   "limites": [
     "El asistente puede equivocarse. Sus respuestas de seguridad son un apoyo y no sustituyen la normativa vigente, las instrucciones de tu responsable ni el 112 en una emergencia.",
     "Los resúmenes de la biblioteca son redacciones propias de {marca} a partir de fuentes públicas, no los textos oficiales de los organismos.",
     "El asistente no cambia datos ni toca el registro de fichajes, y no toma decisiones sobre las personas ni valora su rendimiento o su comportamiento: si se lo piden, lo dice.",
     "Solo consulta los datos de quien pregunta, es decir, sus turnos, sus fichajes y sus saldos.",
     "Sin conexión no hay asistente ni lo que te han asignado.",
-    "El contenido propio se escribe como procedimiento, con pasos, materiales y avisos. Desde la pantalla de administración todavía no se suben PDF ni se adjuntan imágenes o vídeos propios.",
-    "La búsqueda externa y el dictado de notas no están disponibles todavía.",
-    "En el plan Gratis hay un cupo mensual de preguntas al asistente, que la aplicación indica cuando se agota, y no incluye búsqueda externa.",
-    "El registro de preguntas y respuestas de la cuenta existe en la base de datos con acceso del administrador, pero todavía no tiene pantalla propia en la consola."
+    "El contenido propio se escribe como procedimiento, con pasos, materiales y avisos.",
+    "En el plan Gratis hay un cupo mensual de preguntas al asistente, que la aplicación indica cuando se agota, y no incluye búsqueda externa."
   ],
   "faq": [
     {
@@ -184,7 +172,7 @@
     },
     {
       "p": "¿Puedo usar el asistente en el plan Gratis?",
-      "r": "Sí, con un asistente básico sobre tu base de conocimiento y un cupo mensual de preguntas, que por defecto es de cinco por trabajador. Buscar y leer procedimientos no gasta ese cupo. La búsqueda externa solo está prevista para el plan Completo."
+      "r": "Sí, con un asistente básico sobre tu base de conocimiento y un cupo mensual de preguntas, que por defecto es de cinco por trabajador. Buscar y leer procedimientos no gasta ese cupo."
     },
     {
       "p": "¿Puedo subir mis manuales en PDF?",

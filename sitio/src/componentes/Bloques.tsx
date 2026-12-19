@@ -7,6 +7,7 @@ import { titular } from "../lib/entidad";
 import { JsonLd, migasLd } from "./DatosEstructurados";
 import Volver from "./Volver";
 import NotaAcceso from "./NotaAcceso";
+import BloqueContacto from "./BloqueContacto";
 
 export function enlace(idioma: string, href: string) {
   const [camino, ancla] = href.split("#");
@@ -79,6 +80,7 @@ export function LlamadaDemo({ idioma, titulo, texto, probar, probarTexto }: { id
             <NotaAcceso idioma={idioma} />
           </div>
         </div>
+        <BloqueContacto idioma={idioma} variante="linea" />
       </div>
     </section>
   );
@@ -106,6 +108,7 @@ export function Pie({ idioma }: { idioma: string }) {
               </ul>
             </div>
           ))}
+          <BloqueContacto idioma={idioma} variante="pie" />
         </div>
         <div className="pie-legal">
           <p>{m.pie.aviso}</p>

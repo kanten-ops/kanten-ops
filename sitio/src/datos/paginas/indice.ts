@@ -14,11 +14,10 @@ import p10 from "./producto/sin-red.json";
 import p11 from "./captura/exterior-geocerca.json";
 import p12 from "./captura/movil-personal.json";
 import p13 from "./captura/pda-rugerizada.json";
-import p14 from "./captura/puente-cuadrilla.json";
-import p15 from "./captura/quiosco-nfc.json";
-import p16 from "./servicio/acceso.json";
-import p17 from "./servicio/hardware.json";
-import p18 from "./servicio/instalacion.json";
+import p14 from "./captura/quiosco-nfc.json";
+import p15 from "./servicio/acceso.json";
+import p16 from "./servicio/hardware.json";
+import p17 from "./servicio/instalacion.json";
 
 export const TODAS: Record<string, PaginaDetalle> = {
   "producto/activos": p0 as unknown as PaginaDetalle,
@@ -35,9 +34,8 @@ export const TODAS: Record<string, PaginaDetalle> = {
   "captura/exterior-geocerca": p11 as unknown as PaginaDetalle,
   "captura/movil-personal": p12 as unknown as PaginaDetalle,
   "captura/pda-rugerizada": p13 as unknown as PaginaDetalle,
-  "captura/puente-cuadrilla": p14 as unknown as PaginaDetalle,
-  "captura/quiosco-nfc": p15 as unknown as PaginaDetalle,
-  "servicio/acceso": p16 as unknown as PaginaDetalle,
-  "servicio/hardware": p17 as unknown as PaginaDetalle,
-  "servicio/instalacion": p18 as unknown as PaginaDetalle,
+  "captura/quiosco-nfc": p14 as unknown as PaginaDetalle,
+  "servicio/acceso": p15 as unknown as PaginaDetalle,
+  "servicio/hardware": p16 as unknown as PaginaDetalle,
+  "servicio/instalacion": p17 as unknown as PaginaDetalle,
 };

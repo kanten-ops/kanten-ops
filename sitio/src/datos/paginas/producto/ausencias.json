@@ -56,7 +56,7 @@
     },
     {
       "titulo": "Saldos por persona y por sede",
-      "texto": "Para cada bolsa de días se ve lo acreditado, lo tomado, lo planificado y lo pendiente de aprobar. El administrador puede ajustar un saldo, siempre con un motivo que queda apuntado, y el supervisor consulta el de su sede."
+      "texto": "Para cada bolsa de días se ve lo acreditado, lo tomado, lo ya programado y lo pendiente de aprobar. El administrador puede ajustar un saldo, siempre con un motivo que queda apuntado, y el supervisor consulta el de su sede."
     },
     {
       "titulo": "Planes de devengo",
@@ -69,11 +69,6 @@
     {
       "titulo": "Solicitud con medio día, horas y repetición",
       "texto": "La persona elige entre día completo, mañana, tarde o unas horas según lo que admita el tipo, y puede repetir la petición cada pocas semanas, durante un máximo de un año. Las fechas que no se pueden crear, por solaparse con otra ausencia o caer en un periodo cerrado, se omiten y se le dicen."
-    },
-    {
-      "titulo": "Baja, justificante y cancelación desde la consola",
-      "texto": "El servidor ya distingue las ausencias que registra la propia organización, como una baja, y tiene sitio para guardar justificantes con su huella, pero la consola todavía no tiene pantalla para registrarlas, para subir el justificante ni para cancelar una ausencia concedida.",
-      "estado": "en-desarrollo"
     }
   ],
   "roles": [
@@ -156,8 +151,7 @@
     "No hay pantalla para registrar bajas o ausencias justificadas desde la consola, ni para subir un justificante o cancelar una ausencia ya concedida. Hoy el justificante se entrega a quien supervisa.",
     "Una petición repetida genera una ausencia por fecha y se decide fecha por fecha desde la lista de solicitudes.",
     "El botón de festivos carga solo los nacionales de un año. El calendario oficial por comunidad autónoma se importa en los ajustes de nómina y sirve para sus recargos, no para los saldos de ausencias.",
-    "El perfil de dispatcher no ve las ausencias ni los saldos.",
-    "El aviso de choque con turnos publicados lo ve quien pide la ausencia; la lista de pendientes de la consola todavía no lo enseña, y aprobar una ausencia no reasigna los turnos por sí sola."
+    "El perfil de dispatcher no ve las ausencias ni los saldos."
   ],
   "faq": [
     {

@@ -20,6 +20,14 @@ export type TextosAnimadas = { verModulo: string; tarjetas: TarjetaAnimada[] };
 
 // Qué franja cubre cada día en el cuadrante: m mañana, t tarde, n noche, h hueco por cubrir, punto libre.
 const PLAN = ["mmmmmm.", "tttt.h.", ".nn.nn."];
+// Treinta y seis marcas radiales del anillo de captura, a diez grados una de otra.
+const MARCAS = Array.from({ length: 36 }, (_, k) => k);
+// Cuatro tramos de proximidad: cada uno lleva icono y palabra, no solo color. Los cortes (en segundos del ciclo) son
+// las distancias de 90, 50 y 25 m de un acercamiento lineal de 120 m a 8 m que empieza a los 0,4 s y dura 8,4 s.
+const ICONOS_PROX: NombreIcono[] = ["cerrar", "aviso", "ubicacion", "check"];
+const CORTES_PROX = [2.65, 5.65, 7.525];
+// Trayectoria dibujada hacia la zona de trabajo, en el sistema de coordenadas del lienzo de 200 por 112.
+const TRAYECTO = "M20 98C44 100 52 70 72 76C88 80 92 62 100 56";
 const v = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 
 type Tono = "neutro" | "ambar" | "rojo" | "verde";
@@ -67,8 +75,6 @@ export default function TarjetasAnimadas({ t, hrefModulo }: { t: TextosAnimadas;
       {t.verModulo}
     </Link>
   );
-  const tonosProx: Tono[] = ["rojo", "ambar", "verde"];
-  const iconosProx: NombreIcono[] = ["cerrar", "aviso", "check"];
   const tonosSecuencia: Tono[] = ["neutro", "ambar", "verde"];
   const toques = (...ts: number[]): ReactNode => ts.map((x) => <i key={x} className="tj-toque" style={v({ "--t": `${x}s` })} />);
 
@@ -84,15 +90,28 @@ export default function TarjetasAnimadas({ t, hrefModulo }: { t: TextosAnimadas;
               {fichaje.camara}
             </p>
             <div className="tj-camara">
-              <svg className="tj-persona" viewBox="0 0 120 120" width="112" height="112">
-                <circle cx="60" cy="46" r="21" />
-                <path d="M16 120c0-31 19-45 44-45s44 14 44 45z" />
-              </svg>
+              <span className="tj-aro">
+                {MARCAS.map((k) => (
+                  <i key={k} className="tj-marca" style={v({ "--a": k * 10, "--k": k })} />
+                ))}
+              </span>
+              <span className="tj-disco">
+                <svg className="tj-cara" viewBox="0 0 100 100" width="106" height="106">
+                  <path className="tj-cara-hombros" d="M12 104c2-20 17-29 38-29s36 9 38 29z" />
+                  <path className="tj-cara-cabeza" d="M50 17c-14 0-22 11-22 26 0 16 9 30 22 30s22-14 22-30c0-15-8-26-22-26z" />
+                  <path className="tj-cara-pelo" d="M28 41c0-16 9-26 22-26s22 10 22 26c-5-8-10-12-17-13-8 2-18 5-27 13z" />
+                  <path className="tj-cara-rasgo" d="M37 45q4-3 8 0M55 45q4-3 8 0M50 47v9q-3 3-5 2M42 63q8 6 16 0" />
+                </svg>
+                <i className="tj-relleno" />
+                <svg className="tj-visto" viewBox="0 0 24 24" width="52" height="52">
+                  <path d="M5 12.5l4.2 4.2L19 7" />
+                </svg>
+                <i className="tj-destello" />
+              </span>
               <i className="tj-esq" data-c="tl" />
               <i className="tj-esq" data-c="tr" />
               <i className="tj-esq" data-c="bl" />
               <i className="tj-esq" data-c="br" />
-              <i className="tj-destello" />
             </div>
             <p className="tj-estado">
               <Icono nombre="check" />
@@ -116,18 +135,30 @@ export default function TarjetasAnimadas({ t, hrefModulo }: { t: TextosAnimadas;
               {zona.lectura}
             </p>
             <div className="tj-mapa">
-              <span className="tj-zona">
-                <i className="tj-zr tj-zr-fuera" />
-                <i className="tj-zr tj-zr-cerca" />
-                <i className="tj-zr tj-zr-dentro" />
-              </span>
-              <span className="tj-punto">
-                <i className="tj-toque" style={v({ "--t": "0.2s" })} />
-                <i className="tj-toque" style={v({ "--t": "2.5s" })} />
-                <i className="tj-toque" style={v({ "--t": "4.9s" })} />
-              </span>
+              <div className="tj-lienzo">
+                <svg viewBox="0 0 200 112" width="200" height="112">
+                  <circle className="tj-zona-aro" cx="100" cy="56" r="30" />
+                  <path className="tj-via-borde" pathLength="100" d={TRAYECTO} />
+                  <path className="tj-via" pathLength="100" d={TRAYECTO} />
+                </svg>
+                <span className="tj-punto" />
+              </div>
             </div>
-            <Fases items={zona.tramos.map((x: { texto: string }) => x.texto)} cortes={[2.4, 4.8]} tonos={tonosProx} iconos={iconosProx} />
+            <span className="tj-prox-pastilla">
+              <i className="tj-prox-muestra" />
+              <span className="tj-tramos">
+                {zona.tramos.map((x: { texto: string }, k: number) => (
+                  <span
+                    key={x.texto}
+                    className={`tj-tramo tj-tramo-${k + 1}`}
+                    style={v({ "--t": `${CORTES_PROX[k - 1] ?? 0}s`, "--w": `${Math.max(0, (CORTES_PROX[k] ?? 0) - (CORTES_PROX[k - 1] ?? 0))}s` })}
+                  >
+                    <Icono nombre={ICONOS_PROX[k]!} />
+                    {x.texto}
+                  </span>
+                ))}
+              </span>
+            </span>
             <p className="tj-medida">
               <span>{zona.distancia}</span>
               <b className="tj-dist" />

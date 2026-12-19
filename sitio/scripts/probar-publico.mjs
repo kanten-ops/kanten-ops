@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Prueba el modo público de principio a fin, en dos variantes de compilación:
-//   1. con contacto (OPS_CONTACTO de prueba): el formulario abre un mailto: con asunto y cuerpo.
-//   2. sin contacto: el formulario muestra «Canal de contacto pendiente de configurar» y el botón queda desactivado.
+//   1. con OPS_CONTACTO de prueba: el formulario de demo y la agenda abren un mailto: a esa dirección.
+//   2. sin OPS_CONTACTO: el destino es el correo de ventas de src/datos/contacto.json.
 // En cada una compila con OPS_PUBLICO=1 (a node_modules/.cache/sitio-estatico-publico) y pasa los
 // términos vigilados, el peso por página y la prueba de extremo a extremo. No toca la exportación del
 // prototipo privado. Las direcciones de prueba terminan en .invalid (reservado, no existe) y no son reales.
@@ -15,8 +15,8 @@ delete BASE.OPS_DESPLIEGUE;
 delete BASE.OPS_CONTACTO;
 
 const variantes = [
-  { nombre: "público con contacto", env: { ...BASE, OPS_CONTACTO: "pilotos@prueba.invalid" } },
-  { nombre: "público sin contacto", env: BASE },
+  { nombre: "público con OPS_CONTACTO de prueba", env: { ...BASE, OPS_CONTACTO: "pilotos@prueba.invalid" } },
+  { nombre: "público con el contacto de contacto.json", env: BASE },
 ];
 const pasos = [
   ["npm", ["run", "build", "--silent"]],
@@ -36,4 +36,4 @@ for (const v of variantes) {
     }
   }
 }
-console.log("\nOK: modo público superado en las dos variantes (con y sin contacto).");
+console.log("\nOK: modo público superado en las dos variantes (OPS_CONTACTO de prueba y contacto.json).");

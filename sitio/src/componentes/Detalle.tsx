@@ -80,7 +80,6 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
           </Link>
         </div>
         <NotaAcceso idioma={idioma} />
-        <p className="nota" style={{ marginTop: 16, maxWidth: "70ch" }}>{d.estadoNota}</p>
         {conNota ? <NotaHardware idioma={idioma} /> : null}
       </CabezaPagina>
 
@@ -176,7 +175,6 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
           <div className="det-comp-lista">
             {p.componentes.map((x) => (
               <article className="det-comp" key={x.titulo}>
-                {x.estado && x.estado !== "disponible" ? <span className="pildora ambar">{d.estados[x.estado]}</span> : null}
                 <h3>{x.titulo}</h3>
                 <p>{x.texto}</p>
               </article>

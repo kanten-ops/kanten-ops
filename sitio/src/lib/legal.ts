@@ -5,7 +5,12 @@
 export type EntidadLegal = Record<"razonSocial" | "nombreComercial" | "idFiscal" | "domicilio" | "registro" | "correoContacto" | "correoPrivacidad" | "representante" | "leyAplicable", string> & { proveedorAlojamiento?: string };
 export type Seccion = { h: string; p: string[]; lista?: string[]; datos?: { etiqueta: string; valor: string }[] };
 
-const lleno = (v: string) => v.trim() !== "";
+/** Un dato del titular sin rellenar: vacío o con la marca explícita «por completar» en src/datos/entidad.json. */
+export const pendiente = (v: string | undefined | null): boolean => !v || v.trim() === "" || v.trim().toLowerCase().startsWith("por completar");
+/** Lo que las páginas legales muestran en lugar de un dato del titular pendiente: nunca se omite la línea. */
+export const TEXTO_PENDIENTE = "[por completar antes de la apertura comercial]";
+const lleno = (v: string) => !pendiente(v);
+const valor = (v: string) => (lleno(v) ? v : TEXTO_PENDIENTE);
 
 const FUENTES_PRIVACIDAD = [
   "RGPD, Reglamento (UE) 2016/679: artículos 6.1, 12, 13, 14, 15 a 22 y 28 en el texto oficial del DOUE alojado en boe.es, leído el 19-12-2026. Marca V.",
@@ -26,20 +31,32 @@ const FUENTES_COOKIES = [
   "Criterios de la autoridad de control sobre cookies exentas: no leídos en esta revisión. Marca NV.",
 ];
 
+// Los seis datos del titular se muestran siempre: si faltan, la línea sigue en la página con el texto de «por completar».
+const FUENTES_ENCARGO = [
+  "RGPD, Reglamento (UE) 2016/679: artículos 12, 28, 30, 32 a 36 y 44 a 46 en el texto oficial del DOUE alojado en boe.es, leídos el 19-12-2026. Marca V.",
+  "Ley Orgánica 3/2018 (LOPDGDD): artículos 12, 33 y 87 a 91 en el texto consolidado del BOE, leídos el 19-12-2026. Marca V.",
+  "Estatuto de los Trabajadores, artículo 34.9 (registro de jornada y su conservación durante cuatro años) en el texto consolidado del BOE, leído el 19-12-2026. Marca V.",
+  "Guía de la AEPD para la notificación de brechas de datos personales (versión de junio de 2021), leída en aepd.es el 19-12-2026. Puede existir una versión posterior que no se ha comprobado. Marca V.",
+  "Lo que dice el anexo II sobre el funcionamiento del producto: leído en el código y las migraciones de la aplicación el 19-12-2026. Describe el diseño y el código, no un despliegue en un entorno real. Marca V.",
+  "Plazos, región de tratamiento, subencargados, ley y fuero: decisiones del proveedor y de la revisión jurídica, sin contraste con una fuente externa. Marca NV.",
+];
+
 function datosTitular(e: EntidadLegal): { etiqueta: string; valor: string }[] {
-  const t: { etiqueta: string; valor: string }[] = [];
-  if (lleno(e.razonSocial)) t.push({ etiqueta: "Denominación social", valor: e.razonSocial });
-  if (lleno(e.idFiscal)) t.push({ etiqueta: "Identificación fiscal", valor: e.idFiscal });
-  if (lleno(e.domicilio)) t.push({ etiqueta: "Domicilio", valor: e.domicilio });
-  if (lleno(e.registro)) t.push({ etiqueta: "Datos registrales", valor: e.registro });
-  if (lleno(e.representante)) t.push({ etiqueta: "Representante", valor: e.representante });
-  if (lleno(e.correoContacto)) t.push({ etiqueta: "Correo de contacto", valor: e.correoContacto });
+  const t: { etiqueta: string; valor: string }[] = [
+    { etiqueta: "Denominación social", valor: valor(e.razonSocial) },
+    { etiqueta: "Identificación fiscal", valor: valor(e.idFiscal) },
+    { etiqueta: "Domicilio", valor: valor(e.domicilio) },
+    { etiqueta: "Datos registrales", valor: valor(e.registro) },
+    { etiqueta: "Correo de privacidad", valor: valor(e.correoPrivacidad) },
+    { etiqueta: "Correo de contacto", valor: valor(e.correoContacto) },
+  ];
+  if (lleno(e.representante)) t.splice(4, 0, { etiqueta: "Representante", valor: e.representante });
   return t;
 }
 
 export function crearLegal(e: EntidadLegal): Record<string, Seccion[]> {
-  const titular = e.razonSocial || e.nombreComercial;
-  const correoPriv = e.correoPrivacidad || e.correoContacto;
+  const titular = lleno(e.razonSocial) ? e.razonSocial : e.nombreComercial;
+  const correoPriv = lleno(e.correoPrivacidad) ? e.correoPrivacidad : lleno(e.correoContacto) ? e.correoContacto : "";
   return {
   "aviso-legal": [
     { h: "Titular del sitio", p: [`Este sitio web, opskron.com, es de ${titular}, que ofrece la aplicación ${e.nombreComercial}.`], datos: datosTitular(e) },
@@ -50,7 +67,7 @@ export function crearLegal(e: EntidadLegal): Record<string, Seccion[]> {
     { h: "Responsabilidad", p: ["Procuramos que la información del sitio sea exacta y esté al día, pero no podemos asegurar que no contenga errores ni que esté disponible sin interrupciones. Los enlaces a otros sitios se ofrecen como referencia y no respondemos de su contenido."] },
     { h: "Protección de datos y cookies", p: ["Cómo se tratan los datos que se recogen en este sitio está en la política de privacidad. Este sitio no usa cookies, como explica la política de cookies. Los datos del alta y del inicio de sesión en la aplicación se explican en la política de privacidad del acceso y del alta."] },
     ...(lleno(e.leyAplicable) ? [{ h: "Ley aplicable", p: [e.leyAplicable] }] : []),
-    { h: "Fuentes y marcas", p: ["Cada fuente lleva su marca: V, leída en el texto oficial; R, fuente secundaria; NV, sin verificar."], lista: ["Ley 34/2002 (LSSI), artículo 10.1, información general que debe ofrecer el prestador: texto consolidado del BOE leído el 19-12-2026. Marca V.", "Los datos del titular se toman de los registros oficiales de la empresa y se muestran solo cuando están completos. Marca NV."] },
+    { h: "Fuentes y marcas", p: ["Cada fuente lleva su marca: V, leída en el texto oficial; R, fuente secundaria; NV, sin verificar."], lista: ["Ley 34/2002 (LSSI), artículo 10.1, información general que debe ofrecer el prestador: texto consolidado del BOE leído el 19-12-2026. Marca V.", "Los datos del titular se toman de los registros oficiales de la empresa. Los que faltan se marcan con «[por completar antes de la apertura comercial]». Marca NV."] },
   ],
   privacidad: [
     { h: "Responsable", p: [`El responsable del tratamiento de los datos que se recogen en este sitio web es ${titular}.`], datos: datosTitular(e) },
@@ -85,7 +102,7 @@ export function crearLegal(e: EntidadLegal): Record<string, Seccion[]> {
     { h: "Quién es responsable de qué", p: ["La empresa cliente es la única responsable de sus obligaciones laborales, fiscales y de protección de datos, entre ellas la contratación, las suplencias, los pases temporales que emita, los horarios y los registros que exige la ley. Los avisos de la aplicación sobre descansos o convenios son orientativos y no certifican el cumplimiento de ninguna norma.", "Los registros de la aplicación son un apoyo para la empresa. No garantizamos que un tribunal, la Inspección u otra autoridad los acepte como prueba."] },
     { h: "Cuenta y uso aceptable", p: ["Quien da de alta la empresa declara que puede obligarla y se compromete a dar datos veraces. Las cuentas son personales. No se puede usar la aplicación para fines ilegales, para eludir controles de seguridad, para acceder a datos de otras empresas ni para tratar datos de personas sin una base legal que lo permita."] },
     { h: "Planes, precios y pagos", p: ["Los precios son por trabajador activo y mes, sin IVA, y se muestran en la página de precios. Un trabajador activo es una persona dada de alta que no está de baja.", "El plan Gratis admite hasta 5 trabajadores activos y 1 centro. Las fotos de fichaje se conservan 90 días.", "La modalidad mensual tiene una permanencia de 6 meses en los planes Esencial y Profesional y de 12 meses en el plan Completo. La modalidad anual se paga por adelantado y equivale a diez meses de cada doce. La trienal se paga en un único pago con un 25 % de descuento sobre doce meses.", "Cada plan tiene una facturación mínima mensual. Los complementos se contratan aparte, a los precios vigentes en el momento de contratarlos. La instalación guiada va incluida con la modalidad anual, y las instalaciones guiada y completa van incluidas con la trienal; en la modalidad mensual no hay instalación de pago. Las instalaciones que no estén incluidas se contratan aparte a los precios vigentes."] },
-    { h: "Cambios de precios", p: ["Podemos cambiar los precios y los planes. Los cambios no afectan al periodo ya pagado ni a la permanencia en curso, y se avisan con antelación razonable antes de la siguiente renovación."] },
+    { h: "Cambios de precios", p: ["Podemos cambiar los precios y los planes. Los cambios no afectan al periodo ya pagado ni a la permanencia vigente, y se avisan con antelación razonable antes de la siguiente renovación."] },
     { h: "Datos de la empresa cliente", p: ["Los datos que la empresa carga siguen siendo suyos. Puede exportarlos en cualquier momento con las funciones de exportación de la aplicación. Al terminar la relación, conservaremos los datos durante el plazo que la ley exija o que se acuerde y después los borraremos.", "Nuestro tratamiento de los datos personales se rige por la política de privacidad, por la política de privacidad del acceso y del alta y por el contrato de encargo de tratamiento que se firme con la empresa. Para ese contrato y para el resto de documentos de protección de datos, la empresa dispone de las plantillas RGPD de la sección de recursos."] },
     { h: "Disponibilidad", p: ["Hacemos lo razonable para que el servicio esté disponible y funcione sin red en el móvil, pero no garantizamos un servicio ininterrumpido ni libre de errores. Los compromisos de nivel de servicio solo existen si se pactan por escrito."] },
     { h: "Responsabilidad", p: ["En la medida que permita la ley, no respondemos de daños indirectos ni de las decisiones laborales que tome la empresa a partir de la información de la aplicación."] },
@@ -99,6 +116,77 @@ export function crearLegal(e: EntidadLegal): Record<string, Seccion[]> {
     { h: "Si esto cambia", p: ["Si en el futuro se añadiera algún almacenamiento no exento, pediríamos tu consentimiento antes, con información clara y completa y con opciones para aceptar y rechazar a la misma altura."] },
     { h: "La aplicación", p: ["La aplicación necesita guardar en el dispositivo la sesión y los datos cifrados que permiten trabajar sin red. Es un almacenamiento imprescindible para el servicio que has pedido al iniciar sesión y la propia ley lo exime de consentimiento. Está explicado en la política de privacidad del acceso y del alta."] },
     { h: "Fuentes y marcas", p: ["Cada fuente lleva su marca: V, leída en el texto oficial o en el código; R, fuente secundaria; NV, sin verificar."], lista: FUENTES_COOKIES },
+  ],
+  encargo: [
+    { h: "Estado de este documento", p: ["Versión borrador-2026-12-19. Es un borrador sujeto a revisión jurídica: no se firma tal como está. Antes de firmarlo, una persona profesional del derecho lo revisa y se completan los datos que faltan.", "Los datos de la empresa cliente van entre corchetes, por ejemplo [empresa_nombre], y los rellena esa empresa. Los datos del proveedor salen de la ficha del titular de este sitio; los que faltan se marcan con «[por completar antes de la apertura comercial]».", "El contrato desarrolla el artículo 28 del Reglamento (UE) 2016/679 (RGPD). La plantilla en la que se basa, con su explicación y su ejemplo, está en los recursos de plantillas RGPD."] },
+    { h: "Partes", p: ["Responsable: [empresa_nombre], NIF [empresa_cif], con domicilio en [empresa_domicilio], representada por [empresa_representante] (en adelante, el «Responsable»). Contacto de privacidad del Responsable: [empresa_contacto].", "Encargado: el proveedor de la herramienta, con estos datos (en adelante, el «Encargado»):"], datos: [
+      { etiqueta: "Denominación social", valor: valor(e.razonSocial) },
+      { etiqueta: "Identificación fiscal", valor: valor(e.idFiscal) },
+      { etiqueta: "Domicilio", valor: valor(e.domicilio) },
+      { etiqueta: "Datos registrales", valor: valor(e.registro) },
+      { etiqueta: "Representante", valor: valor(e.representante) },
+      { etiqueta: "Contacto de privacidad y de brechas", valor: valor(e.correoPrivacidad) },
+    ] },
+    { h: "Antecedentes", p: ["El Responsable ha contratado con el Encargado [servicio_descripcion], conforme a [contrato_principal]. Para prestar ese servicio, el Encargado tratará datos personales por cuenta del Responsable. Las partes acuerdan este contrato de encargo del artículo 28 del Reglamento (UE) 2016/679."] },
+    { h: "1. Objeto, duración y naturaleza", p: ["El Encargado tratará los datos personales necesarios para prestar el servicio descrito en el anexo I. La duración es la vigencia del contrato de servicio principal y el periodo de devolución del anexo IV. El tratamiento consiste en almacenar, consultar, organizar, conservar, exportar y suprimir datos [art. 28.3 RGPD]."] },
+    { h: "2. Instrucciones", p: ["El Encargado tratará los datos únicamente siguiendo las instrucciones documentadas del Responsable, incluso respecto de las transferencias a terceros países, salvo que una norma de la Unión o de un Estado miembro le obligue a otra cosa. En ese caso informará al Responsable antes del tratamiento, salvo que la norma lo prohíba por razones importantes de interés público. Las instrucciones son este contrato, la configuración que el Responsable fije en la herramienta y las peticiones escritas posteriores [art. 28.3.a RGPD]."] },
+    { h: "3. Confidencialidad", p: ["El Encargado asegura que las personas autorizadas a tratar los datos se han comprometido a respetar la confidencialidad o están sujetas a una obligación legal de confidencialidad [art. 28.3.b RGPD]."] },
+    { h: "4. Seguridad", p: ["El Encargado aplicará las medidas técnicas y organizativas del anexo II y las revisará con regularidad, conforme al artículo 32 del RGPD [art. 28.3.c RGPD]."] },
+    { h: "5. Subencargados", p: ["El Responsable concede una autorización general para recurrir a los subencargados del anexo III. El Encargado informará por escrito al Responsable de cualquier incorporación o sustitución con una antelación razonable que deje al Responsable la oportunidad de oponerse. El Encargado impondrá a cada subencargado, por contrato, las mismas obligaciones de protección de datos que este contrato y seguirá siendo plenamente responsable ante el Responsable del cumplimiento del subencargado [art. 28.2, 28.3.d y 28.4 RGPD]."] },
+    { h: "6. Derechos de las personas", p: ["El Encargado asistirá al Responsable, con medidas técnicas y organizativas apropiadas, para que pueda atender las solicitudes de acceso, rectificación, supresión, limitación, oposición, portabilidad y decisiones automatizadas. Si una persona se dirige al Encargado, este lo trasladará al Responsable sin dilación y sin responder por su cuenta, salvo que el Responsable le encargue tramitarla [art. 28.3.e RGPD y art. 12.3 LOPDGDD]."] },
+    { h: "7. Asistencia en seguridad, brechas y evaluaciones de impacto", p: ["El Encargado ayudará al Responsable a cumplir los artículos 32 a 36 del RGPD, incluida la aportación de la información necesaria para las evaluaciones de impacto y las consultas previas [art. 28.3.f RGPD]."] },
+    { h: "8. Brechas de seguridad", p: [`El Encargado notificará al Responsable sin dilación indebida, y en todo caso en un máximo de ${TEXTO_PENDIENTE} horas desde que tenga conocimiento, cualquier violación de la seguridad de los datos personales, a la dirección [empresa_contacto], con la información del anexo V. El contacto del Encargado para brechas es ${valor(e.correoPrivacidad)}. El Encargado no evalúa si procede notificar a la autoridad ni a las personas, porque eso corresponde al Responsable [art. 33.2 RGPD].`] },
+    { h: "9. Transferencias internacionales", p: [`El Encargado tratará los datos en esta región: ${TEXTO_PENDIENTE}. Solo transferirá datos fuera del Espacio Económico Europeo con instrucción documentada del Responsable y con las garantías del capítulo V del RGPD [art. 28.3.a, 44 y 46 RGPD].`] },
+    { h: "10. Fin del servicio", p: ["Al terminar la prestación, el Responsable decidirá por escrito si los datos se devuelven, se entregan a un nuevo encargado o se destruyen, conforme al anexo IV. No se destruirán los datos que una ley obligue a conservar: se devolverán al Responsable, que asegurará su conservación mientras persista la obligación. El Encargado suprimirá las copias existentes, salvo obligación de conservarlas. Podrá conservar bloqueados los datos solo mientras puedan derivarse responsabilidades de la relación entre las partes [art. 28.3.g RGPD y art. 33.3 y 33.4 LOPDGDD]."] },
+    { h: "11. Información y auditorías", p: ["El Encargado pondrá a disposición del Responsable toda la información necesaria para demostrar el cumplimiento de este contrato y permitirá auditorías, incluidas inspecciones, hechas por el Responsable o por un auditor que este autorice, con aviso previo razonable y sin comprometer la confidencialidad de otros clientes del Encargado [art. 28.3.h RGPD]."] },
+    { h: "12. Instrucciones contrarias a la norma", p: ["El Encargado informará inmediatamente al Responsable si, en su opinión, una instrucción infringe el RGPD u otra norma de protección de datos [art. 28.3, párrafo final, RGPD]."] },
+    { h: "13. Registro de actividades", p: ["El Encargado llevará el registro de las categorías de tratamientos que realiza por cuenta del Responsable y lo pondrá a disposición de la autoridad que lo solicite [art. 30.2 y 30.4 RGPD]."] },
+    { h: "14. Datos que el Encargado trata por cuenta propia", p: ["Las partes reconocen que el Encargado trata como responsable independiente solo estos datos, para estos fines: los datos de contacto y facturación de la persona o la empresa que contrata, para gestionar el contrato, cobrar y cumplir sus obligaciones fiscales; los registros de seguridad de la plataforma, para proteger el servicio; y las métricas técnicas agregadas y sin datos de personas identificables, para mejorar el servicio. El Encargado no usa para sus propios fines los datos de las personas trabajadoras del Responsable [art. 28.10 RGPD y art. 33.2 LOPDGDD].", "Esta cláusula se redacta con asesoramiento jurídico antes de firmar y no se amplía sin acuerdo escrito."] },
+    { h: "15. Responsabilidad, ley y fuero", p: [`La responsabilidad entre las partes se rige por el contrato principal y por la ley. Ley y fuero: ${valor(e.leyAplicable)}.`, "Firman el Responsable y el Encargado."] },
+    { h: "Anexo I. Descripción del tratamiento", p: ["Contenido que fija el servicio contratado."], datos: [
+      { etiqueta: "Objeto", valor: "Prestar el servicio [servicio_descripcion]" },
+      { etiqueta: "Duración", valor: "La vigencia del contrato de servicio principal y el periodo de devolución del anexo IV" },
+      { etiqueta: "Naturaleza", valor: "Almacenamiento, consulta, organización, conservación, exportación y supresión de datos en la plataforma" },
+      { etiqueta: "Finalidad", valor: "La que fije el Responsable en su registro de actividades: registro de jornada, partes de trabajo y planificación" },
+      { etiqueta: "Categorías de personas", valor: "[categorias_interesados]. Por ejemplo, personas trabajadoras de la empresa, incluidas las suplencias temporales, y personas de contacto de clientes finales" },
+      { etiqueta: "Categorías de datos", valor: "[categorias_datos]. Por ejemplo, identificador seudónimo, nombre y contacto, centro, turnos, fichajes, pausas, ausencias, partes de trabajo, firma y fotos opcionales, resultado de la comprobación de lugar, cuentas de acceso y registros de auditoría" },
+      { etiqueta: "Categorías especiales de datos", valor: "No se tratan de forma intencionada. Las ausencias pueden implicar datos de salud si el Responsable carga justificantes: el Responsable decide si lo hace y cómo informa" },
+    ] },
+    { h: "Anexo II. Medidas técnicas y organizativas", p: ["Descripción general en el sentido del artículo 32 del RGPD. El Encargado confirma o corrige cada fila antes de firmar. Marca V: leído en el código y las migraciones de la aplicación el 19-12-2026; describe el diseño y el código, no un despliegue en un entorno real. Marca NV: sin verificar."], datos: [
+      { etiqueta: "Aislamiento entre clientes", valor: "Cada registro lleva el identificador del cliente y se protege con seguridad a nivel de fila en cada tabla. Una prueba automática de aislamiento comprueba que dos clientes no se ven entre sí. Marca V." },
+      { etiqueta: "Seudonimización y cifrado", valor: "El libro de eventos usa un identificador seudónimo. El nombre y el contacto se guardan cifrados con una clave propia de cada persona. Los archivos viven en almacenamiento privado. Marca V." },
+      { etiqueta: "Integridad de la evidencia", valor: "El libro de eventos es de solo inserción. Cada evento incluye la huella SHA-256 del anterior y la calcula el servidor. Las fotos y firmas se guardan con huella verificada por el servidor. Marca V." },
+      { etiqueta: "Dispositivos", valor: "Cada terminal se registra con una clave propia no exportable y el servidor rechaza los dispositivos no registrados o revocados. Una revocación corta la sesión de inmediato y puede ordenar el borrado de los datos de la aplicación en el dispositivo. Marca V." },
+      { etiqueta: "Acceso de administración", valor: "Las operaciones sensibles exigen un segundo factor reciente. Los cambios de administración quedan anotados en un registro de solo inserción. Marca V." },
+      { etiqueta: "Minimización de posición", valor: "La posición se toma solo al fichar, se usa para comprobar la zona y se descarta. Los avisos de cambio de dispositivo no guardan posición ni dirección IP. Marca V." },
+      { etiqueta: "Retención y purga", valor: "La retención de fotos y de otros datos es configurable y una tarea diaria programada borra las fotos vencidas. Marca V." },
+      { etiqueta: "Cifrado en tránsito, copias y restauración", valor: "Descripción del proveedor de alojamiento: cifrado de las comunicaciones, frecuencia y lugar de las copias, prueba de restauración. Marca NV: el proveedor lo documenta antes de firmar." },
+      { etiqueta: "Medidas organizativas", valor: "Confidencialidad del personal, formación, control de accesos del personal del proveedor, gestión de incidentes y revisión periódica de las medidas. Marca NV: el proveedor lo documenta antes de firmar." },
+    ] },
+    { h: "Anexo III. Subencargados autorizados", p: ["Lista orientativa. El Encargado confirma cada nombre, función, país y garantía antes de firmar."], datos: [
+      { etiqueta: "1. Base de datos, autenticación y almacenamiento de archivos", valor: `Aloja los datos de la cuenta. Nombre, país y garantía de transferencia: ${TEXTO_PENDIENTE}` },
+      { etiqueta: "2. Alojamiento de la aplicación web", valor: `${e.proveedorAlojamiento ? `${e.proveedorAlojamiento}: ` : ""}sirve la aplicación al navegador. País y garantía de transferencia: ${TEXTO_PENDIENTE}` },
+      { etiqueta: "3. Envío de correo transaccional", valor: `Invitaciones y avisos. Nombre, país y garantía de transferencia: ${TEXTO_PENDIENTE}` },
+    ] },
+    { h: "Anexo IV. Plazos de conservación, devolución y borrado", p: ["Los plazos en días los fija el Encargado antes de firmar; mientras tanto se marcan como pendientes."], datos: [
+      { etiqueta: "Durante el servicio", valor: "El Responsable decide los plazos de cada categoría de dato en su política de conservación y los configura en la herramienta. El Encargado los aplica." },
+      { etiqueta: "Registro de jornada", valor: "El Responsable debe conservarlo cuatro años a disposición de las personas trabajadoras, sus representantes y la Inspección [art. 34.9 ET]. Si el servicio termina antes, el Encargado devuelve el registro al Responsable, que asegura su conservación [art. 33.3 LOPDGDD]." },
+      { etiqueta: "Petición de devolución", valor: `El Encargado entrega la copia completa en un plazo máximo de ${TEXTO_PENDIENTE} días desde la petición, en un formato estructurado y de lectura mecánica y con la huella que permita verificar que no se ha alterado.` },
+      { etiqueta: "Borrado de sistemas activos", valor: `Dentro de ${TEXTO_PENDIENTE} días desde que el Responsable confirme por escrito la recepción.` },
+      { etiqueta: "Copias de seguridad", valor: `Los datos desaparecen de las copias en un máximo de ${TEXTO_PENDIENTE} días tras el borrado.` },
+      { etiqueta: "Datos bloqueados", valor: "El Encargado solo puede conservar bloqueados los datos estrictamente necesarios para atender posibles responsabilidades derivadas de este contrato [art. 33.4 LOPDGDD]." },
+      { etiqueta: "Constancia de supresión", valor: "El Encargado entrega una constancia escrita de la supresión." },
+    ] },
+    { h: "Anexo V. Contenido del aviso de brecha del Encargado al Responsable", p: ["El aviso contiene, como mínimo y en la medida en que se conozca, la información que el Responsable necesitará para notificar a la autoridad: naturaleza de la violación, categorías y número aproximado de personas y de registros afectados, contacto del Encargado, posibles consecuencias y medidas adoptadas o propuestas [art. 33.3 RGPD]. Si no se conoce toda al principio, se completa por fases sin dilación [art. 33.4 RGPD]. El Encargado conserva el registro de hechos, efectos y medidas para ayudar al Responsable a documentar la brecha [art. 33.5 RGPD]."] },
+    { h: "Qué sigue siendo de la empresa cliente", p: [`${e.nombreComercial} es proveedor de herramientas de trazabilidad: la responsabilidad laboral y de protección de datos de cada empresa es de esa empresa. Sigue siendo del Responsable decidir los fines y los medios, llevar su registro de actividades, informar a las personas, atender sus derechos, evaluar si una brecha debe notificarse a la autoridad en 72 horas y decidir qué se devuelve y qué se destruye.`] },
+    { h: "Dudas para la revisión jurídica", p: ["Puntos que este borrador no resuelve y que se consultan con una persona profesional del derecho antes de firmar."], lista: [
+      "Qué es el proveedor en cada tratamiento: encargado del registro de jornada y posible responsable de facturación, seguridad de la plataforma y métricas agregadas (cláusula 14).",
+      "Si puede medir métricas técnicas agregadas sin pasar a ser responsable, con qué umbral de agregación y en qué cláusula.",
+      "Si el identificador seudónimo que permanece en el libro de eventos tras destruir la clave sigue siendo dato personal y qué debe decir el anexo IV sobre la supresión.",
+      "Qué contrato y qué mecanismo de transferencia exige cada subencargado y qué plazo contractual de aviso de brechas es compatible con las 72 horas del Responsable.",
+      "Cómo se concilian la devolución al terminar el servicio y los cuatro años del registro de jornada.",
+    ] },
+    { h: "Fuentes y marcas", p: ["Cada fuente lleva su marca: V, leída en el texto oficial; R, fuente secundaria; NV, sin verificar."], lista: FUENTES_ENCARGO },
   ],
 };
 }

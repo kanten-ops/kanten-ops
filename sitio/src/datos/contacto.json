@@ -1,0 +1,18 @@
+{
+  "nota": "Datos de contacto del sitio. Es el único sitio donde se editan: el pie, el bloque «Contacta con nosotros», el formulario de agenda y la página de seguridad leen este archivo. Si «horario» está vacío no se muestra ninguna hora y el sitio dice solo «Te respondemos el siguiente día hábil». Los números van con el prefijo del país; «internacional» es el mismo número sin signo más ni espacios, como lo pide wa.me.",
+  "whatsapp": {
+    "numero": "+34 607 90 92 02",
+    "internacional": "34607909202"
+  },
+  "telefono": {
+    "numero": "+34 607 90 92 02",
+    "tel": "+34607909202"
+  },
+  "correos": {
+    "ventas": "ventas@opskron.com",
+    "soporte": "soporte@opskron.com",
+    "info": "info@opskron.com",
+    "seguridad": "seguridad@opskron.com"
+  },
+  "horario": ""
+}

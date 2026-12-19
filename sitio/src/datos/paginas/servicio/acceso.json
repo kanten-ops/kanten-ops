@@ -7,7 +7,7 @@
     "descripcion": "Empieza con el plan Gratis, contrata un plan de pago o entra con la invitación de quien paga la cuenta. Qué existe hoy y qué falta."
   },
   "h1": "Cómo se empieza: plan Gratis, plan de pago o código de invitación",
-  "promesa": "Se empieza de una de tres formas: con el plan Gratis, contratando un plan de pago o con el código que te da quien paga la cuenta: tu empresa, tu organización o una persona. Lo que todavía no existe es el alta pública y automática de una cuenta nueva: se está construyendo y, mientras tanto, el alta de una empresa se hace a petición.",
+  "promesa": "Se empieza de una de tres formas: con el plan Gratis, contratando un plan de pago o con el código que te da quien paga la cuenta: tu empresa, tu organización o una persona.",
   "hechos": [
     {
       "valor": "0 €",
@@ -37,7 +37,7 @@
     },
     {
       "titulo": "Pide el alta de tu negocio",
-      "texto": "Hoy {marca} da de alta la empresa y a su primer administrador a petición, con una referencia de pedido o contrato, y la empresa empieza en el plan Gratis. El alta pública y automática está en desarrollo. La petición se hace desde la página «Hablar con una persona»."
+      "texto": "Hoy {marca} da de alta la empresa y a su primer administrador a petición, con una referencia de pedido o contrato, y la empresa empieza en el plan Gratis. La petición se hace desde la página «Hablar con una persona»."
     },
     {
       "titulo": "Entra y asegura la cuenta",
@@ -58,27 +58,12 @@
       "texto": "Hasta 5 trabajadores activos y 1 centro, con las funciones del plan Esencial, las fotos de fichaje conservadas 90 días y un asistente básico sobre tu base de conocimiento. No pide tarjeta ni tiene fecha de caducidad. Si superas el límite no se pierde nada: para dar de alta a más personas pasas a un plan de pago."
     },
     {
-      "titulo": "Alta pública de una cuenta nueva",
-      "estado": "en-desarrollo",
-      "texto": "Crear tu cuenta, componer el paquete, pagar y recibir tu empresa lista para usar, todo desde el sitio, todavía no existe. El configurador del sitio te dice qué plan te corresponde, pero su botón lleva a pedir una demo y no a contratar."
-    },
-    {
-      "titulo": "Contratar un plan de pago",
-      "estado": "en-desarrollo",
-      "texto": "Desde Facturación, el administrador de una empresa ya dada de alta elige plan, modalidad y complementos, ve el cálculo con la facturación mínima y la instalación, y paga. Puede cambiar de plan, abrir el portal de la suscripción y cancelarla, y el número de trabajadores se ajusta con las altas y las bajas. Hoy el cobro funciona en modo de pruebas."
-    },
-    {
       "titulo": "Código de invitación",
       "texto": "Quien paga la cuenta (una empresa, una organización o una persona) te da un código de 12 letras y números, impreso con QR o en un enlace. Lo escribes en «Tengo un código de invitación», ves el nombre de tu empresa y de tu sede, y creas tu cuenta con tu correo y una contraseña de al menos 10 caracteres. Sirve para operario, supervisor y dispatcher, se muestra una sola vez y vale una sola vez."
     },
     {
       "titulo": "Recuperar un acceso perdido",
       "texto": "El administrador genera un código de recuperación que vale entre 1 y 72 horas. Al canjearlo, la persona fija una contraseña nueva y se cierran las demás sesiones de su cuenta."
-    },
-    {
-      "titulo": "Invitación del primer administrador",
-      "estado": "en-desarrollo",
-      "texto": "Para el administrador de una empresa nueva no hay todavía pantalla ni código propio: {marca} crea la empresa y asigna el rol de administrador a una cuenta ya existente, con operaciones de plataforma auditadas. Los códigos de invitación sirven para operario, supervisor y dispatcher, no para administrador."
     }
   ],
   "roles": [
@@ -158,17 +143,15 @@
   ],
   "sinRed": "Crear una cuenta, canjear un código, entrar por primera vez y vincular un móvil nuevo necesitan conexión, porque los comprueba el servidor: sin ella la pantalla avisa de que no hay conexión y no crea nada. Una vez dentro, la app abre sin red con la sesión anterior, con una copia cifrada de tu perfil, tus turnos y tus saldos. Las cuentas de administración no entran a la consola con una copia local.",
   "limites": [
-    "El alta pública de una cuenta nueva no existe todavía: la empresa se da de alta a petición.",
     "El cobro en línea solo está probado en modo de pruebas.",
     "El plan Gratis tiene un cupo global de empresas activas: si se llena, las altas nuevas pasan a una lista de espera o a una prueba temporal.",
     "En el plan Gratis, si pasan 60 días sin fichajes ni entrada del administrador, la empresa pasa a estado «durmiente», con un aviso antes y sin borrar nada. Se reactiva al entrar. El plazo es un valor por defecto que fija la plataforma.",
-    "Una cuenta de administración no entra en la consola sin segundo factor.",
-    "La app nativa para iPhone y Android todavía no está en las tiendas: hoy se usa desde el navegador."
+    "Una cuenta de administración no entra en la consola sin segundo factor."
   ],
   "faq": [
     {
       "p": "¿Puedo crear mi cuenta yo mismo ahora?",
-      "r": "Todavía no. El alta pública y automática está en desarrollo. Hoy el alta de una empresa se hace a petición, desde la página «Hablar con una persona»."
+      "r": "Hoy el alta de una empresa se hace a petición, desde la página «Hablar con una persona»."
     },
     {
       "p": "Me ha invitado mi empresa, ¿qué hago?",
@@ -192,7 +175,7 @@
     },
     {
       "p": "¿Cómo entra el primer administrador de una empresa?",
-      "r": "Hoy lo da de alta {marca} a petición, con una cuenta ya creada y una referencia de pedido o contrato. No hay todavía una pantalla ni un código propio para ese primer administrador."
+      "r": "Hoy lo da de alta {marca} a petición, con una cuenta ya creada y una referencia de pedido o contrato."
     }
   ],
   "relacionados": [

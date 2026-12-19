@@ -434,7 +434,8 @@ thead th { font-size: var(--t-nota); color: var(--texto-2); }
 .pie { background: var(--banda); color: var(--sobre-banda-2); padding: clamp(56px, 7vw, 96px) 0 32px; font-size: 0.97rem; }
 .pie .logo { color: var(--blanco); }
 .pie-rejilla { display: grid; gap: 40px var(--hueco); }
-@media (min-width: 900px) { .pie-rejilla { grid-template-columns: 1.4fr repeat(4, 1fr); } }
+@media (min-width: 900px) { .pie-rejilla { grid-template-columns: 1.2fr repeat(3, 1fr) 1.2fr 1.3fr; } }
+@media (min-width: 900px) and (max-width: 1179px) { .pie-rejilla { grid-template-columns: repeat(3, 1fr); } .pie-marca { grid-column: 1 / -1; } }
 @media (min-width: 560px) and (max-width: 899px) { .pie-rejilla { grid-template-columns: repeat(2, 1fr); } .pie-marca { grid-column: 1 / -1; } }
 .pie h2 { font-size: var(--t-nota); letter-spacing: 0; color: var(--sobre-banda-2); font-family: var(--fuente-cuerpo); font-weight: 400; margin-bottom: 12px; }
 .pie ul { list-style: none; display: grid; gap: 2px; }
@@ -697,3 +698,64 @@ body { -webkit-tap-highlight-color: color-mix(in srgb, var(--primario) 18%, tran
 .nota-hw-tabla { margin-bottom: 14px; }
 .nota-hw-calc { margin-top: 12px; background: transparent; border-color: rgb(255 255 255 / 0.28); color: var(--sobre-banda-2); }
 .nota-hw-calc b { color: var(--blanco); }
+
+
+/* Contacto: bloque «Contacta con nosotros», línea breve de las llamadas finales, aviso de otro modelo y agenda.
+   Todo son enlaces normales (wa.me, mailto:, tel:) que solo se abren al pulsarlos. */
+.contacto-zona { display: grid; gap: 28px; }
+.contacto-completo { display: grid; gap: 14px; }
+.contacto-titulo { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.contacto-intro { margin: 0; color: var(--texto-2); max-width: 62ch; }
+.contacto-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .contacto-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .contacto-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.contacto-enlace { display: flex; gap: 14px; align-items: center; min-height: 64px; padding: 14px 16px; border: 1.5px solid var(--borde); border-radius: var(--radio-control); background: var(--superficie); color: var(--texto); text-decoration: none; overflow-wrap: anywhere; }
+.contacto-enlace:hover { border-color: var(--texto); }
+.contacto-enlace svg { width: 24px; height: 24px; flex: none; color: var(--primario-texto); }
+.contacto-enlace span { display: grid; gap: 2px; min-width: 0; }
+.contacto-enlace b { font-weight: 600; }
+.contacto-enlace small { color: var(--texto-2); font-size: 0.85rem; }
+.contacto-respuesta, .contacto-privacidad { margin: 0; color: var(--texto-2); font-size: var(--t-nota); max-width: 70ch; }
+.contacto-respuesta a, .contacto-privacidad a, .contacto-linea a { text-decoration: underline; text-underline-offset: 3px; }
+.contacto-respuesta a, .contacto-privacidad a { display: inline-flex; align-items: center; min-height: 44px; }
+.contacto-linea { margin: 18px 0 0; color: var(--texto-2); font-size: var(--t-nota); max-width: none; }
+.contacto-linea a { display: inline-block; padding: 12px 2px; }
+.contacto-linea b { color: var(--texto); font-weight: 600; }
+.pie [data-contacto="pie"] .contacto-respuesta { color: var(--sobre-banda-2); margin-top: 8px; }
+.otro-modelo { display: grid; gap: 14px; align-items: center; padding: 20px 24px; border: 2px solid var(--primario); border-radius: var(--radio-lg); background: color-mix(in srgb, var(--primario) 9%, var(--superficie)); }
+.otro-modelo svg { width: 28px; height: 28px; color: var(--primario-texto); }
+.otro-modelo h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.otro-modelo p { margin: 0; color: var(--texto-2); max-width: 64ch; }
+@media (min-width: 900px) { .otro-modelo { grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; } }
+.agenda-franjas { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.agenda-franjas legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+.agenda-franjas .ayuda { margin: 0; color: var(--texto-2); font-size: 0.85rem; }
+.agenda-franja { gap: 10px; }
+.campo input[type="date"], .campo input[type="time"] { width: 100%; font: inherit; color: var(--texto); background: var(--fondo); border: 1.5px solid var(--campo-borde); border-radius: var(--radio-control); padding: 11px 12px; min-height: 48px; }
+.agenda-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Casos de precio por tipo de empresa y estado por función */
+.casos-planes { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
+@media (min-width: 760px) { .casos-planes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.casos-plan { padding: 16px 18px; border: 1px solid var(--borde); border-radius: var(--radio-control); background: var(--superficie); }
+.casos-plan h4 { margin: 0 0 4px; font-size: 1.1rem; }
+.casos-plan h4 small { font-size: 0.82rem; font-weight: 400; color: var(--texto-2); }
+.casos-plan p { margin: 0 0 8px; color: var(--texto-2); font-size: 0.9rem; }
+.casos-plan ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.casos-plan a, .caso-modulos a { text-decoration: underline; text-underline-offset: 3px; }
+.casos-rejilla { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .casos-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { .casos-rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.caso-precio { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1.5px solid var(--borde); border-radius: var(--radio-lg); background: var(--superficie); }
+.caso-precio h3 { margin: 0; font-size: 1.2rem; }
+.caso-precio p { margin: 0; }
+.caso-detalle { color: var(--texto-2); font-size: 0.9rem; }
+.caso-modulos { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.92rem; }
+.caso-modulos li { display: flex; justify-content: space-between; gap: 8px; }
+.caso-modulos span { color: var(--texto-2); font-size: 0.82rem; }
+.caso-cifra { font-size: 1.5rem; line-height: 1.2; margin-top: 6px !important; }
+.caso-cifra b { font-family: var(--fuente-titulo, inherit); }
+.caso-cifra small { font-size: 0.8rem; color: var(--texto-2); font-weight: 400; }
+.caso-nota { color: var(--texto-2); font-size: 0.82rem; }
+.casos-enlaces { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0 8px; }
+.tabla-jornada td, .tabla-jornada th[scope="row"] { vertical-align: top; text-align: left; }
