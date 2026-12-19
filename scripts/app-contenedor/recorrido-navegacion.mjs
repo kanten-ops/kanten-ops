@@ -36,7 +36,7 @@ try {
   await page.waitForURL(/\/acceso\/?$/, { timeout: 20000 });
   ok(true, "la raíz sin sesión lleva a /acceso por navegación del cliente");
   await page.getByLabel("Correo electrónico").fill(CORREO);
-  await page.getByLabel("Contraseña").fill(CLAVE);
+  await page.getByLabel("Contraseña", { exact: true }).fill(CLAVE);
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await page.waitForURL(/\/app\/?$/, { timeout: 20000 });
   ok(llamadasApi.some((u) => u.includes("/auth/v1/")), "el acceso llama a Supabase Auth con la dirección fijada al compilar");

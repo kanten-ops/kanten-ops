@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Aviso from "@/componentes/ui/Aviso";
+import CampoSecreto from "@/componentes/CampoSecreto";
 import { llamarAlta, type RespuestaAlta } from "@/altas/cliente-altas";
 import { codigoDeEntrada, codigoValido, problemaDeClave } from "@/altas/codigos";
 import { ERRORES_CODIGO } from "@/altas/textos";
@@ -92,7 +93,7 @@ export function CanjearInvitacion({ codigoInicial }: { codigoInicial: string }) 
             <p className="suave">Tu empresa te dio un código de 12 letras y números, impreso o en un mensaje. Con él creas tu cuenta.</p>
             <div className="campo">
               <label htmlFor="codigo">Código</label>
-              <input id="codigo" autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="XXXX-XXXX-XXXX" required value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase())} />
+              <CampoSecreto tipo="codigo" id="codigo" autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="XXXX-XXXX-XXXX" required value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase())} />
             </div>
             {error ? <Aviso tipo="error">{error}</Aviso> : null}
             <button className="btn btn-primario" type="submit" disabled={ocupado}>{ocupado ? "Comprobando…" : "Continuar"}</button>
@@ -108,12 +109,12 @@ export function CanjearInvitacion({ codigoInicial }: { codigoInicial: string }) 
             </div>
             <div className="campo">
               <label htmlFor="clave">Contraseña</label>
-              <input id="clave" type="password" autoComplete="new-password" required minLength={10} value={clave} onChange={(e) => setClave(e.target.value)} />
+              <CampoSecreto id="clave" autoComplete="new-password" required minLength={10} value={clave} onChange={(e) => setClave(e.target.value)} />
               <span className="ayuda">Al menos 10 caracteres.</span>
             </div>
             <div className="campo">
               <label htmlFor="clave2">Repite la contraseña</label>
-              <input id="clave2" type="password" autoComplete="new-password" required value={clave2} onChange={(e) => setClave2(e.target.value)} />
+              <CampoSecreto id="clave2" autoComplete="new-password" required value={clave2} onChange={(e) => setClave2(e.target.value)} />
             </div>
             {error ? <Aviso tipo="error">{error}</Aviso> : null}
             <button className="btn btn-primario" type="submit" disabled={ocupado}>{ocupado ? "Creando…" : "Crear mi cuenta"}</button>
@@ -164,16 +165,16 @@ export function RecuperarAcceso({ codigoInicial }: { codigoInicial: string }) {
             <p className="suave">Pide a quien administra tu empresa un código de recuperación y escríbelo aquí con tu contraseña nueva.</p>
             <div className="campo">
               <label htmlFor="codigo">Código de recuperación</label>
-              <input id="codigo" autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="XXXX-XXXX-XXXX" required value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase())} />
+              <CampoSecreto tipo="codigo" id="codigo" autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="XXXX-XXXX-XXXX" required value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase())} />
             </div>
             <div className="campo">
               <label htmlFor="clave">Contraseña nueva</label>
-              <input id="clave" type="password" autoComplete="new-password" required minLength={10} value={clave} onChange={(e) => setClave(e.target.value)} />
+              <CampoSecreto id="clave" autoComplete="new-password" required minLength={10} value={clave} onChange={(e) => setClave(e.target.value)} />
               <span className="ayuda">Al menos 10 caracteres.</span>
             </div>
             <div className="campo">
               <label htmlFor="clave2">Repite la contraseña</label>
-              <input id="clave2" type="password" autoComplete="new-password" required value={clave2} onChange={(e) => setClave2(e.target.value)} />
+              <CampoSecreto id="clave2" autoComplete="new-password" required value={clave2} onChange={(e) => setClave2(e.target.value)} />
             </div>
             {error ? <Aviso tipo="error">{error}</Aviso> : null}
             <button className="btn btn-primario" type="submit" disabled={ocupado}>{ocupado ? "Cambiando…" : "Cambiar contraseña"}</button>

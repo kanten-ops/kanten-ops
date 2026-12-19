@@ -40,11 +40,11 @@ const ESCRITORIO = { ...CONTEXTO, viewport: { width: 1440, height: 900 } };
 async function entrar(page, correo, conSegundoFactor = false) {
   await page.goto(`${BASE}/acceso`);
   await page.getByLabel("Correo electrónico").fill(correo);
-  await page.getByLabel("Contraseña").fill(CLAVE);
+  await page.getByLabel("Contraseña", { exact: true }).fill(CLAVE);
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
   if (conSegundoFactor) {
-    await page.getByLabel("Código").waitFor();
-    await page.getByLabel("Código").fill(totp(TOTP_ADMIN_A));
+    await page.getByLabel("Código", { exact: true }).waitFor();
+    await page.getByLabel("Código", { exact: true }).fill(totp(TOTP_ADMIN_A));
     await page.getByRole("button", { name: "Verificar" }).click();
   }
 }
@@ -126,7 +126,7 @@ try {
   });
   await p2.goto(`${BASE}/acceso`);
   await p2.getByLabel("Correo electrónico").fill("sinempresa@privacidad.test");
-  await p2.getByLabel("Contraseña").fill(CLAVE);
+  await p2.getByLabel("Contraseña", { exact: true }).fill(CLAVE);
   await p2.getByRole("button", { name: "Entrar", exact: true }).click();
   await p2.waitForTimeout(1500);
   await p2.goto(`${BASE}/alta`);

@@ -40,7 +40,7 @@ try {
 
   await page.goto(`${ORIGEN}/acceso/`);
   await page.getByLabel("Correo electrónico").fill("ana@piloto.test");
-  await page.getByLabel("Contraseña").fill(CLAVE);
+  await page.getByLabel("Contraseña", { exact: true }).fill(CLAVE);
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await page.waitForURL(/\/app\/?$/, { timeout: 20000 });
   await page.getByTestId("tarjeta-turno").first().waitFor();

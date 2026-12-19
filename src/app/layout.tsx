@@ -5,6 +5,8 @@ import "./globals.css";
 import "./tailwind.css";
 import { ProveedorSesion } from "@/lib/sesion";
 import { GUION_TEMA } from "@/lib/tema";
+import { GUION_VISTA_COMPLETA } from "@/lib/marco-movil";
+import MarcoMovil from "@/componentes/MarcoMovil";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Meta");
@@ -30,10 +32,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: GUION_TEMA }} />
+        <script dangerouslySetInnerHTML={{ __html: GUION_VISTA_COMPLETA }} />
       </head>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <ProveedorSesion>{children}</ProveedorSesion>
+          <ProveedorSesion><MarcoMovil>{children}</MarcoMovil></ProveedorSesion>
         </NextIntlClientProvider>
       </body>
     </html>

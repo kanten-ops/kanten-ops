@@ -46,12 +46,12 @@ const ref = (id) => sql(`select worker_ref from core.trabajador where id = md5('
 async function entrar(page, correo, conSegundoFactor = false) {
   await page.goto(`${BASE}/acceso`);
   await page.getByLabel("Correo electrónico").fill(correo);
-  await page.getByLabel("Contraseña").fill(CLAVE);
+  await page.getByLabel("Contraseña", { exact: true }).fill(CLAVE);
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
   if (conSegundoFactor) {
-    await page.getByLabel("Código").waitFor();
+    await page.getByLabel("Código", { exact: true }).waitFor();
     await foto(page, "02_segundo_factor_escritorio");
-    await page.getByLabel("Código").fill(totp(TOTP_ADMIN_A));
+    await page.getByLabel("Código", { exact: true }).fill(totp(TOTP_ADMIN_A));
     await page.getByRole("button", { name: "Verificar" }).click();
   }
 }
@@ -124,7 +124,7 @@ try {
 
   // Credenciales erróneas: mismo mensaje, sin revelar si la cuenta existe.
   await admin.getByLabel("Correo electrónico").fill("nadie@piloto.test");
-  await admin.getByLabel("Contraseña").fill("mala");
+  await admin.getByLabel("Contraseña", { exact: true }).fill("mala");
   await admin.getByRole("button", { name: "Entrar", exact: true }).click();
   await admin.getByText("Correo o contraseña incorrectos.").waitFor();
   ok(true, "Acceso: una cuenta que no existe recibe el mensaje genérico de credenciales");
@@ -255,13 +255,13 @@ try {
   const b = await ctxB.newPage();
   await b.goto(`${BASE}/acceso`);
   await b.getByLabel("Correo electrónico").fill("admin@otra.test");
-  await b.getByLabel("Contraseña").fill(CLAVE);
+  await b.getByLabel("Contraseña", { exact: true }).fill(CLAVE);
   await b.getByRole("button", { name: "Entrar", exact: true }).click();
   await b.getByTestId("alta-factor").waitFor();
   await foto(b, "11_alta_segundo_factor_otra_empresa");
   ok(true, "Acceso: un administrador sin segundo factor debe darlo de alta antes de administrar");
   const secretoB = (await b.getByTestId("alta-factor").innerText()).match(/clave: ([A-Z2-7]+)/)?.[1];
-  await b.getByLabel("Código").fill(totp(secretoB));
+  await b.getByLabel("Código", { exact: true }).fill(totp(secretoB));
   await b.getByRole("button", { name: "Verificar" }).click();
   await b.waitForURL("**/consola/planificacion");
   await b.getByTestId("nombre-empresa").waitFor();

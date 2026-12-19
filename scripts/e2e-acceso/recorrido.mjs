@@ -47,7 +47,7 @@ async function contexto(browser, { movil = false, ua = undefined } = {}) {
 async function entrar(page, correo) {
   await page.goto(`${BASE}/acceso`);
   await page.getByLabel("Correo electrónico").fill(correo);
-  await page.getByLabel("Contraseña").fill(CLAVE);
+  await page.getByLabel("Contraseña", { exact: true }).fill(CLAVE);
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
 }
 // Si la operación pidió segundo factor reciente, lo confirma con el código de la aplicación y devuelve si apareció el diálogo.

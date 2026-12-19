@@ -43,11 +43,11 @@ const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 async function entrar(page, correo, totpSecreto = null) {
   await page.goto(`${BASE}/acceso`);
   await page.getByLabel("Correo electrónico").fill(correo);
-  await page.getByLabel("Contraseña").fill(CLAVE);
+  await page.getByLabel("Contraseña", { exact: true }).fill(CLAVE);
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
   if (totpSecreto) {
-    await page.getByLabel("Código").waitFor();
-    await page.getByLabel("Código").fill(totp(totpSecreto));
+    await page.getByLabel("Código", { exact: true }).waitFor();
+    await page.getByLabel("Código", { exact: true }).fill(totp(totpSecreto));
     await page.getByRole("button", { name: "Verificar" }).click();
   }
 }

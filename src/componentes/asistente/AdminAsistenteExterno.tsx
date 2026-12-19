@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 import Aviso from "../ui/Aviso";
+import CampoSecreto from "../CampoSecreto";
 import { aErrorApi, leer, llamar } from "../../lib/api";
 import { useCargaDiferida } from "../../lib/efectos";
 import type { ClienteOps } from "../../lib/supabase";
@@ -193,7 +194,7 @@ export default function AdminAsistenteExterno({ cliente, esAdmin }: { cliente: C
       <div className="pila">
         <p className="suave" data-testid="estado-clave">{c.clave_configurada && c.clave_actualizada_en ? TX.claveGuardada(fecha(c.clave_actualizada_en)) : TX.claveFalta}</p>
         <div className="campo"><label htmlFor="ie-clave">{TX.clave}</label>
-          <input id="ie-clave" type="password" autoComplete="off" spellCheck={false} disabled={!esAdmin} value={clave} onChange={(e) => setClave(e.target.value)} />
+          <CampoSecreto id="ie-clave" objeto="clave" autoComplete="off" spellCheck={false} disabled={!esAdmin} value={clave} onChange={(e) => setClave(e.target.value)} />
           <small className="suave">{TX.claveAyuda}</small></div>
         <div className="fila-envuelta">
           <button className="btn btn-primario" disabled={!esAdmin || clave.trim().length < 8} onClick={() => void operarClave("guardar_clave")}>{TX.guardarClave}</button>

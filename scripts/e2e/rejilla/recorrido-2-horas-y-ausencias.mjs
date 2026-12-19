@@ -54,7 +54,7 @@ try {
   await foto(p, "40_tipos_ausencia");
   await p.getByRole("button", { name: "Nuevo tipo" }).click();
   await p.getByLabel("Nombre").fill("Cita médica (ejemplo)");
-  await p.getByLabel("Código").fill("cita_medica");
+  await p.getByLabel("Código", { exact: true }).fill("cita_medica");
   await p.getByLabel("Admite horas").check();
   await p.getByLabel("Retribuido").check();
   await foto(p, "41_tipo_formulario");

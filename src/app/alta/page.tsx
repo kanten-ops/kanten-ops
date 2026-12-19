@@ -11,6 +11,7 @@ import { Suspense, useCallback, useEffect, useRef, useState, type FormEvent } fr
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Aviso from "@/componentes/ui/Aviso";
+import CampoSecreto from "@/componentes/CampoSecreto";
 import { LogoTipo } from "@/componentes/marca/Logo";
 import CapaCorta from "@/componentes/privacidad/CapaCorta";
 import { ALTA_ACEPTACIONES as ACEPTA, ENLACES } from "@/privacidad/textos";
@@ -163,12 +164,12 @@ function FormularioCuenta({ cliente, intencion, error, onHecho }: { cliente: Non
       </div>
       <div className="campo">
         <label htmlFor="alta-clave">Contraseña</label>
-        <input id="alta-clave" type="password" autoComplete="new-password" required minLength={10} value={clave} onChange={(e) => setClave(e.target.value)} />
+        <CampoSecreto id="alta-clave" autoComplete="new-password" required minLength={10} value={clave} onChange={(e) => setClave(e.target.value)} />
         <span className="ayuda">Al menos 10 caracteres.</span>
       </div>
       <div className="campo">
         <label htmlFor="alta-clave2">Repite la contraseña</label>
-        <input id="alta-clave2" type="password" autoComplete="new-password" required value={clave2} onChange={(e) => setClave2(e.target.value)} />
+        <CampoSecreto id="alta-clave2" autoComplete="new-password" required value={clave2} onChange={(e) => setClave2(e.target.value)} />
       </div>
       {fallo ? <Aviso tipo="error">{fallo}</Aviso> : null}
       <button className="btn btn-primario" type="submit" disabled={ocupado}>{ocupado ? "Creando…" : "Continuar"}</button>
@@ -217,7 +218,7 @@ function FormularioCodigo({ cliente, correo, errorInicial, onHecho, onOtro }: { 
       <p>Enviamos un mensaje a <strong>{correo}</strong>. Abre el enlace que trae o escribe aquí su código de seis cifras.</p>
       <div className="campo">
         <label htmlFor="alta-otp">Código</label>
-        <input id="alta-otp" className="codigo-otp" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required value={codigo} onChange={(e) => setCodigo(codigoDeSeisCifras(e.target.value))} />
+        <CampoSecreto tipo="codigo" id="alta-otp" className="codigo-otp" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required value={codigo} onChange={(e) => setCodigo(codigoDeSeisCifras(e.target.value))} />
       </div>
       {fallo ? <Aviso tipo="error">{fallo}</Aviso> : null}
       {aviso ? <Aviso tipo="ok" rol="status">{aviso}</Aviso> : null}

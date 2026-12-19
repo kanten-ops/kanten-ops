@@ -5,6 +5,7 @@ import { aprobarDispositivo, misDispositivos, rechazarDispositivo, renombrarDisp
 import { registrarLlaveAcceso, soportaLlave, usarLlaveAcceso } from "@/acceso/cliente-acceso";
 import type { MisDispositivos as Datos } from "@/acceso/tipos";
 import Aviso from "@/componentes/ui/Aviso";
+import CampoSecreto from "@/componentes/CampoSecreto";
 import { useCargaDiferida } from "@/lib/efectos";
 import { useSesion, useSesionLista } from "@/lib/sesion";
 import { fechaHora } from "./formato";
@@ -52,7 +53,7 @@ export default function MisDispositivos() {
             <div key={s.id} className="pila-s">
               <strong>{s.nombre}</strong><span className="pequeno suave">{fechaHora(s.creada_en)}</span>
               <div className="campo"><label htmlFor={`c-${s.id}`}>Código del móvil nuevo</label>
-                <input id={`c-${s.id}`} className="codigo-otp" maxLength={6} autoCapitalize="characters" value={codigos[s.id] ?? ""} onChange={(e) => setCodigos({ ...codigos, [s.id]: e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, "") })} /></div>
+                <CampoSecreto tipo="codigo" id={`c-${s.id}`} className="codigo-otp" maxLength={6} autoCapitalize="characters" value={codigos[s.id] ?? ""} onChange={(e) => setCodigos({ ...codigos, [s.id]: e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, "") })} /></div>
               <div className="fila" style={{ gap: 8, flexWrap: "wrap" }}>
                 <button className="btn btn-primario" disabled={ocupado || (codigos[s.id] ?? "").length !== 6} onClick={() => void hacer(async () => {
                   const r = await aprobarDispositivo(cliente, s.id, codigos[s.id]);

@@ -44,11 +44,11 @@ const sha = (b) => createHash("sha256").update(b).digest("hex");
 async function entrar(page, correo, conSegundoFactor = false) {
   await page.goto(`${BASE}/acceso`);
   await page.getByLabel("Correo electrónico").fill(correo);
-  await page.getByLabel("Contraseña").fill(CLAVE);
+  await page.getByLabel("Contraseña", { exact: true }).fill(CLAVE);
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
   if (conSegundoFactor) {
-    await page.getByLabel("Código").waitFor();
-    await page.getByLabel("Código").fill(totp(TOTP_ADMIN_A));
+    await page.getByLabel("Código", { exact: true }).waitFor();
+    await page.getByLabel("Código", { exact: true }).fill(totp(TOTP_ADMIN_A));
     await page.getByRole("button", { name: "Verificar" }).click();
   }
 }

@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Aviso from "@/componentes/ui/Aviso";
+import CampoSecreto from "@/componentes/CampoSecreto";
 import EnlacePruebasMovil from "@/componentes/EnlacePruebasMovil";
 import { canjearCodigo, presentarDispositivo, registrarLlaveAcceso, soportaLlave, usarLlaveAcceso } from "@/acceso/cliente-acceso";
 import { codigoGuardado, pedirComoNuevo } from "@/acceso/flujo";
@@ -102,7 +103,7 @@ function FormularioEntrada({ cliente }: { cliente: NonNullable<ReturnType<typeof
       </div>
       <div className="campo">
         <label htmlFor="clave">Contraseña</label>
-        <input id="clave" type="password" autoComplete="current-password" required value={clave} onChange={(e) => setClave(e.target.value)} />
+        <CampoSecreto id="clave" autoComplete="current-password" required value={clave} onChange={(e) => setClave(e.target.value)} />
       </div>
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
       <button className="btn btn-primario" type="submit" disabled={enviando}>{enviando ? "Entrando…" : "Entrar"}</button>
@@ -173,7 +174,7 @@ function DispositivoNuevo({ cliente, solicitud, onListo, onSalir }: { cliente: N
           <p className="pequeno">Quien administra tu empresa (o tu supervisor) puede darte un código de un solo uso. Escríbelo aquí.</p>
           <div className="campo">
             <label htmlFor="cod-gestor">Código de quien administra</label>
-            <input id="cod-gestor" autoCapitalize="characters" autoComplete="off" value={codGestor} onChange={(e) => setCodGestor(e.target.value.toUpperCase())} />
+            <CampoSecreto tipo="codigo" id="cod-gestor" autoCapitalize="characters" autoComplete="off" value={codGestor} onChange={(e) => setCodGestor(e.target.value.toUpperCase())} />
           </div>
           <button className="btn btn-primario" type="submit" disabled={ocupado || codGestor.replace(/[^0-9A-Z]/g, "").length < 16}>Usar el código</button>
         </form>
@@ -316,7 +317,7 @@ function SegundoFactor({ cliente, acceso, onListo, onSalir }: { cliente: NonNull
           ) : <p className="suave">Introduce el código de seis cifras de tu aplicación de autenticación.</p>}
           <div className="campo">
             <label htmlFor="otp">Código</label>
-            <input id="otp" className="codigo-otp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))} />
+            <CampoSecreto tipo="codigo" id="otp" className="codigo-otp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))} />
           </div>
           <button className="btn btn-primario" type="submit" disabled={enviando || codigo.length !== 6 || (!tieneTotp && !alta)}>{enviando ? "Verificando…" : "Verificar"}</button>
         </form>

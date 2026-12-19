@@ -118,6 +118,17 @@ input:disabled, select:disabled { background: var(--fondo); }
 .marca svg { height: 30px; width: auto; display: block; }
 .codigo-otp { font-size: 26px; letter-spacing: 0.4em; text-align: center; font-variant-numeric: tabular-nums; }
 
+/* Campo secreto con ojo (src/componentes/CampoSecreto.tsx): el botón mide 44 px y va dentro del campo. */
+.secreto { position: relative; display: block; width: 100%; }
+.secreto > input { padding-right: 48px; min-height: 44px; }
+.secreto-codigo > input { padding-left: 48px; }
+.secreto > input::-ms-reveal, .secreto > input::-ms-clear { display: none; }
+.secreto-oculto { -webkit-text-security: disc; text-security: disc; }
+.secreto-ojo { position: absolute; top: 0; right: 0; height: 100%; width: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 0 10px 10px 0; background: transparent; color: var(--tinta-2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.secreto-ojo:hover:not(:disabled) { color: var(--tinta); background: var(--acento-suave); }
+.secreto-ojo:disabled { opacity: 0.5; cursor: not-allowed; }
+.secreto-ojo svg { width: 22px; height: 22px; }
+
 /* Consola */
 .consola { display: grid; grid-template-columns: 232px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; }
 .consola-barra { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: var(--superficie); border-bottom: 1.5px solid var(--linea); flex-wrap: wrap; }
@@ -231,3 +242,26 @@ button.pestana { background: transparent; border: 0; font-family: inherit; curso
 .rejilla-personas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .avatar { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 20px; background: var(--acento-suave); color: var(--acento-fuerte); font-weight: 700; }
 .rejilla-formulario { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 20px; align-items: start; }
+
+/* Marco de teléfono (src/componentes/MarcoMovil.tsx). Por defecto los tres contenedores no pintan nada: en un móvil real, en el APK, con
+   ?vista=completa (html[data-vista-completa]) y en las rutas de consola, plataforma, grupo y quiosco la página se ve como siempre.
+   Solo en escritorio (pantalla ancha y puntero fino) y en las rutas marcadas con data-marco="si", la app del trabajador cabe en un
+   teléfono de 390 por 844 px. El contenedor lleva transform para que lo fijo (barra de pestañas, hojas, diálogos) se pegue a la
+   pantalla del teléfono y no a la ventana, y la pantalla es la que se desplaza. Como las consultas de ancho miran la ventana y no el
+   marco, abajo se repiten las reglas de pantalla estrecha de la consola (para la guía del primer día) y las medidas en vh pasan a %. */
+.marco-movil, .marco-movil-telefono, .marco-movil-pantalla { display: contents; }
+@media (min-width: 900px) and (pointer: fine) {
+  html:not([data-vista-completa]) [data-marco="si"] { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 40px 16px; }
+  html:not([data-vista-completa]) [data-marco="si"] > .marco-movil-telefono { display: block; position: relative; flex: none; width: 390px; height: 844px; overflow: hidden; border-radius: 44px; background: var(--fondo); transform: translate(0, 0); box-shadow: 0 0 0 10px #1d1d1b, 0 0 0 11px rgba(255, 255, 255, 0.18), 0 22px 56px rgba(29, 29, 27, 0.32); }
+  html:not([data-vista-completa]) [data-marco="si"] > .marco-movil-telefono > .marco-movil-pantalla { display: block; position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+  html:not([data-vista-completa]) [data-marco="si"] :is(.movil, .acceso, .consola) { min-height: 100%; }
+  html:not([data-vista-completa]) [data-marco="si"] .modal { max-height: calc(100% - 32px); }
+  html:not([data-vista-completa]) [data-marco="si"] .hoja-mas { max-height: 82%; }
+  html:not([data-vista-completa]) [data-marco="si"] .consola { grid-template-columns: minmax(0, 1fr); }
+  html:not([data-vista-completa]) [data-marco="si"] .consola-principal { overflow-x: auto; position: relative; }
+  html:not([data-vista-completa]) [data-marco="si"] .boton-menu { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+  html:not([data-vista-completa]) [data-marco="si"] .consola-lateral { position: fixed; top: 0; bottom: 0; left: 0; width: min(320px, 86%); max-height: none; height: 100%; z-index: 60; transform: translateX(-102%); visibility: hidden; transition: none; box-shadow: 6px 0 24px rgba(0, 0, 0, 0.22); padding-top: 64px; }
+  html:not([data-vista-completa]) [data-marco="si"] .consola-lateral.abierto { transform: none; visibility: visible; }
+  html:not([data-vista-completa]) [data-marco="si"] .consola-fondo { display: block; position: fixed; inset: 0; background: rgba(29, 29, 27, 0.45); z-index: 55; }
+  html:not([data-vista-completa]) [data-marco="si"] .cuadricula-2 { grid-template-columns: 1fr; }
+}

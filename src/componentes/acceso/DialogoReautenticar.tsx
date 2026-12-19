@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { soportaLlave, usarLlaveAcceso } from "@/acceso/cliente-acceso";
 import Aviso from "@/componentes/ui/Aviso";
+import CampoSecreto from "@/componentes/CampoSecreto";
 import Dialogo from "@/componentes/ui/Dialogo";
 import type { ClienteOps } from "@/lib/supabase";
 
@@ -69,7 +70,7 @@ export default function DialogoReautenticar({ cliente, operacion, llaveRegistrad
           <form className="pila" onSubmit={conElCodigo}>
             <div className="campo">
               <label htmlFor="reauth-otp">Código de seis cifras de tu aplicación de autenticación</label>
-              <input id="reauth-otp" className="codigo-otp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))} />
+              <CampoSecreto tipo="codigo" id="reauth-otp" className="codigo-otp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))} />
             </div>
             <button className="btn btn-primario" type="submit" disabled={ocupado || codigo.length !== 6} data-testid="reauth-confirmar">Confirmar</button>
           </form>

@@ -31,9 +31,9 @@ sql(`insert into auth.users (id, email) values ('${CUENTA_1}', 'nuevo1@alta.test
 async function entrarEmpresa(page, correo) {
   await page.goto(`${BASE}/acceso`);
   await page.getByLabel("Correo electrónico").fill(correo);
-  await page.getByLabel("Contraseña").fill("Prueba-2026!");
+  await page.getByLabel("Contraseña", { exact: true }).fill("Prueba-2026!");
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
-  await page.getByLabel("Código").waitFor(); await page.getByLabel("Código").fill(totp(TOTP_ADMIN_A)); await page.getByRole("button", { name: "Verificar" }).click();
+  await page.getByLabel("Código", { exact: true }).waitFor(); await page.getByLabel("Código", { exact: true }).fill(totp(TOTP_ADMIN_A)); await page.getByRole("button", { name: "Verificar" }).click();
   await page.waitForURL(/\/consola/, { timeout: 60000 });
 }
 sql(`update auth.users set email_confirmed_at = now() where email in ('nuevo1@alta.test', 'nuevo2@alta.test', 'admin@piloto.test')`);
@@ -47,9 +47,9 @@ try {
   p.on("pageerror", (e) => console.log("  [error de página]", e.message));
   await p.goto(`${BASE}/acceso`);
   await p.getByLabel("Correo electrónico").fill("plataforma@ops-demo.test");
-  await p.getByLabel("Contraseña").fill("Prueba-2026!");
+  await p.getByLabel("Contraseña", { exact: true }).fill("Prueba-2026!");
   await p.getByRole("button", { name: "Entrar", exact: true }).click();
-  await p.getByLabel("Código").waitFor(); await p.getByLabel("Código").fill(totp(TOTP_ADMIN_A)); await p.getByRole("button", { name: "Verificar" }).click();
+  await p.getByLabel("Código", { exact: true }).waitFor(); await p.getByLabel("Código", { exact: true }).fill(totp(TOTP_ADMIN_A)); await p.getByRole("button", { name: "Verificar" }).click();
   await p.waitForURL("**/plataforma/empresas", { timeout: 60000 });
   ok(true, "Entrada: la superadministradora llega a la lista de empresas");
 

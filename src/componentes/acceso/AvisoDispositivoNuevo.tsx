@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { aprobarDispositivo, rechazarDispositivo } from "@/acceso/api-acceso";
 import Aviso from "@/componentes/ui/Aviso";
+import CampoSecreto from "@/componentes/CampoSecreto";
 import { useSesion } from "@/lib/sesion";
 
 /**
@@ -43,7 +44,7 @@ export default function AvisoDispositivoNuevo() {
         {!sinCodigo ? (
           <div className="campo">
             <label htmlFor="cod-nuevo">Código del móvil nuevo</label>
-            <input id="cod-nuevo" className="codigo-otp" autoCapitalize="characters" autoComplete="off" maxLength={6} value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, ""))} />
+            <CampoSecreto tipo="codigo" id="cod-nuevo" className="codigo-otp" autoCapitalize="characters" autoComplete="off" maxLength={6} value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, ""))} />
           </div>
         ) : null}
         {error ? <Aviso tipo="error">{error}</Aviso> : null}
