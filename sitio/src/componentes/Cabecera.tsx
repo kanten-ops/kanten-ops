@@ -12,7 +12,7 @@ type Grupo = { id: string; titulo: string; items: Item[]; iconos: NombreIcono[];
 export type DatosCabecera = {
   idioma: string;
   marca: { nombre: string; sufijo: string };
-  textos: { abrirMenu: string; cerrarMenu: string; menuPrincipal: string; cta: string; inicio: string; acceder: string; accederHref: string };
+  textos: { abrirMenu: string; cerrarMenu: string; menuPrincipal: string; cta: string; empezarHref: string; inicio: string; acceder: string; accederHref: string };
   grupos: Grupo[];
   precios: { titulo: string; href: string };
 };
@@ -134,9 +134,9 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
           <a className="nav-enlace acceso" href={textos.accederHref}>
             {textos.acceder}
           </a>
-          <Link className="btn btn-primario" href={enlace(idioma, "demo")}>
+          <a className="btn btn-primario" href={textos.empezarHref}>
             {textos.cta}
-          </Link>
+          </a>
           <button
             type="button"
             className="boton-menu"
@@ -175,9 +175,9 @@ export default function Cabecera({ datos }: { datos: DatosCabecera }) {
           <a className="enlace-simple" href={textos.accederHref}>
             {textos.acceder}
           </a>
-          <Link className="btn btn-primario" href={enlace(idioma, "demo")} onClick={() => setMovil(false)}>
+          <a className="btn btn-primario" href={textos.empezarHref} onClick={() => setMovil(false)}>
             {textos.cta}
-          </Link>
+          </a>
         </div>
       </nav>
     </header>

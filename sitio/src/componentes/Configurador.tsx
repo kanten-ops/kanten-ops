@@ -41,14 +41,14 @@ export default function Configurador({
   ajustes,
   t,
   hrefPrecios,
-  hrefDemo,
+  hrefAlta,
 }: {
   planes: PlanConfigurador[];
   modulos: ModuloConfigurador[];
   ajustes: AjusteConfigurador[];
   t: TextosConfigurador;
   hrefPrecios: string;
-  hrefDemo: string;
+  hrefAlta: string;
 }) {
   const id = useId();
   const [caso, setCaso] = useState(ajustes[0]!.id);
@@ -152,9 +152,9 @@ export default function Configurador({
           ))}
         </ul>
         <div className="hero-ctas">
-          <Link className="btn btn-primario" href={hrefDemo}>
+          <a className="btn btn-primario" href={`${hrefAlta}?plan=${esGratis ? "gratis" : planId}`}>
             {t.probar}
-          </Link>
+          </a>
           <Link className="btn btn-secundario" href={hrefPrecios}>
             {t.verPrecios}
           </Link>

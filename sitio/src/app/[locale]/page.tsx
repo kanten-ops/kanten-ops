@@ -50,9 +50,9 @@ export default async function Inicio({ params }: P) {
           </h1>
           <p className="lead">{i.heroTexto}</p>
           <div className="hero-ctas">
-            <Link className="btn btn-primario" href={ruta(locale, "demo")}>
+            <a className="btn btn-primario" href={m.comun.empezarHref}>
               {m.comun.cta}
-            </Link>
+            </a>
             <Link className="btn btn-secundario" href={ruta(locale, "precios")}>
               {m.comun.ctaSecundaria}
             </Link>
@@ -269,7 +269,7 @@ export default async function Inicio({ params }: P) {
             ajustes={i.ajustes}
             t={i.configurador}
             hrefPrecios={ruta(locale, "precios")}
-            hrefDemo={ruta(locale, "demo")}
+            hrefAlta={m.comun.empezarHref}
           />
         </div>
       </section>

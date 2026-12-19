@@ -61,9 +61,12 @@ export function LlamadaDemo({ idioma, titulo, texto, cta }: { idioma: string; ti
             <p>{texto ?? m.inicio.ctaTexto}</p>
           </div>
           <div>
-            <Link className="btn btn-primario" href={ruta(idioma, "demo")}>
+            <a className="btn btn-primario" href={m.comun.empezarHref}>
               {cta ?? m.comun.cta}
               <Icono nombre="flecha" />
+            </a>{" "}
+            <Link className="btn btn-secundario" href={ruta(idioma, "demo")}>
+              {m.comun.ctaDemo}
             </Link>
           </div>
         </div>

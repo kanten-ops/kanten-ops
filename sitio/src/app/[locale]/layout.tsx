@@ -66,6 +66,7 @@ export default async function LayoutIdioma({ children, params }: { children: Rea
       cerrarMenu: m.comun.cerrarMenu,
       menuPrincipal: m.comun.menuPrincipal,
       cta: m.comun.cta,
+      empezarHref: m.comun.empezarHref,
       inicio: m.comun.inicio,
       acceder: m.comun.acceder,
       accederHref: m.comun.accederHref,

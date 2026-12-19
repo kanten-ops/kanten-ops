@@ -6,7 +6,7 @@
   },
   "comun": {
     "saltar": "Saltar al contenido",
-    "cta": "Pedir una demo",
+    "cta": "Empezar gratis",
     "ctaSecundaria": "Ver precios",
     "acceder": "Acceder",
     "accederHref": "https://app.opskron.com",
@@ -18,7 +18,9 @@
     "menuPrincipal": "Menú principal",
     "inicio": "Inicio",
     "migas": "Estás en",
-    "volverArriba": "Volver arriba"
+    "volverArriba": "Volver arriba",
+    "empezarHref": "https://app.opskron.com/alta",
+    "ctaDemo": "Hablar con una persona"
   },
   "nav": {
     "producto": {
@@ -494,7 +496,7 @@
       "exige": "Lo exigen:",
       "nota": "Los casos son un punto de partida y se pueden cambiar. El precio es el de la modalidad mensual; la anual y la trienal salen más baratas en la página de precios.",
       "verPrecios": "Ver todos los precios",
-      "probar": "Probar con datos de ejemplo",
+      "probar": "Empezar con este plan",
       "vacio": "Marca al menos un módulo para ver el plan.",
       "comoFunciona": "Cómo funciona"
     },

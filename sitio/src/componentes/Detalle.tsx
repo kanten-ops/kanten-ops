@@ -55,10 +55,10 @@ export default function Detalle({ idioma, p }: { idioma: string; p: PaginaDetall
           ))}
         </ul>
         <div className="acciones" style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <Link className="btn btn-primario" href={ruta(idioma, "demo")}>
+          <a className="btn btn-primario" href={m.comun.empezarHref}>
             {m.comun.cta}
             <Icono nombre="flecha" />
-          </Link>
+          </a>
           <Link className="btn btn-secundario" href={ruta(idioma, "precios")}>
             {d.verPrecios}
           </Link>
