@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../../detalle.css";
 import Calculadora from "../../../componentes/Calculadora";
 import Link from "../../../componentes/Enlace";
 import { CabezaPagina, LlamadaDemo } from "../../../componentes/Bloques";
@@ -7,6 +8,7 @@ import { Icono } from "../../../componentes/Iconos";
 import { marca, mensajes, ruta } from "../../../lib/i18n";
 import { metaPagina } from "../../../lib/seo";
 import { calcular, euros, precios } from "../../../lib/precios";
+import { pagina } from "../../../lib/paginas";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -68,6 +70,82 @@ export default async function Precios({ params }: P) {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="seccion seccion-alterna" aria-labelledby="matriz">
+        <div className="contenedor">
+          <div className="cabeza-seccion">
+            <h2 id="matriz">{t.matrizTitulo}</h2>
+            <p>{t.matrizTexto}</p>
+          </div>
+          <div className="tabla-envoltura" tabIndex={0} role="region" aria-label={t.matrizTitulo}>
+            <table className="tabla-matriz">
+              <thead>
+                <tr>
+                  <th scope="col">{t.matrizModulo}</th>
+                  {d.planes.map((p) => (
+                    <th scope="col" key={p.id}>
+                      {p.nombre}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">{t.matrizPrecio}</th>
+                  {d.planes.map((p) => (
+                    <td key={p.id}>{p.precioTrabajadorMes === 0 ? t.gratisPrecio : euros(p.precioTrabajadorMes, 2)}</td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row">{t.matrizMinimo}</th>
+                  {d.planes.map((p) => (
+                    <td key={p.id}>{minimo(p.id) ? euros(minimo(p.id)!) : "0 €"}</td>
+                  ))}
+                </tr>
+                {m.producto.modulos.map((x) => {
+                  const rango = ["esencial", "profesional", "completo"].indexOf(x.plan.toLowerCase());
+                  const frase = x.texto.split(". ")[0]!.replace(/\.$/, "");
+                  return (
+                    <tr key={x.id}>
+                      <th scope="row">
+                        <Link href={ruta(locale, pagina("producto", x.id) ? `producto/${x.id}` : `producto#${x.id}`)}>{x.titulo}</Link>
+                        <span className="matriz-frase">{frase}.</span>
+                      </th>
+                      {d.planes.map((p) => {
+                        const r = ["gratis", "esencial", "profesional", "completo"].indexOf(p.id);
+                        const incluido = p.id === "gratis" ? rango === 0 : r - 1 >= rango;
+                        return (
+                          <td key={p.id}>
+                            <span className={incluido ? "si" : "no"} aria-label={incluido ? t.matrizIncluido : t.matrizNo}>
+                              {incluido ? "✓" : "–"}
+                            </span>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+                {t.matrizExtras.map((x) => (
+                  <tr key={x.titulo}>
+                    <th scope="row">{x.titulo}</th>
+                    {d.planes.map((p) => {
+                      const incluido = ["profesional", "completo"].indexOf(p.id) >= ["profesional", "completo"].indexOf(x.plan) && p.id !== "gratis" && p.id !== "esencial";
+                      return (
+                        <td key={p.id}>
+                          <span className={incluido ? "si" : "no"} aria-label={incluido ? t.matrizIncluido : t.matrizNo}>
+                            {incluido ? "✓" : "–"}
+                          </span>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="nota">{t.matrizGratisNota}</p>
         </div>
       </section>
 

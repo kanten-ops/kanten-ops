@@ -485,7 +485,8 @@
       "nota": "Los casos son un punto de partida y se pueden cambiar. El precio es el de la modalidad mensual; la anual y la trienal salen más baratas en la página de precios.",
       "verPrecios": "Ver todos los precios",
       "probar": "Probar con datos de ejemplo",
-      "vacio": "Marca al menos un módulo para ver el plan."
+      "vacio": "Marca al menos un módulo para ver el plan.",
+      "comoFunciona": "Cómo funciona"
     },
     "ajustes": [
       {
@@ -891,6 +892,19 @@
       "Si superas el límite del plan Gratis no se pierde nada: pasas a un plan de pago para dar de alta a más personas.",
       "Los precios no incluyen IVA, que se calcula aparte.",
       "Los complementos y los precios de lista de la instalación pueden cambiar antes de contratarse."
+    ],
+    "matrizTitulo": "Qué incluye cada plan, módulo por módulo",
+    "matrizTexto": "Cada módulo se activa desde el plan que ves marcado y también en los superiores. Pulsa el nombre de un módulo para ver cómo funciona, qué ve cada persona y sus preguntas frecuentes.",
+    "matrizModulo": "Módulo",
+    "matrizPrecio": "Precio por trabajador y mes",
+    "matrizMinimo": "Facturación mínima al mes",
+    "matrizIncluido": "Incluido",
+    "matrizNo": "No incluido",
+    "matrizGratisNota": "El plan Gratis incluye las funciones de Esencial para equipos de hasta 5 trabajadores y 1 centro.",
+    "matrizExtras": [
+      { "titulo": "Ofertas e intercambios de turno, y equipo con tareas, avisos y chat", "plan": "profesional" },
+      { "titulo": "Placas NFC, acceso reforzado y pases temporales", "plan": "completo" },
+      { "titulo": "Búsqueda externa del asistente, con límite diario", "plan": "completo" }
     ],
     "comparativaTitulo": "¿Cómo se compara?",
     "comparativaTexto": "Hemos reunido las listas de precios que otros programas publican en su web, con la fuente y la fecha de consulta.",

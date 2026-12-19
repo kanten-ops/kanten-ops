@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import "../inicio.css";
 import Link from "../../componentes/Enlace";
+import { pagina } from "../../lib/paginas";
 import MaquetaFichaje from "../../componentes/MaquetaFichaje";
 import Captura from "../../componentes/Captura";
 import Movil from "../../componentes/Movil";
@@ -264,7 +265,7 @@ export default async function Inicio({ params }: P) {
           </div>
           <Configurador
             planes={precios.planes.map((p) => ({ id: p.id, nombre: p.nombre, precioTrabajadorMes: p.precioTrabajadorMes, minimoMes: (precios.minimoMes as Record<string, number>)[p.id] ?? 0, incluye: p.incluye, ...("trabajadoresMax" in p ? { trabajadoresMax: p.trabajadoresMax } : {}) }))}
-            modulos={m.producto.modulos.map((x) => ({ id: x.id, titulo: x.titulo, plan: x.plan }))}
+            modulos={m.producto.modulos.map((x) => ({ id: x.id, titulo: x.titulo, plan: x.plan, href: ruta(locale, pagina("producto", x.id) ? `producto/${x.id}` : `producto#${x.id}`) }))}
             ajustes={i.ajustes}
             t={i.configurador}
             hrefPrecios={ruta(locale, "precios")}

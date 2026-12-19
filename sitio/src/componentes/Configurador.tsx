@@ -11,7 +11,7 @@ import { totalMensual } from "../lib/calculo";
 
 /** Lo mínimo de cada plan que necesita el configurador: así no viaja el JSON de precios entero al navegador. */
 export type PlanConfigurador = { id: string; nombre: string; precioTrabajadorMes: number; minimoMes: number; incluye: string[]; trabajadoresMax?: number };
-export type ModuloConfigurador = { id: string; titulo: string; plan: string };
+export type ModuloConfigurador = { id: string; titulo: string; plan: string; href?: string };
 export type AjusteConfigurador = { id: string; titulo: string; texto: string; modulos: string[] };
 export type TextosConfigurador = {
   casoTitulo: string;
@@ -29,6 +29,7 @@ export type TextosConfigurador = {
   verPrecios: string;
   probar: string;
   vacio: string;
+  comoFunciona: string;
 };
 
 const ORDEN = ["esencial", "profesional", "completo"] as const;
@@ -97,11 +98,18 @@ export default function Configurador({
                 {modulos
                   .filter((m) => m.plan.toLowerCase() === p)
                   .map((m) => (
-                    <label key={m.id} className="conf-modulo" data-activo={marcados.includes(m.id) ? "1" : "0"}>
-                      <input type="checkbox" checked={marcados.includes(m.id)} onChange={() => alternar(m.id)} />
-                      <span className="conf-marca" aria-hidden="true" />
-                      {m.titulo}
-                    </label>
+                    <span key={m.id} className="conf-fila">
+                      <label className="conf-modulo" data-activo={marcados.includes(m.id) ? "1" : "0"}>
+                        <input type="checkbox" checked={marcados.includes(m.id)} onChange={() => alternar(m.id)} />
+                        <span className="conf-marca" aria-hidden="true" />
+                        {m.titulo}
+                      </label>
+                      {m.href ? (
+                        <a className="conf-info" href={m.href} aria-label={`${t.comoFunciona}: ${m.titulo}`} title={`${t.comoFunciona}: ${m.titulo}`}>
+                          ?
+                        </a>
+                      ) : null}
+                    </span>
                   ))}
               </div>
             </li>

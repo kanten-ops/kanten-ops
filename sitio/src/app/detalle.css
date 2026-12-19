@@ -73,3 +73,22 @@
 .det-combina-texto { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--borde); border-radius: var(--radio-imagen); min-height: 64px; }
 .det-combina-texto strong { font-family: var(--fuente-titulos); font-size: 1.15rem; }
 .det-combina-texto span { color: var(--texto-2); }
+
+/* Matriz de planes */
+.tabla-matriz { min-width: 640px; }
+.tabla-matriz thead th { position: sticky; top: 0; background: var(--papel-2); }
+.tabla-matriz th[scope="row"] { font-weight: 600; max-width: 38ch; }
+.tabla-matriz a { text-decoration: none; }
+.tabla-matriz a:hover { text-decoration: underline; }
+.matriz-frase { display: block; font-weight: 400; font-size: 0.88rem; color: var(--texto-2); margin-top: 2px; }
+.tabla-matriz td { text-align: center; }
+.tabla-matriz thead th:not(:first-child) { text-align: center; }
+.tabla-matriz .si { color: var(--ok-texto); font-weight: 800; }
+.tabla-matriz .no { color: var(--texto-2); opacity: 0.55; }
+@media (max-width: 699px) {
+  .tabla-matriz { min-width: 0; font-size: 0.85rem; }
+  .tabla-matriz th, .tabla-matriz td { padding: 12px 6px 12px 0; }
+  .tabla-matriz th[scope="row"] { width: 42%; }
+  .matriz-frase { display: none; }
+  .tabla-matriz thead th { font-size: 0.75rem; }
+}
