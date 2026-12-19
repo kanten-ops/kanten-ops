@@ -16,7 +16,7 @@ export function Simbolo(props: SVGProps<SVGSVGElement>) {
 
 export function LogoTipo({ titulo, ...props }: SVGProps<SVGSVGElement> & { titulo: string }) {
   return (
-    <svg viewBox="0 0 671.452 147.4034" role="img" aria-label={titulo} focusable="false" {...props}>
+    <svg viewBox="0 0 699.972 147.4034" role="img" aria-label={titulo} focusable="false" {...props}>
       <use href={`${ARCHIVO}#logotipo`} />
     </svg>
   );
