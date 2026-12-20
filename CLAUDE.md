@@ -88,6 +88,8 @@ Español, párrafos cohesionados, voz activa, sin retórica inflada ni guiones p
 
 * **Sin emisión de facturas (D-118, 20-12-2026)**: ningún módulo de OpskrOn emite facturas ni presupuestos con valor fiscal. La gestoría básica solo propone borradores, exporta a un programa de facturación conforme y registra la referencia de las facturas que ese programa emita. Así OpskrOn no es productor de un sistema informático de facturación.
 
+* **Sin permanencias (D-119, 20-12-2026)**: ningún contrato, acuerdo ni cláusula de OpskrOn lleva permanencia, siempre dentro de la ley (Reglamento de Datos 2023/2854 desde el 12-1-2027: sin costes de cambio de proveedor y preaviso de salida de dos meses como máximo). Los prepagos son una forma de pago con descuento, no una permanencia, y su salida con devolución proporcional la redacta el abogado.
+
 * **Producto genérico y configurable**: OpskrOn no se limita a un sector. La limpieza es el primer caso de validación, no el alcance. El operador del tenant configura su política de presencia (métodos aceptados, nivel mínimo de garantía, reglas de turno y de emparejamiento) partiendo de plantillas estándar de OpskrOn que puede modificar. Los métodos de presencia (QR, placa NFC, tarjeta con terminal, passkey, corroboraciones externas) se implementan como módulos intercambiables detrás de una interfaz común, y el vocabulario del esquema es neutro (sede, zona, trabajador, evento), sin términos de un solo sector.
 
 ## 12. Decisiones abiertas
