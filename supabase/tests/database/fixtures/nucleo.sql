@@ -22,9 +22,10 @@ grant execute on function tests.tablas() to anon, authenticated;
 
 -- Tablas de core que son de plataforma: no llevan tenant_id ni datos de ningún cliente, de modo
 -- que no entran en la matriz de aislamiento. Cada una tiene sus propias pruebas de solo lectura
--- (core.modulo_catalogo en 06_modulos_y_alta_cliente.test.sql).
+-- (core.modulo_catalogo en 06_modulos_y_alta_cliente.test.sql y core.bandera_funcion en
+-- 34_resolucion_de_modulos.test.sql).
 create function tests.tablas_plataforma() returns text[]
-language sql immutable as $$ select array['modulo_catalogo'] $$;
+language sql immutable as $$ select array['modulo_catalogo', 'bandera_funcion'] $$;
 grant execute on function tests.tablas_plataforma() to anon, authenticated;
 
 -- Simula la petición de un usuario con su claim ya firmado por el servidor.

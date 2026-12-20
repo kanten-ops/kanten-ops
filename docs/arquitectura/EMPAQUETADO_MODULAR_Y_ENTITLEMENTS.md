@@ -32,7 +32,7 @@ Es decir, "mismo motor, distinta llave" ya existe en lo esencial.
 
 | Paso | Qué | Estado |
 |---|---|---|
-| A | Capa de resolución: puntos 1 a 5 y 8 (migración, funciones de plataforma, lectura para el cliente y pruebas) | En construcción por un agente, sin aplicar al ensayo hasta verificarla |
+| A | Capa de resolución: puntos 1 a 5 y 8 (migración, funciones de plataforma, lectura para el cliente y pruebas) | Construida y probada en local (D-120, migración `20270137000100`, pruebas `34_resolucion_de_modulos`); sin aplicar al ensayo |
 | B | Contratos de eventos entre módulos y copia del derecho de uso (punto 6) | Siguiente, tras A |
 | C | Módulo de productos y almacenes (stock por ubicación, lotes, mermas, movimientos idempotentes) | Autorizado por la directiva; empieza tras A y B, con nota de descubrimiento previa |
 | D | Gestoría básica sin emisión de facturas (D-118): conceptos facturables, borradores, albaranes internos, exportación y registro de referencias de facturas externas | Autorizado; empieza tras A, B y C |
