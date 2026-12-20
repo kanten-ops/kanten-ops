@@ -99,7 +99,7 @@ test('claves de búsqueda y productos son únicos, estables e interpretables', (
   assert.deepEqual(interpretarClave(claveAjuste('trienal')), { tipo: 'ajuste', modalidad: 'trienal' });
   assert.equal(interpretarClave('ops_base_centro_mensual'), null);
   assert.equal(interpretarClave(undefined), null);
-  // Completo también se ofrece en mensual (permanencia de 12 meses); trienal no es periódico.
+  // Completo también se ofrece en mensual (sin permanencia, D-119); trienal no es periódico.
   assert.ok(l.some((x) => x.lookup_key === 'ops_completo_trabajador_mensual'));
   assert.ok(l.some((x) => x.lookup_key === claveAsiento('completo', 'mensual')));
   assert.equal(l.find((x) => x.lookup_key === claveAsiento('esencial', 'trienal'))!.intervalo, null);
@@ -170,11 +170,11 @@ test('modalidad trienal: 25 % de descuento sobre 36 meses en un único pago, con
   assert.equal(t.minimo_periodo_centimos, 2900 * 27);
 });
 
-test('modalidad mensual: permanencia por plan (6, 6 y 12 meses), sin instalación', () => {
-  assert.equal(base({ plan: 'esencial' }).permanencia_meses, 6);
-  assert.equal(base().permanencia_meses, 6);
+test('modalidad mensual: sin permanencia en ningún plan (D-119), sin instalación', () => {
+  assert.equal(base({ plan: 'esencial' }).permanencia_meses, 0);
+  assert.equal(base().permanencia_meses, 0);
   const c = base({ plan: 'completo', trabajadores: 10 });
-  assert.equal(c.permanencia_meses, 12);
+  assert.equal(c.permanencia_meses, 0);
   assert.equal(c.total_recurrente_centimos, 10 * 520);
   // 3 trabajadores a 5,20 € no llegan al mínimo de 29 €: el ajuste lo completa también en Completo mensual.
   const pocos = base({ plan: 'completo', trabajadores: 3 });
@@ -264,4 +264,20 @@ test('rechaza lo que no es válido', () => {
     assert.throws(() => calcularPedido(peticion as never), (e) => e instanceof ErrorPedido && texto.test(e.message));
   }
   assert.deepEqual(PLANES_DE_PAGO, ['esencial', 'profesional', 'completo']);
+});
+
+// D-119 (propietario, 20-12-2026): no hay permanencias en ningún contrato, acuerdo ni cláusula de la suscripción. La permanencia vive como
+// configuración declarativa (permanencia_por_plan) y está a 0. El mecanismo que la aplica sigue en el código como capacidad apagada, pero
+// reactivarla es una decisión del propietario que exige cambiar esta prueba a propósito, junto con los textos públicos y la base de datos.
+test('ninguna modalidad de la suscripción tiene permanencia mayor que cero (D-119)', () => {
+  for (const m of DATOS.modalidades) {
+    for (const p of m.planes) assert.equal(m.permanencia_por_plan[p] ?? 0, 0, `permanencia de ${m.id}/${p}`);
+    assert.doesNotMatch(m.descripcion, /contrato m[ií]nimo|m[ií]nimo de \d+ meses|permanencia de \d+/i, `descripción de ${m.id}`);
+  }
+  for (const mod of ['mensual', 'anual', 'trienal'] as const) {
+    for (const plan of ['esencial', 'profesional', 'completo'] as const) {
+      if (!DATOS.modalidades.find((x) => x.id === mod)!.planes.includes(plan)) continue;
+      assert.equal(base({ plan, modalidad: mod }).permanencia_meses, 0, `pedido ${plan}/${mod}`);
+    }
+  }
 });

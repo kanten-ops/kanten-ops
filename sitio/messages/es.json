@@ -1203,9 +1203,8 @@
     },
     "gratisPrecio": "0 €",
     "modalidadesTitulo": "Cómo pagas",
-    "modalidadesTexto": "La modalidad mensual tiene permanencia y no incluye instalación. Las prepagadas ahorran dinero y llevan la instalación incluida.",
+    "modalidadesTexto": "Ninguna modalidad tiene permanencia. La mensual no incluye instalación. Las prepagadas ahorran dinero y llevan la instalación incluida.",
     "pagas": "pagas {pagados} de {cubiertos} meses",
-    "permanencia": "Contrato mínimo de {meses} meses.",
     "instalacionTitulo": "Instalación",
     "instalacionTexto": "El alta en autoservicio no cuesta nada. Con el pago anual la instalación guiada va incluida, y con el pago trienal van incluidas la guiada y la completa. Con la modalidad mensual no hay instalación de pago.",
     "incluidaEn": "Incluida con el pago {modalidades}.",
@@ -1544,7 +1543,7 @@
   },
   "faq": {
     "titulo": "Preguntas frecuentes",
-    "descripcion": "Respuestas sobre precios y permanencia, el plan gratuito, el fichaje, la nómina, el trabajo sin red, la seguridad y la contratación de {marca}.",
+    "descripcion": "Respuestas sobre precios y cancelación, el plan gratuito, el fichaje, la nómina, el trabajo sin red, la seguridad y la contratación de {marca}.",
     "etiqueta": "Ayuda",
     "h1": "Preguntas frecuentes",
     "intro": "Si no encuentras lo que buscas, habla con una persona y lo vemos juntos.",
@@ -1571,11 +1570,11 @@
       },
       {
         "p": "¿Hay permanencia?",
-        "r": "En la modalidad mensual sí: 6 meses en Esencial y Profesional y 12 meses en Completo. La modalidad anual se paga por adelantado, diez meses por doce, y la trienal con un 25 % de descuento sobre doce meses."
+        "r": "No. Ninguna modalidad de la suscripción tiene permanencia. La modalidad mensual se cancela cuando quieras. La anual se paga por adelantado, diez meses por doce, y la trienal con un 25 % de descuento sobre doce meses: son formas de pago con descuento, no un compromiso de permanencia. El alquiler de equipos, si lo eliges, tiene sus propias condiciones, que se explican en la página de hardware."
       },
       {
         "p": "¿Cómo se sale de la permanencia?",
-        "r": "Según el contrato. Los términos del servicio dicen que la empresa puede dejar de usar la aplicación en cualquier momento, respetando la permanencia y los pagos ya hechos. Las condiciones concretas de cada modalidad son las del contrato que firmes: léelas en los términos del servicio o habla con una persona antes de contratar."
+        "r": "No hay permanencia de la que salir. La empresa puede cancelar la suscripción cuando quiera, con el preaviso que fije el contrato, que nunca es superior a dos meses, y sin costes de salida. La baja de la modalidad mensual se aplica al final del periodo ya pagado. Las condiciones concretas son las del contrato que firmes: léelas en los términos del servicio o habla con una persona antes de contratar."
       },
       {
         "p": "¿Cuánto cuesta la instalación?",

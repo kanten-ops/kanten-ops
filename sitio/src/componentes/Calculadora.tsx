@@ -16,7 +16,6 @@ export type TextosCalculadora = {
   porTrabajadorSufijo: string;
   unico: string;
   ajuste: string;
-  permanencia: string;
   incluida: string;
   periodos: Record<string, string>;
   pagos: Record<string, string>;
@@ -35,7 +34,6 @@ export default function Calculadora({ datos, t }: { datos: DatosPrecios; t: Text
   const mod = permitidas.some((m) => m.id === modalidad) ? modalidad : permitidas[0]!.id;
   const r = calcular(datos, plan, mod, trabajadores, complementos, instalacion);
   const m = modalidadDe(datos, mod);
-  const permanencia = m.permanenciaMeses?.[plan] ?? 0;
   const instalaciones = datos.instalacion.filter((i) => i.id !== "presencial");
 
   return (
@@ -116,7 +114,6 @@ export default function Calculadora({ datos, t }: { datos: DatosPrecios; t: Text
             {t.incluida.replace("{paquete}", datos.instalacion.find((i) => i.id === r.instalacionIncluida!.id)?.nombre.toLowerCase() ?? "").replace("{pago}", t.pagos[m.id] ?? "").replace("{valor}", euros(r.instalacionIncluida.valor))}
           </span>
         ) : null}
-        {permanencia > 0 ? <span>{t.permanencia.replace("{meses}", String(permanencia))}</span> : null}
         <span style={{ fontSize: "0.85rem", marginTop: 8 }}>
           {t.aviso}. {datos.iva}.
         </span>

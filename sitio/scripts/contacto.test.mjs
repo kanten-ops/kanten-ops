@@ -247,7 +247,7 @@ test("el estado de las funciones no se publica y la FAQ de seguridad responde co
   assert.doesNotMatch(f.r, /certificad|ISO|homolog/i);
 });
 
-test("la FAQ responde a todo el producto: título corregido, autónomo y permanencia sin inventar cláusulas", () => {
+test("la FAQ responde a todo el producto: título corregido, autónomo y sin permanencia sin inventar cláusulas", () => {
   const f = msg.faq;
   assert.doesNotMatch(f.tituloMeta, /plan gratis/i);
   assert.ok(f.tituloMeta.length <= 48, "con « · marca» cabe en 60 caracteres");
@@ -261,12 +261,13 @@ test("la FAQ responde a todo el producto: título corregido, autónomo y permane
   assert.equal(precios.minimoMes.profesional, 29);
   const perm = q("¿Cómo se sale de la permanencia?");
   assert.ok(perm);
-  assert.match(perm.r, /^Según el contrato\./);
+  assert.match(perm.r, /^No hay permanencia de la que salir\./);
   assert.match(perm.r, /términos del servicio/);
   assert.match(perm.r, /habla con una persona/);
-  assert.doesNotMatch(perm.r, /penalizaci|indemnizaci|\d+ días|preaviso/i, "no se inventan cláusulas");
+  assert.match(perm.r, /preaviso que fije el contrato, que nunca es superior a dos meses/);
+  assert.doesNotMatch(perm.r, /penalizaci|indemnizaci|\d+ días/i, "no se inventan cláusulas");
   const legalTerminos = JSON.stringify(crearLegal(json("src/datos/entidad.json")).terminos);
-  assert.match(legalTerminos, /dejar de usar la aplicación en cualquier momento, respetando la permanencia y los pagos ya hechos/);
+  assert.match(legalTerminos, /dejar de usar la aplicación en cualquier momento, sin permanencia y sin costes de salida/);
   assert.ok(q("¿Qué guarda del registro de jornada y quién responde?"));
 });
 

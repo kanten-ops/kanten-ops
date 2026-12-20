@@ -143,9 +143,7 @@ export function recomendar(estado: Estado, ctx: Contexto): { texto: string; plan
   const plan = ctx.precios.planes.find((p) => p.id === planBase)!;
   const mensual = ctx.calcular(ctx.precios as never, planBase, "mensual", n, []);
   const anual = ctx.calcular(ctx.precios as never, planBase, "anual", n, []);
-  const meses = v.mensual.permanenciaMeses?.[planBase];
-  const permanencia = meses ? rellenar(d.permanencia, { meses }) : "";
-  const cuerpo = rellenar(d.recomPago, { n, plan: plan.nombre, total: eur(mensual.total), porTrabajador: eur(mensual.porTrabajador), pagados: v.pagados, cubiertos: v.cubiertos, anualMes: eur(anual.porMes), permanencia });
+  const cuerpo = rellenar(d.recomPago, { n, plan: plan.nombre, total: eur(mensual.total), porTrabajador: eur(mensual.porTrabajador), pagados: v.pagados, cubiertos: v.cubiertos, anualMes: eur(anual.porMes) });
   return { planId: planBase, texto: `${cuerpo} ${d.notaRecom}`.replace(/ {2,}/g, " ").trim() };
 }
 

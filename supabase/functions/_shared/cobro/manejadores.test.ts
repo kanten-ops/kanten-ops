@@ -30,7 +30,7 @@ function montar(op: {
   const llamadas: Llamada[] = [];
   const dbLlamadas: string[] = [];
   const sesiones: DatosSesion[] = [];
-  // Baja programada con cancel_at (fin de permanencia): cancel_at_period_end=false NO la quita, hace falta cancel_at vacío.
+  // Baja programada con cancel_at: cancel_at_period_end=false NO la quita, hace falta cancel_at vacío.
   const cancelAtInicial = op.cancelAtFijado ? 'sigue' : 'no';
   let cancelAt: number | null = op.cancelAtFijado ? 1800000000 : null;
   const claves = todasLasLineas().map((l) => l.lookup_key);
@@ -78,14 +78,14 @@ function montar(op: {
 
 const sesionStripe = (l: Llamada[]) => l.find((x) => x.ruta === '/v1/checkout/sessions')!;
 
-test('Checkout del plan Completo en mensual: precio ops_completo_trabajador_mensual y permanencia de 12 meses', async () => {
+test('Checkout del plan Completo en mensual: precio ops_completo_trabajador_mensual y sin permanencia (D-119)', async () => {
   const { d, llamadas, dbLlamadas } = montar();
   const res = await crearCheckout('tok', { plan: 'completo', modalidad: 'mensual' }, d);
   assert.equal(res.status, 200);
   const s = sesionStripe(llamadas);
   assert.equal(s.cuerpo.get('line_items[0][price]'), 'price_ops_completo_trabajador_mensual');
   assert.equal(s.cuerpo.get('line_items[0][quantity]'), '7');
-  assert.equal((res.cuerpo.pedido as { permanencia_meses: number }).permanencia_meses, 12);
+  assert.equal((res.cuerpo.pedido as { permanencia_meses: number }).permanencia_meses, 0);
   assert.deepEqual(dbLlamadas, ['cliente:cus_NUEVO', `sesion:cs_test_1:completo:mensual:7:${7 * 520}:0`]);
 });
 
@@ -230,7 +230,7 @@ test('Cambiar de plan: reutiliza la línea de trabajadores si no cambia, sustitu
   assert.equal(m.dbLlamadas.some((x) => x.startsWith('evento:') || x.startsWith('sesion:')), false, 'el plan lo cambia el webhook, no esta ruta');
 });
 
-test('Cambiar de plan: la permanencia impide bajar de plan o quitar complementos, y un prepago no se cambia', async () => {
+test('Cambiar de plan con una permanencia vigente (capacidad apagada, D-119) impide bajar de plan o quitar complementos, y un prepago no se cambia', async () => {
   const futuro = new Date(Date.now() + 90 * 86400000).toISOString();
   const ctx = ctxBase({ plan: 'profesional', suscripcion_estado: 'active', suscripcion: susBase({ permanencia_hasta: futuro, complementos: ['api_webhooks'] }) });
   const m = montar({ ctx });
@@ -247,7 +247,25 @@ test('Cambiar de plan: la permanencia impide bajar de plan o quitar complementos
   assert.equal((await cambiarSuscripcion('tok', { plan: 'completo', modalidad: 'trienal' }, montar({ ctx: ctxBase({ suscripcion_estado: 'active', suscripcion: susBase() }) }).d)).cuerpo.error, 'cambio_no_disponible');
 });
 
-test('Cancelar un Completo mensual dentro de sus 12 meses de permanencia programa la baja al terminar esta', async () => {
+test('Sin permanencia (D-119): la administración baja de plan, quita complementos y cancela al final del periodo sin bloqueo ni aviso de permanencia', async () => {
+  // Estado real de toda suscripción: permanencia_hasta es nula.
+  const ctx = ctxBase({ plan: 'completo', suscripcion_estado: 'active', suscripcion: susBase({ plan: 'completo', complementos: ['api_webhooks'], permanencia_hasta: null }) });
+  const items = [{ id: 'si_A', quantity: 7, price: { lookup_key: claveAsiento('completo', 'mensual') } }];
+  const baja = await cambiarSuscripcion('tok', { plan: 'esencial', modalidad: 'mensual', complementos: [] }, montar({ ctx, items }).d);
+  assert.equal(baja.status, 200, 'bajar de plan y quitar complementos no se bloquea');
+  assert.notEqual(baja.cuerpo.error, 'permanencia');
+  const m = montar({ ctx });
+  const cancela = await cancelarSuscripcion('tok', {}, m.d);
+  assert.equal(cancela.status, 200);
+  assert.equal(cancela.cuerpo.por_permanencia, false);
+  const post = m.llamadas.find((l) => l.metodo === 'POST')!;
+  assert.equal(post.cuerpo.get('cancel_at_period_end'), 'true');
+  assert.equal(post.cuerpo.has('cancel_at'), false, 'sin permanencia no se programa una fecha: se cancela al final del periodo');
+  assert.equal(cancela.cuerpo.fin, '2027-02-01T00:00:00.000Z');
+  assert.doesNotMatch(JSON.stringify(cancela.cuerpo), /permanencia hasta|contrato m[ií]nimo/i);
+});
+
+test('Cancelar con una permanencia vigente (capacidad apagada, D-119) programa la baja al terminar esta', async () => {
   const hasta = new Date(Date.now() + 200 * 86400000);
   const m = montar({ ctx: ctxBase({ plan: 'completo', suscripcion_estado: 'active', suscripcion: susBase({ plan: 'completo', permanencia_hasta: hasta.toISOString() }) }) });
   const r = await cancelarSuscripcion('tok', { accion: 'cancelar' }, m.d);
@@ -255,7 +273,7 @@ test('Cancelar un Completo mensual dentro de sus 12 meses de permanencia program
   assert.equal(m.llamadas.find((l) => l.metodo === 'POST')!.cuerpo.get('cancel_at'), String(Math.floor(hasta.getTime() / 1000)));
 });
 
-test('Cancelar: al final del periodo o, si hay permanencia, al terminar esta; y reanudar', async () => {
+test('Cancelar: al final del periodo o, si una suscripción trae permanencia (capacidad apagada, D-119), al terminar esta; y reanudar', async () => {
   const sin = montar({ ctx: ctxBase({ suscripcion_estado: 'active', suscripcion: susBase() }) });
   const r1 = await cancelarSuscripcion('tok', {}, sin.d);
   assert.equal(r1.status, 200);
@@ -275,7 +293,7 @@ test('Cancelar: al final del periodo o, si hay permanencia, al terminar esta; y 
   assert.equal((await cancelarSuscripcion('tok', {}, montar().d)).cuerpo.error, 'sin_suscripcion');
 });
 
-test('Reanudar una baja programada con cancel_at (fin de permanencia): primero cancel_at_period_end=false y, si sigue fijada, cancel_at vacío en otra petición', async () => {
+test('Reanudar una baja programada con cancel_at: primero cancel_at_period_end=false y, si sigue fijada, cancel_at vacío en otra petición', async () => {
   const m = montar({ cancelAtFijado: true, ctx: ctxBase({ suscripcion_estado: 'active', suscripcion: susBase({ cancelar_al_final: true }) }) });
   const r = await cancelarSuscripcion('tok', { reanudar: true }, m.d);
   assert.equal(r.status, 200);

@@ -229,7 +229,8 @@ export async function cambiarSuscripcion(token: string | null, cuerpo: unknown, 
       return r(409, { error: 'cambio_no_disponible', mensaje: 'La modalidad trienal es un pago único: cancele la suscripción al final del periodo y contrátela entonces.' });
     }
 
-    // Durante la permanencia solo se sube de plan o se amplía: no se baja la facturación.
+    // Capacidad apagada (D-119): hoy ninguna modalidad tiene permanencia (permanencia_hasta es siempre nula) y este bloque no actúa.
+    // Si una modalidad volviera a tenerla, durante la permanencia solo se sube de plan o se amplía: no se baja la facturación.
     const ahora = d.ahora?.() ?? Date.now();
     if (sus.permanencia_hasta && Date.parse(sus.permanencia_hasta) > ahora && sus.modalidad === 'mensual') {
       const bajaPlan = (planDe(nuevo.plan)?.orden ?? 0) < (planDe(sus.plan)?.orden ?? 0);
@@ -272,7 +273,8 @@ export async function cambiarSuscripcion(token: string | null, cuerpo: unknown, 
 }
 
 // ---------------------------------------------------------------------------------------------
-// Cancelar al final del periodo (respetando la permanencia) o reanudar
+// Cancelar al final del periodo o reanudar. Sin permanencia (D-119) la baja es siempre al final del periodo; la rama de permanencia
+// queda como capacidad apagada y solo actúa si una suscripción trae permanencia_hasta en el futuro
 // ---------------------------------------------------------------------------------------------
 export async function cancelarSuscripcion(token: string | null, cuerpo: unknown, d: Dependencias): Promise<Respuesta> {
   try {

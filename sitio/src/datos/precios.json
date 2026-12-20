@@ -68,7 +68,7 @@
     "completo": 29
   },
   "modalidades": [
-    { "id": "mensual", "nombre": "Mensual", "texto": "Autogestionada y sin instalación. Contrato mínimo de 6 meses en Esencial y Profesional y de 12 meses en Completo.", "mesesCubiertos": 1, "mesesPagados": 1, "planes": ["esencial", "profesional", "completo"], "permanenciaMeses": { "esencial": 6, "profesional": 6, "completo": 12 }, "instalacionIncluida": [] },
+    { "id": "mensual", "nombre": "Mensual", "texto": "Autogestionada y sin instalación. Sin permanencia: cancelas cuando quieras y la baja se aplica al final del periodo ya pagado.", "mesesCubiertos": 1, "mesesPagados": 1, "planes": ["esencial", "profesional", "completo"], "permanenciaMeses": { "esencial": 0, "profesional": 0, "completo": 0 }, "instalacionIncluida": [] },
     { "id": "anual", "nombre": "Anual prepagada", "texto": "Pagas 10 meses por 12, en una sola factura al año. La instalación guiada va incluida.", "mesesCubiertos": 12, "mesesPagados": 10, "planes": ["esencial", "profesional", "completo"], "permanenciaMeses": { "esencial": 0, "profesional": 0, "completo": 0 }, "instalacionIncluida": ["guiada"] },
     { "id": "trienal", "nombre": "Trienal prepagada", "texto": "25 % de descuento sobre doce meses por tres años, en un único pago. Las instalaciones guiada y completa van incluidas.", "mesesCubiertos": 36, "mesesPagados": 27, "planes": ["esencial", "profesional", "completo"], "permanenciaMeses": { "esencial": 0, "profesional": 0, "completo": 0 }, "instalacionIncluida": ["guiada", "completa"] }
   ],

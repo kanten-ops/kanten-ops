@@ -10,7 +10,7 @@
 // Hay precios periódicos (mensual: mes; anual: año) y de cobro único (la modalidad trienal, que Stripe no
 // puede facturar cada tres años, y los paquetes de instalación).
 // También deja una configuración del portal de cliente (v2: facturas, método de pago y datos del cliente;
-// SIN cancelación, que pasa por OpskrOn para respetar la permanencia), buscándola por metadata.ops_config.
+// SIN cancelación, que pasa por OpskrOn para programar la baja al final del periodo; no hay permanencia, D-119), buscándola por metadata.ops_config.
 //
 // Clave: STRIPE_SECRET_KEY (de la cuenta de cobro del mercado). Se niega a ejecutarse con una clave de
 // producción y se detiene si cualquier respuesta trae livemode: true. STRIPE_API_URL permite apuntar a un
@@ -96,7 +96,7 @@ for (const l of lineas) {
   resultado.precios[l.lookup_key] = { id: precio.id, producto: l.producto, centimos: precio.unit_amount, moneda: precio.currency, intervalo: l.intervalo, fuente: l.fuente };
 }
 
-// Portal de cliente: facturas, método de pago y datos. La cancelación pasa por OpskrOn (permanencia).
+// Portal de cliente: facturas, método de pago y datos. La cancelación pasa por OpskrOn (baja al final del periodo, sin permanencia).
 const configs = await api('GET', '/v1/billing_portal/configurations', { limit: 100 });
 let cfg = (configs.json.data ?? []).find((c) => c.metadata?.ops_config === 'portal_v2' && c.active);
 if (!cfg) {

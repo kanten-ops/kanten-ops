@@ -12,7 +12,7 @@ import 'npm:ws@8.18.3';
 //   POST /checkout   {plan, modalidad, instalacion?, complementos[]}  ->  {url, session_id, pedido}
 //                    (los trabajadores los cuenta la base de datos, no el navegador)
 //   POST /cambiar    {plan, modalidad, complementos[]}  cambia una suscripción vigente (el plan lo aplica el webhook)
-//   POST /cancelar   {reanudar?}  cancela al final del periodo, respetando la permanencia, o la reanuda
+//   POST /cancelar   {reanudar?}  cancela al final del periodo (sin permanencia, D-119) o la reanuda
 //   POST /sincronizar                            ->  deja los asientos de Stripe al día con los trabajadores activos
 //                                                    (falla suavemente: 200 con sincronizado:false y su motivo)
 //   POST /sincronizar-pendientes                 ->  para el planificador; cabecera x-ops-cron con OPS_COBRO_CRON_SECRET

@@ -24,7 +24,7 @@ export interface PlanDatos {
 export interface ModalidadDatos {
   id: string; nombre: string; descripcion: string; pago: 'suscripcion' | 'prepago'; intervalo: 'month' | 'year' | null;
   meses_cubiertos: number; meses_pagados: number; descuento_pct: number | null;
-  /** Meses de contrato mínimo por plan (0: sin permanencia). */
+  /** Meses de permanencia por plan. D-119: es 0 en todas las modalidades; el mecanismo queda como capacidad apagada. */
   permanencia_por_plan: Record<string, number>;
   planes: string[]; instalacion: boolean; factura: string;
   /** Paquetes de instalación que esta modalidad bonifica (dato versionado): se piden igual pero no se cobran. */

@@ -85,7 +85,7 @@ test('crea los productos y precios por trabajador, y repetirlo no duplica nada',
     assert.equal(st.precios.find((p) => p.lookup_key === 'ops_compl_api_webhooks_mensual').unit_amount, 1900);
     assert.equal(st.precios.find((p) => p.lookup_key === 'ops_ajuste_minimo_anual').unit_amount, 1);
     assert.equal(st.configs.length, 1);
-    assert.equal(st.configs[0].cancelar, 'false', 'el portal no cancela: pasa por OpskrOn por la permanencia');
+    assert.equal(st.configs[0].cancelar, 'false', 'el portal no cancela: la baja pasa por OpskrOn, que la programa al final del periodo');
     const antes = st.precios.length;
     const b = JSON.parse((await correr(st)).stdout);
     assert.deepEqual(b.acciones, [], 'la segunda ejecución no hace nada');

@@ -293,7 +293,6 @@ export default async function Precios({ params }: P) {
               porTrabajadorSufijo: t.porTrabajadorSufijo,
               unico: t.unico,
               ajuste: t.ajuste,
-              permanencia: t.permanencia,
               incluida: t.incluida,
               pagos: t.pagos,
               periodos: t.periodos,

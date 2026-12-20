@@ -53,7 +53,7 @@ test("el detector de términos vigilados encuentra lo prohibido y no da falsos p
 test("precios aprobados: tres planes por trabajador, mínimos, modalidades, instalación y complementos", async () => {
   const datos = JSON.parse(readFileSync(join(SITIO, "src/datos/precios.json"), "utf8"));
   assert.match(datos.aviso, /Precios por trabajador activo y mes/);
-  assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").permanenciaMeses, { esencial: 6, profesional: 6, completo: 12 });
+  assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").permanenciaMeses, { esencial: 0, profesional: 0, completo: 0 }, "D-119: sin permanencia");
   assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").planes, ["esencial", "profesional", "completo"]);
   assert.match(datos.iva, /sin IVA/);
   assert.deepEqual(datos.planes.map((p) => p.id), ["gratis", "esencial", "profesional", "completo"]);
@@ -86,9 +86,9 @@ test("precios aprobados: tres planes por trabajador, mínimos, modalidades, inst
   assert.deepEqual(calcular(datos, "completo", "trienal", 50, [], "completa").instalacionIncluida, { id: "completa", valor: 399 });
   assert.deepEqual(datos.modalidades.map((m) => [m.id, m.instalacionIncluida]), [["mensual", []], ["anual", ["guiada"]], ["trienal", ["guiada", "completa"]]]);
   assert.equal(calcular(datos, "profesional", "mensual", 35, [], "guiada").instalacion, 0, "la mensual no incluye instalación");
-  // Completo también se vende en mensual, con permanencia de 12 meses (6 en Esencial y Profesional).
+  // Completo también se vende en mensual, sin permanencia (D-119).
   assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").planes, ["esencial", "profesional", "completo"]);
-  assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").permanenciaMeses, { esencial: 6, profesional: 6, completo: 12 });
+  assert.deepEqual(datos.modalidades.find((m) => m.id === "mensual").permanenciaMeses, { esencial: 0, profesional: 0, completo: 0 });
   assert.equal(calcular(datos, "completo", "mensual", 10, []).total, 52);
   assert.equal(calcular(datos, "completo", "mensual", 2, []).total, 29);
 });
@@ -166,7 +166,8 @@ test("los textos legales llevan versión y fecha, y los datos del titular pendie
   assert.equal(pendiente(""), true);
   assert.equal(pendiente("Por completar"), true);
   assert.equal(pendiente("B00000000"), false);
-  assert.match(JSON.stringify(LEGAL.terminos), /6 meses en los planes Esencial y Profesional y de 12 meses en el plan Completo/);
+  assert.match(JSON.stringify(LEGAL.terminos), /Ninguna modalidad de la suscripción tiene permanencia/);
+  assert.doesNotMatch(JSON.stringify(LEGAL.terminos), /6 meses en los planes Esencial y Profesional|12 meses en el plan Completo/);
 });
 
 // El propietario ordenó publicar el sitio (16-12-2026), de modo que vercel.json despliega ya el modo

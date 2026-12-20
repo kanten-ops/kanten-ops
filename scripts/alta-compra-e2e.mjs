@@ -238,8 +238,8 @@ try {
   ok(r.status === 409 && r.j.error === 'ya_hay_suscripcion', 'con suscripción vigente no se abre otro Checkout (409)');
 
   // Cambio de plan con prorrateo.
-  r = await http('POST', '/cobro/cambiar', { token: 'T-ANA', cuerpo: { plan: 'esencial', modalidad: 'mensual', complementos: [] } });
-  ok(r.status === 409 && r.j.error === 'permanencia', 'durante la permanencia no se baja de plan (409)');
+  // D-119: ninguna modalidad tiene permanencia, así que la suscripción no guarda fecha de permanencia y nada bloquea bajar de plan.
+  ok((await q(`select permanencia_hasta is null from cobro.suscripcion where tenant_id = '${tenantAna}'`)) === 't', 'la suscripción mensual de Ana no tiene permanencia');
   r = await http('POST', '/cobro/cambiar', { token: 'T-ANA', cuerpo: { plan: 'completo', modalidad: 'mensual', complementos: ['api_webhooks'] } });
   ok(r.status === 200, 'subir a Completo es posible y Stripe lo acepta', JSON.stringify(r));
   const sub2 = await stripe.get(`/v1/subscriptions/${subId}`);
@@ -272,7 +272,7 @@ try {
 
   // Cancelación y vuelta a Gratis.
   r = await http('POST', '/cobro/cancelar', { token: 'T-ANA', cuerpo: {} });
-  ok(r.status === 200, 'Ana programa la baja (respetando la permanencia)', JSON.stringify(r));
+  ok(r.status === 200 && r.j.por_permanencia === false, 'Ana programa la baja al final del periodo, sin permanencia', JSON.stringify(r));
   await del(`/v1/subscriptions/${subId}`);
   const sub4 = await stripe.get(`/v1/subscriptions/${subId}`);
   ok(sub4.status === 'canceled', 'Stripe cancela la suscripción de prueba');

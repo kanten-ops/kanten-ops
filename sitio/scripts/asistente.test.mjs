@@ -42,7 +42,8 @@ test("equipo de 12 personas que quiere cuadrantes: plan Profesional con el cálc
   assert.match(t, /plan Profesional/);
   assert.ok(t.includes(eur(mensual.total)), `debería incluir ${eur(mensual.total)}: ${t}`);
   assert.ok(t.includes(eur(anual.porMes)), `debería incluir ${eur(anual.porMes)}`);
-  assert.match(t, /contrato mínimo de 6 meses/);
+  assert.doesNotMatch(t, /contrato mínimo|permanencia de \d+/, "D-119: el pago mensual no lleva permanencia");
+  assert.match(t, /no tiene permanencia/);
   assert.match(t, /sin IVA/);
   assert.ok(s.chips.some((c) => c.href === "/es/demo/"));
 });

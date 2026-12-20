@@ -45,11 +45,14 @@ select is((select string_agg(referencia || '=' || importe_centimos, ',' order by
 select is((select string_agg(concepto || ':' || referencia || '=' || importe_centimos, ',' order by concepto, referencia) from cobro.precio where concepto like 'instalacion%'),
   'instalacion_base:completa=39900,instalacion_base:guiada=14900,instalacion_extra:guiada=200', 'instalación: guiada 149 € (+2 € por adicional) y completa 399 €');
 select is((select string_agg(id || ':' || meses_cubiertos || '/' || meses_pagados || '/' || permanencia_meses, ',' order by meses_cubiertos) from cobro.modalidad),
-  'mensual:1/1/6,anual:12/10/0,trienal:36/27/0', 'modalidades: mensual con 6 meses de permanencia, anual 10 por 12, trienal 27 por 36');
+  'mensual:1/1/0,anual:12/10/0,trienal:36/27/0', 'modalidades (D-119): mensual sin permanencia, anual 10 por 12, trienal 27 por 36');
 select is((select 36 * (1 - descuento_pct / 100) = meses_pagados from cobro.modalidad where id = 'trienal'), true, 'el 25 % de la trienal cuadra con los meses pagados');
-select is((select string_agg(plan || ':' || permanencia_meses, ',' order by plan) from cobro.modalidad_plan where modalidad = 'mensual'), 'completo:12,esencial:6,profesional:6',
-  'la mensual existe en los tres planes: permanencia de 6 meses en Esencial y Profesional y de 12 en Completo');
-select is((select sum(permanencia_meses) from cobro.modalidad_plan where modalidad <> 'mensual'), 0::bigint, 'anual y trienal no tienen permanencia');
+select is((select string_agg(plan || ':' || permanencia_meses, ',' order by plan) from cobro.modalidad_plan where modalidad = 'mensual'), 'completo:0,esencial:0,profesional:0',
+  'la mensual existe en los tres planes y ninguno tiene permanencia (D-119)');
+select is((select sum(permanencia_meses) from cobro.modalidad_plan), 0::bigint, 'ninguna modalidad de la suscripción tiene permanencia (D-119): para reactivarla hay que cambiar esta prueba a propósito');
+select is((select sum(permanencia_meses) from cobro.modalidad), 0::bigint, 'la columna obsoleta de modalidad tampoco la contradice');
+select is((select count(*) from cobro.suscripcion where permanencia_hasta is not null), 0::bigint, 'ninguna suscripción guarda una fecha de permanencia');
+select is((select descripcion !~* 'contrato m[ií]nimo|permanencia de [0-9]' from cobro.modalidad where id = 'mensual'), true, 'y el texto de la modalidad mensual no habla de contrato mínimo');
 select is((select string_agg(modalidad || ':' || paquete, ',' order by modalidad, paquete) from cobro.modalidad_instalacion_incluida), 'anual:guiada,trienal:completa,trienal:guiada',
   'la instalación va incluida con el pago anual (guiada) y con el trienal (guiada y completa): un dato por modalidad');
 select is((select count(*) from cobro.modalidad_instalacion_incluida where modalidad = 'mensual'), 0::bigint, 'la mensual no bonifica ninguna instalación');
@@ -260,7 +263,7 @@ select alike(tests.pp_intento($$select * from cobro.plan$$), '42501:%', 'ni la l
 reset role;
 
 -- ---------------------------------------------------------------------------------------------
--- 8. Baja programada con cancel_at (fin de permanencia): la suscripción la refleja
+-- 8. Baja programada con cancel_at: la suscripción la refleja
 -- ---------------------------------------------------------------------------------------------
 create function tests.pp_sub_cancel(p_id text, p_creado bigint, p_al_final boolean, p_cancela bigint) returns jsonb language sql immutable as $$
   select jsonb_build_object('id', p_id, 'tipo', 'customer.subscription.updated', 'creado', p_creado, 'livemode', false, 'customer', 'cus_PRUEBAAAA',

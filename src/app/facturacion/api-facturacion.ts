@@ -16,8 +16,9 @@ export interface SuscripcionEstado {
   periodo_inicio: string | null;
   periodo_fin: string | null;
   cancelar_al_final: boolean;
-  /** Baja programada a una fecha (cancel_at), por ejemplo el fin de la permanencia. */
+  /** Baja programada a una fecha (cancel_at) de Stripe; nula si la baja es al final del periodo. */
   cancela_en?: string | null;
+  /** Capacidad apagada (D-119): hoy es siempre nula porque ninguna modalidad tiene permanencia. */
   permanencia_hasta: string | null;
 }
 

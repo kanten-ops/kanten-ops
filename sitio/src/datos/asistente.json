@@ -51,8 +51,7 @@
       { "id": "activos", "texto": "Activos y rentabilidad", "nivel": "completo" }
     ],
     "recomGratis": "Para unas {n} personas y un centro, el plan Gratis te cubre: hasta {gratisMax} trabajadores, {gratisCentros} centro y las funciones del plan Esencial, sin tarjeta y sin fecha de caducidad. Cuando crezcas, el plan Esencial cuesta {esencial} por trabajador y mes, con un mínimo de {minEsencial} al mes, sin IVA.",
-    "recomPago": "Para unas {n} personas te encaja el plan {plan}. Con pago mensual salen unos {total} al mes ({porTrabajador} por trabajador), sin IVA. Con pago anual pagas {pagados} meses de {cubiertos}: unos {anualMes} al mes. {permanencia}",
-    "permanencia": "El pago mensual tiene un contrato mínimo de {meses} meses.",
+    "recomPago": "Para unas {n} personas te encaja el plan {plan}. Con pago mensual salen unos {total} al mes ({porTrabajador} por trabajador), sin IVA. Con pago anual pagas {pagados} meses de {cubiertos}: unos {anualMes} al mes. El pago mensual no tiene permanencia.",
     "notaRecom": "Es una estimación con los precios de la web. No incluye hardware, complementos ni instalación guiada. Si tu caso es especial, lo estudia una persona."
   },
   "respuestas": {

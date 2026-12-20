@@ -209,6 +209,9 @@ function PlanActual({ estado, suscripcion, alCambiar }: { estado: EstadoCobro; s
           <span className="pequeno suave">{T.portalAyuda}</span>
         </div>
       ) : null}
+      {suscripcion && suscripcion.origen === "suscripcion" && ACTIVA.includes(suscripcion.estado) && !(suscripcion.permanencia_hasta && Date.parse(suscripcion.permanencia_hasta) > ahora) ? (
+        <p className="pequeno suave" data-testid="sin-permanencia">{T.sinPermanencia}</p>
+      ) : null}
     </section>
   );
 }

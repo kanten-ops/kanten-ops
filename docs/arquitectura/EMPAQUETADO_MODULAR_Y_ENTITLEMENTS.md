@@ -41,7 +41,7 @@ Es decir, "mismo motor, distinta llave" ya existe en lo esencial.
 
 **Facturación (resuelto, D-118).** El propietario decidió que OpskrOn no emite facturas. La gestoría básica queda como borradores y exportación a un programa de facturación conforme. Así OpskrOn no es productor de un sistema informático de facturación.
 
-**Permanencias.** La directiva pide no forzar permanencias artificiales. Hoy el sitio muestra 6 y 12 meses y un prepago trienal, que pueden chocar con el Reglamento de Datos desde el 12-1-2027 (pendiente 87). Las permanencias ya viven como configuración declarativa (`cobro.modalidad_plan.permanencia_meses`), de modo que se pueden poner a cero sin tocar código.
+**Permanencias.** La directiva pide no forzar permanencias artificiales. El sitio mostraba 6 y 12 meses, que podían chocar con el Reglamento de Datos desde el 12-1-2027 (pendiente 87). D-119 las pone a cero: las permanencias viven como configuración declarativa (`cobro.modalidad_plan.permanencia_meses`) y la migración `20270138000100` las deja en 0 sin tocar el código, que conserva el mecanismo como capacidad apagada. Los prepagos anual y trienal se conservan como forma de pago con descuento.
 
 ## 5. Verificación real exigida por la directiva
 

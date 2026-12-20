@@ -475,8 +475,8 @@ try {
   if (!/Completo/.test(await resumen.locator(".pr-resumen-plan b").innerText())) fallo("marcar un módulo Completo no sube el plan a Completo");
   if ((await resumen.locator(".pr-resumen-total b").innerText()) === totalAntes) fallo("el precio no cambia al añadir módulos");
   if (!(await pp.getByRole("heading", { name: "Informe de rentabilidad" }).isVisible()) || !(await pp.locator(".inf").isVisible())) fallo("con rentabilidad debe verse el informe");
-  const hrefActivar = (await resumen.getByRole("link", { name: /Activar este plan/ }).getAttribute("href")) ?? "";
-  if (!/^https:\/\/app\.opskron\.com\/alta\?plan=completo&modalidad=mensual&trabajadores=\d+&sedes=\d+&modulos=.*rentabilidad/.test(hrefActivar)) fallo(`el enlace «Activar este plan» no lleva plan y módulos: ${hrefActivar}`);
+  const hrefActivar = (await resumen.getByRole("link", { name: /Probar la demo/ }).getAttribute("href")) ?? "";
+  if (!/^https:\/\/app\.opskron\.com\/alta\?plan=completo&modalidad=mensual&trabajadores=\d+&sedes=\d+&modulos=.*rentabilidad/.test(hrefActivar)) fallo(`el enlace «Probar la demo» no lleva plan y módulos: ${hrefActivar}`);
   if (!/\/es\/demo\/$/.test((await resumen.getByRole("link", { name: "Hablar con una persona" }).getAttribute("href")) ?? "")) fallo("«Hablar con una persona» no lleva a /es/demo/");
   // Informe: pasar el cursor por un cliente cambia la lectura.
   const lecturaAntes = await pp.locator(".inf-lectura b").innerText();

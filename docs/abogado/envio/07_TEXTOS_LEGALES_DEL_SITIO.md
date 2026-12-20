@@ -1,5 +1,7 @@
 # Textos legales publicados en el sitio opskron.com (extracto de lectura)
 
+> Actualización del 20-12-2026 (D-119): los tres párrafos de los Términos sobre permanencia, cambios de precio y terminación reflejan ya el texto sin permanencia de `sitio/src/lib/legal.ts`. La pregunta para el abogado sobre la cláusula de salida es la N104 de `docs/abogado/PREGUNTAS_NUEVAS.md`. El zip del paquete conserva el extracto anterior y hay que regenerarlo antes de enviarlo.
+
 Extracto generado el 19-12-2026 a partir de `sitio/src/lib/legal.ts` con los datos de `sitio/src/datos/entidad.json`, tal como los ve hoy una persona visitante. Los campos del titular que están vacíos (denominación social, identificación fiscal, domicilio, datos registrales, representante, correo de contacto, correo de privacidad y ley aplicable) no aparecen en la página porque la sociedad no está constituida. No es un texto aprobado por ningún abogado. Las marcas V, R y NV son las que lleva cada fuente en el propio texto. No hay página publicada de contrato de encargo: el contrato es la plantilla 03 del pack RGPD.
 
 Datos del titular hoy: {"razonSocial":"","nombreComercial":"OpskrOn","idFiscal":"","domicilio":"","registro":"","correoContacto":"","correoPrivacidad":"","representante":"","leyAplicable":"","proveedorAlojamiento":"Vercel Inc.","fechaVersionLegal":"17 de diciembre de 2026"}
@@ -209,13 +211,13 @@ Los precios son por trabajador activo y mes, sin IVA, y se muestran en la págin
 
 El plan Gratis admite hasta 5 trabajadores activos y 1 centro. Las fotos de fichaje se conservan 90 días.
 
-La modalidad mensual tiene una permanencia de 6 meses en los planes Esencial y Profesional y de 12 meses en el plan Completo. La modalidad anual se paga por adelantado y equivale a diez meses de cada doce. La trienal se paga en un único pago con un 25 % de descuento sobre doce meses.
+Ninguna modalidad de la suscripción tiene permanencia. La modalidad mensual se paga cada mes. La modalidad anual se paga por adelantado y equivale a diez meses de cada doce. La trienal se paga en un único pago con un 25 % de descuento sobre doce meses. El pago anual y el trienal son formas de pago con descuento, no una permanencia.
 
 Cada plan tiene una facturación mínima mensual. Los complementos se contratan aparte, a los precios vigentes en el momento de contratarlos. La instalación guiada va incluida con la modalidad anual, y las instalaciones guiada y completa van incluidas con la trienal; en la modalidad mensual no hay instalación de pago. Las instalaciones que no estén incluidas se contratan aparte a los precios vigentes.
 
 ### Cambios de precios
 
-Podemos cambiar los precios y los planes. Los cambios no afectan al periodo ya pagado ni a la permanencia en curso, y se avisan con antelación razonable antes de la siguiente renovación.
+Podemos cambiar los precios y los planes. Los cambios no afectan al periodo ya pagado y se avisan con antelación razonable antes de la siguiente renovación.
 
 ### Datos de la empresa cliente
 
@@ -233,7 +235,7 @@ En la medida que permita la ley, no respondemos de daños indirectos ni de las d
 
 ### Terminación
 
-La empresa puede dejar de usar la aplicación en cualquier momento, respetando la permanencia y los pagos ya hechos. Podemos suspender una cuenta que incumpla estos términos o que ponga en riesgo la seguridad de otras.
+La empresa puede dejar de usar la aplicación en cualquier momento, sin permanencia y sin costes de salida, con el preaviso que fije el contrato, que nunca será superior a dos meses. Podemos suspender una cuenta que incumpla estos términos o que ponga en riesgo la seguridad de otras.
 
 ### Cambios en estos términos y aceptación
 

@@ -183,8 +183,8 @@ select is(tests.cb_activo('c', 'placas_nfc') or tests.cb_activo('c', 'rondas'), 
 select is((select plan || '/' || modalidad || '/' || trabajadores || '/' || estado from cobro.suscripcion where tenant_id = tests.id('tenant-c')),
   'profesional/mensual/3/active', 'la suscripción local queda con plan, modalidad, trabajadores y estado');
 select is((select plan || '/' || fuente from cobro.plan_tenant where tenant_id = tests.id('tenant-c')), 'profesional/suscripcion', 'y el plan de la empresa cambia');
-select is((select permanencia_hasta is not null and permanencia_hasta > periodo_inicio + interval '170 days' from cobro.suscripcion where tenant_id = tests.id('tenant-c')),
-  true, 'la modalidad mensual fija una permanencia de 6 meses');
+select is((select permanencia_hasta is null from cobro.suscripcion where tenant_id = tests.id('tenant-c')),
+  true, 'la modalidad mensual no fija permanencia (D-119: ninguna modalidad la tiene)');
 select is(tests.cb_activo('a', 'cuadrantes') and tests.cb_activo('b', 'placas_nfc'), true, 'A y B siguen con lo suyo');
 
 create function tests.cb_huella(p text) returns text language sql stable security definer as $$
@@ -284,6 +284,7 @@ select is((tests.cb_evento(tests.cb_sub('evt_C10', 'customer.subscription.create
   'aplicado', 'tras cancelar, una suscripción nueva sí sustituye a la vieja');
 select is((select stripe_subscription_id from cobro.suscripcion where tenant_id = tests.id('tenant-c')), 'sub_CCC2', 'y pasa a ser la vigente');
 select is(tests.cb_activo('c', 'ausencias'), true, 'con sus módulos');
+select is((select permanencia_hasta is null from cobro.suscripcion where tenant_id = tests.id('tenant-c')), true, 'la suscripción mensual nueva tampoco tiene permanencia (D-119)');
 
 -- Aislamiento: nada de lo anterior tocó a A ni a B.
 select is(tests.cb_huella('b'), (select v from tests.cb where n = 'huella_b'), 'la suscripción, plan, módulos y auditoría de B no cambiaron');
@@ -313,6 +314,16 @@ select ok((select count(*) from ledger.auditoria_admin where tenant_id = tests.i
 select is((ledger.verificar_auditoria(tests.id('tenant-a'))) ->> 'ok', 'true', 'la cadena de auditoría de A verifica');
 select is((ledger.verificar_auditoria(tests.id('tenant-b'))) ->> 'ok', 'true', 'la de B');
 select is((ledger.verificar_auditoria(tests.id('tenant-c'))) ->> 'ok', 'true', 'y la de C');
+
+-- Capacidad apagada (D-119): la permanencia sigue siendo un dato configurable por plan y modalidad. Con un valor mayor que cero el
+-- mecanismo la fija; con 0 (el estado real) no. Todo dentro de esta transacción, que se revierte.
+update cobro.modalidad_plan set permanencia_meses = 6 where modalidad = 'mensual' and plan = 'profesional';
+select is((tests.cb_evento(tests.cb_sub('evt_C11', 'customer.subscription.updated', 1800000800, 'cus_PRUEBACCC', 'sub_CCC2', 'active', 'profesional', '{}', 2))) ->> 'resultado',
+  'aplicado', 'con la capacidad de permanencia encendida en la configuración, el evento se aplica');
+select is((select permanencia_hasta is not null and permanencia_hasta > periodo_inicio + interval '170 days' from cobro.suscripcion where tenant_id = tests.id('tenant-c')),
+  true, 'y el mecanismo fija la permanencia de 6 meses (capacidad apagada, no borrada)');
+update cobro.modalidad_plan set permanencia_meses = 0 where modalidad = 'mensual' and plan = 'profesional';
+select is((select sum(permanencia_meses) from cobro.modalidad_plan), 0::bigint, 'con la configuración devuelta a 0, ninguna modalidad tiene permanencia');
 
 select * from finish();
 rollback;

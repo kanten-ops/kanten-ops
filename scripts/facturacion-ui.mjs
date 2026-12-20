@@ -66,7 +66,7 @@ const base = {
 const profesional = {
   ...base, plan: 'profesional', plan_fuente: 'suscripcion', modalidad: 'mensual', trabajadores_activos: 7, centros: 3, tope_trabajadores: null, max_centros: null, tiene_cliente: true,
   modulos_activos: ['asistente_ia', 'ausencias', 'base_conocimiento', 'cuadrantes', 'metodos_fichaje'],
-  suscripcion: { estado: 'active', plan: 'profesional', modalidad: 'mensual', origen: 'suscripcion', trabajadores: 7, complementos: [], modulos: ['ausencias', 'cuadrantes'], total_mensual_centimos: 2900, moneda: 'eur', periodo_inicio: '2026-12-17T00:00:00Z', periodo_fin: '2027-01-17T00:00:00Z', cancelar_al_final: false, permanencia_hasta: '2027-06-17T00:00:00Z' },
+  suscripcion: { estado: 'active', plan: 'profesional', modalidad: 'mensual', origen: 'suscripcion', trabajadores: 7, complementos: [], modulos: ['ausencias', 'cuadrantes'], total_mensual_centimos: 2900, moneda: 'eur', periodo_inicio: '2026-12-17T00:00:00Z', periodo_fin: '2027-01-17T00:00:00Z', cancelar_al_final: false, permanencia_hasta: null },
 };
 const euros = (t) => t.replace(/\s/g, '').replace(' ', '');
 
@@ -84,15 +84,16 @@ try {
     await pagina.locator('input[name=modalidad][value=mensual]').check();
     const total = () => pagina.getByTestId('total').innerText();
     ok(euros(await total()) === '29,00€', `con 5 trabajadores en Profesional mensual se aplica la mínima de 29 € (${await total()})`);
-    ok(/Contrato mínimo de 6 meses/.test(await pagina.getByTestId('permanencia-plan').innerText()), 'Profesional mensual avisa de 6 meses de permanencia');
+    ok((await pagina.getByTestId('permanencia-plan').count()) === 0, 'Profesional mensual no avisa de permanencia (D-119: no hay permanencia)');
     await pagina.locator('input[name=modalidad][value=anual]').check();
     ok(euros(await total()) === '290,00€', `anual: 10 meses por 12, mínimo 290 € (${await total()})`);
     ok((await pagina.getByTestId('permanencia-plan').count()) === 0, 'la anual no lleva permanencia');
+    ok((await pagina.getByText(/contrato mínimo/i).count()) === 0, 'la pantalla de pedido no habla de contrato mínimo');
     await pagina.locator('input[name=plan][value=completo]').check();
     ok((await pagina.locator('input[name=modalidad][value=mensual]').count()) === 1, 'Completo ya ofrece la modalidad mensual');
     await pagina.locator('input[name=modalidad][value=mensual]').check();
     ok(euros(await total()) === '29,00€', `Completo mensual con 5 trabajadores: 5 × 5,20 € = 26 € sube al mínimo de 29 € (${await total()})`);
-    ok(/Contrato mínimo de 12 meses/.test(await pagina.getByTestId('permanencia-plan').innerText()), 'Completo mensual avisa de 12 meses de permanencia');
+    ok((await pagina.getByTestId('permanencia-plan').count()) === 0, 'Completo mensual tampoco avisa de permanencia (D-119)');
     await pagina.locator('input[name=modalidad][value=anual]').check();
     ok(euros(await total()) === '290,00€', `Completo anual con 5 trabajadores: 5 × 52 € = 260 € por debajo del mínimo (${await total()})`);
     await pagina.locator('input[name=modalidad][value=trienal]').check();
@@ -146,7 +147,9 @@ try {
     ok((await pagina.getByTestId('estado').innerText()) === 'Activa' && (await pagina.getByTestId('plan-actual').innerText()) === 'Profesional', 'el plan actual muestra Profesional y su estado');
     ok(/7/.test(await pagina.getByTestId('m-trabajadores').innerText()) && !/7 de \d/.test(await pagina.getByTestId('m-trabajadores').innerText()), 'los trabajadores activos (7) sin tope');
     ok(euros(await pagina.getByTestId('proxima-factura').innerText()) === '29,00€', `la próxima factura estimada es la mínima de 29 € (7 × 3,20 € = 22,40 €): ${await pagina.getByTestId('proxima-factura').innerText()}`);
-    ok((await pagina.getByText('Permanencia hasta').count()) === 1, 'muestra la permanencia de la modalidad mensual');
+    ok((await pagina.getByText('Permanencia hasta').count()) === 0, 'la suscripción mensual no muestra permanencia');
+    ok(/Sin permanencia/.test(await pagina.getByTestId('sin-permanencia').innerText()), 'y dice que no hay permanencia');
+    ok((await pagina.getByRole('button', { name: 'Cancelar al final del periodo' }).isEnabled()), 'la persona administradora puede cancelar al final del periodo sin bloqueo');
     ok((await pagina.getByLabel(/^Instalación/).count()) === 0, 'cambiar de plan no ofrece instalación');
     await pagina.screenshot({ path: `${SALIDA}/3-suscripcion-escritorio.png`, fullPage: true });
     await pagina.locator('input[name=plan][value=completo]').check();
@@ -190,14 +193,14 @@ try {
     await pagina.screenshot({ path: `${SALIDA}/3d-prepago-escritorio.png`, fullPage: true });
     await ctx.close();
   }
-  // 3e. Baja programada con cancel_at (fin de la permanencia): la pantalla la refleja con su fecha y ofrece reanudar.
+  // 3e. Baja programada con cancel_at: la pantalla la refleja con su fecha y ofrece reanudar.
   {
     const programada = { ...profesional, suscripcion: { ...profesional.suscripcion, cancelar_al_final: true, cancela_en: '2027-06-17T00:00:00Z' } };
     const { ctx, pagina } = await preparar(browser, { estado: programada });
     await pagina.goto(`${APP}/facturacion`);
     await pagina.getByTestId('cancelacion-programada').waitFor({ timeout: 60000 });
     const t = await pagina.getByTestId('cancelacion-programada').innerText();
-    ok(/Cancelación programada el/.test(t) && /2027/.test(t) && /permanencia/.test(t), `la cancelación programada por permanencia se ve con su fecha: ${t.slice(0, 80)}`);
+    ok(/Cancelación programada el/.test(t) && /2027/.test(t) && !/permanencia/.test(t), `la cancelación programada se ve con su fecha y sin hablar de permanencia: ${t.slice(0, 80)}`);
     ok((await pagina.getByRole('button', { name: 'Mantener la suscripción' }).count()) === 1, 'y se ofrece reanudar');
     await pagina.screenshot({ path: `${SALIDA}/3e-cancelacion-programada.png`, fullPage: true });
     await ctx.close();

@@ -246,8 +246,8 @@ try {
   const sub2 = await stripe.get(`/v1/subscriptions/${subId}`);
   ok(sub2.items.data.find((i) => i.price.lookup_key === claveAsiento('profesional', 'mensual')).quantity === 7, 'Stripe tiene 7 asientos');
   ok((await q(`select pendiente from cobro.cola_asientos where tenant_id = '${TENANT}'`)) === 'f', 'y la cola queda al día');
-  r = await http(URL_C, 'POST', '/cobro/cambiar', { token: 'TOKEN-ADMIN', cuerpo: { plan: 'esencial', modalidad: 'mensual', complementos: [] } });
-  ok(r.status === 409 && r.j.error === 'permanencia', 'en los primeros 6 meses no se baja de plan ni se quitan complementos', JSON.stringify(r));
+  // D-119: ninguna modalidad tiene permanencia, así que la suscripción no guarda fecha de permanencia y nada bloquea bajar de plan.
+  ok((await q(`select permanencia_hasta is null from cobro.suscripcion where tenant_id = '${TENANT}'`)) === 't', 'la suscripción mensual no tiene permanencia');
   r = await http(URL_C, 'POST', '/cobro/cambiar', { token: 'TOKEN-ADMIN', cuerpo: { plan: 'completo', modalidad: 'anual', complementos: ['api_webhooks'] } });
   ok(r.status === 200, 'subir a Completo anual es posible y Stripe lo acepta', JSON.stringify(r));
   const sub3 = await stripe.get(`/v1/subscriptions/${subId}`);

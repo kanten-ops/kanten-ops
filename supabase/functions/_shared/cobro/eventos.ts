@@ -24,7 +24,7 @@ export interface EventoAplicable {
     periodo_inicio: number | null;
     periodo_fin: number | null;
     cancelar_al_final: boolean;
-    /** cancel_at de Stripe (segundos Unix): baja programada a una fecha, por ejemplo el fin de la permanencia. */
+    /** cancel_at de Stripe (segundos Unix): baja programada a una fecha fija. */
     cancela_en: number | null;
     asientos_item_id: string | null;
     /** Suscripción del modelo anterior (precios por centro): no se aplica. */
