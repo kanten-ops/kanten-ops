@@ -35,11 +35,11 @@ Es decir, "mismo motor, distinta llave" ya existe en lo esencial.
 | A | Capa de resolución: puntos 1 a 5 y 8 (migración, funciones de plataforma, lectura para el cliente y pruebas) | En construcción por un agente, sin aplicar al ensayo hasta verificarla |
 | B | Contratos de eventos entre módulos y copia del derecho de uso (punto 6) | Siguiente, tras A |
 | C | Módulo de productos y almacenes (stock por ubicación, lotes, mermas, movimientos idempotentes) | Autorizado por la directiva; empieza tras A y B, con nota de descubrimiento previa |
-| D | Gestoría básica y facturación | **Detenido: necesita decisión del propietario** (sección 4) |
+| D | Gestoría básica sin emisión de facturas (D-118): conceptos facturables, borradores, albaranes internos, exportación y registro de referencias de facturas externas | Autorizado; empieza tras A, B y C |
 
-## 4. Dos puntos que chocan con decisiones o normas vigentes
+## 4. Dos puntos que chocaban con decisiones o normas vigentes
 
-**Facturación.** El repositorio decidió no construir VERI*FACTU porque OpskrOn no emite las facturas de sus clientes (elemento B05 de `REQUISITOS_DE_ENTRADA_Y_DEFINICION_DE_TERMINADO.md`). La directiva incluye presupuestos y facturas emitidas dentro de la gestoría básica. Emitir facturas convierte a OpskrOn en productor de un sistema informático de facturación, con las obligaciones de esa condición (R, no leído en el texto del reglamento: declaración responsable, registros inalterables, QR y envío, con fechas del 6-10-2028 según el repositorio). Opciones: (a) borradores y exportación a un programa de facturación conforme, sin emitir (lo que ya hace el conector de gestoría y el cierre de nómina); (b) emisión propia, que exige antes la opinión del abogado. La capa de resolución no depende de esta decisión.
+**Facturación (resuelto, D-118).** El propietario decidió que OpskrOn no emite facturas. La gestoría básica queda como borradores y exportación a un programa de facturación conforme. Así OpskrOn no es productor de un sistema informático de facturación.
 
 **Permanencias.** La directiva pide no forzar permanencias artificiales. Hoy el sitio muestra 6 y 12 meses y un prepago trienal, que pueden chocar con el Reglamento de Datos desde el 12-1-2027 (pendiente 87). Las permanencias ya viven como configuración declarativa (`cobro.modalidad_plan.permanencia_meses`), de modo que se pueden poner a cero sin tocar código.
 

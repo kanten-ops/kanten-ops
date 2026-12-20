@@ -4,7 +4,7 @@ Fecha: 20-12-2026. Origen: el propietario aportó un diseño de contratos de eve
 
 ## 1. Qué se adopta tal cual
 
-La cabecera común (identificador, versión del esquema, clave de idempotencia, cliente, sede, reloj monotónico del cliente, hora del servidor, actor y copia del derecho de uso); los cuatro tipos (`nfc.verification.recorded`, `ops.task.consumables_requested`, `ops.billable_line.proposed`, `billing.invoice.issued`) con `additionalProperties: false`; la unicidad por cliente y clave de idempotencia con inserción atómica `on conflict do nothing`; la comparación del hash del contenido en los reintentos con tres resultados (`inserted`, `duplicate_idempotent`, `conflict_payload_mismatch`); y el estado de consumo (`received`, `processed`, `skipped_entitlement`, `failed`).
+La cabecera común (identificador, versión del esquema, clave de idempotencia, cliente, sede, reloj monotónico del cliente, hora del servidor, actor y copia del derecho de uso); los tipos `nfc.verification.recorded`, `ops.task.consumables_requested` y `ops.billable_line.proposed` (`billing.invoice.issued` se retira por D-118) con `additionalProperties: false`; la unicidad por cliente y clave de idempotencia con inserción atómica `on conflict do nothing`; la comparación del hash del contenido en los reintentos con tres resultados (`inserted`, `duplicate_idempotent`, `conflict_payload_mismatch`); y el estado de consumo (`received`, `processed`, `skipped_entitlement`, `failed`).
 
 ## 2. Qué se cambia y por qué
 
@@ -17,7 +17,7 @@ La cabecera común (identificador, versión del esquema, clave de idempotencia, 
 | Identificadores `text` (`item_id`, `location_id`, `point_id`) | `uuid` | Coherencia con el resto del esquema. |
 | Conflicto de contenido | Se devuelve 409 y se registra con `ledger.registrar_auditoria` | La clave repetida con otro contenido es un fallo de la cola o una manipulación. |
 | Zod, JSON Schema y SQL como tres definiciones | **Una fuente**: el JSON Schema. Se valida con Ajv, que ya es dependencia (MIT, v8). No se añade Zod. Una prueba de conformidad pasa los mismos ejemplos por el esquema y por la comprobación de SQL. | Evitar tres copias que se desalinean. Reutilizar lo que ya está. |
-| `billing.invoice.issued` | El contrato queda definido y **reservado**: sin productor ni consumidor hasta decidir la facturación | Choca con la decisión de no construir VERI\*FACTU (B05). |
+| `billing.invoice.issued` | **Retirado** (D-118: OpskrOn no emite facturas). Si algún día un consumo debe salir de una factura de la gestoría, se define `billing.external_invoice.registered`, que solo registra la referencia de una factura emitida fuera. | El propietario decidió no emitir facturas. |
 | Degradación por derecho de uso | El consumidor consulta `app.resolver_modulo`; módulo apagado deja `skipped_entitlement` y el evento de origen no falla | Directiva D-116. |
 
 ## 3. Pruebas exigidas (D-116, verificación real)
